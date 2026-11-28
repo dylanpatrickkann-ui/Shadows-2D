@@ -1,0 +1,74 @@
+{
+ "_": "Candidate replacements for the prototype atlases the engine loads today, packed from art/sheets/*. Frame names follow the engine exactly (META in engine/prototype/index.code.html, EVX for evan_attacks). 'alias' fills a name the new sheet has no frame for: the cell is a copy of another frame, listed in atlas_meta.json under _aliases. Output goes to art/atlases/approved/; art/atlases/prototype/ is not touched.",
+ "out_dir": "art/atlases/approved",
+ "atlases": [
+  {
+   "key": "evan",
+   "src": "evan_atlas.png",
+   "sheet": "evan_base",
+   "replaces": "art/atlases/prototype/evan_atlas.png",
+   "names": "prototype:evan",
+   "keep_from_prototype": [
+    "draw"
+   ],
+   "_keep_why": "The engine draws seated Evan (diner booth, NPC 'sit') with 'draw', which is a cross-legged seated frame in the prototype. The approved sheet's DRAW is a standing pose, so it is packed as 'draw_stand' and the prototype's seated frame is kept under 'draw' until a seated frame in the brown hoodie exists.",
+   "rename": {
+    "draw_stand": "draw"
+   },
+   "extra": [
+    "draw_stand"
+   ]
+  },
+  {
+   "key": "evan_attacks",
+   "src": "evan_attacks.png",
+   "sheet": "evan_base",
+   "replaces": "art/atlases/prototype/evan_attacks.png",
+   "names": [
+    "jab1_0",
+    "jab1_1",
+    "jab1_2",
+    "jab1_3",
+    "jab2_0",
+    "jab2_1",
+    "jab2_2",
+    "jab2_3",
+    "cross0",
+    "cross1",
+    "cross2",
+    "cross3",
+    "hurt0",
+    "hurt1"
+   ]
+  },
+  {
+   "key": "alex",
+   "src": "alex_atlas.png",
+   "sheet": "alex_base",
+   "replaces": "art/atlases/prototype/alex_atlas.png",
+   "names": "prototype:alex",
+   "alias": {
+    "push6": "push0",
+    "ride6": "ride0",
+    "ollie5": "ollie4",
+    "talk": "talk1",
+    "hurt": "hurt0"
+   },
+   "_alias_why": "Engine cycles push0-6 and ride0-6 (7 frames) and uses ollie5 as the board landing; the tank-top sheet has 6/6/5. talk and hurt are single frames in the engine; the sheet has talk0-5 and hurt0-1.",
+   "extra": [
+    "talk0",
+    "talk2",
+    "talk3",
+    "talk4",
+    "talk5",
+    "hurt1",
+    "cast0",
+    "cast1",
+    "cast2",
+    "cast3",
+    "cast4",
+    "cast5"
+   ]
+  }
+ ]
+}

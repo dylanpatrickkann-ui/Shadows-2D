@@ -1,0 +1,833 @@
+{
+ "_": "Cut spec for the approved art pack of 2026-11-28 (art/approved_assets_2026-11-28.json). Sections are listed in the order tools/artcut/layout.find_sections returns them (rows top to bottom, panels left to right). 'printed' is the count written on the board; the tool reports the count it actually finds. target_h = idle height in px inside the 112 cell (Evan 68 and Alex 66 match the prototype atlases; others are provisional).",
+ "cell": 112,
+ "ax": 56,
+ "ay": 108,
+ "cols": 16,
+ "sheets": [
+  {
+   "id": "evan_base",
+   "asset": "evan_base",
+   "character": "evan",
+   "src": "art/source/2026-11-28_evan_base_v1.png",
+   "region": [
+    210,
+    1532,
+    0,
+    1020
+   ],
+   "matte_min": 160,
+   "label_w": 135,
+   "target_h": 68,
+   "recolor": "evan_hoodie_brown",
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "cast",
+     "printed": 6
+    },
+    {
+     "anim": "sketch",
+     "printed": 8
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "investigate",
+     "printed": 1
+    },
+    {
+     "anim": "draw",
+     "printed": 1
+    },
+    {
+     "anim": "create",
+     "printed": 1
+    },
+    {
+     "anim": "help",
+     "printed": 1
+    },
+    {
+     "anim": "jab1_",
+     "printed": 4,
+     "top": 876,
+     "label_w": 0
+    },
+    {
+     "anim": "jab2_",
+     "printed": 4,
+     "top": 876,
+     "label_w": 0
+    },
+    {
+     "anim": "cross",
+     "printed": 4,
+     "top": 876,
+     "label_w": 0
+    },
+    {
+     "anim": "hurt",
+     "printed": 2,
+     "label_w": 70
+    }
+   ]
+  },
+  {
+   "id": "alex_base",
+   "asset": "alex_base",
+   "character": "alex",
+   "src": "art/source/2026-11-28_alex_base_tanktop_v1.png",
+   "region": [
+    284,
+    1526,
+    8,
+    1015
+   ],
+   "label_w": 115,
+   "target_h": 66,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "cast",
+     "printed": 6,
+     "drop_glow": {
+      "tint": "purple",
+      "vmax": 110,
+      "blue": 8,
+      "ahead": 14
+     },
+     "global_bg": true
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "push",
+     "printed": 6,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ride",
+     "printed": 6,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ollie",
+     "printed": 5,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 1
+    }
+   ]
+  },
+  {
+   "id": "evan_hospital",
+   "asset": "evan_hospital",
+   "character": "evan",
+   "src": "art/source/2026-11-28_evan_hospital_v1.png",
+   "region": [
+    192,
+    1242,
+    90,
+    1075
+   ],
+   "label_w": 135,
+   "target_h": 68,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "cast",
+     "printed": 6,
+     "slots": true,
+     "count": 6,
+     "drop_glow": {
+      "vmax": 90,
+      "blue": 10
+     },
+     "global_bg": true
+    },
+    {
+     "anim": "sketch",
+     "printed": 8
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "investigate",
+     "printed": 1
+    },
+    {
+     "anim": "draw",
+     "printed": 1
+    },
+    {
+     "anim": "create",
+     "printed": 1,
+     "drop_glow": {
+      "vmax": 90,
+      "blue": 10
+     },
+     "global_bg": true
+    },
+    {
+     "anim": "help",
+     "printed": 1
+    },
+    {
+     "anim": "jab1_",
+     "printed": 4,
+     "top": 956,
+     "label_w": 0
+    },
+    {
+     "anim": "jab2_",
+     "printed": 4,
+     "top": 956,
+     "label_w": 0
+    },
+    {
+     "anim": "cross",
+     "printed": 4,
+     "top": 956,
+     "label_w": 0
+    },
+    {
+     "anim": "hurt",
+     "printed": 2,
+     "label_w": 65
+    }
+   ]
+  },
+  {
+   "id": "alex_hospital",
+   "asset": "alex_hospital",
+   "character": "alex",
+   "src": "art/source/2026-11-28_alex_hospital_v1.png",
+   "grid": {
+    "rows": 8,
+    "cols": 8,
+    "w": 1254,
+    "h": 1254
+   },
+   "t": 30,
+   "target_h": 66,
+   "_grid_note": "Unlabelled 8x8 grid on a light background. Row meanings inferred from the poses; names in row 4 and 5 need review.",
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": null
+    },
+    {
+     "anim": "walk",
+     "printed": null
+    },
+    {
+     "anim": "run",
+     "printed": null
+    },
+    {
+     "names": [
+      "jump0",
+      "jump1",
+      "jump2",
+      "jump3",
+      "land0",
+      "land1",
+      "talk0",
+      "talk1"
+     ],
+     "printed": null,
+     "review": "land0/land1 order and the two talk frames inferred from poses"
+    },
+    {
+     "names": [
+      "hurt0"
+     ],
+     "printed": null,
+     "review": "single hunched pose; read as hurt, could be interact"
+    },
+    {
+     "anim": "push",
+     "printed": null,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ride",
+     "printed": null,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ollie",
+     "printed": null,
+     "open_flat_holes": 30
+    }
+   ],
+   "light_bg": true
+  },
+  {
+   "id": "evan_shirtless",
+   "asset": "evan_shirtless",
+   "character": "evan",
+   "src": "art/source/2026-11-28_evan_shirtless_v1.png",
+   "region": [
+    284,
+    1526,
+    8,
+    1015
+   ],
+   "label_w": 115,
+   "target_h": 68,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "cast",
+     "printed": 6,
+     "review": "purple casting with a book; base Evan casts blue. Effect palette to be decided",
+     "drop_glow": {
+      "tint": "purple",
+      "vmax": 110,
+      "blue": 8,
+      "ahead": 14
+     },
+     "global_bg": true
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "push",
+     "printed": 6,
+     "unused": "skateboard row inherited from Alex template; not required for Evan",
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ride",
+     "printed": 6,
+     "unused": "skateboard row inherited from Alex template; not required for Evan",
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ollie",
+     "printed": 5,
+     "unused": "skateboard row inherited from Alex template; not required for Evan",
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 1
+    }
+   ]
+  },
+  {
+   "id": "alex_shirtless",
+   "asset": "alex_shirtless",
+   "character": "alex",
+   "src": "art/source/2026-11-28_alex_shirtless_v1.png",
+   "region": [
+    284,
+    1526,
+    8,
+    1015
+   ],
+   "label_w": 115,
+   "target_h": 66,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "cast",
+     "printed": 6,
+     "drop_glow": {
+      "tint": "purple",
+      "vmax": 110,
+      "blue": 8,
+      "ahead": 14
+     },
+     "global_bg": true
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "push",
+     "printed": 6,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ride",
+     "printed": 6,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "ollie",
+     "printed": 5,
+     "open_flat_holes": 30
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 1
+    }
+   ]
+  },
+  {
+   "id": "emera_base",
+   "asset": "emera_base",
+   "character": "emera",
+   "src": "art/source/2026-11-28_emera_base_v1.png",
+   "region": [
+    287,
+    1528,
+    5,
+    1015
+   ],
+   "label_w": 125,
+   "target_h": 64,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "repair",
+     "printed": 6
+    },
+    {
+     "anim": "deploy",
+     "printed": 6
+    },
+    {
+     "anim": "rifle",
+     "printed": 6
+    },
+    {
+     "anim": "unlabeled_a",
+     "printed": null,
+     "label_w": 0,
+     "review": "unlabelled row: crouched poses, possibly crouch/sneak or crouched aim"
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 1
+    }
+   ]
+  },
+  {
+   "id": "rose_base",
+   "asset": "rose_base",
+   "character": "rose",
+   "src": "art/source/2026-11-28_rose_base_hatless_v1.png",
+   "region": [
+    292,
+    1442,
+    4,
+    1034
+   ],
+   "label_w": 128,
+   "target_h": 66,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 7
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "talk",
+     "printed": 8
+    },
+    {
+     "anim": "command",
+     "printed": 6
+    },
+    {
+     "anim": "pistol",
+     "printed": 6
+    },
+    {
+     "anim": "saber",
+     "printed": 6,
+     "open_flat_holes": 40
+    },
+    {
+     "anim": "unlabeled_a",
+     "printed": null,
+     "label_w": 0,
+     "review": "unlabelled row: coat-swirl poses, possibly a dash or evade"
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 1
+    }
+   ]
+  },
+  {
+   "id": "sophetia_base",
+   "asset": "sophetia_base",
+   "character": "sophetia",
+   "src": "art/source/2026-11-28_sophetia_base_white_magick_v1.png",
+   "region": [
+    280,
+    1440,
+    8,
+    780
+   ],
+   "label_w": 150,
+   "target_h": 64,
+   "sections": [
+    {
+     "anim": "idle",
+     "printed": 6
+    },
+    {
+     "anim": "walk",
+     "printed": 8
+    },
+    {
+     "anim": "run",
+     "printed": 8
+    },
+    {
+     "anim": "jump",
+     "printed": 4
+    },
+    {
+     "anim": "land",
+     "printed": 2
+    },
+    {
+     "anim": "talk",
+     "printed": 6
+    },
+    {
+     "anim": "cast",
+     "printed": 6,
+     "global_bg": true,
+     "drop_effect_halo": {
+      "ahead": 22,
+      "grow": 18,
+      "vmax": 96
+     }
+    },
+    {
+     "anim": "hurt",
+     "printed": 2
+    },
+    {
+     "anim": "interact",
+     "printed": 2
+    }
+   ]
+  },
+  {
+   "id": "beyond_creatures_test",
+   "asset": "beyond_creatures_test",
+   "character": "beyond_creatures",
+   "src": "art/source/2026-11-28_beyond_creatures_test_v1.png",
+   "region": [
+    440,
+    1530,
+    72,
+    790
+   ],
+   "label_w": 0,
+   "scale": 0.667,
+   "strip_shadow": false,
+   "_scale_note": "Provisional: same pixel scale as the Alex/Evan base sheets. Creature scale is not decided by this concept sheet.",
+   "sections": [
+    {
+     "anim": "mist_hound_idle",
+     "printed": 4,
+     "top": 106,
+     "slots": true,
+     "count": 4
+    },
+    {
+     "anim": "mist_hound_run",
+     "printed": 6,
+     "top": 106,
+     "slots": true,
+     "count": 5
+    },
+    {
+     "anim": "mist_hound_attack",
+     "printed": 6,
+     "top": 106,
+     "slots": true,
+     "count": 6
+    },
+    {
+     "anim": "seer_spawn_idle",
+     "printed": 4,
+     "top": 248,
+     "slots": true,
+     "count": 4
+    },
+    {
+     "anim": "seer_spawn_move",
+     "printed": 6,
+     "top": 248,
+     "slots": true,
+     "count": 5
+    },
+    {
+     "anim": "seer_spawn_cast",
+     "printed": 6,
+     "top": 248,
+     "slots": true,
+     "count": 6,
+     "global_bg": true
+    },
+    {
+     "anim": "revenant_idle",
+     "printed": 4,
+     "top": 394,
+     "slots": true,
+     "count": 4
+    },
+    {
+     "anim": "revenant_walk",
+     "printed": 6,
+     "top": 394,
+     "slots": true,
+     "count": 5
+    },
+    {
+     "anim": "revenant_attack",
+     "printed": 6,
+     "top": 394,
+     "slots": true,
+     "count": 6
+    },
+    {
+     "anim": "flesh_bloom_idle",
+     "printed": 4,
+     "top": 536,
+     "slots": true,
+     "count": 4
+    },
+    {
+     "anim": "flesh_bloom_grow",
+     "printed": 6,
+     "top": 536,
+     "slots": true,
+     "count": 5
+    },
+    {
+     "anim": "flesh_bloom_burst",
+     "printed": 6,
+     "top": 536,
+     "slots": true,
+     "count": 6,
+     "global_bg": true
+    },
+    {
+     "anim": "gate_warden_idle",
+     "printed": 4,
+     "top": 675,
+     "slots": true,
+     "count": 4
+    },
+    {
+     "anim": "gate_warden_phase",
+     "printed": 6,
+     "top": 675,
+     "slots": true,
+     "count": 5
+    },
+    {
+     "anim": "gate_warden_strike",
+     "printed": 6,
+     "top": 675,
+     "slots": true,
+     "count": 5
+    }
+   ],
+   "extra_regions": [
+    {
+     "region": [
+      280,
+      1530,
+      800,
+      985
+     ],
+     "sections": [
+      {
+       "names": [
+        "mist_wisp",
+        "shadow_leech",
+        "eye_cluster",
+        "tendril_growth",
+        "shoggoth_sprout",
+        "human_warp",
+        "horizon_rift"
+       ],
+       "printed": 7,
+       "bottom": 926,
+       "tall_frac": 0.3,
+       "no_grid": true,
+       "group": "variants"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
