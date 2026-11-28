@@ -1,0 +1,183 @@
+{
+ "page_errors": [],
+ "probes": {
+  "probe.js": {
+   "level1": {
+    "after_clear": {
+     "enc": false,
+     "exit_locked": false,
+     "flag": true,
+     "marks": 4
+    },
+    "attack_starts": true,
+    "board_after_press": false,
+    "checkpoint": {
+     "room": "market_crossing"
+    },
+    "contact_damage": 20,
+    "encounter": {
+     "active": true,
+     "door_locked": true,
+     "exit_locked": true,
+     "id": "first_drone",
+     "mobs": 1
+    },
+    "handover": {
+     "flags": [
+      "l1_crossing_clear",
+      "l1_met_chuck"
+     ],
+     "hp": 187,
+     "level": "breakfast",
+     "marks": 4,
+     "marks_carried": true,
+     "room": "diner"
+    },
+    "kill": {
+     "dmg": [
+      38,
+      38,
+      57,
+      38
+     ],
+     "hits": 4
+    },
+    "knockout": {
+     "enc": false,
+     "enemies_left": 0,
+     "hp": 187,
+     "room": "service_yard",
+     "trig_rearmed": true
+    },
+    "start": {
+     "disabled": [],
+     "hp": 187,
+     "marks": 0,
+     "room": "residential_street",
+     "rooms": [
+      "diner",
+      "diner_district",
+      "market_crossing",
+      "market_row",
+      "residential_street",
+      "service_yard"
+     ],
+     "x": 146.667,
+     "z": 124.667
+    },
+    "yard": {
+     "active": true,
+     "mobs": 2
+    }
+   },
+   "level2": {
+    "attack_blocked": true,
+    "dash_blocked": true,
+    "departure": {
+     "endh": "Level 2 complete",
+     "flag": true,
+     "running": false
+    },
+    "dialogue": {
+     "choices": 7,
+     "done": true,
+     "flags": [
+      "afternoon_with_chuck_committed",
+      "diner_afternoon_bargained",
+      "diner_breakfast_completed",
+      "diner_drinking_denied",
+      "l2_breakfast_done"
+     ],
+     "steps": 56
+    },
+    "dialogue_open": true
+   },
+   "level2_direct": {
+    "disabled": [
+     "attack",
+     "board",
+     "dash",
+     "powers"
+    ],
+    "hp": 187,
+    "marks": 0,
+    "room": "diner"
+   },
+   "party": {
+    "attack_blocked": true,
+    "calm": true,
+    "drunk": true,
+    "hero": "alex",
+    "hp": 135,
+    "room": "0,0",
+    "rooms": 4
+   },
+   "soak": {
+    "breakfast:evan": {
+     "frames": 1500,
+     "hpPositive": true,
+     "room": "diner"
+    },
+    "errand:alex": {
+     "frames": 1500,
+     "hpPositive": true,
+     "room": "residential_street"
+    },
+    "errand:evan": {
+     "frames": 1500,
+     "hpPositive": true,
+     "room": "residential_street"
+    },
+    "party:alex": {
+     "frames": 1500,
+     "hpPositive": true,
+     "room": "0,0"
+    }
+   },
+   "stats": {
+    "alex": {
+     "STAT": {
+      "armor": 6.75,
+      "aspd": 1.065,
+      "atk": 26,
+      "dashCd": 0.769,
+      "dashDist": 93.196,
+      "dashInv": 0.162,
+      "dodge": 0.052,
+      "maxHp": 135,
+      "mspd": 1.013,
+      "pierce": 0.051
+     },
+     "drone_to_hero": 21,
+     "hero_to_drone": [
+      25,
+      25,
+      37
+     ],
+     "hp": 135
+    },
+    "evan": {
+     "STAT": {
+      "armor": 10.75,
+      "aspd": 1.03,
+      "atk": 40,
+      "dashCd": 0.786,
+      "dashDist": 72.432,
+      "dashInv": 0.157,
+      "dodge": 0.032,
+      "maxHp": 187,
+      "mspd": 1.006,
+      "pierce": 0.08
+     },
+     "drone_to_hero": 20,
+     "hero_to_drone": [
+      38,
+      38,
+      57
+     ],
+     "hp": 187
+    }
+   }
+  }
+ }
+}

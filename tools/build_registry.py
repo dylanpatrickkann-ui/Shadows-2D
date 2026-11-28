@@ -5,15 +5,22 @@ Usage:  python tools/build_registry.py
 
 Never edit build/registry.json by hand; re-run this instead. Copy the result into
 the gpt-pack (build/gpt-pack/) before uploading the pack to ChatGPT.
+
+Also writes build/schemas/<format>.schema.json for the repo-owned v4 formats (tools/schemas.py).
 """
 import json
+import sys
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from schemas import SCHEMAS, as_document  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 C = ROOT / "content"
 SUFFIX = {"char": "characters", "npc": "npcs", "enemy": "enemies", "item": "items",
-          "ability": "abilities", "level": "levels", "dialogue": "dialogues", "artreq": "art_requests"}
+          "ability": "abilities", "level": "levels", "dialogue": "dialogues", "artreq": "art_requests",
+          "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns"}
 
 
 def main():
@@ -32,7 +39,18 @@ def main():
             entry["speaker"] = data.get("speaker_id", data.get("id"))
             if data.get("speaker_aliases"):
                 entry["aliases"] = data["speaker_aliases"]
-        reg[SUFFIX[parts[-2]]].append(entry)
+        kind = parts[-2]
+        if kind == "char":
+            entry.update({k: data.get(k) for k in ("class", "trees", "utilities")})
+        elif kind == "ability":
+            entry.update({k: data.get(k) for k in ("owner", "kind", "tree_family", "modifies", "status") if data.get(k)})
+        elif kind == "tree":
+            entry.update({k: data.get(k) for k in ("owner", "family", "variant", "nodes_status") if data.get(k)})
+        elif kind == "utility":
+            entry["owners"] = data.get("owners")
+        elif kind == "campaign":
+            entry.update({k: data.get(k) for k in ("level_cap", "levels")})
+        reg[SUFFIX[kind]].append(entry)
     for p in sorted(C.rglob("*.scene.txt")):
         if not p.name.startswith("_"):
             reg["scenes"].append({"id": p.name.split(".")[0], "file": str(p.relative_to(ROOT))})
@@ -48,7 +66,14 @@ def main():
     atl = ROOT / "art" / "atlases"
     reg["atlases"] = sorted(p.stem for p in atl.glob("*.png"))
 
+    reg["status_note"] = ("Ability/tree entries marked draft/candidate/partial are design candidates, not finalized "
+                          "content. ChatGPT may reference these ids but must not set their numbers.")
     reg = {"generated": date.today().isoformat(), **reg}
+    sdir = ROOT / "build" / "schemas"
+    sdir.mkdir(parents=True, exist_ok=True)
+    for suffix in SCHEMAS:
+        doc = as_document(suffix)
+        (sdir / (doc["$id"].replace("/", "_v") + ".schema.json")).write_text(json.dumps(doc, indent=2), encoding="utf-8")
     out = ROOT / "build" / "registry.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(reg, indent=2), encoding="utf-8")

@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from proto_map import MAP  # noqa: E402
+from proto_map import DATA_ONLY, MAP  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSET_DIR = ROOT / "art" / "atlases" / "prototype"
@@ -189,8 +189,12 @@ def main():
             if name not in MAP:
                 unplaced.append(f"{name}: not mapped in tools/proto_map.py (left in build/prototype_extract/constants/)")
                 continue
-            kind, rel = MAP[name]
+            kind, rel, *opt = MAP[name]
+            suffix = opt[0] if opt else "dialogue"
             target = ROOT / rel
+            if name in DATA_ONLY:
+                placed.append(f"{name}: data-only master {rel} kept (engine copy has comments stripped)")
+                continue
             if kind == "file":
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

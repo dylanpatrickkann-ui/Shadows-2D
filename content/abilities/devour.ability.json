@@ -1,0 +1,30 @@
+{
+  "tier": 1,
+  "status": "draft",
+  "prerequisites": [],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "id": "devour",
+  "name": "Devour",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "eldritch",
+  "kind": "toggle",
+  "cost": {
+    "sanity": 0,
+    "timing": "on_kill"
+  },
+  "on_kill": {
+    "heal_fraction_of_max": 0.05,
+    "sanity_self": -4,
+    "even_at_full_hp": true
+  },
+  "open_values": [
+    "on_kill"
+  ],
+  "description": "While active, kills restore HP and cost Sanity.",
+  "_notes": "LOCKED effect. +5% max HP / -4 base Sanity per eligible kill are DRAFT. Once per credited kill, even at full HP (recommended). Eligibility, ally credit, simultaneous kills OPEN."
+}

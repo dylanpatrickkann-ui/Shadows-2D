@@ -9,6 +9,11 @@ Checks
   * required fields per type are present
   * references resolve: flags, items, enemies, dialogues, speakers, npcs, levels
   * leftover "TODO" values are listed (warnings)
+  * v4 data (characters, abilities, trees, utilities, classes, campaigns, rules, items) matches
+    tools/schemas.py, and the v4 rules hold: exactly three trees per character, tree/ability
+    ownership agrees, modifiers point at base abilities, warlocks have two utilities and an
+    Art unlock flag, the campaign cap is within the design ceiling, open_values name real keys
+  * --status prints the LOCKED/DRAFT/OPEN summary of the v4 data
 
 Missing references are warnings by default (the game is still being built);
 --strict turns them into errors. Files starting with "_" are templates and skipped.
@@ -16,6 +21,9 @@ Keys starting with "_" (e.g. "_notes") are comments and ignored.
 """
 import json
 import sys
+
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from schemas import SCHEMAS  # noqa: E402
 from collections import defaultdict
 from pathlib import Path
 
@@ -28,6 +36,11 @@ TYPES = {  # suffix -> (type name, required fields)
     "enemy": ("enemy", ["id", "name", "stats", "behaviour", "sprites"]),
     "item": ("item", ["id", "name", "kind", "description"]),
     "ability": ("ability", ["id", "name", "owner", "tier", "cost"]),
+    "tree": ("tree", ["id", "name", "owner", "family", "nodes"]),
+    "utility": ("utility", ["id", "name", "owners"]),
+    "class": ("class", ["id", "resource"]),
+    "campaign": ("campaign", ["id", "level_cap", "levels"]),
+    "rules": ("rules", ["id", "format"]),
     "level": ("level", ["id", "title", "rooms", "player"]),
     "dialogue": ("dialogue", ["id", "entry", "nodes"]),
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
@@ -42,6 +55,7 @@ REF_KEYS = {
     "start_dialogue": "dialogue", "dialogue": "dialogue",
     "speaker": "speaker", "character": "person", "in_party": "character",
     "end_level": "level",
+    "art_requires_flag": "flag", "story_flag": "flag", "modifies": "ability",
 }
 
 
@@ -67,6 +81,116 @@ def walk(obj, path=""):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from walk(v, f"{path}[{i}]")
+
+
+def schema_errors(rel, suffix, data):
+    if suffix not in SCHEMAS:
+        return []
+    try:
+        import jsonschema
+    except ImportError:
+        return []
+    v = jsonschema.Draft202012Validator(SCHEMAS[suffix][1])
+    return [f"{rel}: schema {SCHEMAS[suffix][0]}: {'/'.join(map(str, e.path)) or '<root>'}: {e.message}"
+            for e in sorted(v.iter_errors(data), key=lambda e: list(map(str, e.path)))]
+
+
+def v4_checks(docs, by_type, flags):
+    """Cross-file rules from mechanics spec v4."""
+    err = []
+    get = lambda t: {d["id"]: (rel, d) for rel, tn, d in docs if tn == t}
+    chars, trees, abil, utils = get("character"), get("tree"), get("ability"), get("utility")
+    classes, camps, levels = get("class"), get("campaign"), by_type["level"]
+    owners = lambda a: a["owner"] if isinstance(a["owner"], list) else [a["owner"]]
+    for cid, (rel, c) in chars.items():
+        if c.get("class") not in classes:
+            err.append(f"{rel}: class '{c.get('class')}' has no content/classes file")
+        ts = c.get("trees", [])
+        if len(ts) != 3:
+            err.append(f"{rel}: must have exactly 3 trees (has {len(ts)})")
+        for t in ts:
+            if t not in trees:
+                err.append(f"{rel}: unknown tree '{t}'")
+            elif trees[t][1]["owner"] != cid:
+                err.append(f"{rel}: tree '{t}' is owned by '{trees[t][1]['owner']}'")
+        for u in c.get("utilities", []):
+            if u not in utils:
+                err.append(f"{rel}: unknown utility '{u}'")
+            elif cid not in utils[u][1]["owners"]:
+                err.append(f"{rel}: utility '{u}' doesn't list '{cid}' as an owner")
+        want = 2 if c.get("class") == "warlock" else 1
+        if len(c.get("utilities", [])) != want:
+            err.append(f"{rel}: {c.get('class')} must have {want} innate utilit{'ies' if want > 1 else 'y'}")
+        if c.get("class") == "warlock" and not c.get("art_requires_flag"):
+            err.append(f"{rel}: warlocks need art_requires_flag (powers start locked)")
+    for tid, (rel, t) in trees.items():
+        if t["owner"] not in chars:
+            err.append(f"{rel}: unknown owner '{t['owner']}'")
+        elif tid not in chars[t["owner"]][1].get("trees", []):
+            err.append(f"{rel}: owner '{t['owner']}' doesn't list this tree")
+        for n in t.get("nodes", []):
+            if n not in abil:
+                err.append(f"{rel}: unknown ability node '{n}'")
+            elif t["owner"] not in owners(abil[n][1]):
+                err.append(f"{rel}: node '{n}' isn't usable by '{t['owner']}'")
+            elif abil[n][1].get("tree_family") != t["family"]:
+                err.append(f"{rel}: node '{n}' belongs to family '{abil[n][1].get('tree_family')}'")
+    for aid, (rel, a) in abil.items():
+        for o in owners(a):
+            if o not in chars and o not in classes:
+                err.append(f"{rel}: unknown owner '{o}'")
+        if a.get("kind") == "modifier":
+            base = abil.get(a.get("modifies"))
+            if not base:
+                err.append(f"{rel}: modifier must name an existing base ability in 'modifies'")
+            elif base[1].get("kind") == "modifier":
+                err.append(f"{rel}: modifies another modifier")
+            elif aid not in base[1].get("modifiers", []):
+                err.append(f"{rel}: base '{a['modifies']}' doesn't list this modifier")
+        for pr in a.get("prerequisites", []):
+            if pr not in abil:
+                err.append(f"{rel}: unknown prerequisite '{pr}'")
+        for m in a.get("modifiers", []):
+            if m not in abil:
+                err.append(f"{rel}: unknown modifier '{m}'")
+        homes = [t for t, (_, td) in trees.items() if aid in td.get("nodes", [])]
+        if not homes:
+            err.append(f"{rel}: not placed in any tree")
+    for cid, (rel, c) in camps.items():
+        if c["level_cap"] > c["design_ceiling"]:
+            err.append(f"{rel}: level_cap above design_ceiling")
+        for lv in c.get("levels", []):
+            if lv not in levels:
+                err.append(f"{rel}: unknown level '{lv}'")
+    if len(camps) and sorted(c[1].get("order", 0) for c in camps.values()) != list(range(1, len(camps) + 1)):
+        err.append("campaigns: 'order' must run 1..N")
+    for rel, tn, d in docs:
+        for path, k, v in walk(d):
+            if k == "open_values":
+                parent = d
+                for part in path.strip("/").split("/")[:-1]:
+                    parent = parent.get(part, {}) if isinstance(parent, dict) else {}
+                for key in v:
+                    if key not in parent:
+                        err.append(f"{rel}{path}: '{key}' is not a key here")
+    return err
+
+
+def status_report(docs):
+    rows = defaultdict(list)
+    for rel, tn, d in docs:
+        if "status" in d:
+            rows[d["status"]].append(d["id"])
+        for path, k, v in walk(d):
+            if k == "status" and path.count("/") > 1 and isinstance(v, str):
+                rows[v].append(f"{d['id']}{path.rsplit('/', 1)[0]}")
+            if k == "open_values":
+                for key in v:
+                    rows["placeholder (open)"].append(f"{d['id']}{path.rsplit('/', 1)[0]}.{key}")
+    print("Status of v4 data:")
+    for k in ["locked", "draft", "partial", "candidate", "open", "placeholder (open)"]:
+        if rows.get(k):
+            print(f"  {k:<19} {len(rows[k]):>3}  " + ", ".join(sorted(rows[k])[:60]))
 
 
 def main():
@@ -100,6 +224,7 @@ def main():
         for f in required:
             if f not in data:
                 errors.append(f"{rel}: missing required field '{f}'")
+        errors += schema_errors(rel, parts[-2], data)
         docs.append((rel, tname, data))
         for alias in data.get("speaker_aliases", []):
             by_type["speaker_alias"].add(alias)
@@ -111,9 +236,13 @@ def main():
     flags = load_flags()
     speakers = by_type["character"] | by_type["npc"] | by_type.pop("speaker_alias", set()) | SYSTEM_SPEAKERS
     known = {"flag": flags, "item": by_type["item"], "enemy": by_type["enemy"],
-             "dialogue": by_type["dialogue"], "speaker": speakers,
+             "dialogue": by_type["dialogue"], "speaker": speakers, "ability": by_type["ability"],
              "character": by_type["character"], "level": by_type["level"],
              "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS}
+
+    errors += v4_checks(docs, by_type, flags)
+    if "--status" in sys.argv:
+        status_report(docs)
 
     missing = defaultdict(set)
     todos = []

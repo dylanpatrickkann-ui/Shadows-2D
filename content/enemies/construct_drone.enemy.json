@@ -36,15 +36,24 @@
       {
         "state": "stall",
         "duration": 1.0,
-        "desc": "sinks, sparks — punish window"
+        "desc": "sinks, sparks \u2014 punish window"
       }
     ],
     "weak_to": [],
-    "resists": []
+    "resists": [],
+    "stagger": {
+      "immune_states": [
+        "charge"
+      ],
+      "status": "draft",
+      "_notes": "Per-hit stagger, no poise. The basic combo's third hit staggers unless the drone is charging (prototype rule)."
+    }
   },
   "rewards": {
     "marks": 0,
-    "items": []
+    "items": [],
+    "xp": 0,
+    "_notes": "xp 0 until the XP curve is chosen (OPEN): keeps Level 1 balance identical."
   },
   "sprites": {
     "atlas": "code",

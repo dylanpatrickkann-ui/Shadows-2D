@@ -1,0 +1,21 @@
+{
+  "id": "warlock",
+  "name": "Warlock",
+  "in_game_name": null,
+  "resource": "sanity",
+  "status": "locked",
+  "resilience": {
+    "status": "draft",
+    "external_loss_k": 100,
+    "self_cost_factor": 0.5,
+    "self_cost_cap": 0.25,
+    "signatures_ignore": true,
+    "_notes": "External loss reduced by Res/(Res+k); self-costs at self_cost_factor of that rate, capped; signatures ignore reduction (v3)."
+  },
+  "mind_choice": {
+    "resilience": 3
+  },
+  "art_requires_unlock": true,
+  "_notes": "Powers start locked; Art is not offered until the character's art_requires_flag is set (Haven awakening; order OPEN).",
+  "_display": "Internal class names never appear in-game (in_game_name stays null)."
+}

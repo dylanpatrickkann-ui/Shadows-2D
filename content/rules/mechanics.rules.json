@@ -1,0 +1,114 @@
+{
+  "format": "shadows2d.rules/1",
+  "id": "mechanics",
+  "name": "Core mechanics (spec v4)",
+  "spec": "shadows2d_mechanics_v4",
+  "_notes": "Numbers the engine reads for the v4 systems. Formulas are in design/rules/stats.md. Every section has a 'status' (locked | draft | open). 'open_values' lists keys whose value is a prototype placeholder for an OPEN question: the build needs a number, the design has not chosen one. Do not treat placeholders as decisions.",
+
+  "party": {
+    "status": "locked",
+    "active_controlled": 1,
+    "switch_outside_combat_only": true,
+    "assists_switch_control": false,
+    "xp_award": "full_to_each_available",
+    "availability": "current_story_party",
+    "_notes": "Spec v4 §2. Availability = the level's player.party (story party), never the whole roster. KO XP, inactive regen/cooldown ticking: OPEN (prototype: inactive members neither regen nor tick)."
+  },
+
+  "combat_state": {
+    "status": "draft",
+    "linger_s": 2.0,
+    "open_values": ["linger_s"],
+    "_notes": "In combat = an encounter is active in this room, or any living enemy here is not idle. Separate from room lock. Stays on for linger_s after the last hostile goes idle/dies so an enemy's recovery never ends combat. Exact entry/exit rules incl. hazards: OPEN (§9)."
+  },
+
+  "hp_regen": {
+    "status": "locked",
+    "in_combat": false,
+    "out_of_combat": true,
+    "fraction_of_max_per_s": 0.05,
+    "delay_s": 1.0,
+    "open_values": ["fraction_of_max_per_s", "delay_s"],
+    "_notes": "LOCKED: HP regenerates out of combat only; healing effects (Devour) still work in combat. Rate and delay are OPEN; placeholders let the prototype run."
+  },
+
+  "progression": {
+    "status": "locked",
+    "growth_grades": { "S": 1.6, "A": 1.3, "B": 1.0, "C": 0.7, "D": 0.4 },
+    "choices_per_level": 1,
+    "choices": {
+      "body": { "vigor": 3 },
+      "mind": { "resilience": 3 },
+      "art": "learn_or_improve"
+    },
+    "xp_curve": { "kind": "linear", "base": 100, "per_level": 50 },
+    "default_enemy_xp": 0,
+    "bank_choices": false,
+    "open_values": ["xp_curve", "default_enemy_xp", "bank_choices"],
+    "_notes": "Mind for engineers is overridden in content/classes/engineer.class.json. XP to reach L+1 = base + per_level*(L-1) is a placeholder; enemies award 0 XP until a curve is chosen, so current content plays exactly as before. Cap comes from the campaign file, never the engine."
+  },
+
+  "respec": {
+    "status": "draft",
+    "requires_safe_location": true,
+    "keeps": ["level", "automatic_growth", "story_grants", "quest_progress"],
+    "refunds": ["body", "mind", "art"],
+    "cost_marks": 0,
+    "open_values": ["cost_marks"],
+    "_notes": "Recommended scope from §3. Where safe locations are and how levels mark them: OPEN (no level field yet; the engine exposes S.safe for when one is chosen)."
+  },
+
+  "loadout": {
+    "status": "locked",
+    "active_slots": 6,
+    "toggles_use_slots": false,
+    "edit_out_of_combat_only": true,
+    "open_values": ["toggles_use_slots", "edit_out_of_combat_only"],
+    "_notes": "Six equipped Arts is locked. Whether toggles occupy slots and when loadouts can change are OPEN; the recommended answers (separate toggle control, out-of-combat edits) are used."
+  },
+
+  "basic_combo": {
+    "status": "draft",
+    "wind_s": 0.07,
+    "active_s": 0.09,
+    "recovery_s": 0.2,
+    "hits": [
+      { "multiplier": 1.0, "reach": 54, "knockback": 140 },
+      { "multiplier": 1.0, "reach": 54, "knockback": 140 },
+      { "multiplier": 1.5, "reach": 60, "knockback": 320, "stagger_s": 0.9 }
+    ],
+    "finisher_reach_by_character": { "alex": 64 },
+    "_notes": "Prototype values from design/rules/combat.md. Third hit staggers (locked); stagger is per-hit, no poise meter (locked)."
+  },
+
+  "sanity": {
+    "status": "draft",
+    "max": 100,
+    "regen_out_of_combat_per_s": 1.0,
+    "regen_in_combat_per_s": 0.3,
+    "states": [
+      { "id": "lucid", "min": 70, "eldritch_bonus": 0 },
+      { "id": "strained", "min": 40, "eldritch_bonus": 0.05 },
+      { "id": "fraying", "min": 15, "eldritch_bonus": 0.15 },
+      { "id": "breaking", "min": 0.0001, "eldritch_bonus": 0.25, "misfires": true },
+      { "id": "breakdown", "min": 0, "eldritch_bonus": 0 }
+    ],
+    "casting_gated": false,
+    "signature_cost": 75,
+    "breakdown": {
+      "duration_s": 6,
+      "recover_to": 15,
+      "disables_toggles": true,
+      "retrigger_lockout_s": 6
+    },
+    "open_values": ["regen_out_of_combat_per_s", "regen_in_combat_per_s", "signature_cost", "breakdown"],
+    "_notes": "LOCKED: persists between encounters, regenerates naturally, ichor restores it, no withdrawal, Breakdown = temporary instability. State bands and ungated casting are the v3 baseline (draft). Regen values are v3 stats.md; Breakdown numbers are prior-session suggestions (draft, not confirmed)."
+  },
+
+  "stagger": {
+    "status": "locked",
+    "model": "per_hit",
+    "poise": false,
+    "_notes": "Durations, immunity and anti-stunlock rules: OPEN. Enemies list stagger-immune states in their own file."
+  }
+}

@@ -16,13 +16,14 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 | Folder | What | Who edits |
 |---|---|---|
 | `design/` | Rules, story, characters, world (markdown) | You + ChatGPT propose, you decide |
-| `content/` | Engine data: characters, npcs, enemies, items, abilities, levels, flags | Claude integrates |
+| `content/` | Engine data: characters, npcs, enemies, items, abilities, trees, utilities, classes, rules, campaigns, levels, flags | Claude integrates |
 | `content/levels/<level_id>/` | One level: level JSON, brief, dialogue, scenes, art requests | ChatGPT writes, Claude integrates |
 | `art/requests/` | Art requests shared by several levels (characters, enemies) | ChatGPT / Claude |
 | `art/source/` | Raw generated images, untouched | ChatGPT output |
 | `art/sheets/` | Normalised sheets (grid, baseline, alpha fixed) | Claude (tools) |
 | `art/atlases/` | Packed atlases + meta the engine loads | Claude (tools) |
 | `tools/` | Scripts | Claude |
+| `tests/` | Regression + acceptance tests for the prototype, validator tests | Claude |
 | `build/` | Generated: registry.json, gpt-pack, engine bundle | Nobody (generated) |
 | `engine/` | Game / prototype code | Claude |
 | `inbox/` | New ChatGPT output waiting to be filed | You drop files here |
@@ -38,9 +39,10 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 
 ## Commands
 ```
-python tools/new.py <character|npc|enemy|item|ability|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
+python tools/new.py <character|npc|enemy|item|ability|tree|utility|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
 python tools/validate.py            # consistency check (add --strict, --todos)
-python tools/build_registry.py      # regenerate build/registry.json
+python tools/build_registry.py      # regenerate build/registry.json + build/schemas/
+python tests/regression/harness.py run   # rebuild prototype, regression + acceptance tests
 ```
 
 ## Conventions
