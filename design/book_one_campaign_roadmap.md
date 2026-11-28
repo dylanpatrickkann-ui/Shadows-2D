@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.13. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.14. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -242,13 +242,14 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Proposed gameplay: traveling caravan as a recurring hub, supply-gathering stops, civilian protection encounters and investigation through Sophetia's military contacts or supernatural perception. Exact route map, resource thresholds, optional quests, refugee damage/failure rules, boss arena, outcome and rewards remain open.
 - Fort Arres is the destination; exact placement of the boss relative to arrival remains TBD.
 
-#### C3 — Disturbance investigation
+#### C3 — Fort Arres (approved area premise; boss TBD)
 
-- Main objective: investigate a suspected eldritch disruption.
-- Gameplay proposal: Sophetia detects unusual magickal behavior; Gretta notices an ancestral warning or unnatural presence. Include a conventional mage/warrior encounter or an eldritch enemy where narratively justified.
-- Tutorial emphasis: Warding, Wind/Bladework and Gretta's heavy attacks/anti-eldritch combat; do not equate ordinary Light damage with Faith.
-- Optional: investigate an anomaly or recover evidence useful at convergence.
-- Exit: the group advances toward Kantsville.
+- Location: an Imperial fortress guarding a vital crossroads. Sophetia, Tulio and Gretta arrive after their Part 2 refugee-caravan journey and the shared stage transition.
+- Lord Maginot rules the fortress. He is an incompetent aristocrat, largely kept functional by his more capable advisers: Waerlyn, a mage of the Sealord Order, and Captain Orlonnes. Both are reasonable and intelligent.
+- Political theme: the Empire has a systemic problem with incompetent and arrogant aristocrats relying on much more capable commoners. Fort Arres is an opportunity to demonstrate this through its leadership and the work of its defenders, without making every Imperial figure incompetent.
+- Main objective: prepare the fortress for an incoming attack by Haven soldiers and constructs.
+- Proposed gameplay opportunities: consult the two capable advisers, inspect defenses, gather intelligence, secure supplies, help defenders prepare, and resolve obstacles caused by Maginot's decisions. Sophetia's Imperial status and military contacts provide access; Tulio and Gretta can contribute through their own established abilities. Exact tasks, character interactions, siege staging and whether preparations affect the subsequent battle are not yet approved.
+- Mandatory Part 3 gatelock boss: unassigned. Do not assign an identity or assume a warlock participates in the attack. Exact outcome of the defense and onward transition remain open.
 
 #### C4 — Finding Alex
 
@@ -330,6 +331,6 @@ Open content questions: exact chapter-to-level mapping within the locked four-pa
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. Five Part 2/3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. C3 at Fort Arres is approved: Lord Maginot rules the fortress with guidance from Waerlyn (Sealord Order mage) and Captain Orlonnes; prepare for a Haven soldier/construct attack. C3 boss remains unassigned. Five Part 2/3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
