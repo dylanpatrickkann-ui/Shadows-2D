@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.15. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.16. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -30,7 +30,7 @@ Proposed engine contract: each required area gate references its boss encounter 
 
 ## Confirmed narrative bosses — Book One
 
-The following twelve encounters are locked campaign milestones, grouped by act. The relative order of the three Act II route finales is player-selected within Part 4. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
+The following thirteen encounters are locked campaign milestones, grouped by act. The relative order of the three Act II route finales is player-selected within Part 4. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
@@ -42,6 +42,8 @@ The following twelve encounters are locked campaign milestones, grouped by act. 
 2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
 3. **Father Emilio — Alex's Act II finale (Path B).** Imperial Chainer priest and witch hunter searching for Alex. Mandatory route-ending encounter; exact arena and outcome TBD.
 4. **Gareth — Sophetia's Part 2 (Path C).** Haven warlock leading a raid on the Imperial refugee caravan traveling toward Fort Arres. Summons minor abominations throughout the fight. Mandatory Part 2 gatelock; exact arena and outcome TBD. Supersedes his former Part 4 placement.
+- **Mad Mage Remereux — nearby mage's tower (Act II, Path A, Part 2).** Former Imperial colleges mage who left years ago and has lost his mind. Veraken steals a silver bracelet from him at night; Evan searches for the missing boy, and Remereux attacks. Evan and Emera defeat him and return to the warlock camp. Mandatory Part 2 gate; Rainoc is impressed and commits to mentoring Evan. Exact combat mechanics and Remereux's fate beyond defeat remain open.
+
 - **The Warhawk — Fort Arres (Act II, Path C, Part 3).** Large Haven construct alternating flight and ground warfare; huge claws, exploding drone swarms and an aethertech cannon. Mandatory fortress gate. Specific phase rules and outcome TBD.
 
 5. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
@@ -135,15 +137,27 @@ Entry party: Evan and Emera. Exit traveling party: Evan, Emera and Veraken. Vera
 
 Proposed design focus: early stealth and Precognition traversal, urban search, protecting Veraken, then a conventional duelist boss followed by a non-hostile eldritch encounter. Exact room map, guard encounter size, Precognition interface, selectable party timing, and Tulio fight mechanics remain open.
 
-#### A2 — The Warlocks (approved area premise; boss TBD)
+#### A2 — The Warlocks (approved area and boss)
 
 - Entry: Part 2 begins after all three Part 1 gates. Evan, Emera and Veraken travel through the forest outside Couronne.
 - They encounter a surviving Imperial patrol that includes a Chainer priest. He calls Evan an abomination and uses the Chain, weakening Evan. Evan does not understand what the Chain is. This introduces its anti-warlock effect from the victim's perspective; Veraken's own Faith tree remains locked.
 - Rainoc kills the patrol and takes the three to his camp, introducing the other Haven warlocks.
 - The warlocks' mission prevents them from calling for Evan, but they allow their fellow Havenites to stay with them. Exact mission details and the meaning/means of calling for Evan remain to be specified; do not assume extraction is available.
 - Rainoc begins training Evan. This is the confirmed start of his mentor relationship. Specific lessons, exercises and permanent Art unlocks remain open.
-- Proposed gameplay focus: forest traversal, the first direct lesson in Chain vulnerability, exploration and conversations at the camp, and practical training in a controlled environment. Whether the patrol confrontation is playable or cinematic, how Rainoc intervenes mechanically, the camp's roster and layout, and the Part 2 gatelock boss remain undecided. The patrol is not yet a designated boss.
+- Proposed gameplay focus: forest traversal, the first direct lesson in Chain vulnerability, exploration and conversations at the camp, and practical training in a controlled environment. Whether the patrol confrontation is playable or cinematic, how Rainoc intervenes mechanically, and the camp's roster and layout remain undecided. The patrol is not a designated boss.
 - Preserve the established conditional allegiance: Haven warlocks and constructs do not attack Evan while he is with Rainoc. Do not treat the camp as an automatically hostile combat zone.
+
+**A2 finale — Mad Mage Remereux (B13, mandatory gatelock)**
+
+1. The warlocks discuss intelligence about Remereux, a mage in a nearby tower who left the Imperial colleges years ago and has lost his mind. They regard him as a potential threat but expect him to leave them alone if they simply pass through.
+2. Veraken only partly trusts Evan and fears being abandoned. Knowing mages tend to possess valuables, he sneaks away at night to rob the tower, taking a silver bracelet.
+3. Evan discovers Veraken is missing and goes looking for him. Remereux is furious about the theft and attacks. Evan and Emera defeat the mad mage and return with Veraken to camp. The boss is a local rogue mage, not a Haven or Mist enemy.
+4. Rainoc is impressed and decides to take Evan properly under his wing, building on the training already begun.
+5. Later, Veraken asks why Evan helped him. Evan has no particular answer: he does not need a reason to help someone. Veraken tries to give him the silver bracelet as payment, but Evan tells him to keep it.
+
+Narrative purpose: Veraken acts out of fear of abandonment rather than malice. Evan's rescue and refusal of payment deepen their bond without turning kindness into a transaction. Rainoc's stronger commitment to mentorship follows the victory. The bracelet stays with Veraken; do not award it to Evan as boss loot.
+
+Proposed gameplay: track Veraken through the forest and explore the tower with Evan and Emera, then face Remereux as a conventional mage boss. Veraken's precise combat/assist availability, tower layout, spell school, moveset, rewards, encounter outcome beyond defeat, and whether the theft is cinematic or playable remain open. No Chain unlock here. Completion of the fight and aftermath resolves Evan's Part 2 gate; Part 3 opens only after all three groups clear Part 2.
 
 #### A3 — Unassigned area (possible continuation of Rainoc's lessons)
 
@@ -162,7 +176,7 @@ Proposed design focus: early stealth and Precognition traversal, urban search, p
 - Exit: party has the required information and route to Kantsville.
 - Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature. Defeating it immediately triggers Veraken's first Chain manifestation cutscene and unlocks Faith (Chain). Precise placement at the convergence boundary remains to be mapped.
 
-A2 is approved in premise; A3–A4 content remains provisional apart from the confirmed A4 serpent gate; Rainoc's instruction can span several blocks rather than a single training level.
+A2's narrative premise and Remereux gate are approved; A3–A4 content remains provisional apart from the confirmed A4 serpent gate; Rainoc's instruction can span several blocks rather than a single training level.
 
 ### Path B — Alex and Rose
 
@@ -339,6 +353,6 @@ Open content questions: exact chapter-to-level mapping within the locked four-pa
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. C3 at Fort Arres is approved: Lord Maginot rules the fortress with guidance from Waerlyn (Sealord Order mage) and Captain Orlonnes; prepare for a Haven soldier/construct attack. C3's Warhawk boss is confirmed. Evan's A2, The Warlocks, is approved in premise: forest patrol, Chain exposure, Rainoc's rescue and camp, start of training. A2 boss is unassigned. Four Part 2/3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. C3 at Fort Arres is approved: Lord Maginot rules the fortress with guidance from Waerlyn (Sealord Order mage) and Captain Orlonnes; prepare for a Haven soldier/construct attack. C3's Warhawk boss is confirmed. Evan's A2, The Warlocks, is approved: forest patrol, Chain exposure, Rainoc's rescue and camp, start of training, and Mad Mage Remereux's tower as the finale. Veraken steals a silver bracelet and Evan rescues him; Rainoc commits to mentorship. Three Part 2/3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
