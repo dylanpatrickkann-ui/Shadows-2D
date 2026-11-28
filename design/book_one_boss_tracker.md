@@ -1,19 +1,27 @@
 # Book One — Boss design tracker
 
-Status: v0.14, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.18 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.15, brainstorming design sheet — not final-cut approved. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.19 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+
+## Design note — Brainstorming, not final-cut approval
+
+This roster and the expanded campaign are a brainstorming exercise. Bosses, additional areas, game-original characters, quests, encounters, and extensions of the novel's story are being explored as possible adaptation content, not promised features of the finished game. Any of them may be revised, merged, moved, shortened, made optional, replaced, or cut entirely.
+
+Throughout this document, **confirmed**, **approved**, **locked**, **fixed**, **mandatory**, and **gatelock** describe the current working draft and its internal progression rules only. They do not mean final-cut approval, a production commitment, or a change to novel canon. A confirmed gatelock is required only in the current proposed campaign structure. Preserve the ideas for discussion without treating the current boss count or area count as a shipping quota.
+
+Before committing expanded content to production, review it against narrative necessity, pacing, character development, gameplay variety, and implementation/art scope. Obtain explicit author approval for final inclusion; do not promote brainstorming entries into required engine content or production tasks merely because they appear here. If a boss or area is cut, revisit associated story beats, ability unlocks and progression gates so the remaining campaign remains coherent.
 
 ## Classification
 
 - **Gatelock:** mandatory encounter resolution required to continue the main campaign. Resolution may be victory, scripted loss or another authored outcome.
 - **Optional:** skippable without blocking main campaign progress; may gate a side area or reward.
 - **TBD:** placement or gate classification not decided.
-- **Confirmed:** user-approved encounter. **Candidate:** proposed encounter, not approved. **Unassigned:** reserved planning question, not an encounter.
+- **Confirmed:** author-selected encounter for the current brainstorming draft, not final-cut approved. **Candidate:** proposed encounter, not yet selected for the working draft. **Unassigned:** reserved planning question, not an encounter.
 - A mandatory narrative confrontation is classified as Gatelock for tracking; this does not imply a separate geographical area exit or a requirement to win.
 - References B01–B14, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
 
 ## Confirmed bosses
 
-Fourteen confirmed encounters: one in Haven, nine in Act II (including two confirmed Part 4 finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet. Rainoc's defeat of Sophetia at the Couronne ritual is cinematic only and is excluded from the boss count.
+Fourteen encounters selected for the current brainstorming roster: one in Haven, nine in Act II (including two confirmed Part 4 finales), one in Act III and three in Act V. All are mandatory within the present draft only. No optional boss has been selected yet. Rainoc's defeat of Sophetia at the Couronne ritual is cinematic only and is excluded from the boss count.
 
 | Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
 |---|---|---|---|---|---|---|---|
@@ -141,7 +149,7 @@ One active character plus assists; switching outside combat only. Every mandator
 
 ## Production fields for each approved boss
 
-Once a candidate is approved, add or update its tracker row and create an individual encounter brief using the repository conventions. Track:
+Once a candidate is selected for the working draft, add or update its tracker row. Create an individual production encounter brief using the repository conventions only after explicit approval to proceed with that content. Track:
 
 - Planning reference; eventual unique enemy/profile and encounter IDs.
 - Act, route, named area, level/room and party restrictions.
