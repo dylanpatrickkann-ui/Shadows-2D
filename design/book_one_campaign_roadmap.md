@@ -1,6 +1,14 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.18. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: brainstorming draft, v0.19 — not final-cut approved. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+
+## Design note — Brainstorming, not final-cut approval
+
+This roster and the expanded campaign are a brainstorming exercise. Bosses, additional areas, game-original characters, quests, encounters, and extensions of the novel's story are being explored as possible adaptation content, not promised features of the finished game. Any of them may be revised, merged, moved, shortened, made optional, replaced, or cut entirely.
+
+Throughout this document, **confirmed**, **approved**, **locked**, **fixed**, **mandatory**, and **gatelock** describe the current working draft and its internal progression rules only. They do not mean final-cut approval, a production commitment, or a change to novel canon. A confirmed gatelock is required only in the current proposed campaign structure. Preserve the ideas for discussion without treating the current boss count or area count as a shipping quota.
+
+Before committing expanded content to production, review it against narrative necessity, pacing, character development, gameplay variety, and implementation/art scope. Obtain explicit author approval for final inclusion; do not promote brainstorming entries into required engine content or production tasks merely because they appear here. If a boss or area is cut, revisit associated story beats, ability unlocks and progression gates so the remaining campaign remains coherent.
 
 ## Purpose and scope
 
