@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.4. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.5. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -14,23 +14,25 @@ This outline deliberately avoids enemy stats, exact rewards, final room coordina
 
 Locked design decision: progression from each main campaign area to the next is gated by a mandatory boss encounter. This provides room to expand the manuscript with game-original adversaries, local conflicts and encounters without changing its major narrative outcomes.
 
-An area is a progression unit, not necessarily one room, dialogue scene or level file. The exact area boundaries, including the introductory Haven sequence, are still to be defined. Optional side areas may have their own bosses but must not gate the main route unless explicitly designated as required.
+An area is a progression unit, not necessarily one room, dialogue scene or level file. Haven is a single boss-gated introductory area with exactly one boss. Other area boundaries are still to be defined; individual levels and the post-boss escape need not have bosses. Optional side areas may have their own bosses but must not gate the main route unless explicitly designated as required.
 
 Proposed area rhythm: arrival and exploration → local objectives, tutorial or investigation → boss encounter → aftermath and next-area access. Bosses should test mechanics introduced in that area or previously available to its party. They may be defeated, driven off, survived against, or otherwise resolved where the story demands; the required resolution must be recorded before the onward exit opens. Never require an optional Art, absent party member, or a story-locked power to clear a mandatory gate. Avoid arbitrary fights inserted solely to fill a quota; give each boss a narrative or environmental reason to be there.
 
 Draft boss directions (not registered enemies or approved canon):
-- Haven: security construct or Project-related adversary; teach basic attack, dash and stagger before testing newly unlocked powers.
+- Haven: exactly one confirmed boss, a powerful security construct on the way to the Blue Rose. See the locked finale sequence below.
 - Path A: Rainoc sparring challenge where appropriate, anomalous construct or Mist creature; test anticipation, positioning and environmental problem-solving.
 - Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
 - Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
 - Kantsville: the manuscript's spider-like horror is a natural convergence boss candidate. Preserve the authored arrival and resolution.
 - Acts IV–V: further regional bosses to be developed from the pursuit and Precursor city. Preserve the confirmed narrative boss sequence below.
 
-Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. No boss counts, stats, rewards, final encounter IDs or gate flags are assigned here.
+Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. Apart from Haven's single-boss limit, boss counts, stats, rewards, final encounter IDs and gate flags remain unassigned.
 
 ## Confirmed narrative bosses — Book One
 
-The following five encounters are locked narrative milestones, in chronological order. They do not constitute the entire boss roster; regional and optional bosses may be added around them.
+The following six encounters are locked campaign milestones, in chronological order. The first is a game-original addition; the other five are previously established narrative bosses. Regional and optional bosses may be added outside Haven, subject to the final boss order.
+
+0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
 1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
 2. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
@@ -86,7 +88,17 @@ Haven teaches the controls and basic RPG systems in a relatively familiar urban 
 - **Afternoon / ordinary Haven:** expand city exploration, equipment, shops, interactions and mundane combat as supported by the manuscript. Resolve the existing breakfast transition.
 - **The Project:** adapt the actual story sequence; establish the relevant warlock manifestations and Sanity mechanics when they become available. Teach basic Shadow abilities and utility powers at their appropriate story moments.
 - **Aftermath and early experimentation:** introduce Art choices and the character-specific Shadow forms (Claw and Blade) when appropriate. Yarth becomes available to Alex very early; do not postpone him until the Empire. Exact first-contact scene and unlock order remain to be mapped.
-- **Kidnapping and airship crash:** narrative transition ending Act I; retain character states and establish the separated routes. Whether the crash is playable or cinematic is open.
+### Haven finale — locked sequence
+
+1. **Road to the Blue Rose:** Evan, Alex, Rose and Sophetia travel together. Available powers and exact room layout follow the story state.
+2. **Security construct boss:** a powerful security construct attacks the group. This is a game-original encounter and the first and only boss in Haven. Its defeat triggers the Xeras cutscene immediately; it is not a boss fought at the hangar or during the Project.
+3. **Xeras cutscene:** the party splits. Preserve the authored character positions and narrative outcomes.
+4. **Sophetia's playable escape:** control Sophetia as she makes her way to the airship with Evan captive. Fight regular security constructs along the way. Evan is not an available combat character in this segment. The playable segment ends upon reaching the hangar; there is no additional boss.
+5. **Departure and crash:** preserve the established kidnapping and airship plunge that close Act I and set up the Imperial routes. Exact staging and Emera's position during the escape remain to be mapped.
+   
+**Rose versus Sadem:** cinematic only. Rose fires at Sadem, but her shots are intercepted. Do not create a playable duel, boss encounter or victory condition for this scene. Its precise placement within the finale follows the authored sequence.
+
+Design proposals: the security construct can test basic combat and the group's available Arts through readable attacks and recovery windows. Sophetia's escape is an opportunity for an initial hands-on introduction to Light magick, Mana and Warding, if those powers are available at this point. The player must be able to complete both sequences with story-available abilities. Boss moveset, controlled-character restrictions during the boss, captive representation, encounter layout and cutscene implementation are not yet specified.
 
 ## Act II — The three Imperial routes
 
@@ -100,7 +112,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 
 #### A1 — Captivity and escape from Couronne
 
-- Story anchor: Evan and Emera escape Sophetia's group in Couronne; Evan fights Tulio as the narrative boss. This escape opens Path C.
+- Story anchor: following the Haven finale and crash, Evan and Emera escape Sophetia's group in Couronne; Evan fights Tulio as the narrative boss. This escape opens Path C.
 - Main objective: reach freedom and establish the next destination.
 - Gameplay proposal: restricted routes, conversation, environmental obstacles and a small controlled encounter. Repair or Telekinesis may offer alternate solutions where already unlocked.
 - Exit: escape completed; the third perspective becomes available at the authored transition.
