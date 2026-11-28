@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.11. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.12. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -23,14 +23,14 @@ Draft boss directions (not registered enemies or approved canon):
 - Path A: Rainoc sparring challenge where appropriate, anomalous construct or Mist creature; test anticipation, positioning and environmental problem-solving.
 - Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
 - Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
-- Act II route finales are confirmed: Evan faces the four-armed serpentine abomination (replacing the older spider creature), Alex faces Father Emilio, and Sophetia faces Gareth. Exact arena boundaries and interleaving remain open.
+- Act II route finales are confirmed: Evan faces the four-armed serpentine abomination (replacing the older spider creature), Alex faces Father Emilio, and Sophetia faces Gareth. Exact arena boundaries remain open; all three route finales belong to Part 4, whose clear order is player-selected.
 - Acts IV–V: further regional bosses to be developed from the pursuit and Precursor city. Preserve the confirmed narrative boss sequence below.
 
-Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. Apart from Haven's single-boss limit, boss counts, stats, rewards, final encounter IDs and gate flags remain unassigned.
+Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. In Act II the next numbered part additionally requires all three route gates to be resolved. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. Apart from Haven's single-boss limit, boss counts, stats, rewards, final encounter IDs and gate flags remain unassigned.
 
 ## Confirmed narrative bosses — Book One
 
-The following eleven encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
+The following eleven encounters are locked campaign milestones, grouped by act. The relative order of the three Act II route finales is player-selected within Part 4. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
@@ -111,7 +111,7 @@ Design proposals: the security construct can test basic combat and the group's a
 
 ## Act II — The three Imperial routes
 
-All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's ritual confrontation during Evan's Couronne area is cinematic only. Path C's first playable area begins immediately after Evan's escape from Couronne, opening with Gretta. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
+All three paths are part of the campaign, not mutually exclusive choices. Part 1 has fixed authored perspective changes; Parts 2–4 allow player-directed group switching subject to a shared progression barrier (see below). Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's ritual confrontation during Evan's Couronne area is cinematic only. Path C's first playable area begins immediately after Evan's escape from Couronne, opening with Gretta. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
 
 The blocks below are intentionally broad. A block can be one level, multiple rooms, a hub or several shorter levels. Names, secondary encounters and optional quests are draft design material, not additions to novel canon.
 
@@ -256,9 +256,32 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Exit: hand off to the authored Alex/Rose reunion sequence in Act III; do not merge all eight prematurely.
 - Confirmed route finale: Gareth leads a raid against Imperial refugees fleeing to Kantsville and summons minor abominations throughout the fight. Exact placement relative to finding Alex remains open.
 
-## Interleaving and convergence
+## Interleaving and convergence — locked Act II progression
 
-Confirmed opening order: show Alex and Rose's arrival cinematic; begin Evan's Couronne escape and dock sequence; show Sophetia's ritual defeat by Rainoc as a cutscene and the Mist eruption; return to Evan for Veraken's guidance, Tulio's defeat and escape. Immediately begin C1 with Gretta fighting Mist creatures, then Tulio and Sophetia joining, and the giant spider baby gatelock boss. After both Couronne first areas are complete, show the second Alex/Rose cinematic and begin B1. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
+Act II has four numbered parts, each containing one main progression area/gatelock encounter per route. These are synchronized campaign stages, not twelve sequential levels. A part may contain multiple rooms or level files. The old draft block labels must be reconciled to this structure as their content is approved; they do not authorize additional numbered parts.
+
+### Part 1 — fixed order
+
+1. Alex and Rose's Imperial arrival cinematic.
+2. Evan I: ship escape, docks, Veraken, cinematic defeat of Sophetia by Rainoc and the Mist eruption, Tulio boss and escape.
+3. Sophetia I: Gretta opens, Tulio and Sophetia join, giant spider baby boss.
+4. Alex I: second Alex/Rose cinematic, countryside exploration, bandit boss, Devour unlock and aftermath.
+
+No free group switching in Part 1. All three first-area gate resolutions are necessary before Part 2 begins.
+
+### Parts 2, 3 and 4 — selectable groups, shared stage gate
+
+- The player may actively switch among the three groups while they have unfinished areas in the current numbered part. Clear the groups in any order; a player need not finish an area before switching away from it.
+- Resolving a group's mandatory gatelock boss and required aftermath marks that group's current part complete. The player must switch to an unfinished group; the completed group cannot begin its next part early.
+- After the second clear, continue with the remaining unfinished group.
+- Only when all three groups have completed the current part does the next numbered part open for all of them.
+- Part 4 is the end-of-act stage: Evan's serpent (and Veraken's Chain unlock), Alex's Father Emilio, and Sophetia's Gareth. Their clear order is player-selected. All three completions are required before Act III convergence.
+
+Example: Alex II → Evan II → Sophetia II is valid, as is any other clear order. Switching between unfinished Part II groups midway is also permitted. Alex III is unavailable until all three Part II gates are resolved.
+
+Implementation proposal: retain a shared current-part index plus a completion state and suspended progression snapshot for each route. Persist available party, position, quest progress, resources and encounter state as appropriate. Determine the selectable groups from the unfinished routes in the current part. Trigger the shared transition once after the third clear; do not replay boss rewards or advance twice on save/load. Preserve the existing restriction on switching active party members during combat. Exact group-switch UI, permitted switch locations/combat restrictions, checkpoint handling, inventory sharing and whether completed areas can later be revisited remain undecided; do not silently impose extra restrictions. Script cross-route events so arbitrary completion order cannot cause contradictions or softlocks.
+
+Keep Alex and Rose isolated from the other playable groups until Kantsville. A and C may exchange information indirectly without meeting where supported by the story. The convergence transition must respect all three Part 4 outcomes regardless of order.
 
 ### Act III — Kantsville
 
@@ -293,18 +316,18 @@ Each brief should cover:
 4. Tutorial lesson or gameplay focus; mentor dialogue and perception triggers if relevant.
 5. Encounters and enemy behavior notes; state faction allegiance, eligible targets, any story-conditioned protection or explicit exceptions, and identify the area-ending boss, its narrative role, available counterplay, required resolution, and next-area gate where applicable. No combat stats authored in the brief.
 6. Required flags, checkpoints, dialogue/scenes, art requirements and missing engine support.
-7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, conditional hostility and target eligibility work, boss retry/completion is consistent (including scripted defeat without game-over), and no softlocks from build choices.
+7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, conditional hostility and target eligibility work, boss retry/completion is consistent (including scripted defeat without game-over), Act II part advancement requires all three route completions and supports every permitted order, and no softlocks from build choices.
 
 ## Integration dependencies and open decisions
 
 The existing content format supports rooms, exits, dialogue, encounters, conditions/effects and flags. Use those where sufficient. Any unsupported behavior is a TODO/request for Claude, not an invented schema key.
 
-Potential engineering needs: multiple independent party snapshots, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
+Potential engineering needs: multiple independent party snapshots, shared part barrier and forced handoffs after boss completion, player-directed group switching in Parts 2–4, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
 
-Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken's selectable combat unlock timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
+Open content questions: exact chapter-to-level mapping within the locked four-part structure; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken's selectable combat unlock timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed as Part 4 gates. Part 2 and Part 3 area/boss coverage must be completed for every route. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
