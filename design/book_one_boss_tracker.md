@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.3, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.7 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.4, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.8 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -9,17 +9,18 @@ Status: v0.3, working design sheet. Companion to [Book One campaign roadmap](boo
 - **TBD:** placement or gate classification not decided.
 - **Confirmed:** user-approved encounter. **Candidate:** proposed encounter, not approved. **Unassigned:** reserved planning question, not an encounter.
 - A mandatory narrative confrontation is classified as Gatelock for tracking; this does not imply a separate geographical area exit or a requirement to win.
-- References B01–B09, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
+- References B01–B10, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
 
 ## Confirmed bosses
 
-Nine confirmed encounters: one in Haven, four in Act II (including all three route finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet.
+Ten confirmed encounters: one in Haven, five in Act II (including all three route finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet.
 
 | Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
 |---|---|---|---|---|---|---|---|
 | B01 | I — Haven | Road to the Blue Rose | Powerful security construct | Haven machine | Gatelock | Defeat; immediately trigger Xeras cutscene and party split. Sophetia escape follows. | Confirmed |
 | B02 | II — A (Evan/Emera) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Resolve Evan's fight during escape; escape opens Path C. Preserve Tulio's later playability. Exact fight outcome TBD. | Confirmed |
 | B07 | II — A (Evan/Emera/Veraken) | Final approach to Kantsville / convergence boundary; exact arena TBD | Four-armed serpentine abomination | Mist creature | Gatelock — route finale | Defeat the abomination; immediately trigger Veraken's first Chain manifestation cutscene and unlock his Faith (Chain) tree. Complete Evan's Act II route. Replaces the older spider creature. | Confirmed |
+| B10 | II — B (Alex/Rose; Alex only playable) | B1 village and surrounding countryside | Bandit group | Bandits | Gatelock — ability unlock | Scripted heavy hit to Alex; Yarth urges him to draw deeper from the Beyond; unlock Devour, restore HP through it, kill the bandits. Aftermath cutscene: Alex is horrified. End Alex's first section. | Confirmed |
 | B08 | II — B (Alex/Rose) | Final area of Alex's route; exact location TBD | Father Emilio | Imperial Chainer priest / witch hunter | Gatelock — route finale | Resolve confrontation with Emilio, who is searching for Alex; complete Alex's Act II route. Exact outcome TBD. | Confirmed |
 | B09 | II — C (Sophetia/Tulio/Gretta) | Imperial refugee route toward Kantsville; exact arena TBD | Gareth | Haven warlock | Gatelock — route finale | Stop the raid on Imperial refugees fleeing to Kantsville; Gareth summons minor abominations throughout the fight. Complete Sophetia's Act II route. Exact outcome TBD. | Confirmed |
 | B03 | III — Convergence | Kantsville | Rainoc (first confrontation) | Narrative opponent | Gatelock — scripted loss | Player loses; Yarth intervenes. Continue story, not ordinary game over. | Confirmed |
@@ -40,7 +41,8 @@ The main campaign is boss-gated. A planning block in the roadmap is not automati
 | II — A | A2 finding Veraken | None assigned | Determine area boundary and gate |
 | II — A | A3 Rainoc's lessons | P01 | Candidate only; could be a training encounter, not a boss |
 | II — A | A4 investigation / experimentation | P02; B07 route finale | Final gate confirmed; intermediate gate and exact arena TBD |
-| II — B (Alex/Rose) | B1 survival / B2 hostile territory | P03 | Gate(s) unassigned; decide whether one or multiple areas |
+| II — B (Alex/Rose) | B1 village, forest and farms | B10 | Covered; starts after both Couronne first areas; Rose cannot fight |
+| II — B | B2 hostile territory | P03 | Gate unassigned; draft area concept only |
 | II — B | B3 hunger / B4 medicine / B5 arrival | B08 route finale | Father Emilio confirmed; intermediate gates and precise placement TBD |
 | II — C (Sophetia/Tulio/Gretta) | C1 regroup / C2 garrison / C3 disturbance / C4 finding Alex | P04; B09 route finale | Gareth confirmed; intermediate gates TBD; garrison access normally friendly to Sophetia |
 | III — Convergence | Kantsville | B03; B07 at convergence boundary | Rainoc confirmed; serpentine abomination is Evan's Act II finale, not an additional Act III boss |
@@ -58,6 +60,14 @@ These are existing roadmap directions or refinements, not accepted roster entrie
 | P02 | A / investigation | Anomalous construct or Mist creature | Gatelock candidate | Preparation and controlled combat. Haven machines do not attack Evan with Rainoc; Mist creatures normally ignore warlocks. Choose an enemy and motivation consistent with those rules. |
 | P03 | B / Imperial travel | Imperial roadblock champion or local antagonist | Gatelock candidate | Mobility, openings and limited resources. Imperial Chainer or commander is a possible archetype, not a finalized boss. |
 | P04 | C / disturbance investigation | Abnormal monster or hostile champion | Gatelock candidate | Military reports and supernatural sensitivity foreshadow the encounter; ordinary Imperial forces are not default enemies for Sophetia. |
+
+## B10 — Bandit group: confirmed first-area boss
+
+Alex and injured Rose are confronted by bandits intending to rob and enslave them. Rose cannot fight. The player controls Alex, who suffers a scripted heavy hit. Yarth tells him to draw deeper from the Beyond; Devour unlocks within the encounter, allowing him to regain health and kill the bandits. Afterward Alex is horrified. This ends his first playable section.
+
+Entry prerequisite: both Evan's and Sophetia's first Couronne areas are complete, followed by the Alex/Rose cutscene and countryside exploration for supplies and information. Their initial arrival in the Empire is cinematic only, with no boss.
+
+Proposed implementation: one multi-enemy encounter with an authored nonlethal damage event and tutorial transition; preserve the unlock and mandatory recovery opportunity regardless of legal build or incoming HP. Enemy count, precise health change, phases, checkpoint/retry and tutorial UI remain TBD. No earlier Devour unlock.
 
 ## Act II finale design notes
 
@@ -99,6 +109,6 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Next authoring pass: Alex and Rose's first three Act II areas and their gatelock bosses; then Evan's and Sophetia's equivalent areas. The route finales B07–B09 are already decided. Alex unlocks Devour in his initial bandit combat (not yet a designated boss); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
+Next authoring pass: Alex and Rose's first three Act II areas and their gatelock bosses; then Evan's and Sophetia's equivalent areas. The route finales B07–B09 are already decided. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
 Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the exact cross-route order, arena locations and fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
