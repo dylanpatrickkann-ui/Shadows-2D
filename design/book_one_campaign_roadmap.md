@@ -177,7 +177,7 @@ Proposed gameplay: track Veraken through the forest and explore the tower with E
 - Narrative purpose: the area contrasts Evan's pride in earning Rainoc's approval with his realization of what participating in Haven's war entails. His prior protection of Veraken gives the revelation particular emotional weight.
 - Proposed progression: condense the pass operation if needed; retain the refugee revelation and night-watch incident independently of the optional knight boss. No new ability unlock is confirmed. Any additional training, side quests, party availability and exact sequence of the refugee revelation relative to the boss need author approval.
 
-#### A4 — Investigation and experimentation
+#### A4 — Investigation and experimentation (Part 2 finale)
 
 - Main objective: follow the narrative lead toward Kantsville.
 - Gameplay proposal: investigate an Imperial settlement or roadside site, read physical evidence with Emera, consult people, and use Evan's available perception/Sketch techniques.
@@ -242,7 +242,7 @@ Implementation proposals: stage the bandits as one multi-enemy boss encounter, w
 - Exit: the narrative medicine objective resolves, Time Stop availability is recorded, and the duo continues toward the convergence.
 - Note: align Rose's condition and the timing of the scene with the manuscript; do not introduce a cure or change its outcome without approval.
 
-#### B5 — Arrival at Kantsville
+#### B5 — Arrival at Kantsville (Part 2 finale)
 
 - Main objective: reach the authored refuge and establish Rose's situation.
 - Gameplay proposal: a tense traversal or encounter with limited supplies and increasing evidence of Mist disruption.
@@ -254,7 +254,7 @@ Implementation proposals: stage the bandits as one multi-enemy boss encounter, w
 
 Identity: conventional Imperial adventuring, institutional access and magickal investigation. First playable area opens immediately after A1; the preceding ritual confrontation is a cutscene. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
 
-#### C1 — Couronne: city overrun (approved first playable area)
+#### C1 — Couronne: city overrun (Part 1 opening subarea)
 
 - Entry: immediately after Evan, Emera and Veraken escape Couronne at the end of A1. Rainoc's defeat of Sophetia and the Mist eruption have already occurred in a cutscene.
 - Opening playable character: Gretta, fighting off Mist creatures as the city is overwhelmed.
@@ -264,7 +264,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Exit: continue into the refugee caravan (C2) in Sophetia's Part 1.
 - Open design details: exact routes through the city, recruitment/selectable timing for Tulio and Sophetia, ordinary creature roster, boss arena, attacks, victory staging and rewards. Proposed gameplay focus: Gretta's anti-eldritch combat, followed by opportunities to use Tulio and Sophetia once available.
 
-#### C2 — Refugee caravan to Fort Arres (approved area and boss)
+#### C2 — Refugee caravan to Fort Arres (Part 1 gatelock)
 
 - Entry: after Couronne within Sophetia's Part 1. Sophetia, Tulio and Gretta join a refugee train heading toward the Imperial garrison at Fort Arres.
 - Narrative premise: despite Sophetia's efforts to avert it, war has begun. Couronne's catastrophe has displaced civilians; reaching safety is the immediate priority.
@@ -274,7 +274,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Proposed gameplay: traveling caravan as a recurring hub, supply-gathering stops, civilian protection encounters and investigation through Sophetia's military contacts or supernatural perception. Exact route map, resource thresholds, optional quests, refugee damage/failure rules, boss arena, outcome and rewards remain open.
 - Fort Arres is the destination; exact placement of the boss relative to arrival remains TBD.
 
-#### C3 — Fort Arres (approved area and boss)
+#### C3 — Fort Arres (Part 2 gatelock)
 
 - Location: an Imperial fortress guarding a vital crossroads. Sophetia, Tulio and Gretta arrive after their Part 1 refugee-caravan journey and the shared stage transition.
 - Lord Maginot rules the fortress. He is an incompetent aristocrat, largely kept functional by his more capable advisers: Waerlyn, a mage of the Sealord Order, and Captain Orlonnes. Both are reasonable and intelligent.
@@ -347,7 +347,7 @@ Each brief should cover:
 
 The existing content format supports rooms, exits, dialogue, encounters, conditions/effects and flags. Use those where sufficient. Any unsupported behavior is a TODO/request for Claude, not an invented schema key.
 
-Potential engineering needs: multiple independent party snapshots, shared part barrier and forced handoffs after boss completion, player-directed group switching in Parts 2–4, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
+Potential engineering needs: multiple independent party snapshots, shared part barrier and forced handoffs after boss completion, player-directed group switching in Part 2, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
 
 Open content questions: exact chapter-to-level mapping within the two-part working structure; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken's selectable combat unlock timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
 
