@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.1. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.2. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -9,6 +9,24 @@ Book One is the first complete release of Shadows 2D. Haven is an extended tutor
 Design constraints: one active character plus assists; switch outside combat only; full XP for all available party members; six equipped Arts; weapon-dependent ammunition; hit-based stagger; HP regeneration outside combat; persistent Sanity; Book One cap 20. Warlock utility powers are Telekinesis and Telepathy. Story events can gate entire Art trees, individual abilities and utilities independently of level. New story-essential powers should be available for the required lesson without forcing a particular optional Art investment (proposed implementation rule).
 
 This outline deliberately avoids enemy stats, exact rewards, final room coordinates, and binding unlock levels. Those belong in the engine data and approved individual briefs.
+
+## Area progression — boss gates
+
+Locked design decision: progression from each main campaign area to the next is gated by a mandatory boss encounter. This provides room to expand the manuscript with game-original adversaries, local conflicts and encounters without changing its major narrative outcomes.
+
+An area is a progression unit, not necessarily one room, dialogue scene or level file. The exact area boundaries, including the introductory Haven sequence, are still to be defined. Optional side areas may have their own bosses but must not gate the main route unless explicitly designated as required.
+
+Proposed area rhythm: arrival and exploration → local objectives, tutorial or investigation → boss encounter → aftermath and next-area access. Bosses should test mechanics introduced in that area or previously available to its party. They may be defeated, driven off, survived against, or otherwise resolved where the story demands; the required resolution must be recorded before the onward exit opens. Never require an optional Art, absent party member, or a story-locked power to clear a mandatory gate. Avoid arbitrary fights inserted solely to fill a quota; give each boss a narrative or environmental reason to be there.
+
+Draft boss directions (not registered enemies or approved canon):
+- Haven: security construct or Project-related adversary; teach basic attack, dash and stagger before testing newly unlocked powers.
+- Path A: Rainoc sparring challenge where appropriate, anomalous construct or Mist creature; test anticipation, positioning and environmental problem-solving.
+- Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
+- Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
+- Kantsville: the manuscript's spider-like horror is a natural convergence boss candidate. Preserve the authored arrival and resolution.
+- Acts IV–V: further bosses to be developed from the pursuit and Precursor city; do not assign final bosses before mapping the manuscript.
+
+Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. No boss counts, stats, rewards, final encounter IDs or gate flags are assigned here.
 
 ## Act I — Haven
 
@@ -185,9 +203,9 @@ Each brief should cover:
 2. Available party, controlled character restrictions, enabled and disabled powers.
 3. Main objectives, room sequence, optional routes and rewards (descriptive until balanced).
 4. Tutorial lesson or gameplay focus; mentor dialogue and perception triggers if relevant.
-5. Encounters and enemy behavior notes; no combat stats authored in the brief.
+5. Encounters and enemy behavior notes; identify the area-ending boss, its narrative role, available counterplay, required resolution, and next-area gate where applicable. No combat stats authored in the brief.
 6. Required flags, checkpoints, dialogue/scenes, art requirements and missing engine support.
-7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, and no softlocks from build choices.
+7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, boss retry/completion is consistent, and no softlocks from build choices.
 
 ## Integration dependencies and open decisions
 
