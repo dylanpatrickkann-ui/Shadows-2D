@@ -5,6 +5,8 @@
 | `new.py` | Creates a new character/npc/enemy/item/ability/level/dialogue/scene/artreq from its template |
 | `validate.py` | Checks ids, required fields, references (flags, items, enemies, dialogues, speakers) and TODOs |
 | `build_registry.py` | Writes `build/registry.json` for the gpt-pack |
+| `extract_prototype.py` | Splits the single-file prototype into engine code, images and level/dialogue JSON |
+| `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html` + images |
 
 Python 3.9+, no extra packages.
 

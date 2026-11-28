@@ -1,0 +1,29 @@
+# Shadows 2D — notes for Claude
+
+2.5D RPG based on the novel *City of Shadows*. This repo is the master copy of all game content.
+Read `README.md` for the layout and the four rules. Short version:
+
+- One master file per thing; `build/` is generated, never hand-edited.
+- Ids are snake_case and unique; files are `<id>.<type>.json`.
+- Formulas live in `design/rules/`, numbers in `content/`. Never duplicate a number.
+- Raw ChatGPT output (`inbox/`, `art/source/`) is never edited; move it to its home and process copies.
+
+## Engine
+- `engine/prototype/index.html` is the playable single-file prototype (images embedded, ~5 MB). Don't read it whole.
+- Read and edit `engine/prototype/index.code.html` instead: the same code with every embedded image
+  replaced by `@asset:art/atlases/prototype/<file>`.
+- After editing it, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
+- If a newer `index.html` arrives (e.g. downloaded from the artifact), run
+  `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
+  the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
+
+## Workflow
+- New content: `python tools/new.py <type> <id> --name "..."`.
+- After any content change: `python tools/validate.py` (must print OK), then `python tools/build_registry.py`.
+- New files in `inbox/`: file each one into its home folder, update `content/flags.json` and `TRACKER.csv`,
+  then remove it from `inbox/`.
+- ChatGPT authors text and art; it never sets combat numbers. Stats come from `design/rules/stats.md`.
+
+## Conventions
+Coordinates, conditions, effects and dialogue rules: `design/rules/content-format.md`.
+Art sheet rules and sizes: `art/README.md`.
