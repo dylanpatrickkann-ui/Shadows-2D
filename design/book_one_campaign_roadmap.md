@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.9. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.10. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -34,7 +34,7 @@ The following ten encounters are locked campaign milestones, grouped by act. The
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
-1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
+1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. Evan defeats Tulio; a Mist creature emerges, refuses to attack Evan and calls him kindred. Evan, Emera and Veraken escape. Preserve Tulio's later playable status.
 - **Bandit group — Alex's first playable area (Path B).** Mandatory area-ending boss after both Couronne sections. Rose cannot fight. Alex takes a scripted heavy hit, Yarth urges him to draw deeper from the Beyond, and Devour unlocks. Alex restores health by devouring enemies and kills the bandits; he is horrified afterward. See B1 below.
 
 2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
@@ -44,6 +44,8 @@ The following ten encounters are locked campaign milestones, grouped by act. The
 6. **Rainoc — Precursor city (Act V).** Rematch following the pursuit. Proposed design: reuse recognizable techniques from Kantsville and earlier training, with meaningful counterplay now possible. Exact outcome and mechanics follow the manuscript.
 7. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
 8. **Yarth — the Gate (Act V).** Final boss, after Alex. His encounter should reflect his established supernatural nature and the actual narrative outcome; do not assume that beating a gameplay encounter means killing him. Exact encounter mechanics and ending transition remain open.
+
+**Additional required scripted encounter:** Sophetia briefly fights Rainoc in Couronne and loses as the Mist erupts. This occurs before Tulio's boss fight, not at Kantsville. Track it separately from the ten confirmed boss encounters until its classification as a formal C1 boss/gatelock is decided; do not duplicate the Kantsville scripted defeat.
 
 Implementation proposal: separate playable character data from authored boss encounter profiles. Reuse common abilities and visual assets where practical without making a mandatory boss depend on a player's optional Art investments, equipment or remaining resources from a playable segment. Scripted loss and other nonstandard resolutions need explicit completion conditions distinct from ordinary defeat, failure and retry. These are design requirements/proposals, not registered boss IDs.
 
@@ -107,30 +109,31 @@ Design proposals: the security construct can test basic combat and the group's a
 
 ## Act II — The three Imperial routes
 
-All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's route becomes playable after Evan and Emera escape her group. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
+All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's first Act II playable interlude occurs during Evan's Couronne area, after the dockside guard confrontation and before Tulio's boss fight. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
 
 The blocks below are intentionally broad. A block can be one level, multiple rooms, a hub or several shorter levels. Names, secondary encounters and optional quests are draft design material, not additions to novel canon.
 
 ### Path A — Evan, Emera, then Veraken
 
-Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins at the appropriate narrative encounter. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked until the cutscene immediately after the serpent's defeat at the route finale.
+Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins their traveling group in Couronne after Evan intervenes against the guards; exact playable recruitment timing remains TBD. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked until the cutscene immediately after the serpent's defeat at the route finale.
 
-#### A1 — Captivity and escape from Couronne
+#### A1 — Couronne: escape, docks and the Mist (approved sequence)
 
-- Story anchor: following the Haven finale and crash, Evan and Emera escape Sophetia's group in Couronne; Evan fights Tulio as the narrative boss. This escape opens Path C.
-- Main objective: reach freedom and establish the next destination.
-- Confirmed ability unlock: Evan manifests Precognition during the escape from Tulio's ship, using it to avoid obstacles while sneaking. Exact traversal interface and tutorial sequence TBD.
-- Gameplay proposal: restricted routes, conversation, environmental obstacles and a small controlled encounter. Repair or Telekinesis may offer alternate solutions where already unlocked.
-- Exit: escape completed; the third perspective becomes available at the authored transition.
-- Open: exact location, order and whether both characters can be controlled during captivity.
+1. Evan and Emera escape Tulio's ship. Evan unlocks Precognition while sneaking and uses it to avoid obstacles.
+2. They reach Couronne. At the docks Veraken robs them; the player must track him down.
+3. Confronting Veraken leads to Imperial guards beating him. Evan fights the guards off; Evan, Emera and Veraken flee together. Veraken joins the traveling group here, not in a later area. The exact point at which he becomes selectable in combat remains TBD.
+4. Perspective shifts briefly to Sophetia as she makes her way to the warlock ritual. A short scripted fight against Rainoc ends in her defeat and forces her back just as the Mist erupts.
+5. Return to Evan's perspective. Veraken offers to guide Evan and Emera out of the city.
+6. **Gatelock boss — Tulio (B02):** Tulio interrupts the escape. Evan defeats him; the encounter must preserve Tulio's later role.
+7. A Mist monster emerges and refuses to attack Evan, calling him kindred. Evan, Emera and Veraken escape Couronne. The monster is not an additional required boss. This scene demonstrates the warlock/Mist allegiance rule directly.
 
-#### A2 — Finding Veraken
+Entry party: Evan and Emera. Exit traveling party: Evan, Emera and Veraken. Veraken's Chain stays locked until the serpent finale. No additional area-ending boss is assigned to the dockside guards.
 
-- Story anchor: Evan and Emera encounter Veraken.
-- Main objective: recruit him and continue the journey.
-- Gameplay proposal: exploration and a problem solved through his knowledge of the area or Steal. Introduce Survival and low direct-combat capability; no Chain effects.
-- Optional: small favor for a local or a hidden cache accessible through a child-sized route.
-- Exit: Veraken available; recruitment and any relationship-dependent assists recorded.
+Proposed design focus: early stealth and Precognition traversal, urban search, protecting Veraken, then a conventional duelist boss followed by a non-hostile eldritch encounter. Exact room map, guard encounter size, Precognition interface, selectable party timing, and Tulio fight mechanics remain open.
+
+#### A2 — After Couronne (unassigned area)
+
+The previous draft placed finding Veraken here; that event is now part of A1. The second area's location, objectives, encounters and gatelock boss await author input. No recruitment of Veraken is repeated.
 
 #### A3 — Rainoc's lessons
 
@@ -149,7 +152,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 - Exit: party has the required information and route to Kantsville.
 - Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature. Defeating it immediately triggers Veraken's first Chain manifestation cutscene and unlocks Faith (Chain). Precise placement at the convergence boundary remains to be mapped.
 
-A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction can span several blocks rather than a single training level.
+A2–A4 are remaining planning blocks rather than approved areas; Rainoc's instruction can span several blocks rather than a single training level.
 
 ### Path B — Alex and Rose
 
@@ -215,15 +218,15 @@ Implementation proposals: stage the bandits as one multi-enemy boss encounter, w
 
 ### Path C — Sophetia, Tulio and Gretta
 
-Identity: conventional Imperial adventuring, institutional access and magickal investigation. Opens only after Evan and Emera escape. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
+Identity: conventional Imperial adventuring, institutional access and magickal investigation. First playable interlude occurs within A1, after Evan and Emera escape the ship and flee the guards with Veraken. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
 
-#### C1 — Regroup and report
+#### C1 — Couronne: ritual interlude (confirmed beats)
 
-- Story anchor: Evan and Emera have escaped.
-- Main objective: determine the group's next course of action using the actual narrative pursuit/investigation motive.
-- Gameplay proposal: introduce the three characters' combat styles, Mana and cooldown-based Faith through a short encounter and conversations.
-- Information: Sophetia can consult military contacts; Tulio can obtain civilian accounts through Charm.
-- Exit: actionable lead and next destination.
+- Entry: Evan, Emera and Veraken have fled the dockside guards during A1.
+- Control Sophetia as she makes her way toward the warlock ritual.
+- Short scripted fight against Rainoc: he defeats Sophetia and forces her back just as the Mist erupts. Required story resolution, not an ordinary game-over or a win condition.
+- Return to Evan's perspective before his Tulio boss fight.
+- Open: whether this interlude constitutes all of C1 or additional C1 gameplay follows; precise arena, party availability, and formal boss/gatelock classification. Do not add another C1 boss without author approval.
 
 #### C2 — Imperial garrison / settlement
 
@@ -251,7 +254,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 
 ## Interleaving and convergence
 
-Confirmed opening order: show Alex and Rose's arrival cinematic; complete Evan's first Couronne area, then Sophetia's first Couronne area; show the second Alex/Rose cinematic and begin B1. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
+Confirmed opening order: show Alex and Rose's arrival cinematic; begin Evan's Couronne escape and dock sequence; switch to Sophetia's ritual approach and scripted loss to Rainoc as the Mist erupts; return to Evan for Veraken's guidance, Tulio's defeat and escape. Alex's B1 begins after both Couronne first areas are complete and a second Alex/Rose cinematic. Whether C1 has any remaining gameplay after the interlude is open. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
 
 ### Act III — Kantsville
 
@@ -294,10 +297,10 @@ The existing content format supports rooms, exits, dialogue, encounters, conditi
 
 Potential engineering needs: multiple independent party snapshots, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
 
-Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken recruitment; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
+Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken's selectable combat unlock timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
 
 ## Next design pass
 
-Current collaborative design focus: switch to Evan's first Act II area in Couronne. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's ritual interlude. Next develop the post-Couronne areas or clarify the remainder of Sophetia's first area. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
