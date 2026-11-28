@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.1, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.5 at creation). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.2, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.6 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -9,16 +9,19 @@ Status: v0.1, working design sheet. Companion to [Book One campaign roadmap](boo
 - **TBD:** placement or gate classification not decided.
 - **Confirmed:** user-approved encounter. **Candidate:** proposed encounter, not approved. **Unassigned:** reserved planning question, not an encounter.
 - A mandatory narrative confrontation is classified as Gatelock for tracking; this does not imply a separate geographical area exit or a requirement to win.
-- References B01–B06, P01–P05 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
+- References B01–B09, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
 
 ## Confirmed bosses
 
-Six confirmed encounters: one in Haven and five narrative encounters thereafter. All are mandatory. No optional boss has been confirmed yet.
+Nine confirmed encounters: one in Haven, four in Act II (including all three route finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet.
 
 | Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
 |---|---|---|---|---|---|---|---|
 | B01 | I — Haven | Road to the Blue Rose | Powerful security construct | Haven machine | Gatelock | Defeat; immediately trigger Xeras cutscene and party split. Sophetia escape follows. | Confirmed |
 | B02 | II — A (Evan/Emera) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Resolve Evan's fight during escape; escape opens Path C. Preserve Tulio's later playability. Exact fight outcome TBD. | Confirmed |
+| B07 | II — A (Evan/Emera/Veraken) | Final approach to Kantsville / convergence boundary; exact arena TBD | Four-armed serpentine abomination | Mist creature | Gatelock — route finale | Resolve the abomination encounter; complete Evan's Act II route. Replaces the spider creature from the older manuscript. | Confirmed |
+| B08 | II — B (Alex/Rose) | Final area of Alex's route; exact location TBD | Father Emilio | Imperial Chainer priest / witch hunter | Gatelock — route finale | Resolve confrontation with Emilio, who is searching for Alex; complete Alex's Act II route. Exact outcome TBD. | Confirmed |
+| B09 | II — C (Sophetia/Tulio/Gretta) | Imperial refugee route toward Kantsville; exact arena TBD | Gareth | Haven warlock | Gatelock — route finale | Stop the raid on Imperial refugees fleeing to Kantsville; Gareth summons minor abominations throughout the fight. Complete Sophetia's Act II route. Exact outcome TBD. | Confirmed |
 | B03 | III — Convergence | Kantsville | Rainoc (first confrontation) | Narrative opponent | Gatelock — scripted loss | Player loses; Yarth intervenes. Continue story, not ordinary game over. | Confirmed |
 | B04 | V — Final approach | Precursor city | Rainoc (rematch) | Narrative opponent | Gatelock | Resolve rematch according to story; exact outcome TBD. | Confirmed |
 | B05 | V — Finale | The Gate | Alex | Warlock / narrative opponent | Gatelock | Resolve penultimate fight; Yarth follows. Exact outcome TBD. | Confirmed |
@@ -36,11 +39,11 @@ The main campaign is boss-gated. A planning block in the roadmap is not automati
 | II — A | A1 Couronne escape | B02 | Covered |
 | II — A | A2 finding Veraken | None assigned | Determine area boundary and gate |
 | II — A | A3 Rainoc's lessons | P01 | Candidate only; could be a training encounter, not a boss |
-| II — A | A4 investigation / experimentation | P02 | Candidate only; determine area boundary |
+| II — A | A4 investigation / experimentation | P02; B07 route finale | Final gate confirmed; intermediate gate and exact arena TBD |
 | II — B (Alex/Rose) | B1 survival / B2 hostile territory | P03 | Gate(s) unassigned; decide whether one or multiple areas |
-| II — B | B3 hunger / B4 medicine / B5 arrival | None assigned | Gate(s) unassigned; medicine may occur in Kantsville; do not force extra boss into that story scene |
-| II — C (Sophetia/Tulio/Gretta) | C1 regroup / C2 garrison / C3 disturbance / C4 finding Alex | P04 | Gate(s) unassigned; garrison access is normally friendly to Sophetia; determine area boundaries |
-| III — Convergence | Kantsville | B03; P05 spider horror | Required Rainoc encounter covered; spider boss classification and sequence TBD |
+| II — B | B3 hunger / B4 medicine / B5 arrival | B08 route finale | Father Emilio confirmed; intermediate gates and precise placement TBD |
+| II — C (Sophetia/Tulio/Gretta) | C1 regroup / C2 garrison / C3 disturbance / C4 finding Alex | P04; B09 route finale | Gareth confirmed; intermediate gates TBD; garrison access normally friendly to Sophetia |
+| III — Convergence | Kantsville | B03; B07 at convergence boundary | Rainoc confirmed; serpentine abomination is Evan's Act II finale, not an additional Act III boss |
 | IV — United party | Pursuit of Rainoc | None assigned | Design required regional gates as area boundaries are set |
 | V — United party / story-controlled | Precursor city | B04 | Covered; additional earlier regional gates TBD |
 | V — Finale | The Gate | B05, B06 | Covered; Alex penultimate, Yarth final |
@@ -55,7 +58,12 @@ These are existing roadmap directions or refinements, not accepted roster entrie
 | P02 | A / investigation | Anomalous construct or Mist creature | Gatelock candidate | Preparation and controlled combat. Haven machines do not attack Evan with Rainoc; Mist creatures normally ignore warlocks. Choose an enemy and motivation consistent with those rules. |
 | P03 | B / Imperial travel | Imperial roadblock champion or local antagonist | Gatelock candidate | Mobility, openings and limited resources. Imperial Chainer or commander is a possible archetype, not a finalized boss. |
 | P04 | C / disturbance investigation | Abnormal monster or hostile champion | Gatelock candidate | Military reports and supernatural sensitivity foreshadow the encounter; ordinary Imperial forces are not default enemies for Sophetia. |
-| P05 | III / Kantsville | Spider-like Mist horror | TBD | Manuscript encounter; proposed as a boss, not yet confirmed as such. Preserve actual scene resolution and party arrival order. |
+
+## Act II finale design notes
+
+Confirmed: the four-armed serpentine abomination replaces the previous manuscript's spider creature. Father Emilio is a Chainer priest and witch hunter searching for Alex. Gareth is a Haven warlock leading a raid on Imperial refugees fleeing to Kantsville, and summons minor abominations throughout the fight.
+
+Proposed encounter identities, not locked mechanics: the serpent tests positioning and reading multi-limb attacks; Emilio tests a warlock's response to Faith-based suppression and restraint; Gareth tests target prioritization and fighting a summoner while protecting civilians if the scene supports it. Preserve normal Mist allegiance rules: establish the serpent's targets and why Evan must intervene; do not automatically make it hostile to warlocks. Exact outcomes, phases, counters, summon limits, and any civilian-protection failure condition remain open. Do not require Veraken's still-locked Chain, or any optional Arts.
 
 ## Optional boss development
 
@@ -91,4 +99,4 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Establish B01's design first, then map Act II area boundaries and assign each required gate. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
+Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the exact cross-route order, arena locations and fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
