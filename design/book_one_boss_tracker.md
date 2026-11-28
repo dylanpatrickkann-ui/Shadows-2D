@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.5, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.9 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.6, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.10 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -13,12 +13,12 @@ Status: v0.5, working design sheet. Companion to [Book One campaign roadmap](boo
 
 ## Confirmed bosses
 
-Ten confirmed encounters: one in Haven, five in Act II (including all three route finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet.
+Ten confirmed encounters: one in Haven, five in Act II (including all three route finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet. Couronne also contains a confirmed required scripted fight (S01 below), tracked separately pending formal boss classification.
 
 | Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
 |---|---|---|---|---|---|---|---|
 | B01 | I — Haven | Road to the Blue Rose | Powerful security construct | Haven machine | Gatelock | Defeat; immediately trigger Xeras cutscene and party split. Sophetia escape follows. | Confirmed |
-| B02 | II — A (Evan/Emera) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Resolve Evan's fight during escape; escape opens Path C. Preserve Tulio's later playability. Exact fight outcome TBD. | Confirmed |
+| B02 | II — A (Evan/Emera/Veraken) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Evan defeats Tulio. A Mist monster emerges, refuses to attack Evan and calls him kindred; the three escape Couronne. Preserve Tulio's later playability. | Confirmed |
 | B07 | II — A (Evan/Emera/Veraken) | Final approach to Kantsville / convergence boundary; exact arena TBD | Four-armed serpentine abomination | Mist creature | Gatelock — route finale | Defeat the abomination; immediately trigger Veraken's first Chain manifestation cutscene and unlock his Faith (Chain) tree. Complete Evan's Act II route. Replaces the older spider creature. | Confirmed |
 | B10 | II — B (Alex/Rose; Alex only playable) | B1 village and surrounding countryside | Bandit group | Bandits | Gatelock — ability unlock | Scripted heavy hit to Alex; Yarth urges him to draw deeper from the Beyond; unlock Devour, restore HP through it, kill the bandits. Aftermath cutscene: Alex is horrified. End Alex's first section. | Confirmed |
 | B08 | II — B (Alex/Rose) | Final area of Alex's route; exact location TBD | Father Emilio | Imperial Chainer priest / witch hunter | Gatelock — route finale | Resolve confrontation with Emilio, who is searching for Alex; complete Alex's Act II route. Exact outcome TBD. | Confirmed |
@@ -37,14 +37,15 @@ The main campaign is boss-gated. A planning block in the roadmap is not automati
 | Act / route | Area or planning block | Existing gate / candidate | Coverage / decision |
 |---|---|---|---|
 | I — Haven | Entire introductory city arc | B01 | Covered; exactly one boss |
-| II — A | A1 Couronne escape | B02 | Covered |
-| II — A | A2 finding Veraken | None assigned | Determine area boundary and gate |
+| II — A | A1 Couronne: ship, docks, city escape | B02 | Covered; Veraken joins traveling group; S01 interlude before Tulio |
+| II — A | A2 after Couronne | None assigned | Area and gate TBD; finding Veraken now takes place in A1 |
 | II — A | A3 Rainoc's lessons | P01 | Candidate only; could be a training encounter, not a boss |
 | II — A | A4 investigation / experimentation | P02; B07 route finale | Final gate confirmed; intermediate gate and exact arena TBD |
 | II — B (Alex/Rose) | B1 village, forest and farms | B10 | Covered; starts after both Couronne first areas; Rose cannot fight |
 | II — B | B2 second village | None assigned | Area premise confirmed; mandatory boss TBD. Rose becomes playable after Alex returns her gun; earn money and gather supplies. |
 | II — B | B3 hunger / B4 medicine / B5 arrival | B08 route finale | Father Emilio confirmed; intermediate gates and precise placement TBD |
-| II — C (Sophetia/Tulio/Gretta) | C1 regroup / C2 garrison / C3 disturbance / C4 finding Alex | P04; B09 route finale | Gareth confirmed; intermediate gates TBD; garrison access normally friendly to Sophetia |
+| II — C (Sophetia) | C1 Couronne ritual interlude | S01 | Required scripted loss confirmed; formal boss/gate classification and any remaining C1 gameplay TBD |
+| II — C (Sophetia/Tulio/Gretta) | C2 garrison / C3 disturbance / C4 finding Alex | P04; B09 route finale | Gareth confirmed; intermediate gates TBD; garrison access normally friendly to Sophetia |
 | III — Convergence | Kantsville | B03; B07 at convergence boundary | Rainoc confirmed; serpentine abomination is Evan's Act II finale, not an additional Act III boss |
 | IV — United party | Pursuit of Rainoc | None assigned | Design required regional gates as area boundaries are set |
 | V — United party / story-controlled | Precursor city | B04 | Covered; additional earlier regional gates TBD |
@@ -60,6 +61,14 @@ These are existing roadmap directions or refinements, not accepted roster entrie
 | P02 | A / investigation | Anomalous construct or Mist creature | Gatelock candidate | Preparation and controlled combat. Haven machines do not attack Evan with Rainoc; Mist creatures normally ignore warlocks. Choose an enemy and motivation consistent with those rules. |
 | P03 | B / Imperial travel (no assigned area) | Imperial roadblock champion or local antagonist | Gatelock candidate | Mobility, openings and limited resources. Imperial Chainer or commander is a possible archetype, not a finalized boss. |
 | P04 | C / disturbance investigation | Abnormal monster or hostile champion | Gatelock candidate | Military reports and supernatural sensitivity foreshadow the encounter; ordinary Imperial forces are not default enemies for Sophetia. |
+
+## S01 — Rainoc at the Couronne ritual (required scripted fight)
+
+Sophetia approaches the warlock ritual after Evan, Emera and Veraken flee the guards. Rainoc defeats her in a brief scripted fight and forces her back just as the Mist erupts. Return to Evan before the Tulio encounter. This is separate from B03 at Kantsville and B04 in the Precursor city. It must not trigger an ordinary game-over on the intended loss. Formal boss/gatelock classification and whether this completes C1 remain open; do not count it among the ten confirmed bosses yet.
+
+## B02 — Tulio: confirmed Couronne sequence
+
+Evan and Emera escape Tulio's ship, with Precognition unlocking for Evan during the stealth traversal. Veraken robs them at the docks; the player tracks him down, Evan fights off guards beating the child, and all three flee. The S01 interlude follows. Veraken offers to guide them out of Couronne; Tulio interrupts as the mandatory area boss. Evan defeats him. A Mist creature emerges, refuses to attack Evan and calls him kindred; the three escape. Neither the guards nor the Mist creature is designated another boss. Veraken's Chain remains locked. The exact selectable-character timing, arena and combat mechanics are open.
 
 ## B10 — Bandit group: confirmed first-area boss
 
@@ -109,6 +118,6 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Next authoring pass: Evan's first area in Couronne. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. The route finales B07–B09 are already decided. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
+Next authoring pass: develop the post-Couronne areas or confirm the remaining scope of Sophetia's C1. Evan's A1 is approved; S01 is a required scripted encounter, with formal boss classification open. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. The route finales B07–B09 are already decided. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
 Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the exact cross-route order, arena locations and fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
