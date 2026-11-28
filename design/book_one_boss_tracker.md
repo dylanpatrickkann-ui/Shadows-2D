@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.12, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.16 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.13, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.17 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -9,11 +9,11 @@ Status: v0.12, working design sheet. Companion to [Book One campaign roadmap](bo
 - **TBD:** placement or gate classification not decided.
 - **Confirmed:** user-approved encounter. **Candidate:** proposed encounter, not approved. **Unassigned:** reserved planning question, not an encounter.
 - A mandatory narrative confrontation is classified as Gatelock for tracking; this does not imply a separate geographical area exit or a requirement to win.
-- References B01–B13, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
+- References B01–B14, P01–P04 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
 
 ## Confirmed bosses
 
-Thirteen confirmed encounters: one in Haven, eight in Act II (including two confirmed Part 4 finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet. Rainoc's defeat of Sophetia at the Couronne ritual is cinematic only and is excluded from the boss count.
+Fourteen confirmed encounters: one in Haven, nine in Act II (including two confirmed Part 4 finales), one in Act III and three in Act V. All are mandatory. No optional boss has been confirmed yet. Rainoc's defeat of Sophetia at the Couronne ritual is cinematic only and is excluded from the boss count.
 
 | Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
 |---|---|---|---|---|---|---|---|
@@ -26,6 +26,7 @@ Thirteen confirmed encounters: one in Haven, eight in Act II (including two conf
 | B09 | II — C (Sophetia/Tulio/Gretta), Part 2 | Refugee caravan route toward Fort Arres; exact arena TBD | Gareth | Haven warlock | Gatelock — Part 2 | Stop the raid on refugees traveling toward Fort Arres; Gareth summons minor abominations throughout the fight. Complete C2, not the Act II finale. Exact outcome TBD. | Confirmed |
 | B12 | II — C (Sophetia/Tulio/Gretta), Part 3 | Fort Arres | The Warhawk | Haven combat construct | Gatelock — Part 3 | Resolve the Warhawk encounter; it alternates flight and ground warfare, using huge claws, exploding drone swarms and an aethertech cannon. | Confirmed |
 | B13 | II — A (Evan/Emera/Veraken), Part 2 | Mage's tower near Rainoc's camp | Mad Mage Remereux | Rogue mage; former Imperial colleges | Gatelock — Part 2 | Evan and Emera defeat Remereux after Veraken steals a silver bracelet; rescue Veraken and return to camp. Rainoc commits to Evan's mentorship; Evan refuses bracelet as payment. | Confirmed |
+| B14 | II — A (Evan/Emera/Veraken), Part 3 | Area TBD | Sir Goff | Imperial knight with magick armor | Gatelock — Part 3 | Resolve mandatory knight encounter; location, armor abilities and exact outcome TBD. | Confirmed |
 | B03 | III — Convergence | Kantsville | Rainoc (first confrontation) | Narrative opponent | Gatelock — scripted loss | Player loses; Yarth intervenes. Continue story, not ordinary game over. | Confirmed |
 | B04 | V — Final approach | Precursor city | Rainoc (rematch) | Narrative opponent | Gatelock | Resolve rematch according to story; exact outcome TBD. | Confirmed |
 | B05 | V — Finale | The Gate | Alex | Warlock / narrative opponent | Gatelock | Resolve penultimate fight; Yarth follows. Exact outcome TBD. | Confirmed |
@@ -41,17 +42,17 @@ Act II has four synchronized parts, with one required area gate per group per pa
 |---|---|---|---|---|
 | Part 1 | B02 Tulio | B11 Giant spider baby | B10 Bandit group | Fixed order; all three required |
 | Part 2 | B13 Mad Mage Remereux | B09 Gareth | Unassigned (second village approved) | Any clear order; all three required |
-| Part 3 | Unassigned | B12 The Warhawk | Unassigned | Any clear order; all three required |
+| Part 3 | B14 Sir Goff | B12 The Warhawk | Unassigned | Any clear order; all three required |
 | Part 4 | B07 Four-armed serpentine abomination | Unassigned | B08 Father Emilio | Any clear order; all three required before Act III |
 
-Eight of the twelve required Act II route gates are confirmed; four remain unassigned. Optional bosses do not satisfy the shared stage gate. The detailed planning blocks below are content ideas, not additional numbered stages. Several blocks can form one part's area.
+Nine of the twelve required Act II route gates are confirmed; three remain unassigned. Optional bosses do not satisfy the shared stage gate. The detailed planning blocks below are content ideas, not additional numbered stages. Several blocks can form one part's area.
 
 | Act / route | Area or planning block | Existing gate / candidate | Coverage / decision |
 |---|---|---|---|
 | I — Haven | Entire introductory city arc | B01 | Covered; exactly one boss |
 | II — A | A1 Couronne: ship, docks, city escape | B02 | Covered; Veraken joins traveling group; cinematic ritual defeat before Tulio |
 | II — A | A2 The Warlocks: forest, camp, mage's tower | B13 Mad Mage Remereux | Covered; Chain exposure, Rainoc's rescue and initial training, Veraken's theft and rescue, deeper mentorship |
-| II — A | A3 unassigned area (possible further training) | P01 | Part 3 gate unassigned; training starts in A2; sparring candidate has no confirmed part or boss status |
+| II — A | A3 area TBD | B14 Sir Goff | Gate confirmed; Imperial knight with magick armor. Area premise TBD; P01 remains an unassigned training candidate |
 | II — A | Part 4 finale / draft A4 content | B07 | Final gate confirmed; exact arena TBD; P02 remains an unassigned candidate |
 | II — B (Alex/Rose) | B1 village, forest and farms | B10 | Covered; starts after both Couronne first areas; Rose cannot fight |
 | II — B | B2 second village | None assigned | Area premise confirmed; mandatory boss TBD. Rose becomes playable after Alex returns her gun; earn money and gather supplies. |
@@ -150,6 +151,6 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. B07 and B08 remain Part 4 gates; B09 is now the Part 2 gate for Sophetia. Fill the three remaining Part 2/3 slots plus Sophetia's Part 4 gate next. Evan's Part 2 premise is approved: surviving patrol with Chainer priest, Chain weakens Evan, Rainoc kills the patrol and welcomes the group to his camp, then begins training Evan. The patrol is not a designated boss; A2 gate is Mad Mage Remereux (B13), confirmed. Fort Arres is confirmed as C3; Lord Maginot is the incompetent aristocratic ruler, advised by Waerlyn of the Sealord Order and Captain Orlonnes. The party prepares for an incoming Haven attack by soldiers and constructs; the Warhawk (B12) is the confirmed gate. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
+Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. B07 and B08 remain Part 4 gates; B09 is now the Part 2 gate for Sophetia. Sir Goff (B14), an Imperial knight with magick armor, is confirmed as Evan's Part 3 gate; area premise TBD. Fill Alex's two remaining Part 2/3 slots plus Sophetia's Part 4 gate next. Evan's Part 2 premise is approved: surviving patrol with Chainer priest, Chain weakens Evan, Rainoc kills the patrol and welcomes the group to his camp, then begins training Evan. The patrol is not a designated boss; A2 gate is Mad Mage Remereux (B13), confirmed. Fort Arres is confirmed as C3; Lord Maginot is the incompetent aristocratic ruler, advised by Waerlyn of the Sealord Order and Captain Orlonnes. The party prepares for an incoming Haven attack by soldiers and constructs; the Warhawk (B12) is the confirmed gate. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
 Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. Two of the three Act II final bosses are confirmed; the player selects the cross-route clear order in Parts 2–4; arena locations and unspecified fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
