@@ -1,0 +1,79 @@
+{
+  "_notes": "Every story flag. 'groups' are mutually exclusive values, expanded to <group>_<value>. Add a line whenever a level or dialogue sets a new flag.",
+  "flags": [
+    {
+      "id": "prologue_rooftop_evan_completed",
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Rooftop scene finished"
+    },
+    {
+      "id": "diner_breakfast_completed",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Breakfast scene finished"
+    },
+    {
+      "id": "afternoon_with_chuck_committed",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Evan agreed to spend the afternoon with Chuck"
+    },
+    {
+      "id": "l2_breakfast_done",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Unlocks leaving the diner"
+    },
+    {
+      "id": "l2_departed",
+      "set_in": "level2_breakfast",
+      "meaning": "Left through the diner door"
+    }
+  ],
+  "groups": [
+    {
+      "id": "roof_evan_approach",
+      "values": [
+        "pressed",
+        "gave_space",
+        "deflected"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "How Alex approached Evan (last value set wins)"
+    },
+    {
+      "id": "roof_evan_contact",
+      "values": [
+        "acknowledged",
+        "joked",
+        "unremarked"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Response to the shoulder/knee contact"
+    },
+    {
+      "id": "roof_ichor_offer",
+      "values": [
+        "offered",
+        "not_offered"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Whether Alex offered ichor"
+    },
+    {
+      "id": "diner_drinking",
+      "values": [
+        "denied",
+        "admitted",
+        "evaded"
+      ],
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "What Evan told Chuck (not what happened)"
+    },
+    {
+      "id": "diner_afternoon",
+      "values": [
+        "TODO_copy_values_from_dialogue"
+      ],
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Evan's response about the afternoon"
+    }
+  ]
+}
