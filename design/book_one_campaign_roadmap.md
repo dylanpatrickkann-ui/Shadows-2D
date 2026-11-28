@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.12. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.13. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -23,7 +23,7 @@ Draft boss directions (not registered enemies or approved canon):
 - Path A: Rainoc sparring challenge where appropriate, anomalous construct or Mist creature; test anticipation, positioning and environmental problem-solving.
 - Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
 - Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
-- Act II route finales are confirmed: Evan faces the four-armed serpentine abomination (replacing the older spider creature), Alex faces Father Emilio, and Sophetia faces Gareth. Exact arena boundaries remain open; all three route finales belong to Part 4, whose clear order is player-selected.
+- Act II Part 4 route finales: Evan faces the four-armed serpentine abomination (replacing the older spider creature), Alex faces Father Emilio, and Sophetia's boss is now unassigned. Gareth has moved to Sophetia's Part 2 gate. Clear order within each part is player-selected.
 - Acts IV–V: further regional bosses to be developed from the pursuit and Precursor city. Preserve the confirmed narrative boss sequence below.
 
 Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. In Act II the next numbered part additionally requires all three route gates to be resolved. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. Apart from Haven's single-boss limit, boss counts, stats, rewards, final encounter IDs and gate flags remain unassigned.
@@ -41,7 +41,7 @@ The following eleven encounters are locked campaign milestones, grouped by act. 
 
 2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
 3. **Father Emilio — Alex's Act II finale (Path B).** Imperial Chainer priest and witch hunter searching for Alex. Mandatory route-ending encounter; exact arena and outcome TBD.
-4. **Gareth — Sophetia's Act II finale (Path C).** Haven warlock leading a raid on Imperial refugees fleeing to Kantsville. Summons minor abominations throughout the fight. Mandatory route-ending encounter; exact arena and outcome TBD.
+4. **Gareth — Sophetia's Part 2 (Path C).** Haven warlock leading a raid on the Imperial refugee caravan traveling toward Fort Arres. Summons minor abominations throughout the fight. Mandatory Part 2 gatelock; exact arena and outcome TBD. Supersedes his former Part 4 placement.
 5. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
 6. **Rainoc — Precursor city (Act V).** Rematch following the pursuit. Proposed design: reuse recognizable techniques from Kantsville and earlier training, with meaningful counterplay now possible. Exact outcome and mechanics follow the manuscript.
 7. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
@@ -232,13 +232,15 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Exit: both A1 and C1 are complete, allowing the next Alex/Rose cutscene and B1.
 - Open design details: exact routes through the city, recruitment/selectable timing for Tulio and Sophetia, ordinary creature roster, boss arena, attacks, victory staging and rewards. Proposed gameplay focus: Gretta's anti-eldritch combat, followed by opportunities to use Tulio and Sophetia once available.
 
-#### C2 — Imperial garrison / settlement
+#### C2 — Refugee caravan to Fort Arres (approved area and boss)
 
-- Main objective: follow reports of abnormal activity or another manuscript-supported lead.
-- Gameplay proposal: use Sophetia's Arcane to inspect a magickal phenomenon, Tulio's Charm to access information, and Gretta's Strength for a physical obstruction.
-- Optional: military report about a missing patrol or strange disturbance; compare official and civilian accounts.
-- Exit: confirmed route or evidence leading onward.
-- Note: garrison and optional incident are draft settings, not confirmed novel events.
+- Entry: Part 2 opens after all three Part 1 gates. Sophetia, Tulio and Gretta join a refugee train heading toward the Imperial garrison at Fort Arres.
+- Narrative premise: despite Sophetia's efforts to avert it, war has begun. Couronne's catastrophe has displaced civilians; reaching safety is the immediate priority.
+- Main objective: reach Fort Arres while protecting the refugees. Obtain food, supplies and medicine for the caravan.
+- Investigative objective: Sophetia must make sense of the warlock ritual she witnessed in Couronne. The exact evidence, conversations and conclusions are to be authored; do not presume she already understands its purpose.
+- **Gatelock boss — Gareth (B09):** a Haven warlock attacks the refugee train. He summons minor abominations throughout the fight. Resolve the raid and complete the group's Part 2 gate; the next part remains locked until Evan and Alex also clear Part 2.
+- Proposed gameplay: traveling caravan as a recurring hub, supply-gathering stops, civilian protection encounters and investigation through Sophetia's military contacts or supernatural perception. Exact route map, resource thresholds, optional quests, refugee damage/failure rules, boss arena, outcome and rewards remain open.
+- Fort Arres is the destination; exact placement of the boss relative to arrival remains TBD.
 
 #### C3 — Disturbance investigation
 
@@ -254,7 +256,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Main objective: follow the appropriate lead and reach the meeting.
 - Gameplay proposal: use the final stretch of their route to pay off the institutional and supernatural investigation.
 - Exit: hand off to the authored Alex/Rose reunion sequence in Act III; do not merge all eight prematurely.
-- Confirmed route finale: Gareth leads a raid against Imperial refugees fleeing to Kantsville and summons minor abominations throughout the fight. Exact placement relative to finding Alex remains open.
+- Part 4 gatelock boss: unassigned. Gareth is now the Part 2 boss, not the route finale.
 
 ## Interleaving and convergence — locked Act II progression
 
@@ -275,7 +277,7 @@ No free group switching in Part 1. All three first-area gate resolutions are nec
 - Resolving a group's mandatory gatelock boss and required aftermath marks that group's current part complete. The player must switch to an unfinished group; the completed group cannot begin its next part early.
 - After the second clear, continue with the remaining unfinished group.
 - Only when all three groups have completed the current part does the next numbered part open for all of them.
-- Part 4 is the end-of-act stage: Evan's serpent (and Veraken's Chain unlock), Alex's Father Emilio, and Sophetia's Gareth. Their clear order is player-selected. All three completions are required before Act III convergence.
+- Part 4 is the end-of-act stage: Evan's serpent (and Veraken's Chain unlock), Alex's Father Emilio, and Sophetia's as-yet-unassigned finale boss. Their clear order is player-selected. All three completions are required before Act III convergence.
 
 Example: Alex II → Evan II → Sophetia II is valid, as is any other clear order. Switching between unfinished Part II groups midway is also permitted. Alex III is unavailable until all three Part II gates are resolved.
 
@@ -328,6 +330,6 @@ Open content questions: exact chapter-to-level mapping within the locked four-pa
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed as Part 4 gates. Part 2 and Part 3 area/boss coverage must be completed for every route. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. Five Part 2/3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
