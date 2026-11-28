@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.17. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.18. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -44,7 +44,7 @@ The following fourteen encounters are locked campaign milestones, grouped by act
 4. **Gareth — Sophetia's Part 2 (Path C).** Haven warlock leading a raid on the Imperial refugee caravan traveling toward Fort Arres. Summons minor abominations throughout the fight. Mandatory Part 2 gatelock; exact arena and outcome TBD. Supersedes his former Part 4 placement.
 - **Mad Mage Remereux — nearby mage's tower (Act II, Path A, Part 2).** Former Imperial colleges mage who left years ago and has lost his mind. Veraken steals a silver bracelet from him at night; Evan searches for the missing boy, and Remereux attacks. Evan and Emera defeat him and return to the warlock camp. Mandatory Part 2 gate; Rainoc is impressed and commits to mentoring Evan. Exact combat mechanics and Remereux's fate beyond defeat remain open.
 
-- **Sir Goff — Evan's Part 3 (Path A).** Imperial knight equipped with magick armor. Mandatory Part 3 gatelock; location, motive, armor abilities, combat mechanics and outcome TBD.
+- **Sir Goff — Imperial pass (Act II, Path A, Part 3).** Imperial knight with magick armor defending a strategically important pass, one of several the warlocks are engaging. Mandatory Part 3 gatelock. Evan is proud to accompany the warlocks, but realizes their operation has cut off refugees' escape. That night on watch, he shoots an Imperial scout and discovers the scout is a child; the realization shatters him. Armor mechanics and Goff's fate beyond the encounter remain open.
 
 - **The Warhawk — Fort Arres (Act II, Path C, Part 3).** Large Haven construct alternating flight and ground warfare; huge claws, exploding drone swarms and an aethertech cannon. Mandatory fortress gate. Specific phase rules and outcome TBD.
 
@@ -161,15 +161,16 @@ Narrative purpose: Veraken acts out of fear of abandonment rather than malice. E
 
 Proposed gameplay: track Veraken through the forest and explore the tower with Evan and Emera, then face Remereux as a conventional mage boss. Veraken's precise combat/assist availability, tower layout, spell school, moveset, rewards, encounter outcome beyond defeat, and whether the theft is cinematic or playable remain open. No Chain unlock here. Completion of the fight and aftermath resolves Evan's Part 2 gate; Part 3 opens only after all three groups clear Part 2.
 
-#### A3 — Sir Goff (confirmed boss; area premise TBD)
+#### A3 — The Imperial pass (approved area and boss; working title)
 
-**Mandatory gatelock boss — Sir Goff (B14):** Imperial knight with magick armor. The area's location, objectives, circumstances of the confrontation, armor properties, moveset and outcome remain open. Existing training ideas below are provisional; no new ability unlock is confirmed.
-
-- Draft possibility: Rainoc continues training Evan; training starts in A2, not here.
-- Main objective: learn and demonstrate the applicable supernatural techniques.
-- Gameplay proposal: scripted exercises, then a spar or controlled encounter. Possible lessons include Shadow Strike/Blade, Telekinesis, Telepathy, further use of already-unlocked Precognition, and managing Sanity. Use actual story unlock order; do not grant the entire list at once.
-- Optional: repeatable practice with no resource or XP farming exploit.
-- Exit: required lessons completed, with only approved permanent Arts unlocked.
+- Entry: Part 3 opens after all three Part 2 gates. Rainoc has taken Evan under his wing following the Remereux encounter.
+- Mission: accompany the Haven warlocks as they engage several important Imperial passes. Evan is proud to have been brought along.
+- Location: a strategically important pass held by Imperial knight Sir Goff. Its proper name, terrain and room layout are TBD.
+- **Mandatory gatelock boss — Sir Goff (B14):** Imperial knight with magick armor defending the pass. Exact armor properties, moveset, victory staging and Goff's fate remain open.
+- Moral reversal: Evan realizes that the warlocks' operation has cut off the refugees' escape. The mission is no longer an uncomplicated achievement in his eyes.
+- Night-watch aftermath: that night Evan is on watch and shoots an Imperial scout. He discovers the scout is a child, which emotionally shatters him. The scout's fate, exact dialogue, weapon and presentation as playable or cinematic remain unspecified. Do not invent a death or a new ability unlock.
+- Narrative purpose: the area contrasts Evan's pride in earning Rainoc's approval with his realization of what participating in Haven's war entails. His prior protection of Veraken gives the revelation particular emotional weight.
+- Proposed progression: the mandatory gate includes the boss and its required narrative aftermath before the group's Part 3 completion. No new ability unlock is confirmed. Any additional training, side quests, party availability and exact sequence of the refugee revelation relative to the boss need author approval.
 
 #### A4 — Investigation and experimentation
 
@@ -180,7 +181,7 @@ Proposed gameplay: track Veraken through the forest and explore the tower with E
 - Exit: party has the required information and route to Kantsville.
 - Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature. Defeating it immediately triggers Veraken's first Chain manifestation cutscene and unlocks Faith (Chain). Precise placement at the convergence boundary remains to be mapped.
 
-A2's narrative premise and Remereux gate are approved; A3–A4 content remains provisional apart from the confirmed Sir Goff and serpent gates; Rainoc's instruction can span several blocks rather than a single training level.
+A2's narrative premise and Remereux gate are approved; A3's pass mission, Sir Goff gate and night-watch incident are approved; A4 content remains provisional apart from the confirmed serpent gate; Rainoc's instruction can span several blocks rather than a single training level.
 
 ### Path B — Alex and Rose
 
@@ -357,6 +358,6 @@ Open content questions: exact chapter-to-level mapping within the locked four-pa
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. C3 at Fort Arres is approved: Lord Maginot rules the fortress with guidance from Waerlyn (Sealord Order mage) and Captain Orlonnes; prepare for a Haven soldier/construct attack. C3's Warhawk boss is confirmed. Evan's A2, The Warlocks, is approved: forest patrol, Chain exposure, Rainoc's rescue and camp, start of training, and Mad Mage Remereux's tower as the finale. Veraken steals a silver bracelet and Evan rescues him; Rainoc commits to mentorship. Sir Goff, an Imperial knight with magick armor, is confirmed as Evan's Part 3 gate; the area premise is open. Alex's Part 2 and 3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. Evan's and Alex's Part 4 gates remain fixed. Sophetia's C2 refugee caravan to Fort Arres and Gareth gate are approved; her Part 4 boss is reopened. C3 at Fort Arres is approved: Lord Maginot rules the fortress with guidance from Waerlyn (Sealord Order mage) and Captain Orlonnes; prepare for a Haven soldier/construct attack. C3's Warhawk boss is confirmed. Evan's A2, The Warlocks, is approved: forest patrol, Chain exposure, Rainoc's rescue and camp, start of training, and Mad Mage Remereux's tower as the finale. Veraken steals a silver bracelet and Evan rescues him; Rainoc commits to mentorship. Evan's Part 3 pass mission and Sir Goff gate are approved: Evan proudly joins the operation, realizes the refugees' escape is cut off, and is shattered after shooting a child scout on night watch. Alex's Part 2 and 3 gates plus Sophetia's Part 4 gate remain unassigned. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
