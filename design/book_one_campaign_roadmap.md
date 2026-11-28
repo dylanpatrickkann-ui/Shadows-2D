@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.7. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.8. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -30,11 +30,13 @@ Proposed engine contract: each required area gate references its boss encounter 
 
 ## Confirmed narrative bosses — Book One
 
-The following nine encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
+The following ten encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
 1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
+- **Bandit group — Alex's first playable area (Path B).** Mandatory area-ending boss after both Couronne sections. Rose cannot fight. Alex takes a scripted heavy hit, Yarth urges him to draw deeper from the Beyond, and Devour unlocks. Alex restores health by devouring enemies and kills the bandits; he is horrified afterward. See B1 below.
+
 2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
 3. **Father Emilio — Alex's Act II finale (Path B).** Imperial Chainer priest and witch hunter searching for Alex. Mandatory route-ending encounter; exact arena and outcome TBD.
 4. **Gareth — Sophetia's Act II finale (Path C).** Haven warlock leading a raid on Imperial refugees fleeing to Kantsville. Summons minor abominations throughout the fight. Mandatory route-ending encounter; exact arena and outcome TBD.
@@ -105,7 +107,7 @@ Design proposals: the security construct can test basic combat and the group's a
 
 ## Act II — The three Imperial routes
 
-All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. The first two routes begin after the Haven separation. The third becomes playable after Evan and Emera escape Sophetia's group. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
+All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's route becomes playable after Evan and Emera escape her group. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
 
 The blocks below are intentionally broad. A block can be one level, multiple rooms, a hub or several shorter levels. Names, secondary encounters and optional quests are draft design material, not additions to novel canon.
 
@@ -153,14 +155,28 @@ A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction ca
 
 Identity: survival, infiltration, opportunism and scarce resources. No third playable party member before Kantsville. Yarth is a recurring tutorial presence and reconnaissance asset, not a normal playable character. Rose supplies Lockpick, Stealth, Firearms and Blades; Alex supplies shared warlock utilities and his individual Shadow, Time and Eldritch manifestations.
 
-#### B1 — Survival and first partnership
+#### B0 — Imperial arrival (cinematic only)
 
-- Story anchor: Alex and Rose's Imperial journey begins.
-- Confirmed ability unlock: Alex unlocks Devour in his first combat against bandits at the start of Act II, as in the novel. This is a combat encounter, not an assigned boss.
-- Main objective: find safety, supplies and a way forward.
-- Gameplay proposal: traversal with limited supplies, manageable enemy encounters, opportunities for Rose's Lockpick and Stealth.
-- Yarth: contextual observations and hints; introduce or reinforce reconnaissance as appropriate to his already-early availability.
-- Exit: duo established and next objective known.
+Alex and the injured Rose reach the Empire using their stolen airship, which they discard and disguise. Yarth directs them toward the nearest village. Alex promises that he will find Evan. No playable traversal, combat, or boss in this opening scene.
+
+#### B1 — Village and surrounding countryside (approved first playable area)
+
+- Entry: both Evan's and Sophetia's first areas in Couronne must be completed. Another Alex/Rose cutscene precedes control returning to Alex. The exact dialogue remains to be authored.
+- Available character: Alex only in combat and exploration; Rose is injured and cannot fight. She remains his traveling companion and conversation partner. Do not require her combat skills or utilities in this area.
+- Environment: a village/town hub, nearby forest and farms. Proper name, room map and optional content TBD.
+- Main objective: obtain supplies and intelligence to continue the mission and find Evan.
+- Character arc: Alex tries to pretend he is in control and Rose is his hostage. His performance is unconvincing; she recognizes the frightened young man underneath. Conversations should preserve this dynamic rather than treat Rose as a genuinely intimidated prisoner.
+- Yarth provides navigation/reconnaissance; specific optional discoveries TBD.
+
+**Gatelock boss — bandit group (B10 in the boss tracker).**
+
+1. A group of bandits confronts Alex and Rose, intending to rob and enslave them. Rose cannot fight.
+2. During the encounter Alex receives a scripted heavy hit.
+3. Yarth speaks to Alex and encourages him to draw deeper from the Beyond.
+4. Devour unlocks during this fight. Alex uses it to restore his health and slaughter the bandits.
+5. Victory triggers the aftermath, in which Alex is horrified by what he has done. This ends Alex's first section.
+
+Implementation proposals: stage the bandits as one multi-enemy boss encounter, with a readable tutorial transition and a nonlethal scripted damage event that works regardless of entry HP. Provide enough opportunity to use Devour to recover without requiring a particular optional Art build. Exact health change, enemy count, phases, resource balance, retry behavior and tutorial controls are not yet decided. Do not unlock Devour in an earlier encounter.
 
 #### B2 — Through hostile territory
 
@@ -173,7 +189,7 @@ Identity: survival, infiltration, opportunism and scarce resources. No third pla
 #### B3 — Hunger and the cost of power
 
 - Main objective: survive the next narrative obstacle or encounter.
-- Gameplay proposal: let Alex experiment further with Devour, already unlocked in the first bandit fight; healing on eligible kills costs Sanity while the toggle is active. Teach the temptation of low-Sanity damage bonuses without mandating Breakdown.
+- Gameplay proposal: let Alex experiment further with Devour, already unlocked in the first area's bandit boss; healing on eligible kills costs Sanity while the toggle is active. Teach the temptation of low-Sanity damage bonuses without mandating Breakdown.
 - Optional: Yarth-directed anomaly or discovery, with a meaningful reward and an authored consequence when appropriate.
 - Exit: progress toward Kantsville while maintaining persistent Sanity and resources.
 - Note: this is a proposed gameplay block, not a required new plot event; it can be folded into B1/B2.
@@ -233,7 +249,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 
 ## Interleaving and convergence
 
-Proposed pacing: establish A and B, open C after A1, then alternate short stretches among A, B and C. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
+Confirmed opening order: show Alex and Rose's arrival cinematic; complete Evan's first Couronne area, then Sophetia's first Couronne area; show the second Alex/Rose cinematic and begin B1. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
 
 ### Act III — Kantsville
 
@@ -280,6 +296,6 @@ Open content questions: exact chapter-to-level mapping and cross-cut order; firs
 
 ## Next design pass
 
-Current collaborative design focus: Alex and Rose's first three Act II areas and their mandatory gate bosses, followed by the equivalent first-three-area design for the other routes. The three confirmed end-of-act bosses remain fixed. Exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Alex and Rose's first three Act II areas and their mandatory gate bosses, followed by the equivalent first-three-area design for the other routes. The three confirmed end-of-act bosses remain fixed. B1 and its bandit gatelock are approved. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
