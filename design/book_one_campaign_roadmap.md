@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.5. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.6. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -23,22 +23,25 @@ Draft boss directions (not registered enemies or approved canon):
 - Path A: Rainoc sparring challenge where appropriate, anomalous construct or Mist creature; test anticipation, positioning and environmental problem-solving.
 - Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
 - Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
-- Kantsville: the manuscript's spider-like horror is a natural convergence boss candidate. Preserve the authored arrival and resolution.
+- Act II route finales are confirmed: Evan faces the four-armed serpentine abomination (replacing the older spider creature), Alex faces Father Emilio, and Sophetia faces Gareth. Exact arena boundaries and interleaving remain open.
 - Acts IV–V: further regional bosses to be developed from the pursuit and Precursor city. Preserve the confirmed narrative boss sequence below.
 
 Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. Apart from Haven's single-boss limit, boss counts, stats, rewards, final encounter IDs and gate flags remain unassigned.
 
 ## Confirmed narrative bosses — Book One
 
-The following six encounters are locked campaign milestones, in chronological order. The first is a game-original addition; the other five are previously established narrative bosses. Regional and optional bosses may be added outside Haven, subject to the final boss order.
+The following nine encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
 1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
-2. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
-3. **Rainoc — Precursor city (Act V).** Rematch following the pursuit. Proposed design: reuse recognizable techniques from Kantsville and earlier training, with meaningful counterplay now possible. Exact outcome and mechanics follow the manuscript.
-4. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
-5. **Yarth — the Gate (Act V).** Final boss, after Alex. His encounter should reflect his established supernatural nature and the actual narrative outcome; do not assume that beating a gameplay encounter means killing him. Exact encounter mechanics and ending transition remain open.
+2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter; exact arena and resolution follow the revised scene. The Chain is not required before its story unlock.
+3. **Father Emilio — Alex's Act II finale (Path B).** Imperial Chainer priest and witch hunter searching for Alex. Mandatory route-ending encounter; exact arena and outcome TBD.
+4. **Gareth — Sophetia's Act II finale (Path C).** Haven warlock leading a raid on Imperial refugees fleeing to Kantsville. Summons minor abominations throughout the fight. Mandatory route-ending encounter; exact arena and outcome TBD.
+5. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
+6. **Rainoc — Precursor city (Act V).** Rematch following the pursuit. Proposed design: reuse recognizable techniques from Kantsville and earlier training, with meaningful counterplay now possible. Exact outcome and mechanics follow the manuscript.
+7. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
+8. **Yarth — the Gate (Act V).** Final boss, after Alex. His encounter should reflect his established supernatural nature and the actual narrative outcome; do not assume that beating a gameplay encounter means killing him. Exact encounter mechanics and ending transition remain open.
 
 Implementation proposal: separate playable character data from authored boss encounter profiles. Reuse common abilities and visual assets where practical without making a mandatory boss depend on a player's optional Art investments, equipment or remaining resources from a playable segment. Scripted loss and other nonstandard resolutions need explicit completion conditions distinct from ordinary defeat, failure and retry. These are design requirements/proposals, not registered boss IDs.
 
@@ -141,6 +144,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 - Optional: a damaged mechanism, hidden room or artifact whose significance may become clearer in another route.
 - Encounter design: a defensive fight or puzzle rewarding preparation rather than pure damage.
 - Exit: party has the required information and route to Kantsville.
+- Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature; precise placement at the convergence boundary and narrative resolution remain to be mapped.
 
 A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction can span several blocks rather than a single training level.
 
@@ -186,6 +190,7 @@ Identity: survival, infiltration, opportunism and scarce resources. No third pla
 - Main objective: reach the authored refuge and establish Rose's situation.
 - Gameplay proposal: a tense traversal or encounter with limited supplies and increasing evidence of Mist disruption.
 - Exit: Alex and Rose remain the only members of this route until the Kantsville meeting.
+- Confirmed route finale: Father Emilio, a Chainer priest and witch hunter searching for Alex. Exact placement relative to the medicine sequence and arrival remains open.
 - Note: B4/B5 boundaries and ordering must follow the actual medicine scene; the medicine block may itself occur in Kantsville.
 
 ### Path C — Sophetia, Tulio and Gretta
@@ -222,6 +227,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 - Main objective: follow the appropriate lead and reach the meeting.
 - Gameplay proposal: use the final stretch of their route to pay off the institutional and supernatural investigation.
 - Exit: hand off to the authored Alex/Rose reunion sequence in Act III; do not merge all eight prematurely.
+- Confirmed route finale: Gareth leads a raid against Imperial refugees fleeing to Kantsville and summons minor abominations throughout the fight. Exact placement relative to finding Alex remains open.
 
 ## Interleaving and convergence
 
@@ -229,9 +235,9 @@ Proposed pacing: establish A and B, open C after A1, then alternate short stretc
 
 ### Act III — Kantsville
 
-Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first major Chain manifestation belongs in the later authored sequence, not his early recruitment. The spider-like horror is a candidate for a major encounter; preserve its actual narrative resolution and Evan/Alex reunion. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
+Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first major Chain manifestation belongs in the later authored sequence, not his early recruitment. The current manuscript's four-armed serpentine abomination replaces the older spider-like creature and is confirmed as Evan's Act II final boss. Preserve the revised encounter's narrative resolution and Evan/Alex reunion; do not count the serpent again as a separate Act III boss. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
 
-Draft blocks: arrival and search; reunion at the Honeyed Ham; Mist horror confrontation; Veraken's Chain unlock and Gretta's explanation; the required scripted loss against Rainoc followed by Yarth's intervention; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
+Draft blocks: arrival and search; reunion at the Honeyed Ham; aftermath or continuation of the Act II serpentine abomination confrontation (precise boundary TBD); Veraken's Chain unlock and Gretta's explanation; the required scripted loss against Rainoc followed by Yarth's intervention; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
 
 ### Acts IV–V — Later outline only
 
