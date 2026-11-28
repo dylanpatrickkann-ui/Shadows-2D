@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.3. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.4. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -24,9 +24,21 @@ Draft boss directions (not registered enemies or approved canon):
 - Path B: Imperial roadblock champion, predatory Mist creature or local antagonist; test mobility, openings and resource management. Rose's condition may restrict availability.
 - Path C: abnormal monster or conventional hostile champion; test warding, dueling and heavy attacks, with military reports and supernatural perception providing foreshadowing.
 - Kantsville: the manuscript's spider-like horror is a natural convergence boss candidate. Preserve the authored arrival and resolution.
-- Acts IV–V: further bosses to be developed from the pursuit and Precursor city; do not assign final bosses before mapping the manuscript.
+- Acts IV–V: further regional bosses to be developed from the pursuit and Precursor city. Preserve the confirmed narrative boss sequence below.
 
 Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. No boss counts, stats, rewards, final encounter IDs or gate flags are assigned here.
+
+## Confirmed narrative bosses — Book One
+
+The following five encounters are locked narrative milestones, in chronological order. They do not constitute the entire boss roster; regional and optional bosses may be added around them.
+
+1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
+2. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
+3. **Rainoc — Precursor city (Act V).** Rematch following the pursuit. Proposed design: reuse recognizable techniques from Kantsville and earlier training, with meaningful counterplay now possible. Exact outcome and mechanics follow the manuscript.
+4. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
+5. **Yarth — the Gate (Act V).** Final boss, after Alex. His encounter should reflect his established supernatural nature and the actual narrative outcome; do not assume that beating a gameplay encounter means killing him. Exact encounter mechanics and ending transition remain open.
+
+Implementation proposal: separate playable character data from authored boss encounter profiles. Reuse common abilities and visual assets where practical without making a mandatory boss depend on a player's optional Art investments, equipment or remaining resources from a playable segment. Scripted loss and other nonstandard resolutions need explicit completion conditions distinct from ordinary defeat, failure and retry. These are design requirements/proposals, not registered boss IDs.
 
 ## Enemy allegiance and targeting
 
@@ -35,6 +47,16 @@ Locked design rules:
 - Imperial forces do not attack Sophetia, but are hostile to the Evan/Emera and Alex/Rose groups in Act II. Sophetia's military affiliation is a meaningful difference between routes.
 - Haven machines and Haven warlocks do not attack Evan while he is with Rainoc. This is conditional protection, not a general immunity to Haven enemies.
 - Mercenaries, bandits, magickal monsters (distinct from Mist creatures), and rogue mages can attack any of the three groups.
+
+### Imperial enemy roster
+
+Confirmed Imperial archetypes include conventional soldiers, Chainers, battle mages and commanders. All follow the existing Imperial faction relationship rules unless explicitly overridden. Proposed combat roles:
+- Soldiers: baseline physical melee/ranged opposition.
+- Chainers: specialized anti-eldritch pressure, wards and binding; particularly dangerous to warlocks.
+- Battle mages: conventional offensive and defensive spellcasting, elemental attacks and battlefield control.
+- Commanders: elite or boss-capable leaders, coordinating troops and potentially supporting them with orders or buffs.
+
+Exact enemy variants, ability lists, resistance profiles and stats remain unassigned. Imperial Chainers are not automatically a separate hostile faction, and ordinary battle mages are not warlocks.
 
 Distinguish enemy identity, target eligibility, and conditional faction allegiance. Do not make every enemy hostile merely because it occupies a combat-capable room. Do not treat Light magic, Faith, or ordinary magic users as warlocks for Mist targeting. Author rare hostile-to-warlock Mist exceptions explicitly.
 
@@ -76,9 +98,9 @@ The blocks below are intentionally broad. A block can be one level, multiple roo
 
 Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins at the appropriate narrative encounter. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked throughout this path.
 
-#### A1 — Captivity and escape
+#### A1 — Captivity and escape from Couronne
 
-- Story anchor: Evan and Emera escape Sophetia's group; this opens Path C.
+- Story anchor: Evan and Emera escape Sophetia's group in Couronne; Evan fights Tulio as the narrative boss. This escape opens Path C.
 - Main objective: reach freedom and establish the next destination.
 - Gameplay proposal: restricted routes, conversation, environmental obstacles and a small controlled encounter. Repair or Telekinesis may offer alternate solutions where already unlocked.
 - Exit: escape completed; the third perspective becomes available at the authored transition.
@@ -197,13 +219,13 @@ Proposed pacing: establish A and B, open C after A1, then alternate short stretc
 
 Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first major Chain manifestation belongs in the later authored sequence, not his early recruitment. The spider-like horror is a candidate for a major encounter; preserve its actual narrative resolution and Evan/Alex reunion. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
 
-Draft blocks: arrival and search; reunion at the Honeyed Ham; Mist horror confrontation; Veraken's Chain unlock and Gretta's explanation; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
+Draft blocks: arrival and search; reunion at the Honeyed Ham; Mist horror confrontation; Veraken's Chain unlock and Gretta's explanation; the required scripted loss against Rainoc followed by Yarth's intervention; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
 
 ### Acts IV–V — Later outline only
 
 Act IV: pursuit of Rainoc toward the Gate; leverage the reunited group's utilities, new Faith abilities and distinct combat builds.
 
-Act V: Precursor city, Gate climax and fallout. Preserve the manuscript's character-specific events and forced perspective changes. Book One ends here; later-book campaigns are not in this production scope.
+Act V: Precursor city (Rainoc rematch), Gate climax (Alex as penultimate boss, then Yarth as final boss) and fallout. Preserve the manuscript's character-specific events and forced perspective changes. Book One ends here; later-book campaigns are not in this production scope.
 
 ## Exploration and information design
 
@@ -226,7 +248,7 @@ Each brief should cover:
 4. Tutorial lesson or gameplay focus; mentor dialogue and perception triggers if relevant.
 5. Encounters and enemy behavior notes; state faction allegiance, eligible targets, any story-conditioned protection or explicit exceptions, and identify the area-ending boss, its narrative role, available counterplay, required resolution, and next-area gate where applicable. No combat stats authored in the brief.
 6. Required flags, checkpoints, dialogue/scenes, art requirements and missing engine support.
-7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, conditional hostility and target eligibility work, boss retry/completion is consistent, and no softlocks from build choices.
+7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, conditional hostility and target eligibility work, boss retry/completion is consistent (including scripted defeat without game-over), and no softlocks from build choices.
 
 ## Integration dependencies and open decisions
 
