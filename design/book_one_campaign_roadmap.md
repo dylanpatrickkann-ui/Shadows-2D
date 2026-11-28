@@ -1,0 +1,202 @@
+# Book One — Campaign and level roadmap
+
+Status: working design outline, v0.1. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+
+## Purpose and scope
+
+Book One is the first complete release of Shadows 2D. Haven is an extended tutorial. Act II interleaves three Imperial campaigns, Act III converges at Kantsville, Act IV pursues Rainoc, and Act V reaches the Precursor city and Gate. Subsequent releases extend the same campaign through later books.
+
+Design constraints: one active character plus assists; switch outside combat only; full XP for all available party members; six equipped Arts; weapon-dependent ammunition; hit-based stagger; HP regeneration outside combat; persistent Sanity; Book One cap 20. Warlock utility powers are Telekinesis and Telepathy. Story events can gate entire Art trees, individual abilities and utilities independently of level. New story-essential powers should be available for the required lesson without forcing a particular optional Art investment (proposed implementation rule).
+
+This outline deliberately avoids enemy stats, exact rewards, final room coordinates, and binding unlock levels. Those belong in the engine data and approved individual briefs.
+
+## Act I — Haven
+
+Haven teaches the controls and basic RPG systems in a relatively familiar urban environment. It ends with Sophetia kidnapping Evan and Emera and the airship plunging. Do not treat the Empire as a continuation of the same tutorial corridor: the crash changes the available parties, resources and kinds of problems.
+
+### Existing levels (tracked)
+
+- **prologue_party** — Alex searches for Evan at a party. Movement, conversations, exploration; rooftop ending. Already integrated and tested according to the current tracker.
+- **level1_errand** — Evan travels through the city to meet Chuck. Traversal and the early drone combat baseline. Integrated and tested; several environments remain code-drawn.
+- **level2_breakfast** — Breakfast with Chuck. Dialogue and character development. Integrated, partially tested; transition to afternoon_with_chuck is marked TODO.
+
+### Remaining Haven blocks (draft scope, not a fixed chapter order)
+
+- **Afternoon / ordinary Haven:** expand city exploration, equipment, shops, interactions and mundane combat as supported by the manuscript. Resolve the existing breakfast transition.
+- **The Project:** adapt the actual story sequence; establish the relevant warlock manifestations and Sanity mechanics when they become available. Teach basic Shadow abilities and utility powers at their appropriate story moments.
+- **Aftermath and early experimentation:** introduce Art choices and the character-specific Shadow forms (Claw and Blade) when appropriate. Yarth becomes available to Alex very early; do not postpone him until the Empire. Exact first-contact scene and unlock order remain to be mapped.
+- **Kidnapping and airship crash:** narrative transition ending Act I; retain character states and establish the separated routes. Whether the crash is playable or cinematic is open.
+
+## Act II — The three Imperial routes
+
+All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. The first two routes begin after the Haven separation. The third becomes playable after Evan and Emera escape Sophetia's group. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
+
+The blocks below are intentionally broad. A block can be one level, multiple rooms, a hub or several shorter levels. Names, secondary encounters and optional quests are draft design material, not additions to novel canon.
+
+### Path A — Evan, Emera, then Veraken
+
+Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins at the appropriate narrative encounter. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked throughout this path.
+
+#### A1 — Captivity and escape
+
+- Story anchor: Evan and Emera escape Sophetia's group; this opens Path C.
+- Main objective: reach freedom and establish the next destination.
+- Gameplay proposal: restricted routes, conversation, environmental obstacles and a small controlled encounter. Repair or Telekinesis may offer alternate solutions where already unlocked.
+- Exit: escape completed; the third perspective becomes available at the authored transition.
+- Open: exact location, order and whether both characters can be controlled during captivity.
+
+#### A2 — Finding Veraken
+
+- Story anchor: Evan and Emera encounter Veraken.
+- Main objective: recruit him and continue the journey.
+- Gameplay proposal: exploration and a problem solved through his knowledge of the area or Steal. Introduce Survival and low direct-combat capability; no Chain effects.
+- Optional: small favor for a local or a hidden cache accessible through a child-sized route.
+- Exit: Veraken available; recruitment and any relationship-dependent assists recorded.
+
+#### A3 — Rainoc's lessons
+
+- Story anchor: Rainoc trains/instructs Evan.
+- Main objective: learn and demonstrate the applicable supernatural techniques.
+- Gameplay proposal: scripted exercises, then a spar or controlled encounter. Possible lessons include Shadow Strike/Blade, Telekinesis, Telepathy, Precognition and managing Sanity. Use actual story unlock order; do not grant the entire list at once.
+- Optional: repeatable practice with no resource or XP farming exploit.
+- Exit: required lessons completed, with only approved permanent Arts unlocked.
+
+#### A4 — Investigation and experimentation
+
+- Main objective: follow the narrative lead toward Kantsville.
+- Gameplay proposal: investigate an Imperial settlement or roadside site, read physical evidence with Emera, consult people, and use Evan's available perception/Sketch techniques.
+- Optional: a damaged mechanism, hidden room or artifact whose significance may become clearer in another route.
+- Encounter design: a defensive fight or puzzle rewarding preparation rather than pure damage.
+- Exit: party has the required information and route to Kantsville.
+
+A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction can span several blocks rather than a single training level.
+
+### Path B — Alex and Rose
+
+Identity: survival, infiltration, opportunism and scarce resources. No third playable party member before Kantsville. Yarth is a recurring tutorial presence and reconnaissance asset, not a normal playable character. Rose supplies Lockpick, Stealth, Firearms and Blades; Alex supplies shared warlock utilities and his individual Shadow, Time and Eldritch manifestations.
+
+#### B1 — Survival and first partnership
+
+- Story anchor: Alex and Rose's Imperial journey begins.
+- Main objective: find safety, supplies and a way forward.
+- Gameplay proposal: traversal with limited supplies, manageable enemy encounters, opportunities for Rose's Lockpick and Stealth.
+- Yarth: contextual observations and hints; introduce or reinforce reconnaissance as appropriate to his already-early availability.
+- Exit: duo established and next objective known.
+
+#### B2 — Through hostile territory
+
+- Main objective: cross a settlement or controlled route without attracting unnecessary attention.
+- Gameplay proposal: Rose's infiltration, Alex's Telepathy/Telekinesis, direct combat as an alternative where appropriate, and Yarth scouting potential routes.
+- Optional: a hidden passage, unusual NPC or small cache revealed by a Yarth observation.
+- Encounter design: enemies that reward movement, quick attacks and positioning rather than tanking.
+- Exit: route forward opened.
+
+#### B3 — Hunger and the cost of power
+
+- Main objective: survive the next narrative obstacle or encounter.
+- Gameplay proposal: let Alex experiment with Devour if unlocked; healing on eligible kills costs Sanity while the toggle is active. Teach the temptation of low-Sanity damage bonuses without mandating Breakdown.
+- Optional: Yarth-directed anomaly or discovery, with a meaningful reward and an authored consequence when appropriate.
+- Exit: progress toward Kantsville while maintaining persistent Sanity and resources.
+- Note: this is a proposed gameplay block, not a required new plot event; it can be folded into B1/B2.
+
+#### B4 — Medicine for Rose
+
+- Story anchor: Alex discovers Time Stop while trying to obtain medicine for Rose.
+- Main objective: obtain medicine and return to Rose.
+- Gameplay proposal: present an obstacle that motivates the first manifestation of Time Stop; teach activation and its Sanity cost in a controlled story context.
+- Constraint: the required story action must work regardless of previous Art choices; exact cost, duration, recovery and behavior during Breakdown need engineering/balance approval.
+- Exit: the narrative medicine objective resolves, Time Stop availability is recorded, and the duo continues toward the convergence.
+- Note: align Rose's condition and the timing of the scene with the manuscript; do not introduce a cure or change its outcome without approval.
+
+#### B5 — Arrival at Kantsville
+
+- Main objective: reach the authored refuge and establish Rose's situation.
+- Gameplay proposal: a tense traversal or encounter with limited supplies and increasing evidence of Mist disruption.
+- Exit: Alex and Rose remain the only members of this route until the Kantsville meeting.
+- Note: B4/B5 boundaries and ordering must follow the actual medicine scene; the medicine block may itself occur in Kantsville.
+
+### Path C — Sophetia, Tulio and Gretta
+
+Identity: conventional Imperial adventuring, institutional access and magickal investigation. Opens only after Evan and Emera escape. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
+
+#### C1 — Regroup and report
+
+- Story anchor: Evan and Emera have escaped.
+- Main objective: determine the group's next course of action using the actual narrative pursuit/investigation motive.
+- Gameplay proposal: introduce the three characters' combat styles, Mana and cooldown-based Faith through a short encounter and conversations.
+- Information: Sophetia can consult military contacts; Tulio can obtain civilian accounts through Charm.
+- Exit: actionable lead and next destination.
+
+#### C2 — Imperial garrison / settlement
+
+- Main objective: follow reports of abnormal activity or another manuscript-supported lead.
+- Gameplay proposal: use Sophetia's Arcane to inspect a magickal phenomenon, Tulio's Charm to access information, and Gretta's Strength for a physical obstruction.
+- Optional: military report about a missing patrol or strange disturbance; compare official and civilian accounts.
+- Exit: confirmed route or evidence leading onward.
+- Note: garrison and optional incident are draft settings, not confirmed novel events.
+
+#### C3 — Disturbance investigation
+
+- Main objective: investigate a suspected eldritch disruption.
+- Gameplay proposal: Sophetia detects unusual magickal behavior; Gretta notices an ancestral warning or unnatural presence. Include a conventional mage/warrior encounter or an eldritch enemy where narratively justified.
+- Tutorial emphasis: Warding, Wind/Bladework and Gretta's heavy attacks/anti-eldritch combat; do not equate ordinary Light damage with Faith.
+- Optional: investigate an anomaly or recover evidence useful at convergence.
+- Exit: the group advances toward Kantsville.
+
+#### C4 — Finding Alex
+
+- Story anchor: Sophetia, Tulio and Gretta encounter Alex in the Kantsville sequence.
+- Main objective: follow the appropriate lead and reach the meeting.
+- Gameplay proposal: use the final stretch of their route to pay off the institutional and supernatural investigation.
+- Exit: hand off to the authored Alex/Rose reunion sequence in Act III; do not merge all eight prematurely.
+
+## Interleaving and convergence
+
+Proposed pacing: establish A and B, open C after A1, then alternate short stretches among A, B and C. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
+
+### Act III — Kantsville
+
+Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first major Chain manifestation belongs in the later authored sequence, not his early recruitment. The spider-like horror is a candidate for a major encounter; preserve its actual narrative resolution and Evan/Alex reunion. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
+
+Draft blocks: arrival and search; reunion at the Honeyed Ham; Mist horror confrontation; Veraken's Chain unlock and Gretta's explanation; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
+
+### Acts IV–V — Later outline only
+
+Act IV: pursuit of Rainoc toward the Gate; leverage the reunited group's utilities, new Faith abilities and distinct combat builds.
+
+Act V: Precursor city, Gate climax and fallout. Preserve the manuscript's character-specific events and forced perspective changes. Book One ends here; later-book campaigns are not in this production scope.
+
+## Exploration and information design
+
+Information is a reward and a route-opening tool. Each route has a different way of learning things.
+
+- **Alex/Rose:** Yarth's authored reconnaissance reveals hidden areas, optional quests or threats; telepathy, Lockpick and infiltration reveal additional information. Active scouting/crow camera and communion interface are proposals, not required for the first implementation. Yarth should be useful and selective, not automatically expose every secret.
+- **Evan/Emera/Veraken:** Rainoc's instruction, psychic perception, physical evidence, engineering and Steal. Sketch provides creation-based puzzle solutions once unlocked. Do not use Veraken's Chain before its story gate.
+- **Sophetia/Tulio/Gretta:** Imperial military contacts, Arcane sensitivity, social information through Charm and possible ancestral sensitivity. Treat official reports as perspectives, not necessarily the complete truth.
+
+Optional cross-route investigation example (draft): a missing watchtower patrol is reported to Sophetia; Yarth notices a strange presence beneath a tower; Evan's group finds matching evidence. Each discovery is independently optional. If approved, global discovery flags allow a later conversation or side quest at convergence. Do not require every optional branch to complete the main plot.
+
+## Level brief format for follow-up design
+
+For each approved level, write a brief in the corresponding content/levels/<level_id>/ folder, following repository conventions. Use levelN_name for registered IDs; obtain the next unique number through the existing workflow rather than assigning IDs here.
+
+Each brief should cover:
+1. Canon anchor and entry/exit story state.
+2. Available party, controlled character restrictions, enabled and disabled powers.
+3. Main objectives, room sequence, optional routes and rewards (descriptive until balanced).
+4. Tutorial lesson or gameplay focus; mentor dialogue and perception triggers if relevant.
+5. Encounters and enemy behavior notes; no combat stats authored in the brief.
+6. Required flags, checkpoints, dialogue/scenes, art requirements and missing engine support.
+7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, and no softlocks from build choices.
+
+## Integration dependencies and open decisions
+
+The existing content format supports rooms, exits, dialogue, encounters, conditions/effects and flags. Use those where sufficient. Any unsupported behavior is a TODO/request for Claude, not an invented schema key.
+
+Potential engineering needs: multiple independent party snapshots, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
+
+Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and precise warlock unlock sequence; Rainoc lesson order; Veraken recruitment and Chain timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
+
+## Next design pass
+
+Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
