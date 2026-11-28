@@ -1,0 +1,94 @@
+# Book One — Boss design tracker
+
+Status: v0.1, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.5 at creation). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+
+## Classification
+
+- **Gatelock:** mandatory encounter resolution required to continue the main campaign. Resolution may be victory, scripted loss or another authored outcome.
+- **Optional:** skippable without blocking main campaign progress; may gate a side area or reward.
+- **TBD:** placement or gate classification not decided.
+- **Confirmed:** user-approved encounter. **Candidate:** proposed encounter, not approved. **Unassigned:** reserved planning question, not an encounter.
+- A mandatory narrative confrontation is classified as Gatelock for tracking; this does not imply a separate geographical area exit or a requirement to win.
+- References B01–B06, P01–P05 and O01–O03 are planning labels only; they are not engine IDs or consecutive encounter numbers.
+
+## Confirmed bosses
+
+Six confirmed encounters: one in Haven and five narrative encounters thereafter. All are mandatory. No optional boss has been confirmed yet.
+
+| Ref | Act / route | Area | Boss | Faction / nature | Gate type | Required resolution / unlock | Status |
+|---|---|---|---|---|---|---|---|
+| B01 | I — Haven | Road to the Blue Rose | Powerful security construct | Haven machine | Gatelock | Defeat; immediately trigger Xeras cutscene and party split. Sophetia escape follows. | Confirmed |
+| B02 | II — A (Evan/Emera) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Resolve Evan's fight during escape; escape opens Path C. Preserve Tulio's later playability. Exact fight outcome TBD. | Confirmed |
+| B03 | III — Convergence | Kantsville | Rainoc (first confrontation) | Narrative opponent | Gatelock — scripted loss | Player loses; Yarth intervenes. Continue story, not ordinary game over. | Confirmed |
+| B04 | V — Final approach | Precursor city | Rainoc (rematch) | Narrative opponent | Gatelock | Resolve rematch according to story; exact outcome TBD. | Confirmed |
+| B05 | V — Finale | The Gate | Alex | Warlock / narrative opponent | Gatelock | Resolve penultimate fight; Yarth follows. Exact outcome TBD. | Confirmed |
+| B06 | V — Finale | The Gate | Yarth | Beyond entity / narrative opponent | Gatelock — final | Resolve final encounter and proceed to Book One fallout; not necessarily killing Yarth. Exact outcome TBD. | Confirmed |
+
+Haven contains **exactly one boss**. The hangar approach has regular constructs, not another boss. Xeras's appearance and the Rose/Sadem confrontation are cutscenes, not boss encounters. Rose shoots Sadem, but her shots are intercepted. Do not add these to the boss count.
+
+## Area-gate coverage
+
+The main campaign is boss-gated. A planning block in the roadmap is not automatically a distinct area: several blocks can share one boss. The table below tracks coverage without inventing a mandatory boss for every scene.
+
+| Act / route | Area or planning block | Existing gate / candidate | Coverage / decision |
+|---|---|---|---|
+| I — Haven | Entire introductory city arc | B01 | Covered; exactly one boss |
+| II — A | A1 Couronne escape | B02 | Covered |
+| II — A | A2 finding Veraken | None assigned | Determine area boundary and gate |
+| II — A | A3 Rainoc's lessons | P01 | Candidate only; could be a training encounter, not a boss |
+| II — A | A4 investigation / experimentation | P02 | Candidate only; determine area boundary |
+| II — B (Alex/Rose) | B1 survival / B2 hostile territory | P03 | Gate(s) unassigned; decide whether one or multiple areas |
+| II — B | B3 hunger / B4 medicine / B5 arrival | None assigned | Gate(s) unassigned; medicine may occur in Kantsville; do not force extra boss into that story scene |
+| II — C (Sophetia/Tulio/Gretta) | C1 regroup / C2 garrison / C3 disturbance / C4 finding Alex | P04 | Gate(s) unassigned; garrison access is normally friendly to Sophetia; determine area boundaries |
+| III — Convergence | Kantsville | B03; P05 spider horror | Required Rainoc encounter covered; spider boss classification and sequence TBD |
+| IV — United party | Pursuit of Rainoc | None assigned | Design required regional gates as area boundaries are set |
+| V — United party / story-controlled | Precursor city | B04 | Covered; additional earlier regional gates TBD |
+| V — Finale | The Gate | B05, B06 | Covered; Alex penultimate, Yarth final |
+
+## Provisional regional / tutorial bosses
+
+These are existing roadmap directions or refinements, not accepted roster entries. Gate classification is proposed or left TBD. No final names, count, levels or stats yet.
+
+| Ref | Route / area | Candidate | Proposed gate | Design notes |
+|---|---|---|---|---|
+| P01 | A / Rainoc's training | Rainoc sparring challenge | TBD | Nonlethal training; only count as a boss if approved. Distinct from B03 and B04. |
+| P02 | A / investigation | Anomalous construct or Mist creature | Gatelock candidate | Preparation and controlled combat. Haven machines do not attack Evan with Rainoc; Mist creatures normally ignore warlocks. Choose an enemy and motivation consistent with those rules. |
+| P03 | B / Imperial travel | Imperial roadblock champion or local antagonist | Gatelock candidate | Mobility, openings and limited resources. Imperial Chainer or commander is a possible archetype, not a finalized boss. |
+| P04 | C / disturbance investigation | Abnormal monster or hostile champion | Gatelock candidate | Military reports and supernatural sensitivity foreshadow the encounter; ordinary Imperial forces are not default enemies for Sophetia. |
+| P05 | III / Kantsville | Spider-like Mist horror | TBD | Manuscript encounter; proposed as a boss, not yet confirmed as such. Preserve actual scene resolution and party arrival order. |
+
+## Optional boss development
+
+No optional bosses currently approved. These are proposed directions to fill later, not new canon events or mandatory progression.
+
+| Ref | Discovery route | Area | Concept | Proposed gate | Status |
+|---|---|---|---|---|---|
+| O01 | Alex/Rose — Yarth reconnaissance | Hidden Imperial side area, TBD | Unusual eldritch entity or anomaly | Optional; side-area gate only if needed | Candidate |
+| O02 | Evan/Emera/Veraken — investigation | Ruin or hidden chamber, TBD | Anomalous construct or magickal monster | Optional; side-area gate only if needed | Candidate |
+| O03 | Sophetia/Tulio/Gretta — military contact / sensitivity | Settlement outskirts or watchtower, TBD | Monster or rogue mage investigation | Optional; side-area gate only if needed | Candidate |
+
+Do not add optional bosses in Haven. Optional encounters must not be required to reach the next main area, and optional rewards must not be necessary to beat a mandatory boss.
+
+## Encounter constraints
+
+Mist creatures normally ignore warlocks, but attack non-warlock companions; rare hostile-to-warlock exceptions must be authored explicitly. Imperial forces do not attack Sophetia by default, but are hostile to the other two Act II groups. Haven machines and Haven warlocks do not attack Evan while he is with Rainoc. Mercenaries, bandits, magickal monsters and rogue mages can threaten any route. Imperial enemy archetypes include soldiers, Chainers, battle mages and commanders. See the campaign roadmap for unresolved party-wide allegiance details.
+
+One active character plus assists; switching outside combat only. Every mandatory boss must be resolvable with the actual available party, story-unlocked powers and a legal build; do not require optional Arts. Protection encounters involving inactive companions need explicit support. Scripted defeat must resolve the story gate rather than trigger normal retry. Playable-character bosses should use authored encounter profiles (proposed), not depend on the player's optional build.
+
+## Production fields for each approved boss
+
+Once a candidate is approved, add or update its tracker row and create an individual encounter brief using the repository conventions. Track:
+
+- Planning reference; eventual unique enemy/profile and encounter IDs.
+- Act, route, named area, level/room and party restrictions.
+- Faction, target eligibility and story-conditioned exceptions.
+- Gatelock or optional; exact prerequisite, required resolution and unlocked exit or story event.
+- Combat identity, telegraphs, phases, counters and accessible build requirements.
+- Rewards, checkpoint/retry, persistent completion and repeatability.
+- Design, art, integration and playtest status; unresolved questions.
+
+Keep numerical stats in master engine data, not this sheet. Register approved content through the existing workflow and TRACKER.csv; this design sheet does not itself register anything.
+
+## Current priorities
+
+Establish B01's design first, then map Act II area boundaries and assign each required gate. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
