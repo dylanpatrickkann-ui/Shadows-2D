@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.9, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.13 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.10, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.14 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -39,7 +39,7 @@ Act II has four synchronized parts, with one required area gate per group per pa
 |---|---|---|---|---|
 | Part 1 | B02 Tulio | B11 Giant spider baby | B10 Bandit group | Fixed order; all three required |
 | Part 2 | Unassigned | B09 Gareth | Unassigned (second village approved) | Any clear order; all three required |
-| Part 3 | Unassigned | Unassigned | Unassigned | Any clear order; all three required |
+| Part 3 | Unassigned | Unassigned (Fort Arres approved) | Unassigned | Any clear order; all three required |
 | Part 4 | B07 Four-armed serpentine abomination | Unassigned | B08 Father Emilio | Any clear order; all three required before Act III |
 
 Six of the twelve required Act II route gates are confirmed; six remain unassigned. Optional bosses do not satisfy the shared stage gate. The detailed planning blocks below are content ideas, not additional numbered stages. Several blocks can form one part's area.
@@ -56,7 +56,8 @@ Six of the twelve required Act II route gates are confirmed; six remain unassign
 | II — B | Part 3 and Part 4 (draft hunger / medicine / arrival blocks) | B08 Part 4 finale | Part 3 gate unassigned; Father Emilio confirmed for Part 4; precise placement TBD |
 | II — C (Gretta, Tulio, Sophetia) | C1 Couronne: city overrun | B11 | Covered; Gretta opens, Tulio joins, Sophetia rejoins, giant spider baby gates completion |
 | II — C (Sophetia/Tulio/Gretta) | Part 2 refugee caravan to Fort Arres | B09 Gareth | Covered; protect refugees, acquire food/supplies/medicine, investigate ritual |
-| II — C | Parts 3–4 (draft content) | P04 unassigned candidate | Both gates unassigned; Gareth has moved to Part 2 |
+| II — C | Part 3 Fort Arres | None assigned | Fortress at vital crossroads; prepare for Haven soldier/construct attack; mandatory boss TBD |
+| II — C | Part 4 (draft content) | P04 unassigned candidate | Finale gate unassigned; Gareth has moved to Part 2 |
 | III — Convergence | Kantsville | B03; B07 at convergence boundary | Rainoc confirmed; serpentine abomination is Evan's Act II finale, not an additional Act III boss |
 | IV — United party | Pursuit of Rainoc | None assigned | Design required regional gates as area boundaries are set |
 | V — United party / story-controlled | Precursor city | B04 | Covered; additional earlier regional gates TBD |
@@ -137,6 +138,6 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. B07 and B08 remain Part 4 gates; B09 is now the Part 2 gate for Sophetia. Fill the five remaining Part 2/3 slots plus Sophetia's Part 4 gate next. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
+Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. B07 and B08 remain Part 4 gates; B09 is now the Part 2 gate for Sophetia. Fill the five remaining Part 2/3 slots plus Sophetia's Part 4 gate next. Fort Arres is confirmed as C3; Lord Maginot is the incompetent aristocratic ruler, advised by Waerlyn of the Sealord Order and Captain Orlonnes. The party prepares for an incoming Haven attack by soldiers and constructs; no boss identity is assigned. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
 Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. Two of the three Act II final bosses are confirmed; the player selects the cross-route clear order in Parts 2–4; arena locations and unspecified fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
