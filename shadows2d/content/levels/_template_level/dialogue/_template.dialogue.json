@@ -1,0 +1,53 @@
+{
+  "_notes": "shadows2d.dialogue/1. Entry rules: first match wins. 1–3 lines per node, then choices or next. @end closes. Long scenes: write scenes/<id>.scene.txt instead.",
+  "schema": "shadows2d.dialogue/1",
+  "id": "__ID__",
+  "entry": [
+    {
+      "if": {
+        "flag": "TODO_already_talked"
+      },
+      "node": "repeat"
+    },
+    {
+      "node": "start"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "speaker": "TODO_speaker",
+      "lines": [
+        "TODO first line"
+      ],
+      "choices": [
+        {
+          "text": "TODO spoken choice",
+          "next": "answer"
+        },
+        {
+          "text": "*TODO action choice*",
+          "next": "@end"
+        }
+      ]
+    },
+    "answer": {
+      "speaker": "TODO_speaker",
+      "lines": [
+        "TODO reply"
+      ],
+      "effects": [
+        {
+          "set_flag": "TODO_already_talked"
+        }
+      ],
+      "next": "@end"
+    },
+    "repeat": {
+      "speaker": "TODO_speaker",
+      "lines": [
+        "TODO line when talked to again"
+      ],
+      "next": "@end"
+    }
+  }
+}
