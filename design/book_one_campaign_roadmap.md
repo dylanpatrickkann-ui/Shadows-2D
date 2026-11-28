@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.6. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.7. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -35,7 +35,7 @@ The following nine encounters are locked campaign milestones, grouped by act. Th
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
 1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. The encounter must preserve Tulio's later playable status. Exact resolution is open.
-2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter; exact arena and resolution follow the revised scene. The Chain is not required before its story unlock.
+2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
 3. **Father Emilio — Alex's Act II finale (Path B).** Imperial Chainer priest and witch hunter searching for Alex. Mandatory route-ending encounter; exact arena and outcome TBD.
 4. **Gareth — Sophetia's Act II finale (Path C).** Haven warlock leading a raid on Imperial refugees fleeing to Kantsville. Summons minor abominations throughout the fight. Mandatory route-ending encounter; exact arena and outcome TBD.
 5. **Rainoc — Kantsville (Act III).** Scripted loss; Yarth intervenes. This is a required story resolution rather than an ordinary game-over. Proposed implementation: authored defeat transition, no misleading requirement to reduce Rainoc to zero HP, no accidental victory or endless retry loop. Exact controlled character, conditions for triggering the intervention, and post-fight resource state are open.
@@ -111,12 +111,13 @@ The blocks below are intentionally broad. A block can be one level, multiple roo
 
 ### Path A — Evan, Emera, then Veraken
 
-Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins at the appropriate narrative encounter. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked throughout this path.
+Identity: investigation, creation, controlled combat and learning what is happening. Evan and Emera begin as a pair; Veraken joins at the appropriate narrative encounter. Rainoc serves as an in-world tutorial engine for Evan. Emera's Repair and Evan's Telekinesis and Telepathy provide different solutions; Veraken adds Steal, Survival and eventually Family assists as appropriate to story and relationships. His Faith (Chain) tree remains locked until the cutscene immediately after the serpent's defeat at the route finale.
 
 #### A1 — Captivity and escape from Couronne
 
 - Story anchor: following the Haven finale and crash, Evan and Emera escape Sophetia's group in Couronne; Evan fights Tulio as the narrative boss. This escape opens Path C.
 - Main objective: reach freedom and establish the next destination.
+- Confirmed ability unlock: Evan manifests Precognition during the escape from Tulio's ship, using it to avoid obstacles while sneaking. Exact traversal interface and tutorial sequence TBD.
 - Gameplay proposal: restricted routes, conversation, environmental obstacles and a small controlled encounter. Repair or Telekinesis may offer alternate solutions where already unlocked.
 - Exit: escape completed; the third perspective becomes available at the authored transition.
 - Open: exact location, order and whether both characters can be controlled during captivity.
@@ -133,7 +134,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 
 - Story anchor: Rainoc trains/instructs Evan.
 - Main objective: learn and demonstrate the applicable supernatural techniques.
-- Gameplay proposal: scripted exercises, then a spar or controlled encounter. Possible lessons include Shadow Strike/Blade, Telekinesis, Telepathy, Precognition and managing Sanity. Use actual story unlock order; do not grant the entire list at once.
+- Gameplay proposal: scripted exercises, then a spar or controlled encounter. Possible lessons include Shadow Strike/Blade, Telekinesis, Telepathy, further use of already-unlocked Precognition, and managing Sanity. Use actual story unlock order; do not grant the entire list at once.
 - Optional: repeatable practice with no resource or XP farming exploit.
 - Exit: required lessons completed, with only approved permanent Arts unlocked.
 
@@ -144,7 +145,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 - Optional: a damaged mechanism, hidden room or artifact whose significance may become clearer in another route.
 - Encounter design: a defensive fight or puzzle rewarding preparation rather than pure damage.
 - Exit: party has the required information and route to Kantsville.
-- Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature; precise placement at the convergence boundary and narrative resolution remain to be mapped.
+- Confirmed route finale: four-armed serpentine abomination. It replaces the older spider creature. Defeating it immediately triggers Veraken's first Chain manifestation cutscene and unlocks Faith (Chain). Precise placement at the convergence boundary remains to be mapped.
 
 A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction can span several blocks rather than a single training level.
 
@@ -155,6 +156,7 @@ Identity: survival, infiltration, opportunism and scarce resources. No third pla
 #### B1 — Survival and first partnership
 
 - Story anchor: Alex and Rose's Imperial journey begins.
+- Confirmed ability unlock: Alex unlocks Devour in his first combat against bandits at the start of Act II, as in the novel. This is a combat encounter, not an assigned boss.
 - Main objective: find safety, supplies and a way forward.
 - Gameplay proposal: traversal with limited supplies, manageable enemy encounters, opportunities for Rose's Lockpick and Stealth.
 - Yarth: contextual observations and hints; introduce or reinforce reconnaissance as appropriate to his already-early availability.
@@ -171,7 +173,7 @@ Identity: survival, infiltration, opportunism and scarce resources. No third pla
 #### B3 — Hunger and the cost of power
 
 - Main objective: survive the next narrative obstacle or encounter.
-- Gameplay proposal: let Alex experiment with Devour if unlocked; healing on eligible kills costs Sanity while the toggle is active. Teach the temptation of low-Sanity damage bonuses without mandating Breakdown.
+- Gameplay proposal: let Alex experiment further with Devour, already unlocked in the first bandit fight; healing on eligible kills costs Sanity while the toggle is active. Teach the temptation of low-Sanity damage bonuses without mandating Breakdown.
 - Optional: Yarth-directed anomaly or discovery, with a meaningful reward and an authored consequence when appropriate.
 - Exit: progress toward Kantsville while maintaining persistent Sanity and resources.
 - Note: this is a proposed gameplay block, not a required new plot event; it can be folded into B1/B2.
@@ -235,9 +237,9 @@ Proposed pacing: establish A and B, open C after A1, then alternate short stretc
 
 ### Act III — Kantsville
 
-Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first major Chain manifestation belongs in the later authored sequence, not his early recruitment. The current manuscript's four-armed serpentine abomination replaces the older spider-like creature and is confirmed as Evan's Act II final boss. Preserve the revised encounter's narrative resolution and Evan/Alex reunion; do not count the serpent again as a separate Act III boss. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
+Story anchors: Sophetia, Tulio and Gretta find Alex; Alex leads them to Rose; Evan, Emera and Veraken rejoin the others during the confrontation. Veraken's first Chain manifestation is a cutscene triggered by defeating the Act II serpentine abomination; it unlocks his Faith (Chain) tree. The current manuscript's four-armed serpentine abomination replaces the older spider-like creature and is confirmed as Evan's Act II final boss. Preserve the revised encounter's narrative resolution and Evan/Alex reunion; do not count the serpent again as a separate Act III boss. Do not assume all eight are freely playable immediately or permanently after a cutscene if the story dictates otherwise.
 
-Draft blocks: arrival and search; reunion at the Honeyed Ham; aftermath or continuation of the Act II serpentine abomination confrontation (precise boundary TBD); Veraken's Chain unlock and Gretta's explanation; the required scripted loss against Rainoc followed by Yarth's intervention; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
+Draft blocks: arrival and search; reunion at the Honeyed Ham; aftermath or continuation of the Act II serpentine abomination confrontation (precise boundary TBD); Veraken's post-serpent Chain manifestation/unlock and Gretta's explanation (do not repeat the unlock); the required scripted loss against Rainoc followed by Yarth's intervention; aftermath and party regrouping. Exact relative ordering, controlled characters and encounter transitions require chapter mapping.
 
 ### Acts IV–V — Later outline only
 
@@ -274,8 +276,10 @@ The existing content format supports rooms, exits, dialogue, encounters, conditi
 
 Potential engineering needs: multiple independent party snapshots, authored perspective changes, recruitment and party merging, independent Art tree locks, availability-filtered Family assists, contextual tutorial triggers and optional information discoveries. Confirm which features already exist in the engine before implementation. Separate inventory per route and merging on reunion are proposals; XP handling during splits, recruitment level floors and catch-up rules need confirmation. Preserve the locked full-XP rule for currently available party members; do not assume absent groups gain XP.
 
-Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and precise warlock unlock sequence; Rainoc lesson order; Veraken recruitment and Chain timing; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
+Open content questions: exact chapter-to-level mapping and cross-cut order; first Yarth contact and remaining warlock unlock sequence; Rainoc lesson order; Veraken recruitment; the medicine sequence and Kantsville transitions; names and geography of optional areas. No new level files, flags or engine data are registered by this roadmap.
 
 ## Next design pass
+
+Current collaborative design focus: Alex and Rose's first three Act II areas and their mandatory gate bosses, followed by the equivalent first-three-area design for the other routes. The three confirmed end-of-act bosses remain fixed. Exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
