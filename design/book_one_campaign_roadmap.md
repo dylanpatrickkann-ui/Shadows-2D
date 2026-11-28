@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.2. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.3. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -27,6 +27,27 @@ Draft boss directions (not registered enemies or approved canon):
 - Acts IV–V: further bosses to be developed from the pursuit and Precursor city; do not assign final bosses before mapping the manuscript.
 
 Proposed engine contract: each required area gate references its boss encounter and a persistent completion flag. The next-area exit remains locked until the authored encounter resolution and any necessary story conditions are satisfied. Checkpoint/retry behavior must avoid softlocks, preserve intended resource pressure and prevent duplicate clear rewards. Perspective switching must not reset a completed boss or allow another party to bypass its own gate. Confirm existing engine support; use current encounter/flag/exit mechanisms where possible. No boss counts, stats, rewards, final encounter IDs or gate flags are assigned here.
+
+## Enemy allegiance and targeting
+
+Locked design rules:
+- Mist creatures normally do not attack warlocks (Alex and Evan); rare exceptions exist. They do attack non-warlock party members. A warlock is not automatically a safe escort for other characters.
+- Imperial forces do not attack Sophetia, but are hostile to the Evan/Emera and Alex/Rose groups in Act II. Sophetia's military affiliation is a meaningful difference between routes.
+- Haven machines and Haven warlocks do not attack Evan while he is with Rainoc. This is conditional protection, not a general immunity to Haven enemies.
+- Mercenaries, bandits, magickal monsters (distinct from Mist creatures), and rogue mages can attack any of the three groups.
+
+Distinguish enemy identity, target eligibility, and conditional faction allegiance. Do not make every enemy hostile merely because it occupies a combat-capable room. Do not treat Light magic, Faith, or ordinary magic users as warlocks for Mist targeting. Author rare hostile-to-warlock Mist exceptions explicitly.
+
+Route implications (draft encounter directions):
+- Path A: Imperial hostility, general hostile groups and monsters, Mist threats to Emera and Veraken. Haven machines and warlocks can be encountered without attacking Evan when Rainoc is with him; they need not be combat encounters. Rainoc's consensual training fights are separately authored.
+- Path B: Imperial hostility, mercenaries, bandits, rogue mages and ordinary magickal monsters. Mist creatures can threaten Rose even when they normally ignore Alex. Yarth can help identify danger without changing creature allegiance.
+- Path C: Sophetia can deal with Imperial forces as contacts instead of default enemies. Mist creatures can threaten all three characters. General hostile groups and monsters remain combat candidates.
+
+Single-active-character model requires an explicit solution for Mist threats to inactive companions. Proposed approach: use authored protection/escort or defense encounters where a non-warlock companion is physically present and targetable while the warlock is controlled, without requiring an active squad for ordinary combat. Alternatively, author the encounter for a non-warlock controlled character, or explicitly use a rare Mist exception if justified. Do not silently make all Mist creatures attack Alex/Evan to force a boss gate. Check that every mandatory boss can be resolved with the story-available party and powers.
+
+Open targeting details: whether Sophetia's protection automatically extends to Tulio and Gretta in all situations; whether Rainoc's protection extends to Evan's companions; reactions to being attacked first; neutral-to-hostile transitions; how allegiance changes after story milestones; and how inactive companions participate in protection encounters. The exact scope of party-wide protection is not yet specified.
+
+Engineering proposal: data-driven faction/target rules and story-conditioned overrides, with encounter-level exceptions. Evaluate target eligibility separately from room locks and boss completion. Author non-hostile interactions without automatically starting combat. These are requirements for future design and implementation, not a claim that the current schema already supports them.
 
 ## Act I — Haven
 
@@ -203,9 +224,9 @@ Each brief should cover:
 2. Available party, controlled character restrictions, enabled and disabled powers.
 3. Main objectives, room sequence, optional routes and rewards (descriptive until balanced).
 4. Tutorial lesson or gameplay focus; mentor dialogue and perception triggers if relevant.
-5. Encounters and enemy behavior notes; identify the area-ending boss, its narrative role, available counterplay, required resolution, and next-area gate where applicable. No combat stats authored in the brief.
+5. Encounters and enemy behavior notes; state faction allegiance, eligible targets, any story-conditioned protection or explicit exceptions, and identify the area-ending boss, its narrative role, available counterplay, required resolution, and next-area gate where applicable. No combat stats authored in the brief.
 6. Required flags, checkpoints, dialogue/scenes, art requirements and missing engine support.
-7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, boss retry/completion is consistent, and no softlocks from build choices.
+7. Acceptance tests: mandatory objectives reachable with story-available abilities, optional content not required, transitions preserve state, required boss gates cannot be bypassed, conditional hostility and target eligibility work, boss retry/completion is consistent, and no softlocks from build choices.
 
 ## Integration dependencies and open decisions
 
