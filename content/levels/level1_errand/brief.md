@@ -1,6 +1,6 @@
 # Level 1: The Errand (`level1_errand`)
 
-**Files to move in:** prototype artifact constants L1/L1DLG + haven_kit_v1.zip
+**Files to move in:** ~~prototype artifact constants L1/L1DLG~~ (moved in: level + dialogue JSON below) + haven_kit_v1.zip
 - `level1_errand.level.json` → this folder
 - `*.dialogue.json` → `dialogue/`
 - `*.scene.txt` (authored scenes) → `scenes/`

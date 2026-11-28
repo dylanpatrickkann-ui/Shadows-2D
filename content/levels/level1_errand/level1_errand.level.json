@@ -1,0 +1,1014 @@
+{
+  "format": "shadows2d.level/1",
+  "id": "level1_errand",
+  "title": "Level 1: The Errand",
+  "order": "1",
+  "summary": "Evan crosses Haven the morning after the party to meet his father. A malfunctioning construct interrupts the trip.",
+  "goal": "Get to the diner to meet Dad.",
+  "player": {
+    "party": [
+      "evan"
+    ],
+    "start_room": "residential_street",
+    "start_spawn": "start",
+    "status": [],
+    "disabled": [
+      "powers",
+      "board"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "residential_street",
+      "name": "Residential street",
+      "size": {
+        "w": 1280,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Cool morning light; muted glass and concrete",
+      "spawns": {
+        "start": {
+          "x": 100,
+          "y": 275
+        },
+        "from_market": {
+          "x": 1180,
+          "y": 275
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_sky_01",
+          "atlas": "haven_env_atlas",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": false,
+          "notes": "Day sky-city panorama: one opaque far layer."
+        },
+        {
+          "sprite": "haven_facade_01",
+          "atlas": "haven_env_atlas",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_entry_01",
+          "pos": {
+            "x": 180,
+            "y": 195
+          },
+          "w": 96,
+          "h": 140,
+          "label": "apartment entrance",
+          "solid": false,
+          "atlas": "haven_env_atlas"
+        },
+        {
+          "sprite": "haven_tech_01",
+          "pos": {
+            "x": 400,
+            "y": 210
+          },
+          "w": 80,
+          "h": 75,
+          "label": "recycling kiosk",
+          "solid": true,
+          "atlas": "haven_env_atlas"
+        },
+        {
+          "sprite": "haven_tech_02",
+          "pos": {
+            "x": 700,
+            "y": 207
+          },
+          "w": 45,
+          "h": 90,
+          "label": "transit display",
+          "solid": true,
+          "atlas": "haven_env_atlas"
+        },
+        {
+          "sprite": "haven_plant_01",
+          "pos": {
+            "x": 1030,
+            "y": 212
+          },
+          "w": 100,
+          "h": 48,
+          "label": "planter",
+          "solid": true,
+          "atlas": "haven_env_atlas"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "morning_commuter",
+          "character": "white_jacket_guy",
+          "pos": {
+            "x": 515,
+            "y": 245
+          },
+          "anim": "idle",
+          "barks": [
+            "If I miss this connection, I swear..."
+          ]
+        },
+        {
+          "id": "street_reader",
+          "character": "phone_girl",
+          "pos": {
+            "x": 880,
+            "y": 230
+          },
+          "anim": "idle",
+          "barks": [
+            "Another service outage? Seriously?"
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "street_to_market",
+          "area": {
+            "x": 1240,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "market_row",
+          "to_spawn": "from_street",
+          "kind": "edge"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "morning_goal",
+          "area": {
+            "x": 65,
+            "y": 190,
+            "w": 180,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Great. Dad is going to ask why I look like this."
+              }
+            }
+          ]
+        },
+        {
+          "id": "movement_hint",
+          "area": {
+            "x": 315,
+            "y": 190,
+            "w": 140,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "narrator",
+                "text": "Move along the street; use the full depth of the pavement."
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "No timer or lateness penalty. A little urgency through Evan alone. No combat in this room."
+    },
+    {
+      "id": "market_row",
+      "name": "Market Row",
+      "size": {
+        "w": 1600,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Sunlit shop windows; bright electronic signage",
+      "spawns": {
+        "from_street": {
+          "x": 90,
+          "y": 270
+        },
+        "from_crossing": {
+          "x": 1500,
+          "y": 275
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_sky_01",
+          "atlas": "haven_env_atlas",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": false,
+          "notes": "Day sky-city panorama: one opaque far layer."
+        },
+        {
+          "sprite": "haven_facade_02",
+          "atlas": "haven_kit_atlas",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Market street composed at runtime from recipe haven_facade_02: cream commercial blocks + graphite market halls (Diner & Market kit)."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_stall_01",
+          "pos": {
+            "x": 300,
+            "y": 205
+          },
+          "w": 120,
+          "h": 85,
+          "label": "produce kiosk",
+          "solid": true,
+          "atlas": "haven_kit_atlas"
+        },
+        {
+          "sprite": "haven_tech_04",
+          "pos": {
+            "x": 540,
+            "y": 204
+          },
+          "w": 56,
+          "h": 95,
+          "label": "automated vending machine",
+          "solid": true,
+          "atlas": "haven_env_atlas"
+        },
+        {
+          "sprite": "haven_stall_02",
+          "pos": {
+            "x": 1040,
+            "y": 205
+          },
+          "w": 140,
+          "h": 100,
+          "label": "food stall",
+          "solid": true,
+          "atlas": "haven_kit_atlas"
+        },
+        {
+          "sprite": "haven_crates_01",
+          "pos": {
+            "x": 1390,
+            "y": 213
+          },
+          "w": 80,
+          "h": 50,
+          "label": "delivery crates",
+          "solid": true,
+          "atlas": "haven_kit_atlas"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "market_local",
+          "character": "marlowe",
+          "pos": {
+            "x": 690,
+            "y": 245
+          },
+          "anim": "idle",
+          "dialogue": "market_directions",
+          "facing": "left"
+        },
+        {
+          "id": "market_customer",
+          "character": "blue_hair_girl",
+          "pos": {
+            "x": 930,
+            "y": 300
+          },
+          "anim": "idle",
+          "barks": [
+            "Can it make coffee that tastes like coffee?"
+          ]
+        },
+        {
+          "id": "market_passersby",
+          "character": "white_cap_guy",
+          "pos": {
+            "x": 1240,
+            "y": 235
+          },
+          "anim": "idle",
+          "barks": [
+            "Something is blocking the crossing."
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "market_to_street",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "residential_street",
+          "to_spawn": "from_market",
+          "kind": "edge"
+        },
+        {
+          "id": "market_to_crossing",
+          "area": {
+            "x": 1560,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "market_crossing",
+          "to_spawn": "from_market",
+          "kind": "edge"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "market_warning",
+          "area": {
+            "x": 1450,
+            "y": 190,
+            "w": 100,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "What is that noise?"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Ambient characters reuse existing NPC art. Directions are optional; neither money nor dialogue gates the main route."
+    },
+    {
+      "id": "market_crossing",
+      "name": "Market crossing",
+      "size": {
+        "w": 960,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "todo_haven_pavement_seamless"
+      },
+      "camera": "follow",
+      "lighting": "Open daylight; warning lights near the service entrance",
+      "spawns": {
+        "from_market": {
+          "x": 85,
+          "y": 270
+        },
+        "from_district": {
+          "x": 865,
+          "y": 270
+        },
+        "from_yard": {
+          "x": 680,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "todo_haven_day_skyline",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": true
+        },
+        {
+          "sprite": "todo_haven_crossing_facades",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": true
+        }
+      ],
+      "props": [
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 680,
+            "y": 195
+          },
+          "w": 90,
+          "h": 115,
+          "label": "service door",
+          "solid": false
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 440,
+            "y": 202
+          },
+          "w": 36,
+          "h": 70,
+          "label": "warning beacon",
+          "solid": false
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 825,
+            "y": 201
+          },
+          "w": 20,
+          "h": 42,
+          "label": "bollard",
+          "solid": true
+        }
+      ],
+      "exits": [
+        {
+          "id": "crossing_to_market",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "market_row",
+          "to_spawn": "from_crossing",
+          "kind": "edge"
+        },
+        {
+          "id": "crossing_to_district",
+          "area": {
+            "x": 920,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "diner_district",
+          "to_spawn": "from_crossing",
+          "kind": "edge",
+          "locked_if": {
+            "not_flag": "l1_crossing_clear"
+          },
+          "locked_bark": "Not while that thing is loose."
+        },
+        {
+          "id": "crossing_to_yard",
+          "area": {
+            "x": 645,
+            "y": 190,
+            "w": 70,
+            "h": 38
+          },
+          "to_room": "service_yard",
+          "to_spawn": "from_crossing",
+          "kind": "door",
+          "locked_if": {
+            "not_flag": "l1_crossing_clear"
+          },
+          "locked_bark": "Not while that thing is loose."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "crossing_checkpoint",
+          "area": {
+            "x": 45,
+            "y": 190,
+            "w": 100,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "checkpoint": true
+            }
+          ]
+        },
+        {
+          "id": "crossing_fight",
+          "area": {
+            "x": 195,
+            "y": 190,
+            "w": 90,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "That thing is going to hurt somebody."
+              }
+            },
+            {
+              "bark": {
+                "speaker": "narrator",
+                "text": "Watch for the charge. Dodge, then strike when it stalls."
+              }
+            },
+            {
+              "start_encounter": "first_drone"
+            }
+          ],
+          "if": {
+            "not_flag": "l1_crossing_clear"
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "first_drone",
+          "auto_start": false,
+          "lock_room": true,
+          "waves": [
+            {
+              "spawns": [
+                {
+                  "enemy_type": "construct_drone",
+                  "pos": {
+                    "x": 590,
+                    "y": 270,
+                    "z": 40
+                  },
+                  "enter_from": "here"
+                }
+              ]
+            }
+          ],
+          "on_clear": [
+            {
+              "set_flag": "l1_crossing_clear"
+            },
+            {
+              "add_marks": 4
+            },
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Okay. Now I am definitely late."
+              }
+            }
+          ],
+          "notes": "One drone alone; existing tell, charge and recovery. Keep central floor clear. Reward once; persist clear flag across visits."
+        }
+      ],
+      "notes": "Return spawn from yard is below its door rectangle. If KO, reset the incomplete encounter and rearm its trigger."
+    },
+    {
+      "id": "service_yard",
+      "name": "Service yard",
+      "size": {
+        "w": 800,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "todo_haven_pavement_seamless"
+      },
+      "camera": "follow",
+      "lighting": "Flat daylight; service pipes and vents",
+      "spawns": {
+        "from_crossing": {
+          "x": 80,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "todo_haven_day_skyline",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": true
+        },
+        {
+          "sprite": "todo_haven_service_wall",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": true
+        }
+      ],
+      "props": [
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 215,
+            "y": 207
+          },
+          "w": 120,
+          "h": 75,
+          "label": "stacked delivery totes",
+          "solid": true
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 680,
+            "y": 195
+          },
+          "w": 56,
+          "h": 90,
+          "label": "maintenance panel",
+          "solid": false
+        }
+      ],
+      "exits": [
+        {
+          "id": "yard_to_crossing",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "market_crossing",
+          "to_spawn": "from_yard",
+          "kind": "edge"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "yard_checkpoint",
+          "area": {
+            "x": 42,
+            "y": 190,
+            "w": 100,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "checkpoint": true
+            }
+          ]
+        },
+        {
+          "id": "yard_fight",
+          "area": {
+            "x": 175,
+            "y": 190,
+            "w": 70,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Of course there are more."
+              }
+            },
+            {
+              "start_encounter": "yard_drones"
+            }
+          ],
+          "if": {
+            "not_flag": "l1_yard_clear"
+          }
+        }
+      ],
+      "encounters": [
+        {
+          "id": "yard_drones",
+          "auto_start": false,
+          "lock_room": true,
+          "waves": [
+            {
+              "spawns": [
+                {
+                  "enemy_type": "construct_drone",
+                  "pos": {
+                    "x": 490,
+                    "y": 235,
+                    "z": 40
+                  },
+                  "enter_from": "here"
+                },
+                {
+                  "enemy_type": "construct_drone",
+                  "pos": {
+                    "x": 640,
+                    "y": 305,
+                    "z": 40
+                  },
+                  "enter_from": "here"
+                }
+              ]
+            }
+          ],
+          "on_clear": [
+            {
+              "set_flag": "l1_yard_clear"
+            },
+            {
+              "add_marks": 6
+            },
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Someone should really fix these."
+              }
+            }
+          ],
+          "notes": "Optional branch after mandatory solo fight. Two drones, offset in depth; stagger their initial tells if simultaneous charges prove unfair. Reward once."
+        }
+      ],
+      "notes": "Backtrack to the crossing to continue; no unique story content or required item here."
+    },
+    {
+      "id": "diner_district",
+      "name": "Diner district",
+      "size": {
+        "w": 1280,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "todo_haven_pavement_seamless"
+      },
+      "camera": "follow",
+      "lighting": "Warmer sunlight; quieter side street",
+      "spawns": {
+        "from_crossing": {
+          "x": 90,
+          "y": 270
+        },
+        "from_diner": {
+          "x": 1180,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "todo_haven_day_skyline",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": true
+        },
+        {
+          "sprite": "todo_haven_diner_exteriors",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": true
+        }
+      ],
+      "props": [
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 310,
+            "y": 205
+          },
+          "w": 110,
+          "h": 42,
+          "label": "bench",
+          "solid": true
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 680,
+            "y": 210
+          },
+          "w": 80,
+          "h": 55,
+          "label": "street tree planter",
+          "solid": true
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 1120,
+            "y": 193
+          },
+          "w": 160,
+          "h": 130,
+          "label": "diner window and entrance",
+          "solid": false
+        }
+      ],
+      "npcs": [
+        {
+          "id": "diner_patron_outside",
+          "character": "dreadlocks_guy",
+          "pos": {
+            "x": 865,
+            "y": 240
+          },
+          "anim": "idle",
+          "barks": [
+            "Best coffee on this block. Not saying much."
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "district_to_crossing",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "market_crossing",
+          "to_spawn": "from_district",
+          "kind": "edge"
+        },
+        {
+          "id": "district_to_diner",
+          "area": {
+            "x": 1240,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "diner",
+          "to_spawn": "from_district",
+          "kind": "door"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "diner_reassurance",
+          "area": {
+            "x": 930,
+            "y": 190,
+            "w": 150,
+            "h": 150
+          },
+          "once": true,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "There it is. Just act normal."
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Breathing space after the fight. No eldritch hazards or forced Sanity loss."
+    },
+    {
+      "id": "diner",
+      "name": "The diner",
+      "size": {
+        "w": 800,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_dinerfloor_01"
+      },
+      "camera": "fixed",
+      "lighting": "Warm booth lights; morning sun through windows",
+      "spawns": {
+        "from_district": {
+          "x": 80,
+          "y": 275
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_diner_interior_01",
+          "atlas": "haven_kit_atlas",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Diner back wall composed at runtime from recipe haven_diner_interior_01: kitchen pass, back bar, neon, street windows."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_diner_counter_01",
+          "pos": {
+            "x": 330,
+            "y": 200
+          },
+          "w": 300,
+          "h": 70,
+          "label": "counter",
+          "solid": true,
+          "atlas": "haven_kit_atlas"
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 170,
+            "y": 220
+          },
+          "w": 116,
+          "h": 75,
+          "label": "empty booth",
+          "solid": true
+        },
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 610,
+            "y": 200
+          },
+          "w": 150,
+          "h": 80,
+          "label": "Chuck booth backdrop",
+          "solid": false
+        }
+      ],
+      "npcs": [
+        {
+          "id": "chuck_at_booth",
+          "character": "chuck",
+          "pos": {
+            "x": 610,
+            "y": 255
+          },
+          "anim": "idle",
+          "facing": "left"
+        },
+        {
+          "id": "diner_customer",
+          "character": "tattoo_guy",
+          "pos": {
+            "x": 380,
+            "y": 306
+          },
+          "anim": "idle",
+          "barks": [
+            "Can I get a refill?"
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "id": "diner_to_district",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "diner_district",
+          "to_spawn": "from_diner",
+          "kind": "door"
+        }
+      ],
+      "notes": "[CANON?] Exact diner conversation and next story beat not supplied. Chuck uses a standing placeholder until seated art exists. No new revelations. Completion flag is set through dialogue.",
+      "triggers": [
+        {
+          "id": "l1_reach_booth",
+          "area": {
+            "x": 545,
+            "y": 232,
+            "w": 130,
+            "h": 60
+          },
+          "once": true,
+          "effects": [
+            {
+              "set_flag": "l1_met_chuck"
+            },
+            {
+              "end_level": "level2_breakfast"
+            }
+          ],
+          "notes": "Level 1 ends at Chuck's booth; Level 2 opens the authored breakfast scene (diner_sunday_breakfast) at its arrival node."
+        }
+      ]
+    }
+  ],
+  "new_ids": {
+    "flags": [
+      "l1_crossing_clear",
+      "l1_yard_clear",
+      "l1_met_chuck"
+    ],
+    "characters": {
+      "chuck": "Chuck Brewer, Evan’s father and a detective. Seated booth pose preferred; temporary standing placeholder."
+    }
+  },
+  "notes": "Draft adaptation, not new novel canon. No countdown. Starting money/inventory omitted deliberately pending Alex-to-Evan persistence policy. Basic combo and dash available; powers disabled for whole level. No enemy stats authored. Art placeholders and todo backgrounds require mapping. Completion uses a flag plus an explicit todo until next level ID is assigned."
+}

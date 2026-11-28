@@ -33,7 +33,7 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 2. **Author** — give ChatGPT the template + current gpt-pack; it fills it in.
 3. **Drop** — save ChatGPT's output into `inbox/` (or attach it to Claude).
 4. **Integrate** — Claude files it, sets stats from the rules, cuts art, updates flags + tracker.
-5. **Check** — `python tools/validate.py`, then playtest.
+5. **Check** — `python tools/validate.py`, `python tools/build_bundle.py`, then playtest.
 6. **Sync** — `python tools/build_registry.py`, rebuild the gpt-pack, re-upload it to ChatGPT.
 
 ## Commands
@@ -41,6 +41,7 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 python tools/new.py <character|npc|enemy|item|ability|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
 python tools/validate.py            # consistency check (add --strict, --todos)
 python tools/build_registry.py      # regenerate build/registry.json
+python tools/build_bundle.py        # regenerate build/bundle/bundle.js (what the engine loads)
 ```
 
 ## Conventions

@@ -1,6 +1,6 @@
 # Level 2: Breakfast with Dad (`level2_breakfast`)
 
-**Files to move in:** prototype artifact constants L2/L2DLG + diner_scene_integration.zip
+**Files to move in:** ~~prototype artifact constants L2/L2DLG~~ (moved in: level + dialogue JSON below) + diner_scene_integration.zip
 - `level2_breakfast.level.json` → this folder
 - `*.dialogue.json` → `dialogue/`
 - `*.scene.txt` (authored scenes) → `scenes/`
