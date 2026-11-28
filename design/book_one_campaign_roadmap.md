@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.8. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.9. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -153,7 +153,7 @@ A2–A4 ordering is provisional pending chapter mapping; Rainoc's instruction ca
 
 ### Path B — Alex and Rose
 
-Identity: survival, infiltration, opportunism and scarce resources. No third playable party member before Kantsville. Yarth is a recurring tutorial presence and reconnaissance asset, not a normal playable character. Rose supplies Lockpick, Stealth, Firearms and Blades; Alex supplies shared warlock utilities and his individual Shadow, Time and Eldritch manifestations.
+Identity: survival, infiltration, opportunism and scarce resources. No third playable party member before Kantsville. Yarth is a recurring tutorial presence and reconnaissance asset, not a normal playable character. Rose becomes playable at the opening of B2 and supplies Lockpick, Stealth, Firearms and Blades thereafter; Alex supplies shared warlock utilities and his individual Shadow, Time and Eldritch manifestations.
 
 #### B0 — Imperial arrival (cinematic only)
 
@@ -178,13 +178,15 @@ Alex and the injured Rose reach the Empire using their stolen airship, which the
 
 Implementation proposals: stage the bandits as one multi-enemy boss encounter, with a readable tutorial transition and a nonlethal scripted damage event that works regardless of entry HP. Provide enough opportunity to use Devour to recover without requiring a particular optional Art build. Exact health change, enemy count, phases, resource balance, retry behavior and tutorial controls are not yet decided. Do not unlock Devour in an earlier encounter.
 
-#### B2 — Through hostile territory
+#### B2 — Second village (approved area premise; boss TBD)
 
-- Main objective: cross a settlement or controlled route without attracting unnecessary attention.
-- Gameplay proposal: Rose's infiltration, Alex's Telepathy/Telekinesis, direct combat as an alternative where appropriate, and Yarth scouting potential routes.
-- Optional: a hidden passage, unusual NPC or small cache revealed by a Yarth observation.
-- Encounter design: enemies that reward movement, quick attacks and positioning rather than tanking.
-- Exit: route forward opened.
+- Entry: after the bandit encounter, Yarth continues guiding Alex and Rose toward Evan. They reach the next Imperial village.
+- Opening character scene: Alex feels horrible about the bandits and thinks he is a monster. He tells Rose she should go, all but apologizes, and gives her the gun. Instead of leaving, Rose offers him a partnership. She recognizes that he is not a bad person despite his intimidating front.
+- Confirmed recruitment: returning Rose's gun unlocks her as a playable party member alongside Alex. Do not allow her to fight in B1. Her precise injury/recovery mechanics remain TBD.
+- Main objectives: earn enough money and obtain enough supplies to continue their journey. The exact money threshold, supplies, economy and acquisition methods are not decided.
+- Gameplay opportunities (proposed): village jobs, optional discoveries through Yarth, and introductory opportunities to use Rose's combat and utility abilities. No specific side quest or encounter is approved yet.
+- Gatelock boss: unassigned. This is a required main-area gate, but the boss identity, location, motivation and mechanics are open.
+- Exit: complete the supply/money objectives and resolve the mandatory boss gate; precise ordering and transition TBD.
 
 #### B3 — Hunger and the cost of power
 
@@ -296,6 +298,6 @@ Open content questions: exact chapter-to-level mapping and cross-cut order; firs
 
 ## Next design pass
 
-Current collaborative design focus: Alex and Rose's first three Act II areas and their mandatory gate bosses, followed by the equivalent first-three-area design for the other routes. The three confirmed end-of-act bosses remain fixed. B1 and its bandit gatelock are approved. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: switch to Evan's first Act II area in Couronne. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
