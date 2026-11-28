@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.7, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.11 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.8, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.12 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -33,20 +33,29 @@ Haven contains **exactly one boss**. The hangar approach has regular constructs,
 
 ## Area-gate coverage
 
-The main campaign is boss-gated. A planning block in the roadmap is not automatically a distinct area: several blocks can share one boss. The table below tracks coverage without inventing a mandatory boss for every scene.
+Act II has four synchronized parts, with one required area gate per group per part. Part 1 follows Evan → Sophetia → Alex. In Parts 2–4, the player can freely switch between unfinished groups and clear their bosses in any order. Completing a group's gate forces a switch to an unfinished group; the next part unlocks only after all three gates in the current part are cleared. Part 4 completion opens Act III. Exact switching UI, locations, combat restrictions and persistence details remain to be designed.
+
+| Act II stage | Evan | Sophetia | Alex | Shared progression |
+|---|---|---|---|---|
+| Part 1 | B02 Tulio | B11 Giant spider baby | B10 Bandit group | Fixed order; all three required |
+| Part 2 | Unassigned | Unassigned | Unassigned (second village approved) | Any clear order; all three required |
+| Part 3 | Unassigned | Unassigned | Unassigned | Any clear order; all three required |
+| Part 4 | B07 Four-armed serpentine abomination | B09 Gareth | B08 Father Emilio | Any clear order; all three required before Act III |
+
+Six of the twelve required Act II route gates are confirmed; six remain unassigned. Optional bosses do not satisfy the shared stage gate. The detailed planning blocks below are content ideas, not additional numbered stages. Several blocks can form one part's area.
 
 | Act / route | Area or planning block | Existing gate / candidate | Coverage / decision |
 |---|---|---|---|
 | I — Haven | Entire introductory city arc | B01 | Covered; exactly one boss |
 | II — A | A1 Couronne: ship, docks, city escape | B02 | Covered; Veraken joins traveling group; cinematic ritual defeat before Tulio |
 | II — A | A2 after Couronne | None assigned | Area and gate TBD; finding Veraken now takes place in A1 |
-| II — A | A3 Rainoc's lessons | P01 | Candidate only; could be a training encounter, not a boss |
-| II — A | A4 investigation / experimentation | P02; B07 route finale | Final gate confirmed; intermediate gate and exact arena TBD |
+| II — A | A3 Rainoc's lessons (draft content) | P01 | Part 3 gate unassigned; training candidate may not be a boss |
+| II — A | Part 4 finale / draft A4 content | B07 | Final gate confirmed; exact arena TBD; P02 remains an unassigned candidate |
 | II — B (Alex/Rose) | B1 village, forest and farms | B10 | Covered; starts after both Couronne first areas; Rose cannot fight |
 | II — B | B2 second village | None assigned | Area premise confirmed; mandatory boss TBD. Rose becomes playable after Alex returns her gun; earn money and gather supplies. |
-| II — B | B3 hunger / B4 medicine / B5 arrival | B08 route finale | Father Emilio confirmed; intermediate gates and precise placement TBD |
+| II — B | Part 3 and Part 4 (draft hunger / medicine / arrival blocks) | B08 Part 4 finale | Part 3 gate unassigned; Father Emilio confirmed for Part 4; precise placement TBD |
 | II — C (Gretta, Tulio, Sophetia) | C1 Couronne: city overrun | B11 | Covered; Gretta opens, Tulio joins, Sophetia rejoins, giant spider baby gates completion |
-| II — C (Sophetia/Tulio/Gretta) | C2 garrison / C3 disturbance / C4 finding Alex | P04; B09 route finale | Gareth confirmed; intermediate gates TBD; garrison access normally friendly to Sophetia |
+| II — C (Sophetia/Tulio/Gretta) | Parts 2–4 (draft garrison / disturbance / finding Alex blocks) | P04 candidate; B09 Part 4 finale | Parts 2 and 3 gates unassigned; Gareth confirmed for Part 4; garrison access normally friendly to Sophetia |
 | III — Convergence | Kantsville | B03; B07 at convergence boundary | Rainoc confirmed; serpentine abomination is Evan's Act II finale, not an additional Act III boss |
 | IV — United party | Pursuit of Rainoc | None assigned | Design required regional gates as area boundaries are set |
 | V — United party / story-controlled | Precursor city | B04 | Covered; additional earlier regional gates TBD |
@@ -123,6 +132,6 @@ Keep numerical stats in master engine data, not this sheet. Register approved co
 
 ## Current priorities
 
-Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. The route finales B07–B09 are already decided. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
+Next authoring pass: develop the post-Couronne areas. Evan's A1 and Sophetia's C1 are approved; the Couronne ritual is cinematic only, and B11 gates C1. Alex's first area is approved; the second village and Rose's recruitment are approved but its gate boss and later area remain open. P03 is an unassigned candidate, not a selected B2 boss. The route finales B07–B09 are confirmed as the three Part 4 gates; fill all six Part 2 and Part 3 slots next. Alex unlocks Devour in his first area's confirmed bandit boss (B10); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
-Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the exact cross-route order, arena locations and fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
+Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the player selects the cross-route clear order in Parts 2–4; arena locations and unspecified fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
