@@ -162,14 +162,8 @@ const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt from the blond-
 const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck'};
 const CHARNAME={diner_server:'Server',white_jacket_guy:'Commuter',phone_girl:'Girl on her phone',marlowe:'Pedestrian',blue_hair_girl:'Girl with blue hair',white_cap_guy:'Guy in a white cap',dreadlocks_guy:'Guy with dreadlocks',tattoo_guy:'Guy with tattoos',chuck:'Dad'};
 const ROOMSTYLE={residential_street:{d:'res',grid:[0,1]},market_row:{d:'mkt',grid:[1,1]},market_crossing:{d:'cross',grid:[2,1]},service_yard:{d:'yard',grid:[2,0]},diner_district:{d:'dist',grid:[3,1]},diner:{d:'diner',grid:[4,1]}};
-// placeholder label -> prop-board cells [row,col,dx,dy], drawing scale, optional block height / pole / wall offset
-const PROPMAP={'apartment entrance':{parts:[[3,1]],s:.95},'recycling kiosk':{parts:[[0,1]],s:.6},'transit display':{parts:[[0,3]],s:.45,pole:52},
- 'planter':{parts:[[0,2]],s:.65,h:30},'produce kiosk':{parts:[[0,4]],s:.6},'automated vending machine':{parts:[[1,0]],s:.5},'food stall':{parts:[[1,1]],s:.7},
- 'delivery crates':{parts:[[1,2,-22,0],[2,1,22,0]],s:.5,h:38,w:88},'service door':{parts:[[3,2]],s:.95},'warning beacon':{parts:[[1,3]],s:.6,beacon:1},
- 'bollard':{parts:[[1,4]],s:.45},'stacked delivery totes':{parts:[[1,2,-24,0],[2,1,22,0],[1,2,-2,38]],s:.5,w:96},
- 'maintenance panel':{parts:[[2,0]],s:.55,lift:34},'bench':{parts:[[0,0]],s:.62,h:22},'street tree planter':{parts:[[2,2]],s:.8,h:30},
- 'diner window and entrance':{parts:[[3,3]],s:.95},'counter':{block:'counter',h:46,parts:[[3,0,-60,46]],s:.45},'empty booth':{parts:[[2,3]],s:.6,h:30},
- 'Chuck booth backdrop':{parts:[]},'jukebox':{parts:[],h:70}};
+// master: content/props.json (injected by tools/build_prototype.py). placeholder label -> prop-board cells [row,col,dx,dy], drawing scale, optional block height / pole / wall offset
+const PROPMAP={"apartment entrance":{"parts":[[3,1]],"s":0.95},"recycling kiosk":{"parts":[[0,1]],"s":0.6},"transit display":{"parts":[[0,3]],"s":0.45,"pole":52},"planter":{"parts":[[0,2]],"s":0.65,"h":30},"produce kiosk":{"parts":[[0,4]],"s":0.6},"automated vending machine":{"parts":[[1,0]],"s":0.5},"food stall":{"parts":[[1,1]],"s":0.7},"delivery crates":{"parts":[[1,2,-22,0],[2,1,22,0]],"s":0.5,"h":38,"w":88},"service door":{"parts":[[3,2]],"s":0.95},"warning beacon":{"parts":[[1,3]],"s":0.6,"beacon":1},"bollard":{"parts":[[1,4]],"s":0.45},"stacked delivery totes":{"parts":[[1,2,-24,0],[2,1,22,0],[1,2,-2,38]],"s":0.5,"w":96},"maintenance panel":{"parts":[[2,0]],"s":0.55,"lift":34},"bench":{"parts":[[0,0]],"s":0.62,"h":22},"street tree planter":{"parts":[[2,2]],"s":0.8,"h":30},"diner window and entrance":{"parts":[[3,3]],"s":0.95},"counter":{"block":"counter","h":46,"parts":[[3,0,-60,46]],"s":0.45},"empty booth":{"parts":[[2,3]],"s":0.6,"h":30},"Chuck booth backdrop":{"parts":[]},"jukebox":{"parts":[],"h":70}};
 function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const cx=jx(pr.pos.x),zf=jz(pr.pos.y);
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=m.h||Math.round((sh+(m.pole||0))*.85)||40;if(ef){sw=ef.w;sh=ef.h}

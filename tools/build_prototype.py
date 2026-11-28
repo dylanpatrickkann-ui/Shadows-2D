@@ -4,7 +4,7 @@
 Usage:  python tools/build_prototype.py
 
 1. Reads engine/prototype/index.code.html.
-2. Replaces each constant listed in tools/proto_map.py (L1, L1DLG, L2, L2DLG, META, HENV, HKIT)
+2. Replaces each constant listed in tools/proto_map.py (L1, L1DLG, L2, L2DLG, META, HENV, HKIT, PROPMAP)
    with the current master file(s): content/levels/... and art/atlases/prototype/...
    So: edit the level/dialogue JSON in content/, not the copy inside the engine.
 3. Replaces every "@asset:<path>" with that file as a base64 data URL.

@@ -8,7 +8,7 @@
 | `prototype/index.code.html` | The engine code with images replaced by `@asset:` refs. Edit this. |
 
 Data the engine embeds comes from master files (see `tools/proto_map.py`):
-levels and dialogue in `content/levels/`, atlas frame data in `art/atlases/prototype/*.json`,
+levels and dialogue in `content/levels/`, prop drawing recipes (`PROPMAP`) in `content/props.json`, atlas frame data in `art/atlases/prototype/*.json`,
 images in `art/atlases/prototype/*.png`.
 
 ```

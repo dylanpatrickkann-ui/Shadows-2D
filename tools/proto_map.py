@@ -13,4 +13,5 @@ MAP = {
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),
     "HENV": ("file", "art/atlases/prototype/haven_env.json"),
     "HKIT": ("file", "art/atlases/prototype/haven_kit.json"),
+    "PROPMAP": ("file", "content/props.json"),
 }

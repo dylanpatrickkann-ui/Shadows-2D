@@ -78,7 +78,7 @@ def main():
 
     for p in sorted(C.rglob("*.json")):
         rel = p.relative_to(ROOT)
-        if p.name.startswith("_") or p.name == "flags.json":
+        if p.name.startswith("_") or p.name in ("flags.json", "props.json"):
             continue
         parts = p.name.split(".")
         if len(parts) < 3 or parts[-2] not in TYPES:
