@@ -1,6 +1,6 @@
 # Book One — Boss design tracker
 
-Status: v0.2, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.6 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
+Status: v0.3, working design sheet. Companion to [Book One campaign roadmap](book_one_campaign_roadmap.md) (v0.7 companion revision). Tracks encounter placement and progression requirements, not combat statistics or registered engine content.
 
 ## Classification
 
@@ -19,7 +19,7 @@ Nine confirmed encounters: one in Haven, four in Act II (including all three rou
 |---|---|---|---|---|---|---|---|
 | B01 | I — Haven | Road to the Blue Rose | Powerful security construct | Haven machine | Gatelock | Defeat; immediately trigger Xeras cutscene and party split. Sophetia escape follows. | Confirmed |
 | B02 | II — A (Evan/Emera) | Couronne | Tulio | Narrative opponent; wind mage / duelist | Gatelock | Resolve Evan's fight during escape; escape opens Path C. Preserve Tulio's later playability. Exact fight outcome TBD. | Confirmed |
-| B07 | II — A (Evan/Emera/Veraken) | Final approach to Kantsville / convergence boundary; exact arena TBD | Four-armed serpentine abomination | Mist creature | Gatelock — route finale | Resolve the abomination encounter; complete Evan's Act II route. Replaces the spider creature from the older manuscript. | Confirmed |
+| B07 | II — A (Evan/Emera/Veraken) | Final approach to Kantsville / convergence boundary; exact arena TBD | Four-armed serpentine abomination | Mist creature | Gatelock — route finale | Defeat the abomination; immediately trigger Veraken's first Chain manifestation cutscene and unlock his Faith (Chain) tree. Complete Evan's Act II route. Replaces the older spider creature. | Confirmed |
 | B08 | II — B (Alex/Rose) | Final area of Alex's route; exact location TBD | Father Emilio | Imperial Chainer priest / witch hunter | Gatelock — route finale | Resolve confrontation with Emilio, who is searching for Alex; complete Alex's Act II route. Exact outcome TBD. | Confirmed |
 | B09 | II — C (Sophetia/Tulio/Gretta) | Imperial refugee route toward Kantsville; exact arena TBD | Gareth | Haven warlock | Gatelock — route finale | Stop the raid on Imperial refugees fleeing to Kantsville; Gareth summons minor abominations throughout the fight. Complete Sophetia's Act II route. Exact outcome TBD. | Confirmed |
 | B03 | III — Convergence | Kantsville | Rainoc (first confrontation) | Narrative opponent | Gatelock — scripted loss | Player loses; Yarth intervenes. Continue story, not ordinary game over. | Confirmed |
@@ -63,7 +63,7 @@ These are existing roadmap directions or refinements, not accepted roster entrie
 
 Confirmed: the four-armed serpentine abomination replaces the previous manuscript's spider creature. Father Emilio is a Chainer priest and witch hunter searching for Alex. Gareth is a Haven warlock leading a raid on Imperial refugees fleeing to Kantsville, and summons minor abominations throughout the fight.
 
-Proposed encounter identities, not locked mechanics: the serpent tests positioning and reading multi-limb attacks; Emilio tests a warlock's response to Faith-based suppression and restraint; Gareth tests target prioritization and fighting a summoner while protecting civilians if the scene supports it. Preserve normal Mist allegiance rules: establish the serpent's targets and why Evan must intervene; do not automatically make it hostile to warlocks. Exact outcomes, phases, counters, summon limits, and any civilian-protection failure condition remain open. Do not require Veraken's still-locked Chain, or any optional Arts.
+Proposed encounter identities, not locked mechanics: the serpent tests positioning and reading multi-limb attacks; Emilio tests a warlock's response to Faith-based suppression and restraint; Gareth tests target prioritization and fighting a summoner while protecting civilians if the scene supports it. Preserve normal Mist allegiance rules: establish the serpent's targets and why Evan must intervene; do not automatically make it hostile to warlocks. The serpent's defeat and resulting Chain unlock are confirmed; remaining outcomes, phases, counters, summon limits, and any civilian-protection failure condition remain open. Do not require Veraken's still-locked Chain, or any optional Arts.
 
 ## Optional boss development
 
@@ -98,5 +98,7 @@ Once a candidate is approved, add or update its tracker row and create an indivi
 Keep numerical stats in master engine data, not this sheet. Register approved content through the existing workflow and TRACKER.csv; this design sheet does not itself register anything.
 
 ## Current priorities
+
+Next authoring pass: Alex and Rose's first three Act II areas and their gatelock bosses; then Evan's and Sophetia's equivalent areas. The route finales B07–B09 are already decided. Alex unlocks Devour in his initial bandit combat (not yet a designated boss); Evan unlocks Precognition while escaping Tulio's ship, using it to avoid obstacles while sneaking. Preserve these unlocks when placing the earlier bosses.
 
 Establish B01's design first, then map intermediate Act II area boundaries and assign remaining gates. All three Act II final bosses are confirmed; the exact cross-route order, arena locations and fight resolutions remain to be mapped. Develop optional bosses alongside their discovery quests. Preserve the confirmed final sequence, with no boss inserted between Alex and Yarth or after Yarth in Book One.
