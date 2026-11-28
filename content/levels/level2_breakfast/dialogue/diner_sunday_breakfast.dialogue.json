@@ -1,0 +1,731 @@
+{
+  "id": "diner_sunday_breakfast",
+  "format": "shadows2d.dialogue/1",
+  "title": "Sunday breakfast (diner booth, 11:53 a.m.)",
+  "speakers": {
+    "chuck": {
+      "name": "Chuck",
+      "character": "chuck"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "waitress": {
+      "name": "Waitress",
+      "character": "diner_server"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "if": {
+        "flag": "diner_breakfast_completed"
+      },
+      "node": "repeat"
+    },
+    {
+      "node": "arrival"
+    }
+  ],
+  "nodes": {
+    "arrival": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan arrives at the booth. Chuck is already eating.*",
+        "*Evan’s mouth tastes stale, and the ceiling fan makes a faint, persistent squeal.*"
+      ],
+      "next": "arrival__2"
+    },
+    "arrival__2": {
+      "speaker": "chuck",
+      "lines": [
+        "What time is it?"
+      ],
+      "choices": [
+        {
+          "text": "Eleven fifty-three. The train broke down.",
+          "next": "arrival_explanation"
+        },
+        {
+          "text": "I know. I’m late.",
+          "next": "arrival_admission"
+        },
+        {
+          "text": "Good morning to you, too.",
+          "next": "arrival_jab"
+        }
+      ]
+    },
+    "arrival_explanation": {
+      "speaker": "chuck",
+      "lines": [
+        "Just sit down, Evan."
+      ],
+      "next": "arrival_explanation__2"
+    },
+    "arrival_explanation__2": {
+      "speaker": "evan",
+      "lines": [
+        "I’m trying to tell you what happened."
+      ],
+      "next": "arrival_explanation__3"
+    },
+    "arrival_explanation__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck slowly cuts another piece of sausage.*"
+      ],
+      "next": "arrival_explanation__4"
+    },
+    "arrival_explanation__4": {
+      "speaker": "chuck",
+      "lines": [
+        "Sit down."
+      ],
+      "next": "night"
+    },
+    "arrival_admission": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck sighs.*"
+      ],
+      "next": "arrival_admission__2"
+    },
+    "arrival_admission__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Just sit down."
+      ],
+      "next": "arrival_admission__3"
+    },
+    "arrival_admission__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan edges into the booth.*"
+      ],
+      "next": "night"
+    },
+    "arrival_jab": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck looks up from his plate.*"
+      ],
+      "next": "arrival_jab__2"
+    },
+    "arrival_jab__2": {
+      "speaker": "chuck",
+      "lines": [
+        "It was morning when I got here."
+      ],
+      "next": "arrival_jab__3"
+    },
+    "arrival_jab__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan slides into the booth.*"
+      ],
+      "next": "night"
+    },
+    "night": {
+      "speaker": "chuck",
+      "lines": [
+        "How was your night?"
+      ],
+      "next": "night__2"
+    },
+    "night__2": {
+      "speaker": "evan",
+      "lines": [
+        "Good."
+      ],
+      "next": "night__3"
+    },
+    "night__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck loads a slice of toast with egg. He says nothing.*",
+        "*The ceiling fan squeals.*"
+      ],
+      "choices": [
+        {
+          "text": "I’m sorry, all right? It was the train.",
+          "next": "night_explanation"
+        },
+        {
+          "text": "Are you going to say something?",
+          "next": "night_confrontation"
+        },
+        {
+          "text": "*Pick up the menu.*",
+          "next": "order"
+        }
+      ]
+    },
+    "night_explanation": {
+      "speaker": "evan",
+      "lines": [
+        "It broke down. My bad. It wasn’t exactly like I was—"
+      ],
+      "next": "night_explanation__2"
+    },
+    "night_explanation__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Evan. Just order something."
+      ],
+      "next": "order"
+    },
+    "night_confrontation": {
+      "speaker": "chuck",
+      "lines": [
+        "What would you like me to say?"
+      ],
+      "next": "night_confrontation__2"
+    },
+    "night_confrontation__2": {
+      "speaker": "evan",
+      "lines": [
+        "Forget it."
+      ],
+      "next": "night_confrontation__3"
+    },
+    "night_confrontation__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck taps the menu.*"
+      ],
+      "next": "night_confrontation__4"
+    },
+    "night_confrontation__4": {
+      "speaker": "chuck",
+      "lines": [
+        "Order something."
+      ],
+      "next": "order"
+    },
+    "order": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan looks at the menu without reading it.*"
+      ],
+      "next": "order__2"
+    },
+    "order__2": {
+      "speaker": "evan",
+      "lines": [
+        "I’ll just have a burger."
+      ],
+      "next": "order__3"
+    },
+    "order__3": {
+      "speaker": "chuck",
+      "lines": [
+        "All right."
+      ],
+      "next": "order__4"
+    },
+    "order__4": {
+      "speaker": "narrator",
+      "lines": [
+        "*He checks his watch.*"
+      ],
+      "next": "order__5"
+    },
+    "order__5": {
+      "speaker": "chuck",
+      "lines": [
+        "You’re going to have to eat quickly. I was hoping we could head out at twelve, but—"
+      ],
+      "choices": [
+        {
+          "text": "I said I was sorry.",
+          "next": "lateness_defense"
+        },
+        {
+          "text": "Where are we going?",
+          "next": "lateness_question"
+        },
+        {
+          "text": "*Keep reading the menu.*",
+          "next": "lateness_silence"
+        }
+      ]
+    },
+    "lateness_defense": {
+      "speaker": "chuck",
+      "lines": [
+        "And yet you’re late. Again."
+      ],
+      "next": "lateness_defense__2"
+    },
+    "lateness_defense__2": {
+      "speaker": "evan",
+      "lines": [
+        "I—"
+      ],
+      "next": "lateness_defense__3"
+    },
+    "lateness_defense__3": {
+      "speaker": "chuck",
+      "lines": [
+        "I don’t want to hear it. You got in at three last night."
+      ],
+      "next": "reflection"
+    },
+    "lateness_question": {
+      "speaker": "chuck",
+      "lines": [
+        "We’ll talk about it after you order."
+      ],
+      "next": "lateness_question__2"
+    },
+    "lateness_question__2": {
+      "speaker": "evan",
+      "lines": [
+        "You could’ve told me we had somewhere to be."
+      ],
+      "next": "lateness_question__3"
+    },
+    "lateness_question__3": {
+      "speaker": "chuck",
+      "lines": [
+        "You could’ve been here on time. You got in at three last night."
+      ],
+      "next": "reflection"
+    },
+    "lateness_silence": {
+      "speaker": "chuck",
+      "lines": [
+        "You got in at three last night."
+      ],
+      "next": "lateness_silence__2"
+    },
+    "lateness_silence__2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan stops turning the page.*"
+      ],
+      "next": "reflection"
+    },
+    "reflection": {
+      "speaker": "narrator",
+      "lines": [
+        "*Three? Evan can’t remember anything past one.*",
+        "*Chuck flags down the waitress. Evan orders a cheeseburger, fries, and a Speed Cola.*",
+        "*Once she leaves, Evan tilts the napkin dispenser toward himself.*"
+      ],
+      "next": "reflection__2"
+    },
+    "reflection__2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Pink, sunken eyes. Pale skin. A cut on the tip of his nose.*",
+        "*He remembers a brief flash of leaning down to do a line.*"
+      ],
+      "next": "reflection__3"
+    },
+    "reflection__3": {
+      "speaker": "chuck",
+      "lines": [
+        "You don’t look good."
+      ],
+      "choices": [
+        {
+          "text": "I’m fine. Just… hungry.",
+          "next": "drinking_question"
+        },
+        {
+          "text": "Thanks.",
+          "next": "drinking_question"
+        },
+        {
+          "text": "*Put the dispenser down.*",
+          "next": "appearance_silence"
+        }
+      ]
+    },
+    "appearance_silence": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan puts the napkin dispenser down.*"
+      ],
+      "next": "drinking_question"
+    },
+    "drinking_question": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck studies him.*"
+      ],
+      "next": "drinking_question__2"
+    },
+    "drinking_question__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Were you drinking at Alex’s? You know that kid is—"
+      ],
+      "choices": [
+        {
+          "text": "No. Definitely not.",
+          "next": "drinking_denied"
+        },
+        {
+          "text": "I had a few.",
+          "next": "drinking_admitted"
+        },
+        {
+          "text": "Can we do this after I eat?",
+          "next": "drinking_evaded"
+        }
+      ]
+    },
+    "drinking_denied": {
+      "speaker": "chuck",
+      "lines": [
+        "Evan. Don’t riddle a sphinx. And don’t bullshit a bullshitter."
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_drinking_denied"
+        }
+      ],
+      "next": "drinking_denied__2"
+    },
+    "drinking_denied__2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan braces his hands against the table. It steadies the room.*"
+      ],
+      "next": "drinking_denied__3"
+    },
+    "drinking_denied__3": {
+      "speaker": "chuck",
+      "lines": [
+        "Just say it. Say you have a hangover."
+      ],
+      "next": "drinking_denied__4"
+    },
+    "drinking_denied__4": {
+      "speaker": "evan",
+      "lines": [
+        "No."
+      ],
+      "next": "drinking_denied__5"
+    },
+    "drinking_denied__5": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck shakes his head.*"
+      ],
+      "next": "afternoon"
+    },
+    "drinking_admitted": {
+      "speaker": "chuck",
+      "lines": [
+        "A few."
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_drinking_admitted"
+        }
+      ],
+      "next": "drinking_admitted__2"
+    },
+    "drinking_admitted__2": {
+      "speaker": "evan",
+      "lines": [
+        "Yes."
+      ],
+      "next": "drinking_admitted__3"
+    },
+    "drinking_admitted__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck’s eyes linger on the cut on Evan’s nose.*"
+      ],
+      "next": "drinking_admitted__4"
+    },
+    "drinking_admitted__4": {
+      "speaker": "chuck",
+      "lines": [
+        "You look like hell."
+      ],
+      "next": "drinking_admitted__5"
+    },
+    "drinking_admitted__5": {
+      "speaker": "evan",
+      "lines": [
+        "I’ve gathered that."
+      ],
+      "next": "afternoon"
+    },
+    "drinking_evaded": {
+      "speaker": "chuck",
+      "lines": [
+        "You think eating is going to make this a different conversation?"
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_drinking_evaded"
+        }
+      ],
+      "next": "drinking_evaded__2"
+    },
+    "drinking_evaded__2": {
+      "speaker": "evan",
+      "lines": [
+        "I think it might keep me from throwing up."
+      ],
+      "next": "drinking_evaded__3"
+    },
+    "drinking_evaded__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck sets down his orange juice.*"
+      ],
+      "next": "afternoon"
+    },
+    "afternoon": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck drums his fingers against the table.*"
+      ],
+      "next": "afternoon__2"
+    },
+    "afternoon__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Do you have work today?"
+      ],
+      "next": "afternoon__3"
+    },
+    "afternoon__3": {
+      "speaker": "evan",
+      "lines": [
+        "No. I don’t work weekends. Remember?"
+      ],
+      "next": "afternoon__4"
+    },
+    "afternoon__4": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck begins to smile. Evan doesn’t like it.*"
+      ],
+      "next": "afternoon__5"
+    },
+    "afternoon__5": {
+      "speaker": "chuck",
+      "lines": [
+        "Great. We’re going to spend the afternoon together."
+      ],
+      "choices": [
+        {
+          "text": "Can’t we just go to a baseball game?",
+          "next": "afternoon_bargain"
+        },
+        {
+          "text": "Is this one of those scared-straight things?",
+          "next": "afternoon_challenge"
+        },
+        {
+          "text": "You could’ve just asked.",
+          "next": "afternoon_opening"
+        }
+      ]
+    },
+    "afternoon_bargain": {
+      "speaker": "chuck",
+      "lines": [
+        "That’s not why we’re spending the afternoon together."
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_afternoon_bargained"
+        }
+      ],
+      "next": "afternoon_bargain__2"
+    },
+    "afternoon_bargain__2": {
+      "speaker": "evan",
+      "lines": [
+        "Right. Of course it isn’t."
+      ],
+      "next": "breakfast"
+    },
+    "afternoon_challenge": {
+      "speaker": "chuck",
+      "lines": [
+        "I—no, Evan. I just…"
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_afternoon_challenged"
+        }
+      ],
+      "next": "afternoon_challenge__2"
+    },
+    "afternoon_challenge__2": {
+      "speaker": "narrator",
+      "lines": [
+        "*He catches the waitress’s eye and asks for more coffee.*"
+      ],
+      "next": "breakfast"
+    },
+    "afternoon_opening": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck stops drumming his fingers.*"
+      ],
+      "effects": [
+        {
+          "set_flag": "diner_afternoon_opened_up"
+        }
+      ],
+      "next": "afternoon_opening__2"
+    },
+    "afternoon_opening__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Would you have said yes?"
+      ],
+      "choices": [
+        {
+          "text": "Maybe.",
+          "next": "opening_close"
+        },
+        {
+          "text": "Depends what you’re asking.",
+          "next": "opening_close"
+        },
+        {
+          "text": "*Say nothing.*",
+          "next": "opening_silence"
+        }
+      ]
+    },
+    "opening_silence": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan says nothing.*"
+      ],
+      "next": "opening_close"
+    },
+    "opening_close": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck folds his napkin.*"
+      ],
+      "next": "opening_close__2"
+    },
+    "opening_close__2": {
+      "speaker": "chuck",
+      "lines": [
+        "Eat something first."
+      ],
+      "next": "breakfast"
+    },
+    "breakfast": {
+      "speaker": "evan",
+      "lines": [
+        "How’s the burger coming?"
+      ],
+      "next": "breakfast__2"
+    },
+    "breakfast__2": {
+      "speaker": "waitress",
+      "lines": [
+        "A few more minutes, hon."
+      ],
+      "next": "breakfast__3"
+    },
+    "breakfast__3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan’s stomach turns. Somehow he’s starving, too.*",
+        "*Chuck lifts his used napkin off his plate. Half the eggs and a few sausages remain.*",
+        "*He slides the plate across.*"
+      ],
+      "choices": [
+        {
+          "text": "*Start eating.*",
+          "next": "breakfast_finish"
+        },
+        {
+          "text": "You done with this?",
+          "next": "breakfast_ask"
+        },
+        {
+          "text": "Thanks.",
+          "next": "breakfast_thanks"
+        }
+      ]
+    },
+    "breakfast_ask": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck nods.*"
+      ],
+      "next": "breakfast_finish"
+    },
+    "breakfast_thanks": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck gives a small nod and reaches for his coffee.*"
+      ],
+      "next": "breakfast_finish"
+    },
+    "breakfast_finish": {
+      "speaker": "narrator",
+      "lines": [
+        "*The first bites threaten to come back up. Then Evan finds his rhythm. The plate is empty in a minute.*",
+        "*It helps. A little.*",
+        "*When the burger arrives, Evan eats that, too.*"
+      ],
+      "next": "breakfast_finish__2"
+    },
+    "breakfast_finish__2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck drinks his coffee. Neither of them mentions the afternoon again.*"
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "diner_breakfast_completed"
+        },
+        {
+          "set_flag": "afternoon_with_chuck_committed"
+        },
+        {
+          "set_flag": "l2_breakfast_done"
+        },
+        {
+          "todo": "TRANSITION afternoon_with_chuck: unresolved hook. No destination is installed; Level 2 still ends at the diner door."
+        }
+      ]
+    },
+    "repeat": {
+      "speaker": "narrator",
+      "lines": [
+        "*Chuck drinks his coffee.*"
+      ],
+      "next": "@end"
+    }
+  },
+  "new_ids": {
+    "flags": [
+      "diner_drinking_denied",
+      "diner_drinking_admitted",
+      "diner_drinking_evaded",
+      "diner_afternoon_bargained",
+      "diner_afternoon_challenged",
+      "diner_afternoon_opened_up",
+      "diner_breakfast_completed",
+      "afternoon_with_chuck_committed"
+    ]
+  },
+  "notes": "Authored scene diner_sunday_breakfast, adapted to dialogue/1. Branch lines are adaptation text: revise them freely, but keep the node ids, the SET flags on drinking_*/afternoon_* nodes, the shared-breakfast nodes (breakfast, breakfast_finish) on every route, and the end effects on breakfast_finish. drinking flags record what Evan told Chuck, not what happened. Narration is Evan's perception only; nothing in it is stored or known to Chuck. Action choices are written *like this*. TRANSITION afternoon_with_chuck is an unresolved hook (todo) until its destination exists."
+}

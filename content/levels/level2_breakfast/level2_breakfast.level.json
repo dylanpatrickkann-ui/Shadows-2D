@@ -1,0 +1,235 @@
+{
+  "format": "shadows2d.level/1",
+  "id": "level2_breakfast",
+  "title": "Level 2: Breakfast with Dad",
+  "order": "2",
+  "summary": "Sunday, 11:53 a.m. Evan arrives late and hungover to breakfast with Chuck, who commits him to spending the afternoon together.",
+  "goal": "Talk to Dad, then leave the diner.",
+  "player": {
+    "party": [
+      "evan"
+    ],
+    "start_room": "diner",
+    "start_spawn": "arrival",
+    "disabled": [
+      "attack",
+      "dash",
+      "powers",
+      "board"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "diner",
+      "name": "The diner",
+      "size": {
+        "w": 800,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_dinerfloor_01"
+      },
+      "camera": "fixed",
+      "lighting": "Morning sun through teal glass, warm amber lamps; soft interior shadows.",
+      "spawns": {
+        "arrival": {
+          "x": 80,
+          "y": 275
+        },
+        "from_level1": {
+          "x": 580,
+          "y": 262
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_diner_interior_02",
+          "atlas": "haven_kit_atlas",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Level 1 diner back wall (haven_diner_interior_01) without its jukebox; Level 2 places the jukebox as a prop."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "placeholder",
+          "pos": {
+            "x": 170,
+            "y": 220
+          },
+          "solid": true,
+          "footprint": {
+            "x": 112,
+            "y": 204,
+            "w": 116,
+            "h": 16
+          },
+          "label": "empty booth"
+        },
+        {
+          "sprite": "haven_diner_counter_01",
+          "pos": {
+            "x": 330,
+            "y": 200
+          },
+          "solid": true,
+          "footprint": {
+            "x": 195,
+            "y": 190,
+            "w": 270,
+            "h": 16
+          },
+          "atlas": "haven_kit_atlas",
+          "label": "counter"
+        },
+        {
+          "sprite": "haven_diner_jukebox_01",
+          "pos": {
+            "x": 735,
+            "y": 205
+          },
+          "solid": true,
+          "footprint": {
+            "x": 716,
+            "y": 190,
+            "w": 38,
+            "h": 16
+          },
+          "atlas": "haven_kit_atlas",
+          "label": "jukebox"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "chuck_at_booth",
+          "character": "chuck",
+          "pos": {
+            "x": 610,
+            "y": 255
+          },
+          "facing": "left",
+          "anim": "idle",
+          "dialogue": "diner_sunday_breakfast"
+        },
+        {
+          "id": "diner_server",
+          "character": "diner_server",
+          "pos": {
+            "x": 365,
+            "y": 240
+          },
+          "facing": "right",
+          "anim": "idle",
+          "dialogue": "l2_server",
+          "notes": "Generic server; temporary civilian sprite until dedicated asset."
+        },
+        {
+          "id": "diner_customer",
+          "character": "tattoo_guy",
+          "pos": {
+            "x": 220,
+            "y": 310
+          },
+          "anim": "idle",
+          "barks": [
+            "Could use another coffee."
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "diner_scene_start",
+          "area": {
+            "x": 545,
+            "y": 232,
+            "w": 130,
+            "h": 60
+          },
+          "if": {
+            "not_flag": "diner_breakfast_completed"
+          },
+          "once": true,
+          "effects": [
+            {
+              "start_dialogue": "diner_sunday_breakfast"
+            }
+          ],
+          "notes": "Scene diner_sunday_breakfast begins at node arrival when Evan reaches the booth (Level 1 hands over with Evan already here)."
+        },
+        {
+          "id": "l2_departure_reminder",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "if": {
+            "not_flag": "l2_breakfast_done"
+          },
+          "once": false,
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "I should talk to Dad first."
+              }
+            }
+          ]
+        },
+        {
+          "id": "l2_departure",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "l2_breakfast_done"
+              },
+              {
+                "not_flag": "l2_departed"
+              }
+            ]
+          },
+          "once": true,
+          "effects": [
+            {
+              "set_flag": "l2_departed"
+            },
+            {
+              "todo": "Finish Level 2 at the diner exit; show a completion screen until the Arkham Park level exists."
+            }
+          ],
+          "notes": "No external room exit until Level 3 is installed."
+        }
+      ],
+      "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck's seated sprite includes his booth, so todo_diner_chuck_booth is not drawn. Empty booth is still the temporary prop-board booth. Spawn from_level1 is used when Level 1 hands over (Evan has just sat down with Chuck); a direct start uses arrival."
+    }
+  ],
+  "new_ids": {
+    "flags": [
+      "afternoon_with_chuck_committed",
+      "diner_afternoon_bargained",
+      "diner_afternoon_challenged",
+      "diner_afternoon_opened_up",
+      "diner_breakfast_completed",
+      "diner_drinking_admitted",
+      "diner_drinking_denied",
+      "diner_drinking_evaded",
+      "l2_breakfast_done",
+      "l2_departed"
+    ],
+    "characters": {
+      "chuck": "Evan’s blond father, detective; reuse Level 1 registration.",
+      "diner_server": "Generic adult server; noncanonical background NPC."
+    }
+  },
+  "notes": "Main conversation is the authored scene diner_sunday_breakfast (replaces the provisional l2_chuck_conversation). l2_breakfast_done is set at its end and unlocks leaving. TRANSITION afternoon_with_chuck is an unresolved hook: the diner door still ends Level 2 with a completion screen until that destination exists. Inventory and marks inherit from Level 1; engine owns persistence."
+}

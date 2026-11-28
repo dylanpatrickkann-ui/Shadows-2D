@@ -1,8 +1,11 @@
 {
   "_notes": "Shape follows shadows2d.level/1 (gpt-pack schema is authoritative). Coordinates: design/rules/content-format.md.",
-  "schema": "shadows2d.level/1",
+  "format": "shadows2d.level/1",
   "id": "__ID__",
   "title": "__NAME__",
+  "order": 0,
+  "summary": "TODO: one paragraph",
+  "goal": "TODO: what the player is trying to do",
   "player": {
     "party": [
       "TODO"
@@ -26,6 +29,8 @@
         "bottom": 340,
         "tile": "haven_floor_01"
       },
+      "camera": "follow",
+      "lighting": "TODO: day | dusk | night | interior",
       "spawns": {
         "start": [
           80,
@@ -57,13 +62,13 @@
       ],
       "npcs": [
         {
-          "id": "TODO_npc",
           "pos": [
             600,
             270
           ],
           "facing": "left",
-          "dialogue": "TODO_dialogue"
+          "dialogue": "TODO_dialogue",
+          "character": "TODO_npc"
         }
       ],
       "exits": [
@@ -96,7 +101,10 @@
         }
       ],
       "encounters": [],
-      "hazards": []
+      "hazards": [],
+      "notes": "TODO"
     }
-  ]
+  ],
+  "new_ids": [],
+  "notes": "TODO"
 }

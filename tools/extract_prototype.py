@@ -13,11 +13,10 @@ What it does
                                        to read and edit
   3. Every top-level `const|let|var NAME = {...}` / `[...]` larger than 1 KB is written to
      build/prototype_extract/constants/NAME.json (or NAME.js if it isn't strict JSON).
-  4. With --apply, the known level constants are copied to their content/ homes:
-       L1 -> content/levels/level1_errand/level1_errand.level.json
-       L2 -> content/levels/level2_breakfast/level2_breakfast.level.json
-       L1DLG / L2DLG / other *DLG* -> content/levels/<level>/dialogue/<id>.dialogue.json
-     Anything it can't place is listed in build/prototype_extract/REPORT.md.
+  4. With --apply, the constants listed in tools/proto_map.py are written to their master
+     files (levels and dialogue in content/, atlas data in art/atlases/prototype/).
+     tools/build_prototype.py injects those masters back into the engine, so edit the masters.
+     Anything unmapped is listed in build/prototype_extract/REPORT.md.
 
 Re-running is safe: files are overwritten from the same source.
 """
@@ -28,6 +27,9 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from proto_map import MAP  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSET_DIR = ROOT / "art" / "atlases" / "prototype"
 OUT = ROOT / "build" / "prototype_extract"
@@ -37,7 +39,6 @@ IMG_RE = re.compile(r"data:image/(png|jpeg|jpg|webp|gif|svg\+xml);base64,([A-Za-
 NAME_BEFORE = re.compile(r"""([A-Za-z_$][\w$]*)["']?\s*[:=]\s*(?:atob\()?["'`]$""")
 DECL_RE = re.compile(r"(?:^|[;\n}])\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*", re.M)
 
-LEVEL_HOMES = {"L1": "level1_errand", "L2": "level2_breakfast", "L0": "prologue_party", "PROLOGUE": "prologue_party"}
 EXT = {"jpeg": "jpg", "svg+xml": "svg"}
 
 
@@ -75,6 +76,32 @@ def match_bracket(s, i):
     return j
 
 
+# Short variable names in the prototype -> asset file names.
+FRIENDLY = {"evan": "evan_atlas", "alex": "alex_atlas", "npc": "npc_atlas", "NS": "npc_atlas", "EVX": "evan_attacks",
+            "CHK": "chuck", "PIM": "haven_props", "HIM": "haven_env_atlas", "KIM": "haven_kit_atlas",
+            "DRN": "drone"}
+SRC_RE = re.compile(r"""([A-Za-z_$][\w$]*)\.src\s*=\s*\\?["']$""")
+META_RE = re.compile(r"""META\.(\w+)\s*,\s*\\?["']$""")
+CALL_RE = re.compile(r"""([A-Za-z_$][\w$]*)\s*[:=]\s*loadAtlas\($""")
+
+
+def image_name(html, start):
+    """Name an embedded image after what it's assigned to."""
+    before = html[max(0, start - 200):start]
+    for rx in (SRC_RE, META_RE):
+        m = rx.search(before)
+        if m:
+            return FRIENDLY.get(m.group(1), m.group(1))
+    # inline loadAtlas({...}, 'data:...'): name after the variable holding the call
+    j = html.rfind("loadAtlas(", max(0, start - 20000), start)
+    if j >= 0 and start - j < 20000:
+        m = CALL_RE.search(html[max(0, j - 60):j + len("loadAtlas(")])
+        if m and html[j + 10] == "{":
+            return FRIENDLY.get(m.group(1), m.group(1))
+    m = NAME_BEFORE.search(before[-120:])
+    return FRIENDLY.get(m.group(1), m.group(1)) if m else "image"
+
+
 def js_to_json(txt):
     """Best effort: strict JSON first, then strip trailing commas / comments."""
     try:
@@ -104,9 +131,7 @@ def main():
     images = []
     for m in IMG_RE.finditer(html):
         kind, payload = m.group(1), re.sub(r"[\s\\]", "", m.group(2))
-        before = html[max(0, m.start() - 120):m.start()]
-        nm = NAME_BEFORE.search(before)
-        name = nm.group(1) if nm else "image"
+        name = image_name(html, m.start())
         if payload in by_payload:
             fname = by_payload[payload]
         else:
@@ -145,7 +170,7 @@ def main():
             continue
         end = match_bracket(code, k)
         txt = code[k:end]
-        if len(txt) < 1024:
+        if len(txt) < 1024 and name not in MAP:
             continue
         data = js_to_json(txt)
         if data is not None:
@@ -157,39 +182,29 @@ def main():
     report.append("## Constants\n" + "\n".join(f"- `{n}.json`" for n in sorted(consts)) +
                   ("\n" + "\n".join(f"- `{n}` (not strict JSON; kept as JS)" for n in jsfiles) if jsfiles else "") + "\n")
 
-    # ---- 4. place into content/
+    # ---- 4. write masters (see tools/proto_map.py)
     placed, unplaced = [], []
     if apply:
         for name, data in consts.items():
-            up = name.upper()
-            if up in LEVEL_HOMES and isinstance(data, dict):
-                lid = data.get("id") or LEVEL_HOMES[up]
-                home = ROOT / "content" / "levels" / lid
-                home.mkdir(parents=True, exist_ok=True)
-                (home / f"{lid}.level.json").write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-                placed.append(f"{name} -> content/levels/{lid}/{lid}.level.json")
-            elif "DLG" in up:
-                base = up.replace("DLG", "").rstrip("_") or "L1"
-                lid = LEVEL_HOMES.get(base)
-                if isinstance(consts.get(base), dict):
-                    lid = consts[base].get("id", lid)
-                dialogs = data if isinstance(data, list) else ([data] if isinstance(data, dict) and "nodes" in data else
-                                                               [dict(v, id=v.get("id", k)) for k, v in data.items() if isinstance(v, dict)])
-                if not lid:
-                    unplaced.append(f"{name}: unknown level")
-                    continue
-                d = ROOT / "content" / "levels" / lid / "dialogue"
-                d.mkdir(parents=True, exist_ok=True)
-                for dl in dialogs:
-                    if isinstance(dl, dict) and dl.get("id"):
-                        (d / f"{dl['id']}.dialogue.json").write_text(json.dumps(dl, indent=2, ensure_ascii=False), encoding="utf-8")
-                        placed.append(f"{name}[{dl['id']}] -> content/levels/{lid}/dialogue/{dl['id']}.dialogue.json")
-                    else:
-                        unplaced.append(f"{name}: a dialogue without id")
+            if name not in MAP:
+                unplaced.append(f"{name}: not mapped in tools/proto_map.py (left in build/prototype_extract/constants/)")
+                continue
+            kind, rel = MAP[name]
+            target = ROOT / rel
+            if kind == "file":
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                placed.append(f"{name} -> {rel}")
             else:
-                unplaced.append(f"{name}: no rule (left in build/prototype_extract/constants/)")
-        report.append("## Placed in content/\n" + ("\n".join(f"- {p}" for p in placed) or "- none") + "\n")
-        report.append("## Needs a decision\n" + ("\n".join(f"- {u}" for u in unplaced) or "- none") + "\n")
+                target.mkdir(parents=True, exist_ok=True)
+                for did, dl in data.items():
+                    dl = {"id": did, **{k: v for k, v in dl.items() if k != "id"}}
+                    (target / f"{did}.dialogue.json").write_text(json.dumps(dl, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                    placed.append(f"{name}[{did}] -> {rel}/{did}.dialogue.json")
+        for js in jsfiles:
+            unplaced.append(f"{js}: JavaScript, not JSON; still lives only in the engine code")
+        report.append("## Masters written\n" + ("\n".join(f"- {p}" for p in placed) or "- none") + "\n")
+        report.append("## Still only in the engine\n" + ("\n".join(f"- {u}" for u in unplaced) or "- none") + "\n")
 
     (OUT / "REPORT.md").write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))

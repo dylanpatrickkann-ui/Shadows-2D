@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City of Shadows: Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, nocturnal, a little sad — an errand at midnight
+   IDEA: a propaganda-poster arcade cabinet from Haven
+   PICTURE: the game itself, full width, under a modest title
+   COLOUR and TYPE: plum night, rusty-moon orange accent, brass; Oswald + Barlow
+   LAYOUT: title, game, controls; stacks naturally on phones */
+:root{color-scheme:dark;--bg:#140f1c;--ink:#efe6dc;--dim:#a89aa8;--rust:#d0703c;--brass:#b89560;--panel:#21182b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(3vw,12px) 32px}
+h1{font:700 clamp(26px,4vw,40px)/1.05 Oswald,Impact,sans-serif;margin:0 0 4px;letter-spacing:.01em;text-wrap:balance}
+h1 span{color:var(--rust)}
+.sub{color:var(--dim);margin:0 0 14px}
+.cab{position:relative;border:3px solid #3a2c44;border-radius:10px;background:#0c0912;box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:960/544;outline:none;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(12,9,18,.82);text-align:center;padding:20px}
+.ov[hidden]{display:none}
+.ov h2{font:700 clamp(24px,4vw,40px)/1.05 Oswald,sans-serif;margin:0}
+.ov p{margin:0;color:var(--dim);max-width:46ch}
+button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:2px solid #4a3a55;border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.go{background:var(--rust);border-color:var(--rust);color:#1a0f0a}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:14px;margin-top:12px}
+kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a3a55;border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--ink)}
+.pad{display:none;justify-content:space-between;gap:10px;margin-top:12px;user-select:none;-webkit-user-select:none}
+.pad div{display:flex;gap:8px}
+.pad button{width:60px;height:56px;font-size:20px;padding:0}
+@media (pointer:coarse){.pad{display:flex}.keys{display:none}}
+.note{color:var(--dim);font-size:13px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>City of Shadows: <span>Prototype</span></h1>
+  <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
+  <div class="cab">
+    <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button></div></div>
+    <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
+  </div>
+  <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span></div>
+  <div class="pad" aria-label="Touch controls"><div><button data-k="left" aria-label="Left">◀</button><button data-k="up" aria-label="Up">▲</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button></div><div><button data-k="attack" aria-label="Attack">✊</button><button data-k="dash" aria-label="Dash">»</button><button data-k="jump" aria-label="Jump">⤒</button><button data-k="use" aria-label="Use">E</button><button data-k="board" aria-label="Skateboard (Alex)">B</button><button data-k="inv" aria-label="Pockets">I</button></div></div>
+  <p class="note">Prototype. Evan, Alex, Chuck, the party crowd, the drone and the Haven street props are pixel art; Level 1's residential street is built from the Haven environment library; the other Level 1 backdrops are still drawn in code. Level 1 dialogue is provisional.</p>
+</div>
+<script>
+{
+const cv=document.getElementById('g'),ctx=cv.getContext('2d');
+const W=960,H=544,FT=300,D=220;            // floor top on screen, floor depth
+const sy=(z,y)=>FT+z-y;                     // oblique projection: depth goes down-screen, height goes up
+const DRN='@asset:art/atlases/prototype/drone.png';
+const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
+const CELL=META.alex.cell,AX=META.alex.ax,AY=META.alex.ay;
+function loadAtlas(m,src){const out={};const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=m.cell;c.height=m.cell;const g=c.getContext('2d');if(f<0){g.translate(m.cell,0);g.scale(-1,1)}g.drawImage(im,k*m.cell,r*m.cell,m.cell,m.cell,0,0,m.cell,m.cell);return c})})};im.src=src;return out}
+const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';const DSPR=[];
+{const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
+
+// ---------- stats (design/character-stats.md, Lv1, unarmed) ----------
+const BASE={evan:{hp:95,atk:14,arm:8,str:13,agi:6,vig:11,dex:7,res:12,dash:.9},alex:{hp:75,atk:10,arm:5,str:8,agi:13,vig:7,dex:12,res:8,dash:1.15}};
+function derive(b,lv=1){return{maxHp:b.hp+b.vig*8+lv*4,atk:b.atk+b.str*2,pierce:b.str/(b.str+150),armor:b.arm+b.vig*.25,
+  aspd:Math.min(1.5,1+b.agi*.005),mspd:Math.min(1.08,1+b.agi*.001),dodge:Math.min(40,40*b.dex/(b.dex+80))/100,
+  dashDist:2.5*32*b.dash*Math.min(1.08,1+b.agi*.001),dashInv:Math.min(.25,.15+b.dex*.001),dashCd:Math.max(.5,.8*(1-b.agi*.003))}}
+const dmgCalc=(atk,mult,armor,pierce)=>{const ea=armor*(1-pierce);return Math.max(1,Math.round(atk*mult*(1-ea/(ea+100))))};
+const DRONE={hp:140,atk:22,armor:6,pierce:0};
+let STAT,fx=[],pops=[],hitstop=0;
+// ---------- level ----------
+const full=(x,w,h,k)=>({k,x,z:0,w,d:D,h});
+// ---------- Prologue: the party (Alex only) ----------
+const npc=(id,x,z,name,o={})=>({id,x,z,name,face:-1,y:0,talks:0,...o});
+const PARTY={
+ '0,0':{name:'Unit 4C, living room',d:'apt',spawn:{x:110,z:130},
+   blocks:[{k:'speaker',x:24,z:8,w:46,d:36,h:72},{k:'couch',x:250,z:12,w:180,d:52,h:30},{k:'table',x:300,z:100,w:96,d:36,h:22},{k:'couch',x:690,z:150,w:80,d:48,h:30}],
+   npcs:[npc('ted',470,96,'Ted',{tree:'ted'}),npc('kayla',590,58,'Kayla',{dance:1,lines:["DANCE WITH ME. ...No? Coward.","I love this song. I don't know this song."]}),
+     npc('amy',800,104,'Amy',{lines:["Alex! Did you try the punch? Don't try the punch.","Evan? He was drawing on a napkin. Then he was just... gone."]}),
+     npc('u_cap',190,168,'Guy in a white cap',{lines:["AYYY! ...Sorry. Thought you were someone else."]}),
+     npc('u_girl1',620,150,'Girl on her phone',{dance:1,lines:["...no, he's NOT here. ...ugh. Hold on."]}),
+     npc('u_sleep',150,70,'Guy swaying to nothing',{dance:1,lines:["This is my song. Every song is my song."]}),
+     npc('u_blue',380,168,'Girl with blue hair',{lines:["I came with someone. I don't know where they went either. Solidarity."]}),
+     npc('u_jacket',880,170,'Guy in a white jacket',{lines:["Is it true there's a guy selling stuff in the stairwell? Asking for a friend."]})],
+   intro:[["Alex","...Where'd Evan go? He was right here."],["Alex","Yo. The floor's moving. That's fine. That's normal."],["","Alex is drunk. Find Evan. Talk to people with E, and press I for your pockets."]]},
+ '1,0':{name:'Kitchen',d:'kitchen',
+   blocks:[{k:'counter',x:0,z:0,w:560,d:46,h:46},{k:'fridge',x:590,z:0,w:64,d:46,h:124},{k:'counter',x:380,z:128,w:170,d:42,h:46}],
+   npcs:[npc('rob',190,84,'Rob',{lines:["Hold on, I'm texting. ...Okay. What?","Nobody's seen Evan. I asked. I asked like two people."]}),
+     npc('marlowe',290,160,'Marlowe',{lines:["You're swaying, Alex.","Evan was by the window earlier. He kept looking up at the sky."]}),
+     npc('andre',110,170,'Andre',{lines:["Ted's on his fourth. Somebody take his cup.","If you see Evan, tell him he still has my lighter."]}),
+     npc('erik',620,140,'Erik',{tree:'erik'}),
+     npc('u_girl2',780,70,'Girl in a black dress',{lines:["Do you know where the bathroom is? I've been looking for, like, an hour."]}),
+     npc('u_hoodie',880,160,'Girl in a white hoodie',{lines:["The fridge is mostly ice and one lemon. Great party."]})]},
+ '2,0':{name:'Fourth-floor walkway',d:'walkway',zr:[10,176],
+   blocks:[{k:'planter',x:450,z:12,w:70,d:34,h:34}],
+   npcs:[npc('amara',300,150,'Amara',{lines:["Out here's the only place you can breathe.","Look at the moon. It's so red tonight."]}),
+     npc('rory',390,118,'Rory',{lines:["Want one? ...No? More for me.","Your boy walked past here a while ago. Went up the stairs, I think."]}),
+     npc('u_bucket',590,90,'Guy with tattoos',{lines:["Whose apartment is this, even?"]}),
+     npc('u_dreads',200,90,'Guy with dreadlocks',{lines:["Haven looks better from up here. Everything does, from far enough away."]}),
+     npc('sketchy',890,64,'Guy in the stairwell',{tree:'sketchy',shade:1})],
+   things:[{k:'stairs',x:720,z:10,to:'2,-1',at:{x:140,z:150},say:'Alex climbs the stairs to the roof, one hand on the wall.'},
+     {k:'note',x:930,z:150,text:["The stairs keep going down to the street.","Alex isn't leaving without Evan."]}]},
+ '2,-1':{name:'Roof',d:'roof',zr:[34,200],
+   blocks:[{k:'tank',x:60,z:8,w:110,d:60,h:120},{k:'ac',x:340,z:130,w:64,d:42,h:40},{k:'ledge',x:560,z:8,w:260,d:30,h:26}],
+   npcs:[npc('evan_sit',700,30,'Evan',{tree:'evan',y:26,sit:1,face:1})],
+   things:[{k:'stairs',x:220,z:10,to:'2,0',at:{x:720,z:40},say:'Alex goes back down to the walkway.'}]}
+};
+const TREES={
+ sketchy:{who:'Guy in the stairwell',start:()=>S.ichor?'done':'a',nodes:{
+  done:{s:["Already did business. Go back to your party."]},
+  a:{s:["You lost?"],ch:[["Looking for my friend. Blond, kinda tall, sad-looking.",'b'],["Heard you're the guy to talk to.",'c'],["Nah. I'm good.",null]]},
+  b:{s:["Haven't seen him.","...You looking for anything else?"],ch:[["Like what?",'c2'],["Nope. Later.",null]]},
+  c:{s:["Depends who's asking."],ch:[["Alex. I'm cool, I swear.",'d'],["The block warden, obviously.",'x_cop'],["Uh. Nobody.",'x_nobody']]},
+  c2:{s:["Like whatever you really came down here for."],ch:[["...Ichor.",'e'],["I just wanted a smoke.",'x_smoke']]},
+  d:{s:["Everybody's cool. What do you want?"],ch:[["Ichor.",'e'],["Whatever you've got.",'x_whatever']]},
+  e:{s:["Keep your voice down.","Twenty marks."],ch:[["Here. Twenty.",'buy_full',()=>S.marks>=20],["I've only got twelve.",'f',()=>S.marks<20],["Put it on Evan's tab.",'x_tab'],["Twenty? That's robbery.",'x_rob']]},
+  f:{s:["Then you've got nothing."],ch:[["Twelve for half, then?",'buy_half'],["Come on, man. Please.",'x_beg']]},
+  buy_full:{do:()=>{S.marks-=20;S.ichor=1;addItem('ichor','Ichor vial',"A small glass vial, warm to the touch. The ichor inside glows faintly. Quickly restores Sanity (not usable yet).")},
+    s:[["","He palms the marks and presses a small glass vial into Alex's hand. It's warm."],"You didn't get it from me."]},
+  buy_half:{do:()=>{S.marks-=12;S.ichor=1;addItem('ichor','Ichor (half vial)',"A vial filled halfway, warm to the touch. Quickly restores some Sanity (not usable yet).")},
+    s:["...Fine. Half.",["","He tips half the vial into an empty one and hands it over."],"Don't come back short."]},
+  x_cop:{s:["Real funny. Get lost."]},x_nobody:{s:["Then nobody gets nothing."]},
+  x_smoke:{s:["Then go bum one off the kids by the railing."]},x_whatever:{s:["That's not how this works. Go back to your party."]},
+  x_tab:{s:["Who the hell is Evan?"]},x_rob:{s:["Then go rob someone else."]},x_beg:{s:["Come back when you're sober."]}}},
+ ted:{who:'Ted',start:()=>'a',nodes:{
+  a:{s:["ALEX! My guy!"],ch:[["Have you seen Evan?",'ev'],["You still owe me eight marks.",'pay',()=>!S.tedPaid],["Later, Ted.",null]]},
+  ev:{s:["Evan? Blond Evan? Sad Evan? ...Nah. Is he here?"]},
+  pay:{s:["...Do I?"],ch:[["The rum. Last week. Remember?",'pay2'],["Forget it.",null]]},
+  pay2:{do:()=>{S.marks+=8;S.tedPaid=1},s:["...Okay. Okay okay okay. Here.",["","Ted digs out eight crumpled marks. Alex has {marks}."],"Don't tell Andre."]}}},
+ erik:{who:'Erik',start:()=>S.erik?'after':'a',nodes:{
+  after:{s:["Tomorrow. Steamworks. Don't forget.",["","He's smiling into his cup."]]},
+  a:{s:["Hey. You're Alex, right? Evan's friend."],ch:[["That's me. Who's asking?",'f1'],["Have you seen him?",'seen'],["Sorry, gotta go.",null]]},
+  seen:{s:["Blond guy? He went out toward the walkway a while ago.","Looked like he wanted to be alone."]},
+  f1:{s:["Erik. I've seen you skating by the Steamworks. You're not bad."],ch:[["Not bad? I'm incredible.",'f2'],["You've been watching me, huh?",'f2b'],["Thanks, I guess.",'meh']]},
+  f2:{s:["Ha. Okay, incredible. Prove it sometime."],ch:[["Tomorrow. Bring a board.",'f3'],["...Maybe.",'meh']]},
+  f2b:{s:["Maybe. You're kind of hard to miss."],ch:[["So are you.",'f3'],["...Cool. Cool cool cool.",'meh']]},
+  f3:{do:()=>{S.erik=1},s:["...Yeah?",["","Erik smiles, and for a second Alex forgets the floor is moving."],"I'd like that.","Your friend went upstairs, by the way. The roof, I think."]},
+  meh:{s:[["","Erik shrugs, smiling into his cup."]]}}},
+ evan:{who:'Evan',start:()=>'a',nodes:{
+  a:{s:[["Alex","Yo. There you are."],"Hey.",["Alex","You just disappeared, man. I thought you left."],"It was too loud down there."],
+     ch:[["What're you drawing?",'draw'],["Want some?",'share',()=>S.ichor],["C'mon. Come back inside.",'inside']]},
+  draw:{s:["Nothing. The moon.","...It looks rusty tonight.",["Alex","...Yeah. It kinda does."]],next:'end'},
+  share:{s:[["","Alex holds up the vial. Evan looks at it for a long moment."],"...Later.","Not tonight, okay?"],next:'end'},
+  inside:{s:["In a minute.",["Alex","...Cool. I'll wait."]],next:'end'},
+  end:{do:()=>{S.finishAfter=1},s:[["","Alex sits down next to him on the ledge. Below them, Haven's lights hum."],["","Neither of them says the thing they came up here to say."]]}}}
+};
+const NPCMAP={andre:'c0',amy:'c1',amara:'c2',rory:'c3',rob:'c4',marlowe:'c5',u_girl1:'c6',erik:'c7',kayla:'c8',ted:'c9',u_girl2:'c10',u_sleep:'c11',u_bucket:'x0',sketchy:'x1',u_blue:'x2',u_dreads:'x3',u_cap:'x4',u_hoodie:'x6',u_jacket:'x7',u_lilac:'x8'};
+const NPCMODE={ted:'drink',andre:'drink',marlowe:'drink',erik:'drink',amy:'drink',u_girl2:'drink',kayla:'dance',u_girl1:'dance',u_sleep:'dance'};
+// ---------- Level 1: The Errand (built from level1_errand.level.json + dialogue JSON) ----------
+// Level data below is pasted verbatim from the content pipeline. Coordinates are converted at load:
+// JSON x and floor depth y (floor band 190..340) scale by K into engine x and z (floor depth 0..D).
+const K=D/150,FY0=190,jx=x=>x*K,jz=y=>(y-FY0)*K;
+const L1={
+ "format": "shadows2d.level/1",
+ "id": "level1_errand",
+ "title": "Level 1: The Errand",
+ "order": "1",
+ "summary": "Evan crosses Haven the morning after the party to meet his father. A malfunctioning construct interrupts the trip.",
+ "goal": "Get to the diner to meet Dad.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "residential_street",
+  "start_spawn": "start",
+  "status": [],
+  "disabled": [
+   "powers",
+   "board"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "residential_street",
+   "name": "Residential street",
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "lighting": "Cool morning light; muted glass and concrete",
+   "spawns": {
+    "start": {
+     "x": 100,
+     "y": 275
+    },
+    "from_market": {
+     "x": 1180,
+     "y": 275
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_entry_01",
+     "pos": {
+      "x": 180,
+      "y": 195
+     },
+     "w": 96,
+     "h": 140,
+     "label": "apartment entrance",
+     "solid": false,
+     "atlas": "haven_env_atlas"
+    },
+    {
+     "sprite": "haven_tech_01",
+     "pos": {
+      "x": 400,
+      "y": 210
+     },
+     "w": 80,
+     "h": 75,
+     "label": "recycling kiosk",
+     "solid": true,
+     "atlas": "haven_env_atlas"
+    },
+    {
+     "sprite": "haven_tech_02",
+     "pos": {
+      "x": 700,
+      "y": 207
+     },
+     "w": 45,
+     "h": 90,
+     "label": "transit display",
+     "solid": true,
+     "atlas": "haven_env_atlas"
+    },
+    {
+     "sprite": "haven_plant_01",
+     "pos": {
+      "x": 1030,
+      "y": 212
+     },
+     "w": 100,
+     "h": 48,
+     "label": "planter",
+     "solid": true,
+     "atlas": "haven_env_atlas"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "morning_commuter",
+     "character": "white_jacket_guy",
+     "pos": {
+      "x": 515,
+      "y": 245
+     },
+     "anim": "idle",
+     "barks": [
+      "If I miss this connection, I swear..."
+     ]
+    },
+    {
+     "id": "street_reader",
+     "character": "phone_girl",
+     "pos": {
+      "x": 880,
+      "y": 230
+     },
+     "anim": "idle",
+     "barks": [
+      "Another service outage? Seriously?"
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "street_to_market",
+     "area": {
+      "x": 1240,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "market_row",
+     "to_spawn": "from_street",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "morning_goal",
+     "area": {
+      "x": 65,
+      "y": 190,
+      "w": 180,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Great. Dad is going to ask why I look like this."
+       }
+      }
+     ]
+    },
+    {
+     "id": "movement_hint",
+     "area": {
+      "x": 315,
+      "y": 190,
+      "w": 140,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Move along the street; use the full depth of the pavement."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "No timer or lateness penalty. A little urgency through Evan alone. No combat in this room."
+  },
+  {
+   "id": "market_row",
+   "name": "Market Row",
+   "size": {
+    "w": 1600,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "lighting": "Sunlit shop windows; bright electronic signage",
+   "spawns": {
+    "from_street": {
+     "x": 90,
+     "y": 270
+    },
+    "from_crossing": {
+     "x": 1500,
+     "y": 275
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_02",
+     "atlas": "haven_kit_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Market street composed at runtime from recipe haven_facade_02: cream commercial blocks + graphite market halls (Diner & Market kit)."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_stall_01",
+     "pos": {
+      "x": 300,
+      "y": 205
+     },
+     "w": 120,
+     "h": 85,
+     "label": "produce kiosk",
+     "solid": true,
+     "atlas": "haven_kit_atlas"
+    },
+    {
+     "sprite": "haven_tech_04",
+     "pos": {
+      "x": 540,
+      "y": 204
+     },
+     "w": 56,
+     "h": 95,
+     "label": "automated vending machine",
+     "solid": true,
+     "atlas": "haven_env_atlas"
+    },
+    {
+     "sprite": "haven_stall_02",
+     "pos": {
+      "x": 1040,
+      "y": 205
+     },
+     "w": 140,
+     "h": 100,
+     "label": "food stall",
+     "solid": true,
+     "atlas": "haven_kit_atlas"
+    },
+    {
+     "sprite": "haven_crates_01",
+     "pos": {
+      "x": 1390,
+      "y": 213
+     },
+     "w": 80,
+     "h": 50,
+     "label": "delivery crates",
+     "solid": true,
+     "atlas": "haven_kit_atlas"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "market_local",
+     "character": "marlowe",
+     "pos": {
+      "x": 690,
+      "y": 245
+     },
+     "anim": "idle",
+     "dialogue": "market_directions",
+     "facing": "left"
+    },
+    {
+     "id": "market_customer",
+     "character": "blue_hair_girl",
+     "pos": {
+      "x": 930,
+      "y": 300
+     },
+     "anim": "idle",
+     "barks": [
+      "Can it make coffee that tastes like coffee?"
+     ]
+    },
+    {
+     "id": "market_passersby",
+     "character": "white_cap_guy",
+     "pos": {
+      "x": 1240,
+      "y": 235
+     },
+     "anim": "idle",
+     "barks": [
+      "Something is blocking the crossing."
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "market_to_street",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "residential_street",
+     "to_spawn": "from_market",
+     "kind": "edge"
+    },
+    {
+     "id": "market_to_crossing",
+     "area": {
+      "x": 1560,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "market_crossing",
+     "to_spawn": "from_market",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "market_warning",
+     "area": {
+      "x": 1450,
+      "y": 190,
+      "w": 100,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "What is that noise?"
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "Ambient characters reuse existing NPC art. Directions are optional; neither money nor dialogue gates the main route."
+  },
+  {
+   "id": "market_crossing",
+   "name": "Market crossing",
+   "size": {
+    "w": 960,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "todo_haven_pavement_seamless"
+   },
+   "camera": "follow",
+   "lighting": "Open daylight; warning lights near the service entrance",
+   "spawns": {
+    "from_market": {
+     "x": 85,
+     "y": 270
+    },
+    "from_district": {
+     "x": 865,
+     "y": 270
+    },
+    "from_yard": {
+     "x": 680,
+     "y": 270
+    }
+   },
+   "background": [
+    {
+     "sprite": "todo_haven_day_skyline",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": true
+    },
+    {
+     "sprite": "todo_haven_crossing_facades",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 680,
+      "y": 195
+     },
+     "w": 90,
+     "h": 115,
+     "label": "service door",
+     "solid": false
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 440,
+      "y": 202
+     },
+     "w": 36,
+     "h": 70,
+     "label": "warning beacon",
+     "solid": false
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 825,
+      "y": 201
+     },
+     "w": 20,
+     "h": 42,
+     "label": "bollard",
+     "solid": true
+    }
+   ],
+   "exits": [
+    {
+     "id": "crossing_to_market",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "market_row",
+     "to_spawn": "from_crossing",
+     "kind": "edge"
+    },
+    {
+     "id": "crossing_to_district",
+     "area": {
+      "x": 920,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "diner_district",
+     "to_spawn": "from_crossing",
+     "kind": "edge",
+     "locked_if": {
+      "not_flag": "l1_crossing_clear"
+     },
+     "locked_bark": "Not while that thing is loose."
+    },
+    {
+     "id": "crossing_to_yard",
+     "area": {
+      "x": 645,
+      "y": 190,
+      "w": 70,
+      "h": 38
+     },
+     "to_room": "service_yard",
+     "to_spawn": "from_crossing",
+     "kind": "door",
+     "locked_if": {
+      "not_flag": "l1_crossing_clear"
+     },
+     "locked_bark": "Not while that thing is loose."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "crossing_checkpoint",
+     "area": {
+      "x": 45,
+      "y": 190,
+      "w": 100,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "crossing_fight",
+     "area": {
+      "x": 195,
+      "y": 190,
+      "w": 90,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "That thing is going to hurt somebody."
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Watch for the charge. Dodge, then strike when it stalls."
+       }
+      },
+      {
+       "start_encounter": "first_drone"
+      }
+     ],
+     "if": {
+      "not_flag": "l1_crossing_clear"
+     }
+    }
+   ],
+   "encounters": [
+    {
+     "id": "first_drone",
+     "auto_start": false,
+     "lock_room": true,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_drone",
+         "pos": {
+          "x": 590,
+          "y": 270,
+          "z": 40
+         },
+         "enter_from": "here"
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "l1_crossing_clear"
+      },
+      {
+       "add_marks": 4
+      },
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Okay. Now I am definitely late."
+       }
+      }
+     ],
+     "notes": "One drone alone; existing tell, charge and recovery. Keep central floor clear. Reward once; persist clear flag across visits."
+    }
+   ],
+   "notes": "Return spawn from yard is below its door rectangle. If KO, reset the incomplete encounter and rearm its trigger."
+  },
+  {
+   "id": "service_yard",
+   "name": "Service yard",
+   "size": {
+    "w": 800,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "todo_haven_pavement_seamless"
+   },
+   "camera": "follow",
+   "lighting": "Flat daylight; service pipes and vents",
+   "spawns": {
+    "from_crossing": {
+     "x": 80,
+     "y": 270
+    }
+   },
+   "background": [
+    {
+     "sprite": "todo_haven_day_skyline",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": true
+    },
+    {
+     "sprite": "todo_haven_service_wall",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 215,
+      "y": 207
+     },
+     "w": 120,
+     "h": 75,
+     "label": "stacked delivery totes",
+     "solid": true
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 680,
+      "y": 195
+     },
+     "w": 56,
+     "h": 90,
+     "label": "maintenance panel",
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "yard_to_crossing",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "market_crossing",
+     "to_spawn": "from_yard",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "yard_checkpoint",
+     "area": {
+      "x": 42,
+      "y": 190,
+      "w": 100,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "yard_fight",
+     "area": {
+      "x": 175,
+      "y": 190,
+      "w": 70,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Of course there are more."
+       }
+      },
+      {
+       "start_encounter": "yard_drones"
+      }
+     ],
+     "if": {
+      "not_flag": "l1_yard_clear"
+     }
+    }
+   ],
+   "encounters": [
+    {
+     "id": "yard_drones",
+     "auto_start": false,
+     "lock_room": true,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_drone",
+         "pos": {
+          "x": 490,
+          "y": 235,
+          "z": 40
+         },
+         "enter_from": "here"
+        },
+        {
+         "enemy_type": "construct_drone",
+         "pos": {
+          "x": 640,
+          "y": 305,
+          "z": 40
+         },
+         "enter_from": "here"
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "l1_yard_clear"
+      },
+      {
+       "add_marks": 6
+      },
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Someone should really fix these."
+       }
+      }
+     ],
+     "notes": "Optional branch after mandatory solo fight. Two drones, offset in depth; stagger their initial tells if simultaneous charges prove unfair. Reward once."
+    }
+   ],
+   "notes": "Backtrack to the crossing to continue; no unique story content or required item here."
+  },
+  {
+   "id": "diner_district",
+   "name": "Diner district",
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "todo_haven_pavement_seamless"
+   },
+   "camera": "follow",
+   "lighting": "Warmer sunlight; quieter side street",
+   "spawns": {
+    "from_crossing": {
+     "x": 90,
+     "y": 270
+    },
+    "from_diner": {
+     "x": 1180,
+     "y": 270
+    }
+   },
+   "background": [
+    {
+     "sprite": "todo_haven_day_skyline",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": true
+    },
+    {
+     "sprite": "todo_haven_diner_exteriors",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 310,
+      "y": 205
+     },
+     "w": 110,
+     "h": 42,
+     "label": "bench",
+     "solid": true
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 680,
+      "y": 210
+     },
+     "w": 80,
+     "h": 55,
+     "label": "street tree planter",
+     "solid": true
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 1120,
+      "y": 193
+     },
+     "w": 160,
+     "h": 130,
+     "label": "diner window and entrance",
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "diner_patron_outside",
+     "character": "dreadlocks_guy",
+     "pos": {
+      "x": 865,
+      "y": 240
+     },
+     "anim": "idle",
+     "barks": [
+      "Best coffee on this block. Not saying much."
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "district_to_crossing",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "market_crossing",
+     "to_spawn": "from_district",
+     "kind": "edge"
+    },
+    {
+     "id": "district_to_diner",
+     "area": {
+      "x": 1240,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "diner",
+     "to_spawn": "from_district",
+     "kind": "door"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "diner_reassurance",
+     "area": {
+      "x": 930,
+      "y": 190,
+      "w": 150,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "There it is. Just act normal."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "Breathing space after the fight. No eldritch hazards or forced Sanity loss."
+  },
+  {
+   "id": "diner",
+   "name": "The diner",
+   "size": {
+    "w": 800,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_dinerfloor_01"
+   },
+   "camera": "fixed",
+   "lighting": "Warm booth lights; morning sun through windows",
+   "spawns": {
+    "from_district": {
+     "x": 80,
+     "y": 275
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_diner_interior_01",
+     "atlas": "haven_kit_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Diner back wall composed at runtime from recipe haven_diner_interior_01: kitchen pass, back bar, neon, street windows."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_diner_counter_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 300,
+     "h": 70,
+     "label": "counter",
+     "solid": true,
+     "atlas": "haven_kit_atlas"
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 170,
+      "y": 220
+     },
+     "w": 116,
+     "h": 75,
+     "label": "empty booth",
+     "solid": true
+    },
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 610,
+      "y": 200
+     },
+     "w": 150,
+     "h": 80,
+     "label": "Chuck booth backdrop",
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "chuck_at_booth",
+     "character": "chuck",
+     "pos": {
+      "x": 610,
+      "y": 255
+     },
+     "anim": "idle",
+     "facing": "left"
+    },
+    {
+     "id": "diner_customer",
+     "character": "tattoo_guy",
+     "pos": {
+      "x": 380,
+      "y": 306
+     },
+     "anim": "idle",
+     "barks": [
+      "Can I get a refill?"
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "diner_to_district",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "diner_district",
+     "to_spawn": "from_diner",
+     "kind": "door"
+    }
+   ],
+   "notes": "[CANON?] Exact diner conversation and next story beat not supplied. Chuck uses a standing placeholder until seated art exists. No new revelations. Completion flag is set through dialogue.",
+   "triggers": [
+    {
+     "id": "l1_reach_booth",
+     "area": {
+      "x": 545,
+      "y": 232,
+      "w": 130,
+      "h": 60
+     },
+     "once": true,
+     "effects": [
+      {
+       "set_flag": "l1_met_chuck"
+      },
+      {
+       "end_level": "level2_breakfast"
+      }
+     ],
+     "notes": "Level 1 ends at Chuck's booth; Level 2 opens the authored breakfast scene (diner_sunday_breakfast) at its arrival node."
+    }
+   ]
+  }
+ ],
+ "new_ids": {
+  "flags": [
+   "l1_crossing_clear",
+   "l1_yard_clear",
+   "l1_met_chuck"
+  ],
+  "characters": {
+   "chuck": "Chuck Brewer, Evan’s father and a detective. Seated booth pose preferred; temporary standing placeholder."
+  }
+ },
+ "notes": "Draft adaptation, not new novel canon. No countdown. Starting money/inventory omitted deliberately pending Alex-to-Evan persistence policy. Basic combo and dash available; powers disabled for whole level. No enemy stats authored. Art placeholders and todo backgrounds require mapping. Completion uses a flag plus an explicit todo until next level ID is assigned."
+};
+const L1DLG={
+ "market_directions": {
+  "format": "shadows2d.dialogue/1",
+  "id": "market_directions",
+  "title": "Directions on Market Row",
+  "speakers": {
+   "marlowe": {
+    "name": "Pedestrian",
+    "character": "marlowe"
+   },
+   "evan": {
+    "name": "Evan",
+    "character": "evan"
+   }
+  },
+  "entry": [
+   {
+    "node": "open"
+   }
+  ],
+  "nodes": {
+   "open": {
+    "speaker": "marlowe",
+    "lines": [
+     "You looking for something?"
+    ],
+    "choices": [
+     {
+      "text": "The diner. Is it still this way?",
+      "next": "directions"
+     },
+     {
+      "text": "What is going on up ahead?",
+      "next": "warning"
+     },
+     {
+      "text": "No. Thanks.",
+      "next": "bye"
+     }
+    ]
+   },
+   "directions": {
+    "speaker": "marlowe",
+    "lines": [
+     "Keep going past the crossing. Next block."
+    ],
+    "next": "@end"
+   },
+   "warning": {
+    "speaker": "marlowe",
+    "lines": [
+     "One of the constructs went haywire.",
+     "I would keep clear of it."
+    ],
+    "next": "@end"
+   },
+   "bye": {
+    "speaker": "marlowe",
+    "lines": [
+     "Suit yourself."
+    ],
+    "next": "@end"
+   }
+  },
+  "notes": "Reuses Marlowe sprite as a provisional pedestrian; not necessarily the party character in story canon."
+ }
+};
+const EVX=loadAtlas({cell:112,cols:16,names:["jab1_0", "jab1_1", "jab1_2", "jab1_3", "jab2_0", "jab2_1", "jab2_2", "jab2_3", "cross0", "cross1", "cross2", "cross3", "hurt0", "hurt1"]},'@asset:art/atlases/prototype/evan_attacks.png');
+const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
+const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=new Image();PIM.src='@asset:art/atlases/prototype/haven_props.png';
+const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt from the blond-fix sheet (outfit differs from evan_atlas)
+const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck'};
+const CHARNAME={diner_server:'Server',white_jacket_guy:'Commuter',phone_girl:'Girl on her phone',marlowe:'Pedestrian',blue_hair_girl:'Girl with blue hair',white_cap_guy:'Guy in a white cap',dreadlocks_guy:'Guy with dreadlocks',tattoo_guy:'Guy with tattoos',chuck:'Dad'};
+const ROOMSTYLE={residential_street:{d:'res',grid:[0,1]},market_row:{d:'mkt',grid:[1,1]},market_crossing:{d:'cross',grid:[2,1]},service_yard:{d:'yard',grid:[2,0]},diner_district:{d:'dist',grid:[3,1]},diner:{d:'diner',grid:[4,1]}};
+// placeholder label -> prop-board cells [row,col,dx,dy], drawing scale, optional block height / pole / wall offset
+const PROPMAP={'apartment entrance':{parts:[[3,1]],s:.95},'recycling kiosk':{parts:[[0,1]],s:.6},'transit display':{parts:[[0,3]],s:.45,pole:52},
+ 'planter':{parts:[[0,2]],s:.65,h:30},'produce kiosk':{parts:[[0,4]],s:.6},'automated vending machine':{parts:[[1,0]],s:.5},'food stall':{parts:[[1,1]],s:.7},
+ 'delivery crates':{parts:[[1,2,-22,0],[2,1,22,0]],s:.5,h:38,w:88},'service door':{parts:[[3,2]],s:.95},'warning beacon':{parts:[[1,3]],s:.6,beacon:1},
+ 'bollard':{parts:[[1,4]],s:.45},'stacked delivery totes':{parts:[[1,2,-24,0],[2,1,22,0],[1,2,-2,38]],s:.5,w:96},
+ 'maintenance panel':{parts:[[2,0]],s:.55,lift:34},'bench':{parts:[[0,0]],s:.62,h:22},'street tree planter':{parts:[[2,2]],s:.8,h:30},
+ 'diner window and entrance':{parts:[[3,3]],s:.95},'counter':{block:'counter',h:46,parts:[[3,0,-60,46]],s:.45},'empty booth':{parts:[[2,3]],s:.6,h:30},
+ 'Chuck booth backdrop':{parts:[]},'jukebox':{parts:[],h:70}};
+function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const cx=jx(pr.pos.x),zf=jz(pr.pos.y);
+  let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
+  const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=m.h||Math.round((sh+(m.pole||0))*.85)||40;if(ef){sw=ef.w;sh=ef.h}
+  const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
+  const P={label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const fp=pr.footprint;
+  if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
+  else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
+function buildLevel(L,opt){const rooms={};
+  for(const r of L.rooms){const st={...(ROOMSTYLE[r.id]||{d:'res',grid:[0,0]}),...(((opt||{}).style||{})[r.id]||{})};
+    const R={id:r.id,name:r.name,d:st.d,grid:st.grid,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:[],spawns:{},
+      env:(()=>{const bg=r.background||[],sk=bg.find(b=>HENV.frames[b.sprite]&&HENV.frames[b.sprite].role==='sky'),fc=bg.find(b=>HENV.facades[b.sprite]),fl=r.floor&&HENV.floors[r.floor.tile]?r.floor.tile:null;return fc?{sky:sk&&sk.sprite,par:sk?sk.parallax:.25,facade:fc.sprite,floor:fl}:null})(),exits:r.exits||[],triggers:(r.triggers||[]).map(t=>({...t,fired:false,inside:false})),encounters:(r.encounters||[]).map(e=>({...e})),enemies:[],cam:r.camera};
+    for(const k in r.spawns)R.spawns[k]={x:jx(r.spawns[k].x),z:jz(r.spawns[k].y)};
+    for(const pr of r.props||[])addProp(R,pr);
+    for(const n of r.npcs||[]){const code=CHARMAP[n.character]||'x7';const dj=n.dialogue&&DLGS[n.dialogue];
+      const name=dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character);
+      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}))}
+    rooms[r.id]=R}
+  return rooms}
+function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
+  for(const k in J.nodes){const n=J.nodes[k];nodes[k]={s:n.lines.map(l=>[spk(n.speaker),n.speaker==='narrator'?l.replace(/^\*|\*$/g,''):l]),
+    ch:n.choices&&n.choices.map(c=>{const a=/^\*.*\*$/.test(c.text);return[a?c.text.slice(1,-1):c.text,c.next==='@end'?null:c.next,c.if?()=>cond(c.if):null,a]}),
+    next:n.next&&n.next!=='@end'?n.next:undefined,do:n.effects?()=>runEffects(n.effects):undefined}}
+  TREES['dlg_'+J.id]={who:'',start:()=>{for(const e of J.entry)if(!e.if||cond(e.if))return e.node},nodes}}
+const L2={
+ "format": "shadows2d.level/1",
+ "id": "level2_breakfast",
+ "title": "Level 2: Breakfast with Dad",
+ "order": "2",
+ "summary": "Sunday, 11:53 a.m. Evan arrives late and hungover to breakfast with Chuck, who commits him to spending the afternoon together.",
+ "goal": "Talk to Dad, then leave the diner.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "diner",
+  "start_spawn": "arrival",
+  "disabled": [
+   "attack",
+   "dash",
+   "powers",
+   "board"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "diner",
+   "name": "The diner",
+   "size": {
+    "w": 800,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_dinerfloor_01"
+   },
+   "camera": "fixed",
+   "lighting": "Morning sun through teal glass, warm amber lamps; soft interior shadows.",
+   "spawns": {
+    "arrival": {
+     "x": 80,
+     "y": 275
+    },
+    "from_level1": {
+     "x": 580,
+     "y": 262
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_diner_interior_02",
+     "atlas": "haven_kit_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Level 1 diner back wall (haven_diner_interior_01) without its jukebox; Level 2 places the jukebox as a prop."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 170,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 112,
+      "y": 204,
+      "w": 116,
+      "h": 16
+     },
+     "label": "empty booth"
+    },
+    {
+     "sprite": "haven_diner_counter_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "solid": true,
+     "footprint": {
+      "x": 195,
+      "y": 190,
+      "w": 270,
+      "h": 16
+     },
+     "atlas": "haven_kit_atlas",
+     "label": "counter"
+    },
+    {
+     "sprite": "haven_diner_jukebox_01",
+     "pos": {
+      "x": 735,
+      "y": 205
+     },
+     "solid": true,
+     "footprint": {
+      "x": 716,
+      "y": 190,
+      "w": 38,
+      "h": 16
+     },
+     "atlas": "haven_kit_atlas",
+     "label": "jukebox"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "chuck_at_booth",
+     "character": "chuck",
+     "pos": {
+      "x": 610,
+      "y": 255
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "diner_sunday_breakfast"
+    },
+    {
+     "id": "diner_server",
+     "character": "diner_server",
+     "pos": {
+      "x": 365,
+      "y": 240
+     },
+     "facing": "right",
+     "anim": "idle",
+     "dialogue": "l2_server",
+     "notes": "Generic server; temporary civilian sprite until dedicated asset."
+    },
+    {
+     "id": "diner_customer",
+     "character": "tattoo_guy",
+     "pos": {
+      "x": 220,
+      "y": 310
+     },
+     "anim": "idle",
+     "barks": [
+      "Could use another coffee."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "diner_scene_start",
+     "area": {
+      "x": 545,
+      "y": 232,
+      "w": 130,
+      "h": 60
+     },
+     "if": {
+      "not_flag": "diner_breakfast_completed"
+     },
+     "once": true,
+     "effects": [
+      {
+       "start_dialogue": "diner_sunday_breakfast"
+      }
+     ],
+     "notes": "Scene diner_sunday_breakfast begins at node arrival when Evan reaches the booth (Level 1 hands over with Evan already here)."
+    },
+    {
+     "id": "l2_departure_reminder",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "if": {
+      "not_flag": "l2_breakfast_done"
+     },
+     "once": false,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "I should talk to Dad first."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2_departure",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l2_breakfast_done"
+       },
+       {
+        "not_flag": "l2_departed"
+       }
+      ]
+     },
+     "once": true,
+     "effects": [
+      {
+       "set_flag": "l2_departed"
+      },
+      {
+       "todo": "Finish Level 2 at the diner exit; show a completion screen until the Arkham Park level exists."
+      }
+     ],
+     "notes": "No external room exit until Level 3 is installed."
+    }
+   ],
+   "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck's seated sprite includes his booth, so todo_diner_chuck_booth is not drawn. Empty booth is still the temporary prop-board booth. Spawn from_level1 is used when Level 1 hands over (Evan has just sat down with Chuck); a direct start uses arrival."
+  }
+ ],
+ "new_ids": {
+  "flags": [
+   "afternoon_with_chuck_committed",
+   "diner_afternoon_bargained",
+   "diner_afternoon_challenged",
+   "diner_afternoon_opened_up",
+   "diner_breakfast_completed",
+   "diner_drinking_admitted",
+   "diner_drinking_denied",
+   "diner_drinking_evaded",
+   "l2_breakfast_done",
+   "l2_departed"
+  ],
+  "characters": {
+   "chuck": "Evan’s blond father, detective; reuse Level 1 registration.",
+   "diner_server": "Generic adult server; noncanonical background NPC."
+  }
+ },
+ "notes": "Main conversation is the authored scene diner_sunday_breakfast (replaces the provisional l2_chuck_conversation). l2_breakfast_done is set at its end and unlocks leaving. TRANSITION afternoon_with_chuck is an unresolved hook: the diner door still ends Level 2 with a completion screen until that destination exists. Inventory and marks inherit from Level 1; engine owns persistence."
+};
+const L2DLG={
+ "l2_server": {
+  "format": "shadows2d.dialogue/1",
+  "id": "l2_server",
+  "title": "At the counter",
+  "speakers": {
+   "server": {
+    "name": "Server",
+    "character": "diner_server"
+   },
+   "evan": {
+    "name": "Evan",
+    "character": "evan"
+   }
+  },
+  "entry": [
+   {
+    "node": "open"
+   }
+  ],
+  "nodes": {
+   "open": {
+    "speaker": "server",
+    "lines": [
+     "Can I get you anything?"
+    ],
+    "choices": [
+     {
+      "text": "Just here to meet someone.",
+      "next": "meet"
+     },
+     {
+      "text": "I’m good, thanks.",
+      "next": "thanks"
+     }
+    ]
+   },
+   "meet": {
+    "speaker": "server",
+    "lines": [
+     "Sure. Grab a seat wherever."
+    ],
+    "next": "@end"
+   },
+   "thanks": {
+    "speaker": "server",
+    "lines": [
+     "Let me know if that changes."
+    ],
+    "next": "@end"
+   }
+  },
+  "notes": "Optional ambient interaction. No purchases, currency changes or inventory rewards."
+ },
+ "diner_sunday_breakfast": {
+  "format": "shadows2d.dialogue/1",
+  "id": "diner_sunday_breakfast",
+  "title": "Sunday breakfast (diner booth, 11:53 a.m.)",
+  "speakers": {
+   "chuck": {
+    "name": "Chuck",
+    "character": "chuck"
+   },
+   "evan": {
+    "name": "Evan",
+    "character": "evan"
+   },
+   "waitress": {
+    "name": "Waitress",
+    "character": "diner_server"
+   },
+   "narrator": {
+    "name": "",
+    "character": "narrator"
+   }
+  },
+  "entry": [
+   {
+    "if": {
+     "flag": "diner_breakfast_completed"
+    },
+    "node": "repeat"
+   },
+   {
+    "node": "arrival"
+   }
+  ],
+  "nodes": {
+   "arrival": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan arrives at the booth. Chuck is already eating.*",
+     "*Evan’s mouth tastes stale, and the ceiling fan makes a faint, persistent squeal.*"
+    ],
+    "next": "arrival__2"
+   },
+   "arrival__2": {
+    "speaker": "chuck",
+    "lines": [
+     "What time is it?"
+    ],
+    "choices": [
+     {
+      "text": "Eleven fifty-three. The train broke down.",
+      "next": "arrival_explanation"
+     },
+     {
+      "text": "I know. I’m late.",
+      "next": "arrival_admission"
+     },
+     {
+      "text": "Good morning to you, too.",
+      "next": "arrival_jab"
+     }
+    ]
+   },
+   "arrival_explanation": {
+    "speaker": "chuck",
+    "lines": [
+     "Just sit down, Evan."
+    ],
+    "next": "arrival_explanation__2"
+   },
+   "arrival_explanation__2": {
+    "speaker": "evan",
+    "lines": [
+     "I’m trying to tell you what happened."
+    ],
+    "next": "arrival_explanation__3"
+   },
+   "arrival_explanation__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck slowly cuts another piece of sausage.*"
+    ],
+    "next": "arrival_explanation__4"
+   },
+   "arrival_explanation__4": {
+    "speaker": "chuck",
+    "lines": [
+     "Sit down."
+    ],
+    "next": "night"
+   },
+   "arrival_admission": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck sighs.*"
+    ],
+    "next": "arrival_admission__2"
+   },
+   "arrival_admission__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Just sit down."
+    ],
+    "next": "arrival_admission__3"
+   },
+   "arrival_admission__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan edges into the booth.*"
+    ],
+    "next": "night"
+   },
+   "arrival_jab": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck looks up from his plate.*"
+    ],
+    "next": "arrival_jab__2"
+   },
+   "arrival_jab__2": {
+    "speaker": "chuck",
+    "lines": [
+     "It was morning when I got here."
+    ],
+    "next": "arrival_jab__3"
+   },
+   "arrival_jab__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan slides into the booth.*"
+    ],
+    "next": "night"
+   },
+   "night": {
+    "speaker": "chuck",
+    "lines": [
+     "How was your night?"
+    ],
+    "next": "night__2"
+   },
+   "night__2": {
+    "speaker": "evan",
+    "lines": [
+     "Good."
+    ],
+    "next": "night__3"
+   },
+   "night__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck loads a slice of toast with egg. He says nothing.*",
+     "*The ceiling fan squeals.*"
+    ],
+    "choices": [
+     {
+      "text": "I’m sorry, all right? It was the train.",
+      "next": "night_explanation"
+     },
+     {
+      "text": "Are you going to say something?",
+      "next": "night_confrontation"
+     },
+     {
+      "text": "*Pick up the menu.*",
+      "next": "order"
+     }
+    ]
+   },
+   "night_explanation": {
+    "speaker": "evan",
+    "lines": [
+     "It broke down. My bad. It wasn’t exactly like I was—"
+    ],
+    "next": "night_explanation__2"
+   },
+   "night_explanation__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Evan. Just order something."
+    ],
+    "next": "order"
+   },
+   "night_confrontation": {
+    "speaker": "chuck",
+    "lines": [
+     "What would you like me to say?"
+    ],
+    "next": "night_confrontation__2"
+   },
+   "night_confrontation__2": {
+    "speaker": "evan",
+    "lines": [
+     "Forget it."
+    ],
+    "next": "night_confrontation__3"
+   },
+   "night_confrontation__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck taps the menu.*"
+    ],
+    "next": "night_confrontation__4"
+   },
+   "night_confrontation__4": {
+    "speaker": "chuck",
+    "lines": [
+     "Order something."
+    ],
+    "next": "order"
+   },
+   "order": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan looks at the menu without reading it.*"
+    ],
+    "next": "order__2"
+   },
+   "order__2": {
+    "speaker": "evan",
+    "lines": [
+     "I’ll just have a burger."
+    ],
+    "next": "order__3"
+   },
+   "order__3": {
+    "speaker": "chuck",
+    "lines": [
+     "All right."
+    ],
+    "next": "order__4"
+   },
+   "order__4": {
+    "speaker": "narrator",
+    "lines": [
+     "*He checks his watch.*"
+    ],
+    "next": "order__5"
+   },
+   "order__5": {
+    "speaker": "chuck",
+    "lines": [
+     "You’re going to have to eat quickly. I was hoping we could head out at twelve, but—"
+    ],
+    "choices": [
+     {
+      "text": "I said I was sorry.",
+      "next": "lateness_defense"
+     },
+     {
+      "text": "Where are we going?",
+      "next": "lateness_question"
+     },
+     {
+      "text": "*Keep reading the menu.*",
+      "next": "lateness_silence"
+     }
+    ]
+   },
+   "lateness_defense": {
+    "speaker": "chuck",
+    "lines": [
+     "And yet you’re late. Again."
+    ],
+    "next": "lateness_defense__2"
+   },
+   "lateness_defense__2": {
+    "speaker": "evan",
+    "lines": [
+     "I—"
+    ],
+    "next": "lateness_defense__3"
+   },
+   "lateness_defense__3": {
+    "speaker": "chuck",
+    "lines": [
+     "I don’t want to hear it. You got in at three last night."
+    ],
+    "next": "reflection"
+   },
+   "lateness_question": {
+    "speaker": "chuck",
+    "lines": [
+     "We’ll talk about it after you order."
+    ],
+    "next": "lateness_question__2"
+   },
+   "lateness_question__2": {
+    "speaker": "evan",
+    "lines": [
+     "You could’ve told me we had somewhere to be."
+    ],
+    "next": "lateness_question__3"
+   },
+   "lateness_question__3": {
+    "speaker": "chuck",
+    "lines": [
+     "You could’ve been here on time. You got in at three last night."
+    ],
+    "next": "reflection"
+   },
+   "lateness_silence": {
+    "speaker": "chuck",
+    "lines": [
+     "You got in at three last night."
+    ],
+    "next": "lateness_silence__2"
+   },
+   "lateness_silence__2": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan stops turning the page.*"
+    ],
+    "next": "reflection"
+   },
+   "reflection": {
+    "speaker": "narrator",
+    "lines": [
+     "*Three? Evan can’t remember anything past one.*",
+     "*Chuck flags down the waitress. Evan orders a cheeseburger, fries, and a Speed Cola.*",
+     "*Once she leaves, Evan tilts the napkin dispenser toward himself.*"
+    ],
+    "next": "reflection__2"
+   },
+   "reflection__2": {
+    "speaker": "narrator",
+    "lines": [
+     "*Pink, sunken eyes. Pale skin. A cut on the tip of his nose.*",
+     "*He remembers a brief flash of leaning down to do a line.*"
+    ],
+    "next": "reflection__3"
+   },
+   "reflection__3": {
+    "speaker": "chuck",
+    "lines": [
+     "You don’t look good."
+    ],
+    "choices": [
+     {
+      "text": "I’m fine. Just… hungry.",
+      "next": "drinking_question"
+     },
+     {
+      "text": "Thanks.",
+      "next": "drinking_question"
+     },
+     {
+      "text": "*Put the dispenser down.*",
+      "next": "appearance_silence"
+     }
+    ]
+   },
+   "appearance_silence": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan puts the napkin dispenser down.*"
+    ],
+    "next": "drinking_question"
+   },
+   "drinking_question": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck studies him.*"
+    ],
+    "next": "drinking_question__2"
+   },
+   "drinking_question__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Were you drinking at Alex’s? You know that kid is—"
+    ],
+    "choices": [
+     {
+      "text": "No. Definitely not.",
+      "next": "drinking_denied"
+     },
+     {
+      "text": "I had a few.",
+      "next": "drinking_admitted"
+     },
+     {
+      "text": "Can we do this after I eat?",
+      "next": "drinking_evaded"
+     }
+    ]
+   },
+   "drinking_denied": {
+    "speaker": "chuck",
+    "lines": [
+     "Evan. Don’t riddle a sphinx. And don’t bullshit a bullshitter."
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_drinking_denied"
+     }
+    ],
+    "next": "drinking_denied__2"
+   },
+   "drinking_denied__2": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan braces his hands against the table. It steadies the room.*"
+    ],
+    "next": "drinking_denied__3"
+   },
+   "drinking_denied__3": {
+    "speaker": "chuck",
+    "lines": [
+     "Just say it. Say you have a hangover."
+    ],
+    "next": "drinking_denied__4"
+   },
+   "drinking_denied__4": {
+    "speaker": "evan",
+    "lines": [
+     "No."
+    ],
+    "next": "drinking_denied__5"
+   },
+   "drinking_denied__5": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck shakes his head.*"
+    ],
+    "next": "afternoon"
+   },
+   "drinking_admitted": {
+    "speaker": "chuck",
+    "lines": [
+     "A few."
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_drinking_admitted"
+     }
+    ],
+    "next": "drinking_admitted__2"
+   },
+   "drinking_admitted__2": {
+    "speaker": "evan",
+    "lines": [
+     "Yes."
+    ],
+    "next": "drinking_admitted__3"
+   },
+   "drinking_admitted__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck’s eyes linger on the cut on Evan’s nose.*"
+    ],
+    "next": "drinking_admitted__4"
+   },
+   "drinking_admitted__4": {
+    "speaker": "chuck",
+    "lines": [
+     "You look like hell."
+    ],
+    "next": "drinking_admitted__5"
+   },
+   "drinking_admitted__5": {
+    "speaker": "evan",
+    "lines": [
+     "I’ve gathered that."
+    ],
+    "next": "afternoon"
+   },
+   "drinking_evaded": {
+    "speaker": "chuck",
+    "lines": [
+     "You think eating is going to make this a different conversation?"
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_drinking_evaded"
+     }
+    ],
+    "next": "drinking_evaded__2"
+   },
+   "drinking_evaded__2": {
+    "speaker": "evan",
+    "lines": [
+     "I think it might keep me from throwing up."
+    ],
+    "next": "drinking_evaded__3"
+   },
+   "drinking_evaded__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck sets down his orange juice.*"
+    ],
+    "next": "afternoon"
+   },
+   "afternoon": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck drums his fingers against the table.*"
+    ],
+    "next": "afternoon__2"
+   },
+   "afternoon__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Do you have work today?"
+    ],
+    "next": "afternoon__3"
+   },
+   "afternoon__3": {
+    "speaker": "evan",
+    "lines": [
+     "No. I don’t work weekends. Remember?"
+    ],
+    "next": "afternoon__4"
+   },
+   "afternoon__4": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck begins to smile. Evan doesn’t like it.*"
+    ],
+    "next": "afternoon__5"
+   },
+   "afternoon__5": {
+    "speaker": "chuck",
+    "lines": [
+     "Great. We’re going to spend the afternoon together."
+    ],
+    "choices": [
+     {
+      "text": "Can’t we just go to a baseball game?",
+      "next": "afternoon_bargain"
+     },
+     {
+      "text": "Is this one of those scared-straight things?",
+      "next": "afternoon_challenge"
+     },
+     {
+      "text": "You could’ve just asked.",
+      "next": "afternoon_opening"
+     }
+    ]
+   },
+   "afternoon_bargain": {
+    "speaker": "chuck",
+    "lines": [
+     "That’s not why we’re spending the afternoon together."
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_afternoon_bargained"
+     }
+    ],
+    "next": "afternoon_bargain__2"
+   },
+   "afternoon_bargain__2": {
+    "speaker": "evan",
+    "lines": [
+     "Right. Of course it isn’t."
+    ],
+    "next": "breakfast"
+   },
+   "afternoon_challenge": {
+    "speaker": "chuck",
+    "lines": [
+     "I—no, Evan. I just…"
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_afternoon_challenged"
+     }
+    ],
+    "next": "afternoon_challenge__2"
+   },
+   "afternoon_challenge__2": {
+    "speaker": "narrator",
+    "lines": [
+     "*He catches the waitress’s eye and asks for more coffee.*"
+    ],
+    "next": "breakfast"
+   },
+   "afternoon_opening": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck stops drumming his fingers.*"
+    ],
+    "effects": [
+     {
+      "set_flag": "diner_afternoon_opened_up"
+     }
+    ],
+    "next": "afternoon_opening__2"
+   },
+   "afternoon_opening__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Would you have said yes?"
+    ],
+    "choices": [
+     {
+      "text": "Maybe.",
+      "next": "opening_close"
+     },
+     {
+      "text": "Depends what you’re asking.",
+      "next": "opening_close"
+     },
+     {
+      "text": "*Say nothing.*",
+      "next": "opening_silence"
+     }
+    ]
+   },
+   "opening_silence": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan says nothing.*"
+    ],
+    "next": "opening_close"
+   },
+   "opening_close": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck folds his napkin.*"
+    ],
+    "next": "opening_close__2"
+   },
+   "opening_close__2": {
+    "speaker": "chuck",
+    "lines": [
+     "Eat something first."
+    ],
+    "next": "breakfast"
+   },
+   "breakfast": {
+    "speaker": "evan",
+    "lines": [
+     "How’s the burger coming?"
+    ],
+    "next": "breakfast__2"
+   },
+   "breakfast__2": {
+    "speaker": "waitress",
+    "lines": [
+     "A few more minutes, hon."
+    ],
+    "next": "breakfast__3"
+   },
+   "breakfast__3": {
+    "speaker": "narrator",
+    "lines": [
+     "*Evan’s stomach turns. Somehow he’s starving, too.*",
+     "*Chuck lifts his used napkin off his plate. Half the eggs and a few sausages remain.*",
+     "*He slides the plate across.*"
+    ],
+    "choices": [
+     {
+      "text": "*Start eating.*",
+      "next": "breakfast_finish"
+     },
+     {
+      "text": "You done with this?",
+      "next": "breakfast_ask"
+     },
+     {
+      "text": "Thanks.",
+      "next": "breakfast_thanks"
+     }
+    ]
+   },
+   "breakfast_ask": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck nods.*"
+    ],
+    "next": "breakfast_finish"
+   },
+   "breakfast_thanks": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck gives a small nod and reaches for his coffee.*"
+    ],
+    "next": "breakfast_finish"
+   },
+   "breakfast_finish": {
+    "speaker": "narrator",
+    "lines": [
+     "*The first bites threaten to come back up. Then Evan finds his rhythm. The plate is empty in a minute.*",
+     "*It helps. A little.*",
+     "*When the burger arrives, Evan eats that, too.*"
+    ],
+    "next": "breakfast_finish__2"
+   },
+   "breakfast_finish__2": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck drinks his coffee. Neither of them mentions the afternoon again.*"
+    ],
+    "next": "@end",
+    "effects": [
+     {
+      "set_flag": "diner_breakfast_completed"
+     },
+     {
+      "set_flag": "afternoon_with_chuck_committed"
+     },
+     {
+      "set_flag": "l2_breakfast_done"
+     },
+     {
+      "todo": "TRANSITION afternoon_with_chuck: unresolved hook. No destination is installed; Level 2 still ends at the diner door."
+     }
+    ]
+   },
+   "repeat": {
+    "speaker": "narrator",
+    "lines": [
+     "*Chuck drinks his coffee.*"
+    ],
+    "next": "@end"
+   }
+  },
+  "new_ids": {
+   "flags": [
+    "diner_drinking_denied",
+    "diner_drinking_admitted",
+    "diner_drinking_evaded",
+    "diner_afternoon_bargained",
+    "diner_afternoon_challenged",
+    "diner_afternoon_opened_up",
+    "diner_breakfast_completed",
+    "afternoon_with_chuck_committed"
+   ]
+  },
+  "notes": "Authored scene diner_sunday_breakfast, adapted to dialogue/1. Branch lines are adaptation text: revise them freely, but keep the node ids, the SET flags on drinking_*/afternoon_* nodes, the shared-breakfast nodes (breakfast, breakfast_finish) on every route, and the end effects on breakfast_finish. drinking flags record what Evan told Chuck, not what happened. Narration is Evan's perception only; nothing in it is stored or known to Chuck. Action choices are written *like this*. TRANSITION afternoon_with_chuck is an unresolved hook (todo) until its destination exists."
+ }
+};
+const DLGS={...L1DLG,...L2DLG};
+for(const k in DLGS)regDialogue(DLGS[k]);
+function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
+  switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
+    case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return v===HERO;
+    case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return false}return true}
+function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
+  if(k==='set_flag')S.flags[v]=1;else if(k==='clear_flag')delete S.flags[v];
+  else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
+  else if(k==='bark')queueBark(v.speaker,v.text);
+  else if(k==='checkpoint')S.cp={room:rk,x:p.x,z:p.z};
+  else if(k==='start_encounter')startEncounter(v,src);
+  else if(k==='start_dialogue')talkTree('dlg_'+v);
+  else if(k==='give_item')addItem(v.id||v,v.name||v,v.desc||'');
+  else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
+  else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
+  else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}}}
+// barks: Evan's float over his head, the narrator's sit in a hint strip, NPCs get their own bubbles
+let bq=[],bcur=null;
+function queueBark(who,s){bq.push({who,s});if(bq.length>3)bq.shift()}
+function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.length){const b=bq.shift();bcur={...b,t:1.3+b.s.length*.042}}
+  for(const n of room.npcs||[]){if(n.bub){n.bub.t-=dt;if(n.bub.t<=0)n.bub=null}
+    if(n.barks&&!n.barked&&Math.abs(p.x-n.x)<110&&Math.abs(p.z-n.z)<90){n.barked=1;n.bub={s:n.barks[0],t:2.8};n.talks=1}}}
+// encounters
+function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id);if(!en||en.active)return;
+  en.active=true;en.trig=tr;en.room=rk;en.mobs=[];let i=0;
+  for(const w of en.waves)for(const s of w.spawns){const e={k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e);
+    e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1;sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);i++}
+  S.enc=en}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)){S.enc=null;en.active=false;runEffects(en.on_clear)}}
+// exits
+const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
+function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
+function lockedBark(ex){if(S.lbT>0)return;S.lbT=2.2;const s=ex.locked_bark||(S.enc?'Not while that thing is loose.':'Not yet.');if(bcur&&bcur.s===s)bcur.t=Math.max(bcur.t,1.4);else if(!bcur)bcur={who:'evan',s,t:1.8}}
+function takeExit(ex){const R=ROOMS[ex.to_room],sp=R&&R.spawns[ex.to_spawn];if(!sp)return;fade=.5;
+  Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(ex.to_room);camX=camTarget()}
+function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=1/60;
+  for(const ex of room.exits||[]){const a=ex.area,edge=a.x<=0?-1:a.x+a.w>=room.jw?1:0;
+    if(ex.kind==='door'){if(inArea(a,6)){S.atDoor=ex;if(edge&&dir===edge){if(exitLocked(ex))lockedBark(ex);else{takeExit(ex);return}}}continue}
+    if(!inArea(a))continue;
+    if(exitLocked(ex)){lockedBark(ex);if(edge>0)p.x=Math.min(p.x,jx(a.x-3));else if(edge<0)p.x=Math.max(p.x,jx(a.x+a.w+3));continue}
+    takeExit(ex);return}}
+function updTriggers(){for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
+    if(ins&&!tr.inside&&cond(tr.if)&&!(tr.once===false&&tr.cdT>t)){tr.fired=true;if(tr.once===false)tr.cdT=t+4;runEffects(tr.effects,tr)}tr.inside=ins}}
+// ---------- Haven environment library (haven_env_atlas + facade recipes) ----------
+// Frames are native game size (scale 1). Facade recipes are in engine px, y measured up from the wall base (FT).
+const HENV={"frames":{"haven_band_01":{"x":1371,"y":423,"w":34,"h":23,"role":"band"},"haven_band_02":{"x":557,"y":423,"w":63,"h":48,"role":"band"},"haven_cornice_01":{"x":1299,"y":423,"w":22,"h":25,"role":"cornice"},"haven_cornice_02":{"x":244,"y":423,"w":50,"h":59,"role":"cornice"},"haven_crest_01":{"x":1120,"y":423,"w":84,"h":29,"role":"crest"},"haven_crest_02":{"x":780,"y":423,"w":65,"h":34,"role":"crest"},"haven_door_01":{"x":311,"y":302,"w":105,"h":114,"role":"door"},"haven_door_02":{"x":1097,"y":302,"w":39,"h":96,"role":"door"},"haven_door_03":{"x":418,"y":302,"w":73,"h":114,"role":"door"},"haven_door_04":{"x":856,"y":302,"w":56,"h":104,"role":"door"},"haven_entry_01":{"x":493,"y":302,"w":139,"h":114,"role":"entrance"},"haven_entry_02":{"x":634,"y":302,"w":125,"h":114,"role":"entrance"},"haven_entry_03":{"x":761,"y":302,"w":93,"h":113,"role":"entrance"},"haven_entry_04":{"x":1822,"y":0,"w":88,"h":132,"role":"entrance"},"haven_fixture_01":{"x":847,"y":423,"w":11,"h":34,"role":"wall_fixture"},"haven_fixture_02":{"x":1235,"y":423,"w":13,"h":26,"role":"wall_fixture"},"haven_fixture_03":{"x":1323,"y":423,"w":14,"h":24,"role":"wall_fixture"},"haven_fixture_04":{"x":622,"y":423,"w":21,"h":46,"role":"wall_fixture"},"haven_fixture_05":{"x":1206,"y":423,"w":27,"h":28,"role":"wall_fixture"},"haven_fixture_06":{"x":1339,"y":423,"w":30,"h":24,"role":"wall_fixture"},"haven_floor_01":{"x":920,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_02":{"x":970,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_03":{"x":1020,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_04":{"x":1070,"y":423,"w":48,"h":32,"role":"floor"},"haven_panel_01":{"x":1912,"y":0,"w":116,"h":119,"role":"ground_wall"},"haven_panel_02":{"x":0,"y":302,"w":104,"h":119,"role":"ground_wall"},"haven_panel_03":{"x":106,"y":302,"w":88,"h":119,"role":"ground_wall"},"haven_pilaster_01":{"x":1595,"y":0,"w":26,"h":169,"role":"pilaster","sl":[24,69]},"haven_pilaster_02":{"x":1558,"y":0,"w":35,"h":171,"role":"pilaster","sl":[43,66]},"haven_pilaster_03":{"x":1502,"y":0,"w":54,"h":172,"role":"pilaster","sl":[34,72]},"haven_plant_01":{"x":296,"y":423,"w":100,"h":54,"role":"prop"},"haven_plant_02":{"x":505,"y":423,"w":50,"h":50,"role":"prop"},"haven_plant_03":{"x":1623,"y":0,"w":141,"h":168,"role":"prop"},"haven_plant_04":{"x":1322,"y":0,"w":178,"h":176,"role":"prop"},"haven_plant_05":{"x":220,"y":423,"w":22,"h":62,"role":"prop"},"haven_plinth_01":{"x":860,"y":423,"w":58,"h":34,"role":"plinth"},"haven_shopwin_01":{"x":196,"y":302,"w":113,"h":118,"role":"ground_window"},"haven_shopwin_02":{"x":1138,"y":302,"w":142,"h":96,"role":"storefront"},"haven_shopwin_03":{"x":1282,"y":302,"w":146,"h":96,"role":"storefront"},"haven_sky_01":{"x":0,"y":0,"w":1320,"h":300,"role":"sky"},"haven_street_01":{"x":673,"y":423,"w":61,"h":42,"role":"prop"},"haven_street_02":{"x":1766,"y":0,"w":54,"h":150,"role":"prop"},"haven_street_03":{"x":1250,"y":423,"w":47,"h":26,"role":"prop"},"haven_street_04":{"x":736,"y":423,"w":42,"h":36,"role":"prop"},"haven_street_05":{"x":645,"y":423,"w":26,"h":44,"role":"prop"},"haven_tech_01":{"x":398,"y":423,"w":57,"h":54,"role":"prop"},"haven_tech_02":{"x":1719,"y":302,"w":52,"h":82,"role":"prop"},"haven_tech_03":{"x":143,"y":423,"w":35,"h":74,"role":"prop"},"haven_tech_04":{"x":1643,"y":302,"w":74,"h":88,"role":"prop"},"haven_tech_05":{"x":1908,"y":302,"w":94,"h":80,"role":"prop"},"haven_wall_01":{"x":49,"y":423,"w":92,"h":76,"role":"wall_fill"},"haven_wall_02":{"x":1430,"y":302,"w":128,"h":96,"role":"wall_fill"},"haven_wall_03":{"x":457,"y":423,"w":46,"h":53,"role":"wall_fill"},"haven_window_01":{"x":914,"y":302,"w":82,"h":102,"role":"window"},"haven_window_02":{"x":998,"y":302,"w":97,"h":97,"role":"window"},"haven_window_03":{"x":1773,"y":302,"w":66,"h":82,"role":"window"},"haven_window_04":{"x":1841,"y":302,"w":65,"h":81,"role":"window"},"haven_window_05":{"x":1560,"y":302,"w":81,"h":92,"role":"window"},"haven_window_06":{"x":0,"y":423,"w":47,"h":77,"role":"window"},"haven_window_07":{"x":180,"y":423,"w":38,"h":71,"role":"window"}},"types":{"residential_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_01","haven_panel_02","haven_panel_01","haven_shopwin_01","haven_panel_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_01","haven_window_01","haven_window_02"],"pilaster":"haven_pilaster_02","cornice":"haven_cornice_01","crest":"haven_crest_01"},"residential_cream_b":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_02",{"gap":20},"haven_door_01",{"gap":20},"haven_shopwin_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":6,"upper_cycle":["haven_window_05","haven_window_04","haven_window_05","haven_window_03"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"civic_tan":{"family":"civic","wall":"haven_wall_02","ground_wall":"haven_wall_03","plinth":null,"ground_h":132,"ground_cycle":["haven_door_04",{"gap":40}],"module_gap":0,"band":"haven_band_02","upper_h":100,"bay":96,"margin":6,"sill":10,"upper_cycle":["haven_window_06","haven_window_07"],"pilaster":"haven_pilaster_03","cornice":"haven_cornice_02","crest":"haven_crest_02"}},"facades":{"haven_facade_01":{"room":"residential_street","buildings":[{"type":"residential_cream","x":-72,"w":584,"floors":1,"seed":0,"crest_x":264,"fixtures":[{"f":"haven_fixture_02","x":346,"y":40},{"f":"haven_fixture_04","x":474,"y":150}]},{"type":"civic_tan","x":512,"w":392,"floors":1,"seed":0,"anchors":[{"f":"haven_entry_04","x":708}],"fixtures":[{"f":"haven_fixture_01","x":556,"y":82},{"f":"haven_fixture_01","x":860,"y":82},{"f":"haven_fixture_06","x":892,"y":118}]},{"type":"residential_cream_b","x":968,"w":488,"floors":1,"seed":1,"fixtures":[{"f":"haven_fixture_03","x":1222,"y":48}]},{"type":"residential_cream","x":1456,"w":320,"floors":0,"seed":2,"ground_cycle":["haven_panel_01","haven_entry_03","haven_panel_01"],"roof":[{"f":"haven_plant_01","x":1530},{"f":"haven_plant_05","x":1616},{"f":"haven_plant_01","x":1702}]}],"decor":[{"f":"haven_plant_04","x":936,"dy":4},{"f":"haven_street_02","x":1828,"dy":2},{"f":"haven_street_02","x":508,"dy":2}]}},"floors":{"haven_floor_01":{"variants":["haven_floor_01","haven_floor_02","haven_floor_03","haven_floor_04"],"back_shadow":22}}};
+const HIM=new Image();HIM.src='@asset:art/atlases/prototype/haven_env_atlas.png';
+const KIM=new Image();KIM.src='@asset:art/atlases/prototype/haven_kit_atlas.png';
+// haven_kit_atlas: Diner & Market kit (market storefronts, awnings, signage, stalls, diner fixtures). Same native scale as haven_env_atlas.
+const HKIT={"frames":{"haven_mktfront_01":{"x":0,"y":0,"w":116,"h":132,"role":"storefront","im":1},"haven_mktfront_02":{"x":118,"y":0,"w":115,"h":132,"role":"storefront","im":1},"haven_mktfront_03":{"x":235,"y":0,"w":111,"h":132,"role":"storefront","im":1},"haven_mktfront_04":{"x":348,"y":0,"w":105,"h":132,"role":"storefront","im":1},"haven_mktfront_05":{"x":455,"y":0,"w":157,"h":132,"role":"storefront","im":1},"haven_mktfront_06":{"x":614,"y":0,"w":98,"h":132,"role":"storefront","im":1},"haven_mktpier_01":{"x":714,"y":0,"w":34,"h":132,"role":"pier","im":1},"haven_mktpier_02":{"x":750,"y":0,"w":26,"h":132,"role":"pier","im":1},"haven_bannerpole_01":{"x":778,"y":0,"w":51,"h":132,"role":"prop","im":1},"haven_lamp_01":{"x":831,"y":0,"w":30,"h":128,"role":"prop","im":1},"haven_shopfront_04":{"x":863,"y":0,"w":158,"h":120,"role":"storefront","im":1},"haven_shoppanel_01":{"x":1023,"y":0,"w":116,"h":119,"role":"ground_wall","im":1},"haven_shoppanel_02":{"x":1141,"y":0,"w":104,"h":119,"role":"ground_wall","im":1},"haven_shopfront_03":{"x":1247,"y":0,"w":113,"h":118,"role":"storefront","im":1},"haven_shopdoor_01":{"x":1362,"y":0,"w":105,"h":114,"role":"door","im":1},"haven_shopdoor_02":{"x":1469,"y":0,"w":151,"h":114,"role":"door","im":1},"haven_shopdoor_03":{"x":1622,"y":0,"w":102,"h":114,"role":"door","im":1},"haven_shopfront_01":{"x":1726,"y":0,"w":169,"h":106,"role":"storefront","im":1},"haven_shopfront_02":{"x":0,"y":134,"w":186,"h":106,"role":"storefront","im":1},"haven_stall_01":{"x":188,"y":134,"w":186,"h":104,"role":"prop","im":1},"haven_stall_02":{"x":376,"y":134,"w":141,"h":104,"role":"prop","im":1},"haven_stall_03":{"x":519,"y":134,"w":143,"h":104,"role":"prop","im":1},"haven_stall_04":{"x":664,"y":134,"w":142,"h":104,"role":"prop","im":1},"haven_diner_fridge_01":{"x":808,"y":134,"w":98,"h":102,"role":"prop","im":1},"haven_umbrella_01":{"x":908,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_umbrella_02":{"x":975,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_diner_pass_01":{"x":1042,"y":134,"w":169,"h":84,"role":"wall","im":1},"haven_kiosk_02":{"x":1213,"y":134,"w":90,"h":78,"role":"prop","im":1},"haven_board_01":{"x":1305,"y":134,"w":44,"h":78,"role":"prop","im":1},"haven_kiosk_01":{"x":1351,"y":134,"w":102,"h":76,"role":"prop","im":1},"haven_diner_jukebox_01":{"x":1455,"y":134,"w":58,"h":76,"role":"prop","im":1},"haven_kiosk_03":{"x":1515,"y":134,"w":127,"h":69,"role":"prop","im":1},"haven_canopy_03":{"x":1644,"y":134,"w":86,"h":58,"role":"canopy","im":1},"haven_canopy_01":{"x":1732,"y":134,"w":152,"h":57,"role":"canopy","im":1},"haven_canopy_02":{"x":1886,"y":134,"w":107,"h":54,"role":"canopy","im":1},"haven_awning_05":{"x":0,"y":242,"w":67,"h":53,"role":"awning","im":1},"haven_awning_06":{"x":69,"y":242,"w":66,"h":53,"role":"awning","im":1},"haven_mktwall_01":{"x":137,"y":242,"w":53,"h":52,"role":"wall_fill","im":1},"haven_mktwall_02":{"x":192,"y":242,"w":30,"h":52,"role":"wall_fill","im":1},"haven_awning_03":{"x":224,"y":242,"w":87,"h":51,"role":"awning","im":1},"haven_awning_04":{"x":313,"y":242,"w":77,"h":51,"role":"awning","im":1},"haven_awning_01":{"x":392,"y":242,"w":115,"h":48,"role":"awning","im":1},"haven_awning_02":{"x":509,"y":242,"w":112,"h":48,"role":"awning","im":1},"haven_banner_01":{"x":623,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_03":{"x":650,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_04":{"x":677,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_05":{"x":704,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_06":{"x":731,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_diner_neon_02":{"x":758,"y":242,"w":44,"h":46,"role":"neon","im":1},"haven_holo_01":{"x":804,"y":242,"w":41,"h":44,"role":"sign","im":1},"haven_planter_01":{"x":847,"y":242,"w":60,"h":44,"role":"prop","im":1},"haven_planter_02":{"x":909,"y":242,"w":64,"h":44,"role":"prop","im":1},"haven_diner_neon_04":{"x":975,"y":242,"w":61,"h":44,"role":"neon","im":1},"haven_diner_cart_01":{"x":1038,"y":242,"w":56,"h":44,"role":"prop","im":1},"haven_sign_01":{"x":1096,"y":242,"w":56,"h":43,"role":"sign","im":1},"haven_crates_01":{"x":1154,"y":242,"w":70,"h":42,"role":"prop","im":1},"haven_transom_01":{"x":1226,"y":242,"w":118,"h":41,"role":"transom","im":1},"haven_transom_02":{"x":1346,"y":242,"w":107,"h":41,"role":"transom","im":1},"haven_transom_03":{"x":1455,"y":242,"w":119,"h":41,"role":"transom","im":1},"haven_diner_neon_01":{"x":1576,"y":242,"w":48,"h":40,"role":"neon","im":1},"haven_diner_stove_01":{"x":1626,"y":242,"w":54,"h":40,"role":"prop","im":1},"haven_banner_02":{"x":1682,"y":242,"w":26,"h":39,"role":"sign","im":1},"haven_diner_pastry_01":{"x":1710,"y":242,"w":65,"h":38,"role":"counter_item","im":1},"haven_aframe_01":{"x":1777,"y":242,"w":9,"h":34,"role":"prop","im":1},"haven_diner_neon_03":{"x":1788,"y":242,"w":48,"h":34,"role":"neon","im":1},"haven_dinerfloor_01":{"x":1838,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_dinerfloor_02":{"x":1888,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_trim_03":{"x":1938,"y":242,"w":72,"h":31,"role":"trim","im":1},"haven_trim_04":{"x":0,"y":297,"w":82,"h":31,"role":"trim","im":1},"haven_trim_05":{"x":84,"y":297,"w":151,"h":31,"role":"trim","im":1},"haven_bench_01":{"x":237,"y":297,"w":60,"h":30,"role":"prop","im":1},"haven_chair_01":{"x":299,"y":297,"w":18,"h":30,"role":"prop","im":1},"haven_chair_02":{"x":319,"y":297,"w":17,"h":30,"role":"prop","im":1},"haven_lantern_01":{"x":338,"y":297,"w":22,"h":30,"role":"prop","im":1},"haven_diner_coffee_01":{"x":362,"y":297,"w":30,"h":30,"role":"counter_item","im":1},"haven_diner_clock_01":{"x":394,"y":297,"w":44,"h":30,"role":"wall","im":1},"haven_trim_02":{"x":440,"y":297,"w":84,"h":29,"role":"trim","im":1},"haven_diner_espresso_01":{"x":526,"y":297,"w":35,"h":28,"role":"counter_item","im":1},"haven_diner_pies_01":{"x":563,"y":297,"w":38,"h":28,"role":"counter_item","im":1},"haven_cafetable_01":{"x":603,"y":297,"w":22,"h":26,"role":"prop","im":1},"haven_diner_register_01":{"x":627,"y":297,"w":29,"h":26,"role":"counter_item","im":1},"haven_diner_shake_01":{"x":658,"y":297,"w":27,"h":24,"role":"counter_item","im":1},"haven_bunting_01":{"x":687,"y":297,"w":91,"h":22,"role":"sign","im":1},"haven_diner_warmer_01":{"x":780,"y":297,"w":31,"h":22,"role":"counter_item","im":1},"haven_trim_01":{"x":813,"y":297,"w":168,"h":21,"role":"trim","im":1},"haven_diner_blender_01":{"x":983,"y":297,"w":13,"h":20,"role":"counter_item","im":1},"haven_diner_straws_01":{"x":998,"y":297,"w":7,"h":14,"role":"counter_item","im":1},"haven_diner_sauce_01":{"x":1007,"y":297,"w":13,"h":13,"role":"counter_item","im":1},"haven_diner_cruet_01":{"x":1022,"y":297,"w":15,"h":13,"role":"counter_item","im":1},"haven_diner_napkin_01":{"x":1039,"y":297,"w":12,"h":12,"role":"counter_item","im":1},"haven_diner_bread_01":{"x":1053,"y":297,"w":15,"h":12,"role":"counter_item","im":1},"haven_diner_mug_01":{"x":1070,"y":297,"w":9,"h":8,"role":"counter_item","im":1},"haven_diner_counter_01":{"x":0,"y":330,"w":440,"h":94,"role":"prop","im":1}},"types":{"commercial_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":[],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_05","haven_window_01","haven_window_04"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"market_graphite":{"family":"tech","wall":"haven_mktwall_01","plinth":null,"ground_h":132,"ground_cycle":[],"module_gap":0,"band":null,"upper_h":0,"bay":96,"margin":0,"sill":0,"upper_cycle":[],"pilaster":"haven_pilaster_01","cornice":"haven_trim_05","crest":"haven_trim_02"}},"facades":{"haven_facade_02":{"room":"market_row","buildings":[{"type":"commercial_cream","x":-40,"w":772,"floors":1,"seed":0,"anchors":[{"f":"haven_shopfront_02","x":69},{"f":"haven_shopdoor_01","x":222},{"f":"haven_shopfront_01","x":367},{"f":"haven_shoppanel_02","x":510},{"f":"haven_shopdoor_03","x":619}],"fixtures":[{"f":"haven_awning_03","x":25,"y":86},{"f":"haven_awning_03","x":112,"y":86},{"f":"haven_canopy_01","x":222,"y":104},{"f":"haven_awning_05","x":333,"y":86},{"f":"haven_awning_05","x":401,"y":86},{"f":"haven_sign_01","x":69,"y":126},{"f":"haven_banner_02","x":553,"y":62},{"f":"haven_canopy_02","x":619,"y":104},{"f":"haven_fixture_04","x":560,"y":150}]},{"type":"market_graphite","x":732,"w":593,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":749},{"f":"haven_mktfront_01","x":824},{"f":"haven_mktpier_02","x":895},{"f":"haven_mktfront_02","x":965},{"f":"haven_mktpier_02","x":1036},{"f":"haven_mktfront_03","x":1104},{"f":"haven_mktpier_02","x":1173},{"f":"haven_mktfront_04","x":1238},{"f":"haven_mktpier_01","x":1308}],"fixtures":[{"f":"haven_banner_01","x":895,"y":66},{"f":"haven_banner_04","x":1036,"y":66},{"f":"haven_banner_06","x":1173,"y":66}],"roof":[{"f":"haven_bunting_01","x":780},{"f":"haven_bunting_01","x":872},{"f":"haven_bunting_01","x":964},{"f":"haven_bunting_01","x":1056},{"f":"haven_bunting_01","x":1148},{"f":"haven_bunting_01","x":1240}]},{"type":"commercial_cream","x":1325,"w":591,"floors":2,"seed":1,"anchors":[{"f":"haven_shopfront_04","x":1431},{"f":"haven_shopdoor_02","x":1595},{"f":"haven_shopfront_03","x":1737},{"f":"haven_shoppanel_01","x":1858}],"fixtures":[{"f":"haven_awning_04","x":1392,"y":98},{"f":"haven_awning_04","x":1470,"y":98},{"f":"haven_canopy_03","x":1595,"y":100},{"f":"haven_awning_06","x":1737,"y":98},{"f":"haven_holo_01","x":1737,"y":134},{"f":"haven_fixture_02","x":1503,"y":40},{"f":"haven_fixture_02","x":1687,"y":40}],"crest_x":1595},{"type":"market_graphite","x":1918,"w":490,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":1935},{"f":"haven_mktfront_05","x":2030},{"f":"haven_mktpier_02","x":2122},{"f":"haven_mktfront_06","x":2184},{"f":"haven_mktpier_02","x":2246},{"f":"haven_mktfront_02","x":2316},{"f":"haven_mktpier_01","x":2391}],"fixtures":[{"f":"haven_banner_06","x":2122,"y":66},{"f":"haven_banner_05","x":2246,"y":66}],"roof":[{"f":"haven_planter_02","x":1960},{"f":"haven_planter_02","x":2080},{"f":"haven_planter_02","x":2200},{"f":"haven_planter_02","x":2320}]}],"decor":[{"f":"haven_street_02","x":742,"dy":2},{"f":"haven_bannerpole_01","x":1334,"dy":2},{"f":"haven_street_02","x":1922,"dy":2},{"f":"haven_umbrella_02","x":965,"dy":4},{"f":"haven_chair_01","x":935,"dy":8},{"f":"haven_chair_02","x":995,"dy":8},{"f":"haven_planter_01","x":306,"dy":4},{"f":"haven_board_01","x":1699,"dy":3},{"f":"haven_street_05","x":1168,"dy":4},{"f":"haven_planter_02","x":2290,"dy":4}]},"haven_diner_interior_01":{"room":"diner","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_jukebox_01","x":64,"dy":6},{"f":"haven_diner_cart_01","x":742,"dy":6}]},"haven_diner_interior_02":{"room":"diner (level2_breakfast)","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_cart_01","x":742,"dy":6}]}},"floors":{"haven_dinerfloor_01":{"variants":["haven_dinerfloor_01"],"back_shadow":18}}};
+for(const k of ['frames','types','facades','floors'])Object.assign(HENV[k],HKIT[k]);
+const ENVOK=()=>HIM.complete&&KIM.complete;
+const HF=n=>HENV.frames[n];
+function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(f.im?KIM:HIM,f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
+function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
+function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
+// 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
+function hTileXY(g,n,x0,y0,x1,y1){const f=HF(n);if(!f)return;for(let y=y1-f.h;y>y0-f.h;y-=f.h){const s=Math.max(0,y0-y);for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,s,Math.min(f.w,x1-x),f.h-s,x,y+s)}}
+// vertical 3-slice: fixed cap and base, plain shaft repeats
+function hVSlice(g,n,cx,y0,y1){const f=HF(n);if(!f)return;const[t,b]=f.sl||[0,0],mid=f.h-t-b,x=Math.round(cx-f.w/2);
+  hPart(g,n,0,0,f.w,Math.min(t,y1-y0),x,y0);let y=y0+t;while(y<y1-b){const h=Math.min(mid,y1-b-y);hPart(g,n,0,t,f.w,h,x,y);y+=h}hPart(g,n,0,f.h-b,f.w,b,x,y1-b)}
+function hBuilding(g,b,propAnchors){const T={...HENV.types[b.type],...b},x0=b.x,x1=b.x+b.w,base=FT;
+  const bandH=T.band?HF(T.band).h:0,corH=HF(T.cornice).h,gTop=base-T.ground_h,top=gTop-T.floors*(bandH+T.upper_h),corY=top-corH;
+  // 1. wall fill (ground storey may use its own material)
+  hTileXY(g,T.wall,x0,corY+4,x1,gTop);hTileXY(g,T.ground_wall||T.wall,x0,gTop,x1,base);
+  if(T.plinth)hTileX(g,T.plinth,x0,x1,base-HF(T.plinth).h);
+  // 2. ground floor: anchored modules (level props + recipe anchors), then fill the spans between them from the cycle
+  const anchors=[...(T.anchors||[]).map(a=>({f:a.f,x:a.x})),...propAnchors.filter(a=>a.x>x0&&a.x<x1)].map(a=>{const w=HF(a.f).w;return{f:a.f,l:Math.round(a.x-w/2),r:Math.round(a.x-w/2)+w}}).sort((a,c)=>a.l-c.l);
+  const spans=[];let s0=x0+T.margin;for(const a of anchors){spans.push([s0,a.l-T.module_gap]);s0=a.r+T.module_gap}spans.push([s0,x1-T.margin]);
+  const cyc=T.ground_cycle,iw=it=>typeof it==='string'?HF(it).w:it.gap;let ci=T.seed||0;
+  for(const[a,c]of spans){const seq=[];let w=0;for(let guard=0;guard<cyc.length*4;guard++){const it=cyc[ci%cyc.length];if(w+iw(it)>c-a)break;seq.push(it);w+=iw(it);ci++}
+    while(seq.length&&typeof seq[seq.length-1]!=='string'){w-=seq.pop().gap}   // no trailing gap
+    let x=a+Math.floor((c-a-w)/2);for(const it of seq){if(typeof it==='string')hBlit(g,it,x,base-HF(it).h);x+=iw(it)}}
+  for(const a of anchors)hBlit(g,a.f,a.l,base-HF(a.f).h);
+  // 3. bands and upper storeys: one window per bay, pilasters on the bay joints
+  let yb=gTop;for(let k=0;k<T.floors;k++){hTileX(g,T.band,x0,x1,yb-bandH);const sBot=yb-bandH,sTop=sBot-T.upper_h;
+    const n=Math.floor((x1-x0-2*T.margin)/T.bay),bx0=x0+Math.floor((x1-x0-n*T.bay)/2);
+    for(let j=0;j<n;j++){const wn=T.upper_cycle[(j+k+(T.seed||0))%T.upper_cycle.length],f=HF(wn);hBlit(g,wn,bx0+j*T.bay+Math.floor((T.bay-f.w)/2),sBot-T.sill-f.h)}
+    for(let j=0;j<=n;j++)hVSlice(g,T.pilaster,bx0+j*T.bay,sTop,sBot);yb=sTop}
+  // 4. cornice (slight overhang) and one crest per building
+  hTileX(g,T.cornice,x0-3,x1+3,corY);
+  if(T.crest){const f=HF(T.crest),cx=T.crest_x??Math.round((x0+x1)/2);hBlit(g,T.crest,cx-Math.floor(f.w/2),corY-f.h+4)}
+  for(const r of T.roof||[]){const f=HF(r.f);hBlit(g,r.f,r.x-Math.floor(f.w/2),corY-f.h+3)}
+  // 5. wall-mounted fixtures (x = centre, y = bottom height above the wall base)
+  for(const fx of T.fixtures||[]){const f=HF(fx.f);hBlit(g,fx.f,fx.x-Math.floor(f.w/2),base-fx.y-f.h)}
+  // 6. side returns so adjoining buildings read as separate volumes
+  g.fillStyle='rgba(24,20,30,.28)';g.fillRect(x0,corY,3,base-corY);g.fillRect(x1-3,corY,3,base-corY)}
+function hFloor(g,w,tile,seed){const F=HENV.floors[tile],v=F.variants,f=HF(v[0]);let r=seed>>>0;const rr=()=>(r=(r*1664525+1013904223)>>>0)/4294967296;
+  for(let z=0;z<D;z+=f.h)for(let x=0;x<w;x+=f.w){const n=v[Math.floor(rr()*v.length)];hPart(g,n,0,0,Math.min(f.w,w-x),Math.min(f.h,D-z),x,FT+z)}
+  const ao=g.createLinearGradient(0,FT,0,FT+F.back_shadow);ao.addColorStop(0,'rgba(30,24,34,.30)');ao.addColorStop(1,'rgba(30,24,34,0)');g.fillStyle=ao;g.fillRect(0,FT,w,F.back_shadow);
+  const dp=g.createLinearGradient(0,FT,0,FT+D);dp.addColorStop(0,'rgba(40,36,50,.10)');dp.addColorStop(1,'rgba(255,248,236,.06)');g.fillStyle=dp;g.fillRect(0,FT,w,D)}
+function hInterior(g,F,w){const base=FT;
+  hTileXY(g,F.wall,0,0,w,base);
+  // street windows: bright morning view, brass frames, deco transom above
+  for(const wn of F.windows){const x0=Math.round(wn.x-wn.w/2),y1=base-88,y0=y1-128;
+    const sk=g.createLinearGradient(0,y0,0,y1);sk.addColorStop(0,'#a9cce4');sk.addColorStop(.7,'#e7eef0');sk.addColorStop(1,'#f3e6cc');g.fillStyle=sk;g.fillRect(x0,y0,wn.w,y1-y0);
+    const rr=rnd(wn.x);g.fillStyle='rgba(150,170,186,.75)';for(let x=x0;x<x0+wn.w;){const bw=14+rr()*26,bh=30+rr()*70;g.fillRect(x,y1-bh,bw,bh);x+=bw+3}
+    g.fillStyle='rgba(255,252,240,.28)';g.beginPath();g.moveTo(x0+10,y0);g.lineTo(x0+40,y0);g.lineTo(x0+12,y1);g.lineTo(x0-18+10,y1);g.fill();
+    g.fillStyle='#b8893c';g.fillRect(x0-4,y0-4,wn.w+8,4);g.fillRect(x0-4,y1,wn.w+8,5);g.fillRect(x0-4,y0,4,y1-y0);g.fillRect(x0+wn.w,y0,4,y1-y0);g.fillRect(x0+wn.w/2-1,y0,3,y1-y0);
+    g.fillStyle='#e9c97a';g.fillRect(x0-4,y0-4,wn.w+8,1);
+    if(F.window_transom){const f=HF(F.window_transom);hBlit(g,F.window_transom,Math.round(wn.x-f.w/2),y0-4-f.h)}}
+  // wainscot rows, rail, crown
+  let y=base;if(F.wainscot_fill){const q=F.wainscot_fill;y-=q.h;g.fillStyle=q.color;g.fillRect(0,y,w,q.h);g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,base-6,w,6);
+    for(let x=10;x<w;x+=q.panel){g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x,y+10,q.panel-16,q.h-22);g.fillStyle='rgba(255,220,200,.10)';g.fillRect(x,y+10,q.panel-16,2);g.fillStyle='#b8893c';g.fillRect(x+q.panel-12,y+6,2,q.h-12)}}
+  for(const t of F.wainscot){const f=HF(t);y-=f.h;hTileX(g,t,0,w,y)}
+  if(F.rail)hTileX(g,F.rail,0,w,y-HF(F.rail).h);if(F.crown)hTileX(g,F.crown,0,w,0);
+  // neon glows, then the wall-mounted pieces
+  for(const it of F.wall_items){const f=HF(it.f);if(f.role!=='neon')continue;const cx=it.x,cy=base-it.y-f.h/2,gr=g.createRadialGradient(cx,cy,4,cx,cy,f.w*.9);gr.addColorStop(0,'rgba(255,200,140,.30)');gr.addColorStop(1,'rgba(255,200,140,0)');g.fillStyle=gr;g.fillRect(cx-f.w,cy-f.w,f.w*2,f.w*2)}
+  for(const it of F.wall_items){const f=HF(it.f);hBlit(g,it.f,Math.round(it.x-f.w/2),base-it.y-f.h)}
+  // back-bar shelf behind the counter
+  if(F.shelf){const s=F.shelf;g.fillStyle='#3a3640';g.fillRect(s.x0,base-s.y,s.x1-s.x0,6);g.fillStyle='#c4984a';g.fillRect(s.x0,base-s.y,s.x1-s.x0,2);
+    for(const it of F.shelf_items||[]){const f=HF(it.f);hBlit(g,it.f,Math.round(it.x-f.w/2),base-s.y-f.h)}}}
+function hEnvBg(k){const R=ROOMS[k],w=RW2(R),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d');
+  const F=HENV.facades[R.env.facade],anchors=(R.props||[]).filter(P=>P.wall).map(P=>({f:P.env,x:Math.round(P.cx)}));
+  if(F&&F.kind==='interior')hInterior(g,F,w);else if(F)for(const b of F.buildings)hBuilding(g,b,anchors);
+  if(R.env.floor)hFloor(g,w,R.env.floor,k.length*7919);
+  if(F&&F.kind==='interior')for(const wn of F.windows){const g2=g.createLinearGradient(0,FT,0,FT+D);g2.addColorStop(0,'rgba(255,236,190,.22)');g2.addColorStop(1,'rgba(255,236,190,0)');g.fillStyle=g2;g.beginPath();g.moveTo(wn.x-wn.w/2,FT);g.lineTo(wn.x+wn.w/2,FT);g.lineTo(wn.x+wn.w/2+70,FT+D);g.lineTo(wn.x-wn.w/2+70,FT+D);g.fill()}
+  if(F)for(const d of F.decor||[]){const f=HF(d.f);hBlit(g,d.f,d.x-Math.floor(f.w/2),FT+(d.dy||0)-f.h)}
+  g.fillStyle='#2b2622';g.fillRect(0,FT+D,w,H-FT-D);g.fillStyle='#46403a';g.fillRect(0,FT+D,w,4);
+  return c}
+function hSky(k){const R=ROOMS[k],f=HF(R.env.sky),c=document.createElement('canvas');c.width=W+Math.ceil((RW2(R)-W)*R.env.par)+4;c.height=FT;const g=c.getContext('2d');
+  hPart(g,R.env.sky,0,0,Math.min(f.w,c.width),Math.min(f.h,FT),0,0);if(c.width>f.w)hPart(g,R.env.sky,0,0,c.width-f.w,Math.min(f.h,FT),f.w,0);return c}
+
+let camX=0;const RW=()=>room.w||W;const camTarget=()=>Math.max(0,Math.min(RW()-W,p.x-W/2));
+// ---------- daytime Haven backgrounds ----------
+const DAYFLOOR={res:['#a7a29b','#8c8781'],mkt:['#b09d88','#8f7d6a'],cross:['#9d9a96','#7f7c78'],yard:['#8e8b85','#74716c'],dist:['#b39a84','#93796a'],diner:['#e9e2d4','#c9c0b0']};
+function skyFor(k){const R=ROOMS[k];const c=document.createElement('canvas');c.width=W+Math.ceil((RW2(R)-W)*.25)+4;c.height=FT;const g=c.getContext('2d');
+  const warm=R.d==='dist';const gr=g.createLinearGradient(0,0,0,FT);gr.addColorStop(0,warm?'#8fb4d6':'#86aed0');gr.addColorStop(.75,warm?'#f1d9b8':'#dde6ea');gr.addColorStop(1,warm?'#f4caa0':'#efe4d2');g.fillStyle=gr;g.fillRect(0,0,c.width,FT);
+  const rr=rnd(k.length*131+7);g.fillStyle='rgba(255,250,240,.55)';for(let i=0;i<5;i++){const x=rr()*c.width,y=20+rr()*70;g.beginPath();g.ellipse(x,y,60+rr()*80,8+rr()*6,0,0,7);g.fill()}
+  // far towers, the sky-city skyline
+  let x=-10;while(x<c.width){const w=26+rr()*50,h=90+rr()*150;g.fillStyle=rr()<.5?'#9fb1c0':'#93a6b6';g.fillRect(x,FT-h,w,h);
+    if(rr()<.25){g.beginPath();g.moveTo(x+w/2,FT-h-30);g.lineTo(x+w*.2,FT-h);g.lineTo(x+w*.8,FT-h);g.fill()}
+    g.fillStyle='rgba(235,245,250,.35)';for(let wy=FT-h+8;wy<FT-6;wy+=9)g.fillRect(x+3,wy,w-6,2);x+=w+6+rr()*10}
+  return c}
+const RW2=R=>R.w||W;
+function drawDayBg(k){const R=ROOMS[k],d=R.d,w=RW2(R),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d'),rr=rnd(k.length*977+31);
+  const win=(x,y,ww,hh,lit)=>{g.fillStyle='#5f7f96';g.fillRect(x,y,ww,hh);g.fillStyle=lit?'rgba(255,236,190,.55)':'rgba(220,240,255,.35)';g.fillRect(x+2,y+2,ww*.45,hh-4);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x,y+hh-3,ww,3)};
+  if(d==='res'){let x=-10;while(x<w){const bw=170+rr()*120,bh=200+rr()*70,y=FT-bh;g.fillStyle=rr()<.5?'#c3beb6':'#b5b2ad';g.fillRect(x,y,bw,bh);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x+bw-10,y,10,bh);
+      for(let wy=y+18;wy<FT-60;wy+=40)for(let wx=x+14;wx<x+bw-34;wx+=38){win(wx,wy,24,28,rr()<.2);if(rr()<.3){g.fillStyle='#8d8a86';g.fillRect(wx-4,wy+28,32,4)}}
+      g.fillStyle='#8f8b86';g.fillRect(x,FT-40,bw,40);g.fillStyle='#7a7672';g.fillRect(x,FT-42,bw,3);x+=bw+8}}
+  if(d==='mkt'||d==='dist'){let x=-10,i=0;const aw=d==='mkt'?['#d4553b','#2f8f9d','#e3b23c','#7c5ca8']:['#9c3b2f','#3f6b4f','#c98a3a'];
+    while(x<w){const bw=200+rr()*90,bh=210+rr()*40,y=FT-bh;g.fillStyle=d==='dist'?(rr()<.5?'#b0644c':'#a35a44'):(rr()<.5?'#d6cfc4':'#c9c2b6');g.fillRect(x,y,bw,bh);
+      if(d==='dist'){g.fillStyle='rgba(0,0,0,.1)';for(let by=y+6;by<FT;by+=8)g.fillRect(x,by,bw,1)}
+      for(let wx=x+16;wx<x+bw-40;wx+=46)win(wx,y+20,30,34,d==='dist'&&rr()<.4);
+      const sf=FT-110;g.fillStyle='#3b4651';g.fillRect(x+10,sf,bw-20,104);win(x+18,sf+10,bw-36,80,true);
+      g.fillStyle=aw[i%aw.length];g.beginPath();g.moveTo(x+4,sf-16);g.lineTo(x+bw-4,sf-16);g.lineTo(x+bw+6,sf+12);g.lineTo(x-6,sf+12);g.fill();g.fillStyle='rgba(255,255,255,.25)';for(let s=x;s<x+bw;s+=24)g.fillRect(s,sf-16,10,28);
+      if(d==='mkt'){const sc=['#38e1ff','#ff4fb0','#ffe14f','#8dff7a'][i%4];g.fillStyle='#1d2530';g.fillRect(x+bw/2-50,sf-62,100,30);g.fillStyle=sc;g.font='700 15px Oswald, sans-serif';g.textAlign='center';g.fillText(['FRESH','DATA·FIX','NOODLES','CHARGE'][i%4],x+bw/2,sf-41);g.globalAlpha=.25;g.fillRect(x+bw/2-56,sf-66,112,38);g.globalAlpha=1}
+      x+=bw+6;i++}}
+  if(d==='cross'){let x=-10;while(x<w){const bw=150+rr()*110,bh=140+rr()*70;g.fillStyle=rr()<.5?'#bdb8b0':'#c9c3ba';g.fillRect(x,FT-bh,bw,bh);for(let wy=FT-bh+14;wy<FT-50;wy+=34)for(let wx=x+12;wx<x+bw-28;wx+=34)win(wx,wy,20,22,false);x+=bw+60+rr()*80}
+    const sx=jx(680)-70;g.fillStyle='#6e7378';g.fillRect(sx,FT-190,140,190);g.fillStyle='#e3b23c';for(let i=0;i<7;i++){g.save();g.beginPath();g.rect(sx,FT-200,140,12);g.clip();g.fillRect(sx+i*24-8,FT-200,12,12);g.restore()}
+    g.fillStyle='#1f2328';g.fillRect(sx,FT-200,140,2);g.fillStyle='#d0d4d8';g.font='700 13px Oswald, sans-serif';g.textAlign='center';g.fillText('SERVICE · AUTHORIZED',sx+70,FT-176)}
+  if(d==='yard'){g.fillStyle='#8a8781';g.fillRect(0,FT-230,w,230);g.fillStyle='rgba(0,0,0,.08)';for(let x=0;x<w;x+=64)g.fillRect(x,FT-230,2,230);for(let y=FT-230;y<FT;y+=48)g.fillRect(0,y,w,2);
+    for(let i=0;i<4;i++){const y=FT-200+i*34;const pg=g.createLinearGradient(0,y,0,y+14);pg.addColorStop(0,'#b7a07a');pg.addColorStop(1,'#6f5a3c');g.fillStyle=pg;g.fillRect(0,y,w,14)}
+    for(let x=120;x<w;x+=260){g.fillStyle='#55585c';g.fillRect(x,FT-120,70,50);g.fillStyle='#3a3d40';for(let s=0;s<5;s++)g.fillRect(x+6,FT-114+s*9,58,4)}
+    g.fillStyle='#e3b23c';for(let x=0;x<w;x+=40)g.fillRect(x,FT-14,20,6)}
+  if(d==='diner'){g.fillStyle='#efe2c8';g.fillRect(0,0,w,FT);g.fillStyle='#8a2f2f';g.fillRect(0,FT-90,w,90);g.fillStyle='#c0c4c8';g.fillRect(0,FT-94,w,6);
+    for(let x=60;x<w-120;x+=230){g.fillStyle='#d8cdb4';g.fillRect(x-6,60,152,130);const sg=g.createLinearGradient(x,66,x+140,186);sg.addColorStop(0,'#cfe6f2');sg.addColorStop(1,'#f7e3b5');g.fillStyle=sg;g.fillRect(x,66,140,118);g.fillStyle='#d8cdb4';g.fillRect(x+68,66,4,118);
+      g.fillStyle='rgba(255,240,200,.18)';g.beginPath();g.moveTo(x,184);g.lineTo(x+140,184);g.lineTo(x+200,FT+120);g.lineTo(x+40,FT+120);g.fill()}
+    g.fillStyle='#2a2a2a';g.fillRect(jx(330)-90,118,180,56);g.fillStyle='#f3e9d2';g.font='700 14px Oswald, sans-serif';g.textAlign='center';g.fillText('EGGS · TOAST · COFFEE',jx(330),142);g.fillText('BREAKFAST ALL DAY',jx(330),162);
+    for(let x=140;x<w;x+=260){g.fillStyle='#3a3a3a';g.fillRect(x,0,2,30);g.fillStyle='#e9b65a';g.beginPath();g.arc(x+1,34,10,Math.PI,0);g.fill();g.fillStyle='rgba(255,214,140,.15)';g.beginPath();g.arc(x+1,40,46,0,7);g.fill()}}
+  // floor band
+  const[f1,f2]=DAYFLOOR[d];const fg=g.createLinearGradient(0,FT,0,FT+D);fg.addColorStop(0,f2);fg.addColorStop(1,f1);g.fillStyle=fg;g.fillRect(0,FT,w,D);
+  if(d==='diner'){for(let z=0;z<D;z+=22)for(let x=((z/22)%2)*22;x<w;x+=44){g.fillStyle='rgba(30,30,34,.55)';g.fillRect(x,FT+z,22,22)}}
+  else{g.fillStyle='rgba(60,56,52,.22)';for(let z=0;z<D;z+=28)g.fillRect(0,FT+z,w,2);for(let z=0;z<D;z+=28)for(let x=(z*2)%56;x<w;x+=56)g.fillRect(x,FT+z,2,28);
+    g.fillStyle='#d9d4cc';g.fillRect(0,FT,w,5);
+    if(d==='cross'){g.fillStyle='rgba(245,242,236,.75)';for(let z=30;z<D-10;z+=26)g.fillRect(jx(430),FT+z,180,13)}}
+  g.fillStyle='#2b2622';g.fillRect(0,FT+D,w,H-FT-D);g.fillStyle='#46403a';g.fillRect(0,FT+D,w,4);
+  return c}
+const skyCache={};
+function drawProp(P){const m=P.m;if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env);hBlit(ctx,P.env,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
+  if(!PIM.complete)return;const by=sy(P.zf,0)-(m.lift||0);
+  if(m.beacon){const on=Math.floor(t*3)%2;ctx.fillStyle=on?'rgba(255,150,40,.32)':'rgba(255,150,40,.1)';ctx.beginPath();ctx.arc(P.cx,by-P.sh+8,on?20:13,0,7);ctx.fill()}
+  if(m.pole){ctx.fillStyle='#5b6168';ctx.fillRect(P.cx-3,by-m.pole,6,m.pole)}
+  for(const[r,c,dx=0,dy=0]of m.parts){const q=PROPR[r+'_'+c];if(!q)continue;const w=q[2]*m.s,h=q[3]*m.s;
+    ctx.drawImage(PIM,q[0],q[1],q[2],q[3],Math.round(P.cx-w/2+dx*m.s/.5),Math.round(by-(m.pole||0)-h-dy*m.s/.5),Math.round(w),Math.round(h))}
+}
+function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(s,230),w=Math.min(250,Math.max(...ls.map(l=>ctx.measureText(l).width))+22),h=ls.length*19+12;
+  const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
+  ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
+
+const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true},
+  breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled}};let LEVEL='errand';
+const LEVEL_BY_ID={level1_errand:'errand',level2_breakfast:'breakfast'};
+function addItem(id,name,desc){S.inv=S.inv.filter(i=>i.id!==id);S.inv.push({id,name,desc});toast={t:2.2,s:'Got: '+name+'  (I to check pockets)'}}
+let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
+function reset(carry){
+  ROOMS=JSON.parse(JSON.stringify(LEVELS[LEVEL].rooms));dlg=[];
+  S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:12,inv:[],drunk:!!LEVELS[LEVEL].drunk,calm:!!LEVELS[LEVEL].calm,stT:4,invOpen:false};
+  const LV=LEVELS[LEVEL],sr=LV.start||'0,0',s0=LV.spawn?ROOMS[sr].spawns[LV.spawn]:ROOMS['0,0'].spawn,cs=carry&&LV.fromSpawn&&ROOMS[sr].spawns[LV.fromSpawn[carry.from]],s=cs||s0;
+  S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;if(LEVEL!=='party')S.marks=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
+  STAT=derive(BASE[HERO]);fx=[];pops=[];hitstop=0;
+  p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
+  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
+  enter(sr);camX=camTarget();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+}
+function initEnemy(e){Object.assign(e,{hp:DRONE.hp,max:DRONE.hp,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
+function enter(k){rk=k;room=ROOMS[k];S.visited[k]=1;banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+  p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
+  if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
+const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
+function say(lines){for(const l of lines)dlg.push({who:sub(l[0]),s:sub(l[1])})}
+function sayText(arr){for(const s of arr)dlg.push({who:'',s:sub(s)})}
+const nb=dx=>{const[a,b]=rk.split(',').map(Number);return ROOMS[(a+dx)+','+b]?(a+dx)+','+b:null};
+const zr=()=>room.zr||[10,D-6];
+
+// ---------- collision ----------
+const FW=10,FD=6;
+const solids=()=>room.blocks.filter(b=>b.k!=='gate'||!S.shutter);
+const ov=(x,z,b)=>x-FW<b.x+b.w&&x+FW>b.x&&z-FD<b.z+b.d&&z+FD>b.z;
+function topUnder(x,z){let g=0;for(const b of solids())if(ov(x,z,b))g=Math.max(g,b.h);return g}
+function groundAt(x,z,ref){let g=0;for(const b of solids())if(ov(x,z,b)&&ref>=b.h-5)g=Math.max(g,b.h);
+  if(g===0&&(room.pits||[]).some(q=>x>q.x&&x<q.x+q.w&&z>q.z&&z<q.z+q.d))return -1e9;return g}
+function blocker(x,z,y,skip){for(const b of solids())if(b!==skip&&ov(x,z,b)&&y<b.h-5)return b;return null}
+function crateCan(b,dx,dz){const n={...b,x:b.x+dx,z:b.z+dz};const[z0,z1]=zr();
+  if(n.x<0||n.x+n.w>W||n.z<z0-FD||n.z+n.d>z1+FD)return false;
+  for(const o of solids())if(o!==b&&n.x<o.x+o.w&&n.x+n.w>o.x&&n.z<o.z+o.d&&n.z+n.d>o.z)return false;
+  return true}
+function vents(){return (room.vents||[]).map(v=>{const ph=(t+v.ph)%2.4;return {...v,on:ph<1,warn:ph>2.05}})}
+function things(){return room.things||[]}
+const near=o=>Math.abs(p.x-o.x)<42&&Math.abs(p.z-o.z)<(o.z<20?44:30)&&p.y<40;
+function respawn(msg){Object.assign(p,{x:p.spawn.x,z:p.spawn.z,y:p.spawn.y,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,hurtT:0});toast={t:1.8,s:sub(msg)}}
+function go(o){fade=.5;setTimeout(()=>{},0);p.x=o.at.x;p.z=o.at.z;p.y=0;p.vx=p.vz=0;if(p.board)p.board=false;enter(o.to);toast={t:1.6,s:sub(o.say)}}
+const fmt=x=>String(x).replace('{marks}',S.marks+' marks');
+function talkTree(id){enterNode(id,TREES[id].start())}
+function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
+  const lines=(nd.s||[]).map(l=>Array.isArray(l)?{who:l[0],s:fmt(l[1])}:{who:tr.who,s:fmt(l)});
+  if(!lines.length)lines.push({who:'',s:'...'});const last=lines[lines.length-1];
+  if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
+  dlg.push(...lines)}
+const nearNpc=n=>Math.abs(p.x-n.x)<46&&Math.abs(p.z-n.z)<(n.sit?40:26)&&p.y<40;
+function use(){for(const n of room.npcs||[]){if(!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
+    if(n.tree)talkTree(n.tree);else if(n.barks){n.bub={s:n.barks[n.talks%n.barks.length],t:2.8};n.talks++}else{dlg.push({who:n.name,s:n.lines[n.talks%n.lines.length]});n.talks++}return}
+  if(S.atDoor){if(exitLocked(S.atDoor))lockedBark(S.atDoor);else takeExit(S.atDoor);return}
+  for(const o of things()){if(!near(o))continue;
+  if(o.k==='note')sayText(o.text);
+  if(o.k==='stairs')go(o);
+  if(o.k==='sign')sayText(o.text);
+  if(o.k==='hatch'||o.k==='ladder')go(o);
+  if(o.k==='lever'){if(!S.lever){S.lever=S.shutter=true;say([["","Evan hauls the lever down. Far above, a shutter rattles open."]])}else say([["","The lever's down. The shutter's open."]])}
+  if(o.k==='tim'&&!S.done){S.done=true;say([["Tim","Brewer. Thought you flaked."],["Evan","Train was late."],["Tim","Train's always late. Here."],["","He presses a small vial into Evan's hand. It's warm, and the ichor inside glows faintly."],["Tim","Same as last time. Don't do anything stupid with it."],["Evan","...Thanks, Tim."],["","Overhead the moon hangs rusty and low. Evan pockets the vial and heads home."]]);S.finishAfter=true}
+  return}}
+
+function pop(x,z,y,txt,col){pops.push({x,z,y,txt,col,t:.9})}
+function sparks(x,z,y,n,col){for(let i=0;i<n;i++)fx.push({x,z,y,vx:(Math.random()-.5)*260,vz:(Math.random()-.5)*80,vy:Math.random()*220+40,t:.35+Math.random()*.4,col:col||(Math.random()<.5?'#ffe08a':'#ffffff')})}
+function hurtPlayer(e,mult){
+  if(p.inv>0||(p.dash&&p.dash.inv>0))return;
+  if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
+  const d=dmgCalc(DRONE.atk,mult,STAT.armor,DRONE.pierce);p.hp-=d;pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');
+  p.hurtT=.32;p.inv=.8;p.atk=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260;p.kbz=Math.sign(p.z-e.z)*60;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
+  if(p.hp<=0)knockedOut()}
+function knockedOut(){p.hp=STAT.maxHp;fade=1;
+  if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
+    bq=[];bcur=null;const cp=S.cp;if(cp.room!==rk){p.x=cp.x;p.z=cp.z;p.y=0;enter(cp.room);camX=camTarget()}p.spawn={x:cp.x,z:cp.z,y:0};respawn('Evan goes down... and comes to, head ringing.');p.hurtT=0;return}
+  for(const e of room.enemies||[])initEnemy(e);respawn(HERO==='alex'?'Alex goes down... and comes to by the steps, head ringing.':'Evan goes down... and comes to by the steps, head ringing.');p.hurtT=0}
+const ATK={wind:.07,act:.09,rec:.2};
+function startAttack(n){p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
+function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
+  const ph=a.t<ATK.wind?'wind':a.t<ATK.wind+ATK.act?'act':a.t<ATK.wind+ATK.act+ATK.rec?'rec':'done';a.ph=ph;
+  if(ph==='act'&&!a.hit){const reach=a.n===2?(HERO==='alex'?64:60):54;
+    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-p.x)*p.face;
+      if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
+        const mult=[1,1,1.5][a.n];const d=dmgCalc(STAT.atk,mult,DRONE.armor,STAT.pierce);e.hp-=d;e.flash=.12;e.kb=p.face*(a.n===2?320:140);
+        pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
+        if(a.n===2&&e.state!=='charge'){e.state='stall';e.t=.9}
+        if(e.hp<=0){e.dead=true;e.deadT=0;sparks(e.x,e.z,e.y,24,'#ffb040');toast={t:2,s:'The drone sputters, and drops.'}}}}}
+  if(a.queued&&ph==='rec'&&a.n<2){startAttack(a.n+1);return}
+  if(ph==='done')p.atk=null}
+function startDash(dx,dz){if(p.dashCd>0||p.hurtT>0)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+  if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
+  p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
+function updDrone(e,dt){
+  if(e.dead){e.deadT+=dt;e.y=Math.max(6,e.y-140*dt);if(Math.random()<dt*14)sparks(e.x,e.z,e.y+6,1,'#888');return}
+  e.t-=dt;e.flash-=dt;e.tw-=dt;
+  const dx=p.x-e.x,dz=p.z-e.z,dist=Math.hypot(dx,dz);
+  if(e.kb){e.x+=e.kb*dt;e.kb*=Math.pow(.01,dt);if(Math.abs(e.kb)<6)e.kb=0}
+  let ty=44;
+  if(e.state==='idle'){e.x+=Math.sin(t*1.3)*20*dt;if(dist<320&&p.y<60){e.state='hover';e.t=1.4;
+}}
+  else if(e.state==='hover'){e.face=Math.sign(dx)||1;const tx=p.x-e.face*120,tz=p.z;
+    e.x+=Math.sign(tx-e.x)*Math.min(Math.abs(tx-e.x),80*dt)+Math.sin(t*7.3)*14*dt;e.z+=Math.sign(tz-e.z)*Math.min(Math.abs(tz-e.z),55*dt);
+    if(e.tw<=0){e.tw=.8+Math.random()*1.4;e.x+=(Math.random()-.5)*26;e.z+=(Math.random()-.5)*14;sparks(e.x,e.z,e.y+4,4)}
+    if(e.t<=0&&dist<280){e.state='windup';e.t=.7}}
+  else if(e.state==='windup'){e.face=Math.sign(dx)||e.face;if(e.t<=0){const m=Math.hypot(dx,dz)||1;e.cvx=dx/m*370;e.cvz=dz/m*370*.7;e.state='charge';e.t=.55;e.hitDone=false}}
+  else if(e.state==='charge'){e.x+=e.cvx*dt;e.z+=e.cvz*dt;ty=36;
+    if(!e.hitDone&&Math.abs(dx)<26&&Math.abs(dz)<16&&Math.abs(p.y+30-e.y)<40){e.hitDone=true;hurtPlayer(e,1)}
+    if(e.t<=0){e.state='stall';e.t=1.0}}
+  else if(e.state==='stall'){ty=24;if(Math.random()<dt*10)sparks(e.x,e.z,e.y+8,1);if(e.t<=0){e.state='hover';e.t=1.2+Math.random()*1.2}}
+  e.y+=(ty-e.y)*Math.min(1,dt*4);
+  const[z0,z1]=zr();e.x=Math.max(e.x0,Math.min(e.x1,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
+function step(dt){
+  if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
+  t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
+  if(S.invOpen){if(pressed.inv||pressed.use||pressed.jump)S.invOpen=false;pressed={};return}
+  if(dlg.length){const d=dlg[0];
+    if(d.ch){if(pressed.up)d.sel=(d.sel+d.ch.length-1)%d.ch.length;if(pressed.down)d.sel=(d.sel+1)%d.ch.length;
+      if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
+      if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(!c[3])dlg.push({who:HERO==='alex'?'Alex':'Evan',s:c[0]});if(c[1])enterNode(d.tree,c[1])}}
+    else if(pressed.use||pressed.jump){dlg.shift();if(d.next)enterNode(d.next[0],d.next[1])}
+    if(!dlg.length&&S.finishAfter)finish();pressed={};return}
+  if(pressed.inv){S.invOpen=true;pressed={};return}
+  updBarks(dt);
+  const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
+  if(pressed.use)use();
+  if(p.inv>0)p.inv-=dt;if(p.dashCd>0)p.dashCd-=dt;if(p.hurtT>0)p.hurtT-=dt;
+  if(S.calm){if(pressed.attack||pressed.dash){if(!S.seen.calmTip){S.seen.calmTip=1;toast={t:1.8,s:'Nobody to fight. Alex nearly falls over trying.'}}}pressed.attack=pressed.dash=false;if(pressed.board){toast={t:1.6,s:'Not at a party, man.'};pressed.board=false}}
+  if(S.dis.size){const bl=['attack','dash','board'].filter(k=>pressed[k]&&S.dis.has(k));if(bl.length&&!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}for(const k of bl)pressed[k]=false}
+  if(pressed.attack&&p.hurtT<=0&&!p.dash){if(!p.atk)startAttack(0);else p.atk.queued=true}
+  if(pressed.dash)startDash(R-L,Dn-U);
+  updAttack(dt);
+  if(pressed.board&&HERO==='alex'){p.board=!p.board;toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
+  let ax=R-L,az=Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
+  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*(p.atk&&p.on?.15:1)*(S.drunk?.88:1);
+  if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
+    S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};if(Math.random()<.6)toast={t:1.2,s:['Whoa.','Easy...','*hic*','Who moved the floor?','Okay. Okay okay.'][Math.floor(Math.random()*5)]}}}
+  if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
+  else if(p.hurtT>0){p.vx=p.kbx;p.vz=p.kbz;p.kbx*=Math.pow(.02,dt);p.kbz*=Math.pow(.02,dt)}
+  else{p.vx+=(ax*sp-p.vx)*acc;p.vz+=(az*sp*.7-p.vz)*acc;if(ax&&!p.atk)p.face=ax>0?1:-1;
+    if(p.lurch){p.vx+=(p.lurch.vx-p.vx)*.25;p.vz+=(p.lurch.vz-p.vz)*.25;p.lurch.t-=dt;if(p.lurch.t<=0)p.lurch=null}}
+  // horizontal: x then z, crate pushing on the ground
+  for(const ax_ of ['x','z']){
+    const d=(ax_==='x'?p.vx:p.vz)*dt;if(!d)continue;
+    const nx=ax_==='x'?p.x+d:p.x,nz=ax_==='z'?p.z+d:p.z;
+    const b=blocker(nx,nz,p.y);
+    if(!b){p.x=nx;p.z=nz}
+    else if(b.push&&p.y<1){const mv=d*.75,dx=ax_==='x'?mv:0,dz=ax_==='z'?mv:0;
+      if(crateCan(b,dx,dz)){b.x+=dx;b.z+=dz;if(!blocker(p.x+dx,p.z+dz,p.y)){p.x+=dx;p.z+=dz}}
+      if(ax_==='x')p.vx*=.9;else p.vz*=.9}
+    else{if(ax_==='x')p.vx=0;else p.vz=0}
+  }
+  const[z0,z1]=zr();p.z=Math.max(z0,Math.min(z1,p.z));
+  if(!nb(-1))p.x=Math.max(14,p.x);if(!nb(1))p.x=Math.min(RW()-14,p.x);
+  if(room.exits){updExits(R-L);if(p.hp>0){updTriggers();updEncounter()}}
+  if(S.finishAfter&&!dlg.length){pressed={};finish();return}
+  // vertical
+  if(pressed.jump&&p.on&&!p.atk&&p.hurtT<=0){p.vy=540;p.on=false}
+  if(!keys.jump&&p.vy>200)p.vy-=2600*dt;
+  const prevY=p.y;p.vy=Math.max(p.vy-1900*dt,-900);p.y+=p.vy*dt;
+  const g=groundAt(p.x,p.z,prevY);
+  if(g<-1e8){p.on=false;if(p.y<-60){respawn("Evan catches the rail. Careful.");return}}
+  else if(p.y<=g){if(!p.on&&p.vy<-250)p.land=.12;p.y=g;p.vy=0;p.on=true}
+  else if(p.y>g+.5)p.on=false;
+  const spd=Math.hypot(p.vx,p.vz);if(p.on&&spd>20)p.anim+=dt*spd*.05;
+  for(const e of room.enemies||[])updDrone(e,dt);
+  for(const n of room.npcs||[])if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
+  for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
+  for(const q of pops){q.t-=dt;q.y+=40*dt}pops=pops.filter(q=>q.t>0);
+  for(const v of vents())if(v.on&&p.x+FW>v.x&&p.x-FW<v.x+v.w&&p.z>v.z&&p.z<v.z+v.d&&p.y<110){respawn('Hsssss. Too hot. Evan backs off.');break}
+  // room edges
+  if(p.x>W&&nb(1)){p.x-=W;enter(nb(1))}else if(p.x<0&&nb(-1)){p.x+=W;enter(nb(-1))}
+  camX+=(camTarget()-camX)*Math.min(1,dt*6);
+  pressed={};
+}
+
+// ---------- drawing ----------
+const PAL={apt:['#1a2430','#24303a'],kitchen:['#2e2a24','#3a342c'],walkway:['#1b1328','#3b2238'],roof:['#140f26','#3a2240'],housing:['#1b1328','#3b2238'],market:['#21142a','#4a2a2e'],steam:['#120e12','#2a1e1a'],docks:['#1a1630','#4a2f3c']};
+const FLOOR={apt:['#5a3e30','#4a3226'],kitchen:['#5a5a60','#46464c'],walkway:['#4a4650','#3c3842'],roof:['#4a4248','#3a3238'],housing:['#3a3240','#2e2734'],market:['#5a3a2e','#4a2e24'],steam:['#2e2622','#251e1a'],docks:['#4a3528','#3c2a20']};
+const bgCache={};
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
+function drawBg(k){const ck=LEVEL+k;if(bgCache[ck])return bgCache[ck];if(ROOMS[k].env){if(!ENVOK())return drawDayBg(k);return bgCache[ck]=hEnvBg(k)}if(DAYFLOOR[ROOMS[k].d])return bgCache[ck]=drawDayBg(k);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');const d=ROOMS[k].d,[a,b]=PAL[d],R=rnd(k.charCodeAt(0)*977+k.charCodeAt(2)*31+7);
+  const gr=g.createLinearGradient(0,0,0,FT);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,W,FT);
+  if(d!=='steam'){for(let i=0;i<70;i++){g.fillStyle=`rgba(255,230,210,${R()*.5})`;g.fillRect(R()*W,R()*FT*.6,1.5,1.5)}
+    const mx=k==='3,0'?720:k==='0,0'?200:600;g.fillStyle='rgba(208,112,60,.18)';g.beginPath();g.arc(mx,80,62,0,7);g.fill();g.fillStyle='#c4673a';g.beginPath();g.arc(mx,80,40,0,7);g.fill();g.fillStyle='rgba(120,50,30,.5)';g.beginPath();g.arc(mx-11,72,8,0,7);g.arc(mx+12,92,5,0,7);g.fill()}
+  if(d==='housing'||d==='market'){let x=-20;while(x<W){const w=60+R()*100,h=120+R()*110,y=FT-h;g.fillStyle=R()<.5?'#2a1a2e':'#24172b';g.fillRect(x,y,w,h);
+      for(let wy=y+12;wy<FT-14;wy+=22)for(let wx=x+8;wx<x+w-10;wx+=16)if(R()<.25){g.fillStyle=R()<.7?'rgba(240,170,90,.55)':'rgba(150,200,220,.35)';g.fillRect(wx,wy,7,10)}x+=w+4}
+    g.fillStyle='#1c1220';g.fillRect(0,FT-16,W,16);
+    if(d==='market'){const cols=['#7a2e2e','#3d5a5a','#8a6a2e'];for(let i=0;i<6;i++){const x=20+i*160;g.fillStyle=cols[i%3];g.beginPath();g.moveTo(x,FT-90);g.lineTo(x+110,FT-90);g.lineTo(x+120,FT-62);g.lineTo(x-10,FT-62);g.fill();g.fillStyle='rgba(0,0,0,.25)';for(let s=0;s<6;s++)g.fillRect(x-10+s*22,FT-90,10,28)}}
+    g.save();g.translate(k==='1,0'?560:k==='2,0'?160:300,FT-150);g.fillStyle='#b23a2a';g.fillRect(0,0,80,104);g.fillStyle='#efe0c0';g.beginPath();for(let i=0;i<5;i++){const an=-Math.PI/2+i*4*Math.PI/5;g.lineTo(40+Math.cos(an)*22,42+Math.sin(an)*22)}g.fill();g.font='700 12px Oswald, sans-serif';g.textAlign='center';g.fillText('ONE HAVEN',40,92);g.restore()}
+  if(d==='steam'){g.fillStyle='#1a1412';g.fillRect(0,0,W,FT);g.strokeStyle='#3a2a20';for(let i=0;i<8;i++){g.lineWidth=10+R()*12;const y=20+R()*(FT-60);g.beginPath();g.moveTo(0,y);g.lineTo(W,y+R()*20-10);g.stroke();g.strokeStyle=i%2?'#4a3424':'#33261e'}
+    for(let i=0;i<14;i++){g.fillStyle='rgba(184,149,96,.25)';g.beginPath();g.arc(R()*W,20+R()*(FT-60),6+R()*10,0,7);g.fill()}}
+  if(d==='apt'||d==='kitchen'){g.fillStyle=d==='apt'?'#26323e':'#3a342c';g.fillRect(0,0,W,FT);
+    if(d==='apt'){g.fillStyle='rgba(255,255,255,.035)';for(let x=0;x<W;x+=24)g.fillRect(x,0,10,FT);
+      g.fillStyle='#0c1220';g.fillRect(470,60,200,150);g.fillStyle='#3a2240';g.fillRect(476,66,188,138);
+      for(let i=0;i<40;i++){g.fillStyle=R()<.7?'rgba(240,170,90,.7)':'rgba(150,200,220,.5)';g.fillRect(480+R()*180,130+R()*70,3,4)}
+      g.fillStyle='#c4673a';g.beginPath();g.arc(620,96,14,0,7);g.fill();g.fillStyle='#5a4a3a';g.fillRect(568,60,4,150);g.fillRect(470,132,200,4);
+      const pc=['#b23a2a','#3d5a8a','#e0c060'];for(let i=0;i<3;i++){g.fillStyle=pc[i];g.fillRect(90+i*110+(i==2?400:0),90+i*8,60,80)}
+      g.strokeStyle='#2a2a2a';g.beginPath();g.moveTo(0,30);for(let x=0;x<=W;x+=60)g.quadraticCurveTo(x-30,52,x,30);g.stroke()}
+    else{g.fillStyle='#4a4238';for(let y=FT-150;y<FT;y+=18)for(let x=(y/18%2)*18;x<W;x+=36)g.fillRect(x,y,34,16);
+      g.fillStyle='#6a5a48';g.fillRect(0,40,560,90);g.fillStyle='#5a4a3a';for(let x=0;x<560;x+=70)g.fillRect(x+2,44,64,82);g.fillStyle='#b89560';for(let x=0;x<560;x+=70)g.fillRect(x+30,100,8,3);
+      g.fillStyle='#0c1220';g.fillRect(720,70,150,120);g.fillStyle='#3a2240';g.fillRect(726,76,138,108);g.fillStyle='#c4673a';g.beginPath();g.arc(800,110,11,0,7);g.fill()}
+    g.fillStyle='#1c1418';g.fillRect(0,FT-10,W,10)}
+  if(d==='walkway'){let x=-20;while(x<W){const w=60+R()*100,h=40+R()*80;g.fillStyle='#24172b';g.fillRect(x,FT-60-h,w,h+60);for(let wy=FT-50-h;wy<FT-60;wy+=16)for(let wx=x+6;wx<x+w-8;wx+=12)if(R()<.25){g.fillStyle='rgba(240,170,90,.5)';g.fillRect(wx,wy,5,7)}x+=w+4}
+    g.fillStyle='#3a3040';g.fillRect(0,FT-150,W,150);for(let i=0;i<4;i++){const dx=60+i*190;g.fillStyle='#5a3a2a';g.fillRect(dx,FT-120,56,110);g.fillStyle='#b89560';g.fillRect(dx+44,FT-66,4,4);g.font='600 12px Oswald, sans-serif';g.fillStyle='#d8c8a8';g.fillText('4'+'ABCD'[i],dx+20,FT-128)}
+    g.fillStyle='#ffd890';for(let i=0;i<5;i++){g.fillRect(30+i*190,FT-140,10,6)}g.fillStyle='rgba(255,216,144,.1)';for(let i=0;i<5;i++){g.beginPath();g.moveTo(35+i*190,FT-134);g.lineTo(-20+i*190,FT);g.lineTo(90+i*190,FT);g.fill()}
+    g.fillStyle='#0a0810';g.fillRect(840,FT-150,120,150);g.fillStyle='#2a2430';for(let i=0;i<6;i++)g.fillRect(850+i*16,FT-30-i*18,40,4);
+    const mx=640;g.fillStyle='rgba(208,112,60,.18)';g.beginPath();g.arc(mx,60,52,0,7);g.fill();g.fillStyle='#c4673a';g.beginPath();g.arc(mx,60,32,0,7);g.fill()}
+  if(d==='roof'){for(let i=0;i<110;i++){g.fillStyle=`rgba(255,230,210,${R()*.6})`;g.fillRect(R()*W,R()*FT*.7,1.5,1.5)}
+    g.fillStyle='rgba(208,112,60,.15)';g.beginPath();g.arc(760,90,90,0,7);g.fill();g.fillStyle='#c4673a';g.beginPath();g.arc(760,90,58,0,7);g.fill();g.fillStyle='rgba(120,50,30,.5)';g.beginPath();g.arc(742,78,12,0,7);g.arc(780,108,8,0,7);g.arc(770,70,5,0,7);g.fill();
+    let x=-20;while(x<W){const w=30+R()*70,h=30+R()*90;g.fillStyle='#1e1428';g.fillRect(x,FT-h,w,h);for(let wy=FT-h+6;wy<FT;wy+=10)for(let wx=x+4;wx<x+w-4;wx+=8)if(R()<.3){g.fillStyle='rgba(240,170,90,.6)';g.fillRect(wx,wy,3,4)}x+=w+3}
+    g.fillStyle='#2a2030';g.fillRect(0,FT-8,W,8)}
+  if(d==='docks'){for(let i=0;i<9;i++){g.fillStyle=`rgba(230,200,210,${.06+R()*.08})`;g.beginPath();g.ellipse(R()*W,FT-40+R()*30,140+R()*160,22+R()*16,0,0,7);g.fill()}
+    g.fillStyle='#2a1f36';g.beginPath();g.ellipse(260,140,110,30,0,0,7);g.fill();g.fillRect(232,164,56,16);g.fillStyle='rgba(240,170,90,.6)';for(let i=0;i<4;i++)g.fillRect(238+i*12,168,6,6);
+    g.fillStyle='#3a2a20';g.fillRect(0,FT-22,W,5);for(let x=10;x<W;x+=46)g.fillRect(x,FT-22,4,22)}
+  // floor
+  const[f1,f2]=FLOOR[d];const fg=g.createLinearGradient(0,FT,0,FT+D);fg.addColorStop(0,f2);fg.addColorStop(1,f1);g.fillStyle=fg;g.fillRect(0,FT,W,D);
+  g.globalAlpha=.35;
+  if(d==='market'){for(let z=0;z<D;z+=14)for(let x=(z/14%2)*13;x<W;x+=26){g.fillStyle=R()<.5?'#6a4434':'#3e261e';g.beginPath();g.ellipse(x,FT+z+7,11,5,0,0,7);g.fill()}}
+  else if(d==='docks'){g.fillStyle='#2a1c14';for(let z=0;z<D;z+=18)g.fillRect(0,FT+z,W,2);for(let z=0;z<D;z+=18)for(let x=(z*7)%90;x<W;x+=90)g.fillRect(x,FT+z,2,18)}
+  else if(d==='apt'){g.fillStyle='#2a1a14';for(let z=0;z<D;z+=16)g.fillRect(0,FT+z,W,2);g.fillStyle='#7a3040';g.globalAlpha=.25;g.fillRect(200,FT+80,520,110);g.globalAlpha=.35}
+  else if(d==='kitchen'){for(let z=0;z<D;z+=22)for(let x=((z/22)%2)*22;x<W;x+=44){g.fillStyle='#e8e4dc';g.fillRect(x,FT+z,22,22)}}
+  else if(d==='walkway'||d==='roof'){g.fillStyle='#2a2430';for(let i=0;i<500;i++)g.fillRect(R()*W,FT+R()*D,2,2)}
+  else if(d==='steam'){g.strokeStyle='#5a4636';for(let x=0;x<W;x+=64){g.strokeRect(x,FT,64,D)}g.fillStyle='#6a5442';for(let x=0;x<W;x+=64)for(let z=8;z<D;z+=54){g.fillRect(x+6,FT+z,3,3);g.fillRect(x+55,FT+z,3,3)}}
+  else{g.fillStyle='#1e1824';for(let z=0;z<D;z+=30)g.fillRect(0,FT+z,W,2);for(let z=0;z<D;z+=30)for(let x=(z*3)%80;x<W;x+=80)g.fillRect(x,FT+z,2,30)}
+  g.globalAlpha=1;g.fillStyle='#120c16';g.fillRect(0,FT+D,W,H-FT-D);
+  return bgCache[ck]=c}
+const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
+function drawBlock(b){if(b.k==='prop')return;const[top,front]=BK[b.k]||BK.stone;const x=b.x,yt=sy(b.z,b.h),yf=sy(b.z+b.d,b.h),yb=sy(b.z+b.d,0);
+  if(b.k==='gate'&&S.shutter){ctx.fillStyle=front;ctx.fillRect(x,yt,b.w,8);return}
+  ctx.fillStyle=front;ctx.fillRect(x,yf,b.w,yb-yf);ctx.fillStyle=top;ctx.fillRect(x,yt,b.w,yf-yt);
+  ctx.fillStyle='rgba(255,225,190,.18)';ctx.fillRect(x,yt,b.w,2);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x,yf,b.w,2);
+  ctx.strokeStyle='rgba(10,6,14,.8)';ctx.lineWidth=2;ctx.strokeRect(x+1,yt+1,b.w-2,yb-yt-2);ctx.lineWidth=1;
+  ctx.save();ctx.beginPath();ctx.rect(x,yf,b.w,yb-yf);ctx.clip();
+  if(b.k==='crate'||b.k==='crates'){ctx.strokeStyle='rgba(40,24,12,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+4,yf+4);ctx.lineTo(x+b.w-4,yb-4);ctx.stroke();for(let yy=yf+12;yy<yb;yy+=12){ctx.fillStyle='rgba(40,24,12,.4)';ctx.fillRect(x,yy,b.w,1)}}
+  if(b.k==='bin'){ctx.fillStyle='rgba(255,255,255,.12)';for(let xx=x+6;xx<x+b.w;xx+=10)ctx.fillRect(xx,yf,2,yb-yf)}
+  if(b.k==='stone'||b.k==='step'){ctx.fillStyle='rgba(0,0,0,.25)';for(let yy=yf+10,i=0;yy<yb;yy+=10,i++){ctx.fillRect(x,yy,b.w,1);for(let xx=x+(i%2)*14;xx<x+b.w;xx+=28)ctx.fillRect(xx,yy-10,1,10)}}
+  if(b.k==='stall'){const c=['#7a2e2e','#e8dcc0'];for(let i=0;i*16<b.w;i++){ctx.fillStyle=c[i%2];ctx.fillRect(x+i*16,yf,16,12)}ctx.fillStyle='rgba(240,170,90,.5)';ctx.fillRect(x+20,yf+22,8,8);ctx.fillRect(x+60,yf+22,8,8)}
+  if(b.k==='gate'){ctx.fillStyle='rgba(0,0,0,.25)';for(let yy=yf;yy<yb;yy+=7)ctx.fillRect(x,yy,b.w,2)}
+  if(b.k==='couch'){ctx.fillStyle='rgba(0,0,0,.2)';for(let xx=x+b.w/3;xx<x+b.w-4;xx+=b.w/3)ctx.fillRect(xx,yf,2,yb-yf)}
+  if(b.k==='speaker'){ctx.fillStyle='#4a4a56';ctx.beginPath();ctx.arc(x+b.w/2,yf+(yb-yf)*.35,9,0,7);ctx.arc(x+b.w/2,yf+(yb-yf)*.75,6,0,7);ctx.fill()}
+  if(b.k==='counter'){ctx.fillStyle='#6a5a48';ctx.fillRect(x,yf,b.w,yb-yf);ctx.fillStyle='#4a3e32';for(let xx=x+4;xx<x+b.w;xx+=48)ctx.fillRect(xx,yf+4,44,yb-yf-8);ctx.fillStyle='#b89560';for(let xx=x+20;xx<x+b.w;xx+=48)ctx.fillRect(xx,yf+10,8,3)}
+  if(b.k==='fridge'){ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(x,yf+(yb-yf)*.35,b.w,2);ctx.fillRect(x+b.w-10,yf+10,3,20)}
+  if(b.k==='tank'){ctx.fillStyle='rgba(0,0,0,.2)';for(let yy=yf+8;yy<yb;yy+=16)ctx.fillRect(x,yy,b.w,2)}
+  if(b.k==='planter'){ctx.fillStyle='#3a6a3a';ctx.fillRect(x+6,yt-14,b.w-12,16)}
+  if(b.k==='pipes'||b.k==='pipe'){for(let yy=yf+4;yy<yb;yy+=26){const pg=ctx.createLinearGradient(0,yy,0,yy+20);pg.addColorStop(0,'#b08a58');pg.addColorStop(.4,'#7a5a38');pg.addColorStop(1,'#3a2818');ctx.fillStyle=pg;ctx.fillRect(x,yy,b.w,20)}}
+  ctx.restore();
+  if(b.k==='table'){const cc=['#e83a2e','#e83a2e','#d8d4cc'];for(let i=0;i<5;i++){ctx.fillStyle=cc[i%3];ctx.fillRect(x+10+i*16,yt+6+(i%2)*10,6,8)}}
+  if(b.k==='gate'){ctx.fillStyle='rgba(0,0,0,.25)';for(let yy=yt;yy<yf;yy+=7)ctx.fillRect(x,yy,b.w,2)}}
+function drawPerson(x,y,face,o){ctx.save();ctx.translate(x,y-44);ctx.scale(face*1.25,1.25);ctx.translate(-10,-9);
+  ctx.fillStyle='#232a40';ctx.fillRect(4,28,5,16);ctx.fillRect(11,28,5,16);ctx.fillStyle=o.coat;ctx.fillRect(2,13,16,22);ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(2,13,4,22);
+  ctx.fillStyle=o.skin;ctx.fillRect(5,2,11,11);ctx.fillStyle='#1a1418';ctx.fillRect(13,6,2,2);ctx.fillStyle=o.hair;ctx.fillRect(3,0,14,4);ctx.fillRect(12,3,8,2);ctx.restore()}
+function drawThing(o){const x=o.x,y=sy(o.z,0);
+  if(o.k==='sign'){ctx.fillStyle='#3a2a20';ctx.fillRect(x-2,y-46,4,46);ctx.fillStyle='#d8c8a8';ctx.fillRect(x-18,y-66,36,24);ctx.fillStyle='#6a5a48';for(let i=0;i<3;i++)ctx.fillRect(x-12,y-60+i*6,24-i*6,2)}
+  if(o.k==='lever'){ctx.fillStyle='#4a3a30';ctx.fillRect(x-10,y-18,20,18);ctx.save();ctx.translate(x,y-16);ctx.rotate(S.lever?.7:-.7);ctx.fillStyle='#b89560';ctx.fillRect(-2,-26,4,26);ctx.fillStyle=S.lever?'#6fa06a':'#c4473a';ctx.beginPath();ctx.arc(0,-26,6,0,7);ctx.fill();ctx.restore()}
+  if(o.k==='tim'){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y,14,4,0,0,7);ctx.fill();drawPerson(x,y,-1,{coat:'#5a3b2b',hair:'#1e1a18',skin:'#c99a78'})}
+  if(o.k==='stairs'){ctx.fillStyle='#120c16';ctx.fillRect(x-30,y-110,60,110);ctx.fillStyle='#3a3040';for(let i=0;i<7;i++)ctx.fillRect(x-30,y-14-i*15,60-i*6,4);ctx.fillStyle='#d8c8a8';ctx.font='600 12px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText(o.to==='2,0'?'DOWN':'ROOF',x,y-116)}
+  if(o.k==='ladder'){ctx.fillStyle='#8a6a40';ctx.fillRect(x-14,y-170,4,170);ctx.fillRect(x+10,y-170,4,170);ctx.fillStyle='#b89560';for(let yy=y-164;yy<y;yy+=14)ctx.fillRect(x-14,yy,28,3)}}
+function drawFloorThing(o){const x=o.x,y=sy(o.z,0);if(o.k==='hatch'){ctx.fillStyle='#0c0810';ctx.fillRect(x-30,y-14,60,28);ctx.strokeStyle='#8a6a40';ctx.lineWidth=3;ctx.strokeRect(x-30,y-14,60,28);ctx.lineWidth=1;ctx.fillStyle='#8a6a40';for(let i=-22;i<26;i+=10)ctx.fillRect(x+i,y-14,3,28)}}
+function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradient(0,FT,0,FT+D);g.addColorStop(0,'#3a2f4c');g.addColorStop(1,'#6a5068');ctx.fillStyle=g;ctx.fillRect(q.x,FT+q.z,q.w,q.d);
+  ctx.fillStyle='rgba(235,215,225,.18)';for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(q.x+q.w/2+Math.sin(t*.4+i*2)*14,FT+30+i*52,q.w*.6,10,0,0,7);ctx.fill()}
+  ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
+function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
+function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
+function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
+  if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%7);else n='ride'+(Math.floor(t*5)%7)}
+  else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
+  else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
+  else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
+  else if(p.dash)n='run'+(Math.floor(t*22)%8);
+  else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
+  else if(p.land>0)n='land0';
+  else if(mv)n='walk'+(Math.floor(p.anim*1.0)%8);
+  else if(dlg.length&&dlg[0].who===(HERO==='alex'?'Alex':'Evan'))n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):'talk';
+  else n='idle'+(Math.floor(t*5)%7);
+  const s=(HERO==='evan'&&EVX[n])||SPR[HERO][n]||SPR[HERO].idle0;if(!s)return;const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
+  if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
+  if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));ctx.drawImage(im,-AX,-AY);ctx.restore();ctx.globalAlpha=1}
+function drawNpc(n){let im;const talking=dlg.length&&dlg[0].who===n.name;
+  if(n.code==='chuck'){const mode=talking?'seated_talk':'seated_idle',f=CHK[mode+(talking?Math.floor(t*5)%3:Math.floor(t*.8)%4)];im=f&&f[n.face>0?0:1]}
+  else if(n.sit){const e=SPR.evan.draw;im=e&&e[0]}
+  else{const c=n.code||NPCMAP[n.id]||'x7';if(c[0]==='x'){im=NS[c]&&NS[c][n.face>0?0:1]}
+    else{const mode=talking?'talk':NPCMODE[n.id]||'idle',fps=mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
+  if(!im)return;
+  if(n.dance&&!nearNpc(n)&&Math.floor(t*.5+n.x)%2!==Math.floor((t-.016)*.5+n.x)%2)n.face=-n.face;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill();
+  const breathe=(n.code||NPCMAP[n.id]||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
+  if(n.shade)ctx.globalAlpha=.85;ctx.drawImage(im,Math.round(n.x-AX),Math.round(sy(n.z,n.y||0)-AY+breathe));ctx.globalAlpha=1}
+function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
+  let f=e.dead?6:e.state==='windup'?(Math.floor(t*14)%2?4:5):Math.floor(t*28)%4;const im=DSPR[f];if(!im)return;
+  ctx.save();let sx=0;if(e.state==='windup')sx=(Math.random()-.5)*4;ctx.translate(X+sx,Y);
+  ctx.rotate(e.dead?Math.min(1.2,e.deadT*2)*e.face:e.state==='charge'?.28*e.face:e.state==='stall'?Math.sin(t*20)*.12:Math.sin(t*3)*.04);
+  if(e.dead)ctx.globalAlpha=Math.max(0,1-(e.deadT-1.2));
+  ctx.drawImage(im[e.face>0?0:1],-23,-34);
+  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(im[e.face>0?0:1],-23,-34);ctx.globalCompositeOperation='source-over'}
+  ctx.restore();ctx.globalAlpha=1;
+  if(!e.dead&&e.hp<e.max){const w=44;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-44,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-43,w*e.hp/e.max,4)}}
+function heroKey(){let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
+function wrap(s,maxW){const words=s.split(' '),lines=[];let l='';for(const w of words){const tst=l?l+' '+w:w;if(ctx.measureText(tst).width>maxW){lines.push(l);l=w}else l=tst}lines.push(l);return lines}
+function drawUI(){
+  {ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(HERO==='alex'?'ALEX':'EVAN',24,33);
+   ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
+   ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
+   if(p.dashCd>0){ctx.fillStyle='rgba(159,208,255,.7)';ctx.fillRect(24,49,212*(1-p.dashCd/STAT.dashCd),2)}
+   let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';
+   if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,60,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,75);cx_+=w+6}
+   {const tx=LEVEL==='party'?S.marks+' marks · I: pockets':S.marks+' marks';const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,60,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,75)}}
+  if(banner>0){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
+  const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
+  const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
+  for(const k in ROOMS){const[a,b]=gk(k);const x=mx+a*26,y=my+(b-minB)*22;ctx.fillStyle=S.visited[k]?(k===rk?'#d0703c':'#6b5a6e'):'rgba(255,255,255,.06)';ctx.fillRect(x,y,22,18);if(k===LEVELS[LEVEL].goal){ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+11,y+9,3,0,7);ctx.fill()}}
+  if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
+  if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
+  if(S.invOpen){ctx.fillStyle='rgba(8,6,12,.7)';ctx.fillRect(0,0,W,H);const bx=W/2-260,by=110;ctx.fillStyle='rgba(16,11,22,.96)';ctx.fillRect(bx,by,520,300);ctx.strokeStyle='#b89560';ctx.lineWidth=2;ctx.strokeRect(bx+1,by+1,518,298);ctx.lineWidth=1;
+    ctx.textAlign='left';ctx.fillStyle='#d0703c';ctx.font='700 22px Oswald, sans-serif';ctx.fillText((HERO==='alex'?"Alex's":"Evan's")+' pockets',bx+24,by+38);
+    ctx.fillStyle='#a89aa8';ctx.font='15px Barlow, sans-serif';ctx.fillText(S.marks+' marks',bx+24,by+66);let y=by+104;
+    if(!S.inv.length){ctx.fillStyle='#6b5a6e';ctx.font='italic 17px Barlow, sans-serif';ctx.fillText('Lint. A lighter that doesn\'t work.',bx+24,y)}
+    for(const it of S.inv){ctx.fillStyle='#ff9a6a';ctx.beginPath();ctx.arc(bx+34,y-6,8,0,7);ctx.fill();ctx.fillStyle='#ffe0b0';ctx.fillRect(bx+31,y-16,6,5);
+      ctx.fillStyle='#efe6dc';ctx.font='700 18px Oswald, sans-serif';ctx.fillText(it.name,bx+54,y);ctx.fillStyle='#cbbfcf';ctx.font='15px Barlow, sans-serif';let yy=y+22;for(const l of wrap(it.desc,420)){ctx.fillText(l,bx+54,yy);yy+=20}y=yy+16}
+    ctx.fillStyle='#a89aa8';ctx.font='14px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText('I / E to close',bx+500,by+284)}
+  if(dlg.length){const d=dlg[0];const nCh=d.ch?d.ch.length:0;const bh=124+nCh*30,by=H-26-bh;ctx.fillStyle='rgba(16,11,22,.94)';ctx.fillRect(40,by,W-80,bh);ctx.strokeStyle='#b89560';ctx.lineWidth=2;ctx.strokeRect(41,by+1,W-82,bh-2);ctx.lineWidth=1;
+    ctx.textAlign='left';let y=by+32;if(d.who){ctx.fillStyle='#d0703c';ctx.font='700 20px Oswald, sans-serif';ctx.fillText(d.who,64,y);y+=28}
+    ctx.fillStyle=d.who?'#efe6dc':'#cbbfcf';ctx.font=(d.who?'':'italic ')+'20px Barlow, sans-serif';for(const l of wrap(d.s,W-140)){ctx.fillText(l,64,y);y+=26}
+    if(d.ch){y+=6;d._rows=[];d.ch.forEach((c,i)=>{const on=i===d.sel;if(on){ctx.fillStyle='rgba(208,112,60,.22)';ctx.fillRect(56,y-20,W-152,27)}ctx.fillStyle=c[3]?(on?'#bfe6dc':'#8fb3aa'):(on?'#ffd0a8':'#a89aa8');ctx.font=(c[3]?'italic ':'')+(on?'600 ':'')+'18px Barlow, sans-serif';ctx.textAlign='left';ctx.fillText((on?'▸ ':'   ')+(c[3]?'['+c[0]+']':c[0]),64,y);d._rows.push([y-20,y+7]);y+=30});
+      ctx.fillStyle='#6b5a6e';ctx.font='13px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText('↑↓ choose · E pick',W-60,H-38)}
+    else{ctx.fillStyle='#a89aa8';ctx.font='14px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText((Math.floor(t*2)%2?'▸ ':'  ')+'E / Space',W-60,H-38)}}}
+function draw(){const cx=Math.round(camX);
+  if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(0,0,W,FT)}}
+  ctx.save();ctx.translate(-cx,0);
+  ctx.drawImage(drawBg(rk),0,0);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
+  // shadow on whatever is under the hero
+  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  const list=[];
+  for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
+  for(const P of room.props||[])list.push({k:P.zf,h:0,f:()=>drawProp(P)});
+  for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
+  for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
+  for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>drawDrone(e)})}
+  for(const n of room.npcs||[])list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
+  list.push({k:heroKey(),h:p.y,f:drawHero});
+  list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();
+  for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
+  if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
+  if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
+  if(S.drunk){ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.globalAlpha=1}
+  ctx.textAlign='center';ctx.font='700 18px Oswald, sans-serif';for(const q of pops){ctx.globalAlpha=Math.min(1,q.t*2);ctx.fillStyle='#120a16';ctx.fillText(q.txt,q.x+1,sy(q.z,q.y)+1);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,sy(q.z,q.y))}ctx.globalAlpha=1;
+  for(const n of room.npcs||[])if(nearNpc(n)&&!dlg.length){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)}
+  for(const o of things())if(near(o)&&!dlg.length){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
+  for(const n of room.npcs||[])if(n.bub)bubble(n.x,sy(n.z,0)-(n.sit?78:80),n.bub.s);
+  if(bcur&&bcur.who==='evan')bubble(p.x,sy(p.z,p.y)-80,bcur.s,'rgba(255,232,206,.97)');
+  if(S.atDoor&&!dlg.length){const a=S.atDoor.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
+  if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  ctx.restore();
+  if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
+  if(bcur&&bcur.who!=='evan'){ctx.font='italic 17px Barlow, sans-serif';const ls=wrap(bcur.s,560),w=Math.max(...ls.map(l=>ctx.measureText(l).width))+40,h=ls.length*22+16;ctx.fillStyle='rgba(16,11,22,.86)';ctx.fillRect(W/2-w/2,H-24-h,w,h);ctx.strokeStyle='#b89560';ctx.strokeRect(W/2-w/2+.5,H-24-h+.5,w-1,h-1);ctx.fillStyle='#e8dccb';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,W/2,H-24-h+27+i*22))}
+  drawUI()}
+let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
+function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
+  if(nx&&LEVELS[nx]){const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL};LEVEL=nx;reset(carry);fade=1;pressed={};return}
+  running=false;const s=Math.round((performance.now()-startTime)/1000);if(LEVEL==='party'){document.getElementById('endh').textContent='Prologue complete';document.getElementById('endtxt').textContent=`Alex found Evan on the roof.${S.inv.length?' In his pocket: '+S.inv.map(i=>i.name).join(', ')+'.':' He left the party with nothing but a headache.'}${S.erik?' And a maybe with Erik.':''} Next: Level 1, the morning after.`;document.getElementById('end').hidden=false;return}
+  if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
+const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash'};
+const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
+function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
+addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
+addEventListener('keyup',e=>{const k=map[e.code];if(k)press(k,false)});
+document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
+cv.addEventListener('pointerdown',e=>{if(!dlg.length){if(S&&S.invOpen)pressed.inv=1;return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
+function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+reset();draw();requestAnimationFrame(loop);
+}
+
+</script>
+</body>
+</html>

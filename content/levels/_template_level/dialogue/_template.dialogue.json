@@ -1,7 +1,18 @@
 {
-  "_notes": "shadows2d.dialogue/1. Entry rules: first match wins. 1–3 lines per node, then choices or next. @end closes. Long scenes: write scenes/<id>.scene.txt instead.",
-  "schema": "shadows2d.dialogue/1",
+  "_notes": "shadows2d.dialogue/1. 'speakers' maps the local speaker keys used in nodes to character/npc ids. Entry rules: first match wins. 1–3 lines per node, then choices or next. @end closes. Long scenes: write scenes/<id>.scene.txt instead.",
   "id": "__ID__",
+  "format": "shadows2d.dialogue/1",
+  "title": "__NAME__",
+  "speakers": {
+    "TODO_speaker": {
+      "name": "TODO display name",
+      "character": "TODO_character_or_npc_id"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    }
+  },
   "entry": [
     {
       "if": {
@@ -49,5 +60,6 @@
       ],
       "next": "@end"
     }
-  }
+  },
+  "notes": "TODO"
 }

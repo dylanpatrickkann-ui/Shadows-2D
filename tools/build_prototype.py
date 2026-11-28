@@ -1,23 +1,55 @@
 #!/usr/bin/env python3
-"""Rebuild the playable prototype from its readable code copy.
+"""Rebuild the playable prototype from its readable code copy and the repo's master files.
 
 Usage:  python tools/build_prototype.py
 
-Reads engine/prototype/index.code.html, replaces every "@asset:<path>" with the file at
-<path> as a base64 data URL, and writes engine/prototype/index.html (single file, runs anywhere,
-can be republished as the artifact). Edit index.code.html, never index.html directly.
+1. Reads engine/prototype/index.code.html.
+2. Replaces each constant listed in tools/proto_map.py (L1, L1DLG, L2, L2DLG, META, HENV, HKIT)
+   with the current master file(s): content/levels/... and art/atlases/prototype/...
+   So: edit the level/dialogue JSON in content/, not the copy inside the engine.
+3. Replaces every "@asset:<path>" with that file as a base64 data URL.
+4. Writes engine/prototype/index.html (single file; runs anywhere; can be republished as the artifact).
 """
 import base64
+import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from proto_map import MAP  # noqa: E402
+from extract_prototype import match_bracket  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "engine" / "prototype"
 MIME = {"png": "image/png", "jpg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"}
 
 
+def master_value(kind, rel):
+    p = ROOT / rel
+    if kind == "file":
+        return json.loads(p.read_text(encoding="utf-8"))
+    return {d["id"]: d for d in (json.loads(f.read_text(encoding="utf-8"))
+                                 for f in sorted(p.glob("*.dialogue.json")) if not f.name.startswith("_"))}
+
+
+def inject(code):
+    done = []
+    for name, (kind, rel) in MAP.items():
+        m = re.search(rf"(?:const|let|var)\s+{re.escape(name)}\s*=\s*", code)
+        if not m:
+            print(f"  warn: constant {name} not found in index.code.html")
+            continue
+        k = m.end()
+        end = match_bracket(code, k)
+        code = code[:k] + json.dumps(master_value(kind, rel), ensure_ascii=False, separators=(",", ":")) + code[end:]
+        done.append(name)
+    return code, done
+
+
 def main():
     code = (ENGINE / "index.code.html").read_text(encoding="utf-8")
+    code, done = inject(code)
     missing = []
 
     def inline(m):
@@ -30,7 +62,8 @@ def main():
 
     out = re.sub(r"@asset:([\w./-]+)", inline, code)
     (ENGINE / "index.html").write_text(out, encoding="utf-8")
-    print(f"Wrote engine/prototype/index.html ({len(out):,} bytes)")
+    print(f"Injected from masters: {', '.join(done) or 'none'}")
+    print(f"Wrote engine/prototype/index.html ({len(out.encode('utf-8')):,} bytes)")
     if missing:
         raise SystemExit("Missing assets: " + ", ".join(sorted(set(missing))))
 

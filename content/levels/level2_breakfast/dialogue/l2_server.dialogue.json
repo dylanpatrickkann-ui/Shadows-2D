@@ -1,0 +1,53 @@
+{
+  "id": "l2_server",
+  "format": "shadows2d.dialogue/1",
+  "title": "At the counter",
+  "speakers": {
+    "server": {
+      "name": "Server",
+      "character": "diner_server"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    }
+  },
+  "entry": [
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "server",
+      "lines": [
+        "Can I get you anything?"
+      ],
+      "choices": [
+        {
+          "text": "Just here to meet someone.",
+          "next": "meet"
+        },
+        {
+          "text": "I’m good, thanks.",
+          "next": "thanks"
+        }
+      ]
+    },
+    "meet": {
+      "speaker": "server",
+      "lines": [
+        "Sure. Grab a seat wherever."
+      ],
+      "next": "@end"
+    },
+    "thanks": {
+      "speaker": "server",
+      "lines": [
+        "Let me know if that changes."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Optional ambient interaction. No purchases, currency changes or inventory rewards."
+}

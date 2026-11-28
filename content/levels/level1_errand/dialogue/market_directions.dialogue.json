@@ -1,0 +1,65 @@
+{
+  "id": "market_directions",
+  "format": "shadows2d.dialogue/1",
+  "title": "Directions on Market Row",
+  "speakers": {
+    "marlowe": {
+      "name": "Pedestrian",
+      "character": "marlowe"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    }
+  },
+  "entry": [
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "marlowe",
+      "lines": [
+        "You looking for something?"
+      ],
+      "choices": [
+        {
+          "text": "The diner. Is it still this way?",
+          "next": "directions"
+        },
+        {
+          "text": "What is going on up ahead?",
+          "next": "warning"
+        },
+        {
+          "text": "No. Thanks.",
+          "next": "bye"
+        }
+      ]
+    },
+    "directions": {
+      "speaker": "marlowe",
+      "lines": [
+        "Keep going past the crossing. Next block."
+      ],
+      "next": "@end"
+    },
+    "warning": {
+      "speaker": "marlowe",
+      "lines": [
+        "One of the constructs went haywire.",
+        "I would keep clear of it."
+      ],
+      "next": "@end"
+    },
+    "bye": {
+      "speaker": "marlowe",
+      "lines": [
+        "Suit yourself."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Reuses Marlowe sprite as a provisional pedestrian; not necessarily the party character in story canon."
+}

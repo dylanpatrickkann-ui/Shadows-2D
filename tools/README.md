@@ -6,7 +6,8 @@
 | `validate.py` | Checks ids, required fields, references (flags, items, enemies, dialogues, speakers) and TODOs |
 | `build_registry.py` | Writes `build/registry.json` for the gpt-pack |
 | `extract_prototype.py` | Splits the single-file prototype into engine code, images and level/dialogue JSON |
-| `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html` + images |
+| `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html`, the masters and images |
+| `proto_map.py` | Which engine constant comes from which master file |
 
 Python 3.9+, no extra packages.
 

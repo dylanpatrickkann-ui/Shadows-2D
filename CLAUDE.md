@@ -12,7 +12,11 @@ Read `README.md` for the layout and the four rules. Short version:
 - `engine/prototype/index.html` is the playable single-file prototype (images embedded, ~5 MB). Don't read it whole.
 - Read and edit `engine/prototype/index.code.html` instead: the same code with every embedded image
   replaced by `@asset:art/atlases/prototype/<file>`.
-- After editing it, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
+- Level, dialogue and atlas data are NOT edited inside the engine: their masters are the files listed in
+  `tools/proto_map.py` (`content/levels/...`, `art/atlases/prototype/*.json`), and the build injects them.
+- After editing code or masters, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
+- Still only in the engine code (JavaScript, not yet data): `PARTY` and `TREES` (the prologue's rooms and
+  dialogue trees). Moving them to `content/levels/prologue_party/` is a pending task.
 - If a newer `index.html` arrives (e.g. downloaded from the artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).

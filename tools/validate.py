@@ -40,7 +40,7 @@ REF_KEYS = {
     "has_item": "item", "not_item": "item", "give_item": "item", "take_item": "item",
     "enemy_type": "enemy",
     "start_dialogue": "dialogue", "dialogue": "dialogue",
-    "speaker": "speaker", "in_party": "character",
+    "speaker": "speaker", "character": "person", "in_party": "character",
     "end_level": "level",
 }
 
@@ -112,18 +112,20 @@ def main():
     speakers = by_type["character"] | by_type["npc"] | by_type.pop("speaker_alias", set()) | SYSTEM_SPEAKERS
     known = {"flag": flags, "item": by_type["item"], "enemy": by_type["enemy"],
              "dialogue": by_type["dialogue"], "speaker": speakers,
-             "character": by_type["character"], "level": by_type["level"]}
+             "character": by_type["character"], "level": by_type["level"],
+             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS}
 
     missing = defaultdict(set)
     todos = []
     for rel, tname, data in docs:
+        local_speakers = set(data.get("speakers", {}).keys()) if isinstance(data.get("speakers"), dict) else set()
         node_ids = set(data.get("nodes", {}).keys()) if tname == "dialogue" and isinstance(data.get("nodes"), dict) else set()
         for path, k, v in walk(data):
             if isinstance(v, str) and "TODO" in v:
                 todos.append(f"{rel}{path}")
             if k in REF_KEYS and isinstance(v, str):
                 kind = REF_KEYS[k]
-                if v.startswith("todo") or v in known[kind]:
+                if v.startswith("todo") or v in known[kind] or (kind == "speaker" and v in local_speakers):
                     continue
                 missing[(kind, v)].add(str(rel))
             if tname == "dialogue" and k == "next" and isinstance(v, str):
