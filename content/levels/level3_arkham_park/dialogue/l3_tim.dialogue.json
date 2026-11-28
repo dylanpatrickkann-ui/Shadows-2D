@@ -1,0 +1,138 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l3_tim",
+  "title": "Tim",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "tim": {
+      "name": "Tim",
+      "character": "tim"
+    }
+  },
+  "entry": [
+    {
+      "if": {
+        "flag": "l3_ichor_bought"
+      },
+      "node": "after"
+    },
+    {
+      "if": {
+        "flag": "l3_tim_spoken"
+      },
+      "node": "shop"
+    },
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "tim",
+      "lines": [
+        "Oh. Evan."
+      ],
+      "next": "moon"
+    },
+    "moon": {
+      "speaker": "tim",
+      "lines": [
+        "You ever wonder what’s behind the moon?",
+        "The people behind it."
+      ],
+      "next": "reply"
+    },
+    "reply": {
+      "speaker": "evan",
+      "lines": [
+        "What people?"
+      ],
+      "next": "answer"
+    },
+    "answer": {
+      "speaker": "tim",
+      "lines": [
+        "Never mind. What do you need?"
+      ],
+      "next": "shop",
+      "effects": [
+        {
+          "set_flag": "l3_tim_spoken"
+        }
+      ]
+    },
+    "shop": {
+      "speaker": "tim",
+      "lines": [
+        "Twenty marks for a vial. Twelve for half."
+      ],
+      "choices": [
+        {
+          "text": "A full vial.",
+          "next": "sold",
+          "if": {
+            "marks_gte": 20
+          },
+          "effects": [
+            {
+              "add_marks": -20
+            },
+            {
+              "give_item": "ichor_vial"
+            },
+            {
+              "set_flag": "l3_ichor_bought"
+            }
+          ]
+        },
+        {
+          "text": "Half a vial.",
+          "next": "sold",
+          "if": {
+            "marks_gte": 12
+          },
+          "effects": [
+            {
+              "add_marks": -12
+            },
+            {
+              "give_item": "ichor_half_vial"
+            },
+            {
+              "set_flag": "l3_ichor_bought"
+            }
+          ]
+        },
+        {
+          "text": "Not today.",
+          "next": "leave"
+        }
+      ]
+    },
+    "sold": {
+      "speaker": "tim",
+      "lines": [
+        "There you go."
+      ],
+      "next": "leave"
+    },
+    "leave": {
+      "speaker": "evan",
+      "lines": [
+        "See you around."
+      ],
+      "next": "@end"
+    },
+    "after": {
+      "speaker": "tim",
+      "lines": [
+        "You need something else?"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Provisional adaptation; 20/12 Marks borrowed from prologue dealer example, not confirmed canon Tim pricing. One purchase per visit sequence; if broke, player may still progress."
+}

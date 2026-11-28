@@ -1,7 +1,18 @@
 {
   "_notes": "Baseline values that are allowed to change, with the new value and the reason. Anything else that differs from baseline.json fails the run.",
   "level1.start.disabled": {
-    "new": ["board", "powers"],
+    "new": [
+      "board",
+      "powers"
+    ],
     "reason": "Mechanics v4: the engine now honours Level 1's authored player.disabled ([\"powers\", \"board\"]). The old engine read it only for Level 2. No gameplay change for Evan (he has no board, and powers had no input before v4)."
+  },
+  "level2.departure.running": {
+    "new": true,
+    "reason": "Level 3 integrated 2026-11-28: the diner door now hands over to level3_arkham_park instead of showing the Level 2 completion screen, so the game keeps running and the end screen is untouched."
+  },
+  "level2.departure.endh": {
+    "new": "Errand complete",
+    "reason": "Level 3 integrated 2026-11-28: the diner door now hands over to level3_arkham_park instead of showing the Level 2 completion screen, so the game keeps running and the end screen is untouched. (endh still holds the earlier Level 1 text from the same page)."
   }
 }

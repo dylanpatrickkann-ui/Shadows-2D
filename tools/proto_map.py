@@ -11,6 +11,8 @@ MAP = {
     "L1DLG": ("dir", "content/levels/level1_errand/dialogue"),
     "L2": ("file", "content/levels/level2_breakfast/level2_breakfast.level.json"),
     "L2DLG": ("dir", "content/levels/level2_breakfast/dialogue"),
+    "L3": ("file", "content/levels/level3_arkham_park/level3_arkham_park.level.json"),
+    "L3DLG": ("dir", "content/levels/level3_arkham_park/dialogue"),
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),
     "HENV": ("file", "art/atlases/prototype/haven_env.json"),
     "HKIT": ("file", "art/atlases/prototype/haven_kit.json"),
@@ -24,8 +26,9 @@ MAP = {
     "ENEMIES": ("dir", "content/enemies", "enemy"),
     "RULES": ("file", "content/rules/mechanics.rules.json"),
     "CAMPAIGN": ("file", "content/campaigns/book_one.campaign.json"),
+    "ITEMS": ("dir", "content/items", "item"),  # item names/descriptions for give_item
 }
 
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
-DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN"}
+DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN", "ITEMS"}

@@ -9,7 +9,7 @@ Usage:
 
 How it works: copies the page to a temp file, injects a test-only hook
 (window.__ev = s => eval(s)) inside the engine's block scope, seeds Math.random, blocks network,
-then evaluates probe.js (and v4_acceptance.js) in headless Chrome. The shipped build is untouched.
+then evaluates probe.js (and v4_acceptance.js, level3.js) in headless Chrome. The shipped build is untouched.
 """
 import json
 import sys
@@ -90,7 +90,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -113,6 +113,16 @@ def main():
             bad = [c for c in checks if not c["ok"]]
             print(f"Acceptance (spec v4 §10): {len(checks) - len(bad)}/{len(checks)} pass")
             for c in checks:
+                print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
+            failed |= bool(bad)
+    l3 = new["probes"].get("level3.js")
+    if l3 is not None:
+        if "_error" in l3:
+            print("Level 3: probe crashed:", l3["_error"]); failed = True
+        else:
+            bad = [c for c in l3["checks"] if not c["ok"]]
+            print(f"Level 3 (Arkham Park): {len(l3['checks']) - len(bad)}/{len(l3['checks'])} pass")
+            for c in l3["checks"]:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
     print("OK" if not failed else "FAILED")

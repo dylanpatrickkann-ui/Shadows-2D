@@ -1337,6 +1337,318 @@
           "dy": 6
         }
       ]
+    },
+    "haven_facade_03": {
+      "room": "outskirts (level3_arkham_park)",
+      "buildings": [
+        {
+          "type": "residential_cream",
+          "x": -40,
+          "w": 620,
+          "floors": 2,
+          "seed": 0,
+          "ground_cycle": [
+            "haven_panel_02",
+            "haven_panel_01",
+            "haven_panel_03"
+          ]
+        },
+        {
+          "type": "residential_cream_b",
+          "x": 580,
+          "w": 500,
+          "floors": 2,
+          "seed": 1,
+          "ground_cycle": [
+            "haven_panel_01",
+            {
+              "gap": 24
+            },
+            "haven_door_02",
+            {
+              "gap": 24
+            },
+            "haven_panel_03"
+          ]
+        },
+        {
+          "type": "residential_cream",
+          "x": 1080,
+          "w": 560,
+          "floors": 3,
+          "seed": 2,
+          "ground_cycle": [
+            "haven_panel_03",
+            "haven_panel_02"
+          ],
+          "fixtures": [
+            {
+              "f": "haven_window_06",
+              "x": 1360,
+              "y": 184
+            }
+          ]
+        },
+        {
+          "type": "residential_cream_b",
+          "x": 1640,
+          "w": 280,
+          "floors": 2,
+          "seed": 0,
+          "ground_cycle": [
+            "haven_panel_02"
+          ]
+        }
+      ],
+      "decor": [
+        {
+          "f": "haven_street_02",
+          "x": 560,
+          "dy": 2
+        },
+        {
+          "f": "haven_street_02",
+          "x": 1620,
+          "dy": 2
+        },
+        {
+          "f": "haven_street_05",
+          "x": 1180,
+          "dy": 4
+        }
+      ],
+      "notes": "Tall repeating residential shells, ground floors shuttered (panels only). One warm window (window_06)."
+    },
+    "haven_facade_04": {
+      "room": "boulevard (level3_arkham_park)",
+      "buildings": [
+        {
+          "type": "commercial_cream",
+          "x": -40,
+          "w": 760,
+          "floors": 2,
+          "seed": 0,
+          "anchors": [
+            {
+              "f": "haven_shoppanel_01",
+              "x": 110
+            },
+            {
+              "f": "haven_shoppanel_02",
+              "x": 250
+            },
+            {
+              "f": "haven_shopfront_03",
+              "x": 420
+            },
+            {
+              "f": "haven_shoppanel_01",
+              "x": 590
+            }
+          ]
+        },
+        {
+          "type": "residential_cream",
+          "x": 720,
+          "w": 720,
+          "floors": 2,
+          "seed": 1,
+          "ground_cycle": [
+            "haven_panel_02",
+            "haven_panel_01",
+            "haven_panel_03"
+          ]
+        },
+        {
+          "type": "civic_tan",
+          "x": 1440,
+          "w": 470,
+          "floors": 3,
+          "seed": 0,
+          "upper_cycle": [
+            "haven_window_07"
+          ],
+          "ground_cycle": [
+            {
+              "gap": 40
+            }
+          ],
+          "fixtures": [
+            {
+              "f": "haven_window_06",
+              "x": 1819,
+              "y": 190
+            },
+            {
+              "f": "haven_fixture_01",
+              "x": 1610,
+              "y": 82
+            },
+            {
+              "f": "haven_fixture_01",
+              "x": 1734,
+              "y": 82
+            }
+          ]
+        },
+        {
+          "type": "residential_cream_b",
+          "x": 1910,
+          "w": 260,
+          "floors": 2,
+          "seed": 2,
+          "ground_cycle": [
+            "haven_panel_01"
+          ]
+        }
+      ],
+      "decor": [
+        {
+          "f": "haven_street_02",
+          "x": 700,
+          "dy": 2
+        },
+        {
+          "f": "haven_street_02",
+          "x": 1430,
+          "dy": 2
+        }
+      ],
+      "notes": "Closed commercial bays (shuttered panels, one dark shopfront), then the grey tower: three storeys rising out of frame, unlit windows except one (window_06). The level's haven_entry_04 prop is stamped in at x=1672."
+    },
+    "haven_facade_05": {
+      "room": "flyer_lane (level3_arkham_park)",
+      "buildings": [
+        {
+          "type": "residential_cream",
+          "x": -40,
+          "w": 470,
+          "floors": 2,
+          "seed": 1,
+          "ground_cycle": [
+            "haven_panel_02",
+            "haven_panel_01",
+            "haven_panel_03"
+          ]
+        },
+        {
+          "type": "commercial_cream",
+          "x": 430,
+          "w": 500,
+          "floors": 1,
+          "seed": 2,
+          "anchors": []
+        },
+        {
+          "type": "residential_cream_b",
+          "x": 930,
+          "w": 290,
+          "floors": 1,
+          "seed": 0,
+          "ground_cycle": [
+            "haven_panel_03"
+          ]
+        }
+      ],
+      "decals": [
+        {
+          "kind": "graffiti_hooded",
+          "x": 675,
+          "h": 116
+        },
+        {
+          "kind": "study_flyer",
+          "x": 675,
+          "h": 116
+        }
+      ],
+      "decor": [],
+      "notes": "Sparse notice wall. The graffiti (black hooded figure, featherlike tendrils, arm outstretched) and the medical-study flyer over its hand are code-drawn decals until todo_arkham_graffiti_and_study_flyer exists. Decals are drawn after the grade so the flyer stays legible."
+    },
+    "haven_arkham_lobby_01": {
+      "room": "tower_lobby (level3_arkham_park)",
+      "kind": "interior",
+      "wall": "haven_wall_02",
+      "wainscot": [],
+      "wainscot_fill": {
+        "h": 70,
+        "color": "#4d5554",
+        "panel": 64
+      },
+      "rail": "haven_trim_03",
+      "crown": "haven_trim_01",
+      "windows": [
+        {
+          "x": 150,
+          "w": 110
+        }
+      ],
+      "window_view": "overcast",
+      "window_transom": null,
+      "wall_items": [
+        {
+          "f": "haven_door_02",
+          "x": 631,
+          "y": 0
+        },
+        {
+          "f": "haven_fixture_03",
+          "x": 631,
+          "y": 104
+        },
+        {
+          "f": "haven_door_02",
+          "x": 702,
+          "y": 0
+        },
+        {
+          "f": "haven_door_04",
+          "x": 898,
+          "y": 0
+        },
+        {
+          "f": "haven_fixture_05",
+          "x": 400,
+          "y": 150
+        }
+      ],
+      "decor": [],
+      "notes": "Grey walls, a pair of dark lift doors with an unlit call panel, stair door on the right (exit). Mailboxes are the level's haven_tech_05 prop."
+    },
+    "haven_tim_apartment_01": {
+      "room": "tim_apartment (level3_arkham_park)",
+      "kind": "interior",
+      "wall": "haven_wall_01",
+      "wainscot": [],
+      "wainscot_fill": {
+        "h": 56,
+        "color": "#5b4a45",
+        "panel": 70
+      },
+      "rail": "haven_trim_01",
+      "crown": null,
+      "windows": [
+        {
+          "x": 770,
+          "w": 120
+        }
+      ],
+      "window_view": "overcast",
+      "window_transom": null,
+      "wall_items": [
+        {
+          "f": "haven_door_02",
+          "x": 40,
+          "y": 0
+        },
+        {
+          "f": "haven_fixture_02",
+          "x": 330,
+          "y": 150
+        }
+      ],
+      "decor": [],
+      "notes": "Dim apartment: one overcast window, worn wainscot, stair door on the left (exit). Sofa and table are level props (stand-ins)."
     }
   },
   "floors": {

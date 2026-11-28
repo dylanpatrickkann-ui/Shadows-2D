@@ -1,0 +1,52 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l3_medical_flyer",
+  "title": "Medical study notice",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "narrator",
+      "lines": [
+        "*A hooded figure in black. Featherlike tendrils reach from its silhouette.*",
+        "*A medical study flyer covers its outstretched hand.*"
+      ],
+      "next": "flyer"
+    },
+    "flyer": {
+      "speaker": "narrator",
+      "lines": [
+        "*Outpatient accommodations. Meals. Medical ichor.*",
+        "*Cash compensation: $5,000.*"
+      ],
+      "next": "evan"
+    },
+    "evan": {
+      "speaker": "evan",
+      "lines": [
+        "Medical ichor?",
+        "Maybe I should look into this."
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "l3_flyer_read"
+        }
+      ]
+    }
+  },
+  "notes": "Adapted from recovered outline; compensation wording provisional, not a currency reward. Verify against manuscript."
+}

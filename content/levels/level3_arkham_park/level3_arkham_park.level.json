@@ -1,0 +1,600 @@
+{
+  "format": "shadows2d.level/1",
+  "id": "level3_arkham_park",
+  "title": "Level 3: Arkham Park",
+  "order": "3",
+  "summary": "Evan visits Tim and discovers a medical study advertisement.",
+  "goal": "Find Tim, then investigate the notice wall.",
+  "player": {
+    "party": [
+      "evan"
+    ],
+    "start_room": "outskirts",
+    "start_spawn": "arrival",
+    "disabled": [
+      "attack",
+      "powers",
+      "board"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "outskirts",
+      "name": "Arkham Park outskirts",
+      "size": {
+        "w": 1280,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Cold diffuse daylight, desaturated grey stone; one warm window.",
+      "spawns": {
+        "arrival": {
+          "x": 64,
+          "y": 270
+        },
+        "from_boulevard": {
+          "x": 1190,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_sky_01",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": false,
+          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
+        },
+        {
+          "sprite": "haven_facade_03",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Composed at runtime from recipe haven_facade_03 (haven_kit.json). Replaces todo_arkham_fog_skyline, todo_outskirts_facade."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_tech_02",
+          "atlas": "haven_env_atlas",
+          "label": "transit display",
+          "pos": {
+            "x": 260,
+            "y": 205
+          },
+          "notes": "Was todo_arkham_empty_transit_kiosk."
+        },
+        {
+          "sprite": "haven_planter_01",
+          "atlas": "haven_kit_atlas",
+          "label": "planter",
+          "pos": {
+            "x": 660,
+            "y": 220
+          },
+          "notes": "Was todo_arkham_weathered_planter. Stand-in: kit planter (has greenery); ART: empty weathered planter."
+        },
+        {
+          "sprite": "haven_tech_05",
+          "atlas": "haven_env_atlas",
+          "label": "maintenance panel",
+          "pos": {
+            "x": 1020,
+            "y": 206
+          },
+          "notes": "Was todo_arkham_idle_utility_box."
+        }
+      ],
+      "exits": [
+        {
+          "id": "outskirts_east",
+          "area": {
+            "x": 1240,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "boulevard",
+          "to_spawn": "from_outskirts",
+          "kind": "edge"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "arkham_arrival_bark",
+          "area": {
+            "x": 100,
+            "y": 190,
+            "w": 130,
+            "h": 150
+          },
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Quiet out here."
+              }
+            }
+          ],
+          "once": true
+        }
+      ],
+      "grade": {
+        "saturate": 0.5,
+        "brightness": 0.9,
+        "tint": "#7f8d9b",
+        "tint_alpha": 0.2,
+        "fog": 0.55,
+        "fog_color": "#c9d0d6",
+        "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
+      }
+    },
+    {
+      "id": "boulevard",
+      "name": "Empty boulevard",
+      "size": {
+        "w": 1440,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Cold diffuse daylight, desaturated grey stone; one warm window.",
+      "spawns": {
+        "from_outskirts": {
+          "x": 70,
+          "y": 270
+        },
+        "from_tower": {
+          "x": 1110,
+          "y": 270
+        },
+        "from_flyer": {
+          "x": 1360,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_sky_01",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": false,
+          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
+        },
+        {
+          "sprite": "haven_facade_04",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Composed at runtime from recipe haven_facade_04 (haven_kit.json). Replaces todo_arkham_fog_skyline, todo_boulevard_facade."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_bench_01",
+          "atlas": "haven_kit_atlas",
+          "label": "bench",
+          "pos": {
+            "x": 650,
+            "y": 220
+          },
+          "notes": "Was todo_arkham_bench."
+        },
+        {
+          "sprite": "haven_entry_04",
+          "atlas": "haven_env_atlas",
+          "label": "apartment entrance",
+          "pos": {
+            "x": 1140,
+            "y": 195
+          },
+          "notes": "Was todo_arkham_tower_entry. Entrance frame: stamped into the tower facade (haven_facade_04) as an anchor."
+        }
+      ],
+      "exits": [
+        {
+          "id": "boulevard_west",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "outskirts",
+          "to_spawn": "from_boulevard",
+          "kind": "edge"
+        },
+        {
+          "id": "tower_entry",
+          "area": {
+            "x": 1100,
+            "y": 190,
+            "w": 80,
+            "h": 55
+          },
+          "to_room": "tower_lobby",
+          "to_spawn": "arrival",
+          "kind": "door"
+        },
+        {
+          "id": "boulevard_east",
+          "area": {
+            "x": 1400,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "flyer_lane",
+          "to_spawn": "from_boulevard",
+          "kind": "edge",
+          "locked_if": {
+            "not_flag": "l3_tim_spoken"
+          },
+          "locked_bark": "I should find Tim first."
+        }
+      ],
+      "triggers": [
+        {
+          "id": "arkham_sketch",
+          "area": {
+            "x": 515,
+            "y": 190,
+            "w": 150,
+            "h": 60
+          },
+          "effects": [
+            {
+              "anim": {
+                "target": "evan",
+                "name": "sketch"
+              }
+            },
+            {
+              "start_dialogue": "l3_sketch_view"
+            }
+          ],
+          "once": true,
+          "notes": "Optional rear-floor viewpoint. Evan plays his sketch loop while the line shows; moving cancels it."
+        }
+      ],
+      "grade": {
+        "saturate": 0.5,
+        "brightness": 0.9,
+        "tint": "#7f8d9b",
+        "tint_alpha": 0.2,
+        "fog": 0.55,
+        "fog_color": "#c9d0d6",
+        "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
+      },
+      "notes": "Recipe-drawn: todo_arkham_closed_shop: closed commercial bays are part of haven_facade_04."
+    },
+    {
+      "id": "tower_lobby",
+      "name": "Grey apartment tower",
+      "size": {
+        "w": 640,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Dim interior, weak amber lighting.",
+      "spawns": {
+        "arrival": {
+          "x": 65,
+          "y": 270
+        },
+        "from_tim": {
+          "x": 550,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_arkham_lobby_01",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Composed at runtime from recipe haven_arkham_lobby_01 (haven_kit.json). Replaces todo_tower_lobby_backwall."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_tech_05",
+          "atlas": "haven_env_atlas",
+          "label": "maintenance panel",
+          "pos": {
+            "x": 190,
+            "y": 195
+          },
+          "notes": "Was todo_arkham_mailboxes. Stand-in: locker bank reads as mailboxes. ART: todo_arkham_mailboxes."
+        }
+      ],
+      "exits": [
+        {
+          "id": "tower_out",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "boulevard",
+          "to_spawn": "from_tower",
+          "kind": "edge"
+        },
+        {
+          "id": "tower_stairs",
+          "area": {
+            "x": 590,
+            "y": 190,
+            "w": 50,
+            "h": 150
+          },
+          "to_room": "tim_apartment",
+          "to_spawn": "arrival",
+          "kind": "stairs_up"
+        }
+      ],
+      "triggers": [],
+      "grade": {
+        "saturate": 0.55,
+        "brightness": 0.66,
+        "tint": "#ffb066",
+        "tint_alpha": 0.07,
+        "notes": "Dim interior with weak amber light. Visual only."
+      },
+      "notes": "Recipe-drawn: todo_arkham_broken_lift_display: lift doors + dark display are wall items of haven_arkham_lobby_01."
+    },
+    {
+      "id": "tim_apartment",
+      "name": "Tim’s apartment",
+      "size": {
+        "w": 640,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Dim interior, weak amber lighting.",
+      "spawns": {
+        "arrival": {
+          "x": 70,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_tim_apartment_01",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Composed at runtime from recipe haven_tim_apartment_01 (haven_kit.json). Replaces todo_tim_apartment_backwall."
+        }
+      ],
+      "props": [
+        {
+          "label": "empty booth",
+          "pos": {
+            "x": 175,
+            "y": 205
+          },
+          "notes": "Was todo_arkham_worn_sofa. Stand-in: prop-board booth. ART: todo_arkham_worn_sofa."
+        },
+        {
+          "sprite": "haven_crates_01",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 420,
+            "y": 210
+          },
+          "notes": "Was todo_arkham_clutter_table. Stand-in: crates. ART: todo_arkham_clutter_table."
+        }
+      ],
+      "exits": [
+        {
+          "id": "tim_stairs_down",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "tower_lobby",
+          "to_spawn": "from_tim",
+          "kind": "stairs_down"
+        }
+      ],
+      "triggers": [],
+      "npcs": [
+        {
+          "id": "tim_dealer",
+          "character": "tim",
+          "pos": {
+            "x": 480,
+            "y": 270
+          },
+          "facing": "left",
+          "anim": "idle",
+          "dialogue": "l3_tim",
+          "notes": "Existing Tim id. Sprite stand-in: npc cell x3 until Tim's sheet exists (appearance to confirm with author)."
+        }
+      ],
+      "grade": {
+        "saturate": 0.55,
+        "brightness": 0.58,
+        "tint": "#ffb066",
+        "tint_alpha": 0.09,
+        "notes": "Dim interior with weak amber light. Visual only."
+      },
+      "notes": "Recipe-drawn: todo_arkham_dim_window: the window is part of haven_tim_apartment_01 (overcast view)."
+    },
+    {
+      "id": "flyer_lane",
+      "name": "Notice wall",
+      "size": {
+        "w": 800,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340,
+        "tile": "haven_floor_01"
+      },
+      "camera": "follow",
+      "lighting": "Cold diffuse daylight, desaturated grey stone; one warm window.",
+      "spawns": {
+        "from_boulevard": {
+          "x": 65,
+          "y": 270
+        }
+      },
+      "background": [
+        {
+          "sprite": "haven_sky_01",
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": false,
+          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
+        },
+        {
+          "sprite": "haven_facade_05",
+          "layer": -2,
+          "parallax": 1,
+          "repeat_x": false,
+          "notes": "Composed at runtime from recipe haven_facade_05 (haven_kit.json). Replaces todo_arkham_fog_skyline, todo_flyer_lane_facade."
+        }
+      ],
+      "props": [
+        {
+          "sprite": "haven_board_01",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 680,
+            "y": 205
+          },
+          "notes": "Was todo_arkham_empty_signpost. Stand-in: kit sign board. ART: todo_arkham_empty_signpost."
+        }
+      ],
+      "exits": [
+        {
+          "id": "flyer_west",
+          "area": {
+            "x": 0,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "to_room": "boulevard",
+          "to_spawn": "from_flyer",
+          "kind": "edge"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "arkham_flyer_read",
+          "area": {
+            "x": 390,
+            "y": 190,
+            "w": 150,
+            "h": 150
+          },
+          "effects": [
+            {
+              "start_dialogue": "l3_medical_flyer"
+            }
+          ],
+          "once": false,
+          "if": {
+            "not_flag": "l3_flyer_read"
+          },
+          "notes": "Fires on each entry into the area until l3_flyer_read is set, so an interrupted read can be reopened."
+        },
+        {
+          "id": "arkham_depart",
+          "area": {
+            "x": 760,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "effects": [
+            {
+              "set_flag": "l3_departed"
+            },
+            {
+              "todo": "Finish Level 3 at the east edge; hand over to level4_new_innsmouth (New Innsmouth Hospital) once that level exists."
+            }
+          ],
+          "once": true,
+          "if": {
+            "flag": "l3_flyer_read"
+          },
+          "notes": "TRANSITION level4_new_innsmouth is an unresolved hook: shows the Level 3 completion screen until it exists."
+        },
+        {
+          "id": "arkham_depart_reminder",
+          "area": {
+            "x": 760,
+            "y": 190,
+            "w": 40,
+            "h": 150
+          },
+          "once": false,
+          "if": {
+            "not_flag": "l3_flyer_read"
+          },
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "What was on that wall?"
+              }
+            }
+          ]
+        }
+      ],
+      "grade": {
+        "saturate": 0.5,
+        "brightness": 0.9,
+        "tint": "#7f8d9b",
+        "tint_alpha": 0.2,
+        "fog": 0.55,
+        "fog_color": "#c9d0d6",
+        "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
+      },
+      "notes": "Recipe-drawn: todo_arkham_graffiti_and_study_flyer: code-drawn decal in haven_facade_05 (graffiti + flyer covering the hand)."
+    }
+  ],
+  "new_ids": {
+    "flags": [
+      "l3_tim_spoken",
+      "l3_ichor_bought",
+      "l3_flyer_read",
+      "l3_departed"
+    ],
+    "facades": [
+      "haven_facade_03",
+      "haven_facade_04",
+      "haven_arkham_lobby_01",
+      "haven_tim_apartment_01",
+      "haven_facade_05"
+    ]
+  },
+  "notes": "Story prototype from recovered plot outline, not manuscript quotations. Preserve inventory and Marks from prior level. No combat, no withdrawal or Sanity penalties. level4_new_innsmouth is a proposed future ID; do not load nonexistent content. Integrated 2026-11-28: backgrounds use Haven recipes haven_facade_03/04/05 and interiors haven_arkham_lobby_01 / haven_tim_apartment_01 with a per-room 'grade' (cold tint, fog). Item ichor_half renamed to the registered ichor_half_vial. The final exit is a todo until level4_new_innsmouth exists."
+}
