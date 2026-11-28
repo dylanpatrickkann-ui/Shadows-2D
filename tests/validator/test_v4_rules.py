@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Negative tests for tools/validate.py's v4 rules.
+
+Copies tools/ and content/ to a temp dir, applies one breaking mutation at a time, and checks the
+validator fails with the expected message. Also checks the untouched copy passes.
+
+Usage:  python tests/validator/test_v4_rules.py
+"""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def edit(path, fn):
+    d = json.loads(path.read_text())
+    fn(d)
+    path.write_text(json.dumps(d, indent=2))
+
+
+CASES = [
+    ("char with 2 trees", "content/characters/evan.char.json", lambda d: d["trees"].pop(), "exactly 3 trees"),
+    ("char lists another's tree", "content/characters/evan.char.json",
+     lambda d: d["trees"].__setitem__(1, "alex_time"), "owned by 'alex'"),
+    ("warlock with one utility", "content/characters/alex.char.json", lambda d: d["utilities"].pop(), "2 innate utilities"),
+    ("warlock without Art gate", "content/characters/alex.char.json", lambda d: d.pop("art_requires_flag"), "art_requires_flag"),
+    ("Art gate flag undeclared", "content/characters/alex.char.json",
+     lambda d: d.__setitem__("art_requires_flag", "no_such_flag"), "unknown flag 'no_such_flag'"),
+    ("modifier of a modifier", "content/abilities/shadow_blade.ability.json",
+     lambda d: d.__setitem__("modifies", "shadow_claw"), "modifies another modifier"),
+    ("ability in no tree", "content/trees/evan_eldritch.tree.json", lambda d: d["nodes"].clear(), "not placed in any tree"),
+    ("tree node not usable by owner", "content/trees/evan_eldritch.tree.json",
+     lambda d: d["nodes"].append("devour"), "isn't usable by 'evan'"),
+    ("cap above ceiling", "content/campaigns/book_one.campaign.json",
+     lambda d: d.__setitem__("level_cap", 60), "level_cap above design_ceiling"),
+    ("six slots is locked", "content/rules/mechanics.rules.json",
+     lambda d: d["loadout"].__setitem__("active_slots", 8), "schema shadows2d.rules/1"),
+    ("open_values names a missing key", "content/rules/mechanics.rules.json",
+     lambda d: d["hp_regen"]["open_values"].append("nope"), "'nope' is not a key here"),
+    ("bad grade", "content/characters/rose.char.json",
+     lambda d: d["stats"]["agility"].__setitem__("grade", "Z"), "schema shadows2d.character/2"),
+    ("class name shown in-game", "content/classes/wizard.class.json",
+     lambda d: d.__setitem__("in_game_name", "Wizard"), "schema shadows2d.class/1"),
+]
+
+
+def run(tmp):
+    r = subprocess.run([sys.executable, str(tmp / "tools" / "validate.py"), "--strict"], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def main():
+    fails = 0
+    with tempfile.TemporaryDirectory() as td:
+        base = Path(td) / "repo"
+        for sub in ("tools", "content"):
+            shutil.copytree(ROOT / sub, base / sub)
+        code, out = run(base)
+        print(("PASS" if code == 0 else "FAIL") + "  untouched content validates")
+        fails += code != 0
+        for name, rel, fn, expect in CASES:
+            case = Path(td) / name.replace(" ", "_").replace("'", "")
+            shutil.copytree(base, case)
+            edit(case / rel, fn)
+            code, out = run(case)
+            ok = code != 0 and expect in out
+            fails += not ok
+            print(("PASS" if ok else "FAIL") + f"  rejects: {name}" + ("" if ok else f"\n{out}"))
+    print("OK" if not fails else f"{fails} failure(s)")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

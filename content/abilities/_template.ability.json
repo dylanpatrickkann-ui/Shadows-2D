@@ -1,18 +1,42 @@
 {
-  "_notes": "Cost tiers and resources: design/rules/stats.md. owner = character id or class.",
+  "_notes": "Ability or modifier (spec v4 \u00a78). Numbers are design candidates until playtested: list them in open_values. Formulas and cost tiers: design/rules/stats.md. Place the id in a tree's nodes.",
   "id": "__ID__",
   "name": "__NAME__",
-  "owner": "TODO: alex | evan | warlock | ...",
+  "owner": [
+    "TODO: character ids"
+  ],
+  "tree_family": "TODO: shadow | time | eldritch | ...",
+  "kind": "TODO: active | passive | toggle | modifier | utility",
   "tier": 1,
+  "status": "candidate",
   "cost": {
-    "sanity": 3
+    "sanity": 3,
+    "timing": "on_cast"
   },
+  "cooldown_s": 1.0,
+  "cast_s": 0.1,
+  "active_s": 0.1,
+  "recovery_s": 0.3,
+  "hit": {
+    "multiplier": 1.0,
+    "reach": 60,
+    "depth": 24,
+    "knockback": 160,
+    "stagger_s": 0.0,
+    "damage_type": "TODO"
+  },
+  "targeting": "facing",
+  "modifiers": [],
+  "prerequisites": [],
   "unlock": {
-    "level": "TODO",
-    "condition": null
+    "story_flag": null,
+    "art": true
   },
+  "open_values": [
+    "cost",
+    "cooldown_s",
+    "hit"
+  ],
   "description": "TODO: what the player sees",
-  "behaviour": "TODO: what it does — range, area, duration, damage multiplier, status",
-  "anim": "TODO: frame names",
-  "upgrades": []
+  "anim": "TODO: frame names"
 }

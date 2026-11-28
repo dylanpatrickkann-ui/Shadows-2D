@@ -1,0 +1,48 @@
+{
+  "tier": 0,
+  "status": "draft",
+  "prerequisites": [],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "id": "shadow_strike",
+  "name": "Shadow Strike",
+  "owner": [
+    "alex",
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "cost": {
+    "sanity": 1,
+    "timing": "on_cast"
+  },
+  "cooldown_s": 0.8,
+  "cast_s": 0.1,
+  "active_s": 0.1,
+  "recovery_s": 0.3,
+  "hit": {
+    "multiplier": 1.4,
+    "reach": 76,
+    "depth": 24,
+    "knockback": 220,
+    "stagger_s": 0.5,
+    "damage_type": "eldritch"
+  },
+  "targeting": "facing",
+  "modifiers": [
+    "shadow_claw",
+    "shadow_blade"
+  ],
+  "open_values": [
+    "cost",
+    "cooldown_s",
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "hit"
+  ],
+  "description": "A lash of living shadow in front of you.",
+  "_notes": "LOCKED: shared base ability, first Shadow attack. All numbers OPEN; cost uses the v3 tier-0 band (0.5–1)."
+}

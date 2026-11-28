@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Headless regression harness for engine/prototype/index.html.
+
+Usage:
+  python tests/regression/harness.py capture <index.html> <out.json>   # run probes, save results
+  python tests/regression/harness.py compare <baseline.json> <new.json> # every baseline value must match
+  python tests/regression/harness.py run                                # build current, compare to baseline.json,
+                                                                        # then run the v4 acceptance probes
+
+How it works: copies the page to a temp file, injects a test-only hook
+(window.__ev = s => eval(s)) inside the engine's block scope, seeds Math.random, blocks network,
+then evaluates probe.js (and v4_acceptance.js) in headless Chrome. The shipped build is untouched.
+"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+ANCHOR = "reset();draw();requestAnimationFrame(loop);"
+HOOK = "\nwindow.__ev=(s)=>eval(s);\n"
+SEED = """(()=>{let s=12345;Math.random=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();"""
+
+
+def run_probes(html_path, probes):
+    from playwright.sync_api import sync_playwright
+    src = Path(html_path).read_text(encoding="utf-8")
+    if src.count(ANCHOR) != 1:
+        raise SystemExit(f"hook anchor not found exactly once in {html_path}")
+    src = src.replace(ANCHOR, ANCHOR + HOOK)
+    errors, results = [], {}
+    with tempfile.TemporaryDirectory() as td:
+        page_path = Path(td) / "index.html"
+        page_path.write_text(src, encoding="utf-8")
+        with sync_playwright() as pw:
+            br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+            page = br.new_page()
+            page.route("http*://**", lambda r: r.abort())
+            page.add_init_script(SEED)
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
+            page.goto(page_path.as_uri())
+            page.wait_for_function("typeof window.__ev==='function'")
+            page.wait_for_timeout(800)  # let embedded atlases decode
+            for name in probes:
+                code = (HERE / name).read_text(encoding="utf-8")
+                try:
+                    results[name] = page.evaluate("c=>window.__ev(c)", code)
+                except Exception as e:  # report, keep going
+                    results[name] = {"_error": str(e).splitlines()[0]}
+            br.close()
+    errors = [e for e in errors if "net::ERR" not in e and "Failed to load resource" not in e]
+    return {"probes": results, "page_errors": errors}
+
+
+def flatten(d, pre=""):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            yield from flatten(v, f"{pre}.{k}" if pre else k)
+    else:
+        yield pre, d
+
+
+def compare(base, new):
+    """Baseline values that differ, minus those listed (with the same new value) in expected_changes.json."""
+    b = dict(flatten(base["probes"].get("probe.js", {})))
+    n = dict(flatten(new["probes"].get("probe.js", {})))
+    allowed = {k: v for k, v in json.loads((HERE / "expected_changes.json").read_text()).items() if not k.startswith("_")}
+    diffs, ok = [], []
+    for k, v in b.items():
+        got = n.get(k, "<missing>")
+        if got == v:
+            continue
+        (ok if k in allowed and allowed[k]["new"] == got else diffs).append((k, v, got))
+    return diffs, ok
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
+    if cmd == "capture":
+        res = run_probes(sys.argv[2], ["probe.js"])
+        Path(sys.argv[3]).write_text(json.dumps(res, indent=1, sort_keys=True))
+        print(f"captured {sys.argv[3]}; page errors: {len(res['page_errors'])}")
+        return
+    if cmd == "compare":
+        base, new = (json.loads(Path(p).read_text()) for p in sys.argv[2:4])
+    else:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
+        base = json.loads((HERE / "baseline.json").read_text())
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js"])
+        (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
+    diffs, expected = compare(base, new)
+    print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
+          f"{len(diffs)} unexpected difference(s), {len(expected)} expected change(s)")
+    for k, b, n in expected:
+        print(f"  expected {k}: {b!r} -> {n!r}")
+    for k, b, n in diffs:
+        print(f"  DIFF {k}: baseline={b!r} new={n!r}")
+    perr = new["page_errors"]
+    print(f"Page errors: {len(perr)}")
+    for e in perr[:20]:
+        print("  ", e)
+    failed = bool(diffs or perr)
+    acc = new["probes"].get("v4_acceptance.js")
+    if acc is not None:
+        if "_error" in acc:
+            print("Acceptance: probe crashed:", acc["_error"]); failed = True
+        else:
+            checks = acc["checks"]
+            bad = [c for c in checks if not c["ok"]]
+            print(f"Acceptance (spec v4 §10): {len(checks) - len(bad)}/{len(checks)} pass")
+            for c in checks:
+                print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
+            failed |= bool(bad)
+    print("OK" if not failed else "FAILED")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

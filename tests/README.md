@@ -1,0 +1,11 @@
+# Tests
+
+| Command | Checks |
+|---|---|
+| `python tests/regression/harness.py run` | Rebuilds the prototype, replays `probe.js` (stats, damage table, Level 1 walkthrough, encounter lock, knockout, hand-over, Level 2 scene, prologue, input soak) and compares it with `baseline.json`; then runs the spec v4 acceptance checks (`v4_acceptance.js`). Fails on any page error. |
+| `python tests/regression/harness.py capture <index.html> <out.json>` | Records a new baseline from any build (e.g. a git checkout of an older `index.html`). |
+| `python tests/validator/test_v4_rules.py` | Breaks v4 data on purpose and checks `validate.py --strict` rejects it. |
+
+`baseline.json` was captured from the build at commit 6b0827a (before mechanics v4). Allowed changes and their reasons:
+`regression/expected_changes.json`. The harness injects a test-only hook into a temporary copy of the page; the shipped
+`index.html` is never modified. Needs Playwright for Python and Chrome at `/usr/bin/google-chrome`.

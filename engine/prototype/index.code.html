@@ -44,10 +44,10 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button></div></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
-  <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span></div>
+  <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
   <div class="pad" aria-label="Touch controls"><div><button data-k="left" aria-label="Left">◀</button><button data-k="up" aria-label="Up">▲</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button></div><div><button data-k="attack" aria-label="Attack">✊</button><button data-k="dash" aria-label="Dash">»</button><button data-k="jump" aria-label="Jump">⤒</button><button data-k="use" aria-label="Use">E</button><button data-k="board" aria-label="Skateboard (Alex)">B</button><button data-k="inv" aria-label="Pockets">I</button></div></div>
   <p class="note">Prototype. Evan, Alex, Chuck, the party crowd, the drone and the Haven street props are pixel art; Level 1's residential street is built from the Haven environment library; the other Level 1 backdrops are still drawn in code. Level 1 dialogue is provisional.</p>
 </div>
@@ -63,13 +63,26 @@ function loadAtlas(m,src){const out={};const im=new Image();im.onload=()=>{m.nam
 const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';const DSPR=[];
 {const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
-// ---------- stats (design/character-stats.md, Lv1, unarmed) ----------
-const BASE={evan:{hp:95,atk:14,arm:8,str:13,agi:6,vig:11,dex:7,res:12,dash:.9},alex:{hp:75,atk:10,arm:5,str:8,agi:13,vig:7,dex:12,res:8,dash:1.15}};
-function derive(b,lv=1){return{maxHp:b.hp+b.vig*8+lv*4,atk:b.atk+b.str*2,pierce:b.str/(b.str+150),armor:b.arm+b.vig*.25,
+// ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
+const CHARS={};
+const CLASSES={};
+const ABILITIES={};
+const ARTTREES={};
+const UTILITIES={};
+const ENEMIES={};
+const RULES={};
+const CAMPAIGN={};
+// ---------- stats (formulas: design/rules/stats.md; values: content/characters, growth: content/rules) ----------
+const ATTR={strength:'str',agility:'agi',vigor:'vig',dexterity:'dex',resilience:'res'};
+// stat(L) = base + grade_growth*(L-1) + investment; fractional internally (display rounding TBD)
+function attrsAt(cid,lv=1,inv){const c=CHARS[cid],g=RULES.progression.growth_grades,o={};for(const a in ATTR){const s=c.stats[a];o[ATTR[a]]=s.base+g[s.grade]*(lv-1)+((inv&&inv[a])||0)}return o}
+function baseOf(cid,lv=1,inv){const c=CHARS[cid];return{hp:c.base.hp,atk:c.base.attack,arm:c.base.armor,mm:c.melee_multiplier??1,dash:c.dash_multiplier??1,...attrsAt(cid,lv,inv)}}
+function derive(b,lv=1){return{maxHp:b.hp+b.vig*8+lv*4,atk:(b.atk+b.str*2)*(b.mm??1),pierce:b.str/(b.str+150),armor:b.arm+b.vig*.25,
   aspd:Math.min(1.5,1+b.agi*.005),mspd:Math.min(1.08,1+b.agi*.001),dodge:Math.min(40,40*b.dex/(b.dex+80))/100,
-  dashDist:2.5*32*b.dash*Math.min(1.08,1+b.agi*.001),dashInv:Math.min(.25,.15+b.dex*.001),dashCd:Math.max(.5,.8*(1-b.agi*.003))}}
+  dashDist:2.5*32*b.dash*Math.min(1.08,1+b.agi*.001),dashInv:Math.min(.25,.15+b.dex*.001),dashCd:Math.max(.5,.8*(1-b.agi*.003)),
+  lv,str:b.str,agi:b.agi,vig:b.vig,dex:b.dex,res:b.res}}
 const dmgCalc=(atk,mult,armor,pierce)=>{const ea=armor*(1-pierce);return Math.max(1,Math.round(atk*mult*(1-ea/(ea+100))))};
-const DRONE={hp:140,atk:22,armor:6,pierce:0};
+const DRONE=(s=>({hp:s.hp,atk:s.attack,armor:s.armor,pierce:s.pierce||0}))(ENEMIES.construct_drone.stats);
 let STAT,fx=[],pops=[],hitstop=0;
 // ---------- level ----------
 const full=(x,w,h,k)=>({k,x,z:0,w,d:D,h});
@@ -2292,13 +2305,14 @@ const DLGS={...L1DLG,...L2DLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
-    case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return v===HERO;
-    case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return false}return true}
+    case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
+    case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
-  if(k==='set_flag')S.flags[v]=1;else if(k==='clear_flag')delete S.flags[v];
+  if(k==='set_flag'){S.flags[v]=1;syncStoryGrants()}else if(k==='clear_flag')delete S.flags[v];
+  else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
   else if(k==='bark')queueBark(v.speaker,v.text);
-  else if(k==='checkpoint')S.cp={room:rk,x:p.x,z:p.z};
+  else if(k==='checkpoint'){S.cp={room:rk,x:p.x,z:p.z};saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
   else if(k==='start_dialogue')talkTree('dlg_'+v);
   else if(k==='give_item')addItem(v.id||v,v.name||v,v.desc||'');
@@ -2469,8 +2483,8 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
   const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
   ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
 
-const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true},
-  breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled}};let LEVEL='errand';
+const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true,party:['alex']},
+  breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party}};let LEVEL='errand';
 const LEVEL_BY_ID={level1_errand:'errand',level2_breakfast:'breakfast'};
 function addItem(id,name,desc){S.inv=S.inv.filter(i=>i.id!==id);S.inv.push({id,name,desc});toast={t:2.2,s:'Got: '+name+'  (I to check pockets)'}}
 let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
@@ -2479,13 +2493,17 @@ function reset(carry){
   S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:12,inv:[],drunk:!!LEVELS[LEVEL].drunk,calm:!!LEVELS[LEVEL].calm,stT:4,invOpen:false};
   const LV=LEVELS[LEVEL],sr=LV.start||'0,0',s0=LV.spawn?ROOMS[sr].spawns[LV.spawn]:ROOMS['0,0'].spawn,cs=carry&&LV.fromSpawn&&ROOMS[sr].spawns[LV.fromSpawn[carry.from]],s=cs||s0;
   S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;if(LEVEL!=='party')S.marks=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
-  STAT=derive(BASE[HERO]);fx=[];pops=[];hitstop=0;
+  S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
+  S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
+  S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
+  STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
   if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  syncStoryGrants();
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
   enter(sr);camX=camTarget();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
-function initEnemy(e){Object.assign(e,{hp:DRONE.hp,max:DRONE.hp,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
+function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
 function enter(k){rk=k;room=ROOMS[k];S.visited[k]=1;banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
@@ -2537,27 +2555,201 @@ function sparks(x,z,y,n,col){for(let i=0;i<n;i++)fx.push({x,z,y,vx:(Math.random(
 function hurtPlayer(e,mult){
   if(p.inv>0||(p.dash&&p.dash.inv>0))return;
   if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
-  const d=dmgCalc(DRONE.atk,mult,STAT.armor,DRONE.pierce);p.hp-=d;pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');
-  p.hurtT=.32;p.inv=.8;p.atk=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260;p.kbz=Math.sign(p.z-e.z)*60;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
+  const es=enemyStats(e),d=dmgCalc(es.atk,mult,STAT.armor,es.pierce);p.hp-=d;pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
+  p.hurtT=.32;p.inv=.8;p.atk=null;p.cast=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260;p.kbz=Math.sign(p.z-e.z)*60;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
   if(p.hp<=0)knockedOut()}
 function knockedOut(){p.hp=STAT.maxHp;fade=1;
   if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
     bq=[];bcur=null;const cp=S.cp;if(cp.room!==rk){p.x=cp.x;p.z=cp.z;p.y=0;enter(cp.room);camX=camTarget()}p.spawn={x:cp.x,z:cp.z,y:0};respawn('Evan goes down... and comes to, head ringing.');p.hurtT=0;return}
   for(const e of room.enemies||[])initEnemy(e);respawn(HERO==='alex'?'Alex goes down... and comes to by the steps, head ringing.':'Evan goes down... and comes to by the steps, head ringing.');p.hurtT=0}
-const ATK={wind:.07,act:.09,rec:.2};
+// ---------- mechanics v4 (spec shadows2d_mechanics_v4; numbers in content/rules/mechanics.rules.json) ----------
+// LOCKED rules are enforced here; DRAFT numbers and OPEN placeholders come from data and are marked there.
+const BC=RULES.basic_combo,SAN=RULES.sanity,PROG=RULES.progression;
+function enemyStats(e){const d=ENEMIES[e&&e.k];if(!d)return{...DRONE,xp:PROG.default_enemy_xp,immune:['charge'],eldritch:false,name:'drone'};
+  const b=d.behaviour||{};return{hp:d.stats.hp,atk:d.stats.attack,armor:d.stats.armor,pierce:d.stats.pierce||0,
+    xp:(d.rewards&&d.rewards.xp)??PROG.default_enemy_xp,immune:(b.stagger&&b.stagger.immune_states)||[],eldritch:!!d.eldritch,name:d.name}}
+// per-hit stagger, no poise (locked); immunity per enemy state
+function staggerEnemy(e,s){if(!enemyStats(e).immune.includes(e.state)){e.state='stall';e.t=s}}
+// Gretta +50% vs eldritch (draft; stacking order OPEN: applied to attack before armor)
+function vsMult(e){const v=CHARS[HERO].damage_vs;return v&&enemyStats(e).eldritch?1+(v.eldritch||0):1}
+// --- per-character state (HP, resources, level choices, Arts, cooldowns tracked per character)
+const clsOf=id=>CLASSES[CHARS[id].class]||{};
+const isWarlock=id=>!!CHARS[id]&&CHARS[id].class==='warlock';
+function newChar(id){const c=CHARS[id];return{id,level:1,xp:0,pending:0,choices:[],inv:{},hp:null,
+  sanity:isWarlock(id)?(c.max_sanity??SAN.max):0,mana:c.max_mana||0,learned:[],story:[],mods:[],
+  loadout:Array(RULES.loadout.active_slots).fill(null),toggles:{},cds:{},bd:0,bdLock:0,ko:false}}
+const CH=()=>S.chars[HERO];
+function charStat(id){const ch=S.chars[id];return derive(baseOf(id,ch.level,ch.inv),ch.level)}
+function refreshStat(){const old=STAT.maxHp;STAT=charStat(HERO);if(STAT.maxHp>old)p.hp+=STAT.maxHp-old;p.hp=Math.min(p.hp,STAT.maxHp)}
+// availability = current story party, minus incapacitated members
+const available=()=>S.party.filter(id=>S.chars[id]&&!S.chars[id].ko);
+// --- combat state: separate from room lock; an enemy's recovery doesn't end combat
+function hostileHere(){return !!(S.enc&&S.enc.room===rk)||(room.enemies||[]).some(e=>!e.dead&&e.state!=='idle')}
+function updCombat(dt){if(hostileHere())S.combatT=RULES.combat_state.linger_s;else if(S.combatT>0)S.combatT=Math.max(0,S.combatT-dt);S.inCombat=S.combatT>0}
+// --- HP regenerates out of combat only (locked); rate/delay are placeholders
+function updRegen(dt){const R=RULES.hp_regen,ok=S.inCombat?R.in_combat:R.out_of_combat;
+  if(!ok||p.hp<=0||p.hp>=STAT.maxHp){S.regenT=0;return}S.regenT+=dt;if(S.regenT>=R.delay_s)p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*R.fraction_of_max_per_s*dt)}
+// --- XP: every available party member gets the full award; cap from the campaign file
+const xpNeed=lv=>PROG.xp_curve.base+PROG.xp_curve.per_level*(lv-1);
+function grantXP(n){if(!(n>0))return;const cap=CAMPAIGN.level_cap;
+  for(const id of available()){const ch=S.chars[id];if(ch.level>=cap){ch.xp=0;continue}ch.xp+=n;
+    while(ch.level<cap&&ch.xp>=xpNeed(ch.level)){ch.xp-=xpNeed(ch.level);ch.level++;ch.pending++;
+      if(id===HERO){refreshStat();toast={t:2.4,s:CHARS[id].name+' reached level '+ch.level}}}
+    if(ch.level>=cap)ch.xp=0}}
+// --- level-up choice: exactly one of Body / Mind / Art
+function artOpen(id){const c=CHARS[id];return !clsOf(id).art_requires_unlock||!!(c.art_requires_flag&&S.flags[c.art_requires_flag])}
+const owns=(a,id)=>[].concat(a.owner).includes(id);
+const knows=(id,aid)=>S.chars[id].learned.includes(aid)||S.chars[id].story.includes(aid);
+const inMyTrees=(aid,id)=>(CHARS[id].trees||[]).some(t=>ARTTREES[t]&&ARTTREES[t].nodes.includes(aid));
+function artOptions(id){return Object.values(ABILITIES).filter(a=>owns(a,id)&&!knows(id,a.id)&&inMyTrees(a.id,id)
+  &&(a.prerequisites||[]).every(q=>knows(id,q))&&!(a.unlock&&a.unlock.art===false)).map(a=>a.id)}
+function recomputeInv(id){const ch=S.chars[id],inv={};for(const c of ch.choices){const add=c.kind==='body'?PROG.choices.body:c.kind==='mind'?(clsOf(id).mind_choice||PROG.choices.mind):null;
+  if(add)for(const k in add)inv[k]=(inv[k]||0)+add[k]}ch.inv=inv}
+function learn(id,aid,src){const ch=S.chars[id],a=ABILITIES[aid];if(!a||knows(id,aid))return false;(src==='story'?ch.story:ch.learned).push(aid);
+  if(a.kind==='modifier'){ch.mods=ch.mods.filter(m=>ABILITIES[m].modifies!==a.modifies);ch.mods.push(aid)}   // modifiers stay attached to their base ability
+  else if(a.kind==='active'&&!ch.loadout.includes(aid)){const i=ch.loadout.indexOf(null);if(i>=0)ch.loadout[i]=aid}
+  return true}
+function applyChoice(id,kind,aid){const ch=S.chars[id];if(!ch||ch.pending<=0)return false;
+  if(kind==='art'){if(!artOpen(id)||!artOptions(id).includes(aid))return false;learn(id,aid,'art')}
+  else if(kind!=='body'&&kind!=='mind')return false;
+  ch.choices.push(kind==='art'?{kind,ability:aid,level:ch.level}:{kind,level:ch.level});ch.pending--;recomputeInv(id);if(id===HERO)refreshStat();return true}
+function choicePrompt(){const id=available().find(i=>S.chars[i].pending>0);if(!id||dlg.length)return false;const ch=S.chars[id],c=CHARS[id],mind=clsOf(id).mind_choice||PROG.choices.mind;
+  const fa=o=>Object.entries(o).map(([k,v])=>'+'+v+' '+k[0].toUpperCase()+k.slice(1)).join(', ');
+  const arts=artOpen(id)?artOptions(id):[],opts=[['Body: '+fa(PROG.choices.body),'body',null,1],['Mind: '+fa(mind),'mind',null,1]];
+  if(arts.length)opts.push(['Art: learn an ability','art',null,1]);
+  const nodes={q:{s:[['',c.name+' reached level '+ch.level+'. Choose one.']],ch:opts},
+    body:{do:()=>applyChoice(id,'body'),s:[['',c.name+': '+fa(PROG.choices.body)+'.']]},
+    mind:{do:()=>applyChoice(id,'mind'),s:[['',c.name+': '+fa(mind)+'.']]},
+    art:{s:[['','Which Art?']],ch:arts.map(a=>[ABILITIES[a].name+({modifier:' (form)',toggle:' (toggle)'}[ABILITIES[a].kind]||''),'a_'+a,null,1])}};
+  for(const a of arts)nodes['a_'+a]={do:()=>applyChoice(id,'art',a),s:[['',c.name+' learned '+ABILITIES[a].name+'.']]};
+  TREES.__levelup={who:'',start:()=>'q',nodes};talkTree('__levelup');return true}
+// --- respec: safe locations only; keeps level, growth, story grants and quest progress
+function respec(id){const R=RULES.respec,ch=S.chars[id];if(!ch||(R.requires_safe_location&&!S.safe)||S.inCombat)return false;
+  const n=ch.choices.length;if(!n)return false;if(R.cost_marks){if(S.marks<R.cost_marks)return false;S.marks-=R.cost_marks}
+  ch.choices=[];ch.pending+=n;ch.learned=[];ch.mods=ch.mods.filter(m=>ch.story.includes(m));
+  ch.loadout=ch.loadout.map(a=>a&&ch.story.includes(a)?a:null);for(const k in ch.toggles)if(!ch.story.includes(k))delete ch.toggles[k];
+  recomputeInv(id);if(id===HERO)refreshStat();return true}
+// story-granted powers (independent of Art spending): char.story_grants = [{flag, abilities:[...]}]
+function syncStoryGrants(){for(const id of S.party)for(const g of CHARS[id].story_grants||[])if(S.flags[g.flag])for(const a of g.abilities||[])learn(id,a,'story')}
+// --- Sanity (warlocks): persists, regenerates, ungated casting, Breakdown = temporary instability
+function sanState(v){return v<=0?SAN.states.find(s=>s.id==='breakdown'):SAN.states.find(s=>s.id!=='breakdown'&&v>=s.min)}
+function resOf(id){const ch=S.chars[id];return attrsAt(id,ch.level,ch.inv).res}
+function sanityChange(id,amt,kind='external'){if(!isWarlock(id)||!S.chars[id])return 0;const ch=S.chars[id],R=clsOf(id).resilience||{};
+  if(amt<0&&kind!=='signature'&&kind!=='regen'){const res=resOf(id),ext=res/(res+R.external_loss_k);amt*=1-(kind==='self'?Math.min(R.self_cost_cap,ext*R.self_cost_factor):ext)}
+  const before=ch.sanity,mx=CHARS[id].max_sanity??SAN.max;ch.sanity=Math.max(0,Math.min(mx,ch.sanity+amt));
+  if(before>0&&ch.sanity<=0&&ch.bdLock<=0&&ch.bd<=0)startBreakdown(id);return ch.sanity-before}
+function startBreakdown(id){const ch=S.chars[id],B=SAN.breakdown;ch.bd=B.duration_s;if(B.disables_toggles)ch.toggles={};if(id===HERO)toast={t:2.4,s:CHARS[id].name+' breaks down.'}}
+function updResources(dt){
+  for(const id of S.party){const ch=S.chars[id];if(!ch||!isWarlock(id))continue;if(ch.bdLock>0)ch.bdLock=Math.max(0,ch.bdLock-dt);
+    if(ch.bd>0){ch.bd-=dt;if(ch.bd<=0){ch.bd=0;ch.sanity=Math.max(ch.sanity,SAN.breakdown.recover_to);ch.bdLock=SAN.breakdown.retrigger_lockout_s}continue}
+    if(id!==HERO)continue;                        // inactive members: no regen/drain (OPEN)
+    for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.periodic&&a.periodic.sanity_self_per_s)sanityChange(id,a.periodic.sanity_self_per_s*dt,'self')}
+    sanityChange(id,(S.inCombat?SAN.regen_in_combat_per_s:SAN.regen_out_of_combat_per_s)*dt,'regen')}
+  const c=CHARS[HERO],ch=CH();
+  if(c.class==='wizard'){const R=clsOf(HERO).resilience;ch.mana=Math.min(c.max_mana||0,ch.mana+(R.mana_regen_base+STAT.res*R.mana_regen_per_res)*dt)}}
+function chainerCdr(){const R=clsOf(HERO).resilience;return CHARS[HERO].class==='chainer'&&R?Math.min(R.cdr_cap,STAT.res/(STAT.res+R.cdr_k)):0}
+const sanityShown=()=>isWarlock(HERO)&&(artOpen(HERO)||CH().sanity<(CHARS[HERO].max_sanity??SAN.max)||CH().bd>0);
+function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABILITIES[k].name);if(ch.bd>0)out.push('Breakdown');return out}
+// --- toggles (separate control from the six Art slots — recommended answer to an OPEN question)
+const powersBlocked=()=>S.dis.has('powers')||S.calm;
+function blockedTip(){if(!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}}
+const toggleList=id=>[...S.chars[id].story,...S.chars[id].learned].filter(a=>ABILITIES[a]&&ABILITIES[a].kind==='toggle');
+function toggleArt(aid){const ch=CH(),a=ABILITIES[aid];if(!a||a.kind!=='toggle'||!knows(HERO,aid))return false;
+  if(powersBlocked()){blockedTip();return false}
+  if(ch.bd>0&&SAN.breakdown.disables_toggles){toast={t:1.6,s:"Can't focus."};return false}
+  if(ch.toggles[aid])delete ch.toggles[aid];else ch.toggles[aid]=1;toast={t:1.4,s:a.name+(ch.toggles[aid]?' on':' off')};return true}
+function precogToggle(){const ch=CH();for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.predict)return a}return null}
+// --- kills: XP + on-kill toggles (Devour: once per credited kill, even at full HP)
+function killEnemy(e){e.dead=true;e.deadT=0;e.intent=null;sparks(e.x,e.z,e.y,24,'#ffb040');const es=enemyStats(e);
+  toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};
+  grantXP(es.xp);const ch=CH();
+  for(const k in ch.toggles){const a=ABILITIES[k],ok=a&&a.on_kill;if(!ok)continue;
+    if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max);
+    if(ok.sanity_self)sanityChange(HERO,ok.sanity_self,'self')}}
+// --- active Arts: generic strike runner; modifiers alter the base ability's hit
+function effHit(aid){const a=ABILITIES[aid],h={...a.hit,speed:1};for(const m of CH().mods){const M=ABILITIES[m];if(!M||M.modifies!==aid)continue;const c=M.changes||{};
+  if(c.reach_add)h.reach+=c.reach_add;if(c.stagger_add)h.stagger_s=Math.max(0,(h.stagger_s||0)+c.stagger_add);if(c.speed_scale)h.speed*=c.speed_scale}return h}
+function useArt(slot){const ch=CH(),aid=ch.loadout[slot],a=aid&&ABILITIES[aid];if(!a||a.kind!=='active'||!knows(HERO,aid))return false;
+  if(powersBlocked()){blockedTip();return false}
+  if(p.cast||p.atk||p.hurtT>0||p.dash||(ch.cds[aid]||0)>0)return false;const cost=a.cost||{};
+  if(cost.mana){if(ch.mana<cost.mana){toast={t:1.2,s:'Not enough mana.'};return false}ch.mana-=cost.mana}
+  if(cost.sanity)sanityChange(HERO,-cost.sanity,a.tier>=4?'signature':'self');   // not gated: overcast clamps to 0 -> Breakdown
+  ch.cds[aid]=(a.cooldown_s||0)*(1-chainerCdr());
+  p.cast={aid,t:0,ph:'wind',hit:effHit(aid),done:false,wind:a.cast_s||0,act:a.active_s||.1,rec:a.recovery_s||.2};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}return true}
+function updCast(dt){const c=p.cast;if(!c)return;c.t+=dt*STAT.aspd*c.hit.speed;
+  const ph=c.t<c.wind?'wind':c.t<c.wind+c.act?'act':c.t<c.wind+c.act+c.rec?'rec':'done';c.ph=ph;
+  if(ph==='act'&&!c.done){c.done=true;const h=c.hit,st=sanState(CH().sanity),bonus=h.damage_type==='eldritch'&&isWarlock(HERO)&&st?(st.eldritch_bonus||0):0;
+    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-p.x)*p.face;
+      if(fxd>-8&&fxd<h.reach&&Math.abs(e.z-p.z)<(h.depth||22)&&Math.abs(e.y-(p.y+38))<40){const es=enemyStats(e),d=dmgCalc(STAT.atk*(1+bonus)*vsMult(e),h.multiplier,es.armor,STAT.pierce);
+        e.hp-=d;e.flash=.12;e.kb=p.face*(h.knockback||0);pop(e.x,e.z,e.y+26,String(d),'#c9a0ff');sparks(e.x-p.face*6,e.z,e.y,10,'#b48cff');hitstop=.06;
+        if(h.stagger_s)staggerEnemy(e,h.stagger_s);if(e.hp<=0)killEnemy(e)}}}
+  if(ph==='done')p.cast=null}
+// --- character switching: outside combat only; assists never switch control
+function switchChar(to){if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
+  const av=available().filter(i=>i!==HERO);if(!av.length)return false;
+  let next=to;if(!next){const i=S.party.indexOf(HERO);for(let k=1;k<=S.party.length;k++){const c=S.party[(i+k)%S.party.length];if(av.includes(c)){next=c;break}}}
+  if(!av.includes(next))return false;
+  CH().hp=p.hp;HERO=next;const ch=CH();STAT=charStat(HERO);p.hp=ch.hp==null?STAT.maxHp:Math.min(ch.hp,STAT.maxHp);
+  p.board=false;p.atk=null;p.cast=null;toast={t:1.6,s:'Now playing '+CHARS[HERO].name};return true}
+function assist(id){if(id===HERO||!S.party.includes(id)||!S.chars[id]||S.chars[id].ko)return false;
+  S.assists.push({id,x:p.x-p.face*34,z:p.z+6,face:p.face,t:0,st:charStat(id),hit:false});return true}
+function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.hit=true;
+    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
+      const es=enemyStats(e),d=dmgCalc(a.st.atk,1,es.armor,a.st.pierce);e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e)}}}}
+  S.assists=S.assists.filter(a=>a.t<.6)}
+// --- innate utilities: dispatch only; handlers need puzzle rules (OPEN)
+const UTIL_HANDLERS={};
+function useUtility(uid,target){if(!(CHARS[HERO].utilities||[]).includes(uid))return{ok:false,reason:'not_owned'};
+  const h=UTIL_HANDLERS[uid];if(!h)return{ok:false,reason:'no_handler'};return{ok:!!h(target)}}
+// --- weapon ammo: per weapon item; reserve null = unlimited, magazine null = no magazine
+function makeWeapon(item){const a=item.ammo;return{id:item.id,cap:a.magazine,mag:a.magazine,reserve:a.reserve,reload_s:a.reload_s,rt:0}}
+function fireWeapon(w){if(w.rt>0)return false;if(w.cap==null)return true;if(w.mag<=0)return false;w.mag--;return true}
+function reloadWeapon(w,agi=0){if(w.cap==null||w.rt>0||w.mag>=w.cap||(w.reserve!==null&&w.reserve<=0))return false;w.rt=w.reload_s*Math.max(.6,1-agi*.004);return true}
+function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap-w.mag,take=w.reserve===null?need:Math.min(need,w.reserve);w.mag+=take;if(w.reserve!==null)w.reserve-=take}}}
+// --- save / load: versioned, campaign-tagged; old saves are migration candidates, never invalidated
+const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
+const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
+function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp}}
+function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
+  sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
+  for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
+    sv.chars[id].loadout=[...sv.chars[id].loadout,...Array(RULES.loadout.active_slots).fill(null)].slice(0,RULES.loadout.active_slots)}
+  sv.party=(sv.party||[]).filter(id=>CHARS[id]);return sv}
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
+function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
+function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
+  LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
+  const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
+  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null});
+  const cp=sv.cp;if(cp&&ROOMS[cp.room]){S.cp=cp;if(cp.room!==rk)enter(cp.room);p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};camX=camTarget()}
+  running=true;keys={};return true}
+// --- drawing helpers
+function drawCastFx(){const c=p.cast,h=c.hit,a=c.ph==='act'?1:Math.max(0,1-(c.t-c.wind-c.act)/c.rec),X=p.x+p.face*h.reach*.55,Y=sy(p.z,p.y+40);
+  ctx.save();ctx.globalAlpha=.75*a;ctx.strokeStyle='#3b1f5c';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(X,Y,h.reach*.5,14,0,p.face>0?-1.3:1.84,p.face>0?1.3:4.44);ctx.stroke();
+  ctx.strokeStyle='#b48cff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+function drawIntents(){for(const e of S.predicted){const X=e.x,Y=sy(e.z,e.y);ctx.save();ctx.strokeStyle='rgba(190,140,255,.85)';ctx.setLineDash([6,5]);ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(p.x,sy(p.z,p.y+30));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#c9a0ff';ctx.font='700 18px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('!',X,Y-30);ctx.restore()}}
+function drawAssist(a){const SS=SPR[a.id]||SPR.evan,s=SS.idle0;if(!s)return;ctx.globalAlpha=Math.max(0,.7-a.t);ctx.drawImage(s[a.face>0?0:1],Math.round(a.x-AX),Math.round(sy(a.z,0)-AY));ctx.globalAlpha=1}
+// low Sanity: escalating hallucinations (visual only; content of hallucinations TBD)
+function drawSanityFx(){if(!isWarlock(HERO))return;const ch=CH(),st=sanState(ch.sanity);if(!st||st.id==='lucid')return;
+  const k={strained:.08,fraying:.16,breaking:.26,breakdown:.34}[st.id]||0;const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);
+  g.addColorStop(0,'rgba(40,10,60,0)');g.addColorStop(1,`rgba(40,10,60,${k*2})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(st.id!=='strained'){ctx.globalAlpha=k*.6;ctx.drawImage(cv,Math.sin(t*3.1)*k*30,Math.cos(t*2.3)*k*12);ctx.globalAlpha=1}}
+const ATK={wind:BC.wind_s,act:BC.active_s,rec:BC.recovery_s};
 function startAttack(n){p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
 function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
   const ph=a.t<ATK.wind?'wind':a.t<ATK.wind+ATK.act?'act':a.t<ATK.wind+ATK.act+ATK.rec?'rec':'done';a.ph=ph;
-  if(ph==='act'&&!a.hit){const reach=a.n===2?(HERO==='alex'?64:60):54;
+  if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
     for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
-        const mult=[1,1,1.5][a.n];const d=dmgCalc(STAT.atk,mult,DRONE.armor,STAT.pierce);e.hp-=d;e.flash=.12;e.kb=p.face*(a.n===2?320:140);
+        const mult=H.multiplier,es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;e.kb=p.face*H.knockback;
         pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
-        if(a.n===2&&e.state!=='charge'){e.state='stall';e.t=.9}
-        if(e.hp<=0){e.dead=true;e.deadT=0;sparks(e.x,e.z,e.y,24,'#ffb040');toast={t:2,s:'The drone sputters, and drops.'}}}}}
-  if(a.queued&&ph==='rec'&&a.n<2){startAttack(a.n+1);return}
+        if(H.stagger_s)staggerEnemy(e,H.stagger_s);
+        if(e.hp<=0)killEnemy(e)}}}
+  if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
-function startDash(dx,dz){if(p.dashCd>0||p.hurtT>0)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+function startDash(dx,dz){if(p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 function updDrone(e,dt){
@@ -2578,6 +2770,7 @@ function updDrone(e,dt){
     if(e.t<=0){e.state='stall';e.t=1.0}}
   else if(e.state==='stall'){ty=24;if(Math.random()<dt*10)sparks(e.x,e.z,e.y+8,1);if(e.t<=0){e.state='hover';e.t=1.2+Math.random()*1.2}}
   e.y+=(ty-e.y)*Math.min(1,dt*4);
+  e.intent=e.state==='windup'?{kind:'charge',tell_in:0,eta:e.t}:(e.state==='hover'&&dist<280)?{kind:'charge',tell_in:Math.max(0,e.t),eta:Math.max(0,e.t)+.7}:null;
   const[z0,z1]=zr();e.x=Math.max(e.x0,Math.min(e.x1,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
 function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
@@ -2590,18 +2783,23 @@ function step(dt){
     else if(pressed.use||pressed.jump){dlg.shift();if(d.next)enterNode(d.next[0],d.next[1])}
     if(!dlg.length&&S.finishAfter)finish();pressed={};return}
   if(pressed.inv){S.invOpen=true;pressed={};return}
+  if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
   if(pressed.use)use();
   if(p.inv>0)p.inv-=dt;if(p.dashCd>0)p.dashCd-=dt;if(p.hurtT>0)p.hurtT-=dt;
+  {const cd=CH().cds;for(const k in cd)if(cd[k]>0)cd[k]=Math.max(0,cd[k]-dt)}
   if(S.calm){if(pressed.attack||pressed.dash){if(!S.seen.calmTip){S.seen.calmTip=1;toast={t:1.8,s:'Nobody to fight. Alex nearly falls over trying.'}}}pressed.attack=pressed.dash=false;if(pressed.board){toast={t:1.6,s:'Not at a party, man.'};pressed.board=false}}
   if(S.dis.size){const bl=['attack','dash','board'].filter(k=>pressed[k]&&S.dis.has(k));if(bl.length&&!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}for(const k of bl)pressed[k]=false}
-  if(pressed.attack&&p.hurtT<=0&&!p.dash){if(!p.atk)startAttack(0);else p.atk.queued=true}
+  if(pressed.attack&&p.hurtT<=0&&!p.dash&&!p.cast){if(!p.atk)startAttack(0);else p.atk.queued=true}
   if(pressed.dash)startDash(R-L,Dn-U);
-  updAttack(dt);
+  if(pressed.toggle){const tl=toggleList(HERO);if(tl.length)toggleArt(tl[0])}
+  for(let i=0;i<RULES.loadout.active_slots;i++)if(pressed['art'+(i+1)])useArt(i);
+  if(pressed.switch)switchChar();
+  updAttack(dt);updCast(dt);updAssists(dt);
   if(pressed.board&&HERO==='alex'){p.board=!p.board;toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
   let ax=R-L,az=Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
-  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*(p.atk&&p.on?.15:1)*(S.drunk?.88:1);
+  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
   if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
     S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};if(Math.random()<.6)toast={t:1.2,s:['Whoa.','Easy...','*hic*','Who moved the floor?','Okay. Okay okay.'][Math.floor(Math.random()*5)]}}}
   if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
@@ -2624,7 +2822,7 @@ function step(dt){
   if(room.exits){updExits(R-L);if(p.hp>0){updTriggers();updEncounter()}}
   if(S.finishAfter&&!dlg.length){pressed={};finish();return}
   // vertical
-  if(pressed.jump&&p.on&&!p.atk&&p.hurtT<=0){p.vy=540;p.on=false}
+  if(pressed.jump&&p.on&&!p.atk&&!p.cast&&p.hurtT<=0){p.vy=540;p.on=false}
   if(!keys.jump&&p.vy>200)p.vy-=2600*dt;
   const prevY=p.y;p.vy=Math.max(p.vy-1900*dt,-900);p.y+=p.vy*dt;
   const g=groundAt(p.x,p.z,prevY);
@@ -2633,6 +2831,8 @@ function step(dt){
   else if(p.y>g+.5)p.on=false;
   const spd=Math.hypot(p.vx,p.vz);if(p.on&&spd>20)p.anim+=dt*spd*.05;
   for(const e of room.enemies||[])updDrone(e,dt);
+  updCombat(dt);updRegen(dt);updResources(dt);
+  {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
   for(const n of room.npcs||[])if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
   for(const q of pops){q.t-=dt;q.y+=40*dt}pops=pops.filter(q=>q.t>0);
@@ -2736,13 +2936,14 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
+  else if(p.cast)n=HERO==='evan'?'cast'+Math.min(5,Math.floor(p.cast.t*24)):'interact';
   else if(p.dash)n='run'+(Math.floor(t*22)%8);
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
   else if(mv)n='walk'+(Math.floor(p.anim*1.0)%8);
   else if(dlg.length&&dlg[0].who===(HERO==='alex'?'Alex':'Evan'))n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):'talk';
   else n='idle'+(Math.floor(t*5)%7);
-  const s=(HERO==='evan'&&EVX[n])||SPR[HERO][n]||SPR[HERO].idle0;if(!s)return;const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
+  const SS=SPR[HERO]||SPR.evan,s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
   ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));ctx.drawImage(im,-AX,-AY);ctx.restore();ctx.globalAlpha=1}
@@ -2768,13 +2969,15 @@ function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
 function heroKey(){let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
 function wrap(s,maxW){const words=s.split(' '),lines=[];let l='';for(const w of words){const tst=l?l+' '+w:w;if(ctx.measureText(tst).width>maxW){lines.push(l);l=w}else l=tst}lines.push(l);return lines}
 function drawUI(){
-  {ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(HERO==='alex'?'ALEX':'EVAN',24,33);
+  {ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
    if(p.dashCd>0){ctx.fillStyle='rgba(159,208,255,.7)';ctx.fillRect(24,49,212*(1-p.dashCd/STAT.dashCd),2)}
-   let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';
-   if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,60,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,75);cx_+=w+6}
-   {const tx=LEVEL==='party'?S.marks+' marks · I: pockets':S.marks+' marks';const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,60,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,75)}}
+   const sv=sanityShown();if(sv){const ch=CH(),mx_=CHARS[HERO].max_sanity??SAN.max;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle=ch.bd>0?'#d0603c':'#9a7fd8';ctx.fillRect(24,57,212*ch.sanity/mx_,6)}
+   let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';const cy_=sv?70:60;
+   for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
+   if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,cy_+15);cx_+=w+6}
+   {const tx=LEVEL==='party'?S.marks+' marks · I: pockets':S.marks+' marks';const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
   if(banner>0){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
   const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
@@ -2808,7 +3011,9 @@ function draw(){const cx=Math.round(camX);
   for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>drawDrone(e)})}
   for(const n of room.npcs||[])list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
+  for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();
+  if(p.cast&&p.cast.ph!=='wind')drawCastFx();if(S.predicted.length)drawIntents();
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
@@ -2822,15 +3027,16 @@ function draw(){const cx=Math.round(camX);
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   ctx.restore();
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
+  drawSanityFx();
   if(bcur&&bcur.who!=='evan'){ctx.font='italic 17px Barlow, sans-serif';const ls=wrap(bcur.s,560),w=Math.max(...ls.map(l=>ctx.measureText(l).width))+40,h=ls.length*22+16;ctx.fillStyle='rgba(16,11,22,.86)';ctx.fillRect(W/2-w/2,H-24-h,w,h);ctx.strokeStyle='#b89560';ctx.strokeRect(W/2-w/2+.5,H-24-h+.5,w-1,h-1);ctx.fillStyle='#e8dccb';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,W/2,H-24-h+27+i*22))}
   drawUI()}
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
-  if(nx&&LEVELS[nx]){const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL};LEVEL=nx;reset(carry);fade=1;pressed={};return}
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars};LEVEL=nx;reset(carry);fade=1;pressed={};return}
   running=false;const s=Math.round((performance.now()-startTime)/1000);if(LEVEL==='party'){document.getElementById('endh').textContent='Prologue complete';document.getElementById('endtxt').textContent=`Alex found Evan on the roof.${S.inv.length?' In his pocket: '+S.inv.map(i=>i.name).join(', ')+'.':' He left the party with nothing but a headache.'}${S.erik?' And a maybe with Erik.':''} Next: Level 1, the morning after.`;document.getElementById('end').hidden=false;return}
   if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
-const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash'};
+const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
 const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
 function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
 addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
@@ -2839,6 +3045,7 @@ document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEv
 cv.addEventListener('pointerdown',e=>{if(!dlg.length){if(S&&S.invOpen)pressed.inv=1;return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 }
 

@@ -4,7 +4,8 @@
 Usage:  python tools/build_prototype.py
 
 1. Reads engine/prototype/index.code.html.
-2. Replaces each constant listed in tools/proto_map.py (L1, L1DLG, L2, L2DLG, META, HENV, HKIT, PROPMAP)
+2. Replaces each constant listed in tools/proto_map.py (levels, dialogue, atlases, props, and the v4
+   CHARS/CLASSES/ABILITIES/UTILITIES/ENEMIES/RULES/CAMPAIGN data)
    with the current master file(s): content/levels/... and art/atlases/prototype/...
    So: edit the level/dialogue JSON in content/, not the copy inside the engine.
 3. Replaces every "@asset:<path>" with that file as a base64 data URL.
@@ -17,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from proto_map import MAP  # noqa: E402
+from proto_map import DATA_ONLY, MAP  # noqa: E402
 from extract_prototype import match_bracket  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,24 +26,36 @@ ENGINE = ROOT / "engine" / "prototype"
 MIME = {"png": "image/png", "jpg": "image/jpeg", "webp": "image/webp", "gif": "image/gif", "svg": "image/svg+xml"}
 
 
-def master_value(kind, rel):
+def strip_comments(v):
+    """Drop "_"-prefixed comment keys so the engine copy stays small."""
+    if isinstance(v, dict):
+        return {k: strip_comments(x) for k, x in v.items() if not k.startswith("_")}
+    if isinstance(v, list):
+        return [strip_comments(x) for x in v]
+    return v
+
+
+def master_value(kind, rel, suffix="dialogue"):
     p = ROOT / rel
     if kind == "file":
         return json.loads(p.read_text(encoding="utf-8"))
     return {d["id"]: d for d in (json.loads(f.read_text(encoding="utf-8"))
-                                 for f in sorted(p.glob("*.dialogue.json")) if not f.name.startswith("_"))}
+                                 for f in sorted(p.glob(f"*.{suffix}.json")) if not f.name.startswith("_"))}
 
 
 def inject(code):
     done = []
-    for name, (kind, rel) in MAP.items():
+    for name, (kind, rel, *opt) in MAP.items():
         m = re.search(rf"(?:const|let|var)\s+{re.escape(name)}\s*=\s*", code)
         if not m:
             print(f"  warn: constant {name} not found in index.code.html")
             continue
         k = m.end()
         end = match_bracket(code, k)
-        code = code[:k] + json.dumps(master_value(kind, rel), ensure_ascii=False, separators=(",", ":")) + code[end:]
+        value = master_value(kind, rel, *opt)
+        if name in DATA_ONLY:
+            value = strip_comments(value)
+        code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]
         done.append(name)
     return code, done
 

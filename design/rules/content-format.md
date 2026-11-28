@@ -10,9 +10,18 @@ Positions are feet. 1 unit = 32 px. Floor band in JSON: y 190–340.
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 
+- `in_party`: the character is in the level's story party (`player.party`), not merely the one being controlled.
+- `sanity_lte`: the controlled character is a warlock with Sanity ≤ value (false for everyone else).
+
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect)
+
+- `sanity`: number; negative = Sanity loss to the controlled warlock (reduced by Resilience), positive = restore.
+- `checkpoint` also autosaves (versioned save, see `content/campaigns/`).
+- `set_flag` on a character's `art_requires_flag` (e.g. `awakening_evan`) unlocks the Art level-up choice.
+
+Level, dialogue and artreq formats are unchanged by mechanics v4 (still `/1`).
 
 ## Dialogue
 - `entry` rules: first match wins. Nodes: speaker, 1–3 lines, then `choices` or `next`. `@end` closes.
@@ -25,3 +34,19 @@ Positions are feet. 1 unit = 32 px. Floor band in JSON: y 190–340.
 ## State
 No variables. Multi-value state = mutually exclusive flags `<name>_<value>`, declared as a group in
 `content/flags.json`.
+
+## Mechanics data (repo-owned formats, v4)
+Schemas: `tools/schemas.py` (written to `build/schemas/` by `build_registry.py`).
+| File | Format | Holds |
+|---|---|---|
+| `content/rules/mechanics.rules.json` | `shadows2d.rules/1` | Party, combat state, HP regen, progression, respec, loadout, combo, Sanity, stagger |
+| `content/campaigns/<id>.campaign.json` | `shadows2d.campaign/1` | Level cap, design ceiling, save version, levels |
+| `content/classes/<id>.class.json` | `shadows2d.class/1` | Resource, Resilience behaviour, Mind choice, Art gate |
+| `content/characters/<id>.char.json` | `shadows2d.character/2` | + exactly 3 `trees`, innate `utilities`, `art_requires_flag`, `story_grants` |
+| `content/trees/<char>_<family>.tree.json` | `shadows2d.tree/1` | One of a character's three Art trees; `nodes` = ability ids |
+| `content/abilities/<id>.ability.json` | `shadows2d.ability/1` | `kind` active/passive/toggle/modifier, cost + timing, hit, `modifies`, `prerequisites` |
+| `content/utilities/<id>.utility.json` | `shadows2d.utility/1` | Innate utility intent and owners |
+| `content/items/<id>.item.json` | `shadows2d.item/2` | `kind: weapon` needs `ammo` {magazine, reserve (null = unlimited), reload_s} and `scaling` |
+
+Every v4 file has a `status` (locked / draft / open / candidate / partial). `open_values` lists keys holding
+placeholders. ChatGPT may reference these ids but never sets their numbers.

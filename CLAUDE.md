@@ -15,6 +15,11 @@ Read `README.md` for the layout and the four rules. Short version:
 - Level, dialogue and atlas data are NOT edited inside the engine: their masters are the files listed in
   `tools/proto_map.py` (`content/levels/...`, `art/atlases/prototype/*.json`), and the build injects them.
 - After editing code or masters, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
+- Mechanics v4 data (`CHARS`, `CLASSES`, `ABILITIES`, `ARTTREES`, `UTILITIES`, `ENEMIES`, `RULES`, `CAMPAIGN`) is
+  injected from `content/` too; in the code copy they are `{}` placeholders. Spec: `design/rules/spec/`; open items and
+  placeholders: `design/rules/open-questions.md`. Never promote a DRAFT/placeholder to locked without the user.
+- After any engine change: `python tests/regression/harness.py run` must print OK. A baseline value may only change if
+  it is added to `tests/regression/expected_changes.json` with a reason.
 - Still only in the engine code (JavaScript, not yet data): `PARTY` and `TREES` (the prologue's rooms and
   dialogue trees). Moving them to `content/levels/prologue_party/` is a pending task.
 - If a newer `index.html` arrives (e.g. downloaded from the artifact), run
