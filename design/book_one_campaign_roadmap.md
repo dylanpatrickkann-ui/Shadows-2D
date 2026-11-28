@@ -1,6 +1,6 @@
 # Book One — Campaign and level roadmap
 
-Status: working design outline, v0.10. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
+Status: working design outline, v0.11. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
 ## Purpose and scope
 
@@ -30,11 +30,13 @@ Proposed engine contract: each required area gate references its boss encounter 
 
 ## Confirmed narrative bosses — Book One
 
-The following ten encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
+The following eleven encounters are locked campaign milestones, grouped by act. The exact relative order of the three Act II route finales is open. Regional and optional bosses may be added outside Haven, subject to the final boss order. See [Book One boss design tracker](book_one_boss_tracker.md) for gate coverage and encounter status.
 
 0. **Security construct — en route to the Blue Rose (Act I).** The only Haven boss. Evan, Alex, Rose and Sophetia are together when attacked. Defeating the construct triggers the Xeras cutscene and party split. No additional boss in the subsequent hangar approach.
 
 1. **Tulio — escape from Couronne (Act II, Path A).** Evan fights Tulio during the escape. This is a narrative confrontation, not a permanent hostile faction assignment. Proposed combat identity: wind-enhanced rapier attacks, parries, lunges and agile footwork. Evan defeats Tulio; a Mist creature emerges, refuses to attack Evan and calls him kindred. Evan, Emera and Veraken escape. Preserve Tulio's later playable status.
+- **Giant spider baby — Couronne (Act II, Path C).** Mandatory gatelock boss for Sophetia's first area, after Gretta encounters Tulio and Sophetia rejoins them. A Mist creature; exact arena and moveset TBD. This is distinct from the old spider encounter replaced by Evan's serpentine abomination.
+
 - **Bandit group — Alex's first playable area (Path B).** Mandatory area-ending boss after both Couronne sections. Rose cannot fight. Alex takes a scripted heavy hit, Yarth urges him to draw deeper from the Beyond, and Devour unlocks. Alex restores health by devouring enemies and kills the bandits; he is horrified afterward. See B1 below.
 
 2. **Four-armed serpentine abomination — Evan's Act II finale (Path A).** Replaces the spider creature in the current manuscript. Mandatory route-ending encounter. Defeating the serpent triggers a cutscene in which Veraken manifests the Chain for the first time, unlocking his Faith (Chain) tree. Exact arena remains TBD; the Chain cannot be required to defeat the serpent.
@@ -45,7 +47,7 @@ The following ten encounters are locked campaign milestones, grouped by act. The
 7. **Alex — the Gate (Act V).** Penultimate boss. Use the narrative version of Alex, drawing on Shadow, Time and Eldritch abilities. His combat identity should be recognizable from his playable segments. Exact phases, player character, and fight resolution remain open.
 8. **Yarth — the Gate (Act V).** Final boss, after Alex. His encounter should reflect his established supernatural nature and the actual narrative outcome; do not assume that beating a gameplay encounter means killing him. Exact encounter mechanics and ending transition remain open.
 
-**Additional required scripted encounter:** Sophetia briefly fights Rainoc in Couronne and loses as the Mist erupts. This occurs before Tulio's boss fight, not at Kantsville. Track it separately from the ten confirmed boss encounters until its classification as a formal C1 boss/gatelock is decided; do not duplicate the Kantsville scripted defeat.
+**Cinematic only:** Sophetia approaches the Couronne warlock ritual and is defeated by Rainoc, who forces her back as the Mist erupts. No player control, playable fight or boss entry here. This occurs within Evan's A1 before Tulio's boss; it is distinct from Rainoc's playable scripted-loss encounter at Kantsville.
 
 Implementation proposal: separate playable character data from authored boss encounter profiles. Reuse common abilities and visual assets where practical without making a mandatory boss depend on a player's optional Art investments, equipment or remaining resources from a playable segment. Scripted loss and other nonstandard resolutions need explicit completion conditions distinct from ordinary defeat, failure and retry. These are design requirements/proposals, not registered boss IDs.
 
@@ -109,7 +111,7 @@ Design proposals: the security construct can test basic combat and the group's a
 
 ## Act II — The three Imperial routes
 
-All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's first Act II playable interlude occurs during Evan's Couronne area, after the dockside guard confrontation and before Tulio's boss fight. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
+All three paths are part of the campaign, not mutually exclusive choices. Proposed presentation: authored perspective changes at narrative milestones. Alex and Rose's opening cinematic follows the Haven separation, but their first playable area begins only after both Evan's and Sophetia's first Couronne areas are complete. Sophetia's ritual confrontation during Evan's Couronne area is cinematic only. Path C's first playable area begins immediately after Evan's escape from Couronne, opening with Gretta. Veraken joins Evan and Emera during this act but has not unlocked the Chain. Alex and Rose remain a duo until Kantsville.
 
 The blocks below are intentionally broad. A block can be one level, multiple rooms, a hub or several shorter levels. Names, secondary encounters and optional quests are draft design material, not additions to novel canon.
 
@@ -122,7 +124,7 @@ Identity: investigation, creation, controlled combat and learning what is happen
 1. Evan and Emera escape Tulio's ship. Evan unlocks Precognition while sneaking and uses it to avoid obstacles.
 2. They reach Couronne. At the docks Veraken robs them; the player must track him down.
 3. Confronting Veraken leads to Imperial guards beating him. Evan fights the guards off; Evan, Emera and Veraken flee together. Veraken joins the traveling group here, not in a later area. The exact point at which he becomes selectable in combat remains TBD.
-4. Perspective shifts briefly to Sophetia as she makes her way to the warlock ritual. A short scripted fight against Rainoc ends in her defeat and forces her back just as the Mist erupts.
+4. Cutscene only: Sophetia makes her way to the warlock ritual. Rainoc defeats her and forces her back just as the Mist erupts. No player control or playable fight.
 5. Return to Evan's perspective. Veraken offers to guide Evan and Emera out of the city.
 6. **Gatelock boss — Tulio (B02):** Tulio interrupts the escape. Evan defeats him; the encounter must preserve Tulio's later role.
 7. A Mist monster emerges and refuses to attack Evan, calling him kindred. Evan, Emera and Veraken escape Couronne. The monster is not an additional required boss. This scene demonstrates the warlock/Mist allegiance rule directly.
@@ -218,15 +220,17 @@ Implementation proposals: stage the bandits as one multi-enemy boss encounter, w
 
 ### Path C — Sophetia, Tulio and Gretta
 
-Identity: conventional Imperial adventuring, institutional access and magickal investigation. First playable interlude occurs within A1, after Evan and Emera escape the ship and flee the guards with Veraken. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
+Identity: conventional Imperial adventuring, institutional access and magickal investigation. First playable area opens immediately after A1; the preceding ritual confrontation is a cutscene. Sophetia is an Imperial mage with military contacts and sensitivity to eldritch disruptions. Gretta may also sense disturbances through her ancestral connection (proposed implementation). Tulio's Charm provides a different social route. No warlock or Engineer abilities are available in this group.
 
-#### C1 — Couronne: ritual interlude (confirmed beats)
+#### C1 — Couronne: city overrun (approved first playable area)
 
-- Entry: Evan, Emera and Veraken have fled the dockside guards during A1.
-- Control Sophetia as she makes her way toward the warlock ritual.
-- Short scripted fight against Rainoc: he defeats Sophetia and forces her back just as the Mist erupts. Required story resolution, not an ordinary game-over or a win condition.
-- Return to Evan's perspective before his Tulio boss fight.
-- Open: whether this interlude constitutes all of C1 or additional C1 gameplay follows; precise arena, party availability, and formal boss/gatelock classification. Do not add another C1 boss without author approval.
+- Entry: immediately after Evan, Emera and Veraken escape Couronne at the end of A1. Rainoc's defeat of Sophetia and the Mist eruption have already occurred in a cutscene.
+- Opening playable character: Gretta, fighting off Mist creatures as the city is overwhelmed.
+- Gretta encounters Tulio, who joins her. Sophetia rejoins them following her loss against Rainoc. The group assembles during this area.
+- Main threat: Mist creatures overrunning Couronne. Normal Mist targeting applies; all three characters are non-warlocks.
+- **Gatelock boss — giant spider baby (B11 in boss tracker):** giant juvenile spider-like Mist creature. This is a distinct encounter from the superseded spider creature in Evan's finale. Resolve the boss gate to complete C1.
+- Exit: both A1 and C1 are complete, allowing the next Alex/Rose cutscene and B1.
+- Open design details: exact routes through the city, recruitment/selectable timing for Tulio and Sophetia, ordinary creature roster, boss arena, attacks, victory staging and rewards. Proposed gameplay focus: Gretta's anti-eldritch combat, followed by opportunities to use Tulio and Sophetia once available.
 
 #### C2 — Imperial garrison / settlement
 
@@ -254,7 +258,7 @@ Identity: conventional Imperial adventuring, institutional access and magickal i
 
 ## Interleaving and convergence
 
-Confirmed opening order: show Alex and Rose's arrival cinematic; begin Evan's Couronne escape and dock sequence; switch to Sophetia's ritual approach and scripted loss to Rainoc as the Mist erupts; return to Evan for Veraken's guidance, Tulio's defeat and escape. Alex's B1 begins after both Couronne first areas are complete and a second Alex/Rose cinematic. Whether C1 has any remaining gameplay after the interlude is open. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
+Confirmed opening order: show Alex and Rose's arrival cinematic; begin Evan's Couronne escape and dock sequence; show Sophetia's ritual defeat by Rainoc as a cutscene and the Mist eruption; return to Evan for Veraken's guidance, Tulio's defeat and escape. Immediately begin C1 with Gretta fighting Mist creatures, then Tulio and Sophetia joining, and the giant spider baby gatelock boss. After both Couronne first areas are complete, show the second Alex/Rose cinematic and begin B1. Subsequent interleaving remains a proposal. Switch perspectives at meaningful story beats instead of after arbitrary equal time intervals. Exact cross-cut order depends on the manuscript and will be fixed during level briefs. A and C may exchange information indirectly without meeting. Keep Alex and Rose isolated from the other playable groups until Kantsville.
 
 ### Act III — Kantsville
 
@@ -301,6 +305,6 @@ Open content questions: exact chapter-to-level mapping and cross-cut order; firs
 
 ## Next design pass
 
-Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's ritual interlude. Next develop the post-Couronne areas or clarify the remainder of Sophetia's first area. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
+Current collaborative design focus: Evan's first Couronne sequence is approved, including Veraken's introduction and Sophetia's cinematic ritual defeat. Sophetia's C1 is also approved: Gretta opens, Tulio and Sophetia join, and the giant spider baby gates progression. Next develop the post-Couronne areas. Alex and Rose's B1 and bandit gatelock are approved; B2 premise and Rose's recruitment are approved, but its boss and B3 remain open. Develop the other routes and revisit these gaps later. The three confirmed end-of-act bosses remain fixed. Remaining exact area names and intermediate boss identities await author input; do not treat existing draft blocks as approved geographical areas.
 
 Develop the next Haven level from the existing breakfast transition, then map the crash-to-Kantsville chapter beats to these three routes. Approve a small set of representative Act II briefs (one from each route) before producing their room JSON, dialogue and art requests. Update this roadmap as scope becomes clearer.
