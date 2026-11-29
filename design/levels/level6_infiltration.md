@@ -1,6 +1,6 @@
 # Level 6 — Infiltration (working title)
 
-Status: preliminary design; no implementation authorized. Author confirmed 2026-11-29 that the Blue Rose interlude transitions into Rose's first playable level, infiltrating the hospital and introducing stealth mechanics. Author clarified 2026-11-29: the infiltration itself occurs off-page in the novel. This level is an authorized opportunity to expand the adaptation with original gameplay. Exact level ID, route, encounter order, evidence and ending remain open design decisions for author review; do not treat invented gameplay as manuscript canon.
+Status: preliminary design; no implementation authorized. Author confirmed 2026-11-29 that the Blue Rose interlude transitions into Rose's first playable level, infiltrating the hospital and introducing stealth mechanics. Author initially described the infiltration as implied/off-page, then supplied an on-page hospital excerpt on 2026-11-29 covering admission, the first repository and Rose's decision to pursue a second repository. Navigation, obstacles and most gameplay are open for original adaptation; preserve the excerpt's explicit narrative anchors. Exact level ID, route, encounter order, second repository outcome and ending remain open for author review.
 
 ## Confirmed narrative basis
 
@@ -24,15 +24,15 @@ Rose's initial mission emphasizes observation, preparation and precision. Author
 1. Start with Rose at New Innsmouth Station, reuse the Level 5 station and plaza geometry, and retrieve Durran's staff pass from the existing plaza garbage can.
 2. Demonstrate legitimate access through an ordinary staffed area.
 3. Introduce Lockpick in a safe tutorial area using a compatible locked door or container.
-4. Introduce a readable restricted boundary and a single surveillance/patrol challenge, then combine it with Lockpick.
-5. Combine previously introduced mechanics for a record-room objective.
-6. Resolve the mission and transition consistently with the next on-page events; not designed yet.
+4. Reach the unguarded first records room and photograph the patient manifest; restore papers to their places. Teach applicable game mechanics on the approach, not by placing a permanent guard inside the room.
+5. Rose learns the casualty rate and greater-than-estimated subject throughput; she decides to extend the original mission to the second repository on the same floor. Combine earlier mechanics in this optional-in-her-original-plan but narrative-required escalation.
+6. Resolve the second repository and transition consistently with subsequent on-page events; not yet supplied.
 
-The numbered sequence is a tutorial sketch, not a canonical route. The author has invited original gameplay design for the off-page mission. Propose details freely for review, but do not lock new discoveries, combat, rescue, escape or mission consequences without checking downstream continuity.
+The numbered sequence is a tutorial sketch, not a canonical route. The author has invited original gameplay design between the excerpt's established narrative beats. Propose details freely for review, but do not lock new discoveries, combat, rescue, escape or mission consequences without checking downstream continuity.
 
 ## Implementation and art dependencies
 
-Read existing engine capabilities before proposing schema changes. Reuse the Level 5 hospital kit, clinical staff, room camera, dialogue, triggers and scripted-action systems; no assumption that an existing room map represents the whole hospital. Add new service/security/records assets only if needed by the approved route. Rose character Bible and animations pending; follow character art lifecycle. Existing approved Blue Rose interlude art still to be produced. Define checkpoints and alarm recovery with the author; do not invent combat statistics or permanent consequences. Preserve all other levels. Validate and regression-test after implementation.
+Read existing engine capabilities before proposing schema changes. Reuse the Level 5 hospital kit, clinical staff, room camera, dialogue, triggers and scripted-action systems; no assumption that an existing room map represents the whole hospital. Add new service/security/records assets only if needed by the approved route. Rose's base, portraits, stealth, Lockpick, cinematic and investigation source sheets, Blue Rose exterior/deck, dock environment, dockworkers and atmosphere art have been approved and handed to Claude. Runtime extraction/integration status must be checked. A lab-coat outfit matching Rose's approved Bible and camera/photography animation are newly identified requirements; do not silently use her red captain's coat inside the hospital. Define checkpoints and alarm recovery with the author; do not invent combat statistics or permanent consequences. Preserve all other levels. Validate and regression-test after implementation.
 
 Next step: collaboratively design the original playable mission, establish the required evidence and ending against downstream novel continuity, then map rooms, tutorial mechanics and required art. No runtime files changed.
 
@@ -57,7 +57,7 @@ Proposed Alpha interaction: contextual utility prompt, short interruptible progr
 
 ## New Innsmouth return — author-confirmed opening (2026-11-29)
 
-After the Blue Rose interlude, Rose begins at the same New Innsmouth train station as the boys. Reuse the Level 5 `new_innsmouth_station` and `medical_plaza` room geometry, background, props and camera framing (current plaza 2x follow). Existing `pz_bin` prop (`ra_bin`, x=225, y=221.36 in current plaza) is the dead drop. Use the same prop/location in both levels; reconcile with any subsequent map polish. Prefer shared layout construction or a reusable layout source rather than two independent geometry masters; level-specific triggers, exits, party and dialogue stay separate. Do not copy the boys' study objectives, companion or admission triggers. Exact hospital entry and subsequent route remain open.
+After the Blue Rose interlude, Rose begins at the same New Innsmouth train station as the boys. Reuse the Level 5 `new_innsmouth_station` and `medical_plaza` room geometry, background, props and camera framing (current plaza 2x follow). Existing `pz_bin` prop (`ra_bin`, x=225, y=221.36 in current plaza) is the dead drop. Use the same prop/location in both levels; reconcile with any subsequent map polish. Prefer shared layout construction or a reusable layout source rather than two independent geometry masters; level-specific triggers, exits, party and dialogue stay separate. Do not copy the boys' study objectives, companion or admission triggers. Hospital entry must use a staff ID scanner and guard, who accepts the pass and waves Rose through. Subsequent navigation remains open.
 
 Level 5: Evan can optionally inspect the can, notices a medical pass, dismisses it as none of his business and leaves it. See design/dialogues/level5_the_study_new_innsmouth.md. Rose's pass must be available independently of whether Evan inspected the bin.
 
@@ -74,3 +74,16 @@ Implementation pending: coordinate with Claude's Level 5 build, update layout ge
 ## Attack restriction — author-confirmed (2026-11-29)
 
 Disable Rose's attacks for the infiltration section, including basic attacks and any offensive abilities that could bypass the restriction. Use the existing per-level player `disabled` mechanism (`attack`) and verify its actual coverage before integration; do not alter Rose's permanent character stats, skill trees or equipment. Lockpick remains available. No required combat, takedown or attack-based puzzles. Detection consequences and noncombat recovery remain open design decisions. Test that attack input cannot damage targets or circumvent stealth, while movement, utility and interaction remain functional. Scope the restriction to this section and restore normal capabilities when a subsequent level explicitly permits them. No runtime changes yet.
+
+## Hospital manuscript anchors — supplied 2026-11-29
+
+Source: author-provided passage beginning "Rose tensed as the ID passed beneath the scanner" and ending "And saving countless lives." This is the current authority for the hospital sequence; earlier design suggestions yield to it.
+
+- Rose wears a lab coat and carries a camera within its folds. The ID passes beneath a scanner; the guard merely nods, exchanges an anemic greeting, and waves her through. Do not require a bypass puzzle at admission.
+- The primary office and record-keeping center is on floors above and has security she cannot bypass. Do not present this as an achievable alternate route or Lockpick target.
+- First target: less heavily defended admittance and discharge records. Small dark records room, filing cabinets lining both walls, explicitly unguarded. Rose enters as if doing her duties. Finds new arrivals/patient manifest and photographs records. The work takes ten minutes in the novel; gameplay duration/compression is provisional. No actual casualty figures supplied. She is horrified by the casualty rate, and realizes they are processing more test subjects than Durran estimated, suggesting greater desperation and less time than hoped. She replaces every scrap of paper before leaving.
+- "First target down. One more to go." Second repository on the same floor; to her knowledge, contains more detailed reports of initial intake, plus maintenance and material information critical to deciphering Project Seven. Only the first repository was in the original plan. Rose chooses to go further, motivated by saving countless lives. The excerpt ends before she reaches the second repository. No successful collection, capture, rescue, escape or outcome is established here.
+
+Adaptation proposals: make the first repository a quiet investigation beat, with cabinet/manifest selection and abstract camera interaction; compress the ten-minute duration through presentation rather than imposing a ten-minute real-time wait. Use the discovered evidence to update the objective to the second repository. Preserve Rose's growing urgency and moral decision. Place Lockpick tutorial and abstract stealth gameplay at suitable game obstacles without contradicting accepted admission, unguarded first room or inaccessible upper floors. No real-world procedural detail needed. Exact dialogue, evidence presentation, challenge locations, timing and alarm rules remain provisional.
+
+Additional art: lab-coat Rose outfit reference then selected locomotion, stealth, utility, ID and investigation animations; portable camera prop, photographing pose, filing cabinets and paperwork, dim records-room environment. Reuse existing hospital kit and generic staff where appropriate. Character appearance remains governed by approved Rose reference; costume change is scene-specific. No new executable changes in this update.
