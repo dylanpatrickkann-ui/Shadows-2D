@@ -66,7 +66,40 @@ The excerpt summarizes questionnaires, checking vitals, drawing blood and standa
 
 Proposed stations (short barks, optional exact staging):
 - Questionnaire terminal: STAFF: Please complete the questionnaire on the terminal. *Evan completes the assessment.* 
-- Vitals: STAFF: Take a seat, please. *The technician records Evan's vitals.*
+- Vitals: use the mandatory expanded conversation below (both boys).
+
+### Vitals — expanded character beat (author-directed addition, 2026-11-29)
+
+*Evan sits on the examination table. The doctor finishes taking his blood pressure and reviews the readings.*
+
+DOCTOR: Excellent. Do you exercise regularly?
+EVAN: Yeah. Pretty much every day.
+DOCTOR: It shows. You're in very good shape.
+ALEX: Dude practically lives at the gym.
+EVAN: You could come with me sometime.
+ALEX: Yeah, that ain't happening.
+
+*Alex takes Evan's place. The doctor checks his pulse.*
+
+DOCTOR: Your heart rate's a little elevated.
+ALEX: Probably my meds. They keep my raccoon brain from bouncing off the walls.
+
+*The doctor consults his medical chart.*
+
+DOCTOR: Ah, yes. Attention Disorder.
+ALEX: Yep...
+
+*Evan suppresses a smile. Alex looks toward the opposite wall.*
+
+DOCTOR: Alright. Everything else looks fine.
+
+*She enters the readings into her terminal.*
+
+Objective: Proceed to blood sampling.
+
+Canon from author: Evan is in good shape from working out; Alex's heart rate is slightly elevated, which Alex attributes to his prescribed attention-disorder medication. He avoids naming the condition directly and prefers "raccoon brain"; the doctor matter-of-factly uses the in-world term "Attention Disorder." Alex's "Yep..." is a brief embarrassed acknowledgment. Do not make the doctor mocking or turn the diagnosis into a joke at his expense. Additional gym banter and gestures are proposed adaptation, not manuscript quotations. No specific drug, dose, measured vital values, diagnosis beyond the author's terminology, or verified causal medical finding. No stat/resource changes. Use available poses or narrator fallback. Keep exchange linear and unskippable as a story beat, subject to ordinary dialogue advance/accessibility conventions.
+
+### Remaining stations
 - Blood samples: STAFF: We'll need a blood sample. *The technician collects a sample.* Non-graphic, no procedural details.
 - Aetheric analysis: STAFF: Stand still for a moment, please. *The analyzer runs a standard scan.* Keep ordinary magitek lighting; if equipment specifically handles ichor, red convention applies. No visible indication of an Awakening or confirmed extraordinary result.
 
