@@ -207,6 +207,32 @@ def camera_checks(docs):
     return errors, warnings
 
 
+def lighting_checks(docs):
+    """rooms[].lighting objects: schema fragment + unique source ids + prop bindings that resolve."""
+    errors = []
+    for rel, tname, data in docs:
+        if tname != "level":
+            continue
+        for r in data.get("rooms", []):
+            lit, where = r.get("lighting"), f"{rel}: room {r.get('id')}: lighting"
+            if lit is None or isinstance(lit, str):
+                continue
+            errors += schema_errors(where, "room_lighting", lit)
+            props = {p.get("id") for p in r.get("props", []) if p.get("id")}
+            seen = set()
+            for src in lit.get("sources", []) if isinstance(lit, dict) else []:
+                sid = src.get("id")
+                if sid in seen:
+                    errors.append(f"{where}: duplicate source id '{sid}'")
+                seen.add(sid)
+                if src.get("prop") and src["prop"] not in props:
+                    errors.append(f"{where}: source '{sid}' -> unknown prop id '{src['prop']}' (give the prop an \"id\")")
+        ids = [p.get("id") for r in data.get("rooms", []) for p in r.get("props", []) if p.get("id")]
+        for d in {i for i in ids if ids.count(i) > 1}:
+            errors.append(f"{rel}: prop id '{d}' used more than once")
+    return errors
+
+
 def status_report(docs):
     rows = defaultdict(list)
     for rel, tn, d in docs:
@@ -273,6 +299,7 @@ def main():
 
     errors += v4_checks(docs, by_type, flags)
     ce, cw = camera_checks(docs)
+    ce += lighting_checks(docs)
     errors += ce
     warnings += cw
     if "--status" in sys.argv:

@@ -106,6 +106,23 @@ ROOM_CAMERA = {**obj(["mode", "zoom"], {
     "outside_fill": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
+# rooms[].lighting in level files when it is an object (design/rules/room-lighting.md). A string stays a description.
+COLOR = {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+LIGHT = {**obj(["id", "radius"], {
+    "id": ID,
+    "prop": ID,                                   # a prop id in the same room; "at" is then an offset from its anchor
+    "at": obj([], {"x": NUM, "y": NUM, "h": {"type": "number", "minimum": 0}}, extra=False),
+    "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
+    "color": COLOR,
+    "intensity": {"type": "number", "minimum": 0, "maximum": 4},
+    "falloff": {"enum": ["smooth", "linear"]},
+    "aspect": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+    "glow": {"type": "number", "minimum": 0, "maximum": 1},
+    "on_if": {"type": "object"},                  # an engine condition (flag, not_flag, all, ...)
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
+                                     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "char": ("shadows2d.character/2", CHARACTER),
     "ability": ("shadows2d.ability/1", ABILITY),
@@ -116,6 +133,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "rules": ("shadows2d.rules/1", RULES),
     "item": ("shadows2d.item/2", ITEM),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
+    "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
 }
 
 

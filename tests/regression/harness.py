@@ -90,7 +90,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -125,16 +125,18 @@ def main():
             for c in l3["checks"]:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
-    cam = new["probes"].get("camera.js")
-    if cam is not None:
+    for probe, label in (("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting")):
+        cam = new["probes"].get(probe)
+        if cam is None:
+            continue
         if "_error" in cam:
-            print("Camera: probe crashed:", cam["_error"]); failed = True
-        else:
-            bad = [c for c in cam["checks"] if not c["ok"]]
-            print(f"Camera and interior scale: {len(cam['checks']) - len(bad)}/{len(cam['checks'])} pass")
-            for c in cam["checks"]:
-                print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
-            failed |= bool(bad)
+            print(f"{label}: probe crashed:", cam["_error"]); failed = True
+            continue
+        bad = [c for c in cam["checks"] if not c["ok"]]
+        print(f"{label}: {len(cam['checks']) - len(bad)}/{len(cam['checks'])} pass")
+        for c in cam["checks"]:
+            print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
+        failed |= bool(bad)
     print("OK" if not failed else "FAILED")
     sys.exit(1 if failed else 0)
 

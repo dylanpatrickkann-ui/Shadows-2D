@@ -18,6 +18,16 @@ the room is smaller than the view and clamps where it is larger. `center` (fixed
 A non-default `floor.top`/`floor.bottom` now sets the walkable depth band. Prefer integer zoom (fractional
 zoom gives uneven pixel widths; the validator warns). F9 in game toggles the camera/collision debug overlay.
 
+## Room lighting (optional)
+`"lighting": "<text>"` (existing levels) is a description and changes nothing. An object turns on the lighting pass
+(rules: `design/rules/room-lighting.md`, schema `shadows2d.room_lighting/1`):
+`{"ambient": "#455064", "sources": [{"id", "radius", "color", "intensity", "at": {x, y, h}, "prop", "falloff", "aspect", "glow", "on_if"}]}`.
+`ambient` multiplies the whole room (`#ffffff` = unchanged). `radius`, `at` and `h` (height above the floor) are JSON px.
+`prop` binds the source to a prop `id` in the room: `at` is then an offset from the prop's `pos`, and the prop's painter
+draws the fixture at the light's position in the light's state. `on_if` is an ordinary condition (switch lights with
+`set_flag`/`clear_flag` from an interact trigger). `falloff` smooth|linear; `aspect` squashes the pool vertically;
+`glow` 0–1 adds a small emitter halo. Light never brightens art past its source colour and never touches the HUD.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 

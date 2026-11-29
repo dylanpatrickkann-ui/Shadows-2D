@@ -95,7 +95,8 @@
       "y": 190,
       "w": 36,
       "h": 18
-     }
+     },
+     "id": "workbench"
     },
     {
      "sprite": "placeholder",
@@ -148,25 +149,6 @@
      ]
     },
     {
-     "id": "look_homework",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 76,
-      "y": 206,
-      "w": 24,
-      "h": 18
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "alex",
-        "text": "Future Alex's problem."
-       }
-      }
-     ]
-    },
-    {
      "id": "look_bottles",
      "on": "interact",
      "once": false,
@@ -203,9 +185,102 @@
        }
       }
      ]
+    },
+    {
+     "id": "look_homework",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 94,
+      "y": 206,
+      "w": 12,
+      "h": 18
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Future Alex's problem."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lamp_off",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 74,
+      "y": 206,
+      "w": 18,
+      "h": 18
+     },
+     "if": {
+      "not_flag": "test_bedroom_lamp_off"
+     },
+     "effects": [
+      {
+       "set_flag": "test_bedroom_lamp_off"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Lights out."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lamp_on",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 74,
+      "y": 206,
+      "w": 18,
+      "h": 18
+     },
+     "if": {
+      "flag": "test_bedroom_lamp_off"
+     },
+     "effects": [
+      {
+       "clear_flag": "test_bedroom_lamp_off"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Better."
+       }
+      }
+     ]
     }
    ],
-   "notes": "Fixed camera, 3x (integer). Bounds = ceiling (y 119) to just below the floor (y 241); the room is narrower than the 320 px visible world span, so it is centred with outside fill. Furniture is code-drawn (content/props.json blocks) until interior art exists."
+   "notes": "Fixed camera, 3x (integer). Bounds = ceiling (y 119) to just below the floor (y 241); the room is narrower than the 320 px visible world span, so it is centred with outside fill. Furniture is code-drawn (content/props.json blocks) until interior art exists. Lighting: cool ambient + the desk lamp (toggle with E at the left end of the desk; flag test_bedroom_lamp_off).",
+   "lighting": {
+    "ambient": "#455064",
+    "sources": [
+     {
+      "id": "desk_lamp",
+      "prop": "workbench",
+      "at": {
+       "x": -12,
+       "y": -12,
+       "h": 37
+      },
+      "radius": 48,
+      "color": "#ffd795",
+      "intensity": 1.0,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "on_if": {
+       "not_flag": "test_bedroom_lamp_off"
+      },
+      "notes": "Salvaged desk lamp, sole light. 'at' is relative to the workbench anchor; h = lamp head height (JSON px, ~54 engine px). Radius ~ one Alex height."
+     }
+    ],
+    "notes": "Cool dim ambient, ceiling light absent. Values are a first pass to tune against final art."
+   }
   },
   {
    "id": "test_hallway",

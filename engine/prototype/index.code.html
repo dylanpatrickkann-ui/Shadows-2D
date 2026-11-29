@@ -1263,7 +1263,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=m.h||Math.round((sh+(m.pole||0))*.85)||40;if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={id:pr.id||null,jxp:pr.pos.x,jyp:pr.pos.y,label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1278,6 +1278,7 @@ function buildLevel(L,opt){const rooms={};
       const name=dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character);
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}}
+    R.lightCfg=roomLight(r,R);
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
@@ -2504,19 +2505,52 @@ function snapCam(){camX=camTarget();camY=camTargetY();camRoom=rk}
 function camFrame(){if(camRoom!==rk)snapCam(); // room changed since last frame: never draw the old framing
   const C=room.camCfg,vp=camViewport(),zoom=C?C.zoom:1;
   if(C&&C.mode==='fixed'){camX=camTarget();camY=camTargetY()} // also tracks resizes
-  return V={zoom,...vp,ox:vp.vx-Math.round(camX*zoom),oy:vp.vy-Math.round(camY*zoom),legacy:!C,cfg:C}}
+  return V={zoom,...vp,ox:vp.vx-Math.round(camX*zoom),oy:vp.vy-Math.round(camY*zoom),legacy:!C,cfg:C,lit:!!room.lightCfg}}
 const w2s=(wx,wy)=>({x:V.ox+V.zoom*wx,y:V.oy+V.zoom*wy});
 const s2w=(sx,sy_)=>({x:(sx-V.ox)/V.zoom,y:(sy_-V.oy)/V.zoom});
 // world-anchored UI (name tags, E prompts, bubbles, damage numbers): anchored in world, drawn at screen scale.
 // Legacy rooms draw immediately in world space exactly as before; camera rooms queue it for after the world pass.
-let uiQ=[];function ui(ax,ay,f){if(V.legacy)return f();uiQ.push([ax,ay,f])}
+let uiQ=[];function ui(ax,ay,f){if(V.legacy&&!V.lit)return f();uiQ.push([ax,ay,f])}
 function flushUi(){for(const[ax,ay,f]of uiQ){const s=w2s(ax,ay);ctx.save();ctx.setTransform(1,0,0,1,Math.round(s.x-ax),Math.round(s.y-ay));f();ctx.restore()}uiQ=[]}
+// ---------- room lighting (rules: design/rules/room-lighting.md) ----------
+// Rooms with a "lighting" object get a light map: ambient colour + additive radial pools (smooth falloff), built at
+// 1/LSCALE of the viewport, then MULTIPLIED over the world pass only (clipped to the room). Multiply never brightens
+// art past its source colour, so overlapping lights saturate to neutral, never to white. HUD, dialogue, prompts and
+// the outside fill are drawn outside this pass. A "lighting" string (existing levels) is a description: no effect.
+const LSCALE=4,lcv=document.createElement('canvas'),lctx=lcv.getContext('2d');
+const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function roomLight(r,R){const c=r.lighting;if(!c||typeof c!=='object')return null;
+  return{ambient:hexRgb(c.ambient||'#ffffff'),sources:(c.sources||[]).map(s=>{const P=s.prop?R.props.find(q=>q.id===s.prop):null,o=s.at||{};
+    const jxp=(P?P.jxp:0)+(o.x||0),jyp=(P?P.jyp:0)+(o.y||0); // with a prop, "at" is an offset from the prop's anchor
+    return{id:s.id,prop:s.prop||null,x:jx(jxp),z:jz(jyp),h:(o.h||0)*K,r:s.radius*K,col:hexRgb(s.color||'#ffffff'),i:s.intensity??1,
+      fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0}})}}
+const lightOn=L=>cond(L.on_if);
+const propLights=P=>P&&P.id&&room.lightCfg?room.lightCfg.sources.filter(L=>L.prop===P.id):[];
+function lightRect(){let x0=V.vx,y0=V.vy,x1=V.vx+V.vw,y1=V.vy+V.vh;
+  if(V.cfg){const b=V.cfg.b,a=w2s(b.x0,b.y0),c=w2s(b.x1,b.y1);x0=Math.max(x0,Math.round(a.x));y0=Math.max(y0,Math.round(a.y));x1=Math.min(x1,Math.round(c.x));y1=Math.min(y1,Math.round(c.y))}
+  return[x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0)]}
+function applyLighting(){const Lc=room.lightCfg,w=Math.ceil(V.vw/LSCALE),h=Math.ceil(V.vh/LSCALE);
+  if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h}
+  lctx.globalCompositeOperation='source-over';lctx.fillStyle='rgb('+Lc.ambient.map(v=>Math.round(v*255))+')';lctx.fillRect(0,0,w,h);
+  lctx.globalCompositeOperation='lighter';const on=Lc.sources.filter(lightOn);
+  for(const L of on){const s=w2s(L.x,sy(L.z,L.h)),rr=L.r*V.zoom/LSCALE;if(rr<=0)continue;
+    lctx.save();lctx.translate((s.x-V.vx)/LSCALE,(s.y-V.vy)/LSCALE);lctx.scale(1,L.aspect);
+    const g=lctx.createRadialGradient(0,0,0,0,0,rr);
+    for(let k=0;k<=8;k++){const t=k/8,f=L.fall==='linear'?1-t:(1-t*t)*(1-t*t);g.addColorStop(t,'rgb('+L.col.map(v=>Math.round(255*Math.min(1,v*L.i*f)))+')')}
+    lctx.fillStyle=g;lctx.fillRect(-rr,-rr,2*rr,2*rr);lctx.restore()}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);const[x,y,cw,ch]=lightRect();ctx.beginPath();ctx.rect(x,y,cw,ch);ctx.clip();
+  ctx.globalCompositeOperation='multiply';ctx.imageSmoothingEnabled=true;ctx.drawImage(lcv,0,0,w,h,V.vx,V.vy,w*LSCALE,h*LSCALE);
+  ctx.globalCompositeOperation='lighter';  // restrained emitter glow at the source itself
+  for(const L of on)if(L.glow>0){const s=w2s(L.x,sy(L.z,L.h)),gr=6*V.zoom,g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,gr);
+    g.addColorStop(0,'rgba('+L.col.map(v=>Math.round(v*255))+','+Math.min(1,L.glow)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(s.x-gr,s.y-gr,2*gr,2*gr)}
+  ctx.restore()}
 function drawCamDebug(){const C=room.camCfg;ctx.save();ctx.translate(V.ox,V.oy);ctx.scale(V.zoom,V.zoom);ctx.lineWidth=1/V.zoom;
   const b=C?C.b:{x0:0,x1:RW(),y0:0,y1:H},[z0,z1]=zr();ctx.strokeStyle='#4fd1ff';ctx.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);
   ctx.strokeStyle='#7fe07f';ctx.strokeRect(0,sy(z0,0),RW(),z1-z0);
   const ar=(a,col)=>{ctx.strokeStyle=col;ctx.strokeRect(jx(a.x),sy(jz(a.y),0),jx(a.w),jz(a.y+a.h)-jz(a.y))};
   for(const e of room.exits||[])ar(e.area,'#ffb347');for(const tr of room.triggers||[])ar(tr.area,'#ff6ad5');
   for(const bl of solids()){ctx.strokeStyle='rgba(255,80,80,.9)';ctx.strokeRect(bl.x,sy(bl.z,0),bl.w,bl.d)}
+  for(const L of room.lightCfg?room.lightCfg.sources:[]){ctx.strokeStyle=lightOn(L)?'#ffd795':'#776655';ctx.beginPath();ctx.ellipse(L.x,sy(L.z,L.h),L.r,L.r*L.aspect,0,0,7);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(L.x-1,sy(L.z,L.h)-1,2,2)}
   ctx.strokeStyle='#fff';ctx.strokeRect(p.x-FW,sy(p.z,0)-FD,FW*2,FD*2);ctx.restore();
   ctx.strokeStyle='#ffe066';ctx.setLineDash([4,4]);ctx.strokeRect(V.vx+.5,V.vy+.5,V.vw-1,V.vh-1);ctx.setLineDash([]);
   ctx.font='12px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(8,H-58,560,50);ctx.fillStyle='#e8f6ff';
@@ -3018,6 +3052,7 @@ const INTERIOR={
     const wx=110,wy=f0-80,ww=48,wh=32;pFrame(g,wx,wy,ww,wh,'#2b3a5c');const sk=g.createLinearGradient(0,wy,0,wy+wh);sk.addColorStop(0,'#3a4a7a');sk.addColorStop(1,'#d08a5a');g.fillStyle=sk;g.fillRect(wx,wy,ww,wh);
     g.fillStyle='#1d1830';for(const[x,h]of[[0,10],[7,16],[14,8],[20,20],[29,12],[36,17],[42,9]])g.fillRect(wx+x,wy+wh-h,6,h);g.fillStyle='#f0d08a';for(const[x,y]of[[9,22],[22,16],[23,22],[38,20]])g.fillRect(wx+x,wy+y,1,1);
     g.fillStyle='#c9b48e';g.fillRect(wx+ww/2-1,wy,2,wh);g.fillRect(wx-4,wy+wh+2,ww+8,3);
+    g.fillStyle='#8e8a7e';for(let y=wy;y<wy+wh-2;y+=3)g.fillRect(wx,y,ww,2);g.fillStyle='#5e5a52';g.fillRect(wx,wy+wh-3,ww,2); // blinds closed (no daylight)
     // posters (original designs), childhood photo, door to the hallway
     pFrame(g,18,f0-90,28,38,'#d0703c');g.fillStyle='#21182b';g.beginPath();g.arc(32,f0-74,9,0,7);g.fill();g.fillStyle='#efe6dc';g.fillRect(22,f0-60,20,3);
     pFrame(g,54,f0-96,22,30,'#2f8f8a');g.fillStyle='#efe6dc';g.fillRect(58,f0-91,14,9);g.fillStyle='#21182b';g.fillRect(58,f0-78,14,2);g.fillRect(58,f0-74,10,2);
@@ -3035,6 +3070,11 @@ const INTERIOR={
     pDoor(g,Math.round(jx(470)),f0,40,84,'#5a3a2a');g.fillStyle='rgba(240,200,120,.5)';g.fillRect(Math.round(jx(470))+12,f0-76,16,10); // front door
     for(const x of[110,240,370,420])pFrame(g,Math.round(jx(x)),f0-70,24,18,x%20?'#9a8a6a':'#5a7a8a');
     return c}};
+// a salvaged desk lamp: base on the surface (height top), head at the light source; bulb follows the light's state
+function drawLamp(L,top){const x=Math.round(L.x),yb=Math.round(sy(L.z,top)),yh=Math.round(sy(L.z,L.h)),on=lightOn(L);
+  ctx.fillStyle='#2e2a26';ctx.fillRect(x-4,yb-2,9,2);ctx.fillStyle='#4a4038';ctx.fillRect(x-1,yh+2,2,yb-yh-2);
+  ctx.fillStyle='#6a5a40';ctx.fillRect(x-1,yh-3,8,4);ctx.fillStyle='#8a7450';ctx.fillRect(x+1,yh-4,5,1);
+  ctx.fillStyle=on?'#fff4c8':'#5a5448';ctx.fillRect(x+2,yh+1,3,1)}
 const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorted like any block
   bed(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#3b2a22';ctx.fillRect(x,yt-22,6,yb-yt+22);ctx.fillStyle='#5a3e2c';ctx.fillRect(x+6,yf,w-6,yb-yf);ctx.fillStyle='#46301f';ctx.fillRect(x+6,yb-3,w-6,3);
@@ -3043,12 +3083,16 @@ const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorte
     ctx.fillStyle='#f2efe8';ctx.fillRect(x+9,yt+4,13,yf-yt-10);ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(x+9,yt+4+yf-yt-12,13,2)},
   desk(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#8a6a48';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#5e4630';ctx.fillRect(x,yf,w,4);ctx.fillRect(x+2,yf+4,4,yb-yf-4);ctx.fillRect(x+w-6,yf+4,4,yb-yf-4);ctx.fillRect(x+w-22,yf+4,18,14);
-    ctx.fillStyle='#d8b56a';ctx.fillRect(x+w-14,yf+10,3,2);ctx.fillStyle='#efe9dc';ctx.fillRect(x+8,yt+6,12,8);ctx.fillRect(x+12,yt+4,12,8);ctx.fillStyle='#8a8a9a';ctx.fillRect(x+14,yt+6,7,1);ctx.fillRect(x+14,yt+8,6,1);
-    ctx.fillStyle='#1d1830';ctx.fillRect(x+30,yt+5,14,9);ctx.fillStyle='#4a7ab0';ctx.fillRect(x+31,yt+6,12,7)}, // homework + tablet
+    ctx.fillStyle='#d8b56a';ctx.fillRect(x+w-14,yf+10,3,2);
+    ctx.fillStyle='#2a2630';ctx.fillRect(x+24,yt+3,24,12);ctx.fillStyle='#3e3a48';ctx.fillRect(x+24,yt+3,24,2);ctx.fillStyle='#1a1820';ctx.fillRect(x+26,yt+6,9,7); // opened stereo (placeholder)
+    ctx.fillStyle='#4a8a5a';ctx.fillRect(x+37,yt+6,9,5);ctx.fillStyle='#c8a050';ctx.fillRect(x+38,yt+7,2,1);ctx.fillRect(x+42,yt+8,2,1);ctx.fillStyle='#b8b0a0';ctx.fillRect(x+28,yt+8,5,3);
+    ctx.fillStyle='#8a8a9a';ctx.fillRect(x+20,yt+14,6,2);ctx.fillStyle='#d0703c';ctx.fillRect(x+44,yt+15,4,1); // tools
+    ctx.fillStyle='#efe9dc';ctx.fillRect(x+w-12,yt+9,9,6); // homework
+    for(const L of propLights(b.prop))drawLamp(L,b.h)}, // lamps bound to this prop (room lighting)
   nightstand(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#7a5a3e';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#5a3e2c';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d8b56a';ctx.fillRect(x+w/2-1,yf+8,3,2);
     ctx.fillStyle='#3a6a3a';ctx.fillRect(x+3,yt-8,3,10);ctx.fillRect(x+7,yt-10,3,12);ctx.fillStyle='#5a8a4a';ctx.fillRect(x+11,yt-7,3,9); // bottles
-    ctx.fillStyle='#e8d8a8';ctx.fillRect(x+w-7,yt-14,6,6);ctx.fillStyle='#4a3a30';ctx.fillRect(x+w-5,yt-8,2,10)}, // lamp
+    ctx.fillStyle='#e8d8a8';ctx.fillRect(x+w-7,yt-6,5,5)}, // alarm clock
   storage_box(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#4a6a7a';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#365060';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d0703c';ctx.fillRect(x+3,yf+5,w-6,2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,yt,w,1)}};
 const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
@@ -3192,6 +3236,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(bcur&&heroBark()){const hx=p.x,hy=sy(p.z,p.y)-80;ui(hx,hy,()=>bubble(hx,hy,bcur.s,'rgba(255,232,206,.97)'))}
   for(const D of [S.atInspect,S.atDoor])if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(room.npcs||[]).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  if(V.lit)applyLighting();
   ctx.restore();flushUi();
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
   drawSanityFx();
