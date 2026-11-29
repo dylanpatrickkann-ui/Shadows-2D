@@ -1,6 +1,6 @@
 {
  "format": "shadows2d.character_art_registry/1",
- "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5.",
+ "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
  "updated": "2026-11-29",
  "canonical_bibles": {
   "evan": {
@@ -26,6 +26,16 @@
    "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
    "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
    "handoff_status": "canonical_reference"
+  },
+  "rose": {
+   "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+   "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+   "git_blob": "c1927a5cd1aa30c45de0ffc9207018b428c3057b",
+   "portraits": {
+    "path": "art/reference/rose_portraits_v1.png",
+    "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+   },
+   "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
   }
  },
  "records": [
@@ -1032,6 +1042,409 @@
    ],
    "integration_commit": "pending (this change)",
    "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+  },
+  {
+   "id": "rose_base_hatless",
+   "character_id": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "package": "hero core: idle 7, walk 8, run 8, jump 4, land 2, talk 6, hurt 2, interact 1",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "canonical_reference": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "note": "Git original, inspected 2026-11-29"
+   },
+   "candidate_source": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "handoff_status": "design_approved (source level, 2026-11-29)"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/rose_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#rose",
+    "manifest": "art/requests/rose_sheet.json",
+    "report": "art/sheets/rose/frames.json",
+    "preview": "art/sheets/rose/preview_frames.png",
+    "frame_keys": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6",
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7",
+     "run0",
+     "run1",
+     "run2",
+     "run3",
+     "run4",
+     "run5",
+     "run6",
+     "run7",
+     "jump0",
+     "jump1",
+     "jump2",
+     "jump3",
+     "land0",
+     "land1",
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5",
+     "hurt0",
+     "hurt1",
+     "interact"
+    ]
+   },
+   "active_revision": "rose_atlas/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+   "review_notes": "Cut from the Git original at 67 engine px (idle0), between Alex 66 and Evan 68. Standard hero frame names, so the engine needs no per-hero mapping. Combat rows (command, pistol, saber) archived, not mapped; the unlabeled 5-frame row is NOT used as a dodge.",
+   "visual_debt": [
+    "Talk label says 8; 6 frames exist (used as is)",
+    "No confirmed dodge/dash frames: dash uses run frames",
+    "Combat art not integrated (Rose attacks are disabled in Level 6)",
+    "Board caption mentions a cap; the art and the canon are hatless"
+   ]
+  },
+  {
+   "id": "rose_stealth",
+   "character_id": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "package": "crouch_idle 6, crouch_walk 8, stealth_stop 4, listen 4, alert 4, low_cover 4, stealth_interact 2",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "canonical_reference": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "note": "Git original, inspected 2026-11-29"
+   },
+   "candidate_source": {
+    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_stealth_v1.png",
+    "sha256": "295fe9567b2d35f20451a82d0765a25661a8ed72cba5abfcc9ace303ba71e91e",
+    "generation_id": "28c00e22-8da3-41ae-8f95-f57cf81dcad9",
+    "original_filename": "captain_rose_stealth_animation_sheet.png",
+    "handoff_status": "design_approved (source level, 2026-11-29)"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/rose_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#rose",
+    "manifest": "art/requests/rose_sheet.json",
+    "report": "art/sheets/rose/frames.json",
+    "preview": "art/sheets/rose/preview_frames.png",
+    "frame_keys": [
+     "crouch_idle0",
+     "crouch_idle1",
+     "crouch_idle2",
+     "crouch_idle3",
+     "crouch_idle4",
+     "crouch_idle5",
+     "crouch_walk0",
+     "crouch_walk1",
+     "crouch_walk2",
+     "crouch_walk3",
+     "crouch_walk4",
+     "crouch_walk5",
+     "crouch_walk6",
+     "crouch_walk7",
+     "stealth_stop0",
+     "stealth_stop1",
+     "stealth_stop2",
+     "stealth_stop3",
+     "listen0",
+     "listen1",
+     "listen2",
+     "listen3",
+     "alert0",
+     "alert1",
+     "alert2",
+     "alert3",
+     "low_cover0",
+     "low_cover1",
+     "low_cover2",
+     "low_cover3",
+     "stealth_interact0",
+     "stealth_interact1"
+    ]
+   },
+   "active_revision": "rose_atlas/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+   "review_notes": "No standing frame on this board: scale 0.48 matched by head/boot size against the base idle (art/sheets/rose/scale_check.png). Printed alert marks removed (keep main); alert FX to be a separate cue. Not used at runtime yet (no stealth system).",
+   "visual_debt": [
+    "Scale is a visual match (+-5%), not measured",
+    "Coat reads slightly larger than in the base frames when crouched"
+   ]
+  },
+  {
+   "id": "rose_lockpick",
+   "character_id": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "package": "lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "canonical_reference": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "note": "Git original, inspected 2026-11-29"
+   },
+   "candidate_source": {
+    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_lockpick_v1.png",
+    "sha256": "977f75dc4e1cc75c156845fcf5de0e3389478d3e42436d84546c230890aecaab",
+    "generation_id": "cbe97de7-3a14-49c2-be8b-d413288e45b3",
+    "original_filename": "a_highly_detailed_polished_pixel_art_sprite_sheet.png",
+    "handoff_status": "design_approved (source level, 2026-11-29)"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/rose_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#rose",
+    "manifest": "art/requests/rose_sheet.json",
+    "report": "art/sheets/rose/frames.json",
+    "preview": "art/sheets/rose/preview_frames.png",
+    "frame_keys": [
+     "lockpick_ready0",
+     "lockpick_ready1",
+     "lockpick_ready2",
+     "lockpick_ready3",
+     "lockpick_loop0",
+     "lockpick_loop1",
+     "lockpick_loop2",
+     "lockpick_loop3",
+     "lockpick_loop4",
+     "lockpick_loop5",
+     "lockpick_loop6",
+     "lockpick_loop7",
+     "lockpick_recover0",
+     "lockpick_recover1",
+     "lockpick_recover2",
+     "lockpick_recover3"
+    ]
+   },
+   "active_revision": "rose_atlas/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+   "review_notes": "Freestanding rows only. start/success/interrupt rows are composites with a drawn door edge, lock and tool touching the hands: deferred (listed in rose_sheet.json 'deferred'). Not used at runtime yet (no Lockpick handler).",
+   "visual_debt": [
+    "No dedicated success/interrupted frames until door-free frames or a synchronized door prop exist",
+    "Lock state art (locked/picking/unlocked) and the tool pouch are reference only, not extracted"
+   ]
+  },
+  {
+   "id": "rose_interlude",
+   "character_id": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "package": "wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone_throw 5, exhale 4, turn 5, reaction 4",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "canonical_reference": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "note": "Git original, inspected 2026-11-29"
+   },
+   "candidate_source": {
+    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_interlude_v1.png",
+    "sha256": "4c2507c9b363a5af01318fe6c7c0a20af619b43eb8ea947b132b0bbfff0e9a32",
+    "generation_id": "eb4f414d-c5f5-4345-8805-763e0a803c45",
+    "original_filename": "a_detailed_cinematic_video_game_asset_sprite_shee.png",
+    "handoff_status": "design_approved (source level, 2026-11-29)"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/rose_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#rose",
+    "manifest": "art/requests/rose_sheet.json",
+    "report": "art/sheets/rose/frames.json",
+    "preview": "art/sheets/rose/preview_frames.png",
+    "frame_keys": [
+     "wind0",
+     "wind1",
+     "wind2",
+     "wind3",
+     "wind4",
+     "wind5",
+     "wind6",
+     "wind7",
+     "phone_answer0",
+     "phone_answer1",
+     "phone_answer2",
+     "phone_answer3",
+     "phone_talk0",
+     "phone_talk1",
+     "phone_talk2",
+     "phone_talk3",
+     "phone_talk4",
+     "phone_talk5",
+     "phone_talk6",
+     "phone_listen0",
+     "phone_listen1",
+     "phone_listen2",
+     "phone_listen3",
+     "phone_listen4",
+     "phone_end0",
+     "phone_end1",
+     "phone_end2",
+     "phone_end3",
+     "gesture0",
+     "gesture1",
+     "gesture2",
+     "gesture3",
+     "gesture4",
+     "gesture5",
+     "phone_throw0",
+     "phone_throw1",
+     "phone_throw2",
+     "phone_throw3",
+     "phone_throw4",
+     "exhale0",
+     "exhale1",
+     "exhale2",
+     "exhale3",
+     "turn0",
+     "turn1",
+     "turn2",
+     "turn3",
+     "turn4",
+     "reaction0",
+     "reaction1",
+     "reaction2",
+     "reaction3"
+    ]
+   },
+   "active_revision": "rose_atlas/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+   "review_notes": "Used by Interlude I. Observed counts differ from printed (talk 7/8, listen 5/6, throw 5/6, turn 5/6). The thrown phone is a separate prop (haven_dock_kit burner_phone). Railing rows (approach/lean/look out) are composites with the board rail: deferred; Rose stands behind the scene's own railing instead.",
+   "visual_debt": [
+    "No rail-lean/finger-tap-on-rail frames: the melody tap uses a gesture frame + narrator line",
+    "Exhale breath puffs clipped; faint edge may remain"
+   ]
+  },
+  {
+   "id": "rose_investigation",
+   "character_id": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "package": "read 8, retrieve 6, examine 2",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "canonical_reference": {
+    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+    "note": "Git original, inspected 2026-11-29"
+   },
+   "candidate_source": {
+    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_investigation_v1.png",
+    "sha256": "fc3e51d718aed46e21c4cd2377bc7b1a12134b7a6574dc6fb076d34516d17ab9",
+    "generation_id": "ceed1552-108b-464b-8782-6a5160fbc820",
+    "original_filename": "a_detailed_crisp_illustrated_sprite_sheet_infogra.png",
+    "handoff_status": "design_approved (source level, 2026-11-29)"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/rose_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#rose",
+    "manifest": "art/requests/rose_sheet.json",
+    "report": "art/sheets/rose/frames.json",
+    "preview": "art/sheets/rose/preview_frames.png",
+    "frame_keys": [
+     "read0",
+     "read1",
+     "read2",
+     "read3",
+     "read4",
+     "read5",
+     "read6",
+     "read7",
+     "retrieve0",
+     "retrieve1",
+     "retrieve2",
+     "retrieve3",
+     "retrieve4",
+     "retrieve5",
+     "examine0",
+     "examine1"
+    ]
+   },
+   "active_revision": "rose_atlas/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+   "review_notes": "retrieve is used for the staff-pass pickup at pz_bin. Terminal, drawer search, keycard, evidence and generic panel rows have hands on drawn props: archived only (no such mechanics approved).",
+   "visual_debt": [
+    "Retrieve is a floor pickup pose; the plaza bin is a standing can (reads acceptably at 2x; a reach-into-bin pose would be better)"
+   ]
+  },
+  {
+   "id": "rose_portraits",
+   "character_id": "rose",
+   "outfit": "hatless base",
+   "package": "dialogue portraits (12 expressions + 2 profiles; 4 alternate looks kept separate)",
+   "status": "design_approved",
+   "frame_status": "cropped 2026-11-29; author review pending",
+   "runtime_status": "library only (the prototype has no portrait UI)",
+   "canonical_reference": {
+    "path": "art/reference/rose_portraits_v1.png",
+    "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+   },
+   "candidate_source": {
+    "path": "art/reference/rose_portraits_v1.png",
+    "note": "Git original"
+   },
+   "normalized_outputs": {
+    "library": "art/sheets/rose/portraits/",
+    "manifest": "art/requests/rose_portraits.json",
+    "contact": "art/sheets/rose/portraits/contact.png"
+   },
+   "active_revision": null,
+   "previous_active_revision": null,
+   "approval": "author: design approved 2026-11-29",
+   "review_notes": "Cap, field gear, wet, bloodied and injured are separate and never auto-assigned; no outfit implemented. Mood assignment open.",
+   "visual_debt": []
+  },
+  {
+   "id": "haven_dockworkers",
+   "character_id": "generic_dockworkers",
+   "outfit": "Haven lower-district dock crews (10 design families)",
+   "package": "idle 3 + walk 3 each; carry 3 (4 designs); push/pull/controls/signal/manifest/rest/repair 4 (one design each)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending",
+   "runtime_status": "integrated as ambient background actors in Interlude I",
+   "canonical_reference": {
+    "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
+    "note": "generic population: the approved board is the reference"
+   },
+   "candidate_source": {
+    "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
+    "sha256": "772fda40b2672a22fd3a41bc0f016055cad5ce31daec9cf8e5e2ce1bdbafc25e",
+    "generation_id": "9cace4d3-0a0b-48ed-99f6-2cfc25e1f592"
+   },
+   "normalized_outputs": {
+    "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png",
+    "meta": "art/atlases/prototype/atlas_meta.json#haven_dock_cast",
+    "manifest": "art/requests/haven_dockworkers.json",
+    "preview": "art/sheets/haven_dock_cast/preview_cast.png"
+   },
+   "active_revision": "haven_dock_cast/1",
+   "previous_active_revision": null,
+   "approval": "author: source design approved 2026-11-29",
+   "review_notes": "One shared scale (0.78) keeps relative builds. push/pull/controls/rest/repair are intentional background composites with their equipment baked in (no separate copy placed beside them).",
+   "visual_debt": [
+    "Loops are 3 frames (board): walk reads choppy up close",
+    "Wide apron worker's walk split by eye (equal thirds)",
+    "Kneel/repair rows are composites with the generator"
+   ]
   }
  ],
  "scene_animation_debt": [

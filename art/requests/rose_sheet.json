@@ -1,0 +1,2510 @@
+{
+ "format": "shadows2d.character_sheet/1",
+ "id": "rose",
+ "_notes": "Rose (Alice Rose), hatless base look. Hand-reviewed rects proposed by tools/detect_board_frames.py, counts observed (not printed). Scales: base 67 engine px on idle0 (between Alex 66 and Evan 68; adult woman, judged against the boys - no printed scale used); interlude/investigation/lockpick boards scaled so their standing frame is also 67 px; the stealth board has no standing frame, its scale (0.48) was matched by head and boot size against the base idle (art/sheets/rose/scale_check.png). Right-facing; the engine mirrors. Combat and prop-composite rows are listed under deferred. Reference: art/source/2026-11-28_rose_base_hatless_v1.png (Git original, design_approved).",
+ "sources": {
+  "base": {
+   "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "height": 67,
+   "reference": "idle0",
+   "deshadow": true
+  },
+  "stealth": {
+   "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_stealth_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.48,
+   "deshadow": true
+  },
+  "lock": {
+   "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_lockpick_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "height": 67,
+   "reference": "lockpick_recover3",
+   "deshadow": true
+  },
+  "inter": {
+   "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_interlude_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "height": 67,
+   "reference": "phone_answer0",
+   "deshadow": true
+  },
+  "inv": {
+   "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_investigation_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "height": 67,
+   "reference": "read0",
+   "deshadow": true
+  }
+ },
+ "atlas": "art/atlases/prototype/rose_atlas.png",
+ "library": "art/sheets/rose",
+ "cell": 112,
+ "ax": 56,
+ "ay": 108,
+ "cols": 16,
+ "preview_cols": 12,
+ "anims": {
+  "idle": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "idle4",
+   "idle5",
+   "idle6"
+  ],
+  "walk": [
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "walk4",
+   "walk5",
+   "walk6",
+   "walk7"
+  ],
+  "run": [
+   "run0",
+   "run1",
+   "run2",
+   "run3",
+   "run4",
+   "run5",
+   "run6",
+   "run7"
+  ],
+  "jump": [
+   "jump0",
+   "jump1",
+   "jump2",
+   "jump3"
+  ],
+  "land": [
+   "land0",
+   "land1"
+  ],
+  "talk": [
+   "talk0",
+   "talk1",
+   "talk2",
+   "talk3",
+   "talk4",
+   "talk5"
+  ],
+  "hurt": [
+   "hurt0",
+   "hurt1"
+  ],
+  "interact": [
+   "interact"
+  ],
+  "crouch_idle": [
+   "crouch_idle0",
+   "crouch_idle1",
+   "crouch_idle2",
+   "crouch_idle3",
+   "crouch_idle4",
+   "crouch_idle5"
+  ],
+  "crouch_walk": [
+   "crouch_walk0",
+   "crouch_walk1",
+   "crouch_walk2",
+   "crouch_walk3",
+   "crouch_walk4",
+   "crouch_walk5",
+   "crouch_walk6",
+   "crouch_walk7"
+  ],
+  "stealth_stop": [
+   "stealth_stop0",
+   "stealth_stop1",
+   "stealth_stop2",
+   "stealth_stop3"
+  ],
+  "listen": [
+   "listen0",
+   "listen1",
+   "listen2",
+   "listen3"
+  ],
+  "alert": [
+   "alert0",
+   "alert1",
+   "alert2",
+   "alert3"
+  ],
+  "low_cover": [
+   "low_cover0",
+   "low_cover1",
+   "low_cover2",
+   "low_cover3"
+  ],
+  "stealth_interact": [
+   "stealth_interact0",
+   "stealth_interact1"
+  ],
+  "lockpick_ready": [
+   "lockpick_ready0",
+   "lockpick_ready1",
+   "lockpick_ready2",
+   "lockpick_ready3"
+  ],
+  "lockpick_loop": [
+   "lockpick_loop0",
+   "lockpick_loop1",
+   "lockpick_loop2",
+   "lockpick_loop3",
+   "lockpick_loop4",
+   "lockpick_loop5",
+   "lockpick_loop6",
+   "lockpick_loop7"
+  ],
+  "lockpick_recover": [
+   "lockpick_recover0",
+   "lockpick_recover1",
+   "lockpick_recover2",
+   "lockpick_recover3"
+  ],
+  "wind": [
+   "wind0",
+   "wind1",
+   "wind2",
+   "wind3",
+   "wind4",
+   "wind5",
+   "wind6",
+   "wind7"
+  ],
+  "phone_answer": [
+   "phone_answer0",
+   "phone_answer1",
+   "phone_answer2",
+   "phone_answer3"
+  ],
+  "phone_talk": [
+   "phone_talk0",
+   "phone_talk1",
+   "phone_talk2",
+   "phone_talk3",
+   "phone_talk4",
+   "phone_talk5",
+   "phone_talk6"
+  ],
+  "phone_listen": [
+   "phone_listen0",
+   "phone_listen1",
+   "phone_listen2",
+   "phone_listen3",
+   "phone_listen4"
+  ],
+  "phone_end": [
+   "phone_end0",
+   "phone_end1",
+   "phone_end2",
+   "phone_end3"
+  ],
+  "gesture": [
+   "gesture0",
+   "gesture1",
+   "gesture2",
+   "gesture3",
+   "gesture4",
+   "gesture5"
+  ],
+  "phone_throw": [
+   "phone_throw0",
+   "phone_throw1",
+   "phone_throw2",
+   "phone_throw3",
+   "phone_throw4"
+  ],
+  "exhale": [
+   "exhale0",
+   "exhale1",
+   "exhale2",
+   "exhale3"
+  ],
+  "turn": [
+   "turn0",
+   "turn1",
+   "turn2",
+   "turn3",
+   "turn4"
+  ],
+  "reaction": [
+   "reaction0",
+   "reaction1",
+   "reaction2",
+   "reaction3"
+  ],
+  "read": [
+   "read0",
+   "read1",
+   "read2",
+   "read3",
+   "read4",
+   "read5",
+   "read6",
+   "read7"
+  ],
+  "retrieve": [
+   "retrieve0",
+   "retrieve1",
+   "retrieve2",
+   "retrieve3",
+   "retrieve4",
+   "retrieve5"
+  ],
+  "examine": [
+   "examine0",
+   "examine1"
+  ]
+ },
+ "fps": {
+  "idle": 5,
+  "walk": 8,
+  "run": 12,
+  "jump": 6,
+  "land": 6,
+  "talk": 6,
+  "hurt": 6,
+  "interact": 1,
+  "crouch_idle": 4,
+  "crouch_walk": 8,
+  "stealth_stop": 5,
+  "listen": 3,
+  "alert": 6,
+  "low_cover": 3,
+  "stealth_interact": 4,
+  "lockpick_ready": 6,
+  "lockpick_loop": 8,
+  "lockpick_recover": 6,
+  "wind": 6,
+  "phone_answer": 5,
+  "phone_talk": 5,
+  "phone_listen": 3,
+  "phone_end": 5,
+  "gesture": 4,
+  "phone_throw": 8,
+  "exhale": 4,
+  "turn": 6,
+  "reaction": 4,
+  "read": 4,
+  "retrieve": 5,
+  "examine": 3
+ },
+ "frames": [
+  {
+   "name": "idle0",
+   "source": "base",
+   "rect": [
+    431,
+    12,
+    44,
+    94
+   ]
+  },
+  {
+   "name": "idle1",
+   "source": "base",
+   "rect": [
+    566,
+    12,
+    47,
+    93
+   ]
+  },
+  {
+   "name": "idle2",
+   "source": "base",
+   "rect": [
+    705,
+    12,
+    46,
+    94
+   ]
+  },
+  {
+   "name": "idle3",
+   "source": "base",
+   "rect": [
+    842,
+    12,
+    47,
+    94
+   ]
+  },
+  {
+   "name": "idle4",
+   "source": "base",
+   "rect": [
+    980,
+    12,
+    47,
+    94
+   ]
+  },
+  {
+   "name": "idle5",
+   "source": "base",
+   "rect": [
+    1116,
+    12,
+    49,
+    94
+   ]
+  },
+  {
+   "name": "idle6",
+   "source": "base",
+   "rect": [
+    1254,
+    12,
+    48,
+    94
+   ]
+  },
+  {
+   "name": "walk0",
+   "source": "base",
+   "rect": [
+    415,
+    116,
+    58,
+    91
+   ]
+  },
+  {
+   "name": "walk1",
+   "source": "base",
+   "rect": [
+    545,
+    116,
+    60,
+    90
+   ]
+  },
+  {
+   "name": "walk2",
+   "source": "base",
+   "rect": [
+    672,
+    116,
+    47,
+    91
+   ]
+  },
+  {
+   "name": "walk3",
+   "source": "base",
+   "rect": [
+    801,
+    116,
+    47,
+    91
+   ]
+  },
+  {
+   "name": "walk4",
+   "source": "base",
+   "rect": [
+    929,
+    116,
+    46,
+    91
+   ]
+  },
+  {
+   "name": "walk5",
+   "source": "base",
+   "rect": [
+    1055,
+    117,
+    52,
+    90
+   ]
+  },
+  {
+   "name": "walk6",
+   "source": "base",
+   "rect": [
+    1186,
+    116,
+    47,
+    91
+   ]
+  },
+  {
+   "name": "walk7",
+   "source": "base",
+   "rect": [
+    1315,
+    116,
+    50,
+    91
+   ]
+  },
+  {
+   "name": "run0",
+   "source": "base",
+   "rect": [
+    408,
+    217,
+    73,
+    88
+   ]
+  },
+  {
+   "name": "run1",
+   "source": "base",
+   "rect": [
+    542,
+    217,
+    72,
+    88
+   ]
+  },
+  {
+   "name": "run2",
+   "source": "base",
+   "rect": [
+    670,
+    216,
+    74,
+    89
+   ]
+  },
+  {
+   "name": "run3",
+   "source": "base",
+   "rect": [
+    795,
+    218,
+    80,
+    83
+   ]
+  },
+  {
+   "name": "run4",
+   "source": "base",
+   "rect": [
+    928,
+    218,
+    75,
+    88
+   ]
+  },
+  {
+   "name": "run5",
+   "source": "base",
+   "rect": [
+    1053,
+    218,
+    78,
+    88
+   ]
+  },
+  {
+   "name": "run6",
+   "source": "base",
+   "rect": [
+    1180,
+    217,
+    77,
+    87
+   ]
+  },
+  {
+   "name": "run7",
+   "source": "base",
+   "rect": [
+    1316,
+    218,
+    71,
+    88
+   ]
+  },
+  {
+   "name": "jump0",
+   "source": "base",
+   "rect": [
+    419,
+    338,
+    54,
+    73
+   ]
+  },
+  {
+   "name": "jump1",
+   "source": "base",
+   "rect": [
+    548,
+    319,
+    62,
+    87
+   ]
+  },
+  {
+   "name": "jump2",
+   "source": "base",
+   "rect": [
+    682,
+    315,
+    57,
+    68
+   ]
+  },
+  {
+   "name": "jump3",
+   "source": "base",
+   "rect": [
+    800,
+    325,
+    66,
+    86
+   ]
+  },
+  {
+   "name": "land0",
+   "source": "base",
+   "rect": [
+    1127,
+    344,
+    61,
+    67
+   ]
+  },
+  {
+   "name": "land1",
+   "source": "base",
+   "rect": [
+    1267,
+    326,
+    51,
+    85
+   ]
+  },
+  {
+   "name": "talk0",
+   "source": "base",
+   "rect": [
+    426,
+    421,
+    47,
+    91
+   ],
+   "notes": "board label says 8, row has 6 (observed)"
+  },
+  {
+   "name": "talk1",
+   "source": "base",
+   "rect": [
+    567,
+    421,
+    62,
+    91
+   ]
+  },
+  {
+   "name": "talk2",
+   "source": "base",
+   "rect": [
+    705,
+    421,
+    70,
+    91
+   ]
+  },
+  {
+   "name": "talk3",
+   "source": "base",
+   "rect": [
+    847,
+    421,
+    66,
+    91
+   ]
+  },
+  {
+   "name": "talk4",
+   "source": "base",
+   "rect": [
+    987,
+    421,
+    61,
+    91
+   ]
+  },
+  {
+   "name": "talk5",
+   "source": "base",
+   "rect": [
+    1128,
+    421,
+    52,
+    91
+   ]
+  },
+  {
+   "name": "hurt0",
+   "source": "base",
+   "rect": [
+    392,
+    931,
+    73,
+    98
+   ]
+  },
+  {
+   "name": "hurt1",
+   "source": "base",
+   "rect": [
+    530,
+    944,
+    83,
+    85
+   ]
+  },
+  {
+   "name": "interact",
+   "source": "base",
+   "rect": [
+    1005,
+    940,
+    94,
+    88
+   ]
+  },
+  {
+   "name": "crouch_idle0",
+   "source": "stealth",
+   "rect": [
+    483,
+    107,
+    99,
+    87
+   ]
+  },
+  {
+   "name": "crouch_idle1",
+   "source": "stealth",
+   "rect": [
+    645,
+    108,
+    98,
+    87
+   ]
+  },
+  {
+   "name": "crouch_idle2",
+   "source": "stealth",
+   "rect": [
+    807,
+    107,
+    95,
+    88
+   ]
+  },
+  {
+   "name": "crouch_idle3",
+   "source": "stealth",
+   "rect": [
+    969,
+    108,
+    93,
+    87
+   ]
+  },
+  {
+   "name": "crouch_idle4",
+   "source": "stealth",
+   "rect": [
+    1124,
+    108,
+    98,
+    87
+   ]
+  },
+  {
+   "name": "crouch_idle5",
+   "source": "stealth",
+   "rect": [
+    1285,
+    109,
+    97,
+    86
+   ]
+  },
+  {
+   "name": "crouch_walk0",
+   "source": "stealth",
+   "rect": [
+    473,
+    253,
+    97,
+    85
+   ]
+  },
+  {
+   "name": "crouch_walk1",
+   "source": "stealth",
+   "rect": [
+    598,
+    253,
+    98,
+    84
+   ]
+  },
+  {
+   "name": "crouch_walk2",
+   "source": "stealth",
+   "rect": [
+    721,
+    252,
+    98,
+    85
+   ]
+  },
+  {
+   "name": "crouch_walk3",
+   "source": "stealth",
+   "rect": [
+    847,
+    247,
+    91,
+    90
+   ]
+  },
+  {
+   "name": "crouch_walk4",
+   "source": "stealth",
+   "rect": [
+    965,
+    250,
+    98,
+    87
+   ]
+  },
+  {
+   "name": "crouch_walk5",
+   "source": "stealth",
+   "rect": [
+    1084,
+    252,
+    102,
+    86
+   ]
+  },
+  {
+   "name": "crouch_walk6",
+   "source": "stealth",
+   "rect": [
+    1203,
+    250,
+    103,
+    87
+   ]
+  },
+  {
+   "name": "crouch_walk7",
+   "source": "stealth",
+   "rect": [
+    1323,
+    249,
+    100,
+    89
+   ]
+  },
+  {
+   "name": "stealth_stop0",
+   "source": "stealth",
+   "rect": [
+    518,
+    391,
+    106,
+    88
+   ]
+  },
+  {
+   "name": "stealth_stop1",
+   "source": "stealth",
+   "rect": [
+    759,
+    384,
+    97,
+    95
+   ]
+  },
+  {
+   "name": "stealth_stop2",
+   "source": "stealth",
+   "rect": [
+    1000,
+    377,
+    98,
+    102
+   ]
+  },
+  {
+   "name": "stealth_stop3",
+   "source": "stealth",
+   "rect": [
+    1247,
+    374,
+    97,
+    105
+   ]
+  },
+  {
+   "name": "listen0",
+   "source": "stealth",
+   "rect": [
+    524,
+    523,
+    100,
+    85
+   ]
+  },
+  {
+   "name": "listen1",
+   "source": "stealth",
+   "rect": [
+    763,
+    514,
+    100,
+    94
+   ]
+  },
+  {
+   "name": "listen2",
+   "source": "stealth",
+   "rect": [
+    1005,
+    513,
+    98,
+    95
+   ]
+  },
+  {
+   "name": "listen3",
+   "source": "stealth",
+   "rect": [
+    1249,
+    514,
+    97,
+    94
+   ]
+  },
+  {
+   "name": "alert0",
+   "source": "stealth",
+   "rect": [
+    517,
+    653,
+    110,
+    89
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "alert1",
+   "source": "stealth",
+   "rect": [
+    756,
+    643,
+    115,
+    99
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "alert2",
+   "source": "stealth",
+   "rect": [
+    999,
+    628,
+    124,
+    114
+   ],
+   "keep": "main",
+   "notes": "printed alert marks removed (keep main); alert FX to be a separate cue"
+  },
+  {
+   "name": "alert3",
+   "source": "stealth",
+   "rect": [
+    1242,
+    634,
+    121,
+    108
+   ],
+   "keep": "main",
+   "notes": "printed alert marks removed (keep main)"
+  },
+  {
+   "name": "low_cover0",
+   "source": "stealth",
+   "rect": [
+    518,
+    796,
+    103,
+    77
+   ]
+  },
+  {
+   "name": "low_cover1",
+   "source": "stealth",
+   "rect": [
+    761,
+    796,
+    102,
+    77
+   ]
+  },
+  {
+   "name": "low_cover2",
+   "source": "stealth",
+   "rect": [
+    1006,
+    796,
+    100,
+    77
+   ]
+  },
+  {
+   "name": "low_cover3",
+   "source": "stealth",
+   "rect": [
+    1254,
+    797,
+    96,
+    76
+   ]
+  },
+  {
+   "name": "stealth_interact0",
+   "source": "stealth",
+   "rect": [
+    574,
+    911,
+    117,
+    97
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "stealth_interact1",
+   "source": "stealth",
+   "rect": [
+    954,
+    923,
+    122,
+    84
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "lockpick_ready0",
+   "source": "lock",
+   "rect": [
+    493,
+    9,
+    74,
+    151
+   ]
+  },
+  {
+   "name": "lockpick_ready1",
+   "source": "lock",
+   "rect": [
+    668,
+    15,
+    84,
+    145
+   ]
+  },
+  {
+   "name": "lockpick_ready2",
+   "source": "lock",
+   "rect": [
+    836,
+    42,
+    80,
+    116
+   ]
+  },
+  {
+   "name": "lockpick_ready3",
+   "source": "lock",
+   "rect": [
+    999,
+    60,
+    94,
+    98
+   ]
+  },
+  {
+   "name": "lockpick_loop0",
+   "source": "lock",
+   "rect": [
+    428,
+    361,
+    83,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop1",
+   "source": "lock",
+   "rect": [
+    524,
+    361,
+    82,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop2",
+   "source": "lock",
+   "rect": [
+    621,
+    362,
+    79,
+    100
+   ]
+  },
+  {
+   "name": "lockpick_loop3",
+   "source": "lock",
+   "rect": [
+    713,
+    361,
+    82,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop4",
+   "source": "lock",
+   "rect": [
+    805,
+    361,
+    81,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop5",
+   "source": "lock",
+   "rect": [
+    900,
+    361,
+    80,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop6",
+   "source": "lock",
+   "rect": [
+    995,
+    361,
+    81,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_loop7",
+   "source": "lock",
+   "rect": [
+    1088,
+    361,
+    80,
+    101
+   ]
+  },
+  {
+   "name": "lockpick_recover0",
+   "source": "lock",
+   "rect": [
+    472,
+    849,
+    96,
+    118
+   ],
+   "notes": "board \"cancel / stand\" row; used for cancel and recovery after success"
+  },
+  {
+   "name": "lockpick_recover1",
+   "source": "lock",
+   "rect": [
+    661,
+    826,
+    93,
+    142
+   ]
+  },
+  {
+   "name": "lockpick_recover2",
+   "source": "lock",
+   "rect": [
+    852,
+    819,
+    77,
+    150
+   ]
+  },
+  {
+   "name": "lockpick_recover3",
+   "source": "lock",
+   "rect": [
+    1039,
+    814,
+    69,
+    155
+   ]
+  },
+  {
+   "name": "wind0",
+   "source": "inter",
+   "rect": [
+    430,
+    125,
+    60,
+    101
+   ]
+  },
+  {
+   "name": "wind1",
+   "source": "inter",
+   "rect": [
+    534,
+    125,
+    59,
+    101
+   ]
+  },
+  {
+   "name": "wind2",
+   "source": "inter",
+   "rect": [
+    636,
+    125,
+    60,
+    100
+   ]
+  },
+  {
+   "name": "wind3",
+   "source": "inter",
+   "rect": [
+    741,
+    125,
+    64,
+    100
+   ]
+  },
+  {
+   "name": "wind4",
+   "source": "inter",
+   "rect": [
+    845,
+    125,
+    67,
+    100
+   ]
+  },
+  {
+   "name": "wind5",
+   "source": "inter",
+   "rect": [
+    944,
+    125,
+    74,
+    100
+   ]
+  },
+  {
+   "name": "wind6",
+   "source": "inter",
+   "rect": [
+    1051,
+    125,
+    75,
+    100
+   ]
+  },
+  {
+   "name": "wind7",
+   "source": "inter",
+   "rect": [
+    1161,
+    125,
+    79,
+    100
+   ]
+  },
+  {
+   "name": "phone_answer0",
+   "source": "inter",
+   "rect": [
+    395,
+    248,
+    46,
+    98
+   ]
+  },
+  {
+   "name": "phone_answer1",
+   "source": "inter",
+   "rect": [
+    469,
+    248,
+    48,
+    98
+   ]
+  },
+  {
+   "name": "phone_answer2",
+   "source": "inter",
+   "rect": [
+    541,
+    248,
+    50,
+    98
+   ]
+  },
+  {
+   "name": "phone_answer3",
+   "source": "inter",
+   "rect": [
+    616,
+    248,
+    50,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk0",
+   "source": "inter",
+   "rect": [
+    812,
+    248,
+    47,
+    98
+   ],
+   "notes": "board label says 8, 7 observed"
+  },
+  {
+   "name": "phone_talk1",
+   "source": "inter",
+   "rect": [
+    876,
+    248,
+    47,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk2",
+   "source": "inter",
+   "rect": [
+    941,
+    248,
+    58,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk3",
+   "source": "inter",
+   "rect": [
+    1007,
+    248,
+    46,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk4",
+   "source": "inter",
+   "rect": [
+    1071,
+    248,
+    61,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk5",
+   "source": "inter",
+   "rect": [
+    1138,
+    248,
+    47,
+    98
+   ]
+  },
+  {
+   "name": "phone_talk6",
+   "source": "inter",
+   "rect": [
+    1203,
+    248,
+    47,
+    98
+   ]
+  },
+  {
+   "name": "phone_listen0",
+   "source": "inter",
+   "rect": [
+    398,
+    366,
+    50,
+    93
+   ],
+   "notes": "board label says 6, 5 observed"
+  },
+  {
+   "name": "phone_listen1",
+   "source": "inter",
+   "rect": [
+    472,
+    366,
+    50,
+    93
+   ]
+  },
+  {
+   "name": "phone_listen2",
+   "source": "inter",
+   "rect": [
+    546,
+    366,
+    50,
+    93
+   ]
+  },
+  {
+   "name": "phone_listen3",
+   "source": "inter",
+   "rect": [
+    620,
+    366,
+    51,
+    94
+   ]
+  },
+  {
+   "name": "phone_listen4",
+   "source": "inter",
+   "rect": [
+    696,
+    366,
+    52,
+    93
+   ]
+  },
+  {
+   "name": "phone_end0",
+   "source": "inter",
+   "rect": [
+    917,
+    366,
+    53,
+    93
+   ]
+  },
+  {
+   "name": "phone_end1",
+   "source": "inter",
+   "rect": [
+    1005,
+    366,
+    53,
+    93
+   ]
+  },
+  {
+   "name": "phone_end2",
+   "source": "inter",
+   "rect": [
+    1094,
+    366,
+    54,
+    93
+   ]
+  },
+  {
+   "name": "phone_end3",
+   "source": "inter",
+   "rect": [
+    1183,
+    366,
+    52,
+    93
+   ]
+  },
+  {
+   "name": "gesture0",
+   "source": "inter",
+   "rect": [
+    405,
+    702,
+    57,
+    98
+   ],
+   "notes": "lean/think/tap/shrug gestures; tap used for the railing melody beat"
+  },
+  {
+   "name": "gesture1",
+   "source": "inter",
+   "rect": [
+    467,
+    702,
+    58,
+    98
+   ]
+  },
+  {
+   "name": "gesture2",
+   "source": "inter",
+   "rect": [
+    530,
+    702,
+    46,
+    98
+   ]
+  },
+  {
+   "name": "gesture3",
+   "source": "inter",
+   "rect": [
+    594,
+    701,
+    42,
+    99
+   ]
+  },
+  {
+   "name": "gesture4",
+   "source": "inter",
+   "rect": [
+    653,
+    701,
+    47,
+    99
+   ]
+  },
+  {
+   "name": "gesture5",
+   "source": "inter",
+   "rect": [
+    716,
+    701,
+    45,
+    99
+   ]
+  },
+  {
+   "name": "phone_throw0",
+   "source": "inter",
+   "rect": [
+    866,
+    702,
+    53,
+    98
+   ],
+   "keep": "main",
+   "notes": "board label says 6, 5 observed; the flying phone is a separate prop (haven_dock library burner_phone)"
+  },
+  {
+   "name": "phone_throw1",
+   "source": "inter",
+   "rect": [
+    935,
+    701,
+    65,
+    99
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "phone_throw2",
+   "source": "inter",
+   "rect": [
+    1009,
+    702,
+    65,
+    98
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "phone_throw3",
+   "source": "inter",
+   "rect": [
+    1089,
+    701,
+    60,
+    99
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "phone_throw4",
+   "source": "inter",
+   "rect": [
+    1158,
+    701,
+    57,
+    99
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "exhale0",
+   "source": "inter",
+   "rect": [
+    934,
+    589,
+    51,
+    93
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "exhale1",
+   "source": "inter",
+   "rect": [
+    1017,
+    589,
+    61,
+    93
+   ],
+   "keep": "main",
+   "notes": "breath puff removed (keep main)",
+   "clip": [
+    1017,
+    1062
+   ]
+  },
+  {
+   "name": "exhale2",
+   "source": "inter",
+   "rect": [
+    1100,
+    590,
+    49,
+    92
+   ],
+   "keep": "main",
+   "notes": "breath puff removed (keep main)",
+   "clip": [
+    1100,
+    1146
+   ]
+  },
+  {
+   "name": "exhale3",
+   "source": "inter",
+   "rect": [
+    1184,
+    590,
+    50,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "turn0",
+   "source": "inter",
+   "rect": [
+    409,
+    823,
+    50,
+    98
+   ],
+   "notes": "board label says 6, 5 observed"
+  },
+  {
+   "name": "turn1",
+   "source": "inter",
+   "rect": [
+    487,
+    823,
+    47,
+    98
+   ]
+  },
+  {
+   "name": "turn2",
+   "source": "inter",
+   "rect": [
+    557,
+    822,
+    49,
+    100
+   ]
+  },
+  {
+   "name": "turn3",
+   "source": "inter",
+   "rect": [
+    628,
+    822,
+    51,
+    99
+   ]
+  },
+  {
+   "name": "turn4",
+   "source": "inter",
+   "rect": [
+    702,
+    821,
+    58,
+    100
+   ]
+  },
+  {
+   "name": "reaction0",
+   "source": "inter",
+   "rect": [
+    921,
+    823,
+    52,
+    99
+   ]
+  },
+  {
+   "name": "reaction1",
+   "source": "inter",
+   "rect": [
+    1010,
+    823,
+    51,
+    98
+   ]
+  },
+  {
+   "name": "reaction2",
+   "source": "inter",
+   "rect": [
+    1096,
+    823,
+    52,
+    99
+   ]
+  },
+  {
+   "name": "reaction3",
+   "source": "inter",
+   "rect": [
+    1182,
+    823,
+    52,
+    98
+   ]
+  },
+  {
+   "name": "read0",
+   "source": "inv",
+   "rect": [
+    460,
+    129,
+    51,
+    97
+   ]
+  },
+  {
+   "name": "read1",
+   "source": "inv",
+   "rect": [
+    562,
+    130,
+    48,
+    96
+   ]
+  },
+  {
+   "name": "read2",
+   "source": "inv",
+   "rect": [
+    659,
+    130,
+    63,
+    97
+   ]
+  },
+  {
+   "name": "read3",
+   "source": "inv",
+   "rect": [
+    756,
+    130,
+    61,
+    97
+   ]
+  },
+  {
+   "name": "read4",
+   "source": "inv",
+   "rect": [
+    853,
+    130,
+    63,
+    97
+   ]
+  },
+  {
+   "name": "read5",
+   "source": "inv",
+   "rect": [
+    951,
+    129,
+    52,
+    97
+   ]
+  },
+  {
+   "name": "read6",
+   "source": "inv",
+   "rect": [
+    1051,
+    130,
+    55,
+    96
+   ]
+  },
+  {
+   "name": "read7",
+   "source": "inv",
+   "rect": [
+    1139,
+    129,
+    48,
+    97
+   ]
+  },
+  {
+   "name": "retrieve0",
+   "source": "inv",
+   "rect": [
+    484,
+    481,
+    58,
+    90
+   ]
+  },
+  {
+   "name": "retrieve1",
+   "source": "inv",
+   "rect": [
+    601,
+    489,
+    68,
+    82
+   ]
+  },
+  {
+   "name": "retrieve2",
+   "source": "inv",
+   "rect": [
+    728,
+    482,
+    76,
+    89
+   ],
+   "notes": "holds a small card: used for the staff-pass pickup"
+  },
+  {
+   "name": "retrieve3",
+   "source": "inv",
+   "rect": [
+    854,
+    482,
+    69,
+    89
+   ]
+  },
+  {
+   "name": "retrieve4",
+   "source": "inv",
+   "rect": [
+    972,
+    482,
+    66,
+    89
+   ]
+  },
+  {
+   "name": "retrieve5",
+   "source": "inv",
+   "rect": [
+    1105,
+    482,
+    69,
+    89
+   ]
+  },
+  {
+   "name": "examine0",
+   "source": "inv",
+   "rect": [
+    469,
+    14,
+    48,
+    102
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "examine1",
+   "source": "inv",
+   "rect": [
+    987,
+    17,
+    95,
+    100
+   ],
+   "keep": "main",
+   "notes": "chest drawn beside the figure removed (keep main)"
+  }
+ ],
+ "deferred": [
+  {
+   "rows": "base command x6, pistol aim/fire x6, saber slash x6",
+   "rects": [
+    [
+     438,
+     524,
+     47,
+     91
+    ],
+    [
+     584,
+     523,
+     62,
+     92
+    ],
+    [
+     729,
+     524,
+     69,
+     91
+    ],
+    [
+     872,
+     525,
+     88,
+     90
+    ],
+    [
+     1025,
+     524,
+     68,
+     91
+    ],
+    [
+     1178,
+     525,
+     51,
+     90
+    ],
+    [
+     427,
+     624,
+     55,
+     99
+    ],
+    [
+     568,
+     624,
+     80,
+     99
+    ],
+    [
+     714,
+     625,
+     88,
+     97
+    ],
+    [
+     860,
+     625,
+     83,
+     97
+    ],
+    [
+     1012,
+     625,
+     111,
+     98
+    ],
+    [
+     1167,
+     625,
+     82,
+     98
+    ],
+    [
+     420,
+     733,
+     60,
+     99
+    ],
+    [
+     563,
+     734,
+     113,
+     97
+    ],
+    [
+     717,
+     735,
+     132,
+     96
+    ],
+    [
+     871,
+     733,
+     141,
+     98
+    ],
+    [
+     1041,
+     740,
+     118,
+     91
+    ],
+    [
+     1209,
+     736,
+     84,
+     96
+    ]
+   ],
+   "reason": "combat/command art: archived for later; Rose attacks are disabled in Level 6 and no combat numbers change"
+  },
+  {
+   "rows": "base unlabeled row x5",
+   "rects": [
+    [
+     411,
+     841,
+     65,
+     80
+    ],
+    [
+     562,
+     841,
+     64,
+     80
+    ],
+    [
+     710,
+     840,
+     72,
+     81
+    ],
+    [
+     873,
+     841,
+     73,
+     80
+    ],
+    [
+     1042,
+     840,
+     71,
+     81
+    ]
+   ],
+   "reason": "unlabeled low coat-sweep poses; dodge coverage NOT confirmed (ART_EXTRACTION) - not mapped to dash/dodge"
+  },
+  {
+   "rows": "lockpick start x4, success x4, fail/interrupt x4",
+   "rects": [
+    [
+     471,
+     180,
+     122,
+     133
+    ],
+    [
+     648,
+     180,
+     129,
+     133
+    ],
+    [
+     830,
+     180,
+     124,
+     133
+    ],
+    [
+     1006,
+     180,
+     127,
+     133
+    ],
+    [
+     462,
+     495,
+     131,
+     129
+    ],
+    [
+     646,
+     494,
+     133,
+     130
+    ],
+    [
+     830,
+     494,
+     125,
+     130
+    ],
+    [
+     1003,
+     494,
+     124,
+     130
+    ],
+    [
+     465,
+     650,
+     128,
+     140
+    ],
+    [
+     647,
+     650,
+     132,
+     140
+    ],
+    [
+     830,
+     650,
+     125,
+     143
+    ],
+    [
+     1005,
+     650,
+     128,
+     140
+    ]
+   ],
+   "reason": "door edge + lock + tool composites touching the hands; runtime uses ready -> loop -> recover. Needs door-free frames or a synchronized door prop before use"
+  },
+  {
+   "rows": "interlude railing approach x4, lean x5 (label 6), look out x5 (label 6)",
+   "rects": [
+    [
+     408,
+     475,
+     67,
+     100
+    ],
+    [
+     488,
+     476,
+     71,
+     99
+    ],
+    [
+     568,
+     476,
+     72,
+     99
+    ],
+    [
+     647,
+     477,
+     73,
+     98
+    ],
+    [
+     846,
+     476,
+     75,
+     98
+    ],
+    [
+     933,
+     477,
+     70,
+     97
+    ],
+    [
+     1017,
+     477,
+     70,
+     97
+    ],
+    [
+     1099,
+     476,
+     71,
+     98
+    ],
+    [
+     1184,
+     477,
+     69,
+     97
+    ],
+    [
+     416,
+     590,
+     61,
+     96
+    ],
+    [
+     495,
+     590,
+     62,
+     96
+    ],
+    [
+     574,
+     590,
+     62,
+     96
+    ],
+    [
+     652,
+     590,
+     63,
+     96
+    ],
+    [
+     729,
+     590,
+     60,
+     96
+    ]
+   ],
+   "reason": "composites with the board railing; the interlude stands Rose behind the scene railing instead (no duplicate rail)"
+  },
+  {
+   "rows": "interlude idle x8",
+   "rects": [
+    [
+     420,
+     12,
+     51,
+     98
+    ],
+    [
+     531,
+     12,
+     50,
+     98
+    ],
+    [
+     633,
+     12,
+     50,
+     98
+    ],
+    [
+     738,
+     12,
+     52,
+     98
+    ],
+    [
+     843,
+     12,
+     52,
+     98
+    ],
+    [
+     951,
+     12,
+     52,
+     98
+    ],
+    [
+     1057,
+     12,
+     51,
+     98
+    ],
+    [
+     1163,
+     12,
+     52,
+     98
+    ]
+   ],
+   "reason": "duplicate of base idle; base board is the canonical reference"
+  },
+  {
+   "rows": "investigation examine 2-4, terminal x7, search x5+, keycard, evidence, generic interact",
+   "rects": [
+    [
+     525,
+     67,
+     45,
+     50
+    ],
+    [
+     602,
+     22,
+     99,
+     95
+    ],
+    [
+     728,
+     29,
+     100,
+     88
+    ],
+    [
+     854,
+     37,
+     101,
+     80
+    ],
+    [
+     458,
+     241,
+     99,
+     99
+    ],
+    [
+     574,
+     248,
+     98,
+     92
+    ],
+    [
+     682,
+     249,
+     97,
+     91
+    ],
+    [
+     791,
+     250,
+     95,
+     90
+    ],
+    [
+     903,
+     249,
+     95,
+     91
+    ],
+    [
+     1011,
+     250,
+     96,
+     90
+    ],
+    [
+     1127,
+     243,
+     85,
+     97
+    ],
+    [
+     453,
+     357,
+     88,
+     101
+    ],
+    [
+     549,
+     372,
+     88,
+     86
+    ],
+    [
+     643,
+     380,
+     93,
+     78
+    ],
+    [
+     741,
+     381,
+     93,
+     77
+    ],
+    [
+     845,
+     389,
+     90,
+     69
+    ],
+    [
+     943,
+     360,
+     266,
+     98
+    ],
+    [
+     491,
+     590,
+     49,
+     101
+    ],
+    [
+     553,
+     585,
+     26,
+     105
+    ],
+    [
+     618,
+     585,
+     88,
+     106
+    ],
+    [
+     744,
+     585,
+     88,
+     106
+    ],
+    [
+     870,
+     585,
+     87,
+     106
+    ],
+    [
+     997,
+     595,
+     47,
+     96
+    ],
+    [
+     1056,
+     585,
+     25,
+     105
+    ],
+    [
+     1120,
+     591,
+     48,
+     100
+    ],
+    [
+     1177,
+     585,
+     26,
+     105
+    ],
+    [
+     478,
+     705,
+     48,
+     100
+    ],
+    [
+     598,
+     725,
+     76,
+     80
+    ],
+    [
+     725,
+     724,
+     100,
+     81
+    ],
+    [
+     857,
+     711,
+     67,
+     94
+    ],
+    [
+     979,
+     710,
+     66,
+     95
+    ],
+    [
+     1115,
+     705,
+     50,
+     100
+    ],
+    [
+     462,
+     828,
+     51,
+     107
+    ],
+    [
+     525,
+     820,
+     27,
+     115
+    ],
+    [
+     616,
+     820,
+     103,
+     115
+    ],
+    [
+     783,
+     829,
+     64,
+     106
+    ],
+    [
+     850,
+     820,
+     28,
+     115
+    ],
+    [
+     941,
+     828,
+     50,
+     107
+    ],
+    [
+     1004,
+     820,
+     28,
+     115
+    ],
+    [
+     1083,
+     828,
+     49,
+     107
+    ],
+    [
+     1137,
+     820,
+     28,
+     115
+    ]
+   ],
+   "reason": "hands touch drawn chest/terminal/drawer/panel/evidence props; no terminal, keycard or evidence mechanic is approved. Archive only"
+  }
+ ]
+}

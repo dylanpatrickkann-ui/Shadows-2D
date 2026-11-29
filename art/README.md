@@ -41,3 +41,11 @@ lifecycle register: `art/character_art_registry.json`.
 ## Engine sizes
 - Character cell 112×112 (feet x56 y108) in the old atlases; new sheets 128 px cells, feet y120.
 - On screen: Evan ~68 px, Alex ~66 px, NPCs ~62–64 px. Haven env/kit atlases are native size (scale 1).
+
+Rose / Blue Rose (2026-11-29): originals in `art/source/rose_blue_rose/<category>/` + `PROVENANCE.json`. Rose hero atlas:
+`requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png` (multi-board, `border` matte, per-board scale; frame report and
+`deferred` rows in `sheets/rose/`). Portraits (library only): `tools/crop_portraits.py requests/rose_portraits.json`. Dock kit,
+Blue Rose exterior, atmosphere (soft alpha `alpha_soft`) and the burner phone: `requests/haven_dock_extraction.json` ->
+`sheets/haven_dock/` + `haven_dock_kit_atlas` (im 6). Dockworkers: `tools/cut_cast_sheet.py requests/haven_dockworkers.json` ->
+`haven_dock_cast_atlas`. Rect proposals for illustrated boards: `tools/detect_board_frames.py` (review aid only).
+Record: `design/levels/rose_blue_rose_handoff/INTEGRATION.md`.

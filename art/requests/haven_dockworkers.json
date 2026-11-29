@@ -1,0 +1,1321 @@
+{
+ "format": "shadows2d.cast_sheet/1",
+ "_notes": "Haven lower-district dockworkers: ten generic design families (ids describe looks, not people). Rects proposed by tools/detect_board_frames.py; walk/carry rows split at column-occupancy minima and reviewed (3 frames each, as observed). One shared scale 0.78 (board idle ~82 px -> ~64 engine px, NPC range 62-64) so relative builds stay true. push/pull/controls/rest/repair are intentional BACKGROUND composites (cart, sling cart, control post, crates and rope, generator stay baked into the frame; never place a separate copy of that equipment next to the actor). Each loop uses one design only. No combat.",
+ "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png",
+ "library": "art/sheets/haven_dock_cast",
+ "meta_id": "haven_dock_cast",
+ "cell": 160,
+ "ax": 80,
+ "ay": 150,
+ "cols": 16,
+ "sources": {
+  "dw": {
+   "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
+   "matte": "border",
+   "tol": 24
+  }
+ },
+ "characters": {
+  "dock_brown_hair": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      106,
+      354,
+      30,
+      83
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      149,
+      355,
+      27,
+      82
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      186,
+      354,
+      28,
+      83
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      93,
+      463,
+      44,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      142,
+      463,
+      37,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      179,
+      463,
+      44,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry0",
+     "rect": [
+      91,
+      564,
+      59,
+      92
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry1",
+     "rect": [
+      155,
+      565,
+      56,
+      91
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry2",
+     "rect": [
+      214,
+      566,
+      52,
+      90
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "push0",
+     "rect": [
+      931,
+      570,
+      153,
+      85
+     ]
+    },
+    {
+     "name": "push1",
+     "rect": [
+      1094,
+      573,
+      156,
+      82
+     ]
+    },
+    {
+     "name": "push2",
+     "rect": [
+      1257,
+      571,
+      170,
+      84
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "carry": [
+     "carry0",
+     "carry1",
+     "carry2"
+    ],
+    "push": [
+     "push0",
+     "push1",
+     "push2"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "carry": 6,
+    "push": 4
+   }
+  },
+  "dock_goggles_ponytail": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      256,
+      357,
+      26,
+      80
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      292,
+      358,
+      25,
+      79
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      326,
+      358,
+      23,
+      79
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      245,
+      467,
+      42,
+      73
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      288,
+      467,
+      31,
+      73
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      319,
+      467,
+      41,
+      73
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry0",
+     "rect": [
+      289,
+      563,
+      53,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry1",
+     "rect": [
+      342,
+      563,
+      50,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry2",
+     "rect": [
+      392,
+      563,
+      47,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "rest0",
+     "rect": [
+      1017,
+      804,
+      92,
+      98
+     ]
+    },
+    {
+     "name": "rest1",
+     "rect": [
+      1128,
+      804,
+      91,
+      98
+     ]
+    },
+    {
+     "name": "rest2",
+     "rect": [
+      1237,
+      806,
+      87,
+      96
+     ]
+    },
+    {
+     "name": "rest3",
+     "rect": [
+      1340,
+      805,
+      89,
+      97
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "carry": [
+     "carry0",
+     "carry1",
+     "carry2"
+    ],
+    "rest": [
+     "rest0",
+     "rest1",
+     "rest2",
+     "rest3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "carry": 6,
+    "rest": 4
+   }
+  },
+  "dock_foreman_beard": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      385,
+      354,
+      39,
+      83
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      427,
+      355,
+      28,
+      82
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      456,
+      355,
+      29,
+      82
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      379,
+      464,
+      42,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      422,
+      464,
+      34,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      456,
+      464,
+      37,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "repair0",
+     "rect": [
+      524,
+      945,
+      93,
+      81
+     ]
+    },
+    {
+     "name": "repair1",
+     "rect": [
+      627,
+      953,
+      93,
+      73
+     ]
+    },
+    {
+     "name": "repair2",
+     "rect": [
+      730,
+      954,
+      92,
+      72
+     ]
+    },
+    {
+     "name": "repair3",
+     "rect": [
+      832,
+      948,
+      87,
+      78
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "repair": [
+     "repair0",
+     "repair1",
+     "repair2",
+     "repair3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "repair": 4
+   }
+  },
+  "dock_headwrap": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      525,
+      354,
+      30,
+      83
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      561,
+      354,
+      29,
+      83
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      594,
+      354,
+      28,
+      83
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      516,
+      463,
+      41,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      558,
+      463,
+      28,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      586,
+      463,
+      38,
+      77
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "pull0",
+     "rect": [
+      109,
+      684,
+      156,
+      93
+     ]
+    },
+    {
+     "name": "pull1",
+     "rect": [
+      304,
+      684,
+      156,
+      93
+     ]
+    },
+    {
+     "name": "pull2",
+     "rect": [
+      495,
+      683,
+      163,
+      94
+     ]
+    },
+    {
+     "name": "pull3",
+     "rect": [
+      690,
+      683,
+      79,
+      94
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "pull": [
+     "pull0",
+     "pull1",
+     "pull2",
+     "pull3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "pull": 4
+   }
+  },
+  "dock_clipboard_cap": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      661,
+      354,
+      32,
+      83
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      699,
+      356,
+      25,
+      81
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      731,
+      356,
+      26,
+      81
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      646,
+      464,
+      45,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      691,
+      464,
+      38,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      729,
+      464,
+      38,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry0",
+     "rect": [
+      456,
+      563,
+      56,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry1",
+     "rect": [
+      512,
+      563,
+      56,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry2",
+     "rect": [
+      568,
+      563,
+      55,
+      94
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "manifest0",
+     "rect": [
+      602,
+      806,
+      39,
+      97
+     ]
+    },
+    {
+     "name": "manifest1",
+     "rect": [
+      669,
+      805,
+      38,
+      98
+     ]
+    },
+    {
+     "name": "manifest2",
+     "rect": [
+      734,
+      804,
+      37,
+      99
+     ]
+    },
+    {
+     "name": "manifest3",
+     "rect": [
+      796,
+      804,
+      39,
+      99
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "carry": [
+     "carry0",
+     "carry1",
+     "carry2"
+    ],
+    "manifest": [
+     "manifest0",
+     "manifest1",
+     "manifest2",
+     "manifest3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "carry": 6,
+    "manifest": 4
+   }
+  },
+  "dock_redhead_goggles": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      796,
+      357,
+      30,
+      80
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      834,
+      357,
+      26,
+      80
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      866,
+      357,
+      28,
+      80
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      788,
+      465,
+      44,
+      75
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      832,
+      465,
+      32,
+      75
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      864,
+      465,
+      43,
+      75
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry0",
+     "rect": [
+      646,
+      567,
+      54,
+      89
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry1",
+     "rect": [
+      707,
+      567,
+      55,
+      89
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "carry2",
+     "rect": [
+      769,
+      567,
+      54,
+      88
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "repair0",
+     "rect": [
+      123,
+      942,
+      90,
+      84
+     ]
+    },
+    {
+     "name": "repair1",
+     "rect": [
+      225,
+      949,
+      87,
+      77
+     ]
+    },
+    {
+     "name": "repair2",
+     "rect": [
+      324,
+      945,
+      84,
+      81
+     ]
+    },
+    {
+     "name": "repair3",
+     "rect": [
+      419,
+      937,
+      87,
+      89
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "carry": [
+     "carry0",
+     "carry1",
+     "carry2"
+    ],
+    "repair": [
+     "repair0",
+     "repair1",
+     "repair2",
+     "repair3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "carry": 6,
+    "repair": 4
+   }
+  },
+  "dock_strongman": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      933,
+      350,
+      35,
+      87
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      978,
+      351,
+      29,
+      86
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      1015,
+      352,
+      27,
+      85
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      923,
+      459,
+      46,
+      81
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      969,
+      459,
+      41,
+      81
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      1011,
+      459,
+      38,
+      81
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "signal0",
+     "rect": [
+      126,
+      803,
+      43,
+      100
+     ]
+    },
+    {
+     "name": "signal1",
+     "rect": [
+      211,
+      813,
+      70,
+      90
+     ]
+    },
+    {
+     "name": "signal2",
+     "rect": [
+      300,
+      809,
+      62,
+      94
+     ]
+    },
+    {
+     "name": "signal3",
+     "rect": [
+      382,
+      803,
+      56,
+      100
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "signal": [
+     "signal0",
+     "signal1",
+     "signal2",
+     "signal3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "signal": 4
+   }
+  },
+  "dock_blonde_tablet": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      1076,
+      355,
+      34,
+      82
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      1114,
+      357,
+      26,
+      80
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      1143,
+      357,
+      26,
+      80
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      1069,
+      464,
+      37,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      1106,
+      464,
+      34,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      1140,
+      464,
+      42,
+      76
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "controls0",
+     "rect": [
+      1003,
+      685,
+      74,
+      92
+     ]
+    },
+    {
+     "name": "controls1",
+     "rect": [
+      1120,
+      685,
+      77,
+      92
+     ]
+    },
+    {
+     "name": "controls2",
+     "rect": [
+      1235,
+      685,
+      81,
+      92
+     ]
+    },
+    {
+     "name": "controls3",
+     "rect": [
+      1360,
+      685,
+      72,
+      92
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ],
+    "controls": [
+     "controls0",
+     "controls1",
+     "controls2",
+     "controls3"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6,
+    "controls": 4
+   }
+  },
+  "dock_apron": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      1203,
+      355,
+      41,
+      82
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      1247,
+      355,
+      32,
+      82
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      1284,
+      355,
+      26,
+      82
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      1199,
+      466,
+      40,
+      73
+     ],
+     "notes": "wide apron worker: auto split failed, equal thirds checked by eye",
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      1239,
+      466,
+      41,
+      73
+     ],
+     "notes": "wide apron worker: auto split failed, equal thirds checked by eye",
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      1280,
+      466,
+      40,
+      73
+     ],
+     "notes": "wide apron worker: auto split failed, equal thirds checked by eye",
+     "keep": "main"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6
+   }
+  },
+  "dock_bob_cap": {
+   "source": "dw",
+   "scale": 0.78,
+   "anchor": "base",
+   "status": "candidate",
+   "notes": "",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      1348,
+      358,
+      26,
+      79
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      1383,
+      358,
+      23,
+      79
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      1416,
+      360,
+      22,
+      77
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      1342,
+      466,
+      32,
+      73
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      1374,
+      466,
+      36,
+      73
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      1410,
+      466,
+      30,
+      73
+     ],
+     "keep": "main"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2"
+    ]
+   },
+   "fps": {
+    "idle": 2.5,
+    "walk": 6
+   }
+  }
+ }
+}

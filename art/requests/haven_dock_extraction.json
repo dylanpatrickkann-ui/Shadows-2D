@@ -1,0 +1,1909 @@
+{
+ "format": "shadows2d.art_extraction/1",
+ "id": "haven_dock_extraction",
+ "_notes": "Crop map for the Rose / Blue Rose interlude handoff (art/source/rose_blue_rose/, PROVENANCE.json). Run: python tools/cut_library_pieces.py art/requests/haven_dock_extraction.json. Sizes are world sizes in engine px (Alex = 66; dock railing 26 like the Level 5 platform railing). Generic dock infrastructure, Blue Rose-specific markings (tag \"specific\") and the vessel are separate pieces. Atmosphere keeps the board alpha (alpha_soft). Exterior/deck only: no vessel interior. Rects hand-measured, reviewed on preview_world.png.",
+ "library_notes": "design/levels/interlude_01_blue_rose/INTEGRATION.md",
+ "sheets": {
+  "at": {
+   "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_atmospheric_layers_v1.png",
+   "matte": "alpha_soft"
+  },
+  "bay": {
+   "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_lower_district_airship_bay_v1.png",
+   "matte": "border"
+  },
+  "br": {
+   "path": "art/source/rose_blue_rose/vessel/2026-11-29_blue_rose_exterior_deck_v1.png",
+   "matte": "border"
+  },
+  "ri": {
+   "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_interlude_v1.png",
+   "matte": "border"
+  }
+ },
+ "skipped": [
+  {
+   "board": "lower_district_airship_bay",
+   "what": "hero illustration, modular examples, background parallax strip (sunset), scene variations",
+   "why": "composition references; time of day is not canon; no baked panorama"
+  },
+  {
+   "board": "blue_rose_exterior_deck",
+   "what": "hero painting, deck close-ups, silhouette/scale panel, spec text",
+   "why": "painted scenes / printed dimensions are not canon"
+  },
+  {
+   "board": "haven_atmospheric_layers",
+   "what": "window light clusters (bottom right)",
+   "why": "library candidates for later; not needed"
+  }
+ ],
+ "atlas": {
+  "png": "art/atlases/prototype/haven_dock_kit_atlas.png",
+  "json": "art/atlases/prototype/haven_dock_kit.json",
+  "width": 2048,
+  "im": 6
+ },
+ "library": "art/sheets/haven_dock",
+ "pieces": [
+  {
+   "id": "cloud_bank_a",
+   "sheet": "at",
+   "rect": [
+    6,
+    5,
+    515,
+    141
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true,
+   "size": {
+    "w": 260
+   }
+  },
+  {
+   "id": "cloud_bank_b",
+   "sheet": "at",
+   "rect": [
+    536,
+    8,
+    462,
+    136
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true
+  },
+  {
+   "id": "cloud_bank_c",
+   "sheet": "at",
+   "rect": [
+    1009,
+    8,
+    434,
+    138
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true
+  },
+  {
+   "id": "cloud_bank_d",
+   "sheet": "at",
+   "rect": [
+    7,
+    146,
+    511,
+    86
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true
+  },
+  {
+   "id": "cloud_bank_e",
+   "sheet": "at",
+   "rect": [
+    537,
+    148,
+    461,
+    84
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true
+  },
+  {
+   "id": "cloud_bank_f",
+   "sheet": "at",
+   "rect": [
+    1017,
+    162,
+    423,
+    69
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true
+  },
+  {
+   "id": "cloud_wisp_a",
+   "sheet": "at",
+   "rect": [
+    8,
+    247,
+    227,
+    42
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "cloud_wisp_b",
+   "sheet": "at",
+   "rect": [
+    517,
+    247,
+    178,
+    44
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "cloud_wisp_c",
+   "sheet": "at",
+   "rect": [
+    1022,
+    255,
+    246,
+    33
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "cloud"
+   ],
+   "scale_group": "clouds",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "mist_bank_a",
+   "sheet": "at",
+   "rect": [
+    9,
+    292,
+    454,
+    88
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true,
+   "size": {
+    "w": 240
+   }
+  },
+  {
+   "id": "mist_bank_b",
+   "sheet": "at",
+   "rect": [
+    482,
+    307,
+    496,
+    70
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true
+  },
+  {
+   "id": "mist_bank_c",
+   "sheet": "at",
+   "rect": [
+    996,
+    320,
+    445,
+    56
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true
+  },
+  {
+   "id": "mist_ribbon_a",
+   "sheet": "at",
+   "rect": [
+    11,
+    399,
+    329,
+    54
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true
+  },
+  {
+   "id": "mist_ribbon_b",
+   "sheet": "at",
+   "rect": [
+    450,
+    405,
+    538,
+    46
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true
+  },
+  {
+   "id": "mist_ribbon_c",
+   "sheet": "at",
+   "rect": [
+    1007,
+    414,
+    432,
+    33
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "mist"
+   ],
+   "scale_group": "mist",
+   "soft_alpha": true
+  },
+  {
+   "id": "district_float_large",
+   "sheet": "at",
+   "rect": [
+    8,
+    380,
+    687,
+    223
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "district"
+   ],
+   "scale_group": "districts",
+   "soft_alpha": true,
+   "size": {
+    "w": 200
+   },
+   "erase": [
+    [
+     8,
+     392,
+     340,
+     64
+    ]
+   ],
+   "notes": "generic floating district silhouette (not a named district)"
+  },
+  {
+   "id": "district_float_medium",
+   "sheet": "at",
+   "rect": [
+    709,
+    459,
+    369,
+    142
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "district"
+   ],
+   "scale_group": "districts",
+   "soft_alpha": true
+  },
+  {
+   "id": "district_float_small_a",
+   "sheet": "at",
+   "rect": [
+    1082,
+    468,
+    127,
+    125
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "district"
+   ],
+   "scale_group": "districts",
+   "soft_alpha": true
+  },
+  {
+   "id": "district_float_small_b",
+   "sheet": "at",
+   "rect": [
+    1235,
+    497,
+    95,
+    91
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "district"
+   ],
+   "scale_group": "districts",
+   "soft_alpha": true
+  },
+  {
+   "id": "district_float_small_c",
+   "sheet": "at",
+   "rect": [
+    1354,
+    516,
+    77,
+    51
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "district"
+   ],
+   "scale_group": "districts",
+   "soft_alpha": true
+  },
+  {
+   "id": "district_underside_a",
+   "sheet": "at",
+   "rect": [
+    6,
+    614,
+    765,
+    160
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "underside",
+    "structure"
+   ],
+   "scale_group": "underside",
+   "soft_alpha": true,
+   "size": {
+    "w": 480
+   },
+   "notes": "overhead district plate: fixed architecture at its depth, never a drifting cloud",
+   "erase": [
+    [
+     30,
+     738,
+     50,
+     50
+    ],
+    [
+     270,
+     738,
+     45,
+     50
+    ],
+    [
+     510,
+     738,
+     45,
+     50
+    ],
+    [
+     680,
+     738,
+     100,
+     50
+    ]
+   ],
+   "keep": "largest"
+  },
+  {
+   "id": "district_underside_b",
+   "sheet": "at",
+   "rect": [
+    800,
+    614,
+    438,
+    159
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "underside",
+    "structure"
+   ],
+   "scale_group": "underside",
+   "soft_alpha": true,
+   "notes": "overhead district plate: fixed architecture at its depth, never a drifting cloud",
+   "erase": [
+    [
+     990,
+     758,
+     225,
+     30
+    ]
+   ],
+   "keep": "largest"
+  },
+  {
+   "id": "district_underside_c",
+   "sheet": "at",
+   "rect": [
+    1267,
+    614,
+    177,
+    131
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "underside",
+    "structure"
+   ],
+   "scale_group": "underside",
+   "soft_alpha": true,
+   "notes": "overhead district plate: fixed architecture at its depth, never a drifting cloud",
+   "keep": "largest"
+  },
+  {
+   "id": "sky_walkway_a",
+   "sheet": "at",
+   "rect": [
+    14,
+    745,
+    624,
+    108
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "walkway"
+   ],
+   "scale_group": "walkways",
+   "soft_alpha": true,
+   "size": {
+    "w": 220
+   },
+   "erase": [
+    [
+     80,
+     745,
+     190,
+     14
+    ],
+    [
+     316,
+     745,
+     195,
+     14
+    ],
+    [
+     556,
+     745,
+     82,
+     14
+    ]
+   ],
+   "keep": "largest"
+  },
+  {
+   "id": "sky_walkway_b",
+   "sheet": "at",
+   "rect": [
+    686,
+    748,
+    261,
+    102
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "walkway"
+   ],
+   "scale_group": "walkways",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "sky_walkway_c",
+   "sheet": "at",
+   "rect": [
+    996,
+    763,
+    217,
+    85
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "walkway"
+   ],
+   "scale_group": "walkways",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "sky_walkway_d",
+   "sheet": "at",
+   "rect": [
+    1259,
+    748,
+    175,
+    91
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "walkway"
+   ],
+   "scale_group": "walkways",
+   "soft_alpha": true,
+   "keep": "largest"
+  },
+  {
+   "id": "dock_skyline_a",
+   "sheet": "at",
+   "rect": [
+    16,
+    865,
+    438,
+    87
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "skyline",
+    "industrial"
+   ],
+   "scale_group": "skyline",
+   "soft_alpha": true,
+   "size": {
+    "w": 200
+   }
+  },
+  {
+   "id": "dock_skyline_b",
+   "sheet": "at",
+   "rect": [
+    549,
+    878,
+    308,
+    71
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "skyline",
+    "industrial"
+   ],
+   "scale_group": "skyline",
+   "soft_alpha": true
+  },
+  {
+   "id": "dock_skyline_c",
+   "sheet": "at",
+   "rect": [
+    980,
+    874,
+    450,
+    81
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "skyline",
+    "industrial"
+   ],
+   "scale_group": "skyline",
+   "soft_alpha": true
+  },
+  {
+   "id": "airship_far_a",
+   "sheet": "at",
+   "rect": [
+    33,
+    981,
+    244,
+    79
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "airship",
+    "generic"
+   ],
+   "scale_group": "airships_far",
+   "soft_alpha": true,
+   "size": {
+    "w": 72
+   },
+   "notes": "generic distant airship (not the Blue Rose)"
+  },
+  {
+   "id": "airship_far_b",
+   "sheet": "at",
+   "rect": [
+    353,
+    1009,
+    120,
+    45
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "airship",
+    "generic"
+   ],
+   "scale_group": "airships_far",
+   "soft_alpha": true,
+   "notes": "generic distant airship (not the Blue Rose)"
+  },
+  {
+   "id": "airship_far_c",
+   "sheet": "at",
+   "rect": [
+    528,
+    1022,
+    76,
+    28
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "airship",
+    "generic"
+   ],
+   "scale_group": "airships_far",
+   "soft_alpha": true,
+   "notes": "generic distant airship (not the Blue Rose)"
+  },
+  {
+   "id": "airship_far_d",
+   "sheet": "at",
+   "rect": [
+    658,
+    1030,
+    41,
+    16
+   ],
+   "class": "environment",
+   "role": "background",
+   "tags": [
+    "haven",
+    "atmosphere",
+    "sky",
+    "airship",
+    "generic"
+   ],
+   "scale_group": "airships_far",
+   "soft_alpha": true,
+   "notes": "generic distant airship (not the Blue Rose)"
+  },
+  {
+   "id": "dock_tile_plate",
+   "sheet": "bay",
+   "rect": [
+    18,
+    443,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "size": {
+    "w": 32
+   },
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_hazard_a",
+   "sheet": "bay",
+   "rect": [
+    104,
+    443,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_grate",
+   "sheet": "bay",
+   "rect": [
+    190,
+    443,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_mesh",
+   "sheet": "bay",
+   "rect": [
+    276,
+    443,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_hazard_b",
+   "sheet": "bay",
+   "rect": [
+    362,
+    443,
+    76,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_plate_b",
+   "sheet": "bay",
+   "rect": [
+    18,
+    527,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_plate_c",
+   "sheet": "bay",
+   "rect": [
+    104,
+    527,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_tile_plate_d",
+   "sheet": "bay",
+   "rect": [
+    190,
+    527,
+    78,
+    76
+   ],
+   "class": "environment",
+   "role": "floor",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "tile"
+   ],
+   "matte": "none",
+   "scale_group": "docktiles",
+   "notes": "floor tile (printed \"112px grid\" is not used; matches the 32 px Level 5 tiles)"
+  },
+  {
+   "id": "dock_rail_a",
+   "sheet": "bay",
+   "rect": [
+    962,
+    446,
+    120,
+    36
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "railing"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "dock_rail_b",
+   "sheet": "bay",
+   "rect": [
+    1092,
+    446,
+    122,
+    36
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "railing"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_walkway",
+   "sheet": "bay",
+   "rect": [
+    966,
+    505,
+    128,
+    102
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_stairs",
+   "sheet": "bay",
+   "rect": [
+    1102,
+    495,
+    113,
+    112
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_pillar_truss",
+   "sheet": "bay",
+   "rect": [
+    461,
+    434,
+    64,
+    166
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_pillar_lamp_arm",
+   "sheet": "bay",
+   "rect": [
+    540,
+    434,
+    132,
+    166
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "enclosed board black behind the glass keyed out (dark_key 22); the painted amber halo stays baked (visual debt: higher keys eat dark metal)",
+   "dark_key": 22
+  },
+  {
+   "id": "dock_gantry",
+   "sheet": "bay",
+   "rect": [
+    672,
+    434,
+    192,
+    166
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "erase": [
+    [
+     736,
+     506,
+     148,
+     40
+    ],
+    [
+     742,
+     568,
+     192,
+     36
+    ]
+   ],
+   "keep": "largest"
+  },
+  {
+   "id": "dock_bracket",
+   "sheet": "bay",
+   "rect": [
+    874,
+    434,
+    64,
+    100
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "keep": "largest"
+  },
+  {
+   "id": "dock_rail_low",
+   "sheet": "bay",
+   "rect": [
+    738,
+    508,
+    144,
+    36
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "railing"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_truss_beam",
+   "sheet": "bay",
+   "rect": [
+    744,
+    570,
+    188,
+    32
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "structure"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_bollard",
+   "sheet": "bay",
+   "rect": [
+    1238,
+    446,
+    100,
+    50
+   ],
+   "class": "environment",
+   "role": "mooring",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "mooring"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "keep": "largest"
+  },
+  {
+   "id": "dock_mooring_clamp",
+   "sheet": "bay",
+   "rect": [
+    1336,
+    446,
+    88,
+    40
+   ],
+   "class": "environment",
+   "role": "mooring",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "mooring"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "keep": "largest"
+  },
+  {
+   "id": "dock_winch",
+   "sheet": "bay",
+   "rect": [
+    1428,
+    432,
+    100,
+    72
+   ],
+   "class": "environment",
+   "role": "mooring",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "mooring"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_capstan_machine",
+   "sheet": "bay",
+   "rect": [
+    1243,
+    516,
+    152,
+    92
+   ],
+   "class": "environment",
+   "role": "mooring",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "mooring"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_beacon",
+   "sheet": "bay",
+   "rect": [
+    1362,
+    486,
+    36,
+    82
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "light"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "enclosed board black behind the glass keyed out (dark_key 22); the painted amber halo stays baked (visual debt: higher keys eat dark metal)",
+   "dark_key": 22
+  },
+  {
+   "id": "dock_barrier",
+   "sheet": "bay",
+   "rect": [
+    1403,
+    528,
+    124,
+    80
+   ],
+   "class": "environment",
+   "role": "barrier",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "barrier"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_wood_stack",
+   "sheet": "bay",
+   "rect": [
+    214,
+    654,
+    84,
+    68
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_metal_stack",
+   "sheet": "bay",
+   "rect": [
+    304,
+    658,
+    86,
+    64
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_wood_stack_b",
+   "sheet": "bay",
+   "rect": [
+    398,
+    654,
+    96,
+    66
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "cargo_tarp",
+   "sheet": "bay",
+   "rect": [
+    14,
+    750,
+    156,
+    76
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "case_metal_small",
+   "sheet": "bay",
+   "rect": [
+    220,
+    738,
+    66,
+    30
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_wood_small",
+   "sheet": "bay",
+   "rect": [
+    174,
+    772,
+    56,
+    50
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_wood_small_b",
+   "sheet": "bay",
+   "rect": [
+    248,
+    778,
+    50,
+    44
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "barrel_metal",
+   "sheet": "bay",
+   "rect": [
+    304,
+    750,
+    54,
+    74
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "freight_cart",
+   "sheet": "bay",
+   "rect": [
+    368,
+    720,
+    134,
+    104
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_sign_b4",
+   "sheet": "bay",
+   "rect": [
+    712,
+    652,
+    70,
+    46
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "sign"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_lamp_bracket",
+   "sheet": "bay",
+   "rect": [
+    798,
+    644,
+    96,
+    70
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "light"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "enclosed board black behind the glass keyed out (dark_key 22); the painted amber halo stays baked (visual debt: higher keys eat dark metal)",
+   "dark_key": 22
+  },
+  {
+   "id": "dock_sign_arrow_ship",
+   "sheet": "bay",
+   "rect": [
+    714,
+    720,
+    94,
+    34
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "sign"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_sign_arrow_cargo",
+   "sheet": "bay",
+   "rect": [
+    714,
+    755,
+    94,
+    34
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "sign"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_sign_arrow_tools",
+   "sheet": "bay",
+   "rect": [
+    714,
+    790,
+    94,
+    34
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "sign"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "crate_metal_tall",
+   "sheet": "bay",
+   "rect": [
+    830,
+    744,
+    62,
+    82
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "cargo"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "dock_terminal_kiosk",
+   "sheet": "bay",
+   "rect": [
+    903,
+    662,
+    64,
+    164
+   ],
+   "class": "environment",
+   "role": "device",
+   "tags": [
+    "haven",
+    "dock",
+    "lower_district",
+    "device"
+   ],
+   "scale_group": "bay",
+   "tol": 26
+  },
+  {
+   "id": "banner_blue_rose",
+   "sheet": "bay",
+   "rect": [
+    542,
+    652,
+    74,
+    170
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "blue_rose",
+    "specific"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "Blue Rose banner (vessel-specific marking, not generic dock signage)"
+  },
+  {
+   "id": "banner_rose_crest",
+   "sheet": "bay",
+   "rect": [
+    632,
+    652,
+    68,
+    170
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "haven",
+    "dock",
+    "blue_rose",
+    "specific"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "rose crest banner (Blue Rose marking)"
+  },
+  {
+   "id": "crate_blue_rose",
+   "sheet": "bay",
+   "rect": [
+    16,
+    656,
+    192,
+    82
+   ],
+   "class": "environment",
+   "role": "cargo",
+   "tags": [
+    "haven",
+    "dock",
+    "blue_rose",
+    "specific"
+   ],
+   "scale_group": "bay",
+   "tol": 26,
+   "notes": "Blue Rose marked cargo; contents unspecified (canon open)"
+  },
+  {
+   "id": "blue_rose_side",
+   "sheet": "br",
+   "rect": [
+    293,
+    358,
+    500,
+    132
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "size": {
+    "w": 300
+   },
+   "tol": 26,
+   "notes": "side profile, bow left as drawn; hangs at its mooring in the interlude. Board specs/dimensions/class not canon"
+  },
+  {
+   "id": "blue_rose_side_far",
+   "sheet": "br",
+   "rect": [
+    293,
+    358,
+    500,
+    132
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "size": {
+    "w": 110
+   },
+   "tol": 26,
+   "notes": "same profile as a distant silhouette"
+  },
+  {
+   "id": "blue_rose_front",
+   "sheet": "br",
+   "rect": [
+    812,
+    355,
+    137,
+    127
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "scale_group": "br_ortho",
+   "size": {
+    "h": 60
+   },
+   "tol": 26
+  },
+  {
+   "id": "blue_rose_back",
+   "sheet": "br",
+   "rect": [
+    972,
+    355,
+    159,
+    125
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "scale_group": "br_ortho",
+   "tol": 26
+  },
+  {
+   "id": "blue_rose_top",
+   "sheet": "br",
+   "rect": [
+    1142,
+    355,
+    377,
+    132
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "world": false,
+   "tol": 26,
+   "notes": "library only (top view)"
+  },
+  {
+   "id": "blue_rose_deck_plan",
+   "sheet": "br",
+   "rect": [
+    290,
+    555,
+    1230,
+    227
+   ],
+   "class": "environment",
+   "role": "vessel",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior",
+    "deck"
+   ],
+   "world": false,
+   "tol": 26,
+   "notes": "deck reference, library only (no interior, no walkable deck yet)"
+  },
+  {
+   "id": "blue_rose_emblem",
+   "sheet": "br",
+   "rect": [
+    57,
+    213,
+    170,
+    152
+   ],
+   "class": "environment",
+   "role": "decal",
+   "tags": [
+    "vessel",
+    "blue_rose",
+    "exterior"
+   ],
+   "world": false,
+   "tol": 26,
+   "notes": "emblem reference, library only"
+  },
+  {
+   "id": "burner_phone",
+   "sheet": "ri",
+   "rect": [
+    1234,
+    732,
+    14,
+    8
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "rose",
+    "phone",
+    "interlude"
+   ],
+   "size": {
+    "w": 10
+   },
+   "notes": "separate flying phone from the interlude throw row (Rose scale 0.684)"
+  }
+ ]
+}
