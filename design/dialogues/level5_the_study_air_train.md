@@ -1,6 +1,6 @@
 # Level 5 — The Study: air-train dialogue
 
-Status: draft for author review; not playable dialogue JSON. Source: author's supplied novel excerpt beginning aboard the air-train. Mandatory spoken dialogue follows the excerpt; optional interactions, stage direction implementation, objective wording and announcement are proposed game adaptations, not additional manuscript canon.
+Status: author-approved for implementation (2026-11-29); not yet verified integrated. This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Source: author's supplied novel excerpt beginning aboard the air-train. Mandatory spoken dialogue follows the excerpt; optional interactions, stage direction implementation, objective wording and announcement are proposed game adaptations, not additional manuscript canon.
 
 ## 1. Opening — study conversation
 
