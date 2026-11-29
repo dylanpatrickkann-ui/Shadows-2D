@@ -9,6 +9,7 @@ Manifest (shadows2d.cast_sheet/1):
   "characters": {char_id: {"source", "height" (engine px of the "reference" frame) | "scale", "reference",
                  "status", "anchor": "base" | "rect", "notes",
                  "frames": [{"name", "rect": [x, y, w, h]} | {"name", "cell": "<live frame>"} |
+                            {"name", "rect", "keep": "main"} |
                             {"name", "rect", "with_chair": {"chair": "<frame>", "of": "<seated frame>", "body_dx"}}],
                  "anims": {anim: [frame names]}, "fps": {anim: n}}}
 Every character keeps its own scale (heights are authored per character: Xeras taller than the heroes, seated
@@ -31,10 +32,13 @@ from cut_library_pieces import matte_magenta, matte_border, scale_img, anchor_x 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def crop(src, kind, rect, tol):
+def crop(src, kind, rect, tol, keep=None):
     x, y, w, h = rect
     sub = src[max(0, y - 3):y + h + 3, max(0, x - 3):x + w + 3]
     rgb, alpha = (matte_magenta(sub) if kind == 'magenta' else matte_border(sub, tol))
+    if keep == 'main':                    # drop slivers of a neighbouring figure (largest part + overlapping parts)
+        from cut_character_sheet import keep_main
+        alpha = keep_main(alpha)
     ys, xs = np.nonzero(alpha)
     if not len(ys):
         raise SystemExit(f'empty crop {rect}')
@@ -61,9 +65,8 @@ def main():
         raw = {}
         if S['matte'] != 'atlas':
             for f in C['frames']:
-                raw[f['name']] = crop(src, S['matte'], f['rect'], S.get('tol', 14))
-            ref = raw[C['reference']][0]
-            s = C.get('scale') or C['height'] / ref.height
+                raw[f['name']] = crop(src, S['matte'], f['rect'], S.get('tol', 14), f.get('keep'))
+            s = C.get('scale') or C['height'] / raw[C['reference']][0].height
         for f in C['frames']:
             if f.get('emit') is False:
                 continue

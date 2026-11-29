@@ -9,8 +9,12 @@ art/source/. For each piece:
      the key one pixel into anti-aliased fringe, then despill remaining magenta tint (e.g. through window glass).
      "border": flood-fill from the rect border through pixels within TOL of the panel colour, so dark outlines
      and dark clothing inside the object survive (same approach as tools/cut_env_pieces.py).
+     "alpha_soft": RGBA boards with painted soft alpha (mist, clouds) keep it as is (pair with "soft_alpha": true).
      "none": keep the rectangle opaque (tiles, painted backdrops such as a skyline).
-     Optional per piece: "knockout": "cool" makes bluish glass/sky pixels transparent (a day window becomes a frame
+     Optional per piece: "erase": [[x, y, w, h], ...] clears board rects of a neighbouring piece inside the rect;
+     "dark_key": n also clears near-black board pixels (max channel <= n) enclosed by a lamp halo;
+     "keep": "largest" keeps only the largest connected part (drops slivers of neighbours);
+     "knockout": "cool" makes bluish glass/sky pixels transparent (a day window becomes a frame
      the room's night exterior shows through); "derive": {"from": id, "op": "lid_fold", ...} builds a derivative
      from another piece instead of cutting (see derive()); "squash": f scales a floor decal's world height by f
      (rugs and runners seen at the oblique floor angle).
@@ -110,6 +114,15 @@ def matte_alpha(sub):
     return np.clip(rgb, 0, 255), alpha
 
 
+def matte_alpha_soft(sub):
+    """Clean RGBA boards with painted soft edges (Haven atmospheric layers: mist, cloud banks): keep the board's own
+    alpha as 0..1 (no hard key, so fine mist survives); colour under alpha 0 is zeroed. Use with "soft_alpha": true."""
+    rgb, a = sub[..., :3].copy(), sub[..., 3].astype(np.float32) / 255
+    a[a < 6 / 255] = 0
+    rgb[a == 0] = 0
+    return rgb, a
+
+
 def matte_luma(sub):
     """Light line art on a dark board (Evan's sketched hallucinations): alpha from brightness above the board,
     soft (0..1 float); colour becomes the paper-white line colour. Use with "soft_alpha": true."""
@@ -200,7 +213,7 @@ def relabel(im, d):
 def cut(piece, sheets):
     sh = sheets[piece['sheet']]
     mode = piece.get('matte') or sh['matte']
-    a = load(sh['path'], rgba=mode == 'alpha')
+    a = load(sh['path'], rgba=mode in ('alpha', 'alpha_soft'))
     x, y, w, h = piece['rect']
     pad = 0 if mode in ('none', 'skyfill') else PAD
     x0, y0 = max(0, x - pad), max(0, y - pad)
@@ -210,7 +223,18 @@ def cut(piece, sheets):
     elif mode == 'skyfill':
         rgb, alpha = matte_skyfill(sub, piece.get('tol', 10))
     else:
-        rgb, alpha = {'magenta': matte_magenta, 'none': matte_none, 'alpha': matte_alpha, 'luma': matte_luma, 'glow': matte_glow}[mode](sub)
+        rgb, alpha = {'magenta': matte_magenta, 'none': matte_none, 'alpha': matte_alpha, 'alpha_soft': matte_alpha_soft, 'luma': matte_luma, 'glow': matte_glow}[mode](sub)
+    for ex, ey, ew, eh in piece.get('erase', []):  # board rects of a neighbouring piece inside this rect
+        ys_, xs_ = np.mgrid[y0:y0 + alpha.shape[0], x0:x0 + alpha.shape[1]]
+        alpha = np.where((xs_ >= ex) & (xs_ < ex + ew) & (ys_ >= ey) & (ys_ < ey + eh), 0, alpha)
+    if piece.get('dark_key'):                    # enclosed board background inside a painted lamp halo (flood fill can't reach it)
+        alpha = alpha & (rgb.max(-1) > piece['dark_key'])
+    if piece.get('keep') == 'largest':           # only the largest part (2 px bridging): drops neighbours' slivers
+        solid = (alpha > 0.1) if alpha.dtype != bool else alpha
+        lab, n = ndi.label(ndi.binary_dilation(solid, iterations=2))
+        if n > 1:
+            big = 1 + int(np.argmax(ndi.sum(solid, lab, range(1, n + 1))))
+            alpha = np.where(lab == big, alpha, 0 if alpha.dtype != bool else False)
     if piece.get('knockout') == 'cool':
         alpha = knockout_cool(rgb, alpha)
     if mode == 'none':                            # exact rectangle, no padding
