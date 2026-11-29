@@ -63,10 +63,18 @@ outskirts → boulevard (optional viewpoint at x 515–665: sketch pose + line) 
   112 px cells (feet 56,108; heights 63/62/57/62) appended to `npc_atlas` as `a0-a3_<anim><n>`. Engine: 4-frame idle/talk/walk
   loops, a gesture frame at the start of every other line (`NPCGEST`), `wander` pacing for Kit.
 
+## Tim recovery pack (2026-11-28)
+- `Tim_Arkham_Park_Recovery.zip`: `l3_tim` is byte-identical to the integrated dialogue (live copy keeps the
+  `ichor_half_vial` id fix); Tim's placement (tim_apartment x 480, y 270, facing left) already matches. Still no Tim sprite
+  in any archive: he keeps the stand-in cell x3 (not one of the quest NPCs). README kept as `handoff_tim_recovery_README.md`.
+- Art: `art/source/2026-11-28_arkham_interior_asset_sheet_v1.png` and `..._arkham_district_tileset_v1.png`.
+  `tools/cut_env_pieces.py` cuts 23 pieces (`haven_ark_*`) into a strip below the kit atlas. Used for: worn sofa,
+  cluttered table + chair, armchair, dead plant, radiator, bin, shelf, painting, sconces, deco door and boarded window
+  (apartment); damaged lift doors, metal stair door, plant, radiator (lobby); grey-tower entrance and three closed
+  shopfronts (boulevard); empty planter and utility box (outskirts); Nessa's cabinet and the diagnostic terminal.
+- Library props in a graded room are now drawn with that room's grade, so they match the dim walls.
+
 ## Open
 - [CANON?] Tim's lines, his prices (20/12 Marks borrowed from the prologue dealer), the flyer wording and the chronology.
-- Art (Priority A): Tim idle/talk sheet (stand-in: npc cell `x3`), graffiti + flyer (+ close-up), grey tower facade
-  with one lit window, fog skyline (`todo_arkham_fog_skyline`). Priority B: worn pavers, lobby/apartment pieces,
-  sofa (stand-in: prop-board booth), cluttered table (stand-in: crates), empty planter and signpost.
-- A direct start from the menu has 0 Marks (no balance is authored), so the shop is only testable after a hand-over
-  with Marks or via the test probe.
+- Art still needed: Tim idle/talk sheet (stand-in: npc cell `x3`), graffiti + flyer (+ close-up), fog skyline
+  (`todo_arkham_fog_skyline`), worn pavers / interior floor tiles, mailboxes, empty signpost.

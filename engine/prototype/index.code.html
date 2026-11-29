@@ -2429,9 +2429,10 @@ function hInterior(g,F,w){const base=FT;
   if(F.shelf){const s=F.shelf;g.fillStyle='#3a3640';g.fillRect(s.x0,base-s.y,s.x1-s.x0,6);g.fillStyle='#c4984a';g.fillRect(s.x0,base-s.y,s.x1-s.x0,2);
     for(const it of F.shelf_items||[]){const f=HF(it.f);hBlit(g,it.f,Math.round(it.x-f.w/2),base-s.y-f.h)}}}
 // room grade (level JSON 'grade'): desaturate/darken the composed background, then a flat tint. Visual only.
+const PGR={};
 function hGrade(c,G){if(!G)return c;const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const g=o.getContext('2d');
   g.filter=`saturate(${G.saturate??1}) brightness(${G.brightness??1})`;g.drawImage(c,0,0);g.filter='none';
-  if(G.tint&&G.tint_alpha){g.globalAlpha=G.tint_alpha;g.fillStyle=G.tint;g.fillRect(0,0,o.width,o.height);g.globalAlpha=1}return o}
+  if(G.tint&&G.tint_alpha){g.globalAlpha=G.tint_alpha;g.globalCompositeOperation='source-atop';g.fillStyle=G.tint;g.fillRect(0,0,o.width,o.height);g.globalCompositeOperation='source-over';g.globalAlpha=1}return o}
 // code-drawn wall decals until their art exists (Level 3 notice wall)
 function hDecal(g,d){const x=d.x,b=FT-4,h=d.h||110,u=h/110;
   if(d.kind==='graffiti_hooded'){g.save();g.fillStyle='#141217';g.strokeStyle='#141217';g.lineCap='round';
@@ -2516,7 +2517,10 @@ function drawDayBg(k){const R=ROOMS[k],d=R.d,w=RW2(R),c=document.createElement('
   g.fillStyle='#2b2622';g.fillRect(0,FT+D,w,H-FT-D);g.fillStyle='#46403a';g.fillRect(0,FT+D,w,4);
   return c}
 const skyCache={};
-function drawProp(P){const m=P.m;if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env);hBlit(ctx,P.env,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
+function drawProp(P){const m=P.m;if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
+    // library props in a graded room share its grade (pre-graded once per frame name + grade)
+    if(G){const key=P.env+JSON.stringify(G);let c=PGR[key];if(!c){const b=document.createElement('canvas');b.width=f.w;b.height=f.h;hBlit(b.getContext('2d'),P.env,0,0);c=PGR[key]=hGrade(b,G)}ctx.drawImage(c,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
+    hBlit(ctx,P.env,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
   if(!PIM.complete)return;const by=sy(P.zf,0)-(m.lift||0);
   if(m.beacon){const on=Math.floor(t*3)%2;ctx.fillStyle=on?'rgba(255,150,40,.32)':'rgba(255,150,40,.1)';ctx.beginPath();ctx.arc(P.cx,by-P.sh+8,on?20:13,0,7);ctx.fill()}
   if(m.pole){ctx.fillStyle='#5b6168';ctx.fillRect(P.cx-3,by-m.pole,6,m.pole)}
