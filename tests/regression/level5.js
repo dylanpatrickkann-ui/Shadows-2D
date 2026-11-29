@@ -131,7 +131,9 @@
   { const sv = readSave(); ok('safe pre-session checkpoint in the group room', sv.cp.room === 'group_testing' && sv.flags.l5_group_entered && !sv.flags.l5_group_session_started, sv.cp); }
   said.length = 0; press('take_seat');
   let maxV = 0, sawVista = false, sawEvanPool = false, sawAlexPool = false, poses = new Set(), ends = 0, glow = false;
-  const fin = finish; finish = function () { ends++; return fin.apply(this, arguments); };
+  // Level 5 now hands over to Interlude I (2026-11-29): the probe stops at the handover so the study's own end state is checked
+  // here; the interlude and Level 6 have their own probe (level6.js).
+  const fin = finish; let handTo = null; finish = function () { ends++; handTo = S.nextLevel; running = false; };
   for (let i = 0; i < 60 * 90 && running; i++) {
     tick(); maxV = Math.max(maxV, PC.cur.vignette); if (p.pose) poses.add(p.pose.n);
     for (const e of PC.ents) { const f = e.sprite && HF(e.sprite); if (f && f.kind === 'vista') sawVista = true; if (f && f.pool === 'evan') sawEvanPool = true; if (f && f.pool === 'alex') sawAlexPool = true; if (e.kind === 'eye_glow' && e.npc === 'sadem_evan') glow = true; }
@@ -141,6 +143,7 @@
   ok('administration lines (doctor, impatient woman, dosage instructions)', has('Doctor: This evening we\'ll be conducting our first series of physiological tests. You\'ll shortly be receiving your promised dosage of ichor.') && has('Young woman: Hey, enough waiting around. Let\'s get that free shit.') && has(': Alex snickers.') && has('Doctor: And take the entire dose.'), said.slice(0, 5));
   ok('onset/collapse thoughts and narration in order; "Sleep." is last', ['Evan (thinking): Huh. That\'s nice.', 'Evan (thinking): Something\'s... different.', ': Voices become indistinct. Evan tries to steady himself. He reaches for the chair, misses, and falls.', 'Evan (thinking): Alex...', 'White-haired doctor: Sleep.'].every((s, i, a) => has(s) && (!i || said.indexOf(s) > said.indexOf(a[i - 1]))) && said[said.length - 1] === 'White-haired doctor: Sleep.', said.slice(-4));
   ok('level ends exactly once; fade to black owns the end', ends === 1 && !running && S.flags.l5_study_done && PC.fade && PC.fade.v >= .99, { ends });
+  ok('the level hands over to Interlude I on black (Level 5 end text is only the fallback)', handTo === 'interlude_01_blue_rose' && LEVEL === 'study', { handTo, LEVEL });
   ok('scripted exposure at full Sanity: no Sanity, HP, marks, items, XP, abilities or Awakening change', JSON.stringify(post) === JSON.stringify(pre), { pre, post });
   ok('perception: bounded vignette; Evan viewpoint art (shared + evan); Alex\'s pool never used', maxV > .3 && maxV <= .85 && sawVista && sawEvanPool && !sawAlexPool, { maxV, sawVista, sawEvanPool, sawAlexPool });
   ok('Evan: seated, drinks, weak, falls, floor', ['study_seat', 'study_drink', 'study_weak', 'study_fall', 'study_floor'].every(k => poses.has(k)), [...poses]);
@@ -152,7 +155,7 @@
   // ---------------------------------------------------------------- 9. reload from the pre-session checkpoint
   loadGame(); quiet(); said.length = 0; tick(30);
   ok('reload: group room, intro not replayed, no script/overlay/input lock', rk === 'group_testing' && !S.run && !dlg.length && !said.length && !(PC.fade && PC.fade.v > 0) && PC.cues.length === 0, { rk, said });
-  let ends2 = 0; { const f2 = finish; finish = function () { ends2++; return f2.apply(this, arguments); }; press('take_seat'); for (let i = 0; i < 60 * 90 && running; i++) tick(); finish = f2; }
+  let ends2 = 0; { const f2 = finish; finish = function () { ends2++; running = false; }; press('take_seat'); for (let i = 0; i < 60 * 90 && running; i++) tick(); finish = f2; }
   ok('replay after reload: one clean run to a single end', ends2 === 1 && said.filter(s => s === 'White-haired doctor: Sleep.').length === 1, { ends2 });
 
   // ---------------------------------------------------------------- 10. interview branches B/E/sign and C/F/read (each converges)

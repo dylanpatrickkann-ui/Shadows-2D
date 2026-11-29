@@ -1,0 +1,128 @@
+// Interlude I (The Blue Rose) + Level 6 opening probes (design/dialogues/interlude_01_blue_rose.md, design/levels/level6_infiltration.md,
+// handoff ACCEPTANCE_TESTS.md). Evaluated inside the engine's block scope (see harness.py). Returns {checks, info}.
+(() => {
+  const checks = [], info = {};
+  const ok = (name, cond, got) => checks.push({ name, ok: !!cond, got: cond ? undefined : JSON.parse(JSON.stringify(got === undefined ? null : got)) });
+  const DT = 1 / 60, said = [];
+  { const qb = queueBark; queueBark = (who, t) => { said.push((who === 'narrator' ? '' : who) + ': ' + t); qb(who, t); }; }
+  const quiet = () => { toast.t = 0; banner = 0; fade = 0; };
+  const clear = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} };
+  const tick = (n = 1) => { for (let i = 0; i < n; i++) { if (dlg.length) { const d = dlg[0]; if (!d._seen) { d._seen = 1; said.push((d.who || '') + ': ' + d.s); } pressed.use = 1; } step(DT); } };
+  const settle = (max = 9000) => { let n = 0; while ((S.run || dlg.length) && n < max && running) { tick(); n++; } if (running) tick(2); return n; };
+  const T = id => room.triggers.find(q => q.id === id);
+  const standIn = a => { for (let k = 0; k < 2; k++) for (let fx = .5; fx <= .95; fx += .05) for (const sx of [1, -1]) {
+      const X = a.x + a.w * (sx > 0 ? fx : 1 - fx), Y = a.y + a.h * (k ? .8 : .5); const x = jx(X), z = jz(Y); const [z0, z1] = zr();
+      if (z >= z0 && z <= z1 && !blocker(x, z, p.y)) { p.x = x; p.z = z; p.vx = p.vz = 0; return true; } } return false; };
+  const press = id => { const tr = T(id); if (!tr || !standIn(tr.area)) return false; step(DT); updTriggers(); if (!S.atInspect || S.atInspect.id !== id) return false; pressed.use = 1; step(DT); return true; };
+  const useDoor = id => { const ex = room.exits.find(e => e.id === id); standIn(ex.area); step(DT); updExits(0); if (S.atDoor !== ex) return false; pressed.use = 1; step(DT); quiet(); tick(3); return true; };
+  const pick = o => JSON.parse(JSON.stringify(o));
+  const ROSE_TURNS = ['Rose: Is the line secure?', 'Durran (phone): As secure as it can be.', 'Rose: Good enough, I guess. Were you able to get the staff passes?',
+    'Durran (phone): One.', "Rose: So I'm going in alone.", 'Durran (phone): If we hold off for a few days, we might be able to send in a team.',
+    "Rose: One or two might get by. A team? No. We'll all get ourselves killed.", 'Rose: One is perfect. I have the blueprints for the hospital.',
+    'Durran (phone): No disinfectant like sunlight, right?', "Rose: I take it you'll leave the pass at the usual drop?",
+    "Durran (phone): Yep. And you'll drop your evidence in your usual spot?", 'Rose: Of course. Take care of yourself.', 'Durran (phone): You, too.'];
+
+  try {
+  // ---------------------------------------------------------------- 1. Level 5 -> interlude handover with Evan/Alex state
+  clear(); HERO = 'evan'; begin('study'); quiet();
+  S.inv = [{ id: 'ichor_vial', name: 'Ichor vial', desc: '' }]; S.marks = 37; S.flags.l5_study_done = 1;
+  S.chars.alex = S.chars.alex || newChar('alex'); S.chars.evan.sanity = 81; S.chars.evan.xp = 12; CH().hp = p.hp;   // finish() records the leaving hero's HP
+  enter('group_testing'); pcFade({ to: 1 }); tick(3); CH().hp = p.hp;
+  const boys = pick({ inv: S.inv, marks: S.marks, evan: S.chars.evan, alex: S.chars.alex });   // snapshot at the handover (Sanity regenerates while Evan plays)
+  S.nextLevel = 'interlude_01_blue_rose'; finish(); tick(1);
+  ok('Level 5 ending on black hands over to the interlude, still black (no end screen)', LEVEL === 'interlude' && running && document.getElementById('end').hidden && PC.fade && PC.fade.v > .9, { LEVEL, v: PC.fade && PC.fade.v });
+  ok('control passes to Rose with her own party; Evan/Alex character state carried unchanged', HERO === 'rose' && S.party.join() === 'rose' && JSON.stringify(S.chars.evan) === JSON.stringify(boys.evan) && JSON.stringify(S.chars.alex) === JSON.stringify(boys.alex), { HERO, party: S.party });
+  ok('Evan/Alex inventory and marks stashed untouched; Rose starts with her own (empty)', S.inv.length === 0 && S.marks === 0 && JSON.stringify(S.rosters.main.inv) === JSON.stringify(boys.inv) && S.rosters.main.marks === 37, { inv: S.inv, rosters: S.rosters });
+  ok('cinematic level: HUD hidden, no attacks/powers/dash/board', LEVELS.interlude.cine && ['attack', 'offense', 'powers', 'dash', 'board'].every(k => S.dis.has(k)));
+
+  // ---------------------------------------------------------------- 2. the interlude plays once, verbatim, without control
+  said.length = 0; let x0 = null, minFade = 1, shots = new Set(), poses = new Set(), phoneShown = 0, durranActor = false, maxPhones = 0, moved = false;
+  const fin = finish; let ends = 0, handTo = null; finish = function () { ends++; handTo = S.nextLevel; return fin.apply(this, arguments); };
+  for (let i = 0; i < 60 * 120 && LEVEL === 'interlude'; i++) {
+    if (i === 40) { x0 = p.x; keys = { right: true }; pressed.attack = 1; }
+    if (i === 70) { keys = {}; moved = Math.abs(p.x - x0) > 2 || !!p.atk; }
+    tick(); shots.add(rk); if (p.pose) poses.add(p.pose.n); if (PC.fade) minFade = Math.min(minFade, PC.fade.v); else minFade = 0;
+    const ph = room.props.filter(P => P.env === 'burner_phone' && !P.hid); maxPhones = Math.max(maxPhones, ph.length); if (ph.length) phoneShown++;
+    durranActor = durranActor || npcsHere().some(n => /durran/i.test(n.sheet || n.name || ''));
+  }
+  finish = fin;
+  const turns = said.filter(s => /^(Rose|Durran \(phone\)): /.test(s));
+  ok('13 spoken turns, verbatim and in order (Rose\'s long turn split, words unchanged)', ROSE_TURNS.every((s, i, a) => turns.includes(s) && (!i || turns.indexOf(s) > turns.indexOf(a[i - 1]))) &&
+     turns.includes("Rose: I should be able to get in and out of the record rooms.") && turns.includes("Rose: And I'll see what evidence I can gather. About the ichor study. About the Project.") && turns.length === 15, turns);
+  ok('stage directions only where nothing animates them (ring, crackle, tap)', said.filter(s => s.startsWith(': ')).join('|') === ': Her burner phone rings.|: The line crackles.|: She considers it, fingers tapping a melody against the railing.', said.filter(s => s.startsWith(': ')));
+  ok('two shots: establishing bay, then the alcove', shots.has('haven_airship_bay') && shots.has('haven_dock_alcove'), [...shots]);
+  ok('Rose animations used: wind, phone answer/talk/listen/end, gesture, throw', ['wind', 'phone_answer', 'phone_talk', 'phone_listen', 'phone_end', 'gesture', 'phone_throw'].every(k => poses.has(k)), [...poses]);
+  ok('no control during the cinematic (input ignored, no attack)', !moved, { moved });
+  ok('phone thrown as ONE separate prop, shown only in flight, then gone', phoneShown > 20 && maxPhones === 1, { phoneShown, maxPhones });
+  ok('Durran is voice only (no actor)', !durranActor);
+  ok('ends exactly once, handing over to Level 6; one-time flag set', ends === 1 && handTo === 'level6_infiltration' && LEVEL === 'infil' && S.flags.int_blue_rose_done, { ends, handTo, LEVEL });
+  ok('no reward: Rose gained no items, marks or XP in the interlude', S.inv.length === 0 && S.marks === 0 && S.chars.rose.xp === 0, { inv: S.inv, marks: S.marks });
+
+  // ---------------------------------------------------------------- 3. Level 6 opening: station
+  tick(2);
+  ok('Rose starts at New Innsmouth Station, controlled, alone (no Alex)', rk === 'new_innsmouth_station' && HERO === 'rose' && S.party.join() === 'rose' && !npcsHere().some(n => n.id === 'alex'), { rk, HERO });
+  settle();
+  ok('arrival thought (proposed) and objective', said.includes("Rose (thinking): Alright, Durran. Let's see what you've got for me.") && S.goal === 'Retrieve the staff pass.' && S.flags.l6_arrived, S.goal);
+  ok('Evan/Alex stash still intact after the handover', JSON.stringify(S.rosters.main.inv) === JSON.stringify(boys.inv) && JSON.stringify(S.chars.evan) === JSON.stringify(boys.evan));
+  // attack restriction: every offensive entry point; movement/jump/dash/interact/utility intact
+  { const hp0 = p.hp; pressed.attack = 1; tick(2); const atk = !!p.atk; startAttack(0); const atk2 = !!p.atk;
+    const art = useArt(0), tog = toggleArt('anything'), as = assist('evan');
+    for (const k of ['art1', 'art2', 'toggle']) pressed[k] = 1; tick(2);
+    ok('attacks disabled: attack key, startAttack, Arts, toggles and assists all refused', !atk && !atk2 && !art && !tog && !as, { atk, atk2, art, tog, as });
+    const xs = p.x; keys = { right: true }; tick(20); keys = {}; const walked = p.x - xs > 10;
+    pressed.jump = 1; tick(1); const jumped = !p.on; tick(60);
+    const dx = p.x; startDash(1, 0); tick(10); const dashed = p.x - dx > 10;
+    const u = useUtility('lockpick'), u2 = useUtility('perfect_recall');
+    ok('movement, jump and dash remain; Lockpick still owned (handler open), others refused', walked && jumped && dashed && u.reason === 'no_handler' && u2.reason === 'not_owned', { walked, jumped, dashed, u, u2 });
+    ok('Rose\'s permanent data untouched (stats, trees, utilities)', CHARS.rose.base.attack === 6 && CHARS.rose.utilities.join() === 'lockpick' && CHARS.rose.trees.length === 3 && p.hp === hp0); }
+  ok('no return to the train', !room.exits.some(e => e.to_room === 'air_train'));
+
+  // ---------------------------------------------------------------- 4. shared New Innsmouth geometry (no drift)
+  { const geo = r => JSON.stringify({ w: r.w, jw: r.jw, cam: r.cam || null, bg: r.bg, props: r.props.map(P => [P.id, P.env, P.cx, P.zf, P.elev, P.layer]), spawns: r.spawns, light: r.lightCfg });
+    const a = LEVELS.study.rooms, b = LEVELS.infil.rooms;
+    ok('station and plaza geometry identical to Level 5 (one layout source)', geo(a.new_innsmouth_station) === geo(b.new_innsmouth_station) && geo(a.medical_plaza) === geo(b.medical_plaza));
+    const bin5 = a.medical_plaza.props.find(P => P.id === 'pz_bin'), bin6 = b.medical_plaza.props.find(P => P.id === 'pz_bin');
+    ok('pz_bin is the same ra_bin at x 225, y 221.36 in both levels', bin5 && bin6 && bin6.env === 'ra_bin' && bin6.jxp === 225 && bin6.jyp === 221.36 && bin5.cx === bin6.cx && bin5.zf === bin6.zf, bin6 && [bin6.jxp, bin6.jyp]); }
+
+  // ---------------------------------------------------------------- 5. plaza: the dead drop
+  useDoor('to_plaza'); settle();
+  ok('plaza: no Alex, no study triggers', rk === 'medical_plaza' && !npcsHere().some(n => n.id === 'alex') && !room.triggers.some(t => /^obs_|annex_entrance/.test(t.id)));
+  said.length = 0; press('hospital_doors_no_pass'); settle();
+  ok('hospital doors before the pass: a nudge, nothing else', said.includes("rose: Not without Durran's pass.") && !S.flags.l6_opening_done, said);
+  said.length = 0; press('dead_drop'); let retrieve = false; for (let i = 0; i < 600 && (S.run || dlg.length); i++) { tick(); retrieve = retrieve || (p.pose && p.pose.n === 'retrieve'); } tick(2);
+  const passes = () => S.inv.filter(i => i.id === 'staff_pass').length;
+  ok('staff pass from the same bin: retrieve pose, "Perfect.", one pass, objective -> hospital', retrieve && said.includes('Rose: Perfect.') && passes() === 1 && S.flags.l6_staff_pass_found && S.goal === 'Enter the hospital.', { retrieve, said, inv: S.inv });
+  ok('the pass is in Rose\'s roster only (Evan/Alex stash unchanged)', !S.rosters.main.inv.some(i => i.id === 'staff_pass'));
+  said.length = 0; press('dead_drop_empty'); settle(); press('dead_drop_empty'); settle();
+  ok('repeat look: "Nothing else in there.", no second pass', passes() === 1 && said.includes('rose: Nothing else in there.'), { n: passes(), said });
+  { const sv = readSave(); loadGame(); quiet(); tick(5);
+    ok('reload after pickup: pass and flag kept, Rose controlled, no script/input lock, no duplicate', LEVEL === 'infil' && HERO === 'rose' && passes() === 1 && S.flags.l6_staff_pass_found && !S.run && !dlg.length && sv.rosters && sv.rosters.main, { LEVEL, HERO, n: passes() });
+    press('dead_drop'); settle(); ok('after reload the drop cannot grant again', passes() === 1); }
+  { let ends2 = 0; const f = finish; finish = function () { ends2++; return f.apply(this, arguments); }; said.length = 0; press('hospital_doors'); settle(); finish = f;
+    ok('hospital doors with the pass: clearly marked development boundary, single end', ends2 === 1 && !running && said.some(s => /Development boundary/.test(s)) && /development boundary/i.test(document.getElementById('endh').textContent), { ends2 }); }
+
+  // ---------------------------------------------------------------- 6. direct start, reload mid-interlude, Evan's optional look
+  clear(); HERO = 'rose'; begin('interlude'); quiet(); tick(200);
+  { const sv = readSave(); ok('direct start works; interlude checkpoints on black at its start', LEVEL === 'interlude' && sv && sv.level === 'interlude_01_blue_rose' && !sv.flags.int_blue_rose_done, sv && sv.level); }
+  loadGame(); quiet(); tick(5);
+  ok('reload mid-interlude: replays from its first shot, never stuck', LEVEL === 'interlude' && !!S.run && rk === 'haven_airship_bay');
+  for (let i = 0; i < 60 * 120 && LEVEL === 'interlude'; i++) tick();
+  ok('...and still reaches Level 6 once', LEVEL === 'infil' && HERO === 'rose');
+  clear(); HERO = 'rose'; begin('infil'); quiet(); tick(2);
+  ok('direct start of Level 6 (test entry): Rose at the station, empty roster', LEVEL === 'infil' && rk === 'new_innsmouth_station' && HERO === 'rose' && S.inv.length === 0);
+
+  clear(); HERO = 'evan'; begin('study'); quiet(); for (const f of ['l5_train_call_done', 'l5_train_arrived']) S.flags[f] = 1; enter('medical_plaza'); tick(2);
+  { const inv0 = JSON.stringify(S.inv), fl0 = Object.keys(S.flags).sort().join(); said.length = 0;
+    const t = T('obs_staff_pass'); ok('Level 5: the bin look is optional (interact only, never on enter)', t && t.on === 'interact' && !t.fired);
+    press('obs_staff_pass'); settle();
+    ok('Level 5: Evan notices the pass and leaves it (two thoughts)', said.join('|') === 'Evan (thinking): Huh. Some medical pass or whatever.|Evan (thinking): None of my business.', said);
+    ok('Level 5: no item, flag, objective or inventory change', JSON.stringify(S.inv) === inv0 && Object.keys(S.flags).sort().join() === fl0, { inv: S.inv });
+    said.length = 0; press('obs_staff_pass'); settle(); ok('Level 5: one-shot', !said.length, said);
+    standIn(T('obs_directory').area); step(DT); updTriggers(); const dirOk = S.atInspect && S.atInspect.id === 'obs_directory';
+    standIn(T('obs_airship').area); step(DT); updTriggers(); const airOk = S.atInspect && S.atInspect.id === 'obs_airship';
+    ok('Level 5: directory and airship looks still reachable and unambiguous', dirOk && airOk); }
+  info.l6_draw_ms = (() => { HERO = 'rose'; begin('infil'); enter('medical_plaza'); const a = []; for (let i = 0; i < 20; i++) { const t0 = performance.now(); draw(); a.push(performance.now() - t0); } a.sort((x, y) => x - y); return +a[10].toFixed(2); })();
+  } catch (e) { checks.push({ name: 'probe crashed: ' + e.message, ok: false, got: String(e.stack).slice(0, 400) }); }
+  clear();
+  return { checks, info };
+})()
