@@ -195,7 +195,11 @@ plaza = {"id": "medical_plaza", "name": "New Innsmouth Medical School plaza", "s
    obs("obs_mural", (596, 0, 636, 14), "l5_obs_mural"),
    obs("obs_drone", (448, 30, 494, 50), "l5_obs_drone"),
    obs("obs_directory", (330, 0, 372, 18), "l5_obs_directory"),
-   obs("obs_airship", (280, 0, 326, 14), "l5_obs_airship")],
+   obs("obs_airship", (280, 0, 326, 14), "l5_obs_airship"),
+   obs("obs_staff_pass", (312, 40, 350, 60), "l5_obs_staff_pass",
+       notes="Optional one-shot look into the plaza bin (pz_bin): Evan notices a medical pass and leaves it. No item, flag for Level 6, "
+             "objective or inventory change; Rose's pickup in Level 6 never depends on it. Box sits in front of the bin, clear of the "
+             "directory (z 0-18) and airship (z 0-14) boxes.")],
  "exits": [{"id": "to_lobby", "kind": "door", "area": area(530, 0, 590, 8), "to_room": "research_lobby", "to_spawn": "from_plaza",
             "locked_if": NF("l5_plaza_entrance_done"), "locked_bark": "..."},
            {"id": "to_station", "area": area(0, 0, 10, 60), "to_room": "new_innsmouth_station", "to_spawn": "from_plaza"}],
@@ -367,7 +371,10 @@ session = [
    {"set_flag": "l5_sadem_at_evan"}, {"wait": .5}, say("l5_group_approach_a"),
    npc_anim("sadem_evan", "lean"), {"intrusion": {"kind": "eye_glow", "npc": "sadem_evan", "alpha": .9, "id": "sadem_eyes"}}, {"wait": .6},
    say("l5_group_approach_b"), {"wait": .4}, say("l5_sleep"),
-   {"fade": {"to": 1, "duration": 2.4}}, {"wait": 2.6}, {"perception_clear": "all"}, {"set_flag": "l5_study_done"}, {"end_level": True}]
+   {"fade": {"to": 1, "duration": 2.4}}, {"wait": 2.6}, {"perception_clear": "all"}, {"set_flag": "l5_study_done"},
+   # hand over on black to Interlude I (tools/layout_level6.py); the fade stays black across the handover. Level 5's "end" text stays
+   # the fallback if the interlude is ever missing from a build.
+   {"end_level": "interlude_01_blue_rose"}]
 group = {"id": "group_testing", "name": "Group testing room", "style": {"d": "kit", "grid": [7, 0]},
  "size": {"w": J(W), "h": 360}, "floor": {"top": 190, "bottom": FY(D), "tile": "clinic_floor_tile_b"},
  "camera": cam("fixed", 2, W, WALL, D, notes="Fixed 2x so all thirteen participants and the three observers stay in view (480 x 192 engine px)."),
@@ -488,6 +495,10 @@ D = [
  one("l5_obs_mural", "new_innsmouth", "evan", "I wonder how long something like this takes to make.", "Plaza: mural"),
  one("l5_obs_drone", "new_innsmouth", "alex", "Little dude's probably got a better work ethic than me.", "Plaza: drone"),
  one("l5_obs_directory", "new_innsmouth", "evan", "Clinical research annex. This way.", "Plaza: directory"),
+ dlg("l5_obs_staff_pass", "Plaza: the bin (staff pass foreshadowing)", SP, chain([
+   ("evan_thought", ["Huh. Some medical pass or whatever."]),
+   ("evan_thought", ["None of my business."])]),
+   notes="Author-directed addition 2026-11-29 (section 'Staff pass foreshadowing'). Optional one-shot; no pickup, no item, no Level 6 flag.", src="new_innsmouth"),
  one("l5_obs_airship", "new_innsmouth", "alex", "Man, I'd love to get my hands on one of those engines.", "Plaza: airship",
      notes="Optional one-shot; anchored to the airship placed in the plaza sky."),
  dlg("l5_plaza_alex", "Plaza: is this a sting?", SP, {

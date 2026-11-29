@@ -1,0 +1,976 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "interlude_01_blue_rose",
+ "title": "Interlude: The Blue Rose",
+ "order": "5.5",
+ "status": "draft",
+ "summary": "After the study's 'Sleep', Haven's lower docks: Rose takes Durran's call, learns there is one staff pass, and throws the burner phone into the clouds.",
+ "goal": null,
+ "player": {
+  "party": [
+   "rose"
+  ],
+  "roster": "rose",
+  "start_room": "haven_airship_bay",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ],
+  "hud": false
+ },
+ "end": {
+  "title": "Interlude complete",
+  "text": "(Fallback only: the interlude hands over to Level 6.)"
+ },
+ "notes": "Non-interactive story beat (design/dialogues/interlude_01_blue_rose.md, dialogue verbatim). Separate roster 'rose': Evan and Alex's inventory and marks are stashed untouched and their character state carries through unchanged. No movement, combat, choices, rewards or items.",
+ "rooms": [
+  {
+   "id": "haven_airship_bay",
+   "name": "Haven, lower district: airship bay",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 381.82,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 230.91
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 49.55,
+     "w": 327.27,
+     "h": 182.72
+    },
+    "outside_fill": "#07060c",
+    "center": {
+     "x": 163.64,
+     "y": 140.23
+    },
+    "notes": "Establishing shot. Fixed 2x over the left 480 engine px; Rose waits off frame (alcove) at x 540."
+   },
+   "lighting": {
+    "ambient": "#56607e",
+    "sources": [
+     {
+      "id": "dock_lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 81.82,
+      "color": "#ffcf8a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "lamp_0"
+     },
+     {
+      "id": "dock_lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 81.82,
+      "color": "#ffcf8a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "lamp_1"
+     },
+     {
+      "id": "beacon_glow",
+      "at": {
+       "x": 308.18,
+       "y": 194.09,
+       "h": 20.45
+      },
+      "radius": 30.0,
+      "color": "#ffb060",
+      "intensity": 0.4,
+      "falloff": "smooth"
+     },
+     {
+      "id": "ship_running_lights",
+      "at": {
+       "x": 225.0,
+       "y": 169.55,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#8fe8ff",
+      "intensity": 0.25,
+      "falloff": "smooth",
+      "notes": "cyan Aetheric propulsion spill under the hull (unrelated to ichor, which is always red)"
+     }
+    ],
+    "notes": "Late-night continuity from Level 5 (the boards' sunset is not canon time): cool ambient air, warm local industrial lamps, cyan propulsion."
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "No travel: the dock is still. Only own-velocity drift (clouds, mist, distant generic airships), JSON px/s, slow and chosen by eye."
+   },
+   "spawns": {
+    "start": {
+     "x": 368.18,
+     "y": 210.45
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 381.82,
+      "h": 140.45
+     },
+     "sprite": "px_city_distant",
+     "sprite_drop": -27.27
+    },
+    {
+     "sprite": "district_float_large",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 12.27,
+      "y": 127.27
+     }
+    },
+    {
+     "sprite": "district_float_medium",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 109.55
+     }
+    },
+    {
+     "sprite": "district_float_small_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 158.18,
+      "y": 87.73
+     }
+    },
+    {
+     "sprite": "airship_far_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 87.73
+     },
+     "motion": {
+      "id": "airships_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      },
+      "gap": 380,
+      "initial_phase": 120
+     }
+    },
+    {
+     "sprite": "airship_far_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 72.73
+     },
+     "motion": {
+      "id": "airships_far_2",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 520,
+      "initial_phase": 40
+     }
+    },
+    {
+     "sprite": "cloud_bank_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 158.64
+     },
+     "motion": {
+      "id": "clouds_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -2,
+       "y": 0
+      },
+      "gap": 60,
+      "initial_phase": 0,
+      "alpha": 0.85
+     }
+    },
+    {
+     "sprite": "dock_skyline_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 170.45,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "sky_walkway_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 13.64,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "mist_ribbon_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 177.73
+     },
+     "motion": {
+      "id": "mist_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 40,
+      "initial_phase": 0,
+      "alpha": 0.7
+     }
+    },
+    {
+     "sprite": "blue_rose_side",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 114.55,
+      "y": 142.27
+     },
+     "notes": "the Blue Rose hangs at her mooring (exterior only); gentle idle motion not added (no bob system)"
+    },
+    {
+     "sprite": "district_underside_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 116.36
+     },
+     "notes": "the district plate overhead: fixed architecture, not a drifting cloud"
+    },
+    {
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "dock_tile_plate",
+     "atlas": "haven_dock_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "pillar_a",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 15.0,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "pillar_b",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 320.45,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "gantry",
+     "sprite": "dock_gantry",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 170.45,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "mooring gantry next to the ship"
+    },
+    {
+     "id": "lamp_0",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 70.91,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lamp_1",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 259.09,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "banner_rose",
+     "sprite": "banner_blue_rose",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 293.18,
+      "y": 153.18
+     },
+     "solid": false,
+     "notes": "Blue Rose-specific marking at her berth"
+    },
+    {
+     "id": "sign_b4",
+     "sprite": "dock_sign_b4",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.27,
+      "y": 142.27
+     },
+     "solid": false
+    },
+    {
+     "id": "crates_a",
+     "sprite": "crate_wood_stack",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 40.91,
+      "y": 205.0
+     },
+     "solid": true,
+     "footprint": {
+      "x": 27.27,
+      "y": 196.82,
+      "w": 27.27,
+      "h": 8.18
+     },
+     "height": 27.27
+    },
+    {
+     "id": "crate_rose",
+     "sprite": "crate_blue_rose",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 199.55
+     },
+     "solid": true,
+     "footprint": {
+      "x": 178.64,
+      "y": 194.09,
+      "w": 51.82,
+      "h": 5.45
+     },
+     "height": 20.45,
+     "notes": "Blue Rose marked cargo; contents unspecified"
+    },
+    {
+     "id": "cart",
+     "sprite": "freight_cart",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 285.0,
+      "y": 220.0
+     },
+     "solid": true,
+     "footprint": {
+      "x": 267.27,
+      "y": 214.55,
+      "w": 35.45,
+      "h": 5.45
+     },
+     "height": 20.45
+    },
+    {
+     "id": "barrel_a",
+     "sprite": "barrel_metal",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 19.09,
+      "y": 225.45
+     },
+     "solid": false
+    },
+    {
+     "id": "bollard_a",
+     "sprite": "dock_bollard",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 320.45,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "beacon",
+     "sprite": "dock_beacon",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 308.18,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "case_a",
+     "sprite": "case_metal_small",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 55.91,
+      "y": 210.45
+     },
+     "solid": false
+    },
+    {
+     "id": "winch",
+     "sprite": "dock_winch",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 140.45,
+      "y": 194.09
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "worker_manifest",
+     "character": "dock_clipboard_cap",
+     "name": "Dockworker",
+     "pos": {
+      "x": 150.0,
+      "y": 210.45
+     },
+     "facing": "right",
+     "anim": "manifest"
+    },
+    {
+     "id": "worker_signal",
+     "character": "dock_strongman",
+     "name": "Dockworker",
+     "pos": {
+      "x": 240.0,
+      "y": 205.0
+     },
+     "facing": "left",
+     "anim": "signal"
+    },
+    {
+     "id": "worker_controls",
+     "character": "dock_blonde_tablet",
+     "name": "Dockworker",
+     "pos": {
+      "x": 114.55,
+      "y": 196.82
+     },
+     "facing": "right",
+     "anim": "controls"
+    },
+    {
+     "id": "worker_carry",
+     "character": "dock_redhead_goggles",
+     "name": "Dockworker",
+     "pos": {
+      "x": 81.82,
+      "y": 221.36
+     },
+     "facing": "right",
+     "anim": "idle",
+     "walk_anim": "carry",
+     "wander": 70
+    },
+    {
+     "id": "worker_walk",
+     "character": "dock_bob_cap",
+     "name": "Dockworker",
+     "pos": {
+      "x": 204.55,
+      "y": 226.82
+     },
+     "facing": "left",
+     "wander": 60
+    },
+    {
+     "id": "worker_rest",
+     "character": "dock_goggles_ponytail",
+     "name": "Dockworker",
+     "pos": {
+      "x": 320.45,
+      "y": 217.27
+     },
+     "facing": "left",
+     "anim": "rest"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "interlude",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 340.91,
+      "y": 190.0,
+      "w": 40.91,
+      "h": 40.91
+     },
+     "if": {
+      "not_flag": "int_blue_rose_done"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0
+         }
+        },
+        {
+         "checkpoint": true
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 2.2
+         }
+        },
+        {
+         "wait": 5.4
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 1.0
+         }
+        },
+        {
+         "wait": 1.1
+        },
+        {
+         "go": {
+          "room": "haven_dock_alcove",
+          "spawn": "rail"
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "pose": {
+          "name": "wind",
+          "live": true
+         }
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 1.4
+         }
+        },
+        {
+         "wait": 2.6
+        },
+        {
+         "say": "int_blue_rose_call"
+        },
+        {
+         "pose": {
+          "name": "phone_throw",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.42
+        },
+        {
+         "prop_move": {
+          "id": "phone",
+          "x": 216.82,
+          "y": 196.82,
+          "h": -102.27,
+          "t": 2.4,
+          "ease": "fall",
+          "arc": 17.73,
+          "spin": 4,
+          "fade_from": 0.55,
+          "hide": true
+         }
+        },
+        {
+         "wait": 1.4
+        },
+        {
+         "pose": {
+          "name": "wind",
+          "live": true
+         }
+        },
+        {
+         "wait": 1.6
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 1.8
+         }
+        },
+        {
+         "wait": 2.0
+        },
+        {
+         "set_flag": "int_blue_rose_done"
+        },
+        {
+         "end_level": "level6_infiltration"
+        }
+       ]
+      }
+     ],
+     "notes": "The whole interlude is one script (input off throughout; scripts are never saved). The checkpoint at the start (on black) makes a reload replay the interlude from its first shot, never the study and never a locked half-script."
+    }
+   ],
+   "exits": [],
+   "notes": "Interlude I, shot 1 (design/dialogues/interlude_01_blue_rose.md). Generic dock kit + Blue Rose exterior; dockworkers are ambient background actors (no dialogue, no tasks simulated). No cargo contents, district name or ship facts."
+  },
+  {
+   "id": "haven_dock_alcove",
+   "name": "Haven, lower district: a private alcove",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 218.18,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 245.91,
+    "notes": "deep band only so the view reaches the open air under the ledge; tiles stop at depth 40"
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 121.82,
+     "w": 218.18,
+     "h": 124.09
+    },
+    "outside_fill": "#07060c",
+    "notes": "Closer view of Rose at the ledge rail. View spans 100 px above to 82 px below the floor line so Rose stands in the upper 60% and the dialogue box never covers her; the open air under the ledge shows the clouds below."
+   },
+   "lighting": {
+    "ambient": "#5a6282",
+    "sources": [
+     {
+      "id": "alcove_lamp",
+      "at": {
+       "x": 27.27,
+       "y": 190.0,
+       "h": 47.73
+      },
+      "radius": 81.82,
+      "color": "#ffcf8a",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "notes": "warm spill from a lamp just off frame (left)"
+     }
+    ],
+    "notes": "Out of the camera network's sight: one warm spill, cool night air."
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "Drift only (clouds below, mist, a far airship). Never covers Rose or the dialogue box."
+   },
+   "spawns": {
+    "rail": {
+     "x": 140.45,
+     "y": 194.09
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 244.55
+     },
+     "size": {
+      "w": 218.18,
+      "h": 148.64
+     }
+    },
+    {
+     "sprite": "district_float_small_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 143.18,
+      "y": 124.55
+     }
+    },
+    {
+     "sprite": "district_float_medium",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 2.73,
+      "y": 154.55
+     }
+    },
+    {
+     "sprite": "airship_far_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 116.36
+     },
+     "motion": {
+      "id": "airship_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -4,
+       "y": 0
+      },
+      "gap": 420,
+      "initial_phase": 200
+     }
+    },
+    {
+     "sprite": "blue_rose_side_far",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 54.55,
+      "y": 140.91
+     },
+     "notes": "the Blue Rose, hanging against the sky beyond the dock"
+    },
+    {
+     "sprite": "cloud_bank_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 194.09
+     },
+     "motion": {
+      "id": "clouds_below",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -3,
+       "y": 0
+      },
+      "gap": 40,
+      "initial_phase": 0
+     }
+    },
+    {
+     "sprite": "cloud_bank_e",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 213.18
+     },
+     "motion": {
+      "id": "clouds_below_2",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 4,
+       "y": 0
+      },
+      "gap": 60,
+      "initial_phase": 130
+     }
+    },
+    {
+     "sprite": "mist_bank_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 224.09
+     },
+     "motion": {
+      "id": "mist_below",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -2,
+       "y": 0
+      },
+      "gap": 30,
+      "initial_phase": 0,
+      "alpha": 0.9
+     }
+    },
+    {
+     "sprite": "district_underside_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 149.09
+     },
+     "notes": "the blooming plate of the district above"
+    },
+    {
+     "sprite": "dock_tile_plate",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 196.14
+     },
+     "repeat_x": true,
+     "to_x": 170.45
+    },
+    {
+     "sprite": "dock_tile_plate",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 217.27
+     },
+     "repeat_x": true,
+     "to_x": 170.45
+    },
+    {
+     "sprite": "dock_truss_beam",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 88.64,
+      "y": 217.27
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "rail_0",
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 26.59,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "rail_1",
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 79.77,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "rail_2",
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 132.95,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "post",
+     "sprite": "dock_bracket",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 174.55,
+      "y": 217.27
+     },
+     "solid": false,
+     "notes": "ledge end support (decor)"
+    },
+    {
+     "id": "phone",
+     "sprite": "burner_phone",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 147.27,
+      "y": 193.41
+     },
+     "solid": false,
+     "elev": 27.27,
+     "hidden": true,
+     "notes": "the burner phone once thrown: shown and flown by the script's prop_move, then hidden (separate prop; never two phones)"
+    },
+    {
+     "id": "mist_front",
+     "sprite": "cloud_wisp_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 210.45
+     },
+     "solid": false,
+     "elev": -40.91,
+     "notes": "foreground wisp below the ledge: the phone disappears behind it"
+    }
+   ],
+   "npcs": [],
+   "triggers": [],
+   "exits": [],
+   "notes": "Interlude I, shot 2. Rose stands at the rail (scene railing; the board's railing composites are not used). Durran is voice only."
+  }
+ ]
+}

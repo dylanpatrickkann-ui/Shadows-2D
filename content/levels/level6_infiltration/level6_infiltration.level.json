@@ -1,0 +1,1181 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "level6_infiltration",
+ "title": "Level 6: Infiltration (opening)",
+ "order": "6",
+ "status": "draft",
+ "summary": "Rose returns to New Innsmouth Station, collects Durran's staff pass from the plaza dead drop and heads for the hospital. Opening slice only.",
+ "goal": "Retrieve the staff pass.",
+ "player": {
+  "party": [
+   "rose"
+  ],
+  "roster": "rose",
+  "start_room": "new_innsmouth_station",
+  "start_spawn": "from_train",
+  "goal_room": "medical_plaza",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "powers"
+  ]
+ },
+ "end": {
+  "title": "Level 6: development boundary",
+  "text": "Rose has Durran's staff pass and is at the hospital doors. The infiltration itself (route, stealth, Lockpick, records, evidence, outcome) is not designed yet. This is a test slice, not the finished level."
+ },
+ "notes": "Opening slice (design/levels/level6_infiltration.md). Attacks and every offensive input are disabled for the level ('offense'); movement, jump, dash, interact and utilities stay (Lockpick has no handler yet, design/levels/level6_lockpick_stealth_proposal.md). Rose's own roster: the staff pass never enters Evan/Alex's inventory. No Alex, study triggers, powers, Sanity or rewards.",
+ "rooms": [
+  {
+   "id": "new_innsmouth_station",
+   "size": {
+    "w": 381.82,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 225.45,
+    "tile": "st_tile_b"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 102.73,
+     "w": 381.82,
+     "h": 124.08
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 560 wide, open back with the night city, floor depth 52."
+   },
+   "lighting": {
+    "ambient": "#5a6488",
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 58.64
+      },
+      "radius": 75.0,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "st_lamp_0"
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 58.64
+      },
+      "radius": 75.0,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "st_lamp_1"
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 58.64
+      },
+      "radius": 75.0,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "st_lamp_2"
+     },
+     {
+      "id": "lamp_3",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 58.64
+      },
+      "radius": 75.0,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "st_lamp_3"
+     },
+     {
+      "id": "kiosk_glow",
+      "at": {
+       "x": 320.45,
+       "y": 191.36,
+       "h": 20.45
+      },
+      "radius": 31.36,
+      "color": "#8fe0ff",
+      "intensity": 0.35,
+      "falloff": "smooth"
+     },
+     {
+      "id": "board_glow",
+      "at": {
+       "x": 204.55,
+       "y": 190.68,
+       "h": 47.73
+      },
+      "radius": 34.09,
+      "color": "#ffe3a8",
+      "intensity": 0.3,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "Night exterior: cool ambient, warm platform lamps (local pools), cyan kiosk spill. Sky is a separate layer."
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 381.82,
+      "h": 87.27
+     },
+     "sprite": "px_city_distant",
+     "sprite_drop": -20.45
+    },
+    {
+     "sprite": "px_city_mid",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 188.64
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "px_transit_near",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 195.45
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "st_railing_a",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "st_canopy",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 145.0
+     }
+    },
+    {
+     "sprite": "st_canopy",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 98.18,
+      "y": 145.0
+     }
+    },
+    {
+     "sprite": "st_canopy",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 196.36,
+      "y": 145.0
+     }
+    },
+    {
+     "sprite": "st_canopy",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 294.55,
+      "y": 145.0
+     }
+    },
+    {
+     "sprite": "st_tile_b",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "st_parked_train",
+     "sprite": "air_train_car_exterior",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.27,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "the car they arrived in, parked at the platform behind them (background)"
+    },
+    {
+     "id": "st_lamp_0",
+     "sprite": "st_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 27.27,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "st_lamp_1",
+     "sprite": "st_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 173.86,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "st_lamp_2",
+     "sprite": "st_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 262.5,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "st_lamp_3",
+     "sprite": "st_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 364.77,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "st_sign_station",
+     "sprite": "st_sign_new_innsmouth",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 218.18,
+      "y": 142.27
+     },
+     "solid": false
+    },
+    {
+     "id": "st_departures",
+     "sprite": "st_departures",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 194.09
+     },
+     "solid": false,
+     "notes": "derived board: Haven destinations only (Arkham Park, Market Row, City Centre)"
+    },
+    {
+     "id": "st_route_map",
+     "sprite": "st_route_map",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 260.45,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "st_bench_a",
+     "sprite": "st_bench",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 155.45,
+      "y": 195.45
+     },
+     "solid": true,
+     "footprint": {
+      "x": 136.36,
+      "y": 191.36,
+      "w": 38.18,
+      "h": 4.09
+     },
+     "height": 9.55
+    },
+    {
+     "id": "st_planter_a",
+     "sprite": "st_planter",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 189.55,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "st_kiosk",
+     "sprite": "st_kiosk_ticket",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 308.18,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 300.0,
+      "y": 190.0,
+      "w": 17.05,
+      "h": 4.09
+     },
+     "height": 27.27
+    },
+    {
+     "id": "st_vending",
+     "sprite": "st_vending",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 328.64,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 319.09,
+      "y": 190.0,
+      "w": 19.77,
+      "h": 4.09
+     },
+     "height": 27.27
+    },
+    {
+     "id": "st_bin",
+     "sprite": "st_bin",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 285.0,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "st_banner_a",
+     "sprite": "st_banner",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 238.64,
+      "y": 192.05
+     },
+     "solid": false
+    },
+    {
+     "id": "st_stairs_down",
+     "sprite": "st_stairs",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 365.45,
+      "y": 198.18
+     },
+     "solid": false,
+     "notes": "stairs down to the plaza (exit)"
+    },
+    {
+     "id": "st_wayfinding",
+     "sprite": "st_signs_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 300.0,
+      "y": 154.55
+     },
+     "solid": false
+    }
+   ],
+   "spawns": {
+    "from_train": {
+     "x": 102.27,
+     "y": 210.45
+    },
+    "from_plaza": {
+     "x": 354.55,
+     "y": 210.45
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "name": "New Innsmouth Station",
+   "npcs": [
+    {
+     "id": "platform_waiting",
+     "character": "phone_girl",
+     "name": "Commuter",
+     "pos": {
+      "x": 145.91,
+      "y": 207.73
+     },
+     "facing": "right"
+    },
+    {
+     "id": "platform_walker",
+     "character": "white_cap_guy",
+     "name": "Commuter",
+     "pos": {
+      "x": 279.55,
+      "y": 213.18
+     },
+     "facing": "left",
+     "wander": 40
+    }
+   ],
+   "triggers": [
+    {
+     "id": "rose_arrives",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 68.18,
+      "y": 190.0,
+      "w": 68.18,
+      "h": 35.45
+     },
+     "if": {
+      "not_flag": "l6_arrived"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "right"
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "say": "l6_station_arrival"
+        },
+        {
+         "set_flag": "l6_arrived"
+        },
+        {
+         "objective": "Retrieve the staff pass."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_plaza",
+     "area": {
+      "x": 354.55,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 35.45
+     },
+     "to_room": "medical_plaza",
+     "to_spawn": "from_station"
+    }
+   ],
+   "notes": "SHARED GEOMETRY: size/floor/camera/lighting/background/props/spawns copied verbatim from Level 5 (tools/layout_level5.py `station`) by tools/layout_level6.py. Level 6 owns only NPCs (ambient commuters; no Alex), triggers and exits (no return to the train)."
+  },
+  {
+   "id": "medical_plaza",
+   "size": {
+    "w": 436.36,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 230.91,
+    "tile": "ra_tile_plaza"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 49.55,
+     "w": 436.36,
+     "h": 182.72
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 640 wide, sky to 206, floor depth 60. 2x: the establishing exterior shows the whole campus height."
+   },
+   "lighting": {
+    "ambient": "#4e5878",
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 61.36
+      },
+      "radius": 81.82,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "pz_lamp_0"
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 61.36
+      },
+      "radius": 81.82,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "pz_lamp_1"
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 61.36
+      },
+      "radius": 81.82,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "pz_lamp_2"
+     },
+     {
+      "id": "lamp_3",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 61.36
+      },
+      "radius": 81.82,
+      "color": "#ffd49a",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "pz_lamp_3"
+     },
+     {
+      "id": "annex_lobby",
+      "at": {
+       "x": 379.09,
+       "y": 191.36,
+       "h": 27.27
+      },
+      "radius": 75.0,
+      "color": "#ffe6b8",
+      "intensity": 0.8,
+      "falloff": "smooth",
+      "notes": "warm lobby light through the glass entrance"
+     },
+     {
+      "id": "school_windows",
+      "at": {
+       "x": 102.27,
+       "y": 176.36,
+       "h": 47.73
+      },
+      "radius": 102.27,
+      "color": "#ffd898",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "notes": "lit windows on the classical school, far side of the plaza"
+     },
+     {
+      "id": "kiosk_glow",
+      "at": {
+       "x": 270.0,
+       "y": 192.73,
+       "h": 27.27
+      },
+      "radius": 27.27,
+      "color": "#8fe0ff",
+      "intensity": 0.3,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "Night campus: cool ambient over neutral daytime architecture, warm window/entrance pools, lamp posts. Murals take ambient + local light only (nonemissive)."
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 436.36,
+      "h": 140.45
+     },
+     "sprite": "px_city_distant",
+     "sprite_drop": -40.91
+    },
+    {
+     "sprite": "ci_facade_arch",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 27.27,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "ci_facade_windows",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 70.91,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "ci_entrance_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 115.23,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "ci_facade_banner",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 153.41,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "ci_facade_tall",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 186.82,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "ci_dome",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 102.27,
+      "y": 130.0
+     }
+    },
+    {
+     "sprite": "ci_roof_mansard",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 34.09,
+      "y": 132.73
+     }
+    },
+    {
+     "sprite": "ci_roof_windows",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 160.91,
+      "y": 132.73
+     }
+    },
+    {
+     "sprite": "ci_stairs",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 108.41,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "ra_annex_block",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 320.45,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "ra_annex_module",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 250.91,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "ra_connector",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 225.0,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "airship_civic_large",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 75.45
+     },
+     "notes": "passing airship (fixed anchor for the optional observation)"
+    },
+    {
+     "sprite": "ra_tile_plaza",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "pz_annex_doors",
+     "sprite": "clinic_door_sliding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 381.82,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "annex entrance: glass sliding doors (exit to reception)"
+    },
+    {
+     "id": "pz_mural_entrance",
+     "sprite": "mural_medicine",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 381.82,
+      "y": 127.27
+     },
+     "solid": false,
+     "notes": "Elysian progress mural (medicine) over the annex entrance; nonemissive"
+    },
+    {
+     "id": "pz_mural_pillar_l",
+     "sprite": "mural_pillar_caduceus",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 331.36,
+      "y": 188.64
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_mural_pillar_r",
+     "sprite": "mural_pillar_torch",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 432.27,
+      "y": 188.64
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_mural_care",
+     "sprite": "mural_care",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 272.73,
+      "y": 127.27
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_tree_a",
+     "sprite": "ra_tree_blossom",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 47.73,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_tree_b",
+     "sprite": "ra_tree_green",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_cypress_a",
+     "sprite": "ra_cypress",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 12.27,
+      "y": 191.36
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_tree_c",
+     "sprite": "ra_tree_blossom",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 160.91,
+      "y": 191.36
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_lamp_0",
+     "sprite": "ra_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_lamp_1",
+     "sprite": "ra_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 184.09,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_lamp_2",
+     "sprite": "ra_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 297.27,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_lamp_3",
+     "sprite": "ra_lamppost",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 422.73,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_monument",
+     "sprite": "ra_monument_sign",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 129.55,
+      "y": 210.45
+     },
+     "solid": true,
+     "footprint": {
+      "x": 88.64,
+      "y": 202.27,
+      "w": 81.82,
+      "h": 8.18
+     },
+     "height": 20.45
+    },
+    {
+     "id": "pz_wayfinding",
+     "sprite": "ra_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 238.64,
+      "y": 196.82
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_kiosk",
+     "sprite": "ra_screen_kiosk",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 270.0,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_bench_a",
+     "sprite": "ra_bench_a",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 221.36
+     },
+     "solid": true,
+     "footprint": {
+      "x": 188.18,
+      "y": 217.27,
+      "w": 32.73,
+      "h": 4.09
+     },
+     "height": 6.82
+    },
+    {
+     "id": "pz_planter_a",
+     "sprite": "ra_urn_flowers",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 170.45,
+      "y": 222.73
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_helix",
+     "sprite": "ra_helix",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 20.45,
+      "y": 225.45
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_bin",
+     "sprite": "ra_bin",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 225.0,
+      "y": 221.36
+     },
+     "solid": false
+    },
+    {
+     "id": "pz_drone_a",
+     "sprite": "drone_courier",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 136.36,
+      "y": 203.64
+     },
+     "solid": false,
+     "elev": 47.73,
+     "notes": "civilian drone, ambient scenery (static placeholder, no AI)"
+    },
+    {
+     "id": "pz_drone_b",
+     "sprite": "drone_cleaning",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 320.45,
+      "y": 217.27
+     },
+     "solid": false,
+     "elev": 20.45,
+     "notes": "groundskeeping drone (anchor for Alex's observation)"
+    }
+   ],
+   "spawns": {
+    "from_station": {
+     "x": 16.36,
+     "y": 213.18
+    },
+    "from_lobby": {
+     "x": 381.82,
+     "y": 210.45
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "name": "New Innsmouth Medical School plaza",
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "plaza_arrive",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 54.55,
+      "h": 40.91
+     },
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "dead_drop",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 212.73,
+      "y": 217.27,
+      "w": 25.91,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l6_arrived"
+       },
+       {
+        "not_flag": "l6_staff_pass_found"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "right"
+        },
+        {
+         "pose": {
+          "name": "retrieve",
+          "once": true
+         }
+        },
+        {
+         "wait": 1.1
+        },
+        {
+         "give_item": "staff_pass"
+        },
+        {
+         "set_flag": "l6_staff_pass_found"
+        },
+        {
+         "say": "l6_dead_drop"
+        },
+        {
+         "objective": "Enter the hospital."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ],
+     "notes": "Durran's dead drop in pz_bin (the can Evan may have looked into in Level 5). Independent of anything Evan did; granted once (flag + once)."
+    },
+    {
+     "id": "dead_drop_empty",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 212.73,
+      "y": 217.27,
+      "w": 25.91,
+      "h": 13.64
+     },
+     "if": {
+      "flag": "l6_staff_pass_found"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "rose",
+        "text": "Nothing else in there."
+       }
+      }
+     ],
+     "notes": "repeat look after the pickup: no second pass"
+    },
+    {
+     "id": "hospital_doors",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 361.36,
+      "y": 190.0,
+      "w": 40.91,
+      "h": 13.64
+     },
+     "if": {
+      "flag": "l6_staff_pass_found"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l6_dev_boundary"
+        },
+        {
+         "set_flag": "l6_opening_done"
+        },
+        {
+         "end_level": true
+        }
+       ]
+      }
+     ],
+     "notes": "DEVELOPMENT BOUNDARY. The hospital entry, route, stealth, Lockpick handler, evidence and outcome are not designed yet; the slice ends here."
+    },
+    {
+     "id": "hospital_doors_no_pass",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 361.36,
+      "y": 190.0,
+      "w": 40.91,
+      "h": 13.64
+     },
+     "if": {
+      "not_flag": "l6_staff_pass_found"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "rose",
+        "text": "Not without Durran's pass."
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_station",
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 6.82,
+      "h": 40.91
+     },
+     "to_room": "new_innsmouth_station",
+     "to_spawn": "from_plaza"
+    }
+   ],
+   "notes": "SHARED GEOMETRY from Level 5 (`plaza`), incl. pz_bin (ra_bin) at the same spot. Level 6 owns only NPCs (no Alex), triggers and exits."
+  }
+ ]
+}

@@ -74,3 +74,14 @@ Implementation pending: coordinate with Claude's Level 5 build, update layout ge
 ## Attack restriction — author-confirmed (2026-11-29)
 
 Disable Rose's attacks for the infiltration section, including basic attacks and any offensive abilities that could bypass the restriction. Use the existing per-level player `disabled` mechanism (`attack`) and verify its actual coverage before integration; do not alter Rose's permanent character stats, skill trees or equipment. Lockpick remains available. No required combat, takedown or attack-based puzzles. Detection consequences and noncombat recovery remain open design decisions. Test that attack input cannot damage targets or circumvent stealth, while movement, utility and interaction remain functional. Scope the restriction to this section and restore normal capabilities when a subsequent level explicitly permits them. No runtime changes yet.
+
+## Implementation status (2026-11-29)
+
+Built as a bounded opening slice, level `level6_infiltration` (`tools/layout_level6.py`), reachable after the interlude and from
+the title menu as a test entry. Station and plaza geometry are imported from `tools/layout_level5.py` (one source; the
+regression probe fails if they drift). Rose's own roster: Evan/Alex inventory and marks are stashed untouched; their character
+state carries through. `disabled: ["attack", "offense", "board", "powers"]` (offense = attack, Arts, toggles, assists; movement,
+jump, dash, interact and utilities stay). Proposed opening lines used as written above (still proposals). Staff pass item id
+`staff_pass` (proposed, `content/items/staff_pass.item.json`), granted once at `pz_bin`, flag `l6_staff_pass_found`. The hospital
+doors end the slice at a clearly marked development boundary. Lockpick handler and stealth are NOT implemented; engineering
+proposal: `design/levels/level6_lockpick_stealth_proposal.md`. Record: `design/levels/rose_blue_rose_handoff/INTEGRATION.md`.

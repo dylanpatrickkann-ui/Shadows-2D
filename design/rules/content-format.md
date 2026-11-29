@@ -160,3 +160,17 @@ Schemas: `tools/schemas.py` (written to `build/schemas/` by `build_registry.py`)
 
 Every v4 file has a `status` (locked / draft / open / candidate / partial). `open_values` lists keys holding
 placeholders. ChatGPT may reference these ids but never sets their numbers.
+
+## Rose / interlude additions (2026-11-29; all optional, absent = old behaviour)
+- Level `player.roster`: the story party is a separate group (e.g. `"rose"`). On a hand-over between rosters the leaving
+  group's inventory, marks and earned marks are stashed (saved as `rosters`) and the arriving group's are restored (empty the
+  first time); control passes to the level's first party member. Flags and per-character state stay shared. Default roster `main`.
+- Level `player.hud: false`: cinematic level, no HUD bars, room banner or minimap (dialogue, toasts and fades stay).
+- `disabled: "offense"`: refuses every offensive input (attack, Arts 1–6, toggles, assists) while movement, jump, dash,
+  interact and utilities stay. Level-scoped; character data never changes.
+- Script `{"pose": {"name", "once", "live"}}` and effect `anim` with `once` (stop on the last frame) / `live` (keeps animating
+  during dialogue). A hero with its own atlas plays `<anim>0..n` at its `atlas_meta` fps.
+- Prop `"hidden": true` (not drawn until shown) and script step `{"prop_move": {"id", "x", "y", "h", "t", "ease": "fall"|"out",
+  "arc", "spin", "fade_from", "hide", "wait"}}` (JSON px; presentation only, never collides or saved).
+- NPC `"walk_anim"`: the cast animation played while wandering (e.g. a dockworker carrying a crate).
+- A level that ends on a full cinematic fade opens the next level from black (1.4 s fade-in).

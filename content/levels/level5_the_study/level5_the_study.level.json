@@ -2036,6 +2036,23 @@
        "start_dialogue": "l5_obs_airship"
       }
      ]
+    },
+    {
+     "id": "obs_staff_pass",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 212.73,
+      "y": 217.27,
+      "w": 25.91,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_staff_pass"
+      }
+     ],
+     "notes": "Optional one-shot look into the plaza bin (pz_bin): Evan notices a medical pass and leaves it. No item, flag for Level 6, objective or inventory change; Rose's pickup in Level 6 never depends on it. Box sits in front of the bin, clear of the directory (z 0-18) and airship (z 0-14) boxes."
     }
    ],
    "exits": [
@@ -4868,7 +4885,7 @@
          "set_flag": "l5_study_done"
         },
         {
-         "end_level": true
+         "end_level": "interlude_01_blue_rose"
         }
        ]
       }

@@ -62,3 +62,11 @@ End interlude. No additional dialogue or plot explanation. Durran is a remote sp
 - Do not reveal extra Project facts, staff identities, Durran's physical appearance, or what Rose will find in the records.
 - Separate one-time completion state and safe checkpoint/transition per current campaign conventions. Never save a locked in-progress script. Preserve Evan/Alex state. Author confirmed 2026-11-29: transition into Rose's first playable level, infiltrating the hospital and introducing stealth mechanics (working title Level 6 — Infiltration; exact level ID pending). Switch control to Rose only when that level begins, retaining Evan and Alex's persistent state. Staff pass collection, hospital access, record-room investigation, and precise outcome/order are open for original gameplay development and author review; the author clarified that the infiltration is implied but not depicted in the novel. Stealth design proposals are tracked separately in design/levels/level6_infiltration.md.
 - No implementation or art changes in this draft. Confirm actual current engine cutscene capability and assets before integration.
+
+## Integration status (2026-11-29)
+
+Integrated as a draft cinematic, level `interlude_01_blue_rose` (built by `tools/layout_level6.py`; dialogue
+`content/levels/interlude_01_blue_rose/dialogue/int_blue_rose_call.dialogue.json`). Spoken lines above are used verbatim and in
+order; the only narrator lines are the ring, the crackle and the melody tap (no audio; no rail-tap frames). Level 5's ending
+now hands over to it on black; it hands over to the Level 6 opening. Staging is the proposed two-shot version (fixed bay view,
+then the alcove). Record and open items: `design/levels/rose_blue_rose_handoff/INTEGRATION.md`. Not author-playtested.

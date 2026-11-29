@@ -27,14 +27,14 @@ Optional one-shot environmental observations (new):
 
 Airship observation only if an airship is actually visible or the interaction has a sensible fixed anchor; otherwise omit. No sketch collectible, currency or item reward implied. Companion barks only when Alex is present. Optional content cannot gate progress.
 
-### Staff pass foreshadowing — author-directed addition (2026-11-29; integration pending)
+### Staff pass foreshadowing — author-directed addition (2026-11-29; integrated 2026-11-29)
 
 Existing plaza prop: `pz_bin` (`ra_bin`, at x=225, y=221.36 in current medical_plaza room). Preserve its appearance and location for Rose's return in Level 6. Optional one-shot interaction, using a separate observation trigger near the can and not overlapping existing directory/airship interactions. Suggested dialogue ID `l5_obs_staff_pass` (verify availability).
 
 EVAN (thought): Huh. Some medical pass or whatever.
 EVAN (thought): None of my business.
 
-No pickup, inventory grant, quest marker, journal revelation, flag consumed by Level 6, or compulsory interaction. Leave pass in place regardless of whether Evan inspects it. Author supplied the substance of both lines; "Huh" and split into two lines are minor adaptation. Update tools/layout_level5.py and regenerated level/dialogue masters through the existing pipeline when implementing; do not silently patch generated content alone. Existing Level 5 integration remains intact; this addition is pending.
+No pickup, inventory grant, quest marker, journal revelation, flag consumed by Level 6, or compulsory interaction. Leave pass in place regardless of whether Evan inspects it. Author supplied the substance of both lines; "Huh" and split into two lines are minor adaptation. Update tools/layout_level5.py and regenerated level/dialogue masters through the existing pipeline when implementing; do not silently patch generated content alone. Existing Level 5 integration remains intact. Integrated 2026-11-29: trigger `obs_staff_pass` in `tools/layout_level5.py` (interact only, one-shot, box in front of the bin clear of the directory/airship boxes), dialogue `l5_obs_staff_pass` (two `evan_thought` lines).
 
 ## 3. Study reassurance (optional conversation; adaptation of internal narration)
 
