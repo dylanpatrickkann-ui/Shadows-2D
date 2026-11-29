@@ -1,0 +1,285 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "arkham_kit_dialogue",
+  "title": "Kit",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "arkham_kit": {
+      "name": "Kit",
+      "character": "arkham_kit"
+    }
+  },
+  "entry": [
+    {
+      "node": "turnin",
+      "if": {
+        "all": [
+          {
+            "flag": "arkham_delivery_delivered"
+          },
+          {
+            "not_flag": "arkham_delivery_complete"
+          }
+        ]
+      }
+    },
+    {
+      "node": "after",
+      "if": {
+        "flag": "l3_flyer_read"
+      }
+    },
+    {
+      "node": "pending",
+      "if": {
+        "all": [
+          {
+            "flag": "arkham_delivery_started"
+          },
+          {
+            "not_flag": "arkham_delivery_delivered"
+          }
+        ]
+      }
+    },
+    {
+      "node": "done",
+      "if": {
+        "flag": "arkham_delivery_complete"
+      }
+    },
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Hey. You from around here?"
+      ],
+      "next": "reply"
+    },
+    "reply": {
+      "speaker": "evan",
+      "lines": [
+        "Not really."
+      ],
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Yeah, figured. You don't look bored enough."
+      ],
+      "choices": [
+        {
+          "text": "What are you doing out here?",
+          "next": "work"
+        },
+        {
+          "text": "Know anything interesting about this place?",
+          "next": "graffiti"
+        },
+        {
+          "text": "Is there something you need?",
+          "next": "offer"
+        },
+        {
+          "text": "See you.",
+          "next": "bye"
+        }
+      ]
+    },
+    "work": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Deliveries. Apparently it's cheaper to pay me than send a drone all the way out here.",
+        "Which is a really flattering assessment of my economic value."
+      ],
+      "next": "offer"
+    },
+    "graffiti": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "People keep putting weird drawings on the walls.",
+        "Not even good graffiti. Just creepy shit."
+      ],
+      "next": "offer"
+    },
+    "offer": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Actually, my delivery scanner's acting up.",
+        "I've got a parcel for the old lady by the overlook.",
+        "Could you drop it off? I'll split the fee with you."
+      ],
+      "choices": [
+        {
+          "text": "Yeah, sure.",
+          "next": "accept",
+          "if": {
+            "not_flag": "arkham_delivery_started"
+          },
+          "effects": [
+            {
+              "set_flag": "arkham_delivery_started"
+            },
+            {
+              "give_item": "arkham_sealed_parcel"
+            }
+          ]
+        },
+        {
+          "text": "Not right now.",
+          "next": "bye"
+        }
+      ]
+    },
+    "accept": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "You're a lifesaver, dude."
+      ],
+      "next": "@end"
+    },
+    "bye": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Worth a shot."
+      ],
+      "next": "@end"
+    },
+    "pending": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Old lady by the overlook. You can’t miss her."
+      ],
+      "next": "@end"
+    },
+    "turnin": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "She get her stuff?"
+      ],
+      "choices": [
+        {
+          "text": "Yeah. Apparently she likes having people deliver it.",
+          "next": "reward",
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_delivery_delivered"
+              },
+              {
+                "not_flag": "arkham_delivery_complete"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "set_flag": "arkham_delivery_complete"
+            },
+            {
+              "add_marks": 6
+            }
+          ]
+        },
+        {
+          "text": "Talk later.",
+          "next": "bye"
+        }
+      ]
+    },
+    "reward": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Well, shit. Guess I've got job security."
+      ],
+      "next": "@end"
+    },
+    "done": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Thanks again, dude."
+      ],
+      "next": "@end"
+    },
+    "after": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "You saw that weird drawing too?"
+      ],
+      "next": "ask"
+    },
+    "ask": {
+      "speaker": "evan",
+      "lines": [
+        "Any idea who painted it?"
+      ],
+      "next": "bunch"
+    },
+    "bunch": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Nope. Someone's been doing a bunch of them, though."
+      ],
+      "next": "repeat"
+    },
+    "repeat": {
+      "speaker": "evan",
+      "lines": [
+        "A bunch?"
+      ],
+      "next": "logo"
+    },
+    "logo": {
+      "speaker": "arkham_kit",
+      "lines": [
+        "Yeah. Same creepy bird-looking thing.",
+        "Figured it was some band logo or something."
+      ],
+      "choices": [
+        {
+          "text": "Do you need any help?",
+          "next": "offer",
+          "if": {
+            "not_flag": "arkham_delivery_started"
+          }
+        },
+        {
+          "text": "Still working on the delivery.",
+          "next": "pending",
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_delivery_started"
+              },
+              {
+                "not_flag": "arkham_delivery_delivered"
+              }
+            ]
+          }
+        },
+        {
+          "text": "See you around.",
+          "next": "bye",
+          "if": {
+            "not_flag": "arkham_delivery_complete"
+          }
+        },
+        {
+          "text": "See you around.",
+          "next": "done",
+          "if": {
+            "flag": "arkham_delivery_complete"
+          }
+        }
+      ]
+    }
+  },
+  "notes": "Original optional game dialogue; not manuscript quotation. Integrated 2026-11-28 (see level brief for adaptations)."
+}

@@ -1,0 +1,257 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "arkham_venn_dialogue",
+  "title": "Mrs. Venn",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "arkham_venn": {
+      "name": "Mrs. Venn",
+      "character": "arkham_venn"
+    }
+  },
+  "entry": [
+    {
+      "node": "parcel",
+      "if": {
+        "all": [
+          {
+            "flag": "arkham_delivery_started"
+          },
+          {
+            "not_flag": "arkham_delivery_delivered"
+          },
+          {
+            "has_item": "arkham_sealed_parcel"
+          }
+        ]
+      }
+    },
+    {
+      "node": "share",
+      "if": {
+        "all": [
+          {
+            "flag": "arkham_skyline_sketched"
+          },
+          {
+            "not_flag": "arkham_sketch_shared"
+          }
+        ]
+      }
+    },
+    {
+      "node": "done",
+      "if": {
+        "flag": "arkham_sketch_shared"
+      }
+    },
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Lovely view, isn't it?"
+      ],
+      "next": "evan_open"
+    },
+    "evan_open": {
+      "speaker": "evan",
+      "lines": [
+        "When you can see it."
+      ],
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Oh, you just need a little imagination."
+      ],
+      "choices": [
+        {
+          "text": "Have you lived here long?",
+          "next": "history"
+        },
+        {
+          "text": "Do you ever think about leaving?",
+          "next": "home"
+        },
+        {
+          "text": "I was thinking about drawing the skyline.",
+          "next": "artist"
+        }
+      ]
+    },
+    "history": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Long enough to remember when these streets were crowded.",
+        "There was a little bakery over there. Terrible bread. Absolutely lovely people."
+      ],
+      "next": "@end"
+    },
+    "home": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Whatever for? This is my home.",
+        "A place doesn't stop being beautiful just because people forget about it."
+      ],
+      "next": "@end"
+    },
+    "artist": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "An artist, are you?"
+      ],
+      "next": "try"
+    },
+    "try": {
+      "speaker": "evan",
+      "lines": [
+        "I try."
+      ],
+      "next": "advice"
+    },
+    "advice": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Then you ought to. Someone should remember how it looks."
+      ],
+      "next": "@end"
+    },
+    "share": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Did you end up drawing the skyline?"
+      ],
+      "choices": [
+        {
+          "text": "Here. What do you think?",
+          "next": "praise",
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_skyline_sketched"
+              },
+              {
+                "not_flag": "arkham_sketch_shared"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "set_flag": "arkham_sketch_shared"
+            },
+            {
+              "give_item": "arkham_forgotten_towers"
+            }
+          ]
+        },
+        {
+          "text": "Maybe another time.",
+          "next": "advice"
+        }
+      ]
+    },
+    "praise": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Oh, that's lovely.",
+        "You made the old place look rather grand."
+      ],
+      "next": "unchanged"
+    },
+    "unchanged": {
+      "speaker": "evan",
+      "lines": [
+        "I didn't really change anything."
+      ],
+      "next": "exactly"
+    },
+    "exactly": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Exactly, dear."
+      ],
+      "next": "@end"
+    },
+    "done": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Don't let anyone convince you that drawing is a waste of time, young man."
+      ],
+      "next": "@end"
+    },
+    "parcel": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Oh! Is that for me?"
+      ],
+      "choices": [
+        {
+          "text": "I think this belongs to you.",
+          "next": "tea",
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_delivery_started"
+              },
+              {
+                "not_flag": "arkham_delivery_delivered"
+              },
+              {
+                "has_item": "arkham_sealed_parcel"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "take_item": "arkham_sealed_parcel"
+            },
+            {
+              "set_flag": "arkham_delivery_delivered"
+            }
+          ]
+        },
+        {
+          "text": "Not just yet.",
+          "next": "later"
+        }
+      ]
+    },
+    "tea": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Oh! My tea!"
+      ],
+      "next": "drone"
+    },
+    "drone": {
+      "speaker": "evan",
+      "lines": [
+        "You know, they deliver this stuff by drone downtown."
+      ],
+      "next": "chat"
+    },
+    "chat": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Yes, but drones don't stop to chat, do they?"
+      ],
+      "next": "@end"
+    },
+    "later": {
+      "speaker": "arkham_venn",
+      "lines": [
+        "Whenever you're ready, dear. I'm not going anywhere."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Original optional game dialogue; not manuscript quotation. Integrated 2026-11-28 (see level brief for adaptations)."
+}

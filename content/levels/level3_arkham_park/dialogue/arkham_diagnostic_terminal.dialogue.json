@@ -1,0 +1,44 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "arkham_diagnostic_terminal",
+  "title": "Municipal diagnostics",
+  "speakers": {
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    }
+  },
+  "entry": [
+    {
+      "node": "read"
+    }
+  ],
+  "nodes": {
+    "read": {
+      "speaker": "narrator",
+      "lines": [
+        "*External temperature: 8°C*",
+        "*Conduit temperature: 31°C*",
+        "*Error: Sensor synchronization failure.*"
+      ],
+      "next": "reply"
+    },
+    "reply": {
+      "speaker": "evan",
+      "lines": [
+        "Well, at least it's not four hundred."
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "arkham_diagnostic_read"
+        }
+      ]
+    }
+  },
+  "notes": " Integrated 2026-11-28 (see level brief for adaptations)."
+}

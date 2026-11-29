@@ -15,7 +15,9 @@
       "attack",
       "powers",
       "board"
-    ]
+    ],
+    "marks": 20,
+    "notes": "marks: starting balance on a fresh start; a hand-over keeps the carried balance but tops it up to at least 20, so the ichor is always affordable."
   },
   "rooms": [
     {
@@ -132,7 +134,21 @@
         "fog": 0.55,
         "fog_color": "#c9d0d6",
         "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
-      }
+      },
+      "npcs": [
+        {
+          "id": "arkham_merrit",
+          "character": "arkham_merrit",
+          "pos": {
+            "x": 420,
+            "y": 255
+          },
+          "facing": "right",
+          "anim": "idle",
+          "dialogue": "arkham_merrit_dialogue",
+          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art."
+        }
+      ]
     },
     {
       "id": "boulevard",
@@ -198,6 +214,25 @@
             "y": 195
           },
           "notes": "Was todo_arkham_tower_entry. Entrance frame: stamped into the tower facade (haven_facade_04) as an anchor."
+        },
+        {
+          "sprite": "haven_tech_03",
+          "atlas": "haven_env_atlas",
+          "pos": {
+            "x": 940,
+            "y": 205
+          },
+          "notes": "Diagnostic terminal (was todo_arkham_diagnostic_terminal): library magitek kiosk; scale ignored (native size)."
+        },
+        {
+          "sprite": "haven_tech_05",
+          "atlas": "haven_env_atlas",
+          "label": "maintenance panel",
+          "pos": {
+            "x": 245,
+            "y": 204
+          },
+          "notes": "The machine Nessa is arguing with (set dressing, not interactive)."
         }
       ],
       "exits": [
@@ -264,6 +299,33 @@
           ],
           "once": true,
           "notes": "Optional rear-floor viewpoint. Evan plays his sketch loop while the line shows; moving cancels it."
+        },
+        {
+          "id": "arkham_diagnostic_inspect",
+          "area": {
+            "x": 900,
+            "y": 190,
+            "w": 80,
+            "h": 60
+          },
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_diagnostic_started"
+              },
+              {
+                "not_flag": "arkham_diagnostic_read"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "start_dialogue": "arkham_diagnostic_terminal"
+            }
+          ],
+          "once": false,
+          "notes": "Explicit interaction: press E at the terminal (E prompt shown) once Nessa has asked; repeatable until read.",
+          "on": "interact"
         }
       ],
       "grade": {
@@ -275,7 +337,46 @@
         "fog_color": "#c9d0d6",
         "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
       },
-      "notes": "Recipe-drawn: todo_arkham_closed_shop: closed commercial bays are part of haven_facade_04."
+      "notes": "Recipe-drawn: todo_arkham_closed_shop: closed commercial bays are part of haven_facade_04.",
+      "npcs": [
+        {
+          "id": "arkham_nessa",
+          "character": "arkham_nessa",
+          "pos": {
+            "x": 205,
+            "y": 250
+          },
+          "facing": "right",
+          "anim": "idle",
+          "dialogue": "arkham_nessa_dialogue",
+          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art."
+        },
+        {
+          "id": "arkham_venn",
+          "character": "arkham_venn",
+          "pos": {
+            "x": 720,
+            "y": 245
+          },
+          "facing": "left",
+          "anim": "idle",
+          "dialogue": "arkham_venn_dialogue",
+          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art."
+        },
+        {
+          "id": "arkham_kit",
+          "character": "arkham_kit",
+          "pos": {
+            "x": 1260,
+            "y": 260
+          },
+          "facing": "left",
+          "anim": "idle",
+          "dialogue": "arkham_kit_dialogue",
+          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art. Paces ±45 px (walk cycle) and stops to face Evan.",
+          "wander": 45
+        }
+      ]
     },
     {
       "id": "tower_lobby",
@@ -586,7 +687,15 @@
       "l3_tim_spoken",
       "l3_ichor_bought",
       "l3_flyer_read",
-      "l3_departed"
+      "l3_departed",
+      "arkham_diagnostic_started",
+      "arkham_diagnostic_read",
+      "arkham_diagnostic_complete",
+      "arkham_delivery_started",
+      "arkham_delivery_delivered",
+      "arkham_delivery_complete",
+      "arkham_skyline_sketched",
+      "arkham_sketch_shared"
     ],
     "facades": [
       "haven_facade_03",
@@ -594,7 +703,17 @@
       "haven_arkham_lobby_01",
       "haven_tim_apartment_01",
       "haven_facade_05"
+    ],
+    "characters": [
+      "arkham_kit",
+      "arkham_merrit",
+      "arkham_nessa",
+      "arkham_venn"
+    ],
+    "items": [
+      "arkham_forgotten_towers",
+      "arkham_sealed_parcel"
     ]
   },
-  "notes": "Story prototype from recovered plot outline, not manuscript quotations. Preserve inventory and Marks from prior level. No combat, no withdrawal or Sanity penalties. level4_new_innsmouth is a proposed future ID; do not load nonexistent content. Integrated 2026-11-28: backgrounds use Haven recipes haven_facade_03/04/05 and interiors haven_arkham_lobby_01 / haven_tim_apartment_01 with a per-room 'grade' (cold tint, fog). Item ichor_half renamed to the registered ichor_half_vial. The final exit is a todo until level4_new_innsmouth exists."
+  "notes": "Story prototype from recovered plot outline, not manuscript quotations. Preserve inventory and Marks from prior level. No combat, no withdrawal or Sanity penalties. level4_new_innsmouth is a proposed future ID; do not load nonexistent content. Integrated 2026-11-28: backgrounds use Haven recipes haven_facade_03/04/05 and interiors haven_arkham_lobby_01 / haven_tim_apartment_01 with a per-room 'grade' (cold tint, fog). Item ichor_half renamed to the registered ichor_half_vial. The final exit is a todo until level4_new_innsmouth exists. NPC quests v2 (2026-11-28): Merrit (outskirts), Nessa, Mrs. Venn and Kit (boulevard) with three optional quests (Technical Difficulties 8 Marks, Last Mile 6 Marks, The Forgotten Towers collectible). None gate the main route."
 }

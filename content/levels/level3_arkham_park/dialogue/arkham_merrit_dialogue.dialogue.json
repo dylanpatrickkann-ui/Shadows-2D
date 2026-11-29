@@ -1,0 +1,135 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "arkham_merrit_dialogue",
+  "title": "Merrit",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "arkham_merrit": {
+      "name": "Merrit",
+      "character": "arkham_merrit"
+    }
+  },
+  "entry": [
+    {
+      "node": "after",
+      "if": {
+        "flag": "l3_tim_spoken"
+      }
+    },
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Don't suppose you're lost, are you? Don't get many new faces around here."
+      ],
+      "choices": [
+        {
+          "text": "Is it always this quiet?",
+          "next": "quiet"
+        },
+        {
+          "text": "Why do you live out here?",
+          "next": "home"
+        },
+        {
+          "text": "I'm looking for someone.",
+          "next": "someone"
+        }
+      ]
+    },
+    "quiet": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "City was built for twenty million. We've got four million rattling around inside it.",
+        "Imagine buying a mansion and only ever using the kitchen."
+      ],
+      "next": "more"
+    },
+    "home": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Apartment's free, utilities work.",
+        "Nobody complains when I play music at three in the morning.",
+        "Could do worse."
+      ],
+      "next": "more"
+    },
+    "someone": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "That narrows it down. There are about six of us."
+      ],
+      "next": "more"
+    },
+    "more": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Anything else?"
+      ],
+      "choices": [
+        {
+          "text": "What happened to all the shops?",
+          "next": "shops"
+        },
+        {
+          "text": "Do you know a guy named Tim?",
+          "next": "tim"
+        },
+        {
+          "text": "Thanks. See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "shops": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Not enough customers. Machines keep the lights on, but they don't buy anything."
+      ],
+      "next": "bye"
+    },
+    "tim": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Grey tower down the boulevard. Look for the window with the light on."
+      ],
+      "next": "bye"
+    },
+    "bye": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Mind the fog, kid."
+      ],
+      "next": "@end"
+    },
+    "after": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Ah. You found him, then. Strange fellow, isn’t he?"
+      ],
+      "next": "evan_after"
+    },
+    "evan_after": {
+      "speaker": "evan",
+      "lines": [
+        "That's one way of putting it."
+      ],
+      "next": "after_end"
+    },
+    "after_end": {
+      "speaker": "arkham_merrit",
+      "lines": [
+        "Harmless enough. Usually."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Original optional game dialogue; not manuscript quotation. Integrated 2026-11-28 (see level brief for adaptations)."
+}

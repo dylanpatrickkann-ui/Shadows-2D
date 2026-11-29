@@ -1,0 +1,213 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "arkham_nessa_dialogue",
+  "title": "Nessa",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "arkham_nessa": {
+      "name": "Nessa",
+      "character": "arkham_nessa"
+    }
+  },
+  "entry": [
+    {
+      "node": "done",
+      "if": {
+        "flag": "arkham_diagnostic_complete"
+      }
+    },
+    {
+      "node": "report",
+      "if": {
+        "all": [
+          {
+            "flag": "arkham_diagnostic_started"
+          },
+          {
+            "flag": "arkham_diagnostic_read"
+          }
+        ]
+      }
+    },
+    {
+      "node": "report",
+      "if": {
+        "flag": "arkham_diagnostic_started"
+      }
+    },
+    {
+      "node": "open"
+    }
+  ],
+  "nodes": {
+    "open": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Oh, for the love of—"
+      ],
+      "next": "evan_open"
+    },
+    "evan_open": {
+      "speaker": "evan",
+      "lines": [
+        "Everything okay?"
+      ],
+      "next": "menu"
+    },
+    "menu": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Sure. Brilliant. I'm arguing with a machine older than my mother."
+      ],
+      "choices": [
+        {
+          "text": "What's wrong with it?",
+          "next": "wrong"
+        },
+        {
+          "text": "You're maintaining this whole district?",
+          "next": "district"
+        },
+        {
+          "text": "Need any help?",
+          "next": "offer"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "wrong": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Elemental conduit's fine. Processor's fine.",
+        "Thing still insists it's operating at four hundred degrees.",
+        "If it were, we'd be having a very different conversation."
+      ],
+      "next": "offer"
+    },
+    "district": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Me and about thirty constructs.",
+        "Most of them are better company than my supervisor."
+      ],
+      "next": "offer"
+    },
+    "offer": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Actually, yes. There's a municipal diagnostic unit down the boulevard.",
+        "Mind checking what its display says?"
+      ],
+      "choices": [
+        {
+          "text": "Sure, I can do that.",
+          "next": "accept",
+          "effects": [
+            {
+              "set_flag": "arkham_diagnostic_started"
+            }
+          ]
+        },
+        {
+          "text": "Sorry, I'm in a hurry.",
+          "next": "bye"
+        }
+      ]
+    },
+    "accept": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Cheers. Saves me another trip through this miserable fog."
+      ],
+      "next": "@end"
+    },
+    "bye": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Fair enough. I'll live."
+      ],
+      "next": "@end"
+    },
+    "report": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "What'd it say?"
+      ],
+      "choices": [
+        {
+          "text": "Thirty-one degrees. Synchronization failure.",
+          "next": "reward",
+          "if": {
+            "all": [
+              {
+                "flag": "arkham_diagnostic_read"
+              },
+              {
+                "not_flag": "arkham_diagnostic_complete"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "set_flag": "arkham_diagnostic_complete"
+            },
+            {
+              "add_marks": 8
+            }
+          ]
+        },
+        {
+          "text": "Four hundred degrees.",
+          "next": "joke"
+        },
+        {
+          "text": "I haven't checked yet.",
+          "next": "wait",
+          "if": {
+            "not_flag": "arkham_diagnostic_read"
+          }
+        },
+        {
+          "text": "I'll be back.",
+          "next": "wait"
+        }
+      ]
+    },
+    "reward": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Knew it. Stupid network.",
+        "Here. Get yourself something warm."
+      ],
+      "next": "@end"
+    },
+    "joke": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Very funny. Go check properly."
+      ],
+      "next": "@end"
+    },
+    "wait": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "I'm not going anywhere."
+      ],
+      "next": "@end"
+    },
+    "done": {
+      "speaker": "arkham_nessa",
+      "lines": [
+        "Look at that. Civilization survives another day."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Original optional game dialogue; not manuscript quotation. Integrated 2026-11-28 (see level brief for adaptations)."
+}

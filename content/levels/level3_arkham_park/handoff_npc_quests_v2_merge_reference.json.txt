@@ -1,0 +1,108 @@
+{
+  "base": "Level3_Arkham_Park_Handoff.zip",
+  "npc_additions": [
+    {
+      "room": "outskirts",
+      "character": "arkham_merrit",
+      "x": 420,
+      "y": 255,
+      "facing": "right",
+      "dialogue": "arkham_merrit_dialogue"
+    },
+    {
+      "room": "boulevard",
+      "character": "arkham_nessa",
+      "x": 205,
+      "y": 250,
+      "facing": "right",
+      "dialogue": "arkham_nessa_dialogue"
+    },
+    {
+      "room": "boulevard",
+      "character": "arkham_venn",
+      "x": 720,
+      "y": 245,
+      "facing": "left",
+      "dialogue": "arkham_venn_dialogue"
+    },
+    {
+      "room": "boulevard",
+      "character": "arkham_kit",
+      "x": 1260,
+      "y": 260,
+      "facing": "left",
+      "dialogue": "arkham_kit_dialogue"
+    }
+  ],
+  "new_trigger": {
+    "id": "arkham_diagnostic_inspect",
+    "area": {
+      "x": 900,
+      "y": 190,
+      "w": 80,
+      "h": 60
+    },
+    "if": {
+      "all": [
+        {
+          "flag": "arkham_diagnostic_started"
+        },
+        {
+          "not_flag": "arkham_diagnostic_read"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "start_dialogue": "arkham_diagnostic_terminal"
+      }
+    ],
+    "once": false,
+    "notes": "Rear-floor optional inspection; prefer explicit interact if supported. Do not trigger elsewhere."
+  },
+  "new_prop": {
+    "sprite": "todo_arkham_diagnostic_terminal",
+    "pos": {
+      "x": 940,
+      "y": 205
+    },
+    "scale": 0.5,
+    "notes": "Use weathered magitek terminal from existing kit."
+  },
+  "add_to_sketch_node": {
+    "set_flag": "arkham_skyline_sketched"
+  },
+  "new_ids": {
+    "flags": [
+      "l3_tim_spoken",
+      "l3_ichor_bought",
+      "l3_flyer_read",
+      "l3_departed",
+      "arkham_diagnostic_started",
+      "arkham_diagnostic_read",
+      "arkham_diagnostic_complete",
+      "arkham_delivery_started",
+      "arkham_delivery_delivered",
+      "arkham_delivery_complete",
+      "arkham_skyline_sketched",
+      "arkham_sketch_shared"
+    ],
+    "characters": {
+      "arkham_merrit": "Weary resident Merrit",
+      "arkham_nessa": "Municipal maintenance technician Nessa",
+      "arkham_venn": "Elderly resident Mrs. Venn",
+      "arkham_kit": "Young courier Kit"
+    },
+    "items": {
+      "arkham_sealed_parcel": "Sealed Parcel — tea delivery for Mrs. Venn. Quest item; non-consumable, cannot sell or discard.",
+      "arkham_forgotten_towers": "The Forgotten Towers — pencil sketch of Arkham Park. Non-consumable collectible."
+    }
+  },
+  "unchanged": [
+    "l3_tim",
+    "l3_medical_flyer",
+    "existing exits and room geometry",
+    "combat disabled",
+    "hospital transition"
+  ]
+}

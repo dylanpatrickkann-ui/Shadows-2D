@@ -8,7 +8,11 @@ Level 4, New Innsmouth Hospital (`level4_new_innsmouth`).
 - Dialogue: `dialogue/l3_tim.dialogue.json`, `l3_medical_flyer.dialogue.json`, `l3_sketch_view.dialogue.json`
 - Source: ChatGPT handoff `Level3_Arkham_Park_Handoff.zip` (2026-11-28); its README is kept as `handoff_README.md`.
   All dialogue is newly drafted from the recovered outline, not manuscript text.
-- Tests: `tests/regression/level3.js` (29 checks, run by `harness.py run`).
+- NPC & quest expansion: ChatGPT `Arkham_Park_NPC_Quests_v2.zip` (2026-11-28), merged as additions only; README and
+  merge guide kept as `handoff_npc_quests_v2_README.md` / `handoff_npc_quests_v2_merge_reference.json.txt`.
+- Tests: `tests/regression/level3.js` (69 checks, run by `harness.py run`).
+- Start balance: `player.marks: 20`. A fresh start gives Evan 20 Marks; a hand-over from Level 2 keeps a higher balance and
+  tops a lower one up to 20, so a full ichor vial is always affordable.
 
 ## Route
 outskirts → boulevard (optional viewpoint at x 515–665: sketch pose + line) → tower door (back edge, x≈1140)
@@ -35,6 +39,29 @@ outskirts → boulevard (optional viewpoint at x 515–665: sketch pose + line) 
   (`graffiti_hooded`, `study_flyer`, code-drawn), interior `window_view: "overcast"`.
 - `give_item` takes the display name/description from `content/items/` (new injected constant `ITEMS`).
 - Rooms narrower than the screen still fill it.
+
+## Optional NPCs and quests (v2)
+| NPC (cell) | Where | Dialogue | Role |
+|---|---|---|---|
+| Merrit (a0) | outskirts x 420 | `arkham_merrit_dialogue` | Flavour; points to Tim's lit window; reacts once Tim is found |
+| Nessa (a1) | boulevard x 205, beside a maintenance panel | `arkham_nessa_dialogue` | **Technical Difficulties** |
+| Mrs. Venn (a2) | boulevard x 720, by the bench/overlook | `arkham_venn_dialogue` | **Last Mile** recipient, **The Forgotten Towers** |
+| Kit (a3) | boulevard x 1260, paces ±45 by the tower | `arkham_kit_dialogue` | **Last Mile** giver; graffiti lore after the flyer |
+
+- **Technical Difficulties:** Nessa asks → `arkham_diagnostic_started`. The terminal (`haven_tech_03`, x 940 rear) is an
+  explicit-interact trigger (`"on": "interact"`, E prompt), only once asked and until read (`arkham_diagnostic_terminal`
+  → `arkham_diagnostic_read`). Report "Thirty-one degrees…" → +8 Marks + `arkham_diagnostic_complete`, once. "Four hundred
+  degrees" ends the talk; retry by talking again. Declining sets nothing.
+- **Last Mile:** Kit gives `arkham_sealed_parcel` (key item; no sell/discard/use path exists) → Mrs. Venn takes it
+  (parcel takes priority over the sketch) → Kit pays +6 Marks once. Delivery is offered and stays reachable after the flyer.
+- **The Forgotten Towers:** the viewpoint sets `arkham_skyline_sketched` whether or not Venn was met; showing her gives
+  `arkham_forgotten_towers` once. No Marks. (No saves exist yet, so no flag migration is needed.)
+- Rewards sit on choice effects guarded by the completion flag in both the entry rule and the choice `if`, so they can't repeat.
+- Adaptations: Kit's graffiti talk closes with his thanks once the delivery is paid; declining the parcel gets a new
+  Venn line (`later`); terminal readout lines are narrator italics. Lines otherwise as supplied ([CANON?] original game text).
+- Sprites: `tools/cut_npc_sheets.py` cuts `art/source/2026-11-28_arkham_*_v1.png` (4x4: idle, talk, walk, gestures) into
+  112 px cells (feet 56,108; heights 63/62/57/62) appended to `npc_atlas` as `a0-a3_<anim><n>`. Engine: 4-frame idle/talk/walk
+  loops, a gesture frame at the start of every other line (`NPCGEST`), `wander` pacing for Kit.
 
 ## Open
 - [CANON?] Tim's lines, his prices (20/12 Marks borrowed from the prologue dealer), the flyer wording and the chronology.
