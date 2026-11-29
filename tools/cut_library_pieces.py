@@ -9,6 +9,11 @@ art/source/. For each piece:
      the key one pixel into anti-aliased fringe, then despill remaining magenta tint (e.g. through window glass).
      "border": flood-fill from the rect border through pixels within TOL of the panel colour, so dark outlines
      and dark clothing inside the object survive (same approach as tools/cut_env_pieces.py).
+     "none": keep the rectangle opaque (tiles, painted backdrops such as a skyline).
+     Optional per piece: "knockout": "cool" makes bluish glass/sky pixels transparent (a day window becomes a frame
+     the room's night exterior shows through); "derive": {"from": id, "op": "lid_fold", ...} builds a derivative
+     from another piece instead of cutting (see derive()); "squash": f scales a floor decal's world height by f
+     (rugs and runners seen at the oblique floor angle).
   2. Trim to the visible bounds (optional 90-degree rotation).
   3. Library copy at full source resolution: <library>/full/<id>.png  (icon / inspection source; never resized).
   4. World sprite (unless world:false): scaled to its target size in engine px (Alex = 66) with premultiplied box
@@ -52,10 +57,10 @@ def matte_magenta(sub):
     return np.clip(rgb, 0, 255), alpha
 
 
-def matte_border(sub):
+def matte_border(sub, tol=TOL):
     edge = np.concatenate([sub[:2].reshape(-1, 3), sub[-2:].reshape(-1, 3), sub[:, :2].reshape(-1, 3), sub[:, -2:].reshape(-1, 3)])
     bg = np.median(edge, 0)
-    near = np.abs(sub - bg).max(-1) <= TOL
+    near = np.abs(sub - bg).max(-1) <= tol
     lab, _ = ndi.label(near)
     border_labels = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     out = np.isin(lab, list(border_labels))
@@ -68,13 +73,58 @@ def matte_border(sub):
     return sub, alpha
 
 
+def matte_none(sub):
+    return sub, np.ones(sub.shape[:2], bool)
+
+
+def knockout_cool(rgb, alpha):
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    lum = (r + g + b) / 3
+    glass = ((b - r > 12) & (b > 110)) | ((b >= r - 4) & (lum > 95) & (np.abs(r - g) < 22))  # sky + pale blue-grey towers
+    glass = ndi.binary_opening(glass, iterations=1) | ((b - r > 12) & (b > 110))
+    return alpha & ~glass
+
+
+def derive(piece, full):
+    """Derivative art from an already-cut piece (never from the board), at full resolution.
+    lid_fold: the top `lid_frac` of the sprite is the lid; it folds in at the middle, the centre dropping `drop` px
+    (fraction of the sprite height). The space it vacates inside the lid outline is filled with the interior colour,
+    so the body, footprint and base stay identical to the source piece (state swaps never move)."""
+    d = piece['derive']
+    src = np.asarray(full[d['from']]).copy()
+    if d['op'] != 'lid_fold':
+        raise SystemExit(f"{piece['id']}: unknown derive op {d['op']}")
+    h, w = src.shape[:2]
+    lid = int(round(h * d.get('lid_frac', .3)))
+    drop = int(round(h * d.get('drop', .12)))
+    out = src.copy()
+    a = src[..., 3] > 0
+    xs = np.nonzero(a[:lid].any(0))[0]
+    x0, x1 = xs.min(), xs.max()
+    mid = (x0 + x1) / 2
+    inner = np.array(d.get('interior', [26, 24, 20]), np.uint8)
+    out[:lid][a[:lid]] = np.r_[inner, 255]                 # vacated lid area reads as the dark inside
+    for x in range(x0, x1 + 1):
+        k = int(round(drop * (1 - abs(x - mid) / max(1, mid - x0))))
+        col = src[:lid, x]
+        for y in range(lid):
+            if col[y, 3] and y + k < h:
+                out[y + k, x] = col[y]
+    return Image.fromarray(out, 'RGBA')
+
+
 def cut(piece, sheets):
     sh = sheets[piece['sheet']]
     a = load(sh['path'])
     x, y, w, h = piece['rect']
     x0, y0 = max(0, x - PAD), max(0, y - PAD)
     sub = a[y0:y + h + PAD, x0:x + w + PAD]
-    rgb, alpha = (matte_magenta if (piece.get('matte') or sh['matte']) == 'magenta' else matte_border)(sub)
+    mode = piece.get('matte') or sh['matte']
+    rgb, alpha = matte_border(sub, piece.get('tol', TOL)) if mode == 'border' else {'magenta': matte_magenta, 'none': matte_none}[mode](sub)
+    if piece.get('knockout') == 'cool':
+        alpha = knockout_cool(rgb, alpha)
+    if mode == 'none':                            # exact rectangle, no padding
+        rgb, alpha = rgb[y - y0:y - y0 + h, x - x0:x - x0 + w], alpha[y - y0:y - y0 + h, x - x0:x - x0 + w]
     ys, xs = np.nonzero(alpha)
     if not len(ys):
         raise SystemExit(f"{piece['id']}: nothing left after matte removal")
@@ -121,8 +171,8 @@ def main():
         raise SystemExit(f'duplicate ids: {sorted(dup)}')
 
     full = {}
-    for p in M['pieces']:
-        full[p['id']] = cut(p, M['sheets'])
+    for p in sorted(M['pieces'], key=lambda q: 'derive' in q):   # derivatives after their sources
+        full[p['id']] = derive(p, full) if 'derive' in p else cut(p, M['sheets'])
         full[p['id']].save(lib / 'full' / f"{p['id']}.png")
 
     # scale per group: lead = the member with a size; a piece without group or size uses its own size
@@ -146,6 +196,9 @@ def main():
     for p in M['pieces']:
         if p.get('world', True):
             world[p['id']] = scale_img(full[p['id']], scale[p['id']])
+            if p.get('squash'):                    # floor decals seen at the oblique floor angle: height x squash
+                im = world[p['id']]
+                world[p['id']] = scale_img(full[p['id']].resize((full[p['id']].width, max(1, round(full[p['id']].height * p['squash']))), Image.BOX), scale[p['id']])
     for g, mem in groups.items():                  # pairs share a canvas
         mem = [m for m in mem if m.get('pair') and m['id'] in world]
         if len(mem) < 2:
@@ -179,21 +232,22 @@ def main():
         p = pieces[i]
         frames[i] = {'x': pos[i][0], 'y': pos[i][1], 'w': world[i].width, 'h': world[i].height,
                      'role': p.get('role', 'prop'), 'im': A['im'],
-                     'src': [Path(M['sheets'][p['sheet']]['path']).name] + p['rect']}
+                     'src': ['derived:' + p['derive']['from']] if 'derive' in p else [Path(M['sheets'][p['sheet']]['path']).name] + p['rect']}
     (ROOT / A['json']).write_text(json.dumps({'_notes': f'GENERATED by tools/cut_library_pieces.py from {man_path}. Frames are native game size (scale 1), drawn bottom-centre.', 'frames': frames}, indent=1) + '\n')
 
     entries = []
     for p in M['pieces']:
         i = p['id']
-        e = {'id': i, 'class': p['class'], 'tags': p.get('tags', []), 'source': {'file': M['sheets'][p['sheet']]['path'], 'rect': p['rect']},
+        src = {'derived_from': p['derive']['from'], 'op': p['derive']['op']} if 'derive' in p else {'file': M['sheets'][p['sheet']]['path'], 'rect': p['rect']}
+        e = {'id': i, 'class': p['class'], 'tags': p.get('tags', []), 'source': src,
              'full': {'path': f"{M['library']}/full/{i}.png", 'w': full[i].width, 'h': full[i].height}}
         if i in world:
             e['world'] = {'frame': i, 'atlas': A['json'], 'w': world[i].width, 'h': world[i].height, 'scale': round(scale[i], 5)}
-        for k in ('pair', 'scale_group', 'emera_candidate', 'notes', 'rotate'):
+        for k in ('pair', 'scale_group', 'emera_candidate', 'notes', 'rotate', 'knockout', 'matte', 'squash'):
             if k in p:
                 e[k] = p[k]
         entries.append(e)
-    (lib / 'library.json').write_text(json.dumps({'_notes': f'GENERATED by tools/cut_library_pieces.py from {man_path}. Classes and tags are recommendations (design/levels/level4_bedroom/MASTER_LIBRARY.md): art does not confirm any item, recipe, stat or ownership.', 'skipped': M.get('skipped', []), 'pieces': entries}, indent=1) + '\n')
+    (lib / 'library.json').write_text(json.dumps({'_notes': f'GENERATED by tools/cut_library_pieces.py from {man_path}. Classes and tags are recommendations ({M.get("library_notes", "design/levels/level4_bedroom/MASTER_LIBRARY.md")}): art does not confirm any item, recipe, stat or ownership.', 'skipped': M.get('skipped', []), 'pieces': entries}, indent=1) + '\n')
 
     # review sheet: every world sprite at 3x on mid grey with its id
     cols, cw, chh = 6, 170, 0

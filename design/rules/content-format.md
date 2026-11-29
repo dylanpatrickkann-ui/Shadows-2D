@@ -37,6 +37,23 @@ never depth-sorted, `pos.y` = bottom on the wall), `"states": [{"if": condition 
 match wins; paired sprites share a canvas so swaps never move), `"on_top": {"of": prop id, "x", "inset"}` (sits on the
 furniture's sprite top, sorts right after it), and `"height"` (collision height, JSON px).
 
+## Level 4 additions (2026-11-29; all optional, absent = old behaviour)
+Rooms: `"style": {"d": "kit", "grid": [x, y]}` (room style/minimap cell from data), `"disabled": [...]` (replaces the
+level's disabled controls while in the room; board is put away where it is disabled), `"colliders": [{id, x, y, w, d, h,
+art}]` (invisible collision boxes, JSON px: `y` = back edge depth, `d` = depth, `h` = height; authored apart from art and
+independent of camera zoom; `art` names the prop that depicts it), `"skate": {push_accel, push_period, push_kick,
+max_speed, coast_drag, drag_k, brake, turn_speed, steer_min, steer_ratio, steer_max, steer_resp, air_steer, air_drag,
+ollie_v, bump_speed, wipe_speed, stumble_s, wipe_s, bail_barks}` (skateboard model, JSON px and seconds; rules and
+measured values: design/rules/skateboard-movement.md, design/levels/level4_handoff/INTEGRATION.md). Exits:
+`"keep_motion": true` carries speed, depth and board into the next room. Triggers: `"grounded": true` waits until the
+player has landed.
+Background entries: `"rows": n` stacks a sprite upward (masonry); `{"exterior": "night", "sprite", "sprite_x",
+"sprite_drop", "pos", "size"}` paints a night sky and an optional skyline sprite (a separate layer, never baked into walls).
+Props: `"if": condition` (present only while true; use for non-solid props), `"elev"` (draw lifted by JSON px, e.g. a
+fire-escape deck). NPCs: `"if"` (present only while true), `"name"`, and for sheets with named animations
+(`atlas_meta.json` entries with `anims`, e.g. `darcy`) `"anim"` and `"anim_states": [{"if", "anim"}]`; a talking NPC
+plays `<anim>_talk` or `talk` when it exists. Level: `"end": {"title", "text"}` (end screen), `player.goal_room`.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 
@@ -45,7 +62,18 @@ furniture's sprite top, sorts right after it), and `"height"` (collision height,
 
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
-`start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect)
+`start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
+`script`, `npc_anim`, `objective`, `board`
+
+- `script`: an ordered list of steps; player input is off until the last step, then always returned (scripts are never
+  saved, so a reload cannot leave input locked). Steps: any effect above (instant), `{"wait": s}`, `{"walk_to": {x, y}}`,
+  `{"move_to": {x, y, h, t, ease: "fall"|"out", arc, pose}}` (kinematic: ladders, drops), `{"pose": frame|anim}`,
+  `{"face": "left"|"right"}`, `{"go": {room, spawn, h}}`, `{"say": dialogue id}` and `{"bark": {speaker, text}}` (wait
+  until finished), `{"hide_below": {prop, h}}` / `null` (masks the hero below a prop's rim), `{"coast_stop": {brake}}`.
+  Gate a script's trigger with flags it sets at the end, so it can't replay.
+- `npc_anim`: `{"id", "anim"}` switches an NPC sheet animation (also from dialogue node effects).
+- `objective`: shows "Goal: ..." (text only). `board`: `"on"`/`"off"` puts Alex on/off his board.
+- `end_level`: a level id hands over to that level; `true` ends with the level's `end` text.
 
 - `sanity`: number; negative = Sanity loss to the controlled warlock (reduced by Resilience), positive = restore.
 - `checkpoint` also autosaves (versioned save, see `content/campaigns/`).

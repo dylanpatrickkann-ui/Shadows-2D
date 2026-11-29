@@ -1,0 +1,92 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l4_evan_message",
+  "title": "Evan's message",
+  "level": "level4_sneaking_out",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "evan_text": {
+      "name": "Evan (text)",
+      "character": "evan"
+    }
+  },
+  "entry": [
+    {
+      "node": "m0"
+    }
+  ],
+  "nodes": {
+    "m0": {
+      "speaker": "narrator",
+      "lines": [
+        "*A message from Evan.*"
+      ],
+      "next": "m1"
+    },
+    "m1": {
+      "speaker": "evan_text",
+      "lines": [
+        "Sweet gig. Five thousand bucks. Study for people who use you-know-what."
+      ],
+      "next": "five"
+    },
+    "five": {
+      "speaker": "alex",
+      "lines": [
+        "Five thousand?"
+      ],
+      "choices": [
+        {
+          "text": "*Read the amount again.*",
+          "next": "r1"
+        },
+        {
+          "text": "*Look at the broken stereo.*",
+          "next": "r2"
+        },
+        {
+          "text": "*Glance toward the bedroom door.*",
+          "next": "r3"
+        }
+      ]
+    },
+    "r1": {
+      "speaker": "alex",
+      "lines": [
+        "Yep. Still five thousand. Holy shit."
+      ],
+      "next": "decide"
+    },
+    "r2": {
+      "speaker": "alex",
+      "lines": [
+        "Could buy the part. Could buy the whole fucking stereo."
+      ],
+      "next": "decide"
+    },
+    "r3": {
+      "speaker": "alex",
+      "lines": [
+        "Cleaning glasses can wait. This is, like... employment."
+      ],
+      "next": "decide"
+    },
+    "decide": {
+      "speaker": "alex",
+      "lines": [
+        "Few hours. Get paid. Help Mom tomorrow.",
+        "Everybody wins."
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "l4_evan_message_read"
+        }
+      ]
+    }
+  },
+  "notes": "Scene 02: a text message (no call, no payment). Source: design/dialogues/level4_sneaking_out_dialogue.md (accepted working draft; novel lines from design/levels/level4_handoff/SCENE_AND_STATE_PLAN.md). Branches change attitude, never the outcome. Choice flags deliberately not stored (draft: no gameplay flags)."
+}

@@ -1,0 +1,338 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l4_darcy_interrupt",
+  "title": "The interruption",
+  "level": "level4_sneaking_out",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "darcy": {
+      "name": "Darcy",
+      "character": "darcy"
+    }
+  },
+  "entry": [
+    {
+      "node": "open0"
+    }
+  ],
+  "nodes": {
+    "open0": {
+      "speaker": "darcy",
+      "lines": [
+        "What the hell was that?!"
+      ],
+      "next": "open1",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "darcy_interrupt",
+            "anim": "spray"
+          }
+        }
+      ]
+    },
+    "open1": {
+      "speaker": "alex",
+      "lines": [
+        "Oh. I thought you were Mom."
+      ],
+      "next": "open2"
+    },
+    "open2": {
+      "speaker": "narrator",
+      "lines": [
+        "*He turns the bottle around and sprays himself.*"
+      ],
+      "next": "reeks"
+    },
+    "reeks": {
+      "speaker": "darcy",
+      "lines": [
+        "It reeks in here. Have you been smoking inside again?"
+      ],
+      "choices": [
+        {
+          "text": "Keep your voice down!",
+          "next": "a0"
+        },
+        {
+          "text": "Where else am I supposed to do it? Outside?",
+          "next": "b0"
+        },
+        {
+          "text": "Nah. That's the stereo.",
+          "next": "c0"
+        }
+      ],
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "darcy_interrupt",
+            "anim": "fold"
+          }
+        }
+      ]
+    },
+    "a0": {
+      "speaker": "darcy",
+      "lines": [
+        "Then stop giving me reasons to raise it."
+      ],
+      "next": "a1"
+    },
+    "a1": {
+      "speaker": "alex",
+      "lines": [
+        "Door's open. C'mon."
+      ],
+      "next": "a2"
+    },
+    "a2": {
+      "speaker": "darcy",
+      "lines": [
+        "I noticed. I could smell your room before I got here."
+      ],
+      "next": "smell0"
+    },
+    "b0": {
+      "speaker": "darcy",
+      "lines": [
+        "Yes, Alex. Outside. Where the rest of the air is."
+      ],
+      "next": "b1"
+    },
+    "b1": {
+      "speaker": "alex",
+      "lines": [
+        "I'd be out there all freakin' day."
+      ],
+      "next": "b2"
+    },
+    "b2": {
+      "speaker": "darcy",
+      "lines": [
+        "You understand how that makes this worse, right?"
+      ],
+      "next": "smell0"
+    },
+    "c0": {
+      "speaker": "darcy",
+      "lines": [
+        "Your stereo smells like weed?"
+      ],
+      "next": "c1"
+    },
+    "c1": {
+      "speaker": "alex",
+      "lines": [
+        "Found it in the trash. Could've had a whole life before me."
+      ],
+      "next": "c2"
+    },
+    "c2": {
+      "speaker": "darcy",
+      "lines": [
+        "Alex."
+      ],
+      "next": "c3"
+    },
+    "c3": {
+      "speaker": "alex",
+      "lines": [
+        "Alright. Tough crowd."
+      ],
+      "next": "smell0"
+    },
+    "smell0": {
+      "speaker": "darcy",
+      "lines": [
+        "I don't want to deal with it. Are you growing it or something?"
+      ],
+      "next": "smell1"
+    },
+    "smell1": {
+      "speaker": "alex",
+      "lines": [
+        "Not here."
+      ],
+      "next": "smell2"
+    },
+    "smell2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Darcy stares at him.*"
+      ],
+      "next": "smell3"
+    },
+    "smell3": {
+      "speaker": "alex",
+      "lines": [
+        "Chill."
+      ],
+      "next": "hall"
+    },
+    "hall": {
+      "speaker": "darcy",
+      "lines": [
+        "I can smell it out in the hall."
+      ],
+      "choices": [
+        {
+          "text": "Then close the door.",
+          "next": "d0"
+        },
+        {
+          "text": "*Give the room another spray.*",
+          "next": "e0"
+        },
+        {
+          "text": "You gonna tell her?",
+          "next": "f0"
+        }
+      ]
+    },
+    "d0": {
+      "speaker": "darcy",
+      "lines": [
+        "If I can smell it, so can she."
+      ],
+      "next": "d1"
+    },
+    "d1": {
+      "speaker": "alex",
+      "lines": [
+        "That's what the spray's for."
+      ],
+      "next": "d2"
+    },
+    "d2": {
+      "speaker": "darcy",
+      "lines": [
+        "Now it smells like weed wearing cheap cologne."
+      ],
+      "next": "turn"
+    },
+    "e0": {
+      "speaker": "narrator",
+      "lines": [
+        "*Alex squeezes the nozzle.*"
+      ],
+      "next": "e1"
+    },
+    "e1": {
+      "speaker": "darcy",
+      "lines": [
+        "Stop doing that!"
+      ],
+      "next": "e2"
+    },
+    "e2": {
+      "speaker": "alex",
+      "lines": [
+        "What? I'm addressing your concerns."
+      ],
+      "next": "e3"
+    },
+    "e3": {
+      "speaker": "darcy",
+      "lines": [
+        "You're giving my concerns a headache."
+      ],
+      "next": "turn"
+    },
+    "f0": {
+      "speaker": "darcy",
+      "lines": [
+        "I shouldn't have to. You've practically put up a sign."
+      ],
+      "next": "f1"
+    },
+    "f1": {
+      "speaker": "alex",
+      "lines": [
+        "So that's a no?"
+      ],
+      "next": "f2"
+    },
+    "f2": {
+      "speaker": "darcy",
+      "lines": [
+        "That's a \"get your shit together.\""
+      ],
+      "next": "turn"
+    },
+    "turn": {
+      "speaker": "darcy",
+      "lines": [
+        "Anyway, she needs a hand behind the bar.",
+        "And no bitching about it this time. It's your turn."
+      ],
+      "choices": [
+        {
+          "text": "I'm in the middle of something.",
+          "next": "t1"
+        },
+        {
+          "text": "Five minutes.",
+          "next": "t2"
+        },
+        {
+          "text": "Yeah. Alright.",
+          "next": "t3"
+        }
+      ],
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "darcy_interrupt",
+            "anim": "idle"
+          }
+        }
+      ]
+    },
+    "t1": {
+      "speaker": "darcy",
+      "lines": [
+        "Great. It'll still be broken when you get back."
+      ],
+      "next": "leave"
+    },
+    "t2": {
+      "speaker": "darcy",
+      "lines": [
+        "Actual minutes, Alex."
+      ],
+      "next": "leave"
+    },
+    "t3": {
+      "speaker": "darcy",
+      "lines": [
+        "Thank you. Try saying that to her sometime."
+      ],
+      "next": "leave"
+    },
+    "leave": {
+      "speaker": "narrator",
+      "lines": [
+        "*Darcy leaves. Alex closes the door.*"
+      ],
+      "next": "leave2",
+      "effects": [
+        {
+          "set_flag": "l4_darcy_interrupt_complete"
+        }
+      ]
+    },
+    "leave2": {
+      "speaker": "alex",
+      "lines": [
+        "Three-dollar capacitor. That's all I wanted."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Scene 01: Darcy catches the bodyspray. Canonical route = B, D (novel lines). Source: design/dialogues/level4_sneaking_out_dialogue.md (accepted working draft; novel lines from design/levels/level4_handoff/SCENE_AND_STATE_PLAN.md). Branches change attitude, never the outcome. Choice flags deliberately not stored (draft: no gameplay flags)."
+}

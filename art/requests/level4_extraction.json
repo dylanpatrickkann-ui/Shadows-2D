@@ -1,0 +1,6562 @@
+{
+ "format": "shadows2d.art_extraction/1",
+ "id": "level4_extraction",
+ "_notes": "Crop map for the Level 4 Sneaking Out handoff (design/levels/level4_handoff/). Run: python tools/cut_library_pieces.py art/requests/level4_extraction.json. Rects are on the untouched boards in art/source/level4/; size is the world size in engine px (Alex = 66). Generic ids are room-independent; character/story placement lives in level data. world:false = library only.",
+ "library_notes": "design/levels/level4_handoff/ASSET_EXTRACTION.md",
+ "sheets": {
+  "dshell": {
+   "path": "art/source/level4/darcy_shell_modules_day_source.png",
+   "matte": "magenta"
+  },
+  "dfurn": {
+   "path": "art/source/level4/darcy_furniture.png",
+   "matte": "border"
+  },
+  "ddecor": {
+   "path": "art/source/level4/darcy_decor.png",
+   "matte": "border"
+  },
+  "hstair": {
+   "path": "art/source/level4/hallway_stairs_modules.png",
+   "matte": "magenta"
+  },
+  "hprops": {
+   "path": "art/source/level4/hallway_props.png",
+   "matte": "magenta"
+  },
+  "fesc": {
+   "path": "art/source/level4/fire_escape_modules.png",
+   "matte": "border"
+  },
+  "dump": {
+   "path": "art/source/level4/dumpster_states.png",
+   "matte": "border"
+  },
+  "alley": {
+   "path": "art/source/level4/night_alley_kit.png",
+   "matte": "border"
+  },
+  "skate": {
+   "path": "art/source/level4/skate_obstacles.png",
+   "matte": "border"
+  }
+ },
+ "skipped": [
+  {
+   "file": "art/source/level4/darcy_character.png",
+   "reason": "character sheet: normalised by tools/cut_character_sheet.py (art/requests/darcy_sheet.json)"
+  },
+  {
+   "file": "art/source/level4/darcy_night_reference.png",
+   "reason": "composition/lighting reference only; night windows built from the shell window frames + the skyline layer"
+  },
+  {
+   "file": "art/source/level4/hallway_portrait_variants.png",
+   "reason": "supplementary; inconsistent father portrait. Decorative variants only after author review: not cut this pass"
+  },
+  {
+   "file": "art/source/level4/hallway_composition_reference.png",
+   "reason": "placement reference; modules taken from hallway_stairs_modules / hallway_props instead"
+  },
+  {
+   "file": "art/source/level4/fire_escape_modules.png",
+   "reason": "scene reference panel, palette, duplicate father photographs (hallway portrait is authoritative), landing-area composite (dumpster_states is authoritative)"
+  },
+  {
+   "file": "art/source/level4/dumpster_states.png",
+   "reason": "key-frame thumbnails (candidates, not a loop), detail components, placement example, baked-glow lighting panels"
+  },
+  {
+   "file": "art/source/level4/night_alley_kit.png",
+   "reason": "sample scenes, baked-glow lighting panel, foreground silhouettes (painted over sky, not isolated), palette"
+  },
+  {
+   "file": "art/source/level4/skate_obstacles.png",
+   "reason": "scale/collision diagram (labels are illustrative, not mechanics), tile integration examples"
+  },
+  {
+   "file": "art/source/level4/alex_*_candidate.png",
+   "reason": "Alex candidates: assessed frame by frame by tools/assess_alex_candidates.py (art/sheets/level4/alex_candidates/); live atlas untouched"
+  },
+  {
+   "file": "art/reference/level4_reference_only/*",
+   "reason": "reference only, noncanonical; never imported"
+  }
+ ],
+ "atlas": {
+  "png": "art/atlases/prototype/level4_kit_atlas.png",
+  "json": "art/atlases/prototype/level4_kit.json",
+  "im": 3,
+  "width": 1024
+ },
+ "library": "art/sheets/level4",
+ "pieces": [
+  {
+   "id": "dwall_deco",
+   "sheet": "dshell",
+   "rect": [
+    13,
+    63,
+    349,
+    301
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dwall_plain",
+   "sheet": "dshell",
+   "rect": [
+    386,
+    63,
+    287,
+    301
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall",
+   "size": {
+    "h": 100
+   }
+  },
+  {
+   "id": "dwall_narrow_deco",
+   "sheet": "dshell",
+   "rect": [
+    697,
+    63,
+    105,
+    301
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dwall_narrow_plain",
+   "sheet": "dshell",
+   "rect": [
+    826,
+    63,
+    88,
+    301
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dwall_corner_deco",
+   "sheet": "dshell",
+   "rect": [
+    939,
+    61,
+    124,
+    310
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dwall_corner_plain",
+   "sheet": "dshell",
+   "rect": [
+    1088,
+    62,
+    114,
+    308
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dcolumn_deco",
+   "sheet": "dshell",
+   "rect": [
+    1231,
+    63,
+    76,
+    308
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dpilaster",
+   "sheet": "dshell",
+   "rect": [
+    1330,
+    68,
+    52,
+    303
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dtrim_post",
+   "sheet": "dshell",
+   "rect": [
+    1408,
+    66,
+    25,
+    308
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dtrim_crown",
+   "sheet": "dshell",
+   "rect": [
+    712,
+    760,
+    492,
+    31
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dtrim_base",
+   "sheet": "dshell",
+   "rect": [
+    723,
+    830,
+    469,
+    34
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "wall",
+    "cream"
+   ],
+   "scale_group": "dshell_wall"
+  },
+  {
+   "id": "dtrim_corner_l",
+   "sheet": "dshell",
+   "rect": [
+    1235,
+    764,
+    69,
+    93
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "trim"
+   ],
+   "world": false
+  },
+  {
+   "id": "dtrim_corner_r",
+   "sheet": "dshell",
+   "rect": [
+    1342,
+    760,
+    75,
+    97
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "trim"
+   ],
+   "world": false
+  },
+  {
+   "id": "ddoor_closed",
+   "sheet": "dshell",
+   "rect": [
+    24,
+    412,
+    162,
+    305
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "residential",
+    "door"
+   ],
+   "pair": "ddoor",
+   "align": "left",
+   "size": {
+    "h": 82
+   }
+  },
+  {
+   "id": "ddoor_open",
+   "sheet": "dshell",
+   "rect": [
+    217,
+    412,
+    165,
+    305
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "residential",
+    "door"
+   ],
+   "pair": "ddoor",
+   "align": "left"
+  },
+  {
+   "id": "dwindow_night",
+   "sheet": "dshell",
+   "rect": [
+    415,
+    431,
+    237,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "night"
+   ],
+   "pair": "dwindow",
+   "size": {
+    "h": 52
+   },
+   "knockout": "cool",
+   "notes": "Day window with the glass/sky keyed out: the room exterior (night) shows through."
+  },
+  {
+   "id": "dwindow_night_open",
+   "sheet": "dshell",
+   "rect": [
+    671,
+    431,
+    243,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "night"
+   ],
+   "pair": "dwindow",
+   "knockout": "cool"
+  },
+  {
+   "id": "dwindow_blinds_closed",
+   "sheet": "dshell",
+   "rect": [
+    933,
+    431,
+    242,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window"
+   ],
+   "pair": "dwindow"
+  },
+  {
+   "id": "dwindow_blinds_partial",
+   "sheet": "dshell",
+   "rect": [
+    1191,
+    431,
+    241,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "night"
+   ],
+   "pair": "dwindow",
+   "knockout": "cool"
+  },
+  {
+   "id": "dwindow_day",
+   "sheet": "dshell",
+   "rect": [
+    415,
+    431,
+    237,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "day"
+   ],
+   "world": false,
+   "notes": "Daylight variant: library only (Level 4 is night)."
+  },
+  {
+   "id": "dwindow_day_open",
+   "sheet": "dshell",
+   "rect": [
+    671,
+    431,
+    243,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "day"
+   ],
+   "world": false
+  },
+  {
+   "id": "dwindow_day_partial",
+   "sheet": "dshell",
+   "rect": [
+    1191,
+    431,
+    241,
+    251
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "residential",
+    "window",
+    "day"
+   ],
+   "world": false
+  },
+  {
+   "id": "dfloor_wood_a",
+   "sheet": "dshell",
+   "rect": [
+    31,
+    760,
+    205,
+    112
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "residential",
+    "floor"
+   ],
+   "scale_group": "dfloor",
+   "size": {
+    "h": 36
+   },
+   "matte": "none"
+  },
+  {
+   "id": "dfloor_wood_b",
+   "sheet": "dshell",
+   "rect": [
+    251,
+    760,
+    193,
+    112
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "residential",
+    "floor"
+   ],
+   "scale_group": "dfloor",
+   "matte": "none"
+  },
+  {
+   "id": "dfloor_wood_c",
+   "sheet": "dshell",
+   "rect": [
+    459,
+    760,
+    213,
+    112
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "residential",
+    "floor"
+   ],
+   "scale_group": "dfloor",
+   "matte": "none"
+  },
+  {
+   "id": "doutlet",
+   "sheet": "dshell",
+   "rect": [
+    80,
+    945,
+    48,
+    72
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "dswitch",
+   "sheet": "dshell",
+   "rect": [
+    206,
+    945,
+    49,
+    72
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "dvent",
+   "sheet": "dshell",
+   "rect": [
+    345,
+    940,
+    151,
+    81
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "control_panel_magitek",
+   "sheet": "dshell",
+   "rect": [
+    582,
+    933,
+    120,
+    90
+   ],
+   "class": "interactable",
+   "role": "fixture",
+   "tags": [
+    "residential",
+    "magitek"
+   ],
+   "size": {
+    "h": 9
+   }
+  },
+  {
+   "id": "ceiling_light_deco",
+   "sheet": "dshell",
+   "rect": [
+    806,
+    909,
+    194,
+    134
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "size": {
+    "w": 30
+   }
+  },
+  {
+   "id": "sconce_fan",
+   "sheet": "dshell",
+   "rect": [
+    1090,
+    909,
+    85,
+    134
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "size": {
+    "h": 16
+   }
+  },
+  {
+   "id": "sconce_tube",
+   "sheet": "dshell",
+   "rect": [
+    1263,
+    916,
+    48,
+    116
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "bed_floral",
+   "sheet": "dfurn",
+   "rect": [
+    23,
+    141,
+    391,
+    239
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "bed",
+    "darcy"
+   ],
+   "size": {
+    "w": 80
+   },
+   "notes": "Primary made bed (floral)."
+  },
+  {
+   "id": "bed_floral_small",
+   "sheet": "dfurn",
+   "rect": [
+    426,
+    93,
+    122,
+    81
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "bed"
+   ],
+   "world": false
+  },
+  {
+   "id": "bed_plain_small",
+   "sheet": "dfurn",
+   "rect": [
+    426,
+    185,
+    121,
+    87
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "bed"
+   ],
+   "world": false
+  },
+  {
+   "id": "bed_throw_small",
+   "sheet": "dfurn",
+   "rect": [
+    426,
+    281,
+    125,
+    92
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "bed"
+   ],
+   "world": false
+  },
+  {
+   "id": "nightstand_lamp",
+   "sheet": "dfurn",
+   "rect": [
+    664,
+    123,
+    93,
+    258
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 54
+   }
+  },
+  {
+   "id": "nightstand_candle",
+   "sheet": "dfurn",
+   "rect": [
+    776,
+    201,
+    89,
+    180
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 39
+   }
+  },
+  {
+   "id": "vanity_dressed",
+   "sheet": "dfurn",
+   "rect": [
+    901,
+    92,
+    311,
+    206
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 48
+   },
+   "notes": "Vanity with baked tabletop props; stool cut separately."
+  },
+  {
+   "id": "vanity_stool",
+   "sheet": "dfurn",
+   "rect": [
+    1062,
+    300,
+    115,
+    82
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "clothing_rack",
+   "sheet": "dfurn",
+   "rect": [
+    1257,
+    107,
+    212,
+    281
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage",
+    "darcy"
+   ],
+   "size": {
+    "h": 62
+   }
+  },
+  {
+   "id": "chair_throw",
+   "sheet": "dfurn",
+   "rect": [
+    1525,
+    113,
+    122,
+    138
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "chair"
+   ],
+   "scale_group": "dchair",
+   "size": {
+    "h": 33
+   }
+  },
+  {
+   "id": "chair_cushion",
+   "sheet": "dfurn",
+   "rect": [
+    1525,
+    252,
+    122,
+    140
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "chair"
+   ],
+   "scale_group": "dchair"
+  },
+  {
+   "id": "bookshelf_standard",
+   "sheet": "dfurn",
+   "rect": [
+    34,
+    438,
+    146,
+    279
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage",
+    "books"
+   ],
+   "scale_group": "dshelf",
+   "size": {
+    "h": 64
+   }
+  },
+  {
+   "id": "bookshelf_fuller",
+   "sheet": "dfurn",
+   "rect": [
+    207,
+    437,
+    144,
+    279
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage",
+    "books"
+   ],
+   "scale_group": "dshelf"
+  },
+  {
+   "id": "bookshelf_lighter",
+   "sheet": "dfurn",
+   "rect": [
+    381,
+    447,
+    121,
+    268
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage",
+    "books"
+   ],
+   "scale_group": "dshelf"
+  },
+  {
+   "id": "mirror_standalone",
+   "sheet": "dfurn",
+   "rect": [
+    558,
+    452,
+    129,
+    282
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "mirror"
+   ],
+   "size": {
+    "h": 58
+   },
+   "notes": "Neutral mirror art: no reflection character."
+  },
+  {
+   "id": "dresser_alt",
+   "sheet": "dfurn",
+   "rect": [
+    745,
+    453,
+    189,
+    274
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage"
+   ],
+   "size": {
+    "h": 46
+   }
+  },
+  {
+   "id": "wardrobe_closed",
+   "sheet": "dfurn",
+   "rect": [
+    996,
+    444,
+    154,
+    290
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "storage"
+   ],
+   "size": {
+    "h": 72
+   }
+  },
+  {
+   "id": "rug_ornate",
+   "sheet": "dfurn",
+   "rect": [
+    1202,
+    457,
+    292,
+    74
+   ],
+   "class": "prop",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "rug"
+   ],
+   "scale_group": "drug",
+   "size": {
+    "w": 70
+   }
+  },
+  {
+   "id": "rug_geo",
+   "sheet": "dfurn",
+   "rect": [
+    1200,
+    544,
+    295,
+    74
+   ],
+   "class": "prop",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "rug"
+   ],
+   "scale_group": "drug"
+  },
+  {
+   "id": "rug_woven",
+   "sheet": "dfurn",
+   "rect": [
+    1202,
+    634,
+    292,
+    79
+   ],
+   "class": "prop",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "rug"
+   ],
+   "scale_group": "drug"
+  },
+  {
+   "id": "plant_pothos_pot",
+   "sheet": "dfurn",
+   "rect": [
+    429,
+    801,
+    76,
+    114
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "plant"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "flowers_vase",
+   "sheet": "dfurn",
+   "rect": [
+    511,
+    810,
+    66,
+    98
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "plant"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "frame_small_landscape",
+   "sheet": "dfurn",
+   "rect": [
+    585,
+    832,
+    48,
+    58
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "frame"
+   ],
+   "size": {
+    "h": 9
+   }
+  },
+  {
+   "id": "books_stack_red",
+   "sheet": "dfurn",
+   "rect": [
+    643,
+    845,
+    60,
+    40
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "books"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "storage_box_cream",
+   "sheet": "dfurn",
+   "rect": [
+    708,
+    829,
+    71,
+    55
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "storage"
+   ],
+   "size": {
+    "h": 10
+   }
+  },
+  {
+   "id": "trinket_tin",
+   "sheet": "dfurn",
+   "rect": [
+    785,
+    842,
+    49,
+    42
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "candle_jar",
+   "sheet": "dfurn",
+   "rect": [
+    841,
+    830,
+    37,
+    55
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "size": {
+    "h": 8
+   }
+  },
+  {
+   "id": "floor_lantern",
+   "sheet": "dfurn",
+   "rect": [
+    1010,
+    800,
+    58,
+    118
+   ],
+   "class": "prop",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "rug_ornate_floor",
+   "sheet": "dfurn",
+   "rect": [
+    1202,
+    457,
+    292,
+    74
+   ],
+   "class": "prop",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "rug"
+   ],
+   "size": {
+    "w": 74
+   },
+   "squash": 0.62,
+   "notes": "rug_ornate seen at the floor angle (world only)."
+  },
+  {
+   "id": "dresses_hanging_row",
+   "sheet": "ddecor",
+   "rect": [
+    16,
+    108,
+    409,
+    206
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "clothes_folded_cream",
+   "sheet": "ddecor",
+   "rect": [
+    454,
+    134,
+    109,
+    80
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "clothes_folded_red",
+   "sheet": "ddecor",
+   "rect": [
+    569,
+    133,
+    119,
+    71
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "clothes_folded_floral",
+   "sheet": "ddecor",
+   "rect": [
+    688,
+    134,
+    70,
+    58
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "clothes_folded_green",
+   "sheet": "ddecor",
+   "rect": [
+    458,
+    223,
+    106,
+    70
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "blouse_laid",
+   "sheet": "ddecor",
+   "rect": [
+    567,
+    216,
+    98,
+    60
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "jewelry_box",
+   "sheet": "ddecor",
+   "rect": [
+    827,
+    125,
+    104,
+    114
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "perfume_bottle",
+   "sheet": "ddecor",
+   "rect": [
+    930,
+    130,
+    60,
+    70
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "necklace_bust",
+   "sheet": "ddecor",
+   "rect": [
+    1038,
+    113,
+    66,
+    84
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "makeup_cup",
+   "sheet": "ddecor",
+   "rect": [
+    1152,
+    118,
+    74,
+    92
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "hairbrush",
+   "sheet": "ddecor",
+   "rect": [
+    1234,
+    131,
+    79,
+    64
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "handbag_tote",
+   "sheet": "ddecor",
+   "rect": [
+    1417,
+    117,
+    146,
+    194
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "backpack_dark",
+   "sheet": "ddecor",
+   "rect": [
+    1565,
+    128,
+    84,
+    136
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "books_row",
+   "sheet": "ddecor",
+   "rect": [
+    19,
+    374,
+    152,
+    81
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "books_stack_a",
+   "sheet": "ddecor",
+   "rect": [
+    187,
+    373,
+    92,
+    79
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "books_stack_b",
+   "sheet": "ddecor",
+   "rect": [
+    295,
+    372,
+    93,
+    83
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "book_open",
+   "sheet": "ddecor",
+   "rect": [
+    16,
+    469,
+    146,
+    68
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "book_ornate",
+   "sheet": "ddecor",
+   "rect": [
+    164,
+    463,
+    85,
+    72
+   ],
+   "class": "inspection",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy",
+    "lore_review"
+   ],
+   "world": false
+  },
+  {
+   "id": "journal_open",
+   "sheet": "ddecor",
+   "rect": [
+    252,
+    462,
+    136,
+    81
+   ],
+   "class": "inspection",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "pencil_cup",
+   "sheet": "ddecor",
+   "rect": [
+    437,
+    379,
+    62,
+    84
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "mug_steam",
+   "sheet": "ddecor",
+   "rect": [
+    630,
+    366,
+    60,
+    98
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "notebook_spiral",
+   "sheet": "ddecor",
+   "rect": [
+    431,
+    474,
+    122,
+    68
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "laptop_closed",
+   "sheet": "ddecor",
+   "rect": [
+    546,
+    469,
+    136,
+    69
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "phone_screen",
+   "sheet": "ddecor",
+   "rect": [
+    680,
+    496,
+    51,
+    45
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "photo_friends_framed",
+   "sheet": "ddecor",
+   "rect": [
+    795,
+    388,
+    134,
+    133
+   ],
+   "class": "inspection",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy",
+    "lore_review"
+   ],
+   "world": false
+  },
+  {
+   "id": "polaroids",
+   "sheet": "ddecor",
+   "rect": [
+    940,
+    377,
+    121,
+    153
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "candles_lit",
+   "sheet": "ddecor",
+   "rect": [
+    1410,
+    365,
+    250,
+    170
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "record_player",
+   "sheet": "ddecor",
+   "rect": [
+    1437,
+    596,
+    147,
+    154
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "records_stack",
+   "sheet": "ddecor",
+   "rect": [
+    1591,
+    630,
+    61,
+    118
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "gift_boxes",
+   "sheet": "ddecor",
+   "rect": [
+    1147,
+    622,
+    121,
+    135
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "armillary",
+   "sheet": "ddecor",
+   "rect": [
+    1260,
+    600,
+    72,
+    94
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "rose_dome",
+   "sheet": "ddecor",
+   "rect": [
+    1345,
+    605,
+    48,
+    87
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "reed_diffuser_d",
+   "sheet": "ddecor",
+   "rect": [
+    1406,
+    589,
+    40,
+    103
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "keepsake_chest",
+   "sheet": "ddecor",
+   "rect": [
+    1289,
+    701,
+    131,
+    60
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "wall_art_halo",
+   "sheet": "ddecor",
+   "rect": [
+    246,
+    602,
+    107,
+    153
+   ],
+   "class": "inspection",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy",
+    "lore_review"
+   ],
+   "world": false
+  },
+  {
+   "id": "pinboard_grid",
+   "sheet": "ddecor",
+   "rect": [
+    938,
+    581,
+    166,
+    175
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "darcy"
+   ],
+   "world": false
+  },
+  {
+   "id": "wall_art_haven",
+   "sheet": "ddecor",
+   "rect": [
+    24,
+    602,
+    113,
+    153
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "scale_group": "dart",
+   "size": {
+    "h": 24
+   }
+  },
+  {
+   "id": "wall_art_blossom",
+   "sheet": "ddecor",
+   "rect": [
+    147,
+    602,
+    89,
+    153
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "scale_group": "dart"
+  },
+  {
+   "id": "wall_art_moon",
+   "sheet": "ddecor",
+   "rect": [
+    362,
+    602,
+    76,
+    153
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "scale_group": "dart"
+  },
+  {
+   "id": "wall_art_lily",
+   "sheet": "ddecor",
+   "rect": [
+    448,
+    602,
+    91,
+    153
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "scale_group": "dart"
+  },
+  {
+   "id": "wall_art_nightsky",
+   "sheet": "ddecor",
+   "rect": [
+    549,
+    602,
+    111,
+    153
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "scale_group": "dart"
+  },
+  {
+   "id": "pinboard_cork",
+   "sheet": "ddecor",
+   "rect": [
+    707,
+    602,
+    206,
+    159
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "wall_art"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "plant_trailing",
+   "sheet": "ddecor",
+   "rect": [
+    1106,
+    373,
+    133,
+    169
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "plant"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "blossom_vase",
+   "sheet": "ddecor",
+   "rect": [
+    1260,
+    365,
+    94,
+    176
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "plant"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "icon_book",
+   "sheet": "ddecor",
+   "rect": [
+    22,
+    830,
+    60,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_photo",
+   "sheet": "ddecor",
+   "rect": [
+    88,
+    830,
+    60,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_perfume",
+   "sheet": "ddecor",
+   "rect": [
+    150,
+    830,
+    56,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_lipstick",
+   "sheet": "ddecor",
+   "rect": [
+    209,
+    830,
+    35,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_hairbrush",
+   "sheet": "ddecor",
+   "rect": [
+    250,
+    830,
+    50,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_bracelet",
+   "sheet": "ddecor",
+   "rect": [
+    310,
+    830,
+    50,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_necklace",
+   "sheet": "ddecor",
+   "rect": [
+    365,
+    830,
+    48,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_keys",
+   "sheet": "ddecor",
+   "rect": [
+    418,
+    830,
+    50,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_paper_crane",
+   "sheet": "ddecor",
+   "rect": [
+    476,
+    830,
+    58,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_flower",
+   "sheet": "ddecor",
+   "rect": [
+    540,
+    830,
+    58,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "icon_dress",
+   "sheet": "ddecor",
+   "rect": [
+    604,
+    830,
+    58,
+    60
+   ],
+   "class": "icon",
+   "role": "icon",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "stairs_up_small",
+   "sheet": "hstair",
+   "rect": [
+    42,
+    123,
+    155,
+    103
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairs_up_med",
+   "sheet": "hstair",
+   "rect": [
+    219,
+    75,
+    215,
+    151
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairs_up_large",
+   "sheet": "hstair",
+   "rect": [
+    444,
+    12,
+    256,
+    214
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairs_down_large",
+   "sheet": "hstair",
+   "rect": [
+    765,
+    12,
+    262,
+    214
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairs_down_med",
+   "sheet": "hstair",
+   "rect": [
+    1039,
+    75,
+    202,
+    150
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairs_down_small",
+   "sheet": "hstair",
+   "rect": [
+    1251,
+    119,
+    163,
+    106
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "landing_small",
+   "sheet": "hstair",
+   "rect": [
+    67,
+    266,
+    170,
+    61
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "landing_long",
+   "sheet": "hstair",
+   "rect": [
+    293,
+    260,
+    465,
+    68
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "landing_med",
+   "sheet": "hstair",
+   "rect": [
+    793,
+    265,
+    266,
+    62
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "landing_corner",
+   "sheet": "hstair",
+   "rect": [
+    1120,
+    255,
+    260,
+    72
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "rail_long",
+   "sheet": "hstair",
+   "rect": [
+    49,
+    383,
+    280,
+    105
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "rail_med",
+   "sheet": "hstair",
+   "rect": [
+    383,
+    386,
+    150,
+    102
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "rail_short",
+   "sheet": "hstair",
+   "rect": [
+    588,
+    389,
+    104,
+    99
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "rail_stair_up",
+   "sheet": "hstair",
+   "rect": [
+    739,
+    353,
+    161,
+    156
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "rail_stair_down",
+   "sheet": "hstair",
+   "rect": [
+    957,
+    362,
+    163,
+    151
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "newel_post",
+   "sheet": "hstair",
+   "rect": [
+    1188,
+    384,
+    33,
+    108
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "newel_post_ball",
+   "sheet": "hstair",
+   "rect": [
+    1271,
+    369,
+    32,
+    123
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "newel_post_short",
+   "sheet": "hstair",
+   "rect": [
+    1352,
+    416,
+    33,
+    75
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_corner",
+   "sheet": "hstair",
+   "rect": [
+    1034,
+    522,
+    191,
+    110
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_curve",
+   "sheet": "hstair",
+   "rect": [
+    1281,
+    522,
+    140,
+    104
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_long",
+   "sheet": "hstair",
+   "rect": [
+    32,
+    545,
+    454,
+    72
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_med",
+   "sheet": "hstair",
+   "rect": [
+    526,
+    546,
+    205,
+    69
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_end_round",
+   "sheet": "hstair",
+   "rect": [
+    770,
+    546,
+    84,
+    67
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "runner_end_round_b",
+   "sheet": "hstair",
+   "rect": [
+    897,
+    548,
+    94,
+    67
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "threshold_wood",
+   "sheet": "hstair",
+   "rect": [
+    37,
+    648,
+    206,
+    18
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "threshold_runner",
+   "sheet": "hstair",
+   "rect": [
+    291,
+    649,
+    188,
+    17
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "threshold_brass",
+   "sheet": "hstair",
+   "rect": [
+    526,
+    645,
+    160,
+    23
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairwell_portal_up",
+   "sheet": "hstair",
+   "rect": [
+    44,
+    697,
+    208,
+    172
+   ],
+   "class": "environment",
+   "role": "portal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "stairwell_portal_down",
+   "sheet": "hstair",
+   "rect": [
+    300,
+    697,
+    208,
+    174
+   ],
+   "class": "environment",
+   "role": "portal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hwall_wainscot",
+   "sheet": "hstair",
+   "rect": [
+    563,
+    692,
+    181,
+    177
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair",
+   "size": {
+    "h": 100
+   }
+  },
+  {
+   "id": "hwall_wainscot_narrow",
+   "sheet": "hstair",
+   "rect": [
+    776,
+    692,
+    76,
+    176
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hwall_wainscot_narrow_b",
+   "sheet": "hstair",
+   "rect": [
+    884,
+    692,
+    66,
+    177
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hwall_corner_in",
+   "sheet": "hstair",
+   "rect": [
+    995,
+    692,
+    154,
+    179
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hwall_corner_out",
+   "sheet": "hstair",
+   "rect": [
+    1191,
+    693,
+    87,
+    184
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hpilaster",
+   "sheet": "hstair",
+   "rect": [
+    1315,
+    696,
+    35,
+    173
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hpilaster_thin",
+   "sheet": "hstair",
+   "rect": [
+    1380,
+    696,
+    28,
+    174
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "arch_doorway",
+   "sheet": "hstair",
+   "rect": [
+    50,
+    888,
+    163,
+    183
+   ],
+   "class": "environment",
+   "role": "portal",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "arch_topper",
+   "sheet": "hstair",
+   "rect": [
+    257,
+    902,
+    135,
+    36
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hpillar_a",
+   "sheet": "hstair",
+   "rect": [
+    432,
+    905,
+    33,
+    160
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hpillar_b",
+   "sheet": "hstair",
+   "rect": [
+    498,
+    905,
+    34,
+    161
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hcrown",
+   "sheet": "hstair",
+   "rect": [
+    569,
+    908,
+    246,
+    33
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "hbase_trim",
+   "sheet": "hstair",
+   "rect": [
+    585,
+    1034,
+    112,
+    20
+   ],
+   "class": "environment",
+   "role": "trim",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "scale_group": "hstair"
+  },
+  {
+   "id": "sconce_deco_off",
+   "sheet": "hstair",
+   "rect": [
+    1011,
+    923,
+    43,
+    89
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "pair": "hsconce",
+   "size": {
+    "h": 18
+   },
+   "notes": "Neutral body; light comes from room lighting."
+  },
+  {
+   "id": "sconce_deco_on",
+   "sheet": "hstair",
+   "rect": [
+    893,
+    923,
+    43,
+    89
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "light"
+   ],
+   "pair": "hsconce",
+   "notes": "Baked glow: library/alternate only."
+  },
+  {
+   "id": "console_table_dressed",
+   "sheet": "hstair",
+   "rect": [
+    1162,
+    897,
+    180,
+    166
+   ],
+   "class": "prop",
+   "role": "furniture",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 44
+   },
+   "notes": "Console with vase, books and a tabletop frame baked in."
+  },
+  {
+   "id": "runner_hall_floor",
+   "sheet": "hstair",
+   "rect": [
+    32,
+    545,
+    454,
+    72
+   ],
+   "class": "environment",
+   "role": "floor_decal",
+   "tags": [
+    "residential",
+    "hallway",
+    "rug"
+   ],
+   "size": {
+    "w": 200
+   },
+   "squash": 0.5,
+   "notes": "runner_long seen at the floor angle (world only)."
+  },
+  {
+   "id": "conant_father_photo",
+   "sheet": "hprops",
+   "rect": [
+    38,
+    17,
+    263,
+    356
+   ],
+   "class": "interactable",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "story",
+    "conant"
+   ],
+   "size": {
+    "h": 30
+   },
+   "notes": "Approved story portrait (Alex and Darcy's father). Unique story asset."
+  },
+  {
+   "id": "family_photo_group",
+   "sheet": "hprops",
+   "rect": [
+    340,
+    139,
+    259,
+    194
+   ],
+   "class": "inspection",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "lore_review"
+   ],
+   "world": false,
+   "notes": "Generated family imagery: not canonical, not placed (author review)."
+  },
+  {
+   "id": "family_photo_wedding",
+   "sheet": "hprops",
+   "rect": [
+    630,
+    110,
+    169,
+    219
+   ],
+   "class": "inspection",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "lore_review"
+   ],
+   "world": false,
+   "notes": "Generated family imagery: not canonical, not placed (author review)."
+  },
+  {
+   "id": "family_photo_kids",
+   "sheet": "hprops",
+   "rect": [
+    829,
+    195,
+    177,
+    134
+   ],
+   "class": "inspection",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "lore_review"
+   ],
+   "world": false,
+   "notes": "Generated family imagery: not canonical, not placed (author review)."
+  },
+  {
+   "id": "photo_frame_dog",
+   "sheet": "hprops",
+   "rect": [
+    1180,
+    215,
+    101,
+    112
+   ],
+   "class": "inspection",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "lore_review"
+   ],
+   "world": false,
+   "notes": "Generated family imagery: not canonical, not placed (author review)."
+  },
+  {
+   "id": "tabletop_frame_father_child",
+   "sheet": "hprops",
+   "rect": [
+    1219,
+    743,
+    157,
+    164
+   ],
+   "class": "inspection",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "lore_review"
+   ],
+   "world": false,
+   "notes": "Generated family imagery: not canonical, not placed (author review)."
+  },
+  {
+   "id": "photo_city_tower",
+   "sheet": "hprops",
+   "rect": [
+    1036,
+    158,
+    114,
+    170
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "frame"
+   ],
+   "scale_group": "hframe",
+   "size": {
+    "h": 16
+   }
+  },
+  {
+   "id": "photo_coast_town",
+   "sheet": "hprops",
+   "rect": [
+    1309,
+    175,
+    103,
+    152
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "frame"
+   ],
+   "scale_group": "hframe"
+  },
+  {
+   "id": "coat_rack_wall",
+   "sheet": "hprops",
+   "rect": [
+    26,
+    397,
+    292,
+    307
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 34
+   }
+  },
+  {
+   "id": "wall_shelf_deco",
+   "sheet": "hprops",
+   "rect": [
+    349,
+    517,
+    307,
+    77
+   ],
+   "class": "prop",
+   "role": "wall_decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "w": 40
+   }
+  },
+  {
+   "id": "table_lamp_brass",
+   "sheet": "hprops",
+   "rect": [
+    680,
+    410,
+    161,
+    216
+   ],
+   "class": "prop",
+   "role": "light_fixture",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "bowl_brass",
+   "sheet": "hprops",
+   "rect": [
+    862,
+    549,
+    149,
+    64
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "mail_stack",
+   "sheet": "hprops",
+   "rect": [
+    1223,
+    479,
+    205,
+    136
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "plant_monstera",
+   "sheet": "hprops",
+   "rect": [
+    28,
+    713,
+    271,
+    219
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "plant_pothos_stand",
+   "sheet": "hprops",
+   "rect": [
+    323,
+    758,
+    175,
+    181
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "plant_small_pot",
+   "sheet": "hprops",
+   "rect": [
+    542,
+    752,
+    149,
+    168
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "bookends_books",
+   "sheet": "hprops",
+   "rect": [
+    698,
+    758,
+    226,
+    152
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 12
+   }
+  },
+  {
+   "id": "reed_diffuser",
+   "sheet": "hprops",
+   "rect": [
+    972,
+    758,
+    66,
+    155
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 10
+   }
+  },
+  {
+   "id": "candle_pillar",
+   "sheet": "hprops",
+   "rect": [
+    1075,
+    815,
+    86,
+    92
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 6
+   }
+  },
+  {
+   "id": "valet_tray",
+   "sheet": "hprops",
+   "rect": [
+    54,
+    975,
+    232,
+    88
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "keepsake_box_green",
+   "sheet": "hprops",
+   "rect": [
+    362,
+    972,
+    203,
+    85
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "jar_lidded",
+   "sheet": "hprops",
+   "rect": [
+    617,
+    959,
+    110,
+    104
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 8
+   }
+  },
+  {
+   "id": "books_strapped",
+   "sheet": "hprops",
+   "rect": [
+    785,
+    966,
+    209,
+    97
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "photos_loose",
+   "sheet": "hprops",
+   "rect": [
+    1036,
+    966,
+    174,
+    95
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "frame_deco_fan",
+   "sheet": "hprops",
+   "rect": [
+    1253,
+    947,
+    139,
+    117
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "residential",
+    "hallway"
+   ],
+   "size": {
+    "h": 9
+   }
+  },
+  {
+   "id": "keys_ring",
+   "sheet": "hprops",
+   "rect": [
+    1063,
+    460,
+    115,
+    156
+   ],
+   "class": "icon",
+   "role": "decor",
+   "tags": [
+    "icon"
+   ],
+   "world": false
+  },
+  {
+   "id": "ext_brick_tile",
+   "sheet": "fesc",
+   "rect": [
+    897,
+    113,
+    155,
+    110
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior",
+    "brick"
+   ],
+   "scale_group": "fesc",
+   "size": {
+    "h": 44
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ext_window_dark",
+   "sheet": "fesc",
+   "rect": [
+    1084,
+    105,
+    145,
+    125
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_window_lit",
+   "sheet": "fesc",
+   "rect": [
+    1257,
+    105,
+    148,
+    126
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_pilaster",
+   "sheet": "fesc",
+   "rect": [
+    1434,
+    104,
+    74,
+    125
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_corner",
+   "sheet": "fesc",
+   "rect": [
+    1536,
+    105,
+    101,
+    125
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_platform_s",
+   "sheet": "fesc",
+   "rect": [
+    889,
+    318,
+    108,
+    74
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_platform_m",
+   "sheet": "fesc",
+   "rect": [
+    1022,
+    317,
+    178,
+    75
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_stairs_up",
+   "sheet": "fesc",
+   "rect": [
+    1223,
+    292,
+    103,
+    100
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_stairs_down",
+   "sheet": "fesc",
+   "rect": [
+    1350,
+    292,
+    100,
+    101
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_ladder",
+   "sheet": "fesc",
+   "rect": [
+    1470,
+    276,
+    44,
+    118
+   ],
+   "class": "environment",
+   "role": "ladder",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_brace",
+   "sheet": "fesc",
+   "rect": [
+    1541,
+    309,
+    101,
+    84
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_rail_straight",
+   "sheet": "fesc",
+   "rect": [
+    880,
+    487,
+    95,
+    46
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_rail_end",
+   "sheet": "fesc",
+   "rect": [
+    988,
+    487,
+    59,
+    46
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_rail_corner_l",
+   "sheet": "fesc",
+   "rect": [
+    1062,
+    465,
+    50,
+    68
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_rail_corner_out",
+   "sheet": "fesc",
+   "rect": [
+    1127,
+    465,
+    64,
+    66
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "fe_gate",
+   "sheet": "fesc",
+   "rect": [
+    1207,
+    465,
+    101,
+    73
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_wall_lamp",
+   "sheet": "fesc",
+   "rect": [
+    1349,
+    474,
+    52,
+    64
+   ],
+   "class": "environment",
+   "role": "light_fixture",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc",
+   "tol": 40
+  },
+  {
+   "id": "ext_ac_unit",
+   "sheet": "fesc",
+   "rect": [
+    1418,
+    468,
+    79,
+    68
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_utility_box",
+   "sheet": "fesc",
+   "rect": [
+    1513,
+    472,
+    75,
+    62
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_pipes",
+   "sheet": "fesc",
+   "rect": [
+    1608,
+    458,
+    42,
+    80
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "trash_can_lidded",
+   "sheet": "fesc",
+   "rect": [
+    843,
+    618,
+    87,
+    113
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "exterior",
+    "fire_escape"
+   ],
+   "scale_group": "fesc"
+  },
+  {
+   "id": "ext_wall_clean",
+   "sheet": "fesc",
+   "rect": [
+    26,
+    612,
+    83,
+    104
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior"
+   ],
+   "matte": "none",
+   "world": false
+  },
+  {
+   "id": "ext_wall_worn",
+   "sheet": "fesc",
+   "rect": [
+    119,
+    610,
+    80,
+    106
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior"
+   ],
+   "matte": "none",
+   "world": false
+  },
+  {
+   "id": "ext_wall_graffiti",
+   "sheet": "fesc",
+   "rect": [
+    212,
+    610,
+    78,
+    106
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior"
+   ],
+   "matte": "none",
+   "world": false
+  },
+  {
+   "id": "ext_wall_posters",
+   "sheet": "fesc",
+   "rect": [
+    301,
+    611,
+    81,
+    105
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior"
+   ],
+   "matte": "none",
+   "world": false
+  },
+  {
+   "id": "ext_wall_vines",
+   "sheet": "fesc",
+   "rect": [
+    392,
+    607,
+    76,
+    110
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "exterior"
+   ],
+   "matte": "none",
+   "world": false
+  },
+  {
+   "id": "haven_night_skyline",
+   "sheet": "fesc",
+   "rect": [
+    962,
+    612,
+    700,
+    132
+   ],
+   "class": "environment",
+   "role": "backdrop",
+   "tags": [
+    "exterior",
+    "skyline",
+    "night"
+   ],
+   "size": {
+    "w": 420
+   },
+   "matte": "none",
+   "notes": "Separate background layer (not baked into walls)."
+  },
+  {
+   "id": "fe_dressing_set",
+   "sheet": "fesc",
+   "rect": [
+    447,
+    786,
+    408,
+    137
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "exterior"
+   ],
+   "world": false,
+   "notes": "Clothesline, folding chair, tarp, crates: library only."
+  },
+  {
+   "id": "dumpster_closed",
+   "sheet": "dump",
+   "rect": [
+    32,
+    179,
+    337,
+    227
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "pair": "dumpster",
+   "align": "base",
+   "size": {
+    "w": 62
+   }
+  },
+  {
+   "id": "dumpster_open",
+   "sheet": "dump",
+   "rect": [
+    409,
+    119,
+    331,
+    287
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "pair": "dumpster",
+   "align": "base"
+  },
+  {
+   "id": "dumpster_collapsed_crushed",
+   "sheet": "dump",
+   "rect": [
+    776,
+    181,
+    354,
+    230
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "pair": "dumpster",
+   "align": "base",
+   "notes": "Generated crushed body: exaggerated vs the manuscript (lid only). Library alternate; story uses dumpster_lid_folded."
+  },
+  {
+   "id": "dumpster_lid_folded",
+   "sheet": "dump",
+   "rect": [
+    32,
+    179,
+    337,
+    227
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster",
+    "story"
+   ],
+   "pair": "dumpster",
+   "align": "base",
+   "derive": {
+    "from": "dumpster_closed",
+    "op": "lid_fold",
+    "lid_frac": 0.3,
+    "drop": 0.24
+   },
+   "notes": "Lid-focused collapse: closed body unchanged, lid folded in (adaptation per LEVEL4_DESIGN)."
+  },
+  {
+   "id": "dumpster_green",
+   "sheet": "dump",
+   "rect": [
+    24,
+    482,
+    175,
+    150
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "scale_group": "dumpvar",
+   "size": {
+    "w": 58
+   }
+  },
+  {
+   "id": "dumpster_blue",
+   "sheet": "dump",
+   "rect": [
+    212,
+    481,
+    174,
+    150
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "scale_group": "dumpvar"
+  },
+  {
+   "id": "dumpster_rust",
+   "sheet": "dump",
+   "rect": [
+    399,
+    480,
+    172,
+    151
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "scale_group": "dumpvar"
+  },
+  {
+   "id": "dumpster_grey",
+   "sheet": "dump",
+   "rect": [
+    586,
+    480,
+    170,
+    152
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "scale_group": "dumpvar"
+  },
+  {
+   "id": "trash_bags_pair",
+   "sheet": "dump",
+   "rect": [
+    1121,
+    479,
+    153,
+    85
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 16
+   }
+  },
+  {
+   "id": "box_open",
+   "sheet": "dump",
+   "rect": [
+    1287,
+    475,
+    91,
+    62
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 12
+   }
+  },
+  {
+   "id": "boxes_stacked",
+   "sheet": "dump",
+   "rect": [
+    1391,
+    469,
+    73,
+    63
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "cardboard_flat",
+   "sheet": "dump",
+   "rect": [
+    1450,
+    498,
+    67,
+    48
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 6
+   }
+  },
+  {
+   "id": "greasy_wrapper",
+   "sheet": "dump",
+   "rect": [
+    1284,
+    544,
+    52,
+    24
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "w": 6
+   }
+  },
+  {
+   "id": "papers_scatter",
+   "sheet": "dump",
+   "rect": [
+    1302,
+    584,
+    30,
+    47
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 5
+   }
+  },
+  {
+   "id": "plastic_bag",
+   "sheet": "dump",
+   "rect": [
+    1442,
+    562,
+    63,
+    73
+   ],
+   "class": "prop",
+   "role": "decor",
+   "tags": [
+    "night_alley",
+    "trash"
+   ],
+   "size": {
+    "h": 9
+   }
+  },
+  {
+   "id": "alley_brick_tile_a",
+   "sheet": "dump",
+   "rect": [
+    506,
+    699,
+    115,
+    165
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_brick_tile_graffiti",
+   "sheet": "dump",
+   "rect": [
+    630,
+    699,
+    111,
+    165
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_ground_a",
+   "sheet": "dump",
+   "rect": [
+    506,
+    880,
+    124,
+    111
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile",
+   "size": {
+    "w": 48
+   }
+  },
+  {
+   "id": "alley_ground_puddle",
+   "sheet": "dump",
+   "rect": [
+    639,
+    880,
+    101,
+    112
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_ground_drain",
+   "sheet": "dump",
+   "rect": [
+    748,
+    880,
+    98,
+    111
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_ground_b",
+   "sheet": "dump",
+   "rect": [
+    854,
+    880,
+    77,
+    111
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_ground_cracked",
+   "sheet": "dump",
+   "rect": [
+    940,
+    880,
+    94,
+    111
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "dtile"
+  },
+  {
+   "id": "alley_wall_brick_a",
+   "sheet": "alley",
+   "rect": [
+    584,
+    103,
+    67,
+    89
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_brick_b",
+   "sheet": "alley",
+   "rect": [
+    657,
+    103,
+    68,
+    89
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_brick_c",
+   "sheet": "alley",
+   "rect": [
+    733,
+    103,
+    65,
+    89
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_vent",
+   "sheet": "alley",
+   "rect": [
+    804,
+    103,
+    66,
+    89
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_graffiti",
+   "sheet": "alley",
+   "rect": [
+    584,
+    198,
+    67,
+    69
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_stone_a",
+   "sheet": "alley",
+   "rect": [
+    657,
+    198,
+    69,
+    69
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_stone_b",
+   "sheet": "alley",
+   "rect": [
+    732,
+    198,
+    66,
+    69
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_stone_c",
+   "sheet": "alley",
+   "rect": [
+    805,
+    198,
+    65,
+    69
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_pipes",
+   "sheet": "alley",
+   "rect": [
+    877,
+    102,
+    83,
+    166
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_window_lit",
+   "sheet": "alley",
+   "rect": [
+    970,
+    103,
+    58,
+    80
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_window_dark",
+   "sheet": "alley",
+   "rect": [
+    1039,
+    103,
+    60,
+    79
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_louvre",
+   "sheet": "alley",
+   "rect": [
+    970,
+    195,
+    58,
+    71
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_wall_grate",
+   "sheet": "alley",
+   "rect": [
+    1041,
+    195,
+    58,
+    71
+   ],
+   "class": "material",
+   "role": "wall",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_a",
+   "sheet": "alley",
+   "rect": [
+    1141,
+    105,
+    73,
+    74
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile",
+   "size": {
+    "w": 32
+   }
+  },
+  {
+   "id": "alley_pave_b",
+   "sheet": "alley",
+   "rect": [
+    1219,
+    104,
+    72,
+    75
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_c",
+   "sheet": "alley",
+   "rect": [
+    1295,
+    104,
+    72,
+    76
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_d",
+   "sheet": "alley",
+   "rect": [
+    1373,
+    104,
+    72,
+    75
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_e",
+   "sheet": "alley",
+   "rect": [
+    1450,
+    105,
+    70,
+    74
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_wet_a",
+   "sheet": "alley",
+   "rect": [
+    1141,
+    186,
+    72,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_wet_b",
+   "sheet": "alley",
+   "rect": [
+    1218,
+    186,
+    72,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_drain",
+   "sheet": "alley",
+   "rect": [
+    1295,
+    186,
+    72,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_pave_manhole",
+   "sheet": "alley",
+   "rect": [
+    1374,
+    185,
+    70,
+    82
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_curb_hazard",
+   "sheet": "alley",
+   "rect": [
+    1450,
+    186,
+    71,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "night_alley"
+   ],
+   "matte": "none",
+   "scale_group": "atile"
+  },
+  {
+   "id": "alley_fe_platform",
+   "sheet": "alley",
+   "rect": [
+    594,
+    326,
+    114,
+    90
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_platform_b",
+   "sheet": "alley",
+   "rect": [
+    731,
+    326,
+    96,
+    89
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_stairs",
+   "sheet": "alley",
+   "rect": [
+    804,
+    326,
+    142,
+    143
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_ladder",
+   "sheet": "alley",
+   "rect": [
+    970,
+    316,
+    32,
+    152
+   ],
+   "class": "environment",
+   "role": "ladder",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit",
+   "size": {
+    "h": 60
+   }
+  },
+  {
+   "id": "alley_fe_post",
+   "sheet": "alley",
+   "rect": [
+    1017,
+    317,
+    18,
+    91
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_rail",
+   "sheet": "alley",
+   "rect": [
+    594,
+    432,
+    96,
+    36
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_rail_b",
+   "sheet": "alley",
+   "rect": [
+    705,
+    429,
+    80,
+    40
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "alley_fe_bench",
+   "sheet": "alley",
+   "rect": [
+    890,
+    424,
+    68,
+    45
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "pipe_vertical_a",
+   "sheet": "alley",
+   "rect": [
+    1081,
+    323,
+    19,
+    144
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "pipe_vertical_b",
+   "sheet": "alley",
+   "rect": [
+    1105,
+    322,
+    19,
+    145
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "pipe_elbow",
+   "sheet": "alley",
+   "rect": [
+    1133,
+    324,
+    88,
+    143
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "vent_box",
+   "sheet": "alley",
+   "rect": [
+    1374,
+    321,
+    50,
+    59
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "vent_louvre",
+   "sheet": "alley",
+   "rect": [
+    1445,
+    322,
+    62,
+    56
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "grate_wall",
+   "sheet": "alley",
+   "rect": [
+    1444,
+    391,
+    64,
+    76
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "electrical_box_warning",
+   "sheet": "alley",
+   "rect": [
+    1232,
+    320,
+    72,
+    72
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "ac_unit_large",
+   "sheet": "alley",
+   "rect": [
+    1338,
+    390,
+    98,
+    78
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "night_alley"
+   ],
+   "scale_group": "akit"
+  },
+  {
+   "id": "dumpster_green_b",
+   "sheet": "alley",
+   "rect": [
+    23,
+    527,
+    118,
+    107
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "world": false,
+   "notes": "Duplicate of dumpster_states art at another scale: library only."
+  },
+  {
+   "id": "dumpster_blue_b",
+   "sheet": "alley",
+   "rect": [
+    149,
+    528,
+    110,
+    106
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "world": false,
+   "notes": "Duplicate of dumpster_states art at another scale: library only."
+  },
+  {
+   "id": "dumpster_rust_b",
+   "sheet": "alley",
+   "rect": [
+    264,
+    526,
+    112,
+    107
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "world": false,
+   "notes": "Duplicate of dumpster_states art at another scale: library only."
+  },
+  {
+   "id": "dumpster_wrecked_b",
+   "sheet": "alley",
+   "rect": [
+    378,
+    525,
+    123,
+    106
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "dumpster"
+   ],
+   "world": false,
+   "notes": "Duplicate of dumpster_states art at another scale: library only."
+  },
+  {
+   "id": "trash_bags_heap",
+   "sheet": "alley",
+   "rect": [
+    21,
+    644,
+    62,
+    51
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "cardboard_boxes",
+   "sheet": "alley",
+   "rect": [
+    86,
+    637,
+    91,
+    62
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 16
+   }
+  },
+  {
+   "id": "pallet_leaning",
+   "sheet": "alley",
+   "rect": [
+    183,
+    638,
+    101,
+    60
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 16
+   }
+  },
+  {
+   "id": "barrier_striped_low",
+   "sheet": "alley",
+   "rect": [
+    290,
+    649,
+    72,
+    48
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "crowd_barrier",
+   "sheet": "alley",
+   "rect": [
+    368,
+    637,
+    87,
+    58
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "traffic_cone",
+   "sheet": "alley",
+   "rect": [
+    462,
+    644,
+    42,
+    51
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "trash_can_metal",
+   "sheet": "alley",
+   "rect": [
+    548,
+    528,
+    56,
+    73
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "trash_can_dented",
+   "sheet": "alley",
+   "rect": [
+    620,
+    531,
+    53,
+    71
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 19
+   }
+  },
+  {
+   "id": "recycle_bin_blue",
+   "sheet": "alley",
+   "rect": [
+    689,
+    527,
+    60,
+    78
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 21
+   }
+  },
+  {
+   "id": "barrel_rust",
+   "sheet": "alley",
+   "rect": [
+    763,
+    527,
+    54,
+    75
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 21
+   }
+  },
+  {
+   "id": "crates_milk",
+   "sheet": "alley",
+   "rect": [
+    835,
+    518,
+    73,
+    84
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "cinder_blocks",
+   "sheet": "alley",
+   "rect": [
+    549,
+    608,
+    78,
+    71
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 14
+   }
+  },
+  {
+   "id": "bottles_group",
+   "sheet": "alley",
+   "rect": [
+    636,
+    613,
+    49,
+    50
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 9
+   }
+  },
+  {
+   "id": "takeout_box",
+   "sheet": "alley",
+   "rect": [
+    696,
+    644,
+    45,
+    54
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 7
+   }
+  },
+  {
+   "id": "trash_bags_big",
+   "sheet": "alley",
+   "rect": [
+    792,
+    609,
+    114,
+    84
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 18
+   }
+  },
+  {
+   "id": "papers_trash",
+   "sheet": "alley",
+   "rect": [
+    621,
+    671,
+    65,
+    26
+   ],
+   "class": "prop",
+   "role": "prop",
+   "tags": [
+    "night_alley",
+    "clutter"
+   ],
+   "size": {
+    "h": 4
+   }
+  },
+  {
+   "id": "sign_haven_deco",
+   "sheet": "alley",
+   "rect": [
+    1236,
+    528,
+    74,
+    170
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "night_alley",
+    "sign",
+    "haven"
+   ],
+   "scale_group": "asign",
+   "size": {
+    "h": 58
+   }
+  },
+  {
+   "id": "sign_neon_bar",
+   "sheet": "alley",
+   "rect": [
+    1323,
+    530,
+    56,
+    69
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "night_alley",
+    "sign",
+    "haven"
+   ],
+   "scale_group": "asign"
+  },
+  {
+   "id": "sign_pharmacy",
+   "sheet": "alley",
+   "rect": [
+    1395,
+    529,
+    51,
+    150
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "night_alley",
+    "sign",
+    "haven"
+   ],
+   "scale_group": "asign"
+  },
+  {
+   "id": "banner_haven",
+   "sheet": "alley",
+   "rect": [
+    1456,
+    529,
+    62,
+    163
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "night_alley",
+    "sign",
+    "haven"
+   ],
+   "scale_group": "asign"
+  },
+  {
+   "id": "sign_neon_noodles",
+   "sheet": "alley",
+   "rect": [
+    1322,
+    608,
+    59,
+    66
+   ],
+   "class": "environment",
+   "role": "sign",
+   "tags": [
+    "night_alley",
+    "sign",
+    "haven"
+   ],
+   "scale_group": "asign"
+  },
+  {
+   "id": "crate_wood",
+   "sheet": "skate",
+   "rect": [
+    36,
+    298,
+    79,
+    72
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate",
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "crate_magitek",
+   "sheet": "skate",
+   "rect": [
+    143,
+    297,
+    90,
+    77
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "crates_stacked",
+   "sheet": "skate",
+   "rect": [
+    255,
+    285,
+    94,
+    88
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "crate_slats",
+   "sheet": "skate",
+   "rect": [
+    373,
+    305,
+    65,
+    65
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "crates_hazard",
+   "sheet": "skate",
+   "rect": [
+    460,
+    299,
+    85,
+    71
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "pallet_flat",
+   "sheet": "skate",
+   "rect": [
+    560,
+    325,
+    85,
+    44
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "pallets_stacked",
+   "sheet": "skate",
+   "rect": [
+    660,
+    304,
+    109,
+    65
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "barrier_concrete",
+   "sheet": "skate",
+   "rect": [
+    816,
+    305,
+    105,
+    62
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "barrier_concrete_striped",
+   "sheet": "skate",
+   "rect": [
+    940,
+    306,
+    107,
+    61
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "barrier_concrete_graffiti",
+   "sheet": "skate",
+   "rect": [
+    1064,
+    301,
+    97,
+    67
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "concrete_block",
+   "sheet": "skate",
+   "rect": [
+    1180,
+    301,
+    76,
+    64
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "cinder_blocks_stack",
+   "sheet": "skate",
+   "rect": [
+    1278,
+    308,
+    97,
+    58
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "planter_concrete",
+   "sheet": "skate",
+   "rect": [
+    1395,
+    283,
+    121,
+    85
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "trash_can_grey",
+   "sheet": "skate",
+   "rect": [
+    33,
+    430,
+    65,
+    76
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "recycle_bin",
+   "sheet": "skate",
+   "rect": [
+    123,
+    428,
+    65,
+    78
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "compost_bin_green",
+   "sheet": "skate",
+   "rect": [
+    204,
+    428,
+    62,
+    77
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "trash_can_tipped",
+   "sheet": "skate",
+   "rect": [
+    270,
+    454,
+    118,
+    56
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "trash_bag",
+   "sheet": "skate",
+   "rect": [
+    398,
+    450,
+    57,
+    48
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "trash_bag_b",
+   "sheet": "skate",
+   "rect": [
+    445,
+    443,
+    60,
+    59
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "trash_scatter",
+   "sheet": "skate",
+   "rect": [
+    519,
+    471,
+    67,
+    32
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "boxes_pile",
+   "sheet": "skate",
+   "rect": [
+    598,
+    432,
+    106,
+    73
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "bench_park",
+   "sheet": "skate",
+   "rect": [
+    29,
+    562,
+    134,
+    75
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "ledge_concrete",
+   "sheet": "skate",
+   "rect": [
+    178,
+    582,
+    142,
+    48
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "ledge_concrete_graffiti",
+   "sheet": "skate",
+   "rect": [
+    334,
+    574,
+    148,
+    56
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "wall_brick_low",
+   "sheet": "skate",
+   "rect": [
+    496,
+    558,
+    145,
+    71
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "ledge_stepped",
+   "sheet": "skate",
+   "rect": [
+    653,
+    568,
+    133,
+    61
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "sawhorse_barricade",
+   "sheet": "skate",
+   "rect": [
+    824,
+    552,
+    101,
+    85
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "cone_traffic",
+   "sheet": "skate",
+   "rect": [
+    938,
+    565,
+    55,
+    67
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "crowd_barrier_steel",
+   "sheet": "skate",
+   "rect": [
+    1006,
+    563,
+    138,
+    73
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "barrel_red",
+   "sheet": "skate",
+   "rect": [
+    1163,
+    553,
+    55,
+    84
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "barrel_blue",
+   "sheet": "skate",
+   "rect": [
+    1234,
+    553,
+    54,
+    84
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "ibc_tote",
+   "sheet": "skate",
+   "rect": [
+    1306,
+    550,
+    92,
+    88
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "grate_ramp",
+   "sheet": "skate",
+   "rect": [
+    1403,
+    559,
+    112,
+    78
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "obstacle"
+   ],
+   "scale_group": "skate"
+  },
+  {
+   "id": "ramp_kicker",
+   "sheet": "skate",
+   "rect": [
+    720,
+    155,
+    125,
+    55
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ramp_kicker_small",
+   "sheet": "skate",
+   "rect": [
+    856,
+    165,
+    88,
+    45
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ramp_quarter_low",
+   "sheet": "skate",
+   "rect": [
+    955,
+    130,
+    123,
+    80
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ramp_quarter",
+   "sheet": "skate",
+   "rect": [
+    1090,
+    112,
+    128,
+    98
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ramp_mini_half",
+   "sheet": "skate",
+   "rect": [
+    1235,
+    112,
+    153,
+    98
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ramp_launch_grate",
+   "sheet": "skate",
+   "rect": [
+    1395,
+    138,
+    120,
+    72
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "rail_flat_low",
+   "sheet": "skate",
+   "rect": [
+    751,
+    458,
+    134,
+    42
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "rail_flat",
+   "sheet": "skate",
+   "rect": [
+    904,
+    452,
+    156,
+    49
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "rail_kinked",
+   "sheet": "skate",
+   "rect": [
+    1078,
+    426,
+    118,
+    75
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "rail_stair_set",
+   "sheet": "skate",
+   "rect": [
+    1214,
+    408,
+    120,
+    95
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "ledge_fence",
+   "sheet": "skate",
+   "rect": [
+    1355,
+    430,
+    161,
+    72
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "box_destr_0",
+   "sheet": "skate",
+   "rect": [
+    39,
+    696,
+    68,
+    55
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "box_destr_1",
+   "sheet": "skate",
+   "rect": [
+    138,
+    696,
+    68,
+    53
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "box_destr_2",
+   "sheet": "skate",
+   "rect": [
+    237,
+    708,
+    65,
+    38
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "can_destr_0",
+   "sheet": "skate",
+   "rect": [
+    350,
+    681,
+    53,
+    73
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "can_destr_1",
+   "sheet": "skate",
+   "rect": [
+    435,
+    692,
+    54,
+    55
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "can_destr_2",
+   "sheet": "skate",
+   "rect": [
+    520,
+    707,
+    88,
+    46
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "pallet_destr_0",
+   "sheet": "skate",
+   "rect": [
+    637,
+    689,
+    108,
+    61
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "pallet_destr_1",
+   "sheet": "skate",
+   "rect": [
+    772,
+    694,
+    76,
+    46
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "pallet_destr_2",
+   "sheet": "skate",
+   "rect": [
+    869,
+    706,
+    75,
+    34
+   ],
+   "class": "prop",
+   "role": "obstacle",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_skate_tag",
+   "sheet": "skate",
+   "rect": [
+    987,
+    694,
+    89,
+    61
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_anarchy",
+   "sheet": "skate",
+   "rect": [
+    1098,
+    693,
+    64,
+    64
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_crown",
+   "sheet": "skate",
+   "rect": [
+    1186,
+    695,
+    47,
+    62
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_wolf",
+   "sheet": "skate",
+   "rect": [
+    1264,
+    692,
+    63,
+    66
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_star",
+   "sheet": "skate",
+   "rect": [
+    1346,
+    695,
+    55,
+    63
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  },
+  {
+   "id": "decal_hazard_stripe",
+   "sheet": "skate",
+   "rect": [
+    1418,
+    705,
+    100,
+    40
+   ],
+   "class": "prop",
+   "role": "decal",
+   "tags": [
+    "night_alley",
+    "skate",
+    "deferred"
+   ],
+   "world": false,
+   "notes": "Deferred mechanics (ramps/grinds/destruction/decals): library only."
+  }
+ ]
+}

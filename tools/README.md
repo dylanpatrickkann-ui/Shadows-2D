@@ -9,6 +9,11 @@
 | `extract_prototype.py` | Splits the single-file prototype into engine code, images and level/dialogue JSON |
 | `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html`, the masters and images |
 | `proto_map.py` | Which engine constant comes from which master file |
+| `cut_library_pieces.py` | Cuts a handoff board set into a library + engine atlas from a crop manifest (`art/requests/*_extraction.json`) |
+| `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (`art/requests/darcy_sheet.json`) |
+| `assess_alex_candidates.py` | Frame-by-frame assessment of the Level 4 Alex candidate boards; review-only candidate atlas (never touches `alex_atlas.png`) |
+| `layout_alex_bedroom.py` / `layout_level4.py` | Level 4 room layouts in engine px -> merged into the level JSON (bedroom / every other room) |
+| `screenshot_level.py` | Headless review screenshots from a shots JSON (not a test) |
 
 Python 3.9+. `jsonschema` is used if installed (schema checks are skipped otherwise).
 Tests (`tests/`) also need Playwright for Python and Chrome.

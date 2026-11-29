@@ -4,14 +4,15 @@
  "title": "Level 4: Sneaking Out",
  "order": "4",
  "status": "draft",
- "summary": "Alex's bedroom, Conant residence, afternoon. First pass: the room built from the bedroom handoff art with the Alpha camera and lighting. Scene sequence comes next.",
- "goal": "Look around your room.",
+ "summary": "Night. Alex diagnoses the salvaged Bayze stereo, gets caught by Darcy, reads Evan's message about a paid study, asks Darcy to cover for him, escapes down the fire escape (and into a dumpster) and skates off to meet Evan.",
+ "goal": "Look at the stereo on your desk.",
  "player": {
   "party": [
    "alex"
   ],
   "start_room": "alex_bedroom",
   "start_spawn": "start",
+  "goal_room": "opening_street",
   "disabled": [
    "attack",
    "powers",
@@ -71,6 +72,10 @@
     "start": {
      "x": 65.45,
      "y": 220.0
+    },
+    "from_hall": {
+     "x": 111.14,
+     "y": 205.0
     }
    },
    "background": [
@@ -94,7 +99,10 @@
      "repeat_x": true
     },
     {
-     "exterior": "dusk",
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": -81.82,
+     "sprite_drop": 12.27,
      "pos": {
       "x": 23.86,
       "y": 169.55
@@ -103,7 +111,7 @@
       "w": 19.09,
       "h": 25.91
      },
-     "notes": "View behind the window opening (independent of wall art). Visible only when the window is open."
+     "notes": "Night view behind the window opening (independent of wall art; skyline is a separate layer). Visible only when the window is open."
     },
     {
      "sprite": "bedroom_floor_wood",
@@ -246,7 +254,22 @@
       "y": 190.0
      },
      "solid": false,
-     "notes": "Leads to the upstairs hallway (next pass). bedroom_door_open shares its canvas."
+     "states": [
+      {
+       "if": {
+        "all": [
+         {
+          "flag": "l4_darcy_at_door"
+         },
+         {
+          "not_flag": "l4_darcy_interrupt_complete"
+         }
+        ]
+       },
+       "sprite": "bedroom_door_open"
+      }
+     ],
+     "notes": "Leads to the upstairs hallway. Open while Darcy stands in it (bedroom_door_open shares its canvas)."
     },
     {
      "id": "nightstand",
@@ -477,7 +500,10 @@
       "y": 232.27
      },
      "solid": false,
-     "notes": "Alex's board, lying on the floor near the door. Not collected in this pass."
+     "if": {
+      "not_flag": "l4_board_collected"
+     },
+     "notes": "Alex's board, lying on the floor near the door. Collected after Evan's message (flag only: the board is innate, no item)."
     },
     {
      "id": "headphones",
@@ -490,7 +516,48 @@
      "solid": false
     }
    ],
-   "exits": [],
+   "npcs": [
+    {
+     "id": "darcy_interrupt",
+     "character": "darcy",
+     "name": "Darcy",
+     "pos": {
+      "x": 111.14,
+      "y": 195.45
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "all": [
+       {
+        "flag": "l4_darcy_at_door"
+       },
+       {
+        "not_flag": "l4_darcy_interrupt_complete"
+       }
+      ]
+     },
+     "notes": "Darcy in the doorway during the interruption only; afterwards she is in her own room."
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_hall",
+     "kind": "door",
+     "area": {
+      "x": 95.45,
+      "y": 190.0,
+      "w": 31.36,
+      "h": 15.0
+     },
+     "to_room": "upstairs_hallway",
+     "to_spawn": "from_alex",
+     "locked_if": {
+      "not_flag": "l4_evan_message_read"
+     },
+     "locked_bark": "Not yet."
+    }
+   ],
    "triggers": [
     {
      "id": "look_stereo",
@@ -509,7 +576,49 @@
         "text": "Three-dollar capacitor. Three-thousand-dollar stereo. Fuckin' rich people."
        }
       }
-     ]
+     ],
+     "if": {
+      "flag": "l4_stereo_inspected"
+     }
+    },
+    {
+     "id": "stereo_diagnose",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 58.64,
+      "y": 203.64,
+      "w": 25.91,
+      "h": 17.73
+     },
+     "if": {
+      "not_flag": "l4_stereo_inspected"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 70.91,
+          "y": 209.09
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "pose": "interact"
+        },
+        {
+         "say": "l4_stereo_diagnosis"
+        },
+        {
+         "objective": "Open the window. Grab the bodyspray."
+        }
+       ]
+      }
+     ],
+     "notes": "Scene 01: diagnosis (no repair minigame)."
     },
     {
      "id": "lamp_a",
@@ -616,7 +725,155 @@
         "text": "Sword. Accept no substitutes."
        }
       }
+     ],
+     "if": {
+      "any": [
+       {
+        "not_flag": "l4_stereo_inspected"
+       },
+       {
+        "flag": "l4_darcy_interrupt_complete"
+       }
+      ]
+     }
+    },
+    {
+     "id": "spray_window_first",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 2.73,
+      "y": 202.27,
+      "w": 16.36,
+      "h": 9.55
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_stereo_inspected"
+       },
+       {
+        "not_flag": "l4_bedroom_window_open"
+       },
+       {
+        "not_flag": "l4_darcy_interrupt_complete"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Window first. Air it out."
+       }
+      }
      ]
+    },
+    {
+     "id": "spray_interrupt",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 2.73,
+      "y": 202.27,
+      "w": 16.36,
+      "h": 9.55
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_stereo_inspected"
+       },
+       {
+        "flag": "l4_bedroom_window_open"
+       },
+       {
+        "not_flag": "l4_darcy_interrupt_complete"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 21.82,
+          "y": 207.73
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "pose": "interact"
+        },
+        {
+         "set_flag": "l4_darcy_at_door"
+        },
+        {
+         "npc_anim": {
+          "id": "darcy_interrupt",
+          "anim": "spray"
+         }
+        },
+        {
+         "wait": 0.7
+        },
+        {
+         "say": "l4_darcy_interrupt"
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "*Bzzt.* Alex's phone."
+         }
+        },
+        {
+         "say": "l4_evan_message"
+        },
+        {
+         "objective": "Grab your hoodie and your board, then talk to Darcy."
+        }
+       ]
+      }
+     ],
+     "notes": "Darcy opens the door as Alex sprays (untimed; no punitive timer)."
+    },
+    {
+     "id": "take_hoodie",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 68.18,
+      "y": 206.36,
+      "w": 24.55,
+      "h": 15.0
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_evan_message_read"
+       },
+       {
+        "not_flag": "l4_hoodie_collected"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "l4_hoodie_collected"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Can't go out like this."
+       }
+      }
+     ],
+     "notes": "Outfit/chair state only; the live atlas is the canonical hoodied Alex."
     },
     {
      "id": "look_posters",
@@ -648,6 +905,41 @@
       "h": 13.64
      },
      "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Later."
+       }
+      }
+     ],
+     "if": {
+      "not_flag": "l4_evan_message_read"
+     }
+    },
+    {
+     "id": "take_board",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 99.55,
+      "y": 224.09,
+      "w": 20.45,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_evan_message_read"
+       },
+       {
+        "not_flag": "l4_board_collected"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "l4_board_collected"
+      },
       {
        "bark": {
         "speaker": "alex",
@@ -692,7 +984,14 @@
       "h": 10.91
      },
      "if": {
-      "flag": "l4_bedroom_window_open"
+      "all": [
+       {
+        "flag": "l4_bedroom_window_open"
+       },
+       {
+        "not_flag": "l4_stereo_inspected"
+       }
+      ]
      },
      "effects": [
       {
@@ -707,27 +1006,2693 @@
      ]
     },
     {
-     "id": "door",
+     "id": "window_gear",
      "on": "interact",
      "once": false,
      "area": {
+      "x": 21.82,
+      "y": 196.82,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_bedroom_window_open"
+       },
+       {
+        "flag": "l4_evan_message_read"
+       },
+       {
+        "any": [
+         {
+          "not_flag": "l4_hoodie_collected"
+         },
+         {
+          "not_flag": "l4_board_collected"
+         }
+        ]
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Hoodie. Board. Then I'm gone."
+       }
+      }
+     ]
+    },
+    {
+     "id": "window_darcy",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 21.82,
+      "y": 196.82,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_bedroom_window_open"
+       },
+       {
+        "flag": "l4_hoodie_collected"
+       },
+       {
+        "flag": "l4_board_collected"
+       },
+       {
+        "not_flag": "l4_darcy_cover_discussed"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Darcy first. Somebody's gotta not see me."
+       }
+      }
+     ]
+    },
+    {
+     "id": "window_escape",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 21.82,
+      "y": 196.82,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_bedroom_window_open"
+       },
+       {
+        "flag": "l4_hoodie_collected"
+       },
+       {
+        "flag": "l4_board_collected"
+       },
+       {
+        "flag": "l4_darcy_cover_discussed"
+       },
+       {
+        "not_flag": "l4_bedroom_escaped"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Alright. Easy."
+         }
+        },
+        {
+         "walk_to": {
+          "x": 33.41,
+          "y": 199.55
+         }
+        },
+        {
+         "pose": "interact"
+        },
+        {
+         "wait": 0.3
+        },
+        {
+         "set_flag": "l4_bedroom_escaped"
+        },
+        {
+         "go": {
+          "room": "fire_escape",
+          "spawn": "window",
+          "h": 54.55
+         }
+        },
+        {
+         "objective": "Climb down (E at the ladder)."
+        }
+       ]
+      }
+     ],
+     "notes": "Window exit: scripted transition to the fire escape landing."
+    }
+   ],
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "notes": "Approved first pass (design/levels/level4_bedroom/) + Level 4 scene pass (design/levels/level4_handoff/): night view, hallway door, diagnosis, Darcy's interruption, Evan's message, hoodie/board, window escape. No electronics repair, no skateboard scoring."
+  },
+  {
+   "id": "upstairs_hallway",
+   "name": "Upstairs hallway",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 218.18,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 221.36,
+    "tile": "dfloor_wood_a"
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 121.82,
+     "w": 218.18,
+     "h": 100.9
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 320 wide (the whole 3x view), wall 100, floor depth 46. Same zoom as the bedrooms."
+   },
+   "lighting": {
+    "ambient": "#6a5e58",
+    "sources": [
+     {
+      "id": "sconce_a",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 5.45
+      },
+      "radius": 47.73,
+      "color": "#ffd08c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.25,
+      "prop": "sconce_a"
+     },
+     {
+      "id": "sconce_b",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 5.45
+      },
+      "radius": 47.73,
+      "color": "#ffd08c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.25,
+      "prop": "sconce_b"
+     },
+     {
+      "id": "bar_glow",
+      "at": {
+       "x": 178.64,
+       "y": 192.73,
+       "h": 20.45
+      },
+      "radius": 43.64,
+      "color": "#ffae5c",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "notes": "Warm spill from the family bar downstairs (no source fixture)."
+     }
+    ],
+    "notes": "Moderate warm ambient; two Deco sconces; bar glow from the stairwell. Night (no windows)."
+   },
+   "spawns": {
+    "from_alex": {
+     "x": 24.55,
+     "y": 205.0
+    },
+    "from_darcy": {
+     "x": 117.27,
+     "y": 205.0
+    }
+   },
+   "background": [
+    {
+     "sprite": "hwall_wainscot",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "dfloor_wood_a",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    },
+    {
+     "sprite": "runner_hall_floor",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 40.91,
+      "y": 217.27
+     },
+     "notes": "Burgundy runner on the floor (floor decal; walking path stays clear)."
+    },
+    {
+     "sprite": "photo_city_tower",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 54.55,
+      "y": 153.18
+     }
+    },
+    {
+     "sprite": "photo_coast_town",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 90.68,
+      "y": 151.82
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "alex_door",
+     "sprite": "bedroom_door_closed",
+     "atlas": "interior_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 24.55,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "Alex's door: same art as inside his room."
+    },
+    {
+     "id": "sconce_a",
+     "sprite": "sconce_deco_off",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 47.73,
+      "y": 151.82
+     },
+     "solid": false
+    },
+    {
+     "id": "father_photo",
+     "sprite": "conant_father_photo",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 73.64,
+      "y": 155.91
+     },
+     "solid": false,
+     "notes": "Approved story portrait (conant_father_photo). Optional inspection."
+    },
+    {
+     "id": "sconce_b",
+     "sprite": "sconce_deco_off",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 99.55,
+      "y": 151.82
+     },
+     "solid": false
+    },
+    {
+     "id": "darcy_door",
+     "sprite": "ddoor_closed",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 117.27,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "stairwell",
+     "sprite": "stairwell_portal_down",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 178.64,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "Visual only: stairs down to the family bar. Not a route this pass."
+    },
+    {
+     "id": "console",
+     "sprite": "console_table_dressed",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 73.64,
+      "y": 196.14
+     },
+     "solid": true,
+     "footprint": {
+      "x": 58.64,
+      "y": 190.0,
+      "w": 30.0,
+      "h": 6.14
+     },
+     "height": 13.64
+    },
+    {
+     "id": "plant",
+     "sprite": "plant_monstera",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 143.18,
+      "y": 195.45
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_alex_room",
+     "kind": "door",
+     "area": {
+      "x": 9.55,
+      "y": 190.0,
+      "w": 30.0,
+      "h": 10.91
+     },
+     "to_room": "alex_bedroom",
+     "to_spawn": "from_hall"
+    },
+    {
+     "id": "to_darcy_room",
+     "kind": "door",
+     "area": {
+      "x": 103.64,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 10.91
+     },
+     "to_room": "darcy_bedroom",
+     "to_spawn": "from_hall"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "father_photo",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 60.0,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 15.0
+     },
+     "effects": [
+      {
+       "start_dialogue": "l4_father_photo"
+      }
+     ]
+    },
+    {
+     "id": "stairwell_bark",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 154.09,
+      "y": 190.0,
+      "w": 50.45,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Nope. Not happening."
+       }
+      }
+     ],
+     "notes": "Optional bark (adaptation). The bar stays downstairs: no Crystal encounter."
+    }
+   ],
+   "notes": "Compact shared family space (handoff LEVEL4_DESIGN). Clear path between doors; no stealth. Stairwell is a non-progression bark."
+  },
+  {
+   "id": "darcy_bedroom",
+   "name": "Darcy's room",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "size": {
+    "w": 130.91,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 239.09,
+    "tile": "dfloor_wood_b"
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 121.82,
+     "w": 130.91,
+     "h": 118.63
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 192 wide (same apartment shell as Alex's room), wall 100, floor depth 72."
+   },
+   "lighting": {
+    "ambient": "#b8a690",
+    "sources": [
+     {
+      "id": "ceiling",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 2.05
+      },
+      "radius": 85.23,
+      "color": "#fff0d6",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.15,
+      "prop": "ceiling_light"
+     },
+     {
+      "id": "window_cool",
+      "at": {
+       "x": 23.18,
+       "y": 191.36,
+       "h": 27.27
+      },
+      "radius": 20.45,
+      "color": "#8090d0",
+      "intensity": 0.3,
+      "falloff": "smooth",
+      "notes": "Faint cool night contribution at the window."
+     }
+    ],
+    "notes": "Bright from indoor lights (not daylight). Night outside. No baked lighting on the shell."
+   },
+   "spawns": {
+    "from_hall": {
+     "x": 113.18,
+     "y": 209.09
+    }
+   },
+   "background": [
+    {
+     "sprite": "dwall_deco",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "dwall_plain",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 79.09,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": -102.27,
+     "sprite_drop": 15.0,
+     "pos": {
+      "x": 9.55,
+      "y": 165.45
+     },
+     "size": {
+      "w": 27.27,
+      "h": 31.36
+     },
+     "notes": "Night view behind the window glass (skyline is a separate layer)."
+    },
+    {
+     "sprite": "dfloor_wood_b",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    },
+    {
+     "sprite": "rug_ornate_floor",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 47.73,
+      "y": 225.45
+     },
+     "notes": "Rug in the central standing space."
+    },
+    {
+     "sprite": "wall_art_haven",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 56.59,
+      "y": 155.91
+     }
+    },
+    {
+     "sprite": "wall_art_blossom",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 87.27,
+      "y": 154.55
+     }
+    },
+    {
+     "sprite": "doutlet",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 40.91,
+      "y": 186.59
+     }
+    },
+    {
+     "sprite": "dswitch",
+     "atlas": "level4_kit_atlas",
+     "pos": {
       "x": 95.45,
+      "y": 162.73
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "darcy_window",
+     "sprite": "dwindow_night",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 23.18,
+      "y": 166.82
+     },
+     "solid": false
+    },
+    {
+     "id": "ceiling_light",
+     "sprite": "ceiling_light_deco",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 65.45,
+      "y": 136.14
+     },
+     "solid": false,
+     "notes": "Light comes from the lighting pass (no baked emission)."
+    },
+    {
+     "id": "darcy_room_door",
+     "sprite": "ddoor_open",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 113.18,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "Open: Alex speaks from the threshold."
+    },
+    {
+     "id": "darcy_bed",
+     "sprite": "bed_floral",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 28.64,
+      "y": 211.82
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1.36,
+      "y": 191.36,
+      "w": 54.55,
+      "h": 19.09
+     },
+     "height": 13.64,
+     "notes": "Neatly made floral bed (primary)."
+    },
+    {
+     "id": "darcy_nightstand",
+     "sprite": "nightstand_candle",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 63.41,
+      "y": 195.45
+     },
+     "solid": true,
+     "footprint": {
+      "x": 57.27,
+      "y": 190.0,
+      "w": 12.95,
+      "h": 5.45
+     },
+     "height": 15.0
+    },
+    {
+     "id": "darcy_bookshelf",
+     "sprite": "bookshelf_standard",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 195.45
+     },
+     "solid": true,
+     "footprint": {
+      "x": 70.91,
+      "y": 190.0,
+      "w": 22.5,
+      "h": 5.45
+     },
+     "height": 40.91,
+     "notes": "A few uneven stacks: tidy room, slightly messy books."
+    },
+    {
+     "id": "darcy_mirror",
+     "sprite": "mirror_standalone",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 217.27
+     },
+     "solid": true,
+     "footprint": {
+      "x": 84.55,
+      "y": 213.18,
+      "w": 10.91,
+      "h": 4.09
+     },
+     "height": 39.55,
+     "notes": "Neutral mirror art, no reflection character."
+    },
+    {
+     "id": "darcy_chair",
+     "sprite": "chair_throw",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 12.27,
+      "y": 237.73
+     },
+     "solid": true,
+     "footprint": {
+      "x": 5.45,
+      "y": 233.64,
+      "w": 15.0,
+      "h": 4.09
+     },
+     "height": 12.27
+    },
+    {
+     "id": "darcy_plant",
+     "sprite": "plant_trailing",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 124.09,
+      "y": 210.45
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "darcy_room",
+     "character": "darcy",
+     "name": "Darcy",
+     "pos": {
+      "x": 76.36,
+      "y": 220.0
+     },
+     "facing": "right",
+     "anim": "dresses",
+     "dialogue": "l4_darcy_doorway",
+     "anim_states": [
+      {
+       "if": {
+        "flag": "l4_darcy_cover_discussed"
+       },
+       "anim": "dresses"
+      }
+     ],
+     "if": {
+      "flag": "l4_darcy_interrupt_complete"
+     },
+     "notes": "Before the mirror comparing two dresses."
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_hall",
+     "kind": "door",
+     "area": {
+      "x": 99.55,
+      "y": 190.0,
+      "w": 28.64,
+      "h": 9.55
+     },
+     "to_room": "upstairs_hallway",
+     "to_spawn": "from_darcy"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "talk_darcy",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 81.82,
+      "y": 205.0,
+      "w": 49.09,
+      "h": 16.36
+     },
+     "effects": [
+      {
+       "start_dialogue": "l4_darcy_doorway"
+      }
+     ],
+     "notes": "Alex talks from the threshold; no need to walk deep into the room."
+    },
+    {
+     "id": "look_bookshelf",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 70.91,
       "y": 195.45,
-      "w": 31.36,
+      "w": 15.0,
+      "h": 8.18
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "She actually reads these. Weird."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_bed",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 2.73,
+      "y": 210.45,
+      "w": 45.0,
       "h": 9.55
      },
      "effects": [
       {
        "bark": {
         "speaker": "alex",
-        "text": "Not yet."
+        "text": "Made. Of course it's made."
        }
       }
      ]
     }
    ],
-   "notes": "First pass (design/levels/level4_bedroom/): room construction and dressing only. No scene sequence, Darcy, phone or escape yet; no electronics repair, no skateboard scoring."
+   "notes": "Darcy's room (handoff LEVEL4_DESIGN): one bed, one storage piece, one mirror; central floor clear."
+  },
+  {
+   "id": "fire_escape",
+   "name": "Fire escape",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "size": {
+    "w": 218.18,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 230.91,
+    "tile": "alley_ground_a"
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 50.23,
+     "w": 218.18,
+     "h": 182.04
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 320 wide, facade to 205, ground depth 60. 2x shows platform, ladder and dumpster together."
+   },
+   "disabled": [
+    "attack",
+    "powers",
+    "board",
+    "dash"
+   ],
+   "lighting": {
+    "ambient": "#4a4a78",
+    "sources": [
+     {
+      "id": "wall_lamp",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 64.77,
+      "color": "#ffbd7a",
+      "intensity": 0.9,
+      "falloff": "smooth",
+      "glow": 0.35,
+      "prop": "wall_lamp"
+     },
+     {
+      "id": "alex_window",
+      "at": {
+       "x": 47.73,
+       "y": 191.36,
+       "h": 69.55
+      },
+      "radius": 28.64,
+      "color": "#ffb36b",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "notes": "Desk lamp spill from Alex's window."
+     }
+    ],
+    "notes": "Night: cool ambient, one wall lamp over the landing, warm spill from Alex's window."
+   },
+   "spawns": {
+    "window": {
+     "x": 47.73,
+     "y": 198.18
+    },
+    "ground": {
+     "x": 27.27,
+     "y": 217.27
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": 0,
+     "sprite_drop": 27.27,
+     "pos": {
+      "x": 0,
+      "y": 70.0
+     },
+     "size": {
+      "w": 218.18,
+      "h": 19.77
+     },
+     "notes": "Sky + skyline layer above the roofline (separate layer)."
+    },
+    {
+     "sprite": "ext_brick_tile",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true,
+     "rows": 4
+    },
+    {
+     "sprite": "alley_ground_a",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    },
+    {
+     "sprite": "ext_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 132.73
+     },
+     "notes": "Alex's window (lamp on)."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 136.36,
+      "y": 132.73
+     }
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 184.55
+     }
+    },
+    {
+     "sprite": "ext_pilaster",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 113.18,
+      "y": 190.0
+     },
+     "rows": 1
+    },
+    {
+     "sprite": "ext_ac_unit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 163.64,
+      "y": 157.27
+     }
+    },
+    {
+     "sprite": "ext_pipes",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 197.73,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "ext_pipes",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 197.73,
+      "y": 168.18
+     }
+    },
+    {
+     "sprite": "ext_utility_box",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 5.45,
+      "y": 169.55
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "brace_a",
+     "sprite": "fe_brace",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 47.73,
+      "y": 158.64
+     },
+     "solid": false
+    },
+    {
+     "id": "brace_b",
+     "sprite": "fe_brace",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.27,
+      "y": 158.64
+     },
+     "solid": false
+    },
+    {
+     "id": "rail_back",
+     "sprite": "fe_rail_straight",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 68.18,
+      "y": 135.45
+     },
+     "solid": false,
+     "notes": "Back rail: behind the actor."
+    },
+    {
+     "id": "ladder",
+     "sprite": "fe_ladder",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 121.36,
+      "y": 167.5
+     },
+     "solid": false,
+     "notes": "Ladder from the landing toward the dumpster."
+    },
+    {
+     "id": "wall_lamp",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 81.82,
+      "y": 110.91
+     },
+     "solid": false
+    },
+    {
+     "id": "platform_a",
+     "sprite": "fe_platform_m",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 51.82,
+      "y": 206.36
+     },
+     "solid": false,
+     "elev": 43.64
+    },
+    {
+     "id": "platform_b",
+     "sprite": "fe_platform_m",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 99.55,
+      "y": 206.36
+     },
+     "solid": false,
+     "elev": 43.64
+    },
+    {
+     "id": "rail_front_a",
+     "sprite": "fe_rail_straight",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 40.23,
+      "y": 207.05
+     },
+     "solid": false,
+     "elev": 57.95,
+     "notes": "Front rail: drawn in front of the actor."
+    },
+    {
+     "id": "rail_front_b",
+     "sprite": "fe_rail_straight",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 66.14,
+      "y": 207.05
+     },
+     "solid": false,
+     "elev": 57.95
+    },
+    {
+     "id": "rail_front_c",
+     "sprite": "fe_rail_straight",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 92.05,
+      "y": 207.05
+     },
+     "solid": false,
+     "elev": 57.95
+    },
+    {
+     "id": "story_dumpster",
+     "sprite": "dumpster_closed",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 121.36,
+      "y": 211.82
+     },
+     "solid": true,
+     "footprint": {
+      "x": 100.91,
+      "y": 195.45,
+      "w": 40.91,
+      "h": 16.36
+     },
+     "height": 27.27,
+     "states": [
+      {
+       "if": {
+        "flag": "l4_dumpster_collapsed"
+       },
+       "sprite": "dumpster_lid_folded"
+      }
+     ],
+     "notes": "Story dumpster: lid folds once (l4_dumpster_collapsed). Same canvas and base in both states."
+    },
+    {
+     "id": "bags",
+     "sprite": "trash_bags_pair",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 155.45,
+      "y": 210.45
+     },
+     "solid": false
+    },
+    {
+     "id": "boxes",
+     "sprite": "boxes_stacked",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 207.73
+     },
+     "solid": false
+    },
+    {
+     "id": "wrapper",
+     "sprite": "greasy_wrapper",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 135.0,
+      "y": 220.0
+     },
+     "solid": false,
+     "if": {
+      "flag": "l4_dumpster_sequence_complete"
+     },
+     "notes": "Kicked off Alex's heel."
+    },
+    {
+     "id": "trash_can",
+     "sprite": "trash_can_lidded",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 178.64,
+      "y": 203.64
+     },
+     "solid": false
+    }
+   ],
+   "colliders": [
+    {
+     "id": "landing",
+     "x": 27.27,
+     "y": 190.0,
+     "w": 98.18,
+     "d": 16.36,
+     "h": 54.55,
+     "notes": "Platform deck, 80 above the ground."
+    },
+    {
+     "id": "rail_front",
+     "x": 25.91,
+     "y": 205.0,
+     "w": 91.36,
+     "d": 2.05,
+     "h": 204.55,
+     "notes": "Front rail: keeps Alex on the landing (ladder gap at x 172-184)."
+    },
+    {
+     "id": "rail_left",
+     "x": 24.55,
+     "y": 190.0,
+     "w": 2.73,
+     "d": 17.05,
+     "h": 204.55
+    },
+    {
+     "id": "rail_right",
+     "x": 125.45,
+     "y": 190.0,
+     "w": 2.73,
+     "d": 17.05,
+     "h": 204.55,
+     "notes": "Ladder end: the way down is the ladder beat, never a free drop."
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_alley",
+     "area": {
+      "x": 207.27,
+      "y": 190.0,
+      "w": 10.91,
+      "h": 40.91
+     },
+     "to_room": "alley_residential",
+     "to_spawn": "from_escape",
+     "locked_if": {
+      "not_flag": "l4_dumpster_sequence_complete"
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "climb_down",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 107.73,
+      "y": 190.0,
+      "w": 19.09,
+      "h": 15.0
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l4_bedroom_escaped"
+       },
+       {
+        "not_flag": "l4_dumpster_sequence_complete"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 121.36,
+          "y": 198.18
+         }
+        },
+        {
+         "face": "left"
+        },
+        {
+         "move_to": {
+          "x": 121.36,
+          "y": 198.18,
+          "h": 31.36,
+          "t": 1.3,
+          "pose": "jump0"
+         }
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Okay. Easy. Just drop."
+         }
+        },
+        {
+         "move_to": {
+          "x": 121.36,
+          "y": 200.91,
+          "h": 27.27,
+          "t": 0.25,
+          "ease": "fall",
+          "pose": "jump3"
+         }
+        },
+        {
+         "set_flag": "l4_dumpster_collapsed"
+        },
+        {
+         "hide_below": {
+          "prop": "story_dumpster",
+          "h": 32.73
+         }
+        },
+        {
+         "move_to": {
+          "x": 121.36,
+          "y": 200.91,
+          "h": 0,
+          "t": 0.22,
+          "ease": "fall",
+          "pose": "hurt"
+         }
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Fuck!"
+         }
+        },
+        {
+         "pose": "land0"
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "move_to": {
+          "x": 125.45,
+          "y": 210.45,
+          "h": 20.45,
+          "t": 0.7,
+          "ease": "out",
+          "pose": "interact"
+         }
+        },
+        {
+         "hide_below": null
+        },
+        {
+         "move_to": {
+          "x": 132.27,
+          "y": 217.27,
+          "h": 0,
+          "t": 0.35,
+          "ease": "fall",
+          "pose": "jump3"
+         }
+        },
+        {
+         "pose": "land0"
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "face": "right"
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Of course. Trash goes in the trash can."
+         }
+        },
+        {
+         "pose": "interact"
+        },
+        {
+         "set_flag": "l4_dumpster_sequence_complete"
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Good luck covering that up with bodyspray. Man..."
+         }
+        },
+        {
+         "checkpoint": true
+        },
+        {
+         "objective": "Head down the alley."
+        }
+       ]
+      }
+     ],
+     "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item."
+    },
+    {
+     "id": "look_dumpster_after",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 99.55,
+      "y": 210.45,
+      "w": 43.64,
+      "h": 10.91
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Yeah. That's staying like that."
+       }
+      }
+     ],
+     "if": {
+      "flag": "l4_dumpster_sequence_complete"
+     }
+    }
+   ],
+   "notes": "Short descent: window -> landing -> ladder -> scripted drop onto the story dumpster. Structure colliders are separate from the platform/rail art."
+  },
+  {
+   "id": "alley_residential",
+   "name": "Residential alley",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "size": {
+    "w": 960.0,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 255.45,
+    "tile": "alley_ground_a"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 87.73,
+     "w": 960.0,
+     "h": 169.08
+    },
+    "outside_fill": "#07060c",
+    "notes": "Follow 2x: same outdoor scale in every segment (480 world px visible)."
+   },
+   "disabled": [
+    "attack",
+    "powers",
+    "dash"
+   ],
+   "skate": {
+    "push_accel": 409.09,
+    "push_period": 0.5,
+    "push_kick": 0.55,
+    "max_speed": 225.0,
+    "coast_drag": 23.18,
+    "drag_k": 0.1,
+    "brake": 436.36,
+    "turn_speed": 17.05,
+    "steer_min": 47.73,
+    "steer_ratio": 0.35,
+    "steer_max": 102.27,
+    "steer_resp": 10,
+    "air_steer": 0.35,
+    "air_drag": 0.05,
+    "ollie_v": 245.45,
+    "bump_speed": 61.36,
+    "wipe_speed": 170.45,
+    "stumble_s": 0.3,
+    "wipe_s": 0.7,
+    "bail_barks": [
+     "Whoa-",
+     "Ow. Okay.",
+     "Eyes up, Alex."
+    ],
+    "notes": "Playtest values (JSON px/s, x1.4667 = engine). Measured and tuned in tests/regression/level4_scene.js; see design/rules/skateboard-movement.md. Not locked."
+   },
+   "lighting": {
+    "ambient": "#3c3e66",
+    "sources": [
+     {
+      "id": "alley_residential_lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_residential_lamp_0"
+     },
+     {
+      "id": "alley_residential_lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_residential_lamp_1"
+     },
+     {
+      "id": "alley_residential_lamp_2",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_residential_lamp_2"
+     }
+    ]
+   },
+   "spawns": {
+    "from_escape": {
+     "x": 20.45,
+     "y": 224.09
+    },
+    "from_service": {
+     "x": 939.55,
+     "y": 224.09
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": 0,
+     "sprite_drop": -4.09,
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 960.0,
+      "h": 102.27
+     },
+     "notes": "Sky + skyline layer (separate from the facades)."
+    },
+    {
+     "sprite": "alley_wall_brick_a",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true,
+     "rows": 4
+    },
+    {
+     "sprite": "alley_brick_tile_graffiti",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 354.55,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "alley_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 40.91,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 109.09,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 286.36,
+      "y": 140.91
+     }
+    },
+    {
+     "sprite": "alley_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 477.27,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 668.18,
+      "y": 139.55
+     }
+    },
+    {
+     "sprite": "alley_wall_pipes",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "alley_wall_pipes",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 804.55,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "ac_unit_large",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 586.36,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_fe_ladder",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 852.27,
+      "y": 155.91
+     }
+    },
+    {
+     "sprite": "alley_ground_a",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "alley_residential_lamp_0",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 122.73,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "alley_residential_lamp_1",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 422.73,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "alley_residential_lamp_2",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 750.0,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "res_bag_art",
+     "sprite": "trash_bag",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 280.0,
+      "y": 228.86
+     },
+     "solid": false
+    },
+    {
+     "id": "res_pallet_art",
+     "sprite": "pallet_flat",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 480.0,
+      "y": 214.55
+     },
+     "solid": false
+    },
+    {
+     "id": "res_box_art",
+     "sprite": "box_open",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 660.0,
+      "y": 229.55
+     },
+     "solid": false
+    },
+    {
+     "id": "res_dumpster_art",
+     "sprite": "dumpster_green",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 820.0,
+      "y": 216.59
+     },
+     "solid": false
+    }
+   ],
+   "colliders": [
+    {
+     "id": "res_bag",
+     "x": 273.86,
+     "y": 219.32,
+     "w": 12.27,
+     "d": 9.55,
+     "h": 6.82,
+     "art": "res_bag_art"
+    },
+    {
+     "id": "res_pallet",
+     "x": 471.14,
+     "y": 200.91,
+     "w": 17.73,
+     "d": 13.64,
+     "h": 6.14,
+     "art": "res_pallet_art"
+    },
+    {
+     "id": "res_box",
+     "x": 653.86,
+     "y": 218.64,
+     "w": 12.27,
+     "d": 10.91,
+     "h": 8.18,
+     "art": "res_box_art"
+    },
+    {
+     "id": "res_dumpster",
+     "x": 800.23,
+     "y": 198.86,
+     "w": 39.55,
+     "d": 17.73,
+     "h": 27.27,
+     "art": "res_dumpster_art",
+     "tall": true
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_escape",
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 5.45,
+      "h": 65.45
+     },
+     "to_room": "fire_escape",
+     "to_spawn": "ground"
+    },
+    {
+     "id": "to_service",
+     "area": {
+      "x": 946.36,
+      "y": 190.0,
+      "w": 13.64,
+      "h": 65.45
+     },
+     "to_room": "alley_service",
+     "to_spawn": "from_residential",
+     "keep_motion": true
+    }
+   ],
+   "triggers": [
+    {
+     "id": "alley_intro",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 81.82,
+      "h": 65.45
+     },
+     "if": {
+      "not_flag": "l4_skate_started"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "wait": 0.3
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Darcy missed me. Was in the bathroom. Didn't know Mom needed help."
+         }
+        },
+        {
+         "objective": "B: board down. Hold → push, ← brake, ↑↓ steer, Space ollie. (E: phone)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "phone_off",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 13.64,
+      "y": 196.82,
+      "w": 81.82,
+      "h": 54.55
+     },
+     "if": {
+      "not_flag": "l4_phone_off"
+     },
+     "effects": [
+      {
+       "set_flag": "l4_phone_off"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Battery died. Tragic."
+       }
+      }
+     ],
+     "notes": "Optional; narrative only."
+    },
+    {
+     "id": "mount_board",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 190.0,
+      "y": 190.0,
+      "w": 10.0,
+      "h": 65.45
+     },
+     "if": {
+      "not_flag": "l4_skate_started"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "board": "on"
+        },
+        {
+         "set_flag": "l4_skate_started"
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Me, my board, Evan..."
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "End of the launch zone (x 0-200): mounts the board if the player hasn't pressed B yet."
+    }
+   ],
+   "notes": "Segment A (learn): one obstacle per beat, each with a bypass lane; the dumpster is steer-around only."
+  },
+  {
+   "id": "alley_service",
+   "name": "Service alley",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "size": {
+    "w": 1280.0,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 255.45,
+    "tile": "alley_ground_a"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 87.73,
+     "w": 1280.0,
+     "h": 169.08
+    },
+    "outside_fill": "#07060c",
+    "notes": "Follow 2x: same outdoor scale in every segment (480 world px visible)."
+   },
+   "disabled": [
+    "attack",
+    "powers",
+    "dash"
+   ],
+   "skate": {
+    "push_accel": 409.09,
+    "push_period": 0.5,
+    "push_kick": 0.55,
+    "max_speed": 225.0,
+    "coast_drag": 23.18,
+    "drag_k": 0.1,
+    "brake": 436.36,
+    "turn_speed": 17.05,
+    "steer_min": 47.73,
+    "steer_ratio": 0.35,
+    "steer_max": 102.27,
+    "steer_resp": 10,
+    "air_steer": 0.35,
+    "air_drag": 0.05,
+    "ollie_v": 245.45,
+    "bump_speed": 61.36,
+    "wipe_speed": 170.45,
+    "stumble_s": 0.3,
+    "wipe_s": 0.7,
+    "bail_barks": [
+     "Whoa-",
+     "Ow. Okay.",
+     "Eyes up, Alex."
+    ],
+    "notes": "Playtest values (JSON px/s, x1.4667 = engine). Measured and tuned in tests/regression/level4_scene.js; see design/rules/skateboard-movement.md. Not locked."
+   },
+   "lighting": {
+    "ambient": "#3c3e66",
+    "sources": [
+     {
+      "id": "alley_service_lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_service_lamp_0"
+     },
+     {
+      "id": "alley_service_lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_service_lamp_1"
+     },
+     {
+      "id": "alley_service_lamp_2",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_service_lamp_2"
+     },
+     {
+      "id": "alley_service_lamp_3",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "alley_service_lamp_3"
+     },
+     {
+      "id": "magitek_cyan",
+      "at": {
+       "x": 354.55,
+       "y": 192.73,
+       "h": 30.0
+      },
+      "radius": 40.91,
+      "color": "#5fe0ff",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "notes": "Cyan magitek accent at the junction box."
+     }
+    ]
+   },
+   "spawns": {
+    "from_residential": {
+     "x": 20.45,
+     "y": 224.09
+    },
+    "from_street": {
+     "x": 1259.55,
+     "y": 224.09
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": 0,
+     "sprite_drop": -4.09,
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 1280.0,
+      "h": 102.27
+     },
+     "notes": "Sky + skyline layer (separate from the facades)."
+    },
+    {
+     "sprite": "alley_wall_stone_a",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true,
+     "rows": 4
+    },
+    {
+     "sprite": "alley_wall_grate",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 95.45,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "alley_wall_louvre",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 259.09,
+      "y": 160.0
+     }
+    },
+    {
+     "sprite": "electrical_box_warning",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 354.55,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "alley_wall_pipes",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 477.27,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "vent_box",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 613.64,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 750.0,
+      "y": 139.55
+     }
+    },
+    {
+     "sprite": "sign_neon_bar",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 886.36,
+      "y": 149.09
+     }
+    },
+    {
+     "sprite": "alley_wall_vent",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 1022.73,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "pipe_vertical_a",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 1118.18,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "pipe_vertical_b",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 1131.82,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "alley_ground_a",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "alley_service_lamp_0",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 163.64,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "alley_service_lamp_1",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 518.18,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "alley_service_lamp_2",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 886.36,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "alley_service_lamp_3",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 1200.0,
+      "y": 108.18
+     },
+     "solid": false
+    },
+    {
+     "id": "ser_crate_art",
+     "sprite": "crate_wood",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 240.0,
+      "y": 230.23
+     },
+     "solid": false
+    },
+    {
+     "id": "ser_can_art",
+     "sprite": "trash_can_tipped",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 430.0,
+      "y": 245.23
+     },
+     "solid": false
+    },
+    {
+     "id": "ser_dumpster_art",
+     "sprite": "dumpster_blue",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 610.0,
+      "y": 216.59
+     },
+     "solid": false
+    },
+    {
+     "id": "ser_cluster_art",
+     "sprite": "boxes_pile",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 800.0,
+      "y": 230.91
+     },
+     "solid": false
+    },
+    {
+     "id": "ser_barrier_art",
+     "sprite": "barrier_concrete_striped",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 1000.0,
+      "y": 245.23
+     },
+     "solid": false
+    }
+   ],
+   "colliders": [
+    {
+     "id": "ser_crate",
+     "x": 232.5,
+     "y": 217.95,
+     "w": 15.0,
+     "d": 12.27,
+     "h": 10.91,
+     "art": "ser_crate_art"
+    },
+    {
+     "id": "ser_can",
+     "x": 419.77,
+     "y": 235.68,
+     "w": 20.45,
+     "d": 9.55,
+     "h": 8.18,
+     "art": "ser_can_art"
+    },
+    {
+     "id": "ser_dumpster",
+     "x": 590.23,
+     "y": 198.86,
+     "w": 39.55,
+     "d": 17.73,
+     "h": 30.0,
+     "art": "ser_dumpster_art",
+     "tall": true
+    },
+    {
+     "id": "ser_cluster",
+     "x": 788.41,
+     "y": 217.27,
+     "w": 23.18,
+     "d": 13.64,
+     "h": 8.18,
+     "art": "ser_cluster_art"
+    },
+    {
+     "id": "ser_barrier",
+     "x": 989.77,
+     "y": 235.68,
+     "w": 20.45,
+     "d": 9.55,
+     "h": 13.64,
+     "art": "ser_barrier_art"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_residential",
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 13.64,
+      "h": 65.45
+     },
+     "to_room": "alley_residential",
+     "to_spawn": "from_service",
+     "keep_motion": true
+    },
+    {
+     "id": "to_street",
+     "area": {
+      "x": 1266.36,
+      "y": 190.0,
+      "w": 13.64,
+      "h": 65.45
+     },
+     "to_room": "opening_street",
+     "to_spawn": "from_service",
+     "keep_motion": true
+    }
+   ],
+   "triggers": [
+    {
+     "id": "ride_bark",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 40.91,
+      "h": 65.45
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "And money and drugs."
+       }
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Heh."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "Segment B (flow): run-up, then alternating lanes; the cluster at 800 is jumpable (measured) or bypassed front/rear."
+  },
+  {
+   "id": "opening_street",
+   "name": "Street corner",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "size": {
+    "w": 960.0,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 255.45,
+    "tile": "alley_ground_a"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 87.73,
+     "w": 960.0,
+     "h": 169.08
+    },
+    "outside_fill": "#07060c",
+    "notes": "Follow 2x: same outdoor scale in every segment (480 world px visible)."
+   },
+   "disabled": [
+    "attack",
+    "powers",
+    "dash"
+   ],
+   "skate": {
+    "push_accel": 409.09,
+    "push_period": 0.5,
+    "push_kick": 0.55,
+    "max_speed": 225.0,
+    "coast_drag": 23.18,
+    "drag_k": 0.1,
+    "brake": 436.36,
+    "turn_speed": 17.05,
+    "steer_min": 47.73,
+    "steer_ratio": 0.35,
+    "steer_max": 102.27,
+    "steer_resp": 10,
+    "air_steer": 0.35,
+    "air_drag": 0.05,
+    "ollie_v": 245.45,
+    "bump_speed": 61.36,
+    "wipe_speed": 170.45,
+    "stumble_s": 0.3,
+    "wipe_s": 0.7,
+    "bail_barks": [
+     "Whoa-",
+     "Ow. Okay.",
+     "Eyes up, Alex."
+    ],
+    "notes": "Playtest values (JSON px/s, x1.4667 = engine). Measured and tuned in tests/regression/level4_scene.js; see design/rules/skateboard-movement.md. Not locked."
+   },
+   "lighting": {
+    "ambient": "#3c3e66",
+    "sources": [
+     {
+      "id": "opening_street_lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "opening_street_lamp_0"
+     },
+     {
+      "id": "opening_street_lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6.82
+      },
+      "radius": 81.82,
+      "color": "#ffb878",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "opening_street_lamp_1"
+     }
+    ]
+   },
+   "spawns": {
+    "from_service": {
+     "x": 20.45,
+     "y": 224.09
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "sprite": "haven_night_skyline",
+     "sprite_x": 0,
+     "sprite_drop": -4.09,
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 960.0,
+      "h": 102.27
+     },
+     "notes": "Sky + skyline layer (separate from the facades)."
+    },
+    {
+     "sprite": "alley_wall_brick_a",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true,
+     "to_x": 300.0,
+     "rows": 3
+    },
+    {
+     "sprite": "alley_window_lit",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 142.27
+     }
+    },
+    {
+     "sprite": "alley_wall_stone_a",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 300.0,
+      "y": 190.0
+     },
+     "repeat_x": true,
+     "to_x": 354.55,
+     "rows": 2
+    },
+    {
+     "sprite": "sign_haven_deco",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 886.36,
+      "y": 190.0
+     },
+     "notes": "Quiet street corner: open sky, Haven sign."
+    },
+    {
+     "sprite": "alley_ground_a",
+     "atlas": "level4_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "opening_street_lamp_0",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 136.36,
+      "y": 115.0
+     },
+     "solid": false
+    },
+    {
+     "id": "opening_street_lamp_1",
+     "sprite": "ext_wall_lamp",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 340.91,
+      "y": 142.27
+     },
+     "solid": false
+    },
+    {
+     "id": "st_bin_art",
+     "sprite": "recycle_bin",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 240.0,
+      "y": 213.18
+     },
+     "solid": false
+    },
+    {
+     "id": "st_curb_art",
+     "sprite": "ledge_concrete",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 400.0,
+      "y": 226.82
+     },
+     "solid": false
+    }
+   ],
+   "colliders": [
+    {
+     "id": "st_bin",
+     "x": 233.86,
+     "y": 202.27,
+     "w": 12.27,
+     "d": 10.91,
+     "h": 13.64,
+     "art": "st_bin_art"
+    },
+    {
+     "id": "st_curb",
+     "x": 386.36,
+     "y": 221.36,
+     "w": 27.27,
+     "d": 5.45,
+     "h": 4.09,
+     "art": "st_curb_art"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_service_back",
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 13.64,
+      "h": 65.45
+     },
+     "to_room": "alley_service",
+     "to_spawn": "from_street",
+     "keep_motion": true
+    }
+   ],
+   "triggers": [
+    {
+     "id": "guilt_beat",
+     "on": "enter",
+     "once": true,
+     "grounded": true,
+     "area": {
+      "x": 560.0,
+      "y": 190.0,
+      "w": 200.0,
+      "h": 65.45
+     },
+     "if": {
+      "not_flag": "l4_guilt_scene_complete"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Help her tomorrow. Make it up to her."
+         }
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Not like last time."
+         }
+        },
+        {
+         "coast_stop": {
+          "brake": 177.27
+         }
+        },
+        {
+         "board": "off"
+        },
+        {
+         "face": "left"
+        },
+        {
+         "pose": "idle0"
+        },
+        {
+         "wait": 1.4
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Yeah. This'll be different."
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "face": "right"
+        },
+        {
+         "board": "on"
+        },
+        {
+         "set_flag": "l4_guilt_scene_complete"
+        },
+        {
+         "checkpoint": true
+        },
+        {
+         "objective": "Meet Evan."
+        }
+       ]
+      }
+     ],
+     "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). Look-back uses the live idle frame facing home."
+    },
+    {
+     "id": "meet_evan_marker",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 930.0,
+      "y": 190.0,
+      "w": 30.0,
+      "h": 65.45
+     },
+     "if": {
+      "flag": "l4_guilt_scene_complete"
+     },
+     "effects": [
+      {
+       "end_level": true
+      }
+     ],
+     "notes": "Temporary end marker: the Evan meeting is not authored yet."
+    }
+   ],
+   "notes": "Segment C (release and reflection): bin and optional curb, then a clear stretch (x 520-960) for the guilt beat."
   }
  ],
- "notes": "Design: design/levels/level4_sneaking_out.md and design/levels/level4_bedroom/. Art: art/requests/alex_bedroom_extraction.json -> art/atlases/prototype/interior_kit_atlas.png."
+ "notes": "Design: design/levels/level4_handoff/ (supersedes design/levels/level4_sneaking_out.md where they differ) and design/levels/level4_bedroom/. Dialogue: design/dialogues/level4_sneaking_out_dialogue.md -> dialogue/. Art: interior_kit_atlas (bedroom) + level4_kit_atlas (art/requests/level4_extraction.json). Layout: tools/layout_alex_bedroom.py (bedroom) and tools/layout_level4.py (everything else). No repair, scoring, tricks or powers.",
+ "end": {
+  "title": "Level 4: traversal test complete",
+  "text": "Alex slipped out, survived the dumpster and skated toward Evan. The meeting with Evan isn't authored yet (temporary end marker)."
+ }
 }

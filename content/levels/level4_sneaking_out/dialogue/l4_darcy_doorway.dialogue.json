@@ -1,0 +1,294 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l4_darcy_doorway",
+  "title": "You didn't see me",
+  "level": "level4_sneaking_out",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "darcy": {
+      "name": "Darcy",
+      "character": "darcy"
+    }
+  },
+  "entry": [
+    {
+      "if": {
+        "flag": "l4_darcy_cover_discussed"
+      },
+      "node": "after"
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "not_flag": "l4_hoodie_collected"
+          },
+          {
+            "not_flag": "l4_board_collected"
+          }
+        ]
+      },
+      "node": "notready"
+    },
+    {
+      "node": "main0"
+    }
+  ],
+  "nodes": {
+    "after": {
+      "speaker": "narrator",
+      "lines": [
+        "*Darcy holds the two dresses up to the mirror and doesn't look at him.*"
+      ],
+      "next": "@end"
+    },
+    "notready": {
+      "speaker": "narrator",
+      "lines": [
+        "*Darcy is busy at the mirror. (Grab your hoodie and your board first.)*"
+      ],
+      "next": "@end"
+    },
+    "main0": {
+      "speaker": "narrator",
+      "lines": [
+        "*Darcy stands before her mirror, comparing two dresses. Alex appears in her doorway with his board.*"
+      ],
+      "next": "main1"
+    },
+    "main1": {
+      "speaker": "alex",
+      "lines": [
+        "Yo."
+      ],
+      "next": "main2"
+    },
+    "main2": {
+      "speaker": "darcy",
+      "lines": [
+        "What?"
+      ],
+      "next": "main3"
+    },
+    "main3": {
+      "speaker": "alex",
+      "lines": [
+        "You didn't see me."
+      ],
+      "next": "main4"
+    },
+    "main4": {
+      "speaker": "darcy",
+      "lines": [
+        "What?"
+      ],
+      "next": "main5"
+    },
+    "main5": {
+      "speaker": "alex",
+      "lines": [
+        "Before. When you went to my room. Just now. You didn't see me."
+      ],
+      "next": "gods"
+    },
+    "gods": {
+      "speaker": "darcy",
+      "lines": [
+        "Gods, Alex-"
+      ],
+      "choices": [
+        {
+          "text": "Yo, you owe me for last week.",
+          "next": "g0"
+        },
+        {
+          "text": "Something came up. Actual money.",
+          "next": "h0"
+        },
+        {
+          "text": "I'll help her tomorrow. Promise.",
+          "next": "i0"
+        }
+      ]
+    },
+    "g0": {
+      "speaker": "darcy",
+      "lines": [
+        "Okay, then you owe me for the last twenty years."
+      ],
+      "next": "g1"
+    },
+    "g1": {
+      "speaker": "alex",
+      "lines": [
+        "Deal. Like I said, you didn't see me."
+      ],
+      "next": "g2"
+    },
+    "g2": {
+      "speaker": "darcy",
+      "lines": [
+        "That is not how owing someone works."
+      ],
+      "next": "leaving"
+    },
+    "h0": {
+      "speaker": "darcy",
+      "lines": [
+        "Doing what?"
+      ],
+      "next": "h1"
+    },
+    "h1": {
+      "speaker": "alex",
+      "lines": [
+        "A study. Evan found it. Five thousand."
+      ],
+      "next": "h2"
+    },
+    "h2": {
+      "speaker": "narrator",
+      "lines": [
+        "*She lowers one of the dresses.*"
+      ],
+      "next": "h3"
+    },
+    "h3": {
+      "speaker": "darcy",
+      "lines": [
+        "Five thousand for what kind of study?"
+      ],
+      "next": "h4"
+    },
+    "h4": {
+      "speaker": "alex",
+      "lines": [
+        "Dunno. We're gonna find out."
+      ],
+      "next": "h5"
+    },
+    "h5": {
+      "speaker": "darcy",
+      "lines": [
+        "That's the part you're supposed to find out before you agree."
+      ],
+      "next": "h6"
+    },
+    "h6": {
+      "speaker": "alex",
+      "lines": [
+        "Haven't agreed yet. See? Responsible."
+      ],
+      "next": "leaving"
+    },
+    "i0": {
+      "speaker": "darcy",
+      "lines": [
+        "You said that last time."
+      ],
+      "next": "i1"
+    },
+    "i1": {
+      "speaker": "alex",
+      "lines": [
+        "Yeah, well. This is this time."
+      ],
+      "next": "i2"
+    },
+    "i2": {
+      "speaker": "darcy",
+      "lines": [
+        "She needs you today."
+      ],
+      "next": "i3"
+    },
+    "i3": {
+      "speaker": "alex",
+      "lines": [
+        "And tomorrow she gets the deluxe version. Restocking. Cleaning. Whatever she wants."
+      ],
+      "next": "i4"
+    },
+    "i4": {
+      "speaker": "darcy",
+      "lines": [
+        "Does the deluxe version show up?"
+      ],
+      "next": "leaving"
+    },
+    "leaving": {
+      "speaker": "darcy",
+      "lines": [
+        "I'm not doing your shift."
+      ],
+      "choices": [
+        {
+          "text": "I'm not asking you to.",
+          "next": "l1"
+        },
+        {
+          "text": "Just tell her I'm gone.",
+          "next": "l2"
+        },
+        {
+          "text": "I'll make it up to you.",
+          "next": "l3"
+        }
+      ]
+    },
+    "l1": {
+      "speaker": "darcy",
+      "lines": [
+        "You're leaving me here. What do you think happens?"
+      ],
+      "next": "get0"
+    },
+    "l2": {
+      "speaker": "darcy",
+      "lines": [
+        "You can tell her yourself."
+      ],
+      "next": "get0"
+    },
+    "l3": {
+      "speaker": "darcy",
+      "lines": [
+        "Put it on my account. Apparently I've got twenty years of credit."
+      ],
+      "next": "get0"
+    },
+    "get0": {
+      "speaker": "alex",
+      "lines": [
+        "Love you. Didn't see me."
+      ],
+      "next": "get1"
+    },
+    "get1": {
+      "speaker": "darcy",
+      "lines": [
+        "Alex-"
+      ],
+      "next": "get2"
+    },
+    "get2": {
+      "speaker": "narrator",
+      "lines": [
+        "*He disappears from the doorway before she can finish.*"
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "l4_darcy_cover_discussed"
+        },
+        {
+          "objective": "Back to your room. Out the window."
+        }
+      ]
+    }
+  },
+  "notes": "Scene 04: from the threshold. Canonical route = G. Darcy never explicitly agrees. 'after'/'notready' are stage directions (adaptation, no new spoken lines). Source: design/dialogues/level4_sneaking_out_dialogue.md (accepted working draft; novel lines from design/levels/level4_handoff/SCENE_AND_STATE_PLAN.md). Branches change attitude, never the outcome. Choice flags deliberately not stored (draft: no gameplay flags)."
+}

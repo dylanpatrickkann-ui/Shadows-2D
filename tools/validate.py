@@ -237,7 +237,7 @@ def kit_checks(docs):
     """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
     errors = []
     frames = {}
-    for name in ("interior_kit", "haven_kit", "haven_env"):
+    for name in ("interior_kit", "level4_kit", "haven_kit", "haven_env"):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames[name + "_atlas"] = set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
@@ -249,7 +249,7 @@ def kit_checks(docs):
             ids = {p.get("id") for p in r.get("props", []) if p.get("id")}
             for e in r.get("background", []) + r.get("props", []):
                 atl = e.get("atlas")
-                if atl == "interior_kit_atlas" and atl in frames:  # atlas absent (e.g. a content-only copy): nothing to check against
+                if atl in ("interior_kit_atlas", "level4_kit_atlas") and atl in frames:  # atlas absent (e.g. a content-only copy): nothing to check against
                     for spr in [e.get("sprite")] + [st.get("sprite") for st in e.get("states", [])]:
                         if spr and spr not in frames.get(atl, set()):
                             errors.append(f"{where}: sprite '{spr}' not in {atl}")

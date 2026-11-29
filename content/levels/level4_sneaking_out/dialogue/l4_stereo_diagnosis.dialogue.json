@@ -1,0 +1,68 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "l4_stereo_diagnosis",
+  "title": "Stereo diagnosis",
+  "level": "level4_sneaking_out",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    }
+  },
+  "entry": [
+    {
+      "node": "s0"
+    }
+  ],
+  "nodes": {
+    "s0": {
+      "speaker": "alex",
+      "lines": [
+        "I swear, if it's..."
+      ],
+      "next": "s1"
+    },
+    "s1": {
+      "speaker": "narrator",
+      "lines": [
+        "*He turns the tuning apparatus beneath the lamp.*"
+      ],
+      "next": "s2"
+    },
+    "s2": {
+      "speaker": "alex",
+      "lines": [
+        "Yep. Variable capacitor. Easiest fix in the world.",
+        "Three-dollar part. Several-thousand-dollar stereo. And they just tossed it."
+      ],
+      "next": "s3"
+    },
+    "s3": {
+      "speaker": "alex",
+      "lines": [
+        "Fuckin' rich people."
+      ],
+      "next": "s4"
+    },
+    "s4": {
+      "speaker": "narrator",
+      "lines": [
+        "*Footsteps approach outside.*"
+      ],
+      "next": "s5"
+    },
+    "s5": {
+      "speaker": "alex",
+      "lines": [
+        "Shit."
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "set_flag": "l4_stereo_inspected"
+        }
+      ]
+    }
+  },
+  "notes": "Scene 01 opening. Diagnosis only: no repair minigame. Source: design/dialogues/level4_sneaking_out_dialogue.md (accepted working draft; novel lines from design/levels/level4_handoff/SCENE_AND_STATE_PLAN.md). Branches change attitude, never the outcome. Choice flags deliberately not stored (draft: no gameplay flags)."
+}

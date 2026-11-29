@@ -60,7 +60,9 @@ const DRN='@asset:art/atlases/prototype/drone.png';
 const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
 const CELL=META.alex.cell,AX=META.alex.ax,AY=META.alex.ay;
 function loadAtlas(m,src){const out={};const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=m.cell;c.height=m.cell;const g=c.getContext('2d');if(f<0){g.translate(m.cell,0);g.scale(-1,1)}g.drawImage(im,k*m.cell,r*m.cell,m.cell,m.cell,0,0,m.cell,m.cell);return c})})};im.src=src;return out}
-const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';const DSPR=[];
+const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
+// story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
+const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
 {const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
@@ -1263,21 +1265,24 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={id:pr.id||null,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={id:pr.id||null,cond:pr.if||null,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
 function buildLevel(L,opt){const rooms={};
   for(const r of L.rooms){const st={...(ROOMSTYLE[r.id]||{d:'res',grid:[0,0]}),...(((opt||{}).style||{})[r.id]||{})};
-    const R={id:r.id,name:r.name,d:st.d,grid:st.grid,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:[],spawns:{},
+    if(r.style)Object.assign(st,r.style,((opt||{}).style||{})[r.id]||{});
+    const R={id:r.id,name:r.name,d:st.d,grid:st.grid,dis:r.disabled||null,skate:r.skate||null,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:[],spawns:{},
       env:(()=>{const bg=r.background||[],sk=bg.find(b=>HENV.frames[b.sprite]&&HENV.frames[b.sprite].role==='sky'),fc=bg.find(b=>HENV.facades[b.sprite]),fl=r.floor&&HENV.floors[r.floor.tile]?r.floor.tile:null;return fc?{sky:sk&&sk.sprite,par:sk?sk.parallax:.25,facade:fc.sprite,floor:fl,grade:r.grade||null}:null})(),exits:r.exits||[],triggers:(r.triggers||[]).map(t=>({...t,fired:false,inside:false})),encounters:(r.encounters||[]).map(e=>({...e})),enemies:[],cam:r.camera,camCfg:roomCam(r)};
     {const fl=r.floor||{};R.floorY=[FT+jz(fl.top??FY0),FT+jz(fl.bottom??FY0+150)];if(fl.top!=null&&fl.bottom!=null&&(fl.top!==FY0||fl.bottom!==FY0+150))R.zr=[jz(fl.top)+10,jz(fl.bottom)-6]} // authored floor band (default 190-340 keeps the engine default)
     for(const k in r.spawns)R.spawns[k]={x:jx(r.spawns[k].x),z:jz(r.spawns[k].y)};
     for(const pr of r.props||[])addProp(R,pr);
-    for(const n of r.npcs||[]){const code=CHARMAP[n.character]||'x7';const dj=n.dialogue&&DLGS[n.dialogue];
-      const name=dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character);
+    for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
+    for(const n of r.npcs||[]){const code=NSH[n.character]?'sheet':CHARMAP[n.character]||'x7';const dj=n.dialogue&&DLGS[n.dialogue];
+      const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}));
-      if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}}
+      if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
+      {const o=R.npcs[R.npcs.length-1];if(n.if)o.cond=n.if;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.bg=r.background||[];R.lightCfg=roomLight(r,R);
     rooms[r.id]=R}
@@ -2315,8 +2320,9 @@ const L3DLG={};
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
 const L4={};
+const L4DLG={};
 const ITEMS={};
-const DLGS={...L1DLG,...L2DLG,...L3DLG};
+const DLGS={...L1DLG,...L2DLG,...L3DLG,...L4DLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
@@ -2334,12 +2340,65 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
   else if(k==='anim'){if(!v.target||v.target===HERO)p.pose={n:v.name,t:0}}
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
-  else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}}}
+  else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
+  else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}      // scripted beat: control off until the last step
+  else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
+  else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
+  else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}}}
+// ---------- skateboard model (rooms with "skate"; rules: design/rules/skateboard-movement.md) ----------
+// Values are JSON px (x K = engine px) and seconds. Hold toward facing: push cycle (kick part accelerates); release:
+// coast (constant + proportional drag); opposite input: brake, then turn round once slow; up/down: depth steering, its
+// limit grows with forward speed; air: momentum kept, reduced steering. Ollie/landing use the shared jump code.
+function skateMove(c,dt,ix,iz){const k=v=>v*K,q=p.sk||(p.sk={ph:0,push:false,brake:false});
+  let v=Math.max(0,p.vx*p.face);                     // facing = direction of travel (turning happens below)
+  const top=k(c.max_speed);q.push=q.brake=false;
+  if(p.on){
+    if(ix&&ix===p.face){q.push=true;q.ph+=dt/c.push_period;if(q.ph%1<c.push_kick)v+=k(c.push_accel)*dt}
+    else if(ix&&ix===-p.face){if(v>k(c.turn_speed)){q.brake=true;v=Math.max(0,v-k(c.brake)*dt)}else{p.face=ix;v=0;q.ph=0}}
+    if(!q.push){q.ph=0}
+    if(!q.brake)v=Math.max(0,v-(k(c.coast_drag)+c.drag_k*v)*dt);
+    if(q.push&&v>top)v=Math.max(top,v-k(c.brake)*dt)}
+  else v*=Math.exp(-(c.air_drag||0)*dt);
+  p.vx=v*p.face;
+  const lim=Math.min(k(c.steer_max),k(c.steer_min)+c.steer_ratio*v),resp=(p.on?c.steer_resp:c.steer_resp*c.air_steer);
+  p.vz+=(iz*lim-p.vz)*(1-Math.exp(-resp*dt))}
+// running into something solid: slow stop, stumble (stay on), or wipe out (off the board, short recovery, B remounts)
+function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;if(p.hurtT>0)return;
+  if(v<c.bump_speed*K)return;
+  S.bails=(S.bails||0)+1;const bl=c.bail_barks||[];
+  if(v<c.wipe_speed*K){p.hurtT=c.stumble_s;p.kbx=-sg*v*.25;p.kbz=0;p.sk&&(p.sk.ph=0);if(bl.length&&S.bails%2)queueBark(HERO,bl[(S.bails>>1)%bl.length])}
+  else{p.hurtT=c.wipe_s;p.kbx=-sg*Math.min(160,v*.45);p.kbz=0;p.board=false;S.wiped=true;S.wipes=(S.wipes||0)+1;
+    queueBark(HERO,bl.length?bl[S.wipes%bl.length]:'Ow.');toast={t:2.2,s:'B: board back down'}}}
+// ---------- scripted beats (effect "script": ordered steps; rules: design/rules/content-format.md) ----------
+// Steps: any effect (instant), {wait:s}, {walk_to:{x,y}}, {move_to:{x,y,h,t,ease,arc,pose}} (kinematic: ladders, drops),
+// {pose:name|{name}}, {face:"left"|"right"}, {go:{room,spawn,h}}, {say:dialogue id} and {bark:{speaker,text}} (wait until
+// finished), {hide_below:{prop,h}|null} (masks the hero under a prop's rim), {coast_stop:{brake}} (board rolls to a halt; brake JSON px/s²).
+// Player input is ignored while a script runs; it is never saved, so a reload always returns control.
+function updScript(dt){const Q=S.run;Q.t+=dt;
+  while(S.run===Q){
+    if(!Q.cur){if(!Q.q.length){S.run=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+    const st=Q.cur,[k,v]=Object.entries(st)[0];
+    if(k==='wait'){if(Q.t<v)break}
+    else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;break}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
+    else if(k==='move_to'){if(!Q.started){Q.started=true;Q.from={x:p.x,z:p.z,y:p.y};if(v.pose)p.pose={n:v.pose,t:0,hold:1}}
+      const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
+      p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
+      p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)break}
+    else if(k==='pose'){p.pose={n:v.name||v,t:0,hold:1}}
+    else if(k==='face'){p.face=v==='left'?-1:1}
+    else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
+    else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
+    else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
+    else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
+    else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
+    else runEffects([st]);
+    Q.cur=null;Q.t=0;Q.started=false}}
 // barks: Evan's float over his head, the narrator's sit in a hint strip, NPCs get their own bubbles
 let bq=[],bcur=null;
+const npcsHere=()=>(room.npcs||[]).filter(n=>!n.cond||cond(n.cond));
 function queueBark(who,s){bq.push({who,s});if(bq.length>3)bq.shift()}
 function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.length){const b=bq.shift();bcur={...b,t:1.3+b.s.length*.042}}
-  for(const n of room.npcs||[]){if(n.bub){n.bub.t-=dt;if(n.bub.t<=0)n.bub=null}
+  for(const n of npcsHere()){if(n.bub){n.bub.t-=dt;if(n.bub.t<=0)n.bub=null}
     if(n.wr){n.walking=0;if(!(nearNpc(n)||(dlg.length&&dlg[0].who===n.name))){if((n.wT-=dt)<=0){const dx=n.home+n.dir*n.wr-n.x;
       if(Math.abs(dx)<2){n.dir=-n.dir;n.wT=1.5+Math.random()*2}else{n.x+=Math.sign(dx)*Math.min(Math.abs(dx),36*dt);n.face=Math.sign(dx);n.walking=1}}}}
     if(n.barks&&!n.barked&&Math.abs(p.x-n.x)<110&&Math.abs(p.z-n.z)<90){n.barked=1;n.bub={s:n.barks[0],t:2.8};n.talks=1}}}
@@ -2354,8 +2413,10 @@ function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.ev
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
 function lockedBark(ex){if(S.lbT>0)return;S.lbT=2.2;const s=ex.locked_bark||(S.enc?'Not while that thing is loose.':'Not yet.');if(bcur&&bcur.s===s)bcur.t=Math.max(bcur.t,1.4);else if(!bcur)bcur={who:'evan',s,t:1.8}}
-function takeExit(ex){const R=ROOMS[ex.to_room],sp=R&&R.spawns[ex.to_spawn];if(!sp)return;fade=.5;
-  Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(ex.to_room);snapCam()}
+function takeExit(ex){const R=ROOMS[ex.to_room],sp=R&&R.spawns[ex.to_spawn];if(!sp)return;fade=ex.keep_motion?.25:.5;
+  const keep=ex.keep_motion?{vx:p.vx,vz:p.vz,z:p.z,board:p.board,sk:p.sk}:null;
+  Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(ex.to_room);
+  if(keep){const[z0,z1]=zr();Object.assign(p,{vx:keep.vx,vz:keep.vz,z:Math.max(z0,Math.min(z1,keep.z)),board:keep.board&&!S.dis.has('board'),sk:keep.sk})}snapCam()}
 function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=1/60;
   for(const ex of room.exits||[]){const a=ex.area,edge=a.x<=0?-1:a.x+a.w>=room.jw?1:0;
     if(ex.kind==='door'){if(inArea(a,6)){S.atDoor=ex;if(edge&&dir===edge){if(exitLocked(ex))lockedBark(ex);else{takeExit(ex);return}}}continue}
@@ -2363,8 +2424,9 @@ function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=1/60;
     if(exitLocked(ex)){lockedBark(ex);if(edge>0)p.x=Math.min(p.x,jx(a.x-3));else if(edge<0)p.x=Math.max(p.x,jx(a.x+a.w+3));continue}
     takeExit(ex);return}}
 // a trigger with "on":"interact" fires only when E is pressed inside its area (shows an E prompt); others fire on entry
-function updTriggers(){S.atInspect=null;for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
+function updTriggers(){S.atInspect=null;if(S.run)return;for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
     if(tr.on==='interact'){if(ins&&cond(tr.if))S.atInspect=tr;tr.inside=ins;continue}
+    if(tr.grounded&&!p.on)continue;   // wait (stay "outside") until landed
     if(ins&&!tr.inside&&cond(tr.if)&&!(tr.once===false&&tr.cdT>t)){tr.fired=true;if(tr.once===false)tr.cdT=t+4;runEffects(tr.effects,tr)}tr.inside=ins}}
 // ---------- Haven environment library (haven_env_atlas + facade recipes) ----------
 // Frames are native game size (scale 1). Facade recipes are in engine px, y measured up from the wall base (FT).
@@ -2378,9 +2440,13 @@ for(const k of ['frames','types','facades','floors'])Object.assign(HENV[k],HKIT[
 const HINT={};
 const BIM=new Image();BIM.src='@asset:art/atlases/prototype/interior_kit_atlas.png';
 Object.assign(HENV.frames,HINT.frames||{});
-const ENVOK=()=>HIM.complete&&KIM.complete&&BIM.complete;
+// level4_kit_atlas: Level 4 handoff library (Darcy's room, hallway, fire escape, dumpster states, night alley, skate obstacles), native scale, im:3
+const HL4={};
+const LIM=new Image();LIM.src='@asset:art/atlases/prototype/level4_kit_atlas.png';
+Object.assign(HENV.frames,HL4.frames||{});
+const ENVOK=()=>HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete;
 const HF=n=>HENV.frames[n];
-function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(f.im===2?BIM:f.im?KIM:HIM,f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
+function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(f.im===3?LIM:f.im===2?BIM:f.im?KIM:HIM,f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
 function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
 // 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
@@ -2615,8 +2681,8 @@ function propSprite(P){for(const st of P.states||[]){if(st.light?room.lightCfg&&
 function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id===P.top.of),bf=B&&HF(Rb?B.env:propSprite(B)); // at build time (Rb given): base spriteif(!B||!bf)return{x:P.cx,y:sy(P.zf,0)};
     return{x:B.cx+P.top.dx,y:sy(B.zf,0)-bf.h+P.top.inset}}
   return{x:P.cx,y:P.layer==='wall'?P.wy:sy(P.zf,0)}}
-function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y)-f.h)}
-function drawProp(P){const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall')){if(ENVOK())drawKitProp(P);return}
+function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
+function drawProp(P){if(P.cond&&!cond(P.cond))return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
     if(G){const key=P.env+JSON.stringify(G);let c=PGR[key];if(!c){const b=document.createElement('canvas');b.width=f.w;b.height=f.h;hBlit(b.getContext('2d'),P.env,0,0);c=PGR[key]=hGrade(b,G)}ctx.drawImage(c,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
@@ -2634,7 +2700,7 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
 const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true,party:['alex']},
   breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party},
   arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks}};let LEVEL='errand';
-LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party};
+LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 const LEVEL_BY_ID={level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc){S.inv=S.inv.filter(i=>i.id!==id);S.inv.push({id,name,desc});toast={t:2.2,s:'Got: '+name+'  (I to check pockets)'}}
@@ -2657,7 +2723,7 @@ function reset(carry){
   enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
-function enter(k){rk=k;room=ROOMS[k];S.visited[k]=1;banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){rk=k;room=ROOMS[k];S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
 const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
@@ -2691,7 +2757,7 @@ function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
   dlg.push(...lines)}
 const nearNpc=n=>Math.abs(p.x-n.x)<46&&Math.abs(p.z-n.z)<(n.sit?40:26)&&p.y<40;
-function use(){for(const n of room.npcs||[]){if(!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
+function use(){for(const n of npcsHere()){if(!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
     if(n.tree)talkTree(n.tree);else if(n.barks){n.bub={s:n.barks[n.talks%n.barks.length],t:2.8};n.talks++}else{dlg.push({who:n.name,s:n.lines[n.talks%n.lines.length]});n.talks++}return}
   if(S.atInspect){const tr=S.atInspect;tr.fired=true;runEffects(tr.effects,tr);return}
   if(S.atDoor){if(exitLocked(S.atDoor))lockedBark(S.atDoor);else takeExit(S.atDoor);return}
@@ -2938,6 +3004,7 @@ function step(dt){
     if(!dlg.length&&S.finishAfter)finish();pressed={};return}
   if(pressed.inv){S.invOpen=true;pressed={};return}
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
+  if(S.run){pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
   if(pressed.use)use();
@@ -2951,16 +3018,21 @@ function step(dt){
   for(let i=0;i<RULES.loadout.active_slots;i++)if(pressed['art'+(i+1)])useArt(i);
   if(pressed.switch)switchChar();
   updAttack(dt);updCast(dt);updAssists(dt);
-  if(pressed.board&&HERO==='alex'){p.board=!p.board;toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
-  let ax=R-L,az=Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
+  if(pressed.board&&HERO==='alex'&&room.skate&&!p.board&&(!p.on||p.hurtT>0))pressed.board=false;  // remount only grounded and recovered
+  if(pressed.board&&HERO==='alex'){p.board=!p.board;if(room.skate&&p.board){p.sk=null;S.wiped=false}toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
+  let ax=S.run?S.run.ax:R-L,az=S.run?S.run.az:Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
+  const SK=room.skate&&p.board?room.skate:null; // skate rooms: board keeps momentum (JSON px/s values, scaled by K)
   let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
   if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
     S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};if(Math.random()<.6)toast={t:1.2,s:['Whoa.','Easy...','*hic*','Who moved the floor?','Okay. Okay okay.'][Math.floor(Math.random()*5)]}}}
   if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
   else if(p.hurtT>0){p.vx=p.kbx;p.vz=p.kbz;p.kbx*=Math.pow(.02,dt);p.kbz*=Math.pow(.02,dt)}
+  else if(SK)skateMove(SK,dt,S.run?Math.sign(S.run.ax):R-L,S.run?Math.sign(S.run.az):Dn-U);
   else{p.vx+=(ax*sp-p.vx)*acc;p.vz+=(az*sp*.7-p.vz)*acc;if(ax&&!p.atk)p.face=ax>0?1:-1;
     if(p.lurch){p.vx+=(p.lurch.vx-p.vx)*.25;p.vz+=(p.lurch.vz-p.vz)*.25;p.lurch.t-=dt;if(p.lurch.t<=0)p.lurch=null}}
-  // horizontal: x then z, crate pushing on the ground
+  // horizontal: x then z, crate pushing on the ground. Skate rooms sub-step (<=3 px) so fast boards never tunnel.
+  const nSub=SK?Math.max(1,Math.ceil(Math.max(Math.abs(p.vx),Math.abs(p.vz))*dt/3)):1,dt0=dt;
+  for(let sub=0;sub<nSub;sub++){const dt=dt0/nSub;
   for(const ax_ of ['x','z']){
     const d=(ax_==='x'?p.vx:p.vz)*dt;if(!d)continue;
     const nx=ax_==='x'?p.x+d:p.x,nz=ax_==='z'?p.z+d:p.z;
@@ -2969,26 +3041,28 @@ function step(dt){
     else if(b.push&&p.y<1){const mv=d*.75,dx=ax_==='x'?mv:0,dz=ax_==='z'?mv:0;
       if(crateCan(b,dx,dz)){b.x+=dx;b.z+=dz;if(!blocker(p.x+dx,p.z+dz,p.y)){p.x+=dx;p.z+=dz}}
       if(ax_==='x')p.vx*=.9;else p.vz*=.9}
+    else if(SK&&ax_==='x')skateHit(SK,b);
     else{if(ax_==='x')p.vx=0;else p.vz=0}
-  }
+  }}
   const[z0,z1]=zr();p.z=Math.max(z0,Math.min(z1,p.z));
   if(!nb(-1))p.x=Math.max(14,p.x);if(!nb(1))p.x=Math.min(RW()-14,p.x);
   if(room.exits){updExits(R-L);if(p.hp>0){updTriggers();updEncounter()}}
   if(S.finishAfter&&!dlg.length){pressed={};finish();return}
   // vertical
-  if(pressed.jump&&p.on&&!p.atk&&!p.cast&&p.hurtT<=0){p.vy=540;p.on=false}
-  if(!keys.jump&&p.vy>200)p.vy-=2600*dt;
-  const prevY=p.y;p.vy=Math.max(p.vy-1900*dt,-900);p.y+=p.vy*dt;
+  if(pressed.jump&&p.on&&!p.atk&&!p.cast&&p.hurtT<=0){p.vy=SK&&SK.ollie_v?SK.ollie_v*K:540;p.on=false}   // skate rooms: board ollie speed from data
+  const prevY=p.y;
+  if(SK){const g=1900+(!keys.jump&&p.vy>200?2600:0);p.y+=p.vy*dt-.5*g*dt*dt;p.vy=Math.max(p.vy-g*dt,-900)}  // skate rooms: exact per-step ballistics (same arc at any frame rate)
+  else{if(!keys.jump&&p.vy>200)p.vy-=2600*dt;p.vy=Math.max(p.vy-1900*dt,-900);p.y+=p.vy*dt}
   const g=groundAt(p.x,p.z,prevY);
   if(g<-1e8){p.on=false;if(p.y<-60){respawn("Evan catches the rail. Careful.");return}}
   else if(p.y<=g){if(!p.on&&p.vy<-250)p.land=.12;p.y=g;p.vy=0;p.on=true}
   else if(p.y>g+.5)p.on=false;
   const spd=Math.hypot(p.vx,p.vz);if(p.on&&spd>20)p.anim+=dt*spd*.05;
-  if(p.pose){p.pose.t+=dt;if(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4))p.pose=null}
+  if(p.pose){p.pose.t+=dt;if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
   for(const e of room.enemies||[])updDrone(e,dt);
   updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
-  for(const n of room.npcs||[])if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
+  for(const n of npcsHere())if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
   for(const q of pops){q.t-=dt;q.y+=40*dt}pops=pops.filter(q=>q.t>0);
   for(const v of vents())if(v.on&&p.x+FW>v.x&&p.x-FW<v.x+v.w&&p.z>v.z&&p.z<v.z+v.d&&p.y<110){respawn('Hsssss. Too hot. Evan backs off.');break}
@@ -3069,16 +3143,25 @@ function pFrame(g,x,y,w,h,inner){g.fillStyle='#2a1e18';g.fillRect(x-2,y-2,w+4,h+
 function kitBg(R){if(!ENVOK())return roomShell(R,{wall:'#4a5a66',stripe:'#46555f',trim:'#c9b48e',floor:'#5a4030',plank:'#4a3424'}).c;
   const w=Math.ceil(R.w),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d'),b=R.camCfg?R.camCfg.b:{y0:0,y1:H},[f0,f1]=R.floorY.map(Math.round);
   g.fillStyle='#17111a';g.fillRect(0,Math.round(b.y0),w,Math.round(b.y1-b.y0));
-  for(const e of R.bg){if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
+  for(const e of R.bg){if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
       sk.addColorStop(0,e.exterior==='dusk'?'#3a4a7a':'#9fb8d0');sk.addColorStop(1,e.exterior==='dusk'?'#d08a5a':'#e8dcc0');g.fillStyle=sk;g.fillRect(x,y-eh,ew,eh);
       g.fillStyle='#4a4a58';for(let i=0;i<ew;i+=5){const bh=Math.round(eh*(.25+((i*37)%11)/30));g.fillRect(x+i,y-bh,Math.min(4,ew-i),bh)}g.fillStyle='#2a2630';g.fillRect(x,y-3,ew,1);g.fillRect(x,y-eh*.45,ew,1);continue}
     const f=HF(e.sprite);if(!f)continue;
     if(e.floor){for(let y=f0;y<f1;y+=f.h)for(let x=0;x<w;x+=f.w)hPart(g,e.sprite,0,0,Math.min(f.w,w-x),Math.min(f.h,f1-y),x,y);continue}
     const x0=Math.round(jx(e.pos.x)),yb=Math.round(FT+jz(e.pos.y));
-    if(e.repeat_x){const x1=Math.round(e.to_x!=null?jx(e.to_x):w);for(let x=x0;x<x1;x+=f.w)hPart(g,e.sprite,0,0,Math.min(f.w,x1-x),f.h,x,yb-f.h)}
-    else hBlit(g,e.sprite,x0,yb-f.h)}
+    for(let r_=0;r_<(e.rows||1);r_++){const yr=yb-r_*f.h;
+      if(e.repeat_x){const x1=Math.round(e.to_x!=null?jx(e.to_x):w);for(let x=x0;x<x1;x+=f.w)hPart(g,e.sprite,0,0,Math.min(f.w,x1-x),f.h,x,yr-f.h)}
+      else hBlit(g,e.sprite,x0,yr-f.h)}}
   g.fillStyle='#17111a';g.fillRect(0,f1,w,Math.round(b.y1)-f1);g.fillRect(0,Math.round(b.y0),w,2);g.fillRect(0,Math.round(b.y0),2,Math.round(b.y1-b.y0));g.fillRect(w-2,Math.round(b.y0),2,Math.round(b.y1-b.y0));
   return c}
+// night view behind an opening or as a backdrop: sky gradient, optional skyline sprite (separate layer, never baked into
+// wall art) anchored to the bottom of the rect at sprite_x (JSON px from the rect's left edge), else code-drawn towers
+function nightView(g,e){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h));
+  g.save();g.beginPath();g.rect(x,y-eh,ew,eh);g.clip();const sk=g.createLinearGradient(0,y-eh,0,y);sk.addColorStop(0,'#090b22');sk.addColorStop(.7,'#1e1a44');sk.addColorStop(1,'#3a2a5a');g.fillStyle=sk;g.fillRect(x,y-eh,ew,eh);
+  const f=e.sprite&&HF(e.sprite);
+  if(f){const sx=x+Math.round(jx(e.sprite_x||0)),by=y+Math.round(jx(e.sprite_drop||0));for(let xx=sx;xx<x+ew;xx+=f.w)hBlit(g,e.sprite,xx,by-f.h);if(sx>x)hBlit(g,e.sprite,sx-f.w,by-f.h)}
+  else{const Rn=rnd(x*31+y);for(let i=0;i<ew;i+=6){const bh=Math.round(eh*(.3+Rn()*.45));g.fillStyle='#14122a';g.fillRect(x+i,y-bh,5,bh);g.fillStyle='rgba(255,200,110,.75)';for(let k=0;k<3;k++)if(Rn()<.5)g.fillRect(x+i+1+Math.floor(Rn()*3),y-bh+3+Math.floor(Rn()*(bh-5)),1,1)}}
+  g.restore()}
 const INTERIOR={
   kit(R){return kitBg(R)},
   bedroom(R){const{c,g,w,f0}=roomShell(R,{wall:'#4a5a66',stripe:'#46555f',trim:'#c9b48e',floor:'#7a5638',plank:'#5f4029'});
@@ -3130,7 +3213,7 @@ const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorte
   storage_box(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#4a6a7a';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#365060';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d0703c';ctx.fillRect(x+3,yf+5,w-6,2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,yt,w,1)}};
 const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
-function drawBlock(b){if(b.k==='prop')return;if(FURN[b.k])return FURN[b.k](b);const[top,front]=BK[b.k]||BK.stone;const x=b.x,yt=sy(b.z,b.h),yf=sy(b.z+b.d,b.h),yb=sy(b.z+b.d,0);
+function drawBlock(b){if(b.k==='prop'||b.k==='collider')return;if(FURN[b.k])return FURN[b.k](b);const[top,front]=BK[b.k]||BK.stone;const x=b.x,yt=sy(b.z,b.h),yf=sy(b.z+b.d,b.h),yb=sy(b.z+b.d,0);
   if(b.k==='gate'&&S.shutter){ctx.fillStyle=front;ctx.fillRect(x,yt,b.w,8);return}
   ctx.fillStyle=front;ctx.fillRect(x,yf,b.w,yb-yf);ctx.fillStyle=top;ctx.fillRect(x,yt,b.w,yf-yt);
   ctx.fillStyle='rgba(255,225,190,.18)';ctx.fillRect(x,yt,b.w,2);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x,yf,b.w,2);
@@ -3167,7 +3250,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
 function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
-  if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%7);else n='ride'+(Math.floor(t*5)%7)}
+  if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*7)%7);else n='ride'+(Math.floor(t*5)%7)}
+  else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%7);else n='ride'+(Math.floor(t*5)%7)}
   else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
@@ -3176,15 +3260,23 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
   else if(mv)n='walk'+(Math.floor(p.anim*1.0)%8);
+  else if(p.pose&&!(SPR[HERO]||SPR.evan)[p.pose.n+'0']&&(SPR[HERO]||SPR.evan)[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
   else if(p.pose&&(SPR[HERO]||SPR.evan)[p.pose.n+'0']){const SP=SPR[HERO]||SPR.evan;let c=0;while(SP[p.pose.n+c])c++;n=p.pose.n+(Math.floor(p.pose.t*7)%c)}
   else if(dlg.length&&dlg[0].who===(HERO==='alex'?'Alex':'Evan'))n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):'talk';
   else n='idle'+(Math.floor(t*5)%7);
   const SS=SPR[HERO]||SPR.evan,s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
-  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));ctx.drawImage(im,-AX,-AY);ctx.restore();ctx.globalAlpha=1}
+  if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
+function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
+  for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
+  if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims.walk)mode='walk';
+  const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode),i=Math.floor((t-(n.animT||0))*fps);
+  const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0?0:1]}
 function drawNpc(n){let im;const talking=dlg.length&&dlg[0].who===n.name;
-  if(n.code==='chuck'){const mode=talking?'seated_talk':'seated_idle',f=CHK[mode+(talking?Math.floor(t*5)%3:Math.floor(t*.8)%4)];im=f&&f[n.face>0?0:1]}
+  if(n.sheet)im=npcSheetFrame(n,talking);
+  else if(n.code==='chuck'){const mode=talking?'seated_talk':'seated_idle',f=CHK[mode+(talking?Math.floor(t*5)%3:Math.floor(t*.8)%4)];im=f&&f[n.face>0?0:1]}
   else if(n.sit){const e=SPR.evan.draw;im=e&&e[0]}
   else if(n.code&&n.code[0]==='a'){const c=n.code,nf=m=>{let k=0;while(NS[c+'_'+m+k])k++;return k};
     if(talking&&dlg[0]!==n.line){n.line=dlg[0];const G=NPCGEST[c]||[];n.gi=(n.gi||0)+1;n.gest=G.length&&n.gi%2?G[(n.gi>>1)%G.length]:null;n.gT=.9}
@@ -3206,7 +3298,7 @@ function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
   if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(im[e.face>0?0:1],-23,-34);ctx.globalCompositeOperation='source-over'}
   ctx.restore();ctx.globalAlpha=1;
   if(!e.dead&&e.hp<e.max){const w=44;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-44,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-43,w*e.hp/e.max,4)}}
-function heroKey(){let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
+function heroKey(){if(p.hideBelow)return p.hideBelow.z+.5;let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
 function wrap(s,maxW){const words=s.split(' '),lines=[];let l='';for(const w of words){const tst=l?l+' '+w:w;if(ctx.measureText(tst).width>maxW){lines.push(l);l=w}else l=tst}lines.push(l);return lines}
 function drawUI(){
   {ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
@@ -3247,14 +3339,14 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   ctx.drawImage(drawBg(rk),0,0);for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
-  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!p.hideBelow&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf,h:0,f:()=>drawProp(P)});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
   for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>drawDrone(e)})}
-  for(const n of room.npcs||[])list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
+  for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();
@@ -3264,11 +3356,11 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
   if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.restore()}
   for(const q of pops)ui(q.x,sy(q.z,q.y),()=>{ctx.textAlign='center';ctx.font='700 18px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,q.t*2);ctx.fillStyle='#120a16';ctx.fillText(q.txt,q.x+1,sy(q.z,q.y)+1);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,sy(q.z,q.y));ctx.globalAlpha=1});
-  for(const n of room.npcs||[])if(nearNpc(n)&&!dlg.length){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
+  for(const n of npcsHere())if(nearNpc(n)&&!dlg.length){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
   for(const o of things())if(near(o)&&!dlg.length){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y))}
-  for(const n of room.npcs||[])if(n.bub){const by=sy(n.z,0)-(n.sit?78:80);ui(n.x,by,()=>bubble(n.x,by,n.bub.s))}
+  for(const n of npcsHere())if(n.bub){const by=sy(n.z,0)-(n.sit?78:80);ui(n.x,by,()=>bubble(n.x,by,n.bub.s))}
   if(bcur&&heroBark()){const hx=p.x,hy=sy(p.z,p.y)-80;ui(hx,hy,()=>bubble(hx,hy,bcur.s,'rgba(255,232,206,.97)'))}
-  for(const D of [S.atInspect,S.atDoor])if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(room.npcs||[]).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
+  for(const D of [S.atInspect,S.atDoor])if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(npcsHere()).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   if(V.lit)applyLighting();
   ctx.restore();flushUi();
@@ -3284,6 +3376,7 @@ function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars};LEVEL=nx;reset(carry);fade=1;pressed={};return}
   running=false;const s=Math.round((performance.now()-startTime)/1000);if(LEVEL==='party'){document.getElementById('endh').textContent='Prologue complete';document.getElementById('endtxt').textContent=`Alex found Evan on the roof.${S.inv.length?' In his pocket: '+S.inv.map(i=>i.name).join(', ')+'.':' He left the party with nothing but a headache.'}${S.erik?' And a maybe with Erik.':''} Next: Level 1, the morning after.`;document.getElementById('end').hidden=false;return}
   if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  if(LEVELS[LEVEL].end){document.getElementById('endh').textContent=LEVELS[LEVEL].end.title;document.getElementById('endtxt').textContent=LEVELS[LEVEL].end.text;document.getElementById('end').hidden=false;return}
   if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
