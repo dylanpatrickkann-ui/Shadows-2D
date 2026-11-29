@@ -21,7 +21,7 @@ Rose's initial mission emphasizes observation, preparation and precision. No pla
 
 ## Proposed teaching sequence
 
-1. Start in a safe context where Rose can orient herself. Introduce her objective and pass/blueprint context consistent with the interlude.
+1. Start with Rose at New Innsmouth Station, reuse the Level 5 station and plaza geometry, and retrieve Durran's staff pass from the existing plaza garbage can.
 2. Demonstrate legitimate access through an ordinary staffed area.
 3. Introduce Lockpick in a safe tutorial area using a compatible locked door or container.
 4. Introduce a readable restricted boundary and a single surveillance/patrol challenge, then combine it with Lockpick.
@@ -38,7 +38,7 @@ Next step: collaboratively design the original playable mission, establish the r
 
 ## Original gameplay expansion — preliminary proposals
 
-A compact interconnected stealth sandbox, not a fixed corridor. Candidate progression: collect the staff pass at the drop; hospital entrance; staff wing, service wing and administration as interconnected gameplay spaces; records department as the principal objective; mission conclusion. These are abstract game rooms, not a finalized hospital plan. Offer a small number of meaningful alternative paths rather than sprawling corridors.
+A compact interconnected stealth sandbox, not a fixed corridor. Candidate progression: New Innsmouth Station; medical plaza staff-pass drop; hospital entrance; staff wing, service wing and administration as interconnected gameplay spaces; records department as the principal objective; mission conclusion. These are abstract game rooms, not a finalized hospital plan. Offer a small number of meaningful alternative paths rather than sprawling corridors.
 
 Rose's character-specific reconnaissance may highlight authored points of interest and relevant gameplay information; frame it as professional observation, not magick. Her movement is controlled and agile; combat, if any, should be subordinate to stealth. No new combat numbers or ability bindings approved.
 
@@ -54,3 +54,19 @@ Proposed tutorial progression:
 3. Exploration: optional compatible locks on alternative paths or containers offering authored evidence or items. Required progression has a reliable route and cannot be softlocked by optional content.
 
 Proposed Alpha interaction: contextual utility prompt, short interruptible progress action, success unlocks the target, interruption leaves it locked. Keep interaction abstract; no physical lock mechanism simulation required. Explicitly distinguish compatible utility targets from key/pass/story-gated locks. Preserve the staff pass's role in authorized access. No specific timings, consumption costs, skill checks or equipment requirements approved. Rose has no character resource; do not introduce Sanity or a new resource. Utility unlock persists consistently with existing save/flag conventions. Test success, cancellation, incompatible target, wrong character, repeat interaction, reload, and transition. Exact conditions/effects/handler and UI implementation remain open for Claude after author review; no engine or utility definition edits here.
+
+## New Innsmouth return — author-confirmed opening (2026-11-29)
+
+After the Blue Rose interlude, Rose begins at the same New Innsmouth train station as the boys. Reuse the Level 5 `new_innsmouth_station` and `medical_plaza` room geometry, background, props and camera framing (current plaza 2x follow). Existing `pz_bin` prop (`ra_bin`, x=225, y=221.36 in current plaza) is the dead drop. Use the same prop/location in both levels; reconcile with any subsequent map polish. Prefer shared layout construction or a reusable layout source rather than two independent geometry masters; level-specific triggers, exits, party and dialogue stay separate. Do not copy the boys' study objectives, companion or admission triggers. Exact hospital entry and subsequent route remain open.
+
+Level 5: Evan can optionally inspect the can, notices a medical pass, dismisses it as none of his business and leaves it. See design/dialogues/level5_the_study_new_innsmouth.md. Rose's pass must be available independently of whether Evan inspected the bin.
+
+Level 6 proposed opening dialogue and objectives:
+*Rose arrives at the station.*
+ROSE (thought): Alright, Durran. Let's see what you've got for me.
+Objective: Retrieve the staff pass.
+*Rose interacts with the same plaza bin.*
+ROSE: Perfect.
+Acquire Staff Pass (key item; reconcile ID and inventory policy with registry). Objective: Enter the hospital. No real-world access or lock details; abstract game permissions only. One-time acquisition, no duplicate reward after reload. Preserve pass for intended admission, with a separate progression flag if needed. Do not grant universal clearance. Rose's dialogue and item presentation are proposals, not manuscript text. No new art needed for the reused outdoor layout.
+
+Implementation pending: coordinate with Claude's Level 5 build, update layout generator and executable data together for Evan's observation; later build Rose's level with shared spatial layout and distinct story state. No executable files changed by this design update.
