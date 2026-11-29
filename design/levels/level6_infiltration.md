@@ -1,6 +1,6 @@
 # Level 6 — Infiltration (working title)
 
-Status: preliminary design; no implementation authorized. Author confirmed 2026-11-29 that the Blue Rose interlude transitions into Rose's first playable level, infiltrating the hospital and introducing stealth mechanics. Exact level ID, route, encounter order and ending pending the manuscript scene and author review.
+Status: preliminary design; no implementation authorized. Author confirmed 2026-11-29 that the Blue Rose interlude transitions into Rose's first playable level, infiltrating the hospital and introducing stealth mechanics. Author clarified 2026-11-29: the infiltration itself occurs off-page in the novel. This level is an authorized opportunity to expand the adaptation with original gameplay. Exact level ID, route, encounter order, evidence and ending remain open design decisions for author review; do not treat invented gameplay as manuscript canon.
 
 ## Confirmed narrative basis
 
@@ -21,16 +21,24 @@ Rose's initial mission emphasizes observation, preparation and precision. No pla
 
 ## Proposed teaching sequence
 
-1. Start in a safe context where Rose can orient herself. Introduce her objective and pass/blueprint context in the order supported by the manuscript.
+1. Start in a safe context where Rose can orient herself. Introduce her objective and pass/blueprint context consistent with the interlude.
 2. Demonstrate legitimate access through an ordinary staffed area.
 3. Introduce a readable restricted boundary and a single surveillance/patrol challenge.
 4. Combine previously introduced mechanics for a record-room objective.
-5. Follow the manuscript's outcome and next transition; not designed yet.
+5. Resolve the mission and transition consistently with the next on-page events; not designed yet.
 
-The numbered sequence is a tutorial sketch, not a canonical route. Do not fabricate the location of the records, guard roster, disguises, discoveries, combat, rescue, escape or success/failure of the operation before the author supplies the scene.
+The numbered sequence is a tutorial sketch, not a canonical route. The author has invited original gameplay design for the off-page mission. Propose details freely for review, but do not lock new discoveries, combat, rescue, escape or mission consequences without checking downstream continuity.
 
 ## Implementation and art dependencies
 
 Read existing engine capabilities before proposing schema changes. Reuse the Level 5 hospital kit, clinical staff, room camera, dialogue, triggers and scripted-action systems; no assumption that an existing room map represents the whole hospital. Add new service/security/records assets only if needed by the approved route. Rose character Bible and animations pending; follow character art lifecycle. Existing approved Blue Rose interlude art still to be produced. Define checkpoints and alarm recovery with the author; do not invent combat statistics or permanent consequences. Preserve all other levels. Validate and regression-test after implementation.
 
-Next step: obtain the original hospital infiltration passage, then map narrative beats to rooms, tutorial mechanics and required art. No runtime files changed.
+Next step: collaboratively design the original playable mission, establish the required evidence and ending against downstream novel continuity, then map rooms, tutorial mechanics and required art. No runtime files changed.
+
+## Original gameplay expansion — preliminary proposals
+
+A compact interconnected stealth sandbox, not a fixed corridor. Candidate progression: collect the staff pass at the drop; hospital entrance; staff wing, service wing and administration as interconnected gameplay spaces; records department as the principal objective; mission conclusion. These are abstract game rooms, not a finalized hospital plan. Offer a small number of meaningful alternative paths rather than sprawling corridors.
+
+Rose's character-specific reconnaissance may highlight authored points of interest and relevant gameplay information; frame it as professional observation, not magick. Her movement is controlled and agile; combat, if any, should be subordinate to stealth. No new combat numbers or ability bindings approved.
+
+Optional environmental storytelling candidates: internal correspondence, patient-record discrepancies, research budgets, restricted department references, staff conversations showing that ordinary employees are unaware of the Project. Required evidence advances the narrative; optional discoveries add texture. No specific revelation is canon until reviewed. Depict a legitimate functioning hospital that conceals the Project, rather than a universally sinister institution. Keep mechanics fictional, readable, forgiving and useful in later levels.
