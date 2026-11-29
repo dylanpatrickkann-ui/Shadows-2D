@@ -23,9 +23,10 @@ Rose's initial mission emphasizes observation, preparation and precision. No pla
 
 1. Start in a safe context where Rose can orient herself. Introduce her objective and pass/blueprint context consistent with the interlude.
 2. Demonstrate legitimate access through an ordinary staffed area.
-3. Introduce a readable restricted boundary and a single surveillance/patrol challenge.
-4. Combine previously introduced mechanics for a record-room objective.
-5. Resolve the mission and transition consistently with the next on-page events; not designed yet.
+3. Introduce Lockpick in a safe tutorial area using a compatible locked door or container.
+4. Introduce a readable restricted boundary and a single surveillance/patrol challenge, then combine it with Lockpick.
+5. Combine previously introduced mechanics for a record-room objective.
+6. Resolve the mission and transition consistently with the next on-page events; not designed yet.
 
 The numbered sequence is a tutorial sketch, not a canonical route. The author has invited original gameplay design for the off-page mission. Propose details freely for review, but do not lock new discoveries, combat, rescue, escape or mission consequences without checking downstream continuity.
 
@@ -42,3 +43,14 @@ A compact interconnected stealth sandbox, not a fixed corridor. Candidate progre
 Rose's character-specific reconnaissance may highlight authored points of interest and relevant gameplay information; frame it as professional observation, not magick. Her movement is controlled and agile; combat, if any, should be subordinate to stealth. No new combat numbers or ability bindings approved.
 
 Optional environmental storytelling candidates: internal correspondence, patient-record discrepancies, research budgets, restricted department references, staff conversations showing that ordinary employees are unaware of the Project. Required evidence advances the narrative; optional discoveries add texture. No specific revelation is canon until reviewed. Depict a legitimate functioning hospital that conceals the Project, rather than a universally sinister institution. Keep mechanics fictional, readable, forgiving and useful in later levels.
+
+## Lockpick tutorial — author-confirmed requirement (2026-11-29)
+
+Rose's existing utility power `lockpick` must be introduced in her first playable level. Source of truth: content/utilities/lockpick.utility.json (owner rose, locked intent: Opens locks, handler_status open; existing useUtility dispatch has no handler according to the definition), content/characters/rose.char.json (engineer, resource none, utilities lockpick, Firearms/Stealth/Blades trees). Do not introduce a duplicate utility, replace Lockpick with reconnaissance, or set combat stats. Reconnaissance remains an optional design proposal, not an existing ability.
+
+Proposed tutorial progression:
+1. Safe introduction: one compatible locked game door/container, no nearby detection challenge. Rose: "Well, that's hardly going to stop me." Show existing utility control/prompt after confirming binding.
+2. Stealth application: a compatible locked passage in a fictional guard-patrol encounter; teach interaction between the utility action and suspicion.
+3. Exploration: optional compatible locks on alternative paths or containers offering authored evidence or items. Required progression has a reliable route and cannot be softlocked by optional content.
+
+Proposed Alpha interaction: contextual utility prompt, short interruptible progress action, success unlocks the target, interruption leaves it locked. Keep interaction abstract; no physical lock mechanism simulation required. Explicitly distinguish compatible utility targets from key/pass/story-gated locks. Preserve the staff pass's role in authorized access. No specific timings, consumption costs, skill checks or equipment requirements approved. Rose has no character resource; do not introduce Sanity or a new resource. Utility unlock persists consistently with existing save/flag conventions. Test success, cancellation, incompatible target, wrong character, repeat interaction, reload, and transition. Exact conditions/effects/handler and UI implementation remain open for Claude after author review; no engine or utility definition edits here.
