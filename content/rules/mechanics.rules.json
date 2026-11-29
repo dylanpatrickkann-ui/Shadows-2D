@@ -67,6 +67,18 @@
     "_notes": "Six equipped Arts is locked. Whether toggles occupy slots and when loadouts can change are OPEN; the recommended answers (separate toggle control, out-of-combat edits) are used."
   },
 
+  "equipment": {
+    "status": "draft",
+    "slots": [
+      {"id": "weapon", "name": "Weapon"},
+      {"id": "body", "name": "Body"},
+      {"id": "charm", "name": "Charm"}
+    ],
+    "edit_out_of_combat_only": true,
+    "open_values": ["slots", "edit_out_of_combat_only"],
+    "_notes": "Menu Equipment tab (design/rules/menu.md). Slot list and the combat lock are placeholders. Gear bonuses come from items[].equip.stats: attribute keys (strength..resilience) add to that attribute, 'attack' adds to Base Attack (the stats.md 'weapon' term), 'armor' to Armor (the 'gear' term)."
+  },
+
   "basic_combo": {
     "status": "draft",
     "wind_s": 0.07,

@@ -81,7 +81,7 @@ SECTION = {"type": "object", "required": ["status"], "properties": {"status": ST
 RULES = obj(["format", "id", "party", "combat_state", "hp_regen", "progression", "loadout", "basic_combo", "sanity", "stagger"],
             {"format": {"const": "shadows2d.rules/1"}, "id": ID,
              **{k: SECTION for k in ["party", "combat_state", "hp_regen", "progression", "respec", "loadout",
-                                     "basic_combo", "sanity", "stagger"]},
+                                     "basic_combo", "sanity", "stagger", "equipment"]},
              "loadout": {**SECTION, "properties": {**SECTION["properties"], "active_slots": {"const": 6}}}})
 
 AMMO = obj(["magazine", "reserve", "reload_s"],
@@ -90,7 +90,9 @@ AMMO = obj(["magazine", "reserve", "reload_s"],
             "reload_s": NUM}, extra=False)
 ITEM = {**obj(["id", "name", "kind", "description"],
               {"id": ID, "name": {"type": "string"}, "kind": {"enum": ["consumable", "key", "weapon", "gear", "material"]},
-               "ammo": AMMO, "damage": NUM, "scaling": {"enum": ["strength", "dexterity"]}}),
+               "ammo": AMMO, "damage": NUM, "scaling": {"enum": ["strength", "dexterity"]},
+               # menu Equipment tab: slot id from rules.equipment.slots; stats = attribute keys, "attack", "armor"
+               "equip": obj(["slot"], {"slot": ID, "who": IDS, "stats": {"type": "object", "additionalProperties": NUM}}, extra=False)}),
         "allOf": [{"if": {"properties": {"kind": {"const": "weapon"}}},
                    "then": {"required": ["ammo", "scaling"]}}]}
 
