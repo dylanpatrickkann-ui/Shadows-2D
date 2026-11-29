@@ -12,3 +12,4 @@ Use one Markdown file per scene, named `<level_id>_<scene>.md`. Include speakers
 | [The Study — New Innsmouth](level5_the_study_new_innsmouth.md) | level5_the_study | Draft for author review; not integrated |
 | [The Study — Private interview](level5_the_study_interview.md) | level5_the_study | Draft for author review; not integrated |
 | [The Study — Lounge and preliminary tests](level5_the_study_lounge.md) | level5_the_study | Draft for author review; not integrated |
+| [The Study — Group session and exposure](level5_the_study_group_session.md) | level5_the_study | Draft for author review; not integrated |
