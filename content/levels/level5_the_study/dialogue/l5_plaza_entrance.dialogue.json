@@ -15,6 +15,10 @@
   "narrator": {
    "name": "",
    "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
   }
  },
  "entry": [
@@ -24,20 +28,28 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "alex",
+   "speaker": "narrator",
    "lines": [
-    "Ugh, I hate that medical smell. Reminds me of rehab."
+    "*Alex wrinkles his nose as they approach the annex.*"
    ],
    "next": "n1"
   },
   "n1": {
-   "speaker": "evan",
+   "speaker": "alex",
    "lines": [
-    "Think of the money."
+    "Ugh, I hate that medical smell.",
+    "Reminds me of rehab."
    ],
    "next": "n2"
   },
   "n2": {
+   "speaker": "evan",
+   "lines": [
+    "Think of the money."
+   ],
+   "next": "n3"
+  },
+  "n3": {
    "speaker": "narrator",
    "lines": [
     "*Alex shrugs.*"
@@ -45,5 +57,5 @@
    "next": "@end"
   }
  },
- "notes": "Excerpt lines verbatim; the shrug is the excerpt's stage direction."
+ "notes": "Source: design/dialogues/level5_the_study_new_innsmouth.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 4: mandatory, manuscript dialogue; trigger once at the doorway."
 }

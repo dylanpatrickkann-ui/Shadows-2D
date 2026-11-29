@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.dialogue/1",
  "id": "l5_lounge",
- "title": "Waiting lounge",
+ "title": "Lounge: Alex returns",
  "level": "level5_the_study",
  "speakers": {
   "evan": {
@@ -15,6 +15,10 @@
   "narrator": {
    "name": "",
    "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
   }
  },
  "entry": [
@@ -24,41 +28,47 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "evan",
+   "speaker": "narrator",
    "lines": [
-    "They ask you about your dad?"
+    "*Alex returns to the lounge carrying his board. He looks unusually reflective. Evan approaches.*"
    ],
    "next": "n1"
   },
   "n1": {
-   "speaker": "alex",
+   "speaker": "evan",
    "lines": [
-    "Yeah."
+    "They ask you about your dad?"
    ],
    "next": "n2"
   },
   "n2": {
-   "speaker": "narrator",
+   "speaker": "alex",
    "lines": [
-    "*Alex looks at the floor. Then a grin, forced.*"
+    "Yeah."
    ],
    "next": "n3"
   },
   "n3": {
-   "speaker": "alex",
+   "speaker": "narrator",
    "lines": [
-    "As if I know anything about the guy! Darcy barely remembers him, and she's got a memory like an Aether-core."
+    "*Alex looks down. Then he puts on a dopey grin.*"
    ],
    "next": "n4"
   },
   "n4": {
+   "speaker": "alex",
+   "lines": [
+    "As if I know anything about the guy! Darcy barely remembers him, and she's got a memory like an Aether-core."
+   ],
+   "next": "n5"
+  },
+  "n5": {
    "speaker": "narrator",
    "lines": [
-    "*They both laugh.*",
-    "*Evan thinks of his mother. He wishes he had some ichor, just to get his mind off it.*"
+    "*Alex laughs, and Evan joins him.*"
    ],
    "next": "@end"
   }
  },
- "notes": "Excerpt lines verbatim; restrained narration for Evan's grief (adaptation). No joke at Alex's expense."
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 2: mandatory, unbranched manuscript exchange. Board shown as carried only in narration (no carry frame: visual debt)."
 }

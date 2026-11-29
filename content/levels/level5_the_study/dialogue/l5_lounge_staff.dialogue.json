@@ -1,0 +1,78 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_lounge_staff",
+ "title": "Lounge: preliminary tests",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
+  "orderly": {
+   "name": "Staff",
+   "character": "orderly"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*An ordinary member of the medical staff approaches.*"
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "orderly",
+   "lines": [
+    "If you're both ready, we'll begin the preliminary tests."
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "evan",
+   "lines": [
+    "Alright."
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "alex",
+   "lines": [
+    "How long's this gonna take?"
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "orderly",
+   "lines": [
+    "We have a few assessments to complete before this evening's group session."
+   ],
+   "next": "n5"
+  },
+  "n5": {
+   "speaker": "narrator",
+   "lines": [
+    "*They follow the staff member.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 4 transition; plays when Evan heads for the door after the reunion."
+}

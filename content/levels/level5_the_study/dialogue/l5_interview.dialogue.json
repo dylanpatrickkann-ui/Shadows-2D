@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.dialogue/1",
  "id": "l5_interview",
- "title": "Interview",
+ "title": "Evan's private interview",
  "level": "level5_the_study",
  "speakers": {
   "evan": {
@@ -16,6 +16,10 @@
    "name": "",
    "character": "narrator"
   },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
   "interview_doctor": {
    "name": "Doctor",
    "character": "interview_doctor"
@@ -23,91 +27,299 @@
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "open"
   }
  ],
  "nodes": {
-  "n0": {
+  "open": {
    "speaker": "narrator",
    "lines": [
-    "*Routine questions. How much ichor, how often, what it does to him. Other substances. Why he uses.*",
-    "*School, work, family. She writes it all down.*"
+    "*Evan sits across from the doctor. She reviews his information and smiles pleasantly.*"
    ],
-   "next": "n1"
+   "next": "q1"
   },
-  "n1": {
+  "q1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Before we begin, I'd like to ask you a few questions about your history with ichor."
+   ],
+   "next": "q1b"
+  },
+  "q1b": {
+   "speaker": "evan",
+   "lines": [
+    "Sure."
+   ],
+   "next": "q1c"
+  },
+  "q1c": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "How would you describe the impact ichor has had on your daily life?"
+   ],
+   "choices": [
+    {
+     "text": "It helps me get through the day.",
+     "next": "a1"
+    },
+    {
+     "text": "I manage. I go to school. I have a life.",
+     "next": "b1"
+    },
+    {
+     "text": "It depends. Sometimes it helps me concentrate. Sometimes I just want to stop thinking.",
+     "next": "c1"
+    }
+   ]
+  },
+  "a1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "And how do you feel on days when you don't take it?"
+   ],
+   "next": "a2"
+  },
+  "a2": {
+   "speaker": "evan",
+   "lines": [
+    "Not great."
+   ],
+   "next": "conv"
+  },
+  "b1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "I'm not suggesting otherwise. We're interested in your experience with the substance."
+   ],
+   "next": "b2"
+  },
+  "b2": {
+   "speaker": "evan",
+   "lines": [
+    "Right."
+   ],
+   "next": "conv"
+  },
+  "c1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Would you describe that second effect as particularly desirable?"
+   ],
+   "next": "c2"
+  },
+  "c2": {
+   "speaker": "evan",
+   "lines": [
+    "Sometimes."
+   ],
+   "next": "conv"
+  },
+  "conv": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "I see."
+   ],
+   "next": "conv2"
+  },
+  "conv2": {
+   "speaker": "narrator",
+   "lines": [
+    "*She makes a note.*",
+    "*The doctor asks about frequency, amount, other substances and Evan's reasons for using ichor.*"
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "note"
+     }
+    }
+   ],
+   "next": "q2"
+  },
+  "q2": {
    "speaker": "interview_doctor",
    "lines": [
     "Any other underlying psychological or medical illnesses?"
    ],
-   "next": "n2"
+   "next": "q2b",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "idle"
+     }
+    }
+   ]
   },
-  "n2": {
-   "speaker": "evan",
-   "lines": [
-    "I, uh..."
-   ],
-   "next": "n3"
-  },
-  "n3": {
+  "q2b": {
    "speaker": "narrator",
    "lines": [
-    "*Evan lowers his wristband. Three old scars. The doctor makes a note and says nothing.*"
+    "*Evan hesitates.*"
    ],
-   "next": "n4"
+   "choices": [
+    {
+     "text": "I, uh...",
+     "next": "d1"
+    },
+    {
+     "text": "Is this going to affect whether I qualify?",
+     "next": "e1"
+    },
+    {
+     "text": "*Say nothing.*",
+     "next": "f1"
+    }
+   ]
   },
-  "n4": {
+  "d1": {
+   "speaker": "narrator",
+   "lines": [
+    "*He struggles to find the words.*"
+   ],
+   "next": "wrist"
+  },
+  "e1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "We need an accurate medical history to conduct the study."
+   ],
+   "next": "e2"
+  },
+  "e2": {
+   "speaker": "evan",
+   "lines": [
+    "Okay."
+   ],
+   "next": "wrist"
+  },
+  "f1": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan looks down at his wrist.*"
+   ],
+   "next": "wrist"
+  },
+  "wrist": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan extends his arm and lowers his wristband, revealing three old scars. The doctor makes a note without commenting.*"
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "note"
+     }
+    }
+   ],
+   "next": "fam"
+  },
+  "fam": {
+   "speaker": "narrator",
+   "lines": [
+    "*More questions follow: education, work history, family.*"
+   ],
+   "next": "cas1",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  "cas1": {
    "speaker": "interview_doctor",
    "lines": [
     "Your mother was Cassandra Brewer, correct?"
    ],
-   "next": "n5"
+   "next": "cas2"
   },
-  "n5": {
+  "cas2": {
    "speaker": "evan",
    "lines": [
     "This is supposed to be anonymous."
    ],
-   "next": "n6"
+   "next": "cas3"
   },
-  "n6": {
+  "cas3": {
    "speaker": "interview_doctor",
    "lines": [
     "Everything is confidential, I assure you. She was a medic, lost in the Fall, correct?"
    ],
-   "next": "n7"
+   "next": "cas4"
   },
-  "n7": {
+  "cas4": {
    "speaker": "evan",
    "lines": [
     "Yeah, thanks for the reminder. I got a question. What are we doing for the study?"
    ],
-   "next": "n8"
+   "next": "w1"
   },
-  "n8": {
+  "w1": {
    "speaker": "interview_doctor",
    "lines": [
     "We want to study the effects of the ichor on subjects in real-time, so we'll medically administer dosages for you.",
     "And we'll be monitoring your physical and psychological responses. Please just sign this waiver."
    ],
-   "next": "n9"
+   "next": "w2"
   },
-  "n9": {
+  "w2": {
    "speaker": "narrator",
    "lines": [
-    "*Evan skims the waiver. Anonymity guaranteed, as far as he can tell. He signs.*"
+    "*She slides a clipboard across the table.*"
    ],
-   "next": "n10"
+   "choices": [
+    {
+     "text": "*Read the waiver.*",
+     "next": "read"
+    },
+    {
+     "text": "*Sign the waiver.*",
+     "next": "sign"
+    }
+   ]
   },
-  "n10": {
+  "read": {
+   "speaker": "evan_thought",
+   "lines": [
+    "Anonymity's guaranteed. Alright."
+   ],
+   "choices": [
+    {
+     "text": "*Sign the waiver.*",
+     "next": "sign"
+    }
+   ]
+  },
+  "sign": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan signs and passes the clipboard back.*"
+   ],
+   "next": "thanks"
+  },
+  "thanks": {
    "speaker": "interview_doctor",
    "lines": [
     "Excellent. Thank you."
+   ],
+   "next": "out"
+  },
+  "out": {
+   "speaker": "narrator",
+   "lines": [
+    "*The doctor leads him back to the lounge.*"
    ],
    "next": "@end",
    "effects": [
     {
      "set_flag": "l5_waiver_signed"
+    },
+    {
+     "objective": "Wait for Alex."
     },
     {
      "script": [
@@ -140,5 +352,5 @@
    ]
   }
  },
- "notes": "Excerpt lines verbatim. Routine topics compressed as narration (no invented doses, diagnoses or answers). Wristband staging restrained, no close-up. Ends: flag l5_waiver_signed + cut to the lounge (node effects)."
+ "notes": "Source: design/dialogues/level5_the_study_interview.md (authoritative; edit there, then re-run tools/layout_level5.py). Choices change only Evan's manner of answering and converge (no flags, stats, Sanity or relationships). Spoken choices are shown once as Evan's line (target nodes never repeat them). Waiver inspection is optional; signing is the single required action."
 }

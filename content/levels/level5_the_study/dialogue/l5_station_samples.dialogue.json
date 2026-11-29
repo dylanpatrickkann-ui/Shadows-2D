@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.dialogue/1",
  "id": "l5_station_samples",
- "title": "Blood sample",
+ "title": "Tests: blood sample",
  "level": "level5_the_study",
  "speakers": {
   "evan": {
@@ -16,8 +16,12 @@
    "name": "",
    "character": "narrator"
   },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
   "orderly": {
-   "name": "Nurse",
+   "name": "Staff",
    "character": "orderly"
   }
  },
@@ -29,14 +33,21 @@
    "node": "done"
   },
   {
-   "node": "run"
+   "node": "n0"
   }
  ],
  "nodes": {
-  "run": {
+  "n0": {
+   "speaker": "orderly",
+   "lines": [
+    "We'll need a blood sample."
+   ],
+   "next": "n1"
+  },
+  "n1": {
    "speaker": "narrator",
    "lines": [
-    "*A quick pinch in the arm. A few vials, labelled and gone before he can look at them.*"
+    "*The technician collects a sample.*"
    ],
    "effects": [
     {
@@ -48,10 +59,10 @@
   "done": {
    "speaker": "orderly",
    "lines": [
-    "That's everything we need."
+    "That's everything from you."
    ],
    "next": "@end"
   }
  },
- "notes": "Testing-wing station: compressed narration, no minigame, no reward (adaptation)."
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 4 station, non-graphic. The 'done' line is a minimal repeat-visit adaptation."
 }

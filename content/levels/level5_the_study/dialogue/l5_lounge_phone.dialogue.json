@@ -1,0 +1,66 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_lounge_phone",
+ "title": "Lounge: Evan's phone",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "any": [
+     {
+      "has_item": "ichor_vial"
+     },
+     {
+      "has_item": "ichor_half_vial"
+     }
+    ]
+   },
+   "node": "ichor"
+  },
+  {
+   "node": "plain"
+  }
+ ],
+ "nodes": {
+  "ichor": {
+   "speaker": "evan",
+   "lines": [
+    "I'll call her when we're done."
+   ],
+   "next": "ichor2"
+  },
+  "ichor2": {
+   "speaker": "evan_thought",
+   "lines": [
+    "Could use some ichor right now."
+   ],
+   "next": "@end"
+  },
+  "plain": {
+   "speaker": "evan",
+   "lines": [
+    "I'll call her when we're done."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 1 phone line; the 'Could use some ichor' thought (section 3) only when Evan carries ichor (nothing is consumed or removed)."
+}

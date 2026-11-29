@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_train_phone",
+ "title": "Air-train: Evan's phone",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "not_flag": "l5_train_phone_reflection_seen"
+   },
+   "node": "reflect"
+  },
+  {
+   "node": "flyer"
+  }
+ ],
+ "nodes": {
+  "reflect": {
+   "speaker": "evan_thought",
+   "lines": [
+    "We used to end those calls with \"I love you.\""
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_train_phone_reflection_seen"
+    }
+   ],
+   "next": "@end"
+  },
+  "flyer": {
+   "speaker": "evan_thought",
+   "lines": [
+    "Five thousand marks. They confirmed everything on the flyer when I called."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_air_train.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 3: one-time reflection, then the study flyer thought (no flyer prop; the phone stands in, as the spec allows). No compensation granted."
+}

@@ -67,3 +67,35 @@ narration; Evan stands (weak) before falling so the empty chair appears; Sadem "
 the intrusion darkness (no scripted NPC walking in the engine); impatient woman = participant_06; the phone call uses
 an "Emera (phone)" speaker label. Unsupported in the engine and not invented: NPC walk paths, emissive masks (lights use
 existing sources + glow), audio (whispers/muffle mixed but silent). Visual debt: `art/character_art_registry.json`.
+
+## Approved dialogue integration (2026-11-29)
+
+Sources: the five author-approved drafts in `design/dialogues/level5_the_study_*.md` (authoritative). Converted by
+`tools/layout_level5.py` into 45 files in `content/levels/level5_the_study/dialogue/` (each file's notes name its
+source section). Spoken lines are verbatim; stage directions are narrator nodes; "(thought)" lines use the speaker label
+"Evan (thinking)". Tested by `tests/regression/level5.js` (66 checks: every interview branch, all optional interactions,
+companion separation/reunion, room transitions, checkpoint reloads, single end).
+
+Flag names: the existing ids are kept and mapped to the drafts' proposed labels in `content/flags.json` (e.g.
+`l5_train_call_done` = l5_train_call_complete, `l5_study_done` = l5_study_complete).
+
+Deviations and staging choices (for author review):
+- Air-train: arrival is player-initiated at the doors (the draft's suggested option). Evan's phone has no UI, so the phone
+  reflection is an interaction at the rear bench; the study flyer thought is the phone's second interaction (no flyer prop).
+- Plaza: the airship observation is anchored to a static airship added to the plaza sky; the drone observation uses the
+  cleaning drone (groundskeeping). The sting conversation is talking to Alex.
+- Reception and interview: the escort is a fade + room change (no NPC pathing). The interview starts on entering the room.
+- Lounge: the doctor's lines play as the lounge fades in (she is not spawned there). "Sit and wait" is narrated and
+  advances through a fade. The staff summons plays when Evan heads for the door (or presses it). "Could use some ichor
+  right now." appears on the phone only when Evan carries ichor; nothing is consumed.
+- Tests: four stations in any order; the vitals doctor is the reusable nurse actor labelled "Doctor".
+- Group room: optional lines assigned to participant_01 (nervous young man), _05 (student), _06 (impatient woman),
+  _10/_11 (elderly). The scarred-man inspection is talking to him. "He reaches for the chair, misses" is staged by
+  Evan's weak -> fall poses after the narration.
+- Minimal adaptations added only for repeat interactions or time passage (not in the drafts): "Alex nods toward the
+  annex." (plaza, after the sting talk), "Alex doesn't say anything. Neither does Evan." (lounge, after the reflection),
+  "Alex waits his turn." (tests, before all stations), station repeat lines ("That's everything from you.", "You're all
+  set."), "Evan sits down to wait for Alex.", and "Outside, it's full dark now." in the summons narration (night continuity).
+- No journal system exists in the prototype, so there are no journal entries; NPC tags and speaker labels keep Sadem and
+  Xeras anonymous. NPCs without dialogue answer E with "...". No audio (whispers/muffle mixed but silent).
+Missing animations (narrator fallback): `scene_animation_debt` in `art/character_art_registry.json`.

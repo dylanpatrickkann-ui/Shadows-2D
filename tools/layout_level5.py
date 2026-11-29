@@ -3,8 +3,8 @@
 # Owns content/levels/level5_the_study/ entirely (level + dialogue/), the Level 5 NPC records in content/npcs/ and the
 # l5_* entries in content/flags.json. The level JSON stays the master the build reads; this script is the convenient way
 # to re-tune geometry and re-issue the scene text. Design: design/levels/level5_the_study.md + design/levels/level5_handoff/.
-# Dialogue: exact excerpt lines where the handoff gives them (LEVEL5_SCENE_PLAN.md); connective/narration lines are
-# adaptation and marked as such in each file's "notes".
+# Dialogue: converted from the author-approved Markdown (design/dialogues/level5_the_study_*.md, authoritative). Each JSON
+# file's "notes" names its source section; edit the Markdown, mirror the change here, re-run.
 import json
 from pathlib import Path
 
@@ -41,6 +41,15 @@ NF = lambda f: {"not_flag": f}
 ALL = lambda *c: {"all": list(c)}
 ENTER = lambda id_, box, eff, **k: {"id": id_, "on": "enter", "once": True, "area": area(*box), "effects": eff, **k}
 
+DLG_SRC = "design/dialogues/level5_the_study_{}.md"   # authoritative Markdown sources (author-approved 2026-11-29)
+def say(d): return {"say": d}
+def talk_d(d): return {"start_dialogue": d}
+def obs(id_, box, dlg_id, once=True, cond=None, **k):
+    t = {"id": id_, "on": "interact", "once": once, "area": area(*box), "effects": [talk_d(dlg_id)], **k}
+    if cond:
+        t["if"] = cond
+    return t
+
 # ================================================================ 1. air-train (single car, rear compartment)
 W, WALL, D = 490, 122, 44
 G = (19, 34, 78, 45)                      # glass inside train_wall_window: x offset, bottom above floor, w, h (measured)
@@ -49,6 +58,7 @@ mods = [("train_end_section", 0), ("train_wall_window", 41), ("train_pillar", 14
 wins = [x for s, x in mods if s == "train_wall_window"]
 def layer(sprite, up, mid, tf, cf, **m):
     return {"sprite": sprite, "atlas": A5, "pos": {"x": 0, "y": WY(up)}, "motion": {"id": mid, "mask": "windows", "travel_factor": tf, "camera_factor": cf, **m}}
+DOOR = (290, 0, 344, 10)
 train = {"id": "air_train", "name": "Air-train, rear car", "style": {"d": "kit", "grid": [0, 0]},
  "size": {"w": J(W), "h": 360}, "floor": {"top": 190, "bottom": FY(D)},
  "camera": cam("follow", 3, W, WALL, D, notes="Engine px: 490 wide, wall 100 + ceiling 22, floor depth 44. Follow camera, 3x like Level 4."),
@@ -59,7 +69,7 @@ train = {"id": "air_train", "name": "Air-train, rear car", "style": {"d": "kit",
      *[{**light(f"lamp_{i}", 0, 0, 0, 90, "#ffd9a0", .7, glow=.3), "prop": f"lamp_{i}", "at": {"x": 0, "y": 0, "h": J(4)}} for i in range(3)],
      light("info_glow", 317, 2, 96, 40, "#8fe0ff", .35, notes="door display: modest cyan spill")],
    "notes": "Night car: warm Deco lamps between windows, dim ambient; windows show the moving night city (no baked scenery)."},
- "spawns": {"start": at(420, 26)},
+ "spawns": {"start": at(430, 26)},
  "background": [
    *[bg(s, x) for s, x in mods],
    bg("train_ceiling", 0, 122, repeat_x=True),
@@ -84,21 +94,26 @@ train = {"id": "air_train", "name": "Air-train, rear car", "style": {"d": "kit",
    furn("bench_c", "train_bench_long", 407, 6, (375, 0, 439, 6), 14),
    deco("pole_a", "train_pole", 160, 30), deco("pole_b", "train_pole", 340, 30)],
  "npcs": [
-   npc("commuter_reading", "commuter_c", 82, 7, "Passenger", "right", anim="read", barks=["*He turns a page without looking up.*"]),
+   npc("commuter_reading", "commuter_c", 82, 7, "Passenger", "right", anim="read", dialogue="l5_train_passenger"),
    npc("commuter_phone", "commuter_a", 104, 7, "Passenger", "right"),
-   npc("commuter_suit", "commuter_d", 236, 7, "Passenger", "right", anim="rest", barks=["*Asleep, or pretending to be.*"]),
-   npc("alex", "alex_companion", 446, 18, "Alex", "left", barks=["...", "*Alex hugs his board and stares at the floor.*"])],
+   npc("commuter_suit", "commuter_d", 60, 7, "Passenger", "right", anim="rest"),
+   npc("alex", "alex_companion", 470, 20, "Alex", "left")],
  "triggers": [
    ENTER("train_opening", (360, 0, 490, 44), [{"script": [
-       {"wait": .6}, {"checkpoint": True}, {"say": "l5_train_opening"}, {"set_flag": "l5_train_call_done"},
-       {"wait": .8}, {"background_speed": {"target": 0, "duration": 7}},
-       bark("*The train eases into New Innsmouth.*", "narrator"), {"wait": 7.2},
-       {"set_flag": "l5_train_arrived"}, {"objective": "Get off at New Innsmouth (doors in the middle of the car)."}]}],
-       **{"if": NF("l5_train_arrived")}),
-   look("look_window", (180, 0, 270, 12), "Haven goes by in pieces. Lights, towers, the odd airship.", **{"if": NF("l5_train_arrived")})],
- "exits": [{"id": "train_doors", "kind": "door", "area": area(290, 0, 344, 10), "to_room": "new_innsmouth_station", "to_spawn": "from_train",
+       {"wait": .8}, say("l5_train_opening"), {"set_flag": "l5_train_call_done"},
+       {"objective": "Ride to New Innsmouth. (Train doors in the middle of the car when you're ready.)"}]}], **{"if": NF("l5_train_call_done")}),
+   {"id": "arrival_cue", "on": "interact", "once": True, "area": area(*DOOR), "if": ALL(F("l5_train_call_done"), NF("l5_train_arrived")),
+    "effects": [{"script": [say("l5_train_arrival"), {"background_speed": {"target": 0, "duration": 6}}, {"wait": 6.2},
+                            {"set_flag": "l5_train_arrived"}, {"objective": "Leave the train."}, {"checkpoint": True}]}],
+    "notes": "Player-initiated arrival (approved spec option): exploration first, then the doors. Short scripted slow-down, never a real-time wait gate."},
+   ENTER("arrived_state", (0, 0, 490, 44), [{"background_speed": 0}], **{"if": F("l5_train_arrived")},
+         notes="Reload/re-entry after arrival: scenery already stopped, doors usable."),
+   obs("phone", (372, 0, 442, 16), "l5_train_phone", once=False, cond=F("l5_train_call_done"),
+       notes="Evan's phone (no phone UI): first a one-time reflection on the call, then the study flyer details"),
+   obs("look_window", (180, 0, 270, 12), "l5_train_window", once=False, cond=F("l5_train_call_done"))],
+ "exits": [{"id": "train_doors", "kind": "door", "area": area(*DOOR), "to_room": "new_innsmouth_station", "to_spawn": "from_train",
             "locked_if": NF("l5_train_arrived"), "locked_bark": "Not our stop yet."}],
- "notes": "Single car, rear compartment. Evan and Alex keep to the rear, away from the passengers. Clear aisle (no colliders in the walking band). Doors unlock only after the call and the arrival."}
+ "notes": f"Single car, rear compartment. Dialogue: {DLG_SRC.format('air_train')}. Evan and Alex keep to the rear, away from the passengers; clear aisle. The call is mandatory and linear; arrival is player-initiated at the doors."}
 
 # ================================================================ 2. New Innsmouth station (elevated platform)
 W, WALL, D = 560, 128, 52
@@ -128,17 +143,16 @@ station = {"id": "new_innsmouth_station", "name": "New Innsmouth Station", "styl
    deco("stairs_down", "st_stairs", 536, 12, notes="stairs down to the plaza (exit)"),
    wall("wayfinding", "st_signs_wayfinding", 440, 52)],
  "npcs": [
-   npc("platform_waiting", "phone_girl", 214, 26, "Commuter", "right", barks=["*She doesn't look up from her phone.*"]),
-   npc("platform_walker", "white_cap_guy", 410, 34, "Commuter", "left", wander=40, barks=["Evening."])],
+   npc("platform_waiting", "phone_girl", 214, 26, "Commuter", "right"),
+   npc("platform_walker", "white_cap_guy", 410, 34, "Commuter", "left", wander=40),
+   npc("alex", "alex_companion", 104, 36, "Alex", "right", dialogue="l5_station_alex")],
  "triggers": [
-   ENTER("station_arrive", (100, 0, 200, 52), [{"checkpoint": True}, {"objective": "Head down to the plaza (stairs on the right)."}]),
-   look("look_departures", (280, 0, 320, 14), "Arkham Park, Market Row, City Centre. No ticket needed to leave, at least."),
-   look("look_map", (362, 0, 402, 14), "The research annex is a short walk from the station."),
-   look("look_city", (40, 0, 120, 10), "Haven never really goes dark. Not up here.")],
+   ENTER("station_arrive", (100, 0, 200, 52), [{"script": [bark("The doors open. Evan and Alex step onto the platform.", "narrator"),
+       {"objective": "Find the clinical research facility (stairs on the right)."}, {"checkpoint": True}]}])],
  "exits": [{"id": "to_plaza", "area": area(520, 0, 560, 52), "to_room": "medical_plaza", "to_spawn": "from_station"},
            {"id": "back_to_train", "kind": "door", "area": area(118, 0, 182, 8), "to_room": "air_train", "to_spawn": "start", "locked_if": F("l5_train_arrived"),
             "locked_bark": "We're here. Come on."}],
- "notes": "Short elevated platform; railing and the open night city behind; the safe boundary is the back railing (walking band stops at the platform). No traversable track. Departure board text replaced with Haven names (derived sprite st_departures). No ticket fee."}
+ "notes": f"Short elevated platform. Dialogue: {DLG_SRC.format('new_innsmouth')}. Optional talk with Alex; no ticket cost; departure board shows Haven names only."}
 
 # ================================================================ 3. medical school plaza + research annex entrance
 W, WALL, D = 640, 206, 60
@@ -158,6 +172,7 @@ plaza = {"id": "medical_plaza", "name": "New Innsmouth Medical School plaza", "s
    bg("ci_dome", 150, 88), bg("ci_roof_mansard", 50, 84), bg("ci_roof_windows", 236, 84),
    bg("ci_stairs", 159, 0),
    bg("ra_annex_block", 470, 0), bg("ra_annex_module", 368, 0), bg("ra_connector", 330, 0),
+   bg("airship_civic_large", 300, 168, notes="passing airship (fixed anchor for the optional observation)"),
    {"sprite": "ra_tile_plaza", "atlas": A5, "floor": True}],
  "props": [
    wall("annex_doors", "clinic_door_sliding", 560, 0, notes="annex entrance: glass sliding doors (exit to reception)"),
@@ -170,19 +185,21 @@ plaza = {"id": "medical_plaza", "name": "New Innsmouth Medical School plaza", "s
    furn("bench_a", "ra_bench_a", 300, 46, (276, 40, 324, 46), 10), deco("planter_a", "ra_urn_flowers", 250, 48),
    deco("helix", "ra_helix", 30, 52), deco("bin", "ra_bin", 330, 46),
    {**deco("drone_a", "drone_courier", 200, 20), "elev": J(70), "notes": "civilian drone, ambient scenery (static placeholder, no AI)"},
-   {**deco("drone_b", "drone_assistant", 470, 40), "elev": J(46)}],
- "npcs": [npc("alex", "alex_companion", 46, 42, "Alex", "right", barks=["...", "Big place."])],
+   {**deco("drone_b", "drone_cleaning", 470, 40), "elev": J(30), "notes": "groundskeeping drone (anchor for Alex's observation)"}],
+ "npcs": [npc("alex", "alex_companion", 46, 42, "Alex", "right", dialogue="l5_plaza_alex")],
  "triggers": [
-   ENTER("plaza_arrive", (0, 0, 80, 60), [{"checkpoint": True}, {"objective": "The research annex: the glass building on the right."},
-       {"script": [{"wait": .4}, bark("*Evan called ahead. The flyer checked out. And if it was a sting, that'd be entrapment. Probably.*", "narrator")]}]),
-   ENTER("annex_entrance", (500, 0, 610, 30), [{"script": [{"say": "l5_plaza_entrance"}, {"set_flag": "l5_plaza_entrance_done"}]}], **{"if": NF("l5_plaza_entrance_done")}),
-   look("look_monument", (140, 26, 240, 40), "New Innsmouth Medical School. Fancier than anywhere I've ever been sick."),
-   look("look_mural", (596, 0, 636, 8), "Doctors and nurses holding up the sun. Very Elysian."),
-   look("look_school", (150, 0, 220, 6), "The real medical school. White stone, a dome. The study's in the annex next door.")],
+   ENTER("plaza_arrive", (0, 0, 80, 60), [{"checkpoint": True}, {"objective": "Find the clinical research facility: the glass annex on the right."}]),
+   ENTER("annex_entrance", (500, 0, 610, 30), [{"script": [say("l5_plaza_entrance"), {"set_flag": "l5_plaza_entrance_done"},
+       {"objective": "Check in at reception."}]}], **{"if": NF("l5_plaza_entrance_done")}),
+   obs("obs_dome", (150, 0, 220, 14), "l5_obs_dome"),
+   obs("obs_mural", (596, 0, 636, 14), "l5_obs_mural"),
+   obs("obs_drone", (448, 30, 494, 50), "l5_obs_drone"),
+   obs("obs_directory", (330, 0, 372, 18), "l5_obs_directory"),
+   obs("obs_airship", (280, 0, 326, 14), "l5_obs_airship")],
  "exits": [{"id": "to_lobby", "kind": "door", "area": area(530, 0, 590, 8), "to_room": "research_lobby", "to_spawn": "from_plaza",
             "locked_if": NF("l5_plaza_entrance_done"), "locked_bark": "..."},
            {"id": "to_station", "area": area(0, 0, 10, 60), "to_room": "new_innsmouth_station", "to_spawn": "from_plaza"}],
- "notes": "Prestigious white-domed classical school in the background past the trees; modern steel/glass research annex is the destination. Civic murals at the annex entrance. Drones are scenery."}
+ "notes": f"Dialogue: {DLG_SRC.format('new_innsmouth')}. Classical school in the background, glass annex as destination. Observations are one-shot and optional; the sting reassurance is optional (talk to Alex); the entrance exchange is mandatory once."}
 
 # ================================================================ 4. reception
 W, WALL, D = 400, 100, 56
@@ -205,15 +222,13 @@ lobby = {"id": "research_lobby", "name": "Research annex: reception", "style": {
    furn("chairs", "clinic_chairs_3", 104, 10, (74, 2, 134, 10), 14), deco("plant", "clinic_plant", 140, 6), deco("wayfinding", "clinic_sign_wayfinding", 300, 4)],
  "npcs": [
    npc("receptionist", "receptionist", 214, 4, "Receptionist", "right", dialogue="l5_reception"),
-   npc("alex", "alex_companion", 92, 30, "Alex", "right", **{"if": NF("l5_checked_in")}, barks=["*Alex sniffs and pulls a face.*"])],
- "triggers": [ENTER("lobby_arrive", (0, 0, 80, 56), [{"checkpoint": True}, {"objective": "Check in at reception."}]),
-              look("look_art", (90, 0, 134, 8), "Abstract art. Calm blue blobs. Very reassuring."),
-              look("look_posters", (280, 0, 320, 6), "Wayfinding: Clinical Services, Research, Testing Wing, Interview Rooms.")],
+   npc("alex", "alex_companion", 92, 30, "Alex", "right", **{"if": NF("l5_checked_in")})],
+ "triggers": [ENTER("lobby_arrive", (0, 0, 80, 56), [{"checkpoint": True}, {"objective": "Check in at reception."}])],
  "exits": [{"id": "to_interview", "kind": "door", "area": area(326, 0, 378, 8), "to_room": "interview_room", "to_spawn": "from_lobby",
             "locked_if": NF("l5_checked_in"), "locked_bark": "Should check in first."},
            {"id": "to_plaza", "kind": "door", "area": area(14, 0, 66, 8), "to_room": "medical_plaza", "to_spawn": "from_lobby", "locked_if": F("l5_checked_in"),
             "locked_bark": "Already signed in. No backing out now."}],
- "notes": "Legitimate-looking public facility: white tile, abstract art, reception, seating. Alex is escorted to a separate interview (hidden while away; party, inventory and board unchanged)."}
+ "notes": f"Dialogue: {DLG_SRC.format('new_innsmouth')}. Check-in at the desk; the escort to separate interviews is a fade + room change (no NPC pathing); Alex is hidden while away (party, inventory and board unchanged)."}
 
 # ================================================================ 5. interview room
 W, WALL, D = 240, 100, 50
@@ -222,47 +237,67 @@ interview = {"id": "interview_room", "name": "Interview room", "style": {"d": "k
  "camera": cam("fixed", 3, W, WALL, D),
  "lighting": {"ambient": "#dfe3ea", "sources": [light("ceiling", 120, 18, 96, 140, "#ffffff", .5), light("screen", 60, 1, 50, 30, "#8fe0ff", .25)],
    "notes": "Neutral clinical lighting, compact office."},
- "spawns": {"from_lobby": at(30, 30)},
+ "spawns": {"from_lobby": at(80, 28)},
  "background": [bg("clinic_wall_panel", 0), bg("clinic_wall_tile", 119, repeat_x=True), {"sprite": "clinic_floor_tile_b", "atlas": A5, "floor": True}],
  "props": [wall("door", "clinic_door", 30, 0), wall("screen", "clinic_screen_brain", 60, 54), wall("poster", "clinic_poster_participants", 210, 40),
            wall("light", "clinic_ceiling_light", 120, 96),
            furn("desk", "clinic_desk_workstation", 140, 22, (88, 8, 196, 22), 22), deco("cabinet", "clinic_drawers", 214, 4), deco("plant", "clinic_plant_small", 92, 4)],
  "npcs": [npc("interview_doctor", "interview_doctor", 160, 4, "Doctor", "left", dialogue="l5_interview", anim="idle")],
- "triggers": [ENTER("interview_arrive", (0, 0, 70, 50), [{"checkpoint": True}, {"objective": "Talk to the doctor."}])],
+ "triggers": [ENTER("interview_start", (0, 0, 240, 50), [{"checkpoint": True}, {"objective": "Complete the interview."},
+                    {"script": [{"wait": .5}, {"face": "right"}, say("l5_interview")]}], **{"if": NF("l5_waiver_signed")},
+                    notes="Starts on entry (one-time); branches converge; the waiver signature cuts to the lounge.")],
  "exits": [],
- "notes": "Compact office; the interviewing doctor (provisional physician candidate B; not the white-haired doctor). After the waiver the scene cuts to the lounge."}
+ "notes": f"Dialogue: {DLG_SRC.format('interview')}. Interviewing doctor (provisional physician candidate B; not the white-haired doctor). Evan's seated pose and the wristband gesture are narrated (visual debt)."}
 
 # ================================================================ 6. waiting lounge
 W, WALL, D = 320, 100, 56
 lounge = {"id": "research_lounge", "name": "Waiting lounge", "style": {"d": "kit", "grid": [5, 0]},
  "size": {"w": J(W), "h": 360}, "floor": {"top": 190, "bottom": FY(D), "tile": "clinic_floor_tile"},
  "camera": cam("follow", 3, W, WALL, D),
- "lighting": {"ambient": "#e4e2dc", "sources": [light("ceiling_a", 90, 20, 96, 140, "#fff6e8", .5), light("ceiling_b", 240, 20, 96, 140, "#fff6e8", .5)],
+ "lighting": {"ambient": "#e4e2dc", "sources": [light("ceiling_a", 90, 20, 96, 140, "#fff6e8", .5), light("ceiling_b", 240, 20, 96, 140, "#fff6e8", .5),
+     light("terminal_glow", 36, 2, 44, 34, "#8fe0ff", .3)],
    "notes": "Bright, slightly warmer than the clinic: waiting furniture."},
- "spawns": {"from_interview": at(40, 30), "from_tests": at(290, 30)},
+ "spawns": {"from_interview": at(40, 34), "from_tests": at(290, 30)},
  "background": [bg("clinic_wall_tile", 0, repeat_x=True), bg("clinic_wall_stripe", 120), {"sprite": "clinic_floor_tile", "atlas": A5, "floor": True}],
- "props": [wall("door_tests", "clinic_door", 290, 0), wall("art", "clinic_art_b", 150, 46), wall("poster", "clinic_poster_research", 60, 42),
+ "props": [wall("door_tests", "clinic_door", 290, 0), wall("art", "clinic_art_b", 150, 46), wall("poster", "clinic_poster_research", 236, 46),
            wall("light_a", "clinic_ceiling_light", 90, 96), wall("light_b", "clinic_ceiling_light", 240, 96),
-           furn("armchair_a", "clinic_armchair", 100, 14, (84, 4, 116, 14), 14), furn("armchair_b", "clinic_armchair", 196, 14, (180, 4, 212, 14), 14),
-           deco("table", "clinic_side_table", 148, 12), deco("plant", "clinic_plant", 236, 6)],
- "npcs": [npc("alex", "alex_companion", 212, 26, "Alex", "left", **{"if": F("l5_waiver_signed")}, barks=["*Alex picks at a loose thread on the armchair.*"])],
- "triggers": [ENTER("lounge_wait", (0, 0, 320, 56), [{"script": [{"checkpoint": True}, {"wait": .5},
-                 bark("*Evan waits. Half an hour, give or take. Then Alex comes back, quieter than before.*", "narrator"), {"wait": .4},
-                 {"say": "l5_lounge"}, {"set_flag": "l5_reunited"}, {"objective": "Testing wing: through the door on the right."}]}], **{"if": NF("l5_reunited")})],
- "exits": [{"id": "to_tests", "kind": "door", "area": area(266, 0, 314, 8), "to_room": "testing_wing", "to_spawn": "from_lounge", "locked_if": NF("l5_reunited"), "locked_bark": "..."}],
- "notes": "Compressed wait (narration, not real time). Alex rejoins; the father exchange is mandatory."}
+           deco("terminal", "ra_screen_kiosk", 36, 4, notes="medical information terminal"), furn("vending", "st_vending", 66, 6, (52, 0, 80, 6), 40),
+           furn("armchair_a", "clinic_armchair", 116, 16, (100, 6, 132, 16), 14), furn("armchair_b", "clinic_armchair", 206, 16, (190, 6, 222, 16), 14),
+           deco("table", "clinic_side_table", 162, 14), deco("plant", "clinic_plant", 254, 6)],
+ "npcs": [npc("alex", "alex_companion", 214, 30, "Alex", "left", dialogue="l5_lounge_alex", **{"if": F("l5_alex_returned")}),
+          npc("staff", "orderly", 240, 46, "Staff", "left", **{"if": F("l5_reunited")})],
+ "triggers": [
+   ENTER("lounge_arrive", (0, 0, 320, 56), [{"script": [{"wait": .4}, say("l5_lounge_doctor"), {"set_flag": "l5_lounge_waiting"},
+        {"objective": "Wait for Alex. (Sit in the armchair when you're ready.)"}, {"checkpoint": True}]}], **{"if": NF("l5_lounge_waiting")}),
+   obs("obs_painting", (134, 0, 168, 10), "l5_obs_painting", once=False),
+   obs("obs_terminal", (20, 0, 50, 16), "l5_obs_terminal", once=False),
+   obs("obs_vending", (52, 0, 84, 16), "l5_obs_vending", once=False),
+   obs("obs_phone", (150, 14, 176, 30), "l5_lounge_phone", once=False, notes="Evan's phone (no phone UI), at the side table"),
+   {"id": "sit_wait", "on": "interact", "once": True, "area": area(100, 14, 134, 30), "if": ALL(F("l5_lounge_waiting"), NF("l5_alex_returned")),
+    "effects": [{"script": [say("l5_lounge_sit"), {"fade": {"to": 1, "duration": .6}}, {"wait": .7}, {"set_flag": "l5_alex_returned"},
+                            {"fade": {"to": 0, "duration": .8}}, {"wait": .4}, say("l5_lounge"), {"set_flag": "l5_reunited"},
+                            {"objective": "Head for the testing wing (door on the right)."}, {"checkpoint": True}]}],
+    "notes": "Empty chair: sit and wait (narrated; no seated pose) -> time transition -> Alex returns (mandatory exchange)."},
+   {"id": "staff_summons", "on": "enter", "once": True, "area": area(252, 0, 320, 56), "if": ALL(F("l5_reunited"), NF("l5_tests_called")),
+    "effects": [{"script": [say("l5_lounge_staff"), {"set_flag": "l5_tests_called"}, {"objective": "Complete the preliminary medical tests."}]}]},
+   {"id": "staff_summons_door", "on": "interact", "once": True, "area": area(266, 0, 314, 8), "if": ALL(F("l5_reunited"), NF("l5_tests_called")),
+    "effects": [{"script": [say("l5_lounge_staff"), {"set_flag": "l5_tests_called"}, {"objective": "Complete the preliminary medical tests."}]}],
+    "notes": "same summons from the door itself, so a player already standing there is never stuck"}],
+ "exits": [{"id": "to_tests", "kind": "door", "area": area(266, 0, 314, 8), "to_room": "testing_wing", "to_spawn": "from_lounge", "locked_if": NF("l5_tests_called"), "locked_bark": "..."}],
+ "notes": f"Dialogue: {DLG_SRC.format('lounge')}. Wait (story time compressed by the chair interaction), Alex returns, father exchange, optional reflection, staff summons to the tests."}
 
 # ================================================================ 7. medical testing wing
 W, WALL, D = 560, 100, 56
 STATIONS = [("questionnaire", "l5_questionnaire_done", 70), ("vitals", "l5_vitals_done", 190), ("samples", "l5_samples_done", 310), ("aetheric", "l5_aetheric_done", 450)]
 ALLTESTS = ALL(*[F(f) for _, f, _ in STATIONS])
+SUMMON = [{"script": [say("l5_tests_summons"), {"set_flag": "l5_tests_done"}, {"objective": "Join the other study participants (double doors)."}, {"checkpoint": True}]}]
 tests = {"id": "testing_wing", "name": "Testing wing", "style": {"d": "kit", "grid": [6, 0]},
  "size": {"w": J(W), "h": 360}, "floor": {"top": 190, "bottom": FY(D), "tile": "clinic_floor_tile"},
  "camera": cam("follow", 3, W, WALL, D),
  "lighting": {"ambient": "#e2e6ee", "sources": [
      *[light(f"ceiling_{i}", x, 20, 96, 150, "#ffffff", .5) for i, x in enumerate([90, 260, 430])],
      light("kiosk_glow", 70, 2, 40, 40, "#8fe0ff", .3), light("vitals_glow", 214, 4, 40, 30, "#8fe0ff", .25),
-     {**light("analyzer_red", 450, 6, 50, 70, "#ff3a32", .8, glow=.4), "on_if": F("l5_aetheric_done"), "notes": "ichor analysis: crimson, only while/after the analyzer runs"},
+     {**light("analyzer_red", 450, 6, 50, 70, "#ff3a32", .8, glow=.4), "on_if": F("l5_aetheric_done"), "notes": "ichor-related analysis: crimson, from the scan on"},
      {**light("analyzer_idle", 450, 6, 50, 50, "#8fe0ff", .35), "on_if": NF("l5_aetheric_done")}],
    "notes": "Bright neutral interior; powered displays have a subtle cyan spill; the ichor-related analyzer runs red."},
  "spawns": {"from_lounge": at(24, 30), "from_group": at(530, 30)},
@@ -274,7 +309,7 @@ tests = {"id": "testing_wing", "name": "Testing wing", "style": {"d": "kit", "gr
    *[wall(f"light_{i}", "clinic_ceiling_light", x, 96) for i, x in enumerate([90, 260, 430])],
    wall("poster_ichor", "med_poster_ichor_trial", 404, 40), wall("monitor", "med_monitor_vitals", 214, 62),
    deco("kiosk", "med_support_kiosk", 70, 4), deco("analyzer_small", "med_analyzer_a", 104, 4),
-   furn("exam_chair_v", "clinic_exam_chair", 190, 16, (176, 6, 204, 16), 18), deco("vitals_cart", "clinic_vitals_cart", 222, 8),
+   furn("exam_bed_v", "clinic_exam_bed", 196, 14, (172, 6, 220, 14), 14), deco("vitals_cart", "clinic_vitals_cart", 226, 8),
    furn("exam_chair_s", "clinic_exam_chair", 310, 16, (296, 6, 324, 16), 18), deco("iv", "clinic_iv_stand", 290, 6), deco("cart", "clinic_cart", 336, 8),
    deco("sample_station", "med_sample_station", 370, 4),
    {"id": "aetheric", "sprite": "aetheric_analyzer_idle", "atlas": A5, "pos": at(450, 10), "solid": True,
@@ -283,189 +318,389 @@ tests = {"id": "testing_wing", "name": "Testing wing", "style": {"d": "kit", "gr
     "notes": "idle (cyan) -> active (crimson ichor analysis) after the scan"},
    deco("fridge", "ichor_fridge", 494, 4), deco("rack", "ichor_rack_red", 412, 6)],
  "npcs": [
-   npc("nurse_vitals", "nurse", 240, 20, "Nurse", "left", dialogue="l5_station_vitals"),
-   npc("nurse_samples", "orderly", 352, 22, "Nurse", "left", dialogue="l5_station_samples"),
-   npc("tech_aetheric", "lab_tech", 464, 22, "Lab tech", "left", dialogue="l5_station_aetheric"),
-   npc("alex", "alex_companion", 40, 40, "Alex", "right", barks=["Needles. Great.", "*Alex rubs the crook of his arm.*"])],
+   npc("doctor_vitals", "nurse", 240, 20, "Doctor", "left", dialogue="l5_station_vitals"),
+   npc("staff_samples", "orderly", 352, 22, "Staff", "left", dialogue="l5_station_samples"),
+   npc("staff_aetheric", "lab_tech", 464, 22, "Staff", "left", dialogue="l5_station_aetheric"),
+   npc("alex", "alex_companion", 150, 38, "Alex", "right", dialogue="l5_tests_alex")],
  "triggers": [
-   ENTER("tests_arrive", (0, 0, 60, 56), [{"checkpoint": True}, {"objective": "Tests: questionnaire, vitals, blood sample, Aetheric analysis (any order)."}]),
-   {"id": "st_questionnaire", "on": "interact", "once": True, "area": area(54, 0, 92, 16), "if": NF("l5_questionnaire_done"), "effects": [
-       bark("*Question after question on the terminal. Sleep, mood, appetite, use. Evan answers most of them honestly.*", "narrator"), {"set_flag": "l5_questionnaire_done"}]}],
- "exits": [{"id": "to_group", "kind": "door", "area": area(500, 0, 552, 8), "to_room": "group_testing", "to_spawn": "from_tests", "locked_if": {"not": ALLTESTS},
+   ENTER("tests_arrive", (0, 0, 60, 56), [{"checkpoint": True}, {"objective": "Complete the preliminary medical tests: questionnaire, vitals, blood sample, Aetheric analysis."}]),
+   obs("st_questionnaire", (54, 0, 92, 16), "l5_station_questionnaire", cond=NF("l5_questionnaire_done")),
+   {"id": "summons", "on": "enter", "once": True, "area": area(488, 0, 560, 56), "if": ALL(ALLTESTS, NF("l5_tests_done")), "effects": SUMMON},
+   {"id": "summons_door", "on": "interact", "once": True, "area": area(500, 0, 552, 8), "if": ALL(ALLTESTS, NF("l5_tests_done")), "effects": SUMMON,
+    "notes": "same summons from the door, so finishing the last station beside it never strands the player"}],
+ "exits": [{"id": "to_group", "kind": "door", "area": area(500, 0, 552, 8), "to_room": "group_testing", "to_spawn": "from_tests", "locked_if": NF("l5_tests_done"),
             "locked_bark": "Not until the tests are done."},
            {"id": "to_lounge", "kind": "door", "area": area(0, 0, 48, 8), "to_room": "research_lounge", "to_spawn": "from_tests"}],
- "notes": "Four short walkable stations in any order (no minigame, no scoring, no reward): the questionnaire terminal, and the nurse/tech at vitals, samples and the Aetheric analyzer (talk to them). Time is compressed by narration; night outside the window."}
+ "notes": f"Dialogue: {DLG_SRC.format('lounge')}. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window."}
 
 # ================================================================ 8. group testing room + exposure (scripted)
 W, WALL, D = 480, 100, 92
-# seats (engine x, depth z) - three rows; Evan and Alex in the middle row, readable; the elderly pair front left
 P = [("participant_01", 150, 18), ("participant_02", 196, 18), ("participant_03", 242, 18), ("participant_04", 288, 18), ("participant_05", 334, 18),
      ("participant_06", 120, 50), ("participant_07", 340, 50),
      ("participant_08", 380, 50), ("participant_09", 260, 82),
      ("participant_10", 120, 82), ("participant_11", 166, 82)]
+TALKERS = {"participant_06": ("Young woman", "l5_group_woman"), "participant_01": ("Young man", "l5_group_nervous"), "participant_05": ("Student", "l5_group_student"),
+           "participant_10": ("Elderly man", "l5_group_elderly_man"), "participant_11": ("Elderly woman", "l5_group_elderly_woman")}
 EVAN_SEAT, ALEX_SEAT = (214, 50), (276, 50)
 WOMAN = "participant_06"                      # impatient young woman (provisional assignment)
 FLOOR_ORDER = ["participant_02", "participant_08", "participant_04", "participant_01", "participant_07", "participant_03", "participant_09", "participant_05"]
 def npc_anim(i, a): return {"npc_anim": {"id": i, "anim": a}}
-exposure = [
-   {"set_flag": "l5_tests_done"}, {"checkpoint": True}, bark("*Hours later. Outside, it's full dark now.*", "narrator"), {"wait": .4}, {"walk_to": at(*EVAN_SEAT)}, {"face": "right"}, {"pose": "study_seat"}, {"set_flag": "l5_group_seated"},
-   {"wait": .8}, {"say": "l5_group_dose"},
-   bark("*The doctor opens a metal case. Labelled vials, glowing a rusty ruby red. One for each of them.*", "narrator"),
+session = [
+   {"set_flag": "l5_group_session_started"}, {"walk_to": at(*EVAN_SEAT)}, {"face": "right"}, {"pose": "study_seat"}, {"set_flag": "l5_group_seated"},
+   {"wait": .6}, say("l5_group_admin"),
    *[npc_anim(i, "hold") for i, _, _ in P], {"pose": "study_hold"}, {"wait": 1.2},
    *[x for i, _, _ in P for x in (npc_anim(i, "drink"), {"wait": .12})], {"pose": "study_drink"}, {"wait": 1.8},
    *[npc_anim(i, "seat") for i, _, _ in P], {"pose": "study_seat"},
-   # onset: pleasant thinning, distance, fleeting sketched vistas (Evan's viewpoint: shared + evan pools)
-   {"perception": {"cue": "l5_onset"}}, {"wait": 2.6}, {"perception": {"cue": "l5_vista"}}, {"wait": 2.4},
-   # weakness: limbs heavy, sound muffled; Evan tries to stand, misses the chair, falls. Others go down over several beats
-   {"perception": {"cue": "l5_weakness"}}, npc_anim(FLOOR_ORDER[0], "slump"), {"wait": .7}, npc_anim("participant_10", "slump"),
-   {"pose": "study_weak"}, {"set_flag": "l5_evan_stood"}, {"wait": 1.4}, npc_anim(FLOOR_ORDER[0], "floor"), npc_anim(FLOOR_ORDER[1], "slump"), {"wait": .6},
+   # onset: pleasant haze, the room thinning, fleeting graphite geometry (Evan's viewpoint: shared + evan pools)
+   {"perception": {"cue": "l5_onset"}}, {"wait": 1.6}, say("l5_group_onset_a"), {"perception": {"cue": "l5_vista"}}, {"wait": 1.6}, say("l5_group_onset_b"),
+   # weakness: voices indistinct; Evan reaches for the chair, misses, falls. Others go down over several beats
+   {"perception": {"cue": "l5_weakness"}}, say("l5_group_onset_c"), npc_anim(FLOOR_ORDER[0], "slump"), npc_anim("participant_10", "slump"),
+   {"pose": "study_weak"}, {"set_flag": "l5_evan_stood"}, {"wait": 1.2}, npc_anim(FLOOR_ORDER[0], "floor"), npc_anim(FLOOR_ORDER[1], "slump"), {"wait": .5},
    {"pose": "study_fall"}, {"wait": 1.3}, npc_anim(FLOOR_ORDER[1], "floor"), npc_anim("participant_11", "slump"), npc_anim("alex", "slump"),
    {"pose": "study_floor"}, {"wait": .7}, npc_anim(FLOOR_ORDER[2], "slump"), {"wait": .5}, npc_anim(FLOOR_ORDER[2], "floor"), npc_anim(FLOOR_ORDER[3], "floor"),
    npc_anim("alex", "floor"), {"set_flag": "l5_alex_down"}, {"wait": .6}, npc_anim(FLOOR_ORDER[4], "slump"), npc_anim(FLOOR_ORDER[5], "floor"), {"wait": .5},
    npc_anim(FLOOR_ORDER[4], "floor"), npc_anim(FLOOR_ORDER[6], "floor"), npc_anim(FLOOR_ORDER[7], "slump"), {"wait": .8}, npc_anim(FLOOR_ORDER[7], "floor"),
-   npc_anim(WOMAN, "slump"),
-   # intrusion: darkness, whispers, eyes/tendrils; the white-haired man leans over the trembling woman, she goes still
-   {"perception": {"cue": "l5_intrusion"}}, {"wait": 1.2}, npc_anim("sadem_woman", "lean"), {"wait": 1.4},
-   {"intrusion": {"kind": "eye_glow", "npc": "xeras", "alpha": .35, "id": "xeras_eyes"}}, npc_anim(WOMAN, "floor"), {"wait": 1.2},
-   {"set_flag": "l5_sadem_at_evan"}, {"wait": .6}, npc_anim("sadem_evan", "lean"), {"intrusion": {"kind": "eye_glow", "npc": "sadem_evan", "alpha": .9, "id": "sadem_eyes"}},
-   {"wait": 1.4}, {"say": "l5_sleep"},
+   npc_anim(WOMAN, "slump"), say("l5_group_collapse"),
+   # intrusion: darkness, whispers, eyes/tendrils; the white-haired doctor bends over the trembling woman, she goes still
+   {"perception": {"cue": "l5_intrusion"}}, {"wait": 1.0}, npc_anim("sadem_woman", "lean"), {"wait": 1.2},
+   {"intrusion": {"kind": "eye_glow", "npc": "xeras", "alpha": .35, "id": "xeras_eyes"}}, npc_anim(WOMAN, "floor"), {"wait": 1.0},
+   {"set_flag": "l5_sadem_at_evan"}, {"wait": .5}, say("l5_group_approach_a"),
+   npc_anim("sadem_evan", "lean"), {"intrusion": {"kind": "eye_glow", "npc": "sadem_evan", "alpha": .9, "id": "sadem_eyes"}}, {"wait": .6},
+   say("l5_group_approach_b"), {"wait": .4}, say("l5_sleep"),
    {"fade": {"to": 1, "duration": 2.4}}, {"wait": 2.6}, {"perception_clear": "all"}, {"set_flag": "l5_study_done"}, {"end_level": True}]
 group = {"id": "group_testing", "name": "Group testing room", "style": {"d": "kit", "grid": [7, 0]},
  "size": {"w": J(W), "h": 360}, "floor": {"top": 190, "bottom": FY(D), "tile": "clinic_floor_tile_b"},
  "camera": cam("fixed", 2, W, WALL, D, notes="Fixed 2x so all thirteen participants and the three observers stay in view (480 x 192 engine px)."),
  "lighting": {"ambient": "#dfe3ea", "sources": [*[light(f"ceiling_{i}", x, 40, 96, 170, "#ffffff", .5) for i, x in enumerate([100, 240, 380])],
-     light("ichor_case_glow", 424, 30, 26, 34, "#ff4a3a", .55, notes="crimson glow of the opened vial case")],
+     light("ichor_case_glow", 424, 30, 26, 34, "#ff4a3a", .55, notes="crimson glow of the vial case")],
    "notes": "Uncluttered clinical room, ordinary until the scripted exposure; the horror is the separate perception layer, never baked into walls."},
  "spawns": {"from_tests": at(30, 40)},
  "background": [bg("clinic_wall_tile", 0, repeat_x=True), bg("clinic_wall_panel", 240), {"sprite": "clinic_floor_tile_b", "atlas": A5, "floor": True}],
  "props": [
    wall("door", "clinic_door_double", 40, 0), *[wall(f"light_{i}", "clinic_ceiling_light", x, 96) for i, x in enumerate([100, 240, 380])],
    wall("screen", "med_monitor_scan", 300, 62), wall("poster", "clinic_poster_protocols", 160, 44),
-   furn("cart", "clinic_cart", 424, 30, (414, 24, 434, 30), 24), {**deco("ichor_case", "ichor_case", 424, 31), "elev": J(22), "notes": "red vials; narrative prop, never an inventory item"},
-   {**deco("evan_chair", "study_chair", EVAN_SEAT[0] - 7, EVAN_SEAT[1] - 2), "if": F("l5_evan_stood"),
-    "notes": "Evan's empty chair: hidden while his seated composite (which includes a chair) is shown, so there is never a second chair"},
+   furn("cart", "clinic_cart", 424, 30, (414, 24, 434, 30), 24), {**deco("ichor_case", "ichor_case", 424, 31), "elev": J(22), "notes": "ruby-rust vials; narrative prop, never an inventory item"},
+   {**deco("evan_chair", "study_chair", EVAN_SEAT[0] - 7, EVAN_SEAT[1] - 2), "if": {"any": [NF("l5_group_seated"), F("l5_evan_stood")]},
+    "notes": "Evan's seat: shown while empty and after he stands; hidden while his seated composite (which includes a chair) is shown, so never two chairs"},
    {**deco("alex_chair", "study_chair", ALEX_SEAT[0], ALEX_SEAT[1] - 2), "if": F("l5_alex_down"),
     "notes": "Alex's chair after he falls (his seated candidate frames show a darker chair: tracked visual debt)"},
    {**deco("alex_board", "skateboard_floor", ALEX_SEAT[0] + 26, ALEX_SEAT[1] + 4, atlas=AI), "notes": "Alex's board, set down beside his chair; stays his"}],
  "npcs": [
-   *[npc(i, i, x, z, "Participant" if i != WOMAN else "Young woman", "right", anim="seat") for i, x, z in P],
-   npc("alex", "alex_study", ALEX_SEAT[0], ALEX_SEAT[1], "Alex", "right", anim="seat",
-       anim_states=[{"if": F("l5_study_done"), "anim": "floor"}]),
-   npc("attending_doctor", "attending_doctor", 404, 40, "Doctor", "left"),
+   *[npc(i, i, x, z, TALKERS.get(i, ("Participant",))[0], "right", anim="seat", **({"dialogue": TALKERS[i][1]} if i in TALKERS else {})) for i, x, z in P],
+   npc("alex", "alex_study", ALEX_SEAT[0], ALEX_SEAT[1], "Alex", "right", anim="seat", anim_states=[{"if": F("l5_study_done"), "anim": "floor"}]),
+   npc("attending_doctor", "attending_doctor", 398, 56, "Doctor", "left"),
    npc("sadem_woman", "sadem", 146, 66, "White-haired doctor", "left", **{"if": NF("l5_sadem_at_evan")}),
    npc("sadem_evan", "sadem", 246, 60, "White-haired doctor", "left", **{"if": F("l5_sadem_at_evan")}),
-   npc("xeras", "xeras", 452, 6, "Scarred man", "right", notes="never mirrored; native facing")],
- "triggers": [ENTER("group_exposure", (0, 0, 120, 92), [{"script": exposure}], **{"if": NF("l5_study_done")},
-                    notes="Checkpoint first; flags inside the script are presentation state only. A reload restarts the room and the scene cleanly (scripts are never saved).")],
+   npc("xeras", "xeras", 452, 6, "Scarred man", "right", dialogue="l5_group_scarred_man", notes="never mirrored; native facing")],
+ "triggers": [
+   ENTER("group_enter", (0, 0, 120, 92), [{"script": [{"wait": .4}, say("l5_group_enter"), {"set_flag": "l5_group_entered"}, {"objective": "Take your seat (the empty chair)."},
+       {"checkpoint": True}]}], **{"if": NF("l5_group_entered")}, notes="Safe pre-session checkpoint after the arrival exchange."),
+   {"id": "take_seat", "on": "interact", "once": True, "area": area(192, 40, 236, 60), "if": ALL(F("l5_group_entered"), NF("l5_study_done")),
+    "effects": [{"script": session}], "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.'"}],
  "exits": [],
- "notes": "Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only). The exposure is scripted presentation: no Sanity change, no damage, no item use, no reward, no power. Ends once at \"Sleep\"."}
+ "notes": f"Dialogue: {DLG_SRC.format('group_session')}. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."}
 
 PERC = {"ambient": True, "smoothing_s": .7, "cues": {
    "l5_onset": {"channels": {"haze": .4, "tint": .25, "vignette": .15, "muffle": .3}, "tint_color": "#a8b8d0", "attack_s": 3, "release_s": 2, "priority": 1, "scope": "script",
-                "notes": "thinning: pleasant distance, sounds fade (no strobe)"},
+                "intrusions": [{"pool": "evan", "role": "geometry", "edge": "right", "at": .3, "alpha": .35, "attack_s": 1.5, "release_s": 1.5, "life_s": 3.5}],
+                "notes": "pleasant haze, the room thinning; one restrained graphite form (no strobe)"},
    "l5_vista": {"channels": {"haze": .3}, "attack_s": 1.4, "hold_s": 2.4, "release_s": 1.6, "priority": 2, "scope": "script",
                 "intrusions": [{"pool": "evan", "role": "vista", "alpha": .55, "attack_s": 1.4, "release_s": 1.6, "life_s": 4.2}],
                 "notes": "fleeting impossible vista from Evan's own (sketched) pool"},
    "l5_weakness": {"channels": {"vignette": .5, "muffle": .7, "desaturate": .3, "haze": .35}, "attack_s": 2.5, "release_s": 2, "priority": 3, "scope": "script",
-                   "intrusions": [{"pool": "viewpoint", "role": "eye", "edge": "right", "at": .25, "alpha": .4, "attack_s": 2}],
-                   "notes": "limbs heavy, muffled; input is locked by the script, never by a channel"},
+                   "intrusions": [{"pool": "shared", "role": "eye", "edge": "right", "at": .25, "alpha": .4, "attack_s": 2}],
+                   "notes": "voices indistinct, limbs heavy; input is locked by the script, never by a channel"},
    "l5_intrusion": {"channels": {"vignette": .78, "tint": .35, "desaturate": .4, "distortion": .12, "whispers_gain": .8}, "tint_color": "#2a1a3a", "attack_s": 2.2, "release_s": 1.5, "priority": 4, "scope": "script",
-                    "intrusions": [{"pool": "viewpoint", "role": "tendril", "edge": "left", "at": .7, "alpha": .75}, {"pool": "shared", "role": "tendril", "edge": "right", "at": .35, "alpha": .7},
+                    "intrusions": [{"pool": "viewpoint", "role": "tendril", "edge": "left", "at": .7, "alpha": .75}, {"sprite": "bey_tendril_curl", "edge": "right", "at": .55, "alpha": .65},
                                    {"pool": "viewpoint", "role": "figure", "edge": "right", "at": .6, "alpha": .45}, {"pool": "evan", "role": "eye", "edge": "left", "at": .15, "alpha": .5}],
-                    "notes": "darkness, whispers, eyes and tendrils; key silhouettes and dialogue stay readable (visual cap 0.85). Eye glow is actor-local."}}}
+                    "notes": "darkness, whispers, eyes and tendrils (shared + Evan pools; Alex's pool reserved for his own viewpoint). Readable (visual cap 0.85). Eye glow is actor-local."}}}
 
 level = {"format": "shadows2d.level/1", "id": "level5_the_study", "title": "Level 5: The Study", "order": "5", "status": "draft",
- "summary": "Night. Evan and Alex ride the air-train to New Innsmouth, cross the medical campus to the research annex, check in, are interviewed separately, wait, go through the tests and join the group session, where the ichor dose ends in a scripted Beyond exposure and the white-haired doctor's \"Sleep.\"",
+ "summary": "Night. Evan and Alex ride the air-train to New Innsmouth, cross the medical campus to the research annex, check in, are interviewed separately, wait, go through the preliminary tests and join the group session, where the ichor dose ends in a scripted Beyond exposure and the white-haired doctor's \"Sleep.\"",
  "goal": "Ride to New Innsmouth.",
  "player": {"party": ["evan"], "start_room": "air_train", "start_spawn": "start", "goal_room": "group_testing", "disabled": ["attack", "powers", "board", "dash"]},
  "perception": PERC,
  "end": {"title": "Level 5 complete", "text": "\"Sleep.\" Darkness. (The next scene is not authored yet: stable end marker. No payment, no new power, no items gained or lost; Sanity unchanged.)"},
- "notes": "Design: design/levels/level5_the_study.md, design/levels/level5_handoff/ (scene plan, engine brief, acceptance). Layout: tools/layout_level5.py. Art: level5_kit_atlas (art/requests/level5_extraction.json), level5_fx_atlas (art/requests/level5_beyond_extraction.json), level5_cast_atlas (art/requests/level5_cast.json). Visual debt: art/character_art_registry.json. No combat, powers, Sanity mutation, medical minigame or reward.",
+ "notes": "Design: design/levels/level5_the_study.md. Dialogue (authoritative, author-approved 2026-11-29): design/dialogues/level5_the_study_*.md, converted by tools/layout_level5.py into dialogue/. Art: level5_kit_atlas, level5_fx_atlas, level5_cast_atlas. Visual debt: art/character_art_registry.json. No combat, powers, Sanity mutation, withdrawal, medical minigame, compensation or reward.",
  "rooms": [train, station, plaza, lobby, interview, lounge, tests, group]}
 
-# ---------------------------------------------------------------- dialogue
-def dlg(id_, title, speakers, nodes, entry=None, notes=""):
+# ---------------------------------------------------------------- dialogue (converted from the approved Markdown; see each file's "notes")
+def dlg(id_, title, speakers, nodes, entry=None, notes="", src=None):
     return {"format": "shadows2d.dialogue/1", "id": id_, "title": title, "level": "level5_the_study", "speakers": speakers,
-            "entry": entry or [{"node": list(nodes)[0]}], "nodes": nodes, "notes": notes}
-SP = {"evan": {"name": "Evan", "character": "evan"}, "alex": {"name": "Alex", "character": "alex"}, "narrator": {"name": "", "character": "narrator"}}
-def chain(seq):
-    """[(speaker, [lines]), ...] -> linear nodes n0..nk"""
+            "entry": entry or [{"node": list(nodes)[0]}], "nodes": nodes,
+            "notes": (f"Source: {DLG_SRC.format(src)} (authoritative; edit there, then re-run tools/layout_level5.py). " if src else "") + notes}
+SP = {"evan": {"name": "Evan", "character": "evan"}, "alex": {"name": "Alex", "character": "alex"}, "narrator": {"name": "", "character": "narrator"},
+      "evan_thought": {"name": "Evan (thinking)", "character": "evan"}}
+def chain(seq, prefix="n", last_next="@end"):
+    """[(speaker, [lines]) | (speaker, [lines], {node extras}), ...] -> linear nodes"""
     nodes = {}
-    for i, (s, lines) in enumerate(seq):
-        nodes[f"n{i}"] = {"speaker": s, "lines": lines, "next": f"n{i + 1}" if i + 1 < len(seq) else "@end"}
+    for i, it in enumerate(seq):
+        s, lines = it[0], it[1]
+        nodes[f"{prefix}{i}"] = {"speaker": s, "lines": lines, "next": f"{prefix}{i + 1}" if i + 1 < len(seq) else last_next, **(it[2] if len(it) > 2 else {})}
     return nodes
+N = lambda *l: ("narrator", [f"*{x}*" for x in l])
+def one(id_, src, who, line, title, notes="Optional one-shot observation (proposed adaptation, approved)."):
+    sp = {**SP} if who in SP else {**SP, who: {"name": who.title(), "character": who}}
+    return dlg(id_, title, sp, {"n0": {"speaker": who, "lines": [line], "next": "@end"}}, notes=notes, src=src)
+DOC = {"interview_doctor": {"name": "Doctor", "character": "interview_doctor"}}
+EMERA = {"emera": {"name": "Emera (phone)", "character": "emera"}}
 D = [
- dlg("l5_train_opening", "Air-train: the ride and the call", {**SP, "emera": {"name": "Emera (phone)", "character": "emera"}}, chain([
+ # ---- air-train
+ dlg("l5_train_opening", "Air-train: the ride and the call", {**SP, **EMERA}, chain([
+   N("Alex hugs his board a little closer under his arm, head lolling lazily."),
    ("alex", ["You're totally sure about this, yo? I mean, it is a fuckton of cash, but..."]),
    ("evan", ["You shouldn't have dosed up before coming with me."]),
    ("alex", ["Shit, man, I thought it'd calm me down."]),
    ("evan", ["Dopehead."]),
    ("alex", ["Takes one to know one."]),
-   ("narrator", ["*Evan's phone rings.*"]),
-   ("evan", ["Are you fucking serious...?", "Hello?"]),
+   N("Evan's phone rings."),
+   ("evan", ["Are you fucking serious...?"]),
+   N("Evan considers letting it ring, then answers."),
+   ("evan", ["Hello?"]),
    ("emera", ["Evan?"]), ("evan", ["Yeah."]),
-   ("emera", ["How are...? Look, we need to talk. I know you... that we..."]),
+   ("emera", ["How are...?"]), N("She trails off."),
+   ("emera", ["Look, we need to talk. I know you... that we..."]),
    ("evan", ["Please don't do this."]),
    ("emera", ["We need to. You know we do."]),
    ("evan", ["Fine. Can I get back to you? I'm kind of in the middle of something."]),
    ("emera", ["You'd better call me back, Brewer."]),
-   ("evan", ["I will. Once I'm done.", "Take care of yourself."]),
+   ("evan", ["I will. Once I'm done."]), N("A brief pause."),
+   ("evan", ["Take care of yourself."]),
    ("emera", ["You, too."]),
-   ("narrator", ["*Evan hangs up. Alex noticed. He doesn't say anything.*"])]),
-   notes="Excerpt lines verbatim (LEVEL5_SCENE_PLAN.md section 1). Narration lines are stage directions (adaptation). Linear: no choice can skip the call. Emera is offscreen; the speaker label marks the phone."),
+   N("Evan hangs up. Alex watches from the corner of his eye but says nothing.")]),
+   notes="Sections 1-2, unbranched. Emera is a remote speaker (label marks the phone); never spawned.", src="air_train"),
+ dlg("l5_train_phone", "Air-train: Evan's phone", SP, {
+   "reflect": {"speaker": "evan_thought", "lines": ["We used to end those calls with \"I love you.\""], "effects": [{"set_flag": "l5_train_phone_reflection_seen"}], "next": "@end"},
+   "flyer": {"speaker": "evan_thought", "lines": ["Five thousand marks. They confirmed everything on the flyer when I called."], "next": "@end"}},
+   entry=[{"if": NF("l5_train_phone_reflection_seen"), "node": "reflect"}, {"node": "flyer"}],
+   notes="Section 3: one-time reflection, then the study flyer thought (no flyer prop; the phone stands in, as the spec allows). No compensation granted.", src="air_train"),
+ one("l5_train_window", "air_train", "evan_thought", "At least the view's nice.", "Air-train: window"),
+ dlg("l5_train_passenger", "Air-train: passenger", {**SP, "commuter_c": {"name": "Passenger", "character": "commuter_c"}},
+     {"n0": {"speaker": "commuter_c", "lines": ["Sorry, was I in your way?"], "next": "@end"}}, notes="Section 3: optional ambient line.", src="air_train"),
+ dlg("l5_train_arrival", "Air-train: arrival", {**SP, "announcement": {"name": "Announcement", "character": "narrator"}}, chain([
+   ("announcement", ["Now arriving at New Innsmouth."]), N("The city scenery gradually slows. The train comes to a stop.")]),
+   notes="Section 4. The slow-down and door unlock follow in the trigger script.", src="air_train"),
+ # ---- New Innsmouth
+ dlg("l5_station_alex", "Station: where we're going", SP, {
+   **chain([("alex", ["Yo, you know where we're going, right?"]), ("evan", ["Medical school's supposed to be right outside the station."]), ("alex", ["Sweet. Less walking."])])},
+   notes="Section 1: optional conversation.", src="new_innsmouth"),
+ one("l5_obs_dome", "new_innsmouth", "evan", "That's the main campus. Probably worth sketching sometime.", "Plaza: dome"),
+ one("l5_obs_mural", "new_innsmouth", "evan", "I wonder how long something like this takes to make.", "Plaza: mural"),
+ one("l5_obs_drone", "new_innsmouth", "alex", "Little dude's probably got a better work ethic than me.", "Plaza: drone"),
+ one("l5_obs_directory", "new_innsmouth", "evan", "Clinical research annex. This way.", "Plaza: directory"),
+ one("l5_obs_airship", "new_innsmouth", "alex", "Man, I'd love to get my hands on one of those engines.", "Plaza: airship",
+     notes="Optional one-shot; anchored to the airship placed in the plaza sky."),
+ dlg("l5_plaza_alex", "Plaza: is this a sting?", SP, {
+   **chain([("alex", ["You sure this ain't some kinda sting?"]), ("evan", ["I called ahead. Everything on the flyer checked out."]),
+            ("alex", ["Yeah, but cops can lie, right?"]),
+            ("evan", ["My dad's a cop, Alex. I know how this stuff works.", "They can't advertise free ichor, ask us to show up and then arrest us for it. I'd have a field day with that."]),
+            ("alex", ["Alright, man. You're the expert."], {"effects": [{"set_flag": "l5_plaza_reassurance_seen"}]})]),
+   "again": {"speaker": "narrator", "lines": ["*Alex nods toward the annex.*"], "next": "@end"}},
+   entry=[{"if": F("l5_plaza_reassurance_seen"), "node": "again"}, {"node": "n0"}],
+   notes="Section 3: optional, one-time (afterwards a stage direction only). Evan's subjective reasoning, not legal advice.", src="new_innsmouth"),
  dlg("l5_plaza_entrance", "Annex entrance", SP, chain([
-   ("alex", ["Ugh, I hate that medical smell. Reminds me of rehab."]), ("evan", ["Think of the money."]), ("narrator", ["*Alex shrugs.*"])]),
-   notes="Excerpt lines verbatim; the shrug is the excerpt's stage direction."),
+   N("Alex wrinkles his nose as they approach the annex."),
+   ("alex", ["Ugh, I hate that medical smell.", "Reminds me of rehab."]), ("evan", ["Think of the money."]), N("Alex shrugs.")]),
+   notes="Section 4: mandatory, manuscript dialogue; trigger once at the doorway.", src="new_innsmouth"),
  dlg("l5_reception", "Reception check-in", {**SP, "receptionist": {"name": "Receptionist", "character": "receptionist"}}, {
-   "checkin": {"speaker": "narrator", "lines": ["*The receptionist checks their names against the list, then their medical information, one form at a time.*",
-                                                 "*Separate interviews, she explains. For privacy. A colleague takes Alex down the corridor.*"],
-               "effects": [{"set_flag": "l5_checked_in"}, {"objective": "Interview rooms: the door on the right."}], "next": "@end"},
-   "done": {"speaker": "receptionist", "lines": ["The interview rooms are just through there."], "next": "@end"}},
-   entry=[{"if": F("l5_checked_in"), "node": "done"}, {"node": "checkin"}],
-   notes="The excerpt gives narration, not receptionist dialogue: adapted as concise narration (no invented medical history). Alex is hidden while away (npc 'if'); party, inventory and board untouched."),
- dlg("l5_interview", "Interview", {**SP, "interview_doctor": {"name": "Doctor", "character": "interview_doctor"}}, {
-   **chain([
-     ("narrator", ["*Routine questions. How much ichor, how often, what it does to him. Other substances. Why he uses.*",
-                   "*School, work, family. She writes it all down.*"]),
-     ("interview_doctor", ["Any other underlying psychological or medical illnesses?"]),
-     ("evan", ["I, uh..."]),
-     ("narrator", ["*Evan lowers his wristband. Three old scars. The doctor makes a note and says nothing.*"]),
-     ("interview_doctor", ["Your mother was Cassandra Brewer, correct?"]),
-     ("evan", ["This is supposed to be anonymous."]),
-     ("interview_doctor", ["Everything is confidential, I assure you. She was a medic, lost in the Fall, correct?"]),
-     ("evan", ["Yeah, thanks for the reminder. I got a question. What are we doing for the study?"]),
-     ("interview_doctor", ["We want to study the effects of the ichor on subjects in real-time, so we'll medically administer dosages for you.",
-                           "And we'll be monitoring your physical and psychological responses. Please just sign this waiver."]),
-     ("narrator", ["*Evan skims the waiver. Anonymity guaranteed, as far as he can tell. He signs.*"]),
-     ("interview_doctor", ["Excellent. Thank you."])])},
-   notes="Excerpt lines verbatim. Routine topics compressed as narration (no invented doses, diagnoses or answers). Wristband staging restrained, no close-up. Ends: flag l5_waiver_signed + cut to the lounge (node effects)."),
- dlg("l5_lounge", "Waiting lounge", SP, chain([
+   **chain([("receptionist", ["Good evening. How can I help you?"]),
+            ("evan", ["We're here for the ichor study. I called earlier."]),
+            ("receptionist", ["Of course. I'll just need some information from both of you."]),
+            N("She checks them in and enters their medical information."),
+            ("receptionist", ["We'll be interviewing you separately, for privacy reasons."]),
+            ("alex", ["Separately?"]), ("receptionist", ["It's strictly procedure."]), ("evan", ["Alright."]),
+            N("She indicates the interview rooms."),
+            ("receptionist", ["If you'll follow me, please."], {"effects": [{"set_flag": "l5_checked_in"}, {"objective": "Complete the interview."},
+                {"script": [{"fade": {"to": 1, "duration": .6}}, {"wait": .7}, {"go": {"room": "interview_room", "spawn": "from_lobby"}}, {"fade": {"to": 0, "duration": .8}}]}]})])},
+   entry=[{"node": "n0"}],
+   notes="Section 5. Escort = fade + room change (no NPC pathing); Alex is hidden while at his own interview (not shown).", src="new_innsmouth"),
+ # ---- interview (convergent branches; no lasting state)
+ dlg("l5_interview", "Evan's private interview", {**SP, **DOC}, {
+   "open": {"speaker": "narrator", "lines": ["*Evan sits across from the doctor. She reviews his information and smiles pleasantly.*"], "next": "q1"},
+   "q1": {"speaker": "interview_doctor", "lines": ["Before we begin, I'd like to ask you a few questions about your history with ichor."], "next": "q1b"},
+   "q1b": {"speaker": "evan", "lines": ["Sure."], "next": "q1c"},
+   "q1c": {"speaker": "interview_doctor", "lines": ["How would you describe the impact ichor has had on your daily life?"], "choices": [
+       {"text": "It helps me get through the day.", "next": "a1"},
+       {"text": "I manage. I go to school. I have a life.", "next": "b1"},
+       {"text": "It depends. Sometimes it helps me concentrate. Sometimes I just want to stop thinking.", "next": "c1"}]},
+   "a1": {"speaker": "interview_doctor", "lines": ["And how do you feel on days when you don't take it?"], "next": "a2"},
+   "a2": {"speaker": "evan", "lines": ["Not great."], "next": "conv"},
+   "b1": {"speaker": "interview_doctor", "lines": ["I'm not suggesting otherwise. We're interested in your experience with the substance."], "next": "b2"},
+   "b2": {"speaker": "evan", "lines": ["Right."], "next": "conv"},
+   "c1": {"speaker": "interview_doctor", "lines": ["Would you describe that second effect as particularly desirable?"], "next": "c2"},
+   "c2": {"speaker": "evan", "lines": ["Sometimes."], "next": "conv"},
+   "conv": {"speaker": "interview_doctor", "lines": ["I see."], "next": "conv2"},
+   "conv2": {"speaker": "narrator", "lines": ["*She makes a note.*", "*The doctor asks about frequency, amount, other substances and Evan's reasons for using ichor.*"],
+             "effects": [{"npc_anim": {"id": "interview_doctor", "anim": "note"}}], "next": "q2"},
+   "q2": {"speaker": "interview_doctor", "lines": ["Any other underlying psychological or medical illnesses?"], "next": "q2b",
+          "effects": [{"npc_anim": {"id": "interview_doctor", "anim": "idle"}}]},
+   "q2b": {"speaker": "narrator", "lines": ["*Evan hesitates.*"], "choices": [
+       {"text": "I, uh...", "next": "d1"},
+       {"text": "Is this going to affect whether I qualify?", "next": "e1"},
+       {"text": "*Say nothing.*", "next": "f1"}]},
+   "d1": {"speaker": "narrator", "lines": ["*He struggles to find the words.*"], "next": "wrist"},
+   "e1": {"speaker": "interview_doctor", "lines": ["We need an accurate medical history to conduct the study."], "next": "e2"},
+   "e2": {"speaker": "evan", "lines": ["Okay."], "next": "wrist"},
+   "f1": {"speaker": "narrator", "lines": ["*Evan looks down at his wrist.*"], "next": "wrist"},
+   "wrist": {"speaker": "narrator", "lines": ["*Evan extends his arm and lowers his wristband, revealing three old scars. The doctor makes a note without commenting.*"],
+             "effects": [{"npc_anim": {"id": "interview_doctor", "anim": "note"}}], "next": "fam"},
+   "fam": {"speaker": "narrator", "lines": ["*More questions follow: education, work history, family.*"], "next": "cas1",
+           "effects": [{"npc_anim": {"id": "interview_doctor", "anim": "idle"}}]},
+   "cas1": {"speaker": "interview_doctor", "lines": ["Your mother was Cassandra Brewer, correct?"], "next": "cas2"},
+   "cas2": {"speaker": "evan", "lines": ["This is supposed to be anonymous."], "next": "cas3"},
+   "cas3": {"speaker": "interview_doctor", "lines": ["Everything is confidential, I assure you. She was a medic, lost in the Fall, correct?"], "next": "cas4"},
+   "cas4": {"speaker": "evan", "lines": ["Yeah, thanks for the reminder. I got a question. What are we doing for the study?"], "next": "w1"},
+   "w1": {"speaker": "interview_doctor", "lines": ["We want to study the effects of the ichor on subjects in real-time, so we'll medically administer dosages for you.",
+                                                   "And we'll be monitoring your physical and psychological responses. Please just sign this waiver."], "next": "w2"},
+   "w2": {"speaker": "narrator", "lines": ["*She slides a clipboard across the table.*"], "choices": [
+       {"text": "*Read the waiver.*", "next": "read"}, {"text": "*Sign the waiver.*", "next": "sign"}]},
+   "read": {"speaker": "evan_thought", "lines": ["Anonymity's guaranteed. Alright."], "choices": [{"text": "*Sign the waiver.*", "next": "sign"}]},
+   "sign": {"speaker": "narrator", "lines": ["*Evan signs and passes the clipboard back.*"], "next": "thanks"},
+   "thanks": {"speaker": "interview_doctor", "lines": ["Excellent. Thank you."], "next": "out"},
+   "out": {"speaker": "narrator", "lines": ["*The doctor leads him back to the lounge.*"], "next": "@end",
+           "effects": [{"set_flag": "l5_waiver_signed"}, {"objective": "Wait for Alex."},
+                       {"script": [{"wait": .3}, {"fade": {"to": 1, "duration": .6}}, {"wait": .7}, {"go": {"room": "research_lounge", "spawn": "from_interview"}}, {"fade": {"to": 0, "duration": .8}}]}]}},
+   entry=[{"node": "open"}],
+   notes="Choices change only Evan's manner of answering and converge (no flags, stats, Sanity or relationships). Spoken choices are shown once as Evan's line (target nodes never repeat them). Waiver inspection is optional; signing is the single required action.", src="interview"),
+ # ---- lounge
+ dlg("l5_lounge_doctor", "Lounge: waiting", {**SP, **DOC}, chain([
+   N("The doctor escorts Evan into the lounge."),
+   ("interview_doctor", ["Your friend should be finished shortly. Please make yourself comfortable."]), ("evan", ["Thanks."]), N("She leaves.")]),
+   notes="Section 1. The doctor is not spawned in the lounge (remote lines while the scene fades in).", src="lounge"),
+ one("l5_obs_painting", "lounge", "evan", "Huh. I kinda like this one.", "Lounge: painting"),
+ one("l5_obs_terminal", "lounge", "evan", "Nothing about how long we're supposed to be here.", "Lounge: information terminal"),
+ one("l5_obs_vending", "lounge", "evan", "Not really hungry.", "Lounge: vending machine"),
+ dlg("l5_lounge_phone", "Lounge: Evan's phone", SP, {
+   "ichor": {"speaker": "evan", "lines": ["I'll call her when we're done."], "next": "ichor2"},
+   "ichor2": {"speaker": "evan_thought", "lines": ["Could use some ichor right now."], "next": "@end"},
+   "plain": {"speaker": "evan", "lines": ["I'll call her when we're done."], "next": "@end"}},
+   entry=[{"if": {"any": [{"has_item": "ichor_vial"}, {"has_item": "ichor_half_vial"}]}, "node": "ichor"}, {"node": "plain"}],
+   notes="Section 1 phone line; the 'Could use some ichor' thought (section 3) only when Evan carries ichor (nothing is consumed or removed).", src="lounge"),
+ dlg("l5_lounge_sit", "Lounge: sit and wait", SP, chain([N("Evan sits down to wait for Alex.")]),
+     notes="Section 1 'Empty chair' action. No seated pose in the armchair: narrator fallback (visual debt).", src="lounge"),
+ dlg("l5_lounge", "Lounge: Alex returns", SP, chain([
+   N("Alex returns to the lounge carrying his board. He looks unusually reflective. Evan approaches."),
    ("evan", ["They ask you about your dad?"]),
    ("alex", ["Yeah."]),
-   ("narrator", ["*Alex looks at the floor. Then a grin, forced.*"]),
+   N("Alex looks down. Then he puts on a dopey grin."),
    ("alex", ["As if I know anything about the guy! Darcy barely remembers him, and she's got a memory like an Aether-core."]),
-   ("narrator", ["*They both laugh.*", "*Evan thinks of his mother. He wishes he had some ichor, just to get his mind off it.*"])]),
-   notes="Excerpt lines verbatim; restrained narration for Evan's grief (adaptation). No joke at Alex's expense."),
- dlg("l5_group_dose", "Group room: the dose", {**SP, "participant_06": {"name": "Young woman", "character": "participant_06"},
-                                              "attending_doctor": {"name": "Doctor", "character": "attending_doctor"}}, chain([
-   ("participant_06", ["Hey, enough waiting around. Let's get that free shit."]),
-   ("attending_doctor", ["Of course. Please note that your dosage has been based on your biological metrics, psychological profile, and past history of use, so do not exchange samples.",
-                         "And take the entire dose."]),
-   ("participant_06", ["You don't have to tell me twice."])]),
-   notes="Excerpt lines verbatim. Participant_06 (pink hair) is a provisional assignment for the impatient young woman."),
+   N("Alex laughs, and Evan joins him.")]),
+   notes="Section 2: mandatory, unbranched manuscript exchange. Board shown as carried only in narration (no carry frame: visual debt).", src="lounge"),
+ dlg("l5_lounge_alex", "Lounge: quiet aftermath", SP, {
+   "think": {"speaker": "evan_thought", "lines": ["Thinking about Mom's bad enough. Talking about her's worse.", "Everyone lost somebody in the Fall. Doesn't make it any easier."],
+             "effects": [{"set_flag": "l5_lounge_reflection_seen"}], "next": "@end"},
+   "quiet": {"speaker": "narrator", "lines": ["*Alex doesn't say anything. Neither does Evan.*"], "next": "@end"}},
+   entry=[{"if": NF("l5_lounge_reflection_seen"), "node": "think"}, {"node": "quiet"}],
+   notes="Section 3: optional one-time reflection on talking to Alex again; afterwards a stage direction only (no new Alex dialogue).", src="lounge"),
+ dlg("l5_lounge_staff", "Lounge: preliminary tests", {**SP, "orderly": {"name": "Staff", "character": "orderly"}}, chain([
+   N("An ordinary member of the medical staff approaches."),
+   ("orderly", ["If you're both ready, we'll begin the preliminary tests."]), ("evan", ["Alright."]),
+   ("alex", ["How long's this gonna take?"]),
+   ("orderly", ["We have a few assessments to complete before this evening's group session."]), N("They follow the staff member.")]),
+   notes="Section 4 transition; plays when Evan heads for the door after the reunion.", src="lounge"),
+ # ---- testing wing stations
+ dlg("l5_station_questionnaire", "Tests: questionnaire", {**SP, "lab_tech": {"name": "Staff", "character": "lab_tech"}}, chain([
+   ("lab_tech", ["Please complete the questionnaire on the terminal."]), ("narrator", ["*Evan completes the assessment.*"], {"effects": [{"set_flag": "l5_questionnaire_done"}]})]),
+   notes="Section 4 station.", src="lounge"),
+ dlg("l5_station_vitals", "Tests: vitals", {**SP, "nurse": {"name": "Doctor", "character": "nurse"}}, {
+   **chain([
+     N("Evan sits on the examination table. The doctor finishes taking his blood pressure and reviews the readings."),
+     ("nurse", ["Excellent. Do you exercise regularly?"]), ("evan", ["Yeah. Pretty much every day."]),
+     ("nurse", ["It shows. You're in very good shape."]), ("alex", ["Dude practically lives at the gym."]),
+     ("evan", ["You could come with me sometime."]), ("alex", ["Yeah, that ain't happening."]),
+     N("Alex takes Evan's place. The doctor checks his pulse."),
+     ("nurse", ["Your heart rate's a little elevated."]),
+     ("alex", ["Probably my meds. They keep my raccoon brain from bouncing off the walls."]),
+     N("The doctor consults his medical chart."),
+     ("nurse", ["Ah, yes. Attention Disorder."]), ("alex", ["Yep..."]),
+     N("Evan suppresses a smile. Alex looks toward the opposite wall."),
+     ("nurse", ["Alright. Everything else looks fine."]),
+     ("narrator", ["*She enters the readings into her terminal.*"], {"effects": [{"set_flag": "l5_vitals_done"}, {"objective": "Proceed to blood sampling."}]})]),
+   "done": {"speaker": "nurse", "lines": ["Alright. Everything else looks fine."], "next": "@end"}},
+   entry=[{"if": F("l5_vitals_done"), "node": "done"}, {"node": "n0"}],
+   notes="Expanded vitals beat (author-directed addition): linear; no measured values, drug or dose. Exam-table and pulse-check poses narrated (visual debt). Speaker label 'Doctor' on the reusable nurse actor.", src="lounge"),
+ dlg("l5_station_samples", "Tests: blood sample", {**SP, "orderly": {"name": "Staff", "character": "orderly"}}, {
+   "n0": {"speaker": "orderly", "lines": ["We'll need a blood sample."], "next": "n1"},
+   "n1": {"speaker": "narrator", "lines": ["*The technician collects a sample.*"], "effects": [{"set_flag": "l5_samples_done"}], "next": "@end"},
+   "done": {"speaker": "orderly", "lines": ["That's everything from you."], "next": "@end"}},
+   entry=[{"if": F("l5_samples_done"), "node": "done"}, {"node": "n0"}],
+   notes="Section 4 station, non-graphic. The 'done' line is a minimal repeat-visit adaptation.", src="lounge"),
+ dlg("l5_station_aetheric", "Tests: Aetheric analysis", {**SP, "lab_tech": {"name": "Staff", "character": "lab_tech"}}, {
+   "n0": {"speaker": "lab_tech", "lines": ["Stand still for a moment, please."], "next": "n1"},
+   "n1": {"speaker": "narrator", "lines": ["*The analyzer runs a standard scan.*"], "effects": [{"set_flag": "l5_aetheric_done"}], "next": "@end"},
+   "done": {"speaker": "lab_tech", "lines": ["You're all set."], "next": "@end"}},
+   entry=[{"if": F("l5_aetheric_done"), "node": "done"}, {"node": "n0"}],
+   notes="Section 4 station. The analyzer switches to its crimson (ichor-handling) state; no extraordinary result shown. 'done' line is a minimal repeat-visit adaptation.", src="lounge"),
+ dlg("l5_tests_alex", "Tests: Alex", SP, {
+   "money": {"speaker": "alex", "lines": ["Man, I better get the whole five thousand for this."], "next": "@end"},
+   "wait": {"speaker": "narrator", "lines": ["*Alex waits his turn.*"], "next": "@end"}},
+   entry=[{"if": ALLTESTS, "node": "money"}, {"node": "wait"}],
+   notes="Optional Alex bark after the final station (section 4); before that a stage direction only.", src="lounge"),
+ dlg("l5_tests_summons", "Tests: group session summons", {**SP, "orderly": {"name": "Staff", "character": "orderly"}}, chain([
+   N("Time passes. Outside, it's full dark now. The staff summons both boys to the group testing room."),
+   ("orderly", ["We're ready for the group session. This way, please."])]),
+   notes="Section 5. Night continuity: hours pass in narration, no daytime reset.", src="lounge"),
+ # ---- group session
+ dlg("l5_group_enter", "Group room: arrival", SP, chain([
+   N("Staff ushers the boys into a room with eleven other volunteers."),
+   ("alex", ["Finally."]), ("evan", ["You've got somewhere else to be?"]), ("alex", ["Nah. Just getting bored."])]),
+   notes="Section 1.", src="group_session"),
+ *[dlg(d, f"Group room: {lab.lower()}", {**SP, pid: {"name": lab, "character": pid}}, {"n0": {"speaker": pid, "lines": [line], "next": "@end"}},
+       notes="Optional player-initiated line (section 1); ends immediately.", src="group_session")
+   for pid, lab, d, line in [("participant_06", "Young woman", "l5_group_woman", "Been here for hours. They could at least give us something to eat."),
+                             ("participant_01", "Young man", "l5_group_nervous", "You guys ever done one of these studies before?"),
+                             ("participant_05", "Student", "l5_group_student", "Five thousand marks. That's practically my entire semester taken care of."),
+                             ("participant_10", "Elderly man", "l5_group_elderly_man", "Very thorough, aren't they? I don't think my own doctor's ever asked me that many questions."),
+                             ("participant_11", "Elderly woman", "l5_group_elderly_woman", "They've all been very pleasant so far.")]],
+ dlg("l5_group_scarred_man", "Group room: the scarred man", SP, {
+   "n0": {"speaker": "evan_thought", "lines": ["That guy doesn't look much like a doctor."], "next": "n1"},
+   "n1": {"speaker": "narrator", "lines": ["*For an instant, Evan thinks he sees a faint red glow in the man's eyes.*"], "next": "n2",
+          "effects": [{"intrusion": {"kind": "eye_glow", "npc": "xeras", "alpha": .45, "life_s": 1.6, "attack_s": .3, "release_s": .8}}]},
+   "n2": {"speaker": "evan_thought", "lines": ["Must be the lighting."], "next": "@end"}},
+   notes="Section 2: optional inspection; subtle actor-local crimson glow only. No name shown.", src="group_session"),
+ dlg("l5_group_admin", "Group room: administration", {**SP, "attending_doctor": {"name": "Doctor", "character": "attending_doctor"},
+                                                      "participant_06": {"name": "Young woman", "character": "participant_06"}}, chain([
+   N("The attending physician addresses the room."),
+   ("attending_doctor", ["This evening we'll be conducting our first series of physiological tests. You'll shortly be receiving your promised dosage of ichor."]),
+   ("participant_06", ["Hey, enough waiting around. Let's get that free shit."]), N("Alex snickers."),
+   ("attending_doctor", ["Now, your dosage has been based on your biological metrics, psychological profile, and past history of use, so do not exchange samples.", "And take the entire dose."]),
+   N("An attendant opens a metal case of labelled, ruby-rust vials and distributes the samples.")]),
+   notes="Section 3, linear. No inventory item, payment or refusal branch.", src="group_session"),
+ dlg("l5_group_onset_a", "Group room: onset 1", SP, chain([N("Evan and Alex take their samples. For a moment, everything seems pleasantly hazy."), ("evan_thought", ["Huh. That's nice."])]),
+     notes="Section 4.", src="group_session"),
+ dlg("l5_group_onset_b", "Group room: onset 2", SP, chain([N("The room begins to look strangely insubstantial."), ("evan_thought", ["Something's... different."])]),
+     notes="Section 4.", src="group_session"),
+ dlg("l5_group_onset_c", "Group room: onset 3", SP, chain([N("Voices become indistinct. Evan tries to steady himself. He reaches for the chair, misses, and falls.")]),
+     notes="Section 4 (the reach/miss is staged by the weak -> fall poses that follow).", src="group_session"),
+ dlg("l5_group_collapse", "Group room: collapse", SP, chain([N("Evan lies on the floor. Alex has fallen nearby, motionless. Other volunteers have also collapsed, some twitching.")]),
+     notes="Section 5.", src="group_session"),
+ dlg("l5_group_approach_a", "Group room: approach", SP, chain([N("The white-haired doctor bends over a trembling woman. She goes still. He turns toward Evan and approaches."),
+                                                              ("evan_thought", ["Alex..."])]), notes="Section 5.", src="group_session"),
+ dlg("l5_group_approach_b", "Group room: crimson", SP, chain([N("The doctor's irises glow crimson. Something seems to reach into Evan's mind.")]),
+     notes="Section 5. Eye glow is the actor-local intrusion.", src="group_session"),
  dlg("l5_sleep", "Sleep", {**SP, "sadem": {"name": "White-haired doctor", "character": "sadem"}}, chain([("sadem", ["Sleep."])]),
-   notes="Exact line. Speaker label hides the identity (no name in the player UI).")]
-def station(id_, who, label, flag, text, done):
-    return dlg(id_, label, {**SP, who: {"name": {"nurse": "Nurse", "orderly": "Nurse", "lab_tech": "Lab tech"}[who], "character": who}}, {
-        "run": {"speaker": "narrator", "lines": [text], "effects": [{"set_flag": flag}], "next": "@end"},
-        "done": {"speaker": who, "lines": [done], "next": "@end"}}, entry=[{"if": F(flag), "node": "done"}, {"node": "run"}],
-        notes="Testing-wing station: compressed narration, no minigame, no reward (adaptation).")
-D += [station("l5_station_vitals", "nurse", "Vitals", "l5_vitals_done", "*Cuff, clip, cold stethoscope. The nurse types numbers Evan can't read upside down.*", "All done here."),
-      station("l5_station_samples", "orderly", "Blood sample", "l5_samples_done", "*A quick pinch in the arm. A few vials, labelled and gone before he can look at them.*", "That's everything we need."),
-      station("l5_station_aetheric", "lab_tech", "Aetheric analysis", "l5_aetheric_done", "*Standard Aetheric analysis. The column hums and glows red while the tech watches the screens.*", "Analysis is logged. You're done.")]
-# interview end effects: flag + cut to the lounge (no softlock: the script runs from a dialogue node effect)
-last = D[3]["nodes"][f"n{len(D[3]['nodes']) - 1}"]
-last["effects"] = [{"set_flag": "l5_waiver_signed"}, {"script": [{"wait": .3}, {"fade": {"to": 1, "duration": .6}}, {"wait": .7}, {"go": {"room": "research_lounge", "spawn": "from_interview"}}, {"fade": {"to": 0, "duration": .8}}]}]
+   notes="The last line; fade to black follows. Speaker label hides the identity.", src="group_session")]
+
+FLAGS = [("l5_train_call_done", "Air-train: opening conversation and Emera's call complete (spec label l5_train_call_complete)"),
+ ("l5_train_phone_reflection_seen", "Air-train: optional one-time phone reflection seen"),
+ ("l5_train_arrived", "Air-train: arrival announcement played, scenery stopped, doors unlocked"),
+ ("l5_plaza_reassurance_seen", "Plaza: optional 'sting' conversation with Alex seen"),
+ ("l5_plaza_entrance_done", "Plaza: mandatory 'medical smell' exchange at the annex (spec label l5_annex_arrival_complete)"),
+ ("l5_checked_in", "Reception check-in complete; Alex taken to his own interview (spec label l5_reception_complete)"),
+ ("l5_waiver_signed", "Interview complete, waiver signed (spec labels l5_interview_complete / l5_waiver_signed)"),
+ ("l5_lounge_waiting", "Lounge: the doctor has left Evan to wait"),
+ ("l5_alex_returned", "Lounge: Alex is back (actor shown again)"),
+ ("l5_reunited", "Lounge: mandatory father exchange played (spec label l5_lounge_reunited)"),
+ ("l5_lounge_reflection_seen", "Lounge: optional reflection seen"),
+ ("l5_tests_called", "Lounge: staff called the boys to the preliminary tests"),
+ ("l5_questionnaire_done", "Tests: questionnaire station"), ("l5_vitals_done", "Tests: vitals station"), ("l5_samples_done", "Tests: blood sample station"),
+ ("l5_aetheric_done", "Tests: Aetheric analysis (analyzer in its crimson active state)"),
+ ("l5_tests_done", "Tests complete; summoned to the group session (spec label l5_preliminary_tests_complete)"),
+ ("l5_group_entered", "Group room: arrival exchange played (safe pre-session checkpoint)"),
+ ("l5_group_session_started", "Group room: Evan took his seat; the scripted session began"),
+ ("l5_group_seated", "Group room: Evan seated (presentation)"), ("l5_evan_stood", "Group room: Evan tried to stand (his empty chair is shown)"),
+ ("l5_alex_down", "Group room: Alex has fallen (his empty chair is shown)"), ("l5_sadem_at_evan", "Group room: the white-haired doctor has moved to Evan"),
+ ("l5_study_done", "The study scene ended at 'Sleep' (spec label l5_study_complete)")]
 
 # ---------------------------------------------------------------- NPC records (generic library ids; Sadem/Xeras canonical)
 NPCS = {
@@ -480,16 +715,6 @@ NPCS = {
  "alex_study": ("Alex", "Alex study poses (provisional Alpha subset, seated/collapse)", None),
  **{f"participant_{i:02d}": ("Participant" if i != 6 else "Young woman", "extra: study participant", None) for i in range(1, 12)},
  **{f"commuter_{c}": ("Passenger", "extra: reusable seated Haven civilian", None) for c in "abcd"}}
-
-FLAGS = [("l5_train_call_done", "Emera's call on the train has played (mandatory)"), ("l5_train_arrived", "The air-train has stopped at New Innsmouth (doors unlock)"),
- ("l5_plaza_entrance_done", "Alex's 'medical smell' exchange at the annex entrance has played"), ("l5_checked_in", "Checked in at reception; Alex taken to his own interview"),
- ("l5_waiver_signed", "Evan signed the waiver; Alex is back in the lounge"), ("l5_reunited", "Lounge exchange about Alex's father has played"),
- ("l5_questionnaire_done", "Testing wing: questionnaire station"), ("l5_vitals_done", "Testing wing: vitals station"), ("l5_samples_done", "Testing wing: blood sample station"),
- ("l5_aetheric_done", "Testing wing: Aetheric analysis (analyzer shows its active red state)"), ("l5_tests_done", "All tests done; group room unlocked"),
- ("l5_group_seated", "Group room: Evan has taken his seat (presentation)"), ("l5_evan_stood", "Group room: Evan tried to stand (his empty chair is shown)"),
- ("l5_alex_down", "Group room: Alex has fallen (his empty chair is shown)"), ("l5_sadem_at_evan", "Group room: the white-haired doctor has moved to Evan"),
- ("l5_study_done", "The study scene ended at 'Sleep' (level complete)")]
-
 
 SHORT = {"air_train": "tr", "new_innsmouth_station": "st", "medical_plaza": "pz", "research_lobby": "lb", "interview_room": "iv",
          "research_lounge": "lg", "testing_wing": "ts", "group_testing": "gr"}
@@ -510,6 +735,8 @@ def prefix_ids():
 def main():
     prefix_ids()
     (LVL / 'dialogue').mkdir(parents=True, exist_ok=True)
+    for old in (LVL / 'dialogue').glob('l5_*.dialogue.json'):   # generated: stale files never linger
+        old.unlink()
     (LVL / 'level5_the_study.level.json').write_text(json.dumps(level, indent=1, ensure_ascii=False) + '\n')
     for d in D:
         (LVL / 'dialogue' / f"{d['id']}.dialogue.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')

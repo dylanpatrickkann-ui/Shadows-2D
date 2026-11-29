@@ -1,0 +1,65 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_tests_alex",
+ "title": "Tests: Alex",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "all": [
+     {
+      "flag": "l5_questionnaire_done"
+     },
+     {
+      "flag": "l5_vitals_done"
+     },
+     {
+      "flag": "l5_samples_done"
+     },
+     {
+      "flag": "l5_aetheric_done"
+     }
+    ]
+   },
+   "node": "money"
+  },
+  {
+   "node": "wait"
+  }
+ ],
+ "nodes": {
+  "money": {
+   "speaker": "alex",
+   "lines": [
+    "Man, I better get the whole five thousand for this."
+   ],
+   "next": "@end"
+  },
+  "wait": {
+   "speaker": "narrator",
+   "lines": [
+    "*Alex waits his turn.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Optional Alex bark after the final station (section 4); before that a stage direction only."
+}

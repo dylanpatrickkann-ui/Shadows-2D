@@ -16,6 +16,10 @@
    "name": "",
    "character": "narrator"
   },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
   "receptionist": {
    "name": "Receptionist",
    "character": "receptionist"
@@ -23,39 +27,113 @@
  },
  "entry": [
   {
-   "if": {
-    "flag": "l5_checked_in"
-   },
-   "node": "done"
-  },
-  {
-   "node": "checkin"
+   "node": "n0"
   }
  ],
  "nodes": {
-  "checkin": {
+  "n0": {
+   "speaker": "receptionist",
+   "lines": [
+    "Good evening. How can I help you?"
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "evan",
+   "lines": [
+    "We're here for the ichor study. I called earlier."
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "receptionist",
+   "lines": [
+    "Of course. I'll just need some information from both of you."
+   ],
+   "next": "n3"
+  },
+  "n3": {
    "speaker": "narrator",
    "lines": [
-    "*The receptionist checks their names against the list, then their medical information, one form at a time.*",
-    "*Separate interviews, she explains. For privacy. A colleague takes Alex down the corridor.*"
+    "*She checks them in and enters their medical information.*"
    ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "receptionist",
+   "lines": [
+    "We'll be interviewing you separately, for privacy reasons."
+   ],
+   "next": "n5"
+  },
+  "n5": {
+   "speaker": "alex",
+   "lines": [
+    "Separately?"
+   ],
+   "next": "n6"
+  },
+  "n6": {
+   "speaker": "receptionist",
+   "lines": [
+    "It's strictly procedure."
+   ],
+   "next": "n7"
+  },
+  "n7": {
+   "speaker": "evan",
+   "lines": [
+    "Alright."
+   ],
+   "next": "n8"
+  },
+  "n8": {
+   "speaker": "narrator",
+   "lines": [
+    "*She indicates the interview rooms.*"
+   ],
+   "next": "n9"
+  },
+  "n9": {
+   "speaker": "receptionist",
+   "lines": [
+    "If you'll follow me, please."
+   ],
+   "next": "@end",
    "effects": [
     {
      "set_flag": "l5_checked_in"
     },
     {
-     "objective": "Interview rooms: the door on the right."
+     "objective": "Complete the interview."
+    },
+    {
+     "script": [
+      {
+       "fade": {
+        "to": 1,
+        "duration": 0.6
+       }
+      },
+      {
+       "wait": 0.7
+      },
+      {
+       "go": {
+        "room": "interview_room",
+        "spawn": "from_lobby"
+       }
+      },
+      {
+       "fade": {
+        "to": 0,
+        "duration": 0.8
+       }
+      }
+     ]
     }
-   ],
-   "next": "@end"
-  },
-  "done": {
-   "speaker": "receptionist",
-   "lines": [
-    "The interview rooms are just through there."
-   ],
-   "next": "@end"
+   ]
   }
  },
- "notes": "The excerpt gives narration, not receptionist dialogue: adapted as concise narration (no invented medical history). Alex is hidden while away (npc 'if'); party, inventory and board untouched."
+ "notes": "Source: design/dialogues/level5_the_study_new_innsmouth.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 5. Escort = fade + room change (no NPC pathing); Alex is hidden while at his own interview (not shown)."
 }

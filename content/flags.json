@@ -204,62 +204,102 @@
     {
       "id": "l5_train_call_done",
       "set_in": "level5_the_study",
-      "meaning": "Emera's call on the train has played (mandatory)"
+      "meaning": "Air-train: opening conversation and Emera's call complete (spec label l5_train_call_complete)"
+    },
+    {
+      "id": "l5_train_phone_reflection_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Air-train: optional one-time phone reflection seen"
     },
     {
       "id": "l5_train_arrived",
       "set_in": "level5_the_study",
-      "meaning": "The air-train has stopped at New Innsmouth (doors unlock)"
+      "meaning": "Air-train: arrival announcement played, scenery stopped, doors unlocked"
+    },
+    {
+      "id": "l5_plaza_reassurance_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Plaza: optional 'sting' conversation with Alex seen"
     },
     {
       "id": "l5_plaza_entrance_done",
       "set_in": "level5_the_study",
-      "meaning": "Alex's 'medical smell' exchange at the annex entrance has played"
+      "meaning": "Plaza: mandatory 'medical smell' exchange at the annex (spec label l5_annex_arrival_complete)"
     },
     {
       "id": "l5_checked_in",
       "set_in": "level5_the_study",
-      "meaning": "Checked in at reception; Alex taken to his own interview"
+      "meaning": "Reception check-in complete; Alex taken to his own interview (spec label l5_reception_complete)"
     },
     {
       "id": "l5_waiver_signed",
       "set_in": "level5_the_study",
-      "meaning": "Evan signed the waiver; Alex is back in the lounge"
+      "meaning": "Interview complete, waiver signed (spec labels l5_interview_complete / l5_waiver_signed)"
+    },
+    {
+      "id": "l5_lounge_waiting",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: the doctor has left Evan to wait"
+    },
+    {
+      "id": "l5_alex_returned",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: Alex is back (actor shown again)"
     },
     {
       "id": "l5_reunited",
       "set_in": "level5_the_study",
-      "meaning": "Lounge exchange about Alex's father has played"
+      "meaning": "Lounge: mandatory father exchange played (spec label l5_lounge_reunited)"
+    },
+    {
+      "id": "l5_lounge_reflection_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: optional reflection seen"
+    },
+    {
+      "id": "l5_tests_called",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: staff called the boys to the preliminary tests"
     },
     {
       "id": "l5_questionnaire_done",
       "set_in": "level5_the_study",
-      "meaning": "Testing wing: questionnaire station"
+      "meaning": "Tests: questionnaire station"
     },
     {
       "id": "l5_vitals_done",
       "set_in": "level5_the_study",
-      "meaning": "Testing wing: vitals station"
+      "meaning": "Tests: vitals station"
     },
     {
       "id": "l5_samples_done",
       "set_in": "level5_the_study",
-      "meaning": "Testing wing: blood sample station"
+      "meaning": "Tests: blood sample station"
     },
     {
       "id": "l5_aetheric_done",
       "set_in": "level5_the_study",
-      "meaning": "Testing wing: Aetheric analysis (analyzer shows its active red state)"
+      "meaning": "Tests: Aetheric analysis (analyzer in its crimson active state)"
     },
     {
       "id": "l5_tests_done",
       "set_in": "level5_the_study",
-      "meaning": "All tests done; group room unlocked"
+      "meaning": "Tests complete; summoned to the group session (spec label l5_preliminary_tests_complete)"
+    },
+    {
+      "id": "l5_group_entered",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: arrival exchange played (safe pre-session checkpoint)"
+    },
+    {
+      "id": "l5_group_session_started",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: Evan took his seat; the scripted session began"
     },
     {
       "id": "l5_group_seated",
       "set_in": "level5_the_study",
-      "meaning": "Group room: Evan has taken his seat (presentation)"
+      "meaning": "Group room: Evan seated (presentation)"
     },
     {
       "id": "l5_evan_stood",
@@ -279,7 +319,7 @@
     {
       "id": "l5_study_done",
       "set_in": "level5_the_study",
-      "meaning": "The study scene ended at 'Sleep' (level complete)"
+      "meaning": "The study scene ended at 'Sleep' (spec label l5_study_complete)"
     }
   ],
   "groups": [

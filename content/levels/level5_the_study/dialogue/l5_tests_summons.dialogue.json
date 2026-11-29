@@ -1,0 +1,50 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_tests_summons",
+ "title": "Tests: group session summons",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
+  "orderly": {
+   "name": "Staff",
+   "character": "orderly"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*Time passes. Outside, it's full dark now. The staff summons both boys to the group testing room.*"
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "orderly",
+   "lines": [
+    "We're ready for the group session. This way, please."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 5. Night continuity: hours pass in narration, no daytime reset."
+}

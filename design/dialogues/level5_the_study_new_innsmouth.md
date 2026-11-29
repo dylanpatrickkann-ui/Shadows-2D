@@ -1,6 +1,6 @@
 # Level 5 — The Study: New Innsmouth arrival and admissions
 
-Status: author-approved for implementation (2026-11-29); not yet verified integrated. This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_air_train.md. Source: author's supplied novel excerpt from the duo stepping off the air-train through separate interviews. Only the medical smell/rehab and money lines are direct spoken dialogue from this portion; other lines are proposed adaptations of narration or new optional dialogue. Maintain nighttime game continuity. Do not reveal the Project or make the public facility visibly sinister.
+Status: author-approved for implementation (2026-11-29); integrated 2026-11-29 (`content/levels/level5_the_study/dialogue/`, via `tools/layout_level5.py`; deviations listed in `design/levels/level5_the_study.md`). This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_air_train.md. Source: author's supplied novel excerpt from the duo stepping off the air-train through separate interviews. Only the medical smell/rehab and money lines are direct spoken dialogue from this portion; other lines are proposed adaptations of narration or new optional dialogue. Maintain nighttime game continuity. Do not reveal the Project or make the public facility visibly sinister.
 
 ## 1. Station arrival
 

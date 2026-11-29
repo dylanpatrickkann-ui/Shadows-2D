@@ -1,0 +1,50 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_train_arrival",
+ "title": "Air-train: arrival",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
+  "announcement": {
+   "name": "Announcement",
+   "character": "narrator"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "announcement",
+   "lines": [
+    "Now arriving at New Innsmouth."
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*The city scenery gradually slows. The train comes to a stop.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_air_train.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 4. The slow-down and door unlock follow in the trigger script."
+}

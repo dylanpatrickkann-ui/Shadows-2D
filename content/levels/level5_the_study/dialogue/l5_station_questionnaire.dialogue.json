@@ -1,0 +1,55 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_station_questionnaire",
+ "title": "Tests: questionnaire",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
+  "lab_tech": {
+   "name": "Staff",
+   "character": "lab_tech"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "lab_tech",
+   "lines": [
+    "Please complete the questionnaire on the terminal."
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan completes the assessment.*"
+   ],
+   "next": "@end",
+   "effects": [
+    {
+     "set_flag": "l5_questionnaire_done"
+    }
+   ]
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 4 station."
+}

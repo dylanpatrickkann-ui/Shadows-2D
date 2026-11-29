@@ -4,7 +4,7 @@
  "title": "Level 5: The Study",
  "order": "5",
  "status": "draft",
- "summary": "Night. Evan and Alex ride the air-train to New Innsmouth, cross the medical campus to the research annex, check in, are interviewed separately, wait, go through the tests and join the group session, where the ichor dose ends in a scripted Beyond exposure and the white-haired doctor's \"Sleep.\"",
+ "summary": "Night. Evan and Alex ride the air-train to New Innsmouth, cross the medical campus to the research annex, check in, are interviewed separately, wait, go through the preliminary tests and join the group session, where the ichor dose ends in a scripted Beyond exposure and the white-haired doctor's \"Sleep.\"",
  "goal": "Ride to New Innsmouth.",
  "player": {
   "party": [
@@ -36,7 +36,19 @@
     "release_s": 2,
     "priority": 1,
     "scope": "script",
-    "notes": "thinning: pleasant distance, sounds fade (no strobe)"
+    "intrusions": [
+     {
+      "pool": "evan",
+      "role": "geometry",
+      "edge": "right",
+      "at": 0.3,
+      "alpha": 0.35,
+      "attack_s": 1.5,
+      "release_s": 1.5,
+      "life_s": 3.5
+     }
+    ],
+    "notes": "pleasant haze, the room thinning; one restrained graphite form (no strobe)"
    },
    "l5_vista": {
     "channels": {
@@ -72,7 +84,7 @@
     "scope": "script",
     "intrusions": [
      {
-      "pool": "viewpoint",
+      "pool": "shared",
       "role": "eye",
       "edge": "right",
       "at": 0.25,
@@ -80,7 +92,7 @@
       "attack_s": 2
      }
     ],
-    "notes": "limbs heavy, muffled; input is locked by the script, never by a channel"
+    "notes": "voices indistinct, limbs heavy; input is locked by the script, never by a channel"
    },
    "l5_intrusion": {
     "channels": {
@@ -104,11 +116,10 @@
       "alpha": 0.75
      },
      {
-      "pool": "shared",
-      "role": "tendril",
+      "sprite": "bey_tendril_curl",
       "edge": "right",
-      "at": 0.35,
-      "alpha": 0.7
+      "at": 0.55,
+      "alpha": 0.65
      },
      {
       "pool": "viewpoint",
@@ -125,7 +136,7 @@
       "alpha": 0.5
      }
     ],
-    "notes": "darkness, whispers, eyes and tendrils; key silhouettes and dialogue stay readable (visual cap 0.85). Eye glow is actor-local."
+    "notes": "darkness, whispers, eyes and tendrils (shared + Evan pools; Alex's pool reserved for his own viewpoint). Readable (visual cap 0.85). Eye glow is actor-local."
    }
   }
  },
@@ -133,7 +144,7 @@
   "title": "Level 5 complete",
   "text": "\"Sleep.\" Darkness. (The next scene is not authored yet: stable end marker. No payment, no new power, no items gained or lost; Sanity unchanged.)"
  },
- "notes": "Design: design/levels/level5_the_study.md, design/levels/level5_handoff/ (scene plan, engine brief, acceptance). Layout: tools/layout_level5.py. Art: level5_kit_atlas (art/requests/level5_extraction.json), level5_fx_atlas (art/requests/level5_beyond_extraction.json), level5_cast_atlas (art/requests/level5_cast.json). Visual debt: art/character_art_registry.json. No combat, powers, Sanity mutation, medical minigame or reward.",
+ "notes": "Design: design/levels/level5_the_study.md. Dialogue (authoritative, author-approved 2026-11-29): design/dialogues/level5_the_study_*.md, converted by tools/layout_level5.py into dialogue/. Art: level5_kit_atlas, level5_fx_atlas, level5_cast_atlas. Visual debt: art/character_art_registry.json. No combat, powers, Sanity mutation, withdrawal, medical minigame, compensation or reward.",
  "rooms": [
   {
    "id": "air_train",
@@ -256,7 +267,7 @@
    },
    "spawns": {
     "start": {
-     "x": 286.36,
+     "x": 293.18,
      "y": 207.73
     }
    },
@@ -684,9 +695,7 @@
      },
      "facing": "right",
      "anim": "read",
-     "barks": [
-      "*He turns a page without looking up.*"
-     ]
+     "dialogue": "l5_train_passenger"
     },
     {
      "id": "commuter_phone",
@@ -703,28 +712,21 @@
      "character": "commuter_d",
      "name": "Passenger",
      "pos": {
-      "x": 160.91,
+      "x": 40.91,
       "y": 194.77
      },
      "facing": "right",
-     "anim": "rest",
-     "barks": [
-      "*Asleep, or pretending to be.*"
-     ]
+     "anim": "rest"
     },
     {
      "id": "alex",
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 304.09,
-      "y": 202.27
+      "x": 320.45,
+      "y": 203.64
      },
-     "facing": "left",
-     "barks": [
-      "...",
-      "*Alex hugs his board and stares at the floor.*"
-     ]
+     "facing": "left"
     }
    ],
    "triggers": [
@@ -742,10 +744,7 @@
       {
        "script": [
         {
-         "wait": 0.6
-        },
-        {
-         "checkpoint": true
+         "wait": 0.8
         },
         {
          "say": "l5_train_opening"
@@ -754,34 +753,102 @@
          "set_flag": "l5_train_call_done"
         },
         {
-         "wait": 0.8
-        },
-        {
-         "background_speed": {
-          "target": 0,
-          "duration": 7
-         }
-        },
-        {
-         "bark": {
-          "speaker": "narrator",
-          "text": "*The train eases into New Innsmouth.*"
-         }
-        },
-        {
-         "wait": 7.2
-        },
-        {
-         "set_flag": "l5_train_arrived"
-        },
-        {
-         "objective": "Get off at New Innsmouth (doors in the middle of the car)."
+         "objective": "Ride to New Innsmouth. (Train doors in the middle of the car when you're ready.)"
         }
        ]
       }
      ],
      "if": {
-      "not_flag": "l5_train_arrived"
+      "not_flag": "l5_train_call_done"
+     }
+    },
+    {
+     "id": "arrival_cue",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 197.73,
+      "y": 190.0,
+      "w": 36.82,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l5_train_call_done"
+       },
+       {
+        "not_flag": "l5_train_arrived"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l5_train_arrival"
+        },
+        {
+         "background_speed": {
+          "target": 0,
+          "duration": 6
+         }
+        },
+        {
+         "wait": 6.2
+        },
+        {
+         "set_flag": "l5_train_arrived"
+        },
+        {
+         "objective": "Leave the train."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ],
+     "notes": "Player-initiated arrival (approved spec option): exploration first, then the doors. Short scripted slow-down, never a real-time wait gate."
+    },
+    {
+     "id": "arrived_state",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 334.09,
+      "h": 30.0
+     },
+     "effects": [
+      {
+       "background_speed": 0
+      }
+     ],
+     "if": {
+      "flag": "l5_train_arrived"
+     },
+     "notes": "Reload/re-entry after arrival: scenery already stopped, doors usable."
+    },
+    {
+     "id": "phone",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 253.64,
+      "y": 190.0,
+      "w": 47.73,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_train_phone"
+      }
+     ],
+     "notes": "Evan's phone (no phone UI): first a one-time reflection on the call, then the study flyer details",
+     "if": {
+      "flag": "l5_train_call_done"
      }
     },
     {
@@ -796,14 +863,11 @@
      },
      "effects": [
       {
-       "bark": {
-        "speaker": "evan",
-        "text": "Haven goes by in pieces. Lights, towers, the odd airship."
-       }
+       "start_dialogue": "l5_train_window"
       }
      ],
      "if": {
-      "not_flag": "l5_train_arrived"
+      "flag": "l5_train_call_done"
      }
     }
    ],
@@ -825,7 +889,7 @@
      "locked_bark": "Not our stop yet."
     }
    ],
-   "notes": "Single car, rear compartment. Evan and Alex keep to the rear, away from the passengers. Clear aisle (no colliders in the walking band). Doors unlock only after the call and the arrival."
+   "notes": "Single car, rear compartment. Dialogue: design/dialogues/level5_the_study_air_train.md. Evan and Alex keep to the rear, away from the passengers; clear aisle. The call is mandatory and linear; arrival is player-initiated at the doors."
   },
   {
    "id": "new_innsmouth_station",
@@ -1231,10 +1295,7 @@
       "x": 145.91,
       "y": 207.73
      },
-     "facing": "right",
-     "barks": [
-      "*She doesn't look up from her phone.*"
-     ]
+     "facing": "right"
     },
     {
      "id": "platform_walker",
@@ -1245,10 +1306,18 @@
       "y": 213.18
      },
      "facing": "left",
-     "wander": 40,
-     "barks": [
-      "Evening."
-     ]
+     "wander": 40
+    },
+    {
+     "id": "alex",
+     "character": "alex_companion",
+     "name": "Alex",
+     "pos": {
+      "x": 70.91,
+      "y": 214.55
+     },
+     "facing": "right",
+     "dialogue": "l5_station_alex"
     }
    ],
    "triggers": [
@@ -1264,67 +1333,20 @@
      },
      "effects": [
       {
-       "checkpoint": true
-      },
-      {
-       "objective": "Head down to the plaza (stairs on the right)."
-      }
-     ]
-    },
-    {
-     "id": "look_departures",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 190.91,
-      "y": 190.0,
-      "w": 27.27,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "Arkham Park, Market Row, City Centre. No ticket needed to leave, at least."
-       }
-      }
-     ]
-    },
-    {
-     "id": "look_map",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 246.82,
-      "y": 190.0,
-      "w": 27.27,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "The research annex is a short walk from the station."
-       }
-      }
-     ]
-    },
-    {
-     "id": "look_city",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 27.27,
-      "y": 190.0,
-      "w": 54.55,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "Haven never really goes dark. Not up here."
-       }
+       "script": [
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "The doors open. Evan and Alex step onto the platform."
+         }
+        },
+        {
+         "objective": "Find the clinical research facility (stairs on the right)."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
       }
      ]
     }
@@ -1358,7 +1380,7 @@
      "locked_bark": "We're here. Come on."
     }
    ],
-   "notes": "Short elevated platform; railing and the open night city behind; the safe boundary is the back railing (walking band stops at the platform). No traversable track. Departure board text replaced with Haven names (derived sprite st_departures). No ticket fee."
+   "notes": "Short elevated platform. Dialogue: design/dialogues/level5_the_study_new_innsmouth.md. Optional talk with Alex; no ticket cost; departure board shows Haven names only."
   },
   {
    "id": "medical_plaza",
@@ -1612,6 +1634,15 @@
      }
     },
     {
+     "sprite": "airship_civic_large",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 75.45
+     },
+     "notes": "passing airship (fixed anchor for the optional observation)"
+    },
+    {
      "sprite": "ra_tile_plaza",
      "atlas": "level5_kit_atlas",
      "floor": true
@@ -1853,14 +1884,15 @@
     },
     {
      "id": "pz_drone_b",
-     "sprite": "drone_assistant",
+     "sprite": "drone_cleaning",
      "atlas": "level5_kit_atlas",
      "pos": {
       "x": 320.45,
       "y": 217.27
      },
      "solid": false,
-     "elev": 31.36
+     "elev": 20.45,
+     "notes": "groundskeeping drone (anchor for Alex's observation)"
     }
    ],
    "npcs": [
@@ -1873,10 +1905,7 @@
       "y": 218.64
      },
      "facing": "right",
-     "barks": [
-      "...",
-      "Big place."
-     ]
+     "dialogue": "l5_plaza_alex"
     }
    ],
    "triggers": [
@@ -1895,20 +1924,7 @@
        "checkpoint": true
       },
       {
-       "objective": "The research annex: the glass building on the right."
-      },
-      {
-       "script": [
-        {
-         "wait": 0.4
-        },
-        {
-         "bark": {
-          "speaker": "narrator",
-          "text": "*Evan called ahead. The flyer checked out. And if it was a sting, that'd be entrapment. Probably.*"
-         }
-        }
-       ]
+       "objective": "Find the clinical research facility: the glass annex on the right."
       }
      ]
     },
@@ -1930,6 +1946,9 @@
         },
         {
          "set_flag": "l5_plaza_entrance_done"
+        },
+        {
+         "objective": "Check in at reception."
         }
        ]
       }
@@ -1939,47 +1958,9 @@
      }
     },
     {
-     "id": "look_monument",
+     "id": "obs_dome",
      "on": "interact",
-     "once": false,
-     "area": {
-      "x": 95.45,
-      "y": 207.73,
-      "w": 68.18,
-      "h": 9.55
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "New Innsmouth Medical School. Fancier than anywhere I've ever been sick."
-       }
-      }
-     ]
-    },
-    {
-     "id": "look_mural",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 406.36,
-      "y": 190.0,
-      "w": 27.27,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "Doctors and nurses holding up the sun. Very Elysian."
-       }
-      }
-     ]
-    },
-    {
-     "id": "look_school",
-     "on": "interact",
-     "once": false,
+     "once": true,
      "area": {
       "x": 102.27,
       "y": 190.0,
@@ -1988,10 +1969,71 @@
      },
      "effects": [
       {
-       "bark": {
-        "speaker": "evan",
-        "text": "The real medical school. White stone, a dome. The study's in the annex next door."
-       }
+       "start_dialogue": "l5_obs_dome"
+      }
+     ]
+    },
+    {
+     "id": "obs_mural",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 406.36,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_mural"
+      }
+     ]
+    },
+    {
+     "id": "obs_drone",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 305.45,
+      "y": 210.45,
+      "w": 31.36,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_drone"
+      }
+     ]
+    },
+    {
+     "id": "obs_directory",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 225.0,
+      "y": 190.0,
+      "w": 28.64,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_directory"
+      }
+     ]
+    },
+    {
+     "id": "obs_airship",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 190.91,
+      "y": 190.0,
+      "w": 31.36,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_airship"
       }
      ]
     }
@@ -2025,7 +2067,7 @@
      "to_spawn": "from_plaza"
     }
    ],
-   "notes": "Prestigious white-domed classical school in the background past the trees; modern steel/glass research annex is the destination. Civic murals at the annex entrance. Drones are scenery."
+   "notes": "Dialogue: design/dialogues/level5_the_study_new_innsmouth.md. Classical school in the background, glass annex as destination. Observations are one-shot and optional; the sting reassurance is optional (talk to Alex); the entrance exchange is mandatory once."
   },
   {
    "id": "research_lobby",
@@ -2331,10 +2373,7 @@
      "facing": "right",
      "if": {
       "not_flag": "l5_checked_in"
-     },
-     "barks": [
-      "*Alex sniffs and pulls a face.*"
-     ]
+     }
     }
    ],
    "triggers": [
@@ -2354,44 +2393,6 @@
       },
       {
        "objective": "Check in at reception."
-      }
-     ]
-    },
-    {
-     "id": "look_art",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 61.36,
-      "y": 190.0,
-      "w": 30.0,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "Abstract art. Calm blue blobs. Very reassuring."
-       }
-      }
-     ]
-    },
-    {
-     "id": "look_posters",
-     "on": "interact",
-     "once": false,
-     "area": {
-      "x": 190.91,
-      "y": 190.0,
-      "w": 27.27,
-      "h": 13.64
-     },
-     "effects": [
-      {
-       "bark": {
-        "speaker": "evan",
-        "text": "Wayfinding: Clinical Services, Research, Testing Wing, Interview Rooms."
-       }
       }
      ]
     }
@@ -2430,7 +2431,7 @@
      "locked_bark": "Already signed in. No backing out now."
     }
    ],
-   "notes": "Legitimate-looking public facility: white tile, abstract art, reception, seating. Alex is escorted to a separate interview (hidden while away; party, inventory and board unchanged)."
+   "notes": "Dialogue: design/dialogues/level5_the_study_new_innsmouth.md. Check-in at the desk; the escort to separate interviews is a fade + room change (no NPC pathing); Alex is hidden while away (party, inventory and board unchanged)."
   },
   {
    "id": "interview_room",
@@ -2494,8 +2495,8 @@
    },
    "spawns": {
     "from_lobby": {
-     "x": 20.45,
-     "y": 210.45
+     "x": 54.55,
+     "y": 209.09
     }
    },
    "background": [
@@ -2621,13 +2622,13 @@
    ],
    "triggers": [
     {
-     "id": "interview_arrive",
+     "id": "interview_start",
      "on": "enter",
      "once": true,
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 47.73,
+      "w": 163.64,
       "h": 34.09
      },
      "effects": [
@@ -2635,13 +2636,30 @@
        "checkpoint": true
       },
       {
-       "objective": "Talk to the doctor."
+       "objective": "Complete the interview."
+      },
+      {
+       "script": [
+        {
+         "wait": 0.5
+        },
+        {
+         "face": "right"
+        },
+        {
+         "say": "l5_interview"
+        }
+       ]
       }
-     ]
+     ],
+     "if": {
+      "not_flag": "l5_waiver_signed"
+     },
+     "notes": "Starts on entry (one-time); branches converge; the waiver signature cuts to the lounge."
     }
    ],
    "exits": [],
-   "notes": "Compact office; the interviewing doctor (provisional physician candidate B; not the white-haired doctor). After the waiver the scene cuts to the lounge."
+   "notes": "Dialogue: design/dialogues/level5_the_study_interview.md. Interviewing doctor (provisional physician candidate B; not the white-haired doctor). Evan's seated pose and the wristband gesture are narrated (visual debt)."
   },
   {
    "id": "research_lounge",
@@ -2699,6 +2717,18 @@
       "color": "#fff6e8",
       "intensity": 0.5,
       "falloff": "smooth"
+     },
+     {
+      "id": "terminal_glow",
+      "at": {
+       "x": 24.55,
+       "y": 191.36,
+       "h": 30.0
+      },
+      "radius": 23.18,
+      "color": "#8fe0ff",
+      "intensity": 0.3,
+      "falloff": "smooth"
      }
     ],
     "notes": "Bright, slightly warmer than the clinic: waiting furniture."
@@ -2706,7 +2736,7 @@
    "spawns": {
     "from_interview": {
      "x": 27.27,
-     "y": 210.45
+     "y": 213.18
     },
     "from_tests": {
      "x": 197.73,
@@ -2766,8 +2796,8 @@
      "atlas": "level5_kit_atlas",
      "layer": "wall",
      "pos": {
-      "x": 40.91,
-      "y": 161.36
+      "x": 160.91,
+      "y": 158.64
      },
      "solid": false
     },
@@ -2794,17 +2824,45 @@
      "solid": false
     },
     {
+     "id": "lg_terminal",
+     "sprite": "ra_screen_kiosk",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 24.55,
+      "y": 192.73
+     },
+     "solid": false,
+     "notes": "medical information terminal"
+    },
+    {
+     "id": "lg_vending",
+     "sprite": "st_vending",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 45.0,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 35.45,
+      "y": 190.0,
+      "w": 19.09,
+      "h": 4.09
+     },
+     "height": 27.27
+    },
+    {
      "id": "lg_armchair_a",
      "sprite": "clinic_armchair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 68.18,
-      "y": 199.55
+      "x": 79.09,
+      "y": 200.91
      },
      "solid": true,
      "footprint": {
-      "x": 57.27,
-      "y": 192.73,
+      "x": 68.18,
+      "y": 194.09,
       "w": 21.82,
       "h": 6.82
      },
@@ -2815,13 +2873,13 @@
      "sprite": "clinic_armchair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 133.64,
-      "y": 199.55
+      "x": 140.45,
+      "y": 200.91
      },
      "solid": true,
      "footprint": {
-      "x": 122.73,
-      "y": 192.73,
+      "x": 129.55,
+      "y": 194.09,
       "w": 21.82,
       "h": 6.82
      },
@@ -2832,8 +2890,8 @@
      "sprite": "clinic_side_table",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 100.91,
-      "y": 198.18
+      "x": 110.45,
+      "y": 199.55
      },
      "solid": false
     },
@@ -2842,7 +2900,7 @@
      "sprite": "clinic_plant",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 160.91,
+      "x": 173.18,
       "y": 194.09
      },
      "solid": false
@@ -2854,21 +2912,32 @@
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 144.55,
-      "y": 207.73
+      "x": 145.91,
+      "y": 210.45
+     },
+     "facing": "left",
+     "dialogue": "l5_lounge_alex",
+     "if": {
+      "flag": "l5_alex_returned"
+     }
+    },
+    {
+     "id": "staff",
+     "character": "orderly",
+     "name": "Staff",
+     "pos": {
+      "x": 163.64,
+      "y": 221.36
      },
      "facing": "left",
      "if": {
-      "flag": "l5_waiver_signed"
-     },
-     "barks": [
-      "*Alex picks at a loose thread on the armchair.*"
-     ]
+      "flag": "l5_reunited"
+     }
     }
    ],
    "triggers": [
     {
-     "id": "lounge_wait",
+     "id": "lounge_arrive",
      "on": "enter",
      "once": true,
      "area": {
@@ -2881,15 +2950,134 @@
       {
        "script": [
         {
+         "wait": 0.4
+        },
+        {
+         "say": "l5_lounge_doctor"
+        },
+        {
+         "set_flag": "l5_lounge_waiting"
+        },
+        {
+         "objective": "Wait for Alex. (Sit in the armchair when you're ready.)"
+        },
+        {
          "checkpoint": true
+        }
+       ]
+      }
+     ],
+     "if": {
+      "not_flag": "l5_lounge_waiting"
+     }
+    },
+    {
+     "id": "obs_painting",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 91.36,
+      "y": 190.0,
+      "w": 23.18,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_painting"
+      }
+     ]
+    },
+    {
+     "id": "obs_terminal",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 13.64,
+      "y": 190.0,
+      "w": 20.45,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_terminal"
+      }
+     ]
+    },
+    {
+     "id": "obs_vending",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 35.45,
+      "y": 190.0,
+      "w": 21.82,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_obs_vending"
+      }
+     ]
+    },
+    {
+     "id": "obs_phone",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 102.27,
+      "y": 199.55,
+      "w": 17.73,
+      "h": 10.91
+     },
+     "effects": [
+      {
+       "start_dialogue": "l5_lounge_phone"
+      }
+     ],
+     "notes": "Evan's phone (no phone UI), at the side table"
+    },
+    {
+     "id": "sit_wait",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 68.18,
+      "y": 199.55,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l5_lounge_waiting"
+       },
+       {
+        "not_flag": "l5_alex_returned"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l5_lounge_sit"
         },
         {
-         "wait": 0.5
+         "fade": {
+          "to": 1,
+          "duration": 0.6
+         }
         },
         {
-         "bark": {
-          "speaker": "narrator",
-          "text": "*Evan waits. Half an hour, give or take. Then Alex comes back, quieter than before.*"
+         "wait": 0.7
+        },
+        {
+         "set_flag": "l5_alex_returned"
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.8
          }
         },
         {
@@ -2902,14 +3090,88 @@
          "set_flag": "l5_reunited"
         },
         {
-         "objective": "Testing wing: through the door on the right."
+         "objective": "Head for the testing wing (door on the right)."
+        },
+        {
+         "checkpoint": true
         }
        ]
       }
      ],
+     "notes": "Empty chair: sit and wait (narrated; no seated pose) -> time transition -> Alex returns (mandatory exchange)."
+    },
+    {
+     "id": "staff_summons",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 171.82,
+      "y": 190.0,
+      "w": 46.36,
+      "h": 38.18
+     },
      "if": {
-      "not_flag": "l5_reunited"
-     }
+      "all": [
+       {
+        "flag": "l5_reunited"
+       },
+       {
+        "not_flag": "l5_tests_called"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l5_lounge_staff"
+        },
+        {
+         "set_flag": "l5_tests_called"
+        },
+        {
+         "objective": "Complete the preliminary medical tests."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "staff_summons_door",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 181.36,
+      "y": 190.0,
+      "w": 32.73,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l5_reunited"
+       },
+       {
+        "not_flag": "l5_tests_called"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l5_lounge_staff"
+        },
+        {
+         "set_flag": "l5_tests_called"
+        },
+        {
+         "objective": "Complete the preliminary medical tests."
+        }
+       ]
+      }
+     ],
+     "notes": "same summons from the door itself, so a player already standing there is never stuck"
     }
    ],
    "exits": [
@@ -2925,12 +3187,12 @@
      "to_room": "testing_wing",
      "to_spawn": "from_lounge",
      "locked_if": {
-      "not_flag": "l5_reunited"
+      "not_flag": "l5_tests_called"
      },
      "locked_bark": "..."
     }
    ],
-   "notes": "Compressed wait (narration, not real time). Alex rejoins; the father exchange is mandatory."
+   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Wait (story time compressed by the chair interaction), Alex returns, father exchange, optional reflection, staff summons to the tests."
   },
   {
    "id": "testing_wing",
@@ -3040,7 +3302,7 @@
       "on_if": {
        "flag": "l5_aetheric_done"
       },
-      "notes": "ichor analysis: crimson, only while/after the analyzer runs"
+      "notes": "ichor-related analysis: crimson, from the scan on"
      },
      {
       "id": "analyzer_idle",
@@ -3214,28 +3476,28 @@
      "solid": false
     },
     {
-     "id": "ts_exam_chair_v",
-     "sprite": "clinic_exam_chair",
+     "id": "ts_exam_bed_v",
+     "sprite": "clinic_exam_bed",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 129.55,
-      "y": 200.91
+      "x": 133.64,
+      "y": 199.55
      },
      "solid": true,
      "footprint": {
-      "x": 120.0,
+      "x": 117.27,
       "y": 194.09,
-      "w": 19.09,
-      "h": 6.82
+      "w": 32.73,
+      "h": 5.45
      },
-     "height": 12.27
+     "height": 9.55
     },
     {
      "id": "ts_vitals_cart",
      "sprite": "clinic_vitals_cart",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 151.36,
+      "x": 154.09,
       "y": 195.45
      },
      "solid": false
@@ -3336,9 +3598,9 @@
    ],
    "npcs": [
     {
-     "id": "nurse_vitals",
+     "id": "doctor_vitals",
      "character": "nurse",
-     "name": "Nurse",
+     "name": "Doctor",
      "pos": {
       "x": 163.64,
       "y": 203.64
@@ -3347,9 +3609,9 @@
      "dialogue": "l5_station_vitals"
     },
     {
-     "id": "nurse_samples",
+     "id": "staff_samples",
      "character": "orderly",
-     "name": "Nurse",
+     "name": "Staff",
      "pos": {
       "x": 240.0,
       "y": 205.0
@@ -3358,9 +3620,9 @@
      "dialogue": "l5_station_samples"
     },
     {
-     "id": "tech_aetheric",
+     "id": "staff_aetheric",
      "character": "lab_tech",
-     "name": "Lab tech",
+     "name": "Staff",
      "pos": {
       "x": 316.36,
       "y": 205.0
@@ -3373,14 +3635,11 @@
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 27.27,
-      "y": 217.27
+      "x": 102.27,
+      "y": 215.91
      },
      "facing": "right",
-     "barks": [
-      "Needles. Great.",
-      "*Alex rubs the crook of his arm.*"
-     ]
+     "dialogue": "l5_tests_alex"
     }
    ],
    "triggers": [
@@ -3399,7 +3658,7 @@
        "checkpoint": true
       },
       {
-       "objective": "Tests: questionnaire, vitals, blood sample, Aetheric analysis (any order)."
+       "objective": "Complete the preliminary medical tests: questionnaire, vitals, blood sample, Aetheric analysis."
       }
      ]
     },
@@ -3413,20 +3672,119 @@
       "w": 25.91,
       "h": 13.64
      },
+     "effects": [
+      {
+       "start_dialogue": "l5_station_questionnaire"
+      }
+     ],
      "if": {
       "not_flag": "l5_questionnaire_done"
+     }
+    },
+    {
+     "id": "summons",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 332.73,
+      "y": 190.0,
+      "w": 49.09,
+      "h": 38.18
+     },
+     "if": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "l5_questionnaire_done"
+         },
+         {
+          "flag": "l5_vitals_done"
+         },
+         {
+          "flag": "l5_samples_done"
+         },
+         {
+          "flag": "l5_aetheric_done"
+         }
+        ]
+       },
+       {
+        "not_flag": "l5_tests_done"
+       }
+      ]
      },
      "effects": [
       {
-       "bark": {
-        "speaker": "narrator",
-        "text": "*Question after question on the terminal. Sleep, mood, appetite, use. Evan answers most of them honestly.*"
-       }
-      },
-      {
-       "set_flag": "l5_questionnaire_done"
+       "script": [
+        {
+         "say": "l5_tests_summons"
+        },
+        {
+         "set_flag": "l5_tests_done"
+        },
+        {
+         "objective": "Join the other study participants (double doors)."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
       }
      ]
+    },
+    {
+     "id": "summons_door",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 340.91,
+      "y": 190.0,
+      "w": 35.45,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "l5_questionnaire_done"
+         },
+         {
+          "flag": "l5_vitals_done"
+         },
+         {
+          "flag": "l5_samples_done"
+         },
+         {
+          "flag": "l5_aetheric_done"
+         }
+        ]
+       },
+       {
+        "not_flag": "l5_tests_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l5_tests_summons"
+        },
+        {
+         "set_flag": "l5_tests_done"
+        },
+        {
+         "objective": "Join the other study participants (double doors)."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ],
+     "notes": "same summons from the door, so finishing the last station beside it never strands the player"
     }
    ],
    "exits": [
@@ -3442,22 +3800,7 @@
      "to_room": "group_testing",
      "to_spawn": "from_tests",
      "locked_if": {
-      "not": {
-       "all": [
-        {
-         "flag": "l5_questionnaire_done"
-        },
-        {
-         "flag": "l5_vitals_done"
-        },
-        {
-         "flag": "l5_samples_done"
-        },
-        {
-         "flag": "l5_aetheric_done"
-        }
-       ]
-      }
+      "not_flag": "l5_tests_done"
      },
      "locked_bark": "Not until the tests are done."
     },
@@ -3474,7 +3817,7 @@
      "to_spawn": "from_tests"
     }
    ],
-   "notes": "Four short walkable stations in any order (no minigame, no scoring, no reward): the questionnaire terminal, and the nurse/tech at vitals, samples and the Aetheric analyzer (talk to them). Time is compressed by narration; night outside the window."
+   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window."
   },
   {
    "id": "group_testing",
@@ -3557,7 +3900,7 @@
       "color": "#ff4a3a",
       "intensity": 0.55,
       "falloff": "smooth",
-      "notes": "crimson glow of the opened vial case"
+      "notes": "crimson glow of the vial case"
      }
     ],
     "notes": "Uncluttered clinical room, ordinary until the scripted exposure; the horror is the separate perception layer, never baked into walls."
@@ -3686,7 +4029,7 @@
      },
      "solid": false,
      "elev": 15.0,
-     "notes": "red vials; narrative prop, never an inventory item"
+     "notes": "ruby-rust vials; narrative prop, never an inventory item"
     },
     {
      "id": "gr_evan_chair",
@@ -3698,9 +4041,16 @@
      },
      "solid": false,
      "if": {
-      "flag": "l5_evan_stood"
+      "any": [
+       {
+        "not_flag": "l5_group_seated"
+       },
+       {
+        "flag": "l5_evan_stood"
+       }
+      ]
      },
-     "notes": "Evan's empty chair: hidden while his seated composite (which includes a chair) is shown, so there is never a second chair"
+     "notes": "Evan's seat: shown while empty and after he stands; hidden while his seated composite (which includes a chair) is shown, so never two chairs"
     },
     {
      "id": "gr_alex_chair",
@@ -3732,13 +4082,14 @@
     {
      "id": "participant_01",
      "character": "participant_01",
-     "name": "Participant",
+     "name": "Young man",
      "pos": {
       "x": 102.27,
       "y": 202.27
      },
      "facing": "right",
-     "anim": "seat"
+     "anim": "seat",
+     "dialogue": "l5_group_nervous"
     },
     {
      "id": "participant_02",
@@ -3776,13 +4127,14 @@
     {
      "id": "participant_05",
      "character": "participant_05",
-     "name": "Participant",
+     "name": "Student",
      "pos": {
       "x": 227.73,
       "y": 202.27
      },
      "facing": "right",
-     "anim": "seat"
+     "anim": "seat",
+     "dialogue": "l5_group_student"
     },
     {
      "id": "participant_06",
@@ -3793,7 +4145,8 @@
       "y": 224.09
      },
      "facing": "right",
-     "anim": "seat"
+     "anim": "seat",
+     "dialogue": "l5_group_woman"
     },
     {
      "id": "participant_07",
@@ -3831,24 +4184,26 @@
     {
      "id": "participant_10",
      "character": "participant_10",
-     "name": "Participant",
+     "name": "Elderly man",
      "pos": {
       "x": 81.82,
       "y": 245.91
      },
      "facing": "right",
-     "anim": "seat"
+     "anim": "seat",
+     "dialogue": "l5_group_elderly_man"
     },
     {
      "id": "participant_11",
      "character": "participant_11",
-     "name": "Participant",
+     "name": "Elderly woman",
      "pos": {
       "x": 113.18,
       "y": 245.91
      },
      "facing": "right",
-     "anim": "seat"
+     "anim": "seat",
+     "dialogue": "l5_group_elderly_woman"
     },
     {
      "id": "alex",
@@ -3874,8 +4229,8 @@
      "character": "attending_doctor",
      "name": "Doctor",
      "pos": {
-      "x": 275.45,
-      "y": 217.27
+      "x": 271.36,
+      "y": 228.18
      },
      "facing": "left"
     },
@@ -3914,12 +4269,13 @@
       "y": 194.09
      },
      "facing": "right",
+     "dialogue": "l5_group_scarred_man",
      "notes": "never mirrored; native facing"
     }
    ],
    "triggers": [
     {
-     "id": "group_exposure",
+     "id": "group_enter",
      "on": "enter",
      "once": true,
      "area": {
@@ -3932,19 +4288,53 @@
       {
        "script": [
         {
-         "set_flag": "l5_tests_done"
+         "wait": 0.4
+        },
+        {
+         "say": "l5_group_enter"
+        },
+        {
+         "set_flag": "l5_group_entered"
+        },
+        {
+         "objective": "Take your seat (the empty chair)."
         },
         {
          "checkpoint": true
-        },
+        }
+       ]
+      }
+     ],
+     "if": {
+      "not_flag": "l5_group_entered"
+     },
+     "notes": "Safe pre-session checkpoint after the arrival exchange."
+    },
+    {
+     "id": "take_seat",
+     "on": "interact",
+     "once": true,
+     "area": {
+      "x": 130.91,
+      "y": 217.27,
+      "w": 30.0,
+      "h": 13.64
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l5_group_entered"
+       },
+       {
+        "not_flag": "l5_study_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
         {
-         "bark": {
-          "speaker": "narrator",
-          "text": "*Hours later. Outside, it's full dark now.*"
-         }
-        },
-        {
-         "wait": 0.4
+         "set_flag": "l5_group_session_started"
         },
         {
          "walk_to": {
@@ -3962,16 +4352,10 @@
          "set_flag": "l5_group_seated"
         },
         {
-         "wait": 0.8
+         "wait": 0.6
         },
         {
-         "say": "l5_group_dose"
-        },
-        {
-         "bark": {
-          "speaker": "narrator",
-          "text": "*The doctor opens a metal case. Labelled vials, glowing a rusty ruby red. One for each of them.*"
-         }
+         "say": "l5_group_admin"
         },
         {
          "npc_anim": {
@@ -4225,7 +4609,10 @@
          }
         },
         {
-         "wait": 2.6
+         "wait": 1.6
+        },
+        {
+         "say": "l5_group_onset_a"
         },
         {
          "perception": {
@@ -4233,7 +4620,10 @@
          }
         },
         {
-         "wait": 2.4
+         "wait": 1.6
+        },
+        {
+         "say": "l5_group_onset_b"
         },
         {
          "perception": {
@@ -4241,13 +4631,13 @@
          }
         },
         {
+         "say": "l5_group_onset_c"
+        },
+        {
          "npc_anim": {
           "id": "participant_02",
           "anim": "slump"
          }
-        },
-        {
-         "wait": 0.7
         },
         {
          "npc_anim": {
@@ -4262,7 +4652,7 @@
          "set_flag": "l5_evan_stood"
         },
         {
-         "wait": 1.4
+         "wait": 1.2
         },
         {
          "npc_anim": {
@@ -4277,7 +4667,7 @@
          }
         },
         {
-         "wait": 0.6
+         "wait": 0.5
         },
         {
          "pose": "study_fall"
@@ -4391,12 +4781,15 @@
          }
         },
         {
+         "say": "l5_group_collapse"
+        },
+        {
          "perception": {
           "cue": "l5_intrusion"
          }
         },
         {
-         "wait": 1.2
+         "wait": 1.0
         },
         {
          "npc_anim": {
@@ -4405,7 +4798,7 @@
          }
         },
         {
-         "wait": 1.4
+         "wait": 1.2
         },
         {
          "intrusion": {
@@ -4422,13 +4815,16 @@
          }
         },
         {
-         "wait": 1.2
+         "wait": 1.0
         },
         {
          "set_flag": "l5_sadem_at_evan"
         },
         {
-         "wait": 0.6
+         "wait": 0.5
+        },
+        {
+         "say": "l5_group_approach_a"
         },
         {
          "npc_anim": {
@@ -4445,7 +4841,13 @@
          }
         },
         {
-         "wait": 1.4
+         "wait": 0.6
+        },
+        {
+         "say": "l5_group_approach_b"
+        },
+        {
+         "wait": 0.4
         },
         {
          "say": "l5_sleep"
@@ -4471,14 +4873,11 @@
        ]
       }
      ],
-     "if": {
-      "not_flag": "l5_study_done"
-     },
-     "notes": "Checkpoint first; flags inside the script are presentation state only. A reload restarts the room and the scene cleanly (scripts are never saved)."
+     "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.'"
     }
    ],
    "exits": [],
-   "notes": "Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only). The exposure is scripted presentation: no Sanity change, no damage, no item use, no reward, no power. Ends once at \"Sleep\"."
+   "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."
   }
  ]
 }

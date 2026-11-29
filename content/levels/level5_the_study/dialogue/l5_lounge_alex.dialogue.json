@@ -1,0 +1,58 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_lounge_alex",
+ "title": "Lounge: quiet aftermath",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "not_flag": "l5_lounge_reflection_seen"
+   },
+   "node": "think"
+  },
+  {
+   "node": "quiet"
+  }
+ ],
+ "nodes": {
+  "think": {
+   "speaker": "evan_thought",
+   "lines": [
+    "Thinking about Mom's bad enough. Talking about her's worse.",
+    "Everyone lost somebody in the Fall. Doesn't make it any easier."
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_lounge_reflection_seen"
+    }
+   ],
+   "next": "@end"
+  },
+  "quiet": {
+   "speaker": "narrator",
+   "lines": [
+    "*Alex doesn't say anything. Neither does Evan.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 3: optional one-time reflection on talking to Alex again; afterwards a stage direction only (no new Alex dialogue)."
+}

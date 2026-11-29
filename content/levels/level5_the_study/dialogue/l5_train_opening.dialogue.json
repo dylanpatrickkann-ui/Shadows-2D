@@ -16,6 +16,10 @@
    "name": "",
    "character": "narrator"
   },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
   "emera": {
    "name": "Emera (phone)",
    "character": "emera"
@@ -28,126 +32,173 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "alex",
+   "speaker": "narrator",
    "lines": [
-    "You're totally sure about this, yo? I mean, it is a fuckton of cash, but..."
+    "*Alex hugs his board a little closer under his arm, head lolling lazily.*"
    ],
    "next": "n1"
   },
   "n1": {
-   "speaker": "evan",
+   "speaker": "alex",
    "lines": [
-    "You shouldn't have dosed up before coming with me."
+    "You're totally sure about this, yo? I mean, it is a fuckton of cash, but..."
    ],
    "next": "n2"
   },
   "n2": {
-   "speaker": "alex",
+   "speaker": "evan",
    "lines": [
-    "Shit, man, I thought it'd calm me down."
+    "You shouldn't have dosed up before coming with me."
    ],
    "next": "n3"
   },
   "n3": {
-   "speaker": "evan",
+   "speaker": "alex",
    "lines": [
-    "Dopehead."
+    "Shit, man, I thought it'd calm me down."
    ],
    "next": "n4"
   },
   "n4": {
-   "speaker": "alex",
+   "speaker": "evan",
    "lines": [
-    "Takes one to know one."
+    "Dopehead."
    ],
    "next": "n5"
   },
   "n5": {
-   "speaker": "narrator",
+   "speaker": "alex",
    "lines": [
-    "*Evan's phone rings.*"
+    "Takes one to know one."
    ],
    "next": "n6"
   },
   "n6": {
-   "speaker": "evan",
+   "speaker": "narrator",
    "lines": [
-    "Are you fucking serious...?",
-    "Hello?"
+    "*Evan's phone rings.*"
    ],
    "next": "n7"
   },
   "n7": {
-   "speaker": "emera",
+   "speaker": "evan",
    "lines": [
-    "Evan?"
+    "Are you fucking serious...?"
    ],
    "next": "n8"
   },
   "n8": {
-   "speaker": "evan",
+   "speaker": "narrator",
    "lines": [
-    "Yeah."
+    "*Evan considers letting it ring, then answers.*"
    ],
    "next": "n9"
   },
   "n9": {
-   "speaker": "emera",
+   "speaker": "evan",
    "lines": [
-    "How are...? Look, we need to talk. I know you... that we..."
+    "Hello?"
    ],
    "next": "n10"
   },
   "n10": {
-   "speaker": "evan",
+   "speaker": "emera",
    "lines": [
-    "Please don't do this."
+    "Evan?"
    ],
    "next": "n11"
   },
   "n11": {
-   "speaker": "emera",
+   "speaker": "evan",
    "lines": [
-    "We need to. You know we do."
+    "Yeah."
    ],
    "next": "n12"
   },
   "n12": {
-   "speaker": "evan",
+   "speaker": "emera",
    "lines": [
-    "Fine. Can I get back to you? I'm kind of in the middle of something."
+    "How are...?"
    ],
    "next": "n13"
   },
   "n13": {
-   "speaker": "emera",
+   "speaker": "narrator",
    "lines": [
-    "You'd better call me back, Brewer."
+    "*She trails off.*"
    ],
    "next": "n14"
   },
   "n14": {
-   "speaker": "evan",
+   "speaker": "emera",
    "lines": [
-    "I will. Once I'm done.",
-    "Take care of yourself."
+    "Look, we need to talk. I know you... that we..."
    ],
    "next": "n15"
   },
   "n15": {
-   "speaker": "emera",
+   "speaker": "evan",
    "lines": [
-    "You, too."
+    "Please don't do this."
    ],
    "next": "n16"
   },
   "n16": {
+   "speaker": "emera",
+   "lines": [
+    "We need to. You know we do."
+   ],
+   "next": "n17"
+  },
+  "n17": {
+   "speaker": "evan",
+   "lines": [
+    "Fine. Can I get back to you? I'm kind of in the middle of something."
+   ],
+   "next": "n18"
+  },
+  "n18": {
+   "speaker": "emera",
+   "lines": [
+    "You'd better call me back, Brewer."
+   ],
+   "next": "n19"
+  },
+  "n19": {
+   "speaker": "evan",
+   "lines": [
+    "I will. Once I'm done."
+   ],
+   "next": "n20"
+  },
+  "n20": {
    "speaker": "narrator",
    "lines": [
-    "*Evan hangs up. Alex noticed. He doesn't say anything.*"
+    "*A brief pause.*"
+   ],
+   "next": "n21"
+  },
+  "n21": {
+   "speaker": "evan",
+   "lines": [
+    "Take care of yourself."
+   ],
+   "next": "n22"
+  },
+  "n22": {
+   "speaker": "emera",
+   "lines": [
+    "You, too."
+   ],
+   "next": "n23"
+  },
+  "n23": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan hangs up. Alex watches from the corner of his eye but says nothing.*"
    ],
    "next": "@end"
   }
  },
- "notes": "Excerpt lines verbatim (LEVEL5_SCENE_PLAN.md section 1). Narration lines are stage directions (adaptation). Linear: no choice can skip the call. Emera is offscreen; the speaker label marks the phone."
+ "notes": "Source: design/dialogues/level5_the_study_air_train.md (authoritative; edit there, then re-run tools/layout_level5.py). Sections 1-2, unbranched. Emera is a remote speaker (label marks the phone); never spawned."
 }

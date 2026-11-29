@@ -1,6 +1,6 @@
 # Level 5 — The Study: Evan's private interview
 
-Status: author-approved for implementation (2026-11-29); not yet verified integrated. This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_new_innsmouth.md. Source: supplied novel excerpt. Direct manuscript dialogue is preserved at the wristband, Cassandra Brewer and waiver beats; opening questions, player response branches and transition staging are proposed adaptations. Choices affect Evan's manner of answering, not canonical medical history, statistics, qualification or outcome. Do not invent exact quantities, diagnoses, school/work history, or legal guarantees beyond the excerpt.
+Status: author-approved for implementation (2026-11-29); integrated 2026-11-29 (`content/levels/level5_the_study/dialogue/`, via `tools/layout_level5.py`; deviations listed in `design/levels/level5_the_study.md`). This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_new_innsmouth.md. Source: supplied novel excerpt. Direct manuscript dialogue is preserved at the wristband, Cassandra Brewer and waiver beats; opening questions, player response branches and transition staging are proposed adaptations. Choices affect Evan's manner of answering, not canonical medical history, statistics, qualification or outcome. Do not invent exact quantities, diagnoses, school/work history, or legal guarantees beyond the excerpt.
 
 ## 1. Routine questions
 

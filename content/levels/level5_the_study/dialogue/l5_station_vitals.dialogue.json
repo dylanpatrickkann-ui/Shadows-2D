@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.dialogue/1",
  "id": "l5_station_vitals",
- "title": "Vitals",
+ "title": "Tests: vitals",
  "level": "level5_the_study",
  "speakers": {
   "evan": {
@@ -16,8 +16,12 @@
    "name": "",
    "character": "narrator"
   },
+  "evan_thought": {
+   "name": "Evan (thinking)",
+   "character": "evan"
+  },
   "nurse": {
-   "name": "Nurse",
+   "name": "Doctor",
    "character": "nurse"
   }
  },
@@ -29,29 +33,137 @@
    "node": "done"
   },
   {
-   "node": "run"
+   "node": "n0"
   }
  ],
  "nodes": {
-  "run": {
+  "n0": {
    "speaker": "narrator",
    "lines": [
-    "*Cuff, clip, cold stethoscope. The nurse types numbers Evan can't read upside down.*"
+    "*Evan sits on the examination table. The doctor finishes taking his blood pressure and reviews the readings.*"
    ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "nurse",
+   "lines": [
+    "Excellent. Do you exercise regularly?"
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "evan",
+   "lines": [
+    "Yeah. Pretty much every day."
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "nurse",
+   "lines": [
+    "It shows. You're in very good shape."
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "alex",
+   "lines": [
+    "Dude practically lives at the gym."
+   ],
+   "next": "n5"
+  },
+  "n5": {
+   "speaker": "evan",
+   "lines": [
+    "You could come with me sometime."
+   ],
+   "next": "n6"
+  },
+  "n6": {
+   "speaker": "alex",
+   "lines": [
+    "Yeah, that ain't happening."
+   ],
+   "next": "n7"
+  },
+  "n7": {
+   "speaker": "narrator",
+   "lines": [
+    "*Alex takes Evan's place. The doctor checks his pulse.*"
+   ],
+   "next": "n8"
+  },
+  "n8": {
+   "speaker": "nurse",
+   "lines": [
+    "Your heart rate's a little elevated."
+   ],
+   "next": "n9"
+  },
+  "n9": {
+   "speaker": "alex",
+   "lines": [
+    "Probably my meds. They keep my raccoon brain from bouncing off the walls."
+   ],
+   "next": "n10"
+  },
+  "n10": {
+   "speaker": "narrator",
+   "lines": [
+    "*The doctor consults his medical chart.*"
+   ],
+   "next": "n11"
+  },
+  "n11": {
+   "speaker": "nurse",
+   "lines": [
+    "Ah, yes. Attention Disorder."
+   ],
+   "next": "n12"
+  },
+  "n12": {
+   "speaker": "alex",
+   "lines": [
+    "Yep..."
+   ],
+   "next": "n13"
+  },
+  "n13": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan suppresses a smile. Alex looks toward the opposite wall.*"
+   ],
+   "next": "n14"
+  },
+  "n14": {
+   "speaker": "nurse",
+   "lines": [
+    "Alright. Everything else looks fine."
+   ],
+   "next": "n15"
+  },
+  "n15": {
+   "speaker": "narrator",
+   "lines": [
+    "*She enters the readings into her terminal.*"
+   ],
+   "next": "@end",
    "effects": [
     {
      "set_flag": "l5_vitals_done"
+    },
+    {
+     "objective": "Proceed to blood sampling."
     }
-   ],
-   "next": "@end"
+   ]
   },
   "done": {
    "speaker": "nurse",
    "lines": [
-    "All done here."
+    "Alright. Everything else looks fine."
    ],
    "next": "@end"
   }
  },
- "notes": "Testing-wing station: compressed narration, no minigame, no reward (adaptation)."
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Expanded vitals beat (author-directed addition): linear; no measured values, drug or dose. Exam-table and pulse-check poses narrated (visual debt). Speaker label 'Doctor' on the reusable nurse actor."
 }
