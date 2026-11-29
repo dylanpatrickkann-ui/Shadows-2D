@@ -40,3 +40,12 @@ Strict black/red palette for this library; no purple or blue accents. Predatory 
 
 ### Integration
 Preserve raw source art and archive in the consolidated Level 5 handoff. Separate actual sprite crops from captions, arrows, borders and composite examples; inspect alpha, scale, animation continuity and actual frame counts. Maintain distinct shared/evan/alex tags and stable effect IDs. No new character powers, combat entities or actual Sanity mutation from scripted pre-Awakening study effects. Apply the red ichor rule independently of other shared effect colors. No flashing or mandatory intense distortion; respect accessibility controls. Source approval does not imply extraction, binary archival or runtime integration has occurred.
+
+
+## Elysian progress murals — reusable civic artwork (approved 2026-11-29)
+
+Approved source: `elysian_progress_mural_sprite_atlas.png` (asset ID `file_000000003dbc81f7ae86fcdb9795fd48`). Archive original unchanged during Level 5 handoff; extraction and runtime integration pending.
+
+Treat these blue, gold and ivory Art Deco mosaics, stone reliefs, medallions, friezes and decorative borders as a shared Haven civic art library, not New Innsmouth-exclusive scenery. Select and distribute them sparingly where appropriate across medical facilities, universities, research laboratories, government buildings, transit stations, public plazas, schools and industrial institutions. Match each mural's subject to its setting: medicine and care, scientific discovery, education, engineering, industry, transportation, astronomy and Elysian progress. Use them as environmental storytelling reflecting Haven's civic confidence in science, human achievement and progress. Avoid indiscriminate repetition or implying that every decorative symbol represents an established religious or political institution.
+
+Extract independent mural panels and trim modules at appropriate architectural scale; retain neutral base colors and apply existing room ambient and local lighting. Do not treat mosaics as intrinsically emissive. Use reusable asset IDs independent of Level 5.
