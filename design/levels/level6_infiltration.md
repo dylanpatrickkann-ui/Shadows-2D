@@ -8,7 +8,7 @@ See design/dialogues/interlude_01_blue_rose.md for the author's supplied dialogu
 
 ## Proposed gameplay identity
 
-Rose's initial mission emphasizes observation, preparation and precision. No player supernatural abilities proposed for this segment. Avoid equating stealth with continuous crouching: the staff pass creates an opportunity for access-based social stealth in ordinary areas before more restricted areas.
+Rose's initial mission emphasizes observation, preparation and precision. Author-confirmed: Rose's attacks are disabled throughout this section. No player supernatural abilities proposed for this segment. Avoid equating stealth with continuous crouching: the staff pass creates an opportunity for access-based social stealth in ordinary areas before more restricted areas.
 
 ## Proposed reusable stealth systems (design only)
 
@@ -40,7 +40,7 @@ Next step: collaboratively design the original playable mission, establish the r
 
 A compact interconnected stealth sandbox, not a fixed corridor. Candidate progression: New Innsmouth Station; medical plaza staff-pass drop; hospital entrance; staff wing, service wing and administration as interconnected gameplay spaces; records department as the principal objective; mission conclusion. These are abstract game rooms, not a finalized hospital plan. Offer a small number of meaningful alternative paths rather than sprawling corridors.
 
-Rose's character-specific reconnaissance may highlight authored points of interest and relevant gameplay information; frame it as professional observation, not magick. Her movement is controlled and agile; combat, if any, should be subordinate to stealth. No new combat numbers or ability bindings approved.
+Rose's character-specific reconnaissance may highlight authored points of interest and relevant gameplay information; frame it as professional observation, not magick. Her movement is controlled and agile; player attacks are disabled for this section. Stealth, movement, Lockpick and ordinary interactions provide the solutions. No new combat numbers or ability bindings approved.
 
 Optional environmental storytelling candidates: internal correspondence, patient-record discrepancies, research budgets, restricted department references, staff conversations showing that ordinary employees are unaware of the Project. Required evidence advances the narrative; optional discoveries add texture. No specific revelation is canon until reviewed. Depict a legitimate functioning hospital that conceals the Project, rather than a universally sinister institution. Keep mechanics fictional, readable, forgiving and useful in later levels.
 
@@ -70,3 +70,7 @@ ROSE: Perfect.
 Acquire Staff Pass (key item; reconcile ID and inventory policy with registry). Objective: Enter the hospital. No real-world access or lock details; abstract game permissions only. One-time acquisition, no duplicate reward after reload. Preserve pass for intended admission, with a separate progression flag if needed. Do not grant universal clearance. Rose's dialogue and item presentation are proposals, not manuscript text. No new art needed for the reused outdoor layout.
 
 Implementation pending: coordinate with Claude's Level 5 build, update layout generator and executable data together for Evan's observation; later build Rose's level with shared spatial layout and distinct story state. No executable files changed by this design update.
+
+## Attack restriction — author-confirmed (2026-11-29)
+
+Disable Rose's attacks for the infiltration section, including basic attacks and any offensive abilities that could bypass the restriction. Use the existing per-level player `disabled` mechanism (`attack`) and verify its actual coverage before integration; do not alter Rose's permanent character stats, skill trees or equipment. Lockpick remains available. No required combat, takedown or attack-based puzzles. Detection consequences and noncombat recovery remain open design decisions. Test that attack input cannot damage targets or circumvent stealth, while movement, utility and interaction remain functional. Scope the restriction to this section and restore normal capabilities when a subsequent level explicitly permits them. No runtime changes yet.
