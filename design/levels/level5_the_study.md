@@ -45,3 +45,25 @@ First develop train and campus design/art; then clinic rooms and dialogue; then 
 Acceptance: arrival and check-in lead to separate interview; Alex returns correctly; medical testing time compressed; group has 13 participants; white-haired and scarred men not prematurely named; final event occurs once, no player combat or powers; input locks and transitions cannot softlock; checkpoint/reload does not duplicate state/rewards; no payment actually granted in this passage; no item/Sanity change unless specifically approved. Existing levels unaffected. Validate and regression-test when implemented.
 
 Open author decisions: level title, exact time continuity, optional interaction density, train station/plaza geography, whether medical tests are walkable or montage, final visual effect intensity, and exact transition after Sleep. All numbers, room dimensions and runtime are provisional except the source participant count and quoted story details.
+
+## Implementation status (2026-11-29, first full pass)
+
+Playable end to end: title menu "Level 5: The Study" (engine level `study`, master `content/levels/level5_the_study/`,
+layout `tools/layout_level5.py`). Probes: `tests/regression/level5.js` (46 checks). Not author-playtested.
+
+| Room | Built from | Notes |
+|---|---|---|
+| `air_train` | train interior modules, 8 animated layers (city strips, industrial strip, airships) behind 3 masked windows | call is mandatory (script + linear dialogue); scenery eases to 0 over 7 s; doors unlock after `l5_train_arrived` |
+| `new_innsmouth_station` | station modules, parked exterior car, derived departures board (Haven names), night layer | stairs to the plaza |
+| `medical_plaza` | classical school modules (background), research annex, murals, trees, lamps, monument, drones (static props) | 2x camera (establishing shot); entrance exchange unlocks the annex |
+| `research_lobby` | clinic kit, reception desk, receptionist | check-in narration; Alex hidden while at his interview |
+| `interview_room` | clinic kit, workstation desk, physician candidate B | excerpt dialogue; waiver -> fade -> lounge |
+| `research_lounge` | clinic kit, armchairs | compressed wait, father exchange (`l5_reunited`) |
+| `testing_wing` | clinic kit + medical equipment, Aetheric analyzer (idle cyan -> active crimson), night window | four stations in any order: terminal + nurse/nurse/tech dialogues |
+| `group_testing` | clinic kit, 11 participants + Evan + Alex, attending doctor, Sadem, Xeras | scripted dose and exposure; ends once at "Sleep." |
+
+Decisions taken here (open to change): medical tests are short walkable stations (no montage screen); hours pass via
+narration; Evan stands (weak) before falling so the empty chair appears; Sadem "approaches" by a second placement under
+the intrusion darkness (no scripted NPC walking in the engine); impatient woman = participant_06; the phone call uses
+an "Emera (phone)" speaker label. Unsupported in the engine and not invented: NPC walk paths, emissive masks (lights use
+existing sources + glow), audio (whispers/muffle mixed but silent). Visual debt: `art/character_art_registry.json`.

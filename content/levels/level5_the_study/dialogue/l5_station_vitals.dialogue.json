@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_station_vitals",
+ "title": "Vitals",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "nurse": {
+   "name": "Nurse",
+   "character": "nurse"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "flag": "l5_vitals_done"
+   },
+   "node": "done"
+  },
+  {
+   "node": "run"
+  }
+ ],
+ "nodes": {
+  "run": {
+   "speaker": "narrator",
+   "lines": [
+    "*Cuff, clip, cold stethoscope. The nurse types numbers Evan can't read upside down.*"
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_vitals_done"
+    }
+   ],
+   "next": "@end"
+  },
+  "done": {
+   "speaker": "nurse",
+   "lines": [
+    "All done here."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Testing-wing station: compressed narration, no minigame, no reward (adaptation)."
+}

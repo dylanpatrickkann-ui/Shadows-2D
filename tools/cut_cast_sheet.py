@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Normalise several actors from several boards into ONE engine atlas (Level 5 cast; reusable for later scenes).
+
+    python tools/cut_cast_sheet.py art/requests/level5_cast.json
+
+Manifest (shadows2d.cast_sheet/1):
+  "atlas", "library", "meta_id" (entry written to art/atlases/prototype/atlas_meta.json), "cell", "ax", "ay", "cols"
+  "sources": {key: {"path", "matte": "magenta" | "border" (+ "tol") | "atlas" (copy cells of a live atlas, no scaling)}}
+  "characters": {char_id: {"source", "height" (engine px of the "reference" frame) | "scale", "reference",
+                 "status", "anchor": "base" | "rect", "notes",
+                 "frames": [{"name", "rect": [x, y, w, h]} | {"name", "cell": "<live frame>"} |
+                            {"name", "rect", "with_chair": {"chair": "<frame>", "of": "<seated frame>", "body_dx"}}],
+                 "anims": {anim: [frame names]}, "fps": {anim: n}}}
+Every character keeps its own scale (heights are authored per character: Xeras taller than the heroes, seated
+frames measured on the seated reference). "base" places the centroid of the lowest rows on ax; "rect" keeps the
+crop's position inside its rect (aligned boards: chairs in seated composites never jump between frames).
+with_chair composes a floor pose with the empty chair standing exactly where the seated composite's chair was, so
+a collapse reveals one chair, never two. Frame names in the atlas are "<char>__<frame>"; the meta entry lists each
+character's anims (by atlas frame name), fps, ax/ay, status and notes. Source boards are only read.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cut_library_pieces import matte_magenta, matte_border, scale_img, anchor_x  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def crop(src, kind, rect, tol):
+    x, y, w, h = rect
+    sub = src[max(0, y - 3):y + h + 3, max(0, x - 3):x + w + 3]
+    rgb, alpha = (matte_magenta(sub) if kind == 'magenta' else matte_border(sub, tol))
+    ys, xs = np.nonzero(alpha)
+    if not len(ys):
+        raise SystemExit(f'empty crop {rect}')
+    off = (max(0, x - 3) + xs.min() - x, max(0, y - 3) + ys.max() + 1 - (y + h))   # left offset in rect, bottom gap (<=0)
+    rgba = np.dstack([rgb, alpha * 255])[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.uint8)
+    return Image.fromarray(rgba, 'RGBA'), off
+
+
+def main():
+    man = Path(sys.argv[1])
+    M = json.loads((ROOT / man).read_text())
+    cell, ax, ay, cols = M['cell'], M['ax'], M['ay'], M['cols']
+    meta_p = ROOT / 'art/atlases/prototype/atlas_meta.json'
+    meta = json.loads(meta_p.read_text())
+    srcs = {}
+    for k, s in M['sources'].items():
+        if s['matte'] == 'atlas':
+            srcs[k] = (s, Image.open(ROOT / 'art/atlases/prototype' / meta[s['meta']]['src']).convert('RGBA'))
+        else:
+            srcs[k] = (s, np.asarray(Image.open(ROOT / s['path']).convert('RGB')).astype(np.int16))
+    tiles, names, report, chars = [], [], [], {}
+    for cid, C in M['characters'].items():
+        S, src = srcs[C['source']]
+        raw = {}
+        if S['matte'] != 'atlas':
+            for f in C['frames']:
+                raw[f['name']] = crop(src, S['matte'], f['rect'], S.get('tol', 14))
+            ref = raw[C['reference']][0]
+            s = C.get('scale') or C['height'] / ref.height
+        for f in C['frames']:
+            if f.get('emit') is False:
+                continue
+            c = Image.new('RGBA', (cell, cell))
+            if S['matte'] == 'atlas':
+                m = meta[S['meta']]
+                i = m['names'].index(f['cell'])
+                t = src.crop(((i % m['cols']) * m['cell'], (i // m['cols']) * m['cell'], (i % m['cols'] + 1) * m['cell'], (i // m['cols'] + 1) * m['cell']))
+                c.paste(t, (ax - m['ax'], ay - m['ay']), t)
+                w = h = None
+            else:
+                im0, off = raw[f['name']]
+                im = scale_img(im0, s)
+                if f.get('anchor_override', C.get('anchor')) == 'rect' and 'with_chair' not in f:
+                    px = int(round(ax - f['rect'][2] * s / 2 + off[0] * s))
+                    py = int(round(ay - im.height + off[1] * s))
+                else:
+                    px, py = int(round(ax - anchor_x(im, 'base'))), ay - im.height
+                if 'with_chair' in f:            # floor pose + the empty chair where the seated chair stood
+                    W = f['with_chair']
+                    chair = scale_img(raw[W['chair']][0], s)
+                    seat_im0, seat_off = raw[W['of']]
+                    sx = int(round(ax - [q for q in C['frames'] if q['name'] == W['of']][0]['rect'][2] * s / 2 + seat_off[0] * s))
+                    c.paste(chair, (sx + int(W.get('chair_dx', 0)), ay - chair.height), chair)
+                    px = sx + int(round(chair.width * W.get('body_dx', .3)))
+                    py = ay - im.height + int(W.get('body_dy', 0))
+                if px < 0 or px + im.width > cell or py < 0:
+                    raise SystemExit(f'{cid}/{f["name"]} overflows the {cell}px cell (x {px}..{px + im.width}, y {py})')
+                c.paste(im, (px, py), im)
+                w, h = im.size
+            tiles.append(c)
+            names.append(f'{cid}__{f["name"]}')
+            report.append({'char': cid, 'name': f['name'], 'src': f.get('rect') or f.get('cell'), 'w': w, 'h': h})
+        chars[cid] = {'anims': {a: [f'{cid}__{n}' for n in fr] for a, fr in C['anims'].items()}, 'fps': C.get('fps', {}),
+                      'status': C.get('status', 'candidate'), 'source': S.get('path') or ('atlas:' + S['meta']), 'scale': None if S['matte'] == 'atlas' else round(s, 4)}
+        if C.get('hold_last'):
+            chars[cid]['hold_last'] = C['hold_last']
+        if C.get('no_mirror'):
+            chars[cid]['no_mirror'] = True
+    n = len(tiles)
+    atlas = Image.new('RGBA', (cols * cell, ((n + cols - 1) // cols) * cell))
+    for i, t in enumerate(tiles):
+        atlas.paste(t, ((i % cols) * cell, (i // cols) * cell))
+    atlas.save(ROOT / M['atlas'], optimize=True)
+    meta[M['meta_id']] = {'src': Path(M['atlas']).name, 'cell': cell, 'ax': ax, 'ay': ay, 'cols': cols, 'names': names, 'chars': chars,
+                          '_notes': f'GENERATED by tools/cut_cast_sheet.py from {man}'}
+    meta_p.write_text(json.dumps(meta, indent=2) + '\n')
+    lib = ROOT / M['library']
+    lib.mkdir(parents=True, exist_ok=True)
+    (lib / 'frames.json').write_text(json.dumps({'_notes': f'GENERATED by tools/cut_cast_sheet.py from {man}', 'frames': report}, indent=1) + '\n')
+    # review sheet: one row per character at 2x with Evan's idle0 for scale, baseline drawn
+    ev = Image.open(ROOT / 'art/atlases/prototype/evan_atlas.png').crop((0, 0, 112, 112))
+    rows = {}
+    for nm, t in zip(names, tiles):
+        rows.setdefault(nm.split('__')[0], []).append((nm.split('__')[1], t))
+    k = 2
+    wmax = max(len(r) for r in rows.values()) + 1
+    sheet = Image.new('RGB', (wmax * cell * k // 2 + 10, len(rows) * (cell * k // 2 + 16)), (70, 70, 82))
+    d = ImageDraw.Draw(sheet)
+    for j, (cid, r) in enumerate(rows.items()):
+        y0 = j * (cell * k // 2 + 16)
+        e = Image.new('RGBA', (cell, cell))
+        e.paste(ev, (ax - 56, ay - 108), ev)
+        for i, (nm, t) in enumerate([('evan ref', e)] + r):
+            tt = t.resize((cell * k // 2, cell * k // 2), Image.NEAREST)
+            sheet.paste(tt, (i * cell * k // 2, y0 + 14), tt)
+            d.text((i * cell * k // 2 + 2, y0 + 1), (cid + ' ' if i == 1 else '') + nm, fill=(255, 255, 200))
+        d.line([(0, y0 + 14 + ay * k // 2), (sheet.width, y0 + 14 + ay * k // 2)], fill=(255, 90, 90))
+    sheet.save(lib / 'preview_cast.png')
+    print(f'{n} frames, {len(chars)} actors -> {M["atlas"]} ({atlas.size[0]}x{atlas.size[1]})')
+
+
+if __name__ == '__main__':
+    main()

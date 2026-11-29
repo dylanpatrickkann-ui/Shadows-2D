@@ -159,6 +159,10 @@ INTRUSION = {**obj([], {
     "edge": {"enum": ["left", "right"]}, "at": FRAC, "alpha": FRAC, "scale": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
     "life_s": {"type": "number", "exclusiveMinimum": 0}, "attack_s": {"type": "number", "minimum": 0}, "release_s": {"type": "number", "minimum": 0},
     "drift": FINITE, "color": {"type": "string"}, "scope": {"enum": ["script", "room", "scene"]},
+    # Level 5: art intrusions from the Beyond libraries (level5_fx atlas). sprite = frame id; or pool (+ role) for a
+    # seeded pick: viewpoint = shared + the controlled hero's own pool (design/general_design_notes.md)
+    "sprite": ID, "pool": {"enum": ["shared", "evan", "alex", "viewpoint"]},
+    "role": {"enum": ["eye", "figure", "tendril", "creature", "mark", "geometry", "vista"]},
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 CUE = {**obj(["channels"], {
     "channels": CHANNEL_SET, "tint_color": COLOR,

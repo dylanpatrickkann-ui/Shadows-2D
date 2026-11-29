@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_station_samples",
+ "title": "Blood sample",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "orderly": {
+   "name": "Nurse",
+   "character": "orderly"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "flag": "l5_samples_done"
+   },
+   "node": "done"
+  },
+  {
+   "node": "run"
+  }
+ ],
+ "nodes": {
+  "run": {
+   "speaker": "narrator",
+   "lines": [
+    "*A quick pinch in the arm. A few vials, labelled and gone before he can look at them.*"
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_samples_done"
+    }
+   ],
+   "next": "@end"
+  },
+  "done": {
+   "speaker": "orderly",
+   "lines": [
+    "That's everything we need."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Testing-wing station: compressed narration, no minigame, no reward (adaptation)."
+}

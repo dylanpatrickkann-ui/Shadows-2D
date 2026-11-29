@@ -1,0 +1,144 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_interview",
+ "title": "Interview",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "interview_doctor": {
+   "name": "Doctor",
+   "character": "interview_doctor"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*Routine questions. How much ichor, how often, what it does to him. Other substances. Why he uses.*",
+    "*School, work, family. She writes it all down.*"
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Any other underlying psychological or medical illnesses?"
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "evan",
+   "lines": [
+    "I, uh..."
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan lowers his wristband. Three old scars. The doctor makes a note and says nothing.*"
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Your mother was Cassandra Brewer, correct?"
+   ],
+   "next": "n5"
+  },
+  "n5": {
+   "speaker": "evan",
+   "lines": [
+    "This is supposed to be anonymous."
+   ],
+   "next": "n6"
+  },
+  "n6": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Everything is confidential, I assure you. She was a medic, lost in the Fall, correct?"
+   ],
+   "next": "n7"
+  },
+  "n7": {
+   "speaker": "evan",
+   "lines": [
+    "Yeah, thanks for the reminder. I got a question. What are we doing for the study?"
+   ],
+   "next": "n8"
+  },
+  "n8": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "We want to study the effects of the ichor on subjects in real-time, so we'll medically administer dosages for you.",
+    "And we'll be monitoring your physical and psychological responses. Please just sign this waiver."
+   ],
+   "next": "n9"
+  },
+  "n9": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan skims the waiver. Anonymity guaranteed, as far as he can tell. He signs.*"
+   ],
+   "next": "n10"
+  },
+  "n10": {
+   "speaker": "interview_doctor",
+   "lines": [
+    "Excellent. Thank you."
+   ],
+   "next": "@end",
+   "effects": [
+    {
+     "set_flag": "l5_waiver_signed"
+    },
+    {
+     "script": [
+      {
+       "wait": 0.3
+      },
+      {
+       "fade": {
+        "to": 1,
+        "duration": 0.6
+       }
+      },
+      {
+       "wait": 0.7
+      },
+      {
+       "go": {
+        "room": "research_lounge",
+        "spawn": "from_interview"
+       }
+      },
+      {
+       "fade": {
+        "to": 0,
+        "duration": 0.8
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "notes": "Excerpt lines verbatim. Routine topics compressed as narration (no invented doses, diagnoses or answers). Wristband staging restrained, no close-up. Ends: flag l5_waiver_signed + cut to the lounge (node effects)."
+}

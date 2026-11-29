@@ -94,6 +94,18 @@ F8 in game opens the scenery/perception debug panel: `[` `]` speed -/+40, `\` st
 preview a Sanity band (presentation only), `-` `=` Sanity -/+10 (real resource), `9` `0` scripted cue intensity, `P`
 preview cue, `O` clear all, `M` reduce distortion (accessibility, remembered). Test level: `test_level5_systems`.
 
+## Level 5 additions (2026-11-29; all optional)
+- Intrusion art: `intrusion` (and cue `intrusions`) may name `"sprite"` (a frame of `level5_fx_atlas`) or `"pool"`
+  (`shared` | `evan` | `alex` | `viewpoint` = shared + the controlled hero's pool) with optional `"role"` (`eye`, `figure`,
+  `tendril`, `creature`, `mark`, `geometry`, `vista`); the frame is picked with the seeded perception RNG. Frames carry
+  their blend (`screen` for Evan's graphite pool, `lighter` for Alex's black/red pool). Absent = the code-drawn placeholders.
+- Cast atlas actors (`atlas_meta.json` entries with `"chars"`, written by `tools/cut_cast_sheet.py`): an NPC whose
+  `character` is a cast actor uses its anims (`npc_anim`, `anim`, `anim_states`), its own anchor, `hold_last` (anims that
+  stop on their last frame, e.g. collapses) and `no_mirror` (never flipped, e.g. Xeras).
+- Hero scene poses: script `{"pose": "<anim>"}` uses `<hero>_scene` cast anims when they exist (Level 5: `study_seat`,
+  `study_hold`, `study_drink`, `study_weak`, `study_fall`, `study_floor`); the hero atlases are untouched.
+- Name prompts over NPCs are hidden while a script runs.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 

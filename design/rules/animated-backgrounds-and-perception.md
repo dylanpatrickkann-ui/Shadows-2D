@@ -107,3 +107,11 @@ Measured (headless Chrome, software canvas): the animated train cabin (7 placeho
 
 Still open: art for scenery and intrusions; sound assets and an audio bus; whether actual Level 5 rooms keep motion across
 room changes (currently reset); reduce-motion option for scenery; final cue timings and channel values (all draft).
+
+## Level 5 integration (2026-11-29)
+Both systems are verified with real art in `level5_the_study`: the air-train uses 8 sprite layers (sky, distant/mid/near
+city strips, an occasional industrial strip, two airship drifts, trackside) behind three masked windows; the study uses
+level cues `l5_onset`, `l5_vista`, `l5_weakness`, `l5_intrusion` with sprite intrusions from the Beyond pools
+(`viewpoint` = shared + Evan for Evan's POV; Alex's pool never shown in his absence of POV). Measured (headless Chrome,
+software canvas, `tests/regression/level5.js` info): train room draw 0.5 ms median, group room (16 actors + perception
+layer) 0.6 ms. Still open: seam test of the painted strips at their wrap point by eye, audio bus, reduce-motion for scenery.

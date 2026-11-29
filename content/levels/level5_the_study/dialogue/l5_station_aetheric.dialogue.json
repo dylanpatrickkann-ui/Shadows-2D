@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_station_aetheric",
+ "title": "Aetheric analysis",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "lab_tech": {
+   "name": "Lab tech",
+   "character": "lab_tech"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "flag": "l5_aetheric_done"
+   },
+   "node": "done"
+  },
+  {
+   "node": "run"
+  }
+ ],
+ "nodes": {
+  "run": {
+   "speaker": "narrator",
+   "lines": [
+    "*Standard Aetheric analysis. The column hums and glows red while the tech watches the screens.*"
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_aetheric_done"
+    }
+   ],
+   "next": "@end"
+  },
+  "done": {
+   "speaker": "lab_tech",
+   "lines": [
+    "Analysis is logged. You're done."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "Testing-wing station: compressed narration, no minigame, no reward (adaptation)."
+}

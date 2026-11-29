@@ -1,0 +1,5449 @@
+{
+ "format": "shadows2d.art_extraction/1",
+ "id": "level5_extraction",
+ "_notes": "Crop map for the Level 5 The Study handoff (design/levels/level5_handoff/). Run: python tools/cut_library_pieces.py art/requests/level5_extraction.json. Rects are on the untouched boards in art/source/level5/ (provenance and hashes: art/source/level5/PROVENANCE.json). Sizes are world sizes in engine px (Alex = 66). Ids are generic and reusable (transport, station, campus, murals, clinic, medical equipment, drones); level placement lives in level data. world:false = library only.",
+ "library_notes": "design/levels/level5_handoff/ASSET_EXTRACTION.md",
+ "sheets": {
+  "ti": {
+   "path": "art/source/level5/transport/2026-11-29_air_train_interior_v1.png",
+   "matte": "border"
+  },
+  "tx": {
+   "path": "art/source/level5/transport/2026-11-29_air_train_exterior_v1.png",
+   "matte": "border"
+  },
+  "as": {
+   "path": "art/source/level5/transport/2026-11-29_airships_v1.png",
+   "matte": "border"
+  },
+  "st": {
+   "path": "art/source/level5/transport/2026-11-29_station_modules_v1.png",
+   "matte": "border"
+  },
+  "pl": {
+   "path": "art/source/level5/parallax/2026-11-29_haven_city_layers_v1.png",
+   "matte": "skyfill"
+  },
+  "px": {
+   "path": "art/source/level5/parallax/2026-11-29_haven_layers_expanded_v1.png",
+   "matte": "skyfill"
+  },
+  "pf": {
+   "path": "art/source/level5/parallax/2026-11-29_industrial_panorama_far_v1.png",
+   "matte": "alpha"
+  },
+  "ci": {
+   "path": "art/source/level5/campus/2026-11-29_classical_institutional_v1.png",
+   "matte": "border"
+  },
+  "ra": {
+   "path": "art/source/level5/campus/2026-11-29_research_annex_plaza_v1.png",
+   "matte": "border"
+  },
+  "dr": {
+   "path": "art/source/level5/campus/2026-11-29_civilian_drones_v1.png",
+   "matte": "border"
+  },
+  "mu": {
+   "path": "art/source/level5/campus/2026-11-29_elysian_civic_murals_v1.png",
+   "matte": "magenta"
+  },
+  "ca": {
+   "path": "art/source/level5/clinic/2026-11-29_clinical_architecture_v1.png",
+   "matte": "border"
+  },
+  "me": {
+   "path": "art/source/level5/clinic/2026-11-29_medical_equipment_crimson_v1.png",
+   "matte": "border"
+  },
+  "sc": {
+   "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+   "matte": "magenta"
+  },
+  "pt": {
+   "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+   "matte": "magenta"
+  }
+ },
+ "skipped": [
+  {
+   "file": "art/source/level5/transport/2026-11-29_air_train_interior_v1.png",
+   "reason": "complete-car composite view, airship and window-parallax example panels (composites); exterior sheet is the exterior authority"
+  },
+  {
+   "file": "art/source/level5/transport/2026-11-29_station_modules_v1.png",
+   "reason": "composite platform scene and variant thumbnails; departures text replaced (derived st_departures)"
+  },
+  {
+   "file": "art/source/level5/campus/*",
+   "reason": "composite day panoramas and variation thumbnails (day reference only); night comes from room lighting"
+  },
+  {
+   "file": "art/source/level5/campus/2026-11-29_institutional_interiors_v1.png",
+   "reason": "ornate academic interiors: archived for future Haven scenes, not the sterile study clinic; not cut this pass"
+  },
+  {
+   "file": "art/source/level5/campus/2026-11-29_civilian_drones_v1.png",
+   "reason": "only the six drone types are cut; the rest duplicates research_annex_plaza"
+  },
+  {
+   "file": "art/source/level5/clinic/2026-11-29_clinical_architecture_v1.png",
+   "reason": "specimen tanks not cut (sinister specimens reserved for later)"
+  },
+  {
+   "file": "art/source/level5/clinic/2026-11-29_medical_equipment_crimson_v1.png",
+   "reason": "room composites at the top are reference panels; only modules cut"
+  },
+  {
+   "file": "art/reference/level5_reference_only/2026-11-29_medical_equipment_purple_superseded_v1.png",
+   "reason": "superseded purple ichor: never extracted"
+  },
+  {
+   "file": "art/source/level5/supplementary/*",
+   "reason": "supplementary, not needed for Level 5; archived for later"
+  },
+  {
+   "file": "art/source/level5/beyond_*",
+   "reason": "cut by art/requests/level5_beyond_extraction.json (perception intrusion library)"
+  },
+  {
+   "file": "art/source/level5/medical_npcs/*, study/*, seated_civilians/*, character_bibles/*",
+   "reason": "actors: normalised by tools/cut_cast_sheet.py (art/requests/level5_cast.json)"
+  }
+ ],
+ "atlas": {
+  "png": "art/atlases/prototype/level5_kit_atlas.png",
+  "json": "art/atlases/prototype/level5_kit.json",
+  "im": 4,
+  "width": 2048
+ },
+ "library": "art/sheets/level5",
+ "pieces": [
+  {
+   "id": "train_wall_window",
+   "sheet": "ti",
+   "rect": [
+    22,
+    760,
+    127,
+    131
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 100
+   },
+   "scale_group": "trainwall",
+   "notes": "glass shows a baked view; rooms draw animated scenery over the glass rect (mask) so only the frame shows"
+  },
+  {
+   "id": "train_wall_solid",
+   "sheet": "ti",
+   "rect": [
+    151,
+    760,
+    126,
+    131
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "scale_group": "trainwall"
+  },
+  {
+   "id": "train_pillar",
+   "sheet": "ti",
+   "rect": [
+    288,
+    760,
+    46,
+    131
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "scale_group": "trainwall"
+  },
+  {
+   "id": "train_banner",
+   "sheet": "ti",
+   "rect": [
+    349,
+    761,
+    64,
+    128
+   ],
+   "class": "environment",
+   "role": "wall_decor",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 52
+   }
+  },
+  {
+   "id": "train_door_interior",
+   "sheet": "ti",
+   "rect": [
+    427,
+    760,
+    104,
+    130
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "scale_group": "trainwall"
+  },
+  {
+   "id": "train_end_section",
+   "sheet": "ti",
+   "rect": [
+    553,
+    792,
+    71,
+    184
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 110
+   }
+  },
+  {
+   "id": "train_floor",
+   "sheet": "ti",
+   "rect": [
+    23,
+    917,
+    129,
+    66
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 34
+   },
+   "matte": "none"
+  },
+  {
+   "id": "train_ceiling",
+   "sheet": "ti",
+   "rect": [
+    273,
+    916,
+    246,
+    67
+   ],
+   "class": "environment",
+   "role": "ceiling",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "train_bench_long",
+   "sheet": "ti",
+   "rect": [
+    670,
+    787,
+    134,
+    74
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 34
+   },
+   "scale_group": "trainbench"
+  },
+  {
+   "id": "train_bench_single",
+   "sheet": "ti",
+   "rect": [
+    818,
+    787,
+    55,
+    74
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "scale_group": "trainbench"
+  },
+  {
+   "id": "train_pole",
+   "sheet": "ti",
+   "rect": [
+    902,
+    750,
+    21,
+    112
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 96
+   }
+  },
+  {
+   "id": "train_strap",
+   "sheet": "ti",
+   "rect": [
+    949,
+    760,
+    29,
+    74
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 18
+   }
+  },
+  {
+   "id": "train_lamp",
+   "sheet": "ti",
+   "rect": [
+    1001,
+    772,
+    51,
+    89
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 22
+   },
+   "emissive": "warm"
+  },
+  {
+   "id": "train_info_display",
+   "sheet": "ti",
+   "rect": [
+    689,
+    921,
+    111,
+    46
+   ],
+   "class": "environment",
+   "role": "screen",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "w": 44
+   },
+   "emissive": "cyan"
+  },
+  {
+   "id": "train_poster",
+   "sheet": "ti",
+   "rect": [
+    851,
+    892,
+    61,
+    86
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "train_utility_panel",
+   "sheet": "ti",
+   "rect": [
+    977,
+    899,
+    40,
+    78
+   ],
+   "class": "environment",
+   "role": "fixture",
+   "tags": [
+    "transport",
+    "air_train",
+    "interior"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "air_train_car_exterior",
+   "sheet": "tx",
+   "rect": [
+    99,
+    4,
+    1250,
+    236
+   ],
+   "class": "vehicle",
+   "role": "vehicle",
+   "tags": [
+    "transport",
+    "air_train",
+    "exterior"
+   ],
+   "size": {
+    "h": 84
+   },
+   "notes": "canonical ivory/navy/brass car (exterior authority)"
+  },
+  {
+   "id": "airship_civic_large",
+   "sheet": "as",
+   "rect": [
+    16,
+    9,
+    528,
+    197
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 120
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_passenger",
+   "sheet": "as",
+   "rect": [
+    970,
+    412,
+    231,
+    116
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 60
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_freight",
+   "sheet": "as",
+   "rect": [
+    46,
+    553,
+    359,
+    114
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 90
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_utility",
+   "sheet": "as",
+   "rect": [
+    1195,
+    665,
+    221,
+    102
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 52
+   },
+   "tol": 18
+  },
+  {
+   "id": "aircraft_small_a",
+   "sheet": "as",
+   "rect": [
+    16,
+    788,
+    181,
+    77
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 28
+   },
+   "tol": 18
+  },
+  {
+   "id": "aircraft_small_b",
+   "sheet": "as",
+   "rect": [
+    414,
+    793,
+    149,
+    69
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 24
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_distant_a",
+   "sheet": "as",
+   "rect": [
+    16,
+    903,
+    137,
+    45
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 40
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_distant_b",
+   "sheet": "as",
+   "rect": [
+    482,
+    915,
+    104,
+    37
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 30
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_silhouette_a",
+   "sheet": "as",
+   "rect": [
+    15,
+    980,
+    197,
+    76
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 50
+   },
+   "tol": 18
+  },
+  {
+   "id": "airship_silhouette_b",
+   "sheet": "as",
+   "rect": [
+    388,
+    1005,
+    151,
+    40
+   ],
+   "class": "vehicle",
+   "role": "airship",
+   "tags": [
+    "transport",
+    "airship",
+    "parallax",
+    "no_collision"
+   ],
+   "size": {
+    "w": 38
+   },
+   "tol": 18
+  },
+  {
+   "id": "px_sky_night",
+   "sheet": "pl",
+   "rect": [
+    8,
+    90,
+    928,
+    114
+   ],
+   "class": "backdrop",
+   "role": "sky",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate"
+   ],
+   "size": {
+    "h": 72
+   },
+   "matte": "none",
+   "notes": "baked night sky strip (moon, clouds); travel 0"
+  },
+  {
+   "id": "px_city_distant",
+   "sheet": "pl",
+   "rect": [
+    8,
+    216,
+    928,
+    104
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate"
+   ],
+   "size": {
+    "h": 46
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_city_mid",
+   "sheet": "pl",
+   "rect": [
+    8,
+    330,
+    928,
+    112
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate"
+   ],
+   "size": {
+    "h": 48
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_city_near",
+   "sheet": "pl",
+   "rect": [
+    8,
+    452,
+    928,
+    116
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate"
+   ],
+   "size": {
+    "h": 50
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_transit_near",
+   "sheet": "pl",
+   "rect": [
+    8,
+    578,
+    928,
+    134
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate"
+   ],
+   "size": {
+    "h": 56
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_industrial_distant",
+   "sheet": "px",
+   "rect": [
+    240,
+    260,
+    800,
+    89
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate",
+    "industrial"
+   ],
+   "size": {
+    "h": 40
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_industrial_mid",
+   "sheet": "px",
+   "rect": [
+    240,
+    446,
+    800,
+    82
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "haven",
+    "night",
+    "tileable_candidate",
+    "industrial"
+   ],
+   "size": {
+    "h": 40
+   },
+   "tol": 9
+  },
+  {
+   "id": "px_industrial_panorama_far",
+   "sheet": "pf",
+   "rect": [
+    0,
+    0,
+    2172,
+    525
+   ],
+   "class": "backdrop",
+   "role": "parallax",
+   "tags": [
+    "parallax",
+    "industrial",
+    "composite_plane"
+   ],
+   "size": {
+    "h": 60
+   },
+   "notes": "composite plane, used as one layer; seams not guaranteed"
+  },
+  {
+   "id": "st_canopy",
+   "sheet": "st",
+   "rect": [
+    17,
+    528,
+    227,
+    103
+   ],
+   "class": "environment",
+   "role": "canopy",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 62
+   }
+  },
+  {
+   "id": "st_arch_lamp",
+   "sheet": "st",
+   "rect": [
+    319,
+    528,
+    94,
+    138
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 128
+   },
+   "scale_group": "starch"
+  },
+  {
+   "id": "st_arch_a",
+   "sheet": "st",
+   "rect": [
+    415,
+    528,
+    99,
+    138
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "starch"
+  },
+  {
+   "id": "st_arch_b",
+   "sheet": "st",
+   "rect": [
+    521,
+    528,
+    97,
+    138
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "starch"
+  },
+  {
+   "id": "st_pillar_lamp",
+   "sheet": "st",
+   "rect": [
+    618,
+    528,
+    78,
+    138
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "starch"
+  },
+  {
+   "id": "st_wall_lamp",
+   "sheet": "st",
+   "rect": [
+    18,
+    643,
+    94,
+    123
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 100
+   },
+   "scale_group": "stwall"
+  },
+  {
+   "id": "st_wall_marble",
+   "sheet": "st",
+   "rect": [
+    113,
+    643,
+    67,
+    122
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stwall"
+  },
+  {
+   "id": "st_wall_marble_lamp",
+   "sheet": "st",
+   "rect": [
+    182,
+    643,
+    71,
+    123
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stwall"
+  },
+  {
+   "id": "st_wall_upper",
+   "sheet": "st",
+   "rect": [
+    256,
+    643,
+    85,
+    77
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stwall"
+  },
+  {
+   "id": "st_railing_a",
+   "sheet": "st",
+   "rect": [
+    347,
+    675,
+    117,
+    45
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 26
+   },
+   "scale_group": "strail"
+  },
+  {
+   "id": "st_railing_b",
+   "sheet": "st",
+   "rect": [
+    468,
+    675,
+    117,
+    45
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "strail"
+  },
+  {
+   "id": "st_railing_c",
+   "sheet": "st",
+   "rect": [
+    590,
+    675,
+    106,
+    45
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "strail"
+  },
+  {
+   "id": "st_platform_edge_a",
+   "sheet": "st",
+   "rect": [
+    258,
+    726,
+    83,
+    44
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 22
+   },
+   "scale_group": "stedge"
+  },
+  {
+   "id": "st_platform_edge_b",
+   "sheet": "st",
+   "rect": [
+    349,
+    726,
+    114,
+    44
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stedge"
+  },
+  {
+   "id": "st_platform_edge_c",
+   "sheet": "st",
+   "rect": [
+    470,
+    726,
+    114,
+    44
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stedge"
+  },
+  {
+   "id": "st_platform_edge_d",
+   "sheet": "st",
+   "rect": [
+    591,
+    726,
+    103,
+    44
+   ],
+   "class": "environment",
+   "role": "platform",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stedge"
+  },
+  {
+   "id": "st_stairs",
+   "sheet": "st",
+   "rect": [
+    720,
+    527,
+    167,
+    105
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 72
+   }
+  },
+  {
+   "id": "st_elevator",
+   "sheet": "st",
+   "rect": [
+    905,
+    518,
+    94,
+    119
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 92
+   }
+  },
+  {
+   "id": "st_truss",
+   "sheet": "st",
+   "rect": [
+    1008,
+    524,
+    95,
+    113
+   ],
+   "class": "environment",
+   "role": "structure",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 92
+   }
+  },
+  {
+   "id": "st_platform_track",
+   "sheet": "st",
+   "rect": [
+    723,
+    675,
+    372,
+    59
+   ],
+   "class": "environment",
+   "role": "track",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "w": 300
+   }
+  },
+  {
+   "id": "st_bench",
+   "sheet": "st",
+   "rect": [
+    1127,
+    563,
+    111,
+    59
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 30
+   },
+   "scale_group": "stbench"
+  },
+  {
+   "id": "st_seat",
+   "sheet": "st",
+   "rect": [
+    1247,
+    563,
+    42,
+    59
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stbench"
+  },
+  {
+   "id": "st_planter",
+   "sheet": "st",
+   "rect": [
+    1297,
+    550,
+    96,
+    72
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 34
+   }
+  },
+  {
+   "id": "st_bin",
+   "sheet": "st",
+   "rect": [
+    1405,
+    555,
+    37,
+    67
+   ],
+   "class": "furniture",
+   "role": "bin",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "st_lamppost",
+   "sheet": "st",
+   "rect": [
+    1460,
+    519,
+    22,
+    105
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 92
+   },
+   "emissive": "warm"
+  },
+  {
+   "id": "st_wall_lantern",
+   "sheet": "st",
+   "rect": [
+    1486,
+    527,
+    37,
+    54
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 22
+   },
+   "emissive": "warm"
+  },
+  {
+   "id": "st_kiosk_ticket",
+   "sheet": "st",
+   "rect": [
+    1134,
+    642,
+    53,
+    97
+   ],
+   "class": "furniture",
+   "role": "kiosk",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 46
+   },
+   "scale_group": "stkiosk",
+   "emissive": "cyan"
+  },
+  {
+   "id": "st_vending",
+   "sheet": "st",
+   "rect": [
+    1203,
+    642,
+    61,
+    97
+   ],
+   "class": "furniture",
+   "role": "kiosk",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stkiosk",
+   "emissive": "cyan"
+  },
+  {
+   "id": "st_info_terminal",
+   "sheet": "st",
+   "rect": [
+    1282,
+    639,
+    43,
+    100
+   ],
+   "class": "furniture",
+   "role": "kiosk",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stkiosk",
+   "emissive": "cyan"
+  },
+  {
+   "id": "st_map_board",
+   "sheet": "st",
+   "rect": [
+    1340,
+    639,
+    130,
+    100
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stkiosk"
+  },
+  {
+   "id": "st_locker",
+   "sheet": "st",
+   "rect": [
+    1481,
+    639,
+    38,
+    100
+   ],
+   "class": "furniture",
+   "role": "kiosk",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "stkiosk"
+  },
+  {
+   "id": "st_sign_new_innsmouth",
+   "sheet": "st",
+   "rect": [
+    17,
+    825,
+    209,
+    137
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic",
+    "new_innsmouth"
+   ],
+   "size": {
+    "w": 84
+   }
+  },
+  {
+   "id": "st_signs_wayfinding",
+   "sheet": "st",
+   "rect": [
+    235,
+    831,
+    154,
+    144
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 50
+   }
+  },
+  {
+   "id": "st_departures_source",
+   "sheet": "st",
+   "rect": [
+    401,
+    823,
+    167,
+    147
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "world": false,
+   "notes": "original text names out-of-Haven stops; never placed"
+  },
+  {
+   "id": "st_departures",
+   "sheet": "st",
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 50
+   },
+   "derive": {
+    "from": "st_departures_source",
+    "op": "relabel",
+    "blank": [
+     [
+      13,
+      38,
+      80,
+      15
+     ],
+     [
+      13,
+      63,
+      80,
+      15
+     ],
+     [
+      13,
+      89,
+      80,
+      15
+     ],
+     [
+      13,
+      114,
+      82,
+      15
+     ]
+    ],
+    "lines": [
+     "ARKHAM PARK",
+     "MARKET ROW",
+     "CITY CENTRE",
+     "NOT IN SERVICE"
+    ],
+    "color": [
+     236,
+     226,
+     200
+    ]
+   },
+   "notes": "derived: destinations replaced with Haven names"
+  },
+  {
+   "id": "st_banner",
+   "sheet": "st",
+   "rect": [
+    577,
+    819,
+    73,
+    156
+   ],
+   "class": "decor",
+   "role": "banner",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 54
+   }
+  },
+  {
+   "id": "st_route_map",
+   "sheet": "st",
+   "rect": [
+    666,
+    831,
+    167,
+    123
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 44
+   }
+  },
+  {
+   "id": "st_icon_train",
+   "sheet": "st",
+   "rect": [
+    848,
+    822,
+    51,
+    51
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 12
+   },
+   "scale_group": "sticon"
+  },
+  {
+   "id": "st_icon_elevator",
+   "sheet": "st",
+   "rect": [
+    908,
+    822,
+    51,
+    50
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "scale_group": "sticon"
+  },
+  {
+   "id": "st_tile_a",
+   "sheet": "st",
+   "rect": [
+    1000,
+    820,
+    80,
+    83
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "st_tile_b",
+   "sheet": "st",
+   "rect": [
+    1085,
+    820,
+    81,
+    83
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "st_tile_c",
+   "sheet": "st",
+   "rect": [
+    1170,
+    820,
+    82,
+    83
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "st_tile_d",
+   "sheet": "st",
+   "rect": [
+    1000,
+    908,
+    80,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "st_tile_e",
+   "sheet": "st",
+   "rect": [
+    1085,
+    908,
+    81,
+    81
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "transport",
+    "station",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ci_facade_arch",
+   "sheet": "ci",
+   "rect": [
+    17,
+    416,
+    132,
+    173
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 84
+   },
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_facade_windows",
+   "sheet": "ci",
+   "rect": [
+    158,
+    430,
+    134,
+    159
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_facade_banner",
+   "sheet": "ci",
+   "rect": [
+    301,
+    425,
+    101,
+    165
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_arcade",
+   "sheet": "ci",
+   "rect": [
+    412,
+    430,
+    199,
+    157
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_facade_tall",
+   "sheet": "ci",
+   "rect": [
+    614,
+    417,
+    102,
+    172
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_entrance_door",
+   "sheet": "ci",
+   "rect": [
+    19,
+    631,
+    116,
+    128
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_entrance_arch",
+   "sheet": "ci",
+   "rect": [
+    141,
+    635,
+    96,
+    125
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_arch_open",
+   "sheet": "ci",
+   "rect": [
+    242,
+    629,
+    88,
+    131
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac",
+   "tol": 20
+  },
+  {
+   "id": "ci_dome",
+   "sheet": "ci",
+   "rect": [
+    744,
+    415,
+    176,
+    94
+   ],
+   "class": "environment",
+   "role": "roof",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 45
+   },
+   "scale_group": "cifac_roof",
+   "tol": 20
+  },
+  {
+   "id": "ci_roof_mansard",
+   "sheet": "ci",
+   "rect": [
+    747,
+    516,
+    177,
+    74
+   ],
+   "class": "environment",
+   "role": "roof",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac_roof",
+   "tol": 20
+  },
+  {
+   "id": "ci_roof_windows",
+   "sheet": "ci",
+   "rect": [
+    930,
+    505,
+    167,
+    82
+   ],
+   "class": "environment",
+   "role": "roof",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac_roof",
+   "tol": 20
+  },
+  {
+   "id": "ci_dome_small",
+   "sheet": "ci",
+   "rect": [
+    932,
+    425,
+    70,
+    68
+   ],
+   "class": "environment",
+   "role": "roof",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac_roof",
+   "tol": 20
+  },
+  {
+   "id": "ci_tower",
+   "sheet": "ci",
+   "rect": [
+    1104,
+    394,
+    76,
+    196
+   ],
+   "class": "environment",
+   "role": "roof",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "scale_group": "cifac_roof",
+   "tol": 20
+  },
+  {
+   "id": "ci_column",
+   "sheet": "ci",
+   "rect": [
+    451,
+    636,
+    38,
+    122
+   ],
+   "class": "environment",
+   "role": "column",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 60
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_stairs",
+   "sheet": "ci",
+   "rect": [
+    832,
+    623,
+    222,
+    133
+   ],
+   "class": "environment",
+   "role": "stairs",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 44
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_lamppost",
+   "sheet": "ci",
+   "rect": [
+    531,
+    800,
+    35,
+    174
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 92
+   },
+   "tol": 20,
+   "emissive": "warm"
+  },
+  {
+   "id": "ci_planter_hedge",
+   "sheet": "ci",
+   "rect": [
+    1055,
+    704,
+    125,
+    53
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 24
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_urn",
+   "sheet": "ci",
+   "rect": [
+    573,
+    805,
+    73,
+    85
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 30
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_info_board",
+   "sheet": "ci",
+   "rect": [
+    740,
+    803,
+    68,
+    170
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 58
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_banner",
+   "sheet": "ci",
+   "rect": [
+    816,
+    802,
+    66,
+    171
+   ],
+   "class": "decor",
+   "role": "banner",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 66
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_statue_scholar",
+   "sheet": "ci",
+   "rect": [
+    1017,
+    830,
+    91,
+    157
+   ],
+   "class": "decor",
+   "role": "statue",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 74
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_statue_caduceus",
+   "sheet": "ci",
+   "rect": [
+    1104,
+    812,
+    76,
+    175
+   ],
+   "class": "decor",
+   "role": "statue",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 84
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_bench",
+   "sheet": "ci",
+   "rect": [
+    432,
+    840,
+    92,
+    55
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 28
+   },
+   "tol": 20
+  },
+  {
+   "id": "ci_tile_stone",
+   "sheet": "ci",
+   "rect": [
+    20,
+    808,
+    89,
+    96
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ci_tile_diamond",
+   "sheet": "ci",
+   "rect": [
+    112,
+    807,
+    95,
+    97
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "classical",
+    "civic",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ra_annex_block",
+   "sheet": "ra",
+   "rect": [
+    24,
+    387,
+    192,
+    157
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 150
+   },
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_annex_module",
+   "sheet": "ra",
+   "rect": [
+    228,
+    387,
+    108,
+    157
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_annex_arch",
+   "sheet": "ra",
+   "rect": [
+    350,
+    388,
+    127,
+    88
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_annex_long",
+   "sheet": "ra",
+   "rect": [
+    489,
+    395,
+    191,
+    75
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_annex_low",
+   "sheet": "ra",
+   "rect": [
+    354,
+    486,
+    120,
+    59
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_annex_long_low",
+   "sheet": "ra",
+   "rect": [
+    489,
+    482,
+    191,
+    63
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20,
+   "emissive": "window"
+  },
+  {
+   "id": "ra_stone_pier",
+   "sheet": "ra",
+   "rect": [
+    692,
+    382,
+    85,
+    163
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20
+  },
+  {
+   "id": "ra_connector",
+   "sheet": "ra",
+   "rect": [
+    814,
+    398,
+    204,
+    65
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20
+  },
+  {
+   "id": "ra_connector_low",
+   "sheet": "ra",
+   "rect": [
+    816,
+    464,
+    202,
+    85
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20
+  },
+  {
+   "id": "ra_stone_arch",
+   "sheet": "ra",
+   "rect": [
+    1027,
+    385,
+    122,
+    122
+   ],
+   "class": "environment",
+   "role": "facade",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "raannex",
+   "tol": 20
+  },
+  {
+   "id": "ra_lamppost",
+   "sheet": "ra",
+   "rect": [
+    763,
+    585,
+    59,
+    176
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 96
+   },
+   "tol": 20,
+   "emissive": "warm"
+  },
+  {
+   "id": "ra_banners",
+   "sheet": "ra",
+   "rect": [
+    838,
+    588,
+    96,
+    172
+   ],
+   "class": "decor",
+   "role": "banner",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 72
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_screen_kiosk",
+   "sheet": "ra",
+   "rect": [
+    961,
+    588,
+    68,
+    173
+   ],
+   "class": "furniture",
+   "role": "kiosk",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 64
+   },
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "ra_wayfinding",
+   "sheet": "ra",
+   "rect": [
+    1065,
+    600,
+    130,
+    160
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 56
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_bench_a",
+   "sheet": "ra",
+   "rect": [
+    454,
+    615,
+    91,
+    49
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 26
+   },
+   "scale_group": "rabench",
+   "tol": 20
+  },
+  {
+   "id": "ra_bench_b",
+   "sheet": "ra",
+   "rect": [
+    562,
+    615,
+    85,
+    49
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "rabench",
+   "tol": 20
+  },
+  {
+   "id": "ra_bench_c",
+   "sheet": "ra",
+   "rect": [
+    662,
+    616,
+    81,
+    49
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "scale_group": "rabench",
+   "tol": 20
+  },
+  {
+   "id": "ra_urn_flowers",
+   "sheet": "ra",
+   "rect": [
+    449,
+    675,
+    81,
+    87
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 30
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_planter",
+   "sheet": "ra",
+   "rect": [
+    537,
+    680,
+    109,
+    81
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 28
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_bin",
+   "sheet": "ra",
+   "rect": [
+    658,
+    682,
+    46,
+    79
+   ],
+   "class": "furniture",
+   "role": "bin",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 24
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_bollard",
+   "sheet": "ra",
+   "rect": [
+    826,
+    698,
+    29,
+    62
+   ],
+   "class": "environment",
+   "role": "bollard",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 18
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_tree_blossom",
+   "sheet": "ra",
+   "rect": [
+    25,
+    812,
+    152,
+    128
+   ],
+   "class": "decor",
+   "role": "tree",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic",
+    "vegetation"
+   ],
+   "size": {
+    "h": 104
+   },
+   "tol": 20,
+   "notes": "tree only; flowerbed below excluded"
+  },
+  {
+   "id": "ra_tree_green",
+   "sheet": "ra",
+   "rect": [
+    180,
+    815,
+    96,
+    150
+   ],
+   "class": "decor",
+   "role": "tree",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic",
+    "vegetation"
+   ],
+   "size": {
+    "h": 108
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_cypress",
+   "sheet": "ra",
+   "rect": [
+    316,
+    812,
+    46,
+    150
+   ],
+   "class": "decor",
+   "role": "tree",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic",
+    "vegetation"
+   ],
+   "size": {
+    "h": 100
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_flowerbed",
+   "sheet": "ra",
+   "rect": [
+    368,
+    940,
+    130,
+    48
+   ],
+   "class": "decor",
+   "role": "planter",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic",
+    "vegetation"
+   ],
+   "size": {
+    "h": 18
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_monument_sign",
+   "sheet": "ra",
+   "rect": [
+    523,
+    833,
+    293,
+    153
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic",
+    "new_innsmouth"
+   ],
+   "size": {
+    "w": 130
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_armillary",
+   "sheet": "ra",
+   "rect": [
+    801,
+    807,
+    107,
+    178
+   ],
+   "class": "decor",
+   "role": "statue",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 78
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_helix",
+   "sheet": "ra",
+   "rect": [
+    915,
+    808,
+    72,
+    177
+   ],
+   "class": "decor",
+   "role": "statue",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 78
+   },
+   "tol": 20
+  },
+  {
+   "id": "ra_tile_plaza",
+   "sheet": "ra",
+   "rect": [
+    17,
+    596,
+    85,
+    85
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ra_tile_diamond",
+   "sheet": "ra",
+   "rect": [
+    106,
+    596,
+    86,
+    86
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ra_tile_grid",
+   "sheet": "ra",
+   "rect": [
+    197,
+    596,
+    78,
+    87
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "ra_tile_grass",
+   "sheet": "ra",
+   "rect": [
+    17,
+    688,
+    87,
+    73
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "campus",
+    "research_annex",
+    "modern",
+    "haven_civic"
+   ],
+   "size": {
+    "h": 32
+   },
+   "matte": "none"
+  },
+  {
+   "id": "drone_courier",
+   "sheet": "dr",
+   "rect": [
+    866,
+    804,
+    112,
+    63
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 26
+   },
+   "tol": 20
+  },
+  {
+   "id": "drone_service",
+   "sheet": "dr",
+   "rect": [
+    1004,
+    809,
+    112,
+    49
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 26
+   },
+   "tol": 20
+  },
+  {
+   "id": "drone_security_orb",
+   "sheet": "dr",
+   "rect": [
+    1165,
+    802,
+    56,
+    54
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 14
+   },
+   "tol": 20
+  },
+  {
+   "id": "drone_assistant",
+   "sheet": "dr",
+   "rect": [
+    868,
+    908,
+    89,
+    45
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 22
+   },
+   "tol": 20
+  },
+  {
+   "id": "drone_cleaning",
+   "sheet": "dr",
+   "rect": [
+    1010,
+    908,
+    79,
+    46
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 20
+   },
+   "tol": 20
+  },
+  {
+   "id": "drone_research",
+   "sheet": "dr",
+   "rect": [
+    1137,
+    898,
+    92,
+    56
+   ],
+   "class": "vehicle",
+   "role": "drone",
+   "tags": [
+    "campus",
+    "drone",
+    "civilian",
+    "ambient",
+    "no_collision"
+   ],
+   "size": {
+    "w": 22
+   },
+   "tol": 20
+  },
+  {
+   "id": "mural_medicine",
+   "sheet": "mu",
+   "rect": [
+    24,
+    0,
+    654,
+    224
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine"
+   ],
+   "size": {
+    "w": 150
+   }
+  },
+  {
+   "id": "mural_science_industry",
+   "sheet": "mu",
+   "rect": [
+    695,
+    7,
+    538,
+    217
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "science",
+    "industry"
+   ],
+   "size": {
+    "w": 124
+   }
+  },
+  {
+   "id": "mural_astronomy",
+   "sheet": "mu",
+   "rect": [
+    12,
+    230,
+    600,
+    184
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "astronomy",
+    "education"
+   ],
+   "size": {
+    "w": 130
+   }
+  },
+  {
+   "id": "mural_rail_industry",
+   "sheet": "mu",
+   "rect": [
+    625,
+    231,
+    600,
+    184
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "transportation",
+    "engineering"
+   ],
+   "size": {
+    "w": 130
+   }
+  },
+  {
+   "id": "mural_care",
+   "sheet": "mu",
+   "rect": [
+    7,
+    431,
+    358,
+    180
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine",
+    "care"
+   ],
+   "size": {
+    "w": 84
+   }
+  },
+  {
+   "id": "mural_learning",
+   "sheet": "mu",
+   "rect": [
+    373,
+    431,
+    269,
+    178
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "education"
+   ],
+   "size": {
+    "w": 64
+   }
+  },
+  {
+   "id": "mural_aether_crystal",
+   "sheet": "mu",
+   "rect": [
+    651,
+    432,
+    255,
+    176
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "science"
+   ],
+   "size": {
+    "w": 60
+   }
+  },
+  {
+   "id": "mural_citizens",
+   "sheet": "mu",
+   "rect": [
+    916,
+    431,
+    295,
+    178
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "civic"
+   ],
+   "size": {
+    "w": 70
+   }
+  },
+  {
+   "id": "mural_pillar_caduceus",
+   "sheet": "mu",
+   "rect": [
+    1247,
+    7,
+    96,
+    398
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine"
+   ],
+   "size": {
+    "h": 100
+   }
+  },
+  {
+   "id": "mural_pillar_torch",
+   "sheet": "mu",
+   "rect": [
+    1352,
+    7,
+    91,
+    397
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "education"
+   ],
+   "size": {
+    "h": 100
+   }
+  },
+  {
+   "id": "mural_pillar_crystal",
+   "sheet": "mu",
+   "rect": [
+    1247,
+    416,
+    94,
+    378
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "science"
+   ],
+   "size": {
+    "h": 95
+   }
+  },
+  {
+   "id": "mural_pillar_astronomy",
+   "sheet": "mu",
+   "rect": [
+    1353,
+    416,
+    89,
+    378
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "astronomy"
+   ],
+   "size": {
+    "h": 95
+   }
+  },
+  {
+   "id": "mural_frieze_disciplines",
+   "sheet": "mu",
+   "rect": [
+    23,
+    615,
+    1188,
+    128
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine",
+    "science",
+    "engineering"
+   ],
+   "size": {
+    "w": 280
+   }
+  },
+  {
+   "id": "mural_frieze_transit",
+   "sheet": "mu",
+   "rect": [
+    22,
+    746,
+    1192,
+    77
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "transportation"
+   ],
+   "size": {
+    "w": 280
+   }
+  },
+  {
+   "id": "mural_band_care",
+   "sheet": "mu",
+   "rect": [
+    10,
+    830,
+    664,
+    72
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine"
+   ],
+   "size": {
+    "w": 150
+   }
+  },
+  {
+   "id": "mural_medallion_caduceus",
+   "sheet": "mu",
+   "rect": [
+    27,
+    912,
+    117,
+    113
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "medicine"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "mural_medallion_atom",
+   "sheet": "mu",
+   "rect": [
+    264,
+    915,
+    109,
+    106
+   ],
+   "class": "decor",
+   "role": "mural",
+   "tags": [
+    "mural",
+    "elysian_progress",
+    "civic",
+    "nonemissive",
+    "science"
+   ],
+   "size": {
+    "h": 22
+   }
+  },
+  {
+   "id": "clinic_wall_tile",
+   "sheet": "ca",
+   "rect": [
+    8,
+    7,
+    177,
+    147
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 100
+   },
+   "scale_group": "cawall",
+   "matte": "none"
+  },
+  {
+   "id": "clinic_wall_stripe",
+   "sheet": "ca",
+   "rect": [
+    193,
+    7,
+    176,
+    147
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "matte": "none"
+  },
+  {
+   "id": "clinic_wall_pillar",
+   "sheet": "ca",
+   "rect": [
+    376,
+    7,
+    172,
+    147
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "matte": "none"
+  },
+  {
+   "id": "clinic_wall_vent",
+   "sheet": "ca",
+   "rect": [
+    556,
+    7,
+    175,
+    147
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "matte": "none"
+  },
+  {
+   "id": "clinic_wall_panel",
+   "sheet": "ca",
+   "rect": [
+    739,
+    7,
+    175,
+    147
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "matte": "none"
+  },
+  {
+   "id": "clinic_pillar",
+   "sheet": "ca",
+   "rect": [
+    928,
+    7,
+    46,
+    145
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "tol": 10
+  },
+  {
+   "id": "clinic_pillar_light",
+   "sheet": "ca",
+   "rect": [
+    989,
+    7,
+    42,
+    145
+   ],
+   "class": "environment",
+   "role": "wall",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cawall",
+   "tol": 10,
+   "emissive": "cyan"
+  },
+  {
+   "id": "clinic_floor_tile",
+   "sheet": "ca",
+   "rect": [
+    8,
+    166,
+    177,
+    108
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 34
+   },
+   "matte": "none"
+  },
+  {
+   "id": "clinic_floor_tile_b",
+   "sheet": "ca",
+   "rect": [
+    192,
+    166,
+    176,
+    108
+   ],
+   "class": "material",
+   "role": "floor",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 34
+   },
+   "matte": "none"
+  },
+  {
+   "id": "clinic_window",
+   "sheet": "ca",
+   "rect": [
+    8,
+    286,
+    139,
+    171
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 86
+   },
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_window_double",
+   "sheet": "ca",
+   "rect": [
+    153,
+    286,
+    188,
+    171
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_partition_plant",
+   "sheet": "ca",
+   "rect": [
+    350,
+    286,
+    181,
+    171
+   ],
+   "class": "environment",
+   "role": "window",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_door_sliding",
+   "sheet": "ca",
+   "rect": [
+    544,
+    286,
+    226,
+    173
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_door_double",
+   "sheet": "ca",
+   "rect": [
+    782,
+    286,
+    186,
+    171
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_door",
+   "sheet": "ca",
+   "rect": [
+    983,
+    286,
+    95,
+    171
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_door_glass",
+   "sheet": "ca",
+   "rect": [
+    1099,
+    286,
+    82,
+    166
+   ],
+   "class": "environment",
+   "role": "door",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cadoor",
+   "tol": 10
+  },
+  {
+   "id": "clinic_ceiling_light",
+   "sheet": "ca",
+   "rect": [
+    233,
+    474,
+    160,
+    57
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 12
+   },
+   "tol": 10,
+   "emissive": "white"
+  },
+  {
+   "id": "clinic_pendant_light",
+   "sheet": "ca",
+   "rect": [
+    1261,
+    476,
+    113,
+    39
+   ],
+   "class": "environment",
+   "role": "light",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 10
+   },
+   "tol": 10,
+   "emissive": "white"
+  },
+  {
+   "id": "clinic_reception_desk",
+   "sheet": "ca",
+   "rect": [
+    8,
+    544,
+    274,
+    120
+   ],
+   "class": "furniture",
+   "role": "desk",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 120
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_reception_desk_b",
+   "sheet": "ca",
+   "rect": [
+    293,
+    565,
+    207,
+    97
+   ],
+   "class": "furniture",
+   "role": "desk",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 92
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_desk_workstation",
+   "sheet": "ca",
+   "rect": [
+    516,
+    544,
+    267,
+    118
+   ],
+   "class": "furniture",
+   "role": "desk",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 112
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_screen_helix",
+   "sheet": "ca",
+   "rect": [
+    1022,
+    551,
+    129,
+    81
+   ],
+   "class": "environment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 46
+   },
+   "tol": 10,
+   "emissive": "cyan"
+  },
+  {
+   "id": "clinic_screen_brain",
+   "sheet": "ca",
+   "rect": [
+    1160,
+    550,
+    125,
+    82
+   ],
+   "class": "environment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 46
+   },
+   "tol": 10,
+   "emissive": "cyan"
+  },
+  {
+   "id": "clinic_screen_scan",
+   "sheet": "ca",
+   "rect": [
+    1295,
+    551,
+    146,
+    81
+   ],
+   "class": "environment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 46
+   },
+   "tol": 10,
+   "emissive": "cyan"
+  },
+  {
+   "id": "clinic_chairs_3",
+   "sheet": "ca",
+   "rect": [
+    8,
+    692,
+    145,
+    72
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 30
+   },
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_chairs_2",
+   "sheet": "ca",
+   "rect": [
+    160,
+    693,
+    92,
+    71
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_chair",
+   "sheet": "ca",
+   "rect": [
+    261,
+    692,
+    67,
+    72
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_bench",
+   "sheet": "ca",
+   "rect": [
+    338,
+    718,
+    97,
+    43
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_armchair",
+   "sheet": "ca",
+   "rect": [
+    441,
+    692,
+    79,
+    69
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_side_table",
+   "sheet": "ca",
+   "rect": [
+    527,
+    721,
+    50,
+    43
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cachair",
+   "tol": 10
+  },
+  {
+   "id": "clinic_plant",
+   "sheet": "ca",
+   "rect": [
+    576,
+    677,
+    57,
+    87
+   ],
+   "class": "decor",
+   "role": "plant",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 34
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_exam_bed",
+   "sheet": "ca",
+   "rect": [
+    654,
+    682,
+    126,
+    83
+   ],
+   "class": "furniture",
+   "role": "bed",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 32
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_exam_chair",
+   "sheet": "ca",
+   "rect": [
+    800,
+    650,
+    92,
+    114
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 44
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_stool",
+   "sheet": "ca",
+   "rect": [
+    879,
+    705,
+    47,
+    60
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 22
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_iv_stand",
+   "sheet": "ca",
+   "rect": [
+    936,
+    666,
+    50,
+    99
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 52
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_vitals_cart",
+   "sheet": "ca",
+   "rect": [
+    992,
+    652,
+    59,
+    111
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 50
+   },
+   "tol": 10,
+   "emissive": "cyan"
+  },
+  {
+   "id": "clinic_cart",
+   "sheet": "ca",
+   "rect": [
+    1063,
+    676,
+    48,
+    87
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 36
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_curtain",
+   "sheet": "ca",
+   "rect": [
+    1127,
+    652,
+    71,
+    115
+   ],
+   "class": "environment",
+   "role": "partition",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 56
+   },
+   "scale_group": "cacurt",
+   "tol": 10
+  },
+  {
+   "id": "clinic_curtain_wide",
+   "sheet": "ca",
+   "rect": [
+    1205,
+    652,
+    152,
+    114
+   ],
+   "class": "environment",
+   "role": "partition",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cacurt",
+   "tol": 10
+  },
+  {
+   "id": "clinic_cabinet_glass",
+   "sheet": "ca",
+   "rect": [
+    15,
+    778,
+    109,
+    110
+   ],
+   "class": "furniture",
+   "role": "cabinet",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 50
+   },
+   "scale_group": "cacab",
+   "tol": 10
+  },
+  {
+   "id": "clinic_cabinet",
+   "sheet": "ca",
+   "rect": [
+    136,
+    778,
+    99,
+    109
+   ],
+   "class": "furniture",
+   "role": "cabinet",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cacab",
+   "tol": 10
+  },
+  {
+   "id": "clinic_drawers",
+   "sheet": "ca",
+   "rect": [
+    243,
+    778,
+    89,
+    107
+   ],
+   "class": "furniture",
+   "role": "cabinet",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cacab",
+   "tol": 10
+  },
+  {
+   "id": "clinic_shelf",
+   "sheet": "ca",
+   "rect": [
+    433,
+    778,
+    99,
+    112
+   ],
+   "class": "furniture",
+   "role": "cabinet",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cacab",
+   "tol": 10
+  },
+  {
+   "id": "clinic_sink_counter",
+   "sheet": "ca",
+   "rect": [
+    553,
+    779,
+    117,
+    109
+   ],
+   "class": "furniture",
+   "role": "cabinet",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "cacab",
+   "tol": 10
+  },
+  {
+   "id": "clinic_bin",
+   "sheet": "ca",
+   "rect": [
+    942,
+    796,
+    72,
+    92
+   ],
+   "class": "furniture",
+   "role": "bin",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 24
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_sign_facility",
+   "sheet": "ca",
+   "rect": [
+    15,
+    902,
+    169,
+    97
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "w": 70
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_sign_wayfinding",
+   "sheet": "ca",
+   "rect": [
+    196,
+    900,
+    141,
+    112
+   ],
+   "class": "decor",
+   "role": "sign",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 44
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_art_a",
+   "sheet": "ca",
+   "rect": [
+    486,
+    907,
+    76,
+    95
+   ],
+   "class": "decor",
+   "role": "art",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical",
+    "abstract_art"
+   ],
+   "size": {
+    "h": 34
+   },
+   "scale_group": "caart",
+   "tol": 10
+  },
+  {
+   "id": "clinic_art_b",
+   "sheet": "ca",
+   "rect": [
+    571,
+    907,
+    79,
+    95
+   ],
+   "class": "decor",
+   "role": "art",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical",
+    "abstract_art"
+   ],
+   "scale_group": "caart",
+   "tol": 10
+  },
+  {
+   "id": "clinic_art_c",
+   "sheet": "ca",
+   "rect": [
+    657,
+    906,
+    88,
+    98
+   ],
+   "class": "decor",
+   "role": "art",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical",
+    "abstract_art"
+   ],
+   "scale_group": "caart",
+   "tol": 10
+  },
+  {
+   "id": "clinic_poster_research",
+   "sheet": "ca",
+   "rect": [
+    780,
+    902,
+    72,
+    103
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 28
+   },
+   "scale_group": "caposter",
+   "tol": 10
+  },
+  {
+   "id": "clinic_poster_participants",
+   "sheet": "ca",
+   "rect": [
+    866,
+    902,
+    75,
+    103
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "caposter",
+   "tol": 10
+  },
+  {
+   "id": "clinic_poster_protocols",
+   "sheet": "ca",
+   "rect": [
+    953,
+    902,
+    69,
+    103
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "caposter",
+   "tol": 10
+  },
+  {
+   "id": "clinic_poster_biosafety",
+   "sheet": "ca",
+   "rect": [
+    1035,
+    902,
+    64,
+    103
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "caposter",
+   "tol": 10
+  },
+  {
+   "id": "clinic_poster_guidelines",
+   "sheet": "ca",
+   "rect": [
+    1112,
+    902,
+    62,
+    103
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "caposter",
+   "tol": 10
+  },
+  {
+   "id": "clinic_sanitizer",
+   "sheet": "ca",
+   "rect": [
+    1251,
+    929,
+    33,
+    62
+   ],
+   "class": "decor",
+   "role": "fixture",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 12
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_first_aid",
+   "sheet": "ca",
+   "rect": [
+    1374,
+    930,
+    53,
+    56
+   ],
+   "class": "decor",
+   "role": "fixture",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 12
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_plant_small",
+   "sheet": "ca",
+   "rect": [
+    11,
+    1007,
+    58,
+    75
+   ],
+   "class": "decor",
+   "role": "plant",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 26
+   },
+   "tol": 10
+  },
+  {
+   "id": "clinic_railing_glass",
+   "sheet": "ca",
+   "rect": [
+    589,
+    1025,
+    102,
+    59
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 28
+   },
+   "scale_group": "carail",
+   "tol": 10
+  },
+  {
+   "id": "clinic_railing_glass_long",
+   "sheet": "ca",
+   "rect": [
+    730,
+    1025,
+    212,
+    59
+   ],
+   "class": "environment",
+   "role": "railing",
+   "tags": [
+    "clinic",
+    "clinical",
+    "sterile",
+    "reusable_medical"
+   ],
+   "scale_group": "carail",
+   "tol": 10
+  },
+  {
+   "id": "med_monitor_vitals",
+   "sheet": "me",
+   "rect": [
+    711,
+    488,
+    109,
+    77
+   ],
+   "class": "equipment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 28
+   },
+   "scale_group": "memon",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_monitor_body",
+   "sheet": "me",
+   "rect": [
+    822,
+    488,
+    107,
+    77
+   ],
+   "class": "equipment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "memon",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_monitor_scan",
+   "sheet": "me",
+   "rect": [
+    935,
+    489,
+    76,
+    76
+   ],
+   "class": "equipment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "memon",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_monitor_helix",
+   "sheet": "me",
+   "rect": [
+    1014,
+    489,
+    91,
+    75
+   ],
+   "class": "equipment",
+   "role": "screen",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "memon",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "ichor_vial_rack",
+   "sheet": "me",
+   "rect": [
+    1127,
+    490,
+    62,
+    36
+   ],
+   "class": "equipment",
+   "role": "ichor",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 14
+   },
+   "tol": 20,
+   "emissive": "red"
+  },
+  {
+   "id": "ichor_case",
+   "sheet": "me",
+   "rect": [
+    1234,
+    491,
+    94,
+    77
+   ],
+   "class": "equipment",
+   "role": "ichor",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 24
+   },
+   "tol": 20,
+   "emissive": "red",
+   "notes": "metal case of labelled crimson vials (group room)"
+  },
+  {
+   "id": "ichor_canister",
+   "sheet": "me",
+   "rect": [
+    1332,
+    477,
+    42,
+    91
+   ],
+   "class": "equipment",
+   "role": "ichor",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 30
+   },
+   "tol": 20,
+   "emissive": "red"
+  },
+  {
+   "id": "ichor_rack_red",
+   "sheet": "me",
+   "rect": [
+    1241,
+    611,
+    78,
+    65
+   ],
+   "class": "equipment",
+   "role": "ichor",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 24
+   },
+   "tol": 20,
+   "emissive": "red"
+  },
+  {
+   "id": "ichor_fridge",
+   "sheet": "me",
+   "rect": [
+    560,
+    627,
+    71,
+    128
+   ],
+   "class": "equipment",
+   "role": "ichor",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 56
+   },
+   "tol": 20,
+   "emissive": "red"
+  },
+  {
+   "id": "med_microscope",
+   "sheet": "me",
+   "rect": [
+    11,
+    639,
+    67,
+    118
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_analyzer_a",
+   "sheet": "me",
+   "rect": [
+    84,
+    660,
+    70,
+    96
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_analyzer_b",
+   "sheet": "me",
+   "rect": [
+    167,
+    643,
+    69,
+    113
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_analyzer_large",
+   "sheet": "me",
+   "rect": [
+    248,
+    639,
+    107,
+    117
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 48
+   },
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_centrifuge_station",
+   "sheet": "me",
+   "rect": [
+    366,
+    644,
+    97,
+    112
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_sample_station",
+   "sheet": "me",
+   "rect": [
+    473,
+    641,
+    80,
+    115
+   ],
+   "class": "equipment",
+   "role": "medical",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "scale_group": "mesci",
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "aetheric_analyzer_idle",
+   "sheet": "me",
+   "rect": [
+    716,
+    605,
+    137,
+    134
+   ],
+   "class": "equipment",
+   "role": "analyzer",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "aetheric"
+   ],
+   "size": {
+    "h": 84
+   },
+   "pair": "aeth",
+   "align": "base",
+   "tol": 20,
+   "emissive": "cyan",
+   "notes": "state set: idle (cyan, powered), active (crimson, ichor analysis), offline"
+  },
+  {
+   "id": "aetheric_analyzer_active",
+   "sheet": "me",
+   "rect": [
+    861,
+    605,
+    134,
+    134
+   ],
+   "class": "equipment",
+   "role": "analyzer",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "aetheric"
+   ],
+   "pair": "aeth",
+   "align": "base",
+   "tol": 20,
+   "emissive": "red",
+   "notes": "state set: idle (cyan, powered), active (crimson, ichor analysis), offline"
+  },
+  {
+   "id": "aetheric_analyzer_offline",
+   "sheet": "me",
+   "rect": [
+    1003,
+    605,
+    126,
+    134
+   ],
+   "class": "equipment",
+   "role": "analyzer",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "aetheric"
+   ],
+   "pair": "aeth",
+   "align": "base",
+   "tol": 20,
+   "notes": "state set: idle (cyan, powered), active (crimson, ichor analysis), offline"
+  },
+  {
+   "id": "med_support_kiosk",
+   "sheet": "me",
+   "rect": [
+    1155,
+    619,
+    73,
+    129
+   ],
+   "class": "equipment",
+   "role": "kiosk",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 52
+   },
+   "tol": 20,
+   "emissive": "cyan"
+  },
+  {
+   "id": "med_clipboard",
+   "sheet": "me",
+   "rect": [
+    21,
+    803,
+    42,
+    52
+   ],
+   "class": "prop",
+   "role": "handheld",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 10
+   },
+   "tol": 20
+  },
+  {
+   "id": "med_tablet",
+   "sheet": "me",
+   "rect": [
+    69,
+    802,
+    39,
+    47
+   ],
+   "class": "prop",
+   "role": "handheld",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 9
+   },
+   "tol": 20
+  },
+  {
+   "id": "med_poster_ichor_trial",
+   "sheet": "me",
+   "rect": [
+    716,
+    800,
+    80,
+    137
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical",
+    "ichor",
+    "crimson"
+   ],
+   "size": {
+    "h": 34
+   },
+   "tol": 20
+  },
+  {
+   "id": "med_poster_school",
+   "sheet": "me",
+   "rect": [
+    389,
+    800,
+    78,
+    137
+   ],
+   "class": "decor",
+   "role": "poster",
+   "tags": [
+    "clinic",
+    "medical_equipment",
+    "reusable_medical"
+   ],
+   "size": {
+    "h": 34
+   },
+   "tol": 20
+  },
+  {
+   "id": "seat_single_navy",
+   "sheet": "sc",
+   "rect": [
+    70,
+    877,
+    97,
+    110
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "size": {
+    "h": 37
+   },
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_single_red",
+   "sheet": "sc",
+   "rect": [
+    227,
+    877,
+    95,
+    110
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_single_grey",
+   "sheet": "sc",
+   "rect": [
+    382,
+    877,
+    94,
+    109
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_double_navy",
+   "sheet": "sc",
+   "rect": [
+    524,
+    877,
+    156,
+    110
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_double_red",
+   "sheet": "sc",
+   "rect": [
+    747,
+    877,
+    176,
+    109
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_triple_navy",
+   "sheet": "sc",
+   "rect": [
+    991,
+    877,
+    228,
+    110
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "seat_bench_deco",
+   "sheet": "sc",
+   "rect": [
+    1283,
+    877,
+    195,
+    110
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "seating",
+    "civilian",
+    "transport",
+    "reusable"
+   ],
+   "scale_group": "civseat"
+  },
+  {
+   "id": "study_chair",
+   "sheet": "pt",
+   "rect": [
+    840,
+    1440,
+    94,
+    96
+   ],
+   "class": "furniture",
+   "role": "seat",
+   "tags": [
+    "clinic",
+    "study",
+    "seating"
+   ],
+   "size": {
+    "h": 35
+   },
+   "notes": "empty chair matching the participant seated composites (shown only when its sitter has left it)"
+  }
+ ]
+}

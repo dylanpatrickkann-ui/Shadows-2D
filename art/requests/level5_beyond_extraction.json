@@ -1,0 +1,1013 @@
+{
+ "format": "shadows2d.art_extraction/1",
+ "id": "level5_beyond_extraction",
+ "_notes": "Beyond hallucination libraries (design/general_design_notes.md): three pools, tagged per frame (\"pool\": shared | evan | alex) and by role (eye, figure, tendril, creature, mark, geometry, vista). Cosmetic presentation only (perception intrusions); never colliders, enemies or powers. Evan pool = luma matte (graphite/ink lines, soft alpha, drawn with screen blend); Alex pool = glow matte (black/red only, additive). Run: python tools/cut_library_pieces.py art/requests/level5_beyond_extraction.json",
+ "library_notes": "design/general_design_notes.md (Beyond hallucination libraries)",
+ "sheets": {
+  "bse": {
+   "path": "art/source/level5/beyond_shared/2026-11-29_eyes_figures_tendrils_skitter_v1.png",
+   "matte": "alpha"
+  },
+  "bru": {
+   "path": "art/source/level5/beyond_shared/2026-11-29_runes_and_animated_forms_v1.png",
+   "matte": "alpha"
+  },
+  "bev": {
+   "path": "art/source/level5/beyond_evan/2026-11-29_sketched_hallucinations_v1.png",
+   "matte": "luma"
+  },
+  "bax": {
+   "path": "art/source/level5/beyond_alex/2026-11-29_predatory_hallucinations_v1.png",
+   "matte": "glow"
+  }
+ },
+ "skipped": [
+  {
+   "file": "art/source/level5/beyond_*",
+   "reason": "animation-loop strips, composite \"examples in context\" panels, labels and notes are not cut; frames above are single poses"
+  },
+  {
+   "file": "art/source/level5/beyond_shared/2026-11-29_sigils_and_distortion_v1.png",
+   "reason": "archived; distortion overlays not needed while the prototype uses canvas overlays"
+  },
+  {
+   "file": "art/reference/level5_reference_only/2026-11-29_beyond_initial_v1.png",
+   "reason": "superseded by the categorised libraries"
+  }
+ ],
+ "atlas": {
+  "png": "art/atlases/prototype/level5_fx_atlas.png",
+  "json": "art/atlases/prototype/level5_fx.json",
+  "im": 5,
+  "width": 1024
+ },
+ "library": "art/sheets/level5_beyond",
+ "pieces": [
+  {
+   "id": "bey_eye_crimson",
+   "sheet": "bse",
+   "rect": [
+    44,
+    13,
+    195,
+    124
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "shared",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 40
+   }
+  },
+  {
+   "id": "bey_eye_cluster",
+   "sheet": "bse",
+   "rect": [
+    11,
+    142,
+    169,
+    117
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "shared",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 44
+   }
+  },
+  {
+   "id": "bey_eye_lidded",
+   "sheet": "bse",
+   "rect": [
+    889,
+    28,
+    225,
+    91
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "shared",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 30
+   }
+  },
+  {
+   "id": "bey_watcher",
+   "sheet": "bse",
+   "rect": [
+    15,
+    279,
+    95,
+    214
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "shared",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 110
+   }
+  },
+  {
+   "id": "bey_shadow_humanoid",
+   "sheet": "bse",
+   "rect": [
+    233,
+    293,
+    142,
+    195
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "shared",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 104
+   }
+  },
+  {
+   "id": "bey_shroud",
+   "sheet": "bse",
+   "rect": [
+    1208,
+    273,
+    230,
+    206
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "shared",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 110
+   }
+  },
+  {
+   "id": "bey_tendril_curl",
+   "sheet": "bse",
+   "rect": [
+    692,
+    601,
+    196,
+    131
+   ],
+   "class": "effect",
+   "role": "tendril",
+   "pool": "shared",
+   "kind": "tendril",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 64
+   }
+  },
+  {
+   "id": "bey_tendril_reach",
+   "sheet": "bse",
+   "rect": [
+    256,
+    603,
+    138,
+    115
+   ],
+   "class": "effect",
+   "role": "tendril",
+   "pool": "shared",
+   "kind": "tendril",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 58
+   }
+  },
+  {
+   "id": "bey_tendril_low",
+   "sheet": "bse",
+   "rect": [
+    402,
+    728,
+    181,
+    104
+   ],
+   "class": "effect",
+   "role": "tendril",
+   "pool": "shared",
+   "kind": "tendril",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 52
+   }
+  },
+  {
+   "id": "bey_tendril_mass",
+   "sheet": "bse",
+   "rect": [
+    1027,
+    593,
+    411,
+    253
+   ],
+   "class": "effect",
+   "role": "tendril",
+   "pool": "shared",
+   "kind": "tendril",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 120
+   }
+  },
+  {
+   "id": "bey_skitter_a",
+   "sheet": "bse",
+   "rect": [
+    430,
+    870,
+    99,
+    56
+   ],
+   "class": "effect",
+   "role": "creature",
+   "pool": "shared",
+   "kind": "creature",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 18
+   }
+  },
+  {
+   "id": "bey_skitter_b",
+   "sheet": "bse",
+   "rect": [
+    986,
+    863,
+    134,
+    64
+   ],
+   "class": "effect",
+   "role": "creature",
+   "pool": "shared",
+   "kind": "creature",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 20
+   }
+  },
+  {
+   "id": "bey_glyph_a",
+   "sheet": "bru",
+   "rect": [
+    486,
+    79,
+    101,
+    106
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "shared",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "bey_glyph_b",
+   "sheet": "bru",
+   "rect": [
+    699,
+    77,
+    92,
+    108
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "shared",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 26
+   }
+  },
+  {
+   "id": "bey_glyph_c",
+   "sheet": "bru",
+   "rect": [
+    944,
+    91,
+    108,
+    94
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "shared",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 24
+   }
+  },
+  {
+   "id": "bey_rune_figure",
+   "sheet": "bru",
+   "rect": [
+    1290,
+    216,
+    95,
+    127
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "shared",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "shared"
+   ],
+   "size": {
+    "h": 60
+   }
+  },
+  {
+   "id": "evs_eye_a",
+   "sheet": "bev",
+   "rect": [
+    23,
+    92,
+    123,
+    77
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "evan",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 30
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_eye_b",
+   "sheet": "bev",
+   "rect": [
+    300,
+    92,
+    108,
+    77
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "evan",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 30
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_figure_a",
+   "sheet": "bev",
+   "rect": [
+    31,
+    207,
+    77,
+    108
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "evan",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 100
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_figure_b",
+   "sheet": "bev",
+   "rect": [
+    330,
+    207,
+    54,
+    108
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "evan",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 100
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_figure_smear",
+   "sheet": "bev",
+   "rect": [
+    392,
+    192,
+    115,
+    123
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "evan",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 104
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_geometry_triangle",
+   "sheet": "bev",
+   "rect": [
+    27,
+    351,
+    102,
+    89
+   ],
+   "class": "effect",
+   "role": "geometry",
+   "pool": "evan",
+   "kind": "geometry",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 44
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_geometry_cubes",
+   "sheet": "bev",
+   "rect": [
+    137,
+    348,
+    99,
+    99
+   ],
+   "class": "effect",
+   "role": "geometry",
+   "pool": "evan",
+   "kind": "geometry",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 44
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_stairs_a",
+   "sheet": "bev",
+   "rect": [
+    463,
+    334,
+    86,
+    113
+   ],
+   "class": "effect",
+   "role": "geometry",
+   "pool": "evan",
+   "kind": "geometry",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 52
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_stairs_b",
+   "sheet": "bev",
+   "rect": [
+    550,
+    339,
+    106,
+    108
+   ],
+   "class": "effect",
+   "role": "geometry",
+   "pool": "evan",
+   "kind": "geometry",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 52
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_arches",
+   "sheet": "bev",
+   "rect": [
+    669,
+    340,
+    97,
+    104
+   ],
+   "class": "effect",
+   "role": "geometry",
+   "pool": "evan",
+   "kind": "geometry",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 50
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_vista_architecture",
+   "sheet": "bev",
+   "rect": [
+    15,
+    480,
+    985,
+    96
+   ],
+   "class": "effect",
+   "role": "vista",
+   "pool": "evan",
+   "kind": "vista",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 120
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_creature",
+   "sheet": "bev",
+   "rect": [
+    24,
+    606,
+    118,
+    99
+   ],
+   "class": "effect",
+   "role": "creature",
+   "pool": "evan",
+   "kind": "creature",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 54
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_mark_a",
+   "sheet": "bev",
+   "rect": [
+    24,
+    742,
+    90,
+    78
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "evan",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 28
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "evs_mark_b",
+   "sheet": "bev",
+   "rect": [
+    117,
+    742,
+    78,
+    78
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "evan",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "evan",
+    "sketch"
+   ],
+   "size": {
+    "h": 28
+   },
+   "soft_alpha": true,
+   "blend": "screen"
+  },
+  {
+   "id": "axp_eyes_wolf",
+   "sheet": "bax",
+   "rect": [
+    26,
+    99,
+    162,
+    51
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "alex",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 26
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_eye_slit",
+   "sheet": "bax",
+   "rect": [
+    589,
+    89,
+    68,
+    68
+   ],
+   "class": "effect",
+   "role": "eye",
+   "pool": "alex",
+   "kind": "eye",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 30
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_wolf_a",
+   "sheet": "bax",
+   "rect": [
+    26,
+    201,
+    102,
+    92
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "alex",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 56
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_wolf_b",
+   "sheet": "bax",
+   "rect": [
+    401,
+    196,
+    145,
+    97
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "alex",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 56
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_antlered_a",
+   "sheet": "bax",
+   "rect": [
+    34,
+    324,
+    68,
+    94
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "alex",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 90
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_antlered_b",
+   "sheet": "bax",
+   "rect": [
+    435,
+    312,
+    94,
+    106
+   ],
+   "class": "effect",
+   "role": "figure",
+   "pool": "alex",
+   "kind": "figure",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 96
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_maw",
+   "sheet": "bax",
+   "rect": [
+    307,
+    457,
+    94,
+    63
+   ],
+   "class": "effect",
+   "role": "creature",
+   "pool": "alex",
+   "kind": "creature",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 30
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_tendril",
+   "sheet": "bax",
+   "rect": [
+    17,
+    572,
+    154,
+    60
+   ],
+   "class": "effect",
+   "role": "tendril",
+   "pool": "alex",
+   "kind": "tendril",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 40
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  },
+  {
+   "id": "axp_glyph",
+   "sheet": "bax",
+   "rect": [
+    43,
+    674,
+    51,
+    85
+   ],
+   "class": "effect",
+   "role": "mark",
+   "pool": "alex",
+   "kind": "mark",
+   "tags": [
+    "beyond",
+    "hallucination",
+    "cosmetic",
+    "alex",
+    "black_red"
+   ],
+   "size": {
+    "h": 28
+   },
+   "soft_alpha": true,
+   "blend": "lighter"
+  }
+ ]
+}

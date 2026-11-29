@@ -38,10 +38,11 @@ TOL = 14
 PAD = 4
 
 
-def load(path, cache={}):
-    if path not in cache:
-        cache[path] = np.asarray(Image.open(ROOT / path).convert('RGB')).astype(np.int16)
-    return cache[path]
+def load(path, cache={}, rgba=False):
+    k = (path, rgba)
+    if k not in cache:
+        cache[k] = np.asarray(Image.open(ROOT / path).convert('RGBA' if rgba else 'RGB')).astype(np.int16)
+    return cache[k]
 
 
 def matte_magenta(sub):
@@ -73,6 +74,63 @@ def matte_border(sub, tol=TOL):
     return sub, alpha
 
 
+def matte_skyfill(sub, tol=10):
+    """Painted parallax strips with a baked sky (Level 5): grow the sky from the top edge through neighbours that
+    differ by <= tol (follows the gradient, stops at building outlines), then keep only opaque parts that touch the
+    bottom edge (buildings stand on it; stars, moon and cloud specks inside the sky drop out)."""
+    h, w = sub.shape[:2]
+    sky = np.zeros((h, w), bool)
+    sky[0] = True
+    for y in range(1, h):
+        up = sky[y - 1] & (np.abs(sub[y] - sub[y - 1]).max(-1) <= tol)
+        row = up.copy()
+        for _ in range(2):                                   # spread sideways along the row
+            nb = np.zeros(w, bool)
+            nb[1:] |= row[:-1] & (np.abs(sub[y, 1:] - sub[y, :-1]).max(-1) <= tol)
+            nb[:-1] |= row[1:] & (np.abs(sub[y, :-1] - sub[y, 1:]).max(-1) <= tol)
+            row |= nb
+        sky[y] = row
+    alpha = ~sky
+    lab, n = ndi.label(alpha)
+    if n:
+        keep = set(np.unique(lab[-1])) - {0}
+        alpha = np.isin(lab, list(keep))
+    return sub, alpha
+
+
+def matte_alpha(sub):
+    """RGBA boards (Level 5 Beyond sheets): the board's own alpha, minus magenta-tinted fringe, despilled."""
+    rgb, a = sub[..., :3].copy(), sub[..., 3]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mag = np.minimum(r, b) - g
+    alpha = (a > 110) & ~((mag > 70) & (r > 150) & (b > 150))
+    spill = np.clip(mag - 25, 0, None)
+    rgb[..., 0] -= spill
+    rgb[..., 2] -= spill
+    return np.clip(rgb, 0, 255), alpha
+
+
+def matte_luma(sub):
+    """Light line art on a dark board (Evan's sketched hallucinations): alpha from brightness above the board,
+    soft (0..1 float); colour becomes the paper-white line colour. Use with "soft_alpha": true."""
+    rgb = sub[..., :3].astype(np.float32)
+    lum = rgb.mean(-1)
+    bgl = np.percentile(lum, 35)
+    a = np.clip((lum - bgl - 6) / 110, 0, 1)
+    return np.clip(rgb * 0 + np.array([232, 228, 218]), 0, 255).astype(np.int16), a
+
+
+def matte_glow(sub):
+    """Bright art on a black board (Alex's black/red hallucinations): soft alpha from the brightest channel above
+    the board, source colour kept (normalised up so faint pixels keep their hue). Use with "soft_alpha": true."""
+    rgb = sub[..., :3].astype(np.float32)
+    mx = rgb.max(-1)
+    bg = np.percentile(mx, 30)
+    a = np.clip((mx - bg - 8) / 120, 0, 1)
+    col = rgb / np.maximum(mx[..., None], 1) * np.maximum(mx[..., None], 140)
+    return np.clip(col, 0, 255).astype(np.int16), a
+
+
 def matte_none(sub):
     return sub, np.ones(sub.shape[:2], bool)
 
@@ -92,6 +150,8 @@ def derive(piece, full):
     so the body, footprint and base stay identical to the source piece (state swaps never move)."""
     d = piece['derive']
     src = np.asarray(full[d['from']]).copy()
+    if d['op'] == 'relabel':
+        return relabel(full[d['from']], d)
     if d['op'] != 'lid_fold':
         raise SystemExit(f"{piece['id']}: unknown derive op {d['op']}")
     h, w = src.shape[:2]
@@ -113,38 +173,72 @@ def derive(piece, full):
     return Image.fromarray(out, 'RGBA')
 
 
+def relabel(im, d):
+    """Replace generated board text (e.g. out-of-Haven destinations on a departures board): each "blank" rect
+    (x, y, w, h in full-resolution piece px) is filled with the colour sampled at its left edge, then "lines" of new
+    text are drawn there with PIL's bitmap font, scaled to the rect height. Source boards are untouched."""
+    from PIL import ImageFont
+    out = im.copy()
+    g = ImageDraw.Draw(out)
+    font = ImageFont.load_default()
+    for (x, y, w, h), text in zip(d['blank'], d['lines']):
+        col = out.getpixel((max(0, x - 1), y + h // 2))
+        g.rectangle([x, y, x + w - 1, y + h - 1], fill=col)
+        if not text:
+            continue
+        tw, th = g.textbbox((0, 0), text, font=font)[2:]
+        t = Image.new('RGBA', (tw + 2, th + 2))
+        ImageDraw.Draw(t).text((1, 0), text, font=font, fill=tuple(d.get('color', [236, 214, 150])) + (255,))
+        k = max(1, int((h * .8) // max(1, th)))
+        t = t.resize((t.width * k, t.height * k), Image.NEAREST)
+        if t.width > w:
+            t = t.resize((w, max(1, round(t.height * w / t.width))), Image.NEAREST)
+        out.paste(t, (x + 2, y + (h - t.height) // 2), t)
+    return out
+
+
 def cut(piece, sheets):
     sh = sheets[piece['sheet']]
-    a = load(sh['path'])
-    x, y, w, h = piece['rect']
-    x0, y0 = max(0, x - PAD), max(0, y - PAD)
-    sub = a[y0:y + h + PAD, x0:x + w + PAD]
     mode = piece.get('matte') or sh['matte']
-    rgb, alpha = matte_border(sub, piece.get('tol', TOL)) if mode == 'border' else {'magenta': matte_magenta, 'none': matte_none}[mode](sub)
+    a = load(sh['path'], rgba=mode == 'alpha')
+    x, y, w, h = piece['rect']
+    pad = 0 if mode in ('none', 'skyfill') else PAD
+    x0, y0 = max(0, x - pad), max(0, y - pad)
+    sub = a[y0:y + h + pad, x0:x + w + pad]
+    if mode == 'border':
+        rgb, alpha = matte_border(sub, piece.get('tol', TOL))
+    elif mode == 'skyfill':
+        rgb, alpha = matte_skyfill(sub, piece.get('tol', 10))
+    else:
+        rgb, alpha = {'magenta': matte_magenta, 'none': matte_none, 'alpha': matte_alpha, 'luma': matte_luma, 'glow': matte_glow}[mode](sub)
     if piece.get('knockout') == 'cool':
         alpha = knockout_cool(rgb, alpha)
     if mode == 'none':                            # exact rectangle, no padding
         rgb, alpha = rgb[y - y0:y - y0 + h, x - x0:x - x0 + w], alpha[y - y0:y - y0 + h, x - x0:x - x0 + w]
-    ys, xs = np.nonzero(alpha)
-    if not len(ys):
-        raise SystemExit(f"{piece['id']}: nothing left after matte removal")
-    rgb, alpha = rgb[ys.min():ys.max() + 1, xs.min():xs.max() + 1], alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    rgba = np.dstack([rgb, alpha * 255]).astype(np.uint8)
+    if mode == 'skyfill':                         # keep the full strip width so repeats tile at the authored period
+        ys = np.nonzero(alpha.any(1))[0]
+        rgb, alpha = rgb[ys.min():], alpha[ys.min():]
+    else:
+        ys, xs = np.nonzero(alpha > (0.08 if alpha.dtype != bool else 0))
+        if not len(ys):
+            raise SystemExit(f"{piece['id']}: nothing left after matte removal")
+        rgb, alpha = rgb[ys.min():ys.max() + 1, xs.min():xs.max() + 1], alpha[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    rgba = np.dstack([rgb, np.clip(alpha * 255, 0, 255)]).astype(np.uint8)
     im = Image.fromarray(rgba, 'RGBA')
     if piece.get('rotate'):
         im = im.rotate(piece['rotate'], expand=True)
     return im
 
 
-def scale_img(im, s):
+def scale_img(im, s, soft=False):
     w, h = max(1, round(im.width * s)), max(1, round(im.height * s))
     a = np.asarray(im).astype(np.float32) / 255
     pm = np.dstack([a[..., :3] * a[..., 3:4], a[..., 3:4]])
     chans = [np.asarray(Image.fromarray(pm[..., i]).resize((w, h), Image.BOX)) for i in range(4)]
     al = chans[3]
     rgb = np.dstack([np.where(al > 1e-4, c / np.maximum(al, 1e-4), 0) for c in chans[:3]])
-    hard = (al >= .5)
-    out = np.dstack([np.clip(rgb * 255, 0, 255), hard * 255]).astype(np.uint8)
+    hard = al if soft else (al >= .5)
+    out = np.dstack([np.clip(rgb * 255, 0, 255), np.clip(hard * 255, 0, 255)]).astype(np.uint8)
     return Image.fromarray(out, 'RGBA')
 
 
@@ -195,7 +289,7 @@ def main():
     world = {}
     for p in M['pieces']:
         if p.get('world', True):
-            world[p['id']] = scale_img(full[p['id']], scale[p['id']])
+            world[p['id']] = scale_img(full[p['id']], scale[p['id']], p.get('soft_alpha', False))
             if p.get('squash'):                    # floor decals seen at the oblique floor angle: height x squash
                 im = world[p['id']]
                 world[p['id']] = scale_img(full[p['id']].resize((full[p['id']].width, max(1, round(full[p['id']].height * p['squash']))), Image.BOX), scale[p['id']])
@@ -232,6 +326,7 @@ def main():
         p = pieces[i]
         frames[i] = {'x': pos[i][0], 'y': pos[i][1], 'w': world[i].width, 'h': world[i].height,
                      'role': p.get('role', 'prop'), 'im': A['im'],
+                     **{k: p[k] for k in ('pool', 'blend', 'emissive', 'kind') if k in p},
                      'src': ['derived:' + p['derive']['from']] if 'derive' in p else [Path(M['sheets'][p['sheet']]['path']).name] + p['rect']}
     (ROOT / A['json']).write_text(json.dumps({'_notes': f'GENERATED by tools/cut_library_pieces.py from {man_path}. Frames are native game size (scale 1), drawn bottom-centre.', 'frames': frames}, indent=1) + '\n')
 

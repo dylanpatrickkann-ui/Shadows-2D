@@ -1,0 +1,2652 @@
+{
+ "format": "shadows2d.cast_sheet/1",
+ "id": "level5_cast",
+ "_notes": "Level 5 actors in one atlas (design/levels/level5_handoff/). Run: python tools/cut_cast_sheet.py art/requests/level5_cast.json. Heights are engine px on each reference frame (Evan 68, Alex 66; Xeras 80). Statuses follow design/rules/character-art-lifecycle.md; provisional frames are tracked in art/character_art_registry.json.",
+ "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+ "library": "art/sheets/level5_cast",
+ "meta_id": "level5_cast",
+ "cell": 160,
+ "ax": 80,
+ "ay": 150,
+ "cols": 16,
+ "sources": {
+  "part": {
+   "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+   "matte": "magenta"
+  },
+  "evc": {
+   "path": "art/source/level5/study/2026-11-29_evan_study_candidate_v1.png",
+   "matte": "magenta"
+  },
+  "alc": {
+   "path": "art/source/level5/study/2026-11-29_alex_study_candidate_v1.png",
+   "matte": "border",
+   "tol": 26
+  },
+  "alex_live": {
+   "matte": "atlas",
+   "meta": "alex"
+  },
+  "sadem": {
+   "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
+   "matte": "border",
+   "tol": 22
+  },
+  "xeras": {
+   "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
+   "matte": "border",
+   "tol": 12
+  },
+  "docb": {
+   "path": "art/source/level5/medical_npcs/2026-11-29_physician_candidate_b_v1.png",
+   "matte": "border",
+   "tol": 22
+  },
+  "staff": {
+   "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+   "matte": "border",
+   "tol": 22
+  },
+  "civ": {
+   "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+   "matte": "magenta"
+  }
+ },
+ "characters": {
+  "participant_01": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "young man, curly hair, grey hoodie; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      2,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      2,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      2,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      2,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      773,
+      103,
+      207,
+      52
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_02": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "young woman, black bun, tank top; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      159,
+      150,
+      159
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      159,
+      150,
+      159
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      159,
+      150,
+      159
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      159,
+      150,
+      159
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      768,
+      272,
+      216,
+      45
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_03": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "young man, blond, grey hoodie; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      320,
+      150,
+      157
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      320,
+      150,
+      157
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      320,
+      150,
+      157
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      320,
+      150,
+      157
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      773,
+      426,
+      204,
+      50
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_04": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "young woman, curly hair, mustard jacket; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      479,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      479,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      479,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      479,
+      150,
+      155
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      777,
+      580,
+      205,
+      50
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_05": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "young man, glasses, plaid shirt; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      636,
+      150,
+      138
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      636,
+      150,
+      138
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      636,
+      150,
+      138
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      636,
+      150,
+      138
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      774,
+      726,
+      206,
+      47
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_06": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "impatient young woman (provisional assignment), pink hair; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      776,
+      150,
+      145
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      776,
+      150,
+      145
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      776,
+      150,
+      145
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      776,
+      150,
+      145
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      772,
+      865,
+      210,
+      53
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_07": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "man, braces and rolled sleeves; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      923,
+      150,
+      140
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      923,
+      150,
+      140
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      923,
+      150,
+      140
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      923,
+      150,
+      140
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      769,
+      1009,
+      212,
+      48
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_08": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "teen, dark hair, shorts; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      1065,
+      150,
+      120
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      1065,
+      150,
+      120
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      1065,
+      150,
+      120
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      1065,
+      150,
+      120
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      783,
+      1136,
+      171,
+      47
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_09": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "teen, auburn hair, grey hoodie; collapses to the floor",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      1187,
+      150,
+      122
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      1187,
+      150,
+      122
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      1187,
+      150,
+      122
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      1187,
+      150,
+      122
+     ]
+    },
+    {
+     "name": "chair",
+     "rect": [
+      840,
+      1440,
+      94,
+      96
+     ],
+     "emit": false
+    },
+    {
+     "name": "floor",
+     "rect": [
+      782,
+      1264,
+      195,
+      45
+     ],
+     "with_chair": {
+      "chair": "chair",
+      "of": "seat",
+      "body_dx": 0.35
+     }
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ],
+    "floor": [
+     "floor"
+    ]
+   }
+  },
+  "participant_10": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "elderly man, beard; loses consciousness seated",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      1311,
+      150,
+      118
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      1311,
+      150,
+      118
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      1311,
+      150,
+      118
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      1311,
+      150,
+      118
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ]
+   }
+  },
+  "participant_11": {
+   "source": "part",
+   "scale": 0.36,
+   "reference": "seat",
+   "anchor": "rect",
+   "status": "approved_source",
+   "notes": "elderly woman, cardigan; loses consciousness seated",
+   "frames": [
+    {
+     "name": "seat",
+     "rect": [
+      55,
+      1431,
+      150,
+      105
+     ]
+    },
+    {
+     "name": "hold",
+     "rect": [
+      245,
+      1431,
+      150,
+      105
+     ]
+    },
+    {
+     "name": "drink",
+     "rect": [
+      435,
+      1431,
+      150,
+      105
+     ]
+    },
+    {
+     "name": "slump",
+     "rect": [
+      605,
+      1431,
+      150,
+      105
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat"
+    ],
+    "seat": [
+     "seat"
+    ],
+    "hold": [
+     "hold"
+    ],
+    "drink": [
+     "drink"
+    ],
+    "slump": [
+     "slump"
+    ]
+   }
+  },
+  "evan_scene": {
+   "source": "evc",
+   "height": 68,
+   "reference": "weak0",
+   "anchor": "rect",
+   "status": "provisional_alpha",
+   "notes": "Evan study poses, PROVISIONAL Alpha visual debt: candidate hair/outfit differ from the Bible (spiky blond, brown jacket, light jeans); hero atlas untouched. Additive scene poses only.",
+   "frames": [
+    {
+     "name": "seat0",
+     "rect": [
+      80,
+      5,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "seat1",
+     "rect": [
+      305,
+      5,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "seat2",
+     "rect": [
+      535,
+      5,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "seat3",
+     "rect": [
+      760,
+      5,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "hold0",
+     "rect": [
+      80,
+      219,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "hold1",
+     "rect": [
+      305,
+      219,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "hold2",
+     "rect": [
+      535,
+      219,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "hold3",
+     "rect": [
+      760,
+      219,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "drink0",
+     "rect": [
+      80,
+      433,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "drink1",
+     "rect": [
+      305,
+      433,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "drink2",
+     "rect": [
+      535,
+      433,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "drink3",
+     "rect": [
+      760,
+      433,
+      215,
+      200
+     ]
+    },
+    {
+     "name": "weak0",
+     "rect": [
+      105,
+      648,
+      105,
+      245
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "weak1",
+     "rect": [
+      327,
+      659,
+      113,
+      236
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "weak2",
+     "rect": [
+      531,
+      663,
+      190,
+      232
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "weak3",
+     "rect": [
+      735,
+      668,
+      211,
+      227
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall0",
+     "rect": [
+      3,
+      900,
+      190,
+      215
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall1",
+     "rect": [
+      192,
+      925,
+      171,
+      173
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall2",
+     "rect": [
+      379,
+      953,
+      174,
+      143
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall3",
+     "rect": [
+      570,
+      964,
+      171,
+      125
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall4",
+     "rect": [
+      758,
+      999,
+      195,
+      90
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "fall5",
+     "rect": [
+      966,
+      1026,
+      231,
+      64
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "floor0",
+     "rect": [
+      34,
+      1209,
+      259,
+      63
+     ],
+     "anchor_override": "base"
+    },
+    {
+     "name": "floor1",
+     "rect": [
+      347,
+      1211,
+      283,
+      61
+     ],
+     "anchor_override": "base"
+    }
+   ],
+   "anims": {
+    "study_seat": [
+     "seat0",
+     "seat1",
+     "seat2",
+     "seat3"
+    ],
+    "study_hold": [
+     "hold0",
+     "hold1",
+     "hold2",
+     "hold3"
+    ],
+    "study_drink": [
+     "drink0",
+     "drink1",
+     "drink2",
+     "drink3"
+    ],
+    "study_weak": [
+     "weak0",
+     "weak1",
+     "weak2",
+     "weak3"
+    ],
+    "study_fall": [
+     "fall0",
+     "fall1",
+     "fall2",
+     "fall3",
+     "fall4",
+     "fall5"
+    ],
+    "study_floor": [
+     "floor0",
+     "floor1"
+    ]
+   },
+   "fps": {
+    "study_seat": 1.5,
+    "study_hold": 3,
+    "study_drink": 2.5,
+    "study_weak": 2,
+    "study_fall": 5,
+    "study_floor": 0.8
+   },
+   "hold_last": [
+    "study_hold",
+    "study_drink",
+    "study_weak",
+    "study_fall"
+   ]
+  },
+  "alex_companion": {
+   "source": "alex_live",
+   "status": "integrated",
+   "notes": "Alex as Evan's companion NPC: cells copied unchanged from the live alex_atlas (no carry-board frame exists yet: visual debt)",
+   "frames": [
+    {
+     "name": "idle0",
+     "cell": "idle0"
+    },
+    {
+     "name": "idle1",
+     "cell": "idle1"
+    },
+    {
+     "name": "idle2",
+     "cell": "idle2"
+    },
+    {
+     "name": "idle3",
+     "cell": "idle3"
+    },
+    {
+     "name": "idle4",
+     "cell": "idle4"
+    },
+    {
+     "name": "idle5",
+     "cell": "idle5"
+    },
+    {
+     "name": "idle6",
+     "cell": "idle6"
+    },
+    {
+     "name": "walk0",
+     "cell": "walk0"
+    },
+    {
+     "name": "walk1",
+     "cell": "walk1"
+    },
+    {
+     "name": "walk2",
+     "cell": "walk2"
+    },
+    {
+     "name": "walk3",
+     "cell": "walk3"
+    },
+    {
+     "name": "walk4",
+     "cell": "walk4"
+    },
+    {
+     "name": "walk5",
+     "cell": "walk5"
+    },
+    {
+     "name": "walk6",
+     "cell": "walk6"
+    },
+    {
+     "name": "walk7",
+     "cell": "walk7"
+    },
+    {
+     "name": "talk",
+     "cell": "talk"
+    },
+    {
+     "name": "interact",
+     "cell": "interact"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "talk": [
+     "talk",
+     "idle0"
+    ],
+    "interact": [
+     "interact"
+    ]
+   },
+   "fps": {
+    "idle": 5,
+    "walk": 10,
+    "talk": 3
+   }
+  },
+  "alex_study": {
+   "source": "alc",
+   "height": 56,
+   "reference": "seat0",
+   "anchor": "base",
+   "status": "provisional_alpha",
+   "notes": "Alex seated/collapse subset accepted by the author for Alpha only (dark wooden chair differs from the grey study chairs; resolution lower than the board, upscaled). Dark-haired Evan, effects, labels and dossier on this board are NOT extracted.",
+   "frames": [
+    {
+     "name": "seat0",
+     "rect": [
+      592,
+      661,
+      54,
+      84
+     ]
+    },
+    {
+     "name": "seat1",
+     "rect": [
+      654,
+      661,
+      41,
+      84
+     ]
+    },
+    {
+     "name": "seat2",
+     "rect": [
+      707,
+      664,
+      40,
+      81
+     ]
+    },
+    {
+     "name": "seat3",
+     "rect": [
+      759,
+      677,
+      43,
+      67
+     ]
+    },
+    {
+     "name": "slump0",
+     "rect": [
+      339,
+      794,
+      51,
+      87
+     ]
+    },
+    {
+     "name": "slump1",
+     "rect": [
+      401,
+      794,
+      53,
+      86
+     ]
+    },
+    {
+     "name": "slump2",
+     "rect": [
+      464,
+      795,
+      49,
+      85
+     ]
+    },
+    {
+     "name": "slump3",
+     "rect": [
+      527,
+      803,
+      76,
+      77
+     ]
+    },
+    {
+     "name": "floor0",
+     "rect": [
+      635,
+      823,
+      110,
+      44
+     ]
+    },
+    {
+     "name": "floor1",
+     "rect": [
+      752,
+      816,
+      132,
+      43
+     ]
+    },
+    {
+     "name": "floor2",
+     "rect": [
+      896,
+      814,
+      112,
+      44
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "seat0",
+     "seat0",
+     "seat1"
+    ],
+    "seat": [
+     "seat0",
+     "seat0",
+     "seat1"
+    ],
+    "seat_wait": [
+     "seat2",
+     "seat3"
+    ],
+    "slump": [
+     "slump0",
+     "slump1",
+     "slump2",
+     "slump3"
+    ],
+    "floor": [
+     "floor0",
+     "floor1",
+     "floor2"
+    ]
+   },
+   "fps": {
+    "idle": 0.7,
+    "seat": 0.7,
+    "seat_wait": 0.5,
+    "slump": 1.6,
+    "floor": 0.6
+   },
+   "hold_last": [
+    "slump"
+   ]
+  },
+  "sadem": {
+   "source": "sadem",
+   "height": 70,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "canonical_reference",
+   "no_mirror": false,
+   "notes": "Canonical Bible art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png. Player-facing label: \"White-haired doctor\".",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      794,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      906,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      1015,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "idle3",
+     "rect": [
+      1128,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "idle4",
+     "rect": [
+      1239,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "idle5",
+     "rect": [
+      1351,
+      14,
+      52,
+      108
+     ]
+    },
+    {
+     "name": "talk0",
+     "rect": [
+      788,
+      325,
+      50,
+      110
+     ]
+    },
+    {
+     "name": "talk1",
+     "rect": [
+      903,
+      325,
+      51,
+      110
+     ]
+    },
+    {
+     "name": "talk2",
+     "rect": [
+      1018,
+      325,
+      75,
+      110
+     ]
+    },
+    {
+     "name": "talk3",
+     "rect": [
+      1136,
+      325,
+      80,
+      110
+     ]
+    },
+    {
+     "name": "talk4",
+     "rect": [
+      1250,
+      325,
+      81,
+      110
+     ]
+    },
+    {
+     "name": "talk5",
+     "rect": [
+      1368,
+      324,
+      53,
+      110
+     ]
+    },
+    {
+     "name": "examine0",
+     "rect": [
+      802,
+      632,
+      52,
+      139
+     ]
+    },
+    {
+     "name": "examine1",
+     "rect": [
+      912,
+      637,
+      57,
+      135
+     ]
+    },
+    {
+     "name": "examine2",
+     "rect": [
+      1020,
+      649,
+      65,
+      123
+     ]
+    },
+    {
+     "name": "examine3",
+     "rect": [
+      1123,
+      656,
+      75,
+      115
+     ]
+    },
+    {
+     "name": "examine4",
+     "rect": [
+      1244,
+      653,
+      64,
+      119
+     ]
+    },
+    {
+     "name": "examine5",
+     "rect": [
+      1368,
+      630,
+      52,
+      141
+     ]
+    },
+    {
+     "name": "sleep0",
+     "rect": [
+      800,
+      817,
+      58,
+      133
+     ]
+    },
+    {
+     "name": "sleep1",
+     "rect": [
+      914,
+      817,
+      76,
+      130
+     ]
+    },
+    {
+     "name": "sleep2",
+     "rect": [
+      1033,
+      816,
+      88,
+      133
+     ]
+    },
+    {
+     "name": "sleep3",
+     "rect": [
+      1154,
+      816,
+      91,
+      133
+     ]
+    },
+    {
+     "name": "sleep4",
+     "rect": [
+      1279,
+      814,
+      57,
+      135
+     ]
+    },
+    {
+     "name": "sleep5",
+     "rect": [
+      1400,
+      811,
+      59,
+      138
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5"
+    ],
+    "talk": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ],
+    "examine": [
+     "examine0",
+     "examine1",
+     "examine2",
+     "examine3",
+     "examine4",
+     "examine5"
+    ],
+    "lean": [
+     "examine2",
+     "examine3"
+    ],
+    "sleep": [
+     "sleep0",
+     "sleep1",
+     "sleep2",
+     "sleep3",
+     "sleep4",
+     "sleep5"
+    ]
+   },
+   "fps": {
+    "idle": 4,
+    "talk": 6,
+    "examine": 3,
+    "lean": 1,
+    "sleep": 3
+   },
+   "hold_last": [
+    "examine",
+    "sleep"
+   ]
+  },
+  "xeras": {
+   "source": "xeras",
+   "height": 80,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "canonical_reference",
+   "no_mirror": true,
+   "notes": "Canonical Bible art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png. Taller than the heroes (80 vs 68). Never mirrored (eyepatch/scar side); placed facing his native direction only. Player-facing label: \"Scarred man\".",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      690,
+      30,
+      85,
+      122
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      825,
+      30,
+      85,
+      122
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      955,
+      30,
+      85,
+      122
+     ]
+    },
+    {
+     "name": "idle3",
+     "rect": [
+      1085,
+      30,
+      85,
+      122
+     ]
+    },
+    {
+     "name": "idle4",
+     "rect": [
+      1215,
+      30,
+      85,
+      122
+     ]
+    },
+    {
+     "name": "idle5",
+     "rect": [
+      1345,
+      30,
+      85,
+      122
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5"
+    ],
+    "talk": [
+     "idle0",
+     "idle1"
+    ]
+   },
+   "fps": {
+    "idle": 3,
+    "talk": 3
+   }
+  },
+  "interview_doctor": {
+   "source": "docb",
+   "height": 66,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "provisional_alpha",
+   "notes": "Physician candidate B: interviewing doctor (role assignment provisional; not Sadem). Player-facing label \"Doctor\".",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      688,
+      16,
+      42,
+      112
+     ]
+    },
+    {
+     "name": "idle1",
+     "rect": [
+      817,
+      16,
+      42,
+      112
+     ]
+    },
+    {
+     "name": "idle2",
+     "rect": [
+      943,
+      16,
+      46,
+      112
+     ]
+    },
+    {
+     "name": "idle3",
+     "rect": [
+      1072,
+      16,
+      42,
+      112
+     ]
+    },
+    {
+     "name": "idle4",
+     "rect": [
+      1198,
+      16,
+      45,
+      112
+     ]
+    },
+    {
+     "name": "idle5",
+     "rect": [
+      1328,
+      16,
+      43,
+      112
+     ]
+    },
+    {
+     "name": "talk0",
+     "rect": [
+      688,
+      273,
+      42,
+      117
+     ]
+    },
+    {
+     "name": "talk1",
+     "rect": [
+      817,
+      273,
+      46,
+      117
+     ]
+    },
+    {
+     "name": "talk2",
+     "rect": [
+      945,
+      272,
+      61,
+      117
+     ]
+    },
+    {
+     "name": "talk3",
+     "rect": [
+      1074,
+      272,
+      66,
+      117
+     ]
+    },
+    {
+     "name": "talk4",
+     "rect": [
+      1203,
+      272,
+      46,
+      117
+     ]
+    },
+    {
+     "name": "talk5",
+     "rect": [
+      1334,
+      273,
+      43,
+      116
+     ]
+    },
+    {
+     "name": "note0",
+     "rect": [
+      681,
+      399,
+      47,
+      100
+     ]
+    },
+    {
+     "name": "note1",
+     "rect": [
+      813,
+      400,
+      53,
+      98
+     ]
+    },
+    {
+     "name": "note2",
+     "rect": [
+      941,
+      400,
+      56,
+      99
+     ]
+    },
+    {
+     "name": "note3",
+     "rect": [
+      1075,
+      400,
+      55,
+      98
+     ]
+    },
+    {
+     "name": "note4",
+     "rect": [
+      1209,
+      398,
+      54,
+      101
+     ]
+    },
+    {
+     "name": "note5",
+     "rect": [
+      1340,
+      399,
+      55,
+      99
+     ]
+    },
+    {
+     "name": "walk0",
+     "rect": [
+      667,
+      144,
+      52,
+      110
+     ]
+    },
+    {
+     "name": "walk1",
+     "rect": [
+      763,
+      144,
+      60,
+      109
+     ]
+    },
+    {
+     "name": "walk2",
+     "rect": [
+      859,
+      144,
+      71,
+      110
+     ]
+    },
+    {
+     "name": "walk3",
+     "rect": [
+      960,
+      144,
+      66,
+      110
+     ]
+    },
+    {
+     "name": "walk4",
+     "rect": [
+      1063,
+      144,
+      61,
+      110
+     ]
+    },
+    {
+     "name": "walk5",
+     "rect": [
+      1164,
+      144,
+      64,
+      110
+     ]
+    },
+    {
+     "name": "walk6",
+     "rect": [
+      1266,
+      144,
+      59,
+      110
+     ]
+    },
+    {
+     "name": "walk7",
+     "rect": [
+      1376,
+      144,
+      51,
+      110
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5"
+    ],
+    "talk": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ],
+    "note": [
+     "note0",
+     "note1",
+     "note2",
+     "note3",
+     "note4",
+     "note5"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ]
+   },
+   "fps": {
+    "idle": 4,
+    "talk": 6,
+    "note": 3,
+    "walk": 9
+   }
+  },
+  "receptionist": {
+   "source": "staff",
+   "height": 64,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable Haven medical staff: staff atlas A row 1 (front view, static). Generic role, not Level 5 exclusive.",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      396,
+      34,
+      39,
+      128
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0"
+    ],
+    "talk": [
+     "idle0"
+    ]
+   }
+  },
+  "nurse": {
+   "source": "staff",
+   "height": 64,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable Haven medical staff: staff atlas A row 3 (front view, static). Generic role, not Level 5 exclusive.",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      398,
+      397,
+      37,
+      123
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0"
+    ],
+    "talk": [
+     "idle0"
+    ]
+   }
+  },
+  "lab_tech": {
+   "source": "staff",
+   "height": 64,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable Haven medical staff: staff atlas A row 5 (front view, static). Generic role, not Level 5 exclusive.",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      397,
+      751,
+      40,
+      124
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0"
+    ],
+    "talk": [
+     "idle0"
+    ]
+   }
+  },
+  "orderly": {
+   "source": "staff",
+   "height": 64,
+   "reference": "idle0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable Haven medical staff: staff atlas A row 4 (front view, static). Generic role, not Level 5 exclusive.",
+   "frames": [
+    {
+     "name": "idle0",
+     "rect": [
+      395,
+      573,
+      43,
+      125
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0"
+    ],
+    "talk": [
+     "idle0"
+    ]
+   }
+  },
+  "attending_doctor": {
+   "source": "staff",
+   "height": 64,
+   "reference": "tab0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable doctor (staff atlas A row 2) reading a tablet; Level 5 attending doctor in the group room.",
+   "frames": [
+    {
+     "name": "tab0",
+     "rect": [
+      1022,
+      247,
+      54,
+      111
+     ]
+    },
+    {
+     "name": "tab1",
+     "rect": [
+      1131,
+      248,
+      53,
+      110
+     ]
+    },
+    {
+     "name": "tab2",
+     "rect": [
+      1247,
+      248,
+      59,
+      110
+     ]
+    },
+    {
+     "name": "tab3",
+     "rect": [
+      1354,
+      250,
+      60,
+      107
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "tab0",
+     "tab1",
+     "tab2",
+     "tab3"
+    ],
+    "talk": [
+     "tab0",
+     "tab2"
+    ]
+   },
+   "fps": {
+    "idle": 1.5,
+    "talk": 3
+   }
+  },
+  "commuter_a": {
+   "source": "civ",
+   "scale": 0.333,
+   "reference": "f0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable seated Haven civilian (woman, green jacket); seats are separate props.",
+   "frames": [
+    {
+     "name": "f0",
+     "rect": [
+      31,
+      24,
+      81,
+      170
+     ]
+    },
+    {
+     "name": "f1",
+     "rect": [
+      119,
+      25,
+      77,
+      169
+     ]
+    },
+    {
+     "name": "f2",
+     "rect": [
+      203,
+      26,
+      81,
+      168
+     ]
+    },
+    {
+     "name": "f3",
+     "rect": [
+      290,
+      27,
+      83,
+      167
+     ]
+    },
+    {
+     "name": "f4",
+     "rect": [
+      380,
+      38,
+      87,
+      156
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "f0",
+     "f0",
+     "f0",
+     "f1"
+    ],
+    "read": [
+     "f2"
+    ],
+    "talk": [
+     "f3"
+    ],
+    "rest": [
+     "f4"
+    ]
+   },
+   "fps": {
+    "idle": 0.5
+   }
+  },
+  "commuter_b": {
+   "source": "civ",
+   "scale": 0.333,
+   "reference": "f0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable seated Haven civilian (blond man, glasses); seats are separate props.",
+   "frames": [
+    {
+     "name": "f0",
+     "rect": [
+      522,
+      24,
+      80,
+      170
+     ]
+    },
+    {
+     "name": "f1",
+     "rect": [
+      607,
+      25,
+      86,
+      169
+     ]
+    },
+    {
+     "name": "f2",
+     "rect": [
+      695,
+      27,
+      84,
+      167
+     ]
+    },
+    {
+     "name": "f3",
+     "rect": [
+      781,
+      27,
+      94,
+      167
+     ]
+    },
+    {
+     "name": "f4",
+     "rect": [
+      877,
+      28,
+      92,
+      166
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "f0",
+     "f0",
+     "f0",
+     "f1"
+    ],
+    "read": [
+     "f2"
+    ],
+    "talk": [
+     "f3"
+    ],
+    "rest": [
+     "f4"
+    ]
+   },
+   "fps": {
+    "idle": 0.5
+   }
+  },
+  "commuter_c": {
+   "source": "civ",
+   "scale": 0.333,
+   "reference": "f0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable seated Haven civilian (older man, grey beard); seats are separate props.",
+   "frames": [
+    {
+     "name": "f0",
+     "rect": [
+      1020,
+      237,
+      95,
+      169
+     ]
+    },
+    {
+     "name": "f1",
+     "rect": [
+      1121,
+      239,
+      94,
+      167
+     ]
+    },
+    {
+     "name": "f2",
+     "rect": [
+      1217,
+      240,
+      97,
+      166
+     ]
+    },
+    {
+     "name": "f3",
+     "rect": [
+      1319,
+      240,
+      97,
+      166
+     ]
+    },
+    {
+     "name": "f4",
+     "rect": [
+      1418,
+      242,
+      102,
+      164
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "f0",
+     "f0",
+     "f0",
+     "f1"
+    ],
+    "read": [
+     "f2"
+    ],
+    "talk": [
+     "f3"
+    ],
+    "rest": [
+     "f4"
+    ]
+   },
+   "fps": {
+    "idle": 0.5
+   }
+  },
+  "commuter_d": {
+   "source": "civ",
+   "scale": 0.333,
+   "reference": "f0",
+   "anchor": "base",
+   "status": "approved_source",
+   "notes": "Reusable seated Haven civilian (man in suit, glasses); seats are separate props.",
+   "frames": [
+    {
+     "name": "f0",
+     "rect": [
+      1023,
+      450,
+      89,
+      168
+     ]
+    },
+    {
+     "name": "f1",
+     "rect": [
+      1122,
+      451,
+      89,
+      167
+     ]
+    },
+    {
+     "name": "f2",
+     "rect": [
+      1219,
+      454,
+      87,
+      164
+     ]
+    },
+    {
+     "name": "f3",
+     "rect": [
+      1315,
+      453,
+      92,
+      165
+     ]
+    },
+    {
+     "name": "f4",
+     "rect": [
+      1421,
+      465,
+      87,
+      153
+     ]
+    }
+   ],
+   "anims": {
+    "idle": [
+     "f0",
+     "f0",
+     "f0",
+     "f1"
+    ],
+    "read": [
+     "f2"
+    ],
+    "talk": [
+     "f3"
+    ],
+    "rest": [
+     "f4"
+    ]
+   },
+   "fps": {
+    "idle": 0.5
+   }
+  }
+ }
+}

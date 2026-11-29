@@ -1,0 +1,61 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "l5_reception",
+ "title": "Reception check-in",
+ "level": "level5_the_study",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "receptionist": {
+   "name": "Receptionist",
+   "character": "receptionist"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "flag": "l5_checked_in"
+   },
+   "node": "done"
+  },
+  {
+   "node": "checkin"
+  }
+ ],
+ "nodes": {
+  "checkin": {
+   "speaker": "narrator",
+   "lines": [
+    "*The receptionist checks their names against the list, then their medical information, one form at a time.*",
+    "*Separate interviews, she explains. For privacy. A colleague takes Alex down the corridor.*"
+   ],
+   "effects": [
+    {
+     "set_flag": "l5_checked_in"
+    },
+    {
+     "objective": "Interview rooms: the door on the right."
+    }
+   ],
+   "next": "@end"
+  },
+  "done": {
+   "speaker": "receptionist",
+   "lines": [
+    "The interview rooms are just through there."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "The excerpt gives narration, not receptionist dialogue: adapted as concise narration (no invented medical history). Alex is hidden while away (npc 'if'); party, inventory and board untouched."
+}
