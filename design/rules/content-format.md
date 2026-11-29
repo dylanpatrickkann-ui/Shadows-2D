@@ -28,6 +28,15 @@ draws the fixture at the light's position in the light's state. `on_if` is an or
 `set_flag`/`clear_flag` from an interact trigger). `falloff` smooth|linear; `aspect` squashes the pool vertically;
 `glow` 0–1 adds a small emitter halo. Light never brightens art past its source colour and never touches the HUD.
 
+## Interior kit rooms (room style `kit`)
+`background` entries are drawn in order into the cached backdrop (JSON px): `{"sprite", "pos": {x, y}}` = left edge and
+bottom; `"repeat_x": true` tiles to `"to_x"` (default room width); `{"sprite", "floor": true}` tiles the floor band;
+`{"exterior": "day"|"dusk", "pos", "size"}` paints the view behind a window opening.
+Props may also have: `id` (needed for lights, `on_top` and tests), `"layer": "wall"` (drawn just after the backdrop,
+never depth-sorted, `pos.y` = bottom on the wall), `"states": [{"if": condition | "light": source id, "sprite"}]` (first
+match wins; paired sprites share a canvas so swaps never move), `"on_top": {"of": prop id, "x", "inset"}` (sits on the
+furniture's sprite top, sorts right after it), and `"height"` (collision height, JSON px).
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 

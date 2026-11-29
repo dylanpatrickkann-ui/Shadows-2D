@@ -233,6 +233,32 @@ def lighting_checks(docs):
     return errors
 
 
+def kit_checks(docs):
+    """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
+    errors = []
+    frames = {}
+    for name in ("interior_kit", "haven_kit", "haven_env"):
+        f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
+        if f.exists():
+            frames[name + "_atlas"] = set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
+    for rel, tname, data in docs:
+        if tname != "level":
+            continue
+        for r in data.get("rooms", []):
+            where = f"{rel}: room {r.get('id')}"
+            ids = {p.get("id") for p in r.get("props", []) if p.get("id")}
+            for e in r.get("background", []) + r.get("props", []):
+                atl = e.get("atlas")
+                if atl == "interior_kit_atlas" and atl in frames:  # atlas absent (e.g. a content-only copy): nothing to check against
+                    for spr in [e.get("sprite")] + [st.get("sprite") for st in e.get("states", [])]:
+                        if spr and spr not in frames.get(atl, set()):
+                            errors.append(f"{where}: sprite '{spr}' not in {atl}")
+                top = e.get("on_top")
+                if top and top.get("of") not in ids:
+                    errors.append(f"{where}: prop '{e.get('id')}' on_top unknown prop '{top.get('of')}'")
+    return errors
+
+
 def status_report(docs):
     rows = defaultdict(list)
     for rel, tn, d in docs:
@@ -300,6 +326,7 @@ def main():
     errors += v4_checks(docs, by_type, flags)
     ce, cw = camera_checks(docs)
     ce += lighting_checks(docs)
+    ce += kit_checks(docs)
     errors += ce
     warnings += cw
     if "--status" in sys.argv:

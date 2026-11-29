@@ -1,0 +1,3869 @@
+{
+ "format": "shadows2d.art_extraction/1",
+ "id": "alex_bedroom_extraction",
+ "_notes": "Crop map for the Alex bedroom handoff (design/levels/level4_bedroom/). Run: python tools/cut_library_pieces.py art/requests/alex_bedroom_extraction.json. Rects are on the untouched source boards; size is the world size in engine px (Alex = 66). scale_group/pair share one scale; pair members also share one canvas, aligned left/center/base (base = centroid of the lowest rows), so state swaps never move. world:false = library-only (icon/inspection), no atlas frame.",
+ "sheets": {
+  "shell": {
+   "path": "art/source/alex_bedroom/01_shell_modules.png",
+   "matte": "magenta"
+  },
+  "furn": {
+   "path": "art/source/alex_bedroom/02_secondhand_furniture.png",
+   "matte": "magenta"
+  },
+  "elec": {
+   "path": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
+   "matte": "border"
+  },
+  "elec_hd": {
+   "path": "art/source/alex_bedroom/03_electronics_high_detail.png",
+   "matte": "magenta"
+  },
+  "belong": {
+   "path": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
+   "matte": "border"
+  }
+ },
+ "skipped": [
+  {
+   "sheet": "art/source/alex_bedroom/01_shell_mood_reference.png",
+   "why": "mood reference only (baked lighting, perspective)"
+  },
+  {
+   "sheet": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
+   "rect": [
+    10,
+    70,
+    765,
+    535
+   ],
+   "why": "scene preview with a character; not importable"
+  },
+  {
+   "sheet": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
+   "rect": [
+    5,
+    70,
+    410,
+    290
+   ],
+   "why": "room preview"
+  },
+  {
+   "sheet": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
+   "rect": [
+    226,
+    650,
+    50,
+    72
+   ],
+   "why": "robot model figure closely resembles an existing franchise mecha design; not imported"
+  },
+  {
+   "sheet": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
+   "rect": [
+    1230,
+    650,
+    535,
+    92
+   ],
+   "why": "sample inventory icons with frames (examples only); the same objects are extracted elsewhere"
+  },
+  {
+   "why": "palettes, scale legends, labels and panel borders on both labelled boards"
+  }
+ ],
+ "atlas": {
+  "png": "art/atlases/prototype/interior_kit_atlas.png",
+  "json": "art/atlases/prototype/interior_kit.json",
+  "im": 2,
+  "width": 1024
+ },
+ "library": "art/sheets/alex_bedroom",
+ "pieces": [
+  {
+   "id": "bedroom_wall_deco",
+   "sheet": "shell",
+   "rect": [
+    16,
+    36,
+    394,
+    298
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_wall_plain",
+   "sheet": "shell",
+   "rect": [
+    434,
+    36,
+    335,
+    298
+   ],
+   "class": "environment",
+   "size": {
+    "h": 100
+   },
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_wall_narrow_deco",
+   "sheet": "shell",
+   "rect": [
+    800,
+    36,
+    119,
+    298
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_wall_narrow_plain",
+   "sheet": "shell",
+   "rect": [
+    950,
+    35,
+    102,
+    299
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_corner_deco",
+   "sheet": "shell",
+   "rect": [
+    1082,
+    29,
+    148,
+    306
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_corner_plain",
+   "sheet": "shell",
+   "rect": [
+    1264,
+    29,
+    148,
+    306
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_column_end",
+   "sheet": "shell",
+   "rect": [
+    1447,
+    32,
+    73,
+    304
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "wall"
+   ]
+  },
+  {
+   "id": "bedroom_floor_wood",
+   "sheet": "shell",
+   "rect": [
+    44,
+    374,
+    370,
+    134
+   ],
+   "class": "environment",
+   "size": {
+    "h": 72
+   },
+   "role": "floor",
+   "tags": [
+    "residential",
+    "floor"
+   ],
+   "notes": "Inner rectangle of the projected floor module (slanted edges cut). One tile covers a 195 px room; seams when tiled are untested."
+  },
+  {
+   "id": "bedroom_floor_wall_corner_ref",
+   "sheet": "shell",
+   "rect": [
+    456,
+    369,
+    335,
+    142
+   ],
+   "class": "reference",
+   "tags": [
+    "reference"
+   ],
+   "world": false,
+   "notes": "Floor/wall corner example: perspective does not match the engine projection; reference only."
+  },
+  {
+   "id": "bedroom_trim_top",
+   "sheet": "shell",
+   "rect": [
+    821,
+    394,
+    415,
+    30
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "trim"
+   ]
+  },
+  {
+   "id": "bedroom_trim_corner",
+   "sheet": "shell",
+   "rect": [
+    1279,
+    409,
+    95,
+    68
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "trim"
+   ]
+  },
+  {
+   "id": "bedroom_trim_base",
+   "sheet": "shell",
+   "rect": [
+    830,
+    468,
+    395,
+    25
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "trim"
+   ]
+  },
+  {
+   "id": "bedroom_trim_end_a",
+   "sheet": "shell",
+   "rect": [
+    1410,
+    429,
+    37,
+    29
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "trim"
+   ]
+  },
+  {
+   "id": "bedroom_trim_end_b",
+   "sheet": "shell",
+   "rect": [
+    1484,
+    427,
+    29,
+    37
+   ],
+   "class": "environment",
+   "role": "wall",
+   "scale_group": "shell_wall",
+   "tags": [
+    "residential",
+    "trim"
+   ]
+  },
+  {
+   "id": "bedroom_door_closed",
+   "sheet": "shell",
+   "rect": [
+    36,
+    546,
+    191,
+    307
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 82
+   },
+   "role": "wall",
+   "pair": "bedroom_door",
+   "align": "left",
+   "tags": [
+    "residential",
+    "door",
+    "state"
+   ]
+  },
+  {
+   "id": "bedroom_door_open",
+   "sheet": "shell",
+   "rect": [
+    272,
+    546,
+    203,
+    307
+   ],
+   "class": "interactable",
+   "role": "wall",
+   "pair": "bedroom_door",
+   "align": "left",
+   "tags": [
+    "residential",
+    "door",
+    "state"
+   ]
+  },
+  {
+   "id": "bedroom_window_closed",
+   "sheet": "shell",
+   "rect": [
+    533,
+    559,
+    193,
+    260
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 48
+   },
+   "role": "wall",
+   "pair": "bedroom_window",
+   "align": "center",
+   "tags": [
+    "residential",
+    "window",
+    "state"
+   ]
+  },
+  {
+   "id": "bedroom_window_open",
+   "sheet": "shell",
+   "rect": [
+    780,
+    559,
+    244,
+    260
+   ],
+   "class": "interactable",
+   "role": "wall",
+   "pair": "bedroom_window",
+   "align": "center",
+   "tags": [
+    "residential",
+    "window",
+    "state"
+   ],
+   "notes": "Open window: transparent aperture; casement glass despilled of magenta."
+  },
+  {
+   "id": "bedroom_blinds_closed",
+   "sheet": "shell",
+   "rect": [
+    1063,
+    559,
+    195,
+    261
+   ],
+   "class": "interactable",
+   "role": "wall",
+   "pair": "bedroom_window",
+   "align": "center",
+   "tags": [
+    "residential",
+    "window",
+    "state"
+   ]
+  },
+  {
+   "id": "bedroom_blinds_partial",
+   "sheet": "shell",
+   "rect": [
+    1305,
+    559,
+    196,
+    260
+   ],
+   "class": "interactable",
+   "role": "wall",
+   "pair": "bedroom_window",
+   "align": "center",
+   "tags": [
+    "residential",
+    "window",
+    "state"
+   ]
+  },
+  {
+   "id": "bedroom_outlet",
+   "sheet": "shell",
+   "rect": [
+    161,
+    912,
+    54,
+    78
+   ],
+   "class": "prop",
+   "size": {
+    "h": 5
+   },
+   "role": "wall",
+   "tags": [
+    "residential",
+    "fixture",
+    "electrical"
+   ]
+  },
+  {
+   "id": "bedroom_switch",
+   "sheet": "shell",
+   "rect": [
+    320,
+    912,
+    54,
+    78
+   ],
+   "class": "prop",
+   "size": {
+    "h": 5
+   },
+   "role": "wall",
+   "tags": [
+    "residential",
+    "fixture",
+    "electrical"
+   ]
+  },
+  {
+   "id": "bedroom_vent",
+   "sheet": "shell",
+   "rect": [
+    490,
+    910,
+    147,
+    83
+   ],
+   "class": "prop",
+   "size": {
+    "w": 14
+   },
+   "role": "wall",
+   "tags": [
+    "residential",
+    "fixture"
+   ]
+  },
+  {
+   "id": "bedroom_magitek_control",
+   "sheet": "shell",
+   "rect": [
+    756,
+    910,
+    138,
+    88
+   ],
+   "class": "prop",
+   "size": {
+    "w": 12
+   },
+   "role": "wall",
+   "tags": [
+    "residential",
+    "fixture",
+    "magitek"
+   ]
+  },
+  {
+   "id": "bedroom_ceiling_fixture",
+   "sheet": "shell",
+   "rect": [
+    1051,
+    900,
+    203,
+    92
+   ],
+   "class": "prop",
+   "size": {
+    "w": 22
+   },
+   "role": "wall",
+   "tags": [
+    "residential",
+    "fixture",
+    "light"
+   ],
+   "notes": "Lit state only (no off sprite supplied); not placed: ceiling light is off in the opening scene."
+  },
+  {
+   "id": "bed_single_messy",
+   "sheet": "furn",
+   "rect": [
+    84,
+    36,
+    556,
+    260
+   ],
+   "class": "environment",
+   "size": {
+    "w": 78
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "bed",
+    "alex"
+   ]
+  },
+  {
+   "id": "bed_single_made",
+   "sheet": "furn",
+   "rect": [
+    725,
+    36,
+    556,
+    260
+   ],
+   "class": "environment",
+   "size": {
+    "w": 78
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "bed"
+   ]
+  },
+  {
+   "id": "bookcase_tall",
+   "sheet": "furn",
+   "rect": [
+    1320,
+    290,
+    179,
+    319
+   ],
+   "class": "environment",
+   "size": {
+    "h": 72
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage"
+   ]
+  },
+  {
+   "id": "dresser_wood",
+   "sheet": "furn",
+   "rect": [
+    989,
+    346,
+    274,
+    262
+   ],
+   "class": "environment",
+   "size": {
+    "w": 40
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage"
+   ]
+  },
+  {
+   "id": "nightstand_wood",
+   "sheet": "furn",
+   "rect": [
+    47,
+    385,
+    164,
+    204
+   ],
+   "class": "environment",
+   "size": {
+    "w": 19
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "table"
+   ]
+  },
+  {
+   "id": "desk_secondhand",
+   "sheet": "furn",
+   "rect": [
+    268,
+    371,
+    443,
+    237
+   ],
+   "class": "environment",
+   "size": {
+    "w": 56
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "desk",
+    "workbench"
+   ]
+  },
+  {
+   "id": "chair_rolling",
+   "sheet": "furn",
+   "rect": [
+    774,
+    360,
+    161,
+    253
+   ],
+   "class": "environment",
+   "size": {
+    "h": 34
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "chair"
+   ]
+  },
+  {
+   "id": "wardrobe_deco",
+   "sheet": "furn",
+   "rect": [
+    38,
+    633,
+    249,
+    350
+   ],
+   "class": "environment",
+   "size": {
+    "h": 76
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage"
+   ]
+  },
+  {
+   "id": "shelf_wall",
+   "sheet": "furn",
+   "rect": [
+    350,
+    670,
+    297,
+    70
+   ],
+   "class": "environment",
+   "size": {
+    "w": 34
+   },
+   "role": "wall",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage",
+    "wall"
+   ]
+  },
+  {
+   "id": "laundry_hamper",
+   "sheet": "furn",
+   "rect": [
+    387,
+    775,
+    165,
+    208
+   ],
+   "class": "environment",
+   "size": {
+    "h": 22
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "laundry"
+   ]
+  },
+  {
+   "id": "side_table_wood",
+   "sheet": "furn",
+   "rect": [
+    903,
+    765,
+    191,
+    216
+   ],
+   "class": "environment",
+   "size": {
+    "h": 22
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "table"
+   ]
+  },
+  {
+   "id": "cabinet_low",
+   "sheet": "furn",
+   "rect": [
+    1152,
+    777,
+    346,
+    206
+   ],
+   "class": "environment",
+   "size": {
+    "w": 44
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage"
+   ]
+  },
+  {
+   "id": "crates_storage",
+   "sheet": "furn",
+   "rect": [
+    627,
+    787,
+    208,
+    193
+   ],
+   "class": "environment",
+   "size": {
+    "h": 24
+   },
+   "role": "prop",
+   "tags": [
+    "furniture",
+    "residential",
+    "storage",
+    "salvage"
+   ]
+  },
+  {
+   "id": "workbench_empty",
+   "sheet": "elec",
+   "rect": [
+    808,
+    114,
+    205,
+    100
+   ],
+   "class": "environment",
+   "size": {
+    "w": 56
+   },
+   "role": "prop",
+   "scale_group": "workbench",
+   "tags": [
+    "furniture",
+    "desk",
+    "workbench"
+   ]
+  },
+  {
+   "id": "workbench_mat",
+   "sheet": "elec",
+   "rect": [
+    1034,
+    114,
+    202,
+    100
+   ],
+   "class": "environment",
+   "size": {
+    "w": 56
+   },
+   "role": "prop",
+   "scale_group": "workbench",
+   "tags": [
+    "furniture",
+    "desk",
+    "workbench"
+   ]
+  },
+  {
+   "id": "workbench_drawers",
+   "sheet": "elec",
+   "rect": [
+    1256,
+    99,
+    197,
+    113
+   ],
+   "class": "environment",
+   "size": {
+    "w": 56
+   },
+   "role": "prop",
+   "scale_group": "workbench",
+   "tags": [
+    "furniture",
+    "desk",
+    "workbench"
+   ]
+  },
+  {
+   "id": "desk_lamp_off",
+   "sheet": "elec",
+   "rect": [
+    1644,
+    102,
+    75,
+    96
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 19
+   },
+   "role": "prop",
+   "pair": "desk_lamp",
+   "align": "base",
+   "tags": [
+    "lamp",
+    "light",
+    "workbench",
+    "state"
+   ],
+   "notes": "Neutral body used for both states; the glow comes from room lighting."
+  },
+  {
+   "id": "desk_lamp_on",
+   "sheet": "elec",
+   "rect": [
+    1514,
+    102,
+    100,
+    96
+   ],
+   "class": "interactable",
+   "role": "prop",
+   "pair": "desk_lamp",
+   "align": "base",
+   "tags": [
+    "lamp",
+    "light",
+    "workbench",
+    "state"
+   ],
+   "notes": "Baked glow; kept for icons/library, not used in the lit room."
+  },
+  {
+   "id": "chair_hoodie_plain",
+   "sheet": "elec",
+   "rect": [
+    1515,
+    271,
+    85,
+    122
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 34
+   },
+   "role": "prop",
+   "pair": "workbench_chair",
+   "align": "base",
+   "tags": [
+    "chair",
+    "workbench",
+    "state"
+   ],
+   "notes": "Matches chair_hoodie (same chair) so the hoodie state never swaps furniture."
+  },
+  {
+   "id": "chair_hoodie",
+   "sheet": "elec",
+   "rect": [
+    1636,
+    269,
+    99,
+    126
+   ],
+   "class": "interactable",
+   "role": "prop",
+   "pair": "workbench_chair",
+   "align": "base",
+   "tags": [
+    "chair",
+    "hoodie",
+    "alex",
+    "state"
+   ]
+  },
+  {
+   "id": "bayze_stereo_open",
+   "sheet": "elec",
+   "rect": [
+    1044,
+    304,
+    198,
+    91
+   ],
+   "class": "interactable",
+   "size": {
+    "w": 26
+   },
+   "role": "prop",
+   "pair": "bayze_stereo",
+   "align": "base",
+   "tags": [
+    "electronics",
+    "stereo",
+    "alex",
+    "state"
+   ],
+   "notes": "Default: disassembled Bayze stereo (inspect only in Alpha)."
+  },
+  {
+   "id": "bayze_stereo_intact",
+   "sheet": "elec",
+   "rect": [
+    811,
+    310,
+    189,
+    83
+   ],
+   "class": "interactable",
+   "role": "prop",
+   "pair": "bayze_stereo",
+   "align": "base",
+   "tags": [
+    "electronics",
+    "stereo",
+    "state"
+   ]
+  },
+  {
+   "id": "bayze_stereo_cover",
+   "sheet": "elec",
+   "rect": [
+    1265,
+    311,
+    171,
+    62
+   ],
+   "class": "prop",
+   "role": "prop",
+   "scale_group": "bayze_stereo",
+   "tags": [
+    "electronics",
+    "stereo"
+   ]
+  },
+  {
+   "id": "bayze_stereo_screws",
+   "sheet": "elec",
+   "rect": [
+    1413,
+    353,
+    31,
+    26
+   ],
+   "class": "prop",
+   "role": "prop",
+   "scale_group": "bayze_stereo",
+   "tags": [
+    "electronics",
+    "stereo",
+    "hardware"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "multimeter",
+   "sheet": "elec",
+   "rect": [
+    811,
+    486,
+    76,
+    74
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool",
+    "test_equipment"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "soldering_iron",
+   "sheet": "elec",
+   "rect": [
+    919,
+    475,
+    99,
+    81
+   ],
+   "class": "prop",
+   "size": {
+    "w": 16
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool",
+    "test_equipment"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "solder_spool",
+   "sheet": "elec",
+   "rect": [
+    1036,
+    510,
+    37,
+    40
+   ],
+   "class": "prop",
+   "size": {
+    "h": 5
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "material"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "helping_hand",
+   "sheet": "elec",
+   "rect": [
+    1097,
+    473,
+    59,
+    80
+   ],
+   "class": "prop",
+   "size": {
+    "h": 9
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "power_supply_bench",
+   "sheet": "elec",
+   "rect": [
+    1176,
+    489,
+    76,
+    63
+   ],
+   "class": "prop",
+   "size": {
+    "w": 12
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "test_equipment",
+    "power"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "component_drawers_large",
+   "sheet": "elec",
+   "rect": [
+    1311,
+    482,
+    107,
+    72
+   ],
+   "class": "prop",
+   "size": {
+    "w": 14
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "storage",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "component_drawers_small",
+   "sheet": "elec",
+   "rect": [
+    1439,
+    497,
+    78,
+    57
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "storage",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "component_bin",
+   "sheet": "elec",
+   "rect": [
+    1549,
+    496,
+    85,
+    58
+   ],
+   "class": "prop",
+   "size": {
+    "w": 11
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "storage",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "board_bin",
+   "sheet": "elec",
+   "rect": [
+    1651,
+    489,
+    83,
+    63
+   ],
+   "class": "prop",
+   "size": {
+    "w": 11
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "storage",
+    "salvage"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "screwdriver_set",
+   "sheet": "elec",
+   "rect": [
+    46,
+    652,
+    76,
+    50
+   ],
+   "class": "prop",
+   "size": {
+    "w": 9
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "pliers",
+   "sheet": "elec",
+   "rect": [
+    158,
+    646,
+    44,
+    56
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "wire_cutters",
+   "sheet": "elec",
+   "rect": [
+    236,
+    646,
+    40,
+    56
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "tweezers",
+   "sheet": "elec",
+   "rect": [
+    314,
+    648,
+    46,
+    52
+   ],
+   "class": "prop",
+   "size": {
+    "h": 6
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "spudger",
+   "sheet": "elec",
+   "rect": [
+    382,
+    646,
+    44,
+    54
+   ],
+   "class": "prop",
+   "size": {
+    "h": 6
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "wire_stripper",
+   "sheet": "elec",
+   "rect": [
+    452,
+    646,
+    50,
+    56
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "tool"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "isopropyl_alcohol",
+   "sheet": "elec",
+   "rect": [
+    541,
+    634,
+    40,
+    68
+   ],
+   "class": "prop",
+   "size": {
+    "h": 8
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "consumable",
+    "material"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "flux_tin",
+   "sheet": "elec",
+   "rect": [
+    609,
+    664,
+    32,
+    36
+   ],
+   "class": "prop",
+   "size": {
+    "h": 4
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "material"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "electrical_tape",
+   "sheet": "elec",
+   "rect": [
+    669,
+    661,
+    52,
+    37
+   ],
+   "class": "prop",
+   "size": {
+    "w": 6
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "material"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "wire_spool",
+   "sheet": "elec",
+   "rect": [
+    739,
+    658,
+    62,
+    37
+   ],
+   "class": "prop",
+   "size": {
+    "w": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "material"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "capacitors_group",
+   "sheet": "elec",
+   "rect": [
+    862,
+    649,
+    76,
+    52
+   ],
+   "class": "prop",
+   "size": {
+    "w": 8
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "resistors_group",
+   "sheet": "elec",
+   "rect": [
+    970,
+    657,
+    68,
+    36
+   ],
+   "class": "prop",
+   "size": {
+    "w": 8
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "ics_group",
+   "sheet": "elec",
+   "rect": [
+    1068,
+    651,
+    68,
+    48
+   ],
+   "class": "prop",
+   "size": {
+    "w": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "connectors_group",
+   "sheet": "elec",
+   "rect": [
+    1166,
+    648,
+    62,
+    50
+   ],
+   "class": "prop",
+   "size": {
+    "w": 7
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "leds_group",
+   "sheet": "elec",
+   "rect": [
+    1259,
+    656,
+    50,
+    39
+   ],
+   "class": "prop",
+   "size": {
+    "w": 6
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "circuit_boards_group",
+   "sheet": "elec",
+   "rect": [
+    1380,
+    649,
+    102,
+    51
+   ],
+   "class": "prop",
+   "size": {
+    "w": 12
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "components",
+    "salvage"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "salvage_box",
+   "sheet": "elec",
+   "rect": [
+    1517,
+    642,
+    91,
+    60
+   ],
+   "class": "prop",
+   "size": {
+    "w": 14
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "storage",
+    "salvage"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "cable_coiled",
+   "sheet": "elec",
+   "rect": [
+    1637,
+    650,
+    97,
+    46
+   ],
+   "class": "prop",
+   "size": {
+    "w": 12
+   },
+   "role": "prop",
+   "tags": [
+    "electronics",
+    "material",
+    "cable"
+   ],
+   "emera_candidate": true
+  },
+  {
+   "id": "bayze_stereo_parts_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    16,
+    7,
+    1041,
+    398
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics"
+   ],
+   "world": false
+  },
+  {
+   "id": "desk_lamp_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1068,
+    6,
+    448,
+    487
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics"
+   ],
+   "world": false
+  },
+  {
+   "id": "multimeter_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    456,
+    394,
+    211,
+    191
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "soldering_station_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    711,
+    407,
+    356,
+    169
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "variable_capacitor_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    122,
+    422,
+    290,
+    160
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false,
+   "notes": "The part Alex diagnoses in the stereo (scene step 1). Icon/inspection candidate; repair stays deferred (utility repair exists but is not wired here)."
+  },
+  {
+   "id": "screwdriver_red_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    27,
+    520,
+    46,
+    238
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "solder_spool_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    993,
+    513,
+    105,
+    88
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "electrical_tape_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1120,
+    512,
+    83,
+    69
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "phone_cracked_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1226,
+    514,
+    128,
+    133
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "world": false
+  },
+  {
+   "id": "mug_shell_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1382,
+    510,
+    137,
+    135
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "world": false
+  },
+  {
+   "id": "screwdriver_blue_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    83,
+    557,
+    40,
+    201
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "screwdriver_yellow_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    134,
+    606,
+    32,
+    152
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "screwdriver_precision_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    186,
+    621,
+    21,
+    137
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "pliers_combination_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    234,
+    601,
+    98,
+    167
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "pliers_needlenose_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    344,
+    609,
+    87,
+    148
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "wire_cutters_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    445,
+    622,
+    90,
+    145
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "tweezers_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    546,
+    629,
+    59,
+    129
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "parts_tray_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    613,
+    605,
+    365,
+    163
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "component_drawers_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    999,
+    603,
+    203,
+    155
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "power_strip_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1246,
+    740,
+    279,
+    117
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "capacitors_electrolytic_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    36,
+    780,
+    110,
+    75
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "capacitor_film_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    163,
+    804,
+    43,
+    46
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "capacitor_ceramic_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    223,
+    797,
+    27,
+    53
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "resistor_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    277,
+    805,
+    54,
+    16
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "resistor_b_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    278,
+    835,
+    53,
+    15
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "diode_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    346,
+    816,
+    68,
+    28
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "led_red_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    440,
+    790,
+    20,
+    60
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "led_clear_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    467,
+    790,
+    19,
+    60
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "transistor_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    504,
+    796,
+    30,
+    54
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "ic_dip8_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    558,
+    811,
+    46,
+    38
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "jack_socket_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    626,
+    800,
+    45,
+    49
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "header_connector_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    692,
+    805,
+    70,
+    38
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "terminal_lug_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    781,
+    806,
+    32,
+    36
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "terminal_lug_b_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    811,
+    809,
+    30,
+    35
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "inductor_toroid_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    856,
+    792,
+    63,
+    69
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "transformer_small_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    937,
+    789,
+    55,
+    69
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "relay_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1011,
+    786,
+    55,
+    76
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "toggle_switch_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1085,
+    783,
+    36,
+    68
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "potentiometer_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1140,
+    783,
+    62,
+    67
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "wire_bundle_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    21,
+    879,
+    428,
+    132
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "batteries_aa_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    500,
+    886,
+    64,
+    91
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "battery_9v_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    578,
+    896,
+    57,
+    93
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "circuit_board_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    654,
+    874,
+    176,
+    133
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "circuit_boards_small_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    832,
+    885,
+    177,
+    104
+   ],
+   "class": "icon",
+   "tags": [
+    "electronics"
+   ],
+   "emera_candidate": true,
+   "world": false
+  },
+  {
+   "id": "schematic_papers_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    1031,
+    858,
+    464,
+    153
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics"
+   ],
+   "world": false
+  },
+  {
+   "id": "bayze_stereo_case_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    20,
+    12,
+    520,
+    205
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_speaker_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    20,
+    150,
+    226,
+    180
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_chassis_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    258,
+    52,
+    555,
+    320
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_back_panel_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    726,
+    36,
+    284,
+    262
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_side_panel_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    938,
+    112,
+    100,
+    190
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_base_plate_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    816,
+    258,
+    238,
+    105
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "bayze_stereo_grille_hd",
+   "sheet": "elec_hd",
+   "rect": [
+    26,
+    302,
+    268,
+    100
+   ],
+   "class": "inspection",
+   "tags": [
+    "electronics",
+    "stereo"
+   ],
+   "world": false,
+   "notes": "Sub-crop of an overlapping group: neighbouring parts may intrude at the edges; hand-clean before close-up use."
+  },
+  {
+   "id": "poster_wolf",
+   "sheet": "belong",
+   "rect": [
+    451,
+    102,
+    113,
+    156
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster",
+    "music"
+   ]
+  },
+  {
+   "id": "poster_haven_skyline",
+   "sheet": "belong",
+   "rect": [
+    581,
+    98,
+    107,
+    161
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster"
+   ]
+  },
+  {
+   "id": "poster_sigil",
+   "sheet": "belong",
+   "rect": [
+    706,
+    98,
+    122,
+    161
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "poster_tentacle",
+   "sheet": "belong",
+   "rect": [
+    844,
+    98,
+    122,
+    155
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "poster_synth_city",
+   "sheet": "belong",
+   "rect": [
+    986,
+    98,
+    121,
+    155
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster"
+   ]
+  },
+  {
+   "id": "poster_fist",
+   "sheet": "belong",
+   "rect": [
+    1127,
+    98,
+    113,
+    155
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster",
+    "music"
+   ]
+  },
+  {
+   "id": "poster_blueprint",
+   "sheet": "belong",
+   "rect": [
+    1267,
+    99,
+    119,
+    153
+   ],
+   "class": "decal",
+   "size": {
+    "h": 24
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "poster",
+    "engineering"
+   ]
+  },
+  {
+   "id": "photo_city_night",
+   "sheet": "belong",
+   "rect": [
+    442,
+    269,
+    58,
+    55
+   ],
+   "class": "decal",
+   "size": {
+    "h": 7
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo"
+   ]
+  },
+  {
+   "id": "photo_friends",
+   "sheet": "belong",
+   "rect": [
+    506,
+    273,
+    63,
+    65
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo",
+    "alex"
+   ]
+  },
+  {
+   "id": "photo_bridge",
+   "sheet": "belong",
+   "rect": [
+    572,
+    272,
+    63,
+    66
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo"
+   ]
+  },
+  {
+   "id": "photo_sunset",
+   "sheet": "belong",
+   "rect": [
+    643,
+    271,
+    72,
+    61
+   ],
+   "class": "decal",
+   "size": {
+    "h": 7
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo"
+   ]
+  },
+  {
+   "id": "photo_street",
+   "sheet": "belong",
+   "rect": [
+    727,
+    271,
+    51,
+    56
+   ],
+   "class": "decal",
+   "size": {
+    "h": 7
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo"
+   ]
+  },
+  {
+   "id": "photo_snow",
+   "sheet": "belong",
+   "rect": [
+    787,
+    277,
+    51,
+    58
+   ],
+   "class": "decal",
+   "size": {
+    "h": 7
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "photo"
+   ]
+  },
+  {
+   "id": "note_target",
+   "sheet": "belong",
+   "rect": [
+    848,
+    258,
+    74,
+    82
+   ],
+   "class": "decal",
+   "size": {
+    "h": 9
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "note_eye",
+   "sheet": "belong",
+   "rect": [
+    930,
+    259,
+    88,
+    72
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "note_star",
+   "sheet": "belong",
+   "rect": [
+    1024,
+    263,
+    66,
+    68
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "note_scrap",
+   "sheet": "belong",
+   "rect": [
+    1095,
+    260,
+    52,
+    64
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note"
+   ]
+  },
+  {
+   "id": "note_list",
+   "sheet": "belong",
+   "rect": [
+    1154,
+    263,
+    59,
+    78
+   ],
+   "class": "decal",
+   "size": {
+    "h": 9
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note"
+   ]
+  },
+  {
+   "id": "note_letter",
+   "sheet": "belong",
+   "rect": [
+    1220,
+    260,
+    87,
+    79
+   ],
+   "class": "decal",
+   "size": {
+    "h": 9
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note"
+   ]
+  },
+  {
+   "id": "note_sigil_red",
+   "sheet": "belong",
+   "rect": [
+    1315,
+    259,
+    71,
+    80
+   ],
+   "class": "decal",
+   "size": {
+    "h": 9
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "note",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "skateboard_deck_top",
+   "sheet": "belong",
+   "rect": [
+    1442,
+    103,
+    68,
+    221
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 31
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "skateboard",
+    "alex",
+    "icon"
+   ],
+   "notes": "Candidate equipment icon for Alex's existing board (engine 'board' toggle); not a new item."
+  },
+  {
+   "id": "skateboard_deck_bottom",
+   "sheet": "belong",
+   "rect": [
+    1526,
+    103,
+    66,
+    221
+   ],
+   "class": "prop",
+   "size": {
+    "h": 31
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "skateboard"
+   ]
+  },
+  {
+   "id": "skateboard_side",
+   "sheet": "belong",
+   "rect": [
+    1611,
+    103,
+    40,
+    220
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 31
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "skateboard",
+    "alex"
+   ]
+  },
+  {
+   "id": "skateboard_trucks",
+   "sheet": "belong",
+   "rect": [
+    1670,
+    103,
+    66,
+    221
+   ],
+   "class": "prop",
+   "size": {
+    "h": 31
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "skateboard"
+   ]
+  },
+  {
+   "id": "beanie",
+   "sheet": "belong",
+   "rect": [
+    28,
+    408,
+    75,
+    57
+   ],
+   "class": "prop",
+   "size": {
+    "w": 9
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "hoodie_pullover",
+   "sheet": "belong",
+   "rect": [
+    123,
+    390,
+    89,
+    88
+   ],
+   "class": "prop",
+   "size": {
+    "h": 16
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "hoodie_zip_black",
+   "sheet": "belong",
+   "rect": [
+    228,
+    390,
+    89,
+    90
+   ],
+   "class": "prop",
+   "size": {
+    "h": 16
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "alex",
+    "icon"
+   ]
+  },
+  {
+   "id": "jacket_leather",
+   "sheet": "belong",
+   "rect": [
+    331,
+    390,
+    97,
+    89
+   ],
+   "class": "prop",
+   "size": {
+    "h": 16
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "tank_top_white",
+   "sheet": "belong",
+   "rect": [
+    448,
+    390,
+    57,
+    84
+   ],
+   "class": "prop",
+   "size": {
+    "h": 14
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "alex",
+    "icon"
+   ]
+  },
+  {
+   "id": "tee_band",
+   "sheet": "belong",
+   "rect": [
+    519,
+    394,
+    80,
+    78
+   ],
+   "class": "prop",
+   "size": {
+    "h": 13
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "jeans",
+   "sheet": "belong",
+   "rect": [
+    603,
+    395,
+    72,
+    78
+   ],
+   "class": "prop",
+   "size": {
+    "h": 16
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "belt_studded",
+   "sheet": "belong",
+   "rect": [
+    684,
+    422,
+    66,
+    37
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clothing",
+    "icon"
+   ]
+  },
+  {
+   "id": "laundry_basket_full",
+   "sheet": "belong",
+   "rect": [
+    791,
+    396,
+    108,
+    83
+   ],
+   "class": "prop",
+   "size": {
+    "h": 18
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "laundry",
+    "clutter"
+   ]
+  },
+  {
+   "id": "clothes_pile",
+   "sheet": "belong",
+   "rect": [
+    907,
+    412,
+    120,
+    63
+   ],
+   "class": "prop",
+   "size": {
+    "w": 22
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "laundry",
+    "clutter"
+   ]
+  },
+  {
+   "id": "clothes_pile_small",
+   "sheet": "belong",
+   "rect": [
+    1031,
+    431,
+    79,
+    42
+   ],
+   "class": "prop",
+   "size": {
+    "w": 14
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "laundry",
+    "clutter"
+   ]
+  },
+  {
+   "id": "backpack",
+   "sheet": "belong",
+   "rect": [
+    1121,
+    395,
+    84,
+    83
+   ],
+   "class": "prop",
+   "size": {
+    "h": 17
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "bag",
+    "icon"
+   ]
+  },
+  {
+   "id": "cigarettes",
+   "sheet": "belong",
+   "rect": [
+    1258,
+    403,
+    83,
+    71
+   ],
+   "class": "prop",
+   "size": {
+    "w": 9
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon"
+   ]
+  },
+  {
+   "id": "ashtray_full",
+   "sheet": "belong",
+   "rect": [
+    1351,
+    425,
+    71,
+    45
+   ],
+   "class": "prop",
+   "size": {
+    "w": 8
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clutter"
+   ]
+  },
+  {
+   "id": "liquor_bottle",
+   "sheet": "belong",
+   "rect": [
+    1448,
+    395,
+    38,
+    78
+   ],
+   "class": "prop",
+   "size": {
+    "h": 9
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon"
+   ]
+  },
+  {
+   "id": "hip_flask",
+   "sheet": "belong",
+   "rect": [
+    1506,
+    413,
+    46,
+    58
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon"
+   ]
+  },
+  {
+   "id": "energy_can",
+   "sheet": "belong",
+   "rect": [
+    1574,
+    404,
+    36,
+    69
+   ],
+   "class": "prop",
+   "size": {
+    "h": 6
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon"
+   ]
+  },
+  {
+   "id": "pill_bottle",
+   "sheet": "belong",
+   "rect": [
+    1633,
+    415,
+    59,
+    55
+   ],
+   "class": "prop",
+   "size": {
+    "w": 6
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "red_vial",
+   "sheet": "belong",
+   "rect": [
+    1707,
+    395,
+    37,
+    80
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "consumable",
+    "icon",
+    "lore_review"
+   ],
+   "notes": "Art candidate for the existing item ichor_vial (content/items); compare with established ichor art. Not a new item."
+  },
+  {
+   "id": "books_stack",
+   "sheet": "belong",
+   "rect": [
+    29,
+    535,
+    97,
+    66
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "books"
+   ]
+  },
+  {
+   "id": "books_stack_red",
+   "sheet": "belong",
+   "rect": [
+    144,
+    540,
+    92,
+    56
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "books"
+   ]
+  },
+  {
+   "id": "journal_sigil",
+   "sheet": "belong",
+   "rect": [
+    255,
+    535,
+    91,
+    66
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "books",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "sketchpad_eye",
+   "sheet": "belong",
+   "rect": [
+    358,
+    535,
+    123,
+    64
+   ],
+   "class": "prop",
+   "size": {
+    "w": 11
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "sketch",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "sketchpad_wolf",
+   "sheet": "belong",
+   "rect": [
+    492,
+    535,
+    101,
+    62
+   ],
+   "class": "prop",
+   "size": {
+    "w": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "sketch"
+   ]
+  },
+  {
+   "id": "notes_targets",
+   "sheet": "belong",
+   "rect": [
+    610,
+    535,
+    137,
+    65
+   ],
+   "class": "prop",
+   "size": {
+    "w": 11
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "note",
+    "lore_review"
+   ]
+  },
+  {
+   "id": "phone",
+   "sheet": "belong",
+   "rect": [
+    847,
+    535,
+    61,
+    66
+   ],
+   "class": "prop",
+   "size": {
+    "w": 5
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "phone",
+    "alex",
+    "icon"
+   ]
+  },
+  {
+   "id": "headphones",
+   "sheet": "belong",
+   "rect": [
+    973,
+    535,
+    79,
+    66
+   ],
+   "class": "prop",
+   "size": {
+    "w": 8
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "audio",
+    "icon"
+   ]
+  },
+  {
+   "id": "lighter",
+   "sheet": "belong",
+   "rect": [
+    1110,
+    535,
+    50,
+    59
+   ],
+   "class": "prop",
+   "size": {
+    "h": 5
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "icon"
+   ]
+  },
+  {
+   "id": "keys",
+   "sheet": "belong",
+   "rect": [
+    1205,
+    535,
+    81,
+    57
+   ],
+   "class": "prop",
+   "size": {
+    "w": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "icon"
+   ]
+  },
+  {
+   "id": "sword_bodyspray",
+   "sheet": "belong",
+   "rect": [
+    1330,
+    535,
+    36,
+    65
+   ],
+   "class": "interactable",
+   "size": {
+    "h": 9
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "alex",
+    "bodyspray",
+    "icon"
+   ]
+  },
+  {
+   "id": "takeout_box",
+   "sheet": "belong",
+   "rect": [
+    1420,
+    535,
+    70,
+    64
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "food",
+    "clutter"
+   ]
+  },
+  {
+   "id": "coffee_cup",
+   "sheet": "belong",
+   "rect": [
+    1555,
+    535,
+    50,
+    63
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "food",
+    "clutter"
+   ]
+  },
+  {
+   "id": "ashtray_dish",
+   "sheet": "belong",
+   "rect": [
+    1641,
+    545,
+    95,
+    49
+   ],
+   "class": "prop",
+   "size": {
+    "w": 9
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "clutter"
+   ]
+  },
+  {
+   "id": "plant_potted",
+   "sheet": "belong",
+   "rect": [
+    28,
+    648,
+    76,
+    80
+   ],
+   "class": "prop",
+   "size": {
+    "h": 16
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "decor"
+   ]
+  },
+  {
+   "id": "desk_fan",
+   "sheet": "belong",
+   "rect": [
+    133,
+    648,
+    60,
+    79
+   ],
+   "class": "prop",
+   "size": {
+    "h": 14
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "decor",
+    "electronics"
+   ]
+  },
+  {
+   "id": "wolf_figurine",
+   "sheet": "belong",
+   "rect": [
+    299,
+    640,
+    68,
+    85
+   ],
+   "class": "prop",
+   "size": {
+    "h": 10
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "decor"
+   ]
+  },
+  {
+   "id": "snow_globe",
+   "sheet": "belong",
+   "rect": [
+    391,
+    653,
+    61,
+    68
+   ],
+   "class": "prop",
+   "size": {
+    "h": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "decor"
+   ]
+  },
+  {
+   "id": "speaker_small",
+   "sheet": "belong",
+   "rect": [
+    474,
+    650,
+    53,
+    69
+   ],
+   "class": "prop",
+   "size": {
+    "h": 12
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "audio",
+    "electronics"
+   ]
+  },
+  {
+   "id": "disc_stack",
+   "sheet": "belong",
+   "rect": [
+    543,
+    677,
+    60,
+    42
+   ],
+   "class": "prop",
+   "size": {
+    "w": 7
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "audio"
+   ]
+  },
+  {
+   "id": "soda_can",
+   "sheet": "belong",
+   "rect": [
+    622,
+    661,
+    36,
+    59
+   ],
+   "class": "prop",
+   "size": {
+    "h": 6
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "food",
+    "clutter"
+   ]
+  },
+  {
+   "id": "sticker_anarchy",
+   "sheet": "belong",
+   "rect": [
+    711,
+    654,
+    65,
+    64
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_wolf",
+   "sheet": "belong",
+   "rect": [
+    784,
+    658,
+    59,
+    62
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_target",
+   "sheet": "belong",
+   "rect": [
+    855,
+    661,
+    57,
+    59
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_crow",
+   "sheet": "belong",
+   "rect": [
+    920,
+    661,
+    50,
+    54
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_cassette",
+   "sheet": "belong",
+   "rect": [
+    981,
+    667,
+    60,
+    43
+   ],
+   "class": "decal",
+   "size": {
+    "h": 6
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_x",
+   "sheet": "belong",
+   "rect": [
+    1052,
+    661,
+    48,
+    55
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_bolt",
+   "sheet": "belong",
+   "rect": [
+    1111,
+    650,
+    35,
+    68
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "sticker_skull",
+   "sheet": "belong",
+   "rect": [
+    1153,
+    662,
+    43,
+    54
+   ],
+   "class": "decal",
+   "size": {
+    "h": 8
+   },
+   "role": "wall",
+   "tags": [
+    "personal",
+    "sticker"
+   ]
+  },
+  {
+   "id": "skateboard_floor",
+   "sheet": "belong",
+   "rect": [
+    1611,
+    103,
+    40,
+    220
+   ],
+   "class": "interactable",
+   "size": {
+    "w": 31
+   },
+   "role": "prop",
+   "tags": [
+    "personal",
+    "skateboard",
+    "alex"
+   ],
+   "rotate": 90,
+   "notes": "Side profile rotated flat: the board lying on the floor."
+  }
+ ]
+}

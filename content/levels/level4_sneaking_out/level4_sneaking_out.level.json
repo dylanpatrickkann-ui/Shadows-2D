@@ -1,0 +1,733 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "level4_sneaking_out",
+ "title": "Level 4: Sneaking Out",
+ "order": "4",
+ "status": "draft",
+ "summary": "Alex's bedroom, Conant residence, afternoon. First pass: the room built from the bedroom handoff art with the Alpha camera and lighting. Scene sequence comes next.",
+ "goal": "Look around your room.",
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "start_room": "alex_bedroom",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "powers",
+   "board",
+   "dash"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "alex_bedroom",
+   "name": "Alex's room",
+   "size": {
+    "w": 130.91,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 239.09,
+    "tile": "bedroom_floor_wood"
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 121.82,
+     "w": 130.91,
+     "h": 118.63
+    },
+    "outside_fill": "#0b0910",
+    "notes": "Engine px: 192 wide, wall 100, floor depth 72 (Alex 66). 3x fits the whole room in the 320x181 visible span."
+   },
+   "lighting": {
+    "ambient": "#3e4a5e",
+    "sources": [
+     {
+      "id": "desk_lamp",
+      "prop": "desk_lamp",
+      "at": {
+       "x": -3.41,
+       "h": 10.91
+      },
+      "radius": 45.0,
+      "color": "#ffd795",
+      "intensity": 1.05,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "on_if": {
+       "not_flag": "l4_bedroom_lamp_off"
+      },
+      "notes": "Sole light at scene start. 'at' is relative to the lamp's base on the workbench; h = lamp head."
+     }
+    ],
+    "notes": "Cool dim ambient, ceiling fixture off (not placed), blinds closed. First-pass values: tune against playtest."
+   },
+   "spawns": {
+    "start": {
+     "x": 65.45,
+     "y": 220.0
+    }
+   },
+   "background": [
+    {
+     "sprite": "bedroom_wall_deco",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": false,
+     "notes": "Deco panel frames the window/bed side of the wall"
+    },
+    {
+     "sprite": "bedroom_wall_plain",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "exterior": "dusk",
+     "pos": {
+      "x": 23.86,
+      "y": 169.55
+     },
+     "size": {
+      "w": 19.09,
+      "h": 25.91
+     },
+     "notes": "View behind the window opening (independent of wall art). Visible only when the window is open."
+    },
+    {
+     "sprite": "bedroom_floor_wood",
+     "atlas": "interior_kit_atlas",
+     "floor": true
+    },
+    {
+     "sprite": "poster_wolf",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 2.73,
+      "y": 157.27
+     }
+    },
+    {
+     "sprite": "poster_blueprint",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 57.27,
+      "y": 154.55
+     }
+    },
+    {
+     "sprite": "poster_fist",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 72.27,
+      "y": 155.91
+     }
+    },
+    {
+     "sprite": "photo_friends",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 49.09,
+      "y": 147.73
+     }
+    },
+    {
+     "sprite": "photo_sunset",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 49.09,
+      "y": 155.23
+     }
+    },
+    {
+     "sprite": "sticker_cassette",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 84.55,
+      "y": 153.18
+     }
+    },
+    {
+     "sprite": "bedroom_outlet",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 47.73,
+      "y": 186.59
+     }
+    },
+    {
+     "sprite": "bedroom_switch",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 87.27,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "bedroom_vent",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 66.82,
+      "y": 131.36
+     }
+    },
+    {
+     "sprite": "shelf_wall",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 21.82,
+      "y": 135.45
+     }
+    },
+    {
+     "sprite": "books_stack",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 24.55,
+      "y": 130.68
+     }
+    },
+    {
+     "sprite": "snow_globe",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 32.73,
+      "y": 130.68
+     }
+    },
+    {
+     "sprite": "speaker_small",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 37.5,
+      "y": 130.68
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "window",
+     "sprite": "bedroom_blinds_closed",
+     "atlas": "interior_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 33.41,
+      "y": 172.27
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "l4_bedroom_window_open"
+       },
+       "sprite": "bedroom_window_open"
+      }
+     ],
+     "notes": "Blinds closed at start (no daylight); opens to the fire escape later."
+    },
+    {
+     "id": "bedroom_door",
+     "sprite": "bedroom_door_closed",
+     "atlas": "interior_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 111.14,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "Leads to the upstairs hallway (next pass). bedroom_door_open shares its canvas."
+    },
+    {
+     "id": "nightstand",
+     "sprite": "nightstand_wood",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 10.23,
+      "y": 203.64
+     },
+     "solid": true,
+     "footprint": {
+      "x": 4.09,
+      "y": 191.36,
+      "w": 12.95,
+      "h": 10.91
+     }
+    },
+    {
+     "id": "bodyspray",
+     "sprite": "sword_bodyspray",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "nightstand",
+      "x": -2.73,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "energy_can",
+     "sprite": "energy_can",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "nightstand",
+      "x": 2.73,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "workbench",
+     "sprite": "desk_secondhand",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 70.91,
+      "y": 203.64
+     },
+     "solid": true,
+     "notes": "Desk top 30 px. Tabletop props sit on its sprite top.",
+     "footprint": {
+      "x": 51.82,
+      "y": 190.68,
+      "w": 38.18,
+      "h": 12.27
+     },
+     "height": 20.45
+    },
+    {
+     "id": "component_drawers",
+     "sprite": "component_drawers_small",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": -13.64,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "multimeter",
+     "sprite": "multimeter",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": -7.5,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "screwdrivers",
+     "sprite": "screwdriver_set",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": -2.05,
+      "inset": 1.36
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "stereo",
+     "sprite": "bayze_stereo_open",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": 2.73,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false,
+     "notes": "Disassembled Bayze stereo (inspect only)."
+    },
+    {
+     "id": "stereo_screws",
+     "sprite": "bayze_stereo_screws",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": 9.55,
+      "inset": 1.36
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false
+    },
+    {
+     "id": "desk_lamp",
+     "sprite": "desk_lamp_off",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": 14.32,
+      "inset": 0.68
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false,
+     "notes": "Body art is the neutral sprite; light from room lighting."
+    },
+    {
+     "id": "salvage_box",
+     "sprite": "salvage_box",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 80.45,
+      "y": 206.36
+     },
+     "solid": false,
+     "notes": "Under the desk's knee space."
+    },
+    {
+     "id": "chair",
+     "sprite": "chair_hoodie",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 81.14,
+      "y": 213.18
+     },
+     "solid": true,
+     "states": [
+      {
+       "if": {
+        "flag": "l4_hoodie_collected"
+       },
+       "sprite": "chair_hoodie_plain"
+      }
+     ],
+     "notes": "Black hoodie on the chair; plain state shares the canvas.",
+     "footprint": {
+      "x": 75.0,
+      "y": 208.41,
+      "w": 12.27,
+      "h": 4.77
+     }
+    },
+    {
+     "id": "bed",
+     "sprite": "bed_single_messy",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 30.68,
+      "y": 235.0
+     },
+     "solid": true,
+     "notes": "Messy bed (Batch 2 top left). Walkway behind it, z 20-38.",
+     "footprint": {
+      "x": 4.09,
+      "y": 215.91,
+      "w": 53.18,
+      "h": 19.09
+     },
+     "height": 13.64
+    },
+    {
+     "id": "clothes_pile",
+     "sprite": "clothes_pile",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 68.18,
+      "y": 235.0
+     },
+     "solid": false
+    },
+    {
+     "id": "board",
+     "sprite": "skateboard_floor",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 109.09,
+      "y": 232.27
+     },
+     "solid": false,
+     "notes": "Alex's board, lying on the floor near the door. Not collected in this pass."
+    },
+    {
+     "id": "headphones",
+     "sprite": "headphones",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 60.0,
+      "y": 237.73
+     },
+     "solid": false
+    }
+   ],
+   "exits": [],
+   "triggers": [
+    {
+     "id": "look_stereo",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 58.64,
+      "y": 203.64,
+      "w": 25.91,
+      "h": 17.73
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Three-dollar capacitor. Three-thousand-dollar stereo. Fuckin' rich people."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lamp_a",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 87.27,
+      "y": 203.64,
+      "w": 15.0,
+      "h": 15.0
+     },
+     "if": {
+      "not_flag": "l4_bedroom_lamp_off"
+     },
+     "effects": [
+      {
+       "set_flag": "l4_bedroom_lamp_off"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Little bastard flickers sometimes, but it works."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lamp_b",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 87.27,
+      "y": 203.64,
+      "w": 15.0,
+      "h": 15.0
+     },
+     "if": {
+      "flag": "l4_bedroom_lamp_off"
+     },
+     "effects": [
+      {
+       "clear_flag": "l4_bedroom_lamp_off"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "There we go."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_bed",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 13.64,
+      "y": 205.0,
+      "w": 43.64,
+      "h": 8.18
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Should probably wash those sheets."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_clothes",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 60.0,
+      "y": 225.45,
+      "w": 16.36,
+      "h": 12.27
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Clean enough."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_bodyspray",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 2.73,
+      "y": 202.27,
+      "w": 16.36,
+      "h": 9.55
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Sword. Accept no substitutes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_posters",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 38.18,
+      "y": 203.64,
+      "w": 16.36,
+      "h": 6.82
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Man, I gotta see them live someday."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_board",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 99.55,
+      "y": 224.09,
+      "w": 20.45,
+      "h": 13.64
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Let's get the fuck outta here."
+       }
+      }
+     ]
+    },
+    {
+     "id": "window_a",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 21.82,
+      "y": 196.82,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "not_flag": "l4_bedroom_window_open"
+     },
+     "effects": [
+      {
+       "set_flag": "l4_bedroom_window_open"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Air it out."
+       }
+      }
+     ]
+    },
+    {
+     "id": "window_b",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 21.82,
+      "y": 196.82,
+      "w": 23.18,
+      "h": 10.91
+     },
+     "if": {
+      "flag": "l4_bedroom_window_open"
+     },
+     "effects": [
+      {
+       "clear_flag": "l4_bedroom_window_open"
+      },
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Better keep that shut."
+       }
+      }
+     ]
+    },
+    {
+     "id": "door",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 95.45,
+      "y": 195.45,
+      "w": 31.36,
+      "h": 9.55
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Not yet."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "First pass (design/levels/level4_bedroom/): room construction and dressing only. No scene sequence, Darcy, phone or escape yet; no electronics repair, no skateboard scoring."
+  }
+ ],
+ "notes": "Design: design/levels/level4_sneaking_out.md and design/levels/level4_bedroom/. Art: art/requests/alex_bedroom_extraction.json -> art/atlases/prototype/interior_kit_atlas.png."
+}
