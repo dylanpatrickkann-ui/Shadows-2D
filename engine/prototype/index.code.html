@@ -44,7 +44,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -74,6 +74,7 @@ const UTILITIES={};
 const ENEMIES={};
 const RULES={};
 const CAMPAIGN={};
+const PERC={};   // perception presentation profiles + cue library (content/rules/perception.presentation.json)
 // ---------- stats (formulas: design/rules/stats.md; values: content/characters, growth: content/rules) ----------
 const ATTR={strength:'str',agility:'agi',vigor:'vig',dexterity:'dex',resilience:'res'};
 // stat(L) = base + grade_growth*(L-1) + investment; fractional internally (display rounding TBD)
@@ -1284,7 +1285,7 @@ function buildLevel(L,opt){const rooms={};
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];if(n.if)o.cond=n.if;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
-    R.bg=r.background||[];R.lightCfg=roomLight(r,R);
+    R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
@@ -2321,6 +2322,7 @@ const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
 const L4={};
 const L4DLG={};
+const LT5={};
 const ITEMS={};
 const DLGS={...L1DLG,...L2DLG,...L3DLG,...L4DLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
@@ -2344,7 +2346,9 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
-  else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}}}
+  else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}
+  else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
+  else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)}}
 // ---------- skateboard model (rooms with "skate"; rules: design/rules/skateboard-movement.md) ----------
 // Values are JSON px (x K = engine px) and seconds. Hold toward facing: push cycle (kick part accelerates); release:
 // coast (constant + proportional drag); opposite input: brake, then turn round once slow; up/down: depth steering, its
@@ -2583,7 +2587,7 @@ const w2s=(wx,wy)=>({x:V.ox+V.zoom*wx,y:V.oy+V.zoom*wy});
 const s2w=(sx,sy_)=>({x:(sx-V.ox)/V.zoom,y:(sy_-V.oy)/V.zoom});
 // world-anchored UI (name tags, E prompts, bubbles, damage numbers): anchored in world, drawn at screen scale.
 // Legacy rooms draw immediately in world space exactly as before; camera rooms queue it for after the world pass.
-let uiQ=[];function ui(ax,ay,f){if(V.legacy&&!V.lit)return f();uiQ.push([ax,ay,f])}
+let uiQ=[];function ui(ax,ay,f){if(V.legacy&&!V.lit&&!pcVisible())return f();uiQ.push([ax,ay,f])}
 function flushUi(){for(const[ax,ay,f]of uiQ){const s=w2s(ax,ay);ctx.save();ctx.setTransform(1,0,0,1,Math.round(s.x-ax),Math.round(s.y-ay));f();ctx.restore()}uiQ=[]}
 // ---------- room lighting (rules: design/rules/room-lighting.md) ----------
 // Rooms with a "lighting" object get a light map: ambient colour + additive radial pools (smooth falloff), built at
@@ -2630,6 +2634,201 @@ function drawCamDebug(){const C=room.camCfg;ctx.save();ctx.translate(V.ox,V.oy);
   ctx.font='12px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(8,H-58,560,50);ctx.fillStyle='#e8f6ff';
   ctx.fillText(`cam ${C?C.mode:'legacy'} zoom ${V.zoom} view ${V.vw}x${V.vh} -> world ${(V.vw/V.zoom).toFixed(1)}x${(V.vh/V.zoom).toFixed(1)}  cam ${camX.toFixed(1)},${camY.toFixed(1)}`,14,H-40);
   const m=camMouse&&s2w(camMouse.x,camMouse.y);ctx.fillText(`hero x ${p.x.toFixed(1)} z ${p.z.toFixed(1)} y ${p.y.toFixed(1)}  feet->screen ${Math.round(w2s(p.x,sy(p.z,p.y)).x)},${Math.round(w2s(p.x,sy(p.z,p.y)).y)}`+(m?`  pointer->world ${m.x.toFixed(1)},${m.y.toFixed(1)}`:''),14,H-22)}
+// ---------- animated background layers (rules: design/rules/animated-backgrounds-and-perception.md §A) ----------
+// Opt-in per kit room: background entries with a "motion" object are drawn every frame; the static entries around them
+// stay cached, split into segments at each moving entry, so the background list stays the one source of layer order.
+// One scenery speed per room (background_motion.speed, JSON px/s; the background_speed effect tweens it) feeds every layer:
+//   offset = initial_phase + travel*travel_factor + drift  (+ camera displacement*camera_factor)
+// Each layer keeps its own phase, wrapped to its tile period (bounded), all fed by the same travel distance, so several
+// windows show one continuous view. Layers draw in world space under the one camera transform, clipped to the room's mask
+// rects, snapped to whole world px. Cosmetic only: no collision, never saved, reset whenever a room is entered.
+// Rooms without moving entries: room.motion is null and nothing here runs (the cached backdrop is drawn as before).
+function roomMotion(r){const bg=r.background||[];if(!bg.some(e=>e&&e.motion))return null;const bm=r.background_motion||{};
+  const rect=q=>{const w=Math.round(jx(q.w)),h=Math.round(jx(q.h)),y1=Math.round(FT+jz(q.y));return{x:Math.round(jx(q.x)),y:y1-h,w,h}};
+  const masks={};for(const id in bm.masks||{})masks[id]=(bm.masks[id]||[]).map(rect);
+  const order=[],layers=[];let seg=[];
+  for(const e of bg){if(!e.motion){seg.push(e);continue}order.push({seg});seg=[];const m=e.motion,v=m.velocity||{},ps=e.pos||{x:0,y:FY0};
+    const L={i:layers.length,id:m.id||e.sprite||('layer_'+layers.length),sprite:e.sprite&&!e.placeholder?e.sprite:null,ph_spec:e.placeholder||null,
+      size:e.size?{w:Math.max(1,Math.round(jx(e.size.w))),h:Math.max(1,Math.round(jx(e.size.h)))}:null,
+      x0:jx(ps.x),yb:FT+jz(ps.y),tf:m.travel_factor??1,cf:m.camera_factor||0,cfy:m.camera_factor_y||0,vx:(v.x||0)*K,vy:(v.y||0)*K,
+      rx:m.repeat_x!==false,ry:!!m.repeat_y,gap:jx(m.gap||0),ph0:jx(m.initial_phase||0),mask:m.mask||null,alpha:m.alpha??1};
+    layers.push(L);order.push({layer:L})}
+  order.push({seg});
+  return{speed:jx(bm.speed||0),dialogue:bm.in_dialogue==='pause'?'pause':'move',masks,layers,order,
+    ax:bm.camera_anchor_x!=null?jx(bm.camera_anchor_x):Math.round(jx(r.size.w))/2,ay:bm.camera_anchor_y!=null?FT+jz(bm.camera_anchor_y):null}}
+// placeholder art (test only): generated once per spec into an offscreen canvas, tiles seamlessly along x
+const PHIMG={};
+function phRgb(h,a){const c=hexRgb(h||'#808080');return'rgba('+c.map(v=>Math.round(v*255))+','+(a??1)+')'}
+function phImg(spec,w,h){const key=JSON.stringify([spec,w,h]);if(PHIMG[key])return PHIMG[key];const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  const R=rnd((spec.seed||7)*7919+w),col=spec.color||'#405060',TAU=Math.PI*2;
+  if(spec.kind==='sky'){const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,col);gr.addColorStop(1,spec.color2||'#c08a6a');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(255,240,220,.6)';for(let i=0;i<w*h/900;i++)g.fillRect(Math.floor(R()*w),Math.floor(R()*h*.5),1,1)}
+  else if(spec.kind==='hills'){const k1=1+Math.floor(R()*2),k2=3+Math.floor(R()*3),s1=R()*TAU,s2=R()*TAU;g.fillStyle=col;g.beginPath();g.moveTo(0,h);
+    for(let x=0;x<=w;x++)g.lineTo(x,h*.45-Math.sin(TAU*k1*x/w+s1)*h*.22-Math.sin(TAU*k2*x/w+s2)*h*.08);g.lineTo(w,h);g.fill()}
+  else if(spec.kind==='buildings'){let x=0;while(x<w){const bw=Math.min(w-x,8+Math.floor(R()*18)),bh=Math.floor(h*(.35+R()*.6));g.fillStyle=col;g.fillRect(x,h-bh,bw,bh);
+      g.fillStyle=phRgb(spec.lit||'#f0c070',.85);for(let y=h-bh+3;y<h-3;y+=5)for(let xx=x+2;xx<x+bw-2;xx+=4)if(R()<.3)g.fillRect(xx,y,1,2);x+=bw+1}}
+  else if(spec.kind==='trees'){for(let i=0;i<Math.max(1,Math.round(w/18));i++){const tx=Math.floor((i+.5)*w/Math.max(1,Math.round(w/18))+(R()-.5)*6),th=Math.floor(h*(.5+R()*.5));
+      g.fillStyle=spec.trunk||'#2a2018';g.fillRect(tx-1,h-th*.35,2,th*.35);g.fillStyle=col;g.beginPath();g.moveTo(tx,h-th);g.lineTo(tx+7,h-th*.3);g.lineTo(tx-7,h-th*.3);g.fill()}}
+  else if(spec.kind==='poles'){g.fillStyle=col;g.fillRect(1,0,3,h);g.fillRect(0,4,6,2);g.strokeStyle=phRgb(col,.8);g.lineWidth=1;g.beginPath();g.moveTo(5,6);g.quadraticCurveTo(w/2,14,w,6);g.stroke()}
+  else if(spec.kind==='clouds'){for(let i=0;i<3;i++){const cx=Math.floor((i+.3+R()*.4)*w/3),cy=Math.floor(h*(.3+R()*.4)),rw=6+R()*12;g.fillStyle=phRgb(col,.55);g.beginPath();g.ellipse(cx,cy,rw,rw*.4,0,0,TAU);g.ellipse(cx+rw*.5,cy-2,rw*.6,rw*.35,0,0,TAU);g.fill()}}
+  else if(spec.kind==='mist'){for(let x=0;x<w;x++){const a=(.18+.14*Math.sin(TAU*2*x/w)+.08*Math.sin(TAU*5*x/w+1))*(spec.alpha??1);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,phRgb(col,0));gr.addColorStop(.6,phRgb(col,a));gr.addColorStop(1,phRgb(col,a*.4));g.fillStyle=gr;g.fillRect(x,0,1,h)}}
+  else{g.fillStyle=col;g.fillRect(0,0,w,h)}
+  return PHIMG[key]=c}
+// static placeholder entries inside the cached backdrop: panel (flat wall), frames (window frames around a mask), floor
+function phStatic(g,e,R){const P=e.placeholder,w=Math.ceil(R.w);
+  if(P.kind==='frames'){const M=R.motion&&R.motion.masks[P.mask];if(!M)return;const tk=Math.max(1,Math.round(jx(P.thickness||2)));g.fillStyle=P.color||'#c9b48e';
+    for(const q of M){g.fillRect(q.x-tk,q.y-tk,q.w+2*tk,tk);g.fillRect(q.x-tk,q.y+q.h,q.w+2*tk,tk*2);g.fillRect(q.x-tk,q.y,tk,q.h);g.fillRect(q.x+q.w,q.y,tk,q.h)}return}
+  if(P.kind==='floor'){const[f0,f1]=R.floorY.map(Math.round);g.fillStyle=P.color||'#4a3a30';g.fillRect(0,f0,w,f1-f0);g.fillStyle=P.line||'rgba(0,0,0,.18)';for(let y=f0+6;y<f1;y+=8)g.fillRect(0,y,w,1);return}
+  const ps=e.pos||{x:0,y:FY0},sz=e.size||{w:R.jw,h:100},x=Math.round(jx(ps.x)),yb=Math.round(FT+jz(ps.y)),ew=Math.round(jx(sz.w)),eh=Math.round(jx(sz.h));
+  g.fillStyle=P.color||'#3a3040';g.fillRect(x,yb-eh,ew,eh);if(P.stripe){g.fillStyle=P.stripe;g.fillRect(x,yb-Math.round(eh*.32),ew,Math.max(1,Math.round(jx(P.stripe_h||4))))}}
+let MOT={rk:null};const MSEG={};
+function motionReset(){const M=room&&room.motion;MOT={rk,speed:M?M.speed:0,tw:null,travel:0,ph:M?M.layers.map(L=>L.ph0):[],py:M?M.layers.map(()=>0):[]}}
+function layerDim(L){if(L.size)return L.size;const f=L.sprite&&HF(L.sprite);return f?{w:f.w,h:f.h}:null}
+const pmod=(a,n)=>((a%n)+n)%n;
+// travel distance this step: exact integral of the speed curve (constant, or a linear/smooth tween), so the scenery
+// covers the same distance at 30, 60 or 144 fps
+function motionDist(dt){let d=0;const w=MOT.tw;
+  if(w){const t0=w.t,t1=Math.min(w.dur,t0+dt),I=tt=>{const u=tt/w.dur;return w.from*tt+(w.to-w.from)*w.dur*(w.ease==='linear'?u*u/2:u*u*u-u*u*u*u/2)};
+    d+=I(t1)-I(t0);w.t=t1;const rest=t0+dt-t1;const u=t1/w.dur;MOT.speed=w.from+(w.to-w.from)*(w.ease==='linear'?u:u*u*(3-2*u));
+    if(t1>=w.dur){MOT.speed=w.to;MOT.tw=null;d+=w.to*rest}}
+  else d=MOT.speed*dt;return d}
+function updMotion(dt){const M=room&&room.motion;if(!M)return;if(MOT.rk!==rk)motionReset();if(M.dialogue==='pause'&&dlg.length)return;
+  const d=motionDist(dt);MOT.travel+=d;
+  for(const L of M.layers){const dm=layerDim(L);let ph=MOT.ph[L.i]+d*L.tf+L.vx*dt,py=MOT.py[L.i]+L.vy*dt;
+    if(dm&&L.rx)ph=pmod(ph,Math.max(1,Math.round(dm.w+L.gap)));if(dm&&L.ry)py=pmod(py,dm.h);MOT.ph[L.i]=ph;MOT.py[L.i]=py}}
+function setSceneSpeed(v){if(!room||!room.motion)return;if(MOT.rk!==rk)motionReset();const o=typeof v==='number'?{target:v}:v||{},to=jx(+o.target||0),dur=+o.duration||0;
+  MOT.tw=dur>0&&isFinite(dur)?{from:MOT.speed,to,dur,t:0,ease:o.ease==='linear'?'linear':'smooth'}:null;if(!MOT.tw)MOT.speed=to}
+function paintLayer(L,cx,cy){const dm=layerDim(L);if(!dm)return;const M=room.motion,rects=(L.mask&&M.masks[L.mask])||[{x:0,y:0,w:Math.max(RW(),W),h:H}];if(!rects.length)return;
+  let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;for(const q of rects){bx0=Math.min(bx0,q.x);bx1=Math.max(bx1,q.x+q.w);by0=Math.min(by0,q.y);by1=Math.max(by1,q.y+q.h)}
+  const per=Math.max(1,Math.round(dm.w+L.gap));let ox=L.x0-MOT.ph[L.i]+cx*L.cf,oy=L.yb-dm.h+MOT.py[L.i]+cy*L.cfy;
+  if(L.rx)ox=bx0+pmod(ox-bx0,per)-per;if(L.ry)oy=by0+pmod(oy-by0,dm.h)-dm.h;ox=Math.round(ox);oy=Math.round(oy);
+  const im=L.ph_spec?phImg(L.ph_spec,dm.w,dm.h):null;if(!im&&!ENVOK())return;
+  ctx.save();ctx.beginPath();for(const q of rects)ctx.rect(q.x,q.y,q.w,q.h);ctx.clip();if(L.alpha!==1)ctx.globalAlpha=L.alpha;
+  for(let y=oy;L.ry?y<by1:y===oy;y+=dm.h)for(let x=ox;L.rx?x<bx1:x===ox;x+=per){if(x+dm.w<=bx0)continue;if(im)ctx.drawImage(im,x,y);else hBlit(ctx,L.sprite,x,y)}
+  ctx.restore()}
+function drawMotion(){const M=room.motion;if(MOT.rk!==rk)motionReset();
+  const left=(V.vx-V.ox)/V.zoom,top=(V.vy-V.oy)/V.zoom,cx=left+V.vw/V.zoom/2-M.ax,cy=M.ay==null?0:top+V.vh/V.zoom/2-M.ay; // camera displacement from the anchor, read from the actual transform
+  M.order.forEach((o,i)=>{if(!i)return;if(o.layer)return paintLayer(o.layer,cx,cy);if(!o.seg.length&&i<M.order.length-1)return;
+    const ck=LEVEL+rk+':'+i;let c=MSEG[ck];if(!c){c=kitBg(room,{list:o.seg,last:i===M.order.length-1});if(!c)return;if(ENVOK())MSEG[ck]=c}ctx.drawImage(c,0,0)})}
+
+// ---------- perception (rules: design/rules/animated-backgrounds-and-perception.md §B) ----------
+// Presentation only: never changes Sanity, Breakdown, input, physics, colliders, objectives or saves. Sources:
+//  * ambient: in levels with "perception" (ambient not false), the controlled warlock's existing Sanity state (sanState;
+//    Breakdown while ch.bd runs) picks a profile from PERC.profiles, only after their Awakening flag (the Art gate, artOpen).
+//    Levels without "perception" keep the old drawSanityFx exactly.
+//  * cues: named timelines (PERC.cues + the level's perception.cues) started by the "perception" effect from any trigger,
+//    dialogue or script step, independent of Sanity and Awakening. Attack/hold/release envelope, intensity, priority,
+//    scope: script (released when its script ends or is interrupted), room (cleared on room change), scene (until the level ends).
+//  * intrusions: independent cosmetic entities (world-anchored, actor-local or screen-edge) with their own envelope.
+// Mixer: per channel max(ambient, cues) (override cues blend toward their value), accessibility clamp, then exponential
+// smoothing (dt-independent). Drawn after world lighting inside the room clip, before name tags, HUD and dialogue.
+// The cinematic fade is separate (the "fade" effect), drawn over everything, and never locks input.
+// Audio channels (whispers_gain, muffle) are mixed and exposed in PC.cur; the prototype has no audio bus yet (silent).
+const PCH=['vignette','tint','desaturate','haze','distortion','whispers_gain','muffle','intrusion_alpha'],PAUDIO={whispers_gain:1,muffle:1};
+const PACC={distortion:1,whispers:1,motion:1,cap:.85};   // accessibility (debug panel M toggles distortion); remembered per browser
+try{Object.assign(PACC,JSON.parse(localStorage.getItem('s2d_perception_access')||'{}'))}catch(e){}
+let PC=null;
+function pcReset(){const dbg=PC?PC.dbg:{panel:false,band:null,scale:1,preview:.6};PC={cur:{},col:[.42,.29,.54],cues:[],ents:[],fade:null,last:{},seed:20261129,band:null,holdT:0,evT:null,dbg,st:null};for(const k of PCH)PC.cur[k]=0}
+const perceptionLevel=()=>(LEVELS[LEVEL]&&LEVELS[LEVEL].perc)||null;
+const pcClamp=v=>Math.max(0,Math.min(1,+v||0));
+function pcRand(){PC.seed=(PC.seed*1664525+1013904223)>>>0;return PC.seed/4294967296}   // seeded: same run, same intrusions
+const pcRange=r=>Array.isArray(r)?r[0]+(r[1]-r[0])*pcRand():(+r||10);
+function cueDef(id){const P=perceptionLevel();return(P&&P.cues&&P.cues[id])||(PERC.cues&&PERC.cues[id])||null}
+function pcLevel(c){const D=c.D,a=D.attack_s||0,r=D.release_s??1;
+  if(c.rel)return r>0?Math.max(0,c.rel.from*(1-(c.t-c.rel.t)/r)):0;
+  const u=a>0?Math.min(1,c.t/a):1;return c.from+(1-c.from)*u*u*(3-2*u)}
+function pcRelease(c){if(!c.rel)c.rel={t:c.t,from:pcLevel(c)}}
+function pcScope(o,D){const s=o.scope||(D&&D.scope)||'script';return s==='script'&&!S.run?'scene':s}
+function pcCue(v){const o=typeof v==='string'?{cue:v}:v||{},D=cueDef(o.cue);if(!D){console.info('[perception] unknown cue',o.cue);return null}
+  if(D.cooldown_s&&PC.last[o.cue]!=null&&t-PC.last[o.cue]<D.cooldown_s)return null;PC.last[o.cue]=t;
+  const old=PC.cues.find(c=>c.id===o.cue),from=old?pcLevel(old):0;if(old)PC.cues.splice(PC.cues.indexOf(old),1); // retrigger: continue from the current level
+  const c={id:o.cue,D,t:0,from,int:pcClamp(o.intensity??1),hold:o.duration!=null?+o.duration:(D.hold_s??null),scope:pcScope(o,D),owner:S.run||null,rel:null,prio:D.priority||0};
+  PC.cues.push(c);for(const e of D.intrusions||[])pcIntrusion(e,c);return c}
+function pcClear(v){const all=v==='all'||v===true||v==null,o=typeof v==='string'&&!all?{cue:v}:v||{};
+  for(const c of PC.cues)if(all||c.id===o.cue||(o.scope&&c.scope===o.scope))pcRelease(c);
+  for(const e of PC.ents)if(all||(o.cue&&e.cue&&e.cue.id===o.cue)||(o.scope&&e.scope===o.scope)||(o.intrusion&&e.id===o.intrusion))e.rel=e.rel??e.t}
+function pcIntrusion(v,cue){const o=v||{},world=o.npc!=null||o.x!=null;
+  const e={id:o.id||null,kind:o.kind||'silhouette',space:o.npc!=null?'actor':world?'world':'edge',npc:o.npc||null,cue:cue||null,ambient:!!o.ambient,
+    x:o.x!=null?jx(o.x):0,z:o.y!=null?jz(o.y):0,h:(o.h||0)*K,dy:(o.dy??40)*K,edge:o.edge||(['left','right'][Math.floor(pcRand()*2)]),at:o.at??(.25+pcRand()*.5),
+    alpha:pcClamp(o.alpha??.8),life:o.life_s??null,attack:o.attack_s??.8,release:o.release_s??1,vx:(o.drift||0)*K,dx:0,color:o.color||null,scale:o.scale||1,
+    t:0,rel:null,scope:cue?cue.scope:pcScope(o),owner:cue?cue.owner:(S.run||null),seed:pcRand()*1000};PC.ents.push(e);return e}
+function pcEnv(e){const a=e.attack>0?Math.min(1,e.t/e.attack):1;let v=a*a*(3-2*a);
+  if(e.life!=null&&e.t>e.life-e.release)v=Math.min(v,Math.max(0,(e.life-e.t)/Math.max(.001,e.release)));
+  if(e.rel!=null)v=Math.min(v,Math.max(0,1-(e.t-e.rel)/Math.max(.001,e.release)));
+  if(e.cue&&e.cue.rel)v=Math.min(v,pcLevel(e.cue)/Math.max(.001,e.cue.rel.from)); // fades out with its cue's release
+  return v*e.alpha*(e.ambient?PC.cur.intrusion_alpha:pcClamp(PC.dbg.scale*(e.cue?e.cue.int:1)))}
+function pcAmbient(){const P=perceptionLevel();let st=null;
+  if(PC.dbg.band)st=PC.dbg.band;
+  else if(P&&P.ambient!==false&&isWarlock(HERO)&&S.chars[HERO]&&artOpen(HERO)){const ch=CH();st=ch.bd>0?'breakdown':((sanState(ch.sanity)||{}).id||null)}
+  const pr=(st&&PERC.profiles&&PERC.profiles[st])||{};return{st,ch:pr.channels||{},col:pr.tint_color||null,ev:pr.events||null}}
+function updPerception(dt){if(!PC)pcReset();
+  for(const c of PC.cues){c.t+=dt;if(!c.rel&&((c.scope==='script'&&c.owner!==S.run)||(c.hold!=null&&c.t>=(c.D.attack_s||0)+c.hold)))pcRelease(c)}
+  PC.cues=PC.cues.filter(c=>!(c.rel&&pcLevel(c)<=0));
+  for(const e of PC.ents){e.t+=dt;e.dx+=e.vx*dt*PACC.motion;if(e.rel==null&&e.scope==='script'&&e.owner!==S.run)e.rel=e.t}
+  PC.ents=PC.ents.filter(e=>!((e.life!=null&&e.t>=e.life)||(e.rel!=null&&e.t-e.rel>=e.release)||(e.cue&&!e.rel&&!PC.cues.includes(e.cue))));
+  // ambient: band changes reset a hold timer (hysteresis for one-shot events); events are seeded, never during dialogue or scripts
+  const A=pcAmbient();PC.st=A.st;if(A.st!==PC.band){PC.band=A.st;PC.holdT=0;PC.evT=null}else PC.holdT+=dt;
+  if(A.ev&&!dlg.length&&!S.run&&PC.holdT>=(A.ev.min_hold_s??2)){if(PC.evT==null)PC.evT=pcRange(A.ev.every_s);PC.evT-=dt;
+    if(PC.evT<=0){PC.evT=pcRange(A.ev.every_s);pcIntrusion({kind:A.ev.kind||'silhouette',ambient:true,life_s:A.ev.life_s||2.5,alpha:A.ev.alpha??.7})}}
+  const tg={};let tcol=A.col,tmax=A.ch.tint||0;for(const k of PCH)tg[k]=+A.ch[k]||0;
+  for(const c of [...PC.cues].sort((a,b)=>a.prio-b.prio)){const l=pcLevel(c)*c.int*PC.dbg.scale;
+    for(const k in c.D.channels||{}){if(!(k in tg))continue;const v=c.D.channels[k];tg[k]=c.D.override?tg[k]+(v-tg[k])*Math.min(1,l):Math.max(tg[k],v*l);if(k==='tint'&&v*l>=tmax){tmax=v*l;tcol=c.D.tint_color||tcol}}}
+  tg.distortion*=PACC.distortion;tg.whispers_gain*=PACC.whispers;for(const k of PCH)tg[k]=Math.min(PAUDIO[k]?1:PACC.cap,Math.max(0,tg[k]));
+  const P=perceptionLevel(),f=1-Math.exp(-dt/Math.max(.05,(P&&P.smoothing_s)||PERC.smoothing_s||.6));
+  for(const k of PCH)PC.cur[k]+=(tg[k]-PC.cur[k])*f;const tc=hexRgb(tcol||'#6a4a8a');PC.col=PC.col.map((v,i)=>v+(tc[i]-v)*f);
+  const F=PC.fade;if(F){F.t+=dt;const u=F.dur>0?Math.min(1,F.t/F.dur):1;F.v=F.from+(F.to-F.from)*u*u*(3-2*u);if(u>=1&&F.to<=0)PC.fade=null}}
+function pcFade(v){const o=typeof v==='number'?{to:v}:v||{},cur=PC.fade?PC.fade.v:0;PC.fade={from:cur,to:pcClamp(o.to??1),dur:Math.max(0,+o.duration||0),t:0,v:cur,col:o.color||'#000000'}}
+const pcVisible=()=>!!PC&&(PC.ents.length>0||PCH.some(k=>!PAUDIO[k]&&PC.cur[k]>.003));
+// intrusion placeholders (code-drawn; art replaces them later): silhouette, tendril, vista, eye_glow
+function drawEnt(e,a){const col=e.color;ctx.save();ctx.globalAlpha=Math.min(1,a);
+  if(e.space==='actor'){const n=npcsHere().find(q=>q.id===e.npc);if(!n){ctx.restore();return}const s=w2s(n.x+n.face*3,sy(n.z,n.y||0)-e.dy),z=V.zoom,x=Math.round(s.x),y=Math.round(s.y),r=7*z; // world anchor -> screen (overlay pass is screen space)
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,phRgb(col||'#ff3030',.7));g.addColorStop(1,phRgb(col||'#ff3030',0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+    ctx.fillStyle=col||'#ff4a3a';ctx.fillRect(Math.round(x-2*z),y,Math.ceil(z),Math.ceil(z));ctx.fillRect(Math.round(x+z),y,Math.ceil(z),Math.ceil(z))}
+  else if(e.kind==='vista'){const x=V.vx,w=V.vw,h=Math.round(V.vh*.55),y=V.vy,g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(120,150,190,.9)');g.addColorStop(1,'rgba(200,180,220,0)');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='rgba(235,230,250,.55)';ctx.lineWidth=Math.max(2,V.vh*.012);ctx.beginPath();ctx.arc(x+w*.62,y+h*.95,h*.8,Math.PI,2*Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(x+w*.62,y+h*.95,h*.55,Math.PI,2*Math.PI);ctx.stroke();
+    ctx.fillStyle='rgba(40,30,70,.55)';for(let i=0;i<9;i++){const sx=x+w*(.08+i*.11),sh=h*(.25+((i*37)%5)*.08);ctx.fillRect(sx,y+h-sh,Math.max(3,w*.012),sh)}}
+  else if(e.kind==='tendril'){const s=V.vh/H,len=V.vw*.22*Math.min(1,a/(e.alpha||1)+.2),ex=e.edge==='right'?V.vx+V.vw:V.vx,dir=e.edge==='right'?-1:1,y0=V.vy+V.vh*e.at,sw=PACC.motion;
+    ctx.strokeStyle=col||'rgba(20,8,32,.95)';ctx.lineCap='round';for(let i=0;i<4;i++){const yy=y0+(i-1.5)*18*s,ph=e.seed+i;ctx.lineWidth=(7-i)*s;ctx.beginPath();ctx.moveTo(ex,yy);
+      ctx.bezierCurveTo(ex+dir*len*.35,yy+Math.sin(t*1.3*sw+ph)*26*s,ex+dir*len*.7,yy-Math.cos(t*.9*sw+ph)*30*s,ex+dir*len*(.75+.06*i),yy+Math.sin(t*.7*sw+ph*2)*14*s);ctx.stroke()}}
+  else{let x,y,hh; // silhouette: world-anchored (feet at x, depth y) or at a screen edge, half out of frame
+    if(e.space==='world'){const s=w2s(e.x+e.dx,sy(e.z,e.h));x=s.x;y=s.y;hh=70*V.zoom*e.scale}else{const s=V.vh/H;hh=150*s*e.scale;x=(e.edge==='right'?V.vx+V.vw-hh*.12:V.vx+hh*.12)+e.dx*s;y=V.vy+V.vh*(.45+e.at*.4)}
+    const g=ctx.createLinearGradient(0,y-hh,0,y);g.addColorStop(0,col||'rgba(10,6,18,.9)');g.addColorStop(1,'rgba(10,6,18,0)');ctx.fillStyle=g;
+    ctx.beginPath();ctx.ellipse(x,y-hh*.86,hh*.09,hh*.11,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(x-hh*.15,y);ctx.quadraticCurveTo(x-hh*.17,y-hh*.7,x,y-hh*.76);ctx.quadraticCurveTo(x+hh*.17,y-hh*.7,x+hh*.15,y);ctx.fill()}
+  ctx.restore()}
+// after world lighting, inside the room clip (camera rooms), screen-space overlays; HUD, prompts and dialogue come later
+function drawPerception(){if(!pcVisible())return;const C=PC.cur;ctx.save();ctx.setTransform(1,0,0,1,0,0);const x=V.vx,y=V.vy,w=V.vw,h=V.vh;
+  if(C.distortion>.01){ctx.globalAlpha=Math.min(.35,C.distortion*.35);ctx.drawImage(cv,Math.round(Math.sin(t*1.7)*C.distortion*14),Math.round(Math.cos(t*1.3)*C.distortion*5));ctx.globalAlpha=1}
+  if(C.desaturate>.01){ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgba(128,128,128,'+C.desaturate+')';ctx.fillRect(x,y,w,h)}
+  if(C.tint>.01){ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba('+PC.col.map(v=>Math.round(v*255))+','+Math.min(1,C.tint*.9)+')';ctx.fillRect(x,y,w,h)}
+  ctx.globalCompositeOperation='source-over';
+  if(C.haze>.01){const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(196,206,224,'+C.haze*.5+')');g.addColorStop(1,'rgba(196,206,224,'+C.haze*.22+')');ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}
+  for(const e of PC.ents){const a=pcEnv(e);if(a>.003)drawEnt(e,a)}
+  if(C.vignette>.01){const cx=x+w/2,cy=y+h/2,g=ctx.createRadialGradient(cx,cy,Math.min(w,h)*.28,cx,cy,Math.hypot(w,h)*.55);g.addColorStop(0,'rgba(14,6,24,0)');g.addColorStop(1,'rgba(14,6,24,'+Math.min(.92,C.vignette*.95)+')');ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}
+  ctx.restore()}
+function drawCineFade(){const F=PC&&PC.fade;if(!F||F.v<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,F.v);ctx.fillStyle=F.col;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore()}
+// debug panel (F8): scenery speed, Sanity state preview, scripted cue intensity, accessibility. Never shown otherwise.
+const PC_BANDS=[null,'lucid','strained','fraying','breaking','breakdown'];
+function pcDebugKey(code){const D=PC.dbg;
+  switch(code){
+    case'BracketLeft':case'BracketRight':if(room.motion){if(MOT.rk!==rk)motionReset();setSceneSpeed(MOT.speed/K+(code==='BracketRight'?40:-40))}break;
+    case'Backslash':setSceneSpeed({target:0,duration:3});break;
+    case'KeyR':if(room.motion){if(MOT.rk!==rk)motionReset();setSceneSpeed(-MOT.speed/K)}break;
+    case'Comma':case'Period':D.band=PC_BANDS[(PC_BANDS.indexOf(D.band)+(code==='Period'?1:PC_BANDS.length-1))%PC_BANDS.length];break;
+    case'Minus':case'Equal':if(isWarlock(HERO))sanityChange(HERO,code==='Equal'?10:-10,'signature');break; // debug: unreduced change through the real resource path
+    case'Digit9':case'Digit0':D.scale=Math.round(Math.max(0,Math.min(2,D.scale+(code==='Digit0'?.1:-.1)))*10)/10;break;
+    case'KeyP':{const c=PC.cues.find(q=>q.id==='debug_preview'&&!q.rel);if(c)pcRelease(c);else pcCue({cue:'debug_preview',intensity:D.preview,scope:'scene'});break}
+    case'KeyO':pcClear('all');D.band=null;break;
+    case'KeyM':PACC.distortion=PACC.distortion?0:1;try{localStorage.setItem('s2d_perception_access',JSON.stringify(PACC))}catch(e){}break;
+    default:return false}return true}
+function drawPcDebug(){const D=PC.dbg,M=room.motion,ch=S.chars[HERO],wl=isWarlock(HERO)&&ch,st=wl?(ch.bd>0?'breakdown':(sanState(ch.sanity)||{}).id):'-';
+  const L=['PERCEPTION / SCENERY DEBUG  (F8 closes)',
+    M?`scenery ${(MOT.speed/K).toFixed(0)} px/s${MOT.tw?' -> '+(MOT.tw.to/K).toFixed(0):''}  travel ${(MOT.travel/K).toFixed(0)}   [ ] -/+40   \\ stop (3 s)   R reverse`:'scenery: no animated layers in this room',
+    `Sanity ${wl?Math.round(ch.sanity)+' ('+st+')':'n/a'}  awakened ${wl&&artOpen(HERO)?'yes':'no'}  ambient ${perceptionLevel()?'on':'off (legacy fx)'}  band ${PC.st||'neutral'}   - = Sanity -/+10   , . preview band: ${D.band||'none'}`,
+    `cue intensity x${D.scale.toFixed(1)}  9 0 -/+   P preview cue   O clear all   M reduce distortion: ${PACC.distortion?'off':'on'}`,
+    'cues: '+(PC.cues.map(c=>`${c.id} ${(pcLevel(c)*c.int).toFixed(2)}${c.rel?' (rel)':''} [${c.scope}]`).join(', ')||'none')+`   intrusions: ${PC.ents.length}   fade ${PC.fade?PC.fade.v.toFixed(2):'0'}`,
+    PCH.map(k=>k.replace('_gain','').slice(0,5)+' '+PC.cur[k].toFixed(2)).join('  ')];
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font='12px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.78)';ctx.fillRect(8,H-20-L.length*16,W-16,L.length*16+12);ctx.fillStyle='#e8ffe8';
+  L.forEach((s,i)=>ctx.fillText(s,16,H-12-(L.length-1-i)*16-4));ctx.restore()}
 // ---------- daytime Haven backgrounds ----------
 const DAYFLOOR={res:['#a7a29b','#8c8781'],mkt:['#b09d88','#8f7d6a'],cross:['#9d9a96','#7f7c78'],yard:['#8e8b85','#74716c'],dist:['#b39a84','#93796a'],diner:['#e9e2d4','#c9c0b0']};
 function skyFor(k){const R=ROOMS[k];const c=document.createElement('canvas');c.width=W+Math.ceil((RW2(R)-W)*.25)+4;c.height=FT;const g=c.getContext('2d');
@@ -2702,7 +2901,8 @@ const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_ro
   arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks}};let LEVEL='errand';
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
-const LEVEL_BY_ID={level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
+const LEVEL_BY_ID={test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc){S.inv=S.inv.filter(i=>i.id!==id);S.inv.push({id,name,desc});toast={t:2.2,s:'Got: '+name+'  (I to check pockets)'}}
 let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
 function reset(carry){
@@ -2720,10 +2920,10 @@ function reset(carry){
   if(LV.marks!=null)S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
   syncStoryGrants();
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
-  enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+  pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
-function enter(k){rk=k;room=ROOMS[k];S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){rk=k;room=ROOMS[k];if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
 const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
@@ -2996,6 +3196,7 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){if(pressed.inv||pressed.use||pressed.jump)S.invOpen=false;pressed={};return}
+  updMotion(dt);updPerception(dt);
   if(dlg.length){const d=dlg[0];
     if(d.ch){if(pressed.up)d.sel=(d.sel+d.ch.length-1)%d.ch.length;if(pressed.down)d.sel=(d.sel+1)%d.ch.length;
       if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
@@ -3140,10 +3341,11 @@ function pFrame(g,x,y,w,h,inner){g.fillStyle='#2a1e18';g.fillRect(x-2,y-2,w+4,h+
 // "kit" interiors: the room's background list, in order. Entries (JSON px): {sprite, pos:{x,y}} = left edge + bottom,
 // "repeat_x" tiles to "to_x" (default room width); {sprite, floor:true} tiles the floor band; {exterior:"day"|"dusk", pos, size}
 // paints the view behind a window opening (never baked into the wall art).
-function kitBg(R){if(!ENVOK())return roomShell(R,{wall:'#4a5a66',stripe:'#46555f',trim:'#c9b48e',floor:'#5a4030',plank:'#4a3424'}).c;
+function kitBg(R,seg){if(!ENVOK())return seg?null:roomShell(R,{wall:'#4a5a66',stripe:'#46555f',trim:'#c9b48e',floor:'#5a4030',plank:'#4a3424'}).c;
   const w=Math.ceil(R.w),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d'),b=R.camCfg?R.camCfg.b:{y0:0,y1:H},[f0,f1]=R.floorY.map(Math.round);
-  g.fillStyle='#17111a';g.fillRect(0,Math.round(b.y0),w,Math.round(b.y1-b.y0));
-  for(const e of R.bg){if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
+  const list=seg?seg.list:R.motion?R.motion.order[0].seg:R.bg; // rooms with animated layers: cached segments between them
+  if(!seg){g.fillStyle='#17111a';g.fillRect(0,Math.round(b.y0),w,Math.round(b.y1-b.y0))}
+  for(const e of list){if(e.placeholder){phStatic(g,e,R);continue}if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
       sk.addColorStop(0,e.exterior==='dusk'?'#3a4a7a':'#9fb8d0');sk.addColorStop(1,e.exterior==='dusk'?'#d08a5a':'#e8dcc0');g.fillStyle=sk;g.fillRect(x,y-eh,ew,eh);
       g.fillStyle='#4a4a58';for(let i=0;i<ew;i+=5){const bh=Math.round(eh*(.25+((i*37)%11)/30));g.fillRect(x+i,y-bh,Math.min(4,ew-i),bh)}g.fillStyle='#2a2630';g.fillRect(x,y-3,ew,1);g.fillRect(x,y-eh*.45,ew,1);continue}
     const f=HF(e.sprite);if(!f)continue;
@@ -3152,7 +3354,7 @@ function kitBg(R){if(!ENVOK())return roomShell(R,{wall:'#4a5a66',stripe:'#46555f
     for(let r_=0;r_<(e.rows||1);r_++){const yr=yb-r_*f.h;
       if(e.repeat_x){const x1=Math.round(e.to_x!=null?jx(e.to_x):w);for(let x=x0;x<x1;x+=f.w)hPart(g,e.sprite,0,0,Math.min(f.w,x1-x),f.h,x,yr-f.h)}
       else hBlit(g,e.sprite,x0,yr-f.h)}}
-  g.fillStyle='#17111a';g.fillRect(0,f1,w,Math.round(b.y1)-f1);g.fillRect(0,Math.round(b.y0),w,2);g.fillRect(0,Math.round(b.y0),2,Math.round(b.y1-b.y0));g.fillRect(w-2,Math.round(b.y0),2,Math.round(b.y1-b.y0));
+  if(seg?seg.last:!R.motion){g.fillStyle='#17111a';g.fillRect(0,f1,w,Math.round(b.y1)-f1);g.fillRect(0,Math.round(b.y0),w,2);g.fillRect(0,Math.round(b.y0),2,Math.round(b.y1-b.y0));g.fillRect(w-2,Math.round(b.y0),2,Math.round(b.y1-b.y0))}
   return c}
 // night view behind an opening or as a backdrop: sky gradient, optional skyline sprite (separate layer, never baked into
 // wall art) anchored to the bottom of the rect at sprite_x (JSON px from the rect's left edge), else code-drawn towers
@@ -3264,11 +3466,12 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   else if(p.pose&&(SPR[HERO]||SPR.evan)[p.pose.n+'0']){const SP=SPR[HERO]||SPR.evan;let c=0;while(SP[p.pose.n+c])c++;n=p.pose.n+(Math.floor(p.pose.t*7)%c)}
   else if(dlg.length&&dlg[0].who===(HERO==='alex'?'Alex':'Evan'))n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):'talk';
   else n='idle'+(Math.floor(t*5)%7);
+  const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
   const SS=SPR[HERO]||SPR.evan,s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
-  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims.walk)mode='walk';
@@ -3288,7 +3491,8 @@ function drawNpc(n){let im;const talking=dlg.length&&dlg[0].who===n.name;
   if(n.dance&&!nearNpc(n)&&Math.floor(t*.5+n.x)%2!==Math.floor((t-.016)*.5+n.x)%2)n.face=-n.face;
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill();
   const breathe=(n.code||NPCMAP[n.id]||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
-  if(n.shade)ctx.globalAlpha=.85;ctx.drawImage(im,Math.round(n.x-AX),Math.round(sy(n.z,n.y||0)-AY+breathe));ctx.globalAlpha=1}
+  if(n.shade)ctx.globalAlpha=.85;if(n.anim==='collapsed'&&!n.sheet){ctx.save();ctx.translate(Math.round(n.x),Math.round(sy(n.z,n.y||0)));ctx.rotate(n.face*Math.min(1,(t-(n.animT||0))/.4)*Math.PI/2);ctx.drawImage(im,-AX,-AY);ctx.restore()}
+  else ctx.drawImage(im,Math.round(n.x-AX),Math.round(sy(n.z,n.y||0)-AY+breathe));ctx.globalAlpha=1}
 function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
   let f=e.dead?6:e.state==='windup'?(Math.floor(t*14)%2?4:5):Math.floor(t*28)%4;const im=DSPR[f];if(!im)return;
   ctx.save();let sx=0;if(e.state==='windup')sx=(Math.random()-.5)*4;ctx.translate(X+sx,Y);
@@ -3337,7 +3541,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
     ctx.beginPath();ctx.rect(x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0));ctx.clip();ctx.imageSmoothingEnabled=false}
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
-  ctx.drawImage(drawBg(rk),0,0);for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
+  ctx.drawImage(drawBg(rk),0,0);if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!p.hideBelow&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   const list=[];
@@ -3363,12 +3567,13 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   for(const D of [S.atInspect,S.atDoor])if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(npcsHere()).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   if(V.lit)applyLighting();
+  drawPerception();
   ctx.restore();flushUi();
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
-  drawSanityFx();
+  if(!perceptionLevel()&&!(PC&&PC.dbg.band))drawSanityFx(); // levels with "perception": the controller draws Sanity instead
   if(bcur&&!heroBark()){ctx.font='italic 17px Barlow, sans-serif';const ls=wrap(bcur.s,560),w=Math.max(...ls.map(l=>ctx.measureText(l).width))+40,h=ls.length*22+16;ctx.fillStyle='rgba(16,11,22,.86)';ctx.fillRect(W/2-w/2,H-24-h,w,h);ctx.strokeStyle='#b89560';ctx.strokeRect(W/2-w/2+.5,H-24-h+.5,w-1,h-1);ctx.fillStyle='#e8dccb';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,W/2,H-24-h+27+i*22))}
   if(camDbg)drawCamDebug();
-  drawUI()}
+  drawUI();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
 const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled hero's barks are speech bubbles over them
 function ePrompt(x,y){ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
@@ -3385,11 +3590,13 @@ function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg
 addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
 addEventListener('keyup',e=>{const k=map[e.code];if(k)press(k,false)});
 addEventListener('keydown',e=>{if(e.code==='F9'){camDbg=!camDbg;e.preventDefault()}}); // camera/collision debug overlay
+addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;e.preventDefault();return}  // scenery/perception debug panel
+  if(running&&PC&&PC.dbg.panel&&!e.repeat&&pcDebugKey(e.code)){e.preventDefault();e.stopImmediatePropagation()}},true);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{if(!dlg.length){if(S&&S.invOpen)pressed.inv=1;return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 }

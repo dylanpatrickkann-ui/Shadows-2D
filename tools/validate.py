@@ -13,6 +13,9 @@ Checks
     tools/schemas.py, and the v4 rules hold: exactly three trees per character, tree/ability
     ownership agrees, modifiers point at base abilities, warlocks have two utilities and an
     Art unlock flag, the campaign cap is within the design ceiling, open_values name real keys
+  * animated background layers and perception (design/rules/animated-backgrounds-and-perception.md): schema
+    fragments, finite speeds/factors, positive tile sizes, mask/sprite ids that resolve, perception profiles keyed by
+    real Sanity states, cue/intrusion references in effects that resolve, bounded intensities and durations
   * --status prints the LOCKED/DRAFT/OPEN summary of the v4 data
 
 Missing references are warnings by default (the game is still being built);
@@ -44,6 +47,7 @@ TYPES = {  # suffix -> (type name, required fields)
     "level": ("level", ["id", "title", "rooms", "player"]),
     "dialogue": ("dialogue", ["id", "entry", "nodes"]),
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
+    "presentation": ("presentation", ["id", "format", "profiles", "cues"]),
 }
 SYSTEM_SPEAKERS = {"narrator"}
 SPECIAL_NODES = {"@end"}
@@ -233,6 +237,124 @@ def lighting_checks(docs):
     return errors
 
 
+FX_PERCEPTION = ("perception", "perception_clear", "intrusion", "fade", "background_speed")
+
+
+def effect_steps(obj):
+    """Every single-key effect/script step dict anywhere inside obj (rooms, triggers, dialogue nodes, scripts)."""
+    if isinstance(obj, dict):
+        if len(obj) == 1:
+            yield obj
+        for k, v in obj.items():
+            if not k.startswith("_"):
+                yield from effect_steps(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from effect_steps(v)
+
+
+def motion_perception_checks(docs):
+    """Animated background layers (rooms[].background_motion, background entries with "motion" or "placeholder"),
+    perception presentation data, level "perception" and the perception/scenery effects."""
+    errors, warnings = [], []
+    frames = set()
+    for name in ("interior_kit", "level4_kit", "haven_kit", "haven_env"):
+        f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
+        if f.exists():
+            frames |= set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
+    pres = [d for _, t, d in docs if t == "presentation"]
+    lib = pres[0] if pres else {}
+    rules = next((d for _, t, d in docs if t == "rules"), {})
+    states = {st.get("id") for st in (rules.get("sanity") or {}).get("states", [])}
+    for rel, tname, data in docs:
+        if tname != "presentation":
+            continue
+        for k in (data.get("profiles") or {}):
+            if states and k not in states:
+                errors.append(f"{rel}: profile '{k}' is not a Sanity state in mechanics.rules.json ({', '.join(sorted(states))})")
+    if len(pres) > 1:
+        errors.append("more than one perception presentation file (one master: content/rules/perception.presentation.json)")
+    for rel, tname, data in docs:
+        if tname != "level":
+            continue
+        lp = data.get("perception")
+        if lp is not None:
+            errors += schema_errors(f"{rel}: perception", "level_perception", lp)
+        cues = set((lib.get("cues") or {})) | set(((lp or {}).get("cues") or {}))
+        npcs = {n.get("id") for r in data.get("rooms", []) for n in r.get("npcs", [])}
+        for r in data.get("rooms", []):
+            where = f"{rel}: room {r.get('id')}"
+            bm = r.get("background_motion")
+            if bm is not None:
+                errors += schema_errors(f"{where}: background_motion", "room_background_motion", bm)
+            masks = set((bm or {}).get("masks") or {})
+            moving = False
+            for i, e in enumerate(r.get("background", [])):
+                w2 = f"{where}: background[{i}]"
+                ph = e.get("placeholder")
+                if ph is not None:
+                    errors += schema_errors(f"{w2}: placeholder", "placeholder", ph)
+                    if isinstance(ph, dict) and ph.get("kind") == "frames" and ph.get("mask") not in masks:
+                        errors.append(f"{w2}: frames placeholder -> unknown mask '{ph.get('mask')}'")
+                m = e.get("motion")
+                if m is None:
+                    continue
+                moving = True
+                errors += schema_errors(f"{w2}: motion", "background_layer_motion", m)
+                if not isinstance(m, dict):
+                    continue
+                if m.get("mask") is not None and m["mask"] not in masks:
+                    errors.append(f"{w2}: motion mask '{m['mask']}' not in background_motion.masks")
+                size = e.get("size")
+                if ph is not None:
+                    if not (isinstance(size, dict) and all(isinstance(size.get(k), (int, float)) and size[k] > 0 for k in ("w", "h"))):
+                        errors.append(f"{w2}: animated placeholder needs a positive size {{w, h}}")
+                elif not e.get("sprite"):
+                    errors.append(f"{w2}: animated layer needs a sprite or a placeholder")
+                elif frames and e["sprite"] not in frames:
+                    errors.append(f"{w2}: sprite '{e['sprite']}' not in any prototype atlas")
+            if bm is not None and not moving:
+                warnings.append(f"{where}: background_motion without any animated layer (no effect)")
+            if moving and (r.get("style") or {}).get("d") != "kit":
+                warnings.append(f"{where}: animated layers are drawn by kit rooms only (set style.d = \"kit\")")
+        for st in effect_steps(data):
+            (k, v), = st.items()
+            if k not in FX_PERCEPTION:
+                continue
+            where = f"{rel}: effect {k}"
+            o = {"cue": v} if isinstance(v, str) else v if isinstance(v, dict) else {}
+            if k == "perception":
+                if o.get("cue") not in cues:
+                    errors.append(f"{where}: unknown cue '{o.get('cue')}'")
+                if not 0 <= o.get("intensity", 1) <= 1:
+                    errors.append(f"{where}: intensity must be 0..1")
+                if o.get("duration", 0) < 0:
+                    errors.append(f"{where}: duration must be >= 0")
+                if o.get("scope", "script") not in ("script", "room", "scene"):
+                    errors.append(f"{where}: scope must be script, room or scene")
+            elif k == "perception_clear":
+                if isinstance(v, str) and v != "all" and v not in cues:
+                    errors.append(f"{where}: unknown cue '{v}'")
+                if isinstance(v, dict) and v.get("cue") and v["cue"] not in cues:
+                    errors.append(f"{where}: unknown cue '{v['cue']}'")
+            elif k == "intrusion":
+                errors += schema_errors(where, "intrusion", o)
+                if o.get("npc") and o["npc"] not in npcs:
+                    errors.append(f"{where}: unknown npc '{o['npc']}' in this level")
+            elif k == "fade":
+                to, d = (v, 0) if isinstance(v, (int, float)) else (o.get("to", 1), o.get("duration", 0))
+                if not (isinstance(to, (int, float)) and 0 <= to <= 1) or not (isinstance(d, (int, float)) and d >= 0):
+                    errors.append(f"{where}: needs to 0..1 and duration >= 0")
+            elif k == "background_speed":
+                tg = v if isinstance(v, (int, float)) else o.get("target")
+                d = o.get("duration", 0)
+                if not (isinstance(tg, (int, float)) and abs(tg) <= 100000) or not (isinstance(d, (int, float)) and 0 <= d <= 600):
+                    errors.append(f"{where}: needs a finite target (JSON px/s) and duration 0..600 s")
+                if not any(any(e.get("motion") for e in r.get("background", [])) for r in data.get("rooms", [])):
+                    warnings.append(f"{where}: no room in this level has animated layers (no effect)")
+    return errors, warnings
+
+
 def kit_checks(docs):
     """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
     errors = []
@@ -327,8 +449,9 @@ def main():
     ce, cw = camera_checks(docs)
     ce += lighting_checks(docs)
     ce += kit_checks(docs)
-    errors += ce
-    warnings += cw
+    me, mw = motion_perception_checks(docs)
+    errors += ce + me
+    warnings += cw + mw
     if "--status" in sys.argv:
         status_report(docs)
 

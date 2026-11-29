@@ -1,6 +1,6 @@
 # Animated backgrounds and perception — Alpha technical outline
 
-Status: proposal, not engine implementation. Level 5 is the first demonstration; Level 4 remains the vertical slice awaiting author playtest. No changes to existing Sanity balance or earlier levels.
+Status: proposal; first prototype of A and B implemented 2026-11-29 (opt-in, placeholder art; see "Implementation status" at the end). Level 5 is the first demonstration; Level 4 remains the vertical slice awaiting author playtest. No changes to existing Sanity balance or earlier levels.
 
 ## Verified integration baseline
 design/rules/content-format.md documents cached kit backgrounds, night exterior/skyline, optional camera and lighting, scripts (input lock released on finish, not saved), flags, sanity effects and awakening gates. Engine px = JSON px * 1.4667; Alex 66 engine px = 45 JSON px. Lighting affects world only. content/rules/mechanics.rules.json has draft Sanity bands lucid >=70, strained >=40, fraying >=15, breaking >0, breakdown 0; max 100, draft recovery rates 1/s out of combat and 0.3/s in combat; draft breakdown 6s and recover_to 15, lockout 6s. Persistent resource, natural regeneration, ichor restoration and no withdrawal are locked principles. Read actual runtime modules before implementation; this document does not assert the runtime implements every draft value. Keep mechanics data authoritative.
@@ -73,3 +73,37 @@ Provisional timing 2–4s onset, 3–5s thinning, 2–4s collapse, 2–4s approa
 
 ## Tests and handoff
 Implement A and B as independent opt-in increments, test placeholders before art. Validator: finite speeds/factors, positive tile dimensions, valid IDs/masks, allowed cue channels, duration >=0, bounded intensities, valid conditions and cue refs; update source schemas and docs, regenerate build. Regression: no metadata => identical older renders; train speed 0, slow/fast/reverse, multi-window phase alignment, 30/60/144 fps, zoom/resize, pause/load; Sanity band transitions including zero and recovery, actor switch, pre-Awakening neutral and forced study cue, simultaneous cue saturation, accessibility settings, cleanup across room/level/load and interrupted scripts, unchanged combat/resource values and no unintended input lock. Verify study ends once at Sleep, no reward, no new abilities, no resource mutation. Run validator and existing harness. Measure render overhead, report screenshots at train speed and each study stage. Existing mechanics state and actual runtime module interfaces to be inspected by Claude; no engine code or locked parameters changed here.
+
+## Implementation status (2026-11-29, prototype)
+Both systems are in `engine/prototype/index.code.html` as independent, opt-in sections ("animated background layers",
+"perception"); data format in `design/rules/content-format.md`; probes in `tests/regression/level5_systems.js`;
+placeholder test level `content/levels/test_level5_systems/` (train cabin, New Innsmouth study; title menu "Test: Level 5").
+No Level 5 campaign content, no locked or draft mechanics value changed. Every room of every earlier level renders
+pixel-identically to the pre-change build (32 renders compared, incl. the legacy Sanity overlay).
+
+Decisions taken (open to change):
+- Layer order: an extension to background entries (`"motion"`), not a second layer list. The cached backdrop is split
+  into cached segments at each moving entry. Room-level `background_motion` holds speed and masks only.
+- Phases: one travel distance per room feeds every layer; each layer stores its own phase wrapped to its tile period
+  (bounded). Tweens integrate the speed curve exactly (same distance at 30/60/144 fps). Arrival ramps to 0 without reset.
+- Camera displacement is measured from the room anchor (default room centre) using the drawn transform (V), so zoom,
+  resize and the legacy camera all agree. `camera_factor` 0 = room-fixed, 1 = screen-fixed.
+- Ordinary dialogue is not a pause (`in_dialogue` can opt out); the inventory and hitstop are. Motion resets on room entry.
+- Perception reads Sanity only through `sanState`/`ch.bd` and Awakening through `artOpen` (the warlock's
+  `art_requires_flag`); profiles are keyed by the state ids in `mechanics.rules.json`. Levels without `perception` keep
+  `drawSanityFx` exactly; with it, the controller replaces that overlay (no double vignette).
+- Mixer: max per channel (override cues blend toward their value), cap 0.85 on visual channels, exp smoothing.
+  Ambient one-shot intrusions need the band held `min_hold_s` (hysteresis), use a seeded RNG, and never fire during
+  dialogue or scripts. Scripted study cues come from the `perception` effect and ignore Sanity and Awakening entirely.
+- Rendering: inside the room clip after lighting; name tags/prompts are queued after it; HUD and dialogue are drawn after;
+  the cinematic fade is drawn last. Overlays use canvas composite modes (saturation, soft-light), no shaders, no per-pixel loops.
+- Audio: `whispers_gain` and `muffle` are mixed and exposed (`PC.cur`) but silent: the prototype has no audio bus yet.
+- Placeholders: code-drawn scenery and intrusions; NPC "collapsed" is a rotated sprite; Evan's collapse is his land frame
+  laid down. All replaceable by art without format changes (`sprite` instead of `placeholder`; intrusion sprites TBD).
+
+Measured (headless Chrome, software canvas): the animated train cabin (7 placeholder layers, 4 windows) adds about
+0.7 ms per frame over the same room drawn static (last run 0.49 -> 1.17 ms); median in `info.train_draw_ms` of
+`build/regression_latest.json`. Not yet optimised (e.g. one clip per layer per frame; tiles could be pre-joined).
+
+Still open: art for scenery and intrusions; sound assets and an audio bus; whether actual Level 5 rooms keep motion across
+room changes (currently reset); reduce-motion option for scenery; final cue timings and channel values (all draft).

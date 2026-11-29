@@ -1,0 +1,64 @@
+{
+  "format": "shadows2d.perception/1",
+  "id": "perception",
+  "status": "draft",
+  "_notes": "Presentation only (design/rules/animated-backgrounds-and-perception.md §B). Nothing here changes Sanity, Breakdown, regen, casting, input or saves. Sanity bands are NOT redefined here: profiles are keyed by the existing state ids in mechanics.rules.json (sanity.states) and the engine reads the state from the runtime (sanState / Breakdown). All channel values 0..1 are draft placeholders for tuning by eye.",
+  "smoothing_s": 0.6,
+  "channels": ["vignette", "tint", "desaturate", "haze", "distortion", "whispers_gain", "muffle", "intrusion_alpha"],
+  "_channels": "whispers_gain and muffle are mixed and exposed but silent: the prototype has no audio bus yet.",
+  "profiles": {
+    "lucid": {"channels": {}},
+    "strained": {
+      "channels": {"vignette": 0.2, "haze": 0.08, "intrusion_alpha": 0.35},
+      "tint_color": "#5a4a8a",
+      "events": {"kind": "silhouette", "every_s": [14, 24], "min_hold_s": 3, "life_s": 2.2, "alpha": 0.5},
+      "_notes": "subtle edge haze, occasional ambiguous peripheral shape"
+    },
+    "fraying": {
+      "channels": {"vignette": 0.45, "tint": 0.25, "desaturate": 0.15, "haze": 0.12, "whispers_gain": 0.4, "intrusion_alpha": 0.6},
+      "tint_color": "#5a4a8a",
+      "events": {"kind": "silhouette", "every_s": [9, 16], "min_hold_s": 2, "life_s": 2.6, "alpha": 0.6},
+      "_notes": "whispers, slow vignette and soft colour shift, transient silhouette"
+    },
+    "breaking": {
+      "channels": {"vignette": 0.65, "tint": 0.35, "desaturate": 0.3, "haze": 0.15, "distortion": 0.25, "whispers_gain": 0.7, "muffle": 0.2, "intrusion_alpha": 0.8},
+      "tint_color": "#4a3a7a",
+      "events": {"kind": "tendril", "every_s": [7, 12], "min_hold_s": 1.5, "life_s": 3, "alpha": 0.7},
+      "_notes": "stronger intrusions; readability preserved, no flash"
+    },
+    "breakdown": {
+      "channels": {"vignette": 0.8, "tint": 0.4, "desaturate": 0.45, "haze": 0.2, "distortion": 0.35, "whispers_gain": 0.9, "muffle": 0.5, "intrusion_alpha": 0.9},
+      "tint_color": "#3a2a6a",
+      "_notes": "presentation of the existing Breakdown event (runtime ch.bd), never a second trigger; fades as it recovers"
+    }
+  },
+  "cues": {
+    "debug_preview": {
+      "channels": {"vignette": 0.7, "tint": 0.4, "desaturate": 0.3, "haze": 0.3, "distortion": 0.3, "whispers_gain": 0.6, "muffle": 0.4},
+      "tint_color": "#4a3a7a", "attack_s": 1.0, "release_s": 1.0, "scope": "scene",
+      "intrusions": [{"kind": "tendril", "edge": "left", "at": 0.6}, {"kind": "silhouette", "edge": "right", "at": 0.4, "alpha": 0.6}],
+      "_notes": "F8 debug panel, P: previews every channel at the panel's intensity"
+    },
+    "study_thinning": {
+      "channels": {"haze": 0.45, "vignette": 0.2, "tint": 0.2, "muffle": 0.35},
+      "tint_color": "#9fb7c8", "attack_s": 4, "release_s": 2, "priority": 1,
+      "_notes": "Level 5 study, stage 2: slow haze, pleasant distant feeling, attenuated audio"
+    },
+    "study_vista": {
+      "channels": {"haze": 0.3}, "attack_s": 1.2, "hold_s": 2.2, "release_s": 1.5, "priority": 2,
+      "intrusions": [{"kind": "vista", "alpha": 0.6, "attack_s": 1.2, "release_s": 1.5}],
+      "_notes": "stage 2: brief impossible vista overlay (hidden reality becoming perceptible, not corruption)"
+    },
+    "study_weakness": {
+      "channels": {"vignette": 0.55, "muffle": 0.7, "desaturate": 0.25, "haze": 0.35},
+      "attack_s": 2.5, "release_s": 2, "priority": 3,
+      "_notes": "stage 3: muffle and vignette rise while the script collapses Evan and the others (input lock comes from the script, never from a channel)"
+    },
+    "study_intrusion": {
+      "channels": {"vignette": 0.75, "tint": 0.35, "desaturate": 0.35, "distortion": 0.15, "whispers_gain": 0.8},
+      "tint_color": "#3a2a5a", "attack_s": 2.5, "release_s": 1.5, "priority": 4,
+      "intrusions": [{"kind": "tendril", "edge": "left", "at": 0.7}, {"kind": "tendril", "edge": "right", "at": 0.35}],
+      "_notes": "stage 4: darkness, whispers, edge tendrils. Key silhouettes and dialogue stay readable (cap 0.85). Eye glow is actor-local, not a global red filter."
+    }
+  }
+}

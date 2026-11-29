@@ -16,6 +16,7 @@ MAP = {
     "L4": ("file", "content/levels/level4_sneaking_out/level4_sneaking_out.level.json"),
     "L4DLG": ("dir", "content/levels/level4_sneaking_out/dialogue"),
     "LCT": ("file", "content/levels/test_camera_bedroom/test_camera_bedroom.level.json"),  # camera test level
+    "LT5": ("file", "content/levels/test_level5_systems/test_level5_systems.level.json"),  # Level 5 scenery/perception test level
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),
     "HENV": ("file", "art/atlases/prototype/haven_env.json"),
     "HKIT": ("file", "art/atlases/prototype/haven_kit.json"),
@@ -32,8 +33,9 @@ MAP = {
     "RULES": ("file", "content/rules/mechanics.rules.json"),
     "CAMPAIGN": ("file", "content/campaigns/book_one.campaign.json"),
     "ITEMS": ("dir", "content/items", "item"),  # item names/descriptions for give_item
+    "PERC": ("file", "content/rules/perception.presentation.json"),  # perception profiles + cue library (presentation only)
 }
 
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
-DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN", "ITEMS"}
+DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN", "ITEMS", "PERC"}

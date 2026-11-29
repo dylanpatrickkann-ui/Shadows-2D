@@ -22,6 +22,8 @@ def edit(path, fn):
     path.write_text(json.dumps(d, indent=2))
 
 
+L5 = "content/levels/test_level5_systems/test_level5_systems.level.json"
+
 CASES = [
     ("char with 2 trees", "content/characters/evan.char.json", lambda d: d["trees"].pop(), "exactly 3 trees"),
     ("char lists another's tree", "content/characters/evan.char.json",
@@ -45,6 +47,23 @@ CASES = [
      lambda d: d["stats"]["agility"].__setitem__("grade", "Z"), "schema shadows2d.character/2"),
     ("class name shown in-game", "content/classes/wizard.class.json",
      lambda d: d.__setitem__("in_game_name", "Wizard"), "schema shadows2d.class/1"),
+    # animated background layers + perception (design/rules/animated-backgrounds-and-perception.md)
+    ("layer mask not declared", L5, lambda d: d["rooms"][0]["background"][2]["motion"].__setitem__("mask", "nowhere"), "not in background_motion.masks"),
+    ("layer with zero tile size", L5, lambda d: d["rooms"][0]["background"][2]["size"].__setitem__("w", 0), "positive size"),
+    ("non-numeric travel factor", L5, lambda d: d["rooms"][0]["background"][3]["motion"].__setitem__("travel_factor", "fast"), "background_layer_motion/1"),
+    ("mask rect with negative height", L5, lambda d: d["rooms"][0]["background_motion"]["masks"]["windows"][0].__setitem__("h", -5), "room_background_motion/1"),
+    ("unknown perception cue", L5, lambda d: d["rooms"][1]["triggers"][0]["effects"][0]["script"].__setitem__(3, {"perception": {"cue": "no_such_cue"}}), "unknown cue 'no_such_cue'"),
+    ("cue intensity above 1", L5, lambda d: d["rooms"][1]["triggers"][0]["effects"][0]["script"].__setitem__(3, {"perception": {"cue": "study_thinning", "intensity": 3}}), "intensity must be 0..1"),
+    ("negative fade duration", L5, lambda d: d["rooms"][1]["triggers"][0]["effects"][0]["script"].__setitem__(3, {"fade": {"to": 1, "duration": -1}}), "duration >= 0"),
+    ("intrusion on an unknown npc", L5, lambda d: d["rooms"][1]["triggers"][0]["effects"][0]["script"].__setitem__(3, {"intrusion": {"kind": "eye_glow", "npc": "ghost"}}), "unknown npc 'ghost'"),
+    ("unknown perception channel", "content/rules/perception.presentation.json",
+     lambda d: d["cues"]["study_thinning"]["channels"].__setitem__("bloom", .5), "shadows2d.perception/1"),
+    ("channel above 1", "content/rules/perception.presentation.json",
+     lambda d: d["profiles"]["fraying"]["channels"].__setitem__("vignette", 1.5), "shadows2d.perception/1"),
+    ("profile for a made-up Sanity band", "content/rules/perception.presentation.json",
+     lambda d: d["profiles"].__setitem__("unhinged", {"channels": {}}), "is not a Sanity state"),
+    ("negative cue attack", "content/rules/perception.presentation.json",
+     lambda d: d["cues"]["study_vista"].__setitem__("attack_s", -1), "shadows2d.perception/1"),
 ]
 
 

@@ -123,6 +123,62 @@ LIGHT = {**obj(["id", "radius"], {
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
                                      "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
+# Animated background layers (design/rules/animated-backgrounds-and-perception.md §A). All optional: rooms without them
+# are unchanged. rooms[].background_motion holds the room's scenery speed and clip masks; a background entry becomes
+# an animated layer by carrying a "motion" object (its place in "background" is its draw order).
+FRAC = {"type": "number", "minimum": 0, "maximum": 1}
+FINITE = {"type": "number", "minimum": -100000, "maximum": 100000}
+ROOM_BACKGROUND_MOTION = {**obj([], {
+    "speed": FINITE,                                   # JSON px/s; negative runs the scenery the other way
+    "in_dialogue": {"enum": ["move", "pause"]},       # default move: ordinary dialogue is not a pause
+    "camera_anchor_x": NUM, "camera_anchor_y": NUM,   # camera displacement is measured from here (default: room centre x)
+    "masks": {"type": "object", "propertyNames": ID, "additionalProperties": {"type": "array", "minItems": 1, "items": RECT}},
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+BACKGROUND_LAYER_MOTION = {**obj([], {
+    "id": ID, "mask": ID,
+    "travel_factor": {"type": "number", "minimum": -4, "maximum": 4},   # share of the room scenery speed (sky 0 .. trackside 1)
+    "camera_factor": {"type": "number", "minimum": -2, "maximum": 2},   # share of camera movement followed (0 room-fixed, 1 screen-fixed)
+    "camera_factor_y": {"type": "number", "minimum": -2, "maximum": 2},
+    "velocity": obj([], {"x": FINITE, "y": FINITE}, extra=False),     # own drift, JSON px/s (clouds, Mist)
+    "repeat_x": {"type": "boolean"}, "repeat_y": {"type": "boolean"},
+    "gap": {"type": "number", "minimum": 0, "maximum": 10000}, "initial_phase": FINITE, "alpha": FRAC,
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+PLACEHOLDER = obj(["kind"], {"kind": {"enum": ["panel", "frames", "floor", "sky", "hills", "buildings", "trees", "poles", "clouds", "mist"]},
+                             "color": COLOR, "color2": COLOR, "lit": COLOR, "stripe": COLOR, "trunk": COLOR, "line": {"type": "string"},
+                             "stripe_h": NUM, "thickness": NUM, "mask": ID, "seed": {"type": "integer"}, "alpha": FRAC}, extra=False)
+
+# Perception (§B): presentation only. Channels are 0..1. Profiles are keyed by the existing Sanity state ids.
+CHANNELS = ["vignette", "tint", "desaturate", "haze", "distortion", "whispers_gain", "muffle", "intrusion_alpha"]
+CHANNEL_SET = {"type": "object", "propertyNames": {"enum": CHANNELS}, "additionalProperties": FRAC}
+INTRUSION = {**obj([], {
+    "id": ID, "kind": {"enum": ["silhouette", "tendril", "vista", "eye_glow"]},
+    "npc": ID,                                         # actor-local (eye glow): follows that NPC in the current room
+    "x": NUM, "y": NUM, "h": NUM, "dy": NUM,           # world-anchored (room JSON px); absent = screen edge
+    "edge": {"enum": ["left", "right"]}, "at": FRAC, "alpha": FRAC, "scale": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+    "life_s": {"type": "number", "exclusiveMinimum": 0}, "attack_s": {"type": "number", "minimum": 0}, "release_s": {"type": "number", "minimum": 0},
+    "drift": FINITE, "color": {"type": "string"}, "scope": {"enum": ["script", "room", "scene"]},
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+CUE = {**obj(["channels"], {
+    "channels": CHANNEL_SET, "tint_color": COLOR,
+    "attack_s": {"type": "number", "minimum": 0, "maximum": 120}, "hold_s": {"type": ["number", "null"], "minimum": 0},
+    "release_s": {"type": "number", "minimum": 0, "maximum": 120}, "priority": NUM, "override": {"type": "boolean"},
+    "scope": {"enum": ["script", "room", "scene"]}, "cooldown_s": {"type": "number", "minimum": 0},
+    "intrusions": {"type": "array", "items": INTRUSION}, "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+PROFILE = {**obj([], {"channels": CHANNEL_SET, "tint_color": COLOR,
+                      "events": obj(["every_s"], {"kind": {"enum": ["silhouette", "tendril"]},
+                                                  "every_s": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+                                                  "min_hold_s": {"type": "number", "minimum": 0}, "life_s": {"type": "number", "exclusiveMinimum": 0},
+                                                  "alpha": FRAC}, extra=False)}, extra=False), "patternProperties": {"^_": {}}}
+PERCEPTION = {**obj(["format", "id", "profiles", "cues"], {
+    "format": {"const": "shadows2d.perception/1"}, "id": ID, "status": STATUS,
+    "smoothing_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+    "channels": {"type": "array", "items": {"enum": CHANNELS}},
+    "profiles": {"type": "object", "propertyNames": ID, "additionalProperties": PROFILE},
+    "cues": {"type": "object", "propertyNames": ID, "additionalProperties": CUE}}, extra=False), "patternProperties": {"^_": {}}}
+LEVEL_PERCEPTION = {**obj([], {"ambient": {"type": "boolean"}, "smoothing_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+                               "cues": {"type": "object", "propertyNames": ID, "additionalProperties": CUE},
+                               "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "char": ("shadows2d.character/2", CHARACTER),
     "ability": ("shadows2d.ability/1", ABILITY),
@@ -134,6 +190,12 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "item": ("shadows2d.item/2", ITEM),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
+    "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json
+    "room_background_motion": ("shadows2d.room_background_motion/1", ROOM_BACKGROUND_MOTION),  # fragment, per room
+    "background_layer_motion": ("shadows2d.background_layer_motion/1", BACKGROUND_LAYER_MOTION),  # fragment, per background entry
+    "placeholder": ("shadows2d.placeholder/1", PLACEHOLDER),  # fragment, per background entry (test art)
+    "level_perception": ("shadows2d.level_perception/1", LEVEL_PERCEPTION),  # fragment, level root
+    "intrusion": ("shadows2d.intrusion/1", INTRUSION),  # fragment, the "intrusion" effect
 }
 
 

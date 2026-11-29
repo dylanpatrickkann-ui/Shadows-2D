@@ -54,6 +54,46 @@ fire-escape deck). NPCs: `"if"` (present only while true), `"name"`, and for she
 (`atlas_meta.json` entries with `anims`, e.g. `darcy`) `"anim"` and `"anim_states": [{"if", "anim"}]`; a talking NPC
 plays `<anim>_talk` or `talk` when it exists. Level: `"end": {"title", "text"}` (end screen), `player.goal_room`.
 
+## Animated background layers (optional; Level 5 systems, 2026-11-29)
+Rules and reasoning: `design/rules/animated-backgrounds-and-perception.md` §A. Schemas `shadows2d.room_background_motion/1`,
+`shadows2d.background_layer_motion/1`, `shadows2d.placeholder/1`. Kit rooms only (`"style": {"d": "kit"}`); absent = unchanged.
+Room: `"background_motion": {"speed": 260, "in_dialogue": "move"|"pause", "camera_anchor_x", "camera_anchor_y",
+"masks": {"windows": [{x, y, w, h}, ...]}}`. `speed` is the room's one scenery speed in JSON px/s (negative = the other
+way); masks are clip rects in the same convention as `exterior` entries (`y` = bottom edge, `h` upward).
+A background entry becomes an animated layer by carrying `"motion": {"id", "mask", "travel_factor", "camera_factor",
+"camera_factor_y", "velocity": {x, y}, "repeat_x", "repeat_y", "gap", "initial_phase", "alpha"}` (with `sprite`, or
+`placeholder` + `size`). Its position in `background` is its draw order: static entries before/after it stay cached.
+`travel_factor` = share of the scenery speed (outline: sky 0, far .09, mid .30, near .65, trackside 1.0); `camera_factor`
+= share of camera movement the layer follows (0 fixed to the room, 1 fixed to the screen); `velocity` = own drift
+(clouds, Mist). All windows using one mask show one continuous view. Never collides, never saved, resets on room entry.
+Test placeholders (`"placeholder": {"kind", "color", ...}`): animated `sky|hills|buildings|trees|poles|clouds|mist`;
+static `panel` (pos/size rect, optional `stripe`), `frames` (frames round a mask's rects), `floor` (fills the floor band).
+Effect `background_speed`: `{"target": px/s, "duration": s, "ease": "smooth"|"linear"}` (or a number = instant); the
+tween integrates exactly, so arrival distance is the same at any frame rate, and the phase is never reset.
+
+## Perception (optional; presentation only)
+Rules: same document §B. Library: `content/rules/perception.presentation.json` (`shadows2d.perception/1`): `profiles`
+keyed by the existing Sanity state ids (never new thresholds) and named `cues`. Channels (0–1): `vignette`, `tint`
+(+ `tint_color`), `desaturate`, `haze`, `distortion`, `whispers_gain`, `muffle`, `intrusion_alpha` (the two audio channels
+are mixed but silent until the prototype has an audio bus). Visual channels are capped at 0.85 for readability.
+Level: `"perception": {"ambient": true, "smoothing_s", "cues": {...}}` opts the level in: after the controlled
+warlock's Awakening flag (their `art_requires_flag`), their current Sanity state (Breakdown while it runs) drives the
+matching profile and replaces the legacy Sanity overlay. Levels without it keep the legacy overlay exactly.
+Cue: `{"channels": {...}, "attack_s", "hold_s" (null = until cleared), "release_s", "priority", "override", "scope":
+"script"|"room"|"scene", "cooldown_s", "intrusions": [...]}`. Scope `script` (default inside a script) releases when
+that script ends or is interrupted; `room` clears on room change; `scene` lasts until the level ends or reloads.
+Effects (any trigger, dialogue node or script step; none of them blocks, locks input or touches Sanity):
+- `perception`: cue id or `{"cue", "intensity": 0–1, "duration": s, "scope"}` (retriggering continues from the current level).
+- `perception_clear`: cue id, `"all"`, or `{"cue"|"scope"|"intrusion"}` (released over each cue's `release_s`).
+- `intrusion`: `{"kind": "silhouette"|"tendril"|"vista"|"eye_glow", "npc"` (actor-local, e.g. eye glow) `| "x","y"`
+  (world) `| "edge": "left"|"right", "at"` (screen edge)`, "alpha", "life_s"` (absent = until cleared/scope end)`, ...}`.
+- `fade`: `{"to": 0–1, "duration": s, "color"}`: cinematic fade over everything; stays until the transition owns it.
+Placeholder collapse poses: script step `{"pose": "collapsed"}` lays the hero down while the script runs;
+`npc_anim` with `"anim": "collapsed"` lays down an NPC without an animation sheet.
+F8 in game opens the scenery/perception debug panel: `[` `]` speed -/+40, `\` stop over 3 s, `R` reverse, `,` `.`
+preview a Sanity band (presentation only), `-` `=` Sanity -/+10 (real resource), `9` `0` scripted cue intensity, `P`
+preview cue, `O` clear all, `M` reduce distortion (accessibility, remembered). Test level: `test_level5_systems`.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 
@@ -63,7 +103,7 @@ plays `<anim>_talk` or `talk` when it exists. Level: `"end": {"title", "text"}` 
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
-`script`, `npc_anim`, `objective`, `board`
+`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`
 
 - `script`: an ordered list of steps; player input is off until the last step, then always returned (scripts are never
   saved, so a reload cannot leave input locked). Steps: any effect above (instant), `{"wait": s}`, `{"walk_to": {x, y}}`,

@@ -1,0 +1,677 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_level5_systems",
+ "title": "Test: Level 5 scenery and perception",
+ "order": "test",
+ "status": "draft",
+ "summary": "Engine test environment for design/rules/animated-backgrounds-and-perception.md. Not campaign content: a placeholder train cabin (animated scenery behind four windows) and a placeholder New Innsmouth study (scripted perception cues, independent of Sanity and Awakening). F8 opens the debug panel.",
+ "goal": "Ride the train (E at the levers changes speed), then sit down in the study (E at the chair).",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "train_cabin_test",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "powers",
+   "board"
+  ]
+ },
+ "perception": {
+  "ambient": true,
+  "_notes": "opt-in: Sanity-driven ambient profiles (after Awakening) replace the legacy Sanity overlay in this level only"
+ },
+ "end": {
+  "title": "Study test complete",
+  "text": "The scripted study ran once to the final fade: no Sanity change, no Breakdown, no reward and no new ability."
+ },
+ "rooms": [
+  {
+   "id": "train_cabin_test",
+   "name": "Train cabin (scenery test)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 420,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 250
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 70,
+     "w": 420,
+     "h": 200
+    },
+    "outside_fill": "#0b0910"
+   },
+   "_notes": "Placeholder train cabin: the cabin and player stay put in room coordinates; scenery moves behind four windows that share one continuous phase. Speeds are JSON px/s; travel factors follow the outline (sky 0, far .09, mid .30, near .65, trackside 1.0).",
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 225
+    },
+    "from_study": {
+     "x": 390,
+     "y": 225
+    }
+   },
+   "background_motion": {
+    "speed": 260,
+    "in_dialogue": "move",
+    "camera_anchor_x": 210,
+    "masks": {
+     "windows": [
+      {
+       "x": 30,
+       "y": 175,
+       "w": 60,
+       "h": 52
+      },
+      {
+       "x": 130,
+       "y": 175,
+       "w": 60,
+       "h": 52
+      },
+      {
+       "x": 230,
+       "y": 175,
+       "w": 60,
+       "h": 52
+      },
+      {
+       "x": 330,
+       "y": 175,
+       "w": 60,
+       "h": 52
+      }
+     ]
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3a3038",
+      "stripe": "#4c3c42",
+      "stripe_h": 5
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "size": {
+      "w": 420,
+      "h": 120
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#4a3a34"
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "sky",
+      "color": "#1e2a4a",
+      "seed": 3,
+      "color2": "#c27a5a"
+     },
+     "size": {
+      "w": 200,
+      "h": 60
+     },
+     "pos": {
+      "x": 0,
+      "y": 178
+     },
+     "motion": {
+      "id": "sky",
+      "mask": "windows",
+      "travel_factor": 0,
+      "camera_factor": 0.9
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "clouds",
+      "color": "#e8d8e8",
+      "seed": 3
+     },
+     "size": {
+      "w": 160,
+      "h": 30
+     },
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "clouds",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0.8,
+      "velocity": {
+       "x": 4,
+       "y": 0
+      }
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "hills",
+      "color": "#3a3a5a",
+      "seed": 3
+     },
+     "size": {
+      "w": 240,
+      "h": 40
+     },
+     "pos": {
+      "x": 0,
+      "y": 178
+     },
+     "motion": {
+      "id": "far_hills",
+      "mask": "windows",
+      "travel_factor": 0.09,
+      "camera_factor": 0.6
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "buildings",
+      "color": "#2a2440",
+      "seed": 3,
+      "lit": "#f0c070"
+     },
+     "size": {
+      "w": 180,
+      "h": 34
+     },
+     "pos": {
+      "x": 0,
+      "y": 178
+     },
+     "motion": {
+      "id": "mid_town",
+      "mask": "windows",
+      "travel_factor": 0.3,
+      "camera_factor": 0.35
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "mist",
+      "color": "#c8d0e0",
+      "seed": 3,
+      "alpha": 0.8
+     },
+     "size": {
+      "w": 220,
+      "h": 16
+     },
+     "pos": {
+      "x": 0,
+      "y": 180
+     },
+     "motion": {
+      "id": "mist",
+      "mask": "windows",
+      "travel_factor": 0.4,
+      "camera_factor": 0.3,
+      "velocity": {
+       "x": 6,
+       "y": 0
+      }
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "trees",
+      "color": "#1c2a24",
+      "seed": 3
+     },
+     "size": {
+      "w": 140,
+      "h": 30
+     },
+     "pos": {
+      "x": 0,
+      "y": 180
+     },
+     "motion": {
+      "id": "near_trees",
+      "mask": "windows",
+      "travel_factor": 0.65,
+      "camera_factor": 0.15
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "poles",
+      "color": "#141018",
+      "seed": 3
+     },
+     "size": {
+      "w": 8,
+      "h": 50
+     },
+     "pos": {
+      "x": 0,
+      "y": 182
+     },
+     "motion": {
+      "id": "trackside_poles",
+      "mask": "windows",
+      "travel_factor": 1.0,
+      "camera_factor": 0.0,
+      "gap": 110
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "frames",
+      "mask": "windows",
+      "color": "#c9b48e",
+      "thickness": 2
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "passenger",
+     "character": "white_cap_guy",
+     "name": "Passenger",
+     "pos": {
+      "x": 250,
+      "y": 205
+     },
+     "facing": "left",
+     "barks": [
+      "(placeholder) Long way to New Innsmouth.",
+      "(placeholder) Watch the mist."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "brake_lever",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 150,
+      "y": 190,
+      "w": 20,
+      "h": 14
+     },
+     "effects": [
+      {
+       "background_speed": {
+        "target": 0,
+        "duration": 4
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "(test) Arriving: scenery eases to a stop over 4 s."
+       }
+      }
+     ]
+    },
+    {
+     "id": "throttle",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 100,
+      "y": 190,
+      "w": 20,
+      "h": 14
+     },
+     "effects": [
+      {
+       "background_speed": {
+        "target": 260,
+        "duration": 3
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "(test) Departing: back to 260 px/s over 3 s."
+       }
+      }
+     ]
+    },
+    {
+     "id": "test_awaken",
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "awakening_evan"
+     },
+     "area": {
+      "x": 20,
+      "y": 190,
+      "w": 20,
+      "h": 14
+     },
+     "effects": [
+      {
+       "set_flag": "awakening_evan"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "(test only) Awakening flag set: Evan's Sanity now drives ambient perception."
+       }
+      }
+     ],
+     "_notes": "Test switch, not campaign content: lets the Sanity-driven ambient profiles be tried (F8 panel - / = change Sanity)."
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_study",
+     "area": {
+      "x": 404,
+      "y": 200,
+      "w": 16,
+      "h": 40
+     },
+     "to_room": "innsmouth_study_test",
+     "to_spawn": "from_train"
+    }
+   ]
+  },
+  {
+   "id": "innsmouth_study_test",
+   "name": "New Innsmouth study (perception test)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 260
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 70,
+     "w": 300,
+     "h": 200
+    },
+    "outside_fill": "#0b0910"
+   },
+   "_notes": "Placeholder clinic. The study cue sequence is scripted and independent of Sanity and Awakening: Evan is pre-Awakening here, nothing mutates Sanity, no reward, no ability. Placeholder NPC sprites and lines; story text is not canon.",
+   "lighting": {
+    "ambient": "#9a9ea8",
+    "sources": [
+     {
+      "id": "ceiling_lamp",
+      "at": {
+       "x": 150,
+       "y": 215,
+       "h": 95
+      },
+      "radius": 170,
+      "color": "#fff2d8",
+      "intensity": 1,
+      "glow": 0.6
+     }
+    ]
+   },
+   "spawns": {
+    "from_train": {
+     "x": 20,
+     "y": 225
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#a9b4ac",
+      "stripe": "#7f8f86",
+      "stripe_h": 6
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "size": {
+      "w": 300,
+      "h": 120
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#8a8a84",
+      "line": "rgba(0,0,0,.08)"
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "participant_woman",
+     "character": "phone_girl",
+     "name": "Participant",
+     "pos": {
+      "x": 120,
+      "y": 222
+     },
+     "facing": "right"
+    },
+    {
+     "id": "participant_man",
+     "character": "white_hoodie_girl",
+     "name": "Participant",
+     "pos": {
+      "x": 160,
+      "y": 222
+     },
+     "facing": "left"
+    },
+    {
+     "id": "white_haired_man",
+     "character": "white_jacket_guy",
+     "name": "White-haired man",
+     "pos": {
+      "x": 225,
+      "y": 205
+     },
+     "facing": "left"
+    },
+    {
+     "id": "second_man",
+     "character": "red_cap_guy",
+     "name": "Second man",
+     "pos": {
+      "x": 262,
+      "y": 210
+     },
+     "facing": "left"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "begin_study",
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "l5t_study_started"
+     },
+     "area": {
+      "x": 62,
+      "y": 210,
+      "w": 22,
+      "h": 20
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "set_flag": "l5t_study_started"
+        },
+        {
+         "walk_to": {
+          "x": 75,
+          "y": 222,
+          "face": "right"
+         }
+        },
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "(placeholder) A nurse swabs his arm. Ordinary. Clinical."
+         }
+        },
+        {
+         "perception": {
+          "cue": "study_thinning"
+         }
+        },
+        {
+         "wait": 3.5
+        },
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "(placeholder) The room goes soft at the edges. Pleasant. Far away."
+         }
+        },
+        {
+         "perception": {
+          "cue": "study_vista"
+         }
+        },
+        {
+         "wait": 3
+        },
+        {
+         "perception": {
+          "cue": "study_weakness"
+         }
+        },
+        {
+         "wait": 1.5
+        },
+        {
+         "move_to": {
+          "y": 228,
+          "t": 0.4,
+          "ease": "fall"
+         }
+        },
+        {
+         "pose": "collapsed"
+        },
+        {
+         "npc_anim": {
+          "id": "participant_man",
+          "anim": "collapsed"
+         }
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "npc_anim": {
+          "id": "participant_woman",
+          "anim": "collapsed"
+         }
+        },
+        {
+         "wait": 1.5
+        },
+        {
+         "perception": {
+          "cue": "study_intrusion"
+         }
+        },
+        {
+         "intrusion": {
+          "kind": "eye_glow",
+          "npc": "white_haired_man"
+         }
+        },
+        {
+         "intrusion": {
+          "kind": "eye_glow",
+          "npc": "second_man"
+         }
+        },
+        {
+         "wait": 1.5
+        },
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "(placeholder) The white-haired man leans over the woman. Then over Evan."
+         }
+        },
+        {
+         "wait": 1
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 2.5
+         }
+        },
+        {
+         "wait": 2.6
+        },
+        {
+         "set_flag": "l5t_study_done"
+        },
+        {
+         "end_level": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_train",
+     "area": {
+      "x": 0,
+      "y": 200,
+      "w": 10,
+      "h": 40
+     },
+     "to_room": "train_cabin_test",
+     "to_spawn": "from_study"
+    }
+   ]
+  }
+ ]
+}
