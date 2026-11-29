@@ -1,6 +1,6 @@
 # Level 5 — The Study: lounge reunion and medical testing
 
-Status: draft for author review; not playable dialogue JSON. Continues level5_the_study_interview.md. Source: supplied novel excerpt from the doctor's return of Evan to the lounge through the next hours of tests. The father exchange is manuscript dialogue; other spoken lines, optional observations and interaction staging below are proposed game adaptations. Preserve the boys' established history and the quiet emotional tone.
+Status: author-approved for implementation (2026-11-29); not yet verified integrated. This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_interview.md. Source: supplied novel excerpt from the doctor's return of Evan to the lounge through the next hours of tests. The father exchange is manuscript dialogue; other spoken lines, optional observations and interaction staging below are proposed game adaptations. Preserve the boys' established history and the quiet emotional tone.
 
 ## 1. Waiting for Alex
 
