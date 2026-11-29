@@ -7,3 +7,5 @@ Use one Markdown file per scene, named `<level_id>_<scene>.md`. Include speakers
 | Draft | Level | Status |
 |---|---|---|
 | [Sneaking out](level4_sneaking_out_dialogue.md) | level4_sneaking_out | Working draft accepted; integrated 2026-11-29 as `content/levels/level4_sneaking_out/dialogue/l4_*.dialogue.json` (edit the draft, then re-convert) |
+
+| [The Study — Air-train](level5_the_study_air_train.md) | level5_the_study | Draft for author review; not integrated |
