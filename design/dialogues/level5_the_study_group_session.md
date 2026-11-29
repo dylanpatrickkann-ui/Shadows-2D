@@ -1,6 +1,6 @@
 # Level 5 — The Study: group session and exposure
 
-Status: draft for author review; not playable JSON. Continues level5_the_study_lounge.md. Basis: existing level5_the_study.md design and recovered portions of supplied novel excerpt. Original impatient participant and tailored dosage instructions preserved; final "Sleep" preserved from existing level plan. Full verbatim original passage could not be recovered this turn; all other spoken lines and internal narration below are proposed adaptations. Do not present them as manuscript quotations.
+Status: author-approved for implementation (2026-11-29); not yet verified integrated. This Markdown is the authoritative dialogue specification; retain adaptation provenance below. Continues level5_the_study_lounge.md. Basis: existing level5_the_study.md design and recovered portions of supplied novel excerpt. Original impatient participant and tailored dosage instructions preserved; final "Sleep" preserved from existing level plan. Full verbatim original passage could not be recovered this turn; all other spoken lines and internal narration below are proposed adaptations. Do not present them as manuscript quotations.
 
 ## 1. Enter group room
 
