@@ -13,3 +13,7 @@ Cross-level author-approved design conventions. Consult these notes before gener
 - Correct noncompliant candidate art before atlas integration; preserve original source files unchanged. For Level 5, the revised crimson medical facility equipment sheet supersedes the earlier purple-ichor version for extraction of ichor-related assets.
 
 Changelog: 2026-11-29 — author explicitly approved the crimson revision and requested a permanent general design note.
+
+## Character Bible and replacement protocol
+
+Follow `rules/character-art-lifecycle.md` for all named and recurring character artwork. Preserve canonical source references, track candidate/approved/integrated revisions, retain provenance and rollback paths, and use the actual approved image for future generation. End-of-Alpha author review may supersede any current character design; never overwrite source artwork or silently activate a candidate.
