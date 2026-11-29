@@ -1,0 +1,323 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_camera_bedroom",
+ "title": "Test: camera and bedroom scale",
+ "order": "test",
+ "status": "draft",
+ "summary": "Engine test environment for the Alpha camera system (design/rules/camera-and-interior-scale.md). Not campaign content: a stand-in for Alex's bedroom (Level 4), a hallway and a legacy street, to check zoom, fixed/follow framing, small-room centring and transitions.",
+ "goal": "Walk around, jump, press E on things, and go out through the hallway.",
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "start_room": "alex_bedroom_test",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "powers"
+  ]
+ },
+ "_scale": "Engine px = JSON px x 1.4667 (floor band 190-340 -> depth 0-220). Alex stands 66 engine px (45 JSON px). Bedroom in engine px: 211 wide, ceiling 104, floor depth 72, door 80, bed 79 long, desk 53 wide x 36 high.",
+ "rooms": [
+  {
+   "id": "alex_bedroom_test",
+   "name": "Alex's room (scale test)",
+   "size": {
+    "w": 144,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 239
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 119,
+     "w": 144,
+     "h": 122
+    },
+    "outside_fill": "#0b0910"
+   },
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 228
+    },
+    "from_hall": {
+     "x": 128,
+     "y": 214
+    }
+   },
+   "props": [
+    {
+     "sprite": "placeholder",
+     "label": "bed",
+     "pos": {
+      "x": 30,
+      "y": 219
+     },
+     "solid": true,
+     "footprint": {
+      "x": 3,
+      "y": 190,
+      "w": 54,
+      "h": 29
+     }
+    },
+    {
+     "sprite": "placeholder",
+     "label": "nightstand",
+     "pos": {
+      "x": 65,
+      "y": 202
+     },
+     "solid": true,
+     "footprint": {
+      "x": 59,
+      "y": 190,
+      "w": 12,
+      "h": 12
+     }
+    },
+    {
+     "sprite": "placeholder",
+     "label": "desk",
+     "pos": {
+      "x": 92,
+      "y": 208
+     },
+     "solid": true,
+     "footprint": {
+      "x": 74,
+      "y": 190,
+      "w": 36,
+      "h": 18
+     }
+    },
+    {
+     "sprite": "placeholder",
+     "label": "storage box",
+     "pos": {
+      "x": 110,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 103,
+      "y": 224,
+      "w": 15,
+      "h": 8
+     }
+    }
+   ],
+   "exits": [
+    {
+     "id": "bedroom_door",
+     "area": {
+      "x": 116,
+      "y": 190,
+      "w": 24,
+      "h": 12
+     },
+     "to_room": "test_hallway",
+     "to_spawn": "from_bedroom",
+     "kind": "door"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "look_board",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 108,
+      "y": 190,
+      "w": 10,
+      "h": 32
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "There you are."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_homework",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 76,
+      "y": 206,
+      "w": 24,
+      "h": 18
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Future Alex's problem."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_bottles",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 56,
+      "y": 204,
+      "w": 17,
+      "h": 18
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Should probably get rid of those."
+       }
+      }
+     ]
+    },
+    {
+     "id": "look_clothes",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 14,
+      "y": 218,
+      "w": 30,
+      "h": 20
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "alex",
+        "text": "Pretty sure those are clean."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "Fixed camera, 3x (integer). Bounds = ceiling (y 119) to just below the floor (y 241); the room is narrower than the 320 px visible world span, so it is centred with outside fill. Furniture is code-drawn (content/props.json blocks) until interior art exists."
+  },
+  {
+   "id": "test_hallway",
+   "name": "Hallway (follow test)",
+   "size": {
+    "w": 520,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 250
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 112,
+     "w": 520,
+     "h": 140
+    }
+   },
+   "spawns": {
+    "from_bedroom": {
+     "x": 52,
+     "y": 212
+    },
+    "from_alley": {
+     "x": 480,
+     "y": 225
+    }
+   },
+   "exits": [
+    {
+     "id": "hall_to_bedroom",
+     "area": {
+      "x": 41,
+      "y": 190,
+      "w": 23,
+      "h": 12
+     },
+     "to_room": "alex_bedroom_test",
+     "to_spawn": "from_hall",
+     "kind": "door"
+    },
+    {
+     "id": "hall_to_street",
+     "area": {
+      "x": 500,
+      "y": 190,
+      "w": 20,
+      "h": 60
+     },
+     "to_room": "test_alley",
+     "to_spawn": "from_hall",
+     "kind": "edge"
+    }
+   ],
+   "notes": "Follow camera, 2x. Wider than the visible span (clamps at both ends), shorter than it (centred vertically): the mixed-axes case."
+  },
+  {
+   "id": "test_alley",
+   "name": "Street (legacy camera)",
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+    }
+   ],
+   "spawns": {
+    "from_hall": {
+     "x": 80,
+     "y": 280
+    }
+   },
+   "exits": [
+    {
+     "id": "street_to_hall",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "test_hallway",
+     "to_spawn": "from_alley",
+     "kind": "edge"
+    }
+   ],
+   "notes": "No camera object: must behave exactly like the existing streets (1x, x follow, full canvas). Reuses Level 1's street backdrop."
+  }
+ ]
+}

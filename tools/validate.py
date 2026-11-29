@@ -176,6 +176,37 @@ def v4_checks(docs, by_type, flags):
     return err
 
 
+def camera_checks(docs):
+    """rooms[].camera objects: schema fragment + geometry (bounds inside the room, centre and floor inside bounds)."""
+    errors, warnings = [], []
+    for rel, tname, data in docs:
+        if tname != "level":
+            continue
+        for r in data.get("rooms", []):
+            cam, where = r.get("camera"), f"{rel}: room {r.get('id')}: camera"
+            if cam is None or isinstance(cam, str):
+                if isinstance(cam, str) and cam not in ("follow", "fixed"):
+                    errors.append(f"{where}: unknown legacy value '{cam}'")
+                continue
+            errors += schema_errors(where, "room_camera", cam)
+            size, fl = r.get("size", {}), r.get("floor", {})
+            b = cam.get("bounds") or {"x": 0, "y": 0, "w": size.get("w", 0), "h": size.get("h", 0)}
+            try:
+                if b["x"] < 0 or b["y"] < 0 or b["x"] + b["w"] > size["w"] or b["y"] + b["h"] > size["h"]:
+                    errors.append(f"{where}: bounds {b} outside room size {size}")
+                c = cam.get("center")
+                if c and not (b["x"] <= c["x"] <= b["x"] + b["w"] and b["y"] <= c["y"] <= b["y"] + b["h"]):
+                    errors.append(f"{where}: center {c} outside bounds")
+                if fl and not (b["y"] <= fl.get("top", 190) and fl.get("bottom", 340) <= b["y"] + b["h"]):
+                    errors.append(f"{where}: floor band {fl.get('top')}-{fl.get('bottom')} not inside bounds")
+            except (KeyError, TypeError):
+                pass  # shape errors are reported by the schema
+            z = cam.get("zoom")
+            if isinstance(z, (int, float)) and z != int(z):
+                warnings.append(f"{where}: zoom {z} is fractional; check pixel art for shimmer (integer preferred)")
+    return errors, warnings
+
+
 def status_report(docs):
     rows = defaultdict(list)
     for rel, tn, d in docs:
@@ -241,6 +272,9 @@ def main():
              "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS}
 
     errors += v4_checks(docs, by_type, flags)
+    ce, cw = camera_checks(docs)
+    errors += ce
+    warnings += cw
     if "--status" in sys.argv:
         status_report(docs)
 

@@ -13,6 +13,7 @@ MAP = {
     "L2DLG": ("dir", "content/levels/level2_breakfast/dialogue"),
     "L3": ("file", "content/levels/level3_arkham_park/level3_arkham_park.level.json"),
     "L3DLG": ("dir", "content/levels/level3_arkham_park/dialogue"),
+    "LCT": ("file", "content/levels/test_camera_bedroom/test_camera_bedroom.level.json"),  # camera test level
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),
     "HENV": ("file", "art/atlases/prototype/haven_env.json"),
     "HKIT": ("file", "art/atlases/prototype/haven_kit.json"),

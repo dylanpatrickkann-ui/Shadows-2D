@@ -6,6 +6,17 @@ This page is the short version to keep beside you.
 ## Coordinates
 Room-local pixels, origin top-left. x horizontal, y floor depth (bigger = nearer camera), z height.
 Positions are feet. 1 unit = 32 px. Floor band in JSON: y 190–340.
+Engine px = JSON px × 1.4667 (the 150 px floor band becomes 220 engine px). Sprites are drawn in engine px:
+Alex stands 66 engine px = 45 JSON px.
+
+## Room camera (optional)
+`"camera": "follow"` / `"fixed"` (strings) are the legacy values and change nothing: 1x, horizontal follow.
+An object turns on the Alpha camera (rules: `design/rules/camera-and-interior-scale.md`, schema `shadows2d.room_camera/1`):
+`{"mode": "fixed"|"follow", "zoom": 3, "bounds": {x,y,w,h}, "center": {x,y}, "outside_fill": "#0b0910"}`.
+`bounds` (default: whole room) is the visible room, ceiling to floor front; the camera centres on an axis where
+the room is smaller than the view and clamps where it is larger. `center` (fixed only, default bounds centre).
+A non-default `floor.top`/`floor.bottom` now sets the walkable depth band. Prefer integer zoom (fractional
+zoom gives uneven pixel widths; the validator warns). F9 in game toggles the camera/collision debug overlay.
 
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`

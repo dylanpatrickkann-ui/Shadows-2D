@@ -94,6 +94,18 @@ ITEM = {**obj(["id", "name", "kind", "description"],
         "allOf": [{"if": {"properties": {"kind": {"const": "weapon"}}},
                    "then": {"required": ["ammo", "scaling"]}}]}
 
+# rooms[].camera in level files when it is an object (design/rules/camera-and-interior-scale.md). The legacy
+# strings "follow"/"fixed" stay valid and change nothing. Coordinates are room-local JSON px like everything else.
+RECT = obj(["x", "y", "w", "h"], {"x": NUM, "y": NUM, "w": {"type": "number", "exclusiveMinimum": 0},
+                                   "h": {"type": "number", "exclusiveMinimum": 0}}, extra=False)
+ROOM_CAMERA = {**obj(["mode", "zoom"], {
+    "mode": {"enum": ["fixed", "follow"]},
+    "zoom": {"type": "number", "exclusiveMinimum": 0, "maximum": 8},
+    "center": obj(["x", "y"], {"x": NUM, "y": NUM}, extra=False),
+    "bounds": RECT,
+    "outside_fill": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "char": ("shadows2d.character/2", CHARACTER),
     "ability": ("shadows2d.ability/1", ABILITY),
@@ -103,6 +115,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "campaign": ("shadows2d.campaign/1", CAMPAIGN),
     "rules": ("shadows2d.rules/1", RULES),
     "item": ("shadows2d.item/2", ITEM),
+    "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
 }
 
 
