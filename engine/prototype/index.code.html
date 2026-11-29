@@ -44,7 +44,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 opening (Rose, in development)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -61,12 +61,18 @@ const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16
 const CELL=META.alex.cell,AX=META.alex.ax,AY=META.alex.ay;
 function loadAtlas(m,src){const out={};const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=m.cell;c.height=m.cell;const g=c.getContext('2d');if(f<0){g.translate(m.cell,0);g.scale(-1,1)}g.drawImage(im,k*m.cell,r*m.cell,m.cell,m.cell,0,0,m.cell,m.cell);return c})})};im.src=src;return out}
 const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
+// Rose (playable from Level 6; tools/cut_character_sheet.py art/requests/rose_sheet.json): same cell/anchor as the heroes,
+// standard hero frame names (idle0-6, walk0-7, run0-7, jump0-3, land0-1, talk0-5, hurt0-1, interact) plus named scene anims.
+if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atlas.png');
+const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
 // are additive scene poses for the controlled hero (script "pose": anim name); the hero atlases stay untouched.
 if(META.level5_cast){const A=META.level5_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/level5_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
+if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 {const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
@@ -1270,7 +1276,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={id:pr.id||null,cond:pr.if||null,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1287,7 +1293,7 @@ function buildLevel(L,opt){const rooms={};
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];if(n.if)o.cond=n.if;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null}}}
+      {const o=R.npcs[R.npcs.length-1];if(n.if)o.cond=n.if;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
@@ -2330,8 +2336,13 @@ const LT5={};
 // Level 5: The Study. Master content/levels/level5_the_study/ (layout: tools/layout_level5.py)
 const L5={};
 const L5DLG={};
+// Interlude I: The Blue Rose (cinematic) and Level 6: Infiltration (opening slice). Masters content/levels/<id>/ (layout: tools/layout_level6.py)
+const INT1={};
+const INT1DLG={};
+const L6={};
+const L6DLG={};
 const ITEMS={};
-const DLGS={...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG};
+const DLGS={...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
@@ -2347,7 +2358,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='start_dialogue')talkTree('dlg_'+v);
   else if(k==='give_item'){const id=v.id||v,it=ITEMS[id]||{};addItem(id,v.name||it.name||id,v.desc||it.description||'')}
   else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
-  else if(k==='anim'){if(!v.target||v.target===HERO)p.pose={n:v.name,t:0}}
+  else if(k==='anim'){if(!v.target||v.target===HERO)p.pose={n:v.name,t:0,once:!!v.once,live:!!v.live,hold:p.pose&&p.pose.hold?1:0}}
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
   else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}      // scripted beat: control off until the last step
@@ -2395,15 +2406,23 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
       const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
       p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
       p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)break}
-    else if(k==='pose'){p.pose={n:v.name||v,t:0,hold:1}}
+    else if(k==='pose'){p.pose={n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // once: stop on the last frame; live: keeps animating during dialogue
     else if(k==='face'){p.face=v==='left'?-1:1}
     else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
+    else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)break}
     else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
     else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
     else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
     else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
     else runEffects([st]);
     Q.cur=null;Q.t=0;Q.started=false}}
+// scripted prop motion (e.g. the interlude's thrown phone): {id, x, y (JSON px), h (height above floor, JSON px), t, ease,
+// arc (JSON px), spin (turns), fade_from (0-1: alpha fades out after this share of t), hide (gone at the end), wait}.
+// Presentation only: never collides, never saved (rooms are rebuilt on load).
+function propMove(P,v){P.hid=false;P.mv={t:0,d:v.t||1,from:{x:P.cx,z:P.zf,e:P.elev},to:{x:v.x!=null?jx(v.x):P.cx,z:v.y!=null?jz(v.y)+4:P.zf,e:v.h!=null?v.h*K:P.elev},ease:v.ease,arc:(v.arc||0)*K,spin:v.spin||0,fade:v.fade_from,hide:!!v.hide}}
+function updPropMoves(dt){if(!room)return;for(const P of room.props||[]){const m=P.mv;if(!m)continue;m.t+=dt;const u=Math.min(1,m.t/m.d),e=m.ease==='fall'?u*u:m.ease==='out'?1-(1-u)*(1-u):u;
+  P.cx=m.from.x+(m.to.x-m.from.x)*u;P.zf=m.from.z+(m.to.z-m.from.z)*u;P.elev=m.from.e+(m.to.e-m.from.e)*e+Math.sin(u*Math.PI)*m.arc;P.rot=m.spin*u*Math.PI*2;
+  P.alpha=m.fade!=null&&u>m.fade?Math.max(0,1-(u-m.fade)/(1-m.fade)):1;if(u>=1){P.mv=null;if(m.hide)P.hid=true}}}
 // barks: Evan's float over his head, the narrator's sit in a hint strip, NPCs get their own bubbles
 let bq=[],bcur=null;
 const npcsHere=()=>(room.npcs||[]).filter(n=>!n.cond||cond(n.cond));
@@ -2463,8 +2482,12 @@ Object.assign(HENV.frames,HL5.frames||{});
 const HL5FX={};
 const L5FX=new Image();L5FX.src='@asset:art/atlases/prototype/level5_fx_atlas.png';
 Object.assign(HENV.frames,HL5FX.frames||{});
-const ENVOK=()=>HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete;
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX];
+// haven_dock_kit_atlas: Rose / Blue Rose interlude library (lower-district dock kit, Blue Rose exterior, atmosphere with soft alpha, burner phone), im:6
+const HDK={};
+const DKIM=new Image();DKIM.src='@asset:art/atlases/prototype/haven_dock_kit_atlas.png';
+Object.assign(HENV.frames,HDK.frames||{});
+const ENVOK=()=>HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete;
+const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM];
 const HF=n=>HENV.frames[n];
 function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
@@ -2908,8 +2931,10 @@ function propSprite(P){for(const st of P.states||[]){if(st.light?room.lightCfg&&
 function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id===P.top.of),bf=B&&HF(Rb?B.env:propSprite(B)); // at build time (Rb given): base spriteif(!B||!bf)return{x:P.cx,y:sy(P.zf,0)};
     return{x:B.cx+P.top.dx,y:sy(B.zf,0)-bf.h+P.top.inset}}
   return{x:P.cx,y:P.layer==='wall'?P.wy:sy(P.zf,0)}}
-function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
-function drawProp(P){if(P.cond&&!cond(P.cond))return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
+function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);
+  if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2));ctx.restore();return}
+  hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
+function drawProp(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
     if(G){const key=P.env+JSON.stringify(G);let c=PGR[key];if(!c){const b=document.createElement('canvas');b.width=f.w;b.height=f.h;hBlit(b.getContext('2d'),P.env,0,0);c=PGR[key]=hGrade(b,G)}ctx.drawImage(c,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
@@ -2931,7 +2956,9 @@ LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),g
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
-const LEVEL_BY_ID={level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
+LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
+const LEVEL_BY_ID={interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc){S.inv=S.inv.filter(i=>i.id!==id);S.inv.push({id,name,desc});toast={t:2.2,s:'Got: '+name+'  (I for menu)'}}
 let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
 function reset(carry){
@@ -2939,12 +2966,17 @@ function reset(carry){
   S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:12,inv:[],drunk:!!LEVELS[LEVEL].drunk,calm:!!LEVELS[LEVEL].calm,stT:4,invOpen:false};
   const LV=LEVELS[LEVEL],sr=LV.start||'0,0',s0=LV.spawn?ROOMS[sr].spawns[LV.spawn]:ROOMS['0,0'].spawn,cs=carry&&LV.fromSpawn&&ROOMS[sr].spawns[LV.fromSpawn[carry.from]],s=cs||s0;
   S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;if(LEVEL!=='party')S.marks=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
+  if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
   STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
   if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  S.roster=LV.roster||'main';S.rosters=JSON.parse(JSON.stringify((carry&&carry.rosters)||{}));
+  if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
+    const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
+    const ch=S.chars[HERO];p.hp=ch&&ch.hp!=null?Math.min(ch.hp,STAT.maxHp):STAT.maxHp}
   // player.marks: starting balance on a fresh start; on a hand-over the carried balance is topped up to at least this
   if(LV.marks!=null)S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
   syncStoryGrants();
@@ -3104,7 +3136,7 @@ function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABIL
 const powersBlocked=()=>S.dis.has('powers')||S.calm;
 function blockedTip(){if(!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}}
 const toggleList=id=>[...S.chars[id].story,...S.chars[id].learned].filter(a=>ABILITIES[a]&&ABILITIES[a].kind==='toggle');
-function toggleArt(aid){const ch=CH(),a=ABILITIES[aid];if(!a||a.kind!=='toggle'||!knows(HERO,aid))return false;
+function toggleArt(aid){if(S.dis.has('offense'))return false;const ch=CH(),a=ABILITIES[aid];if(!a||a.kind!=='toggle'||!knows(HERO,aid))return false;
   if(powersBlocked()){blockedTip();return false}
   if(ch.bd>0&&SAN.breakdown.disables_toggles){toast={t:1.6,s:"Can't focus."};return false}
   if(ch.toggles[aid])delete ch.toggles[aid];else ch.toggles[aid]=1;toast={t:1.4,s:a.name+(ch.toggles[aid]?' on':' off')};return true}
@@ -3119,7 +3151,7 @@ function killEnemy(e){e.dead=true;e.deadT=0;e.intent=null;sparks(e.x,e.z,e.y,24,
 // --- active Arts: generic strike runner; modifiers alter the base ability's hit
 function effHit(aid){const a=ABILITIES[aid],h={...a.hit,speed:1};for(const m of CH().mods){const M=ABILITIES[m];if(!M||M.modifies!==aid)continue;const c=M.changes||{};
   if(c.reach_add)h.reach+=c.reach_add;if(c.stagger_add)h.stagger_s=Math.max(0,(h.stagger_s||0)+c.stagger_add);if(c.speed_scale)h.speed*=c.speed_scale}return h}
-function useArt(slot){const ch=CH(),aid=ch.loadout[slot],a=aid&&ABILITIES[aid];if(!a||a.kind!=='active'||!knows(HERO,aid))return false;
+function useArt(slot){if(S.dis.has('offense'))return false;const ch=CH(),aid=ch.loadout[slot],a=aid&&ABILITIES[aid];if(!a||a.kind!=='active'||!knows(HERO,aid))return false;
   if(powersBlocked()){blockedTip();return false}
   if(p.cast||p.atk||p.hurtT>0||p.dash||(ch.cds[aid]||0)>0)return false;const cost=a.cost||{};
   if(cost.mana){if(ch.mana<cost.mana){toast={t:1.2,s:'Not enough mana.'};return false}ch.mana-=cost.mana}
@@ -3141,7 +3173,7 @@ function switchChar(to){if(S.inCombat&&RULES.party.switch_outside_combat_only){t
   if(!av.includes(next))return false;
   CH().hp=p.hp;HERO=next;const ch=CH();STAT=charStat(HERO);p.hp=ch.hp==null?STAT.maxHp:Math.min(ch.hp,STAT.maxHp);
   p.board=false;p.atk=null;p.cast=null;toast={t:1.6,s:'Now playing '+CHARS[HERO].name};return true}
-function assist(id){if(id===HERO||!S.party.includes(id)||!S.chars[id]||S.chars[id].ko)return false;
+function assist(id){if(S.dis.has('offense'))return false;if(id===HERO||!S.party.includes(id)||!S.chars[id]||S.chars[id].ko)return false;
   S.assists.push({id,x:p.x-p.face*34,z:p.z+6,face:p.face,t:0,st:charStat(id),hit:false});return true}
 function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.hit=true;
     for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
@@ -3160,7 +3192,7 @@ function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap
 const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -3171,7 +3203,7 @@ function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
-  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null});
+  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
   const cp=sv.cp;if(cp&&ROOMS[cp.room]){S.cp=cp;if(cp.room!==rk)enter(cp.room);p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};snapCam()}
   running=true;keys={};return true}
 // --- drawing helpers
@@ -3187,7 +3219,7 @@ function drawSanityFx(){if(!isWarlock(HERO))return;const ch=CH(),st=sanState(ch.
   g.addColorStop(0,'rgba(40,10,60,0)');g.addColorStop(1,`rgba(40,10,60,${k*2})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   if(st.id!=='strained'){ctx.globalAlpha=k*.6;ctx.drawImage(cv,Math.sin(t*3.1)*k*30,Math.cos(t*2.3)*k*12);ctx.globalAlpha=1}}
 const ATK={wind:BC.wind_s,act:BC.active_s,rec:BC.recovery_s};
-function startAttack(n){p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
+function startAttack(n){if(S.dis.has('offense'))return;p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
 function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
   const ph=a.t<ATK.wind?'wind':a.t<ATK.wind+ATK.act?'act':a.t<ATK.wind+ATK.act+ATK.rec?'rec':'done';a.ph=ph;
   if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
@@ -3226,11 +3258,11 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
-  updMotion(dt);updPerception(dt);
-  if(dlg.length){const d=dlg[0];
+  updMotion(dt);updPerception(dt);updPropMoves(dt);
+  if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;const d=dlg[0];
     if(d.ch){if(pressed.up)d.sel=(d.sel+d.ch.length-1)%d.ch.length;if(pressed.down)d.sel=(d.sel+1)%d.ch.length;
       if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
-      if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(typeof c[4]==="function")c[4]();if(!c[3])dlg.push({who:HERO==='alex'?'Alex':'Evan',s:c[0]});if(c[1])enterNode(d.tree,c[1])}}
+      if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(typeof c[4]==="function")c[4]();if(!c[3])dlg.push({who:heroName(),s:c[0]});if(c[1])enterNode(d.tree,c[1])}}
     else if(pressed.use||pressed.jump){dlg.shift();if(d.next)enterNode(d.next[0],d.next[1])}
     if(!dlg.length&&S.finishAfter)finish();pressed={};return}
   if(pressed.inv){menuOpen();pressed={};return}
@@ -3242,6 +3274,7 @@ function step(dt){
   if(p.inv>0)p.inv-=dt;if(p.dashCd>0)p.dashCd-=dt;if(p.hurtT>0)p.hurtT-=dt;
   {const cd=CH().cds;for(const k in cd)if(cd[k]>0)cd[k]=Math.max(0,cd[k]-dt)}
   if(S.calm){if(pressed.attack||pressed.dash){if(!S.seen.calmTip){S.seen.calmTip=1;toast={t:1.8,s:'Nobody to fight. Alex nearly falls over trying.'}}}pressed.attack=pressed.dash=false;if(pressed.board){toast={t:1.6,s:'Not at a party, man.'};pressed.board=false}}
+  if(S.dis.has('offense')){for(const k of ['attack','toggle','art1','art2','art3','art4','art5','art6'])if(pressed[k]){pressed[k]=false;if(!S.seen.offTip){S.seen.offTip=1;toast={t:1.8,s:'Not this time. No fighting.'}}}}
   if(S.dis.size){const bl=['attack','dash','board'].filter(k=>pressed[k]&&S.dis.has(k));if(bl.length&&!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}for(const k of bl)pressed[k]=false}
   if(pressed.attack&&p.hurtT<=0&&!p.dash&&!p.cast){if(!p.atk)startAttack(0);else p.atk.queued=true}
   if(pressed.dash)startDash(R-L,Dn-U);
@@ -3496,8 +3529,8 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   else if(p.land>0)n='land0';
   else if(mv)n='walk'+(Math.floor(p.anim*1.0)%8);
   else if(p.pose&&!(SPR[HERO]||SPR.evan)[p.pose.n+'0']&&(SPR[HERO]||SPR.evan)[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
-  else if(p.pose&&(SPR[HERO]||SPR.evan)[p.pose.n+'0']){const SP=SPR[HERO]||SPR.evan;let c=0;while(SP[p.pose.n+c])c++;n=p.pose.n+(Math.floor(p.pose.t*7)%c)}
-  else if(dlg.length&&dlg[0].who===(HERO==='alex'?'Alex':'Evan'))n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):'talk';
+  else if(p.pose&&(SPR[HERO]||SPR.evan)[p.pose.n+'0']){const SP=SPR[HERO]||SPR.evan;let c=0;while(SP[p.pose.n+c])c++;const fp=((META[HERO]||{}).fps||{})[p.pose.n]||7,i=Math.floor(p.pose.t*fp);n=p.pose.n+(p.pose.once?Math.min(i,c-1):i%c)}
+  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&(SPR[HERO]||{}).talk0)?'talk'+(Math.floor(t*6)%6):'talk';
   else n='idle'+(Math.floor(t*5)%7);
   const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
   const SS=SPR[HERO]||SPR.evan,s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
@@ -3507,7 +3540,7 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
-  if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims.walk)mode='walk';
+  if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
   const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(n.animT||0))*fps);
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 function drawNpc(n){let im;const talking=dlg.length&&dlg[0].who===n.name;
@@ -3748,8 +3781,8 @@ menuTab({id:'powers',label:'Powers',order:50,
     if(ch.pending>0&&artOpen(id)&&artOptions(id).length)out.push({header:1,label:ch.pending+' level-up choice'+(ch.pending>1?'s':'')+' waiting'});
     return out}});
 
-function drawUI(){
-  {ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
+function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
+  if(!cine){ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
    if(p.dashCd>0){ctx.fillStyle='rgba(159,208,255,.7)';ctx.fillRect(24,49,212*(1-p.dashCd/STAT.dashCd),2)}
@@ -3758,10 +3791,10 @@ function drawUI(){
    for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
    if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,cy_+15);cx_+=w+6}
    {const tx=LEVEL==='party'?S.marks+' marks · I: pockets':S.marks+' marks';const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
-  if(banner>0){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
-  const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
+  if(banner>0&&!cine){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
+  if(!cine){const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
-  for(const k in ROOMS){const[a,b]=gk(k);const x=mx+a*26,y=my+(b-minB)*22;ctx.fillStyle=S.visited[k]?(k===rk?'#d0703c':'#6b5a6e'):'rgba(255,255,255,.06)';ctx.fillRect(x,y,22,18);if(k===LEVELS[LEVEL].goal){ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+11,y+9,3,0,7);ctx.fill()}}
+  for(const k in ROOMS){const[a,b]=gk(k);const x=mx+a*26,y=my+(b-minB)*22;ctx.fillStyle=S.visited[k]?(k===rk?'#d0703c':'#6b5a6e'):'rgba(255,255,255,.06)';ctx.fillRect(x,y,22,18);if(k===LEVELS[LEVEL].goal){ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+11,y+9,3,0,7);ctx.fill()}}}
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
@@ -3816,7 +3849,9 @@ const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled
 function ePrompt(x,y){ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
-  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars};LEVEL=nx;reset(carry);fade=1;pressed={};return}
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
+    const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
+    if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
   running=false;const s=Math.round((performance.now()-startTime)/1000);if(LEVEL==='party'){document.getElementById('endh').textContent='Prologue complete';document.getElementById('endtxt').textContent=`Alex found Evan on the roof.${S.inv.length?' In his pocket: '+S.inv.map(i=>i.name).join(', ')+'.':' He left the party with nothing but a headache.'}${S.erik?' And a maybe with Erik.':''} Next: Level 1, the morning after.`;document.getElementById('end').hidden=false;return}
   if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   if(LEVELS[LEVEL].end){document.getElementById('endh').textContent=LEVELS[LEVEL].end.title;document.getElementById('endtxt').textContent=LEVELS[LEVEL].end.text;document.getElementById('end').hidden=false;return}
@@ -3834,7 +3869,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 }
