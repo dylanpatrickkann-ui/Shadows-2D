@@ -1,95 +1,74 @@
 # Level 4 — Sneaking Out
 
-Status: draft design; not an implementation brief with locked numbers.
+Status: approved narrative and art direction; traversal layout and parameters remain draft for playtesting. This revision supersedes the earlier kitchen stealth route and afternoon setting. See design/rules/camera-and-interior-scale.md, design/rules/room-lighting.md and the Level 4 Art & Design Handoff archive for the approved source art and detailed integration notes. Claude owns engine integration and locked numeric content.
 
-## Agreed story and scope
+## Scope and narrative
 
-Alex's first dedicated playable level follows Evan's Arkham Park visit. Alex receives Evan's call about the medical study, sneaks past his mother Crystal, and skateboards down a Haven alley toward Evan. Dumpsters, trash cans and other ordinary alley objects provide traversal obstacles. The boys meet at the end; the subsequent hospital sequence is outside this level's scope. No supernatural abilities are introduced here.
+Alex's first dedicated playable level after Evan's Arkham Park visit. Nighttime in Haven. No combat, supernatural abilities, repair/crafting mechanics, trick scoring, combo meters or advanced tricks in this level. The latter features remain potential future additions.
 
-Skateboard point scoring, trick scores and combo multipliers are explicitly **deferred**. Keep them in the future-feature backlog, not in the Alpha acceptance criteria.
+- Alex examines a discarded Bayze stereo at his desk, identifies the broken variable capacitor, opens his window and accidentally sprays Darcy with Sword Bodyspray when she enters. Darcy tells him Crystal needs help behind the bar.
+- Evan's phone message about the study (5,000 compensation and medical ichor) gives Alex an excuse to avoid his obligations. Collect/equip hoodie and board; preserve existing inventory ownership.
+- Cross the compact upstairs hallway. Optional father's photo interaction, exact Alex line: "A photo of Dad. I... I wish I could remember him."
+- Darcy, about 23, slightly taller than Alex, dark-haired, wearing a spring dress, compares dresses at her mirror. Alex asks her to cover for him. Preserve the manuscript's sibling banter ("You didn't see me"; "Yo, you owe me for last week"; "Okay, then you owe me for the last twenty years"; "Deal. Like I said, you didn't see me.").
+- Return to Alex's bedroom and exit through the open window. Descend fire escape ladder and drop onto dumpster. Its lid collapses in a scripted comedic event. "Of course. Trash goes in the trash can." Alex climbs out, shakes off refuse, silences his phone and boards.
+- Skate through alley, experience relief and freedom. In a quiet unobstructed stretch near the end, slow to a stop and look back: "Not like last time." Then "Yeah, this'll be different." Resume ride toward Evan.
+- Meet Evan to discuss the study and transition toward New Innsmouth Hospital. Exact meeting location/dialogue remain open.
 
-Design intent: Evan's levels favor curiosity and observation; Alex's favor movement, improvisation and momentum. The tone is domestic and playful before the Project storyline darkens.
+No mandatory stealth patrol, direct confrontation with Crystal, detection minigame or failure timer. The avoidance is narrative; optional staircase bark can discourage going downstairs. Exact scene timing, dialogue adaptations and flags to be authored against existing scene/level format.
 
-## Proposed flow (to refine with author)
+## Environment direction
 
-1. Alex's bedroom: receive the call, collect the board, optional personal-object interactions.
-2. Conant residence: cross hallway/living room/kitchen and try to avoid Crystal.
-3. Residential alley: introduce mounting, pushing, coasting, braking, steering in floor depth and ollies.
-4. Service alley: longer traversal with bins, bags, packages, pallets and optional side routes.
-5. Commercial backstreet: combine depth steering and jumping, with civilian machines as optional moving obstacles.
-6. Meeting point: reunite with Evan and discuss the study.
+Alex's compact bedroom (already reported assembled in screenshots): messy bed, secondhand furniture, disassembled Bayze stereo, warm desk lamp as initial only active light, cool ambient shadows, closed-to-open window, hoodie on chair. Stereo inspection only, not a repair minigame. Keep already-integrated bedroom intact unless a specific issue is found.
 
-The three alley segments may be one or several rooms; their length and spacing are playtest decisions. No countdown, mandatory combat or scoring gate. Avoid introducing unconfirmed mechanics as existing engine functionality.
+Darcy's room: similar architectural scale and family economic background; bright artificial warm light, nighttime city outside, made bed, mirror, wardrobe, dresses, books slightly uneven, restrained lived-in clutter. Hallway: warm sconces, runner, console, photos, stairs down to bar. Reuse residential architecture, furniture and décor under generic reusable IDs. Father's photo is a specific story prop; use approved initial hallway portrait as candidate, avoid inventing lore from optional generated photo variants.
 
-## Bedroom
+Fire escape: modular facade, metal landing, ladder, railings, night lighting. Scripted window transition and ladder/drop sequence acceptable for Alpha if general climbing isn't implemented. Keep separate props and collisions. Dumpster closed -> impact/collapse -> persistent collapsed state; scene lock released after recovery, no damage or repeat collapse on re-entry. Keep debris cosmetic unless intentionally authored otherwise.
 
-Respectable Haven apartment, messy teenager's room. Suggested props: rumpled bed, posters, clothes, shoes, empty bottles, tablet, schoolwork, board equipment, deodorant and a childhood photo of Evan and Alex. Optional interaction barks (draft):
+Use canonical Alex reference supplied by author (blue-grey beanie, charcoal hoodie, distressed blue jeans, black/white sneakers, wolf board). T-shirt before equipping hoodie; special animation source frames need manual assessment, cleanup, and normalization; avoid baking duplicate furniture into world sprites. Existing core atlas is authoritative. No replacement by general animation concept sheets. Defer individual sprite assessment tool to backlog.
 
-- Clothes: "Pretty sure those are clean."
-- Tablet: "Nope. Not happening."
-- Bottles: "Should probably get rid of those."
-- Board: "There you are."
-- Deodorant: "Good enough."
-- Homework: "Future Alex's problem."
-- Photo: "Man, we were fucking tiny."
+## Nighttime ride — provisional geometry
 
-Suggested call (not manuscript transcription): Alex answers casually; Evan mentions the study, compensation and medical ichor; Alex becomes interested and asks where to meet. Confirm the exact script and offer details with the author before locking. Collecting the board before leaving is a proposed tutorial gate; preserve ownership if Alex already has it.
+Goal: feel of freedom, readable forward motion and a character beat, not a trick course. Three short sequential alley segments may be individual rooms or one continuous scrolling map. Approximate test widths: residential 960 logical px, service 1280, opening street 960; tune after measuring actual board speed and camera span. Use established logical floor coordinates, normalized depth bands here rather than fixed y values: rear = 0.2, middle = 0.5, front = 0.8 of walkable depth. These are design targets, not schema fields. Give clear space at each spawn and exit. Position x values are provisional room-local feet/ground anchors, not final collision boxes.
 
-## Domestic stealth
+### A — Residential alley (learn)
+- x 0–200: clear launch and board mount after dumpster recovery.
+- x 280, middle: one low trash bag; teach ollie with room to bypass.
+- x 480, rear: low pallet; alternate depth route.
+- x 660, middle: small cardboard box; teach jump or steer.
+- x 820, rear: full dumpster; steer rather than require a jump.
+- Clear run-out to exit. Side facade, lit windows, pipework, occasional foreground framing; no obstacle hidden by an occluder.
 
-Crystal is Alex's mother, not a hostile guard. Proposed behavior: moves between kitchen counter, refrigerator and living room; turns away while doing chores. Give the player readable windows of opportunity, a clear way to the exit, and safe cover behind appropriate furniture. Walking is quieter than running/jumping; no need to build a full sound simulation for Alpha. Detection indicators should be clear but unobtrusive.
+### B — Service alley (flow)
+- x 0–180: entry run-up.
+- x 240, middle: low crate.
+- x 430, front: tipped trash can.
+- x 610, rear: tall dumpster.
+- x 800, middle: low pallet/box cluster, only if measured jump width permits; otherwise separate or lower.
+- x 1000, front: short barrier, bypass on rear/middle.
+- x 1150 onward: clear exit. Optional small ramp only if current physics support a reliable launch; no required grind or trick.
+- Service doors, vents, fences, loading areas; warm wall lamps and cyan magitek accents. Distinguish decorative clutter from collidable objects.
 
-Being spotted opens a short conversation rather than causing damage, a game over, or a permanent lock. Draft branches:
-- "I'm meeting Evan." Crystal asks how Evan is doing; Alex can leave.
-- "Getting some exercise." Gentle teasing; Crystal permits departure.
-- "Just going out for a bit." Crystal asks for a clearer answer; Alex admits he's meeting Evan and can leave.
+### C — Opening street (release and reflection)
+- x 0–160: clear entry.
+- x 240, rear: small bin; optional low curb jump at x 400, middle, provided tested clearance.
+- x 520–960: clear unobstructed narrative stretch. Trigger deceleration/stop in a safe zone only after grounded, avoid interrupting an ollie. Alex looks back, delivers guilt/resolve lines, then player resumes control.
+- Open a view toward Haven skyline, fewer wall obstructions, music/ambience can soften for the pause. No forced camera close-up if it compromises framing. Transition to meeting area once player continues. Meeting staging pending.
 
-Unseen departure and caught departure both advance. An achievement for the unseen route is an optional future feature, not required. Patrols and detection must be confirmed against current engine support; prefer simple reusable state/trigger behavior if needed.
+### Obstacle and movement rules
+- Reuse existing skateboard input bindings and movement state machine; verify available mount/push/coast/brake/dismount/ollie support. No competing controls.
+- Momentum matters: accelerate with pushes, coast with gradual drag, brake on demand, retain forward motion during ollie, steer across ground depth. Keep world y depth and z height distinct.
+- Low obstacles should be comfortably clearable at ordinary riding speed. Medium objects are optional or bypassable; tall dumpsters and barriers primarily steer-around. Actual collision height/width and lane occupancy must be tested against jump trajectory; no relying on art sheet labels for physics.
+- At every cross-section preserve a traversable depth path wider than Alex's collision footprint plus margin, or a tested attainable jump. Never demand a trick. Low-speed novice route and fast clean route both valid.
+- Collision can slow or dismount Alex with short recovery; no punitive reset, HP loss, or lost board for ordinary mistakes in this tutorial. If dismounted, allow remount in safe space. No timers, points, mandatory collectibles or score UI.
+- Maintain a consistent camera scale outdoors, forward visibility sufficient to react, contact shadows and visible obstacle silhouettes. Optional later lookahead; do not require it for Alpha. Decorative puddles and reflections have no traction effect for now.
+- Layer skyline, walls, infrastructure, ground, depth-sorted obstacles/actors, foreground, effects. Use dynamic lighting; avoid duplicating baked light when extracting reference boards. Foreground occlusion must not conceal upcoming gameplay geometry.
+- Optional barks while riding may use manuscript lines, including "And money and drugs." Do not constantly interrupt movement. Main guilt beat is the only required stop.
 
-## Skateboarding and obstacles
+## Implementation sequence and tests
+1. Integrate Darcy and hallway; verify photo exact line, warm interior with night exterior, dialogue/exit progression.
+2. Connect bedroom window -> fire escape -> dumpster. Test scripted sequence once, state persistence, safe recovery, no input lock after scene.
+3. Prototype one residential alley with existing board controls and placeholder collisions. Verify geometry and frame pacing before dressing remaining segments.
+4. Expand service alley and opening street; playtest slow and fast routes, jumps, steering, collision recovery, remounts, room transitions and final narrative stop. Test at supported camera zooms without changing physics.
+5. Author meeting scene after author review; validate and run regressions. Existing art, registry and generated builds follow repository conventions.
 
-Retain existing board control conventions and animation atlas (push, ride, ollie); verify actual capabilities before adding systems. Riding should feel distinct from running: acceleration, coasting/friction, braking, lateral floor-depth steering and jump momentum. Dismount where supported. Jump physics must distinguish ground depth (y) from height (z). Keep collision volumes grounded to the feet/wheels coordinate system. Use visible silhouettes and contact shadows so the player can judge depth.
-
-Difficulty progression:
-- Residential: clear easy low objects and learn controls.
-- Service: maintain momentum, choose between low obstacles and open lanes.
-- Commercial: combine steering, jumps and potentially slow service machines.
-- Meeting: space to stop and transition back to dialogue.
-
-Obstacle catalog: trash bags, small bins, trash cans, crates, delivery packages, pallets, barricades, cones, small dumpsters, full-size dumpsters, loading ramps, drains, manholes, puddles, cleaning constructs. Low objects can be jumped; full-size dumpsters should be routed around initially. Every required obstacle sequence has a viable bypass or attainable jump. Ramps, traction effects and moving constructs are optional until basic traversal is reliable. Collisions should be recoverable; exact penalties and physics are open. Optional Marks or items can reward exploration but are not required for completion. No trick scoring in this pass.
-
-## Art requirements
-
-Reuse Haven construction kit assets whenever compatible. Haven is 2070s-equivalent magitek with an Art Deco design language, not a retro-technology setting.
-
-New source sheets / extraction needs:
-- Residential interiors: walls, doors, cabinets, appliances, furniture, domestic clutter.
-- Alex's bedroom: teenage-specific props, skateboard accessories, personal objects.
-- Crystal: idle, talk, walk, chores, turn, folded arms; no fixed furniture baked into character cells.
-- Alley structures: rear facades, service doors, stairs/fire escapes, pipes, conduits, vents, fences and loading bays.
-- Traversal props: separate low, medium and tall obstacles, consistent perspective and anchors; alternate variants for repetition.
-
-Use room-local x/y/z conventions and existing atlas/meta conventions. Keep foreground occluders and actual obstacles separate from background art; don't put gameplay-critical geometry into a baked backdrop. Use layers for skyline, facades, utility overlays, terrain, depth-sorted entities and atmospheric effects.
-
-## Alpha visual experiment
-
-Proposed vertical slice: polish the Conant interior and one representative alley section enough to establish a reusable visual standard, while keeping the rest of the level functional but provisional. First lock camera, character/prop scale, ground perspective, collision readability, floor-depth sorting and parallax behavior. Then add coherent palette, architectural variation, modular dressing, lighting/contact shadows, restrained animation and foreground occlusion. Reuse this composition workflow in earlier and later levels rather than custom-painting every room.
-
-Do not spend Alpha time on final art for every room, exhaustive sprite variants, complex reflection shaders, elaborate trick UI or bespoke scenery that may be discarded when layouts change.
-
-## Acceptance criteria for initial playable pass
-
-- Alex receives the call and can leave with the board.
-- Both stealth success and discovery lead to valid departure paths.
-- Alex can mount/ride and traverse the alley via clearable obstacles or bypasses.
-- Collision recovery and transitions cannot softlock the player.
-- Alex meets Evan and the scene completes.
-- Existing inventory/story state is preserved according to engine rules.
-- No skateboard scoring or supernatural abilities are required.
-- Visual slice demonstrates readable obstacle depth and a coherent Haven street environment.
-
-## Open for next design discussions
-
-Bedroom layout and exact call; Crystal's appearance and dialogue; stealth implementation supported by the engine; board control feel and obstacle dimensions; alley layout, traversal length and set dressing; meeting dialogue; which subsection receives the detailed aesthetic treatment first.
-
-Repository discipline: this Markdown is design intent. Claude integrates engine data, registers IDs, validates and playtests; locked numeric parameters live in content data, not here. No engine or generated build files changed by this document.
+Open values: actual room widths/depths, collision dimensions, acceleration/braking/jump values, precise asset placements, meeting scene, optional cinematic/audio effects. All numbers above are provisional design proposals, not locked mechanics. No engine or content changes in this document.
