@@ -9,20 +9,15 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
-### Rose hospital disguise — approved source sheets
+### Rose hospital disguise and records props — approved sources ready
 
-- Status: waiting_for_source
-- Priority: after the current Level 6 implementation pass; do not interrupt it.
-- Requested work: archive the approved outfit reference and three animation source sheets, then extract/clean/normalize and integrate a hospital-specific Rose animation package.
-- Approval: user approved outfit and all three sheets in the design conversation. Source approval does not establish extraction quality or final animation timing.
-- Source location: generated images in the conversation; not yet committed to git. Retrieve original PNGs from the conversation or supplied asset package, not screenshots.
-- Reference image: exec-ecfa08af-28ba-482a-852d-711833965ed2.png.
-- Movement sheet: exec-867ddcc9-276b-41a3-bc76-73713ae4ff86.png (idle, walk, run, jump/landing).
-- Stealth sheet: exec-27370b30-fce2-4975-843a-09d599f2a586.png (crouch, crouch-walk, Lockpick, recovery/listen).
-- Interaction sheet: exec-235a86fe-bd7b-4414-973c-ff6164125462.png (staff pass, documents, camera, vial pickup).
-- Constraints: use approved Rose identity and lab-coat costume; preserve captain atlas separately. Verify actual poses/counts and alpha rather than trusting generated grids or transparency requests. Remove backgrounds and baked artifacts as needed. Normalize to current runtime cell/baseline/scale. Avoid attached table/door composites. Check camera continuity and hand/prop readability.
-- References: design/levels/level6_codex_implementation_handoff.md; design/levels/level6_hospital_route_map.md; design/rules/character-art-lifecycle.md.
-- Done when: originals/provenance archived; extracted frames reviewed; outfit-specific atlas and metadata integrated; relevant poses tested in level; registry/tracker updated; commit and remaining visual debt recorded.
+- Status: ready
+- Requested work: process and integrate approved hospital costume, three animation sheets and records-room props using design/levels/level6_hospital_art_handoff.md.
+- Source location: art/source/level6_hospital/ (original PNGs and source_manifest.json committed).
+- Approval: author approved outfit, all three animation sheets, corridor mockup and prop sheet. Runtime extraction review remains pending.
+- Constraints: preserve captain outfit; clean imperfect alpha/mattes; use actual frame coverage; preserve latest Level 6 implementation. Optional supply room remains existing-assets-only.
+- Done when: normalized atlas/prop states integrated and tested, provenance/registry/tracker updated, visual debt recorded.
+- Integration commit / checks: pending. Source archive and handoff only in this commit.
 
 ## Add an item
 
