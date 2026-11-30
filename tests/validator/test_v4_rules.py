@@ -26,6 +26,14 @@ L5 = "content/levels/test_level5_systems/test_level5_systems.level.json"
 
 LUT = "content/levels/test_utilities/test_utilities.level.json"
 CASES = [
+    ("unknown stolen item", LUT, lambda d: d["rooms"][0]["props"][-1]["steal"].__setitem__("item", "missing"), "unknown steal item"),
+    ("broken repair grid", LUT, lambda d: d["rooms"][0]["props"][4]["repair"]["cells"].pop(), "rectangular grid"),
+    ("repair endpoint outside grid", LUT, lambda d: d["rooms"][0]["props"][4]["repair"].__setitem__("source", 99), "endpoint out of range"),
+    ("invalid circuit connector mask", LUT, lambda d: d["rooms"][0]["props"][4]["repair"]["cells"][0].__setitem__("mask", 16), "prop_repair/1"),
+    ("unknown glyph symbol", LUT, lambda d: d["rooms"][0]["props"][5]["arcane"]["solution"].__setitem__(0, "missing"), "unknown glyph symbol"),
+    ("glyph solution wrong length", LUT, lambda d: d["rooms"][0]["props"][5]["arcane"]["solution"].pop(), "solution length"),
+    ("glyph solution changes fixed symbol", LUT, lambda d: d["rooms"][0]["props"][5]["arcane"]["solution"].__setitem__(1, "bind"), "changes a fixed glyph"),
+    ("missing glyph solution", LUT, lambda d: d["rooms"][0]["props"][5]["arcane"].pop("solution"), "supplied together"),
     ("telepathy with missing dialogue", LUT, lambda d: d["rooms"][0]["npcs"][0]["telepathy"].__setitem__("dialogue", "missing"), "unknown utility dialogue"),
     ("zero telepathy window", LUT, lambda d: d["rooms"][0]["npcs"][0]["telepathy"].__setitem__("window_fraction", 0), "npc_telepathy/1"),
     ("invalid charm challenge", LUT, lambda d: d["rooms"][0]["npcs"][0]["charm"].__setitem__("difficulty", 7), "npc_charm/1"),

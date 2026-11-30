@@ -29,7 +29,7 @@ U is separate from E (talk/interact), Q (toggle), and the six Arts. Touch contro
 During the popup, tapping the canvas also submits the timing attempt / advances the die result.
 Warlock utilities honor the existing Awakening and `powers` locks. Character switching remains
 unavailable in combat or while a utility popup is active. Existing Rose lockpicking is preserved.
-Repair, Steal, Stealth and Arcane remain future work.
+Repair, Arcane and Steal are implemented in the second Alpha pass below. Rose’s existing provisional lockpicking remains unchanged; Stealth remains outside this utility pass.
 
 ## Authoring
 
@@ -58,8 +58,9 @@ target IDs and dialogue references.
 ## Practice and verification
 
 Select **Test: utilities** from the start screen. This non-canon room reuses existing art and
-includes two throwable crates, an optional practice drone, a volunteer, a heavy crate and a mash
-obstacle. Switch among Evan, Alex, Gretta and Tulio with C before activating the practice drone.
+includes throwable crates, an optional practice drone, a volunteer, a heavy crate, a mash
+obstacle, a broken terminal, a glyph inscription and a loose necklace. All eight characters are
+available through C before activating the practice drone.
 The final Haven mech boss is not yet in the campaign; the generic throw handler is ready for its
 authored crates/barrels and encounter spawn ID.
 
@@ -67,8 +68,8 @@ The browser regression harness includes `utilities.js`. `utilities_node.cjs` run
 against an injected engine with a mocked canvas when Chrome is unavailable; this verifies logic,
 not rendered appearance. It can also run another probe by filename.
 
-Validation in this hosted environment: content validation passes; 34 utility logic checks pass;
-92 existing v4 acceptance checks pass in the logic runner; 31 validator negative cases pass.
+Validation in this hosted environment: content validation passes; 74 utility logic checks pass;
+92 existing v4 acceptance checks pass in the logic runner; 39 validator negative cases pass.
 The full browser harness and standalone HTML rebuild remain blocked: this connection cannot fetch
 three existing atlases larger than GitHub's contents API limit, and the installed Chromium launcher
 has no browser binary. Do not publish the local test-only HTML. Rebuild from a complete checkout:
@@ -81,3 +82,79 @@ python tests/regression/harness.py run
 ```
 
 The builder now checks missing assets before replacing the existing playable HTML.
+
+
+## Second Alpha pass: Repair, Arcane and Steal
+
+Approved behavior is locked for this iteration; handler status stays draft pending visual playtesting.
+The four-symbol glyph vocabulary is a provisional authoring example, not new story lore.
+
+### Repair — Emera
+
+U on a nearby flagged machine opens a circuit puzzle. Arrows select components; U or Space rotates
+a selected component clockwise. E checks for a continuous path from the left input to the right
+output. Wrong answers have no penalty. I/Esc leaves, and the player can retry freely. Touch players
+can tap components, Check, and Leave. World time and resources pause; there is no countdown.
+Successful repair is recorded before effects run and persists through revisits, switching and saves.
+
+```json
+{"repair":{"cols":3,"source":0,"sink":2,"cells":[
+  {"mask":5,"rotation":0},{"mask":5,"rotation":0},{"mask":5,"rotation":0}
+],"description":"Connect the left input to the right output.","effects":[]}}
+```
+
+Cells are row-major. Connector mask bits are North=1, East=2, South=4, West=8. Rotation is 0–3
+quarter turns; `fixed:true` prevents rotation. Paths require reciprocal connectors. Grids have up to
+four columns and four rows. Source must be on the left edge, sink on the right. Author a solvable
+layout; the validator checks shape and endpoints, not general solvability. Effects can set registered
+story flags to restore a lift, door controller or terminal using the existing level pipeline.
+
+### Arcane — Sophetia
+
+U first shows the inscription’s interpretation and clues. Continue to alter an eligible inscription.
+Arrows select slots; U/Space cycles a missing slot through the starter symbols. E checks the result.
+Existing glyphs are fixed. Wrong answers permit free retry; I/Esc cancels. Touch supports the same
+actions. Completed inscriptions remain completed, but Sophetia may reread their interpretation.
+Read-only inscriptions need only an `interpretation` and do not open an alteration puzzle.
+
+```json
+{"arcane":{
+  "interpretation":"Power flows into a ward, then binds the boundary shut.",
+  "clues":["The first symbol channels power. The final symbol holds."],
+  "slots":[null,"ward",null],"solution":["flow","ward","bind"],"effects":[]
+}}
+```
+
+The shared starter vocabulary lives in `content/utilities/arcane.utility.json`: Bind holds/seals,
+Flow channels power, Ward protects, Reveal exposes the hidden. Both the legend and cycling read
+this master. Slots and solution must have matching lengths, known symbols and identical fixed
+positions. Author effects for opening a seal, restoring a ward, disabling a trap or revealing text.
+
+### Steal — Veraken
+
+Only NPCs and loose objects with an authored `steal` fragment are eligible. U grants the designated
+item once. No detection, luck roll, combat stats or penalties have been added without a design rule.
+NPC theft consumes that NPC’s authored loot while leaving the NPC and ordinary dialogue intact.
+Stealing a loose object removes its sprite and collision immediately, without removing supporting
+furniture. Its absence persists on room entry, character switches, level handover and save/load.
+
+```json
+{"id":"shop_necklace","examine":"That is a pretty necklace.","steal":{"item":"necklace_item_id","effects":[]}}
+```
+
+Use the usual prop fields and optional `on_top` anchor for merchandise on a table. E examines it
+for any character; only Veraken receives the Steal utility. Item IDs must exist in `content/items/`.
+Namespaced saved outcome flags prevent repeated loot. Existing items at different authored targets
+can share an item ID; each target gets its own one-time reward token.
+
+The practice room’s necklace is a procedural placeholder, and its item is test-only. New campaign
+puzzles/NPC loot must be authored in their own levels; this pass does not invent their story rewards.
+
+### Additional checks
+
+`node tests/regression/utilities_node.cjs utilities_batch2.js` runs 39 logic checks covering ownership,
+free retries/cancellation, circuit reciprocity, fixed glyphs, keyboard/touch actions, persistent repairs,
+persistent theft, duplicate loot prevention and tabletop theft without removing the table. The first
+utility probe now has 35 checks, including canonical prop/collision links after a level reset.
+`node tests/regression/utilities_node.cjs v4_acceptance.js` passes 92 existing mechanics checks.
+These are mocked-canvas checks; browser rendering and the standalone rebuild are still pending.

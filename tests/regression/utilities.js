@@ -35,6 +35,7 @@
   const farther=room.props[1];ok('nearest tagged prop selected',closestUtilityProp('telekinesis')===P);
   ok('cannot throw a farther prop directly',!useUtility('telekinesis',farther).ok);
   const enemy={id:'practice_target',k:'construct_drone',x:P.cx+100,z:P.zf,x0:0,x1:RW()};room.enemies.push(enemy);initEnemy(enemy);enemy.state='idle';const hp=enemy.hp;
+  ok('throwable starts with a linked collision block',room.blocks.some(b=>b.prop===P));
   ok('telekinesis launches nearest prop',useUtility('telekinesis',P).ok);
   ok('flying prop no longer blocks movement',!room.blocks.some(b=>b.prop===P));const flight=S.tkFlights[0],targetX=flight.tx;
   enemy.x+=100;ok('throw snapshots current position',flight.tx===targetX&&flight.tx!==enemy.x);updateUtilityWorld(1);

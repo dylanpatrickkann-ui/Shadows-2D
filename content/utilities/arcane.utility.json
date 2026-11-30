@@ -5,7 +5,29 @@
     "sophetia"
   ],
   "status": "locked",
-  "intent": "Interacts with conventional magick.",
-  "handler_status": "open",
-  "_notes": "Gameplay intent is locked; puzzle conditions/effects need engineering. Engine dispatch exists (useUtility); no handler yet."
+  "intent": "Interpret flagged glyphs and complete eligible inscriptions through untimed symbol puzzles.",
+  "handler_status": "draft",
+  "_notes": "Alpha handler implements approved behavior; authoring and UI details in design/rules/utilities-alpha.md. The four glyph meanings form a provisional starter vocabulary; no new story lore is implied.",
+  "glyphs": [
+    {
+      "id": "bind",
+      "name": "Bind",
+      "meaning": "holds or seals"
+    },
+    {
+      "id": "flow",
+      "name": "Flow",
+      "meaning": "channels power"
+    },
+    {
+      "id": "ward",
+      "name": "Ward",
+      "meaning": "protects"
+    },
+    {
+      "id": "reveal",
+      "name": "Reveal",
+      "meaning": "exposes what is hidden"
+    }
+  ]
 }

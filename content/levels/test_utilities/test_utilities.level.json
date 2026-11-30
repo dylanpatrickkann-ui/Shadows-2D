@@ -5,13 +5,17 @@
   "order": "test",
   "status": "draft",
   "summary": "Non-canon utility practice room. Reuses approved assets. The target is a practice drone, not the future Haven mech boss.",
-  "goal": "U: utility. E: talk. C: switch outside combat. Practice telepathy, charm, pushing and breaking.",
+  "goal": "U: utility. E: examine/talk/check. C: switch. Repair the terminal, interpret the glyphs, or steal the necklace. Optional drone combat locks switching.",
   "player": {
     "party": [
       "evan",
       "alex",
       "gretta",
-      "tulio"
+      "tulio",
+      "emera",
+      "sophetia",
+      "veraken",
+      "rose"
     ],
     "start_room": "utility_yard",
     "start_spawn": "start",
@@ -101,6 +105,106 @@
               }
             ]
           }
+        },
+        {
+          "id": "practice_terminal",
+          "sprite": "placeholder",
+          "label": "maintenance panel",
+          "pos": {
+            "x": 60,
+            "y": 230
+          },
+          "solid": false,
+          "examine": "The terminal is dark. Its power circuit is broken.",
+          "repair": {
+            "description": "Feed power from the left input through the top row to the right output.",
+            "cols": 3,
+            "source": 0,
+            "sink": 2,
+            "cells": [
+              {
+                "mask": 5,
+                "rotation": 0
+              },
+              {
+                "mask": 5,
+                "rotation": 0
+              },
+              {
+                "mask": 5,
+                "rotation": 0
+              },
+              {
+                "mask": 5,
+                "rotation": 0
+              },
+              {
+                "mask": 5,
+                "rotation": 0
+              },
+              {
+                "mask": 5,
+                "rotation": 0
+              }
+            ],
+            "effects": [
+              {
+                "bark": {
+                  "speaker": "emera",
+                  "text": "There. Power restored."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice_glyph",
+          "sprite": "placeholder",
+          "label": "warning beacon",
+          "pos": {
+            "x": 520,
+            "y": 220
+          },
+          "solid": false,
+          "examine": "An unfamiliar inscription glimmers on the wall.",
+          "arcane": {
+            "interpretation": "A protective inscription. Power flows into a ward, then binds the boundary shut.",
+            "clues": [
+              "The first glyph channels power. The middle glyph protects. The final glyph holds."
+            ],
+            "slots": [
+              null,
+              "ward",
+              null
+            ],
+            "solution": [
+              "flow",
+              "ward",
+              "bind"
+            ],
+            "effects": [
+              {
+                "bark": {
+                  "speaker": "sophetia",
+                  "text": "The ward is whole again."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice_necklace_prop",
+          "sprite": "placeholder",
+          "label": "necklace",
+          "pos": {
+            "x": 310,
+            "y": 320
+          },
+          "solid": false,
+          "examine": "That is a pretty necklace.",
+          "steal": {
+            "item": "practice_necklace"
+          }
         }
       ],
       "npcs": [
@@ -121,6 +225,9 @@
             "difficulty": 4,
             "dialogue": "utility_thoughts",
             "label": "Tell me what you know."
+          },
+          "steal": {
+            "item": "practice_necklace"
           }
         }
       ],

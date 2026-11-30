@@ -9,3 +9,15 @@
 `baseline.json` was captured from the build at commit 6b0827a (before mechanics v4). Allowed changes and their reasons:
 `regression/expected_changes.json`. The harness injects a test-only hook into a temporary copy of the page; the shipped
 `index.html` is never modified. Needs Playwright for Python and Chrome at `/usr/bin/google-chrome`.
+
+
+Logic-only utility fallback (Python + Node, no Chrome or atlas download required):
+
+```sh
+node tests/regression/utilities_node.cjs
+node tests/regression/utilities_node.cjs utilities_batch2.js
+node tests/regression/utilities_node.cjs v4_acceptance.js
+```
+
+These inject real content masters into the real engine but mock rendering. They do not replace
+the browser harness or visual playtesting. Both utility probes are included in the browser harness.

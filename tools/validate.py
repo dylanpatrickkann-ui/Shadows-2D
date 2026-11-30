@@ -430,14 +430,19 @@ def status_report(docs):
 
 def utility_checks(docs, dialogues):
     errors = []
+    items = {d["id"] for _, kind, d in docs if kind == "item"}
+    arcane = next((d for _, kind, d in docs if kind == "utility" and d["id"] == "arcane"), {})
+    glyphs = {g["id"] for g in arcane.get("glyphs", [])}
     for rel, kind, data in docs:
         if kind != "level":
             continue
         for room in data.get("rooms", []):
             targets = {s.get("id") for en in room.get("encounters", [])
                        for wave in en.get("waves", []) for s in wave.get("spawns", [])}
-            for group, fields in (("props", ("telekinesis", "strength")), ("npcs", ("telepathy", "charm"))):
+            for group, fields in (("props", ("telekinesis", "strength", "repair", "arcane", "steal")), ("npcs", ("telepathy", "charm", "steal"))):
                 for entry in room.get(group, []):
+                    if group == "props" and "examine" in entry and not isinstance(entry["examine"], str):
+                        errors.append(f"{rel}: {room.get('id')}/{entry.get('id')}: examine must be text")
                     for field in fields:
                         if field not in entry:
                             continue
@@ -457,6 +462,28 @@ def utility_checks(docs, dialogues):
                                 errors.append(f"{where}: unknown encounter target '{target}'")
                         if field in ("telepathy", "charm") and entry[field]["dialogue"] not in dialogues:
                             errors.append(f"{where}: unknown utility dialogue")
+                        cfg = entry[field]
+                        if field == "steal" and cfg["item"] not in items:
+                            errors.append(f"{where}: unknown steal item")
+                        if field == "repair":
+                            count, cols = len(cfg["cells"]), cfg["cols"]
+                            if count % cols or count // cols > 4:
+                                errors.append(f"{where}: circuit must be a rectangular grid of at most four rows")
+                            if cfg["source"] >= count or cfg["sink"] >= count:
+                                errors.append(f"{where}: circuit endpoint out of range")
+                            elif cfg["source"] % cols != 0 or cfg["sink"] % cols != cols - 1:
+                                errors.append(f"{where}: source must be on left edge and sink on right edge")
+                        if field == "arcane":
+                            slots, solution = cfg.get("slots"), cfg.get("solution")
+                            if (slots is None) != (solution is None):
+                                errors.append(f"{where}: glyph slots and solution must be supplied together")
+                            elif slots is not None:
+                                if len(slots) != len(solution):
+                                    errors.append(f"{where}: glyph solution length must match slots")
+                                if any(g is not None and g not in glyphs for g in slots) or any(g not in glyphs for g in solution):
+                                    errors.append(f"{where}: unknown glyph symbol")
+                                if any(g is not None and g != v for g, v in zip(slots, solution)):
+                                    errors.append(f"{where}: solution changes a fixed glyph")
     return errors
 
 

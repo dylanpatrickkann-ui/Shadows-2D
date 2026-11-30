@@ -91,7 +91,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "level6.js", "utilities.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "level6.js", "utilities.js", "utilities_batch2.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -138,8 +138,10 @@ def main():
         for c in cam["checks"]:
             print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
         failed |= bool(bad)
-    utilities = new["probes"].get("utilities.js")
-    if utilities is not None:
+    for utility_probe in ("utilities.js", "utilities_batch2.js"):
+        utilities = new["probes"].get(utility_probe)
+        if utilities is None:
+            continue
         if "_error" in utilities:
             print("Utilities: probe crashed:", utilities["_error"]); failed = True
         else:

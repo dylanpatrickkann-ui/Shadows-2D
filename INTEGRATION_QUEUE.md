@@ -15,8 +15,8 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Requested work: rebuild the standalone prototype from the committed utility handlers and run the browser harness from a complete checkout.
 - Source: November 30 utility instructions; canonical behavior and checks in `design/rules/utilities-alpha.md`.
 - Used in: `Test: utilities`; future Haven mech arena can bind crates/barrels to its encounter spawn ID.
-- Done when: `python tools/build_prototype.py` succeeds, `python tests/regression/harness.py run` is reviewed, the timing bar/particles/touch controls are playtested, and the generated `engine/prototype/index.html` is committed.
-- Checks already passed: content validator, 34 utility logic checks, 92 v4 acceptance logic checks, 31 validator negative cases. Full browser validation remains pending.
+- Done when: `python tools/build_prototype.py` succeeds, `python tests/regression/harness.py run` is reviewed, the timing bar, particles, circuit puzzle, glyph puzzle, theft and touch controls are playtested, and the generated `engine/prototype/index.html` is committed.
+- Checks already passed: content validator, 74 utility logic checks, 92 v4 acceptance logic checks, 39 validator negative cases. Full browser validation remains pending.
 - Blocker in hosted environment: GitHub Contents returns no content for three existing >1 MB atlases; Chromium launcher points to a missing binary. Preserve the current playable HTML until rebuilding succeeds.
 
 ## Add an item

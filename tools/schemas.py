@@ -63,7 +63,9 @@ TREE = obj(
 
 UTILITY = obj(["id", "name", "owners", "status", "intent"],
               {"id": ID, "name": {"type": "string"}, "owners": IDS, "status": STATUS, "intent": {"type": "string"},
-               "handler_status": STATUS, "tuning": {"type": "object"}})
+               "handler_status": STATUS, "tuning": {"type": "object"},
+               "glyphs": {"type": "array", "items": obj(["id", "name", "meaning"],
+                   {"id": ID, "name": {"type": "string"}, "meaning": {"type": "string"}}, extra=False)}})
 
 # Optional authored utility fragments on level props/NPCs. Tuning stays in utility masters.
 PROP_TELEKINESIS = obj([], {"target": ID, "effects": {"type": "array"}}, extra=False)
@@ -75,6 +77,21 @@ NPC_TELEPATHY = obj(["dialogue"], {"dialogue": ID,
 NPC_CHARM = obj(["dialogue", "difficulty"], {"dialogue": ID,
     "difficulty": {"type": "integer", "minimum": 2, "maximum": 6},
     "label": {"type": "string"}, "effects": {"type": "array"}}, extra=False)
+
+STEAL_TARGET = obj(["item"], {"item": ID, "effects": {"type": "array"}}, extra=False)
+CIRCUIT_CELL = obj(["mask"], {"mask": {"type": "integer", "minimum": 1, "maximum": 15},
+    "rotation": {"type": "integer", "minimum": 0, "maximum": 3}, "fixed": {"type": "boolean"}}, extra=False)
+PROP_REPAIR = obj(["cols", "source", "sink", "cells"], {
+    "cols": {"type": "integer", "minimum": 1, "maximum": 4},
+    "source": {"type": "integer", "minimum": 0}, "sink": {"type": "integer", "minimum": 0},
+    "cells": {"type": "array", "minItems": 1, "maxItems": 16, "items": CIRCUIT_CELL},
+    "description": {"type": "string", "maxLength": 240}, "effects": {"type": "array"}}, extra=False)
+PROP_ARCANE = obj(["interpretation"], {
+    "interpretation": {"type": "string", "minLength": 1, "maxLength": 300},
+    "clues": {"type": "array", "maxItems": 3, "items": {"type": "string", "maxLength": 160}},
+    "slots": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"anyOf": [ID, {"type": "null"}]}},
+    "solution": {"type": "array", "minItems": 1, "maxItems": 4, "items": ID},
+    "effects": {"type": "array"}}, extra=False)
 
 CLASS = obj(["id", "resource", "status", "mind_choice"],
             {"id": ID, "resource": {"enum": ["sanity", "mana", "ammo", "cooldowns"]}, "status": STATUS,
@@ -214,6 +231,10 @@ ROOM_OBSERVER = {
 }
 
 SCHEMAS = {  # file suffix -> (schema id, schema)
+    "prop_repair": ("shadows2d.prop_repair/1", PROP_REPAIR),
+    "prop_arcane": ("shadows2d.prop_arcane/1", PROP_ARCANE),
+    "prop_steal": ("shadows2d.prop_steal/1", STEAL_TARGET),
+    "npc_steal": ("shadows2d.npc_steal/1", STEAL_TARGET),
     "prop_telekinesis": ("shadows2d.prop_telekinesis/1", PROP_TELEKINESIS),
     "prop_strength": ("shadows2d.prop_strength/1", PROP_STRENGTH),
     "npc_telepathy": ("shadows2d.npc_telepathy/1", NPC_TELEPATHY),
