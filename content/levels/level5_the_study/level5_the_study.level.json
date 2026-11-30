@@ -2097,22 +2097,21 @@
     ]
    },
    "size": {
-    "w": 272.73,
+    "w": 308.0579,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 228.18,
-    "tile": "clinic_floor_tile"
+    "bottom": 225.5909
    },
    "camera": {
-    "mode": "follow",
-    "zoom": 3,
+    "mode": "fixed",
+    "zoom": 2,
     "bounds": {
-     "x": 0,
-     "y": 121.82,
-     "w": 272.73,
-     "h": 107.72
+     "x": 0.0,
+     "y": 106.5455,
+     "w": 308.0579,
+     "h": 122.7273
     },
     "outside_fill": "#07060c"
    },
@@ -2122,45 +2121,45 @@
      {
       "id": "ceiling_0",
       "at": {
-       "x": 54.55,
-       "y": 203.64,
-       "h": 65.45
+       "x": 52.3698,
+       "y": 204.7273,
+       "h": 53
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.55,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_1",
       "at": {
-       "x": 150.0,
-       "y": 203.64,
-       "h": 65.45
+       "x": 154.0289,
+       "y": 204.7273,
+       "h": 53
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.55,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_2",
       "at": {
-       "x": 238.64,
-       "y": 203.64,
-       "h": 65.45
+       "x": 255.688,
+       "y": 204.7273,
+       "h": 53
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.55,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "screen_glow",
       "at": {
-       "x": 163.64,
-       "y": 190.68,
-       "h": 40.91
+       "x": 181.7541,
+       "y": 196.1364,
+       "h": 36
       },
       "radius": 27.27,
       "color": "#8fe0ff",
@@ -2172,199 +2171,51 @@
    },
    "spawns": {
     "from_plaza": {
-     "x": 27.27,
-     "y": 210.45
+     "x": 35.4267,
+     "y": 204.7273
     },
     "from_interview": {
-     "x": 245.45,
-     "y": 207.73
+     "x": 270.7829,
+     "y": 203.5
     }
    },
-   "background": [
-    {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_wall_stripe",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 81.82,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_wall_stripe",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 163.64,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_floor_tile",
-     "atlas": "level5_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "lb_entrance",
-     "sprite": "clinic_door_sliding",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 27.27,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_door_interviews",
-     "sprite": "clinic_door_double",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 240.0,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_sign",
-     "sprite": "clinic_sign_facility",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 143.18,
-      "y": 140.91
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_screen",
-     "sprite": "clinic_screen_helix",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 163.64,
-      "y": 155.91
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_art_a",
-     "sprite": "clinic_art_a",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 76.36,
-      "y": 160.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_art_b",
-     "sprite": "clinic_art_c",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 201.82,
-      "y": 160.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_ceiling_light_0",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 54.55,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_ceiling_light_1",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 150.0,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_ceiling_light_2",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 238.64,
-      "y": 124.55
-     },
-     "solid": false
-    },
     {
      "id": "lb_reception",
      "sprite": "clinic_reception_desk",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 143.18,
-      "y": 203.64
+      "x": 160.1901,
+      "y": 193.5318
      },
      "solid": true,
      "footprint": {
-      "x": 103.64,
-      "y": 194.09,
-      "w": 79.09,
-      "h": 9.55
+      "x": 116.7539,
+      "y": 191.9636,
+      "w": 85.6401,
+      "h": 4.6636
      },
-     "height": 17.73
+     "height": 17.73,
+     "hidden": true
     },
     {
      "id": "lb_chairs",
      "sprite": "clinic_chairs_3",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 70.91,
-      "y": 196.82
+      "x": 81.6353,
+      "y": 189.7273
      },
      "solid": true,
      "footprint": {
-      "x": 50.45,
-      "y": 191.36,
-      "w": 40.91,
-      "h": 5.45
+      "x": 61.3035,
+      "y": 190.0,
+      "w": 40.9717,
+      "h": 3.1909
      },
-     "height": 9.55
-    },
-    {
-     "id": "lb_plant",
-     "sprite": "clinic_plant",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 95.45,
-      "y": 194.09
-     },
-     "solid": false
-    },
-    {
-     "id": "lb_wayfinding",
-     "sprite": "clinic_sign_wayfinding",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 204.55,
-      "y": 192.73
-     },
-     "solid": false
+     "height": 9.55,
+     "hidden": true
     }
    ],
    "npcs": [
@@ -2373,19 +2224,20 @@
      "character": "receptionist",
      "name": "Receptionist",
      "pos": {
-      "x": 145.91,
-      "y": 192.73
+      "x": 161.1143,
+      "y": 196.5045
      },
      "facing": "right",
-     "dialogue": "l5_reception"
+     "dialogue": "l5_reception",
+     "clip_below": 173.8
     },
     {
      "id": "alex",
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 62.73,
-      "y": 210.45
+      "x": 55.4504,
+      "y": 205.9545
      },
      "facing": "right",
      "if": {
@@ -2401,8 +2253,8 @@
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 54.55,
-      "h": 38.18
+      "w": 70.8533,
+      "h": 35.5909
      },
      "effects": [
       {
@@ -2419,10 +2271,10 @@
      "id": "to_interview",
      "kind": "door",
      "area": {
-      "x": 222.27,
-      "y": 190.0,
-      "w": 35.45,
-      "h": 13.64
+      "x": 246.4463,
+      "y": 193.4364,
+      "w": 52.3698,
+      "h": 13.1318
      },
      "to_room": "interview_room",
      "to_spawn": "from_lobby",
@@ -2435,10 +2287,10 @@
      "id": "to_plaza",
      "kind": "door",
      "area": {
-      "x": 9.55,
-      "y": 190.0,
-      "w": 35.45,
-      "h": 13.64
+      "x": 6.7773,
+      "y": 193.6818,
+      "w": 48.057,
+      "h": 12.8864
      },
      "to_room": "medical_plaza",
      "to_spawn": "from_lobby",
@@ -2448,7 +2300,22 @@
      "locked_bark": "Already signed in. No backing out now."
     }
    ],
-   "notes": "Dialogue: design/dialogues/level5_the_study_new_innsmouth.md. Check-in at the desk; the escort to separate interviews is a fade + room change (no NPC pathing); Alex is hidden while away (party, inventory and board unchanged)."
+   "notes": "Dialogue: design/dialogues/level5_the_study_new_innsmouth.md. Check-in at the desk; the escort to separate interviews is a fade + room change (no NPC pathing); Alex is hidden while away (party, inventory and board unchanged).",
+   "painted": {
+    "image": "art/rooms/study/research_lobby.webp",
+    "top": 106.5455,
+    "height": 122.7273
+   },
+   "colliders": [
+    {
+     "id": "lobby_plants",
+     "x": 102.5833,
+     "y": 190.0,
+     "w": 13.8626,
+     "d": 2.3318,
+     "h": 24
+    }
+   ]
   },
   {
    "id": "interview_room",
@@ -2461,22 +2328,21 @@
     ]
    },
    "size": {
-    "w": 163.64,
+    "w": 239.3182,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 224.09,
-    "tile": "clinic_floor_tile_b"
+    "bottom": 233.0773
    },
    "camera": {
     "mode": "fixed",
-    "zoom": 3,
+    "zoom": 2,
     "bounds": {
-     "x": 0,
-     "y": 121.82,
-     "w": 163.64,
-     "h": 103.63
+     "x": 0.0,
+     "y": 78.3182,
+     "w": 239.3182,
+     "h": 159.5455
     },
     "outside_fill": "#07060c"
    },
@@ -2486,21 +2352,21 @@
      {
       "id": "ceiling",
       "at": {
-       "x": 81.82,
-       "y": 202.27,
-       "h": 65.45
+       "x": 119.6591,
+       "y": 202.7636,
+       "h": 59
       },
       "radius": 95.45,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "screen",
       "at": {
-       "x": 40.91,
-       "y": 190.68,
-       "h": 34.09
+       "x": 86.1545,
+       "y": 193.1909,
+       "h": 36
       },
       "radius": 20.45,
       "color": "#8fe0ff",
@@ -2512,115 +2378,29 @@
    },
    "spawns": {
     "from_lobby": {
-     "x": 54.55,
-     "y": 209.09
+     "x": 65.8125,
+     "y": 197.9773
     }
    },
-   "background": [
-    {
-     "sprite": "clinic_wall_panel",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 81.14,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_floor_tile_b",
-     "atlas": "level5_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "iv_door",
-     "sprite": "clinic_door",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 20.45,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "iv_screen",
-     "sprite": "clinic_screen_brain",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 40.91,
-      "y": 153.18
-     },
-     "solid": false
-    },
-    {
-     "id": "iv_poster",
-     "sprite": "clinic_poster_participants",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 143.18,
-      "y": 162.73
-     },
-     "solid": false
-    },
-    {
-     "id": "iv_light",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 81.82,
-      "y": 124.55
-     },
-     "solid": false
-    },
     {
      "id": "iv_desk",
      "sprite": "clinic_desk_workstation",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 95.45,
-      "y": 205.0
+      "x": 155.5568,
+      "y": 196.2073
      },
      "solid": true,
      "footprint": {
-      "x": 60.0,
-      "y": 195.45,
-      "w": 73.64,
-      "h": 9.55
+      "x": 114.8727,
+      "y": 193.9886,
+      "w": 81.3682,
+      "h": 5.1055
      },
-     "height": 15.0
-    },
-    {
-     "id": "iv_cabinet",
-     "sprite": "clinic_drawers",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 145.91,
-      "y": 192.73
-     },
-     "solid": false
-    },
-    {
-     "id": "iv_plant",
-     "sprite": "clinic_plant_small",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 62.73,
-      "y": 192.73
-     },
-     "solid": false
+     "height": 15.0,
+     "hidden": true
     }
    ],
    "npcs": [
@@ -2629,12 +2409,13 @@
      "character": "interview_doctor",
      "name": "Doctor",
      "pos": {
-      "x": 109.09,
-      "y": 192.73
+      "x": 159.6252,
+      "y": 188.245
      },
      "facing": "left",
      "dialogue": "l5_interview",
-     "anim": "idle"
+     "anim": "idle",
+     "clip_below": 166.3873
     }
    ],
    "triggers": [
@@ -2645,8 +2426,8 @@
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 163.64,
-      "h": 34.09
+      "w": 239.3182,
+      "h": 43.0773
      },
      "effects": [
       {
@@ -2676,7 +2457,30 @@
     }
    ],
    "exits": [],
-   "notes": "Dialogue: design/dialogues/level5_the_study_interview.md. Interviewing doctor (provisional physician candidate B; not the white-haired doctor). Evan's seated pose and the wristband gesture are narrated (visual debt)."
+   "notes": "Dialogue: design/dialogues/level5_the_study_interview.md. Interviewing doctor (provisional physician candidate B; not the white-haired doctor). Evan's seated pose and the wristband gesture are narrated (visual debt).",
+   "painted": {
+    "image": "art/rooms/study/interview_room.webp",
+    "top": 78.3182,
+    "height": 159.5455
+   },
+   "colliders": [
+    {
+     "id": "interview_visitor_chair",
+     "x": 82.3255,
+     "y": 192.7123,
+     "w": 30.3934,
+     "d": 7.1795,
+     "h": 24
+    },
+    {
+     "id": "interview_cabinet",
+     "x": 199.352,
+     "y": 188.0855,
+     "w": 30.6327,
+     "d": 4.3077,
+     "h": 24
+    }
+   ]
   },
   {
    "id": "research_lounge",
@@ -2689,22 +2493,21 @@
     ]
    },
    "size": {
-    "w": 218.18,
+    "w": 299.6622,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 228.18,
-    "tile": "clinic_floor_tile"
+    "bottom": 226.0
    },
    "camera": {
-    "mode": "follow",
-    "zoom": 3,
+    "mode": "fixed",
+    "zoom": 2,
     "bounds": {
-     "x": 0,
-     "y": 121.82,
-     "w": 218.18,
-     "h": 107.72
+     "x": 0.0,
+     "y": 80.5,
+     "w": 299.6622,
+     "h": 150.0
     },
     "outside_fill": "#07060c"
    },
@@ -2714,33 +2517,33 @@
      {
       "id": "ceiling_a",
       "at": {
-       "x": 61.36,
-       "y": 203.64,
-       "h": 65.45
+       "x": 104.8818,
+       "y": 194.5,
+       "h": 51
       },
       "radius": 95.45,
       "color": "#fff6e8",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_b",
       "at": {
-       "x": 163.64,
-       "y": 203.64,
-       "h": 65.45
+       "x": 179.7973,
+       "y": 194.5,
+       "h": 51
       },
       "radius": 95.45,
       "color": "#fff6e8",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "terminal_glow",
       "at": {
-       "x": 24.55,
-       "y": 191.36,
-       "h": 30.0
+       "x": 23.973,
+       "y": 194.5,
+       "h": 33
       },
       "radius": 23.18,
       "color": "#8fe0ff",
@@ -2752,175 +2555,69 @@
    },
    "spawns": {
     "from_interview": {
-     "x": 27.27,
-     "y": 213.18
+     "x": 82.4071,
+     "y": 200.5
     },
     "from_tests": {
-     "x": 197.73,
-     "y": 210.45
+     "x": 265.201,
+     "y": 203.5
     }
    },
-   "background": [
-    {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_wall_stripe",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 81.82,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_floor_tile",
-     "atlas": "level5_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "lg_door_tests",
-     "sprite": "clinic_door",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 197.73,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_art",
-     "sprite": "clinic_art_b",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 102.27,
-      "y": 158.64
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_poster",
-     "sprite": "clinic_poster_research",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 160.91,
-      "y": 158.64
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_light_a",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 61.36,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_light_b",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 163.64,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_terminal",
-     "sprite": "ra_screen_kiosk",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 24.55,
-      "y": 192.73
-     },
-     "solid": false,
-     "notes": "medical information terminal"
-    },
     {
      "id": "lg_vending",
      "sprite": "st_vending",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 45.0,
-      "y": 194.09
+      "x": 58.4341,
+      "y": 189.3727
      },
      "solid": true,
      "footprint": {
-      "x": 35.45,
+      "x": 41.0537,
       "y": 190.0,
-      "w": 19.09,
-      "h": 4.09
+      "w": 32.3635,
+      "h": 2.1
      },
-     "height": 27.27
+     "height": 27.27,
+     "hidden": true
     },
     {
      "id": "lg_armchair_a",
      "sprite": "clinic_armchair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 79.09,
-      "y": 200.91
+      "x": 104.5821,
+      "y": 190.4227
      },
      "solid": true,
      "footprint": {
-      "x": 68.18,
-      "y": 194.09,
-      "w": 21.82,
-      "h": 6.82
+      "x": 85.7034,
+      "y": 189.4,
+      "w": 38.6564,
+      "h": 3.75
      },
-     "height": 9.55
+     "height": 9.55,
+     "hidden": true
     },
     {
      "id": "lg_armchair_b",
      "sprite": "clinic_armchair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 140.45,
-      "y": 200.91
+      "x": 172.9051,
+      "y": 190.4227
      },
      "solid": true,
      "footprint": {
-      "x": 129.55,
-      "y": 194.09,
-      "w": 21.82,
-      "h": 6.82
+      "x": 154.9253,
+      "y": 189.4,
+      "w": 36.8584,
+      "h": 3.75
      },
-     "height": 9.55
-    },
-    {
-     "id": "lg_table",
-     "sprite": "clinic_side_table",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 110.45,
-      "y": 199.55
-     },
-     "solid": false
-    },
-    {
-     "id": "lg_plant",
-     "sprite": "clinic_plant",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 173.18,
-      "y": 194.09
-     },
-     "solid": false
+     "height": 9.55,
+     "hidden": true
     }
    ],
    "npcs": [
@@ -2929,8 +2626,8 @@
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 145.91,
-      "y": 210.45
+      "x": 179.7973,
+      "y": 200.05
      },
      "facing": "left",
      "dialogue": "l5_lounge_alex",
@@ -2943,8 +2640,8 @@
      "character": "orderly",
      "name": "Staff",
      "pos": {
-      "x": 163.64,
-      "y": 221.36
+      "x": 236.7331,
+      "y": 196.45
      },
      "facing": "left",
      "if": {
@@ -2960,8 +2657,8 @@
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 218.18,
-      "h": 38.18
+      "w": 299.6622,
+      "h": 36.0
      },
      "effects": [
       {
@@ -2993,10 +2690,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 91.36,
-      "y": 190.0,
-      "w": 23.18,
-      "h": 13.64
+      "x": 109.3767,
+      "y": 203.2,
+      "w": 44.9493,
+      "h": 8.85
      },
      "effects": [
       {
@@ -3009,10 +2706,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 13.64,
-      "y": 190.0,
-      "w": 20.45,
-      "h": 13.64
+      "x": 10.1885,
+      "y": 196.0,
+      "w": 25.7709,
+      "h": 12.0
      },
      "effects": [
       {
@@ -3025,10 +2722,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 35.45,
-      "y": 190.0,
-      "w": 21.82,
-      "h": 13.64
+      "x": 39.8551,
+      "y": 196.0,
+      "w": 34.1615,
+      "h": 12.0
      },
      "effects": [
       {
@@ -3041,10 +2738,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 102.27,
-      "y": 199.55,
-      "w": 17.73,
-      "h": 10.91
+      "x": 143.8378,
+      "y": 214.9,
+      "w": 35.9595,
+      "h": 9.15
      },
      "effects": [
       {
@@ -3058,10 +2755,10 @@
      "on": "interact",
      "once": true,
      "area": {
-      "x": 68.18,
-      "y": 199.55,
-      "w": 23.18,
-      "h": 10.91
+      "x": 85.1041,
+      "y": 196.75,
+      "w": 39.2557,
+      "h": 12.45
      },
      "if": {
       "all": [
@@ -3122,10 +2819,10 @@
      "on": "enter",
      "once": true,
      "area": {
-      "x": 171.82,
-      "y": 190.0,
-      "w": 46.36,
-      "h": 38.18
+      "x": 223.8476,
+      "y": 192.25,
+      "w": 75.8145,
+      "h": 33.75
      },
      "if": {
       "all": [
@@ -3158,10 +2855,10 @@
      "on": "interact",
      "once": true,
      "area": {
-      "x": 181.36,
-      "y": 190.0,
-      "w": 32.73,
-      "h": 13.64
+      "x": 245.4233,
+      "y": 194.5,
+      "w": 47.047,
+      "h": 12.75
      },
      "if": {
       "all": [
@@ -3196,10 +2893,10 @@
      "id": "to_tests",
      "kind": "door",
      "area": {
-      "x": 181.36,
-      "y": 190.0,
-      "w": 32.73,
-      "h": 13.64
+      "x": 245.4233,
+      "y": 194.5,
+      "w": 47.047,
+      "h": 12.75
      },
      "to_room": "testing_wing",
      "to_spawn": "from_lounge",
@@ -3209,7 +2906,38 @@
      "locked_bark": "..."
     }
    ],
-   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Wait (story time compressed by the chair interaction), Alex returns, father exchange, optional reflection, staff summons to the tests."
+   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Wait (story time compressed by the chair interaction), Alex returns, father exchange, optional reflection, staff summons to the tests.",
+   "painted": {
+    "image": "art/rooms/study/research_lounge.webp",
+    "top": 80.5,
+    "height": 150.0
+   },
+   "colliders": [
+    {
+     "id": "lounge_terminal_base",
+     "x": 13.1851,
+     "y": 190.15,
+     "w": 19.1784,
+     "d": 1.5,
+     "h": 24
+    },
+    {
+     "id": "lounge_table_base",
+     "x": 128.5551,
+     "y": 189.7,
+     "w": 23.6733,
+     "d": 3.6,
+     "h": 24
+    },
+    {
+     "id": "lounge_planter",
+     "x": 195.3797,
+     "y": 189.25,
+     "w": 15.5824,
+     "d": 3.75,
+     "h": 24
+    }
+   ]
   },
   {
    "id": "testing_wing",
@@ -3222,22 +2950,21 @@
     ]
    },
    "size": {
-    "w": 381.82,
+    "w": 480.6818,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 228.18,
-    "tile": "clinic_floor_tile"
+    "bottom": 233.2614
    },
    "camera": {
-    "mode": "follow",
-    "zoom": 3,
+    "mode": "fixed",
+    "zoom": 1.35,
     "bounds": {
-     "x": 0,
-     "y": 121.82,
-     "w": 381.82,
-     "h": 107.72
+     "x": 0.0,
+     "y": 77.8409,
+     "w": 480.6818,
+     "h": 160.2273
     },
     "outside_fill": "#07060c"
    },
@@ -3247,45 +2974,45 @@
      {
       "id": "ceiling_0",
       "at": {
-       "x": 61.36,
-       "y": 203.64,
-       "h": 65.45
+       "x": 81.7159,
+       "y": 206.0227,
+       "h": 64
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_1",
       "at": {
-       "x": 177.27,
-       "y": 203.64,
-       "h": 65.45
+       "x": 211.5,
+       "y": 206.0227,
+       "h": 64
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_2",
       "at": {
-       "x": 293.18,
-       "y": 203.64,
-       "h": 65.45
+       "x": 346.0909,
+       "y": 206.0227,
+       "h": 64
       },
       "radius": 102.27,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "kiosk_glow",
       "at": {
-       "x": 47.73,
-       "y": 191.36,
-       "h": 27.27
+       "x": 74.9864,
+       "y": 195.4477,
+       "h": 28
       },
       "radius": 27.27,
       "color": "#8fe0ff",
@@ -3295,9 +3022,9 @@
      {
       "id": "vitals_glow",
       "at": {
-       "x": 145.91,
-       "y": 192.73,
-       "h": 27.27
+       "x": 161.9898,
+       "y": 194.8068,
+       "h": 40
       },
       "radius": 20.45,
       "color": "#8fe0ff",
@@ -3307,9 +3034,9 @@
      {
       "id": "analyzer_red",
       "at": {
-       "x": 306.82,
-       "y": 194.09,
-       "h": 34.09
+       "x": 338.8807,
+       "y": 204.4205,
+       "h": 31
       },
       "radius": 47.73,
       "color": "#ff3a32",
@@ -3324,9 +3051,9 @@
      {
       "id": "analyzer_idle",
       "at": {
-       "x": 306.82,
-       "y": 194.09,
-       "h": 34.09
+       "x": 338.8807,
+       "y": 204.4205,
+       "h": 31
       },
       "radius": 34.09,
       "color": "#8fe0ff",
@@ -3341,245 +3068,66 @@
    },
    "spawns": {
     "from_lounge": {
-     "x": 16.36,
-     "y": 210.45
+     "x": 115.3636,
+     "y": 206.0227
     },
     "from_group": {
-     "x": 361.36,
-     "y": 210.45
+     "x": 448.4761,
+     "y": 206.0227
     }
    },
-   "background": [
-    {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_wall_vent",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 163.64,
-      "y": 190.0
-     }
-    },
-    {
-     "exterior": "night",
-     "pos": {
-      "x": 240.0,
-      "y": 169.55
-     },
-     "size": {
-      "w": 43.64,
-      "h": 34.09
-     },
-     "sprite": "px_city_distant",
-     "sprite_drop": 9.55
-    },
-    {
-     "sprite": "clinic_window",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 238.64,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_floor_tile",
-     "atlas": "level5_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "ts_door_group",
-     "sprite": "clinic_door_double",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 357.27,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_door_lounge",
-     "sprite": "clinic_door",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 16.36,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_light_0",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 61.36,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_light_1",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 177.27,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_light_2",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 293.18,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_poster_ichor",
-     "sprite": "med_poster_ichor_trial",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 275.45,
-      "y": 162.73
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_monitor",
-     "sprite": "med_monitor_vitals",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 145.91,
-      "y": 147.73
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_kiosk",
-     "sprite": "med_support_kiosk",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 47.73,
-      "y": 192.73
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_analyzer_small",
-     "sprite": "med_analyzer_a",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 70.91,
-      "y": 192.73
-     },
-     "solid": false
-    },
     {
      "id": "ts_exam_bed_v",
      "sprite": "clinic_exam_bed",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 133.64,
-      "y": 199.55
+      "x": 153.8182,
+      "y": 188.875
      },
      "solid": true,
      "footprint": {
-      "x": 117.27,
-      "y": 194.09,
-      "w": 32.73,
-      "h": 5.45
+      "x": 123.0545,
+      "y": 187.1159,
+      "w": 61.0466,
+      "h": 4.1659
      },
-     "height": 9.55
-    },
-    {
-     "id": "ts_vitals_cart",
-     "sprite": "clinic_vitals_cart",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 154.09,
-      "y": 195.45
-     },
-     "solid": false
+     "height": 9.55,
+     "hidden": true
     },
     {
      "id": "ts_exam_chair_s",
      "sprite": "clinic_exam_chair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 211.36,
-      "y": 200.91
+      "x": 229.2852,
+      "y": 189.5159
      },
      "solid": true,
      "footprint": {
-      "x": 201.82,
-      "y": 194.09,
-      "w": 19.09,
-      "h": 6.82
+      "x": 216.7875,
+      "y": 187.917,
+      "w": 26.4375,
+      "h": 3.6852
      },
-     "height": 12.27
-    },
-    {
-     "id": "ts_iv",
-     "sprite": "clinic_iv_stand",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 197.73,
-      "y": 194.09
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_cart",
-     "sprite": "clinic_cart",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 229.09,
-      "y": 195.45
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_sample_station",
-     "sprite": "med_sample_station",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 252.27,
-      "y": 192.73
-     },
-     "solid": false
+     "height": 12.27,
+     "hidden": true
     },
     {
      "id": "ts_aetheric",
      "sprite": "aetheric_analyzer_idle",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 306.82,
-      "y": 196.82
+      "x": 339.3614,
+      "y": 189.9966
      },
      "solid": true,
      "footprint": {
-      "x": 289.09,
-      "y": 190.0,
-      "w": 35.45,
-      "h": 6.82
+      "x": 312.4432,
+      "y": 189.3591,
+      "w": 55.7591,
+      "h": 4.1659
      },
      "height": 27.27,
      "states": [
@@ -3590,27 +3138,8 @@
        "sprite": "aetheric_analyzer_active"
       }
      ],
-     "notes": "idle (cyan) -> active (crimson ichor analysis) after the scan"
-    },
-    {
-     "id": "ts_fridge",
-     "sprite": "ichor_fridge",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 336.82,
-      "y": 192.73
-     },
-     "solid": false
-    },
-    {
-     "id": "ts_rack",
-     "sprite": "ichor_rack_red",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 280.91,
-      "y": 194.09
-     },
-     "solid": false
+     "notes": "idle (cyan) -> active (crimson ichor analysis) after the scan",
+     "hidden": true
     }
    ],
    "npcs": [
@@ -3619,8 +3148,8 @@
      "character": "nurse",
      "name": "Doctor",
      "pos": {
-      "x": 163.64,
-      "y": 203.64
+      "x": 178.8136,
+      "y": 200.4148
      },
      "facing": "left",
      "dialogue": "l5_station_vitals"
@@ -3630,8 +3159,8 @@
      "character": "orderly",
      "name": "Staff",
      "pos": {
-      "x": 240.0,
-      "y": 205.0
+      "x": 245.1477,
+      "y": 200.4148
      },
      "facing": "left",
      "dialogue": "l5_station_samples"
@@ -3641,8 +3170,8 @@
      "character": "lab_tech",
      "name": "Staff",
      "pos": {
-      "x": 316.36,
-      "y": 205.0
+      "x": 369.1636,
+      "y": 202.017
      },
      "facing": "left",
      "dialogue": "l5_station_aetheric"
@@ -3652,8 +3181,8 @@
      "character": "alex_companion",
      "name": "Alex",
      "pos": {
-      "x": 102.27,
-      "y": 215.91
+      "x": 86.5227,
+      "y": 206.0227
      },
      "facing": "right",
      "dialogue": "l5_tests_alex"
@@ -3667,8 +3196,8 @@
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 40.91,
-      "h": 38.18
+      "w": 139.3977,
+      "h": 43.2614
      },
      "effects": [
       {
@@ -3681,13 +3210,14 @@
     },
     {
      "id": "st_questionnaire",
+     "label": "Questionnaire",
      "on": "interact",
      "once": true,
      "area": {
-      "x": 36.82,
-      "y": 190.0,
-      "w": 25.91,
-      "h": 13.64
+      "x": 54.317,
+      "y": 199.9341,
+      "w": 41.3386,
+      "h": 4.4864
      },
      "effects": [
       {
@@ -3703,10 +3233,10 @@
      "on": "enter",
      "once": true,
      "area": {
-      "x": 332.73,
+      "x": 416.2705,
       "y": 190.0,
-      "w": 49.09,
-      "h": 38.18
+      "w": 64.4114,
+      "h": 43.2614
      },
      "if": {
       "all": [
@@ -3755,10 +3285,10 @@
      "on": "interact",
      "once": true,
      "area": {
-      "x": 340.91,
-      "y": 190.0,
-      "w": 35.45,
-      "h": 13.64
+      "x": 421.558,
+      "y": 195.9284,
+      "w": 50.4716,
+      "h": 13.6193
      },
      "if": {
       "all": [
@@ -3809,10 +3339,10 @@
      "id": "to_group",
      "kind": "door",
      "area": {
-      "x": 340.91,
-      "y": 190.0,
-      "w": 35.45,
-      "h": 13.64
+      "x": 421.558,
+      "y": 195.9284,
+      "w": 50.4716,
+      "h": 13.6193
      },
      "to_room": "group_testing",
      "to_spawn": "from_tests",
@@ -3825,16 +3355,65 @@
      "id": "to_lounge",
      "kind": "door",
      "area": {
-      "x": 0.0,
-      "y": 190.0,
-      "w": 32.73,
-      "h": 13.64
+      "x": 7.6909,
+      "y": 195.7682,
+      "w": 39.8966,
+      "h": 13.7795
      },
      "to_room": "research_lounge",
      "to_spawn": "from_tests"
     }
    ],
-   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window."
+   "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window.",
+   "painted": {
+    "image": "art/rooms/study/testing_wing.webp",
+    "top": 77.8409,
+    "height": 160.2273,
+    "layers": [
+     {
+      "image": "art/rooms/study/scanner_idle.webp",
+      "x": 700,
+      "y": 120,
+      "if": {
+       "not_flag": "l5_aetheric_done"
+      }
+     },
+     {
+      "image": "art/rooms/study/scanner_active.webp",
+      "x": 700,
+      "y": 120,
+      "if": {
+       "flag": "l5_aetheric_done"
+      }
+     }
+    ]
+   },
+   "colliders": [
+    {
+     "id": "testing_worktop",
+     "x": 273.0273,
+     "y": 187.4364,
+     "w": 34.6091,
+     "d": 4.0057,
+     "h": 24
+    },
+    {
+     "id": "testing_fridge",
+     "x": 369.6443,
+     "y": 187.5966,
+     "w": 17.7852,
+     "d": 3.525,
+     "h": 24
+    },
+    {
+     "id": "testing_questionnaire_base",
+     "x": 66.8148,
+     "y": 188.558,
+     "w": 37.4932,
+     "d": 3.525,
+     "h": 24
+    }
+   ]
   },
   {
    "id": "group_testing",
@@ -3847,25 +3426,23 @@
     ]
    },
    "size": {
-    "w": 327.27,
+    "w": 463.1143,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 252.73,
-    "tile": "clinic_floor_tile_b"
+    "bottom": 296.6364
    },
    "camera": {
     "mode": "fixed",
-    "zoom": 2,
+    "zoom": 1.4,
     "bounds": {
-     "x": 0,
-     "y": 121.82,
-     "w": 327.27,
-     "h": 132.27
+     "x": 0.0,
+     "y": 71.7727,
+     "w": 463.1143,
+     "h": 231.8182
     },
-    "outside_fill": "#07060c",
-    "notes": "Fixed 2x so all thirteen participants and the three observers stay in view (480 x 192 engine px)."
+    "outside_fill": "#07060c"
    },
    "lighting": {
     "ambient": "#dfe3ea",
@@ -3873,188 +3450,91 @@
      {
       "id": "ceiling_0",
       "at": {
-       "x": 68.18,
-       "y": 217.27,
-       "h": 65.45
+       "x": 83.3606,
+       "y": 224.7727,
+       "h": 75
       },
       "radius": 115.91,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_1",
       "at": {
-       "x": 163.64,
-       "y": 217.27,
-       "h": 65.45
+       "x": 222.2948,
+       "y": 224.7727,
+       "h": 75
       },
       "radius": 115.91,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ceiling_2",
       "at": {
-       "x": 259.09,
-       "y": 217.27,
-       "h": 65.45
+       "x": 361.2291,
+       "y": 224.7727,
+       "h": 75
       },
       "radius": 115.91,
       "color": "#ffffff",
-      "intensity": 0.5,
+      "intensity": 0.22,
       "falloff": "smooth"
      },
      {
       "id": "ichor_case_glow",
       "at": {
-       "x": 289.09,
-       "y": 210.45,
-       "h": 17.73
+       "x": 432.5487,
+       "y": 217.8182,
+       "h": 47
       },
       "radius": 23.18,
       "color": "#ff4a3a",
       "intensity": 0.55,
       "falloff": "smooth",
-      "notes": "crimson glow of the vial case"
+      "notes": "crimson glow of the vial case",
+      "on_if": {
+       "flag": "l5_group_seated"
+      }
      }
     ],
     "notes": "Uncluttered clinical room, ordinary until the scripted exposure; the horror is the separate perception layer, never baked into walls."
    },
    "spawns": {
     "from_tests": {
-     "x": 20.45,
-     "y": 217.27
+     "x": 52.795,
+     "y": 220.1364
     }
    },
-   "background": [
-    {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_wall_panel",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 163.64,
-      "y": 190.0
-     }
-    },
-    {
-     "sprite": "clinic_floor_tile_b",
-     "atlas": "level5_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "gr_door",
-     "sprite": "clinic_door_double",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 27.27,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "gr_light_0",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 68.18,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "gr_light_1",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 163.64,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "gr_light_2",
-     "sprite": "clinic_ceiling_light",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 259.09,
-      "y": 124.55
-     },
-     "solid": false
-    },
-    {
-     "id": "gr_screen",
-     "sprite": "med_monitor_scan",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 204.55,
-      "y": 147.73
-     },
-     "solid": false
-    },
-    {
-     "id": "gr_poster",
-     "sprite": "clinic_poster_protocols",
-     "atlas": "level5_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 109.09,
-      "y": 160.0
-     },
-     "solid": false
-    },
     {
      "id": "gr_cart",
      "sprite": "clinic_cart",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 289.09,
-      "y": 210.45
+      "x": 432.0856,
+      "y": 203.5
      },
      "solid": true,
      "footprint": {
-      "x": 282.27,
-      "y": 206.36,
-      "w": 13.64,
-      "h": 4.09
+      "x": 409.8561,
+      "y": 197.65,
+      "w": 44.9221,
+      "h": 8.8091
      },
-     "height": 16.36
-    },
-    {
-     "id": "gr_ichor_case",
-     "sprite": "ichor_case",
-     "atlas": "level5_kit_atlas",
-     "pos": {
-      "x": 289.09,
-      "y": 211.14
-     },
-     "solid": false,
-     "elev": 15.0,
-     "notes": "ruby-rust vials; narrative prop, never an inventory item"
+     "height": 16.36,
+     "hidden": true
     },
     {
      "id": "gr_evan_chair",
      "sprite": "study_chair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 141.14,
-      "y": 222.73
+      "x": 163.9424,
+      "y": 229.0
      },
      "solid": false,
      "if": {
@@ -4074,8 +3554,8 @@
      "sprite": "study_chair",
      "atlas": "level5_kit_atlas",
      "pos": {
-      "x": 188.18,
-      "y": 222.73
+      "x": 224.1473,
+      "y": 229.0
      },
      "solid": false,
      "if": {
@@ -4088,8 +3568,8 @@
      "sprite": "skateboard_floor",
      "atlas": "interior_kit_atlas",
      "pos": {
-      "x": 205.91,
-      "y": 226.82
+      "x": 244.9874,
+      "y": 231.0864
      },
      "solid": false,
      "notes": "Alex's board, set down beside his chair; stays his"
@@ -4101,8 +3581,8 @@
      "character": "participant_01",
      "name": "Young man",
      "pos": {
-      "x": 102.27,
-      "y": 202.27
+      "x": 131.9876,
+      "y": 194.6364
      },
      "facing": "right",
      "anim": "seat",
@@ -4113,8 +3593,8 @@
      "character": "participant_02",
      "name": "Participant",
      "pos": {
-      "x": 133.64,
-      "y": 202.27
+      "x": 182.9301,
+      "y": 194.6364
      },
      "facing": "right",
      "anim": "seat"
@@ -4124,8 +3604,8 @@
      "character": "participant_03",
      "name": "Participant",
      "pos": {
-      "x": 165.0,
-      "y": 202.27
+      "x": 233.8727,
+      "y": 194.6364
      },
      "facing": "right",
      "anim": "seat"
@@ -4135,8 +3615,8 @@
      "character": "participant_04",
      "name": "Participant",
      "pos": {
-      "x": 196.36,
-      "y": 202.27
+      "x": 282.4997,
+      "y": 194.6364
      },
      "facing": "right",
      "anim": "seat"
@@ -4146,8 +3626,8 @@
      "character": "participant_05",
      "name": "Student",
      "pos": {
-      "x": 227.73,
-      "y": 202.27
+      "x": 331.1267,
+      "y": 194.6364
      },
      "facing": "right",
      "anim": "seat",
@@ -4158,8 +3638,8 @@
      "character": "participant_06",
      "name": "Young woman",
      "pos": {
-      "x": 81.82,
-      "y": 224.09
+      "x": 111.1474,
+      "y": 231.7273
      },
      "facing": "right",
      "anim": "seat",
@@ -4170,8 +3650,8 @@
      "character": "participant_07",
      "name": "Participant",
      "pos": {
-      "x": 231.82,
-      "y": 224.09
+      "x": 294.0775,
+      "y": 231.7273
      },
      "facing": "right",
      "anim": "seat"
@@ -4181,8 +3661,8 @@
      "character": "participant_08",
      "name": "Participant",
      "pos": {
-      "x": 259.09,
-      "y": 224.09
+      "x": 354.2824,
+      "y": 231.7273
      },
      "facing": "right",
      "anim": "seat"
@@ -4192,8 +3672,8 @@
      "character": "participant_09",
      "name": "Participant",
      "pos": {
-      "x": 177.27,
-      "y": 245.91
+      "x": 280.1841,
+      "y": 273.4545
      },
      "facing": "right",
      "anim": "seat"
@@ -4203,8 +3683,8 @@
      "character": "participant_10",
      "name": "Elderly man",
      "pos": {
-      "x": 81.82,
-      "y": 245.91
+      "x": 101.8851,
+      "y": 273.4545
      },
      "facing": "right",
      "anim": "seat",
@@ -4215,8 +3695,8 @@
      "character": "participant_11",
      "name": "Elderly woman",
      "pos": {
-      "x": 113.18,
-      "y": 245.91
+      "x": 162.09,
+      "y": 273.4545
      },
      "facing": "right",
      "anim": "seat",
@@ -4227,8 +3707,8 @@
      "character": "alex_study",
      "name": "Alex",
      "pos": {
-      "x": 188.18,
-      "y": 224.09
+      "x": 226.926,
+      "y": 231.7273
      },
      "facing": "right",
      "anim": "seat",
@@ -4246,8 +3726,8 @@
      "character": "attending_doctor",
      "name": "Doctor",
      "pos": {
-      "x": 271.36,
-      "y": 228.18
+      "x": 393.6471,
+      "y": 250.2727
      },
      "facing": "left"
     },
@@ -4256,8 +3736,8 @@
      "character": "sadem",
      "name": "White-haired doctor",
      "pos": {
-      "x": 99.55,
-      "y": 235.0
+      "x": 203.7703,
+      "y": 266.5
      },
      "facing": "left",
      "if": {
@@ -4269,8 +3749,8 @@
      "character": "sadem",
      "name": "White-haired doctor",
      "pos": {
-      "x": 167.73,
-      "y": 230.91
+      "x": 200.0654,
+      "y": 240.0727
      },
      "facing": "left",
      "if": {
@@ -4282,8 +3762,8 @@
      "character": "xeras",
      "name": "Scarred man",
      "pos": {
-      "x": 308.18,
-      "y": 194.09
+      "x": 391.3315,
+      "y": 198.1136
      },
      "facing": "right",
      "dialogue": "l5_group_scarred_man",
@@ -4298,8 +3778,8 @@
      "area": {
       "x": 0.0,
       "y": 190.0,
-      "w": 81.82,
-      "h": 62.73
+      "w": 92.6229,
+      "h": 106.6364
      },
      "effects": [
       {
@@ -4332,10 +3812,10 @@
      "on": "interact",
      "once": true,
      "area": {
-      "x": 130.91,
-      "y": 217.27,
-      "w": 30.0,
-      "h": 13.64
+      "x": 150.5121,
+      "y": 225.9318,
+      "w": 32.418,
+      "h": 17.3864
      },
      "if": {
       "all": [
@@ -4355,8 +3835,8 @@
         },
         {
          "walk_to": {
-          "x": 145.91,
-          "y": 224.09
+          "x": 166.7211,
+          "y": 231.7273
          }
         },
         {
@@ -4894,7 +4374,22 @@
     }
    ],
    "exits": [],
-   "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."
+   "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only).",
+   "painted": {
+    "image": "art/rooms/study/group_testing.webp",
+    "top": 71.7727,
+    "height": 231.8182,
+    "layers": [
+     {
+      "image": "art/rooms/study/case_open.webp",
+      "x": 797,
+      "y": 164,
+      "if": {
+       "flag": "l5_group_seated"
+      }
+     }
+    ]
+   }
   }
  ]
 }

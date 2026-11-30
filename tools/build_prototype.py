@@ -43,6 +43,15 @@ def master_value(kind, rel, suffix="dialogue"):
                                  for f in sorted(p.glob(f"*.{suffix}.json")) if not f.name.startswith("_"))}
 
 
+def mark_painted_assets(level):
+    """Route authored room images through the same bundler as atlas images."""
+    for room in level.get("rooms", []):
+        painting = room.get("painted")
+        if painting:
+            for layer in [painting, *painting.get("layers", [])]:
+                layer["image"] = "@asset:" + layer["image"]
+
+
 def inject(code):
     done = []
     for name, (kind, rel, *opt) in MAP.items():
@@ -53,6 +62,8 @@ def inject(code):
         k = m.end()
         end = match_bracket(code, k)
         value = master_value(kind, rel, *opt)
+        if isinstance(value, dict) and value.get("format") == "shadows2d.level/1":
+            mark_painted_assets(value)
         if name in DATA_ONLY:
             value = strip_comments(value)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]

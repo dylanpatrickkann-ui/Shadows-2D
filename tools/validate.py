@@ -241,6 +241,30 @@ def infiltration_checks(docs, flags):
     return errors
 
 
+def painting_checks(docs):
+    errors = []
+    for rel, kind, data in docs:
+        if kind != "level":
+            continue
+        for room in data.get("rooms", []):
+            where = f"{rel}: room {room.get('id')}"
+            painting = room.get("painted")
+            if painting is not None:
+                invalid = schema_errors(f"{where}: painted", "room_painting", painting)
+                errors += invalid
+                if not invalid:
+                    for layer in [painting, *painting.get("layers", [])]:
+                        if not (ROOT / layer["image"]).is_file():
+                            errors.append(f"{where}: painted image missing: {layer['image']}")
+            for npc in room.get("npcs", []):
+                if "clip_below" in npc:
+                    clip_where = f"{where}: NPC {npc.get('id')}: clip_below"
+                    errors += schema_errors(clip_where, "painted_npc_clip", npc["clip_below"])
+                    if painting is None:
+                        errors.append(f"{clip_where} requires a painted room")
+    return errors
+
+
 def lighting_checks(docs):
     """rooms[].lighting objects: schema fragment + unique source ids + prop bindings that resolve."""
     errors = []
@@ -538,6 +562,7 @@ def main():
     errors += utility_checks(docs, by_type["dialogue"])
     ce, cw = camera_checks(docs)
     ce += lighting_checks(docs)
+    ce += painting_checks(docs)
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
     me, mw = motion_perception_checks(docs)

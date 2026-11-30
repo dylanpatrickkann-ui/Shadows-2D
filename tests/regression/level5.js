@@ -31,6 +31,16 @@
   UPTO.interview = [...UPTO.lobby, 'l5_checked_in'];
 
   try {
+  // Validate decoding after begin() clones the runtime room data.
+  start();
+  const paintedIds = ['research_lobby', 'interview_room', 'research_lounge', 'testing_wing', 'group_testing'];
+  ok('five embedded paintings decode and map to their camera bounds after reset', paintedIds.every(id => {
+    const R = ROOMS[id], P = R.painting, B = R.camCfg.b;
+    return P?.image.src.startsWith('data:image/') && P.image.naturalHeight > 0 &&
+      Math.abs(B.x1 - P.height * P.image.naturalWidth / P.image.naturalHeight) < 1 &&
+      Math.abs(B.y0 - P.top) < 1 && Math.abs(B.y1 - P.top - P.height) < 1 &&
+      P.layers.every(layer => layer.image.naturalWidth > 0);
+  }));
   // ---------------------------------------------------------------- 1. air-train
   start(); const before = snap(); tick(2);
   ok('starts on the air-train (Evan controlled, Alex alongside), scenery moving', rk === 'air_train' && HERO === 'evan' && shown('alex') && MOT.speed > 0 && room.motion.masks.windows.length === 3, rk);
@@ -106,8 +116,15 @@
   said.length = 0; talk('doctor_vitals'); settle();
   ok('vitals: fitness acknowledged, raccoon brain, Attention Disorder, "Yep..."', has('Doctor: It shows. You\'re in very good shape.') && has('Alex: Probably my meds. They keep my raccoon brain from bouncing off the walls.') && has('Doctor: Ah, yes. Attention Disorder.') && has('Alex: Yep...') && S.flags.l5_vitals_done, said);
   said.length = 0; talk('doctor_vitals'); settle(); ok('vitals does not replay', said.length === 1, said);
+  const visibleScanner = () => room.painting.layers.filter(layer => cond(layer.if));
+  const scannerBefore = visibleScanner();
+  ok('one aligned scanner layer is visible before the scan', scannerBefore.length === 1);
   talk('staff_aetheric'); settle(); press('st_questionnaire'); settle();
   { const A = room.props.find(P => P.id === 'ts_aetheric'); ok('Aetheric scan: analyzer crimson only after the scan', A && propSprite(A) === 'aetheric_analyzer_active' && lightOn(room.lightCfg.sources.find(s => s.id === 'analyzer_red')), A && propSprite(A)); }
+  const scannerAfter = visibleScanner();
+  ok('scan swaps the painted patch at the same pixel origin', scannerAfter.length === 1 && scannerBefore.length === 1 &&
+    scannerBefore[0].image !== scannerAfter[0].image && scannerBefore[0].x === scannerAfter[0].x &&
+    scannerBefore[0].y === scannerAfter[0].y);
   talk('staff_samples'); settle();
   said.length = 0; talk('alex'); settle(); ok('Alex after the last station: five thousand line', has('Alex: Man, I better get the whole five thousand for this.'), said);
   ok('all stations done; no rewards, marks or items', S.flags.l5_questionnaire_done && S.flags.l5_samples_done && S.flags.l5_aetheric_done && S.marks === before.marks && !S.inv.length);
@@ -157,6 +174,14 @@
   ok('reload: group room, intro not replayed, no script/overlay/input lock', rk === 'group_testing' && !S.run && !dlg.length && !said.length && !(PC.fade && PC.fade.v > 0) && PC.cues.length === 0, { rk, said });
   let ends2 = 0; { const f2 = finish; finish = function () { ends2++; running = false; }; press('take_seat'); for (let i = 0; i < 60 * 90 && running; i++) tick(); finish = f2; }
   ok('replay after reload: one clean run to a single end', ends2 === 1 && said.filter(s => s === 'White-haired doctor: Sleep.').length === 1, { ends2 });
+
+  { const old = readSave(); delete old.cp.layout; old.cp.x = 30; old.cp.z = 40;
+    loadGame(old); quiet(); tick(2);
+    const spawn = room.spawns.from_tests;
+    ok('legacy group checkpoint resumes at the aligned entrance with its progress',
+      rk === 'group_testing' && S.flags.l5_group_entered && !S.run &&
+      !blocker(p.x, p.z, 0) && p.x === spawn.x && p.z === spawn.z && S.cp.layout === 'painted');
+  }
 
   // ---------------------------------------------------------------- 10. interview branches B/E/sign and C/F/read (each converges)
   for (const [pl, want] of [[[1, 1, 1], ['Evan: I manage. I go to school. I have a life.', 'Doctor: I\'m not suggesting otherwise. We\'re interested in your experience with the substance.', 'Evan: Is this going to affect whether I qualify?', 'Doctor: We need an accurate medical history to conduct the study.']],

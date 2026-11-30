@@ -153,6 +153,21 @@ LIGHT = {**obj(["id", "radius"], {
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
                                      "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
+# Painted room images use content units for placement and source pixels for aligned state patches.
+ROOM_IMAGE = {"type": "string", "pattern": r"^art/rooms/[a-z0-9_/]+\.(png|webp)$"}
+ROOM_PAINTING = obj(["image", "top", "height"], {
+    "image": ROOM_IMAGE,
+    "top": NUM,
+    "height": {"type": "number", "exclusiveMinimum": 0},
+    "layers": {"type": "array", "items": obj(["image", "x", "y"], {
+        "image": ROOM_IMAGE,
+        "x": {"type": "integer", "minimum": 0},
+        "y": {"type": "integer", "minimum": 0},
+        "if": {"type": "object"},
+    }, extra=False)},
+}, extra=False)
+PAINTED_NPC_CLIP = NUM
+
 # Animated background layers (design/rules/animated-backgrounds-and-perception.md §A). All optional: rooms without them
 # are unchanged. rooms[].background_motion holds the room's scenery speed and clip masks; a background entry becomes
 # an animated layer by carrying a "motion" object (its place in "background" is its draw order).
@@ -250,6 +265,8 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "lockpick": ("shadows2d.lockpick/1", LOCKPICK),
     "room_observer": ("shadows2d.room_observer/1", ROOM_OBSERVER),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
+    "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
+    "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
     "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json
     "room_background_motion": ("shadows2d.room_background_motion/1", ROOM_BACKGROUND_MOTION),  # fragment, per room

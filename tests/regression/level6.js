@@ -118,9 +118,9 @@
   ok('hospital interaction and Lockpick frames draw at engine scale',
     ['staff_pass', 'retrieve', 'photograph', 'restore_manifest', 'take_vial',
       'lockpick_ready', 'lockpick_loop', 'lockpick_recover'].every(heroDraws));
-  const lobby = LEVELS.study.rooms.research_lobby;
-  ok('reception matches Level 5 geometry', JSON.stringify(room.cam) === JSON.stringify(lobby.cam) &&
-    JSON.stringify(room.props.filter(p => p.id !== "pass_scanner").map(p => p.id)) === JSON.stringify(lobby.props.map(p => p.id)));
+  ok('Level 6 reception retains its kit, scanner and original camera',
+    !room.painting && room.d === 'kit' && room.cam.zoom === 3 && room.cam.bounds.w === 272.73 &&
+    ['lb_reception', 'lb_chairs', 'pass_scanner'].every(id => room.props.some(p => p.id === id)));
   const staffDoor = room.exits.find(e => e.id === 'staff_access');
   ok('staff access does not accept Lockpick', exitLocked(staffDoor) && !canPick(staffDoor));
   press('pass_scan'); settle();
