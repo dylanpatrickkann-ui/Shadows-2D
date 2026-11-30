@@ -1,0 +1,228 @@
+{
+  "id": "interview_room",
+  "name": "Interview room",
+  "style": {
+    "d": "kit",
+    "grid": [
+      4,
+      0
+    ]
+  },
+  "size": {
+    "w": 163.64,
+    "h": 360
+  },
+  "floor": {
+    "top": 190,
+    "bottom": 224.09,
+    "tile": "clinic_floor_tile_b"
+  },
+  "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+      "x": 0,
+      "y": 121.82,
+      "w": 163.64,
+      "h": 103.63
+    },
+    "outside_fill": "#07060c"
+  },
+  "lighting": {
+    "ambient": "#dfe3ea",
+    "sources": [
+      {
+        "id": "ceiling",
+        "at": {
+          "x": 81.82,
+          "y": 202.27,
+          "h": 65.45
+        },
+        "radius": 95.45,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "screen",
+        "at": {
+          "x": 40.91,
+          "y": 190.68,
+          "h": 34.09
+        },
+        "radius": 20.45,
+        "color": "#8fe0ff",
+        "intensity": 0.25,
+        "falloff": "smooth"
+      }
+    ],
+    "notes": "Neutral clinical lighting, compact office."
+  },
+  "spawns": {
+    "from_lobby": {
+      "x": 54.55,
+      "y": 209.09
+    }
+  },
+  "background": [
+    {
+      "sprite": "clinic_wall_panel",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 0.0,
+        "y": 190.0
+      }
+    },
+    {
+      "sprite": "clinic_wall_tile",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 81.14,
+        "y": 190.0
+      },
+      "repeat_x": true
+    },
+    {
+      "sprite": "clinic_floor_tile_b",
+      "atlas": "level5_kit_atlas",
+      "floor": true
+    }
+  ],
+  "props": [
+    {
+      "id": "iv_door",
+      "sprite": "clinic_door",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 20.45,
+        "y": 190.0
+      },
+      "solid": false
+    },
+    {
+      "id": "iv_screen",
+      "sprite": "clinic_screen_brain",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 40.91,
+        "y": 153.18
+      },
+      "solid": false
+    },
+    {
+      "id": "iv_poster",
+      "sprite": "clinic_poster_participants",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 143.18,
+        "y": 162.73
+      },
+      "solid": false
+    },
+    {
+      "id": "iv_light",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 81.82,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "iv_desk",
+      "sprite": "clinic_desk_workstation",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 95.45,
+        "y": 205.0
+      },
+      "solid": true,
+      "footprint": {
+        "x": 60.0,
+        "y": 195.45,
+        "w": 73.64,
+        "h": 9.55
+      },
+      "height": 15.0
+    },
+    {
+      "id": "iv_cabinet",
+      "sprite": "clinic_drawers",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 145.91,
+        "y": 192.73
+      },
+      "solid": false
+    },
+    {
+      "id": "iv_plant",
+      "sprite": "clinic_plant_small",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 62.73,
+        "y": 192.73
+      },
+      "solid": false
+    }
+  ],
+  "npcs": [
+    {
+      "id": "interview_doctor",
+      "character": "interview_doctor",
+      "name": "Doctor",
+      "pos": {
+        "x": 109.09,
+        "y": 192.73
+      },
+      "facing": "left",
+      "dialogue": "l5_interview",
+      "anim": "idle"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "interview_start",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 0.0,
+        "y": 190.0,
+        "w": 163.64,
+        "h": 34.09
+      },
+      "effects": [
+        {
+          "checkpoint": true
+        },
+        {
+          "objective": "Complete the interview."
+        },
+        {
+          "script": [
+            {
+              "wait": 0.5
+            },
+            {
+              "face": "right"
+            },
+            {
+              "say": "l5_interview"
+            }
+          ]
+        }
+      ],
+      "if": {
+        "not_flag": "l5_waiver_signed"
+      },
+      "notes": "Starts on entry (one-time); branches converge; the waiver signature cuts to the lounge."
+    }
+  ],
+  "exits": [],
+  "notes": "Dialogue: design/dialogues/level5_the_study_interview.md. Interviewing doctor (provisional physician candidate B; not the white-haired doctor). Evan's seated pose and the wristband gesture are narrated (visual debt)."
+}

@@ -1,0 +1,625 @@
+{
+  "id": "testing_wing",
+  "name": "Testing wing",
+  "style": {
+    "d": "kit",
+    "grid": [
+      6,
+      0
+    ]
+  },
+  "size": {
+    "w": 381.82,
+    "h": 360
+  },
+  "floor": {
+    "top": 190,
+    "bottom": 228.18,
+    "tile": "clinic_floor_tile"
+  },
+  "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+      "x": 0,
+      "y": 121.82,
+      "w": 381.82,
+      "h": 107.72
+    },
+    "outside_fill": "#07060c"
+  },
+  "lighting": {
+    "ambient": "#e2e6ee",
+    "sources": [
+      {
+        "id": "ceiling_0",
+        "at": {
+          "x": 61.36,
+          "y": 203.64,
+          "h": 65.45
+        },
+        "radius": 102.27,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ceiling_1",
+        "at": {
+          "x": 177.27,
+          "y": 203.64,
+          "h": 65.45
+        },
+        "radius": 102.27,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ceiling_2",
+        "at": {
+          "x": 293.18,
+          "y": 203.64,
+          "h": 65.45
+        },
+        "radius": 102.27,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "kiosk_glow",
+        "at": {
+          "x": 47.73,
+          "y": 191.36,
+          "h": 27.27
+        },
+        "radius": 27.27,
+        "color": "#8fe0ff",
+        "intensity": 0.3,
+        "falloff": "smooth"
+      },
+      {
+        "id": "vitals_glow",
+        "at": {
+          "x": 145.91,
+          "y": 192.73,
+          "h": 27.27
+        },
+        "radius": 20.45,
+        "color": "#8fe0ff",
+        "intensity": 0.25,
+        "falloff": "smooth"
+      },
+      {
+        "id": "analyzer_red",
+        "at": {
+          "x": 306.82,
+          "y": 194.09,
+          "h": 34.09
+        },
+        "radius": 47.73,
+        "color": "#ff3a32",
+        "intensity": 0.8,
+        "falloff": "smooth",
+        "glow": 0.4,
+        "on_if": {
+          "flag": "l5_aetheric_done"
+        },
+        "notes": "ichor-related analysis: crimson, from the scan on"
+      },
+      {
+        "id": "analyzer_idle",
+        "at": {
+          "x": 306.82,
+          "y": 194.09,
+          "h": 34.09
+        },
+        "radius": 34.09,
+        "color": "#8fe0ff",
+        "intensity": 0.35,
+        "falloff": "smooth",
+        "on_if": {
+          "not_flag": "l5_aetheric_done"
+        }
+      }
+    ],
+    "notes": "Bright neutral interior; powered displays have a subtle cyan spill; the ichor-related analyzer runs red."
+  },
+  "spawns": {
+    "from_lounge": {
+      "x": 16.36,
+      "y": 210.45
+    },
+    "from_group": {
+      "x": 361.36,
+      "y": 210.45
+    }
+  },
+  "background": [
+    {
+      "sprite": "clinic_wall_tile",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 0.0,
+        "y": 190.0
+      },
+      "repeat_x": true
+    },
+    {
+      "sprite": "clinic_wall_vent",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 163.64,
+        "y": 190.0
+      }
+    },
+    {
+      "exterior": "night",
+      "pos": {
+        "x": 240.0,
+        "y": 169.55
+      },
+      "size": {
+        "w": 43.64,
+        "h": 34.09
+      },
+      "sprite": "px_city_distant",
+      "sprite_drop": 9.55
+    },
+    {
+      "sprite": "clinic_window",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 238.64,
+        "y": 190.0
+      }
+    },
+    {
+      "sprite": "clinic_floor_tile",
+      "atlas": "level5_kit_atlas",
+      "floor": true
+    }
+  ],
+  "props": [
+    {
+      "id": "ts_door_group",
+      "sprite": "clinic_door_double",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 357.27,
+        "y": 190.0
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_door_lounge",
+      "sprite": "clinic_door",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 16.36,
+        "y": 190.0
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_light_0",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 61.36,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_light_1",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 177.27,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_light_2",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 293.18,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_poster_ichor",
+      "sprite": "med_poster_ichor_trial",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 275.45,
+        "y": 162.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_monitor",
+      "sprite": "med_monitor_vitals",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 145.91,
+        "y": 147.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_kiosk",
+      "sprite": "med_support_kiosk",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 47.73,
+        "y": 192.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_analyzer_small",
+      "sprite": "med_analyzer_a",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 70.91,
+        "y": 192.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_exam_bed_v",
+      "sprite": "clinic_exam_bed",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 133.64,
+        "y": 199.55
+      },
+      "solid": true,
+      "footprint": {
+        "x": 117.27,
+        "y": 194.09,
+        "w": 32.73,
+        "h": 5.45
+      },
+      "height": 9.55
+    },
+    {
+      "id": "ts_vitals_cart",
+      "sprite": "clinic_vitals_cart",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 154.09,
+        "y": 195.45
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_exam_chair_s",
+      "sprite": "clinic_exam_chair",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 211.36,
+        "y": 200.91
+      },
+      "solid": true,
+      "footprint": {
+        "x": 201.82,
+        "y": 194.09,
+        "w": 19.09,
+        "h": 6.82
+      },
+      "height": 12.27
+    },
+    {
+      "id": "ts_iv",
+      "sprite": "clinic_iv_stand",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 197.73,
+        "y": 194.09
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_cart",
+      "sprite": "clinic_cart",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 229.09,
+        "y": 195.45
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_sample_station",
+      "sprite": "med_sample_station",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 252.27,
+        "y": 192.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_aetheric",
+      "sprite": "aetheric_analyzer_idle",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 306.82,
+        "y": 196.82
+      },
+      "solid": true,
+      "footprint": {
+        "x": 289.09,
+        "y": 190.0,
+        "w": 35.45,
+        "h": 6.82
+      },
+      "height": 27.27,
+      "states": [
+        {
+          "if": {
+            "flag": "l5_aetheric_done"
+          },
+          "sprite": "aetheric_analyzer_active"
+        }
+      ],
+      "notes": "idle (cyan) -> active (crimson ichor analysis) after the scan"
+    },
+    {
+      "id": "ts_fridge",
+      "sprite": "ichor_fridge",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 336.82,
+        "y": 192.73
+      },
+      "solid": false
+    },
+    {
+      "id": "ts_rack",
+      "sprite": "ichor_rack_red",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 280.91,
+        "y": 194.09
+      },
+      "solid": false
+    }
+  ],
+  "npcs": [
+    {
+      "id": "doctor_vitals",
+      "character": "nurse",
+      "name": "Doctor",
+      "pos": {
+        "x": 163.64,
+        "y": 203.64
+      },
+      "facing": "left",
+      "dialogue": "l5_station_vitals"
+    },
+    {
+      "id": "staff_samples",
+      "character": "orderly",
+      "name": "Staff",
+      "pos": {
+        "x": 240.0,
+        "y": 205.0
+      },
+      "facing": "left",
+      "dialogue": "l5_station_samples"
+    },
+    {
+      "id": "staff_aetheric",
+      "character": "lab_tech",
+      "name": "Staff",
+      "pos": {
+        "x": 316.36,
+        "y": 205.0
+      },
+      "facing": "left",
+      "dialogue": "l5_station_aetheric"
+    },
+    {
+      "id": "alex",
+      "character": "alex_companion",
+      "name": "Alex",
+      "pos": {
+        "x": 102.27,
+        "y": 215.91
+      },
+      "facing": "right",
+      "dialogue": "l5_tests_alex"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tests_arrive",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 0.0,
+        "y": 190.0,
+        "w": 40.91,
+        "h": 38.18
+      },
+      "effects": [
+        {
+          "checkpoint": true
+        },
+        {
+          "objective": "Complete the preliminary medical tests: questionnaire, vitals, blood sample, Aetheric analysis."
+        }
+      ]
+    },
+    {
+      "id": "st_questionnaire",
+      "on": "interact",
+      "once": true,
+      "area": {
+        "x": 36.82,
+        "y": 190.0,
+        "w": 25.91,
+        "h": 13.64
+      },
+      "effects": [
+        {
+          "start_dialogue": "l5_station_questionnaire"
+        }
+      ],
+      "if": {
+        "not_flag": "l5_questionnaire_done"
+      }
+    },
+    {
+      "id": "summons",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 332.73,
+        "y": 190.0,
+        "w": 49.09,
+        "h": 38.18
+      },
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "l5_questionnaire_done"
+              },
+              {
+                "flag": "l5_vitals_done"
+              },
+              {
+                "flag": "l5_samples_done"
+              },
+              {
+                "flag": "l5_aetheric_done"
+              }
+            ]
+          },
+          {
+            "not_flag": "l5_tests_done"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "say": "l5_tests_summons"
+            },
+            {
+              "set_flag": "l5_tests_done"
+            },
+            {
+              "objective": "Join the other study participants (double doors)."
+            },
+            {
+              "checkpoint": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summons_door",
+      "on": "interact",
+      "once": true,
+      "area": {
+        "x": 340.91,
+        "y": 190.0,
+        "w": 35.45,
+        "h": 13.64
+      },
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "l5_questionnaire_done"
+              },
+              {
+                "flag": "l5_vitals_done"
+              },
+              {
+                "flag": "l5_samples_done"
+              },
+              {
+                "flag": "l5_aetheric_done"
+              }
+            ]
+          },
+          {
+            "not_flag": "l5_tests_done"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "say": "l5_tests_summons"
+            },
+            {
+              "set_flag": "l5_tests_done"
+            },
+            {
+              "objective": "Join the other study participants (double doors)."
+            },
+            {
+              "checkpoint": true
+            }
+          ]
+        }
+      ],
+      "notes": "same summons from the door, so finishing the last station beside it never strands the player"
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_group",
+      "kind": "door",
+      "area": {
+        "x": 340.91,
+        "y": 190.0,
+        "w": 35.45,
+        "h": 13.64
+      },
+      "to_room": "group_testing",
+      "to_spawn": "from_tests",
+      "locked_if": {
+        "not_flag": "l5_tests_done"
+      },
+      "locked_bark": "Not until the tests are done."
+    },
+    {
+      "id": "to_lounge",
+      "kind": "door",
+      "area": {
+        "x": 0.0,
+        "y": 190.0,
+        "w": 32.73,
+        "h": 13.64
+      },
+      "to_room": "research_lounge",
+      "to_spawn": "from_tests"
+    }
+  ],
+  "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window."
+}

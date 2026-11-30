@@ -1,0 +1,1060 @@
+{
+  "id": "group_testing",
+  "name": "Group testing room",
+  "style": {
+    "d": "kit",
+    "grid": [
+      7,
+      0
+    ]
+  },
+  "size": {
+    "w": 327.27,
+    "h": 360
+  },
+  "floor": {
+    "top": 190,
+    "bottom": 252.73,
+    "tile": "clinic_floor_tile_b"
+  },
+  "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+      "x": 0,
+      "y": 121.82,
+      "w": 327.27,
+      "h": 132.27
+    },
+    "outside_fill": "#07060c",
+    "notes": "Fixed 2x so all thirteen participants and the three observers stay in view (480 x 192 engine px)."
+  },
+  "lighting": {
+    "ambient": "#dfe3ea",
+    "sources": [
+      {
+        "id": "ceiling_0",
+        "at": {
+          "x": 68.18,
+          "y": 217.27,
+          "h": 65.45
+        },
+        "radius": 115.91,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ceiling_1",
+        "at": {
+          "x": 163.64,
+          "y": 217.27,
+          "h": 65.45
+        },
+        "radius": 115.91,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ceiling_2",
+        "at": {
+          "x": 259.09,
+          "y": 217.27,
+          "h": 65.45
+        },
+        "radius": 115.91,
+        "color": "#ffffff",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ichor_case_glow",
+        "at": {
+          "x": 289.09,
+          "y": 210.45,
+          "h": 17.73
+        },
+        "radius": 23.18,
+        "color": "#ff4a3a",
+        "intensity": 0.55,
+        "falloff": "smooth",
+        "notes": "crimson glow of the vial case"
+      }
+    ],
+    "notes": "Uncluttered clinical room, ordinary until the scripted exposure; the horror is the separate perception layer, never baked into walls."
+  },
+  "spawns": {
+    "from_tests": {
+      "x": 20.45,
+      "y": 217.27
+    }
+  },
+  "background": [
+    {
+      "sprite": "clinic_wall_tile",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 0.0,
+        "y": 190.0
+      },
+      "repeat_x": true
+    },
+    {
+      "sprite": "clinic_wall_panel",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 163.64,
+        "y": 190.0
+      }
+    },
+    {
+      "sprite": "clinic_floor_tile_b",
+      "atlas": "level5_kit_atlas",
+      "floor": true
+    }
+  ],
+  "props": [
+    {
+      "id": "gr_door",
+      "sprite": "clinic_door_double",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 27.27,
+        "y": 190.0
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_light_0",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 68.18,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_light_1",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 163.64,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_light_2",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 259.09,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_screen",
+      "sprite": "med_monitor_scan",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 204.55,
+        "y": 147.73
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_poster",
+      "sprite": "clinic_poster_protocols",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 109.09,
+        "y": 160.0
+      },
+      "solid": false
+    },
+    {
+      "id": "gr_cart",
+      "sprite": "clinic_cart",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 289.09,
+        "y": 210.45
+      },
+      "solid": true,
+      "footprint": {
+        "x": 282.27,
+        "y": 206.36,
+        "w": 13.64,
+        "h": 4.09
+      },
+      "height": 16.36
+    },
+    {
+      "id": "gr_ichor_case",
+      "sprite": "ichor_case",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 289.09,
+        "y": 211.14
+      },
+      "solid": false,
+      "elev": 15.0,
+      "notes": "ruby-rust vials; narrative prop, never an inventory item"
+    },
+    {
+      "id": "gr_evan_chair",
+      "sprite": "study_chair",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 141.14,
+        "y": 222.73
+      },
+      "solid": false,
+      "if": {
+        "any": [
+          {
+            "not_flag": "l5_group_seated"
+          },
+          {
+            "flag": "l5_evan_stood"
+          }
+        ]
+      },
+      "notes": "Evan's seat: shown while empty and after he stands; hidden while his seated composite (which includes a chair) is shown, so never two chairs"
+    },
+    {
+      "id": "gr_alex_chair",
+      "sprite": "study_chair",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 188.18,
+        "y": 222.73
+      },
+      "solid": false,
+      "if": {
+        "flag": "l5_alex_down"
+      },
+      "notes": "Alex's chair after he falls (his seated candidate frames show a darker chair: tracked visual debt)"
+    },
+    {
+      "id": "gr_alex_board",
+      "sprite": "skateboard_floor",
+      "atlas": "interior_kit_atlas",
+      "pos": {
+        "x": 205.91,
+        "y": 226.82
+      },
+      "solid": false,
+      "notes": "Alex's board, set down beside his chair; stays his"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "participant_01",
+      "character": "participant_01",
+      "name": "Young man",
+      "pos": {
+        "x": 102.27,
+        "y": 202.27
+      },
+      "facing": "right",
+      "anim": "seat",
+      "dialogue": "l5_group_nervous"
+    },
+    {
+      "id": "participant_02",
+      "character": "participant_02",
+      "name": "Participant",
+      "pos": {
+        "x": 133.64,
+        "y": 202.27
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_03",
+      "character": "participant_03",
+      "name": "Participant",
+      "pos": {
+        "x": 165.0,
+        "y": 202.27
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_04",
+      "character": "participant_04",
+      "name": "Participant",
+      "pos": {
+        "x": 196.36,
+        "y": 202.27
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_05",
+      "character": "participant_05",
+      "name": "Student",
+      "pos": {
+        "x": 227.73,
+        "y": 202.27
+      },
+      "facing": "right",
+      "anim": "seat",
+      "dialogue": "l5_group_student"
+    },
+    {
+      "id": "participant_06",
+      "character": "participant_06",
+      "name": "Young woman",
+      "pos": {
+        "x": 81.82,
+        "y": 224.09
+      },
+      "facing": "right",
+      "anim": "seat",
+      "dialogue": "l5_group_woman"
+    },
+    {
+      "id": "participant_07",
+      "character": "participant_07",
+      "name": "Participant",
+      "pos": {
+        "x": 231.82,
+        "y": 224.09
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_08",
+      "character": "participant_08",
+      "name": "Participant",
+      "pos": {
+        "x": 259.09,
+        "y": 224.09
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_09",
+      "character": "participant_09",
+      "name": "Participant",
+      "pos": {
+        "x": 177.27,
+        "y": 245.91
+      },
+      "facing": "right",
+      "anim": "seat"
+    },
+    {
+      "id": "participant_10",
+      "character": "participant_10",
+      "name": "Elderly man",
+      "pos": {
+        "x": 81.82,
+        "y": 245.91
+      },
+      "facing": "right",
+      "anim": "seat",
+      "dialogue": "l5_group_elderly_man"
+    },
+    {
+      "id": "participant_11",
+      "character": "participant_11",
+      "name": "Elderly woman",
+      "pos": {
+        "x": 113.18,
+        "y": 245.91
+      },
+      "facing": "right",
+      "anim": "seat",
+      "dialogue": "l5_group_elderly_woman"
+    },
+    {
+      "id": "alex",
+      "character": "alex_study",
+      "name": "Alex",
+      "pos": {
+        "x": 188.18,
+        "y": 224.09
+      },
+      "facing": "right",
+      "anim": "seat",
+      "anim_states": [
+        {
+          "if": {
+            "flag": "l5_study_done"
+          },
+          "anim": "floor"
+        }
+      ]
+    },
+    {
+      "id": "attending_doctor",
+      "character": "attending_doctor",
+      "name": "Doctor",
+      "pos": {
+        "x": 271.36,
+        "y": 228.18
+      },
+      "facing": "left"
+    },
+    {
+      "id": "sadem_woman",
+      "character": "sadem",
+      "name": "White-haired doctor",
+      "pos": {
+        "x": 99.55,
+        "y": 235.0
+      },
+      "facing": "left",
+      "if": {
+        "not_flag": "l5_sadem_at_evan"
+      }
+    },
+    {
+      "id": "sadem_evan",
+      "character": "sadem",
+      "name": "White-haired doctor",
+      "pos": {
+        "x": 167.73,
+        "y": 230.91
+      },
+      "facing": "left",
+      "if": {
+        "flag": "l5_sadem_at_evan"
+      }
+    },
+    {
+      "id": "xeras",
+      "character": "xeras",
+      "name": "Scarred man",
+      "pos": {
+        "x": 308.18,
+        "y": 194.09
+      },
+      "facing": "right",
+      "dialogue": "l5_group_scarred_man",
+      "notes": "never mirrored; native facing"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "group_enter",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 0.0,
+        "y": 190.0,
+        "w": 81.82,
+        "h": 62.73
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "wait": 0.4
+            },
+            {
+              "say": "l5_group_enter"
+            },
+            {
+              "set_flag": "l5_group_entered"
+            },
+            {
+              "objective": "Take your seat (the empty chair)."
+            },
+            {
+              "checkpoint": true
+            }
+          ]
+        }
+      ],
+      "if": {
+        "not_flag": "l5_group_entered"
+      },
+      "notes": "Safe pre-session checkpoint after the arrival exchange."
+    },
+    {
+      "id": "take_seat",
+      "on": "interact",
+      "once": true,
+      "area": {
+        "x": 130.91,
+        "y": 217.27,
+        "w": 30.0,
+        "h": 13.64
+      },
+      "if": {
+        "all": [
+          {
+            "flag": "l5_group_entered"
+          },
+          {
+            "not_flag": "l5_study_done"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "set_flag": "l5_group_session_started"
+            },
+            {
+              "walk_to": {
+                "x": 145.91,
+                "y": 224.09
+              }
+            },
+            {
+              "face": "right"
+            },
+            {
+              "pose": "study_seat"
+            },
+            {
+              "set_flag": "l5_group_seated"
+            },
+            {
+              "wait": 0.6
+            },
+            {
+              "say": "l5_group_admin"
+            },
+            {
+              "npc_anim": {
+                "id": "participant_01",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_02",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_03",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_04",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_05",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_06",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_07",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_08",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_09",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_10",
+                "anim": "hold"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_11",
+                "anim": "hold"
+              }
+            },
+            {
+              "pose": "study_hold"
+            },
+            {
+              "wait": 1.2
+            },
+            {
+              "npc_anim": {
+                "id": "participant_01",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_02",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_03",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_04",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_05",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_06",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_07",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_08",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_09",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_10",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "npc_anim": {
+                "id": "participant_11",
+                "anim": "drink"
+              }
+            },
+            {
+              "wait": 0.12
+            },
+            {
+              "pose": "study_drink"
+            },
+            {
+              "wait": 1.8
+            },
+            {
+              "npc_anim": {
+                "id": "participant_01",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_02",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_03",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_04",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_05",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_06",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_07",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_08",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_09",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_10",
+                "anim": "seat"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_11",
+                "anim": "seat"
+              }
+            },
+            {
+              "pose": "study_seat"
+            },
+            {
+              "perception": {
+                "cue": "l5_onset"
+              }
+            },
+            {
+              "wait": 1.6
+            },
+            {
+              "say": "l5_group_onset_a"
+            },
+            {
+              "perception": {
+                "cue": "l5_vista"
+              }
+            },
+            {
+              "wait": 1.6
+            },
+            {
+              "say": "l5_group_onset_b"
+            },
+            {
+              "perception": {
+                "cue": "l5_weakness"
+              }
+            },
+            {
+              "say": "l5_group_onset_c"
+            },
+            {
+              "npc_anim": {
+                "id": "participant_02",
+                "anim": "slump"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_10",
+                "anim": "slump"
+              }
+            },
+            {
+              "pose": "study_weak"
+            },
+            {
+              "set_flag": "l5_evan_stood"
+            },
+            {
+              "wait": 1.2
+            },
+            {
+              "npc_anim": {
+                "id": "participant_02",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_08",
+                "anim": "slump"
+              }
+            },
+            {
+              "wait": 0.5
+            },
+            {
+              "pose": "study_fall"
+            },
+            {
+              "wait": 1.3
+            },
+            {
+              "npc_anim": {
+                "id": "participant_08",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_11",
+                "anim": "slump"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "alex",
+                "anim": "slump"
+              }
+            },
+            {
+              "pose": "study_floor"
+            },
+            {
+              "wait": 0.7
+            },
+            {
+              "npc_anim": {
+                "id": "participant_04",
+                "anim": "slump"
+              }
+            },
+            {
+              "wait": 0.5
+            },
+            {
+              "npc_anim": {
+                "id": "participant_04",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_01",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "alex",
+                "anim": "floor"
+              }
+            },
+            {
+              "set_flag": "l5_alex_down"
+            },
+            {
+              "wait": 0.6
+            },
+            {
+              "npc_anim": {
+                "id": "participant_07",
+                "anim": "slump"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_03",
+                "anim": "floor"
+              }
+            },
+            {
+              "wait": 0.5
+            },
+            {
+              "npc_anim": {
+                "id": "participant_07",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_09",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_05",
+                "anim": "slump"
+              }
+            },
+            {
+              "wait": 0.8
+            },
+            {
+              "npc_anim": {
+                "id": "participant_05",
+                "anim": "floor"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_06",
+                "anim": "slump"
+              }
+            },
+            {
+              "say": "l5_group_collapse"
+            },
+            {
+              "perception": {
+                "cue": "l5_intrusion"
+              }
+            },
+            {
+              "wait": 1.0
+            },
+            {
+              "npc_anim": {
+                "id": "sadem_woman",
+                "anim": "lean"
+              }
+            },
+            {
+              "wait": 1.2
+            },
+            {
+              "intrusion": {
+                "kind": "eye_glow",
+                "npc": "xeras",
+                "alpha": 0.35,
+                "id": "xeras_eyes"
+              }
+            },
+            {
+              "npc_anim": {
+                "id": "participant_06",
+                "anim": "floor"
+              }
+            },
+            {
+              "wait": 1.0
+            },
+            {
+              "set_flag": "l5_sadem_at_evan"
+            },
+            {
+              "wait": 0.5
+            },
+            {
+              "say": "l5_group_approach_a"
+            },
+            {
+              "npc_anim": {
+                "id": "sadem_evan",
+                "anim": "lean"
+              }
+            },
+            {
+              "intrusion": {
+                "kind": "eye_glow",
+                "npc": "sadem_evan",
+                "alpha": 0.9,
+                "id": "sadem_eyes"
+              }
+            },
+            {
+              "wait": 0.6
+            },
+            {
+              "say": "l5_group_approach_b"
+            },
+            {
+              "wait": 0.4
+            },
+            {
+              "say": "l5_sleep"
+            },
+            {
+              "fade": {
+                "to": 1,
+                "duration": 2.4
+              }
+            },
+            {
+              "wait": 2.6
+            },
+            {
+              "perception_clear": "all"
+            },
+            {
+              "set_flag": "l5_study_done"
+            },
+            {
+              "end_level": "interlude_01_blue_rose"
+            }
+          ]
+        }
+      ],
+      "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.'"
+    }
+  ],
+  "exits": [],
+  "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."
+}

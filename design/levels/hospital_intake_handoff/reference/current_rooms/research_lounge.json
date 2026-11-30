@@ -1,0 +1,533 @@
+{
+  "id": "research_lounge",
+  "name": "Waiting lounge",
+  "style": {
+    "d": "kit",
+    "grid": [
+      5,
+      0
+    ]
+  },
+  "size": {
+    "w": 218.18,
+    "h": 360
+  },
+  "floor": {
+    "top": 190,
+    "bottom": 228.18,
+    "tile": "clinic_floor_tile"
+  },
+  "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+      "x": 0,
+      "y": 121.82,
+      "w": 218.18,
+      "h": 107.72
+    },
+    "outside_fill": "#07060c"
+  },
+  "lighting": {
+    "ambient": "#e4e2dc",
+    "sources": [
+      {
+        "id": "ceiling_a",
+        "at": {
+          "x": 61.36,
+          "y": 203.64,
+          "h": 65.45
+        },
+        "radius": 95.45,
+        "color": "#fff6e8",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "ceiling_b",
+        "at": {
+          "x": 163.64,
+          "y": 203.64,
+          "h": 65.45
+        },
+        "radius": 95.45,
+        "color": "#fff6e8",
+        "intensity": 0.5,
+        "falloff": "smooth"
+      },
+      {
+        "id": "terminal_glow",
+        "at": {
+          "x": 24.55,
+          "y": 191.36,
+          "h": 30.0
+        },
+        "radius": 23.18,
+        "color": "#8fe0ff",
+        "intensity": 0.3,
+        "falloff": "smooth"
+      }
+    ],
+    "notes": "Bright, slightly warmer than the clinic: waiting furniture."
+  },
+  "spawns": {
+    "from_interview": {
+      "x": 27.27,
+      "y": 213.18
+    },
+    "from_tests": {
+      "x": 197.73,
+      "y": 210.45
+    }
+  },
+  "background": [
+    {
+      "sprite": "clinic_wall_tile",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 0.0,
+        "y": 190.0
+      },
+      "repeat_x": true
+    },
+    {
+      "sprite": "clinic_wall_stripe",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 81.82,
+        "y": 190.0
+      }
+    },
+    {
+      "sprite": "clinic_floor_tile",
+      "atlas": "level5_kit_atlas",
+      "floor": true
+    }
+  ],
+  "props": [
+    {
+      "id": "lg_door_tests",
+      "sprite": "clinic_door",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 197.73,
+        "y": 190.0
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_art",
+      "sprite": "clinic_art_b",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 102.27,
+        "y": 158.64
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_poster",
+      "sprite": "clinic_poster_research",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 160.91,
+        "y": 158.64
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_light_a",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 61.36,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_light_b",
+      "sprite": "clinic_ceiling_light",
+      "atlas": "level5_kit_atlas",
+      "layer": "wall",
+      "pos": {
+        "x": 163.64,
+        "y": 124.55
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_terminal",
+      "sprite": "ra_screen_kiosk",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 24.55,
+        "y": 192.73
+      },
+      "solid": false,
+      "notes": "medical information terminal"
+    },
+    {
+      "id": "lg_vending",
+      "sprite": "st_vending",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 45.0,
+        "y": 194.09
+      },
+      "solid": true,
+      "footprint": {
+        "x": 35.45,
+        "y": 190.0,
+        "w": 19.09,
+        "h": 4.09
+      },
+      "height": 27.27
+    },
+    {
+      "id": "lg_armchair_a",
+      "sprite": "clinic_armchair",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 79.09,
+        "y": 200.91
+      },
+      "solid": true,
+      "footprint": {
+        "x": 68.18,
+        "y": 194.09,
+        "w": 21.82,
+        "h": 6.82
+      },
+      "height": 9.55
+    },
+    {
+      "id": "lg_armchair_b",
+      "sprite": "clinic_armchair",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 140.45,
+        "y": 200.91
+      },
+      "solid": true,
+      "footprint": {
+        "x": 129.55,
+        "y": 194.09,
+        "w": 21.82,
+        "h": 6.82
+      },
+      "height": 9.55
+    },
+    {
+      "id": "lg_table",
+      "sprite": "clinic_side_table",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 110.45,
+        "y": 199.55
+      },
+      "solid": false
+    },
+    {
+      "id": "lg_plant",
+      "sprite": "clinic_plant",
+      "atlas": "level5_kit_atlas",
+      "pos": {
+        "x": 173.18,
+        "y": 194.09
+      },
+      "solid": false
+    }
+  ],
+  "npcs": [
+    {
+      "id": "alex",
+      "character": "alex_companion",
+      "name": "Alex",
+      "pos": {
+        "x": 145.91,
+        "y": 210.45
+      },
+      "facing": "left",
+      "dialogue": "l5_lounge_alex",
+      "if": {
+        "flag": "l5_alex_returned"
+      }
+    },
+    {
+      "id": "staff",
+      "character": "orderly",
+      "name": "Staff",
+      "pos": {
+        "x": 163.64,
+        "y": 221.36
+      },
+      "facing": "left",
+      "if": {
+        "flag": "l5_reunited"
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "lounge_arrive",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 0.0,
+        "y": 190.0,
+        "w": 218.18,
+        "h": 38.18
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "wait": 0.4
+            },
+            {
+              "say": "l5_lounge_doctor"
+            },
+            {
+              "set_flag": "l5_lounge_waiting"
+            },
+            {
+              "objective": "Wait for Alex. (Sit in the armchair when you're ready.)"
+            },
+            {
+              "checkpoint": true
+            }
+          ]
+        }
+      ],
+      "if": {
+        "not_flag": "l5_lounge_waiting"
+      }
+    },
+    {
+      "id": "obs_painting",
+      "on": "interact",
+      "once": false,
+      "area": {
+        "x": 91.36,
+        "y": 190.0,
+        "w": 23.18,
+        "h": 13.64
+      },
+      "effects": [
+        {
+          "start_dialogue": "l5_obs_painting"
+        }
+      ]
+    },
+    {
+      "id": "obs_terminal",
+      "on": "interact",
+      "once": false,
+      "area": {
+        "x": 13.64,
+        "y": 190.0,
+        "w": 20.45,
+        "h": 13.64
+      },
+      "effects": [
+        {
+          "start_dialogue": "l5_obs_terminal"
+        }
+      ]
+    },
+    {
+      "id": "obs_vending",
+      "on": "interact",
+      "once": false,
+      "area": {
+        "x": 35.45,
+        "y": 190.0,
+        "w": 21.82,
+        "h": 13.64
+      },
+      "effects": [
+        {
+          "start_dialogue": "l5_obs_vending"
+        }
+      ]
+    },
+    {
+      "id": "obs_phone",
+      "on": "interact",
+      "once": false,
+      "area": {
+        "x": 102.27,
+        "y": 199.55,
+        "w": 17.73,
+        "h": 10.91
+      },
+      "effects": [
+        {
+          "start_dialogue": "l5_lounge_phone"
+        }
+      ],
+      "notes": "Evan's phone (no phone UI), at the side table"
+    },
+    {
+      "id": "sit_wait",
+      "on": "interact",
+      "once": true,
+      "area": {
+        "x": 68.18,
+        "y": 199.55,
+        "w": 23.18,
+        "h": 10.91
+      },
+      "if": {
+        "all": [
+          {
+            "flag": "l5_lounge_waiting"
+          },
+          {
+            "not_flag": "l5_alex_returned"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "say": "l5_lounge_sit"
+            },
+            {
+              "fade": {
+                "to": 1,
+                "duration": 0.6
+              }
+            },
+            {
+              "wait": 0.7
+            },
+            {
+              "set_flag": "l5_alex_returned"
+            },
+            {
+              "fade": {
+                "to": 0,
+                "duration": 0.8
+              }
+            },
+            {
+              "wait": 0.4
+            },
+            {
+              "say": "l5_lounge"
+            },
+            {
+              "set_flag": "l5_reunited"
+            },
+            {
+              "objective": "Head for the testing wing (door on the right)."
+            },
+            {
+              "checkpoint": true
+            }
+          ]
+        }
+      ],
+      "notes": "Empty chair: sit and wait (narrated; no seated pose) -> time transition -> Alex returns (mandatory exchange)."
+    },
+    {
+      "id": "staff_summons",
+      "on": "enter",
+      "once": true,
+      "area": {
+        "x": 171.82,
+        "y": 190.0,
+        "w": 46.36,
+        "h": 38.18
+      },
+      "if": {
+        "all": [
+          {
+            "flag": "l5_reunited"
+          },
+          {
+            "not_flag": "l5_tests_called"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "say": "l5_lounge_staff"
+            },
+            {
+              "set_flag": "l5_tests_called"
+            },
+            {
+              "objective": "Complete the preliminary medical tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staff_summons_door",
+      "on": "interact",
+      "once": true,
+      "area": {
+        "x": 181.36,
+        "y": 190.0,
+        "w": 32.73,
+        "h": 13.64
+      },
+      "if": {
+        "all": [
+          {
+            "flag": "l5_reunited"
+          },
+          {
+            "not_flag": "l5_tests_called"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "script": [
+            {
+              "say": "l5_lounge_staff"
+            },
+            {
+              "set_flag": "l5_tests_called"
+            },
+            {
+              "objective": "Complete the preliminary medical tests."
+            }
+          ]
+        }
+      ],
+      "notes": "same summons from the door itself, so a player already standing there is never stuck"
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_tests",
+      "kind": "door",
+      "area": {
+        "x": 181.36,
+        "y": 190.0,
+        "w": 32.73,
+        "h": 13.64
+      },
+      "to_room": "testing_wing",
+      "to_spawn": "from_lounge",
+      "locked_if": {
+        "not_flag": "l5_tests_called"
+      },
+      "locked_bark": "..."
+    }
+  ],
+  "notes": "Dialogue: design/dialogues/level5_the_study_lounge.md. Wait (story time compressed by the chair interaction), Alex returns, father exchange, optional reflection, staff summons to the tests."
+}
