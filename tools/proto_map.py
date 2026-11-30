@@ -21,6 +21,8 @@ MAP = {
     "L5DLG": ("dir", "content/levels/level5_the_study/dialogue"),
     "INT1": ("file", "content/levels/interlude_01_blue_rose/interlude_01_blue_rose.level.json"),  # cinematic (tools/layout_level6.py)
     "INT1DLG": ("dir", "content/levels/interlude_01_blue_rose/dialogue"),
+    "AWAKE": ("file", "content/levels/hospital_awakening/hospital_awakening.level.json"),
+    "AWAKEDLG": ("dir", "content/levels/hospital_awakening/dialogue"),
     "L6": ("file", "content/levels/level6_infiltration/level6_infiltration.level.json"),  # opening slice (tools/layout_level6.py)
     "L6DLG": ("dir", "content/levels/level6_infiltration/dialogue"),
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),

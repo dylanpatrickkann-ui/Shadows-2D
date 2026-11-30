@@ -185,6 +185,23 @@ LEVEL_PERCEPTION = {**obj([], {"ambient": {"type": "boolean"}, "smoothing_s": {"
                                "cues": {"type": "object", "propertyNames": ID, "additionalProperties": CUE},
                                "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
+POSITIVE = {"type": "number", "exclusiveMinimum": 0}
+LOCKPICK = obj(["flag", "seconds"], {
+    "flag": ID, "seconds": POSITIVE, "checkpoint": {"type": "boolean"},
+}, extra=False)
+ROOM_OBSERVER = {
+    **obj(["npc", "range", "suspicion_s", "recovery_s"], {
+        "npc": ID, "range": POSITIVE, "suspicion_s": POSITIVE, "recovery_s": POSITIVE,
+        "patrol": obj(["west", "east", "travel_s", "pause_s"], {
+            "west": NUM, "east": NUM, "travel_s": POSITIVE, "pause_s": POSITIVE,
+        }, extra=False),
+        "workstation": obj(["work_s", "watch_s"], {
+            "work_s": POSITIVE, "watch_s": POSITIVE,
+        }, extra=False),
+    }, extra=False),
+    "oneOf": [{"required": ["patrol"]}, {"required": ["workstation"]}],
+}
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "char": ("shadows2d.character/2", CHARACTER),
     "ability": ("shadows2d.ability/1", ABILITY),
@@ -194,6 +211,8 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "campaign": ("shadows2d.campaign/1", CAMPAIGN),
     "rules": ("shadows2d.rules/1", RULES),
     "item": ("shadows2d.item/2", ITEM),
+    "lockpick": ("shadows2d.lockpick/1", LOCKPICK),
+    "room_observer": ("shadows2d.room_observer/1", ROOM_OBSERVER),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
     "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json

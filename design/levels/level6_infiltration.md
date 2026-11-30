@@ -104,3 +104,12 @@ proposal: `design/levels/level6_lockpick_stealth_proposal.md`. Record: `design/l
 This section overrides earlier uncertain route and ending notes. Rose enters with the staff pass, reaches the first records room, photographs the manifest, learns the casualty rate and Project throughput, and restores the papers. She decides to investigate the second repository on the second floor. Her final playable objective is **Reach the stairs**; use this approach as the final stealth challenge. On reaching the stairs, fade out and switch to Evan's hospital awakening.
 
 Do not build or search a second repository in this section. Rose later encounters the escaped boys while on her way toward that repository; her intervening movement happens offscreen, and the encounter is presented from Evan's viewpoint during his escape. Do not add a separate playable discovery or rescue ending for Rose. Hospital navigation and specific obstacles remain to be designed. This clarification establishes narrative scope, not completed runtime implementation.
+
+
+## Implemented hospital slice
+
+The generated Level 6 route extends from the existing station and plaza through shared reception, staff corridor, records patrol, manifest investigation, stair approach and safe landing. The staff break room and supply room are optional. The landing cuts to a short playable Evan awakening scene in the hospital subject room. The escape sequence begins after the development boundary.
+
+The adaptation uses existing clinic art and a grayscale hospital outfit placeholder for Rose and Evan. Rose uses existing retrieval and Lockpick poses, and the manifest photo uses a white flash. Cabinet, scanner and Alex reclining presentations are provisional. The existing ichor vial item still carries its open restoration value and usability status. The two visible pickups reuse the interior red-vial sprite. The one-time transfer hook remains available for the later authored dialogue.
+
+Guard ranges, timing, suspicion and Lockpick duration are provisional gameplay tuning. The generated content owns the timing. No combat stats changed.

@@ -174,3 +174,11 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
   "arc", "spin", "fade_from", "hide", "wait"}}` (JSON px; presentation only, never collides or saved).
 - NPC `"walk_anim"`: the cast animation played while wandering (e.g. a dockworker carrying a crate).
 - A level that ends on a full cinematic fade opens the next level from black (1.4 s fade-in).
+
+
+### Hospital interaction fields
+
+- An exit with `kind: "door"` can declare `lockpick: {flag, seconds, checkpoint?}` when its only lock condition is `locked_if: {not_flag: flag}`. The flag must be registered. `seconds` is positive. Set `checkpoint` only at a safe door. The utility respects ownership, reach and grounded state. Press interact to start, then interact again or move to cancel. A completed action sets the unlock flag. A subsequent interact uses the door.
+- A room may declare `observer: {npc, range, suspicion_s, recovery_s, patrol | workstation}`. The NPC is a room-local actor. Range and patrol endpoints are logical room coordinates in JSON pixels. A patrol uses `{west, east, travel_s, pause_s}`. A workstation uses `{work_s, watch_s}`. Suspicion drains whenever facing, distance or a tall solid breaks sight. Full suspicion restores the same checkpoint snapshot for flags, inventory and location.
+- `label` on a door or interact trigger names its contextual action. A collider with `art: "hospital_wall"` renders as a solid return wall. `hero_outfit: "hospital_placeholder"` enables a temporary hospital palette. An NPC with `resting: true` uses the temporary reclining Alex sprite.
+- `give_item: {id, reward}` may attach a stable reward identity to a unit in an existing item stack. Inventory entries default to one unit. The optional `qty` number and `rewards` identity list persist in saves and stashed rosters. The Level 6 transfer hook moves only remaining registered supply rewards and needs an authored trigger in a later scene.

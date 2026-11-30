@@ -211,6 +211,36 @@ def camera_checks(docs):
     return errors, warnings
 
 
+def infiltration_checks(docs, flags):
+    errors = []
+    for rel, kind, data in docs:
+        if kind != "level":
+            continue
+        for room in data.get("rooms", []):
+            where = f"{rel}: room {room.get('id')}"
+            if "observer" in room:
+                observer = room["observer"]
+                shape_errors = schema_errors(where, "room_observer", observer)
+                errors += shape_errors
+                if not shape_errors:
+                    if observer["npc"] not in {npc["id"] for npc in room.get("npcs", [])}:
+                        errors.append(f"{where}: observer NPC is missing")
+                    patrol = observer.get("patrol")
+                    if patrol and not 0 <= patrol["west"] < patrol["east"] <= room["size"]["w"]:
+                        errors.append(f"{where}: patrol endpoints must be ordered within the room")
+            for exit_ in room.get("exits", []):
+                if "lockpick" not in exit_:
+                    continue
+                name = f"{where}: exit {exit_.get('id')}"
+                lock = exit_["lockpick"]
+                shape_errors = schema_errors(name, "lockpick", lock)
+                errors += shape_errors
+                if not shape_errors and (exit_.get("kind") != "door" or lock["flag"] not in flags
+                                         or exit_.get("locked_if") != {"not_flag": lock["flag"]}):
+                    errors.append(f"{name}: Lockpick requires a door gated solely by its declared unlock flag")
+    return errors
+
+
 def lighting_checks(docs):
     """rooms[].lighting objects: schema fragment + unique source ids + prop bindings that resolve."""
     errors = []
@@ -448,6 +478,7 @@ def main():
     errors += v4_checks(docs, by_type, flags)
     ce, cw = camera_checks(docs)
     ce += lighting_checks(docs)
+    ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
     me, mw = motion_perception_checks(docs)
     errors += ce + me
