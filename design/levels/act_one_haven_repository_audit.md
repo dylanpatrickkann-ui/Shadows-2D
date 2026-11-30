@@ -4,6 +4,21 @@ Audit date: 2026-11-29 (user timezone). Inspected main at commit 5775396dc9a1d3a
 
 Companion: [scene and asset plan](haven_escape_scene_and_asset_plan.md).
 
+## Correction — handoff located on another branch
+
+Recheck found the complete handoff on branch `rose-blue-rose-interlude`, inspected at commit `6277b406445347b409debf738bdbc774886e3f6e`. The original audit below describes main only; its delivery-uncertainty conclusions must not be read as repository-wide absence.
+
+- Handoff: [README](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/rose-blue-rose-interlude/design/levels/rose_blue_rose_handoff/README.md) and [integration record](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/rose-blue-rose-interlude/design/levels/rose_blue_rose_handoff/INTEGRATION.md).
+- Raw Rose stealth/Lockpick/interlude/investigation boards, Blue Rose exterior/deck board, dockworkers, dock environment and atmospheric layers are archived under art/source/rose_blue_rose/.
+- Extracted Rose atlas: integration record reports 154 frames / 31 animations; portraits: 18.
+- Dock/ship/atmosphere kit: 85 pieces / 82 world sprites; dockworker atlas: 10 actors / 103 frames.
+- Executable interlude and Level 6 station/plaza opening exist on that branch, with engine/build changes and test files. Level 6 ends at a development boundary; full hospital infiltration is not complete.
+- Lockpick handler and stealth remain unimplemented per branch integration record.
+- Rose pistol/saber/combat rows and ship deck close-ups were deferred/skipped; available ship art does not establish a finished playable deck or fall sequence.
+- Record reports new Level 6 tests 39/39, Level 5 67/67, but overall suite still failing on three reported pre-existing checks. Not independently rerun.
+- Assets are extracted/integrated on the branch, not yet frame-approved by the author. Main remains unchanged except design documents.
+- Next step is reconcile this existing branch with current main, preserving concurrent work, then audit remaining scene-specific gaps. Do not regenerate delivered assets by default. No branch merge performed by this audit.
+
 ## What this audit verifies
 
 Inspected the complete, nontruncated repository tree; approved art manifest; character art registry; prototype atlas metadata; interior, Level 5 environment and FX metadata; engine source; level build mapping; campaign master; TRACKER.csv; utility/enemy definitions; roadmap/boss tracker; and Blue Rose interlude design.
