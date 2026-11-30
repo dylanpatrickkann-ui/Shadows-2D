@@ -74,12 +74,13 @@ def main():
         return f"data:{MIME.get(ext, 'application/octet-stream')};base64," + base64.b64encode(p.read_bytes()).decode()
 
     out = re.sub(r"@asset:([\w./-]+)", inline, code)
+    if missing:
+        raise SystemExit("Missing assets: " + ", ".join(sorted(set(missing))))
     (ENGINE / "index.html").write_text(out, encoding="utf-8")
     print(f"Injected from masters: {', '.join(done) or 'none'}")
     print(f"Wrote engine/prototype/index.html ({len(out.encode('utf-8')):,} bytes)")
-    if missing:
-        raise SystemExit("Missing assets: " + ", ".join(sorted(set(missing))))
 
 
 if __name__ == "__main__":
     main()
+

@@ -138,7 +138,7 @@
   ok('Devour kill costs Sanity (reduced self-cost)', near(sa - A2.sanity, -ok2.sanity_self * (1 - redA), 0.02), sa - A2.sanity);
   ok('healing effects work during combat (Devour)', S.inCombat);
   // utilities
-  ok('utility dispatch: owned utility reaches its handler slot', useUtility('telekinesis').reason === 'no_handler');
+  ok('utility dispatch: implemented handler rejects absent target', typeof UTIL_HANDLERS.telekinesis === 'function' && !useUtility('telekinesis').ok);
   ok('utility dispatch: refuses a utility the character lacks', useUtility('lockpick').reason === 'not_owned');
 
   // ---------- 4. resources, ammo, stagger, regen ----------
@@ -206,3 +206,4 @@
   running = false;
   return { checks };
 })()
+

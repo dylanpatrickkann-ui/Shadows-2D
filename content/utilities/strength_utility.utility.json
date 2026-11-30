@@ -6,6 +6,12 @@
   ],
   "status": "locked",
   "intent": "Moves or breaks obstacles. Suffix avoids confusion with the Strength attribute.",
-  "handler_status": "open",
-  "_notes": "Gameplay intent is locked; puzzle conditions/effects need engineering. Engine dispatch exists (useUtility); no handler yet."
+  "handler_status": "draft",
+  "_notes": "Alpha handler implemented; behavior approved November 30, numeric tuning remains provisional. See design/rules/utilities-alpha.md.",
+  "tuning": {
+    "push_speed_px_s": 24,
+    "mash_presses": 8,
+    "mash_decay_per_s": 1.5,
+    "_notes": "Prototype tuning. Heavy objects move continuously; mash barriers open only after enough distinct presses."
+  }
 }

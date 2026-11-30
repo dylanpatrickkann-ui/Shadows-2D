@@ -7,6 +7,12 @@
   ],
   "status": "locked",
   "intent": "Moves objects remotely.",
-  "handler_status": "open",
-  "_notes": "Gameplay intent is locked; puzzle conditions/effects need engineering. Engine dispatch exists (useUtility); no handler yet."
+  "handler_status": "draft",
+  "_notes": "Alpha handler implemented; behavior approved November 30, numeric tuning remains provisional. See design/rules/utilities-alpha.md.",
+  "tuning": {
+    "range_px": 160,
+    "flight_s": 0.65,
+    "impact_radius_px": 28,
+    "_notes": "Prototype tuning, not locked combat balance. Throw damage uses the existing basic melee damage path."
+  }
 }

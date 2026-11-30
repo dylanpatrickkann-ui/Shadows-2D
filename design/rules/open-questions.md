@@ -34,7 +34,7 @@ Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 192 px · class Resi
 
 ## Not implemented yet (need a decision or content first)
 - Breaking-band misfires (no chance/effect defined) · hallucination content (only a screen effect now).
-- Utility handlers: dispatch exists (`useUtility`), no puzzle rules. Family-tree assists: primitive exists (`assist`),
+- Utility handlers: Telekinesis, Telepathy, Strength and Charm have Alpha implementations (see `utilities-alpha.md`); Rose lockpicking remains provisional. Repair, Steal and Arcane remain open. Family-tree assists: primitive exists (`assist`),
   no ability uses it yet (which allies, cost, cooldown OPEN).
 - Weapon items: ammo model exists (finite/unlimited reserve, magazine, reload), no weapon content or firing input.
 - Safe locations for respec, KO/absent-member XP, revival, Time/Sketch trees, ranks, status resistance formulas.
@@ -45,3 +45,4 @@ Combat entry/exit incl. hazards · recovery, checkpoints, death · recruitment l
 damage types, knife scaling, ranged pierce, hit/crit/dodge order · stagger durations, boss rules · Sanity regen,
 ichor amounts, Breakdown timing · equipment slots, shared inventory, crafting economy · respec price and locations ·
 save migration specifics and later caps.
+

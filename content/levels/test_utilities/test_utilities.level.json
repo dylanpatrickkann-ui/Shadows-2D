@@ -1,0 +1,169 @@
+{
+  "format": "shadows2d.level/1",
+  "id": "test_utilities",
+  "title": "Test: innate utilities",
+  "order": "test",
+  "status": "draft",
+  "summary": "Non-canon utility practice room. Reuses approved assets. The target is a practice drone, not the future Haven mech boss.",
+  "goal": "U: utility. E: talk. C: switch outside combat. Practice telepathy, charm, pushing and breaking.",
+  "player": {
+    "party": [
+      "evan",
+      "alex",
+      "gretta",
+      "tulio"
+    ],
+    "start_room": "utility_yard",
+    "start_spawn": "start",
+    "disabled": []
+  },
+  "rooms": [
+    {
+      "id": "utility_yard",
+      "name": "Utility practice yard",
+      "size": {
+        "w": 655,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 340
+      },
+      "spawns": {
+        "start": {
+          "x": 80,
+          "y": 270
+        }
+      },
+      "props": [
+        {
+          "id": "practice_crate",
+          "sprite": "placeholder",
+          "label": "delivery crates",
+          "pos": {
+            "x": 140,
+            "y": 270
+          },
+          "solid": true,
+          "tags": [
+            "telekinesis"
+          ],
+          "telekinesis": {
+            "target": "practice_target"
+          }
+        },
+        {
+          "id": "practice_barrel",
+          "sprite": "placeholder",
+          "label": "delivery crates",
+          "pos": {
+            "x": 190,
+            "y": 300
+          },
+          "solid": true,
+          "tags": [
+            "telekinesis"
+          ],
+          "telekinesis": {
+            "target": "practice_target"
+          }
+        },
+        {
+          "id": "heavy_crate",
+          "sprite": "placeholder",
+          "label": "delivery crates",
+          "pos": {
+            "x": 350,
+            "y": 280
+          },
+          "solid": true,
+          "strength": {
+            "mode": "push"
+          }
+        },
+        {
+          "id": "mash_barrier",
+          "sprite": "placeholder",
+          "label": "stacked delivery totes",
+          "pos": {
+            "x": 460,
+            "y": 280
+          },
+          "solid": true,
+          "strength": {
+            "mode": "mash",
+            "effects": [
+              {
+                "bark": {
+                  "speaker": "gretta",
+                  "text": "That should do it."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "npcs": [
+        {
+          "id": "practice_reader",
+          "character": "white_jacket_guy",
+          "name": "Practice volunteer",
+          "pos": {
+            "x": 260,
+            "y": 230
+          },
+          "dialogue": "utility_practice",
+          "telepathy": {
+            "dialogue": "utility_thoughts",
+            "window_fraction": 0.24
+          },
+          "charm": {
+            "difficulty": 4,
+            "dialogue": "utility_thoughts",
+            "label": "Tell me what you know."
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "practice_spawn",
+          "area": {
+            "x": 65,
+            "y": 300,
+            "w": 65,
+            "h": 35
+          },
+          "once": true,
+          "effects": [
+            {
+              "start_encounter": "utility_target_encounter"
+            }
+          ],
+          "on": "interact",
+          "label": "Activate practice drone (combat)"
+        }
+      ],
+      "encounters": [
+        {
+          "id": "utility_target_encounter",
+          "lock_room": false,
+          "waves": [
+            {
+              "spawns": [
+                {
+                  "id": "practice_target",
+                  "enemy_type": "construct_drone",
+                  "pos": {
+                    "x": 240,
+                    "y": 285
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exits": []
+    }
+  ]
+}

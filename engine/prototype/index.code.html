@@ -44,11 +44,11 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
-  <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
-  <div class="pad" aria-label="Touch controls"><div><button data-k="left" aria-label="Left">◀</button><button data-k="up" aria-label="Up">▲</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button></div><div><button data-k="attack" aria-label="Attack">✊</button><button data-k="dash" aria-label="Dash">»</button><button data-k="jump" aria-label="Jump">⤒</button><button data-k="use" aria-label="Use">E</button><button data-k="board" aria-label="Skateboard (Alex)">B</button><button data-k="inv" aria-label="Menu">I</button></div></div>
+  <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
+  <div class="pad" aria-label="Touch controls"><div><button data-k="left" aria-label="Left">◀</button><button data-k="up" aria-label="Up">▲</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button></div><div><button data-k="attack" aria-label="Attack">✊</button><button data-k="dash" aria-label="Dash">»</button><button data-k="jump" aria-label="Jump">⤒</button><button data-k="use" aria-label="Use">E</button><button data-k="utility" aria-label="Utility">U</button><button data-k="switch" aria-label="Switch character">C</button><button data-k="board" aria-label="Skateboard (Alex)">B</button><button data-k="inv" aria-label="Menu">I</button></div></div>
   <p class="note">Prototype. Evan, Alex, Chuck, the party crowd, the drone and the Haven street props are pixel art; Level 1's residential street is built from the Haven environment library; the other Level 1 backdrops are still drawn in code. Level 1 dialogue is provisional.</p>
 </div>
 <script>
@@ -1277,7 +1277,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1294,7 +1294,7 @@ function buildLevel(L,opt){const rooms={};
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.telepathy=n.telepathy||null;o.charm=n.charm||null;if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
@@ -2334,6 +2334,8 @@ const LCT={};
 const L4={};
 const L4DLG={};
 const LT5={};
+const LUT={};
+const LUTDLG={};
 // Level 5: The Study. Master content/levels/level5_the_study/ (layout: tools/layout_level5.py)
 const L5={};
 const L5DLG={};
@@ -2345,7 +2347,7 @@ const AWAKEDLG={};
 const L6={};
 const L6DLG={};
 const ITEMS={};
-const DLGS={...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG};
+const DLGS={...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
@@ -2438,7 +2440,7 @@ function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.le
 // encounters
 function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id);if(!en||en.active)return;
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];let i=0;
-  for(const w of en.waves)for(const s of w.spawns){const e={k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e);
+  for(const w of en.waves)for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e);
     e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1;sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);i++}
   S.enc=en}
 function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)){S.enc=null;en.active=false;runEffects(en.on_clear)}}
@@ -3012,7 +3014,7 @@ function drawProp(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
     if(G){const key=P.env+JSON.stringify(G);let c=PGR[key];if(!c){const b=document.createElement('canvas');b.width=f.w;b.height=f.h;hBlit(b.getContext('2d'),P.env,0,0);c=PGR[key]=hGrade(b,G)}ctx.drawImage(c,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
     hBlit(ctx,P.env,Math.round(P.cx-f.w/2),sy(P.zf,0)-f.h);return}
-  if(!PIM.complete)return;const by=sy(P.zf,0)-(m.lift||0);
+  if(!PIM.complete)return;const by=sy(P.zf,P.elev||0)-(m.lift||0);
   if(m.beacon){const on=Math.floor(t*3)%2;ctx.fillStyle=on?'rgba(255,150,40,.32)':'rgba(255,150,40,.1)';ctx.beginPath();ctx.arc(P.cx,by-P.sh+8,on?20:13,0,7);ctx.fill()}
   if(m.pole){ctx.fillStyle='#5b6168';ctx.fillRect(P.cx-3,by-m.pole,6,m.pole)}
   for(const[r,c,dx=0,dy=0]of m.parts){const q=PROPR[r+'_'+c];if(!q)continue;const w=q[2]*m.s,h=q[3]*m.s;
@@ -3035,7 +3037,8 @@ for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
 LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWAKE.player.start_room,
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
-const LEVEL_BY_ID={hospital_awakening:'awakening',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
+const LEVEL_BY_ID={test_utilities:'utiltest',hospital_awakening:'awakening',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3078,12 +3081,13 @@ function reset(carry){
     const ch=S.chars[HERO];p.hp=ch&&ch.hp!=null?Math.min(ch.hp,STAT.maxHp):STAT.maxHp}
   // player.marks: starting balance on a fresh start; on a hand-over the carried balance is topped up to at least this
   if(LV.marks!=null)S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
+  if(LEVEL==='utiltest'){S.flags.awakening_evan=1;S.flags.awakening_alex=1}
   syncStoryGrants();
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
   pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
-function enter(k){rk=k;room=ROOMS[k];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){rk=k;room=ROOMS[k];S.utilityModal=null;S.talkNpc=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
 const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
@@ -3101,7 +3105,7 @@ function groundAt(x,z,ref){let g=0;for(const b of solids())if(ov(x,z,b)&&ref>=b.
   if(g===0&&(room.pits||[]).some(q=>x>q.x&&x<q.x+q.w&&z>q.z&&z<q.z+q.d))return -1e9;return g}
 function blocker(x,z,y,skip){for(const b of solids())if(b!==skip&&ov(x,z,b)&&y<b.h-5)return b;return null}
 function crateCan(b,dx,dz){const n={...b,x:b.x+dx,z:b.z+dz};const[z0,z1]=zr();
-  if(n.x<0||n.x+n.w>W||n.z<z0-FD||n.z+n.d>z1+FD)return false;
+  if(n.x<0||n.x+n.w>RW()||n.z<z0-FD||n.z+n.d>z1+FD)return false;
   for(const o of solids())if(o!==b&&n.x<o.x+o.w&&n.x+n.w>o.x&&n.z<o.z+o.d&&n.z+n.d>o.z)return false;
   return true}
 function vents(){return (room.vents||[]).map(v=>{const ph=(t+v.ph)%2.4;return {...v,on:ph<1,warn:ph>2.05}})}
@@ -3115,18 +3119,19 @@ function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
   const lines=(nd.s||[]).map(l=>Array.isArray(l)?{who:l[0],s:fmt(l[1])}:{who:tr.who,s:fmt(l)});
   if(!lines.length)lines.push({who:'',s:'...'});const last=lines[lines.length-1];
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
-  dlg.push(...lines)}
+  dlg.push(...lines);addCharmChoice(last,id)}
 const nearNpc=n=>Math.abs(p.x-n.x)<46&&Math.abs(p.z-n.z)<(n.sit?40:26)&&p.y<40;
 function interactDoor(door){
   if(!inArea(door.area,6))return;
   if(!exitLocked(door))takeExit(door);
   else if(!door.lockpick||!useUtility('lockpick',door).ok)lockedBark(door);
 }
-function use(){if(S.lockAction)return;
+function use(){if(S.lockAction)return;S.talkNpc=null;
   if(S.atInspect?.label&&inArea(S.atInspect.area)&&cond(S.atInspect.if)){
     const tr=S.atInspect;tr.fired=true;runEffects(tr.effects,tr);return}
   if(S.atDoor?.label&&inArea(S.atDoor.area,6)){interactDoor(S.atDoor);return}
   for(const n of npcsHere()){if(n.id===room.observer?.npc||!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
+    if(npcRefuses(n)){say([[n.name,'Stay out of my head. We have nothing to discuss.']]);return}S.talkNpc=n;
     if(n.tree)talkTree(n.tree);else if(n.barks){n.bub={s:n.barks[n.talks%n.barks.length],t:2.8};n.talks++}else{dlg.push({who:n.name,s:n.lines[n.talks%n.lines.length]});n.talks++}return}
   if(S.atInspect){const tr=S.atInspect;tr.fired=true;runEffects(tr.effects,tr);return}
   if(S.atDoor){interactDoor(S.atDoor);return}
@@ -3275,7 +3280,7 @@ function updCast(dt){const c=p.cast;if(!c)return;c.t+=dt*STAT.aspd*c.hit.speed;
         if(h.stagger_s)staggerEnemy(e,h.stagger_s);if(e.hp<=0)killEnemy(e)}}}
   if(ph==='done')p.cast=null}
 // --- character switching: outside combat only; assists never switch control
-function switchChar(to){if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
+function switchChar(to){if(S.utilityModal||S.lockAction||dlg.length)return false;if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
   const av=available().filter(i=>i!==HERO);if(!av.length)return false;
   let next=to;if(!next){const i=S.party.indexOf(HERO);for(let k=1;k<=S.party.length;k++){const c=S.party[(i+k)%S.party.length];if(av.includes(c)){next=c;break}}}
   if(!av.includes(next))return false;
@@ -3287,10 +3292,137 @@ function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.
     for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
       const es=enemyStats(e),d=dmgCalc(a.st.atk,1,es.armor,a.st.pierce);e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e)}}}}
   S.assists=S.assists.filter(a=>a.t<.6)}
-// --- innate utilities: dispatch only; handlers need puzzle rules (OPEN)
-const UTIL_HANDLERS={lockpick:door=>{if(!door||S.lockAction||!room.exits.includes(door)||!canPick(door))return false;startLockpick(door);return true}};
+// --- innate utility handlers; approved behavior + provisional tuning in content/utilities/
+const UTIL_HANDLERS={telekinesis:startTelekinesis,telepathy:startTelepathy,strength_utility:startStrength,charm:startCharm,lockpick:door=>{if(!door||S.lockAction||!room.exits.includes(door)||!canPick(door))return false;startLockpick(door);return true}};
 function useUtility(uid,target){if(!(CHARS[HERO].utilities||[]).includes(uid))return{ok:false,reason:'not_owned'};
+  if(S.utilityModal||S.run||S.invOpen||p.hp<=0||CH().ko)return{ok:false,reason:'busy'};
+  if(isWarlock(HERO)&&(powersBlocked()||!artOpen(HERO)))return{ok:false,reason:'powers_locked'};
   const h=UTIL_HANDLERS[uid];if(!h)return{ok:false,reason:'no_handler'};return{ok:!!h(target)}}
+// Utility outcomes use namespaced save flags; transient UI and flights are never serialized.
+const utilityKey=(kind,id)=>'utility:'+levelIdOf(LEVEL)+':'+rk+':'+id+':'+kind;
+const utilityFlag=(kind,n)=>!!S.flags[utilityKey(kind,n.id)];
+const npcRefuses=n=>isWarlock(HERO)&&utilityFlag('mind_failed',n);
+function utilityNpc(){return npcsHere().filter(n=>n.id!==room.observer?.npc&&nearNpc(n)).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]}
+function utilityPropVisible(P){return !P.hid&&(!P.cond||cond(P.cond))&&!utilityFlag('removed',P)&&!P.top}
+function closestUtilityProp(kind){
+  const cfg=UTILITIES[kind==='strength'?'strength_utility':kind]?.tuning;
+  const range=(cfg?.range_px||80)*K;
+  return (room.props||[]).filter(P=>utilityPropVisible(P)&&(kind==='strength'?!!P.strength:P.tags.includes('telekinesis')&&!!P.telekinesis)&&
+    !(S.tkFlights||[]).some(f=>f.prop===P)&&Math.hypot(P.cx-p.x,P.zf-p.z)<=range)
+    .sort((a,b)=>Math.hypot(a.cx-p.x,a.zf-p.z)-Math.hypot(b.cx-p.x,b.zf-p.z))[0];
+}
+function contextUtility(){
+  if(S.lockAction||S.run||S.invOpen||p.atk||p.cast||p.dash||p.hurtT>0)return false;
+  const n=dlg.length?S.talkNpc:utilityNpc();
+  if(isWarlock(HERO)){
+    if(n?.telepathy)return useUtility('telepathy',n).ok;
+    if(!dlg.length)return useUtility('telekinesis',closestUtilityProp('telekinesis')).ok;
+  }
+  if(HERO==='gretta'&&!dlg.length)return useUtility('strength_utility',closestUtilityProp('strength')).ok;
+  if(HERO==='tulio'&&n?.charm)return useUtility('charm',n).ok;
+  if(HERO==='rose'&&S.atDoor)return useUtility('lockpick',S.atDoor).ok;
+  return false;
+}
+function startTelekinesis(P){
+  if(dlg.length||S.dis.has('offense')||!P||P!==closestUtilityProp('telekinesis'))return false;
+  const cfg=P.telekinesis,enemy=(room.enemies||[]).filter(e=>!e.dead&&(!cfg.target||e.id===cfg.target))
+    .sort((a,b)=>Math.hypot(a.x-P.cx,a.z-P.zf)-Math.hypot(b.x-P.cx,b.z-P.zf))[0];
+  if(!enemy)return false;
+  // Snapshot the target's current position. A moving target can evade the throw.
+  const es=enemyStats(enemy),damage=dmgCalc(STAT.atk,BC.hits[0].multiplier,es.armor,STAT.pierce);
+  S.tkFlights=S.tkFlights||[];
+  S.tkFlights.push({prop:P,x:P.cx,z:P.zf,tx:enemy.x,tz:enemy.z,target:enemy,elapsed:0,damage});
+  room.blocks=room.blocks.filter(b=>b.prop!==P);return true;
+}
+function startTelepathy(n){
+  if(!n||!npcsHere().includes(n)||!nearNpc(n)||!n.telepathy||npcRefuses(n)||utilityFlag('mind_read',n)||!TREES['dlg_'+n.telepathy.dialogue])return false;
+  const w=n.telepathy.window_fraction??UTILITIES.telepathy.tuning.window_fraction;
+  S.utilityModal={kind:'telepathy',npc:n,hero:HERO,pos:0,elapsed:0,width:w,start:Math.random()*(1-w)};
+  dlg=[];p.vx=p.vz=0;return true;
+}
+function resolveTelepathy(){
+  const m=S.utilityModal;if(!m||m.kind!=='telepathy')return false;
+  const success=m.pos>=m.start&&m.pos<=m.start+m.width;S.utilityModal=null;dlg=[];
+  if(success){S.flags[utilityKey('mind_read',m.npc.id)]=1;runEffects(m.npc.telepathy.effects);talkTree('dlg_'+m.npc.telepathy.dialogue)}
+  else{S.flags[utilityKey('mind_failed',m.npc.id)]=1;sanityChange(m.hero,-UTILITIES.telepathy.tuning.failure_sanity,'external');
+    say([[m.npc.name,'What was that? Stay out of my head. Neither of you is getting another word out of me.']])}
+  S.talkNpc=null;return success;
+}
+function addCharmChoice(last,tree){
+  const n=S.talkNpc;if(tree!==n?.tree||HERO!=='tulio'||!n?.charm||utilityFlag('charm_attempted',n)||!nearNpc(n))return;
+  // Add once, at the end of the NPC's current authored node. Difficulty stays hidden.
+  last.ch=last.ch||[['Goodbye.',null,null,1]];last.sel=last.sel||0;
+  last.ch.push(['Charm: '+(n.charm.label||'Tell me more.'),null,null,1,()=>useUtility('charm',n)]);
+}
+function startCharm(n){
+  if(!n||!npcsHere().includes(n)||!nearNpc(n)||!n.charm||utilityFlag('charm_attempted',n)||!TREES['dlg_'+n.charm.dialogue])return false;
+  S.flags[utilityKey('charm_attempted',n.id)]=1;
+  const sides=UTILITIES.charm.tuning.die_sides,roll=1+Math.floor(Math.random()*sides);
+  dlg=[];S.utilityModal={kind:'charm_result',roll,success:roll>=n.charm.difficulty,npc:n};p.vx=p.vz=0;return true;
+}
+function finishCharm(){const m=S.utilityModal;S.utilityModal=null;
+  if(m.success){runEffects(m.npc.charm.effects);talkTree('dlg_'+m.npc.charm.dialogue)}
+  else say([[m.npc.name,'Nice try. Anything else you wanted to talk about?']]);S.talkNpc=null;
+}
+function startStrength(P){
+  if(dlg.length||!P||!utilityPropVisible(P)||P!==closestUtilityProp('strength')||P.strength.mode!=='mash')return false;
+  S.strengthMash=S.strengthMash||{};const key=utilityKey('mash',P.id),cfg=UTILITIES.strength_utility.tuning;
+  S.strengthMash[key]=(S.strengthMash[key]||0)+1;
+  if(S.strengthMash[key]>=(P.strength.mash_presses||cfg.mash_presses)){
+    S.flags[utilityKey('removed',P.id)]=1;P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P);
+    runEffects(P.strength.effects);delete S.strengthMash[key];
+  }return true;
+}
+function pushStrength(b,axis,d,dt){
+  if(HERO!=='gretta'||!CHARS[HERO].utilities.includes('strength_utility')||b.prop.strength.mode!=='push'||p.atk||p.cast||p.hurtT>0||p.dash)return;
+  const cfg=UTILITIES.strength_utility.tuning,mv=Math.sign(d)*Math.min(Math.abs(d),cfg.push_speed_px_s*K*dt);
+  const dx=axis==='x'?mv:0,dz=axis==='z'?mv:0;if(!crateCan(b,dx,dz))return;
+  b.x+=dx;b.z+=dz;b.prop.cx+=dx;b.prop.zf+=dz;b.prop.wy+=dz;
+  if(!blocker(p.x+dx,p.z+dz,p.y)){p.x+=dx;p.z+=dz}
+}
+function updateUtilityModal(dt){
+  const m=S.utilityModal;if(!m)return;
+  if(m.kind==='telepathy'){
+    // Freeze the world clock, enemies, scripts, resources and background motion.
+    if(pressed.utility){resolveTelepathy();return}
+    m.elapsed+=dt;const q=(m.elapsed*UTILITIES.telepathy.tuning.speed_per_s)%2;m.pos=q<=1?q:2-q;
+  }else if(pressed.utility||pressed.use||pressed.jump)finishCharm();
+}
+function updateUtilityWorld(dt){
+  const cfg=UTILITIES.strength_utility.tuning;
+  for(const key in S.strengthMash||{})S.strengthMash[key]=Math.max(0,S.strengthMash[key]-cfg.mash_decay_per_s*dt);
+  for(const P of room.props||[])if(utilityFlag('removed',P)){P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P)}
+  for(const f of S.tkFlights||[]){
+    f.elapsed+=dt;const u=Math.min(1,f.elapsed/UTILITIES.telekinesis.tuning.flight_s),P=f.prop;
+    P.cx=f.x+(f.tx-f.x)*u;P.zf=f.z+(f.tz-f.z)*u;P.wy=FT+P.zf;P.elev=Math.sin(u*Math.PI)*55;
+    if(u<1)continue;
+    P.hid=true;S.flags[utilityKey('removed',P.id)]=1;
+    const e=f.target;if(!e.dead&&Math.hypot(e.x-f.tx,e.z-f.tz)<=UTILITIES.telekinesis.tuning.impact_radius_px*K){
+      e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);
+    }runEffects(P.telekinesis.effects);f.done=true;
+  }S.tkFlights=(S.tkFlights||[]).filter(f=>!f.done);
+}
+function drawUtilityWorld(){
+  if(!room||S.run||S.invOpen)return;
+  const enabled=isWarlock(HERO)&&artOpen(HERO)&&!powersBlocked(),P=enabled?closestUtilityProp('telekinesis'):null;
+  for(const q of [P,...(S.tkFlights||[]).map(f=>f.prop)].filter(Boolean)){
+    const active=q!==P;ctx.save();ctx.fillStyle=active?'rgba(0,0,0,.9)':'rgba(130,130,145,.35)';
+    for(let i=0;i<14;i++){const ph=t*2+i*2.4,x=q.cx+Math.sin(ph)*22,y=sy(q.zf,(q.elev||0)+12+(i*9+t*25)%42);ctx.beginPath();ctx.arc(x,y,3+Math.sin(ph),0,Math.PI*2);ctx.fill()}
+    if(active){ctx.fillStyle='#b4263e';for(let i=0;i<6;i++)ctx.fillRect(q.cx+Math.sin(t*5+i*2)*18,sy(q.zf,(q.elev||0)+20+(i*7+t*38)%30),2,2)}ctx.restore();
+  }
+  if(HERO==='gretta'){const q=closestUtilityProp('strength');if(q){const x=q.cx,y=sy(q.zf,70);ui(x,y,()=>{ctx.save();ctx.textAlign='center';ctx.fillStyle='#efe6dc';ctx.font='14px sans-serif';ctx.fillText(q.strength.mode==='mash'?'Tap U repeatedly':'Walk against to push',x,y);ctx.restore()})}}
+}
+function drawUtilityModal(){
+  const m=S.utilityModal;if(!m)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='rgba(8,5,15,.8)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#21182b';ctx.fillRect(130,170,W-260,200);
+  ctx.strokeStyle='#b89560';ctx.strokeRect(130,170,W-260,200);ctx.textAlign='center';ctx.fillStyle='#efe6dc';ctx.font='24px sans-serif';
+  if(m.kind==='telepathy'){
+    ctx.fillText('Search their thoughts',W/2,212);const x=180,y=260,w=W-360;
+    ctx.fillStyle='#090710';ctx.fillRect(x,y,w,20);ctx.fillStyle='#8c6da3';ctx.fillRect(x+m.start*w,y,m.width*w,20);
+    ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+m.pos*w,y+10,7,0,Math.PI*2);ctx.fill();ctx.font='17px sans-serif';ctx.fillText('Press U or tap when the symbol reaches the highlighted section.',W/2,325);
+  }else{ctx.fillText('Charm · Rolled '+m.roll,W/2,230);ctx.fillText(m.success?'They open up.':'They are unconvinced.',W/2,278);ctx.font='17px sans-serif';ctx.fillText('Press U / E or tap to continue.',W/2,330)}ctx.restore();
+}
+
 // --- weapon ammo: per weapon item; reserve null = unlimited, magazine null = no magazine
 function makeWeapon(item){const a=item.ammo;return{id:item.id,cap:a.magazine,mag:a.magazine,reserve:a.reserve,reload_s:a.reload_s,rt:0}}
 function fireWeapon(w){if(w.rt>0)return false;if(w.cap==null)return true;if(w.mag<=0)return false;w.mag--;return true}
@@ -3364,6 +3496,8 @@ function updDrone(e,dt){
   e.intent=e.state==='windup'?{kind:'charge',tell_in:0,eta:e.t}:(e.state==='hover'&&dist<280)?{kind:'charge',tell_in:Math.max(0,e.t),eta:Math.max(0,e.t)+.7}:null;
   const[z0,z1]=zr();e.x=Math.max(e.x0,Math.min(e.x1,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
 function step(dt){
+  if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
+  if(pressed.utility&&!S.invOpen&&!S.run){contextUtility();pressed.utility=false;if(S.utilityModal){pressed={};return}}
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
@@ -3373,7 +3507,7 @@ function step(dt){
       if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
       if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(typeof c[4]==="function")c[4]();if(!c[3])dlg.push({who:heroName(),s:c[0]});if(c[1])enterNode(d.tree,c[1])}}
     else if(pressed.use||pressed.jump){dlg.shift();if(d.next)enterNode(d.next[0],d.next[1])}
-    if(!dlg.length&&S.finishAfter)finish();pressed={};return}
+    if(!dlg.length){S.talkNpc=null;if(S.finishAfter)finish()}pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
   if(pressed.inv){menuOpen();pressed={};return}
@@ -3413,6 +3547,7 @@ function step(dt){
     const nx=ax_==='x'?p.x+d:p.x,nz=ax_==='z'?p.z+d:p.z;
     const b=blocker(nx,nz,p.y);
     if(!b){p.x=nx;p.z=nz}
+    else if(b.prop?.strength&&p.y<1){pushStrength(b,ax_,d,dt)}
     else if(b.push&&p.y<1){const mv=d*.75,dx=ax_==='x'?mv:0,dz=ax_==='z'?mv:0;
       if(crateCan(b,dx,dz)){b.x+=dx;b.z+=dz;if(!blocker(p.x+dx,p.z+dz,p.y)){p.x+=dx;p.z+=dz}}
       if(ax_==='x')p.vx*=.9;else p.vz*=.9}
@@ -3438,7 +3573,7 @@ function step(dt){
     if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
     else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
   for(const e of room.enemies||[])updDrone(e,dt);
-  updCombat(dt);updRegen(dt);updResources(dt);
+  updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
   for(const n of npcsHere())if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
@@ -3971,6 +4106,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   }
   for(const D of (S.lockAction?[]:[S.atInspect,S.atDoor]))if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(npcsHere()).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  drawUtilityWorld();
   if(V.lit)applyLighting();
   drawPerception();
   ctx.restore();flushUi();
@@ -3978,7 +4114,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(!perceptionLevel()&&!(PC&&PC.dbg.band))drawSanityFx(); // levels with "perception": the controller draws Sanity instead
   if(bcur&&!heroBark()){ctx.font='italic 17px Barlow, sans-serif';const ls=wrap(bcur.s,560),w=Math.max(...ls.map(l=>ctx.measureText(l).width))+40,h=ls.length*22+16;ctx.fillStyle='rgba(16,11,22,.86)';ctx.fillRect(W/2-w/2,H-24-h,w,h);ctx.strokeStyle='#b89560';ctx.strokeRect(W/2-w/2+.5,H-24-h+.5,w-1,h-1);ctx.fillStyle='#e8dccb';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,W/2,H-24-h+27+i*22))}
   if(camDbg)drawCamDebug();
-  drawUI();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
+  drawUI();drawUtilityModal();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
 const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled hero's barks are speech bubbles over them
 function ePrompt(x,y){ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
@@ -3992,9 +4128,9 @@ function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(LEVELS[LEVEL].end){document.getElementById('endh').textContent=LEVELS[LEVEL].end.title;document.getElementById('endtxt').textContent=LEVELS[LEVEL].end.text;document.getElementById('end').hidden=false;return}
   if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
-const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
+const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
 const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
-function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
+function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(!S.utilityModal&&lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
 addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
 addEventListener('keyup',e=>{const k=map[e.code];if(k)press(k,false)});
 addEventListener('keydown',e=>{if(e.code==='F9'){camDbg=!camDbg;e.preventDefault()}}); // camera/collision debug overlay
@@ -4002,9 +4138,10 @@ addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;
   if(running&&PC&&PC.dbg.panel&&!e.repeat&&pcDebugKey(e.code)){e.preventDefault();e.stopImmediatePropagation()}},true);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
-cv.addEventListener('pointerdown',e=>{if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
+cv.addEventListener('pointerdown',e=>{if(S?.utilityModal){pressed.utility=1;return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 }
@@ -4012,3 +4149,4 @@ reset();draw();requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+

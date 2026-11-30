@@ -24,7 +24,15 @@ def edit(path, fn):
 
 L5 = "content/levels/test_level5_systems/test_level5_systems.level.json"
 
+LUT = "content/levels/test_utilities/test_utilities.level.json"
 CASES = [
+    ("telepathy with missing dialogue", LUT, lambda d: d["rooms"][0]["npcs"][0]["telepathy"].__setitem__("dialogue", "missing"), "unknown utility dialogue"),
+    ("zero telepathy window", LUT, lambda d: d["rooms"][0]["npcs"][0]["telepathy"].__setitem__("window_fraction", 0), "npc_telepathy/1"),
+    ("invalid charm challenge", LUT, lambda d: d["rooms"][0]["npcs"][0]["charm"].__setitem__("difficulty", 7), "npc_charm/1"),
+    ("untagged telekinesis object", LUT, lambda d: d["rooms"][0]["props"][0].__setitem__("tags", []), "missing telekinesis tag"),
+    ("unknown throw target", LUT, lambda d: d["rooms"][0]["props"][0]["telekinesis"].__setitem__("target", "missing"), "unknown encounter target"),
+    ("invalid strength mode", LUT, lambda d: d["rooms"][0]["props"][2]["strength"].__setitem__("mode", "fly"), "prop_strength/1"),
+
     ("char with 2 trees", "content/characters/evan.char.json", lambda d: d["trees"].pop(), "exactly 3 trees"),
     ("char lists another's tree", "content/characters/evan.char.json",
      lambda d: d["trees"].__setitem__(1, "alex_time"), "owned by 'alex'"),
@@ -95,3 +103,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

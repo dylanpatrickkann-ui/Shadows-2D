@@ -428,6 +428,38 @@ def status_report(docs):
             print(f"  {k:<19} {len(rows[k]):>3}  " + ", ".join(sorted(rows[k])[:60]))
 
 
+def utility_checks(docs, dialogues):
+    errors = []
+    for rel, kind, data in docs:
+        if kind != "level":
+            continue
+        for room in data.get("rooms", []):
+            targets = {s.get("id") for en in room.get("encounters", [])
+                       for wave in en.get("waves", []) for s in wave.get("spawns", [])}
+            for group, fields in (("props", ("telekinesis", "strength")), ("npcs", ("telepathy", "charm"))):
+                for entry in room.get(group, []):
+                    for field in fields:
+                        if field not in entry:
+                            continue
+                        where = f"{rel}: {room.get('id')}/{entry.get('id')}/{field}"
+                        prefix = "prop" if group == "props" else "npc"
+                        shape = schema_errors(where, prefix + "_" + field, entry[field])
+                        errors += shape
+                        if shape:
+                            continue
+                        if not entry.get("id"):
+                            errors.append(f"{where}: utility targets require stable ids")
+                        if field == "telekinesis":
+                            if "telekinesis" not in entry.get("tags", []):
+                                errors.append(f"{where}: missing telekinesis tag")
+                            target = entry[field].get("target")
+                            if target and target not in targets:
+                                errors.append(f"{where}: unknown encounter target '{target}'")
+                        if field in ("telepathy", "charm") and entry[field]["dialogue"] not in dialogues:
+                            errors.append(f"{where}: unknown utility dialogue")
+    return errors
+
+
 def main():
     strict = "--strict" in sys.argv
     errors, warnings = [], []
@@ -476,6 +508,7 @@ def main():
              "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS}
 
     errors += v4_checks(docs, by_type, flags)
+    errors += utility_checks(docs, by_type["dialogue"])
     ce, cw = camera_checks(docs)
     ce += lighting_checks(docs)
     ce += infiltration_checks(docs, flags)
@@ -524,3 +557,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

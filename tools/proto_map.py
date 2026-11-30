@@ -7,6 +7,8 @@ Each entry: constant name in engine/prototype/index.code.html -> master file in 
 build_prototype.py injects these masters into the engine; extract_prototype.py --apply writes them.
 """
 MAP = {
+    "LUT": ("file", "content/levels/test_utilities/test_utilities.level.json"),
+    "LUTDLG": ("dir", "content/levels/test_utilities/dialogue"),
     "L1": ("file", "content/levels/level1_errand/level1_errand.level.json"),
     "L1DLG": ("dir", "content/levels/level1_errand/dialogue"),
     "L2": ("file", "content/levels/level2_breakfast/level2_breakfast.level.json"),
@@ -51,3 +53,4 @@ MAP = {
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
 DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN", "ITEMS", "PERC"}
+

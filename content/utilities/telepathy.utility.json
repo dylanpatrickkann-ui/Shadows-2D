@@ -7,6 +7,12 @@
   ],
   "status": "locked",
   "intent": "Reads thoughts.",
-  "handler_status": "open",
-  "_notes": "Gameplay intent is locked; puzzle conditions/effects need engineering. Engine dispatch exists (useUtility); no handler yet."
+  "handler_status": "draft",
+  "_notes": "Alpha handler implemented; behavior approved November 30, numeric tuning remains provisional. See design/rules/utilities-alpha.md.",
+  "tuning": {
+    "window_fraction": 0.24,
+    "speed_per_s": 0.8,
+    "failure_sanity": 10,
+    "_notes": "Prototype tuning. Per-NPC window_fraction varies difficulty. Failure blocks telepathy and conversation for both Evan and Alex; another party character can still talk."
+  }
 }

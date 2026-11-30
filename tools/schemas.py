@@ -1,8 +1,8 @@
 """JSON Schemas for the data formats owned by this repo (mechanics spec v4).
 
 Used by validate.py and written to build/schemas/ by build_registry.py (for the gpt-pack).
-The level, dialogue and artreq v1 schemas live in the existing gpt-pack and are unchanged:
-mechanics v4 adds no fields to those manifests.
+The base level, dialogue and artreq v1 schemas live in the existing gpt-pack.
+Optional level extensions are validated here as fragments (camera, lighting, utilities, etc.).
 
 Status vocabulary (spec v4 §0): locked | draft | open | candidate | partial.
 "open_values" lists keys whose current value is a prototype placeholder for an OPEN question.
@@ -63,7 +63,18 @@ TREE = obj(
 
 UTILITY = obj(["id", "name", "owners", "status", "intent"],
               {"id": ID, "name": {"type": "string"}, "owners": IDS, "status": STATUS, "intent": {"type": "string"},
-               "handler_status": STATUS})
+               "handler_status": STATUS, "tuning": {"type": "object"}})
+
+# Optional authored utility fragments on level props/NPCs. Tuning stays in utility masters.
+PROP_TELEKINESIS = obj([], {"target": ID, "effects": {"type": "array"}}, extra=False)
+PROP_STRENGTH = obj(["mode"], {"mode": {"enum": ["push", "mash"]},
+    "mash_presses": {"type": "integer", "minimum": 1}, "effects": {"type": "array"}}, extra=False)
+NPC_TELEPATHY = obj(["dialogue"], {"dialogue": ID,
+    "window_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "effects": {"type": "array"}}, extra=False)
+NPC_CHARM = obj(["dialogue", "difficulty"], {"dialogue": ID,
+    "difficulty": {"type": "integer", "minimum": 2, "maximum": 6},
+    "label": {"type": "string"}, "effects": {"type": "array"}}, extra=False)
 
 CLASS = obj(["id", "resource", "status", "mind_choice"],
             {"id": ID, "resource": {"enum": ["sanity", "mana", "ammo", "cooldowns"]}, "status": STATUS,
@@ -203,6 +214,10 @@ ROOM_OBSERVER = {
 }
 
 SCHEMAS = {  # file suffix -> (schema id, schema)
+    "prop_telekinesis": ("shadows2d.prop_telekinesis/1", PROP_TELEKINESIS),
+    "prop_strength": ("shadows2d.prop_strength/1", PROP_STRENGTH),
+    "npc_telepathy": ("shadows2d.npc_telepathy/1", NPC_TELEPATHY),
+    "npc_charm": ("shadows2d.npc_charm/1", NPC_CHARM),
     "char": ("shadows2d.character/2", CHARACTER),
     "ability": ("shadows2d.ability/1", ABILITY),
     "tree": ("shadows2d.tree/1", TREE),
@@ -227,3 +242,4 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
 def as_document(suffix):
     sid, sch = SCHEMAS[suffix]
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": sid, "title": sid, **sch}
+
