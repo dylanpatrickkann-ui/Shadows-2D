@@ -11,7 +11,7 @@ measured on the "reference" frame, and "frames": [{"name", "rect"}] in playback 
   2. one shared scale per source board (reference frame's visible height -> "height", or an explicit "scale"),
      premultiplied box resample, hard alpha,
   3. placed in its cell with the lowest opaque row on y = ay-1 and the base (centroid of the lowest 15% of rows) on x = ax.
-Multi-board form (2026-11-29, Rose): "sources": {key: {"path", "matte": "magenta"|"border", "tol",
+Multi-board form (2026-11-29, Rose): "sources": {key: {"path", "matte": "magenta"|"border"|"alpha", "threshold" (alpha only), "tol",
 "scale" | "height" + "reference"}} and per frame "source": key. Optional per frame: "clip": [x0, x1] (board x range
 kept, e.g. to leave a door or terminal drawn beside the figure behind), per source "deshadow": true (clear the grey
 ground-shadow bar painted under the boots, bottom 8 rows only), "keep": "main" (keep only the largest
@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cut_library_pieces import matte_magenta, matte_border, scale_img, anchor_x  # noqa: E402
+from cut_library_pieces import matte_alpha, matte_magenta, matte_border, scale_img, anchor_x  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,7 +69,12 @@ def cut_frame(src, S, f):
     x, y, w, h = f['rect']
     x0, y0 = max(0, x - 3), max(0, y - 3)
     sub = src[y0:y + h + 3, x0:x + w + 3]
-    rgb, alpha = matte_magenta(sub) if S['matte'] == 'magenta' else matte_border(sub, S.get('tol', 22))
+    if S['matte'] == 'alpha':
+        rgb, alpha = matte_alpha(sub, S.get('threshold', 110))
+    elif S['matte'] == 'magenta':
+        rgb, alpha = matte_magenta(sub)
+    else:
+        rgb, alpha = matte_border(sub, S.get('tol', 22))
     if 'clip' in f:
         c0, c1 = f['clip']
         cols = np.arange(sub.shape[1]) + x0
@@ -87,7 +92,7 @@ def main():
     man = Path(sys.argv[1])
     M = json.loads((ROOT / man).read_text())
     sources = M.get('sources') or {'main': {'path': M['source'], 'matte': 'magenta', 'height': M['height'], 'reference': M['reference']}}
-    boards = {k: np.asarray(Image.open(ROOT / s['path']).convert('RGB')).astype(np.int16) for k, s in sources.items()}
+    boards = {k: np.asarray(Image.open(ROOT / s['path']).convert('RGBA' if s['matte'] == 'alpha' else 'RGB')).astype(np.int16) for k, s in sources.items()}
     cell, ax, ay, cols = M.get('cell', 112), M.get('ax', 56), M.get('ay', 108), M.get('cols', 16)
     first = next(iter(sources))
     crops = {f['name']: cut_frame(boards[f.get('source', first)], sources[f.get('source', first)], f) for f in M['frames']}
@@ -103,15 +108,15 @@ def main():
         sk = f.get('source', first)
         im = scale_img(crops[f['name']], scale[sk])
         bx = anchor_x(im, 'base')
-        px, py = int(round(ax - bx + f.get('dx', 0))), ay - im.height
-        if px < 0 or px + im.width > cell or py < 0:
+        px, py = int(round(ax - bx + f.get('dx', 0))), ay - im.height + f.get('dy', 0)
+        if px < 0 or px + im.width > cell or py < 0 or py + im.height > cell:
             bad.append(f['name'])
         c = Image.new('RGBA', (cell, cell))
         c.paste(im, (px, py), im)
         atlas.paste(c, ((i % cols) * cell, (i // cols) * cell))
         r = {'name': f['name'], 'rect': f['rect'], 'w': im.width, 'h': im.height, 'x0': px, 'notes': f.get('notes', '')}
         if 'sources' in M:
-            r.update(source=sk, scale=round(scale[sk], 4), **{k: f[k] for k in ('clip', 'keep') if k in f})
+            r.update(source=sk, scale=round(scale[sk], 4), **{k: f[k] for k in ('clip', 'keep', 'dx', 'dy') if k in f})
         report.append(r)
     if bad:
         raise SystemExit(f'frames overflow the {cell}px cell: {bad}')
@@ -138,6 +143,22 @@ def main():
         if 'sources' in M:
             d.line([(X, Y + 14 + ay * k // 2), (X + tw - 1, Y + 14 + ay * k // 2)], fill=(255, 90, 90))
     strip.save(lib / 'preview_frames.png')
+    if M.get('preview_loops'):
+        # Both panels use native atlas pixels, with the same baseline in each frame.
+        by_name = dict(tiles)
+        playback, durations = [], []
+        for anim in M['preview_loops']:
+            for name in M['anims'][anim]:
+                sprite = by_name[name]
+                panel = Image.new('RGB', (2 * cell, cell + 14), '#e0e4e9')
+                panel.paste('#373744', (0, 0, cell, cell + 14))
+                for left in (0, cell):
+                    panel.paste(sprite, (left, 14), sprite)
+                ImageDraw.Draw(panel).text((3, 1), anim, fill='white')
+                playback.append(panel)
+                durations.append(round(1000 / M.get('fps', {}).get(anim, 7)))
+        playback[0].save(lib / 'preview_motion.gif', save_all=True, append_images=playback[1:],
+                         duration=durations, loop=0, disposal=2)
     out = {'_notes': f'GENERATED by tools/cut_character_sheet.py from {man}. ' + (f'scale {scale[first]:.4f}' if 'sources' not in M else 'scales per source: ' + ', '.join(f'{k} {v:.4f}' for k, v in scale.items())), 'frames': report}
     if M.get('deferred'):
         out['deferred'] = M['deferred']

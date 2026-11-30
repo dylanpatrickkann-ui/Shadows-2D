@@ -9,16 +9,6 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
-### Rose hospital disguise and records props — approved sources ready
-
-- Status: ready
-- Requested work: process and integrate approved hospital costume, three animation sheets and records-room props using design/levels/level6_hospital_art_handoff.md.
-- Source location: art/source/level6_hospital/ (original PNGs and source_manifest.json committed).
-- Approval: author approved outfit, all three animation sheets, corridor mockup and prop sheet. Runtime extraction review remains pending.
-- Constraints: preserve captain outfit; clean imperfect alpha/mattes; use actual frame coverage; preserve latest Level 6 implementation. Optional supply room remains existing-assets-only.
-- Done when: normalized atlas/prop states integrated and tested, provenance/registry/tracker updated, visual debt recorded.
-- Integration commit / checks: pending. Source archive and handoff only in this commit.
-
 ## Add an item
 
 Copy this block under Pending:
@@ -35,4 +25,11 @@ Copy this block under Pending:
 
 ## Completed
 
-None recorded yet.
+### Rose hospital disguise and records props
+
+- Status is integrated in commit `41fd0ae`.
+- Source approvals and verified hashes are recorded in `art/source/level6_hospital/source_manifest.json`.
+- Rose’s hospital outfit package has 78 atlas cells. The records kit has 12 reusable props. Extraction manifests are `art/requests/rose_hospital_sheet.json` and `art/requests/level6_records_extraction.json`.
+- The records scene uses the closed and missing-folder cabinet states, inspection table, lit lamp and manifest spread. The full open cabinet and other prop variants are library assets.
+- The original camera row changes device shape. The runtime cycle uses a consistent subset. Kneeling hand placement is approximate. Author frame review remains pending.
+- Source hashes, asset rebuilds, content validation, registry, prototype build and Level 6 headless checks passed. Pristine main reproduces the full suite’s Alex soak room mismatch and two legacy diner camera failures.

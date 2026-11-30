@@ -63,6 +63,7 @@ function loadAtlas(m,src){const out={};const im=new Image();im.onload=()=>{m.nam
 const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
 // Rose (playable from Level 6; tools/cut_character_sheet.py art/requests/rose_sheet.json): same cell/anchor as the heroes,
 // standard hero frame names (idle0-6, walk0-7, run0-7, jump0-3, land0-1, talk0-5, hurt0-1, interact) plus named scene anims.
+if(META.rose_hospital)SPR.rose_hospital=loadAtlas(META.rose_hospital,'@asset:art/atlases/prototype/rose_hospital_atlas.png');
 if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atlas.png');
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
@@ -2555,8 +2556,11 @@ Object.assign(HENV.frames,HL5FX.frames||{});
 const HDK={};
 const DKIM=new Image();DKIM.src='@asset:art/atlases/prototype/haven_dock_kit_atlas.png';
 Object.assign(HENV.frames,HDK.frames||{});
-const ENVOK=()=>HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete;
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM];
+const HREC={};
+const RECIM=new Image();RECIM.src='@asset:art/atlases/prototype/level6_records_atlas.png';
+Object.assign(HENV.frames,HREC.frames||{});
+const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete;
+const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM];
 const HF=n=>HENV.frames[n];
 function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
@@ -3430,7 +3434,9 @@ function step(dt){
   else if(p.y<=g){if(!p.on&&p.vy<-250)p.land=.12;p.y=g;p.vy=0;p.on=true}
   else if(p.y>g+.5)p.on=false;
   const spd=Math.hypot(p.vx,p.vz);if(p.on&&spd>20)p.anim+=dt*spd*.05;
-  if(p.pose){p.pose.t+=dt;if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
+  if(p.pose){p.pose.t+=dt;const hospital=META.rose_hospital,oneShot=!p.pose.hold&&heroSpriteKey()==='rose_hospital'&&['lockpick_recover','take_vial'].includes(p.pose.n);
+    if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
+    else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
   for(const e of room.enemies||[])updDrone(e,dt);
   updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
@@ -3626,7 +3632,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
   ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
-function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
+function heroSpriteKey(){return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
+function drawHero(){let n;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {const HS=META[HERO+'_scene'],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HERO+'_scene'][fr[k]];
      if(f){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill();ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));return}}}
@@ -3640,12 +3647,12 @@ function drawHero(){let n;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
   else if(mv)n='walk'+(Math.floor(p.anim*1.0)%8);
-  else if(p.pose&&!(SPR[HERO]||SPR.evan)[p.pose.n+'0']&&(SPR[HERO]||SPR.evan)[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
-  else if(p.pose&&(SPR[HERO]||SPR.evan)[p.pose.n+'0']){const SP=SPR[HERO]||SPR.evan;let c=0;while(SP[p.pose.n+c])c++;const fp=((META[HERO]||{}).fps||{})[p.pose.n]||7,i=Math.floor(p.pose.t*fp);n=p.pose.n+(p.pose.once?Math.min(i,c-1):i%c)}
-  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&(SPR[HERO]||{}).talk0)?'talk'+(Math.floor(t*6)%6):'talk';
+  else if(p.pose&&!SS[p.pose.n+'0']&&SS[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
+  else if(p.pose&&SS[p.pose.n+'0']){let c=0;while(SS[p.pose.n+c])c++;const fp=((META[sheet]||{}).fps||{})[p.pose.n]||7,i=Math.floor(p.pose.t*fp);n=p.pose.n+(p.pose.once?Math.min(i,c-1):i%c)}
+  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&SS.talk0)?'talk'+(Math.floor(t*6)%6):'talk';
   else n='idle'+(Math.floor(t*5)%7);
   const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
-  const SS=SPR[HERO]||SPR.evan,s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
+  const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
