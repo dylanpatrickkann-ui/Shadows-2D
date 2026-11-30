@@ -2534,7 +2534,7 @@ function updateObserver(dt){
   toast={t:2.4,s:'Spotted! Returned to the last safe checkpoint.'};
   return true;
 }
-function lockedBark(ex){if(S.lbT>0)return;S.lbT=2.2;const s=ex.locked_bark||(S.enc?'Not while that thing is loose.':'Not yet.');if(bcur&&bcur.s===s)bcur.t=Math.max(bcur.t,1.4);else if(!bcur)bcur={who:HERO,s,t:1.8}}
+function lockedBark(ex){if(S.lbT>0)return;S.lbT=2.2;const missing=(ex.locked_bark_missing||[]).filter(test=>!S.flags[test.flag]).map(test=>test.label);const s=missing.length?'Still to complete: '+missing.join(', ')+'.':ex.locked_bark||(S.enc?'Not while that thing is loose.':'Not yet.');if(bcur&&bcur.s===s)bcur.t=Math.max(bcur.t,1.4);else if(!bcur)bcur={who:HERO,s,t:missing.length?4:1.8}}
 function takeExit(ex){const R=ROOMS[ex.to_room],sp=R&&R.spawns[ex.to_spawn];if(!sp)return;fade=ex.keep_motion?.25:.5;
   const keep=ex.keep_motion?{vx:p.vx,vz:p.vz,z:p.z,board:p.board,sk:p.sk}:null;
   Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(ex.to_room);

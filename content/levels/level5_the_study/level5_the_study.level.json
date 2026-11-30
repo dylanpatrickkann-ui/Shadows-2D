@@ -3349,7 +3349,25 @@
      "locked_if": {
       "not_flag": "l5_tests_done"
      },
-     "locked_bark": "Not until the tests are done."
+     "locked_bark": "The tests are complete. Wait for the group-session summons.",
+     "locked_bark_missing": [
+      {
+       "flag": "l5_questionnaire_done",
+       "label": "questionnaire (terminal on the left)"
+      },
+      {
+       "flag": "l5_vitals_done",
+       "label": "vitals"
+      },
+      {
+       "flag": "l5_samples_done",
+       "label": "blood sample"
+      },
+      {
+       "flag": "l5_aetheric_done",
+       "label": "Aetheric scan"
+      }
+     ]
     },
     {
      "id": "to_lounge",

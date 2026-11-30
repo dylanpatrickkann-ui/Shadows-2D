@@ -112,6 +112,20 @@
   // ---------------------------------------------------------------- 7. testing wing
   ok('testing wing, Alex present', rk === 'testing_wing' && shown('alex'), rk);
   ok('group room locked until the tests are done', exitLocked(room.exits.find(e => e.id === 'to_group')));
+  { const door=room.exits.find(e=>e.id==='to_group'), tasks=door.locked_bark_missing;
+    const savedFlags={...S.flags};
+    for(let mask=0;mask<16;mask++){
+      for(let i=0;i<tasks.length;i++)S.flags[tasks[i].flag]=!!(mask&(1<<i));
+      S.lbT=0;bcur=null;lockedBark(door);
+      const missing=tasks.filter(task=>!S.flags[task.flag]);
+      ok('locked door names exactly the unfinished tests, combination '+mask,
+        bcur.s===(missing.length?'Still to complete: '+missing.map(task=>task.label).join(', ')+'.':door.locked_bark),bcur.s);
+    }
+    S.flags=savedFlags;S.lbT=0;bcur=null;
+    const generic={locked_bark:'Should check in first.'};lockedBark(generic);
+    ok('other locked doors retain their existing message',bcur.s===generic.locked_bark,bcur.s);
+    S.lbT=0;bcur=null;
+  }
   said.length = 0; talk('alex'); settle(); ok('Alex before the tests: stage direction only', said[0] === ': Alex waits his turn.', said);
   said.length = 0; talk('doctor_vitals'); settle();
   ok('vitals: fitness acknowledged, raccoon brain, Attention Disorder, "Yep..."', has('Doctor: It shows. You\'re in very good shape.') && has('Alex: Probably my meds. They keep my raccoon brain from bouncing off the walls.') && has('Doctor: Ah, yes. Attention Disorder.') && has('Alex: Yep...') && S.flags.l5_vitals_done, said);

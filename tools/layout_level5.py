@@ -333,7 +333,7 @@ tests = {"id": "testing_wing", "name": "Testing wing", "style": {"d": "kit", "gr
    {"id": "summons_door", "on": "interact", "once": True, "area": area(500, 0, 552, 8), "if": ALL(ALLTESTS, NF("l5_tests_done")), "effects": SUMMON,
     "notes": "same summons from the door, so finishing the last station beside it never strands the player"}],
  "exits": [{"id": "to_group", "kind": "door", "area": area(500, 0, 552, 8), "to_room": "group_testing", "to_spawn": "from_tests", "locked_if": NF("l5_tests_done"),
-            "locked_bark": "Not until the tests are done."},
+            "locked_bark": "The tests are complete. Wait for the group-session summons.", "locked_bark_missing": [{'flag': 'l5_questionnaire_done', 'label': 'questionnaire (terminal on the left)'}, {'flag': 'l5_vitals_done', 'label': 'vitals'}, {'flag': 'l5_samples_done', 'label': 'blood sample'}, {'flag': 'l5_aetheric_done', 'label': 'Aetheric scan'}]},
            {"id": "to_lounge", "kind": "door", "area": area(0, 0, 48, 8), "to_room": "research_lounge", "to_spawn": "from_tests"}],
  "notes": f"Dialogue: {DLG_SRC.format('lounge')}. Four brief stations in any order (independent flags): questionnaire terminal, vitals (the expanded fitness / raccoon-brain beat), blood sample, Aetheric scan. No minigame, scoring or reward. Hours pass in the summons narration; night outside the window."}
 
