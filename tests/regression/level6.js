@@ -14,7 +14,7 @@
       const X = a.x + a.w * (sx > 0 ? fx : 1 - fx), Y = a.y + a.h * (k ? .8 : .5); const x = jx(X), z = jz(Y); const [z0, z1] = zr();
       if (z >= z0 && z <= z1 && !blocker(x, z, p.y)) { p.x = x; p.z = z; p.vx = p.vz = 0; return true; } } return false; };
   const press = id => { const tr = T(id); if (!tr || !standIn(tr.area)) return false; step(DT); updTriggers(); if (!S.atInspect || S.atInspect.id !== id) return false; pressed.use = 1; step(DT); return true; };
-  const useDoor = id => { const ex = room.exits.find(e => e.id === id); standIn(ex.area); step(DT); updExits(0); if (S.atDoor !== ex) return false; pressed.use = 1; step(DT); quiet(); tick(3); return true; };
+  const useDoor = id => { const ex = room.exits.find(e => e.id === id); if (!ex || !standIn(ex.area)) return false; step(DT); updExits(0); if (S.atDoor !== ex) return false; pressed.use = 1; step(DT); quiet(); tick(3); return true; };
   const pick = o => JSON.parse(JSON.stringify(o));
   const ROSE_TURNS = ['Rose: Is the line secure?', 'Durran (phone): As secure as it can be.', 'Rose: Good enough, I guess. Were you able to get the staff passes?',
     'Durran (phone): One.', "Rose: So I'm going in alone.", 'Durran (phone): If we hold off for a few days, we might be able to send in a team.',
@@ -73,7 +73,7 @@
     pressed.jump = 1; tick(1); const jumped = !p.on; tick(60);
     const dx = p.x; startDash(1, 0); tick(10); const dashed = p.x - dx > 10;
     const u = useUtility('lockpick'), u2 = useUtility('perfect_recall');
-    ok('movement, jump and dash remain; Lockpick still owned (handler open), others refused', walked && jumped && dashed && u.reason === 'no_handler' && u2.reason === 'not_owned', { walked, jumped, dashed, u, u2 });
+    ok('movement, jump and dash remain; Lockpick rejects missing targets, others refused', walked && jumped && dashed && !u.ok && u2.reason === 'not_owned', { walked, jumped, dashed, u, u2 });
     ok('Rose\'s permanent data untouched (stats, trees, utilities)', CHARS.rose.base.attack === 6 && CHARS.rose.utilities.join() === 'lockpick' && CHARS.rose.trees.length === 3 && p.hp === hp0); }
   ok('no return to the train', !room.exits.some(e => e.to_room === 'air_train'));
 
@@ -88,7 +88,7 @@
   useDoor('to_plaza'); settle();
   ok('plaza: no Alex, no study triggers', rk === 'medical_plaza' && !npcsHere().some(n => n.id === 'alex') && !room.triggers.some(t => /^obs_|annex_entrance/.test(t.id)));
   said.length = 0; press('hospital_doors_no_pass'); settle();
-  ok('hospital doors before the pass: a nudge, nothing else', said.includes("rose: Not without Durran's pass.") && !S.flags.l6_opening_done, said);
+  ok('hospital doors before the pass: a nudge, nothing else', said.includes("rose: Not without Durran's pass.") && !S.flags.l6_admitted, said);
   said.length = 0; press('dead_drop'); let retrieve = false; for (let i = 0; i < 600 && (S.run || dlg.length); i++) { tick(); retrieve = retrieve || (p.pose && p.pose.n === 'retrieve'); } tick(2);
   const passes = () => S.inv.filter(i => i.id === 'staff_pass').length;
   ok('staff pass from the same bin: retrieve pose, "Perfect.", one pass, objective -> hospital', retrieve && said.includes('Rose: Perfect.') && passes() === 1 && S.flags.l6_staff_pass_found && S.goal === 'Enter the hospital.', { retrieve, said, inv: S.inv });
@@ -98,10 +98,130 @@
   { const sv = readSave(); loadGame(); quiet(); tick(5);
     ok('reload after pickup: pass and flag kept, Rose controlled, no script/input lock, no duplicate', LEVEL === 'infil' && HERO === 'rose' && passes() === 1 && S.flags.l6_staff_pass_found && !S.run && !dlg.length && sv.rosters && sv.rosters.main, { LEVEL, HERO, n: passes() });
     press('dead_drop'); settle(); ok('after reload the drop cannot grant again', passes() === 1); }
-  { let ends2 = 0; const f = finish; finish = function () { ends2++; return f.apply(this, arguments); }; said.length = 0; press('hospital_doors'); settle(); finish = f;
-    ok('hospital doors with the pass: clearly marked development boundary, single end', ends2 === 1 && !running && said.some(s => /Development boundary/.test(s)) && /development boundary/i.test(document.getElementById('endh').textContent), { ends2 }); }
+  press('hospital_doors'); settle();
+  ok('hospital doors lead to the shared reception with the pass', rk === 'research_lobby' && passes() === 1 && running);
+  const lobby = LEVELS.study.rooms.research_lobby;
+  ok('reception matches Level 5 geometry', JSON.stringify(room.cam) === JSON.stringify(lobby.cam) &&
+    JSON.stringify(room.props.filter(p => p.id !== "pass_scanner").map(p => p.id)) === JSON.stringify(lobby.props.map(p => p.id)));
+  const staffDoor = room.exits.find(e => e.id === 'staff_access');
+  ok('staff access does not accept Lockpick', exitLocked(staffDoor) && !canPick(staffDoor));
+  press('pass_scan'); settle();
+  ok('pass is accepted and reception is saved', S.flags.l6_admitted && S.goal === 'Find the admittance records.' && readSave().cp.room === 'research_lobby');
+  useDoor('staff_access');
+  const service = room.exits.find(e => e.id === 'service_lock');
+  standIn(service.area); tick();
+  const hero = HERO; HERO = 'evan';
+  ok('compatible lock rejects a hero without Lockpick', !canPick(service));
+  HERO = hero;
+  const resources = pick({ inv: S.inv, marks: S.marks, mana: CH().mana });
+  useDoor('service_lock'); tick(30);
+  ok('service door starts Lockpick with offense still disabled', S.lockAction && p.pose.n === 'lockpick_loop' && S.dis.has('offense'));
+  keys = { left: true }; tick(); keys = {};
+  ok('movement cancels without unlocking', !S.lockAction && !S.flags.l6_service_open);
+  useDoor('service_lock'); tick(120);
+  ok('retry unlocks once without spending resources', S.flags.l6_service_open && !S.lockAction &&
+    JSON.stringify(resources) === JSON.stringify({ inv: S.inv, marks: S.marks, mana: CH().mana }));
+  loadGame(); tick(); useDoor('service_lock');
+  ok('unlocked service door persists on reload and traverses', rk === 'records_corridor' && S.flags.l6_service_open);
+  const checkpoint = readSave();
+  const vialQty = inv => { const item = inv?.find(i => i.id === 'ichor_vial'); return item ? item.qty || 1 : 0; };
+  const finishRoute = () => {
+    useDoor('records_entry'); press('find_manifest'); settle(); press('photograph'); settle();
+    const onlyPhotographed = S.flags.l6_photographed && !S.flags.l6_restored;
+    press('restore_manifest'); settle();
+    return onlyPhotographed;
+  };
+  useDoor('supply_lock'); tick(120); useDoor('supply_lock');
+  ok('optional supply lock uses Lockpick', rk === 'hospital_supply' && S.flags.l6_supply_open);
+  press('take_vial_a'); press('take_vial_a');
+  ok('first vial is independently collectible only once', vialQty(S.inv) === 1 && S.flags.l6_vial_a && !S.flags.l6_vial_b);
+  press('take_vial_b');
+  ok('both supply pickups stack as one item type', vialQty(S.inv) === 2 && S.flags.l6_vial_b);
+  useDoor('supply_exit');
+  const patrol = room.npcs.find(n => n.id === room.observer.npc);
+  S.watchTime = 4.3; p.x = 315; p.z = 70; tick();
+  S.watchTime = 6; p.x = 320; p.z = 70; tick(12);
+  const glimpse = S.suspicion > 0 && S.suspicion < 1;
+  p.x = 250; p.z = 20; tick(30);
+  ok('solid alcove breaks sight and suspicion recovers', glimpse && S.suspicion === 0 && patrol.face === -1);
+  S.watchTime = 5.86; p.x = 250; p.z = 69; tick(74);
+  ok('detection restores inventory and pickup flags together', rk === 'staff_corridor' && !S.flags.l6_vial_a &&
+    !S.flags.l6_vial_b && vialQty(S.inv) === 0 && !S.lockAction);
+  useDoor('service_lock');
+  useDoor('stairs_branch'); useDoor('to_landing');
+  const early = T('early_stairs');
+  standIn(early.area); tick(4); settle();
+  ok('early stairs give a reminder and do not finish', LEVEL === 'infil' && !S.flags.l6_stairs &&
+    said.some(line => line.includes('still need the admittance records')));
+  for (const count of [0, 1, 2]) {
+    loadGame(checkpoint); tick(); useDoor('service_lock');
+    if (count) {
+      useDoor('supply_lock'); tick(120); useDoor('supply_lock');
+      press('take_vial_a'); if (count === 2) press('take_vial_b');
+      useDoor('supply_exit');
+    }
+    const onlyPhotographed = finishRoute();
+    ok('photo requires restoration, then saves the objective (' + count + ' vials)', onlyPhotographed && S.flags.l6_restored &&
+      readSave().goal === 'Reach the stairs.' && vialQty(S.inv) === count, { rk, flags: S.flags });
+    loadGame(); tick();
+    ok('records checkpoint reload restores reward quantity (' + count + ')', rk === 'admittance_records' && vialQty(S.inv) === count);
+    useDoor('records_exit'); useDoor('stairs_branch'); useDoor('to_landing');
+    const end = T('stairs_finish'); if (end && standIn(end.area)) { tick(4); settle(); }
+    ok('stairwell cuts to Evan with rewards pending (' + count + ')', LEVEL === 'awakening' && HERO === 'evan' &&
+      S.flags.l6_stairs && vialQty(S.rosters.rose?.inv) === count && vialQty(S.inv) === 1, { LEVEL, HERO, rk });
+    ok('later transfer runs once and preserves the pass (' + count + ')', transferHospitalVials() === count &&
+      transferHospitalVials() === 0 && vialQty(S.inv) === count + 1 && vialQty(S.rosters.rose?.inv) === 0 &&
+      S.rosters.rose?.inv.some(i => i.id === 'staff_pass'));
+  }
 
   // ---------------------------------------------------------------- 6. direct start, reload mid-interlude, Evan's optional look
+  // Walk the authored route from the service checkpoint with no optional stops or special movement.
+  const walk = (x, z) => {
+    for (let i = 0; i < 300; i++) {
+      const dx = x-p.x, dz = z-p.z;
+      if (Math.abs(dx)<5 && Math.abs(dz)<5) { keys = {}; tick(5); return true; }
+      keys = { left: dx < -4, right: dx > 4, up: dz < -4, down: dz > 4 };
+      tick();
+    }
+    keys = {}; return false;
+  };
+  const interact = () => { pressed.use = 1; tick(); settle(); };
+  loadGame(checkpoint); tick(); interact();
+  const walkedRecords = walk(465, 65) && walk(41, 65) && walk(40, 28);
+  interact();
+  const walkedEvidence = rk === 'admittance_records' &&
+    walk(221, 31) && (interact(), !!S.flags.l6_manifest) &&
+    walk(219, 77) && walk(136, 77) && (interact(), !!S.flags.l6_photographed) &&
+    walk(221, 76) && walk(222, 30) && (interact(), !!S.flags.l6_restored);
+  const walkedBranch = walkedEvidence && walk(220, 98) && walk(132, 99) &&
+    (interact(), rk === 'records_corridor') && walk(61, 66) && walk(250, 66) &&
+    walk(251, 18) && (interact(), rk === 'hospital_cross_corridor');
+  let crossed = false;
+  if (walkedBranch) {
+    const guard = room.npcs.find(n => n.id === room.observer.npc);
+    const cover = () => { const face = guard.face; guard.face = -1;
+      const safe = !observerSees(guard, room.observer); guard.face = face; return safe; };
+    const waitForWatch = () => { for (let i = 0; i < 350 && !guard.observerWatching; i++) tick(); };
+    const waitForWork = () => { for (let i = 0; i < 350 && guard.observerWatching; i++) tick(); };
+    const entrySafe = cover();
+    waitForWatch(); waitForWork();
+    const reachedRecess = walk(54, 63) && walk(199, 64) && walk(199, 116);
+    const recessSafe = reachedRecess && cover();
+    if (recessSafe) { waitForWatch(); waitForWork(); }
+    crossed = entrySafe && recessSafe && walk(199, 66) && walk(319, 65) && walk(320, 18);
+    if (crossed) {
+      interact();
+      crossed = rk === 'hospital_stairwell' && walk(87, 39);
+      settle();
+    }
+  }
+  ok('normal walking completes the route via both safe pockets with no optional pickups', walkedRecords &&
+    walkedEvidence && walkedBranch && crossed && LEVEL === 'awakening' && !S.flags.l6_vial_a && !S.flags.l6_vial_b,
+    { walkedRecords, walkedEvidence, walkedBranch, crossed, rk, x: p.x, z: p.z });
+  loadGame(); tick(); settle();
+  ok('awakening reload keeps the completed stair cut and Evan roster', LEVEL === 'awakening' && HERO === 'evan' &&
+    S.flags.l6_stairs && S.rosters.rose?.inv.some(i => i.id === 'staff_pass'));
+
   clear(); HERO = 'rose'; begin('interlude'); quiet(); tick(200);
   { const sv = readSave(); ok('direct start works; interlude checkpoints on black at its start', LEVEL === 'interlude' && sv && sv.level === 'interlude_01_blue_rose' && !sv.flags.int_blue_rose_done, sv && sv.level); }
   loadGame(); quiet(); tick(5);

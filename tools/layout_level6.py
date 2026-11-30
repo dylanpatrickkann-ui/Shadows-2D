@@ -1,7 +1,7 @@
-# Interlude I (The Blue Rose) + Level 6: Infiltration (opening slice), in engine px (Alex = 66) -> level JSON, dialogue,
+# Interlude I (The Blue Rose) + Level 6: Infiltration and hospital awakening, in engine px (Alex = 66) -> level JSON, dialogue,
 # NPC records, the staff-pass item and the int_*/l6_* flags.
 # Usage: python tools/layout_level6.py   (run tools/layout_level5.py first if Level 5 changed: the shared rooms come from it)
-# Owns content/levels/interlude_01_blue_rose/ and content/levels/level6_infiltration/ entirely, the dock_*/durran NPC records,
+# Owns interlude_01_blue_rose, level6_infiltration and hospital_awakening level directories, the dock_*/durran NPC records,
 # content/items/staff_pass.item.json and the int_*/l6_* entries in content/flags.json.
 #
 # Shared New Innsmouth geometry: Level 6 does NOT keep its own copy of the station and plaza. It imports the Level 5 room
@@ -217,8 +217,7 @@ pz6.update({
    {"id": "dead_drop_empty", "on": "interact", "once": False, "area": area(*BIN), "if": F("l6_staff_pass_found"),
     "effects": [thought("Nothing else in there.")], "notes": "repeat look after the pickup: no second pass"},
    {"id": "hospital_doors", "on": "interact", "once": False, "area": area(530, 0, 590, 10), "if": F("l6_staff_pass_found"), "effects": [{"script": [
-     say("l6_dev_boundary"), {"set_flag": "l6_opening_done"}, {"end_level": True}]}],
-    "notes": "DEVELOPMENT BOUNDARY. The hospital entry, route, stealth, Lockpick handler, evidence and outcome are not designed yet; the slice ends here."},
+     {"go": {"room": "research_lobby", "spawn": "from_plaza"}}]}]},
    {"id": "hospital_doors_no_pass", "on": "interact", "once": False, "area": area(530, 0, 590, 10), "if": NF("l6_staff_pass_found"),
     "effects": [thought("Not without Durran's pass.")]}],
  "exits": [{"id": "to_station", "area": area(0, 0, 10, 60), "to_room": "new_innsmouth_station", "to_spawn": "from_plaza"}],
@@ -245,15 +244,24 @@ L6_DLG = [
   "notes": "PROPOSED line (design/levels/level6_infiltration.md, 'Level 6 proposed opening dialogue'), not manuscript text; for author review."},
  {"format": "shadows2d.dialogue/1", "id": "l6_dead_drop", "title": "Plaza: the dead drop", "level": "level6_infiltration", "speakers": SP6,
   "entry": [{"node": "n0"}], "nodes": chain([("rose", ["Perfect."])]),
-  "notes": "PROPOSED line (design/levels/level6_infiltration.md), for author review."},
- {"format": "shadows2d.dialogue/1", "id": "l6_dev_boundary", "title": "Hospital doors: development boundary", "level": "level6_infiltration", "speakers": SP6,
-  "entry": [{"node": "n0"}], "nodes": chain([("narrator", ["*Development boundary: the hospital infiltration is not designed yet.*"])]),
-  "notes": "Engineering marker, not story text. Replace when the hospital route is approved."}]
+  "notes": "PROPOSED line (design/levels/level6_infiltration.md), for author review."}]
 
 FLAGS = [("int_blue_rose_done", "interlude_01_blue_rose", "Interlude I (Durran's call at the Blue Rose) has played; the level hands over to Level 6"),
          ("l6_arrived", "level6_infiltration", "Rose has arrived at New Innsmouth Station (arrival thought shown)"),
          ("l6_staff_pass_found", "level6_infiltration", "Rose took Durran's staff pass from the plaza dead drop (pz_bin); granted once"),
-         ("l6_opening_done", "level6_infiltration", "Rose reached the hospital doors with the pass (development boundary of the opening slice)")]
+         *[(f"l6_{key}", "level6_infiltration", meaning) for key, meaning in (
+             ("admitted", "The guard accepted Rose's pass"),
+             ("service_open", "The service door is unlocked"),
+             ("supply_open", "The supply room is unlocked"),
+             ("manifest", "Rose laid the manifest on the table"),
+             ("photographed", "Rose photographed the manifest"),
+             ("restored", "Rose replaced the manifest and closed the drawer"),
+             ("vial_a", "Rose collected the first supply vial"),
+             ("vial_b", "Rose collected the second supply vial"),
+             ("vials_transferred", "The later reward handoff was processed"),
+             ("stairs", "Rose reached the landing after restoring the records"),
+         )]]
+
 
 NPCS = {**{c: ("Dockworker", f"extra: generic Haven dockworker ({c[5:].replace('_', ' ')})") for c in
            ("dock_brown_hair", "dock_goggles_ponytail", "dock_foreman_beard", "dock_headwrap", "dock_clipboard_cap", "dock_redhead_goggles",
@@ -265,13 +273,218 @@ ITEM = {"id": STAFF_PASS, "name": "Staff Pass", "kind": "key", "description": "D
                   "clearance: what it opens is decided per door when the hospital is designed. No real-world access details."}
 
 
+# Hospital geometry is authored in engine pixels, then converted with the shared Level 5 helpers.
+def clinic(id_, name, width, depth, spawns, props, exits, *, triggers=(), npcs=(), walls=(), observer=None, ambient="#c7cdd9"):
+    room = {
+        "id": id_, "name": name, "style": {"d": "kit", "grid": [len(level6["rooms"]), 1]},
+        "size": {"w": J(width), "h": 360}, "floor": {"top": 190, "bottom": FY(depth)},
+        "camera": cam("follow", 2, width, 104, depth),
+        "hero_outfit": "hospital_placeholder",
+        "lighting": {"ambient": ambient, "sources": [
+            light(f"pool_{x}", x, 32, 79, 135, "#e3ebff", .38) for x in range(70, width, 150)]},
+        "background": [bg("clinic_wall_tile", 0, atlas=A5, repeat_x=True),
+                       {"sprite": "clinic_floor_tile", "atlas": A5, "floor": True}],
+        "spawns": {key: at(*pos) for key, pos in spawns.items()},
+        "props": props, "exits": exits, "triggers": list(triggers), "npcs": list(npcs),
+        "colliders": [{"id": key, "x": J(x), "y": FY(z), "w": J(w), "d": J(d),
+                       "h": J(160), "art": "hospital_wall"} for key, x, z, w, d in walls],
+    }
+    if observer:
+        room["observer"] = observer
+    level6["rooms"].append(room)
+    return room
+
+
+def door(id_, box, dest, spawn, label, **options):
+    return {"id": id_, "kind": "door", "area": area(*box), "to_room": dest,
+            "to_spawn": spawn, "label": label, **options}
+
+
+def lock(flag, checkpoint=False):
+    return {"locked_if": NF(flag), "lockpick": {"flag": flag, "seconds": 1.8, "checkpoint": checkpoint}}
+
+
+def beat(id_, box, effects, condition=None, on="interact", once=True, label=None):
+    return {"id": id_, "area": area(*box), "on": on, "once": once,
+            **({"if": condition} if condition else {}), **({"label": label} if label else {}), "effects": effects}
+
+
+def adaptation(id_, title, lines, speakers=SP6):
+    L6_DLG.append({"format": "shadows2d.dialogue/1", "id": id_, "title": title,
+                   "level": level6["id"], "speakers": {speaker: speakers[speaker] for speaker, _ in lines}, "entry": [{"node": "n0"}],
+                   "nodes": chain(lines), "notes": "Provisional adaptation for gameplay."})
+
+
+reception = shared(L5.lobby, "lb")
+reception.update(hero_outfit="hospital_placeholder", npcs=[
+    npc("receptionist", "receptionist", 214, 4, "Receptionist", "right"),
+    npc("admission_guard", "receptionist", 383, 9, "Security", "left", barks=["Staff entrance is through here."]),
+], triggers=[
+    beat("pass_scan", (324, 10, 374, 48), [{"script": [
+        say("l6_admission"), {"set_flag": "l6_admitted"},
+        {"objective": "Find the admittance records."}, {"checkpoint": True}
+    ]}], ALL({"has_item": STAFF_PASS}, NF("l6_admitted")), label="Present staff pass")
+], exits=[
+    door("staff_access", (330, 0, 372, 8), "staff_corridor", "reception", "Staff corridor",
+         locked_if=NF("l6_admitted"), locked_bark="Show the guard the staff pass."),
+    door("public_exit", (20, 0, 60, 8), "medical_plaza", "from_lobby", "Medical plaza")
+], notes="Shared Level 5 intake geometry. Level 6 owns the pass check and staff exit.")
+reception["props"].append(L5.wall("pass_scanner", "med_monitor_scan", 382, 32))
+level6["rooms"].append(reception)
+adaptation("l6_admission", "Staff admission", [("guard", ["You're cleared. Go ahead."])],
+           {"guard": {"name": "Security", "character": "receptionist"}})
+
+clinic("staff_corridor", "Hospital staff corridor", 365, 133,
+       {"reception": (68, 111), "break_room": (55, 82), "service": (324, 33)},
+       [L5.wall("service_door", "clinic_door", 325, 0),
+        L5.deco("break_door", "clinic_door", 26, 96),
+        L5.wall("break_window", "clinic_window", 42, 28),
+        L5.deco("entry_door", "clinic_door_double", 68, 128),
+        L5.wall("staff_wayfinding", "clinic_sign_wayfinding", 173, 45),
+        L5.deco("linen_trolley", "clinic_cart", 259, 30)],
+       [door("back_to_reception", (44, 115, 94, 133), "research_lobby", "from_interview", "Reception"),
+        door("to_break", (15, 65, 46, 99), "staff_break_room", "corridor", "Staff break room"),
+        door("service_lock", (300, 10, 348, 40), "records_corridor", "service", "Admittance Records",
+             **lock("l6_service_open", checkpoint=True))],
+       triggers=[beat("lockpick_hint", (293, 12, 352, 48),
+                      [thought("Well, that's hardly going to stop me.")], NF("l6_service_open"), on="enter")],
+       walls=[("staff_return", 109, 62, 256, 71), ("vestibule_return", 278, 0, 11, 23)])
+
+clinic("staff_break_room", "Staff break room", 236, 76, {"corridor": (197, 53)},
+       [L5.wall("notice", "clinic_poster_protocols", 102, 49),
+        L5.deco("counter", "clinic_sink_counter", 75, 15),
+        L5.deco("coffee", "coffee_cup", 89, 13, atlas=L5.AI, elev=J(24)),
+        L5.deco("table", "clinic_side_table", 122, 42),
+        L5.deco("chair", "clinic_armchair", 91, 45),
+        L5.deco("break_exit_art", "clinic_door", 197, 73)],
+       [door("break_exit", (176, 58, 219, 76), "staff_corridor", "break_room", "Staff corridor")],
+       npcs=[npc("resting_employee", "receptionist", 62, 40, "Hospital employee", "right",
+                 barks=["Someone put the kettle on. I'll take the next shift."])])
+
+clinic("records_corridor", "Admittance Records corridor", 504, 146,
+       {"service": (456, 118), "supply": (410, 116), "records": (59, 53), "stairs": (250, 27)},
+       [L5.wall("records_door", "clinic_door", 35, 0),
+        L5.deco("supply_door", "clinic_door", 411, 141),
+        L5.deco("service_return_art", "clinic_door", 474, 142),
+        L5.wall("stairs_marker", "clinic_sign_wayfinding", 245, 45),
+        L5.deco("filing_cart", "clinic_cart", 250, 20)],
+       [door("return_service", (451, 125, 492, 146), "staff_corridor", "service", "Staff corridor"),
+        door("supply_lock", (386, 121, 435, 146), "hospital_supply", "corridor", "Supply room",
+             **lock("l6_supply_open")),
+        door("records_entry", (18, 12, 57, 40), "admittance_records", "corridor", "Admittance Records"),
+        door("stairs_branch", (227, 10, 274, 22), "hospital_cross_corridor", "records", "Stairs")],
+       walls=[("alcove_west", 202, 0, 12, 49), ("alcove_east", 283, 0, 12, 49),
+              ("lower_wall", 0, 105, 369, 41), ("entry_return", 373, 78, 65, 12)],
+       npcs=[npc("records_guard", "receptionist", 94, 69, "Security patrol", "right")],
+       observer={"npc": "records_guard", "range": J(160), "suspicion_s": 1.1, "recovery_s": .65,
+                 "patrol": {"west": J(94), "east": J(380), "travel_s": 4.2, "pause_s": 1.65}})
+
+clinic("hospital_supply", "Hospital supply room", 224, 76, {"corridor": (111, 53)},
+       [L5.deco("shelf_a", "clinic_drawers", 48, 14), L5.deco("shelf_b", "clinic_drawers", 176, 14),
+        L5.deco("supply_exit_art", "clinic_door", 111, 74),
+        *[L5.deco(f"vial_{key}", "red_vial", x, 15, atlas=L5.AI, elev=J(24), **{"if": NF(f"l6_vial_{key}")})
+          for key, x in (("a", 48), ("b", 176))]],
+       [door("supply_exit", (89, 59, 136, 76), "records_corridor", "supply", "Records corridor")],
+       triggers=[beat(f"take_vial_{key}", (x-19, 19, x+19, 43), [
+           {"give_item": {"id": "ichor_vial", "reward": f"l6_vial_{key}"}}, {"set_flag": f"l6_vial_{key}"}
+       ], NF(f"l6_vial_{key}"), label="Take ichor vial") for key, x in (("a", 48), ("b", 176))])
+
+clinic("admittance_records", "Admittance Records", 268, 111, {"corridor": (132, 88)},
+       [L5.deco("records_exit_art", "clinic_door", 132, 108),
+        L5.deco("older_files", "clinic_cabinet", 30, 25),
+        L5.deco("recent_files", "clinic_drawers", 223, 22),
+        L5.deco("clerk_desk", "clinic_desk_workstation", 132, 16),
+        L5.deco("clerk_lamp", "desk_lamp_on", 161, 16, atlas=L5.AI, elev=J(23)),
+        L5.deco("manifest", "med_clipboard", 132, 58, elev=J(24),
+                **{"if": ALL(F("l6_manifest"), NF("l6_restored"))}),
+        L5.furn("manifest_table", "clinic_side_table", 132, 60, (112, 43, 154, 60), 24),
+        L5.wall("noticeboard", "clinic_poster_protocols", 181, 50)],
+       [door("records_exit", (108, 90, 156, 111), "records_corridor", "records", "Records corridor")],
+       triggers=[
+           beat("find_manifest", (201, 18, 246, 48), [{"script": [
+               {"pose": {"name": "retrieve", "once": True}}, {"wait": .55},
+               thought("Recent arrivals. I'll lay the manifest out on the table."),
+               {"set_flag": "l6_manifest"}, {"objective": "Photograph the manifest and restore the records."}
+           ]}], NF("l6_manifest"), label="Lay out manifest"),
+           beat("photograph", (104, 68, 164, 84), [{"script": [
+               {"fade": {"to": .9, "duration": .06, "color": "#ffffff"}}, {"wait": .1},
+               {"fade": {"to": 0, "duration": .24, "color": "#ffffff"}}, {"wait": .25}, say("l6_manifest_reaction"),
+               {"set_flag": "l6_photographed"}
+           ]}], ALL(F("l6_manifest"), NF("l6_photographed")), label="Photograph manifest"),
+           beat("restore_manifest", (201, 18, 246, 48), [{"script": [
+               {"pose": {"name": "retrieve", "once": True}}, {"wait": .55},
+               {"set_flag": "l6_restored"}, thought("First target down. One more to go. The second repository is upstairs."),
+               {"objective": "Reach the stairs."}, {"checkpoint": True}
+           ]}], ALL(F("l6_photographed"), NF("l6_restored")), label="Replace papers and close drawer")
+       ], ambient="#777e99")
+adaptation("l6_manifest_reaction", "The manifest", [
+    ("rose_thought", ["So many admissions. More subjects than I expected.",
+                      "And so many of them died."])
+])
+
+clinic("hospital_cross_corridor", "Stair approach", 357, 140,
+       {"records": (52, 114), "landing": (317, 34)},
+       [L5.deco("branch_return_art", "clinic_door", 52, 138),
+        L5.wall("stair_door", "clinic_door", 319, 0),
+        L5.wall("stair_sign", "clinic_sign_wayfinding", 115, 44),
+        L5.deco("workstation", "clinic_desk_workstation", 268, 27),
+        L5.deco("trolley", "clinic_cart", 299, 73)],
+       [door("return_records", (31, 120, 76, 140), "records_corridor", "stairs", "Records corridor"),
+        door("to_landing", (295, 12, 340, 24), "hospital_stairwell", "hall", "Stairs")],
+       walls=[("dogleg_inner", 96, 84, 52, 56), ("recess_west", 153, 85, 15, 55),
+              ("recess_east", 229, 85, 15, 55), ("south_wall", 244, 85, 113, 55),
+              ("stair_inner", 0, 0, 284, 29)],
+       npcs=[npc("stair_guard", "receptionist", 272, 43, "Security at workstation", "right")],
+       observer={"npc": "stair_guard", "range": J(214), "suspicion_s": .95, "recovery_s": .6,
+                 "workstation": {"work_s": 3.2, "watch_s": 2.2}})
+
+clinic("hospital_stairwell", "Hospital stairwell · Ground floor", 174, 76, {"hall": (87, 58)},
+       [L5.wall("stairs", "ci_stairs", 86, 0)],
+       [door("landing_exit", (65, 58, 108, 76), "hospital_cross_corridor", "landing", "Stair approach")],
+       triggers=[
+           beat("early_stairs", (54, 14, 123, 44), [thought("I still need the admittance records.")],
+                NF("l6_restored"), on="enter", once=False),
+           beat("stairs_finish", (54, 14, 123, 44), [{"script": [
+               {"fade": {"to": 1, "duration": .55}}, {"wait": .6},
+               {"set_flag": "l6_stairs"}, {"end_level": "hospital_awakening"}
+           ]}], ALL(F("l6_restored"), NF("l6_stairs")), on="enter")
+       ])
+
+clinic("hospital_subject_room", "Hospital subject room", 222, 69, {"awake": (60, 35)},
+       [L5.deco("evan_bed", "clinic_exam_bed", 61, 30), L5.deco("alex_bed", "clinic_exam_bed", 160, 31),
+        L5.deco("monitor", "clinic_vitals_cart", 107, 18)],
+       [], ambient="#4d516a",
+       npcs=[npc("alex_resting", "alex_companion", 159, 30, "Alex", "left", resting=True)],
+       triggers=[beat("evan_wakes", (25, 16, 95, 55), [{"script": [
+           {"fade": {"to": 1, "duration": 0}}, {"wait": .25},
+           {"fade": {"to": 0, "duration": 1.2}}, {"wait": 1.25}, say("l6_evan_wakes"), {"end_level": True}
+       ]}], on="enter")])
+awakening = {
+    **level6, "id": "hospital_awakening", "order": "6.1", "title": "Hospital: Evan awakens",
+    "summary": "Evan wakes in the dark hospital subject room.",
+    "player": {"party": ["evan"], "roster": "main", "start_room": "hospital_subject_room",
+               "start_spawn": "awake", "disabled": ["attack", "offense", "board", "dash", "powers"]},
+    "goal": None, "rooms": [level6["rooms"].pop()],
+    "end": {"title": "Development boundary", "text": "The hospital escape begins in a later slice."},
+}
+adaptation("l6_evan_wakes", "Evan wakes", [
+    ("narrator", ["*Evan opens his eyes in the dark. Alex lies in the next bed.*"])
+])
+L6_DLG[-1]["level"] = awakening["id"]
+AWAKE_DLG = [L6_DLG.pop()]
+level6.update(title="Level 6: Infiltration",
+              summary="Rose uses the staff pass to enter the hospital, photographs the admittance manifest, and reaches the stairs.",
+              end={"title": "Infiltration complete", "text": "Rose reaches the stairs."},
+              notes="Hospital route through the stairwell. Dialogue, hospital outfits, poses and stealth timing are provisional.")
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + '\n')
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def main():
-    for lvl, dlgs in ((interlude, INT_DLG), (level6, L6_DLG)):
+    for lvl, dlgs in ((interlude, INT_DLG), (level6, L6_DLG), (awakening, AWAKE_DLG)):
         d = ROOT / 'content/levels' / lvl['id']
         (d / 'dialogue').mkdir(parents=True, exist_ok=True)
         for old in (d / 'dialogue').glob('*.dialogue.json'):
@@ -290,7 +503,7 @@ def main():
     fp = ROOT / 'content/flags.json'
     fl = json.loads(fp.read_text())
     fl['flags'] = [f for f in fl['flags'] if not f['id'].startswith(('int_', 'l6_'))] + [{"id": i, "set_in": s, "meaning": m} for i, s, m in FLAGS]
-    fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n')
+    fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f"interlude_01_blue_rose: {len(interlude['rooms'])} rooms, {len(INT_DLG)} dialogue; level6_infiltration: {len(level6['rooms'])} rooms, "
           f"{len(L6_DLG)} dialogues; {len(NPCS) + 1} NPC records, {len(FLAGS)} flags, item {STAFF_PASS}")
 

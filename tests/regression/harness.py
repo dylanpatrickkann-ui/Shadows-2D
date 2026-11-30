@@ -12,6 +12,7 @@ How it works: copies the page to a temp file, injects a test-only hook
 then evaluates probe.js (and v4_acceptance.js, level3.js, ..., level5_systems.js, menu.js) in headless Chrome. The shipped build is untouched.
 """
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -34,7 +35,7 @@ def run_probes(html_path, probes):
         page_path = Path(td) / "index.html"
         page_path.write_text(src, encoding="utf-8")
         with sync_playwright() as pw:
-            br = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+            br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE", "/usr/bin/google-chrome"), args=["--no-sandbox"])
             page = br.new_page()
             page.route("http*://**", lambda r: r.abort())
             page.add_init_script(SEED)

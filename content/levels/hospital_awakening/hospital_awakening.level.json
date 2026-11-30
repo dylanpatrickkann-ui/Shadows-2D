@@ -1,0 +1,203 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "hospital_awakening",
+ "title": "Hospital: Evan awakens",
+ "order": "6.1",
+ "status": "draft",
+ "summary": "Evan wakes in the dark hospital subject room.",
+ "goal": null,
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "roster": "main",
+  "start_room": "hospital_subject_room",
+  "start_spawn": "awake",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ]
+ },
+ "end": {
+  "title": "Development boundary",
+  "text": "The hospital escape begins in a later slice."
+ },
+ "notes": "Opening slice (design/levels/level6_infiltration.md). Attacks and every offensive input are disabled for the level ('offense'); movement, jump, dash, interact and utilities stay (Lockpick has no handler yet, design/levels/level6_lockpick_stealth_proposal.md). Rose's own roster: the staff pass never enters Evan/Alex's inventory. No Alex, study triggers, powers, Sanity or rewards.",
+ "rooms": [
+  {
+   "id": "hospital_subject_room",
+   "name": "Hospital subject room",
+   "style": {
+    "d": "kit",
+    "grid": [
+     10,
+     1
+    ]
+   },
+   "size": {
+    "w": 151.36,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 237.05
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 151.36,
+     "h": 119.32
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#4d516a",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "awake": {
+     "x": 40.91,
+     "y": 213.86
+    }
+   },
+   "props": [
+    {
+     "id": "evan_bed",
+     "sprite": "clinic_exam_bed",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 41.59,
+      "y": 210.45
+     },
+     "solid": false
+    },
+    {
+     "id": "alex_bed",
+     "sprite": "clinic_exam_bed",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 109.09,
+      "y": 211.14
+     },
+     "solid": false
+    },
+    {
+     "id": "monitor",
+     "sprite": "clinic_vitals_cart",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 72.95,
+      "y": 202.27
+     },
+     "solid": false
+    }
+   ],
+   "exits": [],
+   "triggers": [
+    {
+     "id": "evan_wakes",
+     "area": {
+      "x": 17.05,
+      "y": 200.91,
+      "w": 47.73,
+      "h": 26.59
+     },
+     "on": "enter",
+     "once": true,
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0
+         }
+        },
+        {
+         "wait": 0.25
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 1.2
+         }
+        },
+        {
+         "wait": 1.25
+        },
+        {
+         "say": "l6_evan_wakes"
+        },
+        {
+         "end_level": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [
+    {
+     "id": "alex_resting",
+     "character": "alex_companion",
+     "name": "Alex",
+     "pos": {
+      "x": 108.41,
+      "y": 210.45
+     },
+     "facing": "left",
+     "resting": true
+    }
+   ],
+   "colliders": []
+  }
+ ]
+}

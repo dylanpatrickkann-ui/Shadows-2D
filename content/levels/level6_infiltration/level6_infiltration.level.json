@@ -1,10 +1,10 @@
 {
  "format": "shadows2d.level/1",
  "id": "level6_infiltration",
- "title": "Level 6: Infiltration (opening)",
+ "title": "Level 6: Infiltration",
  "order": "6",
  "status": "draft",
- "summary": "Rose returns to New Innsmouth Station, collects Durran's staff pass from the plaza dead drop and heads for the hospital. Opening slice only.",
+ "summary": "Rose uses the staff pass to enter the hospital, photographs the admittance manifest, and reaches the stairs.",
  "goal": "Retrieve the staff pass.",
  "player": {
   "party": [
@@ -22,10 +22,10 @@
   ]
  },
  "end": {
-  "title": "Level 6: development boundary",
-  "text": "Rose has Durran's staff pass and is at the hospital doors. The infiltration itself (route, stealth, Lockpick, records, evidence, outcome) is not designed yet. This is a test slice, not the finished level."
+  "title": "Infiltration complete",
+  "text": "Rose reaches the stairs."
  },
- "notes": "Opening slice (design/levels/level6_infiltration.md). Attacks and every offensive input are disabled for the level ('offense'); movement, jump, dash, interact and utilities stay (Lockpick has no handler yet, design/levels/level6_lockpick_stealth_proposal.md). Rose's own roster: the staff pass never enters Evan/Alex's inventory. No Alex, study triggers, powers, Sanity or rewards.",
+ "notes": "Hospital route through the stairwell. Dialogue, hospital outfits, poses and stealth timing are provisional.",
  "rooms": [
   {
    "id": "new_innsmouth_station",
@@ -1126,18 +1126,14 @@
       {
        "script": [
         {
-         "say": "l6_dev_boundary"
-        },
-        {
-         "set_flag": "l6_opening_done"
-        },
-        {
-         "end_level": true
+         "go": {
+          "room": "research_lobby",
+          "spawn": "from_plaza"
+         }
         }
        ]
       }
-     ],
-     "notes": "DEVELOPMENT BOUNDARY. The hospital entry, route, stealth, Lockpick handler, evidence and outcome are not designed yet; the slice ends here."
+     ]
     },
     {
      "id": "hospital_doors_no_pass",
@@ -1176,6 +1172,2080 @@
     }
    ],
    "notes": "SHARED GEOMETRY from Level 5 (`plaza`), incl. pz_bin (ra_bin) at the same spot. Level 6 owns only NPCs (no Alex), triggers and exits."
+  },
+  {
+   "id": "research_lobby",
+   "size": {
+    "w": 272.73,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 228.18,
+    "tile": "clinic_floor_tile"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 121.82,
+     "w": 272.73,
+     "h": 107.72
+    },
+    "outside_fill": "#07060c"
+   },
+   "lighting": {
+    "ambient": "#e8ecf4",
+    "sources": [
+     {
+      "id": "ceiling_0",
+      "at": {
+       "x": 54.55,
+       "y": 203.64,
+       "h": 65.45
+      },
+      "radius": 102.27,
+      "color": "#ffffff",
+      "intensity": 0.55,
+      "falloff": "smooth"
+     },
+     {
+      "id": "ceiling_1",
+      "at": {
+       "x": 150.0,
+       "y": 203.64,
+       "h": 65.45
+      },
+      "radius": 102.27,
+      "color": "#ffffff",
+      "intensity": 0.55,
+      "falloff": "smooth"
+     },
+     {
+      "id": "ceiling_2",
+      "at": {
+       "x": 238.64,
+       "y": 203.64,
+       "h": 65.45
+      },
+      "radius": 102.27,
+      "color": "#ffffff",
+      "intensity": 0.55,
+      "falloff": "smooth"
+     },
+     {
+      "id": "screen_glow",
+      "at": {
+       "x": 163.64,
+       "y": 190.68,
+       "h": 40.91
+      },
+      "radius": 27.27,
+      "color": "#8fe0ff",
+      "intensity": 0.3,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "Harsh clinical light: bright neutral ambient plus broad white ceiling pools; screens get a small cyan spill."
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_wall_stripe",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 81.82,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "clinic_wall_stripe",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 163.64,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "lb_entrance",
+     "sprite": "clinic_door_sliding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 27.27,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_door_interviews",
+     "sprite": "clinic_door_double",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 240.0,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_sign",
+     "sprite": "clinic_sign_facility",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 143.18,
+      "y": 140.91
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_screen",
+     "sprite": "clinic_screen_helix",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 163.64,
+      "y": 155.91
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_art_a",
+     "sprite": "clinic_art_a",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 76.36,
+      "y": 160.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_art_b",
+     "sprite": "clinic_art_c",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 201.82,
+      "y": 160.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_ceiling_light_0",
+     "sprite": "clinic_ceiling_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 54.55,
+      "y": 124.55
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_ceiling_light_1",
+     "sprite": "clinic_ceiling_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 150.0,
+      "y": 124.55
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_ceiling_light_2",
+     "sprite": "clinic_ceiling_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.64,
+      "y": 124.55
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_reception",
+     "sprite": "clinic_reception_desk",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 143.18,
+      "y": 203.64
+     },
+     "solid": true,
+     "footprint": {
+      "x": 103.64,
+      "y": 194.09,
+      "w": 79.09,
+      "h": 9.55
+     },
+     "height": 17.73
+    },
+    {
+     "id": "lb_chairs",
+     "sprite": "clinic_chairs_3",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 70.91,
+      "y": 196.82
+     },
+     "solid": true,
+     "footprint": {
+      "x": 50.45,
+      "y": 191.36,
+      "w": 40.91,
+      "h": 5.45
+     },
+     "height": 9.55
+    },
+    {
+     "id": "lb_plant",
+     "sprite": "clinic_plant",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 95.45,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "lb_wayfinding",
+     "sprite": "clinic_sign_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 192.73
+     },
+     "solid": false
+    },
+    {
+     "id": "pass_scanner",
+     "sprite": "med_monitor_scan",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 260.45,
+      "y": 168.18
+     },
+     "solid": false
+    }
+   ],
+   "spawns": {
+    "from_plaza": {
+     "x": 27.27,
+     "y": 210.45
+    },
+    "from_interview": {
+     "x": 245.45,
+     "y": 207.73
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "name": "Research annex: reception",
+   "hero_outfit": "hospital_placeholder",
+   "npcs": [
+    {
+     "id": "receptionist",
+     "character": "receptionist",
+     "name": "Receptionist",
+     "pos": {
+      "x": 145.91,
+      "y": 192.73
+     },
+     "facing": "right"
+    },
+    {
+     "id": "admission_guard",
+     "character": "receptionist",
+     "name": "Security",
+     "pos": {
+      "x": 261.14,
+      "y": 196.14
+     },
+     "facing": "left",
+     "barks": [
+      "Staff entrance is through here."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "pass_scan",
+     "area": {
+      "x": 220.91,
+      "y": 196.82,
+      "w": 34.09,
+      "h": 25.91
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "has_item": "staff_pass"
+       },
+       {
+        "not_flag": "l6_admitted"
+       }
+      ]
+     },
+     "label": "Present staff pass",
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "l6_admission"
+        },
+        {
+         "set_flag": "l6_admitted"
+        },
+        {
+         "objective": "Find the admittance records."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "staff_access",
+     "kind": "door",
+     "area": {
+      "x": 225.0,
+      "y": 190.0,
+      "w": 28.64,
+      "h": 13.64
+     },
+     "to_room": "staff_corridor",
+     "to_spawn": "reception",
+     "label": "Staff corridor",
+     "locked_if": {
+      "not_flag": "l6_admitted"
+     },
+     "locked_bark": "Show the guard the staff pass."
+    },
+    {
+     "id": "public_exit",
+     "kind": "door",
+     "area": {
+      "x": 13.64,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 13.64
+     },
+     "to_room": "medical_plaza",
+     "to_spawn": "from_lobby",
+     "label": "Medical plaza"
+    }
+   ],
+   "notes": "Shared Level 5 intake geometry. Level 6 owns the pass check and staff exit."
+  },
+  {
+   "id": "staff_corridor",
+   "name": "Hospital staff corridor",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "size": {
+    "w": 248.86,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 280.68
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 248.86,
+     "h": 162.95
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "reception": {
+     "x": 46.36,
+     "y": 265.68
+    },
+    "break_room": {
+     "x": 37.5,
+     "y": 245.91
+    },
+    "service": {
+     "x": 220.91,
+     "y": 212.5
+    }
+   },
+   "props": [
+    {
+     "id": "service_door",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 221.59,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "break_door",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 17.73,
+      "y": 255.45
+     },
+     "solid": false
+    },
+    {
+     "id": "break_window",
+     "sprite": "clinic_window",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 28.64,
+      "y": 170.91
+     },
+     "solid": false
+    },
+    {
+     "id": "entry_door",
+     "sprite": "clinic_door_double",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 46.36,
+      "y": 277.27
+     },
+     "solid": false
+    },
+    {
+     "id": "staff_wayfinding",
+     "sprite": "clinic_sign_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 117.95,
+      "y": 159.32
+     },
+     "solid": false
+    },
+    {
+     "id": "linen_trolley",
+     "sprite": "clinic_cart",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 176.59,
+      "y": 210.45
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "back_to_reception",
+     "kind": "door",
+     "area": {
+      "x": 30.0,
+      "y": 268.41,
+      "w": 34.09,
+      "h": 12.27
+     },
+     "to_room": "research_lobby",
+     "to_spawn": "from_interview",
+     "label": "Reception"
+    },
+    {
+     "id": "to_break",
+     "kind": "door",
+     "area": {
+      "x": 10.23,
+      "y": 234.32,
+      "w": 21.14,
+      "h": 23.18
+     },
+     "to_room": "staff_break_room",
+     "to_spawn": "corridor",
+     "label": "Staff break room"
+    },
+    {
+     "id": "service_lock",
+     "kind": "door",
+     "area": {
+      "x": 204.55,
+      "y": 196.82,
+      "w": 32.73,
+      "h": 20.45
+     },
+     "to_room": "records_corridor",
+     "to_spawn": "service",
+     "label": "Admittance Records",
+     "locked_if": {
+      "not_flag": "l6_service_open"
+     },
+     "lockpick": {
+      "flag": "l6_service_open",
+      "seconds": 1.8,
+      "checkpoint": true
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "lockpick_hint",
+     "area": {
+      "x": 199.77,
+      "y": 198.18,
+      "w": 40.23,
+      "h": 24.55
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "not_flag": "l6_service_open"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "rose",
+        "text": "Well, that's hardly going to stop me."
+       }
+      }
+     ]
+    }
+   ],
+   "npcs": [],
+   "colliders": [
+    {
+     "id": "staff_return",
+     "x": 74.32,
+     "y": 232.27,
+     "w": 174.55,
+     "d": 48.41,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "vestibule_return",
+     "x": 189.55,
+     "y": 190.0,
+     "w": 7.5,
+     "d": 15.68,
+     "h": 109.09,
+     "art": "hospital_wall"
+    }
+   ]
+  },
+  {
+   "id": "staff_break_room",
+   "name": "Staff break room",
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     1
+    ]
+   },
+   "size": {
+    "w": 160.91,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 241.82
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 160.91,
+     "h": 124.09
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "corridor": {
+     "x": 134.32,
+     "y": 226.14
+    }
+   },
+   "props": [
+    {
+     "id": "notice",
+     "sprite": "clinic_poster_protocols",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 69.55,
+      "y": 156.59
+     },
+     "solid": false
+    },
+    {
+     "id": "counter",
+     "sprite": "clinic_sink_counter",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 51.14,
+      "y": 200.23
+     },
+     "solid": false
+    },
+    {
+     "id": "coffee",
+     "sprite": "coffee_cup",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 60.68,
+      "y": 198.86
+     },
+     "solid": false,
+     "elev": 16.36
+    },
+    {
+     "id": "table",
+     "sprite": "clinic_side_table",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 83.18,
+      "y": 218.64
+     },
+     "solid": false
+    },
+    {
+     "id": "chair",
+     "sprite": "clinic_armchair",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 62.05,
+      "y": 220.68
+     },
+     "solid": false
+    },
+    {
+     "id": "break_exit_art",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 134.32,
+      "y": 239.77
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "break_exit",
+     "kind": "door",
+     "area": {
+      "x": 120.0,
+      "y": 229.55,
+      "w": 29.32,
+      "h": 12.27
+     },
+     "to_room": "staff_corridor",
+     "to_spawn": "break_room",
+     "label": "Staff corridor"
+    }
+   ],
+   "triggers": [],
+   "npcs": [
+    {
+     "id": "resting_employee",
+     "character": "receptionist",
+     "name": "Hospital employee",
+     "pos": {
+      "x": 42.27,
+      "y": 217.27
+     },
+     "facing": "right",
+     "barks": [
+      "Someone put the kettle on. I'll take the next shift."
+     ]
+    }
+   ],
+   "colliders": []
+  },
+  {
+   "id": "records_corridor",
+   "name": "Admittance Records corridor",
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     1
+    ]
+   },
+   "size": {
+    "w": 343.64,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 289.55
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 343.64,
+     "h": 171.82
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_370",
+      "at": {
+       "x": 252.27,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "service": {
+     "x": 310.91,
+     "y": 270.45
+    },
+    "supply": {
+     "x": 279.55,
+     "y": 269.09
+    },
+    "records": {
+     "x": 40.23,
+     "y": 226.14
+    },
+    "stairs": {
+     "x": 170.45,
+     "y": 208.41
+    }
+   },
+   "props": [
+    {
+     "id": "records_door",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 23.86,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "supply_door",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 280.23,
+      "y": 286.14
+     },
+     "solid": false
+    },
+    {
+     "id": "service_return_art",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 323.18,
+      "y": 286.82
+     },
+     "solid": false
+    },
+    {
+     "id": "stairs_marker",
+     "sprite": "clinic_sign_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 167.05,
+      "y": 159.32
+     },
+     "solid": false
+    },
+    {
+     "id": "filing_cart",
+     "sprite": "clinic_cart",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 170.45,
+      "y": 203.64
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "return_service",
+     "kind": "door",
+     "area": {
+      "x": 307.5,
+      "y": 275.23,
+      "w": 27.95,
+      "h": 14.32
+     },
+     "to_room": "staff_corridor",
+     "to_spawn": "service",
+     "label": "Staff corridor"
+    },
+    {
+     "id": "supply_lock",
+     "kind": "door",
+     "area": {
+      "x": 263.18,
+      "y": 272.5,
+      "w": 33.41,
+      "h": 17.05
+     },
+     "to_room": "hospital_supply",
+     "to_spawn": "corridor",
+     "label": "Supply room",
+     "locked_if": {
+      "not_flag": "l6_supply_open"
+     },
+     "lockpick": {
+      "flag": "l6_supply_open",
+      "seconds": 1.8,
+      "checkpoint": false
+     }
+    },
+    {
+     "id": "records_entry",
+     "kind": "door",
+     "area": {
+      "x": 12.27,
+      "y": 198.18,
+      "w": 26.59,
+      "h": 19.09
+     },
+     "to_room": "admittance_records",
+     "to_spawn": "corridor",
+     "label": "Admittance Records"
+    },
+    {
+     "id": "stairs_branch",
+     "kind": "door",
+     "area": {
+      "x": 154.77,
+      "y": 196.82,
+      "w": 32.05,
+      "h": 8.18
+     },
+     "to_room": "hospital_cross_corridor",
+     "to_spawn": "records",
+     "label": "Stairs"
+    }
+   ],
+   "triggers": [],
+   "npcs": [
+    {
+     "id": "records_guard",
+     "character": "receptionist",
+     "name": "Security patrol",
+     "pos": {
+      "x": 64.09,
+      "y": 237.05
+     },
+     "facing": "right"
+    }
+   ],
+   "colliders": [
+    {
+     "id": "alcove_west",
+     "x": 137.73,
+     "y": 190.0,
+     "w": 8.18,
+     "d": 33.41,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "alcove_east",
+     "x": 192.95,
+     "y": 190.0,
+     "w": 8.18,
+     "d": 33.41,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "lower_wall",
+     "x": 0.0,
+     "y": 261.59,
+     "w": 251.59,
+     "d": 27.95,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "entry_return",
+     "x": 254.32,
+     "y": 243.18,
+     "w": 44.32,
+     "d": 8.18,
+     "h": 109.09,
+     "art": "hospital_wall"
+    }
+   ],
+   "observer": {
+    "npc": "records_guard",
+    "range": 109.09,
+    "suspicion_s": 1.1,
+    "recovery_s": 0.65,
+    "patrol": {
+     "west": 64.09,
+     "east": 259.09,
+     "travel_s": 4.2,
+     "pause_s": 1.65
+    }
+   }
+  },
+  {
+   "id": "hospital_supply",
+   "name": "Hospital supply room",
+   "style": {
+    "d": "kit",
+    "grid": [
+     6,
+     1
+    ]
+   },
+   "size": {
+    "w": 152.73,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 241.82
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 152.73,
+     "h": 124.09
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "corridor": {
+     "x": 75.68,
+     "y": 226.14
+    }
+   },
+   "props": [
+    {
+     "id": "shelf_a",
+     "sprite": "clinic_drawers",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 32.73,
+      "y": 199.55
+     },
+     "solid": false
+    },
+    {
+     "id": "shelf_b",
+     "sprite": "clinic_drawers",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 120.0,
+      "y": 199.55
+     },
+     "solid": false
+    },
+    {
+     "id": "supply_exit_art",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 75.68,
+      "y": 240.45
+     },
+     "solid": false
+    },
+    {
+     "id": "vial_a",
+     "sprite": "red_vial",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 32.73,
+      "y": 200.23
+     },
+     "solid": false,
+     "elev": 16.36,
+     "if": {
+      "not_flag": "l6_vial_a"
+     }
+    },
+    {
+     "id": "vial_b",
+     "sprite": "red_vial",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 120.0,
+      "y": 200.23
+     },
+     "solid": false,
+     "elev": 16.36,
+     "if": {
+      "not_flag": "l6_vial_b"
+     }
+    }
+   ],
+   "exits": [
+    {
+     "id": "supply_exit",
+     "kind": "door",
+     "area": {
+      "x": 60.68,
+      "y": 230.23,
+      "w": 32.05,
+      "h": 11.59
+     },
+     "to_room": "records_corridor",
+     "to_spawn": "supply",
+     "label": "Records corridor"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "take_vial_a",
+     "area": {
+      "x": 19.77,
+      "y": 202.95,
+      "w": 25.91,
+      "h": 16.36
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "l6_vial_a"
+     },
+     "label": "Take ichor vial",
+     "effects": [
+      {
+       "give_item": {
+        "id": "ichor_vial",
+        "reward": "l6_vial_a"
+       }
+      },
+      {
+       "set_flag": "l6_vial_a"
+      }
+     ]
+    },
+    {
+     "id": "take_vial_b",
+     "area": {
+      "x": 107.05,
+      "y": 202.95,
+      "w": 25.91,
+      "h": 16.36
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "l6_vial_b"
+     },
+     "label": "Take ichor vial",
+     "effects": [
+      {
+       "give_item": {
+        "id": "ichor_vial",
+        "reward": "l6_vial_b"
+       }
+      },
+      {
+       "set_flag": "l6_vial_b"
+      }
+     ]
+    }
+   ],
+   "npcs": [],
+   "colliders": []
+  },
+  {
+   "id": "admittance_records",
+   "name": "Admittance Records",
+   "style": {
+    "d": "kit",
+    "grid": [
+     7,
+     1
+    ]
+   },
+   "size": {
+    "w": 182.73,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 265.68
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 182.73,
+     "h": 147.95
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#777e99",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "corridor": {
+     "x": 90.0,
+     "y": 250.0
+    }
+   },
+   "props": [
+    {
+     "id": "records_exit_art",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 263.64
+     },
+     "solid": false
+    },
+    {
+     "id": "older_files",
+     "sprite": "clinic_cabinet",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 20.45,
+      "y": 207.05
+     },
+     "solid": false
+    },
+    {
+     "id": "recent_files",
+     "sprite": "clinic_drawers",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 152.05,
+      "y": 205.0
+     },
+     "solid": false
+    },
+    {
+     "id": "clerk_desk",
+     "sprite": "clinic_desk_workstation",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 200.91
+     },
+     "solid": false
+    },
+    {
+     "id": "clerk_lamp",
+     "sprite": "desk_lamp_on",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 109.77,
+      "y": 200.91
+     },
+     "solid": false,
+     "elev": 15.68
+    },
+    {
+     "id": "manifest",
+     "sprite": "med_clipboard",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 229.55
+     },
+     "solid": false,
+     "elev": 16.36,
+     "if": {
+      "all": [
+       {
+        "flag": "l6_manifest"
+       },
+       {
+        "not_flag": "l6_restored"
+       }
+      ]
+     }
+    },
+    {
+     "id": "manifest_table",
+     "sprite": "clinic_side_table",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 90.0,
+      "y": 230.91
+     },
+     "solid": true,
+     "footprint": {
+      "x": 76.36,
+      "y": 219.32,
+      "w": 28.64,
+      "h": 11.59
+     },
+     "height": 16.36
+    },
+    {
+     "id": "noticeboard",
+     "sprite": "clinic_poster_protocols",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 123.41,
+      "y": 155.91
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "records_exit",
+     "kind": "door",
+     "area": {
+      "x": 73.64,
+      "y": 251.36,
+      "w": 32.73,
+      "h": 14.32
+     },
+     "to_room": "records_corridor",
+     "to_spawn": "records",
+     "label": "Records corridor"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "find_manifest",
+     "area": {
+      "x": 137.05,
+      "y": 202.27,
+      "w": 30.68,
+      "h": 20.45
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "l6_manifest"
+     },
+     "label": "Lay out manifest",
+     "effects": [
+      {
+       "script": [
+        {
+         "pose": {
+          "name": "retrieve",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.55
+        },
+        {
+         "bark": {
+          "speaker": "rose",
+          "text": "Recent arrivals. I'll lay the manifest out on the table."
+         }
+        },
+        {
+         "set_flag": "l6_manifest"
+        },
+        {
+         "objective": "Photograph the manifest and restore the records."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "photograph",
+     "area": {
+      "x": 70.91,
+      "y": 236.36,
+      "w": 40.91,
+      "h": 10.91
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l6_manifest"
+       },
+       {
+        "not_flag": "l6_photographed"
+       }
+      ]
+     },
+     "label": "Photograph manifest",
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 0.9,
+          "duration": 0.06,
+          "color": "#ffffff"
+         }
+        },
+        {
+         "wait": 0.1
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.24,
+          "color": "#ffffff"
+         }
+        },
+        {
+         "wait": 0.25
+        },
+        {
+         "say": "l6_manifest_reaction"
+        },
+        {
+         "set_flag": "l6_photographed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "restore_manifest",
+     "area": {
+      "x": 137.05,
+      "y": 202.27,
+      "w": 30.68,
+      "h": 20.45
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l6_photographed"
+       },
+       {
+        "not_flag": "l6_restored"
+       }
+      ]
+     },
+     "label": "Replace papers and close drawer",
+     "effects": [
+      {
+       "script": [
+        {
+         "pose": {
+          "name": "retrieve",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.55
+        },
+        {
+         "set_flag": "l6_restored"
+        },
+        {
+         "bark": {
+          "speaker": "rose",
+          "text": "First target down. One more to go. The second repository is upstairs."
+         }
+        },
+        {
+         "objective": "Reach the stairs."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [],
+   "colliders": []
+  },
+  {
+   "id": "hospital_cross_corridor",
+   "name": "Stair approach",
+   "style": {
+    "d": "kit",
+    "grid": [
+     8,
+     1
+    ]
+   },
+   "size": {
+    "w": 243.41,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 285.45
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 243.41,
+     "h": 167.72
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     },
+     {
+      "id": "pool_220",
+      "at": {
+       "x": 150.0,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "records": {
+     "x": 35.45,
+     "y": 267.73
+    },
+    "landing": {
+     "x": 216.14,
+     "y": 213.18
+    }
+   },
+   "props": [
+    {
+     "id": "branch_return_art",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 35.45,
+      "y": 284.09
+     },
+     "solid": false
+    },
+    {
+     "id": "stair_door",
+     "sprite": "clinic_door",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 217.5,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "stair_sign",
+     "sprite": "clinic_sign_wayfinding",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 78.41,
+      "y": 160.0
+     },
+     "solid": false
+    },
+    {
+     "id": "workstation",
+     "sprite": "clinic_desk_workstation",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 182.73,
+      "y": 208.41
+     },
+     "solid": false
+    },
+    {
+     "id": "trolley",
+     "sprite": "clinic_cart",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 203.86,
+      "y": 239.77
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "return_records",
+     "kind": "door",
+     "area": {
+      "x": 21.14,
+      "y": 271.82,
+      "w": 30.68,
+      "h": 13.64
+     },
+     "to_room": "records_corridor",
+     "to_spawn": "stairs",
+     "label": "Records corridor"
+    },
+    {
+     "id": "to_landing",
+     "kind": "door",
+     "area": {
+      "x": 201.14,
+      "y": 198.18,
+      "w": 30.68,
+      "h": 8.18
+     },
+     "to_room": "hospital_stairwell",
+     "to_spawn": "hall",
+     "label": "Stairs"
+    }
+   ],
+   "triggers": [],
+   "npcs": [
+    {
+     "id": "stair_guard",
+     "character": "receptionist",
+     "name": "Security at workstation",
+     "pos": {
+      "x": 185.45,
+      "y": 219.32
+     },
+     "facing": "right"
+    }
+   ],
+   "colliders": [
+    {
+     "id": "dogleg_inner",
+     "x": 65.45,
+     "y": 247.27,
+     "w": 35.45,
+     "d": 38.18,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "recess_west",
+     "x": 104.32,
+     "y": 247.95,
+     "w": 10.23,
+     "d": 37.5,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "recess_east",
+     "x": 156.14,
+     "y": 247.95,
+     "w": 10.23,
+     "d": 37.5,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "south_wall",
+     "x": 166.36,
+     "y": 247.95,
+     "w": 77.05,
+     "d": 37.5,
+     "h": 109.09,
+     "art": "hospital_wall"
+    },
+    {
+     "id": "stair_inner",
+     "x": 0.0,
+     "y": 190.0,
+     "w": 193.64,
+     "d": 19.77,
+     "h": 109.09,
+     "art": "hospital_wall"
+    }
+   ],
+   "observer": {
+    "npc": "stair_guard",
+    "range": 145.91,
+    "suspicion_s": 0.95,
+    "recovery_s": 0.6,
+    "workstation": {
+     "work_s": 3.2,
+     "watch_s": 2.2
+    }
+   }
+  },
+  {
+   "id": "hospital_stairwell",
+   "name": "Hospital stairwell · Ground floor",
+   "style": {
+    "d": "kit",
+    "grid": [
+     9,
+     1
+    ]
+   },
+   "size": {
+    "w": 118.64,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 241.82
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 119.09,
+     "w": 118.64,
+     "h": 124.09
+    },
+    "outside_fill": "#07060c"
+   },
+   "hero_outfit": "hospital_placeholder",
+   "lighting": {
+    "ambient": "#c7cdd9",
+    "sources": [
+     {
+      "id": "pool_70",
+      "at": {
+       "x": 47.73,
+       "y": 211.82,
+       "h": 53.86
+      },
+      "radius": 92.05,
+      "color": "#e3ebff",
+      "intensity": 0.38,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "background": [
+    {
+     "sprite": "clinic_wall_tile",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "clinic_floor_tile",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    }
+   ],
+   "spawns": {
+    "hall": {
+     "x": 59.32,
+     "y": 229.55
+    }
+   },
+   "props": [
+    {
+     "id": "stairs",
+     "sprite": "ci_stairs",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 58.64,
+      "y": 190.0
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "landing_exit",
+     "kind": "door",
+     "area": {
+      "x": 44.32,
+      "y": 229.55,
+      "w": 29.32,
+      "h": 12.27
+     },
+     "to_room": "hospital_cross_corridor",
+     "to_spawn": "landing",
+     "label": "Stair approach"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "early_stairs",
+     "area": {
+      "x": 36.82,
+      "y": 199.55,
+      "w": 47.05,
+      "h": 20.45
+     },
+     "on": "enter",
+     "once": false,
+     "if": {
+      "not_flag": "l6_restored"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "rose",
+        "text": "I still need the admittance records."
+       }
+      }
+     ]
+    },
+    {
+     "id": "stairs_finish",
+     "area": {
+      "x": 36.82,
+      "y": 199.55,
+      "w": 47.05,
+      "h": 20.45
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l6_restored"
+       },
+       {
+        "not_flag": "l6_stairs"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.55
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "set_flag": "l6_stairs"
+        },
+        {
+         "end_level": "hospital_awakening"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [],
+   "colliders": []
   }
  ]
 }
