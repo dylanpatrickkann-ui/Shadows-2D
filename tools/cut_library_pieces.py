@@ -102,12 +102,12 @@ def matte_skyfill(sub, tol=10):
     return sub, alpha
 
 
-def matte_alpha(sub):
+def matte_alpha(sub, threshold=110):
     """RGBA boards (Level 5 Beyond sheets): the board's own alpha, minus magenta-tinted fringe, despilled."""
     rgb, a = sub[..., :3].copy(), sub[..., 3]
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     mag = np.minimum(r, b) - g
-    alpha = (a > 110) & ~((mag > 70) & (r > 150) & (b > 150))
+    alpha = (a > threshold) & ~((mag > 70) & (r > 150) & (b > 150))
     spill = np.clip(mag - 25, 0, None)
     rgb[..., 0] -= spill
     rgb[..., 2] -= spill
@@ -271,6 +271,8 @@ def anchor_x(im, mode):
         return 0
     if mode == 'center':
         return im.width / 2
+    if mode == 'right':
+        return im.width
     a = np.asarray(im)[..., 3] > 0                 # base: centroid of the lowest 15% of rows
     rows = max(1, int(im.height * .15))
     ys, xs = np.nonzero(a[-rows:])

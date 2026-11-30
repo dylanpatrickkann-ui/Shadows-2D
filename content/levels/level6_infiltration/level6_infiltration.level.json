@@ -25,7 +25,7 @@
   "title": "Infiltration complete",
   "text": "Rose reaches the stairs."
  },
- "notes": "Hospital route through the stairwell. Dialogue, hospital outfits, poses and stealth timing are provisional.",
+ "notes": "Hospital route through the stairwell with Rose’s disguise and records props. Dialogue and stealth timing are provisional.",
  "rooms": [
   {
    "id": "new_innsmouth_station",
@@ -1465,7 +1465,7 @@
     ]
    },
    "name": "Research annex: reception",
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "npcs": [
     {
      "id": "receptionist",
@@ -1516,6 +1516,15 @@
      "effects": [
       {
        "script": [
+        {
+         "pose": {
+          "name": "staff_pass",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.75
+        },
         {
          "say": "l6_admission"
         },
@@ -1596,7 +1605,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [
@@ -1845,7 +1854,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [
@@ -2023,7 +2032,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [
@@ -2308,7 +2317,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [
@@ -2459,6 +2468,13 @@
       },
       {
        "set_flag": "l6_vial_a"
+      },
+      {
+       "anim": {
+        "name": "take_vial",
+        "live": true,
+        "once": true
+       }
       }
      ]
     },
@@ -2485,6 +2501,13 @@
       },
       {
        "set_flag": "l6_vial_b"
+      },
+      {
+       "anim": {
+        "name": "take_vial",
+        "live": true,
+        "once": true
+       }
       }
      ]
     }
@@ -2521,7 +2544,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#777e99",
     "sources": [
@@ -2596,13 +2619,28 @@
     },
     {
      "id": "recent_files",
-     "sprite": "clinic_drawers",
-     "atlas": "level5_kit_atlas",
+     "sprite": "records_cabinet_closed",
+     "atlas": "level6_records_atlas",
      "pos": {
       "x": 152.05,
       "y": 205.0
      },
-     "solid": false
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "all": [
+         {
+          "flag": "l6_manifest"
+         },
+         {
+          "not_flag": "l6_restored"
+         }
+        ]
+       },
+       "sprite": "records_cabinet_missing"
+      }
+     ]
     },
     {
      "id": "clerk_desk",
@@ -2616,8 +2654,8 @@
     },
     {
      "id": "clerk_lamp",
-     "sprite": "desk_lamp_on",
-     "atlas": "interior_kit_atlas",
+     "sprite": "records_lamp_on",
+     "atlas": "level6_records_atlas",
      "pos": {
       "x": 109.77,
       "y": 200.91
@@ -2627,14 +2665,18 @@
     },
     {
      "id": "manifest",
-     "sprite": "med_clipboard",
-     "atlas": "level5_kit_atlas",
+     "sprite": "records_manifest_spread",
+     "atlas": "level6_records_atlas",
      "pos": {
       "x": 90.0,
       "y": 229.55
      },
      "solid": false,
-     "elev": 16.36,
+     "on_top": {
+      "of": "manifest_table",
+      "x": 5.45,
+      "inset": 8.86
+     },
      "if": {
       "all": [
        {
@@ -2648,8 +2690,8 @@
     },
     {
      "id": "manifest_table",
-     "sprite": "clinic_side_table",
-     "atlas": "level5_kit_atlas",
+     "sprite": "records_inspection_table",
+     "atlas": "level6_records_atlas",
      "pos": {
       "x": 90.0,
       "y": 230.91
@@ -2758,6 +2800,15 @@
       {
        "script": [
         {
+         "pose": {
+          "name": "photograph",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.3
+        },
+        {
          "fade": {
           "to": 0.9,
           "duration": 0.06,
@@ -2775,7 +2826,7 @@
          }
         },
         {
-         "wait": 0.25
+         "wait": 0.32
         },
         {
          "say": "l6_manifest_reaction"
@@ -2813,7 +2864,7 @@
        "script": [
         {
          "pose": {
-          "name": "retrieve",
+          "name": "restore_manifest",
           "once": true
          }
         },
@@ -2872,7 +2923,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [
@@ -3110,7 +3161,7 @@
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
+   "hero_outfit": "rose_hospital",
    "lighting": {
     "ambient": "#c7cdd9",
     "sources": [

@@ -279,7 +279,7 @@ def clinic(id_, name, width, depth, spawns, props, exits, *, triggers=(), npcs=(
         "id": id_, "name": name, "style": {"d": "kit", "grid": [len(level6["rooms"]), 1]},
         "size": {"w": J(width), "h": 360}, "floor": {"top": 190, "bottom": FY(depth)},
         "camera": cam("follow", 2, width, 104, depth),
-        "hero_outfit": "hospital_placeholder",
+        "hero_outfit": "rose_hospital",
         "lighting": {"ambient": ambient, "sources": [
             light(f"pool_{x}", x, 32, 79, 135, "#e3ebff", .38) for x in range(70, width, 150)]},
         "background": [bg("clinic_wall_tile", 0, atlas=A5, repeat_x=True),
@@ -316,12 +316,12 @@ def adaptation(id_, title, lines, speakers=SP6):
 
 
 reception = shared(L5.lobby, "lb")
-reception.update(hero_outfit="hospital_placeholder", npcs=[
+reception.update(hero_outfit="rose_hospital", npcs=[
     npc("receptionist", "receptionist", 214, 4, "Receptionist", "right"),
     npc("admission_guard", "receptionist", 383, 9, "Security", "left", barks=["Staff entrance is through here."]),
 ], triggers=[
     beat("pass_scan", (324, 10, 374, 48), [{"script": [
-        say("l6_admission"), {"set_flag": "l6_admitted"},
+        {"pose": {"name": "staff_pass", "once": True}}, {"wait": .75}, say("l6_admission"), {"set_flag": "l6_admitted"},
         {"objective": "Find the admittance records."}, {"checkpoint": True}
     ]}], ALL({"has_item": STAFF_PASS}, NF("l6_admitted")), label="Present staff pass")
 ], exits=[
@@ -386,18 +386,21 @@ clinic("hospital_supply", "Hospital supply room", 224, 76, {"corridor": (111, 53
           for key, x in (("a", 48), ("b", 176))]],
        [door("supply_exit", (89, 59, 136, 76), "records_corridor", "supply", "Records corridor")],
        triggers=[beat(f"take_vial_{key}", (x-19, 19, x+19, 43), [
-           {"give_item": {"id": "ichor_vial", "reward": f"l6_vial_{key}"}}, {"set_flag": f"l6_vial_{key}"}
+           {"give_item": {"id": "ichor_vial", "reward": f"l6_vial_{key}"}},
+           {"set_flag": f"l6_vial_{key}"}, ANIM("take_vial", True)
        ], NF(f"l6_vial_{key}"), label="Take ichor vial") for key, x in (("a", 48), ("b", 176))])
 
+RECORDS = "level6_records_atlas"
 clinic("admittance_records", "Admittance Records", 268, 111, {"corridor": (132, 88)},
        [L5.deco("records_exit_art", "clinic_door", 132, 108),
         L5.deco("older_files", "clinic_cabinet", 30, 25),
-        L5.deco("recent_files", "clinic_drawers", 223, 22),
+        L5.deco("recent_files", "records_cabinet_closed", 223, 22, atlas=RECORDS, states=[
+            {"if": ALL(F("l6_manifest"), NF("l6_restored")), "sprite": "records_cabinet_missing"}]),
         L5.deco("clerk_desk", "clinic_desk_workstation", 132, 16),
-        L5.deco("clerk_lamp", "desk_lamp_on", 161, 16, atlas=L5.AI, elev=J(23)),
-        L5.deco("manifest", "med_clipboard", 132, 58, elev=J(24),
+        L5.deco("clerk_lamp", "records_lamp_on", 161, 16, atlas=RECORDS, elev=J(23)),
+        L5.deco("manifest", "records_manifest_spread", 132, 58, atlas=RECORDS, on_top={"of": "manifest_table", "x": J(8), "inset": J(13)},
                 **{"if": ALL(F("l6_manifest"), NF("l6_restored"))}),
-        L5.furn("manifest_table", "clinic_side_table", 132, 60, (112, 43, 154, 60), 24),
+        L5.furn("manifest_table", "records_inspection_table", 132, 60, (112, 43, 154, 60), 24, atlas=RECORDS),
         L5.wall("noticeboard", "clinic_poster_protocols", 181, 50)],
        [door("records_exit", (108, 90, 156, 111), "records_corridor", "records", "Records corridor")],
        triggers=[
@@ -407,12 +410,13 @@ clinic("admittance_records", "Admittance Records", 268, 111, {"corridor": (132, 
                {"set_flag": "l6_manifest"}, {"objective": "Photograph the manifest and restore the records."}
            ]}], NF("l6_manifest"), label="Lay out manifest"),
            beat("photograph", (104, 68, 164, 84), [{"script": [
+               {"pose": {"name": "photograph", "once": True}}, {"wait": .3},
                {"fade": {"to": .9, "duration": .06, "color": "#ffffff"}}, {"wait": .1},
-               {"fade": {"to": 0, "duration": .24, "color": "#ffffff"}}, {"wait": .25}, say("l6_manifest_reaction"),
+               {"fade": {"to": 0, "duration": .24, "color": "#ffffff"}}, {"wait": .32}, say("l6_manifest_reaction"),
                {"set_flag": "l6_photographed"}
            ]}], ALL(F("l6_manifest"), NF("l6_photographed")), label="Photograph manifest"),
            beat("restore_manifest", (201, 18, 246, 48), [{"script": [
-               {"pose": {"name": "retrieve", "once": True}}, {"wait": .55},
+               {"pose": {"name": "restore_manifest", "once": True}}, {"wait": .55},
                {"set_flag": "l6_restored"}, thought("First target down. One more to go. The second repository is upstairs."),
                {"objective": "Reach the stairs."}, {"checkpoint": True}
            ]}], ALL(F("l6_photographed"), NF("l6_restored")), label="Replace papers and close drawer")
@@ -464,7 +468,7 @@ awakening = {
     "summary": "Evan wakes in the dark hospital subject room.",
     "player": {"party": ["evan"], "roster": "main", "start_room": "hospital_subject_room",
                "start_spawn": "awake", "disabled": ["attack", "offense", "board", "dash", "powers"]},
-    "goal": None, "rooms": [level6["rooms"].pop()],
+    "goal": None, "rooms": [dict(level6["rooms"].pop(), hero_outfit="hospital_placeholder")],
     "end": {"title": "Development boundary", "text": "The hospital escape begins in a later slice."},
 }
 adaptation("l6_evan_wakes", "Evan wakes", [
@@ -475,7 +479,7 @@ AWAKE_DLG = [L6_DLG.pop()]
 level6.update(title="Level 6: Infiltration",
               summary="Rose uses the staff pass to enter the hospital, photographs the admittance manifest, and reaches the stairs.",
               end={"title": "Infiltration complete", "text": "Rose reaches the stairs."},
-              notes="Hospital route through the stairwell. Dialogue, hospital outfits, poses and stealth timing are provisional.")
+              notes="Hospital route through the stairwell with Rose’s disguise and records props. Dialogue and stealth timing are provisional.")
 
 
 def write(path, obj):
@@ -501,7 +505,7 @@ def main():
           "first_level": "interlude_01_blue_rose", "sprites": None, "default_dialogue": None, "default_bark": None})
     write(ROOT / f'content/items/{STAFF_PASS}.item.json', ITEM)
     fp = ROOT / 'content/flags.json'
-    fl = json.loads(fp.read_text())
+    fl = json.loads(fp.read_text(encoding="utf-8"))
     fl['flags'] = [f for f in fl['flags'] if not f['id'].startswith(('int_', 'l6_'))] + [{"id": i, "set_in": s, "meaning": m} for i, s, m in FLAGS]
     fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(f"interlude_01_blue_rose: {len(interlude['rooms'])} rooms, {len(INT_DLG)} dialogue; level6_infiltration: {len(level6['rooms'])} rooms, "

@@ -35,6 +35,7 @@
   ok('Evan/Alex inventory and marks stashed untouched; Rose starts with her own (empty)', S.inv.length === 0 && S.marks === 0 && JSON.stringify(S.rosters.main.inv) === JSON.stringify(boys.inv) && S.rosters.main.marks === 37, { inv: S.inv, rosters: S.rosters });
   ok('cinematic level: HUD hidden, no attacks/powers/dash/board', LEVELS.interlude.cine && ['attack', 'offense', 'powers', 'dash', 'board'].every(k => S.dis.has(k)));
 
+  ok('Blue Rose uses Rose’s original atlas', heroSpriteKey() === 'rose');
   // ---------------------------------------------------------------- 2. the interlude plays once, verbatim, without control
   said.length = 0; let x0 = null, minFade = 1, shots = new Set(), poses = new Set(), phoneShown = 0, durranActor = false, maxPhones = 0, moved = false;
   const fin = finish; let ends = 0, handTo = null; finish = function () { ends++; handTo = S.nextLevel; return fin.apply(this, arguments); };
@@ -100,6 +101,23 @@
     press('dead_drop'); settle(); ok('after reload the drop cannot grant again', passes() === 1); }
   press('hospital_doors'); settle();
   ok('hospital doors lead to the shared reception with the pass', rk === 'research_lobby' && passes() === 1 && running);
+  ok('hospital reception selects Rose’s hospital atlas', heroSpriteKey() === 'rose_hospital');
+  const atlas = SPR.rose_hospital;
+  const heroDraws = sequence => {
+    const drawImage = ctx.drawImage, saved = p.pose, images = new Set();
+    ctx.drawImage = function (im, ...args) { images.add(im); return drawImage.call(this, im, ...args); };
+    try {
+      const fps = META.rose_hospital.fps[sequence] || 7;
+      for (let i = 0; i < META.rose_hospital.anims[sequence].length; i++) {
+        p.pose = { n: sequence, t: (i + .1) / fps, once: true };
+        drawHero();
+      }
+    } finally { ctx.drawImage = drawImage; p.pose = saved; }
+    return META.rose_hospital.anims[sequence].every(key => atlas[key].some(canvas => images.has(canvas)));
+  };
+  ok('hospital interaction and Lockpick frames draw at engine scale',
+    ['staff_pass', 'retrieve', 'photograph', 'restore_manifest', 'take_vial',
+      'lockpick_ready', 'lockpick_loop', 'lockpick_recover'].every(heroDraws));
   const lobby = LEVELS.study.rooms.research_lobby;
   ok('reception matches Level 5 geometry', JSON.stringify(room.cam) === JSON.stringify(lobby.cam) &&
     JSON.stringify(room.props.filter(p => p.id !== "pass_scanner").map(p => p.id)) === JSON.stringify(lobby.props.map(p => p.id)));
@@ -126,13 +144,25 @@
   const checkpoint = readSave();
   const vialQty = inv => { const item = inv?.find(i => i.id === 'ichor_vial'); return item ? item.qty || 1 : 0; };
   const finishRoute = () => {
-    useDoor('records_entry'); press('find_manifest'); settle(); press('photograph'); settle();
+    useDoor('records_entry');
+    const cabinet = room.props.find(P => P.id === 'recent_files'), papers = room.props.find(P => P.id === 'manifest');
+    ok('records start closed with the table clear', propSprite(cabinet) === 'records_cabinet_closed' && !cond(papers.cond));
+    press('find_manifest'); settle();
+    ok('laying out the manifest opens the matching cabinet and reveals the papers',
+      propSprite(cabinet) === 'records_cabinet_missing' && cond(papers.cond) &&
+      HF(propSprite(cabinet)).w === HF(cabinet.env).w && HF(propSprite(cabinet)).h === HF(cabinet.env).h);
+    press('photograph'); settle();
     const onlyPhotographed = S.flags.l6_photographed && !S.flags.l6_restored;
     press('restore_manifest'); settle();
+    ok('restoring the records closes the cabinet and clears the table',
+      propSprite(cabinet) === 'records_cabinet_closed' && !cond(papers.cond));
     return onlyPhotographed;
   };
   useDoor('supply_lock'); tick(120); useDoor('supply_lock');
   ok('optional supply lock uses Lockpick', rk === 'hospital_supply' && S.flags.l6_supply_open);
+  ok('supply uses the hospital outfit and only the existing prop art',
+    heroSpriteKey() === 'rose_hospital' && room.props.filter(P => P.env === 'red_vial').length === 2 &&
+    !room.props.some(P => P.env?.startsWith('records_')));
   press('take_vial_a'); press('take_vial_a');
   ok('first vial is independently collectible only once', vialQty(S.inv) === 1 && S.flags.l6_vial_a && !S.flags.l6_vial_b);
   press('take_vial_b');
