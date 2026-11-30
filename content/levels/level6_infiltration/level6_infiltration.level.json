@@ -2631,7 +2631,14 @@
        "if": {
         "all": [
          {
-          "flag": "l6_manifest"
+          "any": [
+           {
+            "flag": "l6_manifest_carried"
+           },
+           {
+            "flag": "l6_manifest"
+           }
+          ]
          },
          {
           "not_flag": "l6_restored"
@@ -2744,9 +2751,16 @@
      "on": "interact",
      "once": true,
      "if": {
-      "not_flag": "l6_manifest"
+      "all": [
+       {
+        "not_flag": "l6_manifest_carried"
+       },
+       {
+        "not_flag": "l6_manifest"
+       }
+      ]
      },
-     "label": "Lay out manifest",
+     "label": "Take manifest",
      "effects": [
       {
        "script": [
@@ -2766,22 +2780,55 @@
          }
         },
         {
-         "set_flag": "l6_manifest"
+         "set_flag": "l6_manifest_carried"
         },
         {
-         "objective": "Photograph the manifest and restore the records."
+         "objective": "Lay out the manifest on the center table."
         }
        ]
       }
      ]
     },
     {
+     "id": "lay_out_manifest",
+     "area": {
+      "x": 62.73,
+      "y": 215.91,
+      "w": 55.91,
+      "h": 31.36
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l6_manifest_carried"
+       },
+       {
+        "not_flag": "l6_manifest"
+       }
+      ]
+     },
+     "label": "Lay out manifest",
+     "effects": [
+      {
+       "set_flag": "l6_manifest"
+      },
+      {
+       "clear_flag": "l6_manifest_carried"
+      },
+      {
+       "objective": "Photograph the manifest at the table."
+      }
+     ]
+    },
+    {
      "id": "photograph",
      "area": {
-      "x": 70.91,
-      "y": 236.36,
-      "w": 40.91,
-      "h": 10.91
+      "x": 62.73,
+      "y": 215.91,
+      "w": 55.91,
+      "h": 31.36
      },
      "on": "interact",
      "once": true,
@@ -2833,6 +2880,9 @@
         },
         {
          "set_flag": "l6_photographed"
+        },
+        {
+         "objective": "Return the manifest to the recent arrivals drawer."
         }
        ]
       }

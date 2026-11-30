@@ -253,6 +253,7 @@ FLAGS = [("int_blue_rose_done", "interlude_01_blue_rose", "Interlude I (Durran's
              ("admitted", "The guard accepted Rose's pass"),
              ("service_open", "The service door is unlocked"),
              ("supply_open", "The supply room is unlocked"),
+             ("manifest_carried", "Rose took the manifest from the drawer and has not laid it out yet"),
              ("manifest", "Rose laid the manifest on the table"),
              ("photographed", "Rose photographed the manifest"),
              ("restored", "Rose replaced the manifest and closed the drawer"),
@@ -391,11 +392,15 @@ clinic("hospital_supply", "Hospital supply room", 224, 76, {"corridor": (111, 53
        ], NF(f"l6_vial_{key}"), label="Take ichor vial") for key, x in (("a", 48), ("b", 176))])
 
 RECORDS = "level6_records_atlas"
+# Use the same approach area for both table actions. It extends around the sides
+# and past the front edge of the solid table footprint.
+MANIFEST_TABLE_AREA = (92, 38, 174, 84)
 clinic("admittance_records", "Admittance Records", 268, 111, {"corridor": (132, 88)},
        [L5.deco("records_exit_art", "clinic_door", 132, 108),
         L5.deco("older_files", "clinic_cabinet", 30, 25),
         L5.deco("recent_files", "records_cabinet_closed", 223, 22, atlas=RECORDS, states=[
-            {"if": ALL(F("l6_manifest"), NF("l6_restored")), "sprite": "records_cabinet_missing"}]),
+            {"if": ALL({"any": [F("l6_manifest_carried"), F("l6_manifest")]}, NF("l6_restored")),
+             "sprite": "records_cabinet_missing"}]),
         L5.deco("clerk_desk", "clinic_desk_workstation", 132, 16),
         L5.deco("clerk_lamp", "records_lamp_on", 161, 16, atlas=RECORDS, elev=J(23)),
         L5.deco("manifest", "records_manifest_spread", 132, 58, atlas=RECORDS, on_top={"of": "manifest_table", "x": J(8), "inset": J(13)},
@@ -407,13 +412,17 @@ clinic("admittance_records", "Admittance Records", 268, 111, {"corridor": (132, 
            beat("find_manifest", (201, 18, 246, 48), [{"script": [
                {"pose": {"name": "retrieve", "once": True}}, {"wait": .55},
                thought("Recent arrivals. I'll lay the manifest out on the table."),
-               {"set_flag": "l6_manifest"}, {"objective": "Photograph the manifest and restore the records."}
-           ]}], NF("l6_manifest"), label="Lay out manifest"),
-           beat("photograph", (104, 68, 164, 84), [{"script": [
+               {"set_flag": "l6_manifest_carried"}, {"objective": "Lay out the manifest on the center table."}
+           ]}], ALL(NF("l6_manifest_carried"), NF("l6_manifest")), label="Take manifest"),
+           beat("lay_out_manifest", MANIFEST_TABLE_AREA, [
+               {"set_flag": "l6_manifest"}, {"clear_flag": "l6_manifest_carried"},
+               {"objective": "Photograph the manifest at the table."}
+           ], ALL(F("l6_manifest_carried"), NF("l6_manifest")), label="Lay out manifest"),
+           beat("photograph", MANIFEST_TABLE_AREA, [{"script": [
                {"pose": {"name": "photograph", "once": True}}, {"wait": .3},
                {"fade": {"to": .9, "duration": .06, "color": "#ffffff"}}, {"wait": .1},
                {"fade": {"to": 0, "duration": .24, "color": "#ffffff"}}, {"wait": .32}, say("l6_manifest_reaction"),
-               {"set_flag": "l6_photographed"}
+               {"set_flag": "l6_photographed"}, {"objective": "Return the manifest to the recent arrivals drawer."}
            ]}], ALL(F("l6_manifest"), NF("l6_photographed")), label="Photograph manifest"),
            beat("restore_manifest", (201, 18, 246, 48), [{"script": [
                {"pose": {"name": "restore_manifest", "once": True}}, {"wait": .55},
