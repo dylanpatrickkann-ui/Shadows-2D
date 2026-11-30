@@ -19,7 +19,7 @@
   // 1. rooms without lighting config: no pass, descriptive strings ignored
   {
     const bad = [];
-    for (const lv of ['errand', 'breakfast', 'arkham', 'party']) { HERO = lv === 'party' ? 'alex' : 'evan'; begin(lv); for (const k in ROOMS) { enter(k); draw(); if (room.lightCfg || V.lit) bad.push(k); } }
+    for (const lv of ['errand', 'breakfast', 'arkham']) { HERO = 'evan'; begin(lv); for (const k in ROOMS) { enter(k); draw(); if (room.lightCfg || V.lit) bad.push(k); } }
     ok('existing rooms: no lighting pass', !bad.length, bad);
     HERO = 'evan'; begin('breakfast');
     ok('"lighting" description strings (diner) change nothing', typeof room.lightCfg === 'object' && room.lightCfg === null, room.lightCfg);

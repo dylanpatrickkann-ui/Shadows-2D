@@ -7,15 +7,15 @@ Usage:
   python tests/regression/harness.py run                                # build current, compare to baseline.json,
                                                                         # then run the v4 acceptance probes
 
-How it works: copies the page to a temp file, injects a test-only hook
+How it works: serves the page from a mocked test URL, injects a test-only hook
 (window.__ev = s => eval(s)) inside the engine's block scope, seeds Math.random, blocks network,
 then evaluates probe.js (and v4_acceptance.js, level3.js, ..., level5_systems.js, menu.js) in headless Chrome. The shipped build is untouched.
 """
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
+from shutil import which
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -31,26 +31,25 @@ def run_probes(html_path, probes):
         raise SystemExit(f"hook anchor not found exactly once in {html_path}")
     src = src.replace(ANCHOR, ANCHOR + HOOK)
     errors, results = [], {}
-    with tempfile.TemporaryDirectory() as td:
-        page_path = Path(td) / "index.html"
-        page_path.write_text(src, encoding="utf-8")
-        with sync_playwright() as pw:
-            br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE", "/usr/bin/google-chrome"), args=["--no-sandbox"])
-            page = br.new_page()
-            page.route("http*://**", lambda r: r.abort())
-            page.add_init_script(SEED)
-            page.on("pageerror", lambda e: errors.append(str(e)))
-            page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
-            page.goto(page_path.as_uri())
-            page.wait_for_function("typeof window.__ev==='function'")
-            page.wait_for_timeout(800)  # let embedded atlases decode
-            for name in probes:
-                code = (HERE / name).read_text(encoding="utf-8")
-                try:
-                    results[name] = page.evaluate("c=>window.__ev(c)", code)
-                except Exception as e:  # report, keep going
-                    results[name] = {"_error": str(e).splitlines()[0]}
-            br.close()
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"), args=["--no-sandbox"])
+        page = br.new_page()
+        page.route("http*://**", lambda r: r.abort())
+        page.add_init_script(SEED)
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
+        url = "http://study.test/prototype/index.html"
+        page.route(url, lambda r: r.fulfill(status=200, content_type="text/html", body=src))
+        page.goto(url, timeout=90_000)
+        page.wait_for_function("typeof window.__ev==='function'")
+        page.wait_for_timeout(800)  # let embedded atlases decode
+        for name in probes:
+            code = (HERE / name).read_text(encoding="utf-8")
+            try:
+                results[name] = page.evaluate("c=>window.__ev(c)", code)
+            except Exception as e:  # report, keep going
+                results[name] = {"_error": str(e).splitlines()[0]}
+        br.close()
     errors = [e for e in errors if "net::ERR" not in e and "Failed to load resource" not in e]
     return {"probes": results, "page_errors": errors}
 
@@ -91,7 +90,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "level6.js", "utilities.js", "utilities_batch2.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "prologue.js", "level6.js", "utilities.js", "utilities_batch2.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -126,7 +125,7 @@ def main():
             for c in l3["checks"]:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
-    for probe, label in (("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("level6.js", "Interlude I + Level 6 opening")):
+    for probe, label in (("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("prologue.js", "Prologue visual rebuild"), ("level6.js", "Interlude I + Level 6 opening")):
         cam = new["probes"].get(probe)
         if cam is None:
             continue
