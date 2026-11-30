@@ -25,7 +25,7 @@ The existing station and medical plaza precede admission and retain their shared
 
 ## Physical arrangement and sightlines
 
-Admission feeds into the southern end of a staff corridor. Break room opens west from it; the service vestibule lies at the northern end. Past the vestibule, the records corridor runs east–west: optional supply room opens south near the entrance; first records room sits at its west end; cross corridor is at its east end. Stairs are reached from the far end of the cross corridor.
+Admission feeds into the southern end of a staff corridor. Break room opens west from it; the service vestibule lies at the northern end. Past the vestibule, the records corridor runs east–west: optional supply room opens south near the entrance; first records room sits at its west end; cross corridor branches north near the middle. Stairs are reached from the far end of the cross corridor.
 
 Make the corridors bend between patrol spaces. Doors and actual wall corners provide occlusion; decorative screens do not block sight unless explicitly given matching collision/visibility geometry. Each doorway should have a safe place to observe before stepping out. No surveillance or guard inside the first records room.
 
@@ -51,7 +51,7 @@ Rose can inspect the locked door before committing. No new utility or exact inpu
 
 ### Records corridor — first stealth application
 
-One patrolling security NPC walks between the service junction and the cross-corridor end. The patrol's turn and pauses are visible from the vestibule. Recesses and solid corners provide readable cover. Travel toward the first records room during the opening.
+One patrolling security NPC walks east–west between the records-room end and the eastern end of the hall, pausing and turning at each end. The patrol's turn and pauses are visible from the vestibule. Recesses and solid corners provide readable cover. Travel toward the first records room during the opening.
 
 Supply-room entrance is in a recessed pocket near the vestibule, off the patrol's direct sightline. Players can step back into safety before trying its lock. It exercises timing their approach and returning to cover without making the lock action a surprise detection trap.
 
@@ -94,9 +94,9 @@ No required clue, key, objective flag or exclusive resource. No extra exit or se
 
 Off the records corridor, after the required Lockpick lesson. Same compatible lock presentation and cancellation rules, now approached in a patrol-controlled space. Once inside it is safe, with no surprise occupant.
 
-Contents: shelves, linen, sealed medical cartons, spare routine equipment and a maintenance checklist. Optional inspection can reveal ordinary machinery upkeep, not a new Project revelation.
+Author-confirmed contents: two collectible ichor vials. Build the entire optional supply room solely from existing pre-generated assets, including existing ichor item art. Use available shelves, cabinets and equipment; omit any proposed linen, cartons or checklist that would require new art. No bespoke room art or animations.
 
-Reward: practice, environmental detail and a safe place to pause. No required key, pass, upgrade or inventory reward. If a tangible reward is added later, use an approved existing item and balance it separately; none is established here. Door remains open after successful unlock and across reload according to normal persistent state.
+Rose collects each vial independently and gives the collected vials to Evan later. Use the existing ichor-vial item definition, not a duplicate item or new restoration value. The exact later handoff beat remains to be placed. Track each pickup and subsequent transfer so none duplicates on reload, scene replay or party changes. If Rose collects only one, transfer one; if neither, transfer none. Preserve pending pickups in Rose's story-party state through the cut to Evan, remove transferred quantities from Rose and add them to Evan once. Do not grant free replacements or transfer unrelated inventory. Door remains open after successful unlock according to normal persistent state. Both pickups and the room remain optional.
 
 ## Objectives and progression
 
@@ -119,13 +119,13 @@ Both optional rooms are safe when entered. Final route must remain possible if b
 
 ## Asset reuse and additions
 
-Reuse existing clinic walls/floors/doors, desks, shelves, cabinets, staff, lights and signs where visually suitable. Reuse approved Rose art for extraction candidates, but hospital movement needs her lab-coat outfit rather than crimson captain coat. Break-room furniture can use general interiors. Supply room uses existing cabinet/shelf props and simple cartons/linen.
+Reuse existing clinic walls/floors/doors, desks, shelves, cabinets, staff, lights and signs where visually suitable. Reuse approved Rose art for extraction candidates, but hospital movement needs her lab-coat outfit rather than crimson captain coat. Break-room furniture can use general interiors. Supply room uses existing pre-generated assets only, including its two ichor-vial pickups. No new art may be commissioned for it.
 
 Needed scene-specific assets or checks:
 - Rose lab-coat locomotion, photographing and appropriate Lockpick poses.
 - Camera prop; manifest/papers; open/closed filing cabinet states.
 - ID scanner, contextual compatible-lock marker, records/stair signage.
-- Break-room kitchenette pieces and supply-room dressing, audited before commissioning.
+- Break-room kitchenette pieces: check existing inventory first. Supply-room dressing must be chosen exclusively from existing assets.
 - Patrol actor locomotion and clear facing/attention states.
 - Stairwell entrance/landing and final transition framing.
 
@@ -139,5 +139,59 @@ Do not create additional optional rooms or a second-floor map in this package.
 - First records room stays unguarded and unlocked.
 - Photograph and restoration both required for final transition.
 - Stairs can be found early without allowing the records objective to be bypassed.
-- No mandatory combat, optional Art, consumable or optional-room reward.
+- No mandatory combat or required optional Art; progression never depends on the optional ichor reward.
+- Test collecting zero, one or two vials, saving/reloading, detection recovery, roster switching and the later one-time transfer to Evan without duplication or loss.
 - Test lock cancel/retry, unlock persistence, patrol sightlines, checkpoint reload, records interaction repetition, early stairs visit and one-time Evan transition.
+
+## Consolidated room layouts
+
+These layouts record the subsequent room-by-room discussion. Staff-corridor visual mockup was approved by the author in conversation; exact coordinates, patrol durations and camera zoom remain unset. No executable level file changed.
+
+### Room 1 — reuse study reception
+
+Reuse the study-intake entrance/reception geometry, prop positions, decoration and source layout. Use shared construction rather than maintaining a second geometry master. Rose has scene-specific dialogue, NPC activity, objective and staff-corridor exit. Guard/scanner is beside the staff access; pass is accepted without a bypass puzzle. Existing receptionist and waiting-patient actors can provide sparse background activity. Public intake remains background or a nonprogressing route.
+
+### Room 2 — approved staff corridor
+
+Compact L shape: reception entrance at bottom of vertical leg; optional break-room door/window on left near entry; corridor turns right at top; locked service door in safe recessed alcove at far right. Noticeboard, sanitizer and linen trolley dress the route. Use hospital kit walls/floors and restrained Art Deco fittings. One background nurse may move near the break room; no hostile patrol watches the lesson. Strong landmarks are the break-room doorway and Admittance Records sign. The vestibule is part of this room, not another optional room.
+
+### Room 3 — records corridor
+
+Horizontal hall. Service-door entry at lower right behind a solid return wall, creating a safe observation pocket. Locked optional supply-room door is recessed in the lower wall near this entrance. Unlocked Admittance Records door sits at far left. Open branch toward stairs leaves the upper wall near the middle.
+
+One guard patrols between the west and east ends with visible pauses/turns. A deep alcove with solid side walls midway along the upper wall provides the intermediate safe position; a filing cart decorates it but does not itself define cover. Only the entrance, supply-room door and records-room door are interactive doors. Other cabinets are dressing. Route to the records room and return to the stairward branch reuse this space.
+
+### Room 4 — first records room
+
+Small rectangle entered from bottom wall. Filing cabinets line both side walls; inspection table centered, with walking clearance on both sides; clerk's desk against rear wall with shaded lamp, clock and noticeboard. Older records left; recent arrivals in marked right-rear drawer. No guard, lock, loot or secret exit.
+
+Sequence: find manifest → lay out and photograph at table → react to casualty rate and throughput → return every page and close drawer → decide to investigate upstairs. Document restoration completes the objective. Dim ambient corridor light and table lamp; a brief camera flash reveals the room. No invented casualty figures.
+
+### Room 5 — final dogleg corridor
+
+Entrance at bottom leads north into a safe observation pocket. Corridor turns right around a solid wall; halfway across the horizontal leg a deep, solid-sided wall recess creates a second safe waiting position. At far right, the route turns upward into the stairwell entrance. The stair sign is visible from the first turn.
+
+One guard stands in a shallow work bay against the upper wall of the horizontal leg, short of the stairward turn. Their cycle is observable: check workstation facing away → turn to watch corridor → return to workstation. Rose waits at entry, crosses to the middle recess during an opening, observes again, then passes to the stair door during the next opening. Solid corners shield both waiting positions from the watching pose. Establish clear line of sight in gameplay geometry; a trolley near the workstation is decoration, not required cover.
+
+No additional lock, camera, puzzle, combat or second patrol in this room. Final lesson tests observation and movement. Do not require running, a consumable, optional loot or a new utility. Choose timings during implementation so each crossing has a reliable opening with ordinary movement.
+
+Before the records objective is complete, inspectable stair access produces a reminder and returns control without ending the level. Do not require repeatedly completing this challenge just to discover the objective gate: show the objective clearly at the branch.
+
+### Room 6 — stairwell landing
+
+Small safe landing past the guard's sightline. Door behind Rose, stairs continuing upward at rear, plain wall, handrail, floor number and modest light. No loot, optional door or additional challenge. When the records are photographed and restored, stepping fully onto the landing triggers the one-time completion and fade. Do not trigger from outside the door or while still exposed to the guard.
+
+Cut to Evan waking in the subject room. Preserve Rose's optional vial pickups for the later authored handoff; do not transfer them automatically at this cut. The second repository upstairs is never entered in this level.
+
+### Optional interiors
+
+Break room: one compact table/chairs and kitchenette, visible through corridor window; unlocked, calm and skippable. Supply room: compact shelves/cabinets assembled only from existing art; two separately collectible vials placed visibly on reachable storage surfaces with standard item prompts. No hidden third room.
+
+## Final approach acceptance additions
+
+- Both waiting pockets truly occlude the guard's watching direction; no decorative-only concealment.
+- Guard cycle readable from safety; each segment traversable without special movement.
+- Return from a detection checkpoint preserves consistent pickup state and does not duplicate ichor.
+- Optional supply lock remains useful practice without blocking main route.
+- Records restoration gates ending; stair entry fires once from inside safe landing.
+- Evan awakening transition does not erase Rose's pending vial transfer state.
