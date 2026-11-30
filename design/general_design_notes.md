@@ -49,3 +49,68 @@ Approved source: `elysian_progress_mural_sprite_atlas.png` (asset ID `file_00000
 Treat these blue, gold and ivory Art Deco mosaics, stone reliefs, medallions, friezes and decorative borders as a shared Haven civic art library, not New Innsmouth-exclusive scenery. Select and distribute them sparingly where appropriate across medical facilities, universities, research laboratories, government buildings, transit stations, public plazas, schools and industrial institutions. Match each mural's subject to its setting: medicine and care, scientific discovery, education, engineering, industry, transportation, astronomy and Elysian progress. Use them as environmental storytelling reflecting Haven's civic confidence in science, human achievement and progress. Avoid indiscriminate repetition or implying that every decorative symbol represents an established religious or political institution.
 
 Extract independent mural panels and trim modules at appropriate architectural scale; retain neutral base colors and apply existing room ambient and local lighting. Do not treat mosaics as intrinsically emissive. Use reusable asset IDs independent of Level 5.
+
+
+## Opening cinematic — approved direction (2026-11-30)
+
+Status: approved narrative design; artwork, audio and runtime integration pending. This sequence establishes the history before the story, hints ominously at the Project, then narrows to Evan and Alex's ordinary lives and longstanding affection.
+
+### Presentation
+
+Use the established reduced-resolution, pixel-painted background style, with slow pans, layered movement, restrained lighting and small animated details. Move from historical catastrophe and political scale into intimate, everyday character interaction. Keep the Project's nature unexplained; the audience sees a threat the boys do not yet recognize.
+
+### Historical sequence
+
+1. **Elysium before the fall.** A sprawling city of luminous towers, machinery and magick. Smoke begins rising at its edges.
+
+   Narration: “Fifteen years ago, the Great War brought an end to Elysium.”
+
+2. **The destruction.** Imperial banners above shattered streets. Dragons pass through smoke. The city's lights go out district by district.
+
+   Narration: “Its towers fell. Its people scattered. The Empire declared its victory.”
+
+3. **The victorious Empire.** A grand imperial hall. Captured Elysian machinery displayed as trophies; celebrating nobles beneath ancient banners. Convey an Empire resting on its laurels.
+
+   Narration: “And in the years that followed, victory became certainty.”
+
+4. **Haven in hiding.** Clouds drift across an apparently empty sky. A few cyan lights reveal Haven's immense silhouette. Haven hides, rebuilds and bides its time.
+
+   Narration: “But Elysium’s survivors had built a refuge. Hidden beyond the Empire’s reach, Haven waited.”
+
+5. **The Project.** Descend into a sterile corridor: sealed doors, an observation window, red fluid moving through clear tubing beside an occupied bed. The patient remains obscured.
+
+   Narration: “They studied. They rebuilt. And where others had forbidden inquiry, they continued.”
+
+   A monitor registers something impossible. Behind the glass, a second shadow moves while the patient lies still. The monitor gives one last irregular pulse.
+
+   Final narration: “They would be ready for the next war.”
+
+### Transition to Evan and Alex
+
+Cut to black. The monitor's tone becomes an alarm.
+
+**Alex's bedroom:** a hand emerges from tangled blankets and silences it. His skateboard rests beside discarded clothes. His phone lights up with a message from Evan:
+
+- Evan: “You awake?”
+- Alex types: “unfortunately”
+
+Cut to **Evan waiting outside**, checking his phone. Alex finally emerges, pulling on his hoodie. Evan gives him a familiar, unsurprised look.
+
+- Evan: “You said you were ready.”
+- Alex: “I am ready. Look at me. Dressed and everything.”
+
+They head into the morning crowd together. Stay with them briefly, then shift the camera toward a recruitment advertisement:
+
+**PAID RESEARCH PARTICIPANTS WANTED**
+
+The same institutional emblem seen on the laboratory doors appears beneath it. Its final design is pending; do not invent an established faction symbol.
+
+The narration ends with Haven's intentions. The boys enter through their own voices and easy, longstanding affection. The advertisement quietly connects their ordinary day to the secret research.
+
+### Continuity and integration
+
+- Evan is blond. Alex has black hair; preserve the approved character references.
+- Ichor and its associated illumination are red, following the mandatory convention above.
+- Treat the morning scene as an introductory vignette. The existing playable opening remains `prologue_party` (The Party); this cinematic does not replace it or move the study ahead of established story events.
+- The precise time transition from the morning vignette into the party still needs to be authored during integration. Preserve the approved cinematic beats and existing campaign chronology.
+- This update records design only; no cinematic playback, new gameplay flags, runtime IDs or engine effects are implemented here.
