@@ -23,6 +23,7 @@ h1 span{color:var(--rust)}
 canvas{display:block;width:100%;aspect-ratio:960/544;outline:none;touch-action:none}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(12,9,18,.82);text-align:center;padding:20px}
 .ov[hidden]{display:none}
+@media (max-width:640px){.ov{justify-content:safe center;overflow-y:auto;padding:12px}.ov>*{flex-shrink:0}}
 .ov h2{font:700 clamp(24px,4vw,40px)/1.05 Oswald,sans-serif;margin:0}
 .ov p{margin:0;color:var(--dim);max-width:46ch}
 button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:2px solid #4a3a55;border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}
@@ -44,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p>A rough prototype. Start with the party, or skip ahead.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -94,40 +95,72 @@ let STAT,fx=[],pops=[],hitstop=0;
 // ---------- level ----------
 const full=(x,w,h,k)=>({k,x,z:0,w,d:D,h});
 // ---------- Prologue: the party (Alex only) ----------
+// Layout coordinates are native plate pixels. One 2x conversion keeps sprites, furniture
+// footprints and interaction anchors in the same world as the existing prologue systems.
+const PARTY_PLATE_TOP=64,PARTY_PLATE_SCALE=2;
+const partySpot=(x,y)=>({x:x*PARTY_PLATE_SCALE,z:PARTY_PLATE_TOP+y*PARTY_PLATE_SCALE-FT});
 const npc=(id,x,z,name,o={})=>({id,x,z,name,face:-1,y:0,talks:0,...o});
+const partyNpc=(id,x,y,name,o)=>{const at=partySpot(x,y);return npc(id,at.x,at.z,name,o)};
+const partyProp=(env,x,y)=>{const at=partySpot(x,y);return{env,cx:at.x,zf:at.z}};
+const partyBlock=(x,y,w,d)=>({k:'collider',...partySpot(x,y),w:w*PARTY_PLATE_SCALE,d:d*PARTY_PLATE_SCALE,h:90});
+const partyWay=(k,label,x,y,to,at,say)=>({k,label,...partySpot(x,y),to,at:partySpot(...at),say,painted:true});
 const PARTY={
- '0,0':{name:'Unit 4C, living room',d:'apt',spawn:{x:110,z:130},
-   blocks:[{k:'speaker',x:24,z:8,w:46,d:36,h:72},{k:'couch',x:250,z:12,w:180,d:52,h:30},{k:'table',x:300,z:100,w:96,d:36,h:22},{k:'couch',x:690,z:150,w:80,d:48,h:30}],
-   npcs:[npc('ted',470,96,'Ted',{tree:'ted'}),npc('kayla',590,58,'Kayla',{dance:1,lines:["DANCE WITH ME. ...No? Coward.","I love this song. I don't know this song."]}),
-     npc('amy',800,104,'Amy',{lines:["Alex! Did you try the punch? Don't try the punch.","Evan? He was drawing on a napkin. Then he was just... gone."]}),
-     npc('u_cap',190,168,'Guy in a white cap',{lines:["AYYY! ...Sorry. Thought you were someone else."]}),
-     npc('u_girl1',620,150,'Girl on her phone',{dance:1,lines:["...no, he's NOT here. ...ugh. Hold on."]}),
-     npc('u_sleep',150,70,'Guy swaying to nothing',{dance:1,lines:["This is my song. Every song is my song."]}),
-     npc('u_blue',380,168,'Girl with blue hair',{lines:["I came with someone. I don't know where they went either. Solidarity."]}),
-     npc('u_jacket',880,170,'Guy in a white jacket',{lines:["Is it true there's a guy selling stuff in the stairwell? Asking for a friend."]})],
+ '0,0':{name:'Unit 4C, living room',plate:'living_room',native:[483,203],spawn:partySpot(60,153),
+   floor:[119,174],ambient:'#d4bccc',
+   pools:[[102,104,55,'#ffd69e'],[248,112,62,'#a8caff'],[365,119,62,'#bb88ff']],
+   blocks:[partyBlock(78,116,143,15),partyBlock(328,111,78,11),partyBlock(0,157,27,22)],
+   props:[partyProp('backpack',75,164),partyProp('energy_can',385,162),partyProp('liquor_bottle',218,130)],
+   things:[partyWay('door','Walkway',24,144,'2,0',[405,159]),
+     partyWay('door','Kitchen',448,135,'1,0',[67,152])],
+   npcs:[partyNpc('ted',229,137,'Ted',{tree:'ted'}),partyNpc('kayla',336,150,'Kayla',{dance:1,lines:["DANCE WITH ME. ...No? Coward.","I love this song. I don't know this song."]}),
+     partyNpc('amy',286,134,'Amy',{lines:["Alex! Did you try the punch? Don't try the punch.","Evan? He was drawing on a napkin. Then he was just... gone."]}),
+     partyNpc('u_cap',121,145,'Guy in a white cap',{lines:["AYYY! ...Sorry. Thought you were someone else."]}),
+     partyNpc('u_girl1',380,155,'Girl on her phone',{dance:1,lines:["...no, he's NOT here. ...ugh. Hold on."]}),
+     partyNpc('u_sleep',326,119,'Guy swaying to nothing',{dance:1,lines:["This is my song. Every song is my song."]}),
+     partyNpc('u_blue',172,150,'Girl with blue hair',{lines:["I came with someone. I don't know where they went either. Solidarity."]}),
+     partyNpc('u_jacket',413,131,'Guy in a white jacket',{lines:["Is it true there's a guy selling stuff in the stairwell? Asking for a friend."]})],
    intro:[["Alex","...Where'd Evan go? He was right here."],["Alex","Yo. The floor's moving. That's fine. That's normal."],["","Alex is drunk. Find Evan. Talk to people with E, and press I for your pockets."]]},
- '1,0':{name:'Kitchen',d:'kitchen',
-   blocks:[{k:'counter',x:0,z:0,w:560,d:46,h:46},{k:'fridge',x:590,z:0,w:64,d:46,h:124},{k:'counter',x:380,z:128,w:170,d:42,h:46}],
-   npcs:[npc('rob',190,84,'Rob',{lines:["Hold on, I'm texting. ...Okay. What?","Nobody's seen Evan. I asked. I asked like two people."]}),
-     npc('marlowe',290,160,'Marlowe',{lines:["You're swaying, Alex.","Evan was by the window earlier. He kept looking up at the sky."]}),
-     npc('andre',110,170,'Andre',{lines:["Ted's on his fourth. Somebody take his cup.","If you see Evan, tell him he still has my lighter."]}),
-     npc('erik',620,140,'Erik',{tree:'erik'}),
-     npc('u_girl2',780,70,'Girl in a black dress',{lines:["Do you know where the bathroom is? I've been looking for, like, an hour."]}),
-     npc('u_hoodie',880,160,'Girl in a white hoodie',{lines:["The fridge is mostly ice and one lemon. Great party."]})]},
- '2,0':{name:'Fourth-floor walkway',d:'walkway',zr:[10,176],
-   blocks:[{k:'planter',x:450,z:12,w:70,d:34,h:34}],
-   npcs:[npc('amara',300,150,'Amara',{lines:["Out here's the only place you can breathe.","Look at the moon. It's so red tonight."]}),
-     npc('rory',390,118,'Rory',{lines:["Want one? ...No? More for me.","Your boy walked past here a while ago. Went up the stairs, I think."]}),
-     npc('u_bucket',590,90,'Guy with tattoos',{lines:["Whose apartment is this, even?"]}),
-     npc('u_dreads',200,90,'Guy with dreadlocks',{lines:["Haven looks better from up here. Everything does, from far enough away."]}),
-     npc('sketchy',890,64,'Guy in the stairwell',{tree:'sketchy',shade:1})],
-   things:[{k:'stairs',x:720,z:10,to:'2,-1',at:{x:140,z:150},say:'Alex climbs the stairs to the roof, one hand on the wall.'},
-     {k:'note',x:930,z:150,text:["The stairs keep going down to the street.","Alex isn't leaving without Evan."]}]},
- '2,-1':{name:'Roof',d:'roof',zr:[34,200],
-   blocks:[{k:'tank',x:60,z:8,w:110,d:60,h:120},{k:'ac',x:340,z:130,w:64,d:42,h:40},{k:'ledge',x:560,z:8,w:260,d:30,h:26}],
-   npcs:[npc('evan_sit',700,30,'Evan',{tree:'evan',y:26,sit:1,face:1})],
-   things:[{k:'stairs',x:220,z:10,to:'2,0',at:{x:720,z:40},say:'Alex goes back down to the walkway.'}]}
+ '1,0':{name:'Kitchen',plate:'kitchen',native:[484,202],
+   floor:[128,176],ambient:'#d7c5cd',
+   pools:[[28,141,54,'#bd8fff'],[233,121,76,'#ffd09a'],[397,124,57,'#b9dcff']],
+   blocks:[partyBlock(56,117,312,18),partyBlock(375,118,49,18)],
+   things:[partyWay('door','Living room',28,142,'0,0',[421,155]),
+     partyWay('door','Walkway',452,145,'2,0',[399,152])],
+   npcs:[partyNpc('rob',133,140,'Rob',{lines:["Hold on, I'm texting. ...Okay. What?","Nobody's seen Evan. I asked. I asked like two people."]}),
+     partyNpc('marlowe',171,154,'Marlowe',{lines:["You're swaying, Alex.","Evan was by the window earlier. He kept looking up at the sky."]}),
+     partyNpc('andre',244,148,'Andre',{lines:["Ted's on his fourth. Somebody take his cup.","If you see Evan, tell him he still has my lighter."]}),
+     partyNpc('erik',310,151,'Erik',{tree:'erik'}),
+     partyNpc('u_girl2',360,140,'Girl in a black dress',{lines:["Do you know where the bathroom is? I've been looking for, like, an hour."]}),
+     partyNpc('u_hoodie',389,156,'Girl in a white hoodie',{lines:["The fridge is mostly ice and one lemon. Great party."]})]},
+ '2,0':{name:'Fourth-floor walkway',plate:'walkway',native:[472,208],
+   floor:[145,171],ambient:'#bfc9df',
+   pools:[[101,144,53,'#ffd099'],[276,140,57,'#b8a0ff'],[434,143,62,'#ffbf92']],
+   blocks:[partyBlock(0,118,40,37),partyBlock(98,130,193,15),partyBlock(451,143,21,36)],
+   things:[partyWay('stairs','Roof',75,151,'2,-1',[83,162],'Alex climbs the stairs to the roof, one hand on the wall.'),
+     {k:'door',label:'Apartment',...partySpot(433,153),destinations:[
+       {label:'Living room',to:'0,0',at:partySpot(50,160)},
+       {label:'Kitchen',to:'1,0',at:partySpot(424,164)}
+     ],painted:true},
+     {k:'note',...partySpot(27,165),text:["The stairs keep going down to the street.","Alex isn't leaving without Evan."]}],
+   npcs:[partyNpc('amara',191,149,'Amara',{lines:["Out here's the only place you can breathe.","Look at the moon. It's so red tonight."]}),
+     partyNpc('rory',246,155,'Rory',{lines:["Want one? ...No? More for me.","Your boy walked past here a while ago. Went up the stairs, I think."]}),
+     partyNpc('u_bucket',318,159,'Guy with tattoos',{lines:["Whose apartment is this, even?"]}),
+     partyNpc('u_dreads',354,150,'Guy with dreadlocks',{lines:["Haven looks better from up here. Everything does, from far enough away."]}),
+     partyNpc('sketchy',124,151,'Guy in the stairwell',{tree:'sketchy',shade:1})]},
+ '2,-1':{name:'Roof',plate:'roof',native:[472,208],
+   floor:[137,174],ambient:'#becbe4',
+   pools:[[38,141,65,'#ffc492'],[379,125,64,'#b1d8ff']],
+   blocks:[partyBlock(55,118,114,22),partyBlock(0,117,43,36)],
+   npcs:[partyNpc('evan_sit',376,143,'Evan',{tree:'evan',y:42,sit:1,face:1})],
+   things:[partyWay('stairs','Walkway',54,156,'2,0',[101,166],'Alex goes back down to the walkway.')]}
 };
+const PARTY_PLATES={};
+for(const [id,src] of Object.entries({
+  living_room:'@asset:art/source/prologue_party/living_room.png',
+  kitchen:'@asset:art/source/prologue_party/kitchen.png',
+  walkway:'@asset:art/source/prologue_party/walkway.png',
+  roof:'@asset:art/source/prologue_party/roof.png'
+})){const im=new Image();im.src=src;PARTY_PLATES[id]=im}
 const TREES={
  sketchy:{who:'Guy in the stairwell',start:()=>S.ichor?'done':'a',nodes:{
   done:{s:["Already did business. Go back to your party."]},
@@ -2924,6 +2957,16 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
   const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
   ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
 
+for(const R of Object.values(PARTY)){
+  const [w,h]=R.native.map(n=>n*PARTY_PLATE_SCALE);
+  R.w=w;R.zr=R.floor.map(y=>partySpot(0,y).z);
+  R.camCfg={mode:'follow',zoom:1,fill:'#0b0910',b:{x0:0,y0:PARTY_PLATE_TOP,x1:w,y1:PARTY_PLATE_TOP+h}};
+  R.lightCfg=roomLight({lighting:{ambient:R.ambient,sources:R.pools.map(([x,y,r,color],i)=>({
+    id:'pool_'+i,at:{x:x*PARTY_PLATE_SCALE/K,y:FY0+partySpot(0,y).z/K},radius:r*PARTY_PLATE_SCALE/K,
+    color,intensity:.20,aspect:.75
+  }))}},R);
+}
+
 const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true,party:['alex']},
   breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party},
   arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks}};let LEVEL='errand';
@@ -2958,7 +3001,7 @@ function enter(k){rk=k;room=ROOMS[k];if(PC){PC.cues=PC.cues.filter(c=>c.scope!==
 const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
 function say(lines){for(const l of lines)dlg.push({who:sub(l[0]),s:sub(l[1])})}
 function sayText(arr){for(const s of arr)dlg.push({who:'',s:sub(s)})}
-const nb=dx=>{const[a,b]=rk.split(',').map(Number);return ROOMS[(a+dx)+','+b]?(a+dx)+','+b:null};
+const nb=dx=>{if(room.plate)return null;const[a,b]=rk.split(',').map(Number);return ROOMS[(a+dx)+','+b]?(a+dx)+','+b:null};
 const zr=()=>room.zr||[10,D-6];
 
 // ---------- collision ----------
@@ -2977,7 +3020,7 @@ function vents(){return (room.vents||[]).map(v=>{const ph=(t+v.ph)%2.4;return {.
 function things(){return room.things||[]}
 const near=o=>Math.abs(p.x-o.x)<42&&Math.abs(p.z-o.z)<(o.z<20?44:30)&&p.y<40;
 function respawn(msg){Object.assign(p,{x:p.spawn.x,z:p.spawn.z,y:p.spawn.y,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,hurtT:0});toast={t:1.8,s:sub(msg)}}
-function go(o){fade=.5;setTimeout(()=>{},0);p.x=o.at.x;p.z=o.at.z;p.y=0;p.vx=p.vz=0;if(p.board)p.board=false;enter(o.to);toast={t:1.6,s:sub(o.say)}}
+function go(o){fade=.5;setTimeout(()=>{},0);p.x=o.at.x;p.z=o.at.z;p.y=0;p.vx=p.vz=0;if(p.board)p.board=false;enter(o.to);if(room.plate){p.vy=0;p.on=true;p.lurch=null;snapCam()}if(o.say)toast={t:1.6,s:sub(o.say)}}
 const fmt=x=>String(x).replace('{marks}',S.marks+' marks');
 function talkTree(id){enterNode(id,TREES[id].start())}
 function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
@@ -2992,7 +3035,8 @@ function use(){for(const n of npcsHere()){if(!nearNpc(n))continue;if(!n.sit)n.fa
   if(S.atDoor){if(exitLocked(S.atDoor))lockedBark(S.atDoor);else takeExit(S.atDoor);return}
   for(const o of things()){if(!near(o))continue;
   if(o.k==='note')sayText(o.text);
-  if(o.k==='stairs')go(o);
+  if(o.destinations)dlg.push({who:'',s:'Where to?',sel:0,ch:o.destinations.map(d=>[d.label,null,null,true,()=>go(d)])});
+  else if(o.k==='stairs'||o.k==='door')go(o);
   if(o.k==='sign')sayText(o.text);
   if(o.k==='hatch'||o.k==='ladder')go(o);
   if(o.k==='lever'){if(!S.lever){S.lever=S.shutter=true;say([["","Evan hauls the lever down. Far above, a shutter rattles open."]])}else say([["","The lever's down. The shutter's open."]])}
@@ -3199,7 +3243,7 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
         if(e.hp<=0)killEnemy(e)}}}
   if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
-function startDash(dx,dz){if(p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+function startDash(dx,dz){if(S.calm||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 function updDrone(e,dt){
@@ -3469,7 +3513,7 @@ function drawBlock(b){if(b.k==='prop'||b.k==='collider')return;if(FURN[b.k])retu
 function drawPerson(x,y,face,o){ctx.save();ctx.translate(x,y-44);ctx.scale(face*1.25,1.25);ctx.translate(-10,-9);
   ctx.fillStyle='#232a40';ctx.fillRect(4,28,5,16);ctx.fillRect(11,28,5,16);ctx.fillStyle=o.coat;ctx.fillRect(2,13,16,22);ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(2,13,4,22);
   ctx.fillStyle=o.skin;ctx.fillRect(5,2,11,11);ctx.fillStyle='#1a1418';ctx.fillRect(13,6,2,2);ctx.fillStyle=o.hair;ctx.fillRect(3,0,14,4);ctx.fillRect(12,3,8,2);ctx.restore()}
-function drawThing(o){const x=o.x,y=sy(o.z,0);
+function drawThing(o){if(o.painted)return;const x=o.x,y=sy(o.z,0);
   if(o.k==='sign'){ctx.fillStyle='#3a2a20';ctx.fillRect(x-2,y-46,4,46);ctx.fillStyle='#d8c8a8';ctx.fillRect(x-18,y-66,36,24);ctx.fillStyle='#6a5a48';for(let i=0;i<3;i++)ctx.fillRect(x-12,y-60+i*6,24-i*6,2)}
   if(o.k==='lever'){ctx.fillStyle='#4a3a30';ctx.fillRect(x-10,y-18,20,18);ctx.save();ctx.translate(x,y-16);ctx.rotate(S.lever?.7:-.7);ctx.fillStyle='#b89560';ctx.fillRect(-2,-26,4,26);ctx.fillStyle=S.lever?'#6fa06a':'#c4473a';ctx.beginPath();ctx.arc(0,-26,6,0,7);ctx.fill();ctx.restore()}
   if(o.k==='tim'){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y,14,4,0,0,7);ctx.fill();drawPerson(x,y,-1,{coat:'#5a3b2b',hair:'#1e1a18',skin:'#c99a78'})}
@@ -3779,7 +3823,9 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
     ctx.beginPath();ctx.rect(x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0));ctx.clip();ctx.imageSmoothingEnabled=false}
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
-  ctx.drawImage(drawBg(rk),0,0);if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
+  if(room.plate){const im=PARTY_PLATES[room.plate];if(im.naturalWidth)ctx.drawImage(im,0,PARTY_PLATE_TOP,room.w,room.native[1]*PARTY_PLATE_SCALE)}
+  else ctx.drawImage(drawBg(rk),0,0);
+  if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!p.hideBelow&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   const list=[];
@@ -3799,7 +3845,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.restore()}
   for(const q of pops)ui(q.x,sy(q.z,q.y),()=>{ctx.textAlign='center';ctx.font='700 18px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,q.t*2);ctx.fillStyle='#120a16';ctx.fillText(q.txt,q.x+1,sy(q.z,q.y)+1);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,sy(q.z,q.y));ctx.globalAlpha=1});
   for(const n of npcsHere())if(nearNpc(n)&&!dlg.length&&!S.run){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
-  for(const o of things())if(near(o)&&!dlg.length){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y))}
+  for(const o of things())if(near(o)&&!dlg.length){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y,o.label))}
   for(const n of npcsHere())if(n.bub){const by=sy(n.z,0)-(n.sit?78:80);ui(n.x,by,()=>bubble(n.x,by,n.bub.s))}
   if(bcur&&heroBark()){const hx=p.x,hy=sy(p.z,p.y)-80;ui(hx,hy,()=>bubble(hx,hy,bcur.s,'rgba(255,232,206,.97)'))}
   for(const D of [S.atInspect,S.atDoor])if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||!(npcsHere()).some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
@@ -3813,7 +3859,9 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   if(camDbg)drawCamDebug();
   drawUI();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
 const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled hero's barks are speech bubbles over them
-function ePrompt(x,y){ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-12,y-20,24,20);ctx.strokeStyle='#d0703c';ctx.strokeRect(x-11.5,y-19.5,23,19);ctx.fillStyle='#efe6dc';ctx.font='700 14px Barlow, sans-serif';ctx.textAlign='center';ctx.fillText('E',x,y-5)}
+function ePrompt(x,y,label){ctx.font='700 14px Barlow, sans-serif';const text=label?label+'  ·  E':'E',w=label?Math.ceil(ctx.measureText(text).width)+16:24;
+  ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-w/2,y-20,w,20);ctx.strokeStyle='#b89560';ctx.strokeRect(x-w/2+.5,y-19.5,w-1,19);
+  ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(text,x,y-5)}
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars};LEVEL=nx;reset(carry);fade=1;pressed={};return}
@@ -3837,6 +3885,7 @@ function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
+document.getElementById('boot-help').hidden=true;
 }
 
 </script>

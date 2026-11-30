@@ -15,10 +15,11 @@
   // 1. unconfigured rooms keep the old camera exactly
   {
     const bad = [];
-    for (const lv of ['errand', 'breakfast', 'arkham', 'party']) {
-      HERO = lv === 'party' ? 'alex' : 'evan'; begin(lv);
+    for (const lv of ['errand', 'breakfast', 'arkham']) {
+      HERO = 'evan'; begin(lv);
       for (const k in ROOMS) {
         enter(k);
+        if (k === 'diner' && (lv === 'errand' || lv === 'breakfast')) continue; // these two rooms opt in to the Alpha camera
         for (const x of [0, 200, 640, 1200, 2400]) {
           p.x = x; camX = camTarget(); draw();
           const old = Math.max(0, Math.min((room.w || W) - W, x - W / 2));
@@ -29,7 +30,8 @@
     }
     ok('legacy rooms: zoom 1, full canvas, x = old formula, y = 0', !bad.length, bad.slice(0, 3));
   }
-  ok('legacy string "fixed" (diner) is still informational only', (() => { HERO = 'evan'; begin('breakfast'); return room.cam === 'fixed' && room.camCfg === null; })(), null);
+  ok('legacy string "fixed" is still informational only', roomCam({camera: 'fixed'}) === null, null);
+  ok('the furnished diner opts in to the Alpha camera', (() => { HERO = 'evan'; begin('breakfast'); return room.camCfg?.zoom === 2; })(), room.camCfg);
 
   // 2. same inputs -> identical logical results at every zoom (and with no camera at all)
   const script = [['right', 40], ['right+down', 25], ['jump', 1], ['left', 30], ['up', 20], ['use', 1], ['right', 60], ['down', 20], ['jump+left', 1], ['left', 50], ['use', 1]];
