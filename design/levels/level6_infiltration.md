@@ -25,8 +25,8 @@ Rose's initial mission emphasizes observation, preparation and precision. Author
 2. Demonstrate legitimate access through an ordinary staffed area.
 3. Introduce Lockpick in a safe tutorial area using a compatible locked door or container.
 4. Reach the unguarded first records room and photograph the patient manifest; restore papers to their places. Teach applicable game mechanics on the approach, not by placing a permanent guard inside the room.
-5. Rose learns the casualty rate and greater-than-estimated subject throughput; she decides to extend the original mission to the second repository on the same floor. Combine earlier mechanics in this optional-in-her-original-plan but narrative-required escalation.
-6. Resolve the second repository and transition consistently with subsequent on-page events; not yet supplied.
+5. Rose learns the casualty rate and greater-than-estimated subject throughput; she decides to investigate the second repository on the second floor.
+6. Final stealth objective: reach the stairs. Fade out and switch to Evan awakening in the hospital room. The second repository is not reached or searched during Rose's playable section.
 
 The numbered sequence is a tutorial sketch, not a canonical route. The author has invited original gameplay design between the excerpt's established narrative beats. Propose details freely for review, but do not lock new discoveries, combat, rescue, escape or mission consequences without checking downstream continuity.
 
@@ -82,7 +82,7 @@ Source: author-provided passage beginning "Rose tensed as the ID passed beneath 
 - Rose wears a lab coat and carries a camera within its folds. The ID passes beneath a scanner; the guard merely nods, exchanges an anemic greeting, and waves her through. Do not require a bypass puzzle at admission.
 - The primary office and record-keeping center is on floors above and has security she cannot bypass. Do not present this as an achievable alternate route or Lockpick target.
 - First target: less heavily defended admittance and discharge records. Small dark records room, filing cabinets lining both walls, explicitly unguarded. Rose enters as if doing her duties. Finds new arrivals/patient manifest and photographs records. The work takes ten minutes in the novel; gameplay duration/compression is provisional. No actual casualty figures supplied. She is horrified by the casualty rate, and realizes they are processing more test subjects than Durran estimated, suggesting greater desperation and less time than hoped. She replaces every scrap of paper before leaving.
-- "First target down. One more to go." Second repository on the same floor; to her knowledge, contains more detailed reports of initial intake, plus maintenance and material information critical to deciphering Project Seven. Only the first repository was in the original plan. Rose chooses to go further, motivated by saving countless lives. The excerpt ends before she reaches the second repository. No successful collection, capture, rescue, escape or outcome is established here.
+- "First target down. One more to go." Second repository on the second floor; to her knowledge, contains more detailed reports of initial intake, plus maintenance and material information critical to deciphering Project Seven. Only the first repository was in the original plan. Rose chooses to go further, motivated by saving countless lives. The excerpt ends before she reaches the second repository. No successful collection, capture, rescue, escape or outcome is established here.
 
 Adaptation proposals: make the first repository a quiet investigation beat, with cabinet/manifest selection and abstract camera interaction; compress the ten-minute duration through presentation rather than imposing a ten-minute real-time wait. Use the discovered evidence to update the objective to the second repository. Preserve Rose's growing urgency and moral decision. Place Lockpick tutorial and abstract stealth gameplay at suitable game obstacles without contradicting accepted admission, unguarded first room or inaccessible upper floors. No real-world procedural detail needed. Exact dialogue, evidence presentation, challenge locations, timing and alarm rules remain provisional.
 
@@ -98,3 +98,9 @@ jump, dash, interact and utilities stay). Proposed opening lines used as written
 `staff_pass` (proposed, `content/items/staff_pass.item.json`), granted once at `pz_bin`, flag `l6_staff_pass_found`. The hospital
 doors end the slice at a clearly marked development boundary. Lockpick handler and stealth are NOT implemented; engineering
 proposal: `design/levels/level6_lockpick_stealth_proposal.md`. Record: `design/levels/rose_blue_rose_handoff/INTEGRATION.md`.
+
+## Confirmed playable endpoint — author clarification
+
+This section overrides earlier uncertain route and ending notes. Rose enters with the staff pass, reaches the first records room, photographs the manifest, learns the casualty rate and Project throughput, and restores the papers. She decides to investigate the second repository on the second floor. Her final playable objective is **Reach the stairs**; use this approach as the final stealth challenge. On reaching the stairs, fade out and switch to Evan's hospital awakening.
+
+Do not build or search a second repository in this section. Rose later encounters the escaped boys while on her way toward that repository; her intervening movement happens offscreen, and the encounter is presented from Evan's viewpoint during his escape. Do not add a separate playable discovery or rescue ending for Rose. Hospital navigation and specific obstacles remain to be designed. This clarification establishes narrative scope, not completed runtime implementation.
