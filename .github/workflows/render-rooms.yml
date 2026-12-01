@@ -29,6 +29,7 @@ jobs:
           python tools/render_room.py prologue_party '1,0' --guides -o build/room_renders/kitchen.png
           python tools/render_room.py prologue_party '2,0' --spawn from_roof -o build/room_renders/walkway.png
           python tools/render_room.py level1_errand residential_street -o build/room_renders/residential_street.png
+          python tools/render_room.py level1_errand market_row -o build/room_renders/market_row.png
           if python tools/render_room.py prologue_party missing; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
