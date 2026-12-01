@@ -1259,7 +1259,7 @@ function buildLevel(L,opt){const rooms={};
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
@@ -3977,7 +3977,28 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
 function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
   ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
   try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
+// Composite the unchanged seated atlas into the same modular booth used elsewhere.
+// Only Chuck's upper body is sampled; the baked-in chair, legs and small table are excluded.
+function drawChuckInBooth(n,talking){
+  const P=room.props.find(p=>p.id===n.boothProp);if(!P||!PIM.complete)return false;
+  const mode=talking?'seated_talk':'seated_idle',count=talking?3:4;
+  const frame=CHK[mode+(Math.floor(t*(talking?5:.8))%count)];
+  if(!frame)return false;
+  const by=sy(P.zf,P.elev||0),q=PROPR['2_3'],sc=P.m.s||.6;
+  ctx.save();paintedActorLight(n.x,sy(n.z,0)-40);
+  // Frame crop x46..86/y48..82 contains head, shoulders and gesturing arms.
+  // Keep all seven frames on one seat anchor to prevent idle/talk position jumps.
+  ctx.drawImage(frame[0],46,48,40,34,Math.round(P.cx-42),Math.round(by-60),48,41);
+  ctx.restore();
+  // The table apron and near seat edge occlude the lap naturally.
+  const cut=62;
+  ctx.drawImage(PIM,q[0],q[1]+cut,q[2],q[3]-cut,
+    Math.round(P.cx-q[2]*sc/2),Math.round(by-q[3]*sc+cut*sc),
+    Math.round(q[2]*sc),Math.round((q[3]-cut)*sc));
+  return true;
+}
 function drawNpcUnscaled(n){
+  if(n.boothProp&&drawChuckInBooth(n,!!(dlg.length&&dlg[0].who===n.name)))return;
   if(n.resting){const frame=SPR.alex.land0[0];ctx.save();ctx.translate(n.x-23,sy(n.z,14));
     ctx.rotate(Math.PI/2);ctx.drawImage(frame,-AX,-AY);ctx.restore();return}
   let im;const talking=dlg.length&&dlg[0].who===n.name;

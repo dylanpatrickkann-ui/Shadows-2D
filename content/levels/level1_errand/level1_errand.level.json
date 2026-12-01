@@ -2949,6 +2949,26 @@
      },
      "solid": false,
      "label": "breakfast service trolley"
+    },
+    {
+     "id": "diner_chuck_standard_booth",
+     "sprite": "placeholder",
+     "pos": {
+      "x": 610,
+      "y": 255
+     },
+     "label": "empty booth",
+     "w": 116,
+     "h": 75,
+     "solid": true,
+     "height": 30,
+     "footprint": {
+      "x": 552,
+      "y": 239,
+      "w": 116,
+      "h": 16
+     },
+     "depth_offset": -1
     }
    ],
    "npcs": [
@@ -2960,7 +2980,8 @@
       "y": 255
      },
      "anim": "idle",
-     "facing": "left"
+     "facing": "right",
+     "booth_prop": "diner_chuck_standard_booth"
     },
     {
      "id": "diner_customer",
@@ -3146,7 +3167,7 @@
      "kind": "door"
     }
    ],
-   "notes": "Arrival version of the same furnished diner as Level 2. Chuck uses the seated sprite (booth included). Clear aisle and unchanged arrival trigger; camera follows at 2x. No breakfast dialogue here. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions. Busy breakfast pass: six booths, two additional furnished tables, five more seated customers; continuous aisle near y=270 and route to Chuck remain open.",
+   "notes": "Arrival version of the same furnished diner as Level 2. Chuck uses the seated sprite (booth included). Clear aisle and unchanged arrival trigger; camera follows at 2x. No breakfast dialogue here. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions. Busy breakfast pass: six booths, two additional furnished tables, five more seated customers; continuous aisle near y=270 and route to Chuck remain open. Chuck uses the same red booth asset as the other booths; his original seated frames are composited above its bench and behind its table front.",
    "triggers": [
     {
      "id": "l1_reach_booth",
