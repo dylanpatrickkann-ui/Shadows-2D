@@ -182,3 +182,18 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - A room may declare `observer: {npc, range, suspicion_s, recovery_s, patrol | workstation}`. The NPC is a room-local actor. Range and patrol endpoints are logical room coordinates in JSON pixels. A patrol uses `{west, east, travel_s, pause_s}`. A workstation uses `{work_s, watch_s}`. Suspicion drains whenever facing, distance or a tall solid breaks sight. Full suspicion restores the same checkpoint snapshot for flags, inventory and location.
 - `label` on a door or interact trigger names its contextual action. A collider with `art: "hospital_wall"` renders as a solid return wall. `hero_outfit: "hospital_placeholder"` enables a temporary hospital palette. An NPC with `resting: true` uses the temporary reclining Alex sprite.
 - `give_item: {id, reward}` may attach a stable reward identity to a unit in an existing item stack. Inventory entries default to one unit. The optional `qty` number and `rewards` identity list persist in saves and stashed rosters. The Level 6 transfer hook moves only remaining registered supply rewards and needs an authored trigger in a later scene.
+
+## Hospital escape / drone bay additions (2026-12-01; all optional, absent = old behaviour)
+- Painted-plate kit rooms: one `background` entry whose sprite is an actor-free plate from `hospital_escape_kit_atlas` /
+  `machine_room_kit_atlas` (tools/cut_escape_scenes.py), bottom at the floor front. Overlay frames carry `place` (top-left in
+  their plate, engine px); tools/layout_hospital_escape.py turns that into a prop position so the layer lands on the plate's pixels.
+- Room `hero_sprite`: a hero-format atlas that replaces the controlled hero's sprite in that room (hospital corridor/stairwell:
+  `evan_alex_hospital`, Evan supporting Alex). Room `hero_scene`: the cast actor whose anims serve script `pose` steps there
+  (default `<hero>_scene`). Room `hide_hero: true`: the hero and its shadow are not drawn (cinematic stills whose composite
+  already shows the cast).
+- Script step `{"hide_hero": true|false}`: hides the hero while a staged composite layer that contains them is shown; always
+  restored when the script ends.
+- Effect `sparks`: `{x, y, h, n, spread, color}` (JSON px; n default 6, spread default .35) - small 1 px contact sparks,
+  presentation only.
+- Cast sheets (tools/cut_cast_sheet.py): source `matte: "alpha"` (+ `threshold`), per frame `source` with character `scales`
+  {source: scale}, per frame `lift`/`dx` (engine px), character `no_shadow` [anims] (no floor shadow: poses lifted onto furniture).

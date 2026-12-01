@@ -2381,5 +2381,438 @@
       "lockpick_loop": 6,
       "lockpick_recover": 9
     }
+  },
+  "hospital_escape_cast": {
+    "src": "hospital_escape_cast_atlas.png",
+    "cell": 160,
+    "ax": 80,
+    "ay": 150,
+    "cols": 16,
+    "names": [
+      "evan_hospital_scene__sleep",
+      "evan_hospital_scene__wake_sit0",
+      "evan_hospital_scene__wake_sit1",
+      "evan_hospital_scene__iv_hold0",
+      "evan_hospital_scene__iv_hold1",
+      "evan_hospital_scene__groggy0",
+      "evan_hospital_scene__groggy1",
+      "evan_hospital_scene__face0",
+      "evan_hospital_scene__reach0",
+      "evan_hospital_scene__loot0",
+      "evan_hospital_scene__loot1",
+      "evan_hospital_scene__loot2",
+      "evan_hospital_scene__loot3",
+      "evan_hospital_scene__door0",
+      "evan_hospital_scene__pair0",
+      "evan_hospital_scene__pair1",
+      "evan_hospital_scene__pair2",
+      "evan_hospital_scene__pair3",
+      "evan_hospital_scene__pair4",
+      "evan_hospital_scene__pair5",
+      "evan_hospital_scene__pair6",
+      "evan_hospital_scene__pair7",
+      "alex_hospital__sleep",
+      "alex_hospital__curl",
+      "alex_hospital__stand",
+      "alex_hospital__walk0",
+      "alex_hospital__loot0",
+      "alex_hospital__loot1",
+      "alex_hospital__loot2",
+      "alex_hospital__loot3",
+      "evan_alex_pair_scene__i0",
+      "evan_alex_pair_scene__i1",
+      "evan_alex_pair_scene__i2",
+      "evan_alex_pair_scene__i3",
+      "evan_alex_pair_scene__i4",
+      "evan_alex_pair_scene__i5",
+      "evan_alex_pair_scene__i6",
+      "evan_alex_pair_scene__i7",
+      "evan_alex_pair_scene__r0",
+      "evan_alex_pair_scene__r1",
+      "evan_alex_pair_scene__r2",
+      "evan_alex_pair_scene__r3",
+      "rose_escape__g0",
+      "rose_escape__g1",
+      "rose_escape__g2",
+      "rose_escape__g3",
+      "rose_escape__g4",
+      "rose_escape__g5",
+      "rose_escape__g6",
+      "rose_escape__g7"
+    ],
+    "chars": {
+      "evan_hospital_scene": {
+        "anims": {
+          "sleep": [
+            "evan_hospital_scene__sleep"
+          ],
+          "wake_sit": [
+            "evan_hospital_scene__wake_sit0",
+            "evan_hospital_scene__wake_sit1"
+          ],
+          "iv_hold": [
+            "evan_hospital_scene__iv_hold0",
+            "evan_hospital_scene__iv_hold1"
+          ],
+          "groggy": [
+            "evan_hospital_scene__groggy0",
+            "evan_hospital_scene__groggy1"
+          ],
+          "face": [
+            "evan_hospital_scene__face0"
+          ],
+          "reach": [
+            "evan_hospital_scene__reach0"
+          ],
+          "loot": [
+            "evan_hospital_scene__loot0",
+            "evan_hospital_scene__loot1",
+            "evan_hospital_scene__loot2",
+            "evan_hospital_scene__loot3"
+          ],
+          "door_check": [
+            "evan_hospital_scene__door0"
+          ],
+          "pair_floor": [
+            "evan_hospital_scene__pair0",
+            "evan_hospital_scene__pair1"
+          ],
+          "pair_sit": [
+            "evan_hospital_scene__pair2",
+            "evan_hospital_scene__pair3"
+          ],
+          "pair_hold": [
+            "evan_hospital_scene__pair4",
+            "evan_hospital_scene__pair5"
+          ],
+          "pair_rise": [
+            "evan_hospital_scene__pair6",
+            "evan_hospital_scene__pair7"
+          ]
+        },
+        "fps": {
+          "wake_sit": 1.5,
+          "iv_hold": 1.5,
+          "groggy": 1.5,
+          "loot": 2.5,
+          "pair_floor": 1.6,
+          "pair_sit": 1.2,
+          "pair_hold": 0.8,
+          "pair_rise": 1.2
+        },
+        "status": "approved_source",
+        "source": "art/source/hospital_escape/source_sheet/evans_hospital_waking_sprite_sheet.png",
+        "scale": 0.2054,
+        "scales": {
+          "waking": 0.2054,
+          "sleep_e": 0.0452,
+          "alexpose": 0.1737,
+          "pairwake": 0.1853,
+          "cabinet": 0.226,
+          "corr_i": 0.2054,
+          "corr_r": 0.2054,
+          "rose": 0.1877
+        },
+        "hold_last": [
+          "loot",
+          "pair_rise"
+        ],
+        "no_shadow": [
+          "sleep",
+          "wake_sit"
+        ]
+      },
+      "alex_hospital": {
+        "anims": {
+          "sleep": [
+            "alex_hospital__sleep"
+          ],
+          "curl": [
+            "alex_hospital__curl"
+          ],
+          "idle": [
+            "alex_hospital__stand"
+          ],
+          "walk": [
+            "alex_hospital__walk0"
+          ],
+          "loot": [
+            "alex_hospital__loot0",
+            "alex_hospital__loot1",
+            "alex_hospital__loot2",
+            "alex_hospital__loot3"
+          ]
+        },
+        "fps": {
+          "loot": 2.5
+        },
+        "status": "approved_source",
+        "source": "art/source/hospital_escape/source_sheet/hospital_cabinet_looting_and_exit_sprites.png",
+        "scale": 0.226,
+        "scales": {
+          "waking": 0.2054,
+          "sleep_e": 0.0452,
+          "alexpose": 0.1737,
+          "pairwake": 0.1853,
+          "cabinet": 0.226,
+          "corr_i": 0.2054,
+          "corr_r": 0.2054,
+          "rose": 0.1877
+        },
+        "hold_last": [
+          "loot"
+        ],
+        "no_shadow": [
+          "sleep",
+          "curl"
+        ]
+      },
+      "evan_alex_pair_scene": {
+        "anims": {
+          "pair_stand": [
+            "evan_alex_pair_scene__i0"
+          ],
+          "pair_point": [
+            "evan_alex_pair_scene__i1"
+          ],
+          "pair_look": [
+            "evan_alex_pair_scene__i2",
+            "evan_alex_pair_scene__r2"
+          ],
+          "pair_reach": [
+            "evan_alex_pair_scene__i3"
+          ],
+          "pair_sense": [
+            "evan_alex_pair_scene__r3"
+          ],
+          "pair_shoulder": [
+            "evan_alex_pair_scene__i4"
+          ],
+          "pair_guide": [
+            "evan_alex_pair_scene__i5"
+          ],
+          "pair_alert": [
+            "evan_alex_pair_scene__r1"
+          ]
+        },
+        "fps": {
+          "pair_look": 1
+        },
+        "status": "approved_source",
+        "source": "art/source/hospital_escape/source_sheet/hospital_corridor_interaction_sprite_sheet.png",
+        "scale": 0.2054,
+        "scales": {
+          "waking": 0.2054,
+          "sleep_e": 0.0452,
+          "alexpose": 0.1737,
+          "pairwake": 0.1853,
+          "cabinet": 0.226,
+          "corr_i": 0.2054,
+          "corr_r": 0.2054,
+          "rose": 0.1877
+        }
+      },
+      "rose_escape": {
+        "anims": {
+          "idle": [
+            "rose_escape__g0"
+          ],
+          "look": [
+            "rose_escape__g1"
+          ],
+          "hip": [
+            "rose_escape__g2"
+          ],
+          "beckon": [
+            "rose_escape__g3"
+          ],
+          "tool": [
+            "rose_escape__g4",
+            "rose_escape__g5"
+          ],
+          "gesture": [
+            "rose_escape__g6"
+          ],
+          "walk": [
+            "rose_escape__g7"
+          ],
+          "talk": [
+            "rose_escape__g6",
+            "rose_escape__g3"
+          ]
+        },
+        "fps": {
+          "tool": 2,
+          "talk": 1.5
+        },
+        "status": "approved_source",
+        "source": "art/source/hospital_escape/source_sheet/roses_hospital_encounter_gesture_sprite_sheet.png",
+        "scale": 0.1877
+      }
+    },
+    "_notes": "GENERATED by tools/cut_cast_sheet.py from art/requests/hospital_escape_cast.json"
+  },
+  "emera": {
+    "src": "emera_atlas.png",
+    "cell": 112,
+    "ax": 56,
+    "ay": 108,
+    "cols": 16,
+    "names": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "idle4",
+      "idle5",
+      "idle6",
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7",
+      "run0",
+      "run1",
+      "run2",
+      "run3",
+      "run4",
+      "run5",
+      "run6",
+      "run7",
+      "jump0",
+      "jump1",
+      "jump2",
+      "jump3",
+      "land0",
+      "land1",
+      "talk0",
+      "talk1",
+      "talk2",
+      "talk3",
+      "talk4",
+      "talk5",
+      "crouch_work0",
+      "crouch_work1",
+      "crouch_work2",
+      "crouch_work3",
+      "crouch_work4",
+      "hurt0",
+      "hurt1",
+      "interact"
+    ],
+    "anims": {
+      "idle": [
+        "idle0",
+        "idle1",
+        "idle2",
+        "idle3",
+        "idle4",
+        "idle5",
+        "idle6"
+      ],
+      "walk": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ],
+      "run": [
+        "run0",
+        "run1",
+        "run2",
+        "run3",
+        "run4",
+        "run5",
+        "run6",
+        "run7"
+      ],
+      "jump": [
+        "jump0",
+        "jump1",
+        "jump2",
+        "jump3"
+      ],
+      "land": [
+        "land0",
+        "land1"
+      ],
+      "talk": [
+        "talk0",
+        "talk1",
+        "talk2",
+        "talk3",
+        "talk4",
+        "talk5"
+      ],
+      "crouch_work": [
+        "crouch_work0",
+        "crouch_work1",
+        "crouch_work2",
+        "crouch_work3",
+        "crouch_work4"
+      ],
+      "hurt": [
+        "hurt0",
+        "hurt1"
+      ],
+      "interact": [
+        "interact"
+      ]
+    },
+    "fps": {
+      "idle": 5,
+      "walk": 8,
+      "run": 12,
+      "jump": 6,
+      "land": 6,
+      "talk": 6,
+      "crouch_work": 5,
+      "hurt": 6,
+      "interact": 1
+    }
+  },
+  "evan_alex_hospital": {
+    "src": "evan_alex_hospital_atlas.png",
+    "cell": 112,
+    "ax": 56,
+    "ay": 108,
+    "cols": 9,
+    "names": [
+      "idle0",
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7"
+    ],
+    "anims": {
+      "idle": [
+        "idle0"
+      ],
+      "walk": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ]
+    },
+    "fps": {
+      "idle": 1,
+      "walk": 7
+    }
   }
 }

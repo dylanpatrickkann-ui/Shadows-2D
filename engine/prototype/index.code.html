@@ -45,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -66,6 +66,10 @@ const SPR={evan:loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png
 // standard hero frame names (idle0-6, walk0-7, run0-7, jump0-3, land0-1, talk0-5, hurt0-1, interact) plus named scene anims.
 if(META.rose_hospital)SPR.rose_hospital=loadAtlas(META.rose_hospital,'@asset:art/atlases/prototype/rose_hospital_atlas.png');
 if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atlas.png');
+// Emera (playable in the mining-drone bay; art/requests/emera_sheet.json) and the hospital escape's paired hero sprite
+// (Evan supporting Alex, art/requests/evan_alex_hospital_sheet.json; a room's "hero_sprite" selects it)
+if(META.emera)SPR.emera=loadAtlas(META.emera,'@asset:art/atlases/prototype/emera_atlas.png');
+if(META.evan_alex_hospital)SPR.evan_alex_hospital=loadAtlas(META.evan_alex_hospital,'@asset:art/atlases/prototype/evan_alex_hospital_atlas.png');
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
@@ -75,6 +79,9 @@ const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.
 if(META.level5_cast){const A=META.level5_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/level5_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
+// corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
+if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 {const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
@@ -1349,7 +1356,7 @@ function buildLevel(L,opt){const rooms={};
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
-    R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
+    R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
@@ -2397,6 +2404,8 @@ const INT1={};
 const INT1DLG={};
 const AWAKE={};
 const AWAKEDLG={};
+const BAY={};
+const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's mining-drone repair, ends at the lift
 const L6={};
 const L6DLG={};
 const ITEMS={};
@@ -2424,7 +2433,9 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
   else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
-  else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)}}
+  else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)
+  else if(k==='sparks'){const n=v.n||6,sp=v.spread||.35,x=jx(v.x),z=jz(v.y),y=(v.h||0)*K;   // small contact sparks (presentation only)
+    for(let i=0;i<n;i++)fx.push({x,z,y,vx:(Math.random()-.5)*260*sp,vz:(Math.random()-.5)*80*sp,vy:Math.random()*220*sp+20,t:.18+Math.random()*.28,sm:1,col:v.color||(Math.random()<.5?'#ffe08a':'#ffffff')})}}}
 // ---------- skateboard model (rooms with "skate"; rules: design/rules/skateboard-movement.md) ----------
 // Values are JSON px (x K = engine px) and seconds. Hold toward facing: push cycle (kick part accelerates); release:
 // coast (constant + proportional drag); opposite input: brake, then turn round once slow; up/down: depth steering, its
@@ -2456,7 +2467,7 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
 // Player input is ignored while a script runs; it is never saved, so a reload always returns control.
 function updScript(dt){const Q=S.run;Q.t+=dt;
   while(S.run===Q){
-    if(!Q.cur){if(!Q.q.length){S.run=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+    if(!Q.cur){if(!Q.q.length){S.run=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
     const st=Q.cur,[k,v]=Object.entries(st)[0];
     if(k==='wait'){if(Q.t<v)break}
     else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;break}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
@@ -2468,6 +2479,7 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
     else if(k==='face'){p.face=v==='left'?-1:1}
     else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
     else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)break}
+    else if(k==='hide_hero'){p.hidden=!!v}   // staged composite overlays that already contain the hero (shown only while the script runs)
     else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
     else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
     else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
@@ -2614,8 +2626,16 @@ Object.assign(HENV.frames,HDK.frames||{});
 const HREC={};
 const RECIM=new Image();RECIM.src='@asset:art/atlases/prototype/level6_records_atlas.png';
 Object.assign(HENV.frames,HREC.frames||{});
-const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete;
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM];
+// hospital_escape_kit_atlas (im:8) / machine_room_kit_atlas (im:9): tools/cut_escape_scenes.py (2026-12-01 handoff). Actor-free painted
+// plates at hero scale (kit-room background entries), aligned state overlays ("place" in their plate) and separate props.
+const HHE={};
+const HEIM=new Image();HEIM.src='@asset:art/atlases/prototype/hospital_escape_kit_atlas.png';
+Object.assign(HENV.frames,HHE.frames||{});
+const HMR={};
+const MRIM=new Image();MRIM.src='@asset:art/atlases/prototype/machine_room_kit_atlas.png';
+Object.assign(HENV.frames,HMR.frames||{});
+const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete;
+const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM];
 const HF=n=>HENV.frames[n];
 function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
@@ -3098,11 +3118,13 @@ LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_roo
 LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
 LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
 for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
+for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
+LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};
 LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWAKE.player.start_room,
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
-const LEVEL_BY_ID={test_utilities:'utiltest',hospital_awakening:'awakening',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+const LEVEL_BY_ID={test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3975,7 +3997,7 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
   ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
-function heroSpriteKey(){return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
+function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&room.lightCfg;
   if(!lighting)return;
@@ -3987,10 +4009,10 @@ function paintedActorLight(x,y){
   }
   ctx.filter='brightness('+Math.min(1.06,light).toFixed(3)+')'
 }
-function drawHero(){let n;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
-  {const HS=META[HERO+'_scene'],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study
-   if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HERO+'_scene'][fr[k]];
-     if(f){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill();ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
+function drawHero(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
+  {const HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
+   if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
+     if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
   if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*7)%7);else n='ride'+(Math.floor(t*5)%7)}
   else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%7);else n='ride'+(Math.floor(t*5)%7)}
   else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
@@ -4031,7 +4053,7 @@ function drawNpc(n){
     else{const mode=talking?'talk':n.walking?'walk':NPCMODE[n.id]||'idle',fps=mode==='walk'?6:mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
   if(!im)return;
   if(n.dance&&!nearNpc(n)&&Math.floor(t*.5+n.x)%2!==Math.floor((t-.016)*.5+n.x)%2)n.face=-n.face;
-  if(n.clipBelow==null){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill()}
+  if(n.clipBelow==null&&!(n.sheet&&((META[n.sheet]||{}).no_shadow||[]).includes(n.anim))){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill()}   // no_shadow: poses lifted onto furniture (a sleeper on a bed)
   ctx.save();paintedActorLight(n.x,sy(n.z,n.y||0)-30);
   if(n.clipBelow!=null){ctx.beginPath();ctx.rect(0,room.painting.top,room.w,n.clipBelow-room.painting.top);ctx.clip()}
   const breathe=(n.code||NPCMAP[n.id]||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
@@ -4296,7 +4318,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   else ctx.drawImage(drawBg(rk),0,0);
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
-  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!p.hideBelow&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf,h:0,f:()=>drawProp(P)});
@@ -4308,7 +4330,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();
   if(p.cast&&p.cast.ph!=='wind')drawCastFx();if(S.predicted.length)drawIntents();
-  for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
+  for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
   if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.restore()}
@@ -4366,7 +4388,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);

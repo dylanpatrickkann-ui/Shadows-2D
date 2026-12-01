@@ -1,0 +1,137 @@
+{
+ "format": "shadows2d.character_sheet/1",
+ "id": "evan_alex_hospital",
+ "_notes": "Hospital escape: Evan supporting groggy Alex, cut as ONE hero sprite so the pair walks together through the corridor and stairwell (no NPC follow system). idle0 = hand on Alex's shoulder (corridor interaction sheet, row 2 frame 1); walk0-7 = the four guided-walk frames of the interaction and reaction sheets (row 2 frames 3-4), repeated, so the cycle is 4 unique poses (author review: smoothness). Scale 68/331 (Evan standing). Facing left mirrors the pair (Alex/Evan swap sides): asymmetry debt for review.",
+ "atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png",
+ "library": "art/sheets/evan_alex_hospital",
+ "cell": 112,
+ "ax": 56,
+ "ay": 108,
+ "cols": 9,
+ "preview_cols": 9,
+ "sources": {
+  "corr_i": {
+   "path": "art/source/hospital_escape/source_sheet/hospital_corridor_interaction_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128,
+   "scale": 0.2054
+  },
+  "corr_r": {
+   "path": "art/source/hospital_escape/source_sheet/hospital_corridor_reaction_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128,
+   "scale": 0.2054
+  }
+ },
+ "frames": [
+  {
+   "name": "idle0",
+   "source": "corr_i",
+   "rect": [
+    87,
+    517,
+    265,
+    346
+   ]
+  },
+  {
+   "name": "walk0",
+   "source": "corr_i",
+   "rect": [
+    934,
+    518,
+    316,
+    348
+   ]
+  },
+  {
+   "name": "walk1",
+   "source": "corr_i",
+   "rect": [
+    1355,
+    519,
+    357,
+    347
+   ]
+  },
+  {
+   "name": "walk2",
+   "source": "corr_r",
+   "rect": [
+    933,
+    519,
+    316,
+    348
+   ]
+  },
+  {
+   "name": "walk3",
+   "source": "corr_r",
+   "rect": [
+    1355,
+    520,
+    357,
+    347
+   ]
+  },
+  {
+   "name": "walk4",
+   "source": "corr_i",
+   "rect": [
+    934,
+    518,
+    316,
+    348
+   ]
+  },
+  {
+   "name": "walk5",
+   "source": "corr_i",
+   "rect": [
+    1355,
+    519,
+    357,
+    347
+   ]
+  },
+  {
+   "name": "walk6",
+   "source": "corr_r",
+   "rect": [
+    933,
+    519,
+    316,
+    348
+   ]
+  },
+  {
+   "name": "walk7",
+   "source": "corr_r",
+   "rect": [
+    1355,
+    520,
+    357,
+    347
+   ]
+  }
+ ],
+ "anims": {
+  "idle": [
+   "idle0"
+  ],
+  "walk": [
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "walk4",
+   "walk5",
+   "walk6",
+   "walk7"
+  ]
+ },
+ "fps": {
+  "idle": 1,
+  "walk": 7
+ }
+}

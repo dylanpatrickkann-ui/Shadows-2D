@@ -1,0 +1,808 @@
+{
+ "format": "shadows2d.cast_sheet/1",
+ "id": "hospital_escape_cast",
+ "_notes": "Hospital escape scene actors (handoff 2026-12-01). One explicit scale per source board, measured on a standing figure: Evan 68 px (waking sheet 331 px, corridor sheets 331 px, floor-waking pair sheet 367 px), Alex 66 px (cabinet sheet 292 px, pose sheet 380 px), Rose 67 px (encounter sheet 357 px, matching rose_hospital), sleepers 76 px long. Sleeping/seated frames are lifted (15/13 px) so the feet anchor is the floor in front of he_bed. Pair frames keep both figures (no keep-main). evan_hospital_scene = Evan's scene poses in the subject room (room hero_scene), evan_alex_pair_scene = paired standing poses for the corridor/stairwell, alex_hospital and rose_escape = NPCs. The 8-frame contact sheet with the bed baked in is NOT cut (staging reference: the bed is a separate prop here).",
+ "atlas": "art/atlases/prototype/hospital_escape_cast_atlas.png",
+ "library": "art/sheets/hospital_escape_cast",
+ "meta_id": "hospital_escape_cast",
+ "cell": 160,
+ "ax": 80,
+ "ay": 150,
+ "cols": 16,
+ "sources": {
+  "waking": {
+   "path": "art/source/hospital_escape/source_sheet/evans_hospital_waking_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "sleep_e": {
+   "path": "art/source/hospital_escape/source_sheet/evans_sleeping_hospital_sprite.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "alexpose": {
+   "path": "art/source/hospital_escape/source_sheet/alex_hospital_pose_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "pairwake": {
+   "path": "art/source/hospital_escape/source_sheet/evan_and_alex_hospital_waking_sprites.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "cabinet": {
+   "path": "art/source/hospital_escape/source_sheet/hospital_cabinet_looting_and_exit_sprites.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "corr_i": {
+   "path": "art/source/hospital_escape/source_sheet/hospital_corridor_interaction_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "corr_r": {
+   "path": "art/source/hospital_escape/source_sheet/hospital_corridor_reaction_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128
+  },
+  "rose": {
+   "path": "art/source/hospital_escape/source_sheet/roses_hospital_encounter_gesture_sprite_sheet.png",
+   "matte": "alpha",
+   "threshold": 128
+  }
+ },
+ "characters": {
+  "evan_hospital_scene": {
+   "source": "waking",
+   "scales": {
+    "waking": 0.2054,
+    "sleep_e": 0.0452,
+    "alexpose": 0.1737,
+    "pairwake": 0.1853,
+    "cabinet": 0.226,
+    "corr_i": 0.2054,
+    "corr_r": 0.2054,
+    "rose": 0.1877
+   },
+   "scale": 0.2054,
+   "status": "approved_source",
+   "frames": [
+    {
+     "name": "sleep",
+     "source": "sleep_e",
+     "rect": [
+      231,
+      192,
+      1695,
+      399
+     ],
+     "lift": 21
+    },
+    {
+     "name": "wake_sit0",
+     "source": "waking",
+     "rect": [
+      137,
+      129,
+      178,
+      290
+     ],
+     "lift": 19,
+     "keep": "main"
+    },
+    {
+     "name": "wake_sit1",
+     "source": "waking",
+     "rect": [
+      575,
+      129,
+      182,
+      290
+     ],
+     "lift": 19,
+     "keep": "main"
+    },
+    {
+     "name": "iv_hold0",
+     "source": "waking",
+     "rect": [
+      1032,
+      71,
+      135,
+      343
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "iv_hold1",
+     "source": "waking",
+     "rect": [
+      1459,
+      72,
+      148,
+      343
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "groggy0",
+     "source": "waking",
+     "rect": [
+      138,
+      540,
+      185,
+      309
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "groggy1",
+     "source": "waking",
+     "rect": [
+      572,
+      540,
+      179,
+      311
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "face0",
+     "source": "waking",
+     "rect": [
+      1029,
+      507,
+      132,
+      346
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "reach0",
+     "source": "waking",
+     "rect": [
+      1452,
+      506,
+      220,
+      347
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot0",
+     "source": "cabinet",
+     "rect": [
+      98,
+      406,
+      147,
+      299
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot1",
+     "source": "cabinet",
+     "rect": [
+      462,
+      408,
+      143,
+      297
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot2",
+     "source": "cabinet",
+     "rect": [
+      834,
+      399,
+      174,
+      305
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot3",
+     "source": "cabinet",
+     "rect": [
+      1186,
+      400,
+      135,
+      304
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "door0",
+     "source": "cabinet",
+     "rect": [
+      471,
+      759,
+      156,
+      309
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "pair0",
+     "source": "pairwake",
+     "rect": [
+      42,
+      104,
+      373,
+      296
+     ]
+    },
+    {
+     "name": "pair1",
+     "source": "pairwake",
+     "rect": [
+      482,
+      125,
+      379,
+      271
+     ]
+    },
+    {
+     "name": "pair2",
+     "source": "pairwake",
+     "rect": [
+      941,
+      110,
+      309,
+      322
+     ]
+    },
+    {
+     "name": "pair3",
+     "source": "pairwake",
+     "rect": [
+      1393,
+      135,
+      329,
+      279
+     ]
+    },
+    {
+     "name": "pair4",
+     "source": "pairwake",
+     "rect": [
+      66,
+      541,
+      326,
+      317
+     ]
+    },
+    {
+     "name": "pair5",
+     "source": "pairwake",
+     "rect": [
+      510,
+      534,
+      310,
+      324
+     ]
+    },
+    {
+     "name": "pair6",
+     "source": "pairwake",
+     "rect": [
+      942,
+      503,
+      296,
+      348
+     ]
+    },
+    {
+     "name": "pair7",
+     "source": "pairwake",
+     "rect": [
+      1409,
+      481,
+      248,
+      379
+     ]
+    }
+   ],
+   "anims": {
+    "sleep": [
+     "sleep"
+    ],
+    "wake_sit": [
+     "wake_sit0",
+     "wake_sit1"
+    ],
+    "iv_hold": [
+     "iv_hold0",
+     "iv_hold1"
+    ],
+    "groggy": [
+     "groggy0",
+     "groggy1"
+    ],
+    "face": [
+     "face0"
+    ],
+    "reach": [
+     "reach0"
+    ],
+    "loot": [
+     "loot0",
+     "loot1",
+     "loot2",
+     "loot3"
+    ],
+    "door_check": [
+     "door0"
+    ],
+    "pair_floor": [
+     "pair0",
+     "pair1"
+    ],
+    "pair_sit": [
+     "pair2",
+     "pair3"
+    ],
+    "pair_hold": [
+     "pair4",
+     "pair5"
+    ],
+    "pair_rise": [
+     "pair6",
+     "pair7"
+    ]
+   },
+   "fps": {
+    "wake_sit": 1.5,
+    "iv_hold": 1.5,
+    "groggy": 1.5,
+    "loot": 2.5,
+    "pair_floor": 1.6,
+    "pair_sit": 1.2,
+    "pair_hold": 0.8,
+    "pair_rise": 1.2
+   },
+   "hold_last": [
+    "loot",
+    "pair_rise"
+   ],
+   "reference": "sleep",
+   "no_shadow": [
+    "sleep",
+    "wake_sit"
+   ]
+  },
+  "alex_hospital": {
+   "source": "cabinet",
+   "scales": {
+    "waking": 0.2054,
+    "sleep_e": 0.0452,
+    "alexpose": 0.1737,
+    "pairwake": 0.1853,
+    "cabinet": 0.226,
+    "corr_i": 0.2054,
+    "corr_r": 0.2054,
+    "rose": 0.1877
+   },
+   "scale": 0.226,
+   "status": "approved_source",
+   "frames": [
+    {
+     "name": "sleep",
+     "source": "alexpose",
+     "rect": [
+      52,
+      357,
+      439,
+      162
+     ],
+     "lift": 15
+    },
+    {
+     "name": "curl",
+     "source": "alexpose",
+     "rect": [
+      636,
+      331,
+      392,
+      209
+     ],
+     "lift": 15
+    },
+    {
+     "name": "stand",
+     "source": "cabinet",
+     "rect": [
+      106,
+      764,
+      136,
+      304
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "walk0",
+     "source": "cabinet",
+     "rect": [
+      816,
+      764,
+      162,
+      302
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot0",
+     "source": "cabinet",
+     "rect": [
+      115,
+      65,
+      156,
+      297
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot1",
+     "source": "cabinet",
+     "rect": [
+      482,
+      63,
+      156,
+      300
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot2",
+     "source": "cabinet",
+     "rect": [
+      827,
+      61,
+      128,
+      302
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "loot3",
+     "source": "cabinet",
+     "rect": [
+      1195,
+      61,
+      122,
+      302
+     ],
+     "keep": "main"
+    }
+   ],
+   "anims": {
+    "sleep": [
+     "sleep"
+    ],
+    "curl": [
+     "curl"
+    ],
+    "idle": [
+     "stand"
+    ],
+    "walk": [
+     "walk0"
+    ],
+    "loot": [
+     "loot0",
+     "loot1",
+     "loot2",
+     "loot3"
+    ]
+   },
+   "fps": {
+    "loot": 2.5
+   },
+   "hold_last": [
+    "loot"
+   ],
+   "reference": "sleep",
+   "no_shadow": [
+    "sleep",
+    "curl"
+   ]
+  },
+  "evan_alex_pair_scene": {
+   "source": "corr_i",
+   "scales": {
+    "waking": 0.2054,
+    "sleep_e": 0.0452,
+    "alexpose": 0.1737,
+    "pairwake": 0.1853,
+    "cabinet": 0.226,
+    "corr_i": 0.2054,
+    "corr_r": 0.2054,
+    "rose": 0.1877
+   },
+   "scale": 0.2054,
+   "status": "approved_source",
+   "frames": [
+    {
+     "name": "i0",
+     "source": "corr_i",
+     "rect": [
+      98,
+      84,
+      240,
+      342
+     ]
+    },
+    {
+     "name": "i1",
+     "source": "corr_i",
+     "rect": [
+      535,
+      84,
+      268,
+      342
+     ]
+    },
+    {
+     "name": "i2",
+     "source": "corr_i",
+     "rect": [
+      971,
+      84,
+      250,
+      342
+     ]
+    },
+    {
+     "name": "i3",
+     "source": "corr_i",
+     "rect": [
+      1407,
+      86,
+      258,
+      340
+     ]
+    },
+    {
+     "name": "i4",
+     "source": "corr_i",
+     "rect": [
+      87,
+      517,
+      265,
+      346
+     ]
+    },
+    {
+     "name": "i5",
+     "source": "corr_i",
+     "rect": [
+      527,
+      518,
+      253,
+      345
+     ]
+    },
+    {
+     "name": "i6",
+     "source": "corr_i",
+     "rect": [
+      934,
+      518,
+      316,
+      348
+     ]
+    },
+    {
+     "name": "i7",
+     "source": "corr_i",
+     "rect": [
+      1355,
+      519,
+      357,
+      347
+     ]
+    },
+    {
+     "name": "r0",
+     "source": "corr_r",
+     "rect": [
+      98,
+      85,
+      239,
+      342
+     ]
+    },
+    {
+     "name": "r1",
+     "source": "corr_r",
+     "rect": [
+      534,
+      86,
+      268,
+      340
+     ]
+    },
+    {
+     "name": "r2",
+     "source": "corr_r",
+     "rect": [
+      970,
+      86,
+      250,
+      340
+     ]
+    },
+    {
+     "name": "r3",
+     "source": "corr_r",
+     "rect": [
+      1400,
+      88,
+      261,
+      337
+     ]
+    }
+   ],
+   "anims": {
+    "pair_stand": [
+     "i0"
+    ],
+    "pair_point": [
+     "i1"
+    ],
+    "pair_look": [
+     "i2",
+     "r2"
+    ],
+    "pair_reach": [
+     "i3"
+    ],
+    "pair_sense": [
+     "r3"
+    ],
+    "pair_shoulder": [
+     "i4"
+    ],
+    "pair_guide": [
+     "i5"
+    ],
+    "pair_alert": [
+     "r1"
+    ]
+   },
+   "fps": {
+    "pair_look": 1
+   },
+   "reference": "i0"
+  },
+  "rose_escape": {
+   "source": "rose",
+   "scale": 0.1877,
+   "status": "approved_source",
+   "frames": [
+    {
+     "name": "g0",
+     "source": "rose",
+     "rect": [
+      150,
+      53,
+      170,
+      369
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g1",
+     "source": "rose",
+     "rect": [
+      575,
+      57,
+      169,
+      365
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g2",
+     "source": "rose",
+     "rect": [
+      1034,
+      49,
+      139,
+      373
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g3",
+     "source": "rose",
+     "rect": [
+      1429,
+      53,
+      201,
+      369
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g4",
+     "source": "rose",
+     "rect": [
+      144,
+      506,
+      177,
+      353
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g5",
+     "source": "rose",
+     "rect": [
+      574,
+      501,
+      171,
+      358
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g6",
+     "source": "rose",
+     "rect": [
+      1013,
+      495,
+      216,
+      365
+     ],
+     "keep": "main"
+    },
+    {
+     "name": "g7",
+     "source": "rose",
+     "rect": [
+      1455,
+      495,
+      186,
+      366
+     ],
+     "keep": "main"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "g0"
+    ],
+    "look": [
+     "g1"
+    ],
+    "hip": [
+     "g2"
+    ],
+    "beckon": [
+     "g3"
+    ],
+    "tool": [
+     "g4",
+     "g5"
+    ],
+    "gesture": [
+     "g6"
+    ],
+    "walk": [
+     "g7"
+    ],
+    "talk": [
+     "g6",
+     "g3"
+    ]
+   },
+   "fps": {
+    "tool": 2,
+    "talk": 1.5
+   },
+   "reference": "g0"
+  }
+ }
+}

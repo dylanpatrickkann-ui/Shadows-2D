@@ -5,7 +5,8 @@
 
 Manifest (shadows2d.cast_sheet/1):
   "atlas", "library", "meta_id" (entry written to art/atlases/prototype/atlas_meta.json), "cell", "ax", "ay", "cols"
-  "sources": {key: {"path", "matte": "magenta" | "border" (+ "tol") | "atlas" (copy cells of a live atlas, no scaling)}}
+  "sources": {key: {"path", "matte": "magenta" | "border" (+ "tol") | "alpha" (+ "threshold": RGBA boards with their own
+             transparency, e.g. the 2026-12-01 hospital escape sheets) | "atlas" (copy cells of a live atlas, no scaling)}}
   "characters": {char_id: {"source", "height" (engine px of the "reference" frame) | "scale", "reference",
                  "status", "anchor": "base" | "rect", "notes",
                  "frames": [{"name", "rect": [x, y, w, h]} | {"name", "cell": "<live frame>"} |
@@ -16,7 +17,10 @@ Every character keeps its own scale (heights are authored per character: Xeras t
 frames measured on the seated reference). "base" places the centroid of the lowest rows on ax; "rect" keeps the
 crop's position inside its rect (aligned boards: chairs in seated composites never jump between frames).
 with_chair composes a floor pose with the empty chair standing exactly where the seated composite's chair was, so
-a collapse reveals one chair, never two. Frame names in the atlas are "<char>__<frame>"; the meta entry lists each
+a collapse reveals one chair, never two. Optional (2026-12-01, hospital escape): per frame "source" (another source key,
+for one actor cut from several boards) with the character's "scales": {source key: scale} (explicit, measured per
+board), per frame "lift" (engine px the pose is raised in its cell, e.g. a sleeper on a bed whose feet anchor is the
+floor in front of the bed) and "dx" (engine px shift). Frame names in the atlas are "<char>__<frame>"; the meta entry lists each
 character's anims (by atlas frame name), fps, ax/ay, status and notes. Source boards are only read.
 """
 import json
@@ -27,15 +31,15 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cut_library_pieces import matte_magenta, matte_border, scale_img, anchor_x  # noqa: E402
+from cut_library_pieces import matte_magenta, matte_border, matte_alpha, scale_img, anchor_x  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def crop(src, kind, rect, tol, keep=None):
+def crop(src, kind, rect, tol, keep=None, threshold=128):
     x, y, w, h = rect
     sub = src[max(0, y - 3):y + h + 3, max(0, x - 3):x + w + 3]
-    rgb, alpha = (matte_magenta(sub) if kind == 'magenta' else matte_border(sub, tol))
+    rgb, alpha = (matte_magenta(sub) if kind == 'magenta' else matte_alpha(sub, threshold) if kind == 'alpha' else matte_border(sub, tol))
     if keep == 'main':                    # drop slivers of a neighbouring figure (largest part + overlapping parts)
         from cut_character_sheet import keep_main
         alpha = keep_main(alpha)
@@ -58,18 +62,22 @@ def main():
         if s['matte'] == 'atlas':
             srcs[k] = (s, Image.open(ROOT / 'art/atlases/prototype' / meta[s['meta']]['src']).convert('RGBA'))
         else:
-            srcs[k] = (s, np.asarray(Image.open(ROOT / s['path']).convert('RGB')).astype(np.int16))
+            srcs[k] = (s, np.asarray(Image.open(ROOT / s['path']).convert('RGBA' if s['matte'] == 'alpha' else 'RGB')).astype(np.int16))
     tiles, names, report, chars = [], [], [], {}
     for cid, C in M['characters'].items():
         S, src = srcs[C['source']]
         raw = {}
+        fsrc = lambda f: srcs[f.get('source', C['source'])]
         if S['matte'] != 'atlas':
             for f in C['frames']:
-                raw[f['name']] = crop(src, S['matte'], f['rect'], S.get('tol', 14), f.get('keep'))
+                FS, fs = fsrc(f)
+                raw[f['name']] = crop(fs, FS['matte'], f['rect'], FS.get('tol', 14), f.get('keep'), FS.get('threshold', 128))
             s = C.get('scale') or C['height'] / raw[C['reference']][0].height
         for f in C['frames']:
             if f.get('emit') is False:
                 continue
+            S = fsrc(f)[0]
+            s_f = (C.get('scales') or {}).get(f.get('source', C['source']))
             c = Image.new('RGBA', (cell, cell))
             if S['matte'] == 'atlas':
                 m = meta[S['meta']]
@@ -79,12 +87,15 @@ def main():
                 w = h = None
             else:
                 im0, off = raw[f['name']]
-                im = scale_img(im0, s)
+                fs_ = s_f or s
+                im = scale_img(im0, fs_)
                 if f.get('anchor_override', C.get('anchor')) == 'rect' and 'with_chair' not in f:
                     px = int(round(ax - f['rect'][2] * s / 2 + off[0] * s))
                     py = int(round(ay - im.height + off[1] * s))
                 else:
                     px, py = int(round(ax - anchor_x(im, 'base'))), ay - im.height
+                px += int(f.get('dx', 0))
+                py -= int(f.get('lift', 0))
                 if 'with_chair' in f:            # floor pose + the empty chair where the seated chair stood
                     W = f['with_chair']
                     chair = scale_img(raw[W['chair']][0], s)
@@ -99,13 +110,19 @@ def main():
                 w, h = im.size
             tiles.append(c)
             names.append(f'{cid}__{f["name"]}')
-            report.append({'char': cid, 'name': f['name'], 'src': f.get('rect') or f.get('cell'), 'w': w, 'h': h})
+            report.append({'char': cid, 'name': f['name'], 'src': f.get('rect') or f.get('cell'), 'w': w, 'h': h,
+                           **({'source': f['source']} if 'source' in f else {}), **({'lift': f['lift']} if 'lift' in f else {})})
         chars[cid] = {'anims': {a: [f'{cid}__{n}' for n in fr] for a, fr in C['anims'].items()}, 'fps': C.get('fps', {}),
-                      'status': C.get('status', 'candidate'), 'source': S.get('path') or ('atlas:' + S['meta']), 'scale': None if S['matte'] == 'atlas' else round(s, 4)}
+                      'status': C.get('status', 'candidate'), 'source': srcs[C['source']][0].get('path') or ('atlas:' + srcs[C['source']][0]['meta']),
+                      'scale': None if srcs[C['source']][0]['matte'] == 'atlas' else round(s, 4)}
+        if C.get('scales'):
+            chars[cid]['scales'] = {k: round(v, 4) for k, v in C['scales'].items()}
         if C.get('hold_last'):
             chars[cid]['hold_last'] = C['hold_last']
         if C.get('no_mirror'):
             chars[cid]['no_mirror'] = True
+        if C.get('no_shadow'):                 # anims drawn without a floor shadow (poses lifted onto furniture)
+            chars[cid]['no_shadow'] = C['no_shadow']
     n = len(tiles)
     atlas = Image.new('RGBA', (cols * cell, ((n + cols - 1) // cols) * cell))
     for i, t in enumerate(tiles):

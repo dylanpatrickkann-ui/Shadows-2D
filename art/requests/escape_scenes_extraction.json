@@ -1,0 +1,217 @@
+{
+ "format": "shadows2d.escape_scene_extraction/1",
+ "id": "escape_scenes_extraction",
+ "_notes": "Hospital escape + mining-drone bay (handoff 2026-12-01, art/source/hospital_escape/PROVENANCE.json). Plate scales are measured on a hero in the matching staging composite so plates sit at the 66-68 px hero scale: subject room 0.255 (Evan at the door, 'blond_evan_at_the_hospital_door', ~267 px upright), corridor 0.249 (pair in 'hospital_corridor_room_ids_c_49_and_b_52', Evan 273 px), stairwell 0.193 (Evan in 'rose_bypasses_the_hospital_exit_alarm', 353 px), bay 0.261 (Emera in 'emera_repairs_the_mining_drone', 245 px -> 64). The exit still keeps its baked actors and is sized to fill a 3x view (181 px high); it is a cinematic still shown with the hero hidden, never a live background. Clean plates used: dim_empty_hospital_room (no furniture: beds, IV stands and cabinet are separate props), second_door_opens_in_pixel_hospital_corridor, dim_hospital_stairwell_with_green_exit, industrial_mining_drone_repair_bay. The 'dark ... two beds', 'open cabinet and door check', 'Evan at the door', corridor, Rose-bypass and scrap-test composites are staging references only (furniture placement, poses, scrap-test design).",
+ "atlases": {
+  "hospital_escape_kit": {
+   "png": "art/atlases/prototype/hospital_escape_kit_atlas.png",
+   "json": "art/atlases/prototype/hospital_escape_kit.json",
+   "im": 8,
+   "width": 1024
+  },
+  "machine_room_kit": {
+   "png": "art/atlases/prototype/machine_room_kit_atlas.png",
+   "json": "art/atlases/prototype/machine_room_kit.json",
+   "im": 9,
+   "width": 1024
+  }
+ },
+ "library": "art/sheets/escape_scenes",
+ "pieces": [
+  {
+   "id": "he_subject_room_plate",
+   "atlas": "hospital_escape_kit",
+   "kind": "plate",
+   "role": "backdrop",
+   "source": "art/source/hospital_escape/composite_reference/dim_empty_hospital_room.png",
+   "scale": 0.255
+  },
+  {
+   "id": "he_corridor_plate",
+   "atlas": "hospital_escape_kit",
+   "kind": "plate",
+   "role": "backdrop",
+   "source": "art/source/hospital_escape/composite_reference/second_door_opens_in_pixel_hospital_corridor.png",
+   "scale": 0.249
+  },
+  {
+   "id": "he_stairwell_plate",
+   "atlas": "hospital_escape_kit",
+   "kind": "plate",
+   "role": "backdrop",
+   "source": "art/source/hospital_escape/composite_reference/dim_hospital_stairwell_with_green_exit.png",
+   "scale": 0.193
+  },
+  {
+   "id": "he_exit_still",
+   "atlas": "hospital_escape_kit",
+   "kind": "plate",
+   "role": "backdrop",
+   "source": "art/source/hospital_escape/composite_reference/quiet_hospital_exit_into_new_innsmouth.png",
+   "scale": 0.1925
+  },
+  {
+   "id": "he_bed",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/source_sheet/hospital_bed_sprite_layer_sheet.png",
+   "rect": [
+    78,
+    90,
+    1040,
+    412
+   ],
+   "scale": 0.0877
+  },
+  {
+   "id": "he_cabinet_closed",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/composite_reference/pixel_hospital_props_cabinets_and_iv_stands.png",
+   "rect": [
+    95,
+    35,
+    322,
+    522
+   ],
+   "scale": 0.181,
+   "pair": "cabinet",
+   "align": "center"
+  },
+  {
+   "id": "he_cabinet_open",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/composite_reference/pixel_hospital_props_cabinets_and_iv_stands.png",
+   "rect": [
+    537,
+    35,
+    437,
+    522
+   ],
+   "scale": 0.181,
+   "pair": "cabinet",
+   "align": "center"
+  },
+  {
+   "id": "he_cabinet_looted",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/composite_reference/pixel_hospital_props_cabinets_and_iv_stands.png",
+   "rect": [
+    1037,
+    35,
+    438,
+    522
+   ],
+   "scale": 0.181,
+   "pair": "cabinet",
+   "align": "center"
+  },
+  {
+   "id": "he_iv_bag",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/composite_reference/pixel_hospital_props_cabinets_and_iv_stands.png",
+   "rect": [
+    146,
+    580,
+    160,
+    412
+   ],
+   "scale": 0.147,
+   "pair": "iv",
+   "align": "center"
+  },
+  {
+   "id": "he_iv_empty",
+   "atlas": "hospital_escape_kit",
+   "kind": "prop",
+   "source": "art/source/hospital_escape/composite_reference/pixel_hospital_props_cabinets_and_iv_stands.png",
+   "rect": [
+    418,
+    578,
+    152,
+    414
+   ],
+   "scale": 0.147,
+   "pair": "iv",
+   "align": "center"
+  },
+  {
+   "id": "mr_bay_plate",
+   "atlas": "machine_room_kit",
+   "kind": "plate",
+   "role": "backdrop",
+   "source": "art/source/machine_room/composite_reference/industrial_mining_drone_repair_bay.png",
+   "scale": 0.261
+  },
+  {
+   "id": "mr_workbench_fg",
+   "atlas": "machine_room_kit",
+   "kind": "overlay",
+   "plate": "mr_bay_plate",
+   "source": "art/source/machine_room/composite_reference/drone_repair_bay_with_new_foreground_props.png",
+   "base": "art/source/machine_room/composite_reference/emera_repairs_the_mining_drone.png",
+   "rect": [
+    1050,
+    660,
+    600,
+    200
+   ],
+   "threshold": 30,
+   "close": 2,
+   "keep": "largest"
+  },
+  {
+   "id": "mr_crate_fg",
+   "atlas": "machine_room_kit",
+   "kind": "overlay",
+   "plate": "mr_bay_plate",
+   "source": "art/source/machine_room/composite_reference/drone_repair_bay_with_new_foreground_props.png",
+   "base": "art/source/machine_room/composite_reference/emera_repairs_the_mining_drone.png",
+   "rect": [
+    315,
+    730,
+    175,
+    140
+   ],
+   "threshold": 30,
+   "close": 2,
+   "keep": "largest"
+  },
+  {
+   "id": "mr_panel_work",
+   "atlas": "machine_room_kit",
+   "kind": "overlay",
+   "plate": "mr_bay_plate",
+   "source": "art/source/machine_room/composite_reference/emera_repairs_the_mining_drone.png",
+   "base": "art/source/machine_room/composite_reference/industrial_mining_drone_repair_bay.png",
+   "rect": [
+    720,
+    345,
+    350,
+    340
+   ],
+   "threshold": 34,
+   "open": 1,
+   "close": 3,
+   "keep": "largest",
+   "dilate": 1
+  },
+  {
+   "id": "mr_scrap",
+   "atlas": "machine_room_kit",
+   "kind": "crop",
+   "source": "art/source/machine_room/composite_reference/repaired_mining_drone_scrap_test.png",
+   "rect": [
+    1279,
+    289,
+    26,
+    28
+   ],
+   "tol": 30,
+   "scale": 0.526
+  }
+ ]
+}

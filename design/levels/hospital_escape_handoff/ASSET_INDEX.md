@@ -1,0 +1,43 @@
+# Asset index
+
+Original PNG bytes preserved. Source sheets require extraction and validation; composites are staging references, not isolated game layers. Earlier variants are reference only. Filename chronology does not establish approval.
+
+- `assets/hospital_escape/composite_reference/Alex Asleep in a Hospital Bed.png` — 1774 × 887
+- `assets/hospital_escape/source_sheet/Alex hospital pose sprite sheet.png` — 2172 × 724
+- `assets/hospital_escape/composite_reference/Blond Evan at the Hospital Door.png` — 1672 × 941
+- `assets/hospital_escape/composite_reference/Dark pixel-painted hospital room with two beds.png` — 1672 × 941
+- `assets/hospital_escape/composite_reference/Dim empty hospital room.png` — 1672 × 941
+- `assets/hospital_escape/composite_reference/Dim hospital stairwell with green exit.png` — 1672 × 941
+- `assets/machine_room/composite_reference/Drone repair bay with new foreground props.png` — 1671 × 941
+- `assets/hospital_escape/source_sheet/Eight-frame hospital waking pose contact sheet.png` — 1774 × 887
+- `assets/machine_room/composite_reference/Emera repairs the mining drone.png` — 1671 × 941
+- `assets/hospital_escape/earlier_variant_reference/Endless Teal Hospital Corridor.png` — 2172 × 724
+- `assets/hospital_escape/source_sheet/Evan and Alex Hospital Waking Sprites.png` — 1774 × 887
+- `assets/hospital_escape/earlier_variant_reference/Evan's groggy hospital wake-up sprites.png` — 1774 × 887
+- `assets/hospital_escape/earlier_variant_reference/Evan’s Two-Panel Hospital Bed Study.png` — 1199 × 1312
+- `assets/hospital_escape/source_sheet/Evan’s hospital waking sprite sheet.png` — 1774 × 887
+- `assets/hospital_escape/source_sheet/Evan’s sleeping hospital sprite.png` — 2172 × 724
+- `assets/machine_room/composite_reference/Foreground cabinet occludes walking Alex.png` — 2048 × 768
+- `assets/hospital_escape/earlier_variant_reference/Groggy upright hospital sprite pose.png` — 2172 × 724
+- `assets/hospital_escape/composite_reference/Hospital Corridor, Room IDs C-49 and B-52.png` — 2172 × 724
+- `assets/hospital_escape/earlier_variant_reference/Hospital Escape: Looting the Ichor Cabinet.png` — 1024 × 1536
+- `assets/hospital_escape/source_sheet/Hospital bed sprite layer sheet.png` — 1199 × 1312
+- `assets/hospital_escape/source_sheet/Hospital cabinet looting and exit sprites.png` — 1448 × 1086
+- `assets/hospital_escape/source_sheet/Hospital corridor interaction sprite sheet.png` — 1774 × 887
+- `assets/hospital_escape/source_sheet/Hospital corridor reaction sprite sheet.png` — 1774 × 887
+- `assets/hospital_escape/composite_reference/Hospital corridor: Evan reaches toward Alex.png` — 2172 × 724
+- `assets/hospital_escape/composite_reference/Hospital room: open cabinet and door check.png` — 1672 × 941
+- `assets/machine_room/composite_reference/Industrial Mining Drone Repair Bay.png` — 1672 × 941
+- `assets/hospital_escape/composite_reference/Pixel Hospital Props: Cabinets and IV Stands.png` — 1536 × 1024
+- `assets/hospital_escape/earlier_variant_reference/Pixel-art hospital bed wake-up sequence.png` — 1199 × 1312
+- `assets/hospital_escape/earlier_variant_reference/Pixel-painted hospital corridor opens right.png` — 2172 × 724
+- `assets/hospital_escape/composite_reference/Quiet hospital exit into New Innsmouth.png` — 1672 × 941
+- `assets/hospital_escape/earlier_variant_reference/Red vial raid in the hospital.png` — 1672 × 941
+- `assets/machine_room/composite_reference/Repaired mining drone scrap test.png` — 1672 × 941
+- `assets/hospital_escape/composite_reference/Rose Bypasses the Hospital Exit Alarm.png` — 1672 × 941
+- `assets/hospital_escape/source_sheet/Rose’s hospital encounter gesture sprite sheet.png` — 1774 × 887
+- `assets/hospital_escape/earlier_variant_reference/Seated Hospital Sprite with Dangling Legs.png` — 1024 × 1536
+- `assets/hospital_escape/composite_reference/Second Door Opens in Pixel Hospital Corridor.png` — 2172 × 724
+- `assets/hospital_escape/earlier_variant_reference/Sleepy hospital floor embrace.png` — 1024 × 1536
+- `assets/hospital_escape/earlier_variant_reference/Three-panel hospital recovery support.png` — 1024 × 1536
+- `assets/hospital_escape/earlier_variant_reference/Two-Panel Hospital Bed Rail Match.png` — 1199 × 1312

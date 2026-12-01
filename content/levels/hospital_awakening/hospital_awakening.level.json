@@ -1,11 +1,11 @@
 {
  "format": "shadows2d.level/1",
  "id": "hospital_awakening",
- "title": "Hospital: Evan awakens",
+ "title": "Hospital escape",
  "order": "6.1",
  "status": "draft",
- "summary": "Evan wakes in the dark hospital subject room.",
- "goal": null,
+ "summary": "Evan wakes in the subject room, wakes Alex, loots the cabinet; Rose meets them in the corridor and lets them out through the alarmed exit.",
+ "goal": "Get out of the hospital.",
  "player": {
   "party": [
    "evan"
@@ -22,10 +22,10 @@
   ]
  },
  "end": {
-  "title": "Development boundary",
-  "text": "The hospital escape begins in a later slice."
+  "title": "Out of the hospital",
+  "text": "Development boundary: the maintenance-room hiding place (telekinesis tutorial) is a later slice."
  },
- "notes": "Opening slice (design/levels/level6_infiltration.md). Attacks and every offensive input are disabled for the level ('offense'); movement, jump, dash, interact and utilities stay (Lockpick has no handler yet, design/levels/level6_lockpick_stealth_proposal.md). Rose's own roster: the staff pass never enters Evan/Alex's inventory. No Alex, study triggers, powers, Sanity or rewards.",
+ "notes": "Built by tools/layout_hospital_escape.py from the 2026-12-01 hospital escape handoff. No combat. Alex is an NPC in the subject room, then travels with Evan as one paired hero sprite. Rose (lab coat) is an NPC. Level 6's pending vial transfer is NOT triggered here (its beat is still unplaced). Looted ichor is narration only: no item is granted until the author picks the item and quantity.",
  "rooms": [
   {
    "id": "hospital_subject_room",
@@ -33,125 +33,171 @@
    "style": {
     "d": "kit",
     "grid": [
-     10,
+     0,
      1
     ]
    },
    "size": {
-    "w": 151.36,
+    "w": 290.45,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 237.05
+    "bottom": 242.5
    },
    "camera": {
-    "mode": "follow",
+    "mode": "fixed",
     "zoom": 2,
     "bounds": {
      "x": 0,
-     "y": 119.09,
-     "w": 151.36,
-     "h": 119.32
+     "y": 78.86,
+     "w": 290.45,
+     "h": 165.0
     },
     "outside_fill": "#07060c"
    },
-   "hero_outfit": "hospital_placeholder",
-   "lighting": {
-    "ambient": "#4d516a",
-    "sources": [
-     {
-      "id": "pool_70",
-      "at": {
-       "x": 47.73,
-       "y": 211.82,
-       "h": 53.86
-      },
-      "radius": 92.05,
-      "color": "#e3ebff",
-      "intensity": 0.38,
-      "falloff": "smooth"
-     },
-     {
-      "id": "pool_220",
-      "at": {
-       "x": 150.0,
-       "y": 211.82,
-       "h": 53.86
-      },
-      "radius": 92.05,
-      "color": "#e3ebff",
-      "intensity": 0.38,
-      "falloff": "smooth"
-     }
-    ]
-   },
    "background": [
     {
-     "sprite": "clinic_wall_tile",
-     "atlas": "level5_kit_atlas",
+     "sprite": "he_subject_room_plate",
+     "atlas": "hospital_escape_kit_atlas",
      "pos": {
-      "x": 0.0,
-      "y": 190.0
+      "x": 0,
+      "y": 242.5
      },
-     "repeat_x": true
-    },
-    {
-     "sprite": "clinic_floor_tile",
-     "atlas": "level5_kit_atlas",
-     "floor": true
+     "notes": "painted plate 426x240 engine px; wall 163 px, floor depth 77 px"
     }
    ],
    "spawns": {
     "awake": {
-     "x": 40.91,
-     "y": 213.86
+     "x": 51.82,
+     "y": 229.55
+    },
+    "from_corridor": {
+     "x": 160.91,
+     "y": 202.27
     }
    },
    "props": [
     {
      "id": "evan_bed",
-     "sprite": "clinic_exam_bed",
-     "atlas": "level5_kit_atlas",
+     "sprite": "he_bed",
+     "atlas": "hospital_escape_kit_atlas",
      "pos": {
-      "x": 41.59,
-      "y": 210.45
+      "x": 51.82,
+      "y": 221.36
      },
-     "solid": false
+     "solid": true,
+     "footprint": {
+      "x": 21.82,
+      "y": 215.91,
+      "w": 60.0,
+      "h": 8.18
+     },
+     "height": 12.27
     },
     {
      "id": "alex_bed",
-     "sprite": "clinic_exam_bed",
-     "atlas": "level5_kit_atlas",
+     "sprite": "he_bed",
+     "atlas": "hospital_escape_kit_atlas",
      "pos": {
-      "x": 109.09,
-      "y": 211.14
+      "x": 227.73,
+      "y": 202.27
+     },
+     "solid": true,
+     "footprint": {
+      "x": 197.73,
+      "y": 195.45,
+      "w": 60.0,
+      "h": 9.55
+     },
+     "height": 12.27
+    },
+    {
+     "id": "evan_iv",
+     "sprite": "he_iv_bag",
+     "atlas": "hospital_escape_kit_atlas",
+     "pos": {
+      "x": 15.0,
+      "y": 213.18
      },
      "solid": false
     },
     {
-     "id": "monitor",
-     "sprite": "clinic_vitals_cart",
-     "atlas": "level5_kit_atlas",
+     "id": "alex_iv",
+     "sprite": "he_iv_bag",
+     "atlas": "hospital_escape_kit_atlas",
      "pos": {
-      "x": 72.95,
-      "y": 202.27
+      "x": 264.55,
+      "y": 198.18
      },
      "solid": false
+    },
+    {
+     "id": "cabinet",
+     "sprite": "he_cabinet_closed",
+     "atlas": "hospital_escape_kit_atlas",
+     "pos": {
+      "x": 113.18,
+      "y": 191.36
+     },
+     "solid": true,
+     "footprint": {
+      "x": 87.95,
+      "y": 190.0,
+      "w": 50.45,
+      "h": 4.09
+     },
+     "height": 61.36,
+     "states": [
+      {
+       "if": {
+        "flag": "he_cabinet_looted"
+       },
+       "sprite": "he_cabinet_looted"
+      },
+      {
+       "if": {
+        "flag": "he_cabinet_open"
+       },
+       "sprite": "he_cabinet_open"
+      }
+     ],
+     "notes": "closed -> open (full) -> looted; one canvas, the swaps never move"
     }
    ],
-   "exits": [],
+   "exits": [
+    {
+     "id": "to_corridor",
+     "kind": "door",
+     "area": {
+      "x": 143.18,
+      "y": 190.0,
+      "w": 35.45,
+      "h": 13.64
+     },
+     "to_room": "hospital_corridor",
+     "to_spawn": "from_room",
+     "label": "Corridor",
+     "locked_if": {
+      "not_flag": "he_alex_up"
+     },
+     "locked_bark": "Wake Alex first."
+    }
+   ],
    "triggers": [
     {
-     "id": "evan_wakes",
+     "id": "he_wake",
      "area": {
-      "x": 17.05,
-      "y": 200.91,
-      "w": 47.73,
-      "h": 26.59
+      "x": 27.27,
+      "y": 217.27,
+      "w": 49.09,
+      "h": 15.0
      },
      "on": "enter",
      "once": true,
+     "if": {
+      "not_flag": "he_awake"
+     },
      "effects": [
       {
        "script": [
@@ -162,8 +208,1130 @@
          }
         },
         {
+         "pose": {
+          "name": "sleep"
+         }
+        },
+        {
+         "wait": 0.3
+        },
+        {
+         "say": "he_dream"
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 1.6
+         }
+        },
+        {
+         "wait": 1.6
+        },
+        {
+         "pose": {
+          "name": "wake_sit"
+         }
+        },
+        {
+         "wait": 1.4
+        },
+        {
+         "say": "he_wake"
+        },
+        {
+         "move_to": {
+          "x": 55.91,
+          "y": 229.55,
+          "t": 0.35,
+          "ease": "out"
+         }
+        },
+        {
+         "pose": {
+          "name": "groggy"
+         }
+        },
+        {
+         "wait": 1.0
+        },
+        {
+         "set_flag": "he_awake"
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_iv",
+     "area": {
+      "x": 0.0,
+      "y": 210.45,
+      "w": 34.09,
+      "h": 24.55
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "flag": "he_awake"
+     },
+     "label": "IV stand",
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "left"
+        },
+        {
+         "pose": {
+          "name": "iv_hold"
+         }
+        },
+        {
+         "wait": 0.7
+        },
+        {
+         "say": "he_iv_label"
+        },
+        {
+         "set_flag": "he_iv_removed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_mirror",
+     "area": {
+      "x": 58.64,
+      "y": 190.0,
+      "w": 30.0,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "flag": "he_awake"
+     },
+     "label": "Mirror",
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "left"
+        },
+        {
+         "pose": {
+          "name": "face"
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "say": "he_mirror"
+        },
+        {
+         "set_flag": "he_mirror_seen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_lights",
+     "area": {
+      "x": 154.09,
+      "y": 190.0,
+      "w": 50.45,
+      "h": 23.18
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "he_awake"
+       },
+       {
+        "not_flag": "he_lights_on"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "say": "he_lights"
+      },
+      {
+       "set_flag": "he_lights_on"
+      }
+     ]
+    },
+    {
+     "id": "he_camera",
+     "area": {
+      "x": 245.45,
+      "y": 213.18,
+      "w": 45.0,
+      "h": 24.55
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "flag": "he_awake"
+     },
+     "label": "Camera",
+     "effects": [
+      {
+       "say": "he_camera"
+      },
+      {
+       "set_flag": "he_camera_seen"
+      }
+     ]
+    },
+    {
+     "id": "he_wake_alex",
+     "area": {
+      "x": 190.91,
+      "y": 205.0,
+      "w": 76.36,
+      "h": 16.36
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "he_awake"
+       },
+       {
+        "not_flag": "he_alex_up"
+       }
+      ]
+     },
+     "label": "Wake Alex",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 216.82,
+          "y": 210.45,
+          "face": "right"
+         }
+        },
+        {
+         "pose": {
+          "name": "reach"
+         }
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "say": "he_alex_falls"
+        },
+        {
+         "set_flag": "he_alex_fell"
+        },
+        {
+         "move_to": {
+          "x": 225.0,
+          "y": 217.27,
+          "t": 0.2
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "pose": {
+          "name": "pair_floor"
+         }
+        },
+        {
+         "wait": 1.3
+        },
+        {
+         "pose": {
+          "name": "pair_sit"
+         }
+        },
+        {
+         "wait": 1.7
+        },
+        {
+         "pose": {
+          "name": "pair_hold"
+         }
+        },
+        {
+         "say": "he_alex_nestles"
+        },
+        {
+         "wait": 1.2
+        },
+        {
+         "pose": {
+          "name": "pair_rise",
+          "once": true
+         }
+        },
+        {
+         "wait": 1.8
+        },
+        {
+         "move_to": {
+          "x": 222.27,
+          "y": 217.27,
+          "t": 0.1
+         }
+        },
+        {
+         "set_flag": "he_alex_up"
+        },
+        {
+         "objective": "Leave the room."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_cabinet",
+     "area": {
+      "x": 85.91,
+      "y": 190.0,
+      "w": 54.55,
+      "h": 17.73
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "he_alex_up"
+       },
+       {
+        "not_flag": "he_cabinet_open"
+       }
+      ]
+     },
+     "label": "Cabinet",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 109.09,
+          "y": 205.0,
+          "face": "left"
+         }
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.25
+         }
+        },
+        {
          "wait": 0.25
         },
+        {
+         "set_flag": "he_cabinet_open"
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.3
+         }
+        },
+        {
+         "npc_anim": {
+          "id": "alex_cabinet",
+          "anim": "loot"
+         }
+        },
+        {
+         "face": "left"
+        },
+        {
+         "pose": {
+          "name": "loot",
+          "once": true
+         }
+        },
+        {
+         "wait": 1.7
+        },
+        {
+         "say": "he_loot"
+        },
+        {
+         "set_flag": "he_cabinet_looted"
+        },
+        {
+         "npc_anim": {
+          "id": "alex_cabinet",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_door_check",
+     "area": {
+      "x": 139.09,
+      "y": 190.0,
+      "w": 43.64,
+      "h": 15.0
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "he_alex_up"
+       },
+       {
+        "not_flag": "he_door_checked"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "right"
+        },
+        {
+         "pose": {
+          "name": "door_check"
+         }
+        },
+        {
+         "wait": 0.9
+        },
+        {
+         "set_flag": "he_door_checked"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [
+    {
+     "id": "alex_asleep",
+     "character": "alex_hospital",
+     "name": "Alex",
+     "pos": {
+      "x": 227.73,
+      "y": 206.36
+     },
+     "facing": "right",
+     "anim": "sleep",
+     "if": {
+      "not_flag": "he_alex_fell"
+     }
+    },
+    {
+     "id": "alex_up",
+     "character": "alex_hospital",
+     "name": "Alex",
+     "pos": {
+      "x": 240.0,
+      "y": 217.27
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "all": [
+       {
+        "flag": "he_alex_up"
+       },
+       {
+        "not_flag": "he_cabinet_open"
+       }
+      ]
+     }
+    },
+    {
+     "id": "alex_cabinet",
+     "character": "alex_hospital",
+     "name": "Alex",
+     "pos": {
+      "x": 133.64,
+      "y": 205.0
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "flag": "he_cabinet_open"
+     }
+    }
+   ],
+   "colliders": [
+    {
+     "id": "left_wall",
+     "x": 0.0,
+     "y": 190.0,
+     "w": 39.55,
+     "d": 20.45,
+     "h": 81.82
+    },
+    {
+     "id": "right_alcove",
+     "x": 270.0,
+     "y": 190.0,
+     "w": 20.45,
+     "d": 23.18,
+     "h": 81.82
+    }
+   ],
+   "hero_outfit": "hospital_placeholder",
+   "hero_scene": "evan_hospital_scene",
+   "lighting": {
+    "ambient": "#6c7182",
+    "sources": [
+     {
+      "id": "ceiling_a",
+      "at": {
+       "x": 98.86,
+       "y": 210.45,
+       "h": 95.45
+      },
+      "radius": 115.91,
+      "color": "#e8f0ff",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "on_if": {
+       "flag": "he_lights_on"
+      }
+     },
+     {
+      "id": "ceiling_b",
+      "at": {
+       "x": 207.95,
+       "y": 210.45,
+       "h": 95.45
+      },
+      "radius": 115.91,
+      "color": "#e8f0ff",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "on_if": {
+       "flag": "he_lights_on"
+      }
+     },
+     {
+      "id": "evan_ichor",
+      "at": {
+       "x": 16.36,
+       "y": 213.18,
+       "h": 30.0
+      },
+      "radius": 23.18,
+      "color": "#ff3a32",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "glow": 0.25,
+      "notes": "ichor IV bag: always red"
+     },
+     {
+      "id": "alex_ichor",
+      "at": {
+       "x": 264.55,
+       "y": 198.18,
+       "h": 30.0
+      },
+      "radius": 23.18,
+      "color": "#ff3a32",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "door_gap",
+      "at": {
+       "x": 160.91,
+       "y": 192.73,
+       "h": 1.36
+      },
+      "radius": 27.27,
+      "color": "#9fd8ff",
+      "intensity": 0.25,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "Dark until he_lights_on (the fluorescents come on as Evan nears the switch). Mild: the plate is already lit dimly."
+   },
+   "notes": "Plate dim_empty_hospital_room at 0.255 (staging: 'blond_evan_at_the_hospital_door', 'dark ... two beds'). Evan walks with the temporary hospital palette (no hospital-outfit locomotion art yet); his scene poses and Alex/pair frames are the new sheets."
+  },
+  {
+   "id": "hospital_corridor",
+   "name": "Hospital corridor",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "size": {
+    "w": 368.86,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 229.55
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 106.82,
+     "w": 368.86,
+     "h": 124.09
+    },
+    "outside_fill": "#07060c"
+   },
+   "background": [
+    {
+     "sprite": "he_corridor_plate",
+     "atlas": "hospital_escape_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 229.55
+     },
+     "notes": "painted plate 541x180 engine px; wall 122 px, floor depth 58 px"
+    }
+   ],
+   "spawns": {
+    "from_room": {
+     "x": 76.36,
+     "y": 205.0
+    },
+    "from_stairs": {
+     "x": 354.55,
+     "y": 210.45
+    }
+   },
+   "props": [],
+   "exits": [
+    {
+     "id": "to_room",
+     "kind": "door",
+     "area": {
+      "x": 65.45,
+      "y": 190.0,
+      "w": 23.18,
+      "h": 13.64
+     },
+     "to_room": "hospital_subject_room",
+     "to_spawn": "from_corridor",
+     "label": "Subject room"
+    },
+    {
+     "id": "to_stairs",
+     "area": {
+      "x": 355.91,
+      "y": 190.0,
+      "w": 12.95,
+      "h": 39.55
+     },
+     "to_room": "hospital_stairwell",
+     "to_spawn": "from_corridor",
+     "label": "Service stairs",
+     "locked_if": {
+      "not_flag": "he_rose_met"
+     },
+     "locked_bark": "Not this way yet."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "he_sense",
+     "area": {
+      "x": 54.55,
+      "y": 190.0,
+      "w": 54.55,
+      "h": 39.55
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "not_flag": "he_sensed"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "pose": {
+          "name": "pair_sense"
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "say": "he_sense"
+        },
+        {
+         "pose": {
+          "name": "pair_look"
+         }
+        },
+        {
+         "wait": 0.9
+        },
+        {
+         "set_flag": "he_sensed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_plaques",
+     "area": {
+      "x": 87.27,
+      "y": 190.0,
+      "w": 27.27,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": true,
+     "label": "Door plaques",
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "right"
+        },
+        {
+         "pose": {
+          "name": "pair_point"
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "say": "he_plaques"
+        },
+        {
+         "set_flag": "he_plaques_read"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "he_rose",
+     "area": {
+      "x": 231.82,
+      "y": 190.0,
+      "w": 40.91,
+      "h": 39.55
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "not_flag": "he_rose_met"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "pose": {
+          "name": "pair_alert"
+         }
+        },
+        {
+         "npc_anim": {
+          "id": "rose",
+          "anim": "look"
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "say": "he_rose_meets"
+        },
+        {
+         "npc_anim": {
+          "id": "rose",
+          "anim": "beckon"
+         }
+        },
+        {
+         "pose": {
+          "name": "pair_guide"
+         }
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "set_flag": "he_rose_met"
+        },
+        {
+         "objective": "Follow Rose to the service stairs."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [
+    {
+     "id": "rose",
+     "character": "rose_escape",
+     "name": "Rose",
+     "pos": {
+      "x": 320.45,
+      "y": 207.73
+     },
+     "facing": "left",
+     "anim": "idle"
+    }
+   ],
+   "colliders": [],
+   "hero_sprite": "evan_alex_hospital",
+   "hero_scene": "evan_alex_pair_scene",
+   "lighting": {
+    "ambient": "#d6dce4",
+    "sources": [
+     {
+      "id": "tube_0",
+      "at": {
+       "x": 31.36,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     },
+     {
+      "id": "tube_1",
+      "at": {
+       "x": 92.05,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     },
+     {
+      "id": "tube_2",
+      "at": {
+       "x": 153.41,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     },
+     {
+      "id": "tube_3",
+      "at": {
+       "x": 215.45,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     },
+     {
+      "id": "tube_4",
+      "at": {
+       "x": 276.82,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     },
+     {
+      "id": "tube_5",
+      "at": {
+       "x": 338.18,
+       "y": 203.64,
+       "h": 75.0
+      },
+      "radius": 61.36,
+      "color": "#e8fbff",
+      "intensity": 0.2,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "Painted fluorescents; mild cool pools."
+   },
+   "notes": "Plate at 0.249 (staging: the two 'Hospital corridor' composites, aligned with this plate). Evan and Alex move as one paired sprite."
+  },
+  {
+   "id": "hospital_stairwell",
+   "name": "Service stairwell",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "size": {
+    "w": 220.23,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 222.05
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 97.95,
+     "w": 220.23,
+     "h": 125.46
+    },
+    "outside_fill": "#07060c"
+   },
+   "background": [
+    {
+     "sprite": "he_stairwell_plate",
+     "atlas": "hospital_escape_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 222.05
+     },
+     "notes": "painted plate 323x182 engine px; wall 135 px, floor depth 47 px"
+    }
+   ],
+   "spawns": {
+    "from_corridor": {
+     "x": 90.0,
+     "y": 202.27
+    }
+   },
+   "props": [],
+   "exits": [],
+   "triggers": [
+    {
+     "id": "he_bypass",
+     "area": {
+      "x": 136.36,
+      "y": 190.0,
+      "w": 60.0,
+      "h": 32.05
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "not_flag": "he_exit_open"
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 170.45,
+          "y": 203.64,
+          "face": "right"
+         }
+        },
+        {
+         "npc_anim": {
+          "id": "rose",
+          "anim": "tool"
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "say": "he_bypass"
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "npc_anim": {
+          "id": "rose",
+          "anim": "beckon"
+         }
+        },
+        {
+         "set_flag": "he_exit_open"
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.6
+         }
+        },
+        {
+         "wait": 0.65
+        },
+        {
+         "go": {
+          "room": "hospital_exit",
+          "spawn": "still"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [
+    {
+     "id": "rose",
+     "character": "rose_escape",
+     "name": "Rose",
+     "pos": {
+      "x": 203.18,
+      "y": 198.18
+     },
+     "facing": "left",
+     "anim": "beckon"
+    }
+   ],
+   "colliders": [
+    {
+     "id": "stairs",
+     "x": 0.0,
+     "y": 190.0,
+     "w": 80.45,
+     "d": 17.73,
+     "h": 81.82
+    }
+   ],
+   "hero_sprite": "evan_alex_hospital",
+   "hero_scene": "evan_alex_pair_scene",
+   "lighting": {
+    "ambient": "#d0d6dc",
+    "sources": [
+     {
+      "id": "exit_sign",
+      "at": {
+       "x": 175.91,
+       "y": 191.36,
+       "h": 62.73
+      },
+      "radius": 47.73,
+      "color": "#7dffa8",
+      "intensity": 0.28,
+      "falloff": "smooth",
+      "glow": 0.2
+     },
+     {
+      "id": "tube",
+      "at": {
+       "x": 109.09,
+       "y": 203.64,
+       "h": 88.64
+      },
+      "radius": 75.0,
+      "color": "#e8fbff",
+      "intensity": 0.18,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "The green EXIT sign and door gap are painted; small green spill only. No alarm event (do not infer one from fixtures)."
+   },
+   "notes": "Plate at 0.193 (staging: 'rose_bypasses_the_hospital_exit_alarm'). They arrive at the foot of the stairs; Rose works the door hardware."
+  },
+  {
+   "id": "hospital_exit",
+   "name": "Outside the hospital",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "size": {
+    "w": 219.55,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 210.45
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 87.05,
+     "w": 219.55,
+     "h": 124.76
+    },
+    "outside_fill": "#07060c"
+   },
+   "background": [
+    {
+     "sprite": "he_exit_still",
+     "atlas": "hospital_escape_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 210.45
+     },
+     "notes": "painted plate 322x181 engine px; wall 151 px, floor depth 30 px"
+    }
+   ],
+   "spawns": {
+    "still": {
+     "x": 109.09,
+     "y": 203.64
+    }
+   },
+   "props": [],
+   "exits": [],
+   "triggers": [
+    {
+     "id": "he_outside",
+     "area": {
+      "x": 0.0,
+      "y": 190.0,
+      "w": 219.55,
+      "h": 20.45
+     },
+     "on": "enter",
+     "once": true,
+     "if": {
+      "not_flag": "he_escaped"
+     },
+     "effects": [
+      {
+       "script": [
         {
          "fade": {
           "to": 0,
@@ -171,10 +1339,25 @@
          }
         },
         {
-         "wait": 1.25
+         "wait": 1.4
         },
         {
-         "say": "l6_evan_wakes"
+         "say": "he_outside"
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "set_flag": "he_escaped"
+        },
+        {
+         "fade": {
+          "to": 1,
+          "duration": 1.0
+         }
+        },
+        {
+         "wait": 1.05
         },
         {
          "end_level": true
@@ -184,20 +1367,22 @@
      ]
     }
    ],
-   "npcs": [
-    {
-     "id": "alex_resting",
-     "character": "alex_companion",
-     "name": "Alex",
-     "pos": {
-      "x": 108.41,
-      "y": 210.45
-     },
-     "facing": "left",
-     "resting": true
-    }
+   "npcs": [],
+   "colliders": [],
+   "hide_hero": true,
+   "disabled": [
+    "attack",
+    "offense",
+    "board",
+    "dash",
+    "powers",
+    "jump"
    ],
-   "colliders": []
+   "lighting": {
+    "ambient": "#ffffff",
+    "sources": []
+   },
+   "notes": "Cinematic still: 'quiet_hospital_exit_into_new_innsmouth' already shows Evan, Alex and Rose, so the room hides the hero (hide_hero) and nothing else is drawn on it. Shadow-outline effect around Alex and Evan's hand: narration only (no effect art yet)."
   }
  ]
 }

@@ -1,0 +1,778 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "emera_drone_bay",
+ "title": "Haven: mining-drone bay",
+ "order": "6.3",
+ "status": "draft",
+ "summary": "Emera diagnoses the sixth mining drone of her shift, ignores Evan's call, replaces the fried lensing array, runs the scrap test and heads for the lift.",
+ "goal": "Repair the mining drone.",
+ "player": {
+  "party": [
+   "emera"
+  ],
+  "roster": "emera",
+  "start_room": "drone_bay",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ]
+ },
+ "end": {
+  "title": "Drone repaired",
+  "text": "Development boundary: the lift ride, where Emera checks Evan's voicemail, is a later slice."
+ },
+ "notes": "Built by tools/layout_hospital_escape.py. Scripted repair only (no repair minigame; the Repair utility keeps no handler). Order 6.3: the maintenance-room telekinesis tutorial (6.2, where Evan makes the call) is not built yet, so this level is reached from the title-menu test entry. Emera's own roster (no Evan/Alex inventory).",
+ "rooms": [
+  {
+   "id": "drone_bay",
+   "name": "Mining-drone repair bay",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 297.27,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 244.55
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 76.82,
+     "w": 297.27,
+     "h": 169.09
+    },
+    "outside_fill": "#07060c"
+   },
+   "background": [
+    {
+     "sprite": "mr_bay_plate",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 244.55
+     },
+     "notes": "painted plate 436x246 engine px; wall 166 px, floor depth 80 px"
+    }
+   ],
+   "spawns": {
+    "start": {
+     "x": 90.0,
+     "y": 214.55
+    }
+   },
+   "props": [
+    {
+     "id": "panel_work",
+     "sprite": "mr_panel_work",
+     "atlas": "machine_room_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 158.18,
+      "y": 198.86
+     },
+     "solid": false,
+     "if": {
+      "flag": "bay_panel_staged"
+     },
+     "notes": "staged composite 'emera_repairs_the_mining_drone': open service panel + Emera at work; shown only while the hero is hidden"
+    },
+    {
+     "id": "workbench",
+     "sprite": "mr_workbench_fg",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 239.32,
+      "y": 227.5
+     },
+     "solid": true,
+     "footprint": {
+      "x": 192.27,
+      "y": 218.64,
+      "w": 94.77,
+      "h": 11.59
+     },
+     "height": 20.45,
+     "notes": "foreground workbench (occludes Emera behind it)"
+    },
+    {
+     "id": "crate",
+     "sprite": "mr_crate_fg",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 71.25,
+      "y": 226.14
+     },
+     "solid": true,
+     "footprint": {
+      "x": 58.64,
+      "y": 223.41,
+      "w": 25.91,
+      "h": 5.45
+     },
+     "height": 12.27,
+     "notes": "foreground crate"
+    },
+    {
+     "id": "scrap_in",
+     "sprite": "mr_scrap",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 145.91,
+      "y": 207.73
+     },
+     "elev": 20.45,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "scrap_out",
+     "sprite": "mr_scrap",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 229.09,
+      "y": 194.09
+     },
+     "elev": 35.45,
+     "hidden": true,
+     "solid": false
+    }
+   ],
+   "exits": [],
+   "triggers": [
+    {
+     "id": "bay_diagnose",
+     "area": {
+      "x": 99.55,
+      "y": 198.18,
+      "w": 115.91,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "bay_diag_done"
+     },
+     "label": "Mining drone",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 115.91,
+          "y": 206.36,
+          "face": "left"
+         }
+        },
+        {
+         "pose": {
+          "name": "crouch_work",
+          "live": true
+         }
+        },
+        {
+         "sparks": {
+          "x": 113.18,
+          "y": 198.18,
+          "h": 10.91,
+          "n": 5
+         }
+        },
+        {
+         "wait": 0.45
+        },
+        {
+         "sparks": {
+          "x": 115.91,
+          "y": 198.18,
+          "h": 9.55,
+          "n": 4
+         }
+        },
+        {
+         "wait": 0.35
+        },
+        {
+         "say": "bay_disconnect"
+        },
+        {
+         "set_flag": "bay_disconnected"
+        },
+        {
+         "walk_to": {
+          "x": 139.09,
+          "y": 206.36,
+          "face": "right"
+         }
+        },
+        {
+         "pose": {
+          "name": "interact"
+         }
+        },
+        {
+         "sparks": {
+          "x": 141.82,
+          "y": 196.82,
+          "h": 20.45,
+          "n": 5
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "sparks": {
+          "x": 139.09,
+          "y": 196.82,
+          "h": 23.18,
+          "n": 4
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "say": "bay_conduits"
+        },
+        {
+         "walk_to": {
+          "x": 204.55,
+          "y": 206.36,
+          "face": "right"
+         }
+        },
+        {
+         "pose": {
+          "name": "crouch_work",
+          "live": true
+         }
+        },
+        {
+         "sparks": {
+          "x": 207.27,
+          "y": 196.82,
+          "h": 25.91,
+          "n": 5
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "sparks": {
+          "x": 204.55,
+          "y": 196.82,
+          "h": 23.18,
+          "n": 4
+         }
+        },
+        {
+         "wait": 0.3
+        },
+        {
+         "say": "bay_aether"
+        },
+        {
+         "face": "left"
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "say": "bay_call"
+        },
+        {
+         "set_flag": "bay_call_ignored"
+        },
+        {
+         "walk_to": {
+          "x": 175.91,
+          "y": 203.64,
+          "face": "left"
+         }
+        },
+        {
+         "hide_hero": true
+        },
+        {
+         "set_flag": "bay_panel_staged"
+        },
+        {
+         "sparks": {
+          "x": 162.27,
+          "y": 196.82,
+          "h": 31.36,
+          "n": 4
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "sparks": {
+          "x": 158.18,
+          "y": 196.82,
+          "h": 30.0,
+          "n": 5
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "sparks": {
+          "x": 163.64,
+          "y": 196.82,
+          "h": 32.73,
+          "n": 3
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "say": "bay_lens"
+        },
+        {
+         "clear_flag": "bay_panel_staged"
+        },
+        {
+         "hide_hero": false
+        },
+        {
+         "set_flag": "bay_diag_done"
+        },
+        {
+         "objective": "Get a replacement lensing array."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bay_parts",
+     "area": {
+      "x": 45.0,
+      "y": 190.0,
+      "w": 38.18,
+      "h": 16.36
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "bay_diag_done"
+       },
+       {
+        "not_flag": "bay_have_lens"
+       }
+      ]
+     },
+     "label": "Parts drawers",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 65.45,
+          "y": 200.91,
+          "face": "left"
+         }
+        },
+        {
+         "pose": {
+          "name": "interact"
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "say": "bay_part"
+        },
+        {
+         "set_flag": "bay_have_lens"
+        },
+        {
+         "objective": "Install the lensing array."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bay_install",
+     "area": {
+      "x": 99.55,
+      "y": 198.18,
+      "w": 115.91,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "bay_have_lens"
+       },
+       {
+        "not_flag": "bay_lens_replaced"
+       }
+      ]
+     },
+     "label": "Install lensing array",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 175.91,
+          "y": 203.64,
+          "face": "left"
+         }
+        },
+        {
+         "hide_hero": true
+        },
+        {
+         "set_flag": "bay_panel_staged"
+        },
+        {
+         "sparks": {
+          "x": 160.91,
+          "y": 196.82,
+          "h": 31.36,
+          "n": 5
+         }
+        },
+        {
+         "wait": 0.45
+        },
+        {
+         "sparks": {
+          "x": 165.0,
+          "y": 196.82,
+          "h": 30.0,
+          "n": 4
+         }
+        },
+        {
+         "wait": 0.45
+        },
+        {
+         "sparks": {
+          "x": 159.55,
+          "y": 196.82,
+          "h": 34.09,
+          "n": 3
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "say": "bay_install"
+        },
+        {
+         "clear_flag": "bay_panel_staged"
+        },
+        {
+         "hide_hero": false
+        },
+        {
+         "set_flag": "bay_lens_replaced"
+        },
+        {
+         "walk_to": {
+          "x": 115.91,
+          "y": 206.36,
+          "face": "left"
+         }
+        },
+        {
+         "pose": {
+          "name": "crouch_work",
+          "live": true
+         }
+        },
+        {
+         "sparks": {
+          "x": 113.18,
+          "y": 198.18,
+          "h": 10.91,
+          "n": 6
+         }
+        },
+        {
+         "wait": 0.5
+        },
+        {
+         "say": "bay_power"
+        },
+        {
+         "set_flag": "bay_powered"
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "objective": "Test the drone with scrap."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bay_scrap_test",
+     "area": {
+      "x": 133.64,
+      "y": 199.55,
+      "w": 45.0,
+      "h": 17.73
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "bay_lens_replaced"
+       },
+       {
+        "not_flag": "bay_scrap_test"
+       }
+      ]
+     },
+     "label": "Scrap test",
+     "effects": [
+      {
+       "script": [
+        {
+         "walk_to": {
+          "x": 141.82,
+          "y": 207.73,
+          "face": "right"
+         }
+        },
+        {
+         "pose": {
+          "name": "talk"
+         }
+        },
+        {
+         "wait": 0.35
+        },
+        {
+         "prop_move": {
+          "id": "scrap_in",
+          "x": 155.45,
+          "y": 196.82,
+          "h": 12.27,
+          "t": 0.55,
+          "arc": 6.82,
+          "spin": 1,
+          "wait": true
+         }
+        },
+        {
+         "prop_move": {
+          "id": "scrap_in",
+          "h": 14.32,
+          "t": 0.9,
+          "wait": true
+         }
+        },
+        {
+         "prop_move": {
+          "id": "scrap_in",
+          "h": 17.05,
+          "t": 0.25,
+          "hide": true,
+          "wait": true
+         }
+        },
+        {
+         "wait": 0.6
+        },
+        {
+         "prop_move": {
+          "id": "scrap_out",
+          "x": 231.82,
+          "y": 194.09,
+          "h": 23.18,
+          "t": 0.45,
+          "ease": "fall",
+          "wait": true
+         }
+        },
+        {
+         "say": "bay_scrap"
+        },
+        {
+         "set_flag": "bay_scrap_test"
+        },
+        {
+         "objective": "Take the lift."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bay_lift",
+     "area": {
+      "x": 264.55,
+      "y": 190.0,
+      "w": 32.73,
+      "h": 13.64
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "flag": "bay_scrap_test"
+     },
+     "label": "Lift",
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.8
+         }
+        },
+        {
+         "wait": 0.85
+        },
+        {
+         "set_flag": "bay_lift"
+        },
+        {
+         "end_level": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": [],
+   "colliders": [
+    {
+     "id": "drone",
+     "x": 95.45,
+     "y": 190.0,
+     "w": 121.36,
+     "d": 9.55,
+     "h": 47.73
+    },
+    {
+     "id": "desk",
+     "x": 0.0,
+     "y": 190.0,
+     "w": 79.09,
+     "d": 6.82,
+     "h": 27.27
+    },
+    {
+     "id": "cart",
+     "x": 0.0,
+     "y": 207.73,
+     "w": 45.0,
+     "d": 23.18,
+     "h": 24.55
+    },
+    {
+     "id": "bins",
+     "x": 212.73,
+     "y": 190.0,
+     "w": 46.36,
+     "d": 6.82,
+     "h": 24.55
+    }
+   ],
+   "lighting": {
+    "ambient": "#c4c8d2",
+    "sources": [
+     {
+      "id": "desk_lamp",
+      "at": {
+       "x": 35.45,
+       "y": 192.73,
+       "h": 65.45
+      },
+      "radius": 61.36,
+      "color": "#ffc27a",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "glow": 0.15
+     },
+     {
+      "id": "ceiling_a",
+      "at": {
+       "x": 87.27,
+       "y": 210.45,
+       "h": 102.27
+      },
+      "radius": 102.27,
+      "color": "#f2f6ff",
+      "intensity": 0.25,
+      "falloff": "smooth"
+     },
+     {
+      "id": "ceiling_b",
+      "at": {
+       "x": 229.09,
+       "y": 210.45,
+       "h": 102.27
+      },
+      "radius": 102.27,
+      "color": "#f2f6ff",
+      "intensity": 0.25,
+      "falloff": "smooth"
+     },
+     {
+      "id": "intake_glow",
+      "at": {
+       "x": 155.45,
+       "y": 195.45,
+       "h": 16.36
+      },
+      "radius": 31.36,
+      "color": "#7fe6ff",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.45,
+      "on_if": {
+       "flag": "bay_powered"
+      },
+      "notes": "levitation intake after restart (scrap-test composite)"
+     }
+    ],
+    "notes": "Night shift: warm desk lamp, cool ceiling; the cyan intake glow appears only once the drone is powered."
+   },
+   "notes": "Plate industrial_mining_drone_repair_bay at 0.261 (Emera 64 px). Foreground workbench/crate are exact difference cut-outs of 'drone_repair_bay_with_new_foreground_props'; panel_work is the staged repair composite (hero hidden while it shows). Powered state = intake glow light; the scrap-test composite panels are not pixel-aligned with the plate, so scrap and bins are animated props. The double doors at the right are the lift: the level ends there."
+  }
+ ]
+}

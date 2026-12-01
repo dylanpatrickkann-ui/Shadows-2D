@@ -1,7 +1,7 @@
 # Interlude I (The Blue Rose) + Level 6: Infiltration and hospital awakening, in engine px (Alex = 66) -> level JSON, dialogue,
 # NPC records, the staff-pass item and the int_*/l6_* flags.
 # Usage: python tools/layout_level6.py   (run tools/layout_level5.py first if Level 5 changed: the shared rooms come from it)
-# Owns interlude_01_blue_rose, level6_infiltration and hospital_awakening level directories, the dock_*/durran NPC records,
+# Owns interlude_01_blue_rose and level6_infiltration level directories (hospital_awakening: tools/layout_hospital_escape.py), the dock_*/durran NPC records,
 # content/items/staff_pass.item.json and the int_*/l6_* entries in content/flags.json.
 #
 # Shared New Innsmouth geometry: Level 6 does NOT keep its own copy of the station and plaza. It imports the Level 5 room
@@ -488,7 +488,8 @@ def write(path, obj):
 
 
 def main():
-    for lvl, dlgs in ((interlude, INT_DLG), (level6, L6_DLG), (awakening, AWAKE_DLG)):
+    # hospital_awakening is owned by tools/layout_hospital_escape.py since 2026-12-01 (the hospital escape); its stub here is no longer written.
+    for lvl, dlgs in ((interlude, INT_DLG), (level6, L6_DLG)):
         d = ROOT / 'content/levels' / lvl['id']
         (d / 'dialogue').mkdir(parents=True, exist_ok=True)
         for old in (d / 'dialogue').glob('*.dialogue.json'):

@@ -19,6 +19,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Checks already passed: content validator, 74 utility logic checks, 92 v4 acceptance logic checks, 39 validator negative cases. Full browser validation remains pending.
 - Blocker in hosted environment: GitHub Contents returns no content for three existing >1 MB atlases; Chromium launcher points to a missing binary. Preserve the current playable HTML until rebuilding succeeds.
 
+### Hospital escape and mining-drone bay
+
+- Status: in_progress (implemented on branch `hospital-escape-machine-room`; author review pending)
+- Requested work: integrate the 2026-12-01 hospital escape / machine room art handoff into playable scenes, stopping at the lift.
+- Source: `design/levels/hospital_escape_handoff/`; record `design/levels/hospital_escape_handoff/INTEGRATION.md`.
+- Used in: `hospital_awakening`, `emera_drone_bay`.
+- Done when: author approves narration, frames and the open choices listed in the record; merge to main.
+
 ## Add an item
 
 Copy this block under Pending:

@@ -312,7 +312,7 @@ def motion_perception_checks(docs):
     perception presentation data, level "perception" and the perception/scenery effects."""
     errors, warnings = [], []
     frames = set()
-    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records"):
+    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit"):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames |= set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
@@ -413,7 +413,7 @@ def kit_checks(docs):
     """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
     errors = []
     frames = {}
-    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records"):
+    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit"):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames[name + "_atlas"] = set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))

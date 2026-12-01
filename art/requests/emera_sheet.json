@@ -1,0 +1,578 @@
+{
+ "format": "shadows2d.character_sheet/1",
+ "id": "emera",
+ "_notes": "Emera Vale, base work outfit (teal utility jacket, goggles, tool belt, backpack). Rects proposed by tools/detect_board_frames.py on the approved board and reviewed; counts observed. Scale: 64 engine px on idle0 (provisional Emera height from the art pipeline notes; below Rose 67 / Evan 68). Right-facing; the engine mirrors. 'crouch_work' = the board's unlabeled 5-frame kneeling tinker row (no prop baked in). The labelled REPAIR row bakes a toolbox into every frame and the DEPLOY/RIFLE rows are gadget/combat art: deferred. Used as the playable hero of the mining-drone bay (Emera roster). Reference: art/source/2026-11-28_emera_base_v1.png (approved base source).",
+ "atlas": "art/atlases/prototype/emera_atlas.png",
+ "library": "art/sheets/emera",
+ "cell": 112,
+ "ax": 56,
+ "ay": 108,
+ "cols": 16,
+ "preview_cols": 10,
+ "sources": {
+  "base": {
+   "path": "art/source/2026-11-28_emera_base_v1.png",
+   "matte": "border",
+   "tol": 22,
+   "height": 64,
+   "reference": "idle0",
+   "deshadow": true
+  }
+ },
+ "frames": [
+  {
+   "name": "idle0",
+   "source": "base",
+   "rect": [
+    433,
+    11,
+    41,
+    96
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle1",
+   "source": "base",
+   "rect": [
+    571,
+    11,
+    42,
+    96
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle2",
+   "source": "base",
+   "rect": [
+    710,
+    11,
+    42,
+    97
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle3",
+   "source": "base",
+   "rect": [
+    848,
+    11,
+    41,
+    96
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle4",
+   "source": "base",
+   "rect": [
+    987,
+    11,
+    42,
+    96
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle5",
+   "source": "base",
+   "rect": [
+    1127,
+    11,
+    41,
+    97
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle6",
+   "source": "base",
+   "rect": [
+    1265,
+    11,
+    42,
+    97
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk0",
+   "source": "base",
+   "rect": [
+    415,
+    115,
+    62,
+    94
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk1",
+   "source": "base",
+   "rect": [
+    558,
+    116,
+    45,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk2",
+   "source": "base",
+   "rect": [
+    688,
+    116,
+    47,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk3",
+   "source": "base",
+   "rect": [
+    818,
+    116,
+    54,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk4",
+   "source": "base",
+   "rect": [
+    953,
+    116,
+    54,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk5",
+   "source": "base",
+   "rect": [
+    1087,
+    116,
+    55,
+    92
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk6",
+   "source": "base",
+   "rect": [
+    1219,
+    116,
+    62,
+    93
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "walk7",
+   "source": "base",
+   "rect": [
+    1358,
+    116,
+    52,
+    93
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run0",
+   "source": "base",
+   "rect": [
+    407,
+    220,
+    71,
+    90
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run1",
+   "source": "base",
+   "rect": [
+    551,
+    219,
+    63,
+    91
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run2",
+   "source": "base",
+   "rect": [
+    678,
+    219,
+    74,
+    89
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run3",
+   "source": "base",
+   "rect": [
+    813,
+    220,
+    75,
+    88
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run4",
+   "source": "base",
+   "rect": [
+    948,
+    220,
+    78,
+    90
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run5",
+   "source": "base",
+   "rect": [
+    1090,
+    220,
+    74,
+    87
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run6",
+   "source": "base",
+   "rect": [
+    1227,
+    220,
+    74,
+    88
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run7",
+   "source": "base",
+   "rect": [
+    1360,
+    220,
+    72,
+    90
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "jump0",
+   "source": "base",
+   "rect": [
+    430,
+    338,
+    50,
+    78
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "jump1",
+   "source": "base",
+   "rect": [
+    559,
+    324,
+    55,
+    91
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "jump2",
+   "source": "base",
+   "rect": [
+    696,
+    320,
+    50,
+    73
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "jump3",
+   "source": "base",
+   "rect": [
+    828,
+    328,
+    45,
+    88
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "land0",
+   "source": "base",
+   "rect": [
+    1181,
+    345,
+    49,
+    71
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "land1",
+   "source": "base",
+   "rect": [
+    1312,
+    329,
+    45,
+    88
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk0",
+   "source": "base",
+   "rect": [
+    436,
+    427,
+    41,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk1",
+   "source": "base",
+   "rect": [
+    578,
+    427,
+    56,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk2",
+   "source": "base",
+   "rect": [
+    722,
+    427,
+    57,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk3",
+   "source": "base",
+   "rect": [
+    866,
+    427,
+    57,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk4",
+   "source": "base",
+   "rect": [
+    1011,
+    427,
+    56,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk5",
+   "source": "base",
+   "rect": [
+    1156,
+    427,
+    43,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "crouch_work0",
+   "source": "base",
+   "rect": [
+    427,
+    835,
+    62,
+    67
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "crouch_work1",
+   "source": "base",
+   "rect": [
+    570,
+    835,
+    62,
+    67
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "crouch_work2",
+   "source": "base",
+   "rect": [
+    725,
+    835,
+    60,
+    67
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "crouch_work3",
+   "source": "base",
+   "rect": [
+    881,
+    835,
+    60,
+    67
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "crouch_work4",
+   "source": "base",
+   "rect": [
+    1037,
+    835,
+    60,
+    67
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "hurt0",
+   "source": "base",
+   "rect": [
+    408,
+    914,
+    60,
+    93
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "hurt1",
+   "source": "base",
+   "rect": [
+    536,
+    925,
+    81,
+    82
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "interact",
+   "source": "base",
+   "rect": [
+    1067,
+    919,
+    77,
+    88
+   ],
+   "keep": "main"
+  }
+ ],
+ "anims": {
+  "idle": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "idle4",
+   "idle5",
+   "idle6"
+  ],
+  "walk": [
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "walk4",
+   "walk5",
+   "walk6",
+   "walk7"
+  ],
+  "run": [
+   "run0",
+   "run1",
+   "run2",
+   "run3",
+   "run4",
+   "run5",
+   "run6",
+   "run7"
+  ],
+  "jump": [
+   "jump0",
+   "jump1",
+   "jump2",
+   "jump3"
+  ],
+  "land": [
+   "land0",
+   "land1"
+  ],
+  "talk": [
+   "talk0",
+   "talk1",
+   "talk2",
+   "talk3",
+   "talk4",
+   "talk5"
+  ],
+  "crouch_work": [
+   "crouch_work0",
+   "crouch_work1",
+   "crouch_work2",
+   "crouch_work3",
+   "crouch_work4"
+  ],
+  "hurt": [
+   "hurt0",
+   "hurt1"
+  ],
+  "interact": [
+   "interact"
+  ]
+ },
+ "fps": {
+  "idle": 5,
+  "walk": 8,
+  "run": 12,
+  "jump": 6,
+  "land": 6,
+  "talk": 6,
+  "crouch_work": 5,
+  "hurt": 6,
+  "interact": 1
+ },
+ "deferred": [
+  {
+   "rows": "REPAIR x6 (toolbox baked into each frame), DEPLOY GADGET x6 (turret baked), RIFLE AIM/FIRE x6",
+   "rects": [],
+   "reason": "prop composites / combat art; the drone repair uses crouch_work, interact and the staged panel overlay mr_panel_work instead; no combat numbers"
+  }
+ ]
+}
