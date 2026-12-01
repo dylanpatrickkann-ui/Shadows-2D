@@ -18,6 +18,25 @@ the room is smaller than the view and clamps where it is larger. `center` (fixed
 A non-default `floor.top`/`floor.bottom` now sets the walkable depth band. Prefer integer zoom (fractional
 zoom gives uneven pixel widths; the validator warns). F9 in game toggles the camera/collision debug overlay.
 
+## Authored scene placement
+
+- `painted` embeds an image with its authored `top` and `height`. The background uses the source aspect ratio.
+  `painted.lighting: true` applies the room lighting pass over the plate and actors. Omit it for plates with baked
+  lighting that need actor-only light correction. `floor.walk_padding` sets a symmetric movement inset in JSON px.
+- `interactions` places close-range `door`, `stairs` and `note` hotspots. Each has an `id` and `pos`. A transition
+  names `to_room` and `to_spawn`, with optional `label` and `arrival_text`. A shared entrance can use `prompt` and
+  a `destinations` list of labeled room/spawn pairs. A note opens its `text` lines in order.
+- NPCs can specify legacy atlas `sprite` and `idle_anim` keys, cycling `idle_lines`, `dance` or `shade` flags, and
+  a `seated_pose` with `atlas` and `frame`. `elevation` raises their feet above the authored depth.
+  `ambient_smoke` enables the existing smoke particles for that actor.
+  A prop can override its depth anchor with `depth_offset`.
+- `intro_dialogue` opens a dialogue graph on first room entry. A dialogue node can mix ordinary strings with
+  `{"speaker": "...", "text": "..."}` lines. End screens can append `extra` text under ordinary conditions,
+  including `inventory_empty`, and substitute `{inventory}` with the item names.
+- `transfer_marks` changes the balance for a payment or purchase. It keeps the earnings counter and toast state.
+  A player can author `control_hints` for disabled actions with text, duration and an optional once-only display.
+  `drunk_barks` supplies the lurch messages, and `hud_marks_suffix` adds a hint beside the marks balance.
+
 ## Room lighting (optional)
 `"lighting": "<text>"` (existing levels) is a description and changes nothing. An object turns on the lighting pass
 (rules: `design/rules/room-lighting.md`, schema `shadows2d.room_lighting/1`):

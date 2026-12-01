@@ -1,0 +1,935 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "prologue_party",
+ "title": "Prologue: The Party",
+ "order": "0",
+ "summary": "Alex looks for Evan at the party and finds him on the roof.",
+ "goal": "Find Evan.",
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "hero": "alex",
+  "start_room": "0,0",
+  "start_spawn": "start",
+  "goal_room": "2,-1",
+  "marks": 12,
+  "status": "drunk",
+  "disabled": [
+   "attack",
+   "dash",
+   "board",
+   "powers"
+  ],
+  "control_hints": [
+   {
+    "actions": [
+     "attack",
+     "dash"
+    ],
+    "text": "Nobody to fight. Alex nearly falls over trying.",
+    "once": true,
+    "duration": 1.8
+   },
+   {
+    "actions": [
+     "board"
+    ],
+    "text": "Not at a party, man.",
+    "duration": 1.6
+   }
+  ],
+  "drunk_barks": [
+   "Whoa.",
+   "Easy...",
+   "*hic*",
+   "Who moved the floor?",
+   "Okay. Okay okay."
+  ],
+  "hud_marks_suffix": " · I: pockets"
+ },
+ "end": {
+  "title": "Prologue complete",
+  "text": "Alex found Evan on the roof.",
+  "extra": [
+   {
+    "if": {
+     "inventory_empty": false
+    },
+    "text": "In his pocket: {inventory}."
+   },
+   {
+    "if": {
+     "inventory_empty": true
+    },
+    "text": "He left the party with nothing but a headache."
+   },
+   {
+    "if": {
+     "flag": "prologue_erik"
+    },
+    "text": "And a maybe with Erik."
+   },
+   {
+    "text": "Next: Level 1, the morning after."
+   }
+  ]
+ },
+ "rooms": [
+  {
+   "id": "0,0",
+   "name": "Unit 4C, living room",
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 658.6363636363637,
+    "h": 305.9090909090909
+   },
+   "floor": {
+    "top": 191.36363636363637,
+    "bottom": 266.3636363636364,
+    "walk_padding": 0
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 29.090909090909093,
+     "w": 658.6363636363637,
+     "h": 276.8181818181818
+    },
+    "outside_fill": "#0b0910"
+   },
+   "painted": {
+    "image": "art/source/prologue_party/living_room.png",
+    "top": 29.090909090909093,
+    "height": 276.8181818181818,
+    "lighting": true
+   },
+   "lighting": {
+    "ambient": "#d4bccc",
+    "sources": [
+     {
+      "id": "pool_0",
+      "at": {
+       "x": 139.0909090909091,
+       "y": 170.9090909090909
+      },
+      "radius": 75,
+      "color": "#ffd69e",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_1",
+      "at": {
+       "x": 338.1818181818182,
+       "y": 181.8181818181818
+      },
+      "radius": 84.54545454545455,
+      "color": "#a8caff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_2",
+      "at": {
+       "x": 497.72727272727275,
+       "y": 191.36363636363637
+      },
+      "radius": 84.54545454545455,
+      "color": "#bb88ff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     }
+    ]
+   },
+   "spawns": {
+    "start": {
+     "x": 81.81818181818183,
+     "y": 237.72727272727275
+    },
+    "from_kitchen": {
+     "x": 574.0909090909091,
+     "y": 240.45454545454547
+    },
+    "from_walkway": {
+     "x": 68.18181818181819,
+     "y": 247.27272727272728
+    }
+   },
+   "colliders": [
+    {
+     "id": "furniture_1",
+     "x": 106.36363636363637,
+     "y": 187.27272727272728,
+     "w": 195,
+     "d": 20.454545454545457,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_2",
+     "x": 447.2727272727273,
+     "y": 180.45454545454544,
+     "w": 106.36363636363637,
+     "d": 15.000000000000002,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_3",
+     "x": 0,
+     "y": 243.1818181818182,
+     "w": 36.81818181818182,
+     "d": 30.000000000000004,
+     "h": 61.36363636363637
+    }
+   ],
+   "props": [
+    {
+     "id": "backpack",
+     "sprite": "backpack",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 102.27272727272728,
+      "y": 252.72727272727275
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "energy_can",
+     "sprite": "energy_can",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 525,
+      "y": 250
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "liquor_bottle",
+     "sprite": "liquor_bottle",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 297.2727272727273,
+      "y": 206.36363636363637
+     },
+     "depth_offset": 0,
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ted",
+     "name": "Ted",
+     "pos": {
+      "x": 312.2727272727273,
+      "y": 215.9090909090909
+     },
+     "facing": "left",
+     "sprite": "c9",
+     "idle_anim": "drink",
+     "dialogue": "prologue_ted"
+    },
+    {
+     "id": "kayla",
+     "name": "Kayla",
+     "pos": {
+      "x": 458.1818181818182,
+      "y": 233.63636363636363
+     },
+     "facing": "left",
+     "sprite": "c8",
+     "idle_anim": "dance",
+     "dance": true,
+     "idle_lines": [
+      "DANCE WITH ME. ...No? Coward.",
+      "I love this song. I don't know this song."
+     ]
+    },
+    {
+     "id": "amy",
+     "name": "Amy",
+     "pos": {
+      "x": 390,
+      "y": 211.8181818181818
+     },
+     "facing": "left",
+     "sprite": "c1",
+     "idle_anim": "drink",
+     "idle_lines": [
+      "Alex! Did you try the punch? Don't try the punch.",
+      "Evan? He was drawing on a napkin. Then he was just... gone."
+     ]
+    },
+    {
+     "id": "u_cap",
+     "name": "Guy in a white cap",
+     "pos": {
+      "x": 165,
+      "y": 226.8181818181818
+     },
+     "facing": "left",
+     "sprite": "x4",
+     "idle_lines": [
+      "AYYY! ...Sorry. Thought you were someone else."
+     ]
+    },
+    {
+     "id": "u_girl1",
+     "name": "Girl on her phone",
+     "pos": {
+      "x": 518.1818181818182,
+      "y": 240.45454545454547
+     },
+     "facing": "left",
+     "sprite": "c6",
+     "idle_anim": "dance",
+     "dance": true,
+     "idle_lines": [
+      "...no, he's NOT here. ...ugh. Hold on."
+     ]
+    },
+    {
+     "id": "u_sleep",
+     "name": "Guy swaying to nothing",
+     "pos": {
+      "x": 444.54545454545456,
+      "y": 191.36363636363637
+     },
+     "facing": "left",
+     "sprite": "c11",
+     "idle_anim": "dance",
+     "dance": true,
+     "idle_lines": [
+      "This is my song. Every song is my song."
+     ]
+    },
+    {
+     "id": "u_blue",
+     "name": "Girl with blue hair",
+     "pos": {
+      "x": 234.54545454545456,
+      "y": 233.63636363636363
+     },
+     "facing": "left",
+     "sprite": "x2",
+     "idle_lines": [
+      "I came with someone. I don't know where they went either. Solidarity."
+     ]
+    },
+    {
+     "id": "u_jacket",
+     "name": "Guy in a white jacket",
+     "pos": {
+      "x": 563.1818181818182,
+      "y": 207.72727272727272
+     },
+     "facing": "left",
+     "sprite": "x7",
+     "idle_lines": [
+      "Is it true there's a guy selling stuff in the stairwell? Asking for a friend."
+     ]
+    }
+   ],
+   "intro_dialogue": "prologue_living_room_intro",
+   "interactions": [
+    {
+     "id": "walkway",
+     "kind": "door",
+     "pos": {
+      "x": 32.72727272727273,
+      "y": 225.45454545454547
+     },
+     "label": "Walkway",
+     "to_room": "2,0",
+     "to_spawn": "from_living_room"
+    },
+    {
+     "id": "kitchen",
+     "kind": "door",
+     "pos": {
+      "x": 610.909090909091,
+      "y": 213.1818181818182
+     },
+     "label": "Kitchen",
+     "to_room": "1,0",
+     "to_spawn": "from_living_room"
+    }
+   ]
+  },
+  {
+   "id": "1,0",
+   "name": "Kitchen",
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 660,
+    "h": 304.5454545454546
+   },
+   "floor": {
+    "top": 203.63636363636363,
+    "bottom": 269.0909090909091,
+    "walk_padding": 0
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 29.090909090909093,
+     "w": 660,
+     "h": 275.4545454545455
+    },
+    "outside_fill": "#0b0910"
+   },
+   "painted": {
+    "image": "art/source/prologue_party/kitchen.png",
+    "top": 29.090909090909093,
+    "height": 275.4545454545455,
+    "lighting": true
+   },
+   "lighting": {
+    "ambient": "#d7c5cd",
+    "sources": [
+     {
+      "id": "pool_0",
+      "at": {
+       "x": 38.18181818181819,
+       "y": 221.36363636363637
+      },
+      "radius": 73.63636363636364,
+      "color": "#bd8fff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_1",
+      "at": {
+       "x": 317.72727272727275,
+       "y": 194.0909090909091
+      },
+      "radius": 103.63636363636364,
+      "color": "#ffd09a",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_2",
+      "at": {
+       "x": 541.3636363636364,
+       "y": 198.1818181818182
+      },
+      "radius": 77.72727272727273,
+      "color": "#b9dcff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     }
+    ]
+   },
+   "spawns": {
+    "from_living_room": {
+     "x": 91.36363636363637,
+     "y": 236.36363636363637
+    },
+    "from_walkway_entrance": {
+     "x": 578.1818181818182,
+     "y": 252.72727272727275
+    }
+   },
+   "colliders": [
+    {
+     "id": "furniture_1",
+     "x": 76.36363636363637,
+     "y": 188.63636363636363,
+     "w": 425.4545454545455,
+     "d": 24.545454545454547,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_2",
+     "x": 511.3636363636364,
+     "y": 190,
+     "w": 66.81818181818183,
+     "d": 24.545454545454547,
+     "h": 61.36363636363637
+    }
+   ],
+   "npcs": [
+    {
+     "id": "rob",
+     "name": "Rob",
+     "pos": {
+      "x": 181.36363636363637,
+      "y": 220
+     },
+     "facing": "left",
+     "sprite": "c4",
+     "idle_lines": [
+      "Hold on, I'm texting. ...Okay. What?",
+      "Nobody's seen Evan. I asked. I asked like two people."
+     ]
+    },
+    {
+     "id": "marlowe",
+     "name": "Marlowe",
+     "pos": {
+      "x": 233.1818181818182,
+      "y": 239.0909090909091
+     },
+     "facing": "left",
+     "sprite": "c5",
+     "idle_anim": "drink",
+     "idle_lines": [
+      "You're swaying, Alex.",
+      "Evan was by the window earlier. He kept looking up at the sky."
+     ]
+    },
+    {
+     "id": "andre",
+     "name": "Andre",
+     "pos": {
+      "x": 332.72727272727275,
+      "y": 230.9090909090909
+     },
+     "facing": "left",
+     "sprite": "c0",
+     "idle_anim": "drink",
+     "idle_lines": [
+      "Ted's on his fourth. Somebody take his cup.",
+      "If you see Evan, tell him he still has my lighter."
+     ]
+    },
+    {
+     "id": "erik",
+     "name": "Erik",
+     "pos": {
+      "x": 422.72727272727275,
+      "y": 235
+     },
+     "facing": "left",
+     "sprite": "c7",
+     "idle_anim": "drink",
+     "dialogue": "prologue_erik"
+    },
+    {
+     "id": "u_girl2",
+     "name": "Girl in a black dress",
+     "pos": {
+      "x": 490.90909090909093,
+      "y": 220
+     },
+     "facing": "left",
+     "sprite": "c10",
+     "idle_anim": "drink",
+     "idle_lines": [
+      "Do you know where the bathroom is? I've been looking for, like, an hour."
+     ]
+    },
+    {
+     "id": "u_hoodie",
+     "name": "Girl in a white hoodie",
+     "pos": {
+      "x": 530.4545454545455,
+      "y": 241.8181818181818
+     },
+     "facing": "left",
+     "sprite": "x6",
+     "idle_lines": [
+      "The fridge is mostly ice and one lemon. Great party."
+     ]
+    }
+   ],
+   "interactions": [
+    {
+     "id": "living_room",
+     "kind": "door",
+     "pos": {
+      "x": 38.18181818181819,
+      "y": 222.72727272727272
+     },
+     "label": "Living room",
+     "to_room": "0,0",
+     "to_spawn": "from_kitchen"
+    },
+    {
+     "id": "walkway",
+     "kind": "door",
+     "pos": {
+      "x": 616.3636363636364,
+      "y": 226.8181818181818
+     },
+     "label": "Walkway",
+     "to_room": "2,0",
+     "to_spawn": "from_kitchen"
+    }
+   ]
+  },
+  {
+   "id": "2,0",
+   "name": "Fourth-floor walkway",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "size": {
+    "w": 643.6363636363636,
+    "h": 312.72727272727275
+   },
+   "floor": {
+    "top": 226.8181818181818,
+    "bottom": 262.27272727272725,
+    "walk_padding": 0
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 29.090909090909093,
+     "w": 643.6363636363636,
+     "h": 283.6363636363637
+    },
+    "outside_fill": "#0b0910"
+   },
+   "painted": {
+    "image": "art/source/prologue_party/walkway.png",
+    "top": 29.090909090909093,
+    "height": 283.6363636363637,
+    "lighting": true
+   },
+   "lighting": {
+    "ambient": "#bfc9df",
+    "sources": [
+     {
+      "id": "pool_0",
+      "at": {
+       "x": 137.72727272727275,
+       "y": 225.45454545454547
+      },
+      "radius": 72.27272727272728,
+      "color": "#ffd099",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_1",
+      "at": {
+       "x": 376.3636363636364,
+       "y": 220
+      },
+      "radius": 77.72727272727273,
+      "color": "#b8a0ff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_2",
+      "at": {
+       "x": 591.8181818181819,
+       "y": 224.0909090909091
+      },
+      "radius": 84.54545454545455,
+      "color": "#ffbf92",
+      "intensity": 0.2,
+      "aspect": 0.75
+     }
+    ]
+   },
+   "spawns": {
+    "from_living_room": {
+     "x": 552.2727272727274,
+     "y": 245.9090909090909
+    },
+    "from_kitchen": {
+     "x": 544.0909090909091,
+     "y": 236.36363636363637
+    },
+    "from_roof": {
+     "x": 137.72727272727275,
+     "y": 255.45454545454544
+    }
+   },
+   "colliders": [
+    {
+     "id": "furniture_1",
+     "x": 0,
+     "y": 190,
+     "w": 54.54545454545455,
+     "d": 50.45454545454546,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_2",
+     "x": 133.63636363636365,
+     "y": 206.36363636363637,
+     "w": 263.1818181818182,
+     "d": 20.454545454545457,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_3",
+     "x": 615,
+     "y": 224.0909090909091,
+     "w": 28.636363636363637,
+     "d": 49.09090909090909,
+     "h": 61.36363636363637
+    }
+   ],
+   "npcs": [
+    {
+     "id": "amara",
+     "name": "Amara",
+     "pos": {
+      "x": 260.4545454545455,
+      "y": 232.27272727272728
+     },
+     "facing": "left",
+     "sprite": "c2",
+     "idle_lines": [
+      "Out here's the only place you can breathe.",
+      "Look at the moon. It's so red tonight."
+     ],
+     "ambient_smoke": true
+    },
+    {
+     "id": "rory",
+     "name": "Rory",
+     "pos": {
+      "x": 335.4545454545455,
+      "y": 240.45454545454547
+     },
+     "facing": "left",
+     "sprite": "c3",
+     "idle_lines": [
+      "Want one? ...No? More for me.",
+      "Your boy walked past here a while ago. Went up the stairs, I think."
+     ],
+     "ambient_smoke": true
+    },
+    {
+     "id": "u_bucket",
+     "name": "Guy with tattoos",
+     "pos": {
+      "x": 433.6363636363637,
+      "y": 245.9090909090909
+     },
+     "facing": "left",
+     "sprite": "x0",
+     "idle_lines": [
+      "Whose apartment is this, even?"
+     ]
+    },
+    {
+     "id": "u_dreads",
+     "name": "Guy with dreadlocks",
+     "pos": {
+      "x": 482.72727272727275,
+      "y": 233.63636363636363
+     },
+     "facing": "left",
+     "sprite": "x3",
+     "idle_lines": [
+      "Haven looks better from up here. Everything does, from far enough away."
+     ]
+    },
+    {
+     "id": "sketchy",
+     "name": "Guy in the stairwell",
+     "pos": {
+      "x": 169.0909090909091,
+      "y": 235
+     },
+     "facing": "left",
+     "sprite": "x1",
+     "shade": true,
+     "dialogue": "prologue_stairwell_dealer",
+     "ambient_smoke": true
+    }
+   ],
+   "interactions": [
+    {
+     "id": "roof",
+     "kind": "stairs",
+     "pos": {
+      "x": 102.27272727272728,
+      "y": 235
+     },
+     "label": "Roof",
+     "to_room": "2,-1",
+     "to_spawn": "from_walkway",
+     "arrival_text": "Alex climbs the stairs to the roof, one hand on the wall."
+    },
+    {
+     "id": "apartment",
+     "kind": "door",
+     "pos": {
+      "x": 590.4545454545455,
+      "y": 237.72727272727275
+     },
+     "label": "Apartment",
+     "prompt": "Where to?",
+     "destinations": [
+      {
+       "label": "Living room",
+       "to_room": "0,0",
+       "to_spawn": "from_walkway"
+      },
+      {
+       "label": "Kitchen",
+       "to_room": "1,0",
+       "to_spawn": "from_walkway_entrance"
+      }
+     ]
+    },
+    {
+     "id": "street_stairs",
+     "kind": "note",
+     "pos": {
+      "x": 36.81818181818182,
+      "y": 254.0909090909091
+     },
+     "text": [
+      "The stairs keep going down to the street.",
+      "Alex isn't leaving without Evan."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2,-1",
+   "name": "Roof",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     -1
+    ]
+   },
+   "size": {
+    "w": 643.6363636363636,
+    "h": 312.72727272727275
+   },
+   "floor": {
+    "top": 215.9090909090909,
+    "bottom": 266.3636363636364,
+    "walk_padding": 0
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 29.090909090909093,
+     "w": 643.6363636363636,
+     "h": 283.6363636363637
+    },
+    "outside_fill": "#0b0910"
+   },
+   "painted": {
+    "image": "art/source/prologue_party/roof.png",
+    "top": 29.090909090909093,
+    "height": 283.6363636363637,
+    "lighting": true
+   },
+   "lighting": {
+    "ambient": "#becbe4",
+    "sources": [
+     {
+      "id": "pool_0",
+      "at": {
+       "x": 51.81818181818182,
+       "y": 221.36363636363637
+      },
+      "radius": 88.63636363636364,
+      "color": "#ffc492",
+      "intensity": 0.2,
+      "aspect": 0.75
+     },
+     {
+      "id": "pool_1",
+      "at": {
+       "x": 516.8181818181819,
+       "y": 199.54545454545456
+      },
+      "radius": 87.27272727272728,
+      "color": "#b1d8ff",
+      "intensity": 0.2,
+      "aspect": 0.75
+     }
+    ]
+   },
+   "spawns": {
+    "from_walkway": {
+     "x": 113.18181818181819,
+     "y": 250
+    }
+   },
+   "colliders": [
+    {
+     "id": "furniture_1",
+     "x": 75,
+     "y": 190,
+     "w": 155.45454545454547,
+     "d": 30.000000000000004,
+     "h": 61.36363636363637
+    },
+    {
+     "id": "furniture_2",
+     "x": 0,
+     "y": 188.63636363636363,
+     "w": 58.63636363636364,
+     "d": 49.09090909090909,
+     "h": 61.36363636363637
+    }
+   ],
+   "npcs": [
+    {
+     "id": "evan_sit",
+     "name": "Evan",
+     "pos": {
+      "x": 512.7272727272727,
+      "y": 224.0909090909091
+     },
+     "facing": "right",
+     "character": "evan",
+     "seated_pose": {
+      "atlas": "evan",
+      "frame": "draw"
+     },
+     "elevation": 28.636363636363637,
+     "dialogue": "prologue_rooftop_evan"
+    }
+   ],
+   "interactions": [
+    {
+     "id": "walkway",
+     "kind": "stairs",
+     "pos": {
+      "x": 73.63636363636364,
+      "y": 241.8181818181818
+     },
+     "label": "Walkway",
+     "to_room": "2,0",
+     "to_spawn": "from_roof",
+     "arrival_text": "Alex goes back down to the walkway."
+    }
+   ]
+  }
+ ]
+}

@@ -95,7 +95,7 @@
 
   // ---- E. Prologue party ----
   start('party');
-  out.party = { hero: HERO, drunk: S.drunk, calm: S.calm, rooms: Object.keys(ROOMS).length, room: rk, hp: p.hp };
+  out.party = { hero: HERO, drunk: S.drunk, calm: ["attack", "dash", "board", "powers"].every(action => S.dis.has(action)), rooms: Object.keys(ROOMS).length, room: rk, hp: p.hp };
   press1('attack'); out.party.attack_blocked = !p.atk;
 
   // ---- F. Soak: scripted input on every level, rendering every 10th frame ----
