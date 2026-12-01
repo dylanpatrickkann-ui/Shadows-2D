@@ -1760,86 +1760,202 @@
    "id": "diner_district",
    "name": "Diner district",
    "size": {
-    "w": 1280,
-    "h": 360
+    "w": 640,
+    "h": 389
    },
    "floor": {
-    "top": 190,
-    "bottom": 340,
-    "tile": "todo_haven_pavement_seamless"
+    "top": 275,
+    "bottom": 371,
+    "walk_padding": 0
    },
-   "camera": "follow",
-   "lighting": "Warmer sunlight; quieter side street",
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 80,
+     "w": 640,
+     "h": 309
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Warm morning daylight baked into the painting.",
    "spawns": {
     "from_crossing": {
-     "x": 90,
-     "y": 270
+     "x": 50,
+     "y": 329
     },
     "from_diner": {
-     "x": 1180,
-     "y": 270
+     "x": 552,
+     "y": 309
     }
    },
-   "background": [
-    {
-     "sprite": "todo_haven_day_skyline",
-     "layer": -6,
-     "parallax": 0.25,
-     "repeat_x": true
-    },
-    {
-     "sprite": "todo_haven_diner_exteriors",
-     "layer": -2,
-     "parallax": 1,
-     "repeat_x": true
-    }
-   ],
+   "background": [],
    "props": [
     {
-     "sprite": "placeholder",
+     "id": "district_bakery_deliveries",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
      "pos": {
-      "x": 310,
-      "y": 205
+      "x": 102,
+      "y": 294
      },
-     "w": 110,
-     "h": 42,
-     "label": "bench",
-     "solid": true
-    },
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 680,
-      "y": 210
-     },
-     "w": 80,
-     "h": 55,
-     "label": "street tree planter",
-     "solid": true
-    },
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 1120,
-      "y": 193
-     },
-     "w": 160,
-     "h": 130,
-     "label": "diner window and entrance",
+     "scale": 0.8,
      "solid": false
+    },
+    {
+     "id": "district_service_cart",
+     "sprite": "haven_diner_cart_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 475,
+      "y": 292
+     },
+     "scale": 0.8,
+     "solid": false
+    },
+    {
+     "id": "district_foreground_flowers",
+     "sprite": "haven_planter_02",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 79,
+      "y": 370
+     },
+     "scale": 1.1,
+     "solid": false
+    },
+    {
+     "id": "district_foreground_bench",
+     "sprite": "haven_bench_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 130,
+      "y": 371
+     },
+     "scale": 1,
+     "solid": false
+    },
+    {
+     "id": "district_east_planter",
+     "sprite": "haven_planter_02",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 602,
+      "y": 369
+     },
+     "scale": 1.1,
+     "solid": false
+    },
+    {
+     "id": "district_litter_bin",
+     "sprite": "haven_ark_bin_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 568,
+      "y": 368
+     },
+     "scale": 1,
+     "solid": false
+    },
+    {
+     "id": "district_cleaning_construct",
+     "sprite": "drone_cleaning",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 320,
+      "y": 345
+     },
+     "scale": 2,
+     "solid": false,
+     "label": "maintenance construct",
+     "examine": "Just a maintenance drone.",
+     "depth_offset": 0,
+     "ambient_motion": {
+      "range_x": 65,
+      "period_s": 20
+     }
+    },
+    {
+     "id": "district_courier_construct",
+     "sprite": "drone_courier",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 395,
+      "y": 306
+     },
+     "scale": 1.8,
+     "solid": false,
+     "label": "courier construct",
+     "elev": 130,
+     "depth_offset": 0,
+     "ambient_motion": {
+      "range_x": 150,
+      "period_s": 26,
+      "bob": 4,
+      "phase": 1.1
+     }
     }
    ],
    "npcs": [
     {
-     "id": "diner_patron_outside",
-     "character": "dreadlocks_guy",
+     "id": "district_mira",
+     "name": "Mira",
+     "sprite": "c6",
      "pos": {
-      "x": 865,
-      "y": 240
+      "x": 180,
+      "y": 304
      },
-     "anim": "idle",
-     "barks": [
-      "Best coffee on this block. Not saying much."
+     "facing": "right",
+     "scale": 1.43,
+     "idle_lines": [
+      "Fifteen years since the war. Nearly fifteen years of hiding from the Empire.",
+      "I barely remember Elysium. My mother still calls it home."
+     ]
+    },
+    {
+     "id": "district_jon",
+     "name": "Jon",
+     "sprite": "c3",
+     "pos": {
+      "x": 223,
+      "y": 307
+     },
+     "facing": "left",
+     "scale": 1.43,
+     "idle_lines": [
+      "Fifteen years, and the Empire still thinks it finished us.",
+      "I'd rather they kept thinking that. Look around. We've built a life here."
+     ]
+    },
+    {
+     "id": "district_sana",
+     "name": "Sana",
+     "sprite": "c4",
+     "pos": {
+      "x": 422,
+      "y": 312
+     },
+     "facing": "right",
+     "scale": 1.43,
+     "idle_lines": [
+      "They're planning a remembrance for the fifteenth anniversary. My dad's going.",
+      "He says peace shouldn't mean spending the rest of our lives looking over our shoulders."
+     ]
+    },
+    {
+     "id": "diner_patron_outside",
+     "name": "Diner patron",
+     "sprite": "x3",
+     "pos": {
+      "x": 467,
+      "y": 318
+     },
+     "facing": "left",
+     "scale": 1.43,
+     "idle_lines": [
+      "Nearly fifteen years hiding from the Empire. I'd like to stop, too. Just... safely.",
+      "Anyway. Best coffee on this block. We can agree on that."
      ]
     }
    ],
@@ -1848,9 +1964,9 @@
      "id": "district_to_crossing",
      "area": {
       "x": 0,
-      "y": 190,
-      "w": 40,
-      "h": 150
+      "y": 275,
+      "w": 27,
+      "h": 96
      },
      "to_room": "market_crossing",
      "to_spawn": "from_district",
@@ -1859,10 +1975,10 @@
     {
      "id": "district_to_diner",
      "area": {
-      "x": 1240,
-      "y": 190,
-      "w": 40,
-      "h": 150
+      "x": 527,
+      "y": 275,
+      "w": 58,
+      "h": 27
      },
      "to_room": "diner",
      "to_spawn": "from_district",
@@ -1873,10 +1989,10 @@
     {
      "id": "diner_reassurance",
      "area": {
-      "x": 930,
-      "y": 190,
-      "w": 150,
-      "h": 150
+      "x": 489,
+      "y": 275,
+      "w": 42,
+      "h": 96
      },
      "once": true,
      "effects": [
@@ -1889,7 +2005,21 @@
      ]
     }
    ],
-   "notes": "Breathing space after the fight. No eldritch hazards or forced Sanity loss."
+   "notes": "Painted neighborhood breakfast street. Diner entrance matches the open door at the right. Four residents discuss the approaching fifteenth anniversary of the war and hiding from the Empire. Two peaceful ambient constructs patrol; no combat or sanity hazards.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/level1_errand/diner_district.png",
+    "top": 29,
+    "height": 360,
+    "lighting": false
+   },
+   "hero_scale": 1.43
   },
   {
    "id": "diner",
