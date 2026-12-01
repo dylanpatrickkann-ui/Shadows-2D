@@ -1449,58 +1449,53 @@
    "id": "service_yard",
    "name": "Service yard",
    "size": {
-    "w": 800,
-    "h": 360
+    "w": 640,
+    "h": 389
    },
    "floor": {
-    "top": 190,
-    "bottom": 340,
-    "tile": "todo_haven_pavement_seamless"
+    "top": 248,
+    "bottom": 371,
+    "walk_padding": 0
    },
-   "camera": "follow",
-   "lighting": "Flat daylight; service pipes and vents",
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 80,
+     "w": 640,
+     "h": 309
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Morning daylight baked into the painted service yard.",
    "spawns": {
     "from_crossing": {
-     "x": 80,
-     "y": 270
+     "x": 64,
+     "y": 326
     }
    },
-   "background": [
-    {
-     "sprite": "todo_haven_day_skyline",
-     "layer": -6,
-     "parallax": 0.25,
-     "repeat_x": true
-    },
-    {
-     "sprite": "todo_haven_service_wall",
-     "layer": -2,
-     "parallax": 1,
-     "repeat_x": true
-    }
-   ],
+   "background": [],
    "props": [
     {
-     "sprite": "placeholder",
+     "id": "yard_delivery_crates",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
      "pos": {
       "x": 215,
-      "y": 207
+      "y": 315
      },
-     "w": 120,
-     "h": 75,
-     "label": "stacked delivery totes",
-     "solid": true
-    },
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 680,
-      "y": 195
+     "scale": 1.4,
+     "label": "delivery crate stack",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 185,
+      "y": 297,
+      "w": 60,
+      "h": 18
      },
-     "w": 56,
-     "h": 90,
-     "label": "maintenance panel",
-     "solid": false
+     "blocks_drone": true
     }
    ],
    "exits": [
@@ -1508,9 +1503,9 @@
      "id": "yard_to_crossing",
      "area": {
       "x": 0,
-      "y": 190,
-      "w": 40,
-      "h": 150
+      "y": 248,
+      "w": 32,
+      "h": 123
      },
      "to_room": "market_crossing",
      "to_spawn": "from_yard",
@@ -1521,10 +1516,10 @@
     {
      "id": "yard_checkpoint",
      "area": {
-      "x": 42,
-      "y": 190,
-      "w": 100,
-      "h": 150
+      "x": 33.6,
+      "y": 248,
+      "w": 80,
+      "h": 123
      },
      "once": true,
      "effects": [
@@ -1536,10 +1531,10 @@
     {
      "id": "yard_fight",
      "area": {
-      "x": 175,
-      "y": 190,
-      "w": 70,
-      "h": 150
+      "x": 140,
+      "y": 248,
+      "w": 56,
+      "h": 123
      },
      "once": true,
      "effects": [
@@ -1569,8 +1564,8 @@
         {
          "enemy_type": "construct_drone",
          "pos": {
-          "x": 490,
-          "y": 235,
+          "x": 392,
+          "y": 284.9,
           "z": 40
          },
          "enter_from": "here"
@@ -1578,8 +1573,8 @@
         {
          "enemy_type": "construct_drone",
          "pos": {
-          "x": 640,
-          "y": 305,
+          "x": 512,
+          "y": 342.3,
           "z": 40
          },
          "enter_from": "here"
@@ -1604,7 +1599,22 @@
      "notes": "Optional branch after mandatory solo fight. Two drones, offset in depth; stagger their initial tells if simultaneous charges prove unfair. Reward once."
     }
    ],
-   "notes": "Backtrack to the crossing to continue; no unique story content or required item here."
+   "notes": "Backtrack to the crossing to continue; no unique story content or required item here.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/level1_errand/service_yard.png",
+    "top": 29,
+    "height": 360,
+    "lighting": false
+   },
+   "hero_scale": 1.43,
+   "enemy_scale": 1.43
   },
   {
    "id": "diner_district",
