@@ -9,7 +9,7 @@
   const start = (lvl, hero) => { HERO = hero; begin(lvl); keys = {}; pressed = {}; hitstop = 0; };
   const toRoom = (id, x, y) => { if (rk !== id) enter(id); p.x = jx(x); p.z = jz(y); p.y = 0; p.vx = p.vz = 0; };
   const addMember = id => { if (!S.party.includes(id)) S.party.push(id); if (!S.chars[id]) S.chars[id] = newChar(id); };
-  const fight = () => { toRoom('market_crossing', 240, 265); tick(2); hitstop = 0; return S.enc; };
+  const fight = () => { const a=L1.rooms.find(r=>r.id==='market_crossing').triggers.find(t=>t.id==='crossing_fight').area; toRoom('market_crossing', a.x+a.w/2, a.y+a.h/2); tick(2); hitstop = 0; return S.enc; };
   const clearFight = () => { for (const e of room.enemies) { e.dead = true; e.deadT = 5; } tick(3); };
   const pin = (e, st = 'stall') => { e.x = p.x + p.face * 30; e.z = p.z; e.y = p.y + 38; e.state = st; e.t = 9; e.kb = 0; };
   const swing = n => { startAttack(n); for (let i = 0; i < 40 && p.atk && p.atk.n === n; i++) { hitstop = 0; updAttack(DT); } p.atk = null; };

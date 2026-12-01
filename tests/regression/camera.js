@@ -19,7 +19,7 @@
       HERO = 'evan'; begin(lv);
       for (const k in ROOMS) {
         enter(k);
-        if (k === 'diner' && (lv === 'errand' || lv === 'breakfast')) continue; // these two rooms opt in to the Alpha camera
+        if (room.camCfg) continue; // JSON-configured rooms opt in to the Alpha camera
         for (const x of [0, 200, 640, 1200, 2400]) {
           p.x = x; camX = camTarget(); draw();
           const old = Math.max(0, Math.min((room.w || W) - W, x - W / 2));
