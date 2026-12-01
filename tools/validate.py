@@ -180,6 +180,23 @@ def v4_checks(docs, by_type, flags):
     return err
 
 
+def visual_scale_checks(docs):
+    """Optional rendering scales do not modify collision geometry."""
+    errors = []
+    for rel, kind, data in docs:
+        if kind != "level":
+            continue
+        for room in data.get("rooms", []):
+            objects = [(room, "hero_scale")] + [(o, "scale") for key in ("props", "npcs") for o in room.get(key, [])]
+            for obj, key in objects:
+                if key not in obj:
+                    continue
+                value = obj[key]
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not .05 <= value <= 10:
+                    errors.append(f"{rel}: room {room.get('id')}: {key} must be a finite number from 0.05 to 10")
+    return errors
+
+
 def camera_checks(docs):
     """rooms[].camera objects: schema fragment + geometry (bounds inside the room, centre and floor inside bounds)."""
     errors, warnings = [], []
@@ -561,6 +578,7 @@ def main():
     errors += v4_checks(docs, by_type, flags)
     errors += utility_checks(docs, by_type["dialogue"])
     ce, cw = camera_checks(docs)
+    ce += visual_scale_checks(docs)
     ce += lighting_checks(docs)
     ce += painting_checks(docs)
     ce += infiltration_checks(docs, flags)
