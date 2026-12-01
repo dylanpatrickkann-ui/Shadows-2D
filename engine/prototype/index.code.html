@@ -1212,7 +1212,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
   const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
-  if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
+  if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,blocksDrone:!!pr.blocks_drone,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
 const paintedImages=new Map();
 function paintedImage(src){
@@ -3619,6 +3619,16 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
 function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
+// Only authored cover blocks drone charges. Sweep short steps to avoid tunneling.
+function moveDroneCharge(e,dt){
+  const n=Math.max(1,Math.ceil(Math.hypot(e.cvx*dt,e.cvz*dt)/8));
+  for(let i=0;i<n;i++){const x=e.x+e.cvx*dt/n,z=e.z+e.cvz*dt/n;
+    const hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
+    if(hit){e.state='stall';e.t=1;e.hitDone=true;sparks(e.x,e.z,e.y,8);return true}
+    e.x=x;e.z=z;
+  }
+  return false;
+}
 function updDrone(e,dt){
   if(e.dead){e.deadT+=dt;e.y=Math.max(6,e.y-140*dt);if(Math.random()<dt*14)sparks(e.x,e.z,e.y+6,1,'#888');return}
   e.t-=dt;e.flash-=dt;e.tw-=dt;
@@ -3632,8 +3642,8 @@ function updDrone(e,dt){
     if(e.tw<=0){e.tw=.8+Math.random()*1.4;e.x+=(Math.random()-.5)*26;e.z+=(Math.random()-.5)*14;sparks(e.x,e.z,e.y+4,4)}
     if(e.t<=0&&dist<280){e.state='windup';e.t=.7}}
   else if(e.state==='windup'){e.face=Math.sign(dx)||e.face;if(e.t<=0){const m=Math.hypot(dx,dz)||1;e.cvx=dx/m*370;e.cvz=dz/m*370*.7;e.state='charge';e.t=.55;e.hitDone=false}}
-  else if(e.state==='charge'){e.x+=e.cvx*dt;e.z+=e.cvz*dt;ty=36;
-    if(!e.hitDone&&Math.abs(dx)<26&&Math.abs(dz)<16&&Math.abs(p.y+30-e.y)<40){e.hitDone=true;hurtPlayer(e,1)}
+  else if(e.state==='charge'){const blocked=moveDroneCharge(e,dt);ty=36;
+    if(!blocked&&!e.hitDone&&Math.abs(dx)<26&&Math.abs(dz)<16&&Math.abs(p.y+30-e.y)<40){e.hitDone=true;hurtPlayer(e,1)}
     if(e.t<=0){e.state='stall';e.t=1.0}}
   else if(e.state==='stall'){ty=24;if(Math.random()<dt*10)sparks(e.x,e.z,e.y+8,1);if(e.t<=0){e.state='hover';e.t=1.2+Math.random()*1.2}}
   e.y+=(ty-e.y)*Math.min(1,dt*4);
