@@ -13,7 +13,7 @@ window.roomEditor = {
       this.source=level;this.roomId=roomId;this.error=null;
       HERO=doc.player.party[0];begin(key);enter(roomId);
       if(previous){p.x=previous.x;p.z=previous.z;}else {const spawn=Object.values(room.spawns)[0];if(spawn){p.x=spawn.x;p.z=spawn.z;}}
-      p.y=0;p.vx=p.vz=p.vy=0;dlg=[];keys={};pressed={};banner=0;toast=null;
+      p.y=0;p.vx=p.vz=p.vy=0;dlg=[];keys={};pressed={};banner=0;toast={t:0,s:''};
       snapCam();draw();this.overlay();
     } catch(e){this.error=e.message;throw e;}
   },
