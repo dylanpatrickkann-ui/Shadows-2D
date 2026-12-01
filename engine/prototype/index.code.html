@@ -3011,7 +3011,7 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
   const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
   ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
 
-const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:buildLevel(PROLOGUE),goal:PROLOGUE.player.goal_room,start:PROLOGUE.player.start_room,spawn:PROLOGUE.player.start_spawn,
+const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:buildLevel(PROLOGUE),goalText:PROLOGUE.goal,goal:PROLOGUE.player.goal_room,start:PROLOGUE.player.start_room,spawn:PROLOGUE.player.start_spawn,
     drunk:PROLOGUE.player.status==='drunk',drunkBarks:PROLOGUE.player.drunk_barks,hudMarksSuffix:PROLOGUE.player.hud_marks_suffix,marks:PROLOGUE.player.marks,hero:PROLOGUE.player.hero,
     party:PROLOGUE.player.party,dis:PROLOGUE.player.disabled,controlHints:PROLOGUE.player.control_hints,end:PROLOGUE.end},
   breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party},
