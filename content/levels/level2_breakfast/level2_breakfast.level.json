@@ -1,613 +1,932 @@
 {
-  "format": "shadows2d.level/1",
-  "id": "level2_breakfast",
-  "title": "Level 2: Breakfast with Dad",
-  "order": "2",
-  "summary": "Sunday, 11:53 a.m. Evan arrives late and hungover to breakfast with Chuck, who commits him to spending the afternoon together.",
-  "goal": "Talk to Dad, then leave the diner.",
-  "player": {
-    "party": [
-      "evan"
-    ],
-    "start_room": "diner",
-    "start_spawn": "arrival",
-    "disabled": [
-      "attack",
-      "dash",
-      "powers",
-      "board"
-    ]
-  },
-  "rooms": [
-    {
-      "id": "diner",
-      "name": "The diner",
-      "size": {
-        "w": 800,
-        "h": 360
-      },
-      "floor": {
-        "top": 190,
-        "bottom": 340,
-        "tile": "haven_dinerfloor_01"
-      },
-      "camera": {
-        "mode": "follow",
-        "zoom": 2,
-        "bounds": {
-          "x": 0,
-          "y": 0,
-          "w": 800,
-          "h": 340
-        },
-        "outside_fill": "#0b0910"
-      },
-      "lighting": "Morning sun through teal glass, warm amber lamps; soft interior shadows.",
-      "spawns": {
-        "arrival": {
-          "x": 80,
-          "y": 275
-        },
-        "from_level1": {
-          "x": 580,
-          "y": 262
-        }
-      },
-      "background": [
-        {
-          "sprite": "haven_diner_interior_02",
-          "atlas": "haven_kit_atlas",
-          "layer": -2,
-          "parallax": 1,
-          "repeat_x": false,
-          "notes": "Shared diner back wall; jukebox is an explicit room prop in both levels."
-        }
-      ],
-      "props": [
-        {
-          "sprite": "placeholder",
-          "pos": {
-            "x": 170,
-            "y": 220
-          },
-          "solid": true,
-          "footprint": {
-            "x": 112,
-            "y": 204,
-            "w": 116,
-            "h": 16
-          },
-          "label": "empty booth",
-          "id": "diner_empty_booth",
-          "w": 116,
-          "h": 75
-        },
-        {
-          "sprite": "haven_diner_counter_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "solid": true,
-          "footprint": {
-            "x": 195,
-            "y": 190,
-            "w": 270,
-            "h": 16
-          },
-          "atlas": "haven_kit_atlas",
-          "label": "counter",
-          "id": "diner_counter",
-          "w": 300,
-          "h": 64
-        },
-        {
-          "sprite": "haven_diner_jukebox_01",
-          "pos": {
-            "x": 735,
-            "y": 205
-          },
-          "solid": true,
-          "footprint": {
-            "x": 716,
-            "y": 190,
-            "w": 38,
-            "h": 16
-          },
-          "atlas": "haven_kit_atlas",
-          "label": "jukebox",
-          "id": "diner_jukebox",
-          "w": 40,
-          "h": 52
-        },
-        {
-          "id": "diner_entrance_plant",
-          "sprite": "haven_ark_plant_02",
-          "pos": {
-            "x": 55,
-            "y": 204
-          },
-          "w": 25,
-          "h": 27,
-          "label": "entrance plant",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 45.5,
-            "y": 194,
-            "w": 19,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_window_plant",
-          "sprite": "haven_ark_plant_02",
-          "pos": {
-            "x": 683,
-            "y": 205
-          },
-          "w": 25,
-          "h": 27,
-          "label": "window plant",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 673.5,
-            "y": 195,
-            "w": 19,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_west_table",
-          "sprite": "haven_ark_table_01",
-          "pos": {
-            "x": 78,
-            "y": 220
-          },
-          "w": 39,
-          "h": 23,
-          "label": "dining table",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 62,
-            "y": 208,
-            "w": 32,
-            "h": 12
-          }
-        },
-        {
-          "id": "diner_west_chair_l",
-          "sprite": "haven_ark_chair_01",
-          "pos": {
-            "x": 53,
-            "y": 231
-          },
-          "w": 17,
-          "h": 27,
-          "label": "dining chair",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 46.5,
-            "y": 221,
-            "w": 13,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_west_chair_r",
-          "sprite": "haven_ark_chair_01",
-          "pos": {
-            "x": 103,
-            "y": 231
-          },
-          "w": 17,
-          "h": 27,
-          "label": "dining chair",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 96.5,
-            "y": 221,
-            "w": 13,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_east_table",
-          "sprite": "haven_ark_table_01",
-          "pos": {
-            "x": 530,
-            "y": 216
-          },
-          "w": 39,
-          "h": 23,
-          "label": "dining table",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 514,
-            "y": 204,
-            "w": 32,
-            "h": 12
-          }
-        },
-        {
-          "id": "diner_east_chair_l",
-          "sprite": "haven_ark_chair_01",
-          "pos": {
-            "x": 505,
-            "y": 226
-          },
-          "w": 17,
-          "h": 27,
-          "label": "dining chair",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 498.5,
-            "y": 216,
-            "w": 13,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_east_chair_r",
-          "sprite": "haven_ark_chair_01",
-          "pos": {
-            "x": 555,
-            "y": 226
-          },
-          "w": 17,
-          "h": 27,
-          "label": "dining chair",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 548.5,
-            "y": 216,
-            "w": 13,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_litter_bin",
-          "sprite": "haven_ark_bin_01",
-          "pos": {
-            "x": 770,
-            "y": 214
-          },
-          "w": 24,
-          "h": 23,
-          "label": "litter bin",
-          "solid": true,
-          "atlas": "haven_kit_atlas",
-          "footprint": {
-            "x": 761,
-            "y": 204,
-            "w": 18,
-            "h": 10
-          }
-        },
-        {
-          "id": "diner_west_napkins",
-          "sprite": "haven_diner_napkin_01",
-          "pos": {
-            "x": 78,
-            "y": 220
-          },
-          "w": 8,
-          "h": 8,
-          "label": "napkin holder",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_west_table",
-            "x": -6,
-            "inset": 4
-          }
-        },
-        {
-          "id": "diner_west_mug",
-          "sprite": "haven_diner_mug_01",
-          "pos": {
-            "x": 78,
-            "y": 220
-          },
-          "w": 6,
-          "h": 5,
-          "label": "coffee mug",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_west_table",
-            "x": 8,
-            "inset": 4
-          }
-        },
-        {
-          "id": "diner_east_cruet",
-          "sprite": "haven_diner_cruet_01",
-          "pos": {
-            "x": 530,
-            "y": 216
-          },
-          "w": 10,
-          "h": 9,
-          "label": "condiments",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_east_table",
-            "x": -5,
-            "inset": 4
-          }
-        },
-        {
-          "id": "diner_east_mug",
-          "sprite": "haven_diner_mug_01",
-          "pos": {
-            "x": 530,
-            "y": 216
-          },
-          "w": 6,
-          "h": 5,
-          "label": "coffee mug",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_east_table",
-            "x": 8,
-            "inset": 4
-          }
-        },
-        {
-          "id": "diner_register",
-          "sprite": "haven_diner_register_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "w": 20,
-          "h": 18,
-          "label": "cash register",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_counter",
-            "x": -110,
-            "inset": 8
-          }
-        },
-        {
-          "id": "diner_counter_napkins",
-          "sprite": "haven_diner_napkin_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "w": 8,
-          "h": 8,
-          "label": "napkin holder",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_counter",
-            "x": -70,
-            "inset": 8
-          }
-        },
-        {
-          "id": "diner_counter_mug",
-          "sprite": "haven_diner_mug_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "w": 6,
-          "h": 5,
-          "label": "coffee mug",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_counter",
-            "x": 65,
-            "inset": 8
-          }
-        },
-        {
-          "id": "diner_counter_straws",
-          "sprite": "haven_diner_straws_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "w": 5,
-          "h": 10,
-          "label": "straw dispenser",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_counter",
-            "x": 79,
-            "inset": 8
-          }
-        },
-        {
-          "id": "diner_counter_sauce",
-          "sprite": "haven_diner_sauce_01",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "w": 9,
-          "h": 9,
-          "label": "sauce bottles",
-          "solid": false,
-          "atlas": "haven_kit_atlas",
-          "on_top": {
-            "of": "diner_counter",
-            "x": 106,
-            "inset": 8
-          }
-        }
-      ],
-      "npcs": [
-        {
-          "id": "chuck_at_booth",
-          "character": "chuck",
-          "pos": {
-            "x": 610,
-            "y": 255
-          },
-          "facing": "left",
-          "anim": "idle",
-          "dialogue": "diner_sunday_breakfast"
-        },
-        {
-          "id": "diner_server",
-          "character": "diner_server",
-          "pos": {
-            "x": 365,
-            "y": 240
-          },
-          "facing": "right",
-          "anim": "idle",
-          "dialogue": "l2_server",
-          "notes": "Generic server; temporary civilian sprite until dedicated asset."
-        },
-        {
-          "id": "diner_customer",
-          "character": "tattoo_guy",
-          "pos": {
-            "x": 220,
-            "y": 310
-          },
-          "anim": "idle",
-          "barks": [
-            "Could use another coffee."
-          ]
-        },
-        {
-          "id": "diner_window_patron",
-          "character": "phone_girl",
-          "pos": {
-            "x": 714,
-            "y": 265
-          },
-          "anim": "idle",
-          "facing": "left",
-          "barks": [
-            "Just waiting for my order."
-          ]
-        },
-        {
-          "id": "diner_morning_patron",
-          "character": "white_jacket_guy",
-          "pos": {
-            "x": 112,
-            "y": 254
-          },
-          "anim": "idle",
-          "facing": "left",
-          "barks": [
-            "Nothing like a good cup of coffee."
-          ]
-        }
-      ],
-      "triggers": [
-        {
-          "id": "diner_scene_start",
-          "area": {
-            "x": 545,
-            "y": 232,
-            "w": 130,
-            "h": 60
-          },
-          "if": {
-            "not_flag": "diner_breakfast_completed"
-          },
-          "once": true,
-          "effects": [
-            {
-              "start_dialogue": "diner_sunday_breakfast"
-            }
-          ],
-          "notes": "Scene diner_sunday_breakfast begins at node arrival when Evan reaches the booth (Level 1 hands over with Evan already here)."
-        },
-        {
-          "id": "l2_departure_reminder",
-          "area": {
-            "x": 0,
-            "y": 190,
-            "w": 40,
-            "h": 150
-          },
-          "if": {
-            "not_flag": "l2_breakfast_done"
-          },
-          "once": false,
-          "effects": [
-            {
-              "bark": {
-                "speaker": "evan",
-                "text": "I should talk to Dad first."
-              }
-            }
-          ]
-        },
-        {
-          "id": "l2_departure",
-          "area": {
-            "x": 0,
-            "y": 190,
-            "w": 40,
-            "h": 150
-          },
-          "if": {
-            "all": [
-              {
-                "flag": "l2_breakfast_done"
-              },
-              {
-                "not_flag": "l2_departed"
-              }
-            ]
-          },
-          "once": true,
-          "effects": [
-            {
-              "set_flag": "l2_departed"
-            },
-            {
-              "end_level": "level3_arkham_park"
-            }
-          ],
-          "notes": "Hands over to Level 3 (Arkham Park), carrying marks, inventory and flags."
-        }
-      ],
-      "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck's seated sprite includes his booth, so todo_diner_chuck_booth is not drawn. Empty booth is still the temporary prop-board booth. Spawn from_level1 is used when Level 1 hands over (Evan has just sat down with Chuck); a direct start uses arrival. Environmental polish: match Level 1 furniture, patron placement and 2x follow framing; tabletop clutter uses explicit on_top attachments. Clear walking aisle remains unchanged."
-    }
+ "format": "shadows2d.level/1",
+ "id": "level2_breakfast",
+ "title": "Level 2: Breakfast with Dad",
+ "order": "2",
+ "summary": "Sunday, 11:53 a.m. Evan arrives late and hungover to breakfast with Chuck, who commits him to spending the afternoon together.",
+ "goal": "Talk to Dad, then leave the diner.",
+ "player": {
+  "party": [
+   "evan"
   ],
-  "new_ids": {
-    "flags": [
-      "afternoon_with_chuck_committed",
-      "diner_afternoon_bargained",
-      "diner_afternoon_challenged",
-      "diner_afternoon_opened_up",
-      "diner_breakfast_completed",
-      "diner_drinking_admitted",
-      "diner_drinking_denied",
-      "diner_drinking_evaded",
-      "l2_breakfast_done",
-      "l2_departed"
-    ],
-    "characters": {
-      "chuck": "Evan’s blond father, detective; reuse Level 1 registration.",
-      "diner_server": "Generic adult server; noncanonical background NPC."
+  "start_room": "diner",
+  "start_spawn": "arrival",
+  "disabled": [
+   "attack",
+   "dash",
+   "powers",
+   "board"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "diner",
+   "name": "The diner",
+   "size": {
+    "w": 800,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_dinerfloor_01"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 800,
+     "h": 340
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Morning sun through teal glass, warm amber lamps; soft interior shadows.",
+   "spawns": {
+    "arrival": {
+     "x": 80,
+     "y": 275
+    },
+    "from_level1": {
+     "x": 580,
+     "y": 262
     }
-  },
-  "notes": "Main conversation is the authored scene diner_sunday_breakfast (replaces the provisional l2_chuck_conversation). l2_breakfast_done is set at its end and unlocks leaving. TRANSITION afternoon_with_chuck is an unresolved hook: leaving through the diner door hands over to level3_arkham_park. Inventory and marks inherit from Level 1; engine owns persistence."
+   },
+   "background": [
+    {
+     "sprite": "haven_diner_interior_02",
+     "atlas": "haven_kit_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Shared diner back wall; jukebox is an explicit room prop in both levels."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "placeholder",
+     "pos": {
+      "x": 170,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 112,
+      "y": 204,
+      "w": 116,
+      "h": 16
+     },
+     "label": "empty booth",
+     "id": "diner_empty_booth",
+     "w": 116,
+     "h": 75
+    },
+    {
+     "sprite": "haven_diner_counter_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "solid": true,
+     "footprint": {
+      "x": 195,
+      "y": 190,
+      "w": 270,
+      "h": 16
+     },
+     "atlas": "haven_kit_atlas",
+     "label": "counter",
+     "id": "diner_counter",
+     "w": 300,
+     "h": 64
+    },
+    {
+     "sprite": "haven_diner_jukebox_01",
+     "pos": {
+      "x": 735,
+      "y": 205
+     },
+     "solid": true,
+     "footprint": {
+      "x": 716,
+      "y": 190,
+      "w": 38,
+      "h": 16
+     },
+     "atlas": "haven_kit_atlas",
+     "label": "jukebox",
+     "id": "diner_jukebox",
+     "w": 40,
+     "h": 52
+    },
+    {
+     "id": "diner_entrance_plant",
+     "sprite": "haven_ark_plant_02",
+     "pos": {
+      "x": 55,
+      "y": 204
+     },
+     "w": 25,
+     "h": 27,
+     "label": "entrance plant",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 45.5,
+      "y": 194,
+      "w": 19,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_window_plant",
+     "sprite": "haven_ark_plant_02",
+     "pos": {
+      "x": 683,
+      "y": 205
+     },
+     "w": 25,
+     "h": 27,
+     "label": "window plant",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 673.5,
+      "y": 195,
+      "w": 19,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_west_table",
+     "sprite": "haven_ark_table_01",
+     "pos": {
+      "x": 78,
+      "y": 220
+     },
+     "w": 39,
+     "h": 23,
+     "label": "dining table",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 62,
+      "y": 208,
+      "w": 32,
+      "h": 12
+     }
+    },
+    {
+     "id": "diner_west_chair_l",
+     "sprite": "haven_ark_chair_01",
+     "pos": {
+      "x": 53,
+      "y": 231
+     },
+     "w": 17,
+     "h": 27,
+     "label": "dining chair",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 46.5,
+      "y": 221,
+      "w": 13,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_west_chair_r",
+     "sprite": "haven_ark_chair_01",
+     "pos": {
+      "x": 103,
+      "y": 231
+     },
+     "w": 17,
+     "h": 27,
+     "label": "dining chair",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 96.5,
+      "y": 221,
+      "w": 13,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_east_table",
+     "sprite": "haven_ark_table_01",
+     "pos": {
+      "x": 530,
+      "y": 216
+     },
+     "w": 39,
+     "h": 23,
+     "label": "dining table",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 514,
+      "y": 204,
+      "w": 32,
+      "h": 12
+     }
+    },
+    {
+     "id": "diner_east_chair_l",
+     "sprite": "haven_ark_chair_01",
+     "pos": {
+      "x": 505,
+      "y": 226
+     },
+     "w": 17,
+     "h": 27,
+     "label": "dining chair",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 498.5,
+      "y": 216,
+      "w": 13,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_east_chair_r",
+     "sprite": "haven_ark_chair_01",
+     "pos": {
+      "x": 555,
+      "y": 226
+     },
+     "w": 17,
+     "h": 27,
+     "label": "dining chair",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 548.5,
+      "y": 216,
+      "w": 13,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_litter_bin",
+     "sprite": "haven_ark_bin_01",
+     "pos": {
+      "x": 770,
+      "y": 214
+     },
+     "w": 24,
+     "h": 23,
+     "label": "litter bin",
+     "solid": true,
+     "atlas": "haven_kit_atlas",
+     "footprint": {
+      "x": 761,
+      "y": 204,
+      "w": 18,
+      "h": 10
+     }
+    },
+    {
+     "id": "diner_west_napkins",
+     "sprite": "haven_diner_napkin_01",
+     "pos": {
+      "x": 78,
+      "y": 220
+     },
+     "w": 8,
+     "h": 8,
+     "label": "napkin holder",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_west_table",
+      "x": -6,
+      "inset": 4
+     }
+    },
+    {
+     "id": "diner_west_mug",
+     "sprite": "haven_diner_mug_01",
+     "pos": {
+      "x": 78,
+      "y": 220
+     },
+     "w": 6,
+     "h": 5,
+     "label": "coffee mug",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_west_table",
+      "x": 8,
+      "inset": 4
+     }
+    },
+    {
+     "id": "diner_east_cruet",
+     "sprite": "haven_diner_cruet_01",
+     "pos": {
+      "x": 530,
+      "y": 216
+     },
+     "w": 10,
+     "h": 9,
+     "label": "condiments",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_east_table",
+      "x": -5,
+      "inset": 4
+     }
+    },
+    {
+     "id": "diner_east_mug",
+     "sprite": "haven_diner_mug_01",
+     "pos": {
+      "x": 530,
+      "y": 216
+     },
+     "w": 6,
+     "h": 5,
+     "label": "coffee mug",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_east_table",
+      "x": 8,
+      "inset": 4
+     }
+    },
+    {
+     "id": "diner_register",
+     "sprite": "haven_diner_register_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 20,
+     "h": 18,
+     "label": "cash register",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_counter",
+      "x": -110,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_counter_napkins",
+     "sprite": "haven_diner_napkin_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 8,
+     "h": 8,
+     "label": "napkin holder",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_counter",
+      "x": -70,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_counter_mug",
+     "sprite": "haven_diner_mug_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 6,
+     "h": 5,
+     "label": "coffee mug",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_counter",
+      "x": 65,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_counter_straws",
+     "sprite": "haven_diner_straws_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 5,
+     "h": 10,
+     "label": "straw dispenser",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_counter",
+      "x": 79,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_counter_sauce",
+     "sprite": "haven_diner_sauce_01",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "w": 9,
+     "h": 9,
+     "label": "sauce bottles",
+     "solid": false,
+     "atlas": "haven_kit_atlas",
+     "on_top": {
+      "of": "diner_counter",
+      "x": 106,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_front_booth_west",
+     "sprite": "placeholder",
+     "pos": {
+      "x": 170,
+      "y": 338
+     },
+     "solid": true,
+     "footprint": {
+      "x": 112,
+      "y": 325,
+      "w": 116,
+      "h": 13
+     },
+     "label": "empty booth",
+     "w": 116,
+     "h": 75
+    },
+    {
+     "id": "diner_front_booth_east",
+     "sprite": "placeholder",
+     "pos": {
+      "x": 730,
+      "y": 338
+     },
+     "solid": true,
+     "footprint": {
+      "x": 672,
+      "y": 325,
+      "w": 116,
+      "h": 13
+     },
+     "label": "empty booth",
+     "w": 116,
+     "h": 75
+    },
+    {
+     "id": "diner_counter_stool_0",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 235,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 228,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_stool_1",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 275,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 268,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_stool_2",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 315,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 308,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_stool_3",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 355,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 348,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_stool_4",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 395,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 388,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_stool_5",
+     "sprite": "vanity_stool",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 435,
+      "y": 237
+     },
+     "solid": true,
+     "height": 13,
+     "footprint": {
+      "x": 428,
+      "y": 232,
+      "w": 14,
+      "h": 6
+     }
+    },
+    {
+     "id": "diner_counter_espresso",
+     "sprite": "haven_diner_espresso_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "solid": false,
+     "on_top": {
+      "of": "diner_counter",
+      "x": -25,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_counter_pies",
+     "sprite": "haven_diner_pies_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 330,
+      "y": 200
+     },
+     "solid": false,
+     "on_top": {
+      "of": "diner_counter",
+      "x": 20,
+      "inset": 8
+     }
+    },
+    {
+     "id": "diner_sideboard",
+     "sprite": "cabinet_low",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 470,
+      "y": 204
+     },
+     "solid": true,
+     "height": 20,
+     "footprint": {
+      "x": 456,
+      "y": 196,
+      "w": 28,
+      "h": 8
+     }
+    },
+    {
+     "id": "diner_sideboard_coffee",
+     "sprite": "haven_diner_coffee_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 470,
+      "y": 204
+     },
+     "solid": false,
+     "on_top": {
+      "of": "diner_sideboard",
+      "x": 0,
+      "inset": 4
+     }
+    },
+    {
+     "id": "diner_wall_sconce_0",
+     "sprite": "sconce_deco_on",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 70,
+      "y": 180
+     },
+     "solid": false,
+     "layer": "wall",
+     "elev": 55,
+     "scale": 1.5
+    },
+    {
+     "id": "diner_wall_sconce_1",
+     "sprite": "sconce_deco_on",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 160,
+      "y": 180
+     },
+     "solid": false,
+     "layer": "wall",
+     "elev": 55,
+     "scale": 1.5
+    },
+    {
+     "id": "diner_wall_sconce_2",
+     "sprite": "sconce_deco_on",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 490,
+      "y": 180
+     },
+     "solid": false,
+     "layer": "wall",
+     "elev": 55,
+     "scale": 1.5
+    },
+    {
+     "id": "diner_wall_sconce_3",
+     "sprite": "sconce_deco_on",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 690,
+      "y": 180
+     },
+     "solid": false,
+     "layer": "wall",
+     "elev": 55,
+     "scale": 1.5
+    },
+    {
+     "id": "diner_coat_hooks",
+     "sprite": "coat_rack_wall",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 30,
+      "y": 182
+     },
+     "solid": false,
+     "layer": "wall",
+     "elev": 25
+    },
+    {
+     "id": "diner_pastry_cart",
+     "sprite": "haven_diner_cart_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 760,
+      "y": 225
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "chuck_at_booth",
+     "character": "chuck",
+     "pos": {
+      "x": 610,
+      "y": 255
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "diner_sunday_breakfast"
+    },
+    {
+     "id": "diner_server",
+     "character": "diner_server",
+     "pos": {
+      "x": 365,
+      "y": 240
+     },
+     "facing": "right",
+     "anim": "idle",
+     "dialogue": "l2_server",
+     "notes": "Generic server; temporary civilian sprite until dedicated asset."
+    },
+    {
+     "id": "diner_customer",
+     "character": "tattoo_guy",
+     "pos": {
+      "x": 220,
+      "y": 310
+     },
+     "anim": "idle",
+     "barks": [
+      "Could use another coffee."
+     ]
+    },
+    {
+     "id": "diner_window_patron",
+     "character": "phone_girl",
+     "pos": {
+      "x": 714,
+      "y": 265
+     },
+     "anim": "idle",
+     "facing": "left",
+     "barks": [
+      "Just waiting for my order."
+     ]
+    },
+    {
+     "id": "diner_morning_patron",
+     "character": "white_jacket_guy",
+     "pos": {
+      "x": 112,
+      "y": 254
+     },
+     "anim": "idle",
+     "facing": "left",
+     "barks": [
+      "Nothing like a good cup of coffee."
+     ]
+    },
+    {
+     "id": "diner_counter_patron_0",
+     "name": "Morning commuter",
+     "character": "commuter_a",
+     "anim": "idle",
+     "pos": {
+      "x": 245,
+      "y": 249
+     },
+     "elevation": 9,
+     "facing": "right",
+     "barks": [
+      "Strong coffee. Long morning."
+     ]
+    },
+    {
+     "id": "diner_counter_patron_1",
+     "name": "Regular customer",
+     "character": "commuter_b",
+     "anim": "read",
+     "pos": {
+      "x": 315,
+      "y": 249
+     },
+     "elevation": 9,
+     "facing": "left",
+     "barks": [
+      "I've got ten minutes before work."
+     ]
+    },
+    {
+     "id": "diner_counter_patron_2",
+     "name": "Breakfast patron",
+     "character": "commuter_c",
+     "anim": "idle",
+     "pos": {
+      "x": 405,
+      "y": 249
+     },
+     "elevation": 9,
+     "facing": "right",
+     "barks": [
+      "Same as usual, please."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "diner_scene_start",
+     "area": {
+      "x": 545,
+      "y": 232,
+      "w": 130,
+      "h": 60
+     },
+     "if": {
+      "not_flag": "diner_breakfast_completed"
+     },
+     "once": true,
+     "effects": [
+      {
+       "start_dialogue": "diner_sunday_breakfast"
+      }
+     ],
+     "notes": "Scene diner_sunday_breakfast begins at node arrival when Evan reaches the booth (Level 1 hands over with Evan already here)."
+    },
+    {
+     "id": "l2_departure_reminder",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "if": {
+      "not_flag": "l2_breakfast_done"
+     },
+     "once": false,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "I should talk to Dad first."
+       }
+      }
+     ]
+    },
+    {
+     "id": "l2_departure",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "if": {
+      "all": [
+       {
+        "flag": "l2_breakfast_done"
+       },
+       {
+        "not_flag": "l2_departed"
+       }
+      ]
+     },
+     "once": true,
+     "effects": [
+      {
+       "set_flag": "l2_departed"
+      },
+      {
+       "end_level": "level3_arkham_park"
+      }
+     ],
+     "notes": "Hands over to Level 3 (Arkham Park), carrying marks, inventory and flags."
+    }
+   ],
+   "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck's seated sprite includes his booth, so todo_diner_chuck_booth is not drawn. Empty booth is still the temporary prop-board booth. Spawn from_level1 is used when Level 1 hands over (Evan has just sat down with Chuck); a direct start uses arrival. Environmental polish: match Level 1 furniture, patron placement and 2x follow framing; tabletop clutter uses explicit on_top attachments. Clear walking aisle remains unchanged. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions."
+  }
+ ],
+ "new_ids": {
+  "flags": [
+   "afternoon_with_chuck_committed",
+   "diner_afternoon_bargained",
+   "diner_afternoon_challenged",
+   "diner_afternoon_opened_up",
+   "diner_breakfast_completed",
+   "diner_drinking_admitted",
+   "diner_drinking_denied",
+   "diner_drinking_evaded",
+   "l2_breakfast_done",
+   "l2_departed"
+  ],
+  "characters": {
+   "chuck": "Evan’s blond father, detective; reuse Level 1 registration.",
+   "diner_server": "Generic adult server; noncanonical background NPC."
+  }
+ },
+ "notes": "Main conversation is the authored scene diner_sunday_breakfast (replaces the provisional l2_chuck_conversation). l2_breakfast_done is set at its end and unlocks leaving. TRANSITION afternoon_with_chuck is an unresolved hook: leaving through the diner door hands over to level3_arkham_park. Inventory and marks inherit from Level 1; engine owns persistence."
 }

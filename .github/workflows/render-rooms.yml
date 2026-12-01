@@ -35,6 +35,7 @@ jobs:
           python tools/render_room.py level1_errand service_yard -o build/room_renders/service_yard.png
           python tools/render_room.py level1_errand diner_district -o build/room_renders/diner_district.png
           python tools/render_room.py level1_errand diner -o build/room_renders/diner_interior.png
+          python tools/render_room.py level2_breakfast diner --spawn from_level1 -o build/room_renders/diner_chuck_view.png
           if python tools/render_room.py prologue_party missing; then exit 1; fi
       - name: Engine regression checks
         env:
