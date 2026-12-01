@@ -27,6 +27,7 @@ jobs:
           cmp build/room_renders/living.png build/room_renders/repeat.png
           python tools/render_room.py prologue_party '1,0' --guides -o build/room_renders/kitchen.png
           python tools/render_room.py prologue_party '2,0' --spawn from_roof -o build/room_renders/walkway.png
+          python tools/render_room.py level1_errand residential_street -o build/room_renders/residential_street.png
           if python tools/render_room.py prologue_party missing; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
