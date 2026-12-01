@@ -1197,87 +1197,53 @@
    "id": "market_crossing",
    "name": "Market crossing",
    "size": {
-    "w": 960,
-    "h": 360
+    "w": 640,
+    "h": 389
    },
    "floor": {
-    "top": 190,
-    "bottom": 340,
-    "tile": "todo_haven_pavement_seamless"
+    "top": 265,
+    "bottom": 371,
+    "walk_padding": 0
    },
-   "camera": "follow",
-   "lighting": "Open daylight; warning lights near the service entrance",
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 80,
+     "w": 640,
+     "h": 309
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": {
+    "ambient": "#ffffff",
+    "sources": []
+   },
    "spawns": {
     "from_market": {
-     "x": 85,
-     "y": 270
+     "x": 56.666666666666664,
+     "y": 326
     },
     "from_district": {
-     "x": 865,
-     "y": 270
+     "x": 576.6666666666666,
+     "y": 326
     },
     "from_yard": {
-     "x": 680,
-     "y": 270
+     "x": 372,
+     "y": 301
     }
    },
-   "background": [
-    {
-     "sprite": "todo_haven_day_skyline",
-     "layer": -6,
-     "parallax": 0.25,
-     "repeat_x": true
-    },
-    {
-     "sprite": "todo_haven_crossing_facades",
-     "layer": -2,
-     "parallax": 1,
-     "repeat_x": true
-    }
-   ],
-   "props": [
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 680,
-      "y": 195
-     },
-     "w": 90,
-     "h": 115,
-     "label": "service door",
-     "solid": false
-    },
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 440,
-      "y": 202
-     },
-     "w": 36,
-     "h": 70,
-     "label": "warning beacon",
-     "solid": false
-    },
-    {
-     "sprite": "placeholder",
-     "pos": {
-      "x": 825,
-      "y": 201
-     },
-     "w": 20,
-     "h": 42,
-     "label": "bollard",
-     "solid": true
-    }
-   ],
+   "background": [],
+   "props": [],
    "exits": [
     {
      "id": "crossing_to_market",
      "area": {
       "x": 0,
-      "y": 190,
-      "w": 40,
-      "h": 150
+      "y": 265,
+      "w": 26.666666666666664,
+      "h": 106
      },
      "to_room": "market_row",
      "to_spawn": "from_crossing",
@@ -1286,10 +1252,10 @@
     {
      "id": "crossing_to_district",
      "area": {
-      "x": 920,
-      "y": 190,
-      "w": 40,
-      "h": 150
+      "x": 613.3333333333333,
+      "y": 265,
+      "w": 26.666666666666664,
+      "h": 106
      },
      "to_room": "diner_district",
      "to_spawn": "from_crossing",
@@ -1302,10 +1268,10 @@
     {
      "id": "crossing_to_yard",
      "area": {
-      "x": 645,
-      "y": 190,
-      "w": 70,
-      "h": 38
+      "x": 345,
+      "y": 265,
+      "w": 55,
+      "h": 23
      },
      "to_room": "service_yard",
      "to_spawn": "from_crossing",
@@ -1320,10 +1286,10 @@
     {
      "id": "crossing_checkpoint",
      "area": {
-      "x": 45,
-      "y": 190,
-      "w": 100,
-      "h": 150
+      "x": 30,
+      "y": 265,
+      "w": 66.66666666666666,
+      "h": 106
      },
      "once": true,
      "effects": [
@@ -1335,10 +1301,10 @@
     {
      "id": "crossing_fight",
      "area": {
-      "x": 195,
-      "y": 190,
-      "w": 90,
-      "h": 150
+      "x": 130,
+      "y": 265,
+      "w": 60,
+      "h": 106
      },
      "once": true,
      "effects": [
@@ -1374,8 +1340,8 @@
         {
          "enemy_type": "construct_drone",
          "pos": {
-          "x": 590,
-          "y": 270,
+          "x": 393.3333333333333,
+          "y": 326,
           "z": 40
          },
          "enter_from": "here"
@@ -1400,7 +1366,20 @@
      "notes": "One drone alone; existing tell, charge and recovery. Keep central floor clear. Reward once; persist clear flag across visits."
     }
    ],
-   "notes": "Return spawn from yard is below its door rectangle. If KO, reset the incomplete encounter and rearm its trigger."
+   "notes": "Painted market crossing. Central passage leads to service yard; return spawn sits below the entrance. Existing first-drone encounter and exit locks retained.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/level1_errand/market_crossing.png",
+    "top": 29,
+    "height": 360,
+    "lighting": false
+   }
   },
   {
    "id": "service_yard",
