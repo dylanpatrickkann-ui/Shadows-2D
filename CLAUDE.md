@@ -20,8 +20,8 @@ Read `README.md` for the layout and the four rules. Short version:
   placeholders: `design/rules/open-questions.md`. Never promote a DRAFT/placeholder to locked without the user.
 - After any engine change: `python tests/regression/harness.py run` must print OK. A baseline value may only change if
   it is added to `tests/regression/expected_changes.json` with a reason.
-- Still only in the engine code (JavaScript, not yet data): `PARTY` and `TREES` (the prologue's rooms and
-  dialogue trees). Moving them to `content/levels/prologue_party/` is a pending task.
+- The prologue's room master and dialogue, including the rooftop scene, live in
+  `content/levels/prologue_party/`. The prototype build injects both through `tools/proto_map.py`.
 - If a newer `index.html` arrives (e.g. downloaded from the artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).

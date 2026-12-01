@@ -108,117 +108,10 @@ const DRONE=(s=>({hp:s.hp,atk:s.attack,armor:s.armor,pierce:s.pierce||0}))(ENEMI
 let STAT,fx=[],pops=[],hitstop=0;
 // ---------- level ----------
 const full=(x,w,h,k)=>({k,x,z:0,w,d:D,h});
-// ---------- Prologue: the party (Alex only) ----------
-// Layout coordinates are native plate pixels. One 2x conversion keeps sprites, furniture
-// footprints and interaction anchors in the same world as the existing prologue systems.
-const PARTY_PLATE_TOP=64,PARTY_PLATE_SCALE=2;
-const partySpot=(x,y)=>({x:x*PARTY_PLATE_SCALE,z:PARTY_PLATE_TOP+y*PARTY_PLATE_SCALE-FT});
 const npc=(id,x,z,name,o={})=>({id,x,z,name,face:-1,y:0,talks:0,...o});
-const partyNpc=(id,x,y,name,o)=>{const at=partySpot(x,y);return npc(id,at.x,at.z,name,o)};
-const partyProp=(env,x,y)=>{const at=partySpot(x,y);return{env,cx:at.x,zf:at.z}};
-const partyBlock=(x,y,w,d)=>({k:'collider',...partySpot(x,y),w:w*PARTY_PLATE_SCALE,d:d*PARTY_PLATE_SCALE,h:90});
-const partyWay=(k,label,x,y,to,at,say)=>({k,label,...partySpot(x,y),to,at:partySpot(...at),say,painted:true});
-const PARTY={
- '0,0':{name:'Unit 4C, living room',plate:'living_room',native:[483,203],spawn:partySpot(60,153),
-   floor:[119,174],ambient:'#d4bccc',
-   pools:[[102,104,55,'#ffd69e'],[248,112,62,'#a8caff'],[365,119,62,'#bb88ff']],
-   blocks:[partyBlock(78,116,143,15),partyBlock(328,111,78,11),partyBlock(0,157,27,22)],
-   props:[partyProp('backpack',75,164),partyProp('energy_can',385,162),partyProp('liquor_bottle',218,130)],
-   things:[partyWay('door','Walkway',24,144,'2,0',[405,159]),
-     partyWay('door','Kitchen',448,135,'1,0',[67,152])],
-   npcs:[partyNpc('ted',229,137,'Ted',{tree:'ted'}),partyNpc('kayla',336,150,'Kayla',{dance:1,lines:["DANCE WITH ME. ...No? Coward.","I love this song. I don't know this song."]}),
-     partyNpc('amy',286,134,'Amy',{lines:["Alex! Did you try the punch? Don't try the punch.","Evan? He was drawing on a napkin. Then he was just... gone."]}),
-     partyNpc('u_cap',121,145,'Guy in a white cap',{lines:["AYYY! ...Sorry. Thought you were someone else."]}),
-     partyNpc('u_girl1',380,155,'Girl on her phone',{dance:1,lines:["...no, he's NOT here. ...ugh. Hold on."]}),
-     partyNpc('u_sleep',326,119,'Guy swaying to nothing',{dance:1,lines:["This is my song. Every song is my song."]}),
-     partyNpc('u_blue',172,150,'Girl with blue hair',{lines:["I came with someone. I don't know where they went either. Solidarity."]}),
-     partyNpc('u_jacket',413,131,'Guy in a white jacket',{lines:["Is it true there's a guy selling stuff in the stairwell? Asking for a friend."]})],
-   intro:[["Alex","...Where'd Evan go? He was right here."],["Alex","Yo. The floor's moving. That's fine. That's normal."],["","Alex is drunk. Find Evan. Talk to people with E, and press I for your pockets."]]},
- '1,0':{name:'Kitchen',plate:'kitchen',native:[484,202],
-   floor:[128,176],ambient:'#d7c5cd',
-   pools:[[28,141,54,'#bd8fff'],[233,121,76,'#ffd09a'],[397,124,57,'#b9dcff']],
-   blocks:[partyBlock(56,117,312,18),partyBlock(375,118,49,18)],
-   things:[partyWay('door','Living room',28,142,'0,0',[421,155]),
-     partyWay('door','Walkway',452,145,'2,0',[399,152])],
-   npcs:[partyNpc('rob',133,140,'Rob',{lines:["Hold on, I'm texting. ...Okay. What?","Nobody's seen Evan. I asked. I asked like two people."]}),
-     partyNpc('marlowe',171,154,'Marlowe',{lines:["You're swaying, Alex.","Evan was by the window earlier. He kept looking up at the sky."]}),
-     partyNpc('andre',244,148,'Andre',{lines:["Ted's on his fourth. Somebody take his cup.","If you see Evan, tell him he still has my lighter."]}),
-     partyNpc('erik',310,151,'Erik',{tree:'erik'}),
-     partyNpc('u_girl2',360,140,'Girl in a black dress',{lines:["Do you know where the bathroom is? I've been looking for, like, an hour."]}),
-     partyNpc('u_hoodie',389,156,'Girl in a white hoodie',{lines:["The fridge is mostly ice and one lemon. Great party."]})]},
- '2,0':{name:'Fourth-floor walkway',plate:'walkway',native:[472,208],
-   floor:[145,171],ambient:'#bfc9df',
-   pools:[[101,144,53,'#ffd099'],[276,140,57,'#b8a0ff'],[434,143,62,'#ffbf92']],
-   blocks:[partyBlock(0,118,40,37),partyBlock(98,130,193,15),partyBlock(451,143,21,36)],
-   things:[partyWay('stairs','Roof',75,151,'2,-1',[83,162],'Alex climbs the stairs to the roof, one hand on the wall.'),
-     {k:'door',label:'Apartment',...partySpot(433,153),destinations:[
-       {label:'Living room',to:'0,0',at:partySpot(50,160)},
-       {label:'Kitchen',to:'1,0',at:partySpot(424,164)}
-     ],painted:true},
-     {k:'note',...partySpot(27,165),text:["The stairs keep going down to the street.","Alex isn't leaving without Evan."]}],
-   npcs:[partyNpc('amara',191,149,'Amara',{lines:["Out here's the only place you can breathe.","Look at the moon. It's so red tonight."]}),
-     partyNpc('rory',246,155,'Rory',{lines:["Want one? ...No? More for me.","Your boy walked past here a while ago. Went up the stairs, I think."]}),
-     partyNpc('u_bucket',318,159,'Guy with tattoos',{lines:["Whose apartment is this, even?"]}),
-     partyNpc('u_dreads',354,150,'Guy with dreadlocks',{lines:["Haven looks better from up here. Everything does, from far enough away."]}),
-     partyNpc('sketchy',124,151,'Guy in the stairwell',{tree:'sketchy',shade:1})]},
- '2,-1':{name:'Roof',plate:'roof',native:[472,208],
-   floor:[137,174],ambient:'#becbe4',
-   pools:[[38,141,65,'#ffc492'],[379,125,64,'#b1d8ff']],
-   blocks:[partyBlock(55,118,114,22),partyBlock(0,117,43,36)],
-   npcs:[partyNpc('evan_sit',376,143,'Evan',{tree:'evan',y:42,sit:1,face:1})],
-   things:[partyWay('stairs','Walkway',54,156,'2,0',[101,166],'Alex goes back down to the walkway.')]}
-};
-const PARTY_PLATES={};
-for(const [id,src] of Object.entries({
-  living_room:'@asset:art/source/prologue_party/living_room.png',
-  kitchen:'@asset:art/source/prologue_party/kitchen.png',
-  walkway:'@asset:art/source/prologue_party/walkway.png',
-  roof:'@asset:art/source/prologue_party/roof.png'
-})){const im=new Image();im.src=src;PARTY_PLATES[id]=im}
-const TREES={
- sketchy:{who:'Guy in the stairwell',start:()=>S.ichor?'done':'a',nodes:{
-  done:{s:["Already did business. Go back to your party."]},
-  a:{s:["You lost?"],ch:[["Looking for my friend. Blond, kinda tall, sad-looking.",'b'],["Heard you're the guy to talk to.",'c'],["Nah. I'm good.",null]]},
-  b:{s:["Haven't seen him.","...You looking for anything else?"],ch:[["Like what?",'c2'],["Nope. Later.",null]]},
-  c:{s:["Depends who's asking."],ch:[["Alex. I'm cool, I swear.",'d'],["The block warden, obviously.",'x_cop'],["Uh. Nobody.",'x_nobody']]},
-  c2:{s:["Like whatever you really came down here for."],ch:[["...Ichor.",'e'],["I just wanted a smoke.",'x_smoke']]},
-  d:{s:["Everybody's cool. What do you want?"],ch:[["Ichor.",'e'],["Whatever you've got.",'x_whatever']]},
-  e:{s:["Keep your voice down.","Twenty marks."],ch:[["Here. Twenty.",'buy_full',()=>S.marks>=20],["I've only got twelve.",'f',()=>S.marks<20],["Put it on Evan's tab.",'x_tab'],["Twenty? That's robbery.",'x_rob']]},
-  f:{s:["Then you've got nothing."],ch:[["Twelve for half, then?",'buy_half'],["Come on, man. Please.",'x_beg']]},
-  buy_full:{do:()=>{S.marks-=20;S.ichor=1;addItem('ichor','Ichor vial',"A small glass vial, warm to the touch. The ichor inside glows faintly. Quickly restores Sanity (not usable yet).")},
-    s:[["","He palms the marks and presses a small glass vial into Alex's hand. It's warm."],"You didn't get it from me."]},
-  buy_half:{do:()=>{S.marks-=12;S.ichor=1;addItem('ichor','Ichor (half vial)',"A vial filled halfway, warm to the touch. Quickly restores some Sanity (not usable yet).")},
-    s:["...Fine. Half.",["","He tips half the vial into an empty one and hands it over."],"Don't come back short."]},
-  x_cop:{s:["Real funny. Get lost."]},x_nobody:{s:["Then nobody gets nothing."]},
-  x_smoke:{s:["Then go bum one off the kids by the railing."]},x_whatever:{s:["That's not how this works. Go back to your party."]},
-  x_tab:{s:["Who the hell is Evan?"]},x_rob:{s:["Then go rob someone else."]},x_beg:{s:["Come back when you're sober."]}}},
- ted:{who:'Ted',start:()=>'a',nodes:{
-  a:{s:["ALEX! My guy!"],ch:[["Have you seen Evan?",'ev'],["You still owe me eight marks.",'pay',()=>!S.tedPaid],["Later, Ted.",null]]},
-  ev:{s:["Evan? Blond Evan? Sad Evan? ...Nah. Is he here?"]},
-  pay:{s:["...Do I?"],ch:[["The rum. Last week. Remember?",'pay2'],["Forget it.",null]]},
-  pay2:{do:()=>{S.marks+=8;S.tedPaid=1},s:["...Okay. Okay okay okay. Here.",["","Ted digs out eight crumpled marks. Alex has {marks}."],"Don't tell Andre."]}}},
- erik:{who:'Erik',start:()=>S.erik?'after':'a',nodes:{
-  after:{s:["Tomorrow. Steamworks. Don't forget.",["","He's smiling into his cup."]]},
-  a:{s:["Hey. You're Alex, right? Evan's friend."],ch:[["That's me. Who's asking?",'f1'],["Have you seen him?",'seen'],["Sorry, gotta go.",null]]},
-  seen:{s:["Blond guy? He went out toward the walkway a while ago.","Looked like he wanted to be alone."]},
-  f1:{s:["Erik. I've seen you skating by the Steamworks. You're not bad."],ch:[["Not bad? I'm incredible.",'f2'],["You've been watching me, huh?",'f2b'],["Thanks, I guess.",'meh']]},
-  f2:{s:["Ha. Okay, incredible. Prove it sometime."],ch:[["Tomorrow. Bring a board.",'f3'],["...Maybe.",'meh']]},
-  f2b:{s:["Maybe. You're kind of hard to miss."],ch:[["So are you.",'f3'],["...Cool. Cool cool cool.",'meh']]},
-  f3:{do:()=>{S.erik=1},s:["...Yeah?",["","Erik smiles, and for a second Alex forgets the floor is moving."],"I'd like that.","Your friend went upstairs, by the way. The roof, I think."]},
-  meh:{s:[["","Erik shrugs, smiling into his cup."]]}}},
- evan:{who:'Evan',start:()=>'a',nodes:{
-  a:{s:[["Alex","Yo. There you are."],"Hey.",["Alex","You just disappeared, man. I thought you left."],"It was too loud down there."],
-     ch:[["What're you drawing?",'draw'],["Want some?",'share',()=>S.ichor],["C'mon. Come back inside.",'inside']]},
-  draw:{s:["Nothing. The moon.","...It looks rusty tonight.",["Alex","...Yeah. It kinda does."]],next:'end'},
-  share:{s:[["","Alex holds up the vial. Evan looks at it for a long moment."],"...Later.","Not tonight, okay?"],next:'end'},
-  inside:{s:["In a minute.",["Alex","...Cool. I'll wait."]],next:'end'},
-  end:{do:()=>{S.finishAfter=1},s:[["","Alex sits down next to him on the ledge. Below them, Haven's lights hum."],["","Neither of them says the thing they came up here to say."]]}}}
-};
-const NPCMAP={andre:'c0',amy:'c1',amara:'c2',rory:'c3',rob:'c4',marlowe:'c5',u_girl1:'c6',erik:'c7',kayla:'c8',ted:'c9',u_girl2:'c10',u_sleep:'c11',u_bucket:'x0',sketchy:'x1',u_blue:'x2',u_dreads:'x3',u_cap:'x4',u_hoodie:'x6',u_jacket:'x7',u_lilac:'x8'};
-const NPCMODE={ted:'drink',andre:'drink',marlowe:'drink',erik:'drink',amy:'drink',u_girl2:'drink',kayla:'dance',u_girl1:'dance',u_sleep:'dance'};
-// ---------- Level 1: The Errand (built from level1_errand.level.json + dialogue JSON) ----------
-// Level data below is pasted verbatim from the content pipeline. Coordinates are converted at load:
-// JSON x and floor depth y (floor band 190..340) scale by K into engine x and z (floor depth 0..D).
+const TREES={};
+const PROLOGUE={};
+const PROLOGUEDLG={};
 const K=D/150,FY0=190,jx=x=>x*K,jz=y=>(y-FY0)*K;
 const L1={
  "format": "shadows2d.level/1",
@@ -1317,7 +1210,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+4,m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1328,7 +1221,7 @@ function paintedImage(src){
 }
 function roomPainting(config){
   if(!config)return null;
-  return {image:paintedImage(config.image),top:sy(jz(config.top),0),height:jx(config.height),
+  return {image:paintedImage(config.image),lighting:!!config.lighting,top:sy(jz(config.top),0),height:jx(config.height),
     layers:(config.layers||[]).map(layer=>({...layer,image:paintedImage(layer.image)}))}
 }
 function drawPainting(painting){
@@ -1341,18 +1234,30 @@ function drawPainting(painting){
     ctx.drawImage(image,x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
   }
 }
+// Anchored interactions share the existing near-object priority and transition behavior.
+function buildInteraction(o){
+  const destination=d=>({label:d.label,to:d.to_room,spawn:d.to_spawn,say:d.arrival_text});
+  return {k:o.kind,x:jx(o.pos.x),z:jz(o.pos.y),label:o.label,text:o.text,
+    painted:o.kind!=='note',prompt:o.prompt,
+    ...(o.to_room?destination(o):{}),destinations:o.destinations?.map(destination)};
+}
 function buildLevel(L,opt){const rooms={};
   for(const r of L.rooms){const st={...(ROOMSTYLE[r.id]||{d:'res',grid:[0,0]}),...(((opt||{}).style||{})[r.id]||{})};
     if(r.style)Object.assign(st,r.style,((opt||{}).style||{})[r.id]||{});
-    const R={id:r.id,name:r.name,d:st.d,grid:st.grid,dis:r.disabled||null,skate:r.skate||null,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:[],spawns:{},
+    const R={id:r.id,name:r.name,d:st.d,grid:st.grid,dis:r.disabled||null,skate:r.skate||null,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:(r.interactions||[]).map(buildInteraction),spawns:{},introDialogue:r.intro_dialogue,
       env:(()=>{const bg=r.background||[],sk=bg.find(b=>HENV.frames[b.sprite]&&HENV.frames[b.sprite].role==='sky'),fc=bg.find(b=>HENV.facades[b.sprite]),fl=r.floor&&HENV.floors[r.floor.tile]?r.floor.tile:null;return fc?{sky:sk&&sk.sprite,par:sk?sk.parallax:.25,facade:fc.sprite,floor:fl,grade:r.grade||null}:null})(),exits:r.exits||[],triggers:(r.triggers||[]).map(t=>({...t,fired:false,inside:false})),encounters:(r.encounters||[]).map(e=>({...e})),enemies:[],cam:r.camera,camCfg:roomCam(r),painting:roomPainting(r.painted)};
-    {const fl=r.floor||{};R.floorY=[FT+jz(fl.top??FY0),FT+jz(fl.bottom??FY0+150)];if(fl.top!=null&&fl.bottom!=null&&(fl.top!==FY0||fl.bottom!==FY0+150))R.zr=[jz(fl.top)+10,jz(fl.bottom)-6]} // authored floor band (default 190-340 keeps the engine default)
+    const fl=r.floor||{},padding=fl.walk_padding==null?null:jx(fl.walk_padding);
+    R.floorY=[FT+jz(fl.top??FY0),FT+jz(fl.bottom??FY0+150)];
+    if(fl.top!=null&&fl.bottom!=null&&(padding!==null||fl.top!==FY0||fl.bottom!==FY0+150)){
+      R.zr=[jz(fl.top)+(padding??10),jz(fl.bottom)-(padding??6)];
+    }
     for(const k in r.spawns)R.spawns[k]={x:jx(r.spawns[k].x),z:jz(r.spawns[k].y)};
     for(const pr of r.props||[])addProp(R,pr);
     for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
-    for(const n of r.npcs||[]){const code=NSH[n.character]?'sheet':CHARMAP[n.character]||'x7';const dj=n.dialogue&&DLGS[n.dialogue];
+    for(const n of r.npcs||[]){const code=n.sprite||(NSH[n.character]?'sheet':CHARMAP[n.character]||'x7');const dj=n.dialogue&&DLGS[n.dialogue];
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
-      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'?1:0,lines:n.barks||['...']}));
+      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
+        idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
@@ -1360,7 +1265,10 @@ function buildLevel(L,opt){const rooms={};
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
-  for(const k in J.nodes){const n=J.nodes[k];nodes[k]={s:n.lines.map(l=>[spk(n.speaker),n.speaker==='narrator'?l.replace(/^\*|\*$/g,''):l]),
+  for(const k in J.nodes){const n=J.nodes[k];nodes[k]={s:n.lines.map(line=>{
+      const speaker=typeof line==='string'?n.speaker:line.speaker,text=typeof line==='string'?line:line.text;
+      return [spk(speaker),speaker==='narrator'?text.replace(/^\*|\*$/g,''):text];
+    }),
     ch:n.choices&&n.choices.map(c=>{const a=/^\*.*\*$/.test(c.text);return[a?c.text.slice(1,-1):c.text,c.next==='@end'?null:c.next,c.if?()=>cond(c.if):null,a,c.effects?()=>runEffects(c.effects):null]}),
     next:n.next&&n.next!=='@end'?n.next:undefined,do:n.effects?()=>runEffects(n.effects):undefined}}
   TREES['dlg_'+J.id]={who:'',start:()=>{for(const e of J.entry)if(!e.if||cond(e.if))return e.node},nodes}}
@@ -2409,15 +2317,16 @@ const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's
 const L6={};
 const L6DLG={};
 const ITEMS={};
-const DLGS={...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG};
+const DLGS={...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
-    case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
+    case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
     case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
   if(k==='set_flag'){S.flags[v]=1;syncStoryGrants()}else if(k==='clear_flag')delete S.flags[v];
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
+  else if(k==='transfer_marks')S.marks+=v;
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
   else if(k==='bark')queueBark(v.speaker,v.text);
   else if(k==='checkpoint'){S.cp={room:rk,x:p.x,z:p.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
@@ -3084,7 +2993,7 @@ function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propB
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
-  ctx.save();ctx.translate(P.cx,sy(P.zf-4,P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(sy(P.zf-4,P.elev||0)));
+  ctx.save();ctx.translate(P.cx,P.wy-(P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(P.wy-(P.elev||0)));
   try{return drawPropUnscaled(P)}finally{ctx.restore()}}
 function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
   if(P.label==='necklace'&&!P.env){const at=utilityPropPoint(P),y=sy(at.z,8);ctx.save();ctx.strokeStyle='#d6b76b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(at.x,y,11,5,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a75b76';ctx.fillRect(at.x-3,y+2,6,6);ctx.restore();return} // practice-room placeholder
@@ -3102,19 +3011,11 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
   const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
   ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
 
-for(const R of Object.values(PARTY)){
-  const [w,h]=R.native.map(n=>n*PARTY_PLATE_SCALE);
-  R.w=w;R.zr=R.floor.map(y=>partySpot(0,y).z);
-  R.camCfg={mode:'follow',zoom:1,fill:'#0b0910',b:{x0:0,y0:PARTY_PLATE_TOP,x1:w,y1:PARTY_PLATE_TOP+h}};
-  R.lightCfg=roomLight({lighting:{ambient:R.ambient,sources:R.pools.map(([x,y,r,color],i)=>({
-    id:'pool_'+i,at:{x:x*PARTY_PLATE_SCALE/K,y:FY0+partySpot(0,y).z/K},radius:r*PARTY_PLATE_SCALE/K,
-    color,intensity:.20,aspect:.75
-  }))}},R);
-}
-
-const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:PARTY,goal:'2,-1',drunk:true,calm:true,party:['alex']},
+const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:buildLevel(PROLOGUE),goal:PROLOGUE.player.goal_room,start:PROLOGUE.player.start_room,spawn:PROLOGUE.player.start_spawn,
+    drunk:PROLOGUE.player.status==='drunk',drunkBarks:PROLOGUE.player.drunk_barks,hudMarksSuffix:PROLOGUE.player.hud_marks_suffix,marks:PROLOGUE.player.marks,hero:PROLOGUE.player.hero,
+    party:PROLOGUE.player.party,dis:PROLOGUE.player.disabled,controlHints:PROLOGUE.player.control_hints,end:PROLOGUE.end},
   breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party},
-  arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks}};let LEVEL='errand';
+  arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks,topUpMarks:true}};let LEVEL='errand';
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
@@ -3128,7 +3029,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
-const LEVEL_BY_ID={test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+const LEVEL_BY_ID={prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3161,9 +3062,10 @@ function reset(carry){
     if(LEVELS[LEVEL].rooms[id].painting)R.painting=LEVELS[LEVEL].rooms[id].painting;
     for(const b of R.blocks||[])if(b.prop?.id){const P=(R.props||[]).find(P=>P.id===b.prop.id);if(P)b.prop=P}
   }
-  S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:12,inv:[],drunk:!!LEVELS[LEVEL].drunk,calm:!!LEVELS[LEVEL].calm,stT:4,invOpen:false};
+  S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:0,inv:[],drunk:!!LEVELS[LEVEL].drunk,stT:4,invOpen:false};
   const LV=LEVELS[LEVEL],sr=LV.start||'0,0',s0=LV.spawn?ROOMS[sr].spawns[LV.spawn]:ROOMS['0,0'].spawn,cs=carry&&LV.fromSpawn&&ROOMS[sr].spawns[LV.fromSpawn[carry.from]],s=cs||s0;
-  S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;if(LEVEL!=='party')S.marks=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
+  S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
+  if(!carry&&LV.hero)HERO=LV.hero;
   if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
@@ -3175,8 +3077,8 @@ function reset(carry){
   if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
     const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
     const ch=S.chars[HERO];p.hp=ch&&ch.hp!=null?Math.min(ch.hp,STAT.maxHp):STAT.maxHp}
-  // player.marks: starting balance on a fresh start; on a hand-over the carried balance is topped up to at least this
-  if(LV.marks!=null)S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
+  // Authored starting marks apply to new games. Levels may also top up a carried balance.
+  if(LV.marks!=null&&(!carry||LV.topUpMarks))S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
   if(LEVEL==='utiltest'){S.flags.awakening_evan=1;S.flags.awakening_alex=1}
   syncStoryGrants();
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
@@ -3185,11 +3087,13 @@ function reset(carry){
 function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
 function enter(k){rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
-  if(room.intro&&!S.seen[k]){S.seen[k]=1;say(room.intro)}}
+  if(!S.seen[k]&&(room.intro||room.introDialogue)){
+    S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
+  }}
 const sub=x=>HERO==='alex'&&LEVEL==='errand'?x.replace(/\bEvan's\b/g,"Alex's").replace(/\bEvan\b/g,'Alex').replace(/Brewer/g,'Conant').replace("in Dad's blocky handwriting","in Mom's handwriting").replace("Steamworks tour tomorrow, 9 sharp. Don't be late. Love you. — Dad","Leftovers in the icebox. Be home before curfew, okay? — Mom"):x;
 function say(lines){for(const l of lines)dlg.push({who:sub(l[0]),s:sub(l[1])})}
 function sayText(arr){for(const s of arr)dlg.push({who:'',s:sub(s)})}
-const nb=dx=>{if(room.plate)return null;const[a,b]=rk.split(',').map(Number);return ROOMS[(a+dx)+','+b]?(a+dx)+','+b:null};
+const nb=dx=>{if(room.id)return null;const[a,b]=rk.split(',').map(Number);return ROOMS[(a+dx)+','+b]?(a+dx)+','+b:null};
 const zr=()=>room.zr||[10,D-6];
 
 // ---------- collision ----------
@@ -3208,8 +3112,14 @@ function vents(){return (room.vents||[]).map(v=>{const ph=(t+v.ph)%2.4;return {.
 function things(){return room.things||[]}
 const near=o=>Math.abs(p.x-o.x)<42&&Math.abs(p.z-o.z)<(o.z<20?44:30)&&p.y<40;
 function respawn(msg){Object.assign(p,{x:p.spawn.x,z:p.spawn.z,y:p.spawn.y,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,hurtT:0});toast={t:1.8,s:sub(msg)}}
-function go(o){fade=.5;setTimeout(()=>{},0);p.x=o.at.x;p.z=o.at.z;p.y=0;p.vx=p.vz=0;if(p.board)p.board=false;enter(o.to);if(room.plate){p.vy=0;p.on=true;p.lurch=null;snapCam()}if(o.say)toast={t:1.6,s:sub(o.say)}}
-const fmt=x=>String(x).replace('{marks}',S.marks+' marks');
+function go(o){
+  const at=o.spawn?ROOMS[o.to].spawns[o.spawn]:o.at;
+  fade=.5;setTimeout(()=>{},0);p.x=at.x;p.z=at.z;p.y=0;p.vx=p.vz=0;
+  if(p.board)p.board=false;enter(o.to);
+  if(o.spawn){p.vy=0;p.on=true;p.lurch=null;snapCam()}
+  if(o.say)toast={t:1.6,s:sub(o.say)}
+}
+const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){enterNode(id,TREES[id].start())}
 function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
   const lines=(nd.s||[]).map(l=>Array.isArray(l)?{who:l[0],s:fmt(l[1])}:{who:tr.who,s:fmt(l)});
@@ -3234,7 +3144,7 @@ function use(){if(S.lockAction)return;S.talkNpc=null;
   if(S.atDoor){interactDoor(S.atDoor);return}
   for(const o of things()){if(!near(o))continue;
   if(o.k==='note')sayText(o.text);
-  if(o.destinations)dlg.push({who:'',s:'Where to?',sel:0,ch:o.destinations.map(d=>[d.label,null,null,true,()=>go(d)])});
+  if(o.destinations)dlg.push({who:'',s:o.prompt,sel:0,ch:o.destinations.map(d=>[d.label,null,null,true,()=>go(d)])});
   else if(o.k==='stairs'||o.k==='door')go(o);
   if(o.k==='sign')sayText(o.text);
   if(o.k==='hatch'||o.k==='ladder')go(o);
@@ -3344,7 +3254,7 @@ function chainerCdr(){const R=clsOf(HERO).resilience;return CHARS[HERO].class===
 const sanityShown=()=>isWarlock(HERO)&&(artOpen(HERO)||CH().sanity<(CHARS[HERO].max_sanity??SAN.max)||CH().bd>0);
 function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABILITIES[k].name);if(ch.bd>0)out.push('Breakdown');return out}
 // --- toggles (separate control from the six Art slots — recommended answer to an OPEN question)
-const powersBlocked=()=>S.dis.has('powers')||S.calm;
+const powersBlocked=()=>S.dis.has('powers');
 function blockedTip(){if(!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}}
 const toggleList=id=>[...S.chars[id].story,...S.chars[id].learned].filter(a=>ABILITIES[a]&&ABILITIES[a].kind==='toggle');
 function toggleArt(aid){if(S.dis.has('offense'))return false;const ch=CH(),a=ABILITIES[aid];if(!a||a.kind!=='toggle'||!knows(HERO,aid))return false;
@@ -3674,7 +3584,7 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
   reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
   let cp=sv.cp;
-  if(cp&&ROOMS[cp.room]?.painting&&cp.layout!=='painted'){
+  if(LEVEL==='study'&&cp&&ROOMS[cp.room]?.painting&&cp.layout!=='painted'){
     // Old Study checkpoints used the kit layout. Resume at the aligned room entrance with the saved flags.
     const spawn=Object.values(ROOMS[cp.room].spawns)[0];
     cp={room:cp.room,x:spawn.x,z:spawn.z,layout:'painted'}
@@ -3706,7 +3616,7 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
         if(e.hp<=0)killEnemy(e)}}}
   if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
-function startDash(dx,dz){if(S.calm||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 function updDrone(e,dt){
@@ -3752,7 +3662,14 @@ function step(dt){
   if(pressed.use)use();
   if(p.inv>0)p.inv-=dt;if(p.dashCd>0)p.dashCd-=dt;if(p.hurtT>0)p.hurtT-=dt;
   {const cd=CH().cds;for(const k in cd)if(cd[k]>0)cd[k]=Math.max(0,cd[k]-dt)}
-  if(S.calm){if(pressed.attack||pressed.dash){if(!S.seen.calmTip){S.seen.calmTip=1;toast={t:1.8,s:'Nobody to fight. Alex nearly falls over trying.'}}}pressed.attack=pressed.dash=false;if(pressed.board){toast={t:1.6,s:'Not at a party, man.'};pressed.board=false}}
+  for(const [index,hint] of (LEVELS[LEVEL].controlHints||[]).entries()){
+    const blocked=hint.actions.filter(action=>pressed[action]&&S.dis.has(action));
+    if(!blocked.length)continue;
+    const key='control_hint_'+index;
+    if(!hint.once||!S.seen[key]){S.seen[key]=1;toast={t:hint.duration,s:hint.text}}
+    for(const action of blocked)pressed[action]=false;
+    if(blocked.includes('board'))p.board=false;
+  }
   if(S.dis.has('offense')){for(const k of ['attack','toggle','art1','art2','art3','art4','art5','art6'])if(pressed[k]){pressed[k]=false;if(!S.seen.offTip){S.seen.offTip=1;toast={t:1.8,s:'Not this time. No fighting.'}}}}
   if(S.dis.size){const bl=['attack','dash','board'].filter(k=>pressed[k]&&S.dis.has(k));if(bl.length&&!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}for(const k of bl)pressed[k]=false}
   if(pressed.attack&&p.hurtT<=0&&!p.dash&&!p.cast){if(!p.atk)startAttack(0);else p.atk.queued=true}
@@ -3767,7 +3684,7 @@ function step(dt){
   const SK=room.skate&&p.board?room.skate:null; // skate rooms: board keeps momentum (JSON px/s values, scaled by K)
   let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
   if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
-    S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};if(Math.random()<.6)toast={t:1.2,s:['Whoa.','Easy...','*hic*','Who moved the floor?','Okay. Okay okay.'][Math.floor(Math.random()*5)]}}}
+    S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};const barks=LEVELS[LEVEL].drunkBarks;if(barks?.length&&Math.random()<.6)toast={t:1.2,s:barks[Math.floor(Math.random()*barks.length)]}}}
   if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
   else if(p.hurtT>0){p.vx=p.kbx;p.vz=p.kbz;p.kbx*=Math.pow(.02,dt);p.kbz*=Math.pow(.02,dt)}
   else if(SK)skateMove(SK,dt,S.run?Math.sign(S.run.ax):R-L,S.run?Math.sign(S.run.az):Dn-U);
@@ -3809,7 +3726,7 @@ function step(dt){
   for(const e of room.enemies||[])updDrone(e,dt);
   updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
-  for(const n of npcsHere())if(n.id==='amara'||n.id==='rory'||n.id==='sketchy'){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
+  for(const n of npcsHere())if(n.ambientSmoke){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
   for(const q of pops){q.t-=dt;q.y+=40*dt}pops=pops.filter(q=>q.t>0);
   for(const v of vents())if(v.on&&p.x+FW>v.x&&p.x-FW<v.x+v.w&&p.z>v.z&&p.z<v.z+v.d&&p.y<110){respawn('Hsssss. Too hot. Evan backs off.');break}
@@ -4003,7 +3920,7 @@ function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.w
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
 function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
-  const lighting=room.painting&&room.lightCfg;
+  const lighting=room.painting&&!room.painting.lighting&&room.lightCfg;
   if(!lighting)return;
   const mean=rgb=>(rgb[0]+rgb[1]+rgb[2])/3;
   let light=mean(lighting.ambient);
@@ -4056,19 +3973,19 @@ function drawNpcUnscaled(n){
   let im;const talking=dlg.length&&dlg[0].who===n.name;
   if(n.sheet)im=npcSheetFrame(n,talking);
   else if(n.code==='chuck'){const mode=talking?'seated_talk':'seated_idle',f=CHK[mode+(talking?Math.floor(t*5)%3:Math.floor(t*.8)%4)];im=f&&f[n.face>0?0:1]}
-  else if(n.sit){const e=SPR.evan.draw;im=e&&e[0]}
+  else if(n.seatedPose){const e=SPR[n.seatedPose.atlas]?.[n.seatedPose.frame];im=e&&e[0]}
   else if(n.code&&n.code[0]==='a'){const c=n.code,nf=m=>{let k=0;while(NS[c+'_'+m+k])k++;return k};
     if(talking&&dlg[0]!==n.line){n.line=dlg[0];const G=NPCGEST[c]||[];n.gi=(n.gi||0)+1;n.gest=G.length&&n.gi%2?G[(n.gi>>1)%G.length]:null;n.gT=.9}
     if(n.gT>0)n.gT-=1/60;const mode=talking?(n.gest&&n.gT>0?null:'talk'):n.walking?'walk':'idle';
     const key=mode?c+'_'+mode+(Math.floor(t*(mode==='walk'?7:mode==='talk'?6:2.2)+n.x*.013)%Math.max(1,nf(mode))):c+'_'+n.gest;im=NS[key]&&NS[key][n.face>0?0:1]}
-  else{const c=n.id===room.observer?.npc?'c10':n.code||NPCMAP[n.id]||'x7';if(c[0]==='x'){im=NS[c]&&NS[c][n.face>0?0:1]}
-    else{const mode=talking?'talk':n.walking?'walk':NPCMODE[n.id]||'idle',fps=mode==='walk'?6:mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
+  else{const c=n.id===room.observer?.npc?'c10':n.code||'x7';if(c[0]==='x'){im=NS[c]&&NS[c][n.face>0?0:1]}
+    else{const mode=talking?'talk':n.walking?'walk':n.idleAnim||'idle',fps=mode==='walk'?6:mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
   if(!im)return;
   if(n.dance&&!nearNpc(n)&&Math.floor(t*.5+n.x)%2!==Math.floor((t-.016)*.5+n.x)%2)n.face=-n.face;
   if(n.clipBelow==null&&!(n.sheet&&((META[n.sheet]||{}).no_shadow||[]).includes(n.anim))){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill()}   // no_shadow: poses lifted onto furniture (a sleeper on a bed)
   ctx.save();paintedActorLight(n.x,sy(n.z,n.y||0)-30);
   if(n.clipBelow!=null){ctx.beginPath();ctx.rect(0,room.painting.top,room.w,n.clipBelow-room.painting.top);ctx.clip()}
-  const breathe=(n.code||NPCMAP[n.id]||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
+  const breathe=(n.code||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
   if(n.shade)ctx.globalAlpha=.85;if(n.anim==='collapsed'&&!n.sheet){ctx.save();ctx.translate(Math.round(n.x),Math.round(sy(n.z,n.y||0)));ctx.rotate(n.face*Math.min(1,(t-(n.animT||0))/.4)*Math.PI/2);ctx.drawImage(im,-AX,-AY);ctx.restore()}
   else{const A_=n.sheet&&META[n.sheet];ctx.drawImage(im,Math.round(n.x-((A_&&A_.ax)??AX)),Math.round(sy(n.z,n.y||0)-((A_&&A_.ay)??AY)+breathe))}ctx.restore()}
 function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
@@ -4303,7 +4220,7 @@ function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.h
    let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';const cy_=sv?70:60;
    for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
    if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,cy_+15);cx_+=w+6}
-   {const tx=LEVEL==='party'?S.marks+' marks · I: pockets':S.marks+' marks';const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
+   {const tx=S.marks+' marks'+(LEVELS[LEVEL].hudMarksSuffix||'');const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
   if(banner>0&&!cine){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
   if(!cine){const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
@@ -4326,7 +4243,6 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   if(room.painting)drawPainting(room.painting);
-  else if(room.plate){const im=PARTY_PLATES[room.plate];if(im.naturalWidth)ctx.drawImage(im,0,PARTY_PLATE_TOP,room.w,room.native[1]*PARTY_PLATE_SCALE)}
   else ctx.drawImage(drawBg(rk),0,0);
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
@@ -4365,7 +4281,7 @@ function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
   for(const D of (S.lockAction?[]:[S.atInspect,S.atDoor]))if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||D.label||!npcsHere().some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   drawUtilityWorld();
-  if(V.lit&&!room.painting)applyLighting();
+  if(V.lit&&(!room.painting||room.painting.lighting))applyLighting();
   drawPerception();
   ctx.restore();flushUi();
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
@@ -4383,9 +4299,11 @@ function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
-  running=false;const s=Math.round((performance.now()-startTime)/1000);if(LEVEL==='party'){document.getElementById('endh').textContent='Prologue complete';document.getElementById('endtxt').textContent=`Alex found Evan on the roof.${S.inv.length?' In his pocket: '+S.inv.map(i=>i.name).join(', ')+'.':' He left the party with nothing but a headache.'}${S.erik?' And a maybe with Erik.':''} Next: Level 1, the morning after.`;document.getElementById('end').hidden=false;return}
+  running=false;const s=Math.round((performance.now()-startTime)/1000);
   if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
-  if(LEVELS[LEVEL].end){document.getElementById('endh').textContent=LEVELS[LEVEL].end.title;document.getElementById('endtxt').textContent=LEVELS[LEVEL].end.text;document.getElementById('end').hidden=false;return}
+  if(LEVELS[LEVEL].end){const end=LEVELS[LEVEL].end;
+    document.getElementById('endh').textContent=end.title;
+    document.getElementById('endtxt').textContent=end.extra?[end.text,...end.extra.filter(part=>cond(part.if)).map(part=>fmt(part.text))].join(' '):end.text;document.getElementById('end').hidden=false;return}
   if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
@@ -4399,7 +4317,7 @@ addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
-function begin(lvl){LEVEL=lvl||'errand';if(LEVEL==='party')HERO='alex';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
+function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();

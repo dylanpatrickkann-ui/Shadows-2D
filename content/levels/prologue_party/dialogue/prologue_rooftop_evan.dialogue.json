@@ -1,0 +1,106 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "prologue_rooftop_evan",
+ "title": "Rooftop: Evan",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "alex": {
+   "name": "Alex"
+  }
+ },
+ "entry": [
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "a": {
+   "speaker": "evan",
+   "lines": [
+    {
+     "speaker": "alex",
+     "text": "Yo. There you are."
+    },
+    "Hey.",
+    {
+     "speaker": "alex",
+     "text": "You just disappeared, man. I thought you left."
+    },
+    "It was too loud down there."
+   ],
+   "choices": [
+    {
+     "text": "What're you drawing?",
+     "next": "draw"
+    },
+    {
+     "text": "Want some?",
+     "next": "share",
+     "if": {
+      "flag": "prologue_ichor_bought"
+     }
+    },
+    {
+     "text": "C'mon. Come back inside.",
+     "next": "inside"
+    }
+   ]
+  },
+  "draw": {
+   "speaker": "evan",
+   "lines": [
+    "Nothing. The moon.",
+    "...It looks rusty tonight.",
+    {
+     "speaker": "alex",
+     "text": "...Yeah. It kinda does."
+    }
+   ],
+   "next": "end"
+  },
+  "share": {
+   "speaker": "evan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Alex holds up the vial. Evan looks at it for a long moment."
+    },
+    "...Later.",
+    "Not tonight, okay?"
+   ],
+   "next": "end"
+  },
+  "inside": {
+   "speaker": "evan",
+   "lines": [
+    "In a minute.",
+    {
+     "speaker": "alex",
+     "text": "...Cool. I'll wait."
+    }
+   ],
+   "next": "end"
+  },
+  "end": {
+   "speaker": "evan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Alex sits down next to him on the ledge. Below them, Haven's lights hum."
+    },
+    {
+     "speaker": "narrator",
+     "text": "Neither of them says the thing they came up here to say."
+    }
+   ],
+   "effects": [
+    {
+     "end_level": true
+    }
+   ],
+   "next": "@end"
+  }
+ }
+}

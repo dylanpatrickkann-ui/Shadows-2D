@@ -7,6 +7,8 @@ Each entry: constant name in engine/prototype/index.code.html -> master file in 
 build_prototype.py injects these masters into the engine; extract_prototype.py --apply writes them.
 """
 MAP = {
+    "PROLOGUE": ("file", "content/levels/prologue_party/prologue_party.level.json"),
+    "PROLOGUEDLG": ("dir", "content/levels/prologue_party/dialogue"),
     "LUT": ("file", "content/levels/test_utilities/test_utilities.level.json"),
     "LUTDLG": ("dir", "content/levels/test_utilities/dialogue"),
     "L1": ("file", "content/levels/level1_errand/level1_errand.level.json"),

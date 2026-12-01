@@ -27,7 +27,7 @@ These scale rendering around the feet/base only. Collisions, movement, interacti
 
 Guides show floor bounds, collider/trigger/exit rectangles, feet, object anchors and light radii. Select near an anchor, not a sprite silhouette. Backgrounds without positions are inspector-only. Rectangle sizes are changed in the inspector; drag-resize handles, multi-selection and asset browsing are not included.
 
-Only JSON levels registered in `LEVEL_BY_ID` work. The prologue is not migrated on this branch; it becomes editable after its migration is merged and the server restarted. Hardcoded PARTY content is untouched. Scripted movement targets do not follow object placement automatically: inspect them when moving scripted objects. Conditional objects require prerequisite gameplay flags in playtest.
+Only JSON levels registered in `LEVEL_BY_ID` work. The migrated prologue is included and uses its JSON sources. Scripted movement targets do not follow object placement automatically: inspect them when moving scripted objects. Conditional objects require prerequisite gameplay flags in playtest.
 
 Generated level JSON can be overwritten by its owning Python layout generator. If you will rerun that generator, update its source as well. The editor does not rewrite generators. Restart after changing branches or build modules. Dialogue editing uses the existing repository workflow.
 

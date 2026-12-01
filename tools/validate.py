@@ -56,7 +56,7 @@ REF_KEYS = {
     "flag": "flag", "not_flag": "flag", "set_flag": "flag", "clear_flag": "flag",
     "has_item": "item", "not_item": "item", "give_item": "item", "take_item": "item",
     "enemy_type": "enemy",
-    "start_dialogue": "dialogue", "dialogue": "dialogue",
+    "start_dialogue": "dialogue", "intro_dialogue": "dialogue", "dialogue": "dialogue",
     "speaker": "speaker", "character": "person", "in_party": "character",
     "end_level": "level",
     "art_requires_flag": "flag", "story_flag": "flag", "modifies": "ability",
@@ -255,6 +255,41 @@ def infiltration_checks(docs, flags):
                 if not shape_errors and (exit_.get("kind") != "door" or lock["flag"] not in flags
                                          or exit_.get("locked_if") != {"not_flag": lock["flag"]}):
                     errors.append(f"{name}: Lockpick requires a door gated solely by its declared unlock flag")
+    return errors
+
+
+def scene_content_checks(docs):
+    """Cross-check optional authored interactions, per-line speakers and control hints."""
+    errors = []
+    for rel, kind, data in docs:
+        if kind == "dialogue":
+            for node_id, node in data.get("nodes", {}).items():
+                for line in node.get("lines", []):
+                    where = f"{rel}: node {node_id}"
+                    errors += schema_errors(where, "dialogue_line", line)
+                    if isinstance(line, dict) and line.get("speaker") not in data.get("speakers", {}) and line.get("speaker") not in SYSTEM_SPEAKERS:
+                        errors.append(f"{where}: line speaker {line.get('speaker')!r} is missing from speakers")
+        if kind != "level":
+            continue
+        player = data.get("player", {})
+        for hint in player.get("control_hints", []):
+            where = f"{rel}: control hint"
+            invalid = schema_errors(where, "control_hint", hint)
+            errors += invalid
+            if not invalid and not set(hint["actions"]) <= set(player.get("disabled", [])):
+                errors.append(f"{where}: each action must be disabled")
+        rooms = {room.get("id"): room for room in data.get("rooms", [])}
+        for room in rooms.values():
+            for entry in room.get("interactions", []):
+                where = f"{rel}: room {room.get('id')}: interaction"
+                invalid = schema_errors(where, "room_interaction", entry)
+                errors += invalid
+                if invalid or entry["kind"] == "note":
+                    continue
+                for destination in entry.get("destinations", [entry]):
+                    target = rooms.get(destination["to_room"], {})
+                    if destination["to_spawn"] not in target.get("spawns", {}):
+                        errors.append(f"{where}: unknown destination {destination['to_room']}/{destination['to_spawn']}")
     return errors
 
 
@@ -581,6 +616,7 @@ def main():
     ce += visual_scale_checks(docs)
     ce += lighting_checks(docs)
     ce += painting_checks(docs)
+    ce += scene_content_checks(docs)
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
     me, mw = motion_perception_checks(docs)

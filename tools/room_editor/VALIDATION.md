@@ -8,4 +8,4 @@
 
 The source-only editor branch leaves the checked-in playable HTML unchanged. The editor builds its own live preview in memory from `index.code.html` and master files. Rebuild the playable HTML after approving source changes. Before merging, run the full regression harness on a machine with Chromium and manually exercise drag, scale, undo, save/reload, camera, playtest and conditional/scripted scenes.
 
-The prologue JSON migration is not yet in this branch's base. Merge/rebase that migration before editing the prologue.
+The prologue JSON migration from main is included. The merge preserves both prop depth offsets and editor visual scaling.

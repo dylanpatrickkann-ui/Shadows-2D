@@ -11,10 +11,17 @@
   const useAt = spot => { put(spot); interact(); };
 
   begin('party');
+  ok('campaign and runtime lookup both identify the authored prologue',
+    CAMPAIGN.levels[0] === 'prologue_party' && LEVEL_BY_ID.prologue_party === 'party' &&
+    PROLOGUE.rooms.length === 4 && serialize().level === 'prologue_party');
+  ok('arrival dialogue preserves the speaker order', dlg.map(line => line.who).join(',') === 'Alex,Alex,');
   advance();
-  ok('Alex starts drunk with twelve marks and empty pockets', HERO === 'alex' && S.drunk && S.marks === 12 && !S.inv.length && rk === '0,0');
+  ok('Alex starts drunk with twelve marks and empty pockets', HERO === 'alex' && S.drunk && S.marks === 12 && !S.inv.length && rk === '0,0' && S.party.join() === 'alex' && p.x === 120 && Math.abs(p.z - 70) < .001);
   pressed = {attack:1,dash:1,board:1}; step(dt);
-  ok('the prologue still blocks fighting, dash, board and powers', !p.atk && !p.dash && !p.board && powersBlocked());
+  ok('the prologue still blocks fighting, dash, board and powers', !p.atk && !p.dash && !p.board && powersBlocked() &&
+    toast.s === 'Not at a party, man.');
+  pressed.jump = 1; step(dt);
+  ok('jump remains available', !p.on && p.vy > 0);
 
   running = true; lastTap = {k:'',t:-9};
   press('right',true); press('right',false); press('right',true); press('right',false);
@@ -24,12 +31,12 @@
   const inaccessible = [];
   for (const [id, R] of Object.entries(ROOMS)) {
     enter(id);
-    const image = PARTY_PLATES[R.plate];
+    const {image,height,lighting} = R.painting;
     ok(R.name + ' uses its native plate with 2x world enlargement and room lighting',
-      image.naturalWidth === R.native[0] && image.naturalHeight === R.native[1] && R.w === image.naturalWidth * 2 && R.lightCfg && R.camCfg);
+      image.src.startsWith('data:image/') && R.w === image.naturalWidth * 2 &&
+      Math.abs(height - image.naturalHeight * 2) < .001 && lighting && R.lightCfg && R.camCfg.zoom === 1);
     const safe = (x,z) => x >= 14 && x <= R.w-14 && z >= R.zr[0] && z <= R.zr[1] && !blocker(x,z,0);
-    const arrivals = [R.spawn, ...Object.values(ROOMS).flatMap(other =>
-      other.things.flatMap(o => (o.destinations || [o]).filter(d => d.to === id).map(d => d.at)))].filter(Boolean);
+    const arrivals = Object.values(R.spawns);
     const queue = [arrivals[0]], seen = new Set();
     const spots = [...R.npcs, ...R.things];
     const reached = new Set();
@@ -57,7 +64,10 @@
 
   begin('party'); advance();
   useAt(room.npcs.find(n => n.id === 'ted')); advance(); choose(1); advance(); choose(0); advance();
-  ok('Ted still repays eight marks once', S.tedPaid && S.marks === 20);
+  ok('Ted still repays eight marks once', S.flags.prologue_ted_paid && S.marks === 20 && S.earned === 0);
+  useAt(room.npcs.find(n => n.id === 'ted')); advance();
+  ok('Ted removes the debt choice on a repeat conversation', !dlg[0].ch.some(c => c[1] === 'pay') && S.marks === 20);
+  choose(1); advance();
   useAt(way('Kitchen'));
   ok('living room right door leads to kitchen', rk === '1,0');
   useAt(way('Living room'));
@@ -73,20 +83,51 @@
 
   useAt(room.npcs.find(n => n.id === 'erik')); advance(); choose(0); advance();
   choose(1); advance(); choose(0); advance();
-  ok('Erik’s optional conversation still updates the prologue state', S.erik);
+  ok('Erik’s optional conversation still updates the prologue state', S.flags.prologue_erik);
+  useAt(room.npcs.find(n => n.id === 'erik'));
+  ok('Erik remembers the agreement on a subsequent conversation', dlg[0]?.s === "Tomorrow. Steamworks. Don't forget.");
+  advance();
   useAt(way('Walkway'));
   ok('kitchen right door closes the apartment loop', rk === '2,0');
   useAt(room.npcs.find(n => n.id === 'sketchy')); advance();
   choose(1); advance(); choose(0); advance(); choose(0); advance(); choose(0); advance();
-  ok('dealer still trades the recovered twenty marks for a vial', S.marks === 0 && S.inv.some(i => i.id === 'ichor'));
+  ok('dealer still trades the recovered twenty marks for a vial', S.marks === 0 && S.flags.prologue_ichor_bought && S.inv.length === 1 && S.inv[0].name === 'Ichor vial');
+  useAt(room.npcs.find(n => n.id === 'sketchy'));
+  ok('the dealer does business once', !dlg[0]?.ch && dlg[0]?.s === 'Already did business. Go back to your party.' && S.inv.length === 1);
+  advance();
   useAt(way('Roof'));
   ok('left stair leads to the roof', rk === '2,-1');
   useAt(way('Walkway'));
   ok('roof stair returns to the walkway', rk === '2,0');
   useAt(way('Roof'));
-  useAt(partySpot(376,156)); advance();
+  useAt({x:752,z:76}); advance();
   ok('Evan speaks from the parapet to Alex on the floor', dlg[0]?.who === 'Evan' && dlg[0]?.ch?.some(c => c[1] === 'share'));
   choose(0); advance();
   ok('existing conversation completes the prologue', !running && !document.getElementById('end').hidden && document.getElementById('endh').textContent === 'Prologue complete');
+  ok('completion lists the vial and Erik agreement', document.getElementById('endtxt').textContent ===
+    'Alex found Evan on the roof. In his pocket: Ichor vial. And a maybe with Erik. Next: Level 1, the morning after.');
+
+  begin('party'); advance(); useAt(way('Walkway'));
+  const street = room.things.find(o => o.k === 'note');
+  useAt(street);
+  ok('the street stairs are an inspection, with no street transition', rk === '2,0' &&
+    dlg.map(line => line.s).join('|') === "The stairs keep going down to the street.|Alex isn't leaving without Evan.");
+  advance();
+  useAt(room.npcs.find(n => n.id === 'sketchy')); advance();
+  choose(1); advance(); choose(0); advance(); choose(0); advance();
+  ok('the full-price choice is absent when Alex has only twelve marks', !dlg[0].ch.some(c => c[1] === 'buy_full'));
+  choose(0); advance(); choose(0); advance();
+  ok('the low-funds branch buys only a half vial', S.marks === 0 && S.inv.length === 1 && S.inv[0].name === 'Ichor (half vial)');
+  const saved = serialize();
+  saved.level = 'party'; // old saves used the runtime key
+  ok('legacy level keys still restore balance, inventory and dialogue flags', loadGame(saved) &&
+    LEVEL === 'party' && S.marks === 0 && S.inv[0]?.name === 'Ichor (half vial)' && S.flags.prologue_ichor_bought);
+
+  begin('party'); advance(); useAt(way('Walkway')); useAt(way('Roof'));
+  useAt({x:752,z:76}); advance();
+  ok('the rooftop offer is hidden without a purchase', !dlg[0].ch.some(c => c[1] === 'share'));
+  choose(1); advance();
+  ok('the no-purchase ending has the original empty-inventory text', !running && document.getElementById('endtxt').textContent ===
+    'Alex found Evan on the roof. He left the party with nothing but a headache. Next: Level 1, the morning after.');
   return {checks};
 })()

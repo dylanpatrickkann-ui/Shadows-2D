@@ -1,0 +1,271 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "prologue_stairwell_dealer",
+ "title": "Guy in the stairwell",
+ "speakers": {
+  "stairwell_dealer": {
+   "name": "Guy in the stairwell"
+  }
+ },
+ "speaker_aliases": [
+  "stairwell_dealer"
+ ],
+ "entry": [
+  {
+   "if": {
+    "flag": "prologue_ichor_bought"
+   },
+   "node": "done"
+  },
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "done": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Already did business. Go back to your party."
+   ],
+   "next": "@end"
+  },
+  "a": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "You lost?"
+   ],
+   "choices": [
+    {
+     "text": "Looking for my friend. Blond, kinda tall, sad-looking.",
+     "next": "b"
+    },
+    {
+     "text": "Heard you're the guy to talk to.",
+     "next": "c"
+    },
+    {
+     "text": "Nah. I'm good.",
+     "next": "@end"
+    }
+   ]
+  },
+  "b": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Haven't seen him.",
+    "...You looking for anything else?"
+   ],
+   "choices": [
+    {
+     "text": "Like what?",
+     "next": "c2"
+    },
+    {
+     "text": "Nope. Later.",
+     "next": "@end"
+    }
+   ]
+  },
+  "c": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Depends who's asking."
+   ],
+   "choices": [
+    {
+     "text": "Alex. I'm cool, I swear.",
+     "next": "d"
+    },
+    {
+     "text": "The block warden, obviously.",
+     "next": "x_cop"
+    },
+    {
+     "text": "Uh. Nobody.",
+     "next": "x_nobody"
+    }
+   ]
+  },
+  "c2": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Like whatever you really came down here for."
+   ],
+   "choices": [
+    {
+     "text": "...Ichor.",
+     "next": "e"
+    },
+    {
+     "text": "I just wanted a smoke.",
+     "next": "x_smoke"
+    }
+   ]
+  },
+  "d": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Everybody's cool. What do you want?"
+   ],
+   "choices": [
+    {
+     "text": "Ichor.",
+     "next": "e"
+    },
+    {
+     "text": "Whatever you've got.",
+     "next": "x_whatever"
+    }
+   ]
+  },
+  "e": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Keep your voice down.",
+    "Twenty marks."
+   ],
+   "choices": [
+    {
+     "text": "Here. Twenty.",
+     "next": "buy_full",
+     "if": {
+      "marks_gte": 20
+     }
+    },
+    {
+     "text": "I've only got twelve.",
+     "next": "f",
+     "if": {
+      "marks_lt": 20
+     }
+    },
+    {
+     "text": "Put it on Evan's tab.",
+     "next": "x_tab"
+    },
+    {
+     "text": "Twenty? That's robbery.",
+     "next": "x_rob"
+    }
+   ]
+  },
+  "f": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Then you've got nothing."
+   ],
+   "choices": [
+    {
+     "text": "Twelve for half, then?",
+     "next": "buy_half"
+    },
+    {
+     "text": "Come on, man. Please.",
+     "next": "x_beg"
+    }
+   ]
+  },
+  "buy_full": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "He palms the marks and presses a small glass vial into Alex's hand. It's warm."
+    },
+    "You didn't get it from me."
+   ],
+   "effects": [
+    {
+     "transfer_marks": -20
+    },
+    {
+     "set_flag": "prologue_ichor_bought"
+    },
+    {
+     "give_item": {
+      "id": "ichor",
+      "name": "Ichor vial",
+      "desc": "A small glass vial, warm to the touch. The ichor inside glows faintly. Quickly restores Sanity (not usable yet)."
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "buy_half": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "...Fine. Half.",
+    {
+     "speaker": "narrator",
+     "text": "He tips half the vial into an empty one and hands it over."
+    },
+    "Don't come back short."
+   ],
+   "effects": [
+    {
+     "transfer_marks": -12
+    },
+    {
+     "set_flag": "prologue_ichor_bought"
+    },
+    {
+     "give_item": {
+      "id": "ichor",
+      "name": "Ichor (half vial)",
+      "desc": "A vial filled halfway, warm to the touch. Quickly restores some Sanity (not usable yet)."
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "x_cop": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Real funny. Get lost."
+   ],
+   "next": "@end"
+  },
+  "x_nobody": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Then nobody gets nothing."
+   ],
+   "next": "@end"
+  },
+  "x_smoke": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Then go bum one off the kids by the railing."
+   ],
+   "next": "@end"
+  },
+  "x_whatever": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "That's not how this works. Go back to your party."
+   ],
+   "next": "@end"
+  },
+  "x_tab": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Who the hell is Evan?"
+   ],
+   "next": "@end"
+  },
+  "x_rob": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Then go rob someone else."
+   ],
+   "next": "@end"
+  },
+  "x_beg": {
+   "speaker": "stairwell_dealer",
+   "lines": [
+    "Come back when you're sober."
+   ],
+   "next": "@end"
+  }
+ }
+}

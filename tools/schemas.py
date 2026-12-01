@@ -154,10 +154,11 @@ ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "arra
                                      "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
 # Painted room images use content units for placement and source pixels for aligned state patches.
-ROOM_IMAGE = {"type": "string", "pattern": r"^art/rooms/[a-z0-9_/]+\.(png|webp)$"}
+ROOM_IMAGE = {"type": "string", "pattern": r"^art/(?:rooms|source)/[a-z0-9_/]+\.(png|webp)$"}
 ROOM_PAINTING = obj(["image", "top", "height"], {
     "image": ROOM_IMAGE,
     "top": NUM,
+    "lighting": {"type": "boolean"},
     "height": {"type": "number", "exclusiveMinimum": 0},
     "layers": {"type": "array", "items": obj(["image", "x", "y"], {
         "image": ROOM_IMAGE,
@@ -167,6 +168,28 @@ ROOM_PAINTING = obj(["image", "top", "height"], {
     }, extra=False)},
 }, extra=False)
 PAINTED_NPC_CLIP = NUM
+
+# Anchored interactions share the runtime's near-object checks and named room spawns.
+POINT = obj(["x", "y"], {"x": NUM, "y": NUM}, extra=False)
+TEXT = {"type": "string", "minLength": 1}
+DESTINATION = {"to_room": TEXT, "to_spawn": ID, "arrival_text": TEXT}
+ROOM_INTERACTION = obj(["id", "kind", "pos"], {
+    "id": ID, "pos": POINT, "kind": {"enum": ["door", "stairs", "note"]},
+    "label": TEXT, "text": {"type": "array", "items": TEXT, "minItems": 1},
+    **DESTINATION, "prompt": TEXT,
+    "destinations": {"type": "array", "minItems": 1, "items":
+        obj(["label", "to_room", "to_spawn"], {"label": TEXT, **DESTINATION}, extra=False)},
+}, extra=False)
+ROOM_INTERACTION["allOf"] = [
+    {"if": {"properties": {"kind": {"const": "note"}}},
+     "then": {"required": ["text"]},
+     "else": {"oneOf": [{"required": ["to_room", "to_spawn"]}, {"required": ["prompt", "destinations"]}]}},
+]
+DIALOGUE_LINE = {"anyOf": [{"type": "string"}, obj(["speaker", "text"], {"speaker": ID, "text": TEXT}, extra=False)]}
+CONTROL_HINT = obj(["actions", "text", "duration"], {
+    "actions": {**IDS, "minItems": 1}, "text": TEXT, "once": {"type": "boolean"},
+    "duration": {"type": "number", "exclusiveMinimum": 0},
+}, extra=False)
 
 # Animated background layers (design/rules/animated-backgrounds-and-perception.md §A). All optional: rooms without them
 # are unchanged. rooms[].background_motion holds the room's scenery speed and clip masks; a background entry becomes
@@ -265,6 +288,9 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "lockpick": ("shadows2d.lockpick/1", LOCKPICK),
     "room_observer": ("shadows2d.room_observer/1", ROOM_OBSERVER),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
+    "room_interaction": ("shadows2d.room_interaction/1", ROOM_INTERACTION),
+    "dialogue_line": ("shadows2d.dialogue_line/1", DIALOGUE_LINE),
+    "control_hint": ("shadows2d.control_hint/1", CONTROL_HINT),
     "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
     "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
