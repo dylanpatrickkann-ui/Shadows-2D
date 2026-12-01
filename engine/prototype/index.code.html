@@ -1261,7 +1261,7 @@ function buildLevel(L,opt){const rooms={};
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
-    R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
+    R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
@@ -3988,7 +3988,10 @@ function drawNpcUnscaled(n){
   const breathe=(n.code||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
   if(n.shade)ctx.globalAlpha=.85;if(n.anim==='collapsed'&&!n.sheet){ctx.save();ctx.translate(Math.round(n.x),Math.round(sy(n.z,n.y||0)));ctx.rotate(n.face*Math.min(1,(t-(n.animT||0))/.4)*Math.PI/2);ctx.drawImage(im,-AX,-AY);ctx.restore()}
   else{const A_=n.sheet&&META[n.sheet];ctx.drawImage(im,Math.round(n.x-((A_&&A_.ax)??AX)),Math.round(sy(n.z,n.y||0)-((A_&&A_.ay)??AY)+breathe))}ctx.restore()}
-function drawDrone(e){const X=e.x,Y=sy(e.z,e.y);
+function drawDrone(e){const scale=room.enemyScale??1;if(scale===1)return drawDroneUnscaled(e);
+  const y=sy(e.z,e.y);ctx.save();ctx.translate(e.x,y);ctx.scale(scale,scale);ctx.translate(-e.x,-y);
+  try{return drawDroneUnscaled(e)}finally{ctx.restore()}}
+function drawDroneUnscaled(e){const X=e.x,Y=sy(e.z,e.y);
   let f=e.dead?6:e.state==='windup'?(Math.floor(t*14)%2?4:5):Math.floor(t*28)%4;const im=DSPR[f];if(!im)return;
   ctx.save();let sx=0;if(e.state==='windup')sx=(Math.random()-.5)*4;ctx.translate(X+sx,Y);
   ctx.rotate(e.dead?Math.min(1.2,e.deadT*2)*e.face:e.state==='charge'?.28*e.face:e.state==='stall'?Math.sin(t*20)*.12:Math.sin(t*3)*.04);
