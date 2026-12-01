@@ -1210,7 +1210,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1259,9 +1259,9 @@ function buildLevel(L,opt){const rooms={};
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
-    R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
+    R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);
     rooms[r.id]=R}
   return rooms}
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
@@ -2991,7 +2991,11 @@ function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id=
 function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);
   if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2));ctx.restore();return}
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
-function drawProp(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
+// Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
+function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
+  ctx.save();ctx.translate(P.cx,P.wy-(P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(P.wy-(P.elev||0)));
+  try{return drawPropUnscaled(P)}finally{ctx.restore()}}
+function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
   if(P.label==='necklace'&&!P.env){const at=utilityPropPoint(P),y=sy(at.z,8);ctx.save();ctx.strokeStyle='#d6b76b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(at.x,y,11,5,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a75b76';ctx.fillRect(at.x-3,y+2,6,6);ctx.restore();return} // practice-room placeholder
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
@@ -3926,7 +3930,11 @@ function paintedActorLight(x,y){
   }
   ctx.filter='brightness('+Math.min(1.06,light).toFixed(3)+')'
 }
-function drawHero(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
+// Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
+function drawHero(){const scale=room.heroScale??1;if(scale===1)return drawHeroUnscaled();
+  ctx.save();ctx.translate(p.x,sy(p.z,p.y));ctx.scale(scale,scale);ctx.translate(-(p.x),-(sy(p.z,p.y)));
+  try{return drawHeroUnscaled()}finally{ctx.restore()}}
+function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {const HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
@@ -3955,7 +3963,11 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
   const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(n.animT||0))*fps);
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
-function drawNpc(n){
+// Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
+function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
+  ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
+  try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
+function drawNpcUnscaled(n){
   if(n.resting){const frame=SPR.alex.land0[0];ctx.save();ctx.translate(n.x-23,sy(n.z,14));
     ctx.rotate(Math.PI/2);ctx.drawImage(frame,-AX,-AY);ctx.restore();return}
   let im;const talking=dlg.length&&dlg[0].who===n.name;

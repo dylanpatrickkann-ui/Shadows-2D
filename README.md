@@ -50,3 +50,8 @@ python tests/regression/harness.py run   # rebuild prototype, regression + accep
 - Templates start with `_` and are skipped by the tools. Keys starting with `_` (like `_notes`) are comments.
 - `"TODO"` in a value marks something unfinished; `validate.py --todos` lists them.
 - Coordinates, conditions, effects and dialogue rules: see `design/rules/content-format.md`.
+
+## Desktop room editor
+
+Run `python tools/room_editor/server.py`, then open `http://127.0.0.1:8765`.
+On Windows, double-click `start-room-editor.bat`. Edit JSON-backed rooms with the live game renderer, drag placement, scale controls, guides, undo/redo, and validated saves to the checked-out branch. See [editor instructions](tools/room_editor/README.md). No automatic commits or merges.
