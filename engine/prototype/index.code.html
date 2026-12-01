@@ -1210,7 +1210,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -4234,7 +4234,13 @@ function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.h
     if(d.ch){y+=6;d._rows=[];d.ch.forEach((c,i)=>{const on=i===d.sel;if(on){ctx.fillStyle='rgba(208,112,60,.22)';ctx.fillRect(56,y-20,W-152,27)}ctx.fillStyle=c[3]?(on?'#bfe6dc':'#8fb3aa'):(on?'#ffd0a8':'#a89aa8');ctx.font=(c[3]?'italic ':'')+(on?'600 ':'')+'18px Barlow, sans-serif';ctx.textAlign='left';ctx.fillText((on?'▸ ':'   ')+(c[3]?'['+c[0]+']':c[0]),64,y);d._rows.push([y-20,y+7]);y+=30});
       ctx.fillStyle='#6b5a6e';ctx.font='13px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText('↑↓ choose · E pick',W-60,H-38)}
     else{ctx.fillStyle='#a89aa8';ctx.font='14px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText((Math.floor(t*2)%2?'▸ ':'  ')+'E / Space',W-60,H-38)}}}
-function draw(){camFrame();const cx=Math.round(camX),C=V.cfg;
+// Cosmetic patrols use the world clock: pause with gameplay, no enemy AI or collision.
+function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMotion;if(!m)continue;
+  const phase=t*2*Math.PI/Math.max(1,m.period_s||12)+(m.phase||0);
+  P.cx=m.x0+Math.sin(phase)*jx(m.range_x||0);
+  P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K;
+}}
+function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg;
   ctx.save();
   if(C){ // camera room: dark outside fill, clip to viewport ∩ room bounds (+ headroom above), nearest-neighbour pixels
     ctx.fillStyle=C.fill;ctx.fillRect(0,0,cv.width,cv.height);

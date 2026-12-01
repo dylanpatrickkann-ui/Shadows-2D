@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'content/levels/**'
+      - 'engine/prototype/index.code.html'
       - 'tools/render_room.py'
       - 'tools/room_editor/**'
       - '.github/workflows/render-rooms.yml'
@@ -31,7 +32,12 @@ jobs:
           python tools/render_room.py level1_errand residential_street -o build/room_renders/residential_street.png
           python tools/render_room.py level1_errand market_row -o build/room_renders/market_row.png
           if python tools/render_room.py prologue_party missing; then exit 1; fi
+      - name: Engine regression checks
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: python tests/regression/harness.py run
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: room-previews
           path: build/room_renders/*.png
