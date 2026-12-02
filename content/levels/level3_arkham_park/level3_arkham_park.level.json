@@ -994,7 +994,7 @@
         "h": 360
       },
       "floor": {
-        "top": 190,
+        "top": 282,
         "bottom": 340,
         "tile": "haven_floor_01"
       },
@@ -1003,36 +1003,11 @@
       "spawns": {
         "from_boulevard": {
           "x": 65,
-          "y": 270
+          "y": 308
         }
       },
-      "background": [
-        {
-          "sprite": "haven_sky_01",
-          "layer": -6,
-          "parallax": 0.25,
-          "repeat_x": false,
-          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
-        },
-        {
-          "sprite": "haven_facade_05",
-          "layer": -2,
-          "parallax": 1,
-          "repeat_x": false,
-          "notes": "Composed at runtime from recipe haven_facade_05 (haven_kit.json). Replaces todo_arkham_fog_skyline, todo_flyer_lane_facade."
-        }
-      ],
-      "props": [
-        {
-          "sprite": "haven_board_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 680,
-            "y": 205
-          },
-          "notes": "Was todo_arkham_empty_signpost. Stand-in: kit sign board. ART: todo_arkham_empty_signpost."
-        }
-      ],
+      "background": [],
+      "props": [],
       "exits": [
         {
           "id": "flyer_west",
@@ -1111,16 +1086,19 @@
           ]
         }
       ],
-      "grade": {
-        "saturate": 0.5,
-        "brightness": 0.9,
-        "tint": "#7f8d9b",
-        "tint_alpha": 0.2,
-        "fog": 0.55,
-        "fog_color": "#c9d0d6",
-        "notes": "Static cold-daylight grade and horizon fog. Visual only; not a Sanity hazard."
+      "notes": "Medical study notice pasted at the hand of the hooded mural.",
+      "painted": {
+        "image": "art/rooms/arkham_park/flyer_lane.webp",
+        "top": -14.5454545455,
+        "height": 370.909090909
       },
-      "notes": "Recipe-drawn: todo_arkham_graffiti_and_study_flyer: code-drawn decal in haven_facade_05 (graffiti + flyer covering the hand)."
+      "style": {
+        "d": "painted",
+        "grid": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "new_ids": {
