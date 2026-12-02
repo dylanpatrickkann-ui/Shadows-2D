@@ -1,0 +1,11 @@
+{
+  "id": "boss_rules",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Shared boss defaults: notices the player across the arena, half-length staggers, and a stagger cooldown (anti-stunlock).",
+  "_notes": "Boss anti-stunlock is OPEN in design/rules/combat.md; this is the draft answer (resist 0.5, 4 s immunity after each stagger).",
+  "senses": { "aggro_px": 2000, "react_px": 400 },
+  "stagger": { "resist": 0.5, "cooldown_s": 4 },
+  "knockback_scale": 0.25,
+  "quiet_death": true
+}

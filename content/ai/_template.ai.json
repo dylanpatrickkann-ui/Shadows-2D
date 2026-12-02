@@ -1,0 +1,52 @@
+{
+  "_notes": "Reusable enemy behaviour (design/rules/enemy-ai.md). Engine px and seconds; numbers are Claude's (DRAFT until approved). Delete what you don't need.",
+  "id": "__ID__",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "TODO: one sentence of what this behaviour does",
+  "engage": "close_in",
+  "fallback": "close_in",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 30
+      }
+    },
+    "close_in": {
+      "move": {
+        "type": "approach",
+        "range": 44,
+        "speed": 90
+      },
+      "duration": [
+        0.6,
+        1.2
+      ]
+    }
+  },
+  "attacks": {
+    "strike": {
+      "range": [
+        0,
+        52
+      ],
+      "weight": 1,
+      "cooldown": 1,
+      "tell": {
+        "duration": 0.5
+      },
+      "active": {
+        "duration": 0.12,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 46
+        }
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    }
+  },
+  "reactions": []
+}

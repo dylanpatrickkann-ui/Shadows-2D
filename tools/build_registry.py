@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 C = ROOT / "content"
 SUFFIX = {"char": "characters", "npc": "npcs", "enemy": "enemies", "item": "items",
           "ability": "abilities", "level": "levels", "dialogue": "dialogues", "artreq": "art_requests",
-          "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns"}
+          "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns", "ai": "ai_modules"}
 
 
 def main():

@@ -25,6 +25,8 @@ def edit(path, fn):
 L5 = "content/levels/test_level5_systems/test_level5_systems.level.json"
 
 LUT = "content/levels/test_utilities/test_utilities.level.json"
+BOSS = "content/enemies/test_boss_foreman.enemy.json"
+AIL = "content/levels/test_enemy_ai/test_enemy_ai.level.json"
 CASES = [
     ("unknown stolen item", LUT, lambda d: d["rooms"][0]["props"][-1]["steal"].__setitem__("item", "missing"), "unknown steal item"),
     ("broken repair grid", LUT, lambda d: d["rooms"][0]["props"][4]["repair"]["cells"].pop(), "rectangular grid"),
@@ -80,6 +82,21 @@ CASES = [
      lambda d: d["profiles"].__setitem__("unhinged", {"channels": {}}), "is not a Sanity state"),
     ("negative cue attack", "content/rules/perception.presentation.json",
      lambda d: d["cues"]["study_vista"].__setitem__("attack_s", -1), "shadows2d.perception/1"),
+    # enemy AI (tools/ai_checks.py, design/rules/enemy-ai.md)
+    ("AI: unknown module", BOSS, lambda d: d["ai"]["use"].append("missing_module"), "unknown AI module"),
+    ("AI: goto unknown state", BOSS, lambda d: d["ai"]["phases"][1].__setitem__("goto", "nowhere"), "unknown state 'nowhere'"),
+    ("AI: phase pool names unknown attack", BOSS, lambda d: d["ai"]["phases"][0]["attacks"].append("kick"), "unknown attack 'kick'"),
+    ("AI: unknown move type", BOSS, lambda d: d["ai"]["states"]["stalk"]["move"].__setitem__("type", "teleport_walk"), "unknown move type"),
+    ("AI: unknown reaction event", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("on", "player_dodge"), "unknown event 'player_dodge'"),
+    ("AI: unknown condition", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("if", {"player_near": 50}), "unknown condition 'player_near'"),
+    ("AI: unknown action", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("do", [{"explode": 1}]), "unknown action 'explode'"),
+    ("AI: summon unknown enemy", BOSS, lambda d: d["ai"]["states"]["roar"]["on_enter"][1]["spawn"].__setitem__("enemy_type", "ghost"), "unknown enemy_type 'ghost'"),
+    ("AI: unthrottled tick reaction", BOSS, lambda d: d["ai"]["reactions"][1].pop("cooldown"), "tick reaction needs"),
+    ("AI: hit outside active", BOSS, lambda d: d["ai"]["attacks"]["slam"]["tell"].__setitem__("hit", {"multiplier": 1}), "belong in 'active'"),
+    ("AI: unknown anchor in encounter", AIL, lambda d: d["rooms"][1]["encounters"][0].__setitem__("anchors", {}), "anchor 'gantry'"),
+    ("AI: unknown wave condition", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][1].__setitem__("when", {"enemies_lte": 1}), "unknown encounter condition"),
+    ("AI: patch on a legacy enemy", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][0]["spawns"].append({"enemy_type": "construct_drone", "pos": {"x": 600, "y": 260}, "boss": True}), "need an enemy with an \"ai\" block"),
+    ("AI: bad spawn patch target", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][0]["spawns"][1]["ai"]["add_reactions"][0]["do"].__setitem__(1, {"goto": "run_away"}), "unknown state 'run_away'"),
 ]
 
 
@@ -95,6 +112,11 @@ def main():
         for sub in ("tools", "content"):
             shutil.copytree(ROOT / sub, base / sub)
         code, out = run(base)
+        sys.path.insert(0, str(ROOT / "tools"))
+        from ai_checks import engine_vocab_mismatches
+        mm = engine_vocab_mismatches((ROOT / "engine/prototype/index.code.html").read_text(encoding="utf-8"))
+        print(("PASS" if not mm else "FAIL") + "  enemy AI vocabularies match the engine (tools/ai_checks.py)" + "".join("\n    " + x for x in mm))
+        fails += bool(mm)
         print(("PASS" if code == 0 else "FAIL") + "  untouched content validates")
         fails += code != 0
         for name, rel, fn, expect in CASES:

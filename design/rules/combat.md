@@ -4,6 +4,8 @@ How the prototype runs combat. Numbers live in `content/rules/mechanics.rules.js
 them. Placeholders for OPEN questions are listed in `design/rules/open-questions.md`.
 
 ## Changelog
+- 2026-12-02: data-driven enemy AI and bosses (`enemy-ai.md`): states, attacks with tell/active/recover, reactions to
+  player actions and the environment, boss phases, reusable modules, per-encounter patches. The drone is unchanged.
 - 2026-11-28: mechanics v4. Combo, stagger, combat state, HP regen and Sanity read from data. Enemy stats read from
   `content/enemies/`. Shadow Strike and the Eldritch toggles run through a generic ability runner.
 
@@ -15,7 +17,9 @@ them. Placeholders for OPEN questions are listed in `design/rules/open-questions
 ## Stagger (locked model)
 Simple hit-based stagger: each hit carries its own stagger duration; there is no poise meter and nothing accumulates.
 The combo's third hit staggers (0.9 s). Enemies list states in which they can't be staggered
-(`behaviour.stagger.immune_states`; the drone: `charge`). Boss rules and anti-stunlock: OPEN.
+(`behaviour.stagger.immune_states`; the drone: `charge`). AI enemies use `ai.stagger` and `super_armor` on attack
+phases instead (`enemy-ai.md`). Boss rules and anti-stunlock: OPEN; draft answer in the `boss_rules` module
+(staggers half as long, then 4 s of stagger immunity).
 
 ## Combat state
 In combat = an encounter is active in this room, or a living enemy here isn't idle; it stays on for `linger_s` after
@@ -37,3 +41,9 @@ Describe behaviour, not numbers: what it does at range, its tell (what warns the
 its attack, its punish window, what it's weak to, and when it can't be staggered.
 Claude sets stats from the curve so all enemies stay comparable.
 Reference: `content/enemies/construct_drone.enemy.json` (4 hits from Evan, 6 from Alex at level 1).
+
+Say how it responds, too, in plain words: to being hit, to the player dashing, jumping, climbing on props or hiding
+behind cover, to its allies dying, to switches or flags in the room. For bosses, describe each phase and what starts
+it (an HP fraction, an event). Claude turns this into the `ai` block (`design/rules/enemy-ai.md`), reusing the
+modules in `content/ai/` where they fit (`melee_brawler`, `ranged_shooter`, `drone_charger`, `boss_rules`).
+Worked example of every feature: `content/enemies/test_boss_foreman.enemy.json` (placeholder, not canon).

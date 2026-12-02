@@ -1,0 +1,544 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_enemy_ai",
+ "title": "Test: enemy AI and boss",
+ "order": "test",
+ "status": "draft",
+ "summary": "Engine test environment for design/rules/enemy-ai.md. Not campaign content. Room 1: a mixed squad (melee, ranged, flying) with a second wave that waits for the first to thin out and a per-spawn AI patch. Room 2: a three-phase placeholder boss that reacts to dashing, climbing, cover and a breaker switch.",
+ "goal": "Clear the yard, then beat the Foreman. Try the crates and the breaker switch (E).",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "ai_yard",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "marks": 0
+ },
+ "end": {
+  "title": "Enemy AI test complete",
+  "text": "Squad and boss cleared. No rewards: test level only."
+ },
+ "rooms": [
+  {
+   "id": "ai_yard",
+   "name": "Test yard (squad)",
+   "style": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false
+    }
+   ],
+   "spawns": {
+    "start": {
+     "x": 80,
+     "y": 270
+    },
+    "from_foundry": {
+     "x": 1200,
+     "y": 270
+    }
+   },
+   "props": [
+    {
+     "id": "yard_crates_a",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 560,
+      "y": 262
+     },
+     "label": "market delivery crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 530,
+      "y": 244,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Delivery crates. Cover from bolts, and something to climb."
+    },
+    {
+     "id": "yard_crates_b",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 820,
+      "y": 318
+     },
+     "label": "market delivery crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 790,
+      "y": 300,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Delivery crates. Cover from bolts, and something to climb."
+    }
+   ],
+   "exits": [
+    {
+     "id": "yard_to_foundry",
+     "area": {
+      "x": 1240,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "ai_foundry",
+     "to_spawn": "from_yard",
+     "kind": "edge",
+     "locked_if": {
+      "not_flag": "test_ai_squad_clear"
+     },
+     "locked_bark": "Not with them still standing."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "yard_checkpoint",
+     "area": {
+      "x": 40,
+      "y": 190,
+      "w": 80,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "yard_fight",
+     "area": {
+      "x": 300,
+      "y": 190,
+      "w": 60,
+      "h": 150
+     },
+     "once": true,
+     "if": {
+      "not_flag": "test_ai_squad_clear"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Watch for the flash before each attack. Hit them while they recover."
+       }
+      },
+      {
+       "start_encounter": "ai_squad"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "ai_squad",
+     "auto_start": false,
+     "lock_room": true,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "street_thug",
+         "pos": {
+          "x": 720,
+          "y": 250
+         }
+        },
+        {
+         "enemy_type": "street_thug",
+         "pos": {
+          "x": 780,
+          "y": 305
+         },
+         "ai": {
+          "vars": {
+           "speed_mult": 1.15
+          },
+          "attacks": {
+           "lunge": {
+            "weight": 4
+           }
+          },
+          "add_reactions": [
+           {
+            "on": "hurt",
+            "if": {
+             "hits_taken_gte": 3
+            },
+            "once": true,
+            "do": [
+             {
+              "bark": "Okay, okay!"
+             },
+             {
+              "goto": "back_off"
+             }
+            ]
+           }
+          ]
+         },
+         "_notes": "Per-spawn patch: faster, lunges more, backs off once after three hits."
+        }
+       ]
+      },
+      {
+       "when": {
+        "alive_lte": 1
+       },
+       "stagger": 0.8,
+       "spawns": [
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 1150,
+          "y": 230
+         }
+        },
+        {
+         "enemy_type": "construct_drone_swarm",
+         "pos": {
+          "x": 1100,
+          "y": 310
+         }
+        }
+       ]
+      }
+     ],
+     "reactions": [
+      {
+       "on": "wave",
+       "wave": 1,
+       "do": [
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "More coming. The gunner keeps its distance: the crates block its bolts."
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "test_ai_squad_clear"
+      },
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Okay. What's next door?"
+       }
+      }
+     ],
+     "notes": "Wave 2 waits until one enemy is left (\"when\")."
+    }
+   ]
+  },
+  {
+   "id": "ai_foundry",
+   "name": "Test foundry (boss)",
+   "style": {
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 1600,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false
+    },
+    {
+     "sprite": "haven_facade_02",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false
+    }
+   ],
+   "spawns": {
+    "from_yard": {
+     "x": 80,
+     "y": 270
+    }
+   },
+   "props": [
+    {
+     "id": "foundry_crates_west",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 520,
+      "y": 240
+     },
+     "label": "market delivery crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 490,
+      "y": 222,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Delivery crates. Cover from bolts, and something to climb."
+    },
+    {
+     "id": "foundry_crates_mid",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 860,
+      "y": 322
+     },
+     "label": "market delivery crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 830,
+      "y": 304,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Delivery crates. Cover from bolts, and something to climb."
+    },
+    {
+     "id": "foundry_crates_east",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 1180,
+      "y": 250
+     },
+     "label": "market delivery crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 1150,
+      "y": 232,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Delivery crates. Cover from bolts, and something to climb."
+    },
+    {
+     "id": "foundry_breaker",
+     "sprite": "haven_tech_01",
+     "atlas": "haven_env_atlas",
+     "pos": {
+      "x": 700,
+      "y": 196
+     },
+     "solid": false,
+     "label": "breaker switch"
+    }
+   ],
+   "exits": [
+    {
+     "id": "foundry_to_yard",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 40,
+      "h": 150
+     },
+     "to_room": "ai_yard",
+     "to_spawn": "from_foundry",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "foundry_checkpoint",
+     "area": {
+      "x": 40,
+      "y": 190,
+      "w": 80,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "foundry_fight",
+     "area": {
+      "x": 300,
+      "y": 190,
+      "w": 60,
+      "h": 150
+     },
+     "once": true,
+     "if": {
+      "not_flag": "test_ai_boss_down"
+     },
+     "effects": [
+      {
+       "start_encounter": "ai_foreman"
+      }
+     ]
+    },
+    {
+     "id": "foundry_breaker_use",
+     "on": "interact",
+     "area": {
+      "x": 670,
+      "y": 190,
+      "w": 60,
+      "h": 40
+     },
+     "once": false,
+     "if": {
+      "all": [
+       {
+        "flag": "test_ai_boss_started"
+       },
+       {
+        "not_flag": "test_ai_breaker_used"
+       },
+       {
+        "not_flag": "test_ai_boss_down"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "test_ai_breaker_used"
+      },
+      {
+       "set_flag": "test_ai_power_cut"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "The breaker slams down. The Foreman locks up: hit him now."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "ai_foreman",
+     "auto_start": false,
+     "lock_room": true,
+     "anchors": {
+      "gantry": {
+       "x": 1350,
+       "y": 205
+      }
+     },
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "foreman",
+         "enemy_type": "test_boss_foreman",
+         "pos": {
+          "x": 1150,
+          "y": 275
+         },
+         "boss": {
+          "name": "The Foreman"
+         }
+        }
+       ]
+      }
+     ],
+     "reactions": [
+      {
+       "on": "start",
+       "do": [
+        {
+         "set_flag": "test_ai_boss_started"
+        },
+        {
+         "bark": {
+          "speaker": "narrator",
+          "text": "Jump the shockwaves. If he charges into the crates, he sticks. The breaker by the back wall works once."
+         }
+        }
+       ]
+      }
+     ],
+     "reset_effects": [
+      {
+       "clear_flag": "test_ai_breaker_used"
+      },
+      {
+       "clear_flag": "test_ai_power_cut"
+      },
+      {
+       "clear_flag": "test_ai_boss_started"
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "test_ai_boss_down"
+      },
+      {
+       "todo": "Finish level: enemy AI test complete"
+      }
+     ],
+     "notes": "Boss bar from the spawn's \"boss\". Phases, reactions and summons are in content/enemies/test_boss_foreman.enemy.json."
+    }
+   ]
+  }
+ ]
+}

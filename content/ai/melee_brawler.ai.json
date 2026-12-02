@@ -1,0 +1,33 @@
+{
+  "id": "melee_brawler",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Closes in on foot, jabs up close or lunges from mid range; sometimes backs off when the player swings.",
+  "_notes": "Engine px and seconds. All numbers DRAFT. Use in an enemy's ai.use; override any key in the enemy file or per encounter spawn.",
+  "engage": "close_in",
+  "fallback": "close_in",
+  "states": {
+    "idle": { "move": { "type": "wander", "range": 30 } },
+    "close_in": { "move": { "type": "approach", "range": 44, "speed": 95 }, "duration": [0.5, 1.1] },
+    "back_off": { "move": { "type": "retreat", "range": 130, "speed": 150 }, "duration": 0.45, "anim": "walk" }
+  },
+  "attacks": {
+    "jab": {
+      "range": [0, 52], "weight": 3, "cooldown": 0.4,
+      "tell": { "duration": 0.35 },
+      "active": { "duration": 0.12, "hit": { "multiplier": 0.8, "reach": 46, "knockback": 160 } },
+      "recover": { "duration": 0.45 }
+    },
+    "lunge": {
+      "range": [52, 180], "weight": 2, "cooldown": 2.5,
+      "tell": { "duration": 0.6 },
+      "active": { "duration": 0.32, "super_armor": true, "move": { "type": "dash", "speed": 330 },
+                  "hit": { "shape": "contact", "multiplier": 1.2, "reach": 30 } },
+      "recover": { "duration": 0.8 }
+    }
+  },
+  "reactions": [
+    { "on": "player_attack", "if": { "all": [ { "player_within": 70 }, { "attacking": false }, { "not": { "state": "staggered" } } ] },
+      "chance": 0.3, "cooldown": 3, "do": [ { "goto": "back_off" } ] }
+  ]
+}

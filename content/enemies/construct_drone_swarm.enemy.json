@@ -1,0 +1,19 @@
+{
+  "id": "construct_drone_swarm",
+  "name": "Swarm drone",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "Smaller copy of the construct drone (drone sprite at 75%).",
+  "lore": "Placeholder test enemy for the AI system; not canon.",
+  "stats": { "hp": 60, "attack": 12, "armor": 2, "pierce": 0, "move_speed": 1.1 },
+  "flies": true,
+  "behaviour": {
+    "summary": "A small drone: hover, tell, charge, stall. Crashes for longer if it charges into cover.",
+    "weak_to": [], "resists": []
+  },
+  "ai": { "use": ["drone_charger"] },
+  "render": { "kind": "drone", "scale": 0.75 },
+  "rewards": { "marks": 0, "items": [], "xp": 0 },
+  "sprites": { "atlas": "code", "frames": [], "todo": [] }
+}

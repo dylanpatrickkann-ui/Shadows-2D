@@ -1,0 +1,20 @@
+{
+  "id": "street_thug",
+  "name": "Street thug",
+  "family": "human",
+  "eldritch": false,
+  "status": "draft",
+  "look": "Placeholder (code-drawn figure). Hooded, about Evan's height.",
+  "lore": "Placeholder test enemy for the AI system; not canon.",
+  "stats": { "hp": 120, "attack": 18, "armor": 4, "pierce": 0, "move_speed": 1.0 },
+  "flies": false,
+  "behaviour": {
+    "summary": "Closes in, jabs up close or lunges from mid range; sometimes backs off when you swing.",
+    "weak_to": [], "resists": []
+  },
+  "ai": { "use": ["melee_brawler"] },
+  "render": { "kind": "figure", "color": "#4a3f52", "accent": "#c9a27a", "w": 26, "h": 64 },
+  "rewards": { "marks": 0, "items": [], "xp": 0 },
+  "sprites": { "atlas": "code", "frames": [], "todo": ["sheet: idle, walk, tell, jab, lunge, recover, hurt, defeat"] },
+  "_notes": "Stats DRAFT (scaled from the drone reference: a little weaker, faster attacks)."
+}

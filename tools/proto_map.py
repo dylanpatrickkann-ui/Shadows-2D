@@ -21,6 +21,7 @@ MAP = {
     "L4DLG": ("dir", "content/levels/level4_sneaking_out/dialogue"),
     "LCT": ("file", "content/levels/test_camera_bedroom/test_camera_bedroom.level.json"),  # camera test level
     "LT5": ("file", "content/levels/test_level5_systems/test_level5_systems.level.json"),  # Level 5 scenery/perception test level
+    "LAI": ("file", "content/levels/test_enemy_ai/test_enemy_ai.level.json"),  # enemy AI + boss test level (design/rules/enemy-ai.md)
     "L5": ("file", "content/levels/level5_the_study/level5_the_study.level.json"),
     "L5DLG": ("dir", "content/levels/level5_the_study/dialogue"),
     "INT1": ("file", "content/levels/interlude_01_blue_rose/interlude_01_blue_rose.level.json"),  # cinematic (tools/layout_level6.py)
@@ -50,6 +51,7 @@ MAP = {
     "ARTTREES": ("dir", "content/trees", "tree"),
     "UTILITIES": ("dir", "content/utilities", "utility"),
     "ENEMIES": ("dir", "content/enemies", "enemy"),
+    "AIMOD": ("dir", "content/ai", "ai"),  # enemy AI behaviour modules (design/rules/enemy-ai.md)
     "RULES": ("file", "content/rules/mechanics.rules.json"),
     "CAMPAIGN": ("file", "content/campaigns/book_one.campaign.json"),
     "ITEMS": ("dir", "content/items", "item"),  # item names/descriptions for give_item
@@ -58,5 +60,5 @@ MAP = {
 
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
-DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "RULES", "CAMPAIGN", "ITEMS", "PERC"}
+DATA_ONLY = {"CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "PERC"}
 

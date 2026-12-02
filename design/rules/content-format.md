@@ -125,6 +125,10 @@ preview cue, `O` clear all, `M` reduce distortion (accessibility, remembered). T
   `study_hold`, `study_drink`, `study_weak`, `study_fall`, `study_floor`); the hero atlases are untouched.
 - Name prompts over NPCs are hidden while a script runs.
 
+## Encounters with AI enemies (2026-12-02; all optional, absent = old behaviour)
+Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, `delay`; wave keys `when`, `manual`,
+`stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
 

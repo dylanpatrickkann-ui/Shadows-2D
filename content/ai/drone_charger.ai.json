@@ -1,0 +1,25 @@
+{
+  "id": "drone_charger",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Flying: hovers at range with glitchy twitches, telegraphs, charges in a straight line, then stalls. Charging into cover crashes it for longer.",
+  "_notes": "Same shape as the Level 1 construct drone (which still runs on the legacy code path). Enemy needs \"flies\": true. Numbers DRAFT.",
+  "hover_y": 44,
+  "engage": "hover",
+  "fallback": "hover",
+  "states": {
+    "idle": { "move": { "type": "wander", "range": 20 } },
+    "hover": { "move": { "type": "keep_distance", "range": 120, "speed": 80, "jitter": 26 }, "duration": [1.2, 2.4] },
+    "crashed": { "move": { "type": "hold" }, "duration": 1.6, "y": 16, "anim": "stall" }
+  },
+  "attacks": {
+    "charge": {
+      "range": [0, 280], "weight": 1, "cooldown": 0,
+      "tell": { "duration": 0.7 },
+      "active": { "duration": 0.55, "super_armor": true, "y": 36,
+                  "move": { "type": "dash", "speed": 370, "on_blocked": "crashed" },
+                  "hit": { "shape": "contact", "multiplier": 1.0, "reach": 26, "depth": 16 } },
+      "recover": { "duration": 1.0, "y": 24, "anim": "stall" }
+    }
+  }
+}

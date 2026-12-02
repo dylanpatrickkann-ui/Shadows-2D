@@ -1,0 +1,38 @@
+{
+  "id": "ranged_shooter",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Keeps its distance and fires bolts; backs away when rushed and repositions when the player hides behind cover.",
+  "_notes": "Bolts are stopped by props with blocks_drone (cover). All numbers DRAFT.",
+  "engage": "take_aim",
+  "fallback": "take_aim",
+  "states": {
+    "idle": { "move": { "type": "hold" } },
+    "take_aim": { "move": { "type": "keep_distance", "range": 230, "speed": 80 }, "duration": [0.9, 1.6] },
+    "evade": { "move": { "type": "retreat", "range": 240, "speed": 160 }, "duration": 0.7 },
+    "reposition": { "move": { "type": "strafe", "range": 210, "depth": 70, "speed": 120 }, "duration": 1.3 }
+  },
+  "attacks": {
+    "shot": {
+      "range": [80, 460], "weight": 3, "cooldown": 0.8,
+      "tell": { "duration": 0.5 },
+      "active": { "duration": 0.1, "events": [ { "at": 0, "do": [ { "projectile": { "speed": 300, "multiplier": 0.7 } } ] } ] },
+      "recover": { "duration": 0.5 }
+    },
+    "burst": {
+      "range": [120, 460], "weight": 1, "cooldown": 6,
+      "tell": { "duration": 0.75 },
+      "active": { "duration": 0.45, "events": [
+        { "at": 0, "do": [ { "projectile": { "speed": 320, "multiplier": 0.5, "aim": "predict" } } ] },
+        { "at": 0.15, "do": [ { "projectile": { "speed": 320, "multiplier": 0.5, "aim": "predict" } } ] },
+        { "at": 0.3, "do": [ { "projectile": { "speed": 320, "multiplier": 0.5, "aim": "predict" } } ] } ] },
+      "recover": { "duration": 0.7 }
+    }
+  },
+  "reactions": [
+    { "on": "tick", "if": { "all": [ { "player_within": 95 }, { "attacking": false } ] }, "cooldown": 2.5, "do": [ { "goto": "evade" } ] },
+    { "on": "shot_blocked", "cooldown": 2, "do": [ { "goto": "reposition" } ] },
+    { "on": "tick", "if": { "all": [ { "player_behind_cover": true }, { "attacking": false }, { "not": { "state": "reposition" } } ] },
+      "cooldown": 3, "do": [ { "goto": "reposition" } ] }
+  ]
+}

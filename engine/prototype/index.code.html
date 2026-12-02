@@ -45,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -93,6 +93,7 @@ const ABILITIES={};
 const ARTTREES={};
 const UTILITIES={};
 const ENEMIES={};
+const AIMOD={};   // enemy AI behaviour modules, master content/ai/*.ai.json (design/rules/enemy-ai.md)
 const RULES={};
 const CAMPAIGN={};
 const PERC={};   // perception presentation profiles + cue library (content/rules/perception.presentation.json)
@@ -2304,6 +2305,7 @@ const LCT={};
 const L4={};
 const L4DLG={};
 const LT5={};
+const LAI={};   // enemy AI test level, master content/levels/test_enemy_ai/ (design/rules/enemy-ai.md)
 const LUT={};
 const LUTDLG={};
 // Level 5: The Study. Master content/levels/level5_the_study/ (layout: tools/layout_level5.py)
@@ -2415,11 +2417,10 @@ function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.le
     if(n.barks&&!n.barked&&Math.abs(p.x-n.x)<110&&Math.abs(p.z-n.z)<90){n.barked=1;n.bub={s:n.barks[0],t:2.8};n.talks=1}}}
 // encounters
 function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id);if(!en||en.active)return;
-  en.active=true;en.trig=tr;en.room=rk;en.mobs=[];let i=0;
-  for(const w of en.waves)for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e);
-    e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1;sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);i++}
-  S.enc=en}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)){S.enc=null;en.active=false;runEffects(en.on_clear)}}
+  en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
+  en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
+  S.enc=en;encFire(en,'start')}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear)}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -3021,6 +3022,7 @@ const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_ro
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
+LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
 LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
 LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
@@ -3031,7 +3033,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
-const LEVEL_BY_ID={prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+const LEVEL_BY_ID={prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3086,7 +3088,8 @@ function reset(carry){
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
   pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
-function initEnemy(e){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz}
+function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
+  e.deathFired=0;e.encDeath=0;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
 function enter(k){rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
@@ -3163,7 +3166,9 @@ function hurtPlayer(e,mult){
   const es=enemyStats(e),d=dmgCalc(es.atk,mult,STAT.armor,es.pierce);p.hp-=d;pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
   p.hurtT=.32;p.inv=.8;p.atk=null;p.cast=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260;p.kbz=Math.sign(p.z-e.z)*60;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
   if(p.hp<=0)knockedOut()}
-function knockedOut(){p.hp=STAT.maxHp;fade=1;
+function knockedOut(){p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
+  if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
+    if(en.reset_effects)runEffects(en.reset_effects)}
   if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
     bq=[];bcur=null;const cp=S.cp;if(cp.room!==rk){p.x=cp.x;p.z=cp.z;p.y=0;enter(cp.room);snapCam()}p.spawn={x:cp.x,z:cp.z,y:0};respawn('Evan goes down... and comes to, head ringing.');p.hurtT=0;return}
   for(const e of room.enemies||[])initEnemy(e);respawn(HERO==='alex'?'Alex goes down... and comes to by the steps, head ringing.':'Evan goes down... and comes to by the steps, head ringing.');p.hurtT=0}
@@ -3171,10 +3176,10 @@ function knockedOut(){p.hp=STAT.maxHp;fade=1;
 // LOCKED rules are enforced here; DRAFT numbers and OPEN placeholders come from data and are marked there.
 const BC=RULES.basic_combo,SAN=RULES.sanity,PROG=RULES.progression;
 function enemyStats(e){const d=ENEMIES[e&&e.k];if(!d)return{...DRONE,xp:PROG.default_enemy_xp,immune:['charge'],eldritch:false,name:'drone'};
-  const b=d.behaviour||{};return{hp:d.stats.hp,atk:d.stats.attack,armor:d.stats.armor,pierce:d.stats.pierce||0,
+  const b=d.behaviour||{},v=e.v||{};return{hp:d.stats.hp,atk:d.stats.attack*(v.damage_mult??1),armor:d.stats.armor*(v.armor_mult??1),pierce:d.stats.pierce||0,
     xp:(d.rewards&&d.rewards.xp)??PROG.default_enemy_xp,immune:(b.stagger&&b.stagger.immune_states)||[],eldritch:!!d.eldritch,name:d.name}}
 // per-hit stagger, no poise (locked); immunity per enemy state
-function staggerEnemy(e,s){if(!enemyStats(e).immune.includes(e.state)){e.state='stall';e.t=s}}
+function staggerEnemy(e,s){if(e.ai)return aiStagger(e,s);if(!enemyStats(e).immune.includes(e.state)){e.state='stall';e.t=s}}
 // Gretta +50% vs eldritch (draft; stacking order OPEN: applied to attack before armor)
 function vsMult(e){const v=CHARS[HERO].damage_vs;return v&&enemyStats(e).eldritch?1+(v.eldritch||0):1}
 // --- per-character state (HP, resources, level choices, Arts, cooldowns tracked per character)
@@ -3190,7 +3195,7 @@ function refreshStat(){const old=STAT.maxHp;STAT=charStat(HERO);if(STAT.maxHp>ol
 // availability = current story party, minus incapacitated members
 const available=()=>S.party.filter(id=>S.chars[id]&&!S.chars[id].ko);
 // --- combat state: separate from room lock; an enemy's recovery doesn't end combat
-function hostileHere(){return !!(S.enc&&S.enc.room===rk)||(room.enemies||[]).some(e=>!e.dead&&e.state!=='idle')}
+function hostileHere(){return !!(S.enc&&S.enc.room===rk)||(room.enemies||[]).some(e=>!e.dead&&(e.ai?e.aggro:e.state!=='idle'))}
 function updCombat(dt){if(hostileHere())S.combatT=RULES.combat_state.linger_s;else if(S.combatT>0)S.combatT=Math.max(0,S.combatT-dt);S.inCombat=S.combatT>0}
 // --- HP regenerates out of combat only (locked); rate/delay are placeholders
 function updRegen(dt){const R=RULES.hp_regen,ok=S.inCombat?R.in_combat:R.out_of_combat;
@@ -3267,7 +3272,7 @@ function toggleArt(aid){if(S.dis.has('offense'))return false;const ch=CH(),a=ABI
 function precogToggle(){const ch=CH();for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.predict)return a}return null}
 // --- kills: XP + on-kill toggles (Devour: once per credited kill, even at full HP)
 function killEnemy(e){e.dead=true;e.deadT=0;e.intent=null;sparks(e.x,e.z,e.y,24,'#ffb040');const es=enemyStats(e);
-  toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};
+  toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};if(e.ai&&e.ai.quiet_death)toast.t=0;aiOnDeath(e);
   grantXP(es.xp);const ch=CH();
   for(const k in ch.toggles){const a=ABILITIES[k],ok=a&&a.on_kill;if(!ok)continue;
     if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max);
@@ -3285,10 +3290,10 @@ function useArt(slot){if(S.dis.has('offense'))return false;const ch=CH(),aid=ch.
 function updCast(dt){const c=p.cast;if(!c)return;c.t+=dt*STAT.aspd*c.hit.speed;
   const ph=c.t<c.wind?'wind':c.t<c.wind+c.act?'act':c.t<c.wind+c.act+c.rec?'rec':'done';c.ph=ph;
   if(ph==='act'&&!c.done){c.done=true;const h=c.hit,st=sanState(CH().sanity),bonus=h.damage_type==='eldritch'&&isWarlock(HERO)&&st?(st.eldritch_bonus||0):0;
-    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-p.x)*p.face;
+    for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<h.reach&&Math.abs(e.z-p.z)<(h.depth||22)&&Math.abs(e.y-(p.y+38))<40){const es=enemyStats(e),d=dmgCalc(STAT.atk*(1+bonus)*vsMult(e),h.multiplier,es.armor,STAT.pierce);
         e.hp-=d;e.flash=.12;e.kb=p.face*(h.knockback||0);pop(e.x,e.z,e.y+26,String(d),'#c9a0ff');sparks(e.x-p.face*6,e.z,e.y,10,'#b48cff');hitstop=.06;
-        if(h.stagger_s)staggerEnemy(e,h.stagger_s);if(e.hp<=0)killEnemy(e)}}}
+        if(h.stagger_s)staggerEnemy(e,h.stagger_s);if(e.hp<=0)killEnemy(e);else aiHurt(e,d)}}}
   if(ph==='done')p.cast=null}
 // --- character switching: outside combat only; assists never switch control
 function switchChar(to){if(S.utilityModal||S.lockAction||dlg.length)return false;if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
@@ -3300,8 +3305,8 @@ function switchChar(to){if(S.utilityModal||S.lockAction||dlg.length)return false
 function assist(id){if(S.dis.has('offense'))return false;if(id===HERO||!S.party.includes(id)||!S.chars[id]||S.chars[id].ko)return false;
   S.assists.push({id,x:p.x-p.face*34,z:p.z+6,face:p.face,t:0,st:charStat(id),hit:false});return true}
 function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.hit=true;
-    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
-      const es=enemyStats(e),d=dmgCalc(a.st.atk,1,es.armor,a.st.pierce);e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e)}}}}
+    for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
+      const es=enemyStats(e),d=dmgCalc(a.st.atk,1,es.armor,a.st.pierce);e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e);else aiHurt(e,d)}}}}
   S.assists=S.assists.filter(a=>a.t<.6)}
 // --- innate utility handlers; approved behavior + provisional tuning in content/utilities/
 const UTIL_HANDLERS={repair:startRepair,arcane:startArcane,steal:startSteal,telekinesis:startTelekinesis,telepathy:startTelepathy,strength_utility:startStrength,charm:startCharm,lockpick:door=>{if(!door||S.lockAction||!room.exits.includes(door)||!canPick(door))return false;startLockpick(door);return true}};
@@ -3413,7 +3418,7 @@ function updateUtilityWorld(dt){
     if(u<1)continue;
     P.hid=true;S.flags[utilityKey('removed',P.id)]=1;
     const e=f.target;if(!e.dead&&Math.hypot(e.x-f.tx,e.z-f.tz)<=UTILITIES.telekinesis.tuning.impact_radius_px*K){
-      e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);
+      e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);else aiHurt(e,f.damage);
     }runEffects(P.telekinesis.effects);f.done=true;
   }S.tkFlights=(S.tkFlights||[]).filter(f=>!f.done);
 }
@@ -3611,12 +3616,12 @@ function startAttack(n){if(S.dis.has('offense'))return;p.atk={n,t:0,hit:false,qu
 function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
   const ph=a.t<ATK.wind?'wind':a.t<ATK.wind+ATK.act?'act':a.t<ATK.wind+ATK.act+ATK.rec?'rec':'done';a.ph=ph;
   if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
-    for(const e of room.enemies||[]){if(e.dead)continue;const fxd=(e.x-p.x)*p.face;
+    for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
         const mult=H.multiplier,es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;e.kb=p.face*H.knockback;
         pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
         if(H.stagger_s)staggerEnemy(e,H.stagger_s);
-        if(e.hp<=0)killEnemy(e)}}}
+        if(e.hp<=0)killEnemy(e);else aiHurt(e,d)}}}
   if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
 function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
@@ -3652,6 +3657,257 @@ function updDrone(e,dt){
   e.y+=(ty-e.y)*Math.min(1,dt*4);
   e.intent=e.state==='windup'?{kind:'charge',tell_in:0,eta:e.t}:(e.state==='hover'&&dist<280)?{kind:'charge',tell_in:Math.max(0,e.t),eta:Math.max(0,e.t)+.7}:null;
   const[z0,z1]=zr();e.x=Math.max(e.x0,Math.min(e.x1,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
+// ---------- enemy AI (design/rules/enemy-ai.md) ----------
+// Data-driven state machine for every enemy whose content/enemies/<id>.enemy.json has an "ai" block.
+// Enemies without one (construct_drone) keep the legacy updDrone/drawDrone path unchanged.
+// Shared behaviour modules: content/ai/<id>.ai.json (engine AIMOD), merged in "use" order, then the enemy's own "ai",
+// then the encounter spawn's "ai" patch. Units: engine px (like the drone's speed_px_s and the combo reach), seconds.
+// Extension points: AI_MOVES (movement types), AI_CONDS (conditions), AI_ACTS (actions). Add a key, document it.
+const AI_DEF_CACHE={};
+function aiMerge(a,b){if(b===undefined)return a;if(b===null)return undefined;
+  if(Array.isArray(b)||typeof b!=='object'||typeof a!=='object'||a===null||Array.isArray(a))return JSON.parse(JSON.stringify(b));
+  const o={...a};for(const k in b){const v=aiMerge(a[k],b[k]);if(v===undefined)delete o[k];else o[k]=v}return o}
+function aiDef(k,patch){const d=ENEMIES[k];if(!d||!d.ai)return null;const key=k+'|'+(patch?JSON.stringify(patch):'');if(AI_DEF_CACHE[key])return AI_DEF_CACHE[key];
+  const layer=(base,src)=>{for(const m of (src&&src.use)||[])if(AIMOD[m])base=layer(base,AIMOD[m]);else console.warn('[ai] unknown module',m);
+    const o=aiMerge(base,{...src,use:undefined,add_reactions:undefined});if(src&&src.add_reactions)o.reactions=[...(o.reactions||[]),...src.add_reactions];return o};
+  let def=layer({},d.ai);if(patch)def=layer(def,patch);
+  def.states={staggered:{move:{type:'hold'},anim:'stagger',y:24},...(def.states||{})};def.attacks=def.attacks||{};def.reactions=def.reactions||[];def.phases=def.phases||[];
+  def.senses={aggro_px:320,leash_px:0,ignore_above:60,...(def.senses||{})};def.stagger={state:'staggered',resume:null,cooldown_s:0,resist:0,...(def.stagger||{})};
+  return AI_DEF_CACHE[key]=def}
+const aiRange=v=>Array.isArray(v)?v[0]+Math.random()*(v[1]-v[0]):(v||0);
+const aiDist=e=>Math.hypot(p.x-e.x,p.z-e.z);
+const aiAllies=e=>(room.enemies||[]).filter(o=>o!==e&&!o.dead);
+const aiShots=()=>room.aiShots||(room.aiShots=[]),aiZones=()=>room.aiZones||(room.aiZones=[]);
+// one-time setup per spawn (called from initEnemy when the type has an "ai" block)
+function aiInit(e,spawn){const def=aiDef(e.k,spawn&&spawn.ai);if(!def)return;const d=ENEMIES[e.k],s=spawn||e.spawnCfg||{};e.spawnCfg=s;
+  e.ai=def;e.v={speed_mult:1,damage_mult:1,armor_mult:1,...(def.vars||{})};e.cds={};e.rcd={};e.once={};e.phase=-1;e.aggro=false;e.aggroT=0;e.stT=0;e.ph=null;e.atkId=null;
+  e.invuln=0;e.staggerImm=0;e.hits=0;e.lastHurt=-9;e.say=null;e.fly=!!d.flies;e.ty=e.fly?(def.hover_y??44):(def.center_y??36);e.y=e.ty;e.home={x:e.x,z:e.z};e.seed=Math.random()*6;e.boss=s.boss?(s.boss===true?{name:d.name}:s.boss):null;
+  const st=s.stats||{};if(st.hp_mult){e.max=e.hp=Math.round(e.max*st.hp_mult)}if(st.attack_mult)e.v.damage_mult*=st.attack_mult;
+  aiGoto(e,s.start_state||def.start||'idle');aiFire(e,'spawn')}
+function aiAggro(e,delay){if(e.aggro)return;e.aggro=true;e.aggroT=0;const s=e.ai.engage;if(s&&!e.ph)aiGoto(e,s);if(delay)e.t+=delay;aiFire(e,'aggro')}
+// ----- state machine
+function aiLeave(e){if(!e.ph&&e.st&&e.ai.states[e.st]){const x=e.ai.states[e.st].on_exit;if(x){const st=e.st;e.st=null;aiDo(e,x);e.st=st}}}
+function aiGoto(e,id){if(id==null)return;if(id==='@attack')return aiChoose(e);
+  if(id.startsWith('attack:'))return aiStartAttack(e,id.slice(7));
+  const S_=e.ai.states[id];if(!S_){console.warn('[ai] unknown state',id,e.k);return}
+  aiLeave(e);e.ph=null;e.atkId=null;e.st=id;e.stT=0;e.hits=0;e.t=aiRange(S_.duration??Infinity);e.mv=null;e.state=id;e.pose=S_.anim||id;aiDo(e,S_.on_enter)}
+function aiAttackOk(e,id,a){if(!a||(e.cds[id]||0)>0)return false;const P=e.ai.phases[e.phase];if(P&&P.attacks&&!P.attacks.includes(id))return false;
+  if(a.range){const d=aiDist(e);if(d<a.range[0]||d>a.range[1])return false}
+  const h=a.active&&a.active.hit;if(h&&!h.shape&&Math.abs(p.z-e.z)>(a.depth_max??h.depth??18))return false;   // melee waits until lined up in depth
+  return aiCond(e,a.if)}
+function aiChoose(e,pool){const P=e.ai.phases[e.phase],W_=(P&&P.weights)||{};const ids=(pool||Object.keys(e.ai.attacks)).filter(id=>aiAttackOk(e,id,e.ai.attacks[id]));
+  let tot=0;const ws=ids.map(id=>{const w=W_[id]??e.ai.attacks[id].weight??1;tot+=w;return w});
+  if(!ids.length||tot<=0){const fb=e.ai.fallback||e.st||e.ai.start;if(fb&&e.ai.states[fb]){aiGoto(e,fb);e.t=Math.min(e.t,.25)}return}
+  let r=Math.random()*tot;for(let i=0;i<ids.length;i++){r-=ws[i];if(r<=0)return aiStartAttack(e,ids[i])}aiStartAttack(e,ids[ids.length-1])}
+function aiStartAttack(e,id){const a=e.ai.attacks[id];if(!a){console.warn('[ai] unknown attack',id,e.k);return}
+  aiLeave(e);e.atkId=id;e.cds[id]=aiRange(a.cooldown);aiFire(e,'attack_start',{attack:id});if(e.atkId!==id)return;aiPhase(e,'tell')}
+const AI_PH=['tell','active','recover'];
+function aiPhase(e,ph){const a=e.ai.attacks[e.atkId];
+  for(let i=ph==='__done'?AI_PH.length:AI_PH.indexOf(ph);i<AI_PH.length;i++){const P=a[AI_PH[i]];if(!P)continue;const dur=aiRange(P.duration);if(AI_PH[i]!=='active'&&!(dur>0))continue;
+    e.ph=AI_PH[i];e.stT=0;e.t=dur;e.mv=null;e.fired={};e.state=e.atkId+':'+e.ph;e.pose=P.anim||(e.ph==='tell'?'windup':e.ph==='active'?'attack':'recover');aiDo(e,P.on_start);return}
+  const then=(a.recover&&a.recover.then)||a.then||e.ai.after_attack||e.ai.engage||e.ai.start;e.ph=null;
+  if(a.chain&&aiCond(e,a.chain.if)&&Math.random()<(a.chain.chance??1)){const c=a.chain.to;e.atkId=null;return aiStartAttack(e,c)}
+  aiGoto(e,then)}
+function aiNextPhase(e){const a=e.ai.attacks[e.atkId],P=a[e.ph];aiDo(e,P&&P.on_end);if(e.ph===null||!e.atkId)return;
+  const i=AI_PH.indexOf(e.ph);aiPhase(e,i>=AI_PH.length-1?'__done':AI_PH[i+1])}
+// ----- events: reactions are {on, if, do, once, cooldown, chance}; "on" is an event name below
+// spawn aggro hurt staggered attack_start hit_player blocked shot_blocked phase death ally_died tick
+// player_attack player_dash player_cast player_jump (player events reach enemies within senses.react_px, default aggro_px)
+function aiFire(e,ev,info){if(!e.ai||(e.dead&&ev!=='death'))return;e.evInfo=info||{};const R=e.ai.reactions;
+  for(let i=0;i<R.length;i++){const r=R[i];if(r.on!==ev)continue;if(r.phase&&(e.ai.phases[e.phase]||{}).id!==r.phase)continue;
+    if(r.once&&e.once[i])continue;if((e.rcd[i]||0)>0)continue;if(r.attack&&info&&info.attack!==r.attack)continue;
+    if(!aiCond(e,r.if))continue;if(r.chance!=null&&Math.random()>=r.chance)continue;
+    if(r.once)e.once[i]=1;if(r.cooldown)e.rcd[i]=r.cooldown;aiDo(e,r.do);if(e.dead)return}}
+function aiPhases(e){const L=e.ai.phases;for(let i=L.length-1;i>e.phase;i--){if(aiCond(e,L[i].when)){aiEnterPhase(e,i);break}}}
+function aiEnterPhase(e,i){const P=e.ai.phases[i];e.phase=i;if(P.set)Object.assign(e.v,P.set);if(P.invulnerable)e.invuln=Math.max(e.invuln,P.invulnerable);
+  aiFire(e,'phase',{phase:P.id});aiDo(e,P.on_enter);if(P.goto)aiGoto(e,P.goto)}
+// ----- conditions (single key, like level conditions; anything not listed falls through to the level's cond())
+const AI_CONDS={
+  player_within:(e,v)=>aiDist(e)<=v, player_beyond:(e,v)=>aiDist(e)>v,
+  player_x_within:(e,v)=>Math.abs(p.x-e.x)<=v, player_depth_within:(e,v)=>Math.abs(p.z-e.z)<=v,
+  hp_below:(e,v)=>e.hp<e.max*v, hp_above:(e,v)=>e.hp>e.max*v, player_hp_below:(e,v)=>p.hp<STAT.maxHp*v,
+  player_attacking:(e,v)=>!!(p.atk&&p.atk.ph!=='rec')===!!v, player_dashing:(e,v)=>!!p.dash===!!v, player_casting:(e,v)=>!!p.cast===!!v,
+  player_airborne:(e,v)=>(!p.on)===!!v, player_elevated:(e,v)=>(p.y>=(typeof v==='number'?v:8))===(v!==false),
+  player_behind_cover:(e,v)=>aiCoverBetween(e)===!!v, near_cover:(e,v)=>!!aiNearestCover(e,v),
+  player_facing:(e,v)=>(Math.sign(e.x-p.x)===p.face)===!!v,
+  player_in_area:(e,a)=>inArea(a),
+  phase:(e,v)=>(e.ai.phases[e.phase]||{}).id===v, state:(e,v)=>e.st===v&&!e.ph, attacking:(e,v)=>!!e.ph===!!v, attack_phase:(e,v)=>e.ph===v,
+  var_gte:(e,v)=>Object.entries(v).every(([k,x])=>(e.v[k]??0)>=x), var_lte:(e,v)=>Object.entries(v).every(([k,x])=>(e.v[k]??0)<=x),
+  allies_gte:(e,v)=>aiAllies(e).length>=v, allies_lte:(e,v)=>aiAllies(e).length<=v,
+  time_in_state_gte:(e,v)=>e.stT>=v, fight_time_gte:(e,v)=>e.aggro&&e.aggroT>=v, hits_taken_gte:(e,v)=>e.hits>=v, hurt_within:(e,v)=>t-e.lastHurt<=v,
+  cooldown_ready:(e,v)=>(e.cds[v]||0)<=0, chance:(e,v)=>Math.random()<v, aggro:(e,v)=>e.aggro===!!v,
+  all:(e,v)=>v.every(c=>aiCond(e,c)), any:(e,v)=>v.some(c=>aiCond(e,c)), not:(e,v)=>!aiCond(e,v)};
+function aiCond(e,c){if(!c)return true;if(Array.isArray(c))return c.every(x=>aiCond(e,x));const ks=Object.keys(c);if(ks.length>1)return ks.every(k=>aiCond(e,{[k]:c[k]}));
+  const k=ks[0],f=AI_CONDS[k];return f?f(e,c[k]):cond(c)}
+// environment helpers: "cover" = solid props/colliders marked blocks_drone in the level
+function aiCovers(){return solids().filter(b=>b.blocksDrone)}
+function aiNearestCover(e,maxd){let best=null,bd=maxd||1e9;for(const b of aiCovers()){const d=Math.hypot(b.x+b.w/2-e.x,b.z+b.d/2-e.z);if(d<bd){bd=d;best=b}}return best}
+function aiCoverBetween(e){const n=Math.ceil(aiDist(e)/10);for(let i=1;i<n;i++){const x=e.x+(p.x-e.x)*i/n,z=e.z+(p.z-e.z)*i/n;
+  if(aiCovers().some(b=>b.h>=Math.max(20,p.y+20)&&x>b.x&&x<b.x+b.w&&z>b.z&&z<b.z+b.d))return true}return false}
+function aiAnchor(e,ref){if(!ref)return null;const en=S.enc&&S.enc.room===rk?S.enc:null;
+  if(ref==='player')return{x:p.x,z:p.z};if(ref==='self')return{x:e.x,z:e.z};if(ref==='home')return{...e.home};
+  if(ref==='behind_player')return{x:p.x-p.face*70,z:p.z};if(ref==='front_of_player')return{x:p.x+p.face*70,z:p.z};
+  if(ref==='cover'){const b=aiNearestCover(e);if(!b)return null;const side=Math.sign(b.x+b.w/2-p.x)||1;return{x:side>0?b.x+b.w+16:b.x-16,z:b.z+b.d/2}}   // the far side of the nearest cover from the player
+  if(ref.startsWith('anchor:')){const id=ref.slice(7),a=(en&&en.anchors&&en.anchors[id])||(room.anchors||{})[id];if(a)return{x:jx(a.x),z:jz(a.y)};const s=room.spawns[id];if(s)return{...s}}
+  console.warn('[ai] unknown anchor',ref);return null}
+// ----- movement types (state.move / phase.move): {type, speed, range, side, face, jitter, ...}
+const aiSpd=(e,m,dflt)=>(m.speed??dflt)*e.v.speed_mult*((ENEMIES[e.k].stats||{}).move_speed??1);
+function aiStepTo(e,tx,tz,sp,dt){const dx=tx-e.x,dz=tz-e.z,d=Math.hypot(dx,dz);if(d<1)return true;const s=Math.min(d,sp*dt);aiMoveBy(e,dx/d*s,dz/d*s*.7);return d<4}
+function aiMoveBy(e,mx,mz){if(e.fly||(e.mv&&e.mv.u!=null)){e.x+=mx;e.z+=mz;return}   // ground enemies slide along solids (no climbing)
+  const bl=(x,z)=>solids().some(b=>b.h>12&&ov(x,z,b));if(!bl(e.x+mx,e.z))e.x+=mx;if(!bl(e.x,e.z+mz))e.z+=mz}
+const AI_MOVES={
+  hold:(e,m,dt)=>{},
+  wander:(e,m,dt)=>{if(!e.mv||e.mv.t<=0||aiStepTo(e,e.mv.x,e.mv.z,aiSpd(e,m,30),dt))e.mv={x:e.home.x+(Math.random()-.5)*2*(m.range??40),z:e.home.z+(Math.random()-.5)*(m.range??40)*.5,t:2+Math.random()*2};e.mv.t-=dt},
+  approach:(e,m,dt)=>{const side=Math.sign(e.x-p.x)||1,r=m.range??40,far=Math.abs(p.x-e.x)>r;if(far||Math.abs(p.z-e.z)>(m.align??6))aiStepTo(e,far?p.x+side*r*.8:e.x,p.z,aiSpd(e,m,90),dt)},   // closes in and lines up in depth
+  keep_distance:(e,m,dt)=>{let side=m.side==='behind'?-p.face:m.side==='front'?p.face:(Math.sign(e.x-p.x)||1);aiStepTo(e,p.x+side*(m.range??120),p.z+(m.depth_offset||0),aiSpd(e,m,80),dt);
+    if(m.jitter&&Math.random()<dt*1.2){e.x+=(Math.random()-.5)*m.jitter;e.z+=(Math.random()-.5)*m.jitter*.5}},
+  retreat:(e,m,dt)=>{if(aiDist(e)<(m.range??200)){const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz)||1;aiMoveBy(e,dx/d*aiSpd(e,m,90)*dt,dz/d*aiSpd(e,m,90)*dt*.7)}},
+  strafe:(e,m,dt)=>{const side=Math.sign(e.x-p.x)||1,ph=(e.stT*(m.rate??1.2)+(e.seed||0));aiStepTo(e,p.x+side*(m.range??110),p.z+Math.sin(ph)*(m.depth??40),aiSpd(e,m,80),dt)},
+  to_anchor:(e,m,dt)=>{if(!e.mv)e.mv=aiAnchor(e,m.anchor||'home');if(e.mv&&aiStepTo(e,e.mv.x,e.mv.z,aiSpd(e,m,100),dt)&&m.arrive){const s=m.arrive;e.mv=null;aiGoto(e,s)}},
+  dash:(e,m,dt)=>{if(e.mv&&e.mv.blocked)return;if(!e.mv){const tg=m.aim==='forward'?{x:e.x+e.face*100,z:e.z}:m.aim==='predict'?{x:p.x+p.vx*.3,z:p.z+p.vz*.3}:{x:p.x,z:p.z};
+      const dx=tg.x-e.x,dz=tg.z-e.z,d=Math.hypot(dx,dz)||1,s=aiSpd(e,m,300);e.mv={vx:dx/d*s,vz:dz/d*s*.7};if(dx)e.face=Math.sign(dx)}
+    const n=Math.max(1,Math.ceil(Math.hypot(e.mv.vx*dt,e.mv.vz*dt)/8));
+    for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
+      if(hit){sparks(e.x,e.z,e.y+10,10);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
+  leap:(e,m,dt)=>{if(!e.mv){const tg=aiAnchor(e,m.to||'player');e.mv={x0:e.x,z0:e.z,x1:tg.x,z1:tg.z,T:Math.max(.05,e.t),u:0}}
+    const L=e.mv;L.u=Math.min(1,L.u+dt/L.T);e.x=L.x0+(L.x1-L.x0)*L.u;e.z=L.z0+(L.z1-L.z0)*L.u;e.y=e.ty+4*(m.height??90)*L.u*(1-L.u);e.face=Math.sign(L.x1-L.x0)||e.face}};
+// ----- actions (single key; anything not listed is run as a level effect: set_flag, start_dialogue, bark {speaker,text}, ...)
+const AI_ACTS={
+  goto:(e,v)=>aiGoto(e,v), attack:(e,v)=>{if(Array.isArray(v))aiChoose(e,v);else aiStartAttack(e,v)},
+  set:(e,v)=>Object.assign(e.v,v), add:(e,v)=>{for(const k in v)e.v[k]=(e.v[k]??0)+v[k]},
+  say:(e,v)=>{e.say={s:v,t:1.4+String(v).length*.045}},
+  heal:(e,v)=>{e.hp=Math.min(e.max,e.hp+e.max*v)}, invulnerable:(e,v)=>{e.invuln=Math.max(e.invuln,v)},
+  cooldown:(e,v)=>{for(const k in v)e.cds[k]=v[k]}, face_player:(e,v)=>{e.face=Math.sign(p.x-e.x)||e.face},
+  aggro:(e,v)=>aiAggro(e), sparks:(e,v)=>sparks(e.x,e.z,e.y+20,v.n??v,v.color),
+  teleport:(e,v)=>{const a=aiAnchor(e,v.to||v);if(!a)return;sparks(e.x,e.z,e.y+20,10,'#b48cff');e.x=a.x;e.z=a.z;aiClamp(e);sparks(e.x,e.z,e.y+20,10,'#b48cff');e.face=Math.sign(p.x-e.x)||e.face},
+  push_player:(e,v)=>{const dir=Math.sign(p.x-e.x)||1;p.kbx=dir*(v.x??v);p.kbz=Math.sign(p.z-e.z)*(v.z??0)},
+  hit:(e,v)=>aiHit(e,v,true),
+  projectile:(e,v)=>aiShoot(e,v), zone:(e,v)=>aiZone(e,v), spawn:(e,v)=>aiSpawn(e,v),
+  die:(e,v)=>{e.hp=0;killEnemy(e)}};
+function aiDo(e,list){if(!list)return;for(const a of (Array.isArray(list)?list:[list])){if(e.dead&&!e.dying)return;if(a.if&&!aiCond(e,a.if))continue;
+  for(const k of Object.keys(a)){if(k==='if')continue;const v=a[k];
+    if(k==='bark'&&typeof v==='string'){AI_ACTS.say(e,v);continue}const f=AI_ACTS[k];if(f)f(e,v);else runEffects([{[k]:v}],null)}}}
+// ----- hits on the player
+function aiHit(e,h,force){const reach=h.reach??38,depth=h.depth??18,hgt=h.height??50;const mult=(h.multiplier??1);
+  const ok=h.shape==='around'?(aiDist(e)<=reach&&Math.abs(p.y-e.y)<hgt):h.shape==='contact'?(Math.abs(p.x-e.x)<reach&&Math.abs(p.z-e.z)<depth&&Math.abs(p.y+30-e.y)<hgt):
+    ((p.x-e.x)*e.face>-10&&(p.x-e.x)*e.face<reach&&Math.abs(p.z-e.z)<depth&&p.y+38-e.y<hgt);
+  if(!ok)return false;const hp0=p.hp,inv=p.inv>0||(p.dash&&p.dash.inv>0);hurtPlayer(e,mult);
+  if(!inv&&p.hp<hp0){if(h.knockback!=null)p.kbx=(Math.sign(p.x-e.x)||1)*h.knockback;aiFire(e,'hit_player',{attack:e.atkId})}else if(inv)aiFire(e,'player_evaded',{attack:e.atkId});return true}
+// projectiles: {speed, multiplier, aim: player|forward|predict, count, spread (deg), radius, life, height, color, arc}
+function aiShoot(e,v){const n=v.count??1,spread=(v.spread??0)*Math.PI/180;const tg=v.aim==='forward'?{x:e.x+e.face*100,z:e.z}:v.aim==='predict'?{x:p.x+p.vx*.35,z:p.z+p.vz*.35}:{x:p.x,z:p.z};
+  const base=Math.atan2((tg.z-e.z)/.7,tg.x-e.x),sp=v.speed??260;if(tg.x!==e.x)e.face=Math.sign(tg.x-e.x);
+  for(let i=0;i<n;i++){const a=base+(n>1?(i/(n-1)-.5)*spread:0);aiShots().push({x:e.x+e.face*14,z:e.z,y:e.y,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp*.7,r:v.radius??7,mult:v.multiplier??1,
+    life:v.life??2.5,owner:e,col:v.color||'#ffb040',arc:v.arc||0,vy:v.arc?v.arc:0,t:0,cover:v.ignores_cover!==true})}}
+function aiZone(e,v){const a=aiAnchor(e,v.at||'player')||{x:p.x,z:p.z};const n=v.count??1;
+  for(let i=0;i<n;i++){const ox=n>1?(i-(n-1)/2)*(v.gap??70):0;aiZones().push({x:a.x+ox,z:a.z,r:v.radius??48,delay:v.delay??.8,dur:v.duration??.15,mult:v.multiplier??1,owner:e,t:0,done:false,
+    jumpable:v.jumpable!==false,col:v.color||'#ff6040',grow:!!v.ring,tick:v.tick||0,tickT:0})}}
+function aiSpawn(e,v){const n=v.count??1,cap=v.max_alive??99,en=S.enc&&S.enc.room===rk?S.enc:null;
+  for(let i=0;i<n;i++){if((room.enemies||[]).filter(o=>!o.dead&&o.k===v.enemy_type).length>=cap)break;
+    const a=aiAnchor(e,v.at||'self')||{x:e.x,z:e.z};const m={id:null,k:v.enemy_type,x:a.x+(Math.random()-.5)*(v.spread??60),z:a.z+(Math.random()-.5)*(v.spread??60)*.4,x0:30,x1:room.w-30,summoned:true};
+    initEnemy(m,{ai:v.ai,stats:v.stats,start_state:v.start_state});aiClamp(m);sparks(m.x,m.z,m.y+10,12,'#b48cff');
+    if(m.ai)aiAggro(m,(v.delay??.6)+i*(v.stagger??.4));room.enemies.push(m);if(en)en.mobs.push(m)}}
+// ----- hooks from the combat code
+function aiHurt(e,d){if(!e.ai)return;e.lastHurt=t;e.hits++;if(!e.aggro)aiAggro(e);aiFire(e,'hurt',{damage:d});for(const o of aiAllies(e))if(o.ai&&Math.hypot(o.x-e.x,o.z-e.z)<300)aiFire(o,'ally_hurt')}
+function aiStagger(e,s){const def=e.ai,st=def.stagger,a=e.ph&&def.attacks[e.atkId],P=a&&a[e.ph];
+  if(e.staggerImm>0||(st.immune_states||[]).includes(e.st)&&!e.ph||(P&&(P.super_armor||P.stagger_immune))||((st.immune_phases||[]).includes(e.ph))||(def.phases[e.phase]||{}).stagger_immune)return false;
+  const dur=s*(1-(st.resist||0));if(dur<=0)return false;aiGoto(e,st.state);e.t=dur;e.staggerImm=dur+(st.cooldown_s||0);aiFire(e,'staggered');return true}
+function aiOnDeath(e){if(!e.ai||e.deathFired)return;e.deathFired=1;e.dying=1;aiFire(e,'death');e.dying=0;for(const o of aiAllies(e))if(o.ai)aiFire(o,'ally_died',{who:e.k})}
+function aiClamp(e){const[z0,z1]=zr();e.x=Math.max(e.x0??30,Math.min(e.x1??room.w-30,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
+// ----- per-frame update for one AI enemy
+function updAI(e,dt){
+  if(e.dead){e.deadT+=dt;if(e.fly)e.y=Math.max(6,e.y-140*dt);if(e.say&&(e.say.t-=dt)<=0)e.say=null;return}
+  const def=e.ai;e.t-=dt;e.stT+=dt;e.flash-=dt;if(e.invuln>0)e.invuln-=dt;if(e.staggerImm>0)e.staggerImm-=dt;if(e.aggro)e.aggroT+=dt;
+  for(const k in e.cds)if(e.cds[k]>0)e.cds[k]-=dt;for(const k in e.rcd)if(e.rcd[k]>0)e.rcd[k]-=dt;if(e.say&&(e.say.t-=dt)<=0)e.say=null;
+  if(e.kb){aiMoveBy(e,e.kb*dt*(def.knockback_scale??1),0);e.kb*=Math.pow(.01,dt);if(Math.abs(e.kb)<6)e.kb=0}
+  const dist=aiDist(e);
+  if(!e.aggro&&dist<def.senses.aggro_px&&p.y<def.senses.ignore_above)aiAggro(e);
+  if(e.aggro&&def.senses.leash_px&&Math.hypot(e.x-e.home.x,e.z-e.home.z)>def.senses.leash_px&&!e.ph){e.aggro=false;aiGoto(e,def.leash_state||def.start)}
+  aiPhases(e);if(e.dead)return;aiFire(e,'tick');if(e.dead)return;
+  if(e.ph){const a=def.attacks[e.atkId],P=a[e.ph];if(P.face!==false&&e.ph==='tell')e.face=Math.sign(p.x-e.x)||e.face;
+    const mt=P.move&&AI_MOVES[P.move.type];if(mt)mt(e,P.move,dt);if(!e.ph||!e.atkId)return endUpd(e,dt);
+    if(e.ph==='active'){const hits=P.events||(P.hit?[{at:0,...P.hit}]:[]);
+      hits.forEach((h,i)=>{if(e.fired[i]||e.stT<(h.at||0))return;if(h.shape==='contact'&&!(h.once===false)){if(aiHit(e,h))e.fired[i]=1;return}e.fired[i]=1;if(h.do)aiDo(e,h.do);if(h.multiplier!=null)aiHit(e,h)});}
+    if(e.ph&&e.t<=0)aiNextPhase(e)}
+  else{const St=def.states[e.st]||{};const mv=St.move||{type:'hold'};
+    if(mv.face!==false&&mv.type!=='wander'&&e.aggro)e.face=Math.sign(p.x-e.x)||e.face;else if(mv.type==='wander'&&e.mv)e.face=Math.sign(e.mv.x-e.x)||e.face;
+    (AI_MOVES[mv.type]||AI_MOVES.hold)(e,mv,dt);
+    let moved=false;for(const tr of St.exit_if||[])if(aiCond(e,tr.if)){aiGoto(e,tr.to);moved=true;break}
+    if(!moved&&e.t<=0){const nx=St.then;let to=nx;if(Array.isArray(nx)){to=null;for(const tr of nx)if(aiCond(e,tr.if)){to=tr.to;break}}
+      if(to==null&&e.st===def.stagger.state)to=def.stagger.resume||def.engage||def.start;if(to==null)to=e.aggro?(def.engage&&def.engage!==e.st?def.engage:'@attack'):e.st;aiGoto(e,to)}}
+  endUpd(e,dt)}
+function endUpd(e,dt){const def=e.ai;if(!(e.mv&&e.mv.u!=null)){const cur=e.ph?def.attacks[e.atkId][e.ph]:def.states[e.st],ty=e.fly&&cur&&cur.y!=null?cur.y:e.ty;e.y+=(ty-e.y)*Math.min(1,dt*6)}
+  aiClamp(e);
+  // Precognition reads e.intent {kind, tell_in, eta}
+  if(e.ph==='tell')e.intent={kind:e.atkId,tell_in:0,eta:e.t};
+  else if(!e.ph&&e.aggro&&e.st!==def.stagger.state&&isFinite(e.t)){const nx=(def.states[e.st]||{}).then;const goesAtk=nx==null&&(!def.engage||def.engage===e.st)||nx==='@attack'||(Array.isArray(nx)&&nx.some(x=>x.to==='@attack'||String(x.to).startsWith('attack:')))||String(nx).startsWith('attack:');
+    e.intent=goesAtk?{kind:'attack',tell_in:Math.max(0,e.t),eta:Math.max(0,e.t)+.6}:null}else e.intent=null}
+// ----- projectiles and ground zones (room-scoped)
+function updAIWorld(dt){
+  for(const s of aiShots()){s.t+=dt;s.life-=dt;s.x+=s.vx*dt;s.z+=s.vz*dt;if(s.arc){s.vy-=900*dt;s.y=Math.max(0,s.y+s.vy*dt);if(s.y<=0)s.life=0}
+    const cov=s.cover&&solids().find(b=>b.blocksDrone&&s.y<b.h+4&&s.x>b.x&&s.x<b.x+b.w&&s.z>b.z&&s.z<b.z+b.d);
+    if(cov){s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(s.owner&&!s.owner.dead)aiFire(s.owner,'shot_blocked');continue}
+    if(Math.abs(p.x-s.x)<s.r+FW&&Math.abs(p.z-s.z)<s.r*.7+FD+4&&Math.abs(p.y+32-s.y)<s.r+30){const hp0=p.hp;hurtPlayer(s.owner,s.mult);s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(p.hp<hp0&&s.owner&&!s.owner.dead)aiFire(s.owner,'hit_player',{attack:'projectile'})}
+    if(s.x<0||s.x>room.w)s.life=0}
+  room.aiShots=aiShots().filter(s=>s.life>0);
+  for(const z of aiZones()){z.t+=dt;if(z.t<z.delay)continue;
+    const inR=Math.hypot(p.x-z.x,(p.z-z.z)/.6)<=z.r&&(!z.jumpable||p.y-groundAt(p.x,p.z,p.y+1)<10);
+    if(!z.done&&inR){hurtPlayer(z.owner,z.mult);if(!z.tick)z.done=true}
+    if(!z.fx){z.fx=1;sparks(z.x,z.z,4,14,z.col)}if(z.tick&&(z.tickT+=dt)>=z.tick){z.tickT=0;z.done=false}if(!z.tick&&!inR)z.done=true}
+  room.aiZones=aiZones().filter(z=>z.t<z.delay+z.dur)}
+// ----- player actions broadcast to AI enemies (edge-detected once per frame)
+const AIP={atk:false,dash:false,cast:false,air:false};
+function aiPlayerEvents(){const now={atk:!!p.atk,dash:!!p.dash,cast:!!p.cast,air:!p.on},evs=[];
+  if(now.atk&&!AIP.atk)evs.push('player_attack');if(now.dash&&!AIP.dash)evs.push('player_dash');if(now.cast&&!AIP.cast)evs.push('player_cast');if(now.air&&!AIP.air)evs.push('player_jump');
+  Object.assign(AIP,now);if(!evs.length)return;
+  for(const e of room.enemies||[])if(e.ai&&!e.dead&&e.aggro&&aiDist(e)<=(e.ai.senses.react_px??e.ai.senses.aggro_px))for(const ev of evs)aiFire(e,ev)}
+// ----- encounters: deferred waves ("when"), encounter reactions, boss bar
+function encCond(en,c){if(!c)return true;if(Array.isArray(c))return c.every(x=>encCond(en,x));const[k,v]=Object.entries(c)[0];const alive=en.mobs.filter(e=>!e.dead);
+  switch(k){case'alive_lte':return alive.length<=v;case'elapsed_gte':return en.t>=v;case'wave_cleared':return (en.waveMobs[v]||[]).every(e=>e.dead)&&en.spawned[v];
+    case'boss_hp_below':{const b=en.mobs.find(e=>e.boss);return!!b&&(b.dead||b.hp<b.max*v)}case'all':return v.every(x=>encCond(en,x));case'any':return v.some(x=>encCond(en,x));case'not':return!encCond(en,v)}
+  return cond(c)}
+function encSpawnWave(en,wi){if(en.spawned[wi])return;en.spawned[wi]=1;const w=en.waves[wi];en.waveMobs[wi]=[];let i=w.when?0:en.idx;
+  for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e,s);
+    if(e.ai)aiAggro(e,(s.delay??(w.when?.6:1.3))+i*(w.stagger??1.2));else{e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1}
+    sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);en.waveMobs[wi].push(e);i++}
+  if(!w.when)en.idx=i;encFire(en,'wave',wi)}
+function encFire(en,ev,arg){for(const[i,r]of (en.reactions||[]).entries()){if(r.on!==ev||(r.wave!=null&&r.wave!==arg))continue;if(r.once!==false&&en.rfired[i])continue;if(!encCond(en,r.if))continue;en.rfired[i]=1;
+  for(const a of r.do||[]){const[k,v]=Object.entries(a)[0];if(k==='spawn_wave')encSpawnWave(en,v);else runEffects([a],en.trig)}}}
+function updEncounterAI(dt){const en=S.enc;if(!en||en.room!==rk||!en.waveMobs)return;en.t+=dt;
+  en.waves.forEach((w,i)=>{if(!en.spawned[i]&&w.when&&encCond(en,w.when))encSpawnWave(en,i)});encFire(en,'tick');
+  for(const e of en.mobs)if(e.dead&&!e.encDeath){e.encDeath=1;encFire(en,'enemy_died',e.k)}}
+function encPending(en){return !!en.waveMobs&&en.waves.some((w,i)=>!en.spawned[i]&&!w.manual)}
+function drawBossBar(){const en=S.enc;if(!en||en.room!==rk)return;const b=(en.mobs||[]).find(e=>e.boss&&!(e.dead&&e.deadT>1.5));if(!b)return;
+  const w=420,x=W/2-w/2,y=128,f=Math.max(0,b.hp)/b.max;ctx.fillStyle='rgba(12,9,18,.82)';ctx.fillRect(x-10,y-24,w+20,42);
+  ctx.font='700 15px Oswald, sans-serif';ctx.textAlign='center';ctx.fillStyle='#efe6dc';ctx.fillText((b.boss.name||ENEMIES[b.k].name).toUpperCase(),W/2,y-6);
+  ctx.fillStyle='#2a1f30';ctx.fillRect(x,y,w,9);ctx.fillStyle=b.invuln>0?'#a89aa8':'#c0503c';ctx.fillRect(x,y,w*f,9);
+  ctx.fillStyle='#efe6dc';for(const P of b.ai.phases){const m=P.when&&P.when.hp_below;if(m)ctx.fillRect(x+w*m-1,y-2,2,13)}}
+// ----- placeholder rendering for AI enemies (look.render in the enemy file); kind "drone" reuses the drone sprite
+function drawAI(e){const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph==='tell',act=e.ph==='active';
+  if(R.kind==='drone'){const s0=e.state;e.state=tell?'windup':act?'charge':e.st===e.ai.stagger.state?'stall':'hover';const sc=room.enemyScale;if(R.scale)room.enemyScale=(sc??1)*R.scale;try{drawDrone(e)}finally{room.enemyScale=sc;e.state=s0}aiDrawExtras(e,R);return}
+  const X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty),h=R.h??62,w=R.w??26,col=R.color||'#5a4a60',acc=R.accent||'#d0703c';ctx.save();
+  if(e.dead){ctx.globalAlpha=Math.max(0,1-(e.deadT-.8));ctx.translate(X,Y);ctx.rotate(Math.min(1.4,e.deadT*3)*-e.face);ctx.translate(-X,-Y)}
+  const sh=tell?(Math.random()-.5)*3:0,lean=act?e.face*6:e.st===e.ai.stagger.state?-e.face*5:0,bob=Math.sin(t*4+(e.seed||0))*1.5;
+  if(R.kind==='orb'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(X+sh,Y-h/2+bob,w/2,0,7);ctx.fill();ctx.fillStyle=tell?'#fff':acc;ctx.beginPath();ctx.arc(X+sh+e.face*w*.2,Y-h/2+bob,w*.16,0,7);ctx.fill()}
+  else{ // figure / brute: legs, torso, head, a striking arm
+    ctx.fillStyle=col;ctx.fillRect(X-w*.35+sh,Y-h*.42,w*.28,h*.42);ctx.fillRect(X+w*.07+sh,Y-h*.42,w*.28,h*.42);
+    ctx.beginPath();ctx.moveTo(X-w/2+sh+lean,Y-h*.4);ctx.lineTo(X+w/2+sh+lean,Y-h*.4);ctx.lineTo(X+w*.42+sh+lean*1.4,Y-h*.86);ctx.lineTo(X-w*.42+sh+lean*1.4,Y-h*.86);ctx.fill();
+    ctx.beginPath();ctx.arc(X+sh+lean*1.6,Y-h*.86-w*.26,w*.26,0,7);ctx.fill();
+    ctx.fillStyle=tell?'#fff':acc;ctx.fillRect(X+sh+lean*1.6+e.face*w*.1-2,Y-h*.86-w*.3,4,3);
+    const ax=X+sh+lean+e.face*w*.4,ay=Y-h*.72,reach=act?(R.reach??34):tell?-6:6;ctx.strokeStyle=col;ctx.lineWidth=Math.max(4,w*.22);ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+e.face*reach,ay+(act?2:10));ctx.stroke();if(act){ctx.fillStyle=acc;ctx.beginPath();ctx.arc(ax+e.face*reach,ay+2,w*.16,0,7);ctx.fill()}}
+  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6;ctx.fillStyle='#fff';ctx.fillRect(X-w/2-2,Y-h-6,w+4,h+6);ctx.globalCompositeOperation='source-over'}
+  ctx.restore();ctx.globalAlpha=1;aiDrawExtras(e,R)}
+function aiDrawExtras(e,R){const X=e.x,Y=sy(e.z,R.kind==='drone'||e.fly?e.y:e.y-e.ty),h=R.kind==='drone'?40:(R.h??62);if(e.dead){if(e.say)aiSay(X,Y,h,e.say.s);return}
+  if(e.ph==='tell'&&(R.tell_mark!==false)){ctx.fillStyle=Math.floor(t*12)%2?'#ffd060':'#ff7040';ctx.font='700 18px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('!',X,Y-h-10)}
+  if(e.invuln>0){ctx.strokeStyle='rgba(180,140,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y-h/2,(R.w??26)*.9,h*.6,0,0,7);ctx.stroke()}
+  if(!e.boss&&e.hp<e.max&&R.kind!=='drone'){const w=40;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-h-8,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-h-7,w*Math.max(0,e.hp)/e.max,4)}
+  if(e.say)aiSay(X,Y,h,e.say.s)}
+function aiSay(X,Y,h,s){ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='center';const tw=ctx.measureText(s).width+14;ctx.fillStyle='rgba(12,9,18,.85)';ctx.fillRect(X-tw/2,Y-h-40,tw,22);ctx.fillStyle='#efe6dc';ctx.fillText(s,X,Y-h-24)}
+function drawAIZones(){for(const z of aiZones()){const Y=sy(z.z,0),u=Math.min(1,z.t/z.delay),live=z.t>=z.delay;ctx.save();
+  ctx.strokeStyle=z.col;ctx.globalAlpha=live?.9:.55;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(z.x,Y,z.r,z.r*.6*.7,0,0,7);ctx.stroke();
+  ctx.fillStyle=z.col;ctx.globalAlpha=live?.45:.22;ctx.beginPath();ctx.ellipse(z.x,Y,z.r*(z.grow?u:1)*(live?1:u),z.r*.6*.7*(live?1:u),0,0,7);ctx.fill();ctx.restore()}}
+function drawAIShot(s){const Y=sy(s.z,s.y);ctx.save();ctx.fillStyle=s.col;ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(s.x,Y,s.r+3,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(s.x,Y,s.r*.55,0,7);ctx.fill();ctx.restore();
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(s.x,sy(s.z,0),s.r,2.5,0,0,7);ctx.fill()}
 function step(dt){
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(pressed.utility&&!S.invOpen&&!S.run){contextUtility();pressed.utility=false;if(S.utilityModal){pressed={};return}}
@@ -3736,7 +3992,7 @@ function step(dt){
   if(p.pose){p.pose.t+=dt;const hospital=META.rose_hospital,oneShot=!p.pose.hold&&heroSpriteKey()==='rose_hospital'&&['lockpick_recover','take_vial'].includes(p.pose.n);
     if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
     else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
-  for(const e of room.enemies||[])updDrone(e,dt);
+  aiPlayerEvents();for(const e of [...(room.enemies||[])])if(e.ai)updAI(e,dt);else updDrone(e,dt);updAIWorld(dt);updEncounterAI(dt);
   updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
   for(const n of npcsHere())if(n.ambientSmoke){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
@@ -4273,6 +4529,7 @@ function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.h
   if(!cine){const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
   for(const k in ROOMS){const[a,b]=gk(k);const x=mx+a*26,y=my+(b-minB)*22;ctx.fillStyle=S.visited[k]?(k===rk?'#d0703c':'#6b5a6e'):'rgba(255,255,255,.06)';ctx.fillRect(x,y,22,18);if(k===LEVELS[LEVEL].goal){ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+11,y+9,3,0,7);ctx.fill()}}}
+  if(!cine)drawBossBar();
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
@@ -4301,12 +4558,14 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  if(room.aiZones&&room.aiZones.length)drawAIZones();
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf,h:0,f:()=>drawProp(P)});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
-  for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>drawDrone(e)})}
+  for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
+  for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
   for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
@@ -4372,7 +4631,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);

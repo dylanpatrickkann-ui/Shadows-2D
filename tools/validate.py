@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from schemas import SCHEMAS  # noqa: E402
+from ai_checks import ai_checks  # noqa: E402
 from collections import defaultdict
 from pathlib import Path
 
@@ -37,6 +38,7 @@ TYPES = {  # suffix -> (type name, required fields)
     "char": ("character", ["id", "name", "class", "base", "stats", "sprites"]),
     "npc": ("npc", ["id", "name", "sprites"]),
     "enemy": ("enemy", ["id", "name", "stats", "behaviour", "sprites"]),
+    "ai": ("ai_module", ["id", "format"]),
     "item": ("item", ["id", "name", "kind", "description"]),
     "ability": ("ability", ["id", "name", "owner", "tier", "cost"]),
     "tree": ("tree", ["id", "name", "owner", "family", "nodes"]),
@@ -649,6 +651,7 @@ def main():
     ce += hero_seating_checks(docs)
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
+    ce += ai_checks(docs)
     me, mw = motion_perception_checks(docs)
     errors += ce + me
     warnings += cw + mw

@@ -1,0 +1,19 @@
+{
+  "id": "construct_gunner",
+  "name": "Construct gunner",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "Placeholder (code-drawn figure). Grey plating, amber eye.",
+  "lore": "Placeholder test enemy for the AI system; not canon.",
+  "stats": { "hp": 100, "attack": 16, "armor": 8, "pierce": 0, "move_speed": 1.0 },
+  "flies": false,
+  "behaviour": {
+    "summary": "Keeps its distance and fires bolts; backs off when rushed, repositions when you use cover.",
+    "weak_to": [], "resists": []
+  },
+  "ai": { "use": ["ranged_shooter"] },
+  "render": { "kind": "figure", "color": "#5d6670", "accent": "#ffb040", "w": 24, "h": 60 },
+  "rewards": { "marks": 0, "items": [], "xp": 0 },
+  "sprites": { "atlas": "code", "frames": [], "todo": ["sheet: idle, walk, tell, shoot, recover, hurt, defeat"] }
+}

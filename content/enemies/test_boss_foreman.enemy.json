@@ -1,0 +1,111 @@
+{
+  "id": "test_boss_foreman",
+  "name": "The Foreman (test boss)",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "Placeholder (code-drawn brute), about 1.4x Evan's height.",
+  "lore": "Placeholder boss that exercises every part of the AI system. Not canon; lines are placeholders.",
+  "stats": { "hp": 900, "attack": 24, "armor": 14, "pierce": 0, "move_speed": 1.0 },
+  "flies": false,
+  "behaviour": {
+    "summary": "Three phases. Slams, shockwaves you can jump, bull rushes that stick in cover, bolts at anyone up on the crates. Summons drones at 60%, speeds up at 30%. The breaker switch overloads him.",
+    "weak_to": [], "resists": []
+  },
+  "ai": {
+    "use": ["boss_rules"],
+    "center_y": 46,
+    "start": "idle",
+    "engage": "stalk",
+    "fallback": "stalk",
+    "states": {
+      "idle": { "move": { "type": "hold" } },
+      "stalk": { "move": { "type": "approach", "range": 60, "speed": 70 }, "duration": [0.7, 1.3] },
+      "stuck": { "move": { "type": "hold" }, "duration": 2.2, "anim": "stagger",
+                 "on_enter": [ { "bark": "Rrgh! Stuck!" }, { "set": { "armor_mult": 0.5 } } ],
+                 "on_exit": [ { "set": { "armor_mult": 1 } } ] },
+      "overloaded": { "move": { "type": "hold" }, "duration": 3.5, "anim": "stagger",
+                      "on_enter": [ { "bark": "Power-- surge--" }, { "set": { "armor_mult": 0 } }, { "sparks": { "n": 24, "color": "#9fd0ff" } } ],
+                      "on_exit": [ { "set": { "armor_mult": 1 } } ] },
+      "roar": { "move": { "type": "hold" }, "duration": 1.4,
+                "on_enter": [ { "bark": "Get in here, all of you!" },
+                              { "spawn": { "enemy_type": "construct_drone_swarm", "count": 2, "at": "anchor:gantry", "spread": 160, "max_alive": 3 } } ] }
+    },
+    "attacks": {
+      "slam": {
+        "range": [0, 74], "weight": 3, "cooldown": 1.2,
+        "tell": { "duration": 0.7 },
+        "active": { "duration": 0.2, "hit": { "multiplier": 1.3, "reach": 72, "depth": 26, "knockback": 300 } },
+        "recover": { "duration": 0.9 }
+      },
+      "shockwave": {
+        "range": [0, 260], "weight": 2, "cooldown": 5,
+        "tell": { "duration": 0.9 },
+        "active": { "duration": 0.1, "events": [ { "at": 0, "do": [ { "zone": { "at": "self", "radius": 130, "ring": true, "delay": 0.45, "multiplier": 1.0, "jumpable": true } } ] } ] },
+        "recover": { "duration": 0.8 }
+      },
+      "bull_rush": {
+        "range": [150, 700], "weight": 2, "cooldown": 6,
+        "tell": { "duration": 0.9 },
+        "active": { "duration": 1.0, "super_armor": true, "move": { "type": "dash", "speed": 420, "on_blocked": "stuck" },
+                    "hit": { "shape": "contact", "multiplier": 1.4, "reach": 40, "depth": 24 } },
+        "recover": { "duration": 0.7 }
+      },
+      "bolt_toss": {
+        "if": { "any": [ { "player_elevated": true }, { "player_beyond": 320 } ] },
+        "weight": 4, "cooldown": 2.5,
+        "tell": { "duration": 0.5 },
+        "active": { "duration": 0.1, "events": [ { "at": 0, "do": [ { "projectile": { "speed": 300, "multiplier": 0.8, "radius": 9 } } ] } ] },
+        "recover": { "duration": 0.5 }
+      },
+      "volley": {
+        "range": [120, 700], "weight": 2, "cooldown": 7,
+        "tell": { "duration": 0.8 },
+        "active": { "duration": 0.1, "events": [ { "at": 0, "do": [ { "projectile": { "speed": 260, "multiplier": 0.7, "count": 5, "spread": 50 } } ] } ] },
+        "recover": { "duration": 0.9 }
+      },
+      "leap_slam": {
+        "range": [110, 600], "weight": 3, "cooldown": 5,
+        "tell": { "duration": 0.6 },
+        "active": { "duration": 0.7, "super_armor": true, "move": { "type": "leap", "to": "player", "height": 110 },
+                    "on_end": [ { "zone": { "at": "self", "radius": 95, "delay": 0.05, "duration": 0.15, "multiplier": 1.2 } } ] },
+        "recover": { "duration": 1.1 }
+      },
+      "sweep": {
+        "weight": 0, "cooldown": 4,
+        "tell": { "duration": 0.35 },
+        "active": { "duration": 0.15, "hit": { "shape": "around", "multiplier": 0.9, "reach": 90, "knockback": 260 } },
+        "recover": { "duration": 0.6 }
+      },
+      "quake": {
+        "weight": 0, "cooldown": 5,
+        "tell": { "duration": 0.6 },
+        "active": { "duration": 0.1, "events": [ { "at": 0, "do": [ { "zone": { "at": "player", "radius": 70, "delay": 0.6, "multiplier": 0.6, "jumpable": false } } ] } ] },
+        "recover": { "duration": 0.6 }
+      }
+    },
+    "phases": [
+      { "id": "p1", "attacks": ["slam", "shockwave", "bull_rush", "bolt_toss"] },
+      { "id": "p2", "when": { "hp_below": 0.6 }, "invulnerable": 1.4, "goto": "roar",
+        "attacks": ["slam", "shockwave", "bull_rush", "bolt_toss", "volley"] },
+      { "id": "p3", "when": { "hp_below": 0.3 }, "invulnerable": 1.0, "set": { "speed_mult": 1.25, "damage_mult": 1.15 },
+        "on_enter": [ { "bark": "Enough!" } ],
+        "attacks": ["slam", "shockwave", "leap_slam", "bolt_toss", "volley"],
+        "weights": { "leap_slam": 4, "slam": 2 } }
+    ],
+    "reactions": [
+      { "on": "player_dash", "if": { "all": [ { "player_within": 120 }, { "attacking": false }, { "not": { "state": "stuck" } }, { "not": { "state": "overloaded" } } ] },
+        "chance": 0.5, "cooldown": 4, "do": [ { "attack": "sweep" } ] },
+      { "on": "tick", "if": { "all": [ { "player_elevated": true }, { "attacking": false }, { "not": { "state": "stuck" } }, { "not": { "state": "overloaded" } } ] },
+        "cooldown": 5, "do": [ { "attack": "quake" } ] },
+      { "on": "tick", "if": { "flag": "test_ai_power_cut" },
+        "do": [ { "clear_flag": "test_ai_power_cut" }, { "goto": "overloaded" } ] },
+      { "on": "blocked", "do": [ { "sparks": { "n": 16 } } ] },
+      { "on": "death", "do": [ { "bark": "Shift's... over..." } ] }
+    ]
+  },
+  "render": { "kind": "brute", "color": "#6a4a3a", "accent": "#ffb040", "w": 44, "h": 92, "reach": 48 },
+  "rewards": { "marks": 0, "items": [], "xp": 0 },
+  "sprites": { "atlas": "code", "frames": [], "todo": ["boss sheet: idle, walk, slam, stomp, rush, leap, stuck, overload, hurt, defeat"] },
+  "_notes": "All numbers DRAFT placeholders for testing the system. Real bosses copy this shape (phases + reactions) with their own attacks."
+}

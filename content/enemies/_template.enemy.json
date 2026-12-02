@@ -1,5 +1,5 @@
 {
-  "_notes": "ChatGPT fills name, look, behaviour and lore. Claude fills stats from the curve (design/rules/combat.md).",
+  "_notes": "ChatGPT fills name, look, behaviour and lore. Claude fills stats from the curve (design/rules/combat.md). For data-driven AI add \"ai\" (design/rules/enemy-ai.md): reuse modules from content/ai/ with \"use\", then override; Claude sets the numbers.",
   "id": "__ID__",
   "name": "__NAME__",
   "family": "TODO: construct | human | horror | beast",
@@ -53,5 +53,19 @@
     "todo": [
       "sheet: idle, move, tell, attack, recover, hurt, defeat"
     ]
+  },
+  "ai": {
+    "use": [
+      "melee_brawler"
+    ],
+    "_notes": "Optional. Without \"ai\" the enemy runs the legacy drone code. Override states/attacks/reactions/phases here."
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#4a3f52",
+    "accent": "#c9a27a",
+    "w": 26,
+    "h": 64,
+    "_notes": "Placeholder look until a sheet exists: figure | brute | orb | drone (drone needs flies: true)."
   }
 }

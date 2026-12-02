@@ -40,6 +40,12 @@ Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 192 px · class Resi
 - Safe locations for respec, KO/absent-member XP, revival, Time/Sketch trees, ranks, status resistance formulas.
 - Prologue (`PARTY`) is still engine code, so it isn't in the campaign file.
 
+## Enemy AI (2026-12-02, `enemy-ai.md`)
+- Example enemies (`street_thug`, `construct_gunner`, `construct_drone_swarm`, `test_boss_foreman`) and all module
+  numbers are placeholders; there is no enemy stat curve yet.
+- Boss anti-stunlock draft: `boss_rules` (stagger × 0.5, 4 s immunity). Confirm or replace.
+- Should `construct_drone` move onto the AI system? Behaviour can be matched; its v4 probes would need rewriting.
+
 ## Still open from the spec (§9)
 Combat entry/exit incl. hazards · recovery, checkpoints, death · recruitment levels · toggle/utility bindings ·
 damage types, knife scaling, ranged pierce, hit/crit/dodge order · stagger durations, boss rules · Sanity regen,
