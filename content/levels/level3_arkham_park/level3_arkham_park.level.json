@@ -819,7 +819,41 @@
         },
         "outside_fill": "#100e10"
       },
-      "lighting": "Dim interior, weak amber lighting.",
+      "lighting": {
+        "ambient": "#d6cfca",
+        "sources": [
+          {
+            "id": "tim_work_lamp",
+            "at": {
+              "x": 174,
+              "y": 100,
+              "h": 52
+            },
+            "radius": 57,
+            "color": "#ffc178",
+            "intensity": 0.45,
+            "glow": 0.33,
+            "flicker": {
+              "amount": 0.17,
+              "speed": 3.5,
+              "seed": 2.3
+            }
+          },
+          {
+            "id": "tim_window",
+            "at": {
+              "x": 218,
+              "y": 100,
+              "h": 59
+            },
+            "radius": 39,
+            "aspect": 0.84,
+            "color": "#9abada",
+            "intensity": 0.29,
+            "glow": 0
+          }
+        ]
+      },
       "spawns": {
         "arrival": {
           "x": 44,
@@ -827,7 +861,85 @@
         }
       },
       "background": [],
-      "props": [],
+      "props": [
+        {
+          "id": "tim_vinyl_chair",
+          "sprite": "tim_vinyl_chair",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 218,
+            "y": 125
+          },
+          "scale": 1,
+          "solid": false
+        },
+        {
+          "id": "tim_crate_table",
+          "sprite": "tim_crate_table",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 188,
+            "y": 124
+          },
+          "scale": 1,
+          "solid": false
+        },
+        {
+          "id": "tim_debris_newspapers",
+          "sprite": "debris_newspapers",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 203,
+            "y": 131
+          },
+          "scale": 0.55,
+          "solid": false
+        },
+        {
+          "id": "tim_debris_cans_bottle",
+          "sprite": "debris_cans_bottle",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 186,
+            "y": 129
+          },
+          "scale": 0.75,
+          "solid": false
+        },
+        {
+          "id": "tim_debris_carton",
+          "sprite": "debris_carton",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 80,
+            "y": 105
+          },
+          "scale": 0.64,
+          "solid": false
+        },
+        {
+          "id": "tim_debris_torn_packaging",
+          "sprite": "debris_torn_packaging",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 88,
+            "y": 107
+          },
+          "scale": 0.52,
+          "solid": false
+        },
+        {
+          "id": "tim_debris_bags",
+          "sprite": "debris_bags",
+          "atlas": "haven_kit_atlas",
+          "pos": {
+            "x": 232,
+            "y": 99
+          },
+          "scale": 0.76,
+          "solid": false
+        }
+      ],
       "exits": [
         {
           "id": "tim_stairs_down",
@@ -854,14 +966,16 @@
           "facing": "left",
           "anim": "idle",
           "dialogue": "l3_tim",
-          "notes": "Tim beside his worktable."
+          "notes": "Tim beside his worktable.",
+          "scale": 1.25
         }
       ],
       "notes": "Painted furnishings line the back wall. Entry at the left, Tim beside the worktable.",
       "painted": {
         "image": "art/rooms/arkham_park/tim_apartment.webp",
         "top": 0,
-        "height": 135
+        "height": 135,
+        "lighting": true
       },
       "style": {
         "d": "painted",
@@ -869,7 +983,8 @@
           0,
           0
         ]
-      }
+      },
+      "hero_scale": 1.25
     },
     {
       "id": "flyer_lane",
