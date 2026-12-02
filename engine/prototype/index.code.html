@@ -73,6 +73,7 @@ if(META.evan_alex_hospital)SPR.evan_alex_hospital=loadAtlas(META.evan_alex_hospi
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
+if(META.tim)NSH.tim=loadAtlas(META.tim,'@asset:art/atlases/prototype/tim_atlas.png');
 if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_atlas.png');
 if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png');
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
@@ -1201,7 +1202,7 @@ const EVX=loadAtlas({cell:112,cols:16,names:["jab1_0", "jab1_1", "jab1_2", "jab1
 const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
 const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=new Image();PIM.src='@asset:art/atlases/prototype/haven_props.png';
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt from the blond-fix sheet (outfit differs from evan_atlas)
-const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck',tim:'x3'/* stand-in until Tim's sheet exists */,
+const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck',
   arkham_merrit:'a0',arkham_nessa:'a1',arkham_venn:'a2',arkham_kit:'a3'};
 // 4-frame NPC sheets (codes a*): idle/talk/walk loops + gesture frames shown at the start of their lines
 const NPCGEST={a0:['gest1','gest2'],a1:['gest0','gest2','gest3'],a2:['gest2','gest1'],a3:['gest1','gest2','gest3']};

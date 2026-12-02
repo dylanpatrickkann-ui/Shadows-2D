@@ -800,104 +800,42 @@
       "id": "tim_apartment",
       "name": "Tim\u2019s apartment",
       "size": {
-        "w": 640,
-        "h": 360
+        "w": 240,
+        "h": 135
       },
       "floor": {
-        "top": 190,
-        "bottom": 340,
-        "tile": "haven_floor_01"
+        "top": 97,
+        "bottom": 130,
+        "walk_padding": 0
       },
-      "camera": "follow",
+      "camera": {
+        "mode": "fixed",
+        "zoom": 2.2,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 135
+        },
+        "outside_fill": "#100e10"
+      },
       "lighting": "Dim interior, weak amber lighting.",
       "spawns": {
         "arrival": {
-          "x": 70,
-          "y": 270
+          "x": 44,
+          "y": 111
         }
       },
-      "background": [
-        {
-          "sprite": "haven_tim_apartment_01",
-          "layer": -2,
-          "parallax": 1,
-          "repeat_x": false,
-          "notes": "Composed at runtime from recipe haven_tim_apartment_01 (haven_kit.json). Replaces todo_tim_apartment_backwall."
-        }
-      ],
-      "props": [
-        {
-          "pos": {
-            "x": 175,
-            "y": 205
-          },
-          "notes": "Was todo_arkham_worn_sofa. Stand-in: prop-board booth. ART: todo_arkham_worn_sofa. Now haven_ark_sofa_01 from the Arkham recovery sheets (2026-11-28): worn sofa (replaces the diner-booth stand-in).",
-          "sprite": "haven_ark_sofa_01",
-          "atlas": "haven_kit_atlas"
-        },
-        {
-          "sprite": "haven_ark_table_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 420,
-            "y": 210
-          },
-          "notes": "Was todo_arkham_clutter_table. Stand-in: crates. ART: todo_arkham_clutter_table. Now haven_ark_table_01 from the Arkham recovery sheets (2026-11-28): cluttered table (replaces the crates stand-in)."
-        },
-        {
-          "sprite": "haven_ark_chair_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 458,
-            "y": 214
-          },
-          "notes": "Set dressing from the Arkham recovery sheets (2026-11-28)."
-        },
-        {
-          "sprite": "haven_ark_armchair_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 95,
-            "y": 212
-          },
-          "notes": "Set dressing."
-        },
-        {
-          "sprite": "haven_ark_plant_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 262,
-            "y": 204
-          },
-          "notes": "Dead houseplant; set dressing."
-        },
-        {
-          "sprite": "haven_ark_radiator_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 560,
-            "y": 200
-          },
-          "notes": "Under the window; set dressing."
-        },
-        {
-          "sprite": "haven_ark_bin_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 610,
-            "y": 208
-          },
-          "notes": "Set dressing."
-        }
-      ],
+      "background": [],
+      "props": [],
       "exits": [
         {
           "id": "tim_stairs_down",
           "area": {
             "x": 0,
-            "y": 190,
-            "w": 40,
-            "h": 150
+            "y": 96,
+            "w": 25,
+            "h": 35
           },
           "to_room": "tower_lobby",
           "to_spawn": "from_tim",
@@ -910,23 +848,28 @@
           "id": "tim_dealer",
           "character": "tim",
           "pos": {
-            "x": 480,
-            "y": 270
+            "x": 170,
+            "y": 109
           },
           "facing": "left",
           "anim": "idle",
           "dialogue": "l3_tim",
-          "notes": "Existing Tim id. Sprite stand-in: npc cell x3 until Tim's sheet exists (appearance to confirm with author)."
+          "notes": "Tim beside his worktable."
         }
       ],
-      "grade": {
-        "saturate": 0.55,
-        "brightness": 0.58,
-        "tint": "#ffb066",
-        "tint_alpha": 0.09,
-        "notes": "Dim interior with weak amber light. Visual only."
+      "notes": "Painted furnishings line the back wall. Entry at the left, Tim beside the worktable.",
+      "painted": {
+        "image": "art/rooms/arkham_park/tim_apartment.webp",
+        "top": 0,
+        "height": 135
       },
-      "notes": "Recipe-drawn: todo_arkham_dim_window: the window is a wall item of haven_tim_apartment_01 (haven_ark_window_01)."
+      "style": {
+        "d": "painted",
+        "grid": [
+          0,
+          0
+        ]
+      }
     },
     {
       "id": "flyer_lane",
