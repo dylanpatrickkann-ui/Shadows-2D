@@ -32,6 +32,59 @@ def level_path(rel):
     return p
 
 
+def reconcile(new, old):
+    """Carry the on-disk representation into an edited document wherever the data did not change.
+
+    Browsers parse 90.0 as 90 and may reorder keys, so a naive save rewrites values nobody edited. Here a value that is
+    numerically equal to the one on disk keeps the disk type (90.0 stays 90.0), existing keys keep their order and new
+    keys go after them. Lists are matched by index; anything that really changed is taken from the edit.
+    """
+    if isinstance(new, dict) and isinstance(old, dict):
+        out = {k: reconcile(new[k], old[k]) for k in old if k in new}
+        out.update({k: v for k, v in new.items() if k not in old})
+        return out
+    if isinstance(new, list) and isinstance(old, list):
+        return [reconcile(n, old[i]) if i < len(old) else n for i, n in enumerate(new)]
+    if (isinstance(new, (int, float)) and isinstance(old, (int, float)) and not isinstance(new, bool)
+            and not isinstance(old, bool) and new == old):
+        return old
+    return new
+
+
+def same(a, b):
+    """Deep equality that also compares types and key order (so 1 != 1.0 and reordered keys count as a change)."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return list(a) == list(b) and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def file_style(raw):
+    """Indent width, ASCII escaping and trailing newline used by an existing JSON file."""
+    text = raw.decode('utf-8')
+    indent = None
+    for line in text.splitlines()[1:]:
+        stripped = line.lstrip(' ')
+        if stripped and len(stripped) != len(line):
+            indent = len(line) - len(stripped)
+            break
+    if indent is None and '\n' not in text.strip():
+        indent = None  # compact single-line file
+    elif indent is None:
+        indent = 2
+    ascii_only = all(ord(c) < 128 for c in text) and '\\u' in text
+    return {'indent': indent, 'ensure_ascii': ascii_only, 'newline': text.endswith('\n')}
+
+
+def serialize(doc, style):
+    out = json.dumps(doc, indent=style['indent'], ensure_ascii=style['ensure_ascii'],
+                     separators=None if style['indent'] is not None else (',', ':'))
+    return (out + ('\n' if style['newline'] else '')).encode('utf-8')
+
+
 def check_document(doc, previous):
     if not isinstance(doc, dict) or doc.get('id') != previous.get('id'):
         raise ValueError('The level id must stay unchanged.')
@@ -158,12 +211,17 @@ class Handler(BaseHTTPRequestHandler):
             p = level_path(req['path']); raw = p.read_bytes()
             if digest(raw) != req['revision']:
                 return self.send({'error': 'File changed on disk. Save an export, then reload before merging your edits.'}, 409)
-            check_document(req['document'], json.loads(raw))
-            report = validate_draft(str(p.relative_to(ROOT)), req['document'])
+            previous = json.loads(raw)
+            check_document(req['document'], previous)
+            document = reconcile(req['document'], previous)
+            if same(document, previous):
+                # Opening and saving without edits must not touch the file (no reformatting, no 90.0 -> 90).
+                return self.send({'revision': req['revision'], 'validation': 'No changes: file left untouched.', 'unchanged': True})
+            report = validate_draft(str(p.relative_to(ROOT)), document)
             # Check again after validation in case another process edited the file.
             if digest(p.read_bytes()) != req['revision']:
                 return self.send({'error': 'File changed during validation. Source unchanged.'}, 409)
-            data = (json.dumps(req['document'], indent=2, ensure_ascii=False) + '\n').encode()
+            data = serialize(document, file_style(raw))
             fd, temp = tempfile.mkstemp(prefix='.room-editor-', dir=p.parent)
             try:
                 with os.fdopen(fd, 'wb') as f:

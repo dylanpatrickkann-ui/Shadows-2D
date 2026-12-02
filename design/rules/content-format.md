@@ -29,7 +29,8 @@ zoom gives uneven pixel widths; the validator warns). F9 in game toggles the cam
 - NPCs can specify legacy atlas `sprite` and `idle_anim` keys, cycling `idle_lines`, `dance` or `shade` flags, and
   a `seated_pose` with `atlas` and `frame`. `elevation` raises their feet above the authored depth.
   `ambient_smoke` enables the existing smoke particles for that actor.
-  A prop can override its depth anchor with `depth_offset`.
+  A prop can override its depth anchor with `depth_offset`. `depth_offset` moves the art too; `sort_offset` (props and NPCs,
+  level units, default 0) changes only the paint order. The room editor's *Bring forward / Send back* writes `sort_offset`.
 - `intro_dialogue` opens a dialogue graph on first room entry. A dialogue node can mix ordinary strings with
   `{"speaker": "...", "text": "..."}` lines. End screens can append `extra` text under ordinary conditions,
   including `inventory_empty`, and substitute `{inventory}` with the item names.

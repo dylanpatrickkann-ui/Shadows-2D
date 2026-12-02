@@ -1213,7 +1213,8 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+    m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,blocksDrone:!!pr.blocks_drone,prop:P});
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
@@ -1259,7 +1260,7 @@ function buildLevel(L,opt){const rooms={};
     for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
     for(const n of r.npcs||[]){const code=n.sprite||(NSH[n.character]?'sheet':CHARMAP[n.character]||'x7');const dj=n.dialogue&&DLGS[n.dialogue];
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
-      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
+      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
@@ -4561,12 +4562,12 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
   if(room.aiZones&&room.aiZones.length)drawAIZones();
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
-  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf,h:0,f:()=>drawProp(P)});
+  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P)});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
   for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
   for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
-  for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0),h:n.y||0,f:()=>drawNpc(n)});
+  for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();

@@ -1,11 +1,17 @@
-# Initial implementation validation
+# Validation
 
-- 12 server tests pass: validated writes, unknown field preservation, revision conflicts, validation failures, concurrent external changes, localhost/session protections, path restrictions, invalid scales/geometry, stable ids and read revisions.
-- JavaScript syntax checks pass for editor.js, bridge.js, and the full injected preview script.
-- Repository content validator passes with existing warnings.
-- Prototype build and registry generation succeed.
-- Full engine regression harness attempted but blocked: installed Chromium launcher points to missing `/usr/lib/chromium/chromium`. Browser download was unavailable in this environment. No browser-based visual or interaction pass is claimed.
+## 2026-12-02: selection, resize, draw order, history and lossless saves
+- `python tools/room_editor/test_editor_e2e.py`: 32/32 in headless Chromium against a temporary repo copy. Covers
+  opening and saving all 14 levels without edits (every file byte-identical), selecting a prop by its sprite, dragging
+  (footprint follows; one undo step; exact undo/redo), trigger and collider handle resize, Add/Duplicate/Delete, scale
+  keys (merged undo), Bring forward via `sort_offset` (art stays put), Alt+click cycling, layer filtering, inspector
+  Apply keeping unknown fields, validated save keeping indentation, and a one-line diff when editing a float-heavy file.
+- `python -m unittest discover -s tools/room_editor -p 'test_server.py'`: 16 tests, including a simulated browser
+  round trip of every level in the repository.
+- Engine change (`sort_offset`, opt-in): `python tests/regression/harness.py run` OK, all suites unchanged.
+- Before this change, a save without edits rewrote 12 of 14 level files and changed 447 values (`90.0` → `90`).
 
-The source-only editor branch leaves the checked-in playable HTML unchanged. The editor builds its own live preview in memory from `index.code.html` and master files. Rebuild the playable HTML after approving source changes. Before merging, run the full regression harness on a machine with Chromium and manually exercise drag, scale, undo, save/reload, camera, playtest and conditional/scripted scenes.
-
-The prologue JSON migration from main is included. The merge preserves both prop depth offsets and editor visual scaling.
+## Initial implementation
+- 12 server tests: validated writes, unknown-field preservation, revision conflicts, validation failures, concurrent
+  external changes, localhost/session protections, path restrictions, invalid scales/geometry.
+- No browser pass was possible in that environment; the 2026-12-02 end-to-end test covers it now.

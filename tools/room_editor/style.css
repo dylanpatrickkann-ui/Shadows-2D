@@ -1,1 +1,11 @@
 :root{color-scheme:dark;font:14px system-ui;background:#10151d;color:#dae5ef}*{box-sizing:border-box}body{margin:0}header,nav{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid #33414f;background:#19232e}header strong{margin-right:12px;color:#8be2da;white-space:nowrap}button,select,input,textarea{background:#253342;color:#eef6ff;border:1px solid #526477;border-radius:4px;padding:7px;font:inherit}button{cursor:pointer}button:hover{border-color:#8be2da}button:disabled{opacity:.4;cursor:default}#level{max-width:250px}#snap{width:60px}main{display:grid;grid-template-columns:minmax(600px,1fr) 350px;gap:18px;padding:18px}#stage{min-width:0}iframe{width:100%;height:680px;background:#080b11;border:1px solid #445463}aside{display:flex;flex-direction:column;gap:12px}label{display:block}aside select{width:100%;margin-top:6px}textarea{width:100%;height:330px;resize:vertical;font:12px/1.5 monospace;margin-top:8px}p{color:#a6b6c7;line-height:1.5;font-size:13px}#status{white-space:pre-wrap;max-height:150px;overflow:auto;color:#a9dbd4}#quick{display:flex;gap:10px;flex-wrap:wrap}#quick input{width:90px}#dirty{margin-left:auto;color:#ffe292}
+
+nav{flex-wrap:wrap}.sep{width:1px;height:24px;background:#33414f}.menu select{margin-left:4px}
+#layers{display:flex;gap:14px;flex-wrap:wrap;padding:8px 18px;border-bottom:1px solid #33414f;background:#141c25;font-size:13px}
+#layers label{display:flex;align-items:center;gap:4px}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px}
+.swatch[data-layer=prop]{background:#72d9ff}.swatch[data-layer=npc]{background:#b99cff}.swatch[data-layer=spawn]{background:#8cff9e}.swatch[data-layer=collider]{background:#ff6b6b}
+.swatch[data-layer=trigger]{background:#ffcf5a}.swatch[data-layer=exit]{background:#5af0ff}.swatch[data-layer=light]{background:#ffe9a8}.swatch[data-layer=enemy]{background:#ff8bd0}
+.swatch[data-layer=footprint]{background:#ff9a4d}.swatch[data-layer=background]{background:#8aa0b4}
+#order{display:flex;flex-direction:column;gap:2px}.order-title{font-size:12px;color:#a6b6c7;margin-bottom:2px}
+.order-row{text-align:left;padding:3px 7px;font:12px monospace;background:#1b2632}.order-row.current{border-color:#fff389;color:#fff389}
+code{background:#253342;padding:0 4px;border-radius:3px}
