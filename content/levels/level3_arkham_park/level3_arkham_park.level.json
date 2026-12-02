@@ -588,7 +588,7 @@
         "tile": "haven_floor_01"
       },
       "camera": "follow",
-      "lighting": "Dim interior, weak amber lighting.",
+      "lighting": "Dim service sconces and cold daylight at the street door; unused brass mailboxes, faded seating and a silent lift with a dead indicator.",
       "spawns": {
         "arrival": {
           "x": 65,
@@ -608,48 +608,20 @@
           "notes": "Composed at runtime from recipe haven_arkham_lobby_01 (haven_kit.json). Replaces todo_tower_lobby_backwall."
         }
       ],
-      "props": [
-        {
-          "sprite": "haven_tech_05",
-          "atlas": "haven_env_atlas",
-          "label": "maintenance panel",
-          "pos": {
-            "x": 190,
-            "y": 195
-          },
-          "notes": "Was todo_arkham_mailboxes. Stand-in: locker bank reads as mailboxes. ART: todo_arkham_mailboxes."
-        },
-        {
-          "sprite": "haven_ark_plant_02",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 110,
-            "y": 206
-          },
-          "notes": "Set dressing from the Arkham recovery sheets (2026-11-28)."
-        },
-        {
-          "sprite": "haven_ark_radiator_01",
-          "atlas": "haven_kit_atlas",
-          "pos": {
-            "x": 330,
-            "y": 200
-          },
-          "notes": "Set dressing."
-        }
-      ],
+      "props": [],
       "exits": [
         {
           "id": "tower_out",
           "area": {
-            "x": 0,
+            "x": 45,
             "y": 190,
-            "w": 40,
-            "h": 150
+            "w": 70,
+            "h": 75
           },
           "to_room": "boulevard",
           "to_spawn": "from_tower",
-          "kind": "edge"
+          "kind": "door",
+          "label": "Leave tower"
         },
         {
           "id": "tower_stairs",
@@ -672,7 +644,12 @@
         "tint_alpha": 0.07,
         "notes": "Dim interior with weak amber light. Visual only."
       },
-      "notes": "Recipe-drawn: todo_arkham_broken_lift_display: lift doors + dark display are wall items of haven_arkham_lobby_01."
+      "notes": "Approved painted lobby, 2026-12-02. Mailboxes, benches, planter, radiator and lift are baked into the actor-free plate. Street door uses E at the left vestibule; stairs remain at far right. Floor depth and apartment progression unchanged.",
+      "painted": {
+        "image": "art/rooms/arkham_park/tower_lobby.webp",
+        "top": -14.545454545454561,
+        "height": 370.90909090909093
+      }
     },
     {
       "id": "tim_apartment",
