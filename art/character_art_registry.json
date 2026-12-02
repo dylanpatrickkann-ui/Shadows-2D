@@ -1,1741 +1,1777 @@
 {
- "format": "shadows2d.character_art_registry/1",
- "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
- "updated": "2026-12-01",
- "canonical_bibles": {
-  "evan": {
-   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
-   "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
-   "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
-  },
-  "alex": {
-   "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
-   "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
-   "note": "identical bytes to the handoff reference copy; not re-archived"
-  },
-  "sadem": {
-   "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
-   "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
-   "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
-   "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
-   "handoff_status": "canonical_reference"
-  },
-  "xeras": {
-   "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
-   "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
-   "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
-   "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
-   "handoff_status": "canonical_reference"
-  },
-  "rose": {
-   "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-   "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-   "git_blob": "c1927a5cd1aa30c45de0ffc9207018b428c3057b",
-   "portraits": {
-    "path": "art/reference/rose_portraits_v1.png",
-    "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
-   },
-   "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
-  }
- },
- "records": [
-  {
-   "id": "evan_street_study_poses",
-   "character_id": "evan",
-   "outfit": "pre-Awakening street",
-   "package": "level5 study scene poses (seat, hold, drink, weak, fall, floor)",
-   "status": "provisional_alpha",
-   "canonical_reference": {
-    "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
-    "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
-    "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
-   },
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_evan_study_candidate_v1.png",
-    "sha256": "e4ac499d87c6919e6fb6702a8cc1a7c4c81661b417053eb3700a9cba5a51cce7",
-    "source_asset_id": "file_00000000ed4c8212a781dd1b307e8ba1",
-    "original_filename": "a_detailed_pixel_art_sprite_sheet_on_a_bright_mage.png",
-    "handoff_status": "provisional_alpha"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "evan_scene__drink0",
-     "evan_scene__drink1",
-     "evan_scene__drink2",
-     "evan_scene__drink3",
-     "evan_scene__fall0",
-     "evan_scene__fall1",
-     "evan_scene__fall2",
-     "evan_scene__fall3",
-     "evan_scene__fall4",
-     "evan_scene__fall5",
-     "evan_scene__floor0",
-     "evan_scene__floor1",
-     "evan_scene__hold0",
-     "evan_scene__hold1",
-     "evan_scene__hold2",
-     "evan_scene__hold3",
-     "evan_scene__seat0",
-     "evan_scene__seat1",
-     "evan_scene__seat2",
-     "evan_scene__seat3",
-     "evan_scene__weak0",
-     "evan_scene__weak1",
-     "evan_scene__weak2",
-     "evan_scene__weak3"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author: provisional Alpha visual debt (handoff 2026-11-29)",
-   "review_notes": "Additive scene poses (atlas_meta level5_cast.chars.evan_scene); the live evan_atlas and the Bible are unchanged.",
-   "visual_debt": [
-    "Hair: candidate has a swept, darker blond cut; Bible has spiky bright-blond hair",
-    "Outfit: black hoodie/grey tee and dark jeans vs the Bible brown jacket, white tee and light ripped jeans",
-    "Shoes: dark trainers vs white/red sneakers",
-    "Chair in the seated composite is a padded grey armchair; the revealed empty chair is the participants' chair (similar, not identical)",
-    "Weak/fall/floor frames are base-anchored; seat/hold/drink rect-anchored: small jump when standing up",
-    "Replace at end-of-Alpha review with poses generated from the Bible"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "alex_street_study_poses",
-   "character_id": "alex",
-   "outfit": "pre-Awakening street",
-   "package": "level5 study seated/collapse subset",
-   "status": "provisional_alpha",
-   "canonical_reference": {
-    "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
-    "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
-    "note": "identical bytes to the handoff reference copy; not re-archived"
-   },
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_alex_study_candidate_v1.png",
-    "sha256": "41671fb145597a00ce8369391e6a4958dbac4327410b1a842fb17e29831138d6",
-    "source_asset_id": "file_00000000039081f781b979967d5f793b",
-    "original_filename": "a_wide_poster_style_character_sheet_sprite_atla.png",
-    "handoff_status": "provisional_alpha"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "alex_study__floor0",
-     "alex_study__floor1",
-     "alex_study__floor2",
-     "alex_study__seat0",
-     "alex_study__seat1",
-     "alex_study__seat2",
-     "alex_study__seat3",
-     "alex_study__slump0",
-     "alex_study__slump1",
-     "alex_study__slump2",
-     "alex_study__slump3"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author: Alex seated and collapse candidates accepted for Alpha only",
-   "review_notes": "Only seated (4), collapse-seated (4) and floor (3) frames extracted; dark-haired Evan, effects, labels and dossier not extracted.",
-   "visual_debt": [
-    "Seated frames include a dark wooden chair; the empty chair revealed after the fall is the grey study chair",
-    "Board resolution: small source frames upscaled ~1.5x (softer pixels than the live atlas)",
-    "No hold/drink frames: Alex does not visibly drink (narration covers it)",
-    "No board-under-arm frame: the companion uses the live idle frames; board shown as a floor prop in the group room"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "alex_companion",
-   "character_id": "alex",
-   "outfit": "pre-Awakening street",
-   "package": "companion NPC (copies of live alex_atlas idle/walk/talk cells)",
-   "status": "integrated",
-   "canonical_reference": {
-    "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
-    "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
-    "note": "identical bytes to the handoff reference copy; not re-archived"
-   },
-   "candidate_source": {
-    "path": "art/atlases/prototype/alex_atlas.png",
-    "note": "live atlas cells copied unchanged"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "alex_companion__idle0",
-     "alex_companion__idle1",
-     "alex_companion__idle2",
-     "alex_companion__idle3",
-     "alex_companion__idle4",
-     "alex_companion__idle5",
-     "alex_companion__idle6",
-     "alex_companion__interact",
-     "alex_companion__talk",
-     "alex_companion__walk0",
-     "alex_companion__walk1",
-     "alex_companion__walk2",
-     "alex_companion__walk3",
-     "alex_companion__walk4",
-     "alex_companion__walk5",
-     "alex_companion__walk6",
-     "alex_companion__walk7"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "existing integrated art",
-   "review_notes": "Copies, not a new revision; the live atlas stays authoritative.",
-   "visual_debt": [
-    "Lethargic board-carry pose missing (handoff requested; not available)"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "sadem_base",
-   "character_id": "sadem",
-   "outfit": "lab coat",
-   "package": "idle, talk, examine/lean, sleep",
-   "status": "integrated",
-   "canonical_reference": {
-    "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
-    "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
-    "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
-    "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
-    "handoff_status": "canonical_reference",
-    "note": "canonical Bible (archived)"
-   },
-   "candidate_source": {
-    "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
-    "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
-    "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
-    "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
-    "handoff_status": "canonical_reference"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "sadem__examine0",
-     "sadem__examine1",
-     "sadem__examine2",
-     "sadem__examine3",
-     "sadem__examine4",
-     "sadem__examine5",
-     "sadem__idle0",
-     "sadem__idle1",
-     "sadem__idle2",
-     "sadem__idle3",
-     "sadem__idle4",
-     "sadem__idle5",
-     "sadem__sleep0",
-     "sadem__sleep1",
-     "sadem__sleep2",
-     "sadem__sleep3",
-     "sadem__sleep4",
-     "sadem__sleep5",
-     "sadem__talk0",
-     "sadem__talk1",
-     "sadem__talk2",
-     "sadem__talk3",
-     "sadem__talk4",
-     "sadem__talk5"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved Bible 2026-11-29",
-   "review_notes": "Frames cut from the Bible itself; walk, glasses/clipboard rows not extracted yet. Player-facing label \"White-haired doctor\".",
-   "visual_debt": [
-    "Moves between the woman and Evan by two placements (the engine has no scripted NPC walking); hidden in the intrusion darkness",
-    "Sleep frames cropped to 133-138 px source to drop board text; check the raised-hand frames"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "xeras_base",
-   "character_id": "xeras",
-   "outfit": "uniform",
-   "package": "authority idle",
-   "status": "integrated",
-   "canonical_reference": {
-    "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
-    "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
-    "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
-    "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
-    "handoff_status": "canonical_reference",
-    "note": "canonical Bible (archived)"
-   },
-   "candidate_source": {
-    "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
-    "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
-    "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
-    "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
-    "handoff_status": "canonical_reference"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "xeras__idle0",
-     "xeras__idle1",
-     "xeras__idle2",
-     "xeras__idle3",
-     "xeras__idle4",
-     "xeras__idle5"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved Bible 2026-11-29",
-   "review_notes": "Never mirrored (eyepatch/scar side): no_mirror in the cast meta. Height 80 engine px vs heroes 66-68 (provisional). Player-facing label \"Scarred man\".",
-   "visual_debt": [
-    "Only the front-facing idle row is used; walk/turn/talk rows not extracted",
-    "Border matte on a dark board: verify coat edges at end-of-Alpha"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "interview_doctor",
-   "character_id": "interview_doctor",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: interviewing physician (role assignment provisional)",
-   "status": "provisional_alpha",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_physician_candidate_b_v1.png",
-    "sha256": "cb9cb381f504880e2e976a235ddb8b18ec60058805513a8d43d253156e861605",
-    "source_asset_id": "file_00000000518881f7ac8ff6418b084ce2",
-    "original_filename": "a_detailed_pixel_art_character_sprite_sheet_in_the.png",
-    "handoff_status": "provisional_alpha"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "interview_doctor__idle0",
-     "interview_doctor__idle1",
-     "interview_doctor__idle2",
-     "interview_doctor__idle3",
-     "interview_doctor__idle4",
-     "interview_doctor__idle5",
-     "interview_doctor__note0",
-     "interview_doctor__note1",
-     "interview_doctor__note2",
-     "interview_doctor__note3",
-     "interview_doctor__note4",
-     "interview_doctor__note5",
-     "interview_doctor__talk0",
-     "interview_doctor__talk1",
-     "interview_doctor__talk2",
-     "interview_doctor__talk3",
-     "interview_doctor__talk4",
-     "interview_doctor__talk5",
-     "interview_doctor__walk0",
-     "interview_doctor__walk1",
-     "interview_doctor__walk2",
-     "interview_doctor__walk3",
-     "interview_doctor__walk4",
-     "interview_doctor__walk5",
-     "interview_doctor__walk6",
-     "interview_doctor__walk7"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "provisional_alpha",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "attending_doctor",
-   "character_id": "attending_doctor",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: attending doctor (tablet loop)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
-    "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
-    "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
-    "original_filename": "hospital_staff_pixel_sprite_atlas.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "attending_doctor__tab0",
-     "attending_doctor__tab1",
-     "attending_doctor__tab2",
-     "attending_doctor__tab3"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "receptionist",
-   "character_id": "receptionist",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: receptionist (front view, static)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
-    "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
-    "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
-    "original_filename": "hospital_staff_pixel_sprite_atlas.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "receptionist__idle0"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [
-    "Static single frame (no talk/walk cycle yet)"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "nurse",
-   "character_id": "nurse",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: nurse (front view, static)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
-    "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
-    "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
-    "original_filename": "hospital_staff_pixel_sprite_atlas.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "nurse__idle0"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [
-    "Static single frame (no talk/walk cycle yet)"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "orderly",
-   "character_id": "orderly",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: orderly used as a sample-draw nurse (front view, static)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
-    "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
-    "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
-    "original_filename": "hospital_staff_pixel_sprite_atlas.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "orderly__idle0"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [
-    "Static single frame (no talk/walk cycle yet)"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "lab_tech",
-   "character_id": "lab_tech",
-   "outfit": "clinic",
-   "package": "generic Haven medical staff: lab tech (front view, static)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
-    "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
-    "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
-    "original_filename": "hospital_staff_pixel_sprite_atlas.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "lab_tech__idle0"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
-   "visual_debt": [
-    "Static single frame (no talk/walk cycle yet)"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_01",
-   "character_id": "participant_01",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_01__drink",
-     "participant_01__floor",
-     "participant_01__hold",
-     "participant_01__seat",
-     "participant_01__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "young man, curly hair, grey hoodie; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_02",
-   "character_id": "participant_02",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_02__drink",
-     "participant_02__floor",
-     "participant_02__hold",
-     "participant_02__seat",
-     "participant_02__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "young woman, black bun, tank top; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_03",
-   "character_id": "participant_03",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_03__drink",
-     "participant_03__floor",
-     "participant_03__hold",
-     "participant_03__seat",
-     "participant_03__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "young man, blond, grey hoodie; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_04",
-   "character_id": "participant_04",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_04__drink",
-     "participant_04__floor",
-     "participant_04__hold",
-     "participant_04__seat",
-     "participant_04__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "young woman, curly hair, mustard jacket; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_05",
-   "character_id": "participant_05",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_05__drink",
-     "participant_05__floor",
-     "participant_05__hold",
-     "participant_05__seat",
-     "participant_05__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "young man, glasses, plaid shirt; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_06",
-   "character_id": "participant_06",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_06__drink",
-     "participant_06__floor",
-     "participant_06__hold",
-     "participant_06__seat",
-     "participant_06__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "impatient young woman (provisional assignment), pink hair; collapses to the floor",
-   "visual_debt": [
-    "participant_06 is the provisional impatient young woman"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_07",
-   "character_id": "participant_07",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_07__drink",
-     "participant_07__floor",
-     "participant_07__hold",
-     "participant_07__seat",
-     "participant_07__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "man, braces and rolled sleeves; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_08",
-   "character_id": "participant_08",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_08__drink",
-     "participant_08__floor",
-     "participant_08__hold",
-     "participant_08__seat",
-     "participant_08__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "teen, dark hair, shorts; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_09",
-   "character_id": "participant_09",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump/floor+chair",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_09__drink",
-     "participant_09__floor",
-     "participant_09__hold",
-     "participant_09__seat",
-     "participant_09__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "teen, auburn hair, grey hoodie; collapses to the floor",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_10",
-   "character_id": "participant_10",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_10__drink",
-     "participant_10__hold",
-     "participant_10__seat",
-     "participant_10__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "elderly man, beard; loses consciousness seated",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "participant_11",
-   "character_id": "participant_11",
-   "outfit": "street",
-   "package": "study participant seated/hold/drink/slump",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/study/2026-11-29_participants_v1.png",
-    "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
-    "source_asset_id": "file_00000000399881f78b82d65184702e39",
-    "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "participant_11__drink",
-     "participant_11__hold",
-     "participant_11__seat",
-     "participant_11__slump"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "author-approved participant sheet 2026-11-29",
-   "review_notes": "elderly woman, cardigan; loses consciousness seated",
-   "visual_debt": [],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "commuter_a",
-   "character_id": "commuter_a",
-   "outfit": "street",
-   "package": "seated civilian (idle/read/talk/rest)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
-    "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
-    "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
-    "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "commuter_a__f0",
-     "commuter_a__f1",
-     "commuter_a__f2",
-     "commuter_a__f3",
-     "commuter_a__f4"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Reusable seated civilian; seats are separate props.",
-   "visual_debt": [
-    "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "commuter_b",
-   "character_id": "commuter_b",
-   "outfit": "street",
-   "package": "seated civilian (idle/read/talk/rest)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
-    "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
-    "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
-    "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "commuter_b__f0",
-     "commuter_b__f1",
-     "commuter_b__f2",
-     "commuter_b__f3",
-     "commuter_b__f4"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Reusable seated civilian; seats are separate props.",
-   "visual_debt": [
-    "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "commuter_c",
-   "character_id": "commuter_c",
-   "outfit": "street",
-   "package": "seated civilian (idle/read/talk/rest)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
-    "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
-    "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
-    "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "commuter_c__f0",
-     "commuter_c__f1",
-     "commuter_c__f2",
-     "commuter_c__f3",
-     "commuter_c__f4"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Reusable seated civilian; seats are separate props.",
-   "visual_debt": [
-    "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "commuter_d",
-   "character_id": "commuter_d",
-   "outfit": "street",
-   "package": "seated civilian (idle/read/talk/rest)",
-   "status": "integrated",
-   "canonical_reference": null,
-   "candidate_source": {
-    "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
-    "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
-    "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
-    "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
-    "handoff_status": "approved_source"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/level5_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
-    "manifest": "art/requests/level5_cast.json",
-    "frame_keys": [
-     "commuter_d__f0",
-     "commuter_d__f1",
-     "commuter_d__f2",
-     "commuter_d__f3",
-     "commuter_d__f4"
-    ]
-   },
-   "active_revision": "level5_cast/1",
-   "previous_active_revision": null,
-   "approval": "approved_source",
-   "review_notes": "Reusable seated civilian; seats are separate props.",
-   "visual_debt": [
-    "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
-   ],
-   "integration_commit": "pending (this change)",
-   "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
-  },
-  {
-   "id": "rose_base_hatless",
-   "character_id": "rose",
-   "outfit": "hatless base (red coat, gold trim)",
-   "package": "hero core: idle 7, walk 8, run 8, jump 4, land 2, talk 6, hurt 2, interact 1",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
-   "canonical_reference": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "note": "Git original, inspected 2026-11-29"
-   },
-   "candidate_source": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "handoff_status": "design_approved (source level, 2026-11-29)"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose",
-    "manifest": "art/requests/rose_sheet.json",
-    "report": "art/sheets/rose/frames.json",
-    "preview": "art/sheets/rose/preview_frames.png",
-    "frame_keys": [
-     "idle0",
-     "idle1",
-     "idle2",
-     "idle3",
-     "idle4",
-     "idle5",
-     "idle6",
-     "walk0",
-     "walk1",
-     "walk2",
-     "walk3",
-     "walk4",
-     "walk5",
-     "walk6",
-     "walk7",
-     "run0",
-     "run1",
-     "run2",
-     "run3",
-     "run4",
-     "run5",
-     "run6",
-     "run7",
-     "jump0",
-     "jump1",
-     "jump2",
-     "jump3",
-     "land0",
-     "land1",
-     "talk0",
-     "talk1",
-     "talk2",
-     "talk3",
-     "talk4",
-     "talk5",
-     "hurt0",
-     "hurt1",
-     "interact"
-    ]
-   },
-   "active_revision": "rose_atlas/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
-   "review_notes": "Cut from the Git original at 67 engine px (idle0), between Alex 66 and Evan 68. Standard hero frame names, so the engine needs no per-hero mapping. Combat rows (command, pistol, saber) archived, not mapped; the unlabeled 5-frame row is NOT used as a dodge.",
-   "visual_debt": [
-    "Talk label says 8; 6 frames exist (used as is)",
-    "No confirmed dodge/dash frames: dash uses run frames",
-    "Combat art not integrated (Rose attacks are disabled in Level 6)",
-    "Board caption mentions a cap; the art and the canon are hatless"
-   ]
-  },
-  {
-   "id": "rose_stealth",
-   "character_id": "rose",
-   "outfit": "hatless base (red coat, gold trim)",
-   "package": "crouch_idle 6, crouch_walk 8, stealth_stop 4, listen 4, alert 4, low_cover 4, stealth_interact 2",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
-   "canonical_reference": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "note": "Git original, inspected 2026-11-29"
-   },
-   "candidate_source": {
-    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_stealth_v1.png",
-    "sha256": "295fe9567b2d35f20451a82d0765a25661a8ed72cba5abfcc9ace303ba71e91e",
-    "generation_id": "28c00e22-8da3-41ae-8f95-f57cf81dcad9",
-    "original_filename": "captain_rose_stealth_animation_sheet.png",
-    "handoff_status": "design_approved (source level, 2026-11-29)"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose",
-    "manifest": "art/requests/rose_sheet.json",
-    "report": "art/sheets/rose/frames.json",
-    "preview": "art/sheets/rose/preview_frames.png",
-    "frame_keys": [
-     "crouch_idle0",
-     "crouch_idle1",
-     "crouch_idle2",
-     "crouch_idle3",
-     "crouch_idle4",
-     "crouch_idle5",
-     "crouch_walk0",
-     "crouch_walk1",
-     "crouch_walk2",
-     "crouch_walk3",
-     "crouch_walk4",
-     "crouch_walk5",
-     "crouch_walk6",
-     "crouch_walk7",
-     "stealth_stop0",
-     "stealth_stop1",
-     "stealth_stop2",
-     "stealth_stop3",
-     "listen0",
-     "listen1",
-     "listen2",
-     "listen3",
-     "alert0",
-     "alert1",
-     "alert2",
-     "alert3",
-     "low_cover0",
-     "low_cover1",
-     "low_cover2",
-     "low_cover3",
-     "stealth_interact0",
-     "stealth_interact1"
-    ]
-   },
-   "active_revision": "rose_atlas/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
-   "review_notes": "No standing frame on this board: scale 0.48 matched by head/boot size against the base idle (art/sheets/rose/scale_check.png). Printed alert marks removed (keep main); alert FX to be a separate cue. Not used at runtime yet (no stealth system).",
-   "visual_debt": [
-    "Scale is a visual match (+-5%), not measured",
-    "Coat reads slightly larger than in the base frames when crouched"
-   ]
-  },
-  {
-   "id": "rose_lockpick",
-   "character_id": "rose",
-   "outfit": "hatless base (red coat, gold trim)",
-   "package": "lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand)",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
-   "canonical_reference": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "note": "Git original, inspected 2026-11-29"
-   },
-   "candidate_source": {
-    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_lockpick_v1.png",
-    "sha256": "977f75dc4e1cc75c156845fcf5de0e3389478d3e42436d84546c230890aecaab",
-    "generation_id": "cbe97de7-3a14-49c2-be8b-d413288e45b3",
-    "original_filename": "a_highly_detailed_polished_pixel_art_sprite_sheet.png",
-    "handoff_status": "design_approved (source level, 2026-11-29)"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose",
-    "manifest": "art/requests/rose_sheet.json",
-    "report": "art/sheets/rose/frames.json",
-    "preview": "art/sheets/rose/preview_frames.png",
-    "frame_keys": [
-     "lockpick_ready0",
-     "lockpick_ready1",
-     "lockpick_ready2",
-     "lockpick_ready3",
-     "lockpick_loop0",
-     "lockpick_loop1",
-     "lockpick_loop2",
-     "lockpick_loop3",
-     "lockpick_loop4",
-     "lockpick_loop5",
-     "lockpick_loop6",
-     "lockpick_loop7",
-     "lockpick_recover0",
-     "lockpick_recover1",
-     "lockpick_recover2",
-     "lockpick_recover3"
-    ]
-   },
-   "active_revision": "rose_atlas/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
-   "review_notes": "Freestanding rows only. start/success/interrupt rows are composites with a drawn door edge, lock and tool touching the hands: deferred (listed in rose_sheet.json 'deferred'). Not used at runtime yet (no Lockpick handler).",
-   "visual_debt": [
-    "No dedicated success/interrupted frames until door-free frames or a synchronized door prop exist",
-    "Lock state art (locked/picking/unlocked) and the tool pouch are reference only, not extracted"
-   ]
-  },
-  {
-   "id": "rose_interlude",
-   "character_id": "rose",
-   "outfit": "hatless base (red coat, gold trim)",
-   "package": "wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone_throw 5, exhale 4, turn 5, reaction 4",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
-   "canonical_reference": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "note": "Git original, inspected 2026-11-29"
-   },
-   "candidate_source": {
-    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_interlude_v1.png",
-    "sha256": "4c2507c9b363a5af01318fe6c7c0a20af619b43eb8ea947b132b0bbfff0e9a32",
-    "generation_id": "eb4f414d-c5f5-4345-8805-763e0a803c45",
-    "original_filename": "a_detailed_cinematic_video_game_asset_sprite_shee.png",
-    "handoff_status": "design_approved (source level, 2026-11-29)"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose",
-    "manifest": "art/requests/rose_sheet.json",
-    "report": "art/sheets/rose/frames.json",
-    "preview": "art/sheets/rose/preview_frames.png",
-    "frame_keys": [
-     "wind0",
-     "wind1",
-     "wind2",
-     "wind3",
-     "wind4",
-     "wind5",
-     "wind6",
-     "wind7",
-     "phone_answer0",
-     "phone_answer1",
-     "phone_answer2",
-     "phone_answer3",
-     "phone_talk0",
-     "phone_talk1",
-     "phone_talk2",
-     "phone_talk3",
-     "phone_talk4",
-     "phone_talk5",
-     "phone_talk6",
-     "phone_listen0",
-     "phone_listen1",
-     "phone_listen2",
-     "phone_listen3",
-     "phone_listen4",
-     "phone_end0",
-     "phone_end1",
-     "phone_end2",
-     "phone_end3",
-     "gesture0",
-     "gesture1",
-     "gesture2",
-     "gesture3",
-     "gesture4",
-     "gesture5",
-     "phone_throw0",
-     "phone_throw1",
-     "phone_throw2",
-     "phone_throw3",
-     "phone_throw4",
-     "exhale0",
-     "exhale1",
-     "exhale2",
-     "exhale3",
-     "turn0",
-     "turn1",
-     "turn2",
-     "turn3",
-     "turn4",
-     "reaction0",
-     "reaction1",
-     "reaction2",
-     "reaction3"
-    ]
-   },
-   "active_revision": "rose_atlas/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
-   "review_notes": "Used by Interlude I. Observed counts differ from printed (talk 7/8, listen 5/6, throw 5/6, turn 5/6). The thrown phone is a separate prop (haven_dock_kit burner_phone). Railing rows (approach/lean/look out) are composites with the board rail: deferred; Rose stands behind the scene's own railing instead.",
-   "visual_debt": [
-    "No rail-lean/finger-tap-on-rail frames: the melody tap uses a gesture frame + narrator line",
-    "Exhale breath puffs clipped; faint edge may remain"
-   ]
-  },
-  {
-   "id": "rose_investigation",
-   "character_id": "rose",
-   "outfit": "hatless base (red coat, gold trim)",
-   "package": "read 8, retrieve 6, examine 2",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
-   "canonical_reference": {
-    "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-    "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-    "note": "Git original, inspected 2026-11-29"
-   },
-   "candidate_source": {
-    "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_investigation_v1.png",
-    "sha256": "fc3e51d718aed46e21c4cd2377bc7b1a12134b7a6574dc6fb076d34516d17ab9",
-    "generation_id": "ceed1552-108b-464b-8782-6a5160fbc820",
-    "original_filename": "a_detailed_crisp_illustrated_sprite_sheet_infogra.png",
-    "handoff_status": "design_approved (source level, 2026-11-29)"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose",
-    "manifest": "art/requests/rose_sheet.json",
-    "report": "art/sheets/rose/frames.json",
-    "preview": "art/sheets/rose/preview_frames.png",
-    "frame_keys": [
-     "read0",
-     "read1",
-     "read2",
-     "read3",
-     "read4",
-     "read5",
-     "read6",
-     "read7",
-     "retrieve0",
-     "retrieve1",
-     "retrieve2",
-     "retrieve3",
-     "retrieve4",
-     "retrieve5",
-     "examine0",
-     "examine1"
-    ]
-   },
-   "active_revision": "rose_atlas/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
-   "review_notes": "retrieve is used for the staff-pass pickup at pz_bin. Terminal, drawer search, keycard, evidence and generic panel rows have hands on drawn props: archived only (no such mechanics approved).",
-   "visual_debt": [
-    "Retrieve is a floor pickup pose; the plaza bin is a standing can (reads acceptably at 2x; a reach-into-bin pose would be better)"
-   ]
-  },
-  {
-   "id": "rose_portraits",
-   "character_id": "rose",
-   "outfit": "hatless base",
-   "package": "dialogue portraits (12 expressions + 2 profiles; 4 alternate looks kept separate)",
-   "status": "design_approved",
-   "frame_status": "cropped 2026-11-29; author review pending",
-   "runtime_status": "library only (the prototype has no portrait UI)",
-   "canonical_reference": {
-    "path": "art/reference/rose_portraits_v1.png",
-    "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
-   },
-   "candidate_source": {
-    "path": "art/reference/rose_portraits_v1.png",
-    "note": "Git original"
-   },
-   "normalized_outputs": {
-    "library": "art/sheets/rose/portraits/",
-    "manifest": "art/requests/rose_portraits.json",
-    "contact": "art/sheets/rose/portraits/contact.png"
-   },
-   "active_revision": null,
-   "previous_active_revision": null,
-   "approval": "author: design approved 2026-11-29",
-   "review_notes": "Cap, field gear, wet, bloodied and injured are separate and never auto-assigned; no outfit implemented. Mood assignment open.",
-   "visual_debt": []
-  },
-  {
-   "id": "haven_dockworkers",
-   "character_id": "generic_dockworkers",
-   "outfit": "Haven lower-district dock crews (10 design families)",
-   "package": "idle 3 + walk 3 each; carry 3 (4 designs); push/pull/controls/signal/manifest/rest/repair 4 (one design each)",
-   "status": "design_approved",
-   "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending",
-   "runtime_status": "integrated as ambient background actors in Interlude I",
-   "canonical_reference": {
-    "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
-    "note": "generic population: the approved board is the reference"
-   },
-   "candidate_source": {
-    "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
-    "sha256": "772fda40b2672a22fd3a41bc0f016055cad5ce31daec9cf8e5e2ce1bdbafc25e",
-    "generation_id": "9cace4d3-0a0b-48ed-99f6-2cfc25e1f592"
-   },
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#haven_dock_cast",
-    "manifest": "art/requests/haven_dockworkers.json",
-    "preview": "art/sheets/haven_dock_cast/preview_cast.png"
-   },
-   "active_revision": "haven_dock_cast/1",
-   "previous_active_revision": null,
-   "approval": "author: source design approved 2026-11-29",
-   "review_notes": "One shared scale (0.78) keeps relative builds. push/pull/controls/rest/repair are intentional background composites with their equipment baked in (no separate copy placed beside them).",
-   "visual_debt": [
-    "Loops are 3 frames (board): walk reads choppy up close",
-    "Wide apron worker's walk split by eye (equal thirds)",
-    "Kneel/repair rows are composites with the generator"
-   ]
-  },
-  {
-   "id": "rose_hospital",
-   "character_id": "rose",
-   "outfit": "hospital staff disguise",
-   "package": "78 atlas cells across locomotion, stealth and interactions; camera withdrawal reuses earlier poses",
-   "status": "integrated",
-   "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.",
-   "runtime_status": "Rose only, from Level 6 hospital reception through the stair landing.",
-   "canonical_reference": {
-    "path": "art/source/level6_hospital/rose_hospital_reference.png",
-    "sha256": "8989245d0f8b3a3636b27bc9ed4aadb885f092565848077c253cd4e53024473d"
-   },
-   "candidate_sources": [
-    {
-     "path": "art/source/level6_hospital/rose_hospital_movement.png",
-     "sha256": "d38e2a3cf61ca942fa1d992027d969efd3cb312f8509502fedc50fa1d38f0416"
+  "format": "shadows2d.character_art_registry/1",
+  "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
+  "updated": "2026-12-01",
+  "canonical_bibles": {
+    "evan": {
+      "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+      "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
+      "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
     },
-    {
-     "path": "art/source/level6_hospital/rose_hospital_stealth.png",
-     "sha256": "881760071771e59691180bb257c18acf30fe4f5c2516f7a6d2fdb22a65727be0"
+    "alex": {
+      "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+      "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
+      "note": "identical bytes to the handoff reference copy; not re-archived"
     },
-    {
-     "path": "art/source/level6_hospital/rose_hospital_interactions.png",
-     "sha256": "391f9f5c536c718816d5befbfc5728e278185c4ed3ec1051acfa9d7295dc3786"
+    "sadem": {
+      "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
+      "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
+      "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
+      "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
+      "handoff_status": "canonical_reference"
+    },
+    "xeras": {
+      "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
+      "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
+      "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
+      "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
+      "handoff_status": "canonical_reference"
+    },
+    "rose": {
+      "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+      "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+      "git_blob": "c1927a5cd1aa30c45de0ffc9207018b428c3057b",
+      "portraits": {
+        "path": "art/reference/rose_portraits_v1.png",
+        "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+      },
+      "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
+    },
+    "chuck": {
+      "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+      "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+      "note": "Author-approved Chuck design; raw source archive. Gameplay atlas extraction remains pending."
     }
-   ],
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/rose_hospital_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#rose_hospital",
-    "manifest": "art/requests/rose_hospital_sheet.json",
-    "report": "art/sheets/rose_hospital/frames.json",
-    "preview": "art/sheets/rose_hospital/preview_frames.png",
-    "motion": "art/sheets/rose_hospital/preview_motion.gif",
-    "frame_keys": [
-     "idle0",
-     "idle1",
-     "idle2",
-     "idle3",
-     "idle4",
-     "idle5",
-     "idle6",
-     "walk0",
-     "walk1",
-     "walk2",
-     "walk3",
-     "walk4",
-     "walk5",
-     "walk6",
-     "walk7",
-     "run0",
-     "run1",
-     "run2",
-     "run3",
-     "run4",
-     "run5",
-     "run6",
-     "run7",
-     "jump0",
-     "jump1",
-     "jump2",
-     "jump3",
-     "land0",
-     "land1",
-     "land2",
-     "crouch_idle0",
-     "crouch_idle1",
-     "crouch_idle2",
-     "crouch_walk0",
-     "crouch_walk1",
-     "crouch_walk2",
-     "crouch_walk3",
-     "crouch_walk4",
-     "crouch_walk5",
-     "lockpick_ready0",
-     "lockpick_ready1",
-     "lockpick_ready2",
-     "lockpick_loop0",
-     "lockpick_loop1",
-     "lockpick_loop2",
-     "lockpick_loop3",
-     "lockpick_recover0",
-     "lockpick_recover1",
-     "lockpick_recover2",
-     "lockpick_recover3",
-     "listen0",
-     "listen1",
-     "staff_pass0",
-     "staff_pass1",
-     "staff_pass2",
-     "staff_pass3",
-     "staff_pass4",
-     "staff_pass5",
-     "retrieve0",
-     "retrieve1",
-     "retrieve2",
-     "read_manifest0",
-     "read_manifest1",
-     "read_manifest2",
-     "restore_manifest0",
-     "restore_manifest1",
-     "restore_manifest2",
-     "photograph0",
-     "photograph1",
-     "photograph2",
-     "photograph3",
-     "photograph4",
-     "photograph5",
-     "photograph6",
-     "take_vial0",
-     "take_vial1",
-     "take_vial2",
-     "take_vial3"
-    ]
-   },
-   "active_revision": "rose_hospital/1",
-   "previous_active_revision": null,
-   "approval": "Author approved the source boards on 2026-11-29.",
-   "integration_commit": "41fd0ae",
-   "tests": "Level 6 headless Edge probes, art contact sheets and gameplay-scale captures.",
-   "visual_debt": [
-    "Camera art changes toward a phone silhouette in the source. Runtime uses the consistent first four poses and reverses the draw sequence.",
-    "Kneeling Lockpick fits the alcove at gameplay scale. The hands are approximate relative to the door handle and are not registered to a lock socket.",
-    "Crouch, listen, standalone paper-reading and remaining landing poses are review assets. Held vial poses are confined to the pickup action.",
-    "Hospital conversation uses standing art when no specific gesture is scripted."
-   ]
   },
-  {
-   "id": "evan_alex_hospital_escape",
-   "character_id": "evan",
-   "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
-   "package": "Evan scene poses (sleep, wake_sit, iv_hold, groggy, face, reach, loot, door_check, floor pair waking x8), Alex NPC (sleep, curl, idle, walk, loot), paired corridor poses (8 standing pair frames) and the paired hero sprite Evan-supporting-Alex (idle0 + 4-pose walk)",
-   "status": "integrated",
-   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-   "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite).",
-   "candidate_sources": [
+  "records": [
     {
-     "path": "art/source/hospital_escape/source_sheet/evans_hospital_waking_sprite_sheet.png",
-     "sha256": "9f091fb7dded5361709bc6ee2edf39870d65200535f88156e65dfa798e6a04a7"
+      "id": "evan_street_study_poses",
+      "character_id": "evan",
+      "outfit": "pre-Awakening street",
+      "package": "level5 study scene poses (seat, hold, drink, weak, fall, floor)",
+      "status": "provisional_alpha",
+      "canonical_reference": {
+        "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+        "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
+        "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
+      },
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_evan_study_candidate_v1.png",
+        "sha256": "e4ac499d87c6919e6fb6702a8cc1a7c4c81661b417053eb3700a9cba5a51cce7",
+        "source_asset_id": "file_00000000ed4c8212a781dd1b307e8ba1",
+        "original_filename": "a_detailed_pixel_art_sprite_sheet_on_a_bright_mage.png",
+        "handoff_status": "provisional_alpha"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "evan_scene__drink0",
+          "evan_scene__drink1",
+          "evan_scene__drink2",
+          "evan_scene__drink3",
+          "evan_scene__fall0",
+          "evan_scene__fall1",
+          "evan_scene__fall2",
+          "evan_scene__fall3",
+          "evan_scene__fall4",
+          "evan_scene__fall5",
+          "evan_scene__floor0",
+          "evan_scene__floor1",
+          "evan_scene__hold0",
+          "evan_scene__hold1",
+          "evan_scene__hold2",
+          "evan_scene__hold3",
+          "evan_scene__seat0",
+          "evan_scene__seat1",
+          "evan_scene__seat2",
+          "evan_scene__seat3",
+          "evan_scene__weak0",
+          "evan_scene__weak1",
+          "evan_scene__weak2",
+          "evan_scene__weak3"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author: provisional Alpha visual debt (handoff 2026-11-29)",
+      "review_notes": "Additive scene poses (atlas_meta level5_cast.chars.evan_scene); the live evan_atlas and the Bible are unchanged.",
+      "visual_debt": [
+        "Hair: candidate has a swept, darker blond cut; Bible has spiky bright-blond hair",
+        "Outfit: black hoodie/grey tee and dark jeans vs the Bible brown jacket, white tee and light ripped jeans",
+        "Shoes: dark trainers vs white/red sneakers",
+        "Chair in the seated composite is a padded grey armchair; the revealed empty chair is the participants' chair (similar, not identical)",
+        "Weak/fall/floor frames are base-anchored; seat/hold/drink rect-anchored: small jump when standing up",
+        "Replace at end-of-Alpha review with poses generated from the Bible"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/evans_sleeping_hospital_sprite.png",
-     "sha256": "9e30496aeba7b6516dc96692fd04577c0a4834e34a07d08bf59516df5a4e05ef"
+      "id": "alex_street_study_poses",
+      "character_id": "alex",
+      "outfit": "pre-Awakening street",
+      "package": "level5 study seated/collapse subset",
+      "status": "provisional_alpha",
+      "canonical_reference": {
+        "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+        "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
+        "note": "identical bytes to the handoff reference copy; not re-archived"
+      },
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_alex_study_candidate_v1.png",
+        "sha256": "41671fb145597a00ce8369391e6a4958dbac4327410b1a842fb17e29831138d6",
+        "source_asset_id": "file_00000000039081f781b979967d5f793b",
+        "original_filename": "a_wide_poster_style_character_sheet_sprite_atla.png",
+        "handoff_status": "provisional_alpha"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "alex_study__floor0",
+          "alex_study__floor1",
+          "alex_study__floor2",
+          "alex_study__seat0",
+          "alex_study__seat1",
+          "alex_study__seat2",
+          "alex_study__seat3",
+          "alex_study__slump0",
+          "alex_study__slump1",
+          "alex_study__slump2",
+          "alex_study__slump3"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author: Alex seated and collapse candidates accepted for Alpha only",
+      "review_notes": "Only seated (4), collapse-seated (4) and floor (3) frames extracted; dark-haired Evan, effects, labels and dossier not extracted.",
+      "visual_debt": [
+        "Seated frames include a dark wooden chair; the empty chair revealed after the fall is the grey study chair",
+        "Board resolution: small source frames upscaled ~1.5x (softer pixels than the live atlas)",
+        "No hold/drink frames: Alex does not visibly drink (narration covers it)",
+        "No board-under-arm frame: the companion uses the live idle frames; board shown as a floor prop in the group room"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/alex_hospital_pose_sprite_sheet.png",
-     "sha256": "c711c961292704101ef9a26b430a644ceefd6e8d82f7b205ecc60b7adecc1047"
+      "id": "alex_companion",
+      "character_id": "alex",
+      "outfit": "pre-Awakening street",
+      "package": "companion NPC (copies of live alex_atlas idle/walk/talk cells)",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+        "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
+        "note": "identical bytes to the handoff reference copy; not re-archived"
+      },
+      "candidate_source": {
+        "path": "art/atlases/prototype/alex_atlas.png",
+        "note": "live atlas cells copied unchanged"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "alex_companion__idle0",
+          "alex_companion__idle1",
+          "alex_companion__idle2",
+          "alex_companion__idle3",
+          "alex_companion__idle4",
+          "alex_companion__idle5",
+          "alex_companion__idle6",
+          "alex_companion__interact",
+          "alex_companion__talk",
+          "alex_companion__walk0",
+          "alex_companion__walk1",
+          "alex_companion__walk2",
+          "alex_companion__walk3",
+          "alex_companion__walk4",
+          "alex_companion__walk5",
+          "alex_companion__walk6",
+          "alex_companion__walk7"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "existing integrated art",
+      "review_notes": "Copies, not a new revision; the live atlas stays authoritative.",
+      "visual_debt": [
+        "Lethargic board-carry pose missing (handoff requested; not available)"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/evan_and_alex_hospital_waking_sprites.png",
-     "sha256": "8af701e72c972df3dd382269a80565c005957d5611a7af15f7211dc372da9fad"
+      "id": "sadem_base",
+      "character_id": "sadem",
+      "outfit": "lab coat",
+      "package": "idle, talk, examine/lean, sleep",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
+        "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
+        "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
+        "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
+        "handoff_status": "canonical_reference",
+        "note": "canonical Bible (archived)"
+      },
+      "candidate_source": {
+        "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
+        "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
+        "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
+        "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
+        "handoff_status": "canonical_reference"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "sadem__examine0",
+          "sadem__examine1",
+          "sadem__examine2",
+          "sadem__examine3",
+          "sadem__examine4",
+          "sadem__examine5",
+          "sadem__idle0",
+          "sadem__idle1",
+          "sadem__idle2",
+          "sadem__idle3",
+          "sadem__idle4",
+          "sadem__idle5",
+          "sadem__sleep0",
+          "sadem__sleep1",
+          "sadem__sleep2",
+          "sadem__sleep3",
+          "sadem__sleep4",
+          "sadem__sleep5",
+          "sadem__talk0",
+          "sadem__talk1",
+          "sadem__talk2",
+          "sadem__talk3",
+          "sadem__talk4",
+          "sadem__talk5"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved Bible 2026-11-29",
+      "review_notes": "Frames cut from the Bible itself; walk, glasses/clipboard rows not extracted yet. Player-facing label \"White-haired doctor\".",
+      "visual_debt": [
+        "Moves between the woman and Evan by two placements (the engine has no scripted NPC walking); hidden in the intrusion darkness",
+        "Sleep frames cropped to 133-138 px source to drop board text; check the raised-hand frames"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/hospital_cabinet_looting_and_exit_sprites.png",
-     "sha256": "a849a9c793979703bd1fa8672dc90203630420b8cd2a023988ee3dec2df0bc30"
+      "id": "xeras_base",
+      "character_id": "xeras",
+      "outfit": "uniform",
+      "package": "authority idle",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
+        "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
+        "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
+        "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
+        "handoff_status": "canonical_reference",
+        "note": "canonical Bible (archived)"
+      },
+      "candidate_source": {
+        "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
+        "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
+        "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
+        "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
+        "handoff_status": "canonical_reference"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "xeras__idle0",
+          "xeras__idle1",
+          "xeras__idle2",
+          "xeras__idle3",
+          "xeras__idle4",
+          "xeras__idle5"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved Bible 2026-11-29",
+      "review_notes": "Never mirrored (eyepatch/scar side): no_mirror in the cast meta. Height 80 engine px vs heroes 66-68 (provisional). Player-facing label \"Scarred man\".",
+      "visual_debt": [
+        "Only the front-facing idle row is used; walk/turn/talk rows not extracted",
+        "Border matte on a dark board: verify coat edges at end-of-Alpha"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/hospital_corridor_interaction_sprite_sheet.png",
-     "sha256": "1d88c7862e25f82849e0691ef2b1123edc20048f15519eacfc92c3dd88cac6b1"
+      "id": "interview_doctor",
+      "character_id": "interview_doctor",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: interviewing physician (role assignment provisional)",
+      "status": "provisional_alpha",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_physician_candidate_b_v1.png",
+        "sha256": "cb9cb381f504880e2e976a235ddb8b18ec60058805513a8d43d253156e861605",
+        "source_asset_id": "file_00000000518881f7ac8ff6418b084ce2",
+        "original_filename": "a_detailed_pixel_art_character_sprite_sheet_in_the.png",
+        "handoff_status": "provisional_alpha"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "interview_doctor__idle0",
+          "interview_doctor__idle1",
+          "interview_doctor__idle2",
+          "interview_doctor__idle3",
+          "interview_doctor__idle4",
+          "interview_doctor__idle5",
+          "interview_doctor__note0",
+          "interview_doctor__note1",
+          "interview_doctor__note2",
+          "interview_doctor__note3",
+          "interview_doctor__note4",
+          "interview_doctor__note5",
+          "interview_doctor__talk0",
+          "interview_doctor__talk1",
+          "interview_doctor__talk2",
+          "interview_doctor__talk3",
+          "interview_doctor__talk4",
+          "interview_doctor__talk5",
+          "interview_doctor__walk0",
+          "interview_doctor__walk1",
+          "interview_doctor__walk2",
+          "interview_doctor__walk3",
+          "interview_doctor__walk4",
+          "interview_doctor__walk5",
+          "interview_doctor__walk6",
+          "interview_doctor__walk7"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "provisional_alpha",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
     },
     {
-     "path": "art/source/hospital_escape/source_sheet/hospital_corridor_reaction_sprite_sheet.png",
-     "sha256": "c8dd1b7857f1361060517fadb760e2583f66ca11919dd363c002c4a5f19c5cdc"
+      "id": "attending_doctor",
+      "character_id": "attending_doctor",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: attending doctor (tablet loop)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+        "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
+        "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
+        "original_filename": "hospital_staff_pixel_sprite_atlas.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "attending_doctor__tab0",
+          "attending_doctor__tab1",
+          "attending_doctor__tab2",
+          "attending_doctor__tab3"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "receptionist",
+      "character_id": "receptionist",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: receptionist (front view, static)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+        "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
+        "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
+        "original_filename": "hospital_staff_pixel_sprite_atlas.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "receptionist__idle0"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [
+        "Static single frame (no talk/walk cycle yet)"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "nurse",
+      "character_id": "nurse",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: nurse (front view, static)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+        "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
+        "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
+        "original_filename": "hospital_staff_pixel_sprite_atlas.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "nurse__idle0"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [
+        "Static single frame (no talk/walk cycle yet)"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "orderly",
+      "character_id": "orderly",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: orderly used as a sample-draw nurse (front view, static)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+        "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
+        "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
+        "original_filename": "hospital_staff_pixel_sprite_atlas.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "orderly__idle0"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [
+        "Static single frame (no talk/walk cycle yet)"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "lab_tech",
+      "character_id": "lab_tech",
+      "outfit": "clinic",
+      "package": "generic Haven medical staff: lab tech (front view, static)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
+        "sha256": "2df9161dab342d47a60ac7729f485275566e95053bb39d28b43584081e26e7b4",
+        "source_asset_id": "file_000000000cf48212b786025838e2ed8c",
+        "original_filename": "hospital_staff_pixel_sprite_atlas.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "lab_tech__idle0"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "visual_debt": [
+        "Static single frame (no talk/walk cycle yet)"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_01",
+      "character_id": "participant_01",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_01__drink",
+          "participant_01__floor",
+          "participant_01__hold",
+          "participant_01__seat",
+          "participant_01__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "young man, curly hair, grey hoodie; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_02",
+      "character_id": "participant_02",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_02__drink",
+          "participant_02__floor",
+          "participant_02__hold",
+          "participant_02__seat",
+          "participant_02__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "young woman, black bun, tank top; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_03",
+      "character_id": "participant_03",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_03__drink",
+          "participant_03__floor",
+          "participant_03__hold",
+          "participant_03__seat",
+          "participant_03__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "young man, blond, grey hoodie; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_04",
+      "character_id": "participant_04",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_04__drink",
+          "participant_04__floor",
+          "participant_04__hold",
+          "participant_04__seat",
+          "participant_04__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "young woman, curly hair, mustard jacket; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_05",
+      "character_id": "participant_05",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_05__drink",
+          "participant_05__floor",
+          "participant_05__hold",
+          "participant_05__seat",
+          "participant_05__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "young man, glasses, plaid shirt; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_06",
+      "character_id": "participant_06",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_06__drink",
+          "participant_06__floor",
+          "participant_06__hold",
+          "participant_06__seat",
+          "participant_06__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "impatient young woman (provisional assignment), pink hair; collapses to the floor",
+      "visual_debt": [
+        "participant_06 is the provisional impatient young woman"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_07",
+      "character_id": "participant_07",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_07__drink",
+          "participant_07__floor",
+          "participant_07__hold",
+          "participant_07__seat",
+          "participant_07__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "man, braces and rolled sleeves; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_08",
+      "character_id": "participant_08",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_08__drink",
+          "participant_08__floor",
+          "participant_08__hold",
+          "participant_08__seat",
+          "participant_08__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "teen, dark hair, shorts; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_09",
+      "character_id": "participant_09",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump/floor+chair",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_09__drink",
+          "participant_09__floor",
+          "participant_09__hold",
+          "participant_09__seat",
+          "participant_09__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "teen, auburn hair, grey hoodie; collapses to the floor",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_10",
+      "character_id": "participant_10",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_10__drink",
+          "participant_10__hold",
+          "participant_10__seat",
+          "participant_10__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "elderly man, beard; loses consciousness seated",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "participant_11",
+      "character_id": "participant_11",
+      "outfit": "street",
+      "package": "study participant seated/hold/drink/slump",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/study/2026-11-29_participants_v1.png",
+        "sha256": "abf4100693de2e15032f4a37ae58dca7163bccc57fe81d1edcbc71cab56d9f36",
+        "source_asset_id": "file_00000000399881f78b82d65184702e39",
+        "original_filename": "a_clean_pixel_art_sprite_sheet_on_a_bright_magenta.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "participant_11__drink",
+          "participant_11__hold",
+          "participant_11__seat",
+          "participant_11__slump"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "author-approved participant sheet 2026-11-29",
+      "review_notes": "elderly woman, cardigan; loses consciousness seated",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "commuter_a",
+      "character_id": "commuter_a",
+      "outfit": "street",
+      "package": "seated civilian (idle/read/talk/rest)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+        "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
+        "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
+        "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "commuter_a__f0",
+          "commuter_a__f1",
+          "commuter_a__f2",
+          "commuter_a__f3",
+          "commuter_a__f4"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Reusable seated civilian; seats are separate props.",
+      "visual_debt": [
+        "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "commuter_b",
+      "character_id": "commuter_b",
+      "outfit": "street",
+      "package": "seated civilian (idle/read/talk/rest)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+        "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
+        "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
+        "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "commuter_b__f0",
+          "commuter_b__f1",
+          "commuter_b__f2",
+          "commuter_b__f3",
+          "commuter_b__f4"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Reusable seated civilian; seats are separate props.",
+      "visual_debt": [
+        "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "commuter_c",
+      "character_id": "commuter_c",
+      "outfit": "street",
+      "package": "seated civilian (idle/read/talk/rest)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+        "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
+        "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
+        "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "commuter_c__f0",
+          "commuter_c__f1",
+          "commuter_c__f2",
+          "commuter_c__f3",
+          "commuter_c__f4"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Reusable seated civilian; seats are separate props.",
+      "visual_debt": [
+        "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "commuter_d",
+      "character_id": "commuter_d",
+      "outfit": "street",
+      "package": "seated civilian (idle/read/talk/rest)",
+      "status": "integrated",
+      "canonical_reference": null,
+      "candidate_source": {
+        "path": "art/source/level5/seated_civilians/2026-11-29_seated_civilians_a_v1.png",
+        "sha256": "5a69bae05258477132826ad52512951e2bdd25d2b0026b3911519e38fa96d29d",
+        "source_asset_id": "file_00000000425081f78e61ca1573b533c6",
+        "original_filename": "a_wide_clean_sprite_sheet_graphic_on_a_solid_brig.png",
+        "handoff_status": "approved_source"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/level5_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#level5_cast",
+        "manifest": "art/requests/level5_cast.json",
+        "frame_keys": [
+          "commuter_d__f0",
+          "commuter_d__f1",
+          "commuter_d__f2",
+          "commuter_d__f3",
+          "commuter_d__f4"
+        ]
+      },
+      "active_revision": "level5_cast/1",
+      "previous_active_revision": null,
+      "approval": "approved_source",
+      "review_notes": "Reusable seated civilian; seats are separate props.",
+      "visual_debt": [
+        "Sits behind a bench (composite has no seat): hips/bench alignment by eye"
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+    },
+    {
+      "id": "rose_base_hatless",
+      "character_id": "rose",
+      "outfit": "hatless base (red coat, gold trim)",
+      "package": "hero core: idle 7, walk 8, run 8, jump 4, land 2, talk 6, hurt 2, interact 1",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "note": "Git original, inspected 2026-11-29"
+      },
+      "candidate_source": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "handoff_status": "design_approved (source level, 2026-11-29)"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_sheet.json",
+        "report": "art/sheets/rose/frames.json",
+        "preview": "art/sheets/rose/preview_frames.png",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7",
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "talk0",
+          "talk1",
+          "talk2",
+          "talk3",
+          "talk4",
+          "talk5",
+          "hurt0",
+          "hurt1",
+          "interact"
+        ]
+      },
+      "active_revision": "rose_atlas/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+      "review_notes": "Cut from the Git original at 67 engine px (idle0), between Alex 66 and Evan 68. Standard hero frame names, so the engine needs no per-hero mapping. Combat rows (command, pistol, saber) archived, not mapped; the unlabeled 5-frame row is NOT used as a dodge.",
+      "visual_debt": [
+        "Talk label says 8; 6 frames exist (used as is)",
+        "No confirmed dodge/dash frames: dash uses run frames",
+        "Combat art not integrated (Rose attacks are disabled in Level 6)",
+        "Board caption mentions a cap; the art and the canon are hatless"
+      ]
+    },
+    {
+      "id": "rose_stealth",
+      "character_id": "rose",
+      "outfit": "hatless base (red coat, gold trim)",
+      "package": "crouch_idle 6, crouch_walk 8, stealth_stop 4, listen 4, alert 4, low_cover 4, stealth_interact 2",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "note": "Git original, inspected 2026-11-29"
+      },
+      "candidate_source": {
+        "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_stealth_v1.png",
+        "sha256": "295fe9567b2d35f20451a82d0765a25661a8ed72cba5abfcc9ace303ba71e91e",
+        "generation_id": "28c00e22-8da3-41ae-8f95-f57cf81dcad9",
+        "original_filename": "captain_rose_stealth_animation_sheet.png",
+        "handoff_status": "design_approved (source level, 2026-11-29)"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_sheet.json",
+        "report": "art/sheets/rose/frames.json",
+        "preview": "art/sheets/rose/preview_frames.png",
+        "frame_keys": [
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2",
+          "crouch_idle3",
+          "crouch_idle4",
+          "crouch_idle5",
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5",
+          "crouch_walk6",
+          "crouch_walk7",
+          "stealth_stop0",
+          "stealth_stop1",
+          "stealth_stop2",
+          "stealth_stop3",
+          "listen0",
+          "listen1",
+          "listen2",
+          "listen3",
+          "alert0",
+          "alert1",
+          "alert2",
+          "alert3",
+          "low_cover0",
+          "low_cover1",
+          "low_cover2",
+          "low_cover3",
+          "stealth_interact0",
+          "stealth_interact1"
+        ]
+      },
+      "active_revision": "rose_atlas/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+      "review_notes": "No standing frame on this board: scale 0.48 matched by head/boot size against the base idle (art/sheets/rose/scale_check.png). Printed alert marks removed (keep main); alert FX to be a separate cue. Not used at runtime yet (no stealth system).",
+      "visual_debt": [
+        "Scale is a visual match (+-5%), not measured",
+        "Coat reads slightly larger than in the base frames when crouched"
+      ]
+    },
+    {
+      "id": "rose_lockpick",
+      "character_id": "rose",
+      "outfit": "hatless base (red coat, gold trim)",
+      "package": "lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand)",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "note": "Git original, inspected 2026-11-29"
+      },
+      "candidate_source": {
+        "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_lockpick_v1.png",
+        "sha256": "977f75dc4e1cc75c156845fcf5de0e3389478d3e42436d84546c230890aecaab",
+        "generation_id": "cbe97de7-3a14-49c2-be8b-d413288e45b3",
+        "original_filename": "a_highly_detailed_polished_pixel_art_sprite_sheet.png",
+        "handoff_status": "design_approved (source level, 2026-11-29)"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_sheet.json",
+        "report": "art/sheets/rose/frames.json",
+        "preview": "art/sheets/rose/preview_frames.png",
+        "frame_keys": [
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2",
+          "lockpick_ready3",
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3",
+          "lockpick_loop4",
+          "lockpick_loop5",
+          "lockpick_loop6",
+          "lockpick_loop7",
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3"
+        ]
+      },
+      "active_revision": "rose_atlas/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+      "review_notes": "Freestanding rows only. start/success/interrupt rows are composites with a drawn door edge, lock and tool touching the hands: deferred (listed in rose_sheet.json 'deferred'). Not used at runtime yet (no Lockpick handler).",
+      "visual_debt": [
+        "No dedicated success/interrupted frames until door-free frames or a synchronized door prop exist",
+        "Lock state art (locked/picking/unlocked) and the tool pouch are reference only, not extracted"
+      ]
+    },
+    {
+      "id": "rose_interlude",
+      "character_id": "rose",
+      "outfit": "hatless base (red coat, gold trim)",
+      "package": "wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone_throw 5, exhale 4, turn 5, reaction 4",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "note": "Git original, inspected 2026-11-29"
+      },
+      "candidate_source": {
+        "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_interlude_v1.png",
+        "sha256": "4c2507c9b363a5af01318fe6c7c0a20af619b43eb8ea947b132b0bbfff0e9a32",
+        "generation_id": "eb4f414d-c5f5-4345-8805-763e0a803c45",
+        "original_filename": "a_detailed_cinematic_video_game_asset_sprite_shee.png",
+        "handoff_status": "design_approved (source level, 2026-11-29)"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_sheet.json",
+        "report": "art/sheets/rose/frames.json",
+        "preview": "art/sheets/rose/preview_frames.png",
+        "frame_keys": [
+          "wind0",
+          "wind1",
+          "wind2",
+          "wind3",
+          "wind4",
+          "wind5",
+          "wind6",
+          "wind7",
+          "phone_answer0",
+          "phone_answer1",
+          "phone_answer2",
+          "phone_answer3",
+          "phone_talk0",
+          "phone_talk1",
+          "phone_talk2",
+          "phone_talk3",
+          "phone_talk4",
+          "phone_talk5",
+          "phone_talk6",
+          "phone_listen0",
+          "phone_listen1",
+          "phone_listen2",
+          "phone_listen3",
+          "phone_listen4",
+          "phone_end0",
+          "phone_end1",
+          "phone_end2",
+          "phone_end3",
+          "gesture0",
+          "gesture1",
+          "gesture2",
+          "gesture3",
+          "gesture4",
+          "gesture5",
+          "phone_throw0",
+          "phone_throw1",
+          "phone_throw2",
+          "phone_throw3",
+          "phone_throw4",
+          "exhale0",
+          "exhale1",
+          "exhale2",
+          "exhale3",
+          "turn0",
+          "turn1",
+          "turn2",
+          "turn3",
+          "turn4",
+          "reaction0",
+          "reaction1",
+          "reaction2",
+          "reaction3"
+        ]
+      },
+      "active_revision": "rose_atlas/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+      "review_notes": "Used by Interlude I. Observed counts differ from printed (talk 7/8, listen 5/6, throw 5/6, turn 5/6). The thrown phone is a separate prop (haven_dock_kit burner_phone). Railing rows (approach/lean/look out) are composites with the board rail: deferred; Rose stands behind the scene's own railing instead.",
+      "visual_debt": [
+        "No rail-lean/finger-tap-on-rail frames: the melody tap uses a gesture frame + narrator line",
+        "Exhale breath puffs clipped; faint edge may remain"
+      ]
+    },
+    {
+      "id": "rose_investigation",
+      "character_id": "rose",
+      "outfit": "hatless base (red coat, gold trim)",
+      "package": "read 8, retrieve 6, examine 2",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "note": "Git original, inspected 2026-11-29"
+      },
+      "candidate_source": {
+        "path": "art/source/rose_blue_rose/rose/2026-11-29_rose_investigation_v1.png",
+        "sha256": "fc3e51d718aed46e21c4cd2377bc7b1a12134b7a6574dc6fb076d34516d17ab9",
+        "generation_id": "ceed1552-108b-464b-8782-6a5160fbc820",
+        "original_filename": "a_detailed_crisp_illustrated_sprite_sheet_infogra.png",
+        "handoff_status": "design_approved (source level, 2026-11-29)"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_sheet.json",
+        "report": "art/sheets/rose/frames.json",
+        "preview": "art/sheets/rose/preview_frames.png",
+        "frame_keys": [
+          "read0",
+          "read1",
+          "read2",
+          "read3",
+          "read4",
+          "read5",
+          "read6",
+          "read7",
+          "retrieve0",
+          "retrieve1",
+          "retrieve2",
+          "retrieve3",
+          "retrieve4",
+          "retrieve5",
+          "examine0",
+          "examine1"
+        ]
+      },
+      "active_revision": "rose_atlas/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29 (Rose_Blue_Rose_Interlude_Art_Handoff); frames not yet approved",
+      "review_notes": "retrieve is used for the staff-pass pickup at pz_bin. Terminal, drawer search, keycard, evidence and generic panel rows have hands on drawn props: archived only (no such mechanics approved).",
+      "visual_debt": [
+        "Retrieve is a floor pickup pose; the plaza bin is a standing can (reads acceptably at 2x; a reach-into-bin pose would be better)"
+      ]
+    },
+    {
+      "id": "rose_portraits",
+      "character_id": "rose",
+      "outfit": "hatless base",
+      "package": "dialogue portraits (12 expressions + 2 profiles; 4 alternate looks kept separate)",
+      "status": "design_approved",
+      "frame_status": "cropped 2026-11-29; author review pending",
+      "runtime_status": "library only (the prototype has no portrait UI)",
+      "canonical_reference": {
+        "path": "art/reference/rose_portraits_v1.png",
+        "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+      },
+      "candidate_source": {
+        "path": "art/reference/rose_portraits_v1.png",
+        "note": "Git original"
+      },
+      "normalized_outputs": {
+        "library": "art/sheets/rose/portraits/",
+        "manifest": "art/requests/rose_portraits.json",
+        "contact": "art/sheets/rose/portraits/contact.png"
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "author: design approved 2026-11-29",
+      "review_notes": "Cap, field gear, wet, bloodied and injured are separate and never auto-assigned; no outfit implemented. Mood assignment open.",
+      "visual_debt": []
+    },
+    {
+      "id": "haven_dockworkers",
+      "character_id": "generic_dockworkers",
+      "outfit": "Haven lower-district dock crews (10 design families)",
+      "package": "idle 3 + walk 3 each; carry 3 (4 designs); push/pull/controls/signal/manifest/rest/repair 4 (one design each)",
+      "status": "design_approved",
+      "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending",
+      "runtime_status": "integrated as ambient background actors in Interlude I",
+      "canonical_reference": {
+        "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
+        "note": "generic population: the approved board is the reference"
+      },
+      "candidate_source": {
+        "path": "art/source/rose_blue_rose/haven/2026-11-29_haven_dockworkers_v1.png",
+        "sha256": "772fda40b2672a22fd3a41bc0f016055cad5ce31daec9cf8e5e2ce1bdbafc25e",
+        "generation_id": "9cace4d3-0a0b-48ed-99f6-2cfc25e1f592"
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_dock_cast",
+        "manifest": "art/requests/haven_dockworkers.json",
+        "preview": "art/sheets/haven_dock_cast/preview_cast.png"
+      },
+      "active_revision": "haven_dock_cast/1",
+      "previous_active_revision": null,
+      "approval": "author: source design approved 2026-11-29",
+      "review_notes": "One shared scale (0.78) keeps relative builds. push/pull/controls/rest/repair are intentional background composites with their equipment baked in (no separate copy placed beside them).",
+      "visual_debt": [
+        "Loops are 3 frames (board): walk reads choppy up close",
+        "Wide apron worker's walk split by eye (equal thirds)",
+        "Kneel/repair rows are composites with the generator"
+      ]
+    },
+    {
+      "id": "rose_hospital",
+      "character_id": "rose",
+      "outfit": "hospital staff disguise",
+      "package": "78 atlas cells across locomotion, stealth and interactions; camera withdrawal reuses earlier poses",
+      "status": "integrated",
+      "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.",
+      "runtime_status": "Rose only, from Level 6 hospital reception through the stair landing.",
+      "canonical_reference": {
+        "path": "art/source/level6_hospital/rose_hospital_reference.png",
+        "sha256": "8989245d0f8b3a3636b27bc9ed4aadb885f092565848077c253cd4e53024473d"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/level6_hospital/rose_hospital_movement.png",
+          "sha256": "d38e2a3cf61ca942fa1d992027d969efd3cb312f8509502fedc50fa1d38f0416"
+        },
+        {
+          "path": "art/source/level6_hospital/rose_hospital_stealth.png",
+          "sha256": "881760071771e59691180bb257c18acf30fe4f5c2516f7a6d2fdb22a65727be0"
+        },
+        {
+          "path": "art/source/level6_hospital/rose_hospital_interactions.png",
+          "sha256": "391f9f5c536c718816d5befbfc5728e278185c4ed3ec1051acfa9d7295dc3786"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_hospital_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose_hospital",
+        "manifest": "art/requests/rose_hospital_sheet.json",
+        "report": "art/sheets/rose_hospital/frames.json",
+        "preview": "art/sheets/rose_hospital/preview_frames.png",
+        "motion": "art/sheets/rose_hospital/preview_motion.gif",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7",
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "land2",
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2",
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5",
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2",
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3",
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3",
+          "listen0",
+          "listen1",
+          "staff_pass0",
+          "staff_pass1",
+          "staff_pass2",
+          "staff_pass3",
+          "staff_pass4",
+          "staff_pass5",
+          "retrieve0",
+          "retrieve1",
+          "retrieve2",
+          "read_manifest0",
+          "read_manifest1",
+          "read_manifest2",
+          "restore_manifest0",
+          "restore_manifest1",
+          "restore_manifest2",
+          "photograph0",
+          "photograph1",
+          "photograph2",
+          "photograph3",
+          "photograph4",
+          "photograph5",
+          "photograph6",
+          "take_vial0",
+          "take_vial1",
+          "take_vial2",
+          "take_vial3"
+        ]
+      },
+      "active_revision": "rose_hospital/1",
+      "previous_active_revision": null,
+      "approval": "Author approved the source boards on 2026-11-29.",
+      "integration_commit": "41fd0ae",
+      "tests": "Level 6 headless Edge probes, art contact sheets and gameplay-scale captures.",
+      "visual_debt": [
+        "Camera art changes toward a phone silhouette in the source. Runtime uses the consistent first four poses and reverses the draw sequence.",
+        "Kneeling Lockpick fits the alcove at gameplay scale. The hands are approximate relative to the door handle and are not registered to a lock socket.",
+        "Crouch, listen, standalone paper-reading and remaining landing poses are review assets. Held vial poses are confined to the pickup action.",
+        "Hospital conversation uses standing art when no specific gesture is scripted."
+      ]
+    },
+    {
+      "id": "evan_alex_hospital_escape",
+      "character_id": "evan",
+      "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
+      "package": "Evan scene poses (sleep, wake_sit, iv_hold, groggy, face, reach, loot, door_check, floor pair waking x8), Alex NPC (sleep, curl, idle, walk, loot), paired corridor poses (8 standing pair frames) and the paired hero sprite Evan-supporting-Alex (idle0 + 4-pose walk)",
+      "status": "integrated",
+      "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+      "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite).",
+      "candidate_sources": [
+        {
+          "path": "art/source/hospital_escape/source_sheet/evans_hospital_waking_sprite_sheet.png",
+          "sha256": "9f091fb7dded5361709bc6ee2edf39870d65200535f88156e65dfa798e6a04a7"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/evans_sleeping_hospital_sprite.png",
+          "sha256": "9e30496aeba7b6516dc96692fd04577c0a4834e34a07d08bf59516df5a4e05ef"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/alex_hospital_pose_sprite_sheet.png",
+          "sha256": "c711c961292704101ef9a26b430a644ceefd6e8d82f7b205ecc60b7adecc1047"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/evan_and_alex_hospital_waking_sprites.png",
+          "sha256": "8af701e72c972df3dd382269a80565c005957d5611a7af15f7211dc372da9fad"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/hospital_cabinet_looting_and_exit_sprites.png",
+          "sha256": "a849a9c793979703bd1fa8672dc90203630420b8cd2a023988ee3dec2df0bc30"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/hospital_corridor_interaction_sprite_sheet.png",
+          "sha256": "1d88c7862e25f82849e0691ef2b1123edc20048f15519eacfc92c3dd88cac6b1"
+        },
+        {
+          "path": "art/source/hospital_escape/source_sheet/hospital_corridor_reaction_sprite_sheet.png",
+          "sha256": "c8dd1b7857f1361060517fadb760e2583f66ca11919dd363c002c4a5f19c5cdc"
+        }
+      ],
+      "normalized_outputs": {
+        "cast_atlas": "art/atlases/prototype/hospital_escape_cast_atlas.png",
+        "cast_meta": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast",
+        "cast_manifest": "art/requests/hospital_escape_cast.json",
+        "pair_atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png",
+        "pair_manifest": "art/requests/evan_alex_hospital_sheet.json",
+        "previews": [
+          "art/sheets/hospital_escape_cast/preview_cast.png",
+          "art/sheets/evan_alex_hospital/preview_frames.png"
+        ]
+      },
+      "debt": [
+        "No solo hospital-outfit walk/idle cycle for Evan (one walk frame only): he walks with the temporary hospital_placeholder palette in the subject room.",
+        "Paired walk is 4 unique poses repeated; facing left mirrors the pair (Alex/Evan swap sides).",
+        "Outfit colour: sheets show grey tee/sweats; manuscript anchor says white. Unresolved; text avoids the colour.",
+        "The eight-frame contact sheet (bed baked in) is not cut; the bedless floor-waking pair sheet is used because the bed is a separate prop.",
+        "Sleeping/seated poses are lifted onto he_bed (cast \"lift\"); their floor shadow is suppressed (no_shadow)."
+      ],
+      "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
+    },
+    {
+      "id": "rose_escape",
+      "character_id": "rose",
+      "outfit": "hospital staff disguise (lab coat) - escape gestures",
+      "package": "8 gesture frames: idle, look, hip, beckon, multitool (2), gesture, step",
+      "status": "integrated",
+      "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+      "runtime_status": "hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged.",
+      "candidate_sources": [
+        {
+          "path": "art/source/hospital_escape/source_sheet/roses_hospital_encounter_gesture_sprite_sheet.png",
+          "sha256": "a5d756177068f9999c3c191c809b3b697e68ff33f61fb35d9dc4d244515f581e"
+        }
+      ],
+      "normalized_outputs": {
+        "cast_atlas": "art/atlases/prototype/hospital_escape_cast_atlas.png",
+        "cast_meta": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast.chars.rose_escape"
+      },
+      "debt": [
+        "Single step frame: Rose does not walk; she appears in place."
+      ],
+      "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
+    },
+    {
+      "id": "emera_base",
+      "character_id": "emera",
+      "outfit": "base work outfit (teal utility jacket, goggles, tool belt, backpack)",
+      "package": "43 hero frames: idle 7, walk 8, run 8, jump 4, land 2, talk 6, crouch_work 5 (unlabeled kneeling row), hurt 2, interact 1",
+      "status": "integrated",
+      "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+      "runtime_status": "Playable hero of emera_drone_bay (Emera roster).",
+      "candidate_sources": [
+        {
+          "path": "art/source/2026-11-28_emera_base_v1.png",
+          "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/emera_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#emera",
+        "manifest": "art/requests/emera_sheet.json",
+        "preview": "art/sheets/emera/preview_frames.png"
+      },
+      "debt": [
+        "REPAIR row (toolbox baked in), DEPLOY and RIFLE rows deferred.",
+        "No dedicated scrap hold/toss frames: the scrap-test composite panels are not pixel-aligned with the bay plate; the toss uses talk.",
+        "Height 64 px is provisional."
+      ],
+      "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
+    },
+    {
+      "id": "chuck_brewer_approved_base",
+      "character_id": "chuck",
+      "outfit": "rolled-sleeve beige shirt, tie, shoulder holster and dark trousers",
+      "package": "approved base sprite sheet with movement, interaction, investigation, sidearm and seated / coffee rows",
+      "status": "design_approved",
+      "canonical_reference": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd"
+      },
+      "candidate_source": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+        "git_blob": "84fca457574dbfe1538ed12a1fef8fb083d8e5ef",
+        "size_bytes": 3316527,
+        "width": 1536,
+        "height": 1024,
+        "original_filename": "ChatGPT Image Dec 1, 2026, 10_38_00 PM.png",
+        "handoff_status": "design_approved",
+        "note": "User-supplied PNG export of the approved Chuck Brewer sprite sheet; preserved byte-for-byte."
+      },
+      "normalized_outputs": null,
+      "approval": "Author approved the Chuck sheet and authorized its push to main; supplied the PNG locally.",
+      "frame_status": "Atlas extraction and frame approval pending.",
+      "runtime_status": "Source archive only; the existing Chuck gameplay atlas is still active.",
+      "visual_debt": [
+        "Prioritize the seated / coffee frames for the breakfast diner scene.",
+        "Verify detail and scale beside Evan; align Chuck inside the existing booth with no floating torso."
+      ],
+      "test_status": "Source visually inspected; PNG decoded; SHA-256 recorded; uploaded Git blob SHA matches local git hash-object."
     }
-   ],
-   "normalized_outputs": {
-    "cast_atlas": "art/atlases/prototype/hospital_escape_cast_atlas.png",
-    "cast_meta": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast",
-    "cast_manifest": "art/requests/hospital_escape_cast.json",
-    "pair_atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png",
-    "pair_manifest": "art/requests/evan_alex_hospital_sheet.json",
-    "previews": [
-     "art/sheets/hospital_escape_cast/preview_cast.png",
-     "art/sheets/evan_alex_hospital/preview_frames.png"
-    ]
-   },
-   "debt": [
-    "No solo hospital-outfit walk/idle cycle for Evan (one walk frame only): he walks with the temporary hospital_placeholder palette in the subject room.",
-    "Paired walk is 4 unique poses repeated; facing left mirrors the pair (Alex/Evan swap sides).",
-    "Outfit colour: sheets show grey tee/sweats; manuscript anchor says white. Unresolved; text avoids the colour.",
-    "The eight-frame contact sheet (bed baked in) is not cut; the bedless floor-waking pair sheet is used because the bed is a separate prop.",
-    "Sleeping/seated poses are lifted onto he_bed (cast \"lift\"); their floor shadow is suppressed (no_shadow)."
-   ],
-   "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
-  },
-  {
-   "id": "rose_escape",
-   "character_id": "rose",
-   "outfit": "hospital staff disguise (lab coat) - escape gestures",
-   "package": "8 gesture frames: idle, look, hip, beckon, multitool (2), gesture, step",
-   "status": "integrated",
-   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-   "runtime_status": "hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged.",
-   "candidate_sources": [
+  ],
+  "scene_animation_debt": [
     {
-     "path": "art/source/hospital_escape/source_sheet/roses_hospital_encounter_gesture_sprite_sheet.png",
-     "sha256": "a5d756177068f9999c3c191c809b3b697e68ff33f61fb35d9dc4d244515f581e"
-    }
-   ],
-   "normalized_outputs": {
-    "cast_atlas": "art/atlases/prototype/hospital_escape_cast_atlas.png",
-    "cast_meta": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast.chars.rose_escape"
-   },
-   "debt": [
-    "Single step frame: Rose does not walk; she appears in place."
-   ],
-   "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
-  },
-  {
-   "id": "emera_base",
-   "character_id": "emera",
-   "outfit": "base work outfit (teal utility jacket, goggles, tool belt, backpack)",
-   "package": "43 hero frames: idle 7, walk 8, run 8, jump 4, land 2, talk 6, crouch_work 5 (unlabeled kneeling row), hurt 2, interact 1",
-   "status": "integrated",
-   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-   "runtime_status": "Playable hero of emera_drone_bay (Emera roster).",
-   "candidate_sources": [
+      "scene": "level5_the_study",
+      "missing": "Evan phone answer/hang-up (call staged with standing idle)",
+      "fallback": "narrator stage direction / existing pose"
+    },
     {
-     "path": "art/source/2026-11-28_emera_base_v1.png",
-     "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
+      "scene": "level5_the_study",
+      "missing": "Alex lethargic idle and board-under-arm carry (live idle frames; board only in narration)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Evan seated across the interview desk; wristband reveal; clipboard signing",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Interview doctor clipboard: 'note' animation used for her notes (approved frames)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Receptionist gesture/escort walk; staff escort walks (fade + room change instead; no NPC pathing in the engine)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Evan seated in the lounge armchair (sit-and-wait is narrated)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Alex returning with board in hand (narration)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Evan on the examination table; Alex swapping places; pulse check (vitals beat narrated over standing poses)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Alex snicker; Alex drinking the vial (no Alex hold/drink frames)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Sadem walking from the woman to Evan (two placements under the intrusion darkness)",
+      "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "level5_the_study",
+      "missing": "Xeras: only the authority idle row is extracted",
+      "fallback": "narrator stage direction / existing pose"
     }
-   ],
-   "normalized_outputs": {
-    "atlas": "art/atlases/prototype/emera_atlas.png",
-    "meta": "art/atlases/prototype/atlas_meta.json#emera",
-    "manifest": "art/requests/emera_sheet.json",
-    "preview": "art/sheets/emera/preview_frames.png"
-   },
-   "debt": [
-    "REPAIR row (toolbox baked in), DEPLOY and RIFLE rows deferred.",
-    "No dedicated scrap hold/toss frames: the scrap-test composite panels are not pixel-aligned with the bay plate; the toss uses talk.",
-    "Height 64 px is provisional."
-   ],
-   "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
-  }
- ],
- "scene_animation_debt": [
-  {
-   "scene": "level5_the_study",
-   "missing": "Evan phone answer/hang-up (call staged with standing idle)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Alex lethargic idle and board-under-arm carry (live idle frames; board only in narration)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Evan seated across the interview desk; wristband reveal; clipboard signing",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Interview doctor clipboard: 'note' animation used for her notes (approved frames)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Receptionist gesture/escort walk; staff escort walks (fade + room change instead; no NPC pathing in the engine)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Evan seated in the lounge armchair (sit-and-wait is narrated)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Alex returning with board in hand (narration)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Evan on the examination table; Alex swapping places; pulse check (vitals beat narrated over standing poses)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Alex snicker; Alex drinking the vial (no Alex hold/drink frames)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Sadem walking from the woman to Evan (two placements under the intrusion darkness)",
-   "fallback": "narrator stage direction / existing pose"
-  },
-  {
-   "scene": "level5_the_study",
-   "missing": "Xeras: only the authority idle row is extracted",
-   "fallback": "narrator stage direction / existing pose"
-  }
- ]
+  ]
 }

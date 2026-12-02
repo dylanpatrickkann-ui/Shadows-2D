@@ -1,0 +1,43 @@
+{
+  "format": "shadows2d.art_source_manifest/1",
+  "character_id": "chuck",
+  "approved_date": "2026-12-01",
+  "status": "design_approved",
+  "sources": [
+    {
+      "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+      "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+      "git_blob": "84fca457574dbfe1538ed12a1fef8fb083d8e5ef",
+      "size_bytes": 3316527,
+      "width": 1536,
+      "height": 1024,
+      "original_filename": "ChatGPT Image Dec 1, 2026, 10_38_00 PM.png",
+      "handoff_status": "design_approved",
+      "note": "User-supplied PNG export of the approved Chuck Brewer sprite sheet; preserved byte-for-byte."
+    }
+  ],
+  "depicted_sections": [
+    "idle",
+    "walk",
+    "run",
+    "jump / land",
+    "interact / talk",
+    "investigate",
+    "sidearm",
+    "seated / coffee",
+    "portraits",
+    "detective gear reference"
+  ],
+  "review": "Verified the supplied image visually against the approved sheet, decoded it as a 1536x1024 PNG and matched the uploaded Git blob SHA to the local file.",
+  "integration": {
+    "status": "pending",
+    "live_atlas": "art/atlases/prototype/chuck.png",
+    "priority": "Extract the seated / coffee frames and align Chuck to the existing diner booths at Evan's gameplay detail and scale.",
+    "remaining": [
+      "Create and review the crop manifest and normalized animation frames.",
+      "Remove the painted background and labels from extracted sprites; preserve this source file.",
+      "Confirm seated placement, feet/baseline, booth occlusion and animation in the diner.",
+      "Rebuild and verify the playable prototype after runtime integration."
+    ]
+  }
+}
