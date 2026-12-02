@@ -5,7 +5,8 @@
   const ok = (name, cond, got) => checks.push({ name, ok: !!cond, got: cond ? undefined : got });
   const DT = 1 / 60;
   const tick = (n = 1) => { for (let i = 0; i < n; i++) { if (running) step(DT); } };
-  const start = (lvl) => { HERO = 'evan'; begin(lvl); keys = {}; pressed = {}; };
+  // This probe isolates dialogue/quests; crown_reveal.js covers the one-shot cinematic.
+  const start = (lvl) => { HERO = 'evan'; begin(lvl); S.flags.l3_crown_seen = 1; keys = {}; pressed = {}; };
   const toRoom = (id, x, y) => { if (rk !== id) enter(id); p.x = jx(x); p.z = jz(y); p.y = 0; p.vx = p.vz = 0; camX = camTarget(); };
   const lines = () => dlg.map(d => d.s);
   const adv = () => { pressed.use = 1; tick(1); };

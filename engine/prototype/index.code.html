@@ -2381,9 +2381,10 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
 // Player input is ignored while a script runs; it is never saved, so a reload always returns control.
 function updScript(dt){const Q=S.run;Q.t+=dt;
   while(S.run===Q){
-    if(!Q.cur){if(!Q.q.length){S.run=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
     const st=Q.cur,[k,v]=Object.entries(st)[0];
-    if(k==='wait'){if(Q.t<v)break}
+    if(k==='camera_reveal'){if(!scriptCameraReveal(Q,v))break}
+    else if(k==='wait'){if(Q.t<v)break}
     else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;break}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
     else if(k==='move_to'){if(!Q.started){Q.started=true;Q.from={x:p.x,z:p.z,y:p.y};if(v.pose)p.pose={n:v.pose,t:0,hold:1}}
       const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
@@ -2400,6 +2401,19 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
     else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
     else runEffects([st]);
     Q.cur=null;Q.t=0;Q.started=false}}
+// One-shot cinematic camera step. The existing script owns control lock; no player movement or save-state changes.
+function scriptCameraReveal(Q,v){
+  if(!Q.started){Q.started=true;Q.camera={from:{x:camX,y:camY}};const C=room.camCfg,vp=camViewport(),z=C?C.zoom:1;
+    const x=jx(v.x)-vp.vw/z/2,y=FT+jz(v.y)-vp.vh/z/2;
+    Q.camera.to=C?{x:camAxis(C.b.x0,C.b.x1,vp.vw/z,x),y:camAxis(C.b.y0,C.b.y1,vp.vh/z,y)}:{x,y};}
+  const c=Q.camera,rise=Math.max(.01,v.rise_s??7),hold=Math.max(0,v.hold_s??2),back=Math.max(.01,v.return_s??5);
+  const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+  let f=Q.t<rise?smooth(Q.t/rise):Q.t<rise+hold?1:1-smooth((Q.t-rise-hold)/back);
+  camShot={room:rk,x:c.from.x+(c.to.x-c.from.x)*f,y:c.from.y+(c.to.y-c.from.y)*f};camX=camShot.x;camY=camShot.y;
+  p.vx=p.vz=p.vy=0;Q.ax=Q.az=0;p.kin=true;
+  if(Q.t<rise+hold+back)return false;
+  camShot=null;p.kin=false;Q.camera=null;snapCam();return true;
+}
 // scripted prop motion (e.g. the interlude's thrown phone): {id, x, y (JSON px), h (height above floor, JSON px), t, ease,
 // arc (JSON px), spin (turns), fade_from (0-1: alpha fades out after this share of t), hide (gone at the end), wait}.
 // Presentation only: never collides, never saved (rooms are rebuilt on load).
@@ -2666,6 +2680,7 @@ function hSky(k){const R=ROOMS[k],f=HF(R.env.sky),c=document.createElement('canv
 const HUD_RESERVE={top:0,bottom:0};   // screen px kept out of the gameplay viewport in camera rooms (HUD overlays the top today)
 const CAM_HEADROOM=80;                // world px above a camera room's top bound still drawn (jumping heads), never beyond the viewport
 const CAM_FOLLOW_BODY=33;             // follow mode frames the body centre (half Alex's 66 px height), not the feet; ignores jump height
+let camShot=null;
 let camX=0,camY=0,camRoom=null,camDbg=false,camMouse=null,V={zoom:1,vx:0,vy:0,vw:W,vh:H,ox:0,oy:0,legacy:1};
 const RW=()=>room.w||W;
 function roomCam(r){const c=r.camera;if(!c||typeof c!=='object')return null; // legacy "follow"/"fixed" strings: unchanged behaviour
@@ -2677,10 +2692,10 @@ function camViewport(){const cw=cv.width,ch=cv.height;if(!room||!room.camCfg)ret
   return{vx:0,vy:HUD_RESERVE.top,vw:cw,vh:Math.max(1,ch-HUD_RESERVE.top-HUD_RESERVE.bottom)}}
 // one axis: centre when the room is smaller than the visible span, else clamp (never an inverted interval)
 const camAxis=(lo,hi,span,want)=>hi-lo<=span?(lo+hi)/2-span/2:Math.max(lo,Math.min(hi-span,want));
-function camTarget(){const C=room.camCfg;if(!C)return Math.max(0,Math.min(RW()-W,p.x-W/2));
+function camTarget(){if(camShot&&camShot.room===rk)return camShot.x;const C=room.camCfg;if(!C)return Math.max(0,Math.min(RW()-W,p.x-W/2));
   const seat=activeHeroSeat(),vp=camViewport(),span=vp.vw/C.zoom,want=C.mode==='fixed'?(C.center?C.center.x:(C.b.x0+C.b.x1)/2)-span/2:(seat?seat.prop.cx:p.x)-span/2;
   return camAxis(C.b.x0,C.b.x1,span,want)}
-function camTargetY(){const C=room.camCfg;if(!C)return 0;
+function camTargetY(){if(camShot&&camShot.room===rk)return camShot.y;const C=room.camCfg;if(!C)return 0;
   const seat=activeHeroSeat(),vp=camViewport(),span=vp.vh/C.zoom,want=C.mode==='fixed'?(C.center?C.center.y:(C.b.y0+C.b.y1)/2)-span/2:sy(seat?seat.depth:p.z,0)-CAM_FOLLOW_BODY-span/2;
   return camAxis(C.b.y0,C.b.y1,span,want)}
 function snapCam(){camX=camTarget();camY=camTargetY();camRoom=rk}
@@ -3115,7 +3130,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -3948,7 +3963,7 @@ function step(dt){
     if(!dlg.length){S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter)finish()}pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
-  if(pressed.inv){menuOpen();pressed={};return}
+  if(pressed.inv&&!S.run){menuOpen();pressed={};return}
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(S.run){pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   updBarks(dt);

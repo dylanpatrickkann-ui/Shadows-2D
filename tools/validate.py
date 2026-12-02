@@ -215,7 +215,10 @@ def camera_checks(docs):
             size, fl = r.get("size", {}), r.get("floor", {})
             b = cam.get("bounds") or {"x": 0, "y": 0, "w": size.get("w", 0), "h": size.get("h", 0)}
             try:
-                if b["x"] < 0 or b["y"] < 0 or b["x"] + b["w"] > size["w"] or b["y"] + b["h"] > size["h"]:
+                # Tall painted scenery can extend above the walkable room for cinematic reveals.
+                painting = r.get("painted") or {}
+                y_min = min(0, painting.get("top", 0))
+                if b["x"] < 0 or b["y"] < y_min - 1e-6 or b["x"] + b["w"] > size["w"] or b["y"] + b["h"] > size["h"] + 1e-6:
                     errors.append(f"{where}: bounds {b} outside room size {size}")
                 c = cam.get("center")
                 if c and not (b["x"] <= c["x"] <= b["x"] + b["w"] and b["y"] <= c["y"] <= b["y"] + b["h"]):

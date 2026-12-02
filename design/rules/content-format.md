@@ -230,3 +230,7 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
   presentation only.
 - Cast sheets (tools/cut_cast_sheet.py): source `matte: "alpha"` (+ `threshold`), per frame `source` with character `scales`
   {source: scale}, per frame `lift`/`dx` (engine px), character `no_shadow` [anims] (no floor shadow: poses lifted onto furniture).
+
+## Scripted camera reveal
+
+A script step `{"camera_reveal": {"x":1238,"y":-1555,"rise_s":7,"hold_s":2,"return_s":5}}` pauses player control, smoothly pans the existing camera to the projected room-local point, holds, then returns to its original framing. Camera coordinates use the same content units as room bounds. This step requires tall scenery bounds for a vertical reveal. Painted rooms may extend camera bounds upward as far as `painted.top`; the walkable floor stays unchanged. Camera overrides are transient, cleared on room changes, and never saved. Use a completion flag after the step to prevent replay.

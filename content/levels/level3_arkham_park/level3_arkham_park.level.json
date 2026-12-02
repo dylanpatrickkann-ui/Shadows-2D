@@ -318,15 +318,24 @@
         "bottom": 340,
         "tile": "haven_floor_01"
       },
-      "camera": "follow",
-      "lighting": "Cold diffuse daylight, desaturated grey stone; one warm window.",
+      "camera": {
+        "mode": "follow",
+        "zoom": 1,
+        "bounds": {
+          "x": 0,
+          "y": -1760.6818181818182,
+          "w": 1440,
+          "h": 2117.0454545454545
+        }
+      },
+      "lighting": "Cold grey daylight; all interiors dark except one warm window beneath the tower crown. Exterior lamps remain lit.",
       "spawns": {
         "from_outskirts": {
           "x": 70,
           "y": 270
         },
         "from_tower": {
-          "x": 1110,
+          "x": 1208,
           "y": 270
         },
         "from_flyer": {
@@ -360,16 +369,6 @@
             "y": 220
           },
           "notes": "Was todo_arkham_bench."
-        },
-        {
-          "sprite": "haven_ark_entry_01",
-          "atlas": "haven_kit_atlas",
-          "label": "apartment entrance",
-          "pos": {
-            "x": 1140,
-            "y": 195
-          },
-          "notes": "Was todo_arkham_tower_entry. Entrance frame: stamped into the tower facade (haven_facade_04) as an anchor. Now haven_ark_entry_01 from the Arkham recovery sheets (2026-11-28): grey-tower entrance (stamped into haven_facade_04)."
         },
         {
           "sprite": "haven_ark_terminal_01",
@@ -407,7 +406,7 @@
         {
           "id": "tower_entry",
           "area": {
-            "x": 1100,
+            "x": 1198,
             "y": 190,
             "w": 80,
             "h": 55
@@ -434,6 +433,43 @@
         }
       ],
       "triggers": [
+        {
+          "id": "arkham_crown_reveal",
+          "area": {
+            "x": 1100,
+            "y": 190,
+            "w": 185,
+            "h": 150
+          },
+          "if": {
+            "not_flag": "l3_crown_seen"
+          },
+          "once": false,
+          "effects": [
+            {
+              "script": [
+                {
+                  "camera_reveal": {
+                    "x": 1238,
+                    "y": -1582.7272727272727,
+                    "rise_s": 7,
+                    "hold_s": 2,
+                    "return_s": 5
+                  }
+                },
+                {
+                  "set_flag": "l3_crown_seen"
+                },
+                {
+                  "bark": {
+                    "speaker": "evan",
+                    "text": "All those apartments. Hardly anyone left. ...Looks like a crown from down here."
+                  }
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "arkham_sketch",
           "area": {
@@ -532,7 +568,12 @@
           "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art. Paces \u00b145 px (walk cycle) and stops to face Evan.",
           "wander": 45
         }
-      ]
+      ],
+      "painted": {
+        "image": "art/rooms/arkham_park/crown_tower.webp",
+        "top": -1760.6818181818182,
+        "height": 2117.0454545454545
+      }
     },
     {
       "id": "tower_lobby",

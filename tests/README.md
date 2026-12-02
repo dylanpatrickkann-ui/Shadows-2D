@@ -25,3 +25,5 @@ These inject real content masters into the real engine but mock rendering. They 
 the browser harness or visual playtesting. Both utility probes are included in the browser harness.
 
 Outer district props and moving E inspection: `node tests/regression/utilities_node.cjs outer_district_props.js`.
+
+Crown tower cinematic: `node tests/regression/utilities_node.cjs crown_reveal.js` (input lock, crown hold, return, save flag and room change cleanup).
