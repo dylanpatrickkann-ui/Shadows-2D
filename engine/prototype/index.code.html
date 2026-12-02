@@ -2721,8 +2721,12 @@ function roomLight(r,R){const c=r.lighting;if(!c||typeof c!=='object')return nul
     const jxp=(P?P.jxp:0)+(o.x||0),jyp=(P?P.jyp:0)+(o.y||0); // with a prop, "at" is an offset from the prop's anchor
     const tb=P&&P.top?propBase(P,R):null; // tabletop prop: offset from where its base sits on the furniture
     return{id:s.id,prop:s.prop||null,x:tb?tb.x+(o.x||0)*K:jx(jxp),z:tb?0:jz(jyp),h:tb?FT-(tb.y-(o.h||0)*K):(o.h||0)*K,r:s.radius*K,col:hexRgb(s.color||'#ffffff'),i:s.intensity??1,
-      fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0}})}}
+      fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0,flicker:s.flicker||null}})}}
 const lightOn=L=>cond(L.on_if);
+// Cosmetic, deterministic irregular flicker. No randomness, flags, collision or simulation changes.
+function lightFlicker(L,time=t){const f=L.flicker;if(!f)return 1;const q=time*(f.speed??5)+(f.seed??0);
+  const wave=(Math.sin(q)+.5*Math.sin(q*2.31)+.25*Math.sin(q*5.13))/1.75;
+  return 1-Math.max(0,Math.min(1,f.amount??.2))*(.5+.5*wave)}
 const propLights=P=>P&&P.id&&room.lightCfg?room.lightCfg.sources.filter(L=>L.prop===P.id):[];
 function lightRect(){let x0=V.vx,y0=V.vy,x1=V.vx+V.vw,y1=V.vy+V.vh;
   if(V.cfg){const b=V.cfg.b,a=w2s(b.x0,b.y0),c=w2s(b.x1,b.y1);x0=Math.max(x0,Math.round(a.x));y0=Math.max(y0,Math.round(a.y));x1=Math.min(x1,Math.round(c.x));y1=Math.min(y1,Math.round(c.y))}
@@ -2734,13 +2738,13 @@ function applyLighting(){const Lc=room.lightCfg,w=Math.ceil(V.vw/LSCALE),h=Math.
   for(const L of on){const s=w2s(L.x,sy(L.z,L.h)),rr=L.r*V.zoom/LSCALE;if(rr<=0)continue;
     lctx.save();lctx.translate((s.x-V.vx)/LSCALE,(s.y-V.vy)/LSCALE);lctx.scale(1,L.aspect);
     const g=lctx.createRadialGradient(0,0,0,0,0,rr);
-    for(let k=0;k<=8;k++){const t=k/8,f=L.fall==='linear'?1-t:(1-t*t)*(1-t*t);g.addColorStop(t,'rgb('+L.col.map(v=>Math.round(255*Math.min(1,v*L.i*f)))+')')}
+    for(let k=0;k<=8;k++){const t=k/8,f=L.fall==='linear'?1-t:(1-t*t)*(1-t*t);g.addColorStop(t,'rgb('+L.col.map(v=>Math.round(255*Math.min(1,v*L.i*lightFlicker(L)*f)))+')')}
     lctx.fillStyle=g;lctx.fillRect(-rr,-rr,2*rr,2*rr);lctx.restore()}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);const[x,y,cw,ch]=lightRect();ctx.beginPath();ctx.rect(x,y,cw,ch);ctx.clip();
   ctx.globalCompositeOperation='multiply';ctx.imageSmoothingEnabled=true;ctx.drawImage(lcv,0,0,w,h,V.vx,V.vy,w*LSCALE,h*LSCALE);
   ctx.globalCompositeOperation='lighter';  // restrained emitter glow at the source itself
   for(const L of on)if(L.glow>0){const s=w2s(L.x,sy(L.z,L.h)),gr=6*V.zoom,g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,gr);
-    g.addColorStop(0,'rgba('+L.col.map(v=>Math.round(v*255))+','+Math.min(1,L.glow)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(s.x-gr,s.y-gr,2*gr,2*gr)}
+    g.addColorStop(0,'rgba('+L.col.map(v=>Math.round(v*255))+','+Math.min(1,L.glow*lightFlicker(L))+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(s.x-gr,s.y-gr,2*gr,2*gr)}
   ctx.restore()}
 function drawCamDebug(){const C=room.camCfg;ctx.save();ctx.translate(V.ox,V.oy);ctx.scale(V.zoom,V.zoom);ctx.lineWidth=1/V.zoom;
   const b=C?C.b:{x0:0,x1:RW(),y0:0,y1:H},[z0,z1]=zr();ctx.strokeStyle='#4fd1ff';ctx.strokeRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);
@@ -4235,7 +4239,7 @@ function paintedActorLight(x,y){
   let light=mean(lighting.ambient);
   for(const source of lighting.sources)if(lightOn(source)){
     const distance=Math.hypot(x-source.x,(y-sy(source.z,source.h))/source.aspect)/source.r;
-    if(distance<1)light+=mean(source.col)*source.i*(source.fall==='linear'?1-distance:(1-distance*distance)**2)
+    if(distance<1)light+=mean(source.col)*source.i*lightFlicker(source)*(source.fall==='linear'?1-distance:(1-distance*distance)**2)
   }
   ctx.filter='brightness('+Math.min(1.06,light).toFixed(3)+')'
 }

@@ -90,7 +90,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "prologue.js", "level6.js", "hospital_escape.js", "utilities.js", "utilities_batch2.js", "cover.js", "chuck_booth.js", "enemy_ai.js", "fog.js", "crown_reveal.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "prologue.js", "level6.js", "hospital_escape.js", "utilities.js", "utilities_batch2.js", "cover.js", "chuck_booth.js", "enemy_ai.js", "fog.js", "crown_reveal.js", "lobby_dressing.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -125,7 +125,7 @@ def main():
             for c in l3["checks"]:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
-    for probe, label in (("crown_reveal.js", "Crown tower reveal"), ("chuck_booth.js", "Chuck booth"), ("cover.js", "Market cover"), ("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("prologue.js", "Prologue visual rebuild"), ("level6.js", "Interlude I + Level 6 opening"), ("hospital_escape.js", "Hospital escape + drone bay"), ("enemy_ai.js", "Enemy AI + boss"), ("fog.js", "Room fog")):
+    for probe, label in (("lobby_dressing.js", "Lobby dressing and flicker"), ("crown_reveal.js", "Crown tower reveal"), ("chuck_booth.js", "Chuck booth"), ("cover.js", "Market cover"), ("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("prologue.js", "Prologue visual rebuild"), ("level6.js", "Interlude I + Level 6 opening"), ("hospital_escape.js", "Hospital escape + drone bay"), ("enemy_ai.js", "Enemy AI + boss"), ("fog.js", "Room fog")):
         cam = new["probes"].get(probe)
         if cam is None:
             continue

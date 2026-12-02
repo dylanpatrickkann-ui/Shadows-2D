@@ -128,7 +128,7 @@ class Renderer:
                          r=s['radius'] * self.K, col=hex_rgb(s.get('color') or '#ffffff'),
                          i=s.get('intensity', 1) if s.get('intensity') is not None else 1,
                          fall=s.get('falloff') or 'smooth', aspect=s.get('aspect') or 1, on_if=s.get('on_if'),
-                         glow=s.get('glow') or 0))
+                         glow=s.get('glow') or 0, flicker=s.get('flicker')))
         return O(ambient=hex_rgb(c.get('ambient') or '#ffffff'), sources=out)
 
     def roomFog(self, r):
@@ -1888,7 +1888,7 @@ class Renderer:
             if self.lightOn(s):
                 dist = math.hypot(x - s.x, (y - self.sy(s.z, s.h)) / s.aspect) / s.r
                 if dist < 1:
-                    light += mean(s.col) * s.i * ((1 - dist) if s.fall == 'linear' else (1 - dist * dist) ** 2)
+                    light += mean(s.col) * s.i * self.lightFlicker(s) * ((1 - dist) if s.fall == 'linear' else (1 - dist * dist) ** 2)
         self.ctx.filter = 'brightness(%.3f)' % min(1.06, light)
 
     def activeHeroSeat(self):
@@ -2168,6 +2168,14 @@ class Renderer:
         return k
 
     # ---------- lighting ----------
+    def lightFlicker(self, L):
+        f = L.get('flicker')
+        if not f:
+            return 1
+        q = self.t * f.get('speed', 5) + f.get('seed', 0)
+        wave = (math.sin(q) + .5 * math.sin(q * 2.31) + .25 * math.sin(q * 5.13)) / 1.75
+        return 1 - max(0, min(1, f.get('amount', .2))) * (.5 + .5 * wave)
+
     def applyLighting(self):
         R, V, ctx, LS = self.room, self.V, self.ctx, self.E.LSCALE
         Lc = R.lightCfg
@@ -2189,7 +2197,7 @@ class Renderer:
             for k in range(9):
                 tt = k / 8
                 f = 1 - tt if L.fall == 'linear' else (1 - tt * tt) * (1 - tt * tt)
-                g.addColorStop(tt, 'rgb(%d,%d,%d)' % tuple(jround(255 * min(1, v * L.i * f)) for v in L.col))
+                g.addColorStop(tt, 'rgb(%d,%d,%d)' % tuple(jround(255 * min(1, v * L.i * self.lightFlicker(L) * f)) for v in L.col))
             lc.fillStyle = g
             lc.fillRect(-rr, -rr, 2 * rr, 2 * rr)
             lc.restore()
@@ -2208,7 +2216,7 @@ class Renderer:
                 sx, sy_ = self.w2s(L.x, self.sy(L.z, L.h))
                 gr = 6 * V.zoom
                 g = ctx.createRadialGradient(sx, sy_, 0, sx, sy_, gr)
-                g.addColorStop(0, 'rgba(%d,%d,%d,%s)' % (tuple(jround(v * 255) for v in L.col) + (min(1, L.glow),)))
+                g.addColorStop(0, 'rgba(%d,%d,%d,%s)' % (tuple(jround(v * 255) for v in L.col) + (min(1, L.glow * self.lightFlicker(L)),)))
                 g.addColorStop(1, 'rgba(0,0,0,0)')
                 ctx.fillStyle = g
                 ctx.fillRect(sx - gr, sy_ - gr, 2 * gr, 2 * gr)

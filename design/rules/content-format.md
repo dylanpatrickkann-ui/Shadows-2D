@@ -234,3 +234,5 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 ## Scripted camera reveal
 
 A script step `{"camera_reveal": {"x":1238,"y":-1555,"rise_s":7,"hold_s":2,"return_s":5}}` pauses player control, smoothly pans the existing camera to the projected room-local point, holds, then returns to its original framing. Camera coordinates use the same content units as room bounds. This step requires tall scenery bounds for a vertical reveal. Painted rooms may extend camera bounds upward as far as `painted.top`; the walkable floor stays unchanged. Camera overrides are transient, cleared on room changes, and never saved. Use a completion flag after the step to prevent replay.
+
+Lights may set `flicker: {amount, speed, seed}` for subtle deterministic intensity fluctuations. Amount ranges 0–1; speed is a positive oscillation rate; seed offsets each fixture. Light spill and emitter glow share the same factor. Omitted flicker preserves steady lighting. The room renderer samples it at `--time`.

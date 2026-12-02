@@ -27,3 +27,5 @@ the browser harness or visual playtesting. Both utility probes are included in t
 Outer district props and moving E inspection: `node tests/regression/utilities_node.cjs outer_district_props.js`.
 
 Crown tower cinematic: `node tests/regression/utilities_node.cjs crown_reveal.js` (input lock, crown hold, return, save flag and room change cleanup).
+
+Lobby furnishings, transitions and optional light flicker: `node tests/regression/utilities_node.cjs lobby_dressing.js`.

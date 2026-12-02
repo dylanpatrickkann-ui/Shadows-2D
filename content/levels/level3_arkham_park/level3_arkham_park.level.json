@@ -588,7 +588,45 @@
         "tile": "haven_floor_01"
       },
       "camera": "follow",
-      "lighting": "Dim service sconces and cold daylight at the street door; unused brass mailboxes, faded seating and a silent lift with a dead indicator.",
+      "lighting": {
+        "ambient": "#c5c7cb",
+        "sources": [
+          {
+            "id": "lobby_west_sconce",
+            "at": {
+              "x": 215,
+              "y": 190,
+              "h": 93
+            },
+            "radius": 85,
+            "color": "#ffd08a",
+            "intensity": 0.4,
+            "glow": 0.48,
+            "flicker": {
+              "amount": 0.32,
+              "speed": 5.0,
+              "seed": 1.7
+            }
+          },
+          {
+            "id": "lobby_east_sconce",
+            "at": {
+              "x": 545,
+              "y": 190,
+              "h": 93
+            },
+            "radius": 78,
+            "color": "#ffd08a",
+            "intensity": 0.38,
+            "glow": 0.45,
+            "flicker": {
+              "amount": 0.24,
+              "speed": 4.2,
+              "seed": 5.1
+            }
+          }
+        ]
+      },
       "spawns": {
         "arrival": {
           "x": 65,
@@ -608,7 +646,113 @@
           "notes": "Composed at runtime from recipe haven_arkham_lobby_01 (haven_kit.json). Replaces todo_tower_lobby_backwall."
         }
       ],
-      "props": [],
+      "props": [
+        {
+          "id": "lobby_armchair_w",
+          "sprite": "haven_ark_armchair_01",
+          "atlas": "haven_kit_atlas",
+          "label": "worn armchair",
+          "pos": {
+            "x": 195,
+            "y": 275
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_reading_table",
+          "sprite": "haven_ark_sidetable_01",
+          "atlas": "haven_kit_atlas",
+          "label": "side table",
+          "pos": {
+            "x": 235,
+            "y": 275
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_armchair_e",
+          "sprite": "haven_ark_armchair_01",
+          "atlas": "haven_kit_atlas",
+          "label": "worn armchair",
+          "pos": {
+            "x": 275,
+            "y": 275
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_waste_bin",
+          "sprite": "haven_ark_bin_01",
+          "atlas": "haven_kit_atlas",
+          "label": "waste bin",
+          "pos": {
+            "x": 580,
+            "y": 212
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_newspaper",
+          "sprite": "debris_newspapers",
+          "atlas": "haven_kit_atlas",
+          "label": "old newspapers",
+          "pos": {
+            "x": 235,
+            "y": 275
+          },
+          "solid": false,
+          "scale": 0.55,
+          "on_top": {
+            "of": "lobby_reading_table",
+            "x": 0,
+            "inset": 4
+          }
+        },
+        {
+          "id": "lobby_litter_mail",
+          "sprite": "debris_paper",
+          "atlas": "haven_kit_atlas",
+          "label": "paper litter",
+          "pos": {
+            "x": 200,
+            "y": 224
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_litter_bin",
+          "sprite": "debris_cup",
+          "atlas": "haven_kit_atlas",
+          "label": "discarded cup",
+          "pos": {
+            "x": 556,
+            "y": 219
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_litter_corner",
+          "sprite": "debris_torn_packaging",
+          "atlas": "haven_kit_atlas",
+          "label": "torn packaging",
+          "pos": {
+            "x": 26,
+            "y": 218
+          },
+          "solid": false
+        },
+        {
+          "id": "lobby_litter_seat",
+          "sprite": "debris_paper",
+          "atlas": "haven_kit_atlas",
+          "label": "paper litter",
+          "pos": {
+            "x": 293,
+            "y": 285
+          },
+          "solid": false
+        }
+      ],
       "exits": [
         {
           "id": "tower_out",
@@ -648,7 +792,8 @@
       "painted": {
         "image": "art/rooms/arkham_park/tower_lobby.webp",
         "top": -14.545454545454561,
-        "height": 370.90909090909093
+        "height": 370.90909090909093,
+        "lighting": true
       }
     },
     {

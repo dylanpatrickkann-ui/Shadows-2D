@@ -148,6 +148,9 @@ LIGHT = {**obj(["id", "radius"], {
     "falloff": {"enum": ["smooth", "linear"]},
     "aspect": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
     "glow": {"type": "number", "minimum": 0, "maximum": 1},
+    "flicker": obj([], {"amount": {"type": "number", "minimum": 0, "maximum": 1},
+                         "speed": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+                         "seed": NUM}, extra=False),
     "on_if": {"type": "object"},                  # an engine condition (flag, not_flag, all, ...)
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
