@@ -17,6 +17,9 @@
 | `assess_alex_candidates.py` | Frame-by-frame assessment of the Level 4 Alex candidate boards; review-only candidate atlas (never touches `alex_atlas.png`) |
 | `layout_alex_bedroom.py` / `layout_level4.py` | Level 4 room layouts in engine px -> merged into the level JSON (bedroom / every other room) |
 | `screenshot_level.py` | Headless review screenshots from a shots JSON (not a test) |
+| `render_room.py` | Whole-room PNG for art/layout review from the level JSON and artwork; Pillow only, no browser (`RENDER_ROOM.md`) |
+| `render_room_parity.py` | Dev only (Playwright): compares `render_room.py` with the real engine, per room or `--all` |
+| `render_room_browser.py` | The previous Chromium renderer: one camera frame with HUD, for gameplay framing checks |
 
 Python 3.9+. `jsonschema` is used if installed (schema checks are skipped otherwise).
 Tests (`tests/`) also need Playwright for Python and Chrome.
