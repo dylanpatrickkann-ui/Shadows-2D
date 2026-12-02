@@ -6,6 +6,7 @@
 | `python tests/regression/harness.py capture <index.html> <out.json>` | Records a new baseline from any build (e.g. a git checkout of an older `index.html`). |
 | `python tests/validator/test_v4_rules.py` | Breaks v4 data on purpose and checks `validate.py --strict` rejects it. |
 | `python tests/render_room/test_render_room.py` | Room PNG renderer without a browser: whole-room size and scale, hero at arrival, seated diner, explicit missing-art reports, runs with browser/network/subprocesses blocked. Python + Pillow + numpy only. |
+| `python tests/fog/test_fog.py` | Fog generator: seeded output, thickness/opacity/shape/tiling, sprite merge (fog unchanged away from sprites, fade, haze, embed), CLI bank/merge/preview. Python + Pillow + numpy only. |
 
 `baseline.json` was captured from the build at commit 6b0827a (before mechanics v4). Allowed changes and their reasons:
 `regression/expected_changes.json`. The harness injects a test-only hook into a temporary copy of the page; the shipped

@@ -20,6 +20,7 @@
 | `render_room.py` | Whole-room PNG for art/layout review from the level JSON and artwork; Pillow only, no browser (`RENDER_ROOM.md`) |
 | `render_room_parity.py` | Dev only (Playwright): compares `render_room.py` with the real engine, per room or `--all` |
 | `render_room_browser.py` | The previous Chromium renderer: one camera frame with HUD, for gameplay framing checks |
+| `fog.py` | Fog banks/ribbons/sheets of any thickness and opacity, sprite merge with transparency, room preview (`FOG.md`) |
 
 Python 3.9+. `jsonschema` is used if installed (schema checks are skipped otherwise).
 Tests (`tests/`) also need Playwright for Python and Chrome.
