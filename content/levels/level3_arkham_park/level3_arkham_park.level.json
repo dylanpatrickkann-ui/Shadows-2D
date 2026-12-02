@@ -72,24 +72,76 @@
           "notes": "Was todo_arkham_empty_transit_kiosk."
         },
         {
-          "sprite": "haven_ark_planter_01",
+          "id": "outskirts_bench",
+          "sprite": "ni_bench",
           "atlas": "haven_kit_atlas",
-          "label": "planter",
+          "label": "empty bench",
           "pos": {
-            "x": 660,
-            "y": 220
+            "x": 205,
+            "y": 232
           },
-          "notes": "Was todo_arkham_weathered_planter. Stand-in: kit planter (has greenery); ART: empty weathered planter. Now haven_ark_planter_01 from the Arkham recovery sheets (2026-11-28): empty weathered planter (replaces the kit stand-in)."
+          "solid": false
         },
         {
-          "sprite": "haven_ark_utility_01",
+          "id": "outskirts_kiosk",
+          "sprite": "ni_closed_kiosk",
           "atlas": "haven_kit_atlas",
-          "label": "maintenance panel",
+          "label": "closed kiosk",
           "pos": {
-            "x": 1020,
-            "y": 206
+            "x": 475,
+            "y": 211
           },
-          "notes": "Was todo_arkham_idle_utility_box. Now haven_ark_utility_01 from the Arkham recovery sheets (2026-11-28): idle utility box."
+          "solid": false
+        },
+        {
+          "id": "outskirts_recycling",
+          "sprite": "ni_recycling",
+          "atlas": "haven_kit_atlas",
+          "label": "recycling station",
+          "pos": {
+            "x": 1130,
+            "y": 216
+          },
+          "solid": false
+        },
+        {
+          "id": "outskirts_delivery",
+          "sprite": "ni_delivery",
+          "atlas": "haven_kit_atlas",
+          "label": "sealed delivery cases",
+          "pos": {
+            "x": 710,
+            "y": 220
+          },
+          "solid": false
+        },
+        {
+          "id": "outskirts_planter",
+          "sprite": "ni_planter",
+          "atlas": "haven_kit_atlas",
+          "label": "street planter",
+          "pos": {
+            "x": 970,
+            "y": 236
+          },
+          "solid": false
+        },
+        {
+          "id": "outskirts_maintenance",
+          "sprite": "ni_maintenance_construct",
+          "atlas": "haven_kit_atlas",
+          "label": "maintenance construct",
+          "pos": {
+            "x": 810,
+            "y": 292
+          },
+          "solid": false,
+          "ambient_motion": {
+            "range_x": 120,
+            "period_s": 90,
+            "bob": 0
+          },
+          "examine": "Why do they even bother maintaining the outer districts? There's hardly anyone living out here."
         }
       ],
       "exits": [

@@ -23,3 +23,5 @@ node tests/regression/utilities_node.cjs v4_acceptance.js
 
 These inject real content masters into the real engine but mock rendering. They do not replace
 the browser harness or visual playtesting. Both utility probes are included in the browser harness.
+
+Outer district props and moving E inspection: `node tests/regression/utilities_node.cjs outer_district_props.js`.
