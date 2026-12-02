@@ -211,6 +211,25 @@ BACKGROUND_LAYER_MOTION = {**obj([], {
     "repeat_x": {"type": "boolean"}, "repeat_y": {"type": "boolean"},
     "gap": {"type": "number", "minimum": 0, "maximum": 10000}, "initial_phase": FINITE, "alpha": FRAC,
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+# Room fog (design/rules/room-fog.md). Optional: rooms without "fog" are unchanged. Positions are room JSON px,
+# speeds JSON px/s. Layers tile one fog frame (fog_atlas or any atlas frame) across the whole visible view.
+FOG_LAYER = {**obj(["sprite"], {
+    "id": ID, "sprite": ID,
+    "depth": {"enum": ["back", "front"]},             # back: behind characters/props; front: over them
+    "y": NUM,                                         # bottom edge (default: floor bottom)
+    "x": FINITE,                                      # phase offset
+    "speed": FINITE,                                  # drift, JSON px/s (negative = leftward)
+    "parallax": {"type": "number", "minimum": -4, "maximum": 4},   # 1 = moves with the world, <1 farther, >1 nearer
+    "alpha": FRAC,
+    "repeat_y": {"type": "boolean"},                  # also tile vertically over the whole view
+    "bob": {"type": "number", "minimum": 0, "maximum": 200},        # vertical breathing, JSON px
+    "bob_period": {"type": "number", "exclusiveMinimum": 0, "maximum": 600},
+    "if": {"type": "object"},                         # engine condition
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+ROOM_FOG = {**obj([], {
+    "layers": {"type": "array", "items": FOG_LAYER},
+    "veil": obj([], {"color": COLOR, "alpha": FRAC, "depth": {"enum": ["back", "front"]}}, extra=False),
+    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 PLACEHOLDER = obj(["kind"], {"kind": {"enum": ["panel", "frames", "floor", "sky", "hills", "buildings", "trees", "poles", "clouds", "mist"]},
                              "color": COLOR, "color2": COLOR, "lit": COLOR, "stripe": COLOR, "trunk": COLOR, "line": {"type": "string"},
                              "stripe_h": NUM, "thickness": NUM, "mask": ID, "seed": {"type": "integer"}, "alpha": FRAC}, extra=False)
@@ -301,7 +320,8 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json
     "room_background_motion": ("shadows2d.room_background_motion/1", ROOM_BACKGROUND_MOTION),  # fragment, per room
     "background_layer_motion": ("shadows2d.background_layer_motion/1", BACKGROUND_LAYER_MOTION),  # fragment, per background entry
-    "placeholder": ("shadows2d.placeholder/1", PLACEHOLDER),  # fragment, per background entry (test art)
+    "placeholder": ("shadows2d.placeholder/1", PLACEHOLDER),
+    "room_fog": ("shadows2d.room_fog/1", ROOM_FOG),  # fragment, checked per room by validate.py  # fragment, per background entry (test art)
     "level_perception": ("shadows2d.level_perception/1", LEVEL_PERCEPTION),  # fragment, level root
     "intrusion": ("shadows2d.intrusion/1", INTRUSION),  # fragment, the "intrusion" effect
 }

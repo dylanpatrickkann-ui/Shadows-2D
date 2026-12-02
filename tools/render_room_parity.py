@@ -37,10 +37,12 @@ window.__fullRoom=(o)=>{
   if(o.hideHero||!sp)p.hidden=true;else{p.x=sp.x;p.z=sp.z;p.y=Math.max(0,topUnder(p.x,p.z));}
   if(o.seat){S.heroSeat=room.heroSeating.dialogue;dlg=[{who:'',s:'...'}];}
   room.npcs.forEach((n,i)=>{if(n.dance){const j=(src.npcs||[])[i];n.face=j&&j.facing==='right'?1:-1;}});
+  if(o.fog)room.fog=roomFog({fog:o.fog,floor:src.floor});
   S.drunk=false;t=o.time;ui=()=>{};drawUI=()=>{};drawUtilityModal=()=>{};drawCineFade=()=>{};drawSanityFx=()=>{};
   drawUtilityWorld=()=>{};drawPerception=()=>{};roomEditor.guides=false;
   const C=room.camCfg;
-  if(C){cv.width=Math.ceil((C.b.x1-C.b.x0)*C.zoom);cv.height=Math.ceil((C.b.y1-C.b.y0)*C.zoom);snapCam();}
+  if(o.camera){cv.width=W;cv.height=H;snapCam();if(o.camX!=null){camX=o.camX;camRoom=rk;}}
+  else if(C){cv.width=Math.ceil((C.b.x1-C.b.x0)*C.zoom);cv.height=Math.ceil((C.b.y1-C.b.y0)*C.zoom);snapCam();}
   else{cv.width=Math.max(Math.ceil(room.w),W);cv.height=H;if(room.env&&room.env.sky)room.env.par=1;
        for(const k in skyCache)delete skyCache[k];camX=0;camY=0;camRoom=rk;}
   for(const k in bgCache)delete bgCache[k];
@@ -89,14 +91,16 @@ def engine_capture(page_src, doc, room, opts):
     return Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('RGB')
 
 
-def compare(level, room, seated=False, keep=None, src=None):
+def compare(level, room, seated=False, keep=None, src=None, fog=None, camera=False, time=0.0):
     out_new = Path(keep or '/tmp') / ('%s_%s_pillow.png' % (level, room.replace(',', '_')))
-    path, r = render_room.render(level, room, out_new, seated=seated)
+    path, r = render_room.render(level, room, out_new, seated=seated, fog=fog, camera=camera, time=time)
+    fog = render_room.load_fog(fog)
     doc = json.loads(render_room.level_path(level).read_text(encoding='utf-8'))
     E = Engine()
     style = E.level_style(E.level_constant(render_room.level_path(level))).get(room, {})
-    ref = engine_capture(src, doc, room, {'spawn': r.spawn, 'time': 0, 'seat': seated, 'hideHero': r.p.hidden,
-                                          'style': style})
+    ref = engine_capture(src, doc, room, {'spawn': r.spawn, 'time': time, 'seat': seated, 'hideHero': r.p.hidden,
+                                          'style': style, 'fog': fog, 'camera': camera,
+                                          'camX': r.camX if camera else None})
     if keep:
         ref.save(Path(keep) / ('%s_%s_engine.png' % (level, room.replace(',', '_'))))
     a = np.asarray(ref).astype(int)
@@ -114,6 +118,9 @@ def main():
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--seated', action='store_true')
     ap.add_argument('--keep', help='Directory to keep both PNGs')
+    ap.add_argument('--fog', help='Room "fog" object (JSON file or inline) applied to the room in both renderers')
+    ap.add_argument('--camera', action='store_true', help='Compare the 960x544 camera frame at the hero instead of the whole room')
+    ap.add_argument('--time', type=float, default=0)
     ap.add_argument('--tolerance', type=float, default=.25,
                     help='Max %% of pixels off by >16/255 (default .25: nearest-neighbour seams on non-integer sprite scales and fallback-font text)')
     a = ap.parse_args()
@@ -134,7 +141,7 @@ def main():
     bad = 0
     for level, room in jobs:
         try:
-            pct, info = compare(level, room, a.seated, a.keep, src)
+            pct, info = compare(level, room, a.seated, a.keep, src, fog=a.fog, camera=a.camera, time=a.time)
         except Exception as e:  # report and continue
             pct, info = None, 'error: %s' % e
         flag = 'OK ' if pct is not None and pct <= a.tolerance else 'BAD'

@@ -173,5 +173,82 @@ class CliTests(unittest.TestCase):
             self.assertIn('nope', p.stderr)
 
 
+class FogAtlasAndRoomFogTests(unittest.TestCase):
+    """Engine fog art (fog_atlas) and room "fog" layers in the Pillow port (tools/roomrender/scene.py)."""
+
+    def test_atlas_is_reproducible_from_its_request(self):
+        spec = json.loads((ROOT / 'art/requests/fog_atlas.json').read_text())
+        with tempfile.TemporaryDirectory() as td:
+            png, js, frames = fog.build_atlas(ROOT / 'art/requests/fog_atlas.json', root=Path(td))
+            with Image.open(png) as a, Image.open(ROOT / spec['atlas']) as b:
+                self.assertTrue((np.asarray(a) == np.asarray(b)).all(), 'fog_atlas.png is stale: run python tools/fog.py atlas')
+            self.assertEqual(json.loads(js.read_text())['frames'], json.loads((ROOT / spec['json']).read_text())['frames'])
+
+    def test_atlas_wired_into_engine(self):
+        from roomrender.engine import Engine
+        E = Engine()
+        spec = json.loads((ROOT / 'art/requests/fog_atlas.json').read_text())
+        self.assertEqual(E.ENV_FILES[spec['im']], spec['atlas'])
+        for name in spec['frames']:
+            self.assertEqual(E.HENV['frames'][name]['im'], spec['im'], name)
+
+    def test_presets_are_valid(self):
+        import render_room
+        from schemas import SCHEMAS
+        from roomrender.engine import Engine
+        frames = Engine().HENV['frames']
+        names = sorted(q.stem for q in (ROOT / 'tools/fog_presets').glob('*.json'))
+        self.assertTrue({'light_mist', 'ground_fog', 'rolling_banks', 'whiteout'} <= set(names))
+        try:
+            import jsonschema
+        except ImportError:
+            jsonschema = None
+        for n in names:
+            f = render_room.load_fog(n)
+            if jsonschema:
+                jsonschema.validate(f, SCHEMAS['room_fog'][1])
+            for L in f['layers']:
+                self.assertIn(L['sprite'], frames, n)
+        with self.assertRaises(ValueError):
+            render_room.load_fog('no_such_preset')
+
+    def render(self, fog=None, **kw):
+        import render_room
+        with tempfile.TemporaryDirectory() as td:
+            out, r = render_room.render('level3_arkham_park', 'outskirts', Path(td) / 'o.png', fog=fog, **kw)
+            with Image.open(out) as im:
+                return np.asarray(im.convert('RGB')).astype(int), r
+
+    def test_room_fog_front_back_and_drift(self):
+        base, r = self.render()
+        hx, hy = int(r.p.x), int(r.sy(r.p.z, 0))
+        hero = (slice(hy - 55, hy - 8), slice(hx - 6, hx + 6))
+        floor = (slice(hy - 30, hy), slice(hx + 40, hx + 140))
+        changed = lambda a, b, box: (np.abs(a[box] - b[box]).max(axis=2) > 6).mean()  # noqa: E731
+        back, _ = self.render({'layers': [{'sprite': 'fog_bank_near_01', 'depth': 'back', 'y': 340}]})
+        front, _ = self.render({'layers': [{'sprite': 'fog_bank_near_01', 'depth': 'front', 'y': 340}]})
+        self.assertGreater(changed(base, back, floor), .8)
+        self.assertLess(changed(base, back, hero), .05)
+        self.assertGreater(changed(base, front, hero), .5)
+        sheet, _ = self.render({'layers': [{'sprite': 'fog_sheet_screen_01', 'depth': 'front', 'repeat_y': True}]})
+        self.assertGreater((np.abs(base - sheet).max(axis=2) > 6)[150:].mean(), .97)   # covers the whole room
+        a, _ = self.render({'layers': [{'sprite': 'fog_bank_mid_01', 'depth': 'front', 'speed': 20}]}, time=0)
+        b, _ = self.render({'layers': [{'sprite': 'fog_bank_mid_01', 'depth': 'front', 'speed': 20}]}, time=1)
+        region = (slice(400, 510), slice(1000, 1800))   # inside the bank (default y = floor bottom), clear of characters
+        self.assertGreater((np.abs(a[region] - b[region]).max(axis=2) > 6).mean(), .05)
+
+    def test_camera_view_is_game_frame(self):
+        img, r = self.render('rolling_banks', camera=True, camera_x=700)
+        self.assertEqual(img.shape[:2], (544, 960))
+        self.assertEqual(r.V.ox, -round(700 - 480))
+
+    def test_animate(self):
+        with tempfile.TemporaryDirectory() as td:
+            out, r, n = fog.animate('level2_breakfast', 'diner', Path(td) / 'a.gif', fog='ground_fog', seconds=.2, fps=10, scale=.25)
+            with Image.open(out) as im:
+                self.assertEqual(n, 2)
+                self.assertEqual(getattr(im, 'n_frames', 1), 2)
+
+
 if __name__ == '__main__':
     unittest.main()

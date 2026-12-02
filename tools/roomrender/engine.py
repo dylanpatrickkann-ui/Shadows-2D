@@ -56,8 +56,9 @@ class Engine:
         hkit = self.master('HKIT')
         for k in ('frames', 'types', 'facades', 'floors'):
             self.HENV.setdefault(k, {}).update(hkit.get(k, {}))
-        for name in ('HINT', 'HL4', 'HL5', 'HL5FX', 'HDK', 'HREC', 'HHE', 'HMR'):
-            _need(re.search(r'Object\.assign\(HENV\.frames,' + name + r'\.frames', c), name + ' merge')
+        merged = re.findall(r'Object\.assign\(HENV\.frames,(\w+)\.frames', c)
+        _need(merged, 'Object.assign(HENV.frames, ...) atlas merges')
+        for name in merged:
             self.HENV['frames'].update(self.master(name).get('frames', {}))
         self.PERC = self.master('PERC')
         # environment atlas images, in ENVIMG order (frame "im" indexes this list)

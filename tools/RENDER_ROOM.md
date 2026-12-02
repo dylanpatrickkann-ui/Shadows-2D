@@ -14,6 +14,7 @@ python tools/render_room.py level3_arkham_park outskirts -o /mnt/data/arkham-out
 python tools/render_room.py level2_breakfast diner -o /mnt/data/diner.png
 python tools/render_room.py level2_breakfast diner --seated -o /mnt/data/diner-seated.png
 python tools/render_room.py prologue_party '1,0' --guides -o build/kitchen.png
+python tools/render_room.py level3_arkham_park outskirts --fog rolling_banks --camera --time 2 -o build/fog.png
 ```
 
 The level id is the folder under `content/levels/` (a path to a `.level.json` also works). Unknown levels, rooms or
@@ -36,6 +37,10 @@ spawns fail with the list of valid ids. stdout is just the output path. Default 
   deterministic.
 - **Fresh-start state.** Flags are empty and Marks are the level's starting value, so conditional props, NPCs and
   sprite states are as at the level start. `--flag NAME` (repeatable) sets story flags first.
+- **Fog.** A room's `fog` layers (design/rules/room-fog.md) are drawn at `--time`. `--fog <preset|file.json|JSON>`
+  tries fog on a room without editing the level (presets: `tools/fog_presets/`).
+- **`--camera [--camera-x X]`** renders the game's own 960 × 544 camera frame instead of the whole room. It follows
+  the hero, or centres on world x `X`, with the in-game sky parallax.
 - **`--seated`** shows the room's `hero_seating` state: the hero in the booth, as while that seating dialogue runs.
   In the diner, Evan only takes the approved opposite seat in Chuck's booth once `diner_sunday_breakfast` reaches
   node `night`, and he gets up when that conversation ends. Without `--seated` the image shows the state at room

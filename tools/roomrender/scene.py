@@ -131,6 +131,60 @@ class Renderer:
                          glow=s.get('glow') or 0))
         return O(ambient=hex_rgb(c.get('ambient') or '#ffffff'), sources=out)
 
+    def roomFog(self, r):
+        """Room "fog" layers (engine roomFog; design/rules/room-fog.md)."""
+        f = r.get('fog')
+        if not isinstance(f, dict):
+            return None
+        fl = r.get('floor') or {}
+        fb = fl['bottom'] if fl.get('bottom') is not None else self.FY0 + 150
+        layers = []
+        for i, L in enumerate(f.get('layers') or []):
+            layers.append(O(id=L.get('id') or 'fog_%d' % i, sprite=L.get('sprite'), depth='front' if L.get('depth') == 'front' else 'back',
+                            yb=self.FT + self.jz(L['y'] if L.get('y') is not None else fb), x0=self.jx(L.get('x') or 0),
+                            vx=(L.get('speed') or 0) * self.K, par=L['parallax'] if L.get('parallax') is not None else 1,
+                            alpha=L['alpha'] if L.get('alpha') is not None else 1, ry=bool(L.get('repeat_y')),
+                            bob=(L.get('bob') or 0) * self.K, bobT=L.get('bob_period') or 8, cond=L.get('if')))
+        v = f.get('veil')
+        veil = O(col=v.get('color') or '#c9d0d6', a=v['alpha'] if v.get('alpha') is not None else .15,
+                 depth='back' if v.get('depth') == 'back' else 'front') if v else None
+        return O(layers=layers, veil=veil)
+
+    def drawFog(self, depth):
+        R, V, ctx, t = self.room, self.V, self.ctx, self.t
+        F = R.fog
+        left, top = (V.vx - V.ox) / V.zoom, (V.vy - V.oy) / V.zoom
+        vw, vh = V.vw / V.zoom, V.vh / V.zoom
+        for L in F.layers:
+            if L.depth != depth or (L.cond and not self.cond(L.cond)):
+                continue
+            f = self.HF(L.sprite)
+            if not f:
+                self.report('fog layer ' + str(L.id), 'sprite %r not found in any atlas (the game skips it)' % L.sprite)
+                continue
+            ox = L.x0 + L.vx * t + left * (1 - L.par)
+            y = jround(L.yb - f['h'] + math.sin(t * 2 * PI / L.bobT) * L.bob)
+            x = jround(left + ((ox - left) % f['w']) - f['w'])
+            ctx.save()
+            if L.alpha != 1:
+                ctx.globalAlpha = L.alpha
+            while x < left + vw:
+                if L.ry:
+                    yy = y - math.ceil((y - top) / f['h']) * f['h']
+                    while yy < top + vh:
+                        self.hBlit(ctx, L.sprite, x, yy)
+                        yy += f['h']
+                else:
+                    self.hBlit(ctx, L.sprite, x, y)
+                x += f['w']
+            ctx.restore()
+        if F.veil and F.veil.depth == depth:
+            ctx.save()
+            ctx.globalAlpha = F.veil.a
+            ctx.fillStyle = F.veil.col
+            ctx.fillRect(left, top, vw, vh)
+            ctx.restore()
+
     def roomMotion(self, r):
         bg = r.get('background') or []
         if not any(e and e.get('motion') for e in bg):
@@ -264,6 +318,7 @@ class Renderer:
             R.heroSeating, R.hideHero, R.bg = r.get('hero_seating'), bool(r.get('hide_hero')), bg
             R.lightCfg = self.roomLight(r, R)
             R.motion = self.roomMotion(r)
+            R.fog = self.roomFog(r)
             rooms[r['id']] = R
         return rooms
 
@@ -1456,7 +1511,7 @@ class Renderer:
                 continue
             if not o.seg and i < len(M.order) - 1:
                 continue
-            c = self.kitBg(R, {'list': o.seg, 'last': i == len(M.order) - 1})
+            c = self.cached(('seg', i), lambda: self.kitBg(R, {'list': o.seg, 'last': i == len(M.order) - 1}))
             ctx.drawImage(c, 0, 0)
         self.note('animated background layers are frozen at their room-entry phase')
 
@@ -2205,8 +2260,32 @@ class Renderer:
                 raise ValueError('Room %s has no hero_seating; --seated needs one' % room_id)
             self.S.heroSeat = C.get('dialogue')
             self.dlg = [{'who': ''}]
-        # Full-room framing (engine camFrame with a canvas the size of the room)
+        self._cache = {}
+        self.set_view('full')
+        return self
+
+    def set_view(self, view='full', target=None):
+        """Frame the output. 'full': the whole room (camera bounds x zoom, or max(room, screen) x H at zoom 1).
+        'camera': the game's own 960x544 camera frame, following `target` (world x; default the hero) like camFrame."""
+        R, W, H = self.room, self.W, self.H
         C = R.camCfg
+        self.view = view
+        if view == 'camera':
+            tx = self.p.x if target is None else target
+            if C:
+                spx, spy = W / C.zoom, H / C.zoom
+                axis = lambda lo, hi, span, want: (lo + hi) / 2 - span / 2 if hi - lo <= span else max(lo, min(hi - span, want))  # noqa: E731
+                wx = (C.center.x if C.center else (C.b.x0 + C.b.x1) / 2) - spx / 2 if C.mode == 'fixed' and target is None else tx - spx / 2
+                wy = (C.center.y if C.center else (C.b.y0 + C.b.y1) / 2) - spy / 2 if C.mode == 'fixed' else self.sy(self.p.z, 0) - 33 - spy / 2
+                camX, camY = axis(C.b.x0, C.b.x1, spx, wx), axis(C.b.y0, C.b.y1, spy, wy)
+                self.V = O(zoom=C.zoom, vx=0, vy=0, vw=W, vh=H, ox=-jround(camX * C.zoom), oy=-jround(camY * C.zoom),
+                           legacy=False, cfg=C, lit=bool(R.lightCfg))
+            else:
+                camX = max(0, min((R.w or W) - W, tx - W / 2))
+                self.V = O(zoom=1, vx=0, vy=0, vw=W, vh=H, ox=-jround(camX), oy=0, legacy=True, cfg=None, lit=bool(R.lightCfg))
+            self.camX = camX
+            self.ctx = Canvas(W, H)
+            return self
         if C:
             b = C.b
             W_ = math.ceil((b.x1 - b.x0) * C.zoom)
@@ -2223,6 +2302,11 @@ class Renderer:
         self.camX = camX
         self.ctx = Canvas(W_, H_)
         return self
+
+    def cached(self, key, make):
+        if key not in self._cache:
+            self._cache[key] = make()
+        return self._cache[key]
 
     def draw(self):
         R, V, ctx, FT, W, H, D, sy = self.room, self.V, self.ctx, self.FT, self.W, self.H, self.D, self.sy
@@ -2253,23 +2337,29 @@ class Renderer:
             ctx.scale(V.zoom, V.zoom)
         if R.d in self.E.DAYFLOOR:
             if R.d != 'diner':
+                cam = self.view == 'camera'
                 if R.env and R.env.sky:
-                    sk = self.hSky(R, full_w + 4)
-                    if R.env.par != 1:
+                    par = R.env.par
+                    width = W + math.ceil((full_w - W) * par) + 4 if cam else full_w + 4
+                    sk = self.cached(('sky', width), lambda: self.hSky(R, width))
+                    if par != 1 and not cam:
                         self.note('parallax sky (%s, parallax %s) drawn as at camera x=0 across the full room'
                                   % (R.env.sky, R.env.par))
                 else:
-                    sk = self.skyFor(R, full_w + 4)
-                    self.note('code-drawn sky drawn at full room width (in game it is %d px wide and scrolls at 0.25)'
-                              % (W + math.ceil((full_w - W) * .25) + 4))
-                ctx.drawImage(sk, 0, 0)
+                    par = .25
+                    width = W + math.ceil((full_w - W) * .25) + 4 if cam else full_w + 4
+                    sk = self.cached(('sky', width), lambda: self.skyFor(R, width))
+                    if not cam:
+                        self.note('code-drawn sky drawn at full room width (in game it is %d px wide and scrolls at 0.25)'
+                                  % (W + math.ceil((full_w - W) * .25) + 4))
+                ctx.drawImage(sk, cx - jround(cx * par) if cam else 0, 0)
             else:
                 ctx.fillStyle = '#efe2c8'
-                ctx.fillRect(cx, 0, full_w, FT)
+                ctx.fillRect(cx, 0, W if self.view == 'camera' else full_w, FT)
         if R.painting:
             self.drawPainting(R.painting)
         else:
-            bg = self.drawBg(R)
+            bg = self.cached('bg', lambda: self.drawBg(R))
             if bg is not None:
                 ctx.drawImage(bg, 0, 0)
         if R.motion:
@@ -2281,6 +2371,8 @@ class Renderer:
         for o in R.things:
             if o.k == 'hatch':
                 self.report('interaction %s' % (o.label or o.k), 'code-drawn hatch is not ported')
+        if R.fog:
+            self.drawFog('back')
         p = self.p
         seat = self.activeHeroSeat()
         gy = max(0, self.groundAt(p.x, p.z, p.y + 1))
@@ -2305,6 +2397,8 @@ class Renderer:
         lst.sort(key=lambda e: (e[0], e[1], e[2]))
         for e in lst:
             e[3]()
+        if R.fog:
+            self.drawFog('front')
         if R.d == 'walkway':
             ctx.fillStyle = '#2a2230'
             ctx.fillRect(0, sy(196, 40), full_w, 5)

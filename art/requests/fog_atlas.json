@@ -1,0 +1,139 @@
+{
+  "_notes": "Generated fog art for room \"fog\" layers (design/rules/room-fog.md). Rebuild with: python tools/fog.py atlas art/requests/fog_atlas.json. Every frame tiles horizontally; the engine repeats it across the whole view. Parameters are tools/fog.py make_fog() options; same seed and options give the same pixels.",
+  "atlas": "art/atlases/prototype/fog_atlas.png",
+  "json": "art/atlases/prototype/fog_atlas.json",
+  "im": 10,
+  "gap": 2,
+  "defaults": {
+    "tile": true,
+    "texture": 0.35
+  },
+  "frames": {
+    "fog_sheet_screen_01": {
+      "shape": "sheet",
+      "width": 640,
+      "height": 544,
+      "thickness": 1.25,
+      "opacity": 0.55,
+      "billow": 0.25,
+      "puffs": 0.3,
+      "seed": 101,
+      "_notes": "Covers the whole 960x544 screen at zoom 1 (and every zoomed camera view); thin at the top, thickest at the bottom."
+    },
+    "fog_sheet_screen_02": {
+      "shape": "sheet",
+      "width": 640,
+      "height": 544,
+      "thickness": 1.0,
+      "opacity": 0.4,
+      "billow": 0.4,
+      "puffs": 0.5,
+      "seed": 102,
+      "_notes": "Lighter whole-screen sheet with a lower billowy top; layer it with _01 or use alone for light mist."
+    },
+    "fog_haze_far_01": {
+      "shape": "sheet",
+      "width": 640,
+      "height": 260,
+      "thickness": 0.9,
+      "opacity": 0.35,
+      "billow": 0.3,
+      "color": "#a9b6c8",
+      "seed": 111,
+      "_notes": "Distant haze band behind everything else."
+    },
+    "fog_bank_far_01": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 110,
+      "thickness": 0.55,
+      "opacity": 0.45,
+      "billow": 0.5,
+      "puffs": 0.6,
+      "bottom_soft": 40,
+      "color": "#a9b6c8",
+      "seed": 121,
+      "_notes": "Far/mid banks fade out at the bottom so they blend into the floor wherever they sit."
+    },
+    "fog_bank_far_02": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 110,
+      "thickness": 0.5,
+      "opacity": 0.4,
+      "billow": 0.6,
+      "puffs": 0.7,
+      "bottom_soft": 40,
+      "color": "#a9b6c8",
+      "seed": 122
+    },
+    "fog_bank_mid_01": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 150,
+      "thickness": 0.6,
+      "opacity": 0.6,
+      "billow": 0.45,
+      "puffs": 0.5,
+      "bottom_soft": 55,
+      "seed": 131
+    },
+    "fog_bank_mid_02": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 150,
+      "thickness": 0.55,
+      "opacity": 0.55,
+      "billow": 0.55,
+      "puffs": 0.6,
+      "bottom_soft": 55,
+      "seed": 132
+    },
+    "fog_bank_near_01": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 200,
+      "thickness": 0.65,
+      "opacity": 0.78,
+      "billow": 0.45,
+      "puffs": 0.6,
+      "bottom_soft": 0,
+      "color": "#93a3ba",
+      "seed": 141,
+      "_notes": "Foreground bank: solid to its bottom edge, meant to sit at or below the bottom of the screen."
+    },
+    "fog_bank_near_02": {
+      "shape": "bank",
+      "width": 1280,
+      "height": 200,
+      "thickness": 0.6,
+      "opacity": 0.72,
+      "billow": 0.55,
+      "puffs": 0.7,
+      "bottom_soft": 0,
+      "color": "#93a3ba",
+      "seed": 142,
+      "_notes": "Foreground bank: solid to its bottom edge, meant to sit at or below the bottom of the screen."
+    },
+    "fog_ribbon_01": {
+      "shape": "ribbon",
+      "width": 1280,
+      "height": 48,
+      "thickness": 0.5,
+      "opacity": 0.45,
+      "billow": 0.5,
+      "puffs": 0.4,
+      "seed": 151
+    },
+    "fog_ribbon_02": {
+      "shape": "ribbon",
+      "width": 1280,
+      "height": 48,
+      "thickness": 0.4,
+      "opacity": 0.38,
+      "billow": 0.6,
+      "puffs": 0.5,
+      "seed": 152
+    }
+  }
+}

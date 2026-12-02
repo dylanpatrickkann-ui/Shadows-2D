@@ -395,7 +395,7 @@ def motion_perception_checks(docs):
     perception presentation data, level "perception" and the perception/scenery effects."""
     errors, warnings = [], []
     frames = set()
-    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit"):
+    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit", "fog_atlas"):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames |= set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
@@ -450,6 +450,12 @@ def motion_perception_checks(docs):
                     errors.append(f"{w2}: animated layer needs a sprite or a placeholder")
                 elif frames and e["sprite"] not in frames:
                     errors.append(f"{w2}: sprite '{e['sprite']}' not in any prototype atlas")
+            fog = r.get("fog")
+            if fog is not None:
+                errors += schema_errors(f"{where}: fog", "room_fog", fog)
+                for j, L in enumerate((fog or {}).get("layers", []) if isinstance(fog, dict) else []):
+                    if isinstance(L, dict) and frames and L.get("sprite") not in frames:
+                        errors.append(f"{where}: fog.layers[{j}]: sprite '{L.get('sprite')}' not in any prototype atlas")
             if bm is not None and not moving:
                 warnings.append(f"{where}: background_motion without any animated layer (no effect)")
             if moving and (r.get("style") or {}).get("d") != "kit":
@@ -496,7 +502,7 @@ def kit_checks(docs):
     """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
     errors = []
     frames = {}
-    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit"):
+    for name in ("interior_kit", "level4_kit", "level5_kit", "level5_fx", "haven_kit", "haven_env", "haven_dock_kit", "level6_records", "hospital_escape_kit", "machine_room_kit", "fog_atlas"):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames[name + "_atlas"] = set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))

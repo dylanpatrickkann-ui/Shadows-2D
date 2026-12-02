@@ -1,5 +1,9 @@
 # Fog overlays
 
+This covers fog art and previews. For fog in the game (moving layered banks over the whole screen, in front of or
+behind characters), see **[room fog](../design/rules/room-fog.md)**: a room `"fog"` object built from the
+`fog_atlas` frames, with presets in `tools/fog_presets/`.
+
 `tools/fog.py` generates fog banks, merges sprites into fog after a transparency effect, and previews a fog in a room.
 It uses Python, Pillow and numpy, with no browser. Output is straight-alpha RGBA PNG at engine px, in the same style
 as the painted `mist_bank_*` / `mist_ribbon_*` frames in `haven_dock_kit_atlas`: soft alpha, cool grey-blue,
@@ -77,3 +81,31 @@ This renders the whole room with `tools/render_room.py` and lays the fog over it
 X = left edge, Y = bottom edge, as for kit background `pos`. In camera rooms the fog is scaled by the room zoom
 (`--no-zoom` turns that off). The preview puts the fog in front of everything. In the game, its depth depends on how
 it is placed: as a background entry it sits behind characters.
+
+## 4. Engine fog art (`fog_atlas`)
+
+```sh
+python tools/fog.py atlas            # regenerates art/atlases/prototype/fog_atlas.png/.json from art/requests/fog_atlas.json
+python tools/build_prototype.py      # embed it in the playable index.html
+```
+
+The request lists every frame with its `bank` options; frames are shelf-packed in order and tagged `im: 10`. Edit the
+request, never the PNG. `tests/fog/test_fog.py` fails if the committed atlas does not match its request.
+
+## 5. Moving previews
+
+```sh
+python tools/fog.py animate level3_arkham_park outskirts --fog rolling_banks --pan --scale .5 -o build/fog/rolling.gif
+python tools/fog.py animate level2_breakfast diner --fog whiteout --seconds 5 -o build/fog/diner.webp
+```
+
+This renders the room over time through `tools/render_room.py`'s engine port, so the drift, bob, parallax and the
+characters' idle frames all move.
+
+- **`--fog`** takes a preset name, a `.json` file or inline JSON. Without it, the room's own `fog` is used.
+- **`--view camera`** (the default) is the game's 960 × 544 frame, following the hero. `--pan` sweeps across the room
+  and back to show parallax. `--view full` animates the whole room.
+- **Output** is `.gif` (plays everywhere) or `.webp` (smaller, better gradients). `--seconds`, `--fps`, `--start` and
+  `--scale` control the size.
+
+Stills work the same way: `python tools/render_room.py <level> <room> --fog <preset> [--camera] [--time T]`.

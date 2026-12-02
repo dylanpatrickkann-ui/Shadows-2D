@@ -48,6 +48,15 @@ draws the fixture at the light's position in the light's state. `on_if` is an or
 `set_flag`/`clear_flag` from an interact trigger). `falloff` smooth|linear; `aspect` squashes the pool vertically;
 `glow` 0–1 adds a small emitter halo. Light never brightens art past its source colour and never touches the HUD.
 
+## Room fog (optional)
+`"fog": {"layers": [...], "veil": {...}}` draws drifting fog over the room. Rules: `design/rules/room-fog.md`; schema
+`shadows2d.room_fog/1`. A layer is `{"sprite", "depth": "back"|"front", "y", "x", "speed", "parallax", "alpha",
+"repeat_y", "bob", "bob_period", "if"}`. The sprite is a `fog_atlas` frame or any atlas frame. `y` is the bottom edge
+in JSON y (default: floor bottom). `speed` is in JSON px/s. `parallax` 1 moves with the world, below 1 it is farther
+away, above 1 nearer. The frame tiles across the whole view. `back` layers sit behind characters and props; `front`
+layers sit over them. The `veil` (`color`, `alpha`, `depth`) is a flat wash over the view. Presets:
+`tools/fog_presets/*.json`. Cosmetic only, never saved.
+
 ## Interior kit rooms (room style `kit`)
 `background` entries are drawn in order into the cached backdrop (JSON px): `{"sprite", "pos": {x, y}}` = left edge and
 bottom; `"repeat_x": true` tiles to `"to_x"` (default room width); `{"sprite", "floor": true}` tiles the floor band;
