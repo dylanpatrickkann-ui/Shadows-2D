@@ -22,6 +22,13 @@
   {
    "id": "diner",
    "name": "The diner",
+      "hero_seating": {
+        "character": "evan",
+        "dialogue": "diner_sunday_breakfast",
+        "start_node": "night",
+        "booth": "diner_chuck_standard_booth",
+        "atlas": "evan_diner"
+      },
    "size": {
     "w": 800,
     "h": 360
@@ -1226,7 +1233,7 @@
      "notes": "Hands over to Level 3 (Arkham Park), carrying marks, inventory and flags."
     }
    ],
-   "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck's seated sprite includes his booth, so todo_diner_chuck_booth is not drawn. Empty booth is still the temporary prop-board booth. Spawn from_level1 is used when Level 1 hands over (Evan has just sat down with Chuck); a direct start uses arrival. Environmental polish: match Level 1 furniture, patron placement and 2x follow framing; tabletop clutter uses explicit on_top attachments. Clear walking aisle remains unchanged. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions. Busy breakfast pass: six booths, two additional furnished tables, five more seated customers; continuous aisle near y=270 and route to Chuck remain open. Chuck uses the same red booth asset as the other booths; his original seated frames are composited above its bench and behind its table front."
+   "notes": "Keep clear foreground aisle y=260–340. No fights or Sanity drain. Optional server conversation. [CANON?] Final breakfast beats and departure motivation must be supplied by author. ART: coffee machine (haven_diner_coffee_01, back bar), pastry case (haven_diner_pastry_01, on haven_diner_counter_01) and wall clock (haven_diner_clock_01) are part of the composed back wall/counter, so they are not separate props. Chuck shares the standard red booth furniture used throughout the diner; his full seated poses are drawn behind its table front. Spawn from_level1 is used when Level 1 hands over (Evan has reached Chuck’s booth); a direct start uses arrival. Environmental polish: match Level 1 furniture, patron placement and 2x follow framing; tabletop clutter uses explicit on_top attachments. Clear walking aisle remains unchanged. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions. Busy breakfast pass: six booths, two additional furnished tables, five more seated customers; continuous aisle near y=270 and route to Chuck remain open. Chuck uses the same red booth asset as the other booths; his approved seated frames are drawn behind its table front with boots visible. Evan uses the approved opposite seat from the night dialogue node until the breakfast conversation ends."
   }
  ],
  "new_ids": {

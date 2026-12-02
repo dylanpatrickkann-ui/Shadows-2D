@@ -267,6 +267,9 @@ ROOM_OBSERVER = {
     }, extra=False),
     "oneOf": [{"required": ["patrol"]}, {"required": ["workstation"]}],
 }
+ROOM_HERO_SEATING = obj(["character", "dialogue", "start_node", "booth", "atlas"], {
+    "character": ID, "dialogue": ID, "start_node": ID, "booth": ID, "atlas": ID,
+}, extra=False)
 
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "prop_repair": ("shadows2d.prop_repair/1", PROP_REPAIR),
@@ -287,6 +290,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "item": ("shadows2d.item/2", ITEM),
     "lockpick": ("shadows2d.lockpick/1", LOCKPICK),
     "room_observer": ("shadows2d.room_observer/1", ROOM_OBSERVER),
+    "room_hero_seating": ("shadows2d.room_hero_seating/1", ROOM_HERO_SEATING),
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
     "room_interaction": ("shadows2d.room_interaction/1", ROOM_INTERACTION),
     "dialogue_line": ("shadows2d.dialogue_line/1", DIALOGUE_LINE),

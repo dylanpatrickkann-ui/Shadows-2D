@@ -293,6 +293,35 @@ def scene_content_checks(docs):
     return errors
 
 
+def hero_seating_checks(docs):
+    """A dialogue seat must resolve to real furniture, frames and a dialogue node."""
+    errors = []
+    dialogues = {data["id"]: data for _, kind, data in docs if kind == "dialogue"}
+    atlas_meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+    for rel, kind, data in docs:
+        if kind != "level":
+            continue
+        for room in data.get("rooms", []):
+            seat = room.get("hero_seating")
+            if seat is None:
+                continue
+            where = f"{rel}: room {room.get('id')}: hero_seating"
+            invalid = schema_errors(where, "room_hero_seating", seat)
+            errors += invalid
+            if invalid:
+                continue
+            if seat["character"] not in data.get("player", {}).get("party", []):
+                errors.append(f"{where}: character must belong to the level party")
+            if seat["start_node"] not in dialogues.get(seat["dialogue"], {}).get("nodes", {}):
+                errors.append(f"{where}: unknown dialogue/start_node")
+            if not any(p.get("id") == seat["booth"] for p in room.get("props", [])):
+                errors.append(f"{where}: unknown booth prop")
+            atlas = atlas_meta.get(seat["atlas"], {})
+            if not atlas.get("seating") or not atlas.get("anims", {}).get("idle"):
+                errors.append(f"{where}: atlas needs seating metadata and idle frames")
+    return errors
+
+
 def painting_checks(docs):
     errors = []
     for rel, kind, data in docs:
@@ -617,6 +646,7 @@ def main():
     ce += lighting_checks(docs)
     ce += painting_checks(docs)
     ce += scene_content_checks(docs)
+    ce += hero_seating_checks(docs)
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
     me, mw = motion_perception_checks(docs)

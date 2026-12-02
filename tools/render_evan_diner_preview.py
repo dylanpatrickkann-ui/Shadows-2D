@@ -8,13 +8,13 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-import numpy as np
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from room_editor.server import preview
+from cut_evan_diner import extract
 
 REQUEST = ROOT / "art/requests/evan_diner_preview.json"
 OUT = ROOT / "art/sheets/evan_diner_trial"
@@ -51,24 +51,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     source = ROOT / config["source_atlas"]
     original_hash = hashlib.sha256(source.read_bytes()).hexdigest()
-    meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))[config["source_meta"]]
-    atlas = Image.open(source).convert("RGBA")
-    cell = config["cell"]
-    mask = Image.new("L", (cell, cell))
-    ImageDraw.Draw(mask).polygon([tuple(p) for p in config["chair_removal_polygon"]], fill=255)
-    derived = Image.new("RGBA", (len(config["frames"]) * cell, cell))
-    clean = config["chair_armrest_cleanup"]
-    rx, ry, rw, rh = clean["rect"]
-    for index, frame in enumerate(config["frames"]):
-        number = meta["names"].index(frame)
-        x, y = (number % meta["cols"]) * cell, (number // meta["cols"]) * cell
-        image = atlas.crop((x, y, x + cell, y + cell))
-        image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
-        pixels = np.array(image)
-        region = pixels[ry:ry+rh, rx:rx+rw, :3].astype(np.int16)
-        chair = (region.mean(-1) > clean["min_mean_rgb"]) & ((region.max(-1) - region.min(-1)) < clean["max_channel_spread"])
-        pixels[ry:ry+rh, rx:rx+rw, 3][chair] = 0
-        derived.paste(Image.fromarray(pixels), (index * cell, 0))
+    derived = extract(config)
     derived.save(OUT / "evan_seated_trial_atlas.png", optimize=True)
     config["source_sha256"] = original_hash
     config["base_revision"] = os.environ.get("GITHUB_SHA", "local")
