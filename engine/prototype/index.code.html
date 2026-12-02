@@ -73,6 +73,7 @@ if(META.evan_alex_hospital)SPR.evan_alex_hospital=loadAtlas(META.evan_alex_hospi
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
+if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_atlas.png');
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
 // are additive scene poses for the controlled hero (script "pose": anim name); the hero atlases stay untouched.
@@ -3977,24 +3978,20 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
 function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
   ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
   try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
-// Composite the unchanged seated atlas into the same modular booth used elsewhere.
-// Only Chuck's upper body is sampled; the baked-in chair, legs and small table are excluded.
+// Full seated poses share one booth anchor. Only the table crosses in front of Chuck;
+// his knees and boots remain visible in front of the bench.
 function drawChuckInBooth(n,talking){
   const P=room.props.find(p=>p.id===n.boothProp);if(!P||!PIM.complete)return false;
-  const mode=talking?'seated_talk':'seated_idle',count=talking?3:4;
-  const frame=CHK[mode+(Math.floor(t*(talking?5:.8))%count)];
+  const A=META.chuck_diner,mode=talking?'talk':'idle',seq=A?.anims[mode];
+  const frame=seq&&NSH.chuck_diner?.[seq[Math.floor(t*A.fps[mode])%seq.length]];
   if(!frame)return false;
-  const by=sy(P.zf,P.elev||0),q=PROPR['2_3'],sc=P.m.s||.6;
+  const seat=A.seating,by=sy(P.zf,P.elev||0),q=PROPR[seat.booth_cell],sc=P.m.s;
+  const left=P.cx-q[2]*sc/2,top=by-q[3]*sc;
   ctx.save();paintedActorLight(n.x,sy(n.z,0)-40);
-  // Frame crop x46..86/y48..82 contains head, shoulders and gesturing arms.
-  // Keep all seven frames on one seat anchor to prevent idle/talk position jumps.
-  ctx.drawImage(frame[0],46,48,40,34,Math.round(P.cx-42),Math.round(by-60),48,41);
+  ctx.drawImage(frame[0],Math.round(left+seat.anchor[0]*sc-A.ax),Math.round(top+seat.anchor[1]*sc-A.ay));
   ctx.restore();
-  // The table apron and near seat edge occlude the lap naturally.
-  const cut=62;
-  ctx.drawImage(PIM,q[0],q[1]+cut,q[2],q[3]-cut,
-    Math.round(P.cx-q[2]*sc/2),Math.round(by-q[3]*sc+cut*sc),
-    Math.round(q[2]*sc),Math.round((q[3]-cut)*sc));
+  for(const[x,y,w,h]of seat.foreground)ctx.drawImage(PIM,q[0]+x,q[1]+y,w,h,
+    Math.round(left+x*sc),Math.round(top+y*sc),Math.round(w*sc),Math.round(h*sc));
   return true;
 }
 function drawNpcUnscaled(n){

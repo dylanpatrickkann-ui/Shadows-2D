@@ -2814,5 +2814,67 @@
       "idle": 1,
       "walk": 7
     }
+  },
+  "chuck_diner": {
+    "src": "chuck_diner_atlas.png",
+    "cell": 112,
+    "ax": 56,
+    "ay": 108,
+    "cols": 8,
+    "names": [
+      "seat_idle",
+      "seat_talk",
+      "seat_think",
+      "coffee_hold",
+      "coffee_sip",
+      "coffee_rest"
+    ],
+    "anims": {
+      "idle": [
+        "seat_idle",
+        "seat_idle",
+        "coffee_hold",
+        "coffee_sip",
+        "coffee_hold",
+        "coffee_rest",
+        "seat_idle",
+        "seat_idle"
+      ],
+      "talk": [
+        "seat_idle",
+        "seat_talk",
+        "seat_idle",
+        "coffee_rest"
+      ],
+      "think": [
+        "seat_think"
+      ]
+    },
+    "fps": {
+      "idle": 0.8,
+      "talk": 2,
+      "think": 1
+    },
+    "seating": {
+      "booth_cell": "2_3",
+      "anchor": [
+        38,
+        114
+      ],
+      "foreground": [
+        [
+          30,
+          50,
+          110,
+          23
+        ],
+        [
+          77,
+          73,
+          21,
+          39
+        ]
+      ]
+    }
   }
 }

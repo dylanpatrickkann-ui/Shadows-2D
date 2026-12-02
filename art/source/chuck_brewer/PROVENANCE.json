@@ -30,14 +30,12 @@
   ],
   "review": "Verified the supplied image visually against the approved sheet, decoded it as a 1536x1024 PNG and matched the uploaded Git blob SHA to the local file.",
   "integration": {
-    "status": "pending",
-    "live_atlas": "art/atlases/prototype/chuck.png",
-    "priority": "Extract the seated / coffee frames and align Chuck to the existing diner booths at Evan's gameplay detail and scale.",
+    "status": "diner_subset_integrated",
+    "record": "art/character_art_registry.json#chuck_diner_seated",
+    "manifest": "art/requests/chuck_diner_sheet.json",
     "remaining": [
-      "Create and review the crop manifest and normalized animation frames.",
-      "Remove the painted background and labels from extracted sprites; preserve this source file.",
-      "Confirm seated placement, feet/baseline, booth occlusion and animation in the diner.",
-      "Rebuild and verify the playable prototype after runtime integration."
+      "Author animation review.",
+      "Standing movement, combat, portraits and gear rows are deferred."
     ]
   }
 }

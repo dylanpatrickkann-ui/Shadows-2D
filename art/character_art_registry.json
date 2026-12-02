@@ -1706,15 +1706,58 @@
         "handoff_status": "design_approved",
         "note": "User-supplied PNG export of the approved Chuck Brewer sprite sheet; preserved byte-for-byte."
       },
-      "normalized_outputs": null,
+      "normalized_outputs": {
+        "seated_package": "chuck_diner_seated",
+        "manifest": "art/requests/chuck_diner_sheet.json"
+      },
       "approval": "Author approved the Chuck sheet and authorized its push to main; supplied the PNG locally.",
-      "frame_status": "Atlas extraction and frame approval pending.",
-      "runtime_status": "Source archive only; the existing Chuck gameplay atlas is still active.",
+      "frame_status": "Six diner poses normalized; remaining movement, combat and portrait rows deferred.",
+      "runtime_status": "Seated diner subset uses the additive chuck_diner package; original chuck.png retained for other uses.",
       "visual_debt": [
         "Prioritize the seated / coffee frames for the breakfast diner scene.",
         "Verify detail and scale beside Evan; align Chuck inside the existing booth with no floating torso."
       ],
       "test_status": "Source visually inspected; PNG decoded; SHA-256 recorded; uploaded Git blob SHA matches local git hash-object."
+    },
+    {
+      "id": "chuck_diner_seated",
+      "character_id": "chuck",
+      "outfit": "rolled-sleeve beige shirt, tie, shoulder holster and dark trousers",
+      "package": "Six seated poses: neutral, talk, thinking, coffee hold, sip and rest",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd"
+      },
+      "candidate_source": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+        "git_blob": "84fca457574dbfe1538ed12a1fef8fb083d8e5ef",
+        "size_bytes": 3316527,
+        "width": 1536,
+        "height": 1024,
+        "original_filename": "ChatGPT Image Dec 1, 2026, 10_38_00 PM.png",
+        "handoff_status": "design_approved",
+        "note": "User-supplied PNG export of the approved Chuck Brewer sprite sheet; preserved byte-for-byte."
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/chuck_diner_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#chuck_diner",
+        "manifest": "art/requests/chuck_diner_sheet.json",
+        "report": "art/sheets/chuck_diner/frames.json",
+        "preview": "art/sheets/chuck_diner/diner_idle.png",
+        "motion": "art/sheets/chuck_diner/preview_motion.gif"
+      },
+      "active_revision": "chuck_diner/1",
+      "previous_active_revision": "chuck.png head-and-shoulders booth composite",
+      "approval": "Approved source; extraction and booth integration requested by the author. Individual animation review remains pending.",
+      "frame_status": "Visually inspected at gameplay scale beside Evan in headless Edge; author review pending.",
+      "runtime_status": "Errand and breakfast diner booth; independent standard booth, full seated body and table foreground.",
+      "test_status": "54/54 targeted real-browser checks, including visible boots in every idle/talk pose and open booth approach. Full bundle and regression checks run in repository CI.",
+      "visual_debt": [
+        "Six authored poses provide a low-frame-count coffee and gesture cycle; no additional in-between artwork.",
+        "Standing, combat, gear and portrait rows are outside this diner pass."
+      ]
     }
   ],
   "scene_animation_debt": [

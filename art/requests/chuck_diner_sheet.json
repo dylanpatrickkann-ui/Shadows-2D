@@ -1,0 +1,144 @@
+{
+  "format": "shadows2d.character_sheet/1",
+  "id": "chuck_diner",
+  "_notes": "Six seated poses from Chuck's approved board. One shared 0.5 scale (standing design about 70 px beside Evan's 68 px). Furniture stays separate. Rects avoid the row title. The thinking pose is extracted for review, outside the idle loop.",
+  "sources": {
+    "approved": {
+      "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+      "matte": "border",
+      "tol": 14,
+      "scale": 0.5,
+      "purple_key": [
+        7,
+        10,
+        75
+      ]
+    }
+  },
+  "atlas": "art/atlases/prototype/chuck_diner_atlas.png",
+  "library": "art/sheets/chuck_diner",
+  "cell": 112,
+  "ax": 56,
+  "ay": 108,
+  "cols": 8,
+  "anims": {
+    "idle": [
+      "seat_idle",
+      "seat_idle",
+      "coffee_hold",
+      "coffee_sip",
+      "coffee_hold",
+      "coffee_rest",
+      "seat_idle",
+      "seat_idle"
+    ],
+    "talk": [
+      "seat_idle",
+      "seat_talk",
+      "seat_idle",
+      "coffee_rest"
+    ],
+    "think": [
+      "seat_think"
+    ]
+  },
+  "fps": {
+    "idle": 0.8,
+    "talk": 2,
+    "think": 1
+  },
+  "preview_cols": 4,
+  "preview_loops": [
+    "idle",
+    "talk"
+  ],
+  "frames": [
+    {
+      "name": "seat_idle",
+      "rect": [
+        142,
+        900,
+        97,
+        120
+      ],
+      "keep": "main"
+    },
+    {
+      "name": "seat_talk",
+      "rect": [
+        278,
+        893,
+        110,
+        127
+      ],
+      "keep": "main"
+    },
+    {
+      "name": "seat_think",
+      "rect": [
+        419,
+        898,
+        106,
+        122
+      ],
+      "keep": "main"
+    },
+    {
+      "name": "coffee_hold",
+      "rect": [
+        559,
+        890,
+        98,
+        130
+      ],
+      "keep": "main"
+    },
+    {
+      "name": "coffee_sip",
+      "rect": [
+        693,
+        892,
+        100,
+        128
+      ],
+      "keep": "main"
+    },
+    {
+      "name": "coffee_rest",
+      "rect": [
+        830,
+        893,
+        98,
+        127
+      ],
+      "keep": "main"
+    }
+  ],
+  "deferred": [
+    {
+      "section": "standing movement, sidearm, portraits and gear",
+      "reason": "This pass covers the six seated diner poses; preserve the existing Chuck sheet for unrelated uses."
+    }
+  ],
+  "seating": {
+    "booth_cell": "2_3",
+    "anchor": [
+      38,
+      114
+    ],
+    "foreground": [
+      [
+        30,
+        50,
+        110,
+        23
+      ],
+      [
+        77,
+        73,
+        21,
+        39
+      ]
+    ]
+  }
+}

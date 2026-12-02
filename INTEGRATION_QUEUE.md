@@ -9,16 +9,6 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
-### Chuck Brewer approved source and diner frames
-
-- Status: ready
-- Requested work: extract and normalize Chuck's approved replacement art, prioritizing the seated / coffee row for the breakfast diner booth.
-- Source: `art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png`; source hashes and scope in `art/source/chuck_brewer/PROVENANCE.json`; lifecycle record `chuck_brewer_approved_base`.
-- Used in: `level2_breakfast`; existing gameplay atlas `art/atlases/prototype/chuck.png`.
-- Constraints / approval: design approved; preserve the source PNG. Match Evan's gameplay detail and scale and use the existing diner booth's seating and occlusion.
-- Done when: crop manifest and frames are reviewed, Chuck sits cleanly inside the booth, the prototype is rebuilt, and the diner animation is verified in-game.
-- Checks already passed: visual source identification, 1536x1024 PNG decode, local SHA-256 and uploaded Git blob hash comparison. Frame extraction and runtime checks remain pending.
-
 ### Rebuild and visually verify Alpha utilities
 
 - Status: ready
@@ -62,3 +52,12 @@ Copy this block under Pending:
 - The original camera row changes device shape. The runtime cycle uses a consistent subset. Kneeling hand placement is approximate. Author frame review remains pending.
 - Source hashes, asset rebuilds, content validation, registry, prototype build and Level 6 headless checks passed. Pristine main reproduces the full suite’s Alex soak room mismatch and two legacy diner camera failures.
 
+
+### Chuck Brewer diner seating
+
+- Status: integrated (this change); author animation review pending.
+- Six seated frames extracted from the immutable approved source with `tools/cut_chuck_diner.py`; manifest `art/requests/chuck_diner_sheet.json`.
+- Both diner scenes use the full seated figure with the standard booth; table-only foreground occlusion preserves the knees and boots.
+- Verified at gameplay scale beside Evan in Edge; all 54 targeted booth and approach checks passed.
+- Standalone bundle and full regression checks run in repository CI; this local snapshot lacks seven unrelated painted backgrounds.
+- Remaining source rows (standing movement, sidearm, portraits and gear) are deferred.
