@@ -146,3 +146,40 @@ Build each of Sophetia’s investigations around its particular discovery. At Ka
 The adaptation has broad latitude to add original enemies, minibosses, and combat sequences wherever the setting and pacing support them. Quiet scenes can carry a level on their own. Give extended fights to encounters that develop through play, particularly Evan facing abilities the player learned firsthand as Alex.
 
 **Encounter proposals for later design.** At the Honeyed Ham, Alex could hold off the horror before Evan arrives and the player lands the shadow spear. An optional Kantsville miniboss could occupy a shortcut the player used before the siege, leaving a longer route open. Both are examples for level planning. Their placement and mechanics are provisional.
+
+## Book One story adaptation
+
+Recorded December 2, 2026. These notes guide viewpoint, dialogue, and performance within the five-act campaign above.
+
+### Haven · The party, the flyer, and the study
+
+- **The roof ends in uneasy intimacy.** Alex finds Evan, tries small talk, and pushes a little too hard when he asks about Chuck. Evan wants Alex beside him even as he asks him to ease off. Keep the brush of Evan’s hand against Alex’s knee and the withdrawal. “Just one more” gives them an easy way to stay together and carries a cost into Evan’s morning.
+- **Evan finds the study and sells Alex on it.** The flyer catches Evan’s artist’s eye because of where it sits on the hooded figure’s painted hand. The pay, outpatient arrangement, and medical ichor make sense to him. The patriotic slogan gains its bite from his afternoon with Chuck. Alex’s first reaction is simply *money and drugs*. Play that excitement straight. Doubt creeps in on the journey, after he has committed. The clinic smell brings back rehab.
+- **Stay with Evan during the private interviews.** The doctor gives him room when he shows his wrist, then asks about Cassandra Brewer by name. Evan asks about anonymity and gets an assurance of confidentiality. Alex’s interview happens behind a closed door. When he comes out, Evan recognizes the look and asks if they brought up his father. Alex’s quiet “Yeah” gives way to a joke. Their familiarity does the work.
+- **Evan wakes in the hospital focused on getting Alex out.** Let him check Alex’s breathing, wake him, steady him, and get him to the door. Evan blaming himself for bringing Alex to the study belongs later. The precise onset of that guilt remains open.
+
+### The hangar and the wreck of the Blue Rose
+
+**Follow Evan and Emera the instant the ship falls.** In the hangar, Alex sees Sophetia’s burning hand at Emera’s neck, strikes Rose, and checks his shadows. The doctor’s praise reduces him to “C-49” again. Once the ship drops, cut directly to the deck. Evan clings to the rail while Emera makes her way to the engine. Her repair slows the descent enough for them to survive impact. Give her the first words after impact, including her check on Evan.
+
+**Sophetia stays on mission aboard the wreck.** Her priorities are reaching shore and preventing war. Emera has good reason to demand answers and to keep a piece of wood in her hand while she listens. When Tulio’s crew throws the ropes and the two refuse to catch them, Sophetia can tie them herself. The timing of any later apology is open.
+
+### The Empire · Evan with Rainoc, Alex with Rose
+
+**Rainoc knows Evan is lying when he calls Veraken his son.** What interests him is why Evan would reach for that particular claim and stand by it. Rainoc has yet to make up his mind about what it means. Give him a beat to register Evan’s second “yes.” At camp he introduces the boy as “Veraken Brewer” and moves on. Leave the curiosity in the performance without assigning him a settled motive.
+
+**Alex feels responsible for Rose’s injury at her bedside.** Let the player in on that thought while Alex checks her fever. With Rose he asks practical questions, finds out how to recognize an apothecary, and gets moving. She never has to reassure him about the harm he caused. At the counter there is a second, distinct realization when he hears the price and remembers where their money went.
+
+### The Gate and the final walk
+
+At the Gate, Alex can still feel that Gretta is alive. When he insists that they can get her to Haven, let him briefly sound like the boy who went looking for Rose’s medicine. Evan can see Gretta bleeding and Sophetia trying to close the wound. Carry both understandings into their confrontation.
+
+In the Ricos Plaza alley, let Alex recognize home through ordinary street conversation as he clutches his board and says “I did it.” Keep his accusation that Rose started this by getting them out of the hospital. The player remembers what he privately admitted at her bedside. Give Rose room to hear him in silence. Evan’s rejection and Alex’s final “I-I saved us, Evan” land before Alex disappears.
+
+**Give the last walk to the player.** Emera touches Evan’s shoulder. Veraken calls from the alley mouth. Return control to Evan for the short walk through the crowd to the rail. Reveal the Mist when Evan can see over the edge. His quiet “Fuck” is the final line. End on the Mist.
+
+### Presentation and staging references
+
+Use dedicated cinematic framing and larger, pose-specific sprites for intimate scenes. Show speaker portraits during ordinary overworld conversations. The rooftop hand gesture and Chuck sliding his remaining breakfast across the diner table are reference scenes for the cinematic work. The diner gesture lets Chuck notice that Evan is hungry even while the two struggle to talk. The precise point at which his worry becomes clear to the player is still an authoring choice.
+
+For the medicine sequence, possible staging includes keeping Alex’s exchange with Yarth private, leaving the skateboard visible beside Rose’s bed as the player walks out, and letting Alex walk past the recruiter because Rose needs him. These are scene-direction suggestions.
