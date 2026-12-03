@@ -1,0 +1,886 @@
+{
+  "source_prototype": "Shadows-2D-main.zip",
+  "cell_order": "Rows top to bottom, cells left to right. Empty cell numbers start at one. The grid identifies a pose, not its tight bounding box.",
+  "sheets": [
+    {
+      "file": "art/pilot_idle_walk.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 3,
+      "target": "rose",
+      "import_notes": "Final casual-coat revision. Top row has four idle poses to distribute over seven existing idle keys. Rows 2 and 3 are the eight walk poses.",
+      "sha256": "8eb04aca84983c3e4971ac4987c975adc8b4357510d62f68afdaacdb43f4bcc0"
+    },
+    {
+      "file": "art/pilot_run_jump_land.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Eight running frames, four jump frames and two landing frames.",
+      "sha256": "5f9c314399a8b4ba451499c6d0664d420e8f0953ba1aa57482dd8becbfb49965",
+      "empty_cells_one_based": [
+        15,
+        16
+      ],
+      "occupied_cells_in_reading_order": [
+        "run0",
+        "run1",
+        "run2",
+        "run3",
+        "run4",
+        "run5",
+        "run6",
+        "run7",
+        "jump0",
+        "jump1",
+        "jump2",
+        "jump3",
+        "land0",
+        "land1"
+      ]
+    },
+    {
+      "file": "art/pilot_dialogue_command.png",
+      "pixels": [
+        1086,
+        1448
+      ],
+      "columns": 3,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Talking and command gestures. Match talk keys by action. Keep command art available separately. For hurt and interact, retain the current keys and original art wherever a replacement cannot be visually matched.",
+      "sha256": "a97af7d47a1ef0992b567683a63fb0f7c347d6f2de800840527b2720b3730aa2"
+    },
+    {
+      "file": "art/pilot_stealth_actions.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Match stop, listen, alert, low cover and interact against the original stealth board. Check transitions alongside pilot_stealth_motion.",
+      "sha256": "6c9b1bd60547aaef6cab6813be27f1d62e774ac9a6277fba48f915a3de94e7ff"
+    },
+    {
+      "file": "art/pilot_stealth_motion.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Crouched idle and moving poses. Compare silhouette and foot contact against existing stealth keys.",
+      "sha256": "6029db010fa232b2aec8ef74aec9c733aece3b535d78d1ea336770f88acd4a2c"
+    },
+    {
+      "file": "art/pilot_lockpick.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Four ready, eight loop and four recovery poses.",
+      "sha256": "89929e884dd7be4c69727fe9b83bd2b0edba87b181f1aa5edc9c3ee5eb17d66b",
+      "occupied_cells_in_reading_order": [
+        "lockpick_ready0",
+        "lockpick_ready1",
+        "lockpick_ready2",
+        "lockpick_ready3",
+        "lockpick_loop0",
+        "lockpick_loop1",
+        "lockpick_loop2",
+        "lockpick_loop3",
+        "lockpick_loop4",
+        "lockpick_loop5",
+        "lockpick_loop6",
+        "lockpick_loop7",
+        "lockpick_recover0",
+        "lockpick_recover1",
+        "lockpick_recover2",
+        "lockpick_recover3"
+      ]
+    },
+    {
+      "file": "art/pilot_investigation.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Eight reading, six retrieval and two examination poses.",
+      "sha256": "1e8e1353f581878b413a09afd1e5a0fd5d1f9d907ed87f593a53672f3be323d3",
+      "occupied_cells_in_reading_order": [
+        "read0",
+        "read1",
+        "read2",
+        "read3",
+        "read4",
+        "read5",
+        "read6",
+        "read7",
+        "retrieve0",
+        "retrieve1",
+        "retrieve2",
+        "retrieve3",
+        "retrieve4",
+        "retrieve5",
+        "examine0",
+        "examine1"
+      ]
+    },
+    {
+      "file": "art/deck_wind.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "First two rows supply the wind loop. Lower rows include closer views. Use the corrected sheet for exhale and reaction.",
+      "sha256": "54ef66bc954f87991e57003f0841187963cb514339fe60f64e5f0783c4b122db"
+    },
+    {
+      "file": "art/deck_phone.png",
+      "pixels": [
+        1402,
+        1122
+      ],
+      "columns": 5,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Phone sequence including answer and end. Use the correction below for phone conversation and listening beats. Inspect old and new poses when assigning keys.",
+      "sha256": "b66ab8ce4d7f4287c8f6bc05e3604a32aa36c22bf12978f6ba4646af25643d0c"
+    },
+    {
+      "file": "art/deck_gestures_exit.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Deck gestures, phone toss and turn to leave. Keep facing and toss direction consistent with the scene.",
+      "sha256": "6078f6c063e583e26fa6dde1a6c4e05a9a85ddc1525cd74bbe5dfdaa2b7b58e6"
+    },
+    {
+      "file": "art/deck_phone_reactions_final.png",
+      "pixels": [
+        1086,
+        1448
+      ],
+      "columns": 4,
+      "rows": 4,
+      "target": "rose",
+      "import_notes": "Approved corrections take priority over overlapping artwork. Rows 1–4 show phone conversation, listening, sigh and realization. Use for phone_talk, phone_listen, exhale and reaction. Map holds to existing timings.",
+      "sha256": "2ccc6526a9d8c7e9a5b27a4468aaf5e54a0bc51a1bd42f075d4f2856217afaf1"
+    },
+    {
+      "file": "art/hospital_idle_walk.png",
+      "pixels": [
+        1619,
+        971
+      ],
+      "columns": 5,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "2c4f3652a0cf5fb9ce04b93964d586482b8846ec25633ab3ce20778ce3b3d69f",
+      "occupied_cells_in_reading_order": [
+        "idle0",
+        "idle1",
+        "idle2",
+        "idle3",
+        "idle4",
+        "idle5",
+        "idle6",
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ]
+    },
+    {
+      "file": "art/hospital_run_jump_land.png",
+      "pixels": [
+        1619,
+        971
+      ],
+      "columns": 5,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "017a3f01f74e1bd5349d6c6173fd60a5a26166f0db1b30c796271d139213c9d7",
+      "occupied_cells_in_reading_order": [
+        "run0",
+        "run1",
+        "run2",
+        "run3",
+        "run4",
+        "run5",
+        "run6",
+        "run7",
+        "jump0",
+        "jump1",
+        "jump2",
+        "jump3",
+        "land0",
+        "land1",
+        "land2"
+      ]
+    },
+    {
+      "file": "art/hospital_crouch_listen.png",
+      "pixels": [
+        1448,
+        1086
+      ],
+      "columns": 4,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "e379366986d0fe6061dead94820cec3870b77955378bb3cbdfe6b63d527cb51a",
+      "empty_cells_one_based": [
+        12
+      ],
+      "occupied_cells_in_reading_order": [
+        "crouch_idle0",
+        "crouch_idle1",
+        "crouch_idle2",
+        "crouch_walk0",
+        "crouch_walk1",
+        "crouch_walk2",
+        "crouch_walk3",
+        "crouch_walk4",
+        "crouch_walk5",
+        "listen0",
+        "listen1"
+      ]
+    },
+    {
+      "file": "art/hospital_lockpick.png",
+      "pixels": [
+        1448,
+        1086
+      ],
+      "columns": 4,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "3d7c42ce5087c1de6b815b871b6805bb34027d120dcf1db64e6f5be39786b5ac",
+      "empty_cells_one_based": [
+        12
+      ],
+      "occupied_cells_in_reading_order": [
+        "lockpick_ready0",
+        "lockpick_ready1",
+        "lockpick_ready2",
+        "lockpick_loop0",
+        "lockpick_loop1",
+        "lockpick_loop2",
+        "lockpick_loop3",
+        "lockpick_recover0",
+        "lockpick_recover1",
+        "lockpick_recover2",
+        "lockpick_recover3"
+      ]
+    },
+    {
+      "file": "art/hospital_pass_manifest.png",
+      "pixels": [
+        1619,
+        971
+      ],
+      "columns": 5,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "a2dc19238f3340b2d134141dd4affd1fbdfc960897787b4435455841331bff98",
+      "occupied_cells_in_reading_order": [
+        "staff_pass0",
+        "staff_pass1",
+        "staff_pass2",
+        "staff_pass3",
+        "staff_pass4",
+        "staff_pass5",
+        "retrieve0",
+        "retrieve1",
+        "retrieve2",
+        "read_manifest0",
+        "read_manifest1",
+        "read_manifest2",
+        "restore_manifest0",
+        "restore_manifest1",
+        "restore_manifest2"
+      ]
+    },
+    {
+      "file": "art/hospital_camera_vial.png",
+      "pixels": [
+        1448,
+        1086
+      ],
+      "columns": 4,
+      "rows": 3,
+      "target": "rose_hospital",
+      "import_notes": "Follow the listed runtime frame keys and preserve the existing animation groups.",
+      "sha256": "7be116e355285972ffe8cacae4a690c93ee732031636cdceba1fc8a225445460",
+      "empty_cells_one_based": [
+        12
+      ],
+      "occupied_cells_in_reading_order": [
+        "photograph0",
+        "photograph1",
+        "photograph2",
+        "photograph3",
+        "photograph4",
+        "photograph5",
+        "photograph6",
+        "take_vial0",
+        "take_vial1",
+        "take_vial2",
+        "take_vial3"
+      ]
+    },
+    {
+      "file": "art/hospital_escape_encounter_final.png",
+      "pixels": [
+        1774,
+        887
+      ],
+      "columns": 4,
+      "rows": 2,
+      "target": "hospital_escape_cast.rose_escape",
+      "import_notes": "Approved replacement encounter. Keep the two multitool frames together and preserve the cyan tip. Existing cast manifest uses local names g0–g7.",
+      "sha256": "4092bfffc8fea2fc84e7b6f7e86338319b5cb87e87ecb4fcd77c09cd74aec3d0",
+      "occupied_cells_in_reading_order": [
+        "g0",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ]
+    },
+    {
+      "file": "art/portraits_expression_a.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 3,
+      "rows": 2,
+      "target": "rose_portraits",
+      "import_notes": "Six equal portrait cells. Keep each original ID and dialogue assignment policy.",
+      "sha256": "1aa23a6d05637e238caf8935b60402a8951b21e997b30b862eaa03c6e901ca6c",
+      "occupied_cells_in_reading_order": [
+        "rose_portrait_neutral",
+        "rose_portrait_smirk",
+        "rose_portrait_amused",
+        "rose_portrait_flirtatious",
+        "rose_portrait_serious",
+        "rose_portrait_angry"
+      ]
+    },
+    {
+      "file": "art/portraits_expression_b.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 3,
+      "rows": 2,
+      "target": "rose_portraits",
+      "import_notes": "Six equal portrait cells. Keep each original ID and dialogue assignment policy.",
+      "sha256": "e56e3de992691b8e7992870b8fd4cf0ecb7465a3e05be98785791ac8139a4478",
+      "occupied_cells_in_reading_order": [
+        "rose_portrait_concerned",
+        "rose_portrait_sad",
+        "rose_portrait_tired",
+        "rose_portrait_injured",
+        "rose_portrait_surprised",
+        "rose_portrait_resolute"
+      ]
+    },
+    {
+      "file": "art/portraits_alternates.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "columns": 3,
+      "rows": 2,
+      "target": "rose_portraits",
+      "import_notes": "Six equal portrait cells. Keep each original ID and dialogue assignment policy.",
+      "sha256": "fd06d4744c387f0b9be852b193916761e7a27524905475cb4f9c00ac453be331",
+      "occupied_cells_in_reading_order": [
+        "rose_portrait_with_cap",
+        "rose_portrait_field_gear",
+        "rose_portrait_wet_rain",
+        "rose_portrait_bloodied",
+        "rose_portrait_profile_left",
+        "rose_portrait_profile_right"
+      ]
+    }
+  ],
+  "prototype_contracts": {
+    "rose": "art/requests/rose_sheet.json",
+    "rose_hospital": "art/requests/rose_hospital_sheet.json",
+    "hospital_escape_cast.rose_escape": "art/requests/hospital_escape_cast.json",
+    "rose_portraits": "art/requests/rose_portraits.json"
+  },
+  "portrait_assignment": {
+    "rose_portrait_neutral": "library",
+    "rose_portrait_smirk": "library",
+    "rose_portrait_amused": "library",
+    "rose_portrait_flirtatious": "library",
+    "rose_portrait_serious": "library",
+    "rose_portrait_angry": "library",
+    "rose_portrait_concerned": "library",
+    "rose_portrait_sad": "library",
+    "rose_portrait_tired": "library",
+    "rose_portrait_injured": "variant_not_default",
+    "rose_portrait_surprised": "library",
+    "rose_portrait_resolute": "library",
+    "rose_portrait_with_cap": "alternate_not_default",
+    "rose_portrait_field_gear": "alternate_not_default",
+    "rose_portrait_wet_rain": "alternate_not_default",
+    "rose_portrait_bloodied": "alternate_not_default",
+    "rose_portrait_profile_left": "library",
+    "rose_portrait_profile_right": "library"
+  },
+  "prototype_animations": {
+    "rose": {
+      "anims": {
+        "idle": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6"
+        ],
+        "walk": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7"
+        ],
+        "run": [
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7"
+        ],
+        "jump": [
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3"
+        ],
+        "land": [
+          "land0",
+          "land1"
+        ],
+        "talk": [
+          "talk0",
+          "talk1",
+          "talk2",
+          "talk3",
+          "talk4",
+          "talk5"
+        ],
+        "hurt": [
+          "hurt0",
+          "hurt1"
+        ],
+        "interact": [
+          "interact"
+        ],
+        "crouch_idle": [
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2",
+          "crouch_idle3",
+          "crouch_idle4",
+          "crouch_idle5"
+        ],
+        "crouch_walk": [
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5",
+          "crouch_walk6",
+          "crouch_walk7"
+        ],
+        "stealth_stop": [
+          "stealth_stop0",
+          "stealth_stop1",
+          "stealth_stop2",
+          "stealth_stop3"
+        ],
+        "listen": [
+          "listen0",
+          "listen1",
+          "listen2",
+          "listen3"
+        ],
+        "alert": [
+          "alert0",
+          "alert1",
+          "alert2",
+          "alert3"
+        ],
+        "low_cover": [
+          "low_cover0",
+          "low_cover1",
+          "low_cover2",
+          "low_cover3"
+        ],
+        "stealth_interact": [
+          "stealth_interact0",
+          "stealth_interact1"
+        ],
+        "lockpick_ready": [
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2",
+          "lockpick_ready3"
+        ],
+        "lockpick_loop": [
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3",
+          "lockpick_loop4",
+          "lockpick_loop5",
+          "lockpick_loop6",
+          "lockpick_loop7"
+        ],
+        "lockpick_recover": [
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3"
+        ],
+        "wind": [
+          "wind0",
+          "wind1",
+          "wind2",
+          "wind3",
+          "wind4",
+          "wind5",
+          "wind6",
+          "wind7"
+        ],
+        "phone_answer": [
+          "phone_answer0",
+          "phone_answer1",
+          "phone_answer2",
+          "phone_answer3"
+        ],
+        "phone_talk": [
+          "phone_talk0",
+          "phone_talk1",
+          "phone_talk2",
+          "phone_talk3",
+          "phone_talk4",
+          "phone_talk5",
+          "phone_talk6"
+        ],
+        "phone_listen": [
+          "phone_listen0",
+          "phone_listen1",
+          "phone_listen2",
+          "phone_listen3",
+          "phone_listen4"
+        ],
+        "phone_end": [
+          "phone_end0",
+          "phone_end1",
+          "phone_end2",
+          "phone_end3"
+        ],
+        "gesture": [
+          "gesture0",
+          "gesture1",
+          "gesture2",
+          "gesture3",
+          "gesture4",
+          "gesture5"
+        ],
+        "phone_throw": [
+          "phone_throw0",
+          "phone_throw1",
+          "phone_throw2",
+          "phone_throw3",
+          "phone_throw4"
+        ],
+        "exhale": [
+          "exhale0",
+          "exhale1",
+          "exhale2",
+          "exhale3"
+        ],
+        "turn": [
+          "turn0",
+          "turn1",
+          "turn2",
+          "turn3",
+          "turn4"
+        ],
+        "reaction": [
+          "reaction0",
+          "reaction1",
+          "reaction2",
+          "reaction3"
+        ],
+        "read": [
+          "read0",
+          "read1",
+          "read2",
+          "read3",
+          "read4",
+          "read5",
+          "read6",
+          "read7"
+        ],
+        "retrieve": [
+          "retrieve0",
+          "retrieve1",
+          "retrieve2",
+          "retrieve3",
+          "retrieve4",
+          "retrieve5"
+        ],
+        "examine": [
+          "examine0",
+          "examine1"
+        ]
+      },
+      "fps": {
+        "idle": 5,
+        "walk": 8,
+        "run": 12,
+        "jump": 6,
+        "land": 6,
+        "talk": 6,
+        "hurt": 6,
+        "interact": 1,
+        "crouch_idle": 4,
+        "crouch_walk": 8,
+        "stealth_stop": 5,
+        "listen": 3,
+        "alert": 6,
+        "low_cover": 3,
+        "stealth_interact": 4,
+        "lockpick_ready": 6,
+        "lockpick_loop": 8,
+        "lockpick_recover": 6,
+        "wind": 6,
+        "phone_answer": 5,
+        "phone_talk": 5,
+        "phone_listen": 3,
+        "phone_end": 5,
+        "gesture": 4,
+        "phone_throw": 8,
+        "exhale": 4,
+        "turn": 6,
+        "reaction": 4,
+        "read": 4,
+        "retrieve": 5,
+        "examine": 3
+      }
+    },
+    "rose_hospital": {
+      "anims": {
+        "idle": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6"
+        ],
+        "walk": [
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7"
+        ],
+        "run": [
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7"
+        ],
+        "jump": [
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "land2"
+        ],
+        "crouch_idle": [
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2"
+        ],
+        "crouch_walk": [
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5"
+        ],
+        "lockpick_ready": [
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2"
+        ],
+        "lockpick_loop": [
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3"
+        ],
+        "lockpick_recover": [
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3"
+        ],
+        "listen": [
+          "listen0",
+          "listen1"
+        ],
+        "staff_pass": [
+          "staff_pass0",
+          "staff_pass1",
+          "staff_pass2",
+          "staff_pass3",
+          "staff_pass4",
+          "staff_pass5"
+        ],
+        "retrieve": [
+          "retrieve0",
+          "retrieve1",
+          "retrieve2"
+        ],
+        "read_manifest": [
+          "read_manifest0",
+          "read_manifest1",
+          "read_manifest2"
+        ],
+        "restore_manifest": [
+          "restore_manifest0",
+          "restore_manifest1",
+          "restore_manifest2"
+        ],
+        "photograph": [
+          "photograph0",
+          "photograph1",
+          "photograph2",
+          "photograph3",
+          "photograph4",
+          "photograph5",
+          "photograph6"
+        ],
+        "take_vial": [
+          "take_vial0",
+          "take_vial1",
+          "take_vial2",
+          "take_vial3"
+        ]
+      },
+      "fps": {
+        "staff_pass": 8,
+        "retrieve": 6,
+        "restore_manifest": 6,
+        "photograph": 10,
+        "take_vial": 8,
+        "lockpick_ready": 10,
+        "lockpick_loop": 6,
+        "lockpick_recover": 9
+      }
+    },
+    "hospital_escape_cast.rose_escape": {
+      "anims": {
+        "idle": [
+          "g0"
+        ],
+        "look": [
+          "g1"
+        ],
+        "hip": [
+          "g2"
+        ],
+        "beckon": [
+          "g3"
+        ],
+        "tool": [
+          "g4",
+          "g5"
+        ],
+        "gesture": [
+          "g6"
+        ],
+        "walk": [
+          "g7"
+        ],
+        "talk": [
+          "g6",
+          "g3"
+        ]
+      },
+      "fps": {
+        "tool": 2,
+        "talk": 1.5
+      }
+    }
+  }
+}
