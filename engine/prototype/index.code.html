@@ -116,7 +116,8 @@ const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
 if(META.tim)NSH.tim=loadAtlas(META.tim,'@asset:art/atlases/prototype/tim_atlas.png');
-if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_atlas.png');
+if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png');
+if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png');
 if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png');
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
@@ -1308,7 +1309,7 @@ function buildLevel(L,opt){const rooms={};
     for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
     for(const n of r.npcs||[]){const code=n.sprite||(NSH[n.character]?'sheet':CHARMAP[n.character]||'x7');const dj=n.dialogue&&DLGS[n.dialogue];
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
-      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
+      R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:!!n.booth_prop||code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}

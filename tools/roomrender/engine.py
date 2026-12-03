@@ -67,6 +67,13 @@ class Engine:
         self.ENV_FILES = [srcs[n.strip()] for n in order]
         self.PROPS_FILE = srcs['PIM']
         self.DRONE_FILE = _need(re.search(r"const DRN='@asset:([^']+)'", c), 'DRN').group(1)
+        # Mirror loadAtlas: crop at native density and expose logical anchors to scenes.
+        for meta in self.META.values():
+            density = meta.get('res', 1)
+            if density > 1:
+                meta['acell'] = meta['cell']
+                for field in ('cell', 'ax', 'ay'):
+                    meta[field] = meta[field] // density
         self.atlases = self._atlases()
         self._pics = {}
         self.missing = []
@@ -114,6 +121,11 @@ class Engine:
         spr = _need(re.search(r'const SPR=\{(.*?)\},NS=loadAtlas\(META\.(\w+),', c), 'SPR')
         for k, mk, f in re.findall(r"(\w+):loadAtlas\(META\.(\w+),'@asset:([^']+)'\)", spr.group(1)):
             out['SPR:' + k] = {'file': f, 'meta': M[mk]}
+        # The normal game selects the second Evan atlas in its optional 2x comparison.
+        evan_default = re.search(r"evan:EVAN_2X\?loadAtlas\([^)]*\):loadAtlas\(META\.(\w+),'@asset:([^']+)'\)", spr.group(1))
+        if evan_default:
+            meta, path = evan_default.groups()
+            out['SPR:evan'] = {'file': path, 'meta': M[meta]}
         out['NS'] = {'file': re.search(r",NS=loadAtlas\(META\.\w+,'@asset:([^']+)'\)", c).group(1), 'meta': M[spr.group(2)]}
         for k, f in re.findall(r"if\(META\.(\w+)\)SPR\.\1=loadAtlas\(META\.\1,'@asset:([^']+)'\)", c):
             if k in M:
@@ -160,7 +172,10 @@ class Engine:
                 m = A['meta']
                 i = m['names'].index(name)
                 r, k = divmod(i, m['cols'])
-                self._pics[key] = pic.crop(k * m['cell'], r * m['cell'], m['cell'], m['cell'], mirror)
+                cell = m.get('acell', m['cell'])
+                frame = pic.crop(k * cell, r * cell, cell, cell, mirror)
+                frame.res = m.get('res', 1)
+                self._pics[key] = frame
         return self._pics[key]
 
     def has_frame(self, atlas_key, name):

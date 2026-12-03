@@ -524,7 +524,8 @@ class Canvas:
         px = img.px
         ih, iw = px.shape[:2]
         if len(a) == 2:
-            sx, sy, sw, sh, dx, dy, dw, dh = 0, 0, iw, ih, a[0], a[1], iw, ih
+            density = getattr(img, 'res', 1)
+            sx, sy, sw, sh, dx, dy, dw, dh = 0, 0, iw, ih, a[0], a[1], iw / density, ih / density
         elif len(a) == 4:
             sx, sy, sw, sh, dx, dy, dw, dh = 0, 0, iw, ih, a[0], a[1], a[2], a[3]
         else:
@@ -685,6 +686,7 @@ class Picture:
     """A decoded image (premultiplied float32), drawable like a canvas."""
     def __init__(self, px):
         self.px = px
+        self.res = 1
         self.height, self.width = px.shape[:2]
 
     @classmethod

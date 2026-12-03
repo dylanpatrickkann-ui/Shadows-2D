@@ -295,7 +295,7 @@ class Renderer:
                                            E.CHARMAP.get(n.get('character')) or 'x7')
                 o = O(id=n.get('id'), x=jx(n['pos']['x']), z=jz(n['pos']['y']), name=n.get('name') or n.get('character') or '',
                       face=1 if n.get('facing') == 'right' else -1, y=jx(n.get('elevation') or 0), talks=0,
-                      sortOff=jx(n.get('sort_offset') or 0), code=code, sit=code == 'chuck' or bool(n.get('seated_pose')),
+                      sortOff=jx(n.get('sort_offset') or 0), code=code, sit=bool(n.get('booth_prop')) or code == 'chuck' or bool(n.get('seated_pose')),
                       seatedPose=n.get('seated_pose'), idleAnim=n.get('idle_anim'), dance=bool(n.get('dance')),
                       shade=bool(n.get('shade')), boothProp=n.get('booth_prop'),
                       visualScale=n.get('scale', 1) if n.get('scale') is not None else 1, character=n.get('character'),

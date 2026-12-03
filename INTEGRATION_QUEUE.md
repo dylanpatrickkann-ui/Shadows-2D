@@ -49,6 +49,12 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Done when: atlas, metadata and mappings are activated together after regular-renderer parity, mirrored movement, jump/land and mining-bay hand/prop checks; rebuild and run affected regression checks.
 - Checks: source hashes, key coverage, alpha, frame bounds and scale pass; motion GIF and Evan comparisons available. Active prototype metadata remains unchanged. Additional rifle/deployment art does not authorize new gameplay behavior.
 
+### Illustrated Chuck
+
+All four approved sheets are integrated. The game loads 46 standing and action frames and six seated poses. Both diner encounters use the illustrated figures, the shared booth, and the original idle and talking loops. All 95 Chuck checks passed. [Playable breakfast capture](art/sheets/level2_diner/breakfast.png).
+
+Rebuild with `python tools/build_chuck_illustrated.py` and `python tools/build_prototype.py`. The approved board hashes and extraction information are in `art/requests/chuck_illustrated_candidate.json`.
+
 ## Add an item
 
 Copy this block under Pending:
@@ -75,7 +81,7 @@ Copy this block under Pending:
 - Source hashes, asset rebuilds, content validation, registry, prototype build and Level 6 headless checks passed. Pristine main reproduces the full suite’s Alex soak room mismatch and two legacy diner camera failures.
 
 
-### Chuck Brewer diner seating
+### Chuck Brewer diner seating (earlier revision)
 
 - Status: integrated (this change); author animation review pending.
 - Six seated frames extracted from the immutable approved source with `tools/cut_chuck_diner.py`; manifest `art/requests/chuck_diner_sheet.json`.

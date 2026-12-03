@@ -50,9 +50,16 @@
       "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
     },
     "chuck": {
-      "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
-      "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
-      "note": "Author-approved Chuck design; raw source archive. Gameplay atlas extraction remains pending."
+      "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_core_candidate_v1.png",
+      "sha256": "2efe2f25890aa7fe14cd2b8e89d8a31f42997e8372f60533899a1848b5174ed1",
+      "approved": "2026-12-03",
+      "note": "Author-approved sharpened illustrated Chuck reference. Original candidate filename and bytes retained. Normalized atlases and production activation are pending.",
+      "detail_reference": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+      "previous_reference": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+        "note": "Author-approved Chuck design; raw source archive. Gameplay atlas extraction remains pending."
+      }
     },
     "emera": {
       "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_core_candidate_v1.png",
@@ -1771,11 +1778,11 @@
         "preview": "art/sheets/chuck_diner/diner_idle.png",
         "motion": "art/sheets/chuck_diner/preview_motion.gif"
       },
-      "active_revision": "chuck_diner/1",
+      "active_revision": null,
       "previous_active_revision": "chuck.png head-and-shoulders booth composite",
       "approval": "Approved source; extraction and booth integration requested by the author. Individual animation review remains pending.",
       "frame_status": "Visually inspected at gameplay scale beside Evan in headless Edge; author review pending.",
-      "runtime_status": "Errand and breakfast diner booth; independent standard booth, full seated body and table foreground.",
+      "runtime_status": "Superseded by chuck_illustrated_haven_v1.",
       "test_status": "54/54 targeted real-browser checks, including visible boots in every idle/talk pose and open booth approach. Full bundle and regression checks run in repository CI.",
       "visual_debt": [
         "Six authored poses provide a low-frame-count coffee and gesture cycle; no additional in-between artwork.",
@@ -2188,6 +2195,79 @@
       ],
       "integration_commit": null,
       "test_status": "Source hashes, 43/43 required keys, 62 atlas names, animation references, alpha, bounds and 64-pixel logical standing scale checked. Evan scale proofs and motion GIF available. Production runtime activation and browser scene checks pending."
+    },
+    {
+      "id": "chuck_illustrated_haven_v1",
+      "character_id": "chuck",
+      "outfit": "rolled-sleeve ivory shirt, dark tie, brown shoulder holster, dark trousers and brown shoes",
+      "package": "illustrated idle, walk, talk, run, jump/land, radio/watch, investigation, diner and sidearm source boards",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+        "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
+        "note": "Original identity reference."
+      },
+      "detail_reference": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+      "candidate_sources": [
+        {
+          "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_core_candidate_v1.png",
+          "sha256": "2efe2f25890aa7fe14cd2b8e89d8a31f42997e8372f60533899a1848b5174ed1",
+          "source_dimensions": [
+            1254,
+            1254
+          ],
+          "source_pose_count": 16
+        },
+        {
+          "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_movement_candidate_v1.png",
+          "sha256": "338be3a4976afb6d8f6f7bdd789c74fdcc5a3f7dc6c7795a7dee4227ec8bf68a",
+          "source_dimensions": [
+            1254,
+            1254
+          ],
+          "source_pose_count": 16
+        },
+        {
+          "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_investigation_diner_candidate_v1.png",
+          "sha256": "b66f3084069e141413bc1b8e2c995f20bf68c52f6da6e0e60a11017338a59f24",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "source_pose_count": 12
+        },
+        {
+          "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_sidearm_candidate_v1.png",
+          "sha256": "7055a44ab4ce804bfe25bbf58055e7db63c043ee5c5d4dc908c99cf137ebb0e8",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "source_pose_count": 8
+        }
+      ],
+      "source_actor_poses": 52,
+      "source_manifest": "art/requests/chuck_illustrated_candidate.json",
+      "generation_prompts": "art/requests/chuck_illustrated_prompts.json",
+      "normalized_outputs": {
+        "action_atlas": "art/atlases/prototype/chuck_illustrated.png",
+        "diner_atlas": "art/atlases/prototype/chuck_diner_illustrated.png",
+        "builder": "tools/build_chuck_illustrated.py",
+        "preview": "art/sheets/level2_diner/breakfast.png"
+      },
+      "active_revision": "chuck_illustrated_haven_v1",
+      "previous_active_revision": "chuck_diner/1",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Perfect. Approved. Save to main",
+        "scope": "All four sharpened Chuck source boards, comprising 52 actor poses; archive approved artwork on main."
+      },
+      "review_notes": "Author approved all four sharpened source boards and requested saving to main. The original approved design supplied identity and the new Evan supplied rendering detail. Source approval is recorded separately from normalized-frame checks and production activation.",
+      "visual_debt": [
+        "Portraits and separate gear use the earlier source."
+      ],
+      "integration_commit": null,
+      "test_status": "Verified in the playable breakfast scene at 1920 × 1088 and by 95 Chuck checks across both diner encounters."
     }
   ],
   "scene_animation_debt": [

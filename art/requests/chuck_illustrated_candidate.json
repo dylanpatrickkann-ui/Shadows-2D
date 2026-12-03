@@ -1,0 +1,628 @@
+{
+  "format": "shadows2d.illustrated_candidate/1",
+  "id": "chuck_illustrated_haven_v1",
+  "status": "approved",
+  "character_id": "chuck",
+  "created": "2026-12-03",
+  "identity_reference": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
+  "detail_reference": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+  "requested_by_author": "This is a good basis. It just needs sharpening. Go",
+  "source_actor_poses": 52,
+  "target_logical_height": 70,
+  "target_atlas_density": 4,
+  "target_cell": 448,
+  "target_anchor": [
+    224,
+    432
+  ],
+  "logical_height_note": "Retain the existing approximate 70-pixel standing design beside Evan at 68; confirm anatomical scale before extraction.",
+  "prompts": "art/requests/chuck_illustrated_prompts.json",
+  "boards": {
+    "core": {
+      "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_core_candidate_v1.png",
+      "sha256": "2efe2f25890aa7fe14cd2b8e89d8a31f42997e8372f60533899a1848b5174ed1",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "backing": "magenta",
+      "frames": [
+        {
+          "name": "idle_source0",
+          "rect": [
+            0,
+            0,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "idle_source1",
+          "rect": [
+            314,
+            0,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "idle_source2",
+          "rect": [
+            627,
+            0,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "idle_source3",
+          "rect": [
+            940,
+            0,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk0",
+          "rect": [
+            0,
+            314,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk1",
+          "rect": [
+            314,
+            314,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk2",
+          "rect": [
+            627,
+            314,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk3",
+          "rect": [
+            940,
+            314,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk4",
+          "rect": [
+            0,
+            627,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk5",
+          "rect": [
+            314,
+            627,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk6",
+          "rect": [
+            627,
+            627,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "walk7",
+          "rect": [
+            940,
+            627,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "talk_source0",
+          "rect": [
+            0,
+            940,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "talk_source1",
+          "rect": [
+            314,
+            940,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "talk_source2",
+          "rect": [
+            627,
+            940,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "talk_source3",
+          "rect": [
+            940,
+            940,
+            314,
+            314
+          ],
+          "kind": "actor"
+        }
+      ]
+    },
+    "movement": {
+      "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_movement_candidate_v1.png",
+      "sha256": "338be3a4976afb6d8f6f7bdd789c74fdcc5a3f7dc6c7795a7dee4227ec8bf68a",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "backing": "magenta",
+      "frames": [
+        {
+          "name": "run0",
+          "rect": [
+            0,
+            0,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run1",
+          "rect": [
+            314,
+            0,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run2",
+          "rect": [
+            627,
+            0,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run3",
+          "rect": [
+            940,
+            0,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run4",
+          "rect": [
+            0,
+            314,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run5",
+          "rect": [
+            314,
+            314,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run6",
+          "rect": [
+            627,
+            314,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "run7",
+          "rect": [
+            940,
+            314,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "jump0",
+          "rect": [
+            0,
+            627,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "jump1",
+          "rect": [
+            314,
+            627,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "jump2",
+          "rect": [
+            627,
+            627,
+            313,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "jump3",
+          "rect": [
+            940,
+            627,
+            314,
+            313
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "land0",
+          "rect": [
+            0,
+            940,
+            314,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "land1",
+          "rect": [
+            314,
+            940,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "call_radio",
+          "rect": [
+            627,
+            940,
+            313,
+            314
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "watch_cover",
+          "rect": [
+            940,
+            940,
+            314,
+            314
+          ],
+          "kind": "actor"
+        }
+      ]
+    },
+    "investigation_diner": {
+      "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_investigation_diner_candidate_v1.png",
+      "sha256": "b66f3084069e141413bc1b8e2c995f20bf68c52f6da6e0e60a11017338a59f24",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "backing": "magenta",
+      "frames": [
+        {
+          "name": "investigate0",
+          "rect": [
+            0,
+            0,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "investigate1",
+          "rect": [
+            384,
+            0,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "investigate2",
+          "rect": [
+            768,
+            0,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "investigate3",
+          "rect": [
+            1152,
+            0,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "investigate4",
+          "rect": [
+            0,
+            341,
+            384,
+            342
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "investigate5",
+          "rect": [
+            384,
+            341,
+            384,
+            342
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "seat_idle",
+          "rect": [
+            768,
+            341,
+            384,
+            342
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "seat_talk",
+          "rect": [
+            1152,
+            341,
+            384,
+            342
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "seat_think",
+          "rect": [
+            0,
+            683,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "coffee_hold",
+          "rect": [
+            384,
+            683,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "coffee_sip",
+          "rect": [
+            768,
+            683,
+            384,
+            341
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "coffee_rest",
+          "rect": [
+            1152,
+            683,
+            384,
+            341
+          ],
+          "kind": "actor"
+        }
+      ]
+    },
+    "sidearm": {
+      "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_sidearm_candidate_v1.png",
+      "sha256": "7055a44ab4ce804bfe25bbf58055e7db63c043ee5c5d4dc908c99cf137ebb0e8",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "backing": "magenta",
+      "frames": [
+        {
+          "name": "sidearm0",
+          "rect": [
+            0,
+            0,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm1",
+          "rect": [
+            384,
+            0,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm2",
+          "rect": [
+            768,
+            0,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm3",
+          "rect": [
+            1152,
+            0,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm4",
+          "rect": [
+            0,
+            512,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm5",
+          "rect": [
+            384,
+            512,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm6",
+          "rect": [
+            768,
+            512,
+            384,
+            512
+          ],
+          "kind": "actor"
+        },
+        {
+          "name": "sidearm7",
+          "rect": [
+            1152,
+            512,
+            384,
+            512
+          ],
+          "kind": "actor"
+        }
+      ]
+    }
+  },
+  "production_activation": "The playable engine loads chuck for standing and action poses and chuck_diner for the six booth poses in Errand and Breakfast.",
+  "extraction_notes": [
+    "All four source boards approved by the author on 2026-12-03. Original candidate filenames and source bytes are retained; actual source dimensions determine crop coordinates.",
+    "Four idle and four talk source poses refine the prior six-pose families. Record aliases if preserving six semantic slots rather than claiming six distinct drawings.",
+    "Maintain anatomical size across boards. Match a standing reference per board and independently check the larger crouched and seated figures; never scale every silhouette to standing height.",
+    "The investigation/diner sheet contains six investigation figures followed by the existing six seated keys in row-major order.",
+    "Preserve complete seated hips, knees and shoes. Booth/table foreground, seat and hand anchors require separate scene registration.",
+    "Keep the sidearm sequence and weapon effects independent. No muzzle flashes are baked into the candidate firing poses.",
+    "The original portraits and separate gear artwork remain in the existing approved reference; they were not regenerated or marked updated by this pass.",
+    "Rebuild using python tools/build_chuck_illustrated.py. The investigation sheet’s middle row extends below its nominal grid. The builder includes the shoes and registers all six booth poses at the original table anchor."
+  ],
+  "approval": {
+    "date": "2026-12-03",
+    "decision": "Perfect. Approved. Save to main",
+    "scope": "All four sharpened Chuck source boards, comprising 52 actor poses; archive approved artwork on main."
+  },
+  "verification": {
+    "source_sha256": "passed",
+    "dimensions": "passed",
+    "source_actor_poses": 52,
+    "unique_source_keys": 52,
+    "crop_bounds": "passed",
+    "existing_seated_keys": 6,
+    "normalized_atlas": "46 standing/action and 6 seated frames at four atlas pixels per logical pixel",
+    "runtime_activation": "Verified in the playable breakfast scene at 1920 × 1088 and by 95 Chuck checks across both diner encounters."
+  }
+}

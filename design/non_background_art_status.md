@@ -2,9 +2,9 @@
 
 City of Shadows — non-background elements
 
-Reviewed December 3, 2026. Runtime inventory: [source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14). Artwork status includes the subsequently approved Emera package.
+Reviewed December 3, 2026. Runtime inventory: [source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14). Artwork status includes the subsequently approved Emera package and Chuck source boards.
 
-The illustrated upgrade currently covers seven characters: six in the matched cast review scene, plus Emera in a separate animation preview. Their approved source sheets and processed atlases are uploaded, but the regular game still loads the earlier character atlases. Rendering at 1920 × 1088 is already implemented.
+Eight characters have processed illustrated artwork. Chuck’s four approved sheets are integrated into the regular game. The six street characters and Emera have separate review packages. The regular game supports 1920 × 1088 rendering.
 
 Painted backgrounds are excluded. “Pending” means not yet converted to the newly approved illustrated standard; it does not mean the earlier asset is absent or was never improved.
 
@@ -12,11 +12,11 @@ Painted backgrounds are excluded. “Pending” means not yet converted to the n
 
 Use the approved illustrated Evan as the detail reference for every asset reviewed in this tracker: [approved Evan style](../art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png). Match the clarity of the line work, facial features, material shading and readable detail. Pair that standard with each asset’s own approved reference to preserve its identity, outfit, shape and function.
 
-Review assets one family at a time. **Emera’s illustrated replacement is approved and normalized**: 52 source actor poses, 62 atlas slots covering all 43 existing keys, and four independent equipment states. Her scale and animation preview are recorded in `art/sheets/haven_illustrated/emera/`; production scene checks and activation remain pending. Source manifest: `art/requests/emera_illustrated_candidate.json` (original filename retained). Next character review: **Chuck**, using his existing approved sheet for identity and the new Evan for detail. Painted backgrounds remain excluded.
+Review assets one family at a time. **Emera’s illustrated replacement is approved and normalized**: 52 source actor poses, 62 atlas slots covering all 43 existing keys, and four independent equipment states. Her scale and animation preview are recorded in `art/sheets/haven_illustrated/emera/`; production scene checks and activation remain pending. Source manifest: `art/requests/emera_illustrated_candidate.json` (original filename retained). **Chuck is active in the game.** Both diner encounters use his illustrated booth poses. His 46 standing and action poses are available to NPCs and cinematics.
 
 ## 1. Updated artwork
 
-These are the approved assets in the new illustrated packages. The first six appear in the matched room preview; Emera has a separate scale comparison and motion preview. None is activated in the regular game yet.
+The first six characters appear in the matched room preview. Emera has a separate animation preview. Chuck appears in the playable diner.
 
 | Element | Updated coverage | Regular game |
 | --- | --- | --- |
@@ -27,10 +27,13 @@ These are the approved assets in the new illustrated packages. The first six app
 | Sana | Two idle and two talking poses. Four atlas slots; stocky build and blue hair retained. | Earlier street NPC active. |
 | Outside diner patron | Two idle and two talking poses. Four atlas slots; dreadlocks and long coat retained. | Earlier street NPC active. |
 | Emera | 52 source actor poses mapped to 62 slots: all 43 existing movement, talk, work, hurt and interaction keys, plus repair, deployment and rifle actions. Four independent toolbox/turret states. | Earlier 43-key atlas active. New set pending scene checks and activation. |
+| Chuck | Four approved sharpened source sheets: 52 poses covering idle, walk, talk, run, jump/land, radio/watch, investigation, sidearm and all six diner poses. | Active at four atlas pixels per logical pixel. Both diner chapters use the six seated poses. Portraits and separate gear use the earlier source. |
 
-Total: 96 source actor poses mapped to 114 atlas slots, plus four independent props. Repeated semantic keys preserve compatibility; the slot count is not a count of distinct drawings. All seven use four source pixels per logical pixel, with existing character sizes retained. Emera remains 64 logical pixels tall beside Evan at 68.
+Across eight characters, 148 approved source poses map to 166 atlas slots. Emera has four independent props. Chuck stands 70 logical pixels tall beside Evan at 68.
 
 Sources: [Approved cast package](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/sheets/haven_illustrated/cast.json); [Frame approval and integration record](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/character_art_registry.json).
+
+Chuck source records: [Approved manifest](../art/requests/chuck_illustrated_candidate.json); [Character reference](characters/chuck.md).
 
 Latest Emera records: [Approved package](../art/sheets/haven_illustrated/emera/package.json); [Current lifecycle register](../art/character_art_registry.json); [Integration handoff](levels/emera_illustrated_review/INTEGRATION.md).
 
@@ -61,7 +64,6 @@ The following assets exist in earlier packages or planning data. No conversion t
 
 | Element | Existing position | Upgrade still needed |
 | --- | --- | --- |
-| Chuck | Approved full source sheet exists. Six seated diner frames are active. | Match the new style; process standing/actions and revise the seated booth poses. |
 | Darcy | 35-frame live atlas, including conversation, movement and wardrobe actions. | Re-extract or redraw at the new detail level; retain outfit and prop alignment. |
 | Tim | Three-frame live idle/talk atlas. | Upgrade the basic idle/talk set; preserve his established appearance. |
 | Rose | 154-frame street atlas and 78-frame hospital-disguise atlas are wired into the engine. | Assess source detail, then match both outfits and interaction families. |
@@ -107,8 +109,9 @@ The rendering upgrade is ahead of the production asset replacement. Use the appr
 | Earlier Evan 2× atlas | Available as an opt-in 53-frame comparison. It is not the new illustrated set. |
 | New cast extraction | Updated and uploaded. Reproducible source crops, scaling, hip registration and alpha checks. |
 | Emera extraction | Updated and uploaded. All 43 current keys retained; kneeling scale correction and aliases documented. Separate props and animation GIF available. |
+| Chuck integration | All 52 approved poses are extracted. Both diner encounters passed the 95 Chuck checks. [Breakfast capture](../art/sheets/level2_diner/breakfast.png). |
 | Matched cast review | Updated. Video, stills and interactive HTML demonstrate all six figures together. |
-| Production activation | Pending. New sidecar atlases are not wired into the regular game’s active mappings. |
+| Production activation | Chuck is active. The six street characters and Emera are awaiting activation. |
 | General room-render parity | Pending for this new package. The dedicated review tool handles it; check new density and actor mappings in the standard renderer when integrating. |
 
 Recommended order
