@@ -96,16 +96,13 @@ Start it with `"cinematic": "bench_talk"` on the `evan_bench` NPC.
 
 ### Shipped cinematics
 - `prologue_party/cinematics/prologue_rooftop_sit`: talk to Evan on the roof. Alex sits beside him, then a two-shot
-  at zoom 3. On `contact`, Evan turns, reaches and pulls back in a silent beat with portraits off. The exchange ends on
+  at zoom 3. On `contact`, Evan reaches, brushes Alex’s knee, and pulls back in a silent beat with portraits off. The exchange ends on
   "Just one more." and a held reaction, then the prologue completion screen shows. The ichor offer needs the item
   (either vial size). Without ichor, "Stay beside him" ends on the same line. Release spot: the floor below the seat.
 - `level2_breakfast/cinematics/diner_booth_plate`: attached at node `breakfast`. Booth two-shot at zoom 3. Chuck's
   slide is a silent beat before "He slides the plate across." The cinematic ends at `breakfast_finish`.
 
 ### Art still needed (fallbacks in use)
-- `alex` cinematic `parapet_sit` (fallback: `land0` crouch).
-- `evan` cinematic `parapet_sit` (fallback: `draw`, cross-legged with sketchbook).
-- `evan` cinematic `knee_brush`, 3 frames, hand to Alex's knee and back, head toward Alex (fallback: `help`, a whole-body lean).
 - `chuck_diner` `plate_slide`, 3 frames on booth anchor [38,114] (fallback: `seat_talk` gesture), plus a
   `diner_plate_half_eaten` tabletop prop.
 

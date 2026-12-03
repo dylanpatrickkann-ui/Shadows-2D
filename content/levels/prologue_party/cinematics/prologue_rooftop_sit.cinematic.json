@@ -2,7 +2,7 @@
  "format": "shadows2d.cinematic/1",
  "id": "prologue_rooftop_sit",
  "title": "Rooftop: Alex sits with Evan",
- "_notes": "Starts when Alex talks to Evan on the roof (npc evan_sit 'cinematic'). Direction: uneasy intimacy. Alex sits beside Evan on the parapet; two-shot for the talk; the knee brush is a silent beat in the shared shot (cue on 'contact'); ends on 'Just one more.' and a held reaction, then the dialogue's end_level shows the prologue completion screen. Approved two-shot and knee contact reference: art/source/prologue_party/rooftop_knee_brush_approved.png. Poses marked art_needed are temporary gameplay-frame fallbacks.",
+ "_notes": "Starts when Alex talks to Evan on the roof (npc evan_sit 'cinematic'). Direction: uneasy intimacy. Alex sits beside Evan on the parapet; two-shot for the talk; the knee brush is a silent beat in the shared shot (cue on 'contact'); ends on 'Just one more.' and a held reaction, then the dialogue's end_level shows the prologue completion screen. Approved two-shot and knee contact reference: art/source/prologue_party/rooftop_knee_brush_approved.png. Approved atlas and timing: art/sheets/prologue_rooftop/animation.json. Both characters use the drawn orientation throughout.",
  "room": "2,-1",
  "dialogue": "prologue_rooftop_evan",
  "actors": {
@@ -16,34 +16,32 @@
  },
  "poses": {
   "alex_seated": {
-   "atlas": "alex",
+   "atlas": "rooftop_cine",
    "frames": [
-    "land0"
+    "alex_seated"
    ],
-   "offset": [
-    0,
-    -1
-   ],
-   "art_needed": "alex cinematic 'parapet_sit': Alex (charcoal hoodie, hood down, gray beanie) seated on a low parapet, legs over the front, facing right, hands loose on his thighs; seat anchor at the hips; 2x density"
+   "density": 2
   },
   "evan_seated": {
-   "atlas": "evan",
+   "atlas": "rooftop_cine",
    "frames": [
-    "draw"
+    "evan_seated"
    ],
-   "art_needed": "evan cinematic 'parapet_sit': Evan seated beside Alex, sketchbook closed in his lap, looking out (right); same seat anchor; 2x density"
+   "density": 2
   },
   "evan_reach": {
-   "atlas": "evan",
+   "atlas": "rooftop_cine",
    "frames": [
-    "help"
+    "evan_reach"
    ],
-   "offset": [
-    8,
-    0
+   "density": 2
+  },
+  "evan_contact": {
+   "atlas": "rooftop_cine",
+   "frames": [
+    "evan_contact"
    ],
-   "art_needed": "evan cinematic 'knee_brush' (3 frames): from parapet_sit, hand nearest Alex moves to his knee, rests, pulls back to his lap; head turned toward Alex, gaze steady and mouth relaxed, both faces visible; same seat anchor; 2x density",
-   "mirror": true
+   "density": 2
   }
  },
  "release": {
@@ -76,9 +74,9 @@
   {
    "move": {
     "actor": "alex",
-    "x": 486,
-    "y": 224.1,
-    "h": 28.6,
+    "x": 485.113636,
+    "y": 224.0909090909091,
+    "h": 28.636363636363637,
     "t": 0.45,
     "arc": 5,
     "pose": "alex_seated",
@@ -127,13 +125,7 @@
     }
    },
    {
-    "hold": 0.8
-   },
-   {
-    "face": {
-     "actor": "evan",
-     "dir": "left"
-    }
+    "hold": 1
    },
    {
     "pose": {
@@ -142,7 +134,25 @@
     }
    },
    {
-    "hold": 1.6
+    "hold": 0.17
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_contact"
+    }
+   },
+   {
+    "hold": 0.48
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   },
+   {
+    "hold": 0.17
    },
    {
     "pose": {
@@ -151,13 +161,7 @@
     }
    },
    {
-    "face": {
-     "actor": "evan",
-     "dir": "right"
-    }
-   },
-   {
-    "hold": 1.0
+    "hold": 1
    }
   ]
  },

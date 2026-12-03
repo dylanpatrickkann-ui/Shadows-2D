@@ -27,9 +27,7 @@ Use E at the painted doors and stairs. The right kitchen door connects to the
 walkway. The shared apartment entrance offers Living room or Kitchen. Evan is
 seated on the roof parapet, with the conversation reachable from the floor.
 
-The rebuild uses the live Alex and Evan atlases. Alex still wears the older grey
-hoodie rather than the approved white tank top. Evan uses the existing cross-legged
-drawing pose. Furniture, skyline and reflections are part of the static plates.
+Exploration uses the live Alex and Evan atlases. Evan draws on the parapet until Alex speaks to him. The rooftop cinematic uses the approved charcoal-hoodie Alex and sketchbook Evan sprites from `art/sheets/prologue_rooftop/`. Their shared seat height and spacing line Evan’s fingertips up with Alex’s knee. Furniture, skyline and reflections are part of the static plates.
 
 ## Rooftop cinematic (2026-12-02)
 

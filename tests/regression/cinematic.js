@@ -29,7 +29,7 @@
   let g = 0; while (S.cine && S.cine.phase === 'intro' && g++ < 900) step(dt);
   draw();
   ok('intro ends in the two-shot at its own zoom', camShot?.zoom === 3 && V.zoom === 3 && room.camCfg.zoom === 1, [camShot?.zoom, V.zoom]);
-  ok('Alex sits on the parapet beside Evan', Math.abs(p.y - 28.6 * K) < .01 && Math.abs(p.z - ev.z) < .5 && p.x < ev.x && ev.x - p.x < 45 && S.cine.actors.alex.pose === 'alex_seated');
+  ok('Alex sits on the parapet beside Evan', Math.abs(p.y - ev.y) < .01 && Math.abs(p.z - ev.z) < .5 && Math.abs(ev.x - p.x - 40.5) < .01 && S.cine.actors.alex.pose === 'alex_seated');
   ok('actors keep gameplay relative scale (presentation scale 1, room scale 1)', S.cine.actors.alex.scale === 1 && S.cine.actors.evan.scale === 1 && (room.heroScale ?? 1) === 1 && (ev.visualScale ?? 1) === 1);
   ok('HUD is hidden and the letterbox is in', S.cine.lbOn && LEVELS[LEVEL].cine !== true);
   ok('first line carries an authored expression override', dlg[0]?.s === 'Yo. There you are.' && dlg[0].pe === 'smirk' && portraitFor(dlg[0]) === PORT.chars.alex.smirk);
@@ -43,8 +43,15 @@
   ok('contact beat: the box is hidden and the portrait is off', S.cine.block && !S.cine.portraits && dlg[0]?.node === 'contact');
   const line = dlg[0]; interact(); interact();
   ok('a silent beat ignores advance input (everyone sees the gesture)', dlg[0] === line && S.cine.block);
-  run(60);
-  ok('Evan turns to Alex and reaches while still seated on the parapet', S.cine.actors.evan.pose === 'evan_reach' && ev.face === -1 && ev.x === ev0.x && ev.z === ev0.z && ev.y === ev0.y);
+  const waitPose = pose => {
+    for (let n = 0; S.cine?.block && S.cine.actors.evan.pose !== pose && n < 150; n++) step(dt);
+    return S.cine?.actors.evan.pose === pose && !!cinePoseFrame(S.cine.actors.evan);
+  };
+  ok('approved reach frame resolves at the seated anchor', waitPose('evan_reach') && ev.x === ev0.x && ev.z === ev0.z && ev.y === ev0.y);
+  ok('approved contact frame faces the knee', waitPose('evan_contact') && ev.face === 1);
+  run(12);
+  ok('the knee contact holds before the hand withdraws', S.cine.actors.evan.pose === 'evan_contact');
+  ok('the hand passes through the reach frame on withdrawal', waitPose('evan_reach'));
   ok('Alex holds his pose while Evan changes his', S.cine.actors.alex.pose === 'alex_seated');
   g = 0; while (S.cine.block && g++ < 400) step(dt);
   ok('Evan pulls back and the narration follows the beat', S.cine.actors.evan.pose === 'evan_seated' && ev.face === 1 && dlg[0]?.s === 'Neither of them mentions it.');
