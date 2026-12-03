@@ -78,19 +78,71 @@
   "open": {
    "speaker": "alex",
    "lines": [
-    "You good, man? For real.",
+    {
+     "speaker": "alex",
+     "text": "Yo, so you know Corbin, right?"
+    },
     {
      "speaker": "evan",
-     "text": "Yeah.",
+     "text": "He doesn't swing that way, Alex.",
+     "expression": "amused"
+    },
+    {
+     "speaker": "alex",
+     "text": "Damn. Could've let me finish.",
+     "expression": "amused"
+    },
+    {
+     "speaker": "evan",
+     "text": "I've heard that one before."
+    },
+    {
+     "speaker": "alex",
+     "text": "You free tomorrow? Skate park?"
+    },
+    {
+     "speaker": "evan",
+     "text": "Maybe."
+    }
+   ],
+   "next": "chuck"
+  },
+  "chuck": {
+   "speaker": "alex",
+   "lines": [
+    {
+     "speaker": "alex",
+     "text": "How's things with your dad?"
+    },
+    {
+     "speaker": "alex",
+     "text": "Ev?"
+    },
+    {
+     "speaker": "evan",
+     "text": "I really don't want to talk about it. That's what's up.",
+     "expression": "frustrated"
+    },
+    {
+     "speaker": "alex",
+     "text": "Okay, okay."
+    },
+    {
+     "speaker": "evan",
+     "text": "Sorry, I'm just…",
      "expression": "concerned"
+    },
+    {
+     "speaker": "alex",
+     "text": "S'okay, man."
     }
    ],
    "next": "contact"
   },
   "contact": {
-   "speaker": "narrator",
+   "speaker": "evan",
    "lines": [
-    "*Neither of them mentions it.*"
+    "Look, man. I just… I don't want to think."
    ],
    "choices": [
     {
@@ -166,5 +218,5 @@
    "next": "@end"
   }
  },
- "notes": "Played as the cinematic prologue_rooftop_sit (cinematics/prologue_rooftop_sit.cinematic.json): Alex sits beside Evan on the parapet. Opening lines and the draw/inside branches are the existing prototype text. Connective lines in 'open', 'contact', 'hit' and 'stay' are brief adaptation text for the revised direction (contact beat, ends on 'Just one more.'). The silent knee-brush beat is staged by the cinematic cue on 'contact', not written as text. The ichor offer appears only while Alex carries ichor (either vial size); it is not consumed here, so the completion text still lists it. Every route sets prologue_rooftop_evan_completed and ends the level, which shows the prologue completion screen (Level 1 has no prologue handover yet)."
+ "notes": "Both opening choices lead through Corbin, the skate park and Chuck. The contact cue plays Evan's knee brush before his next line. The ichor offer requires a vial. Staying beside Evan leads to his own supply. Both routes retain the prologue inventory and complete the level after the held reaction."
 }

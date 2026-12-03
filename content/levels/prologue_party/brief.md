@@ -32,6 +32,6 @@ Exploration uses the live Alex and Evan atlases. Evan draws on the parapet until
 ## Rooftop cinematic (2026-12-02)
 
 Talking to Evan on the roof plays `cinematics/prologue_rooftop_sit.cinematic.json`: Alex sits beside him on the
-parapet, the talk plays in a two-shot, and the knee brush is a silent beat in the shared shot. The exchange ends on "Just one
+parapet. Either opening choice brings them around to Corbin and the skate park. The camera eases closer as Alex asks about Chuck. Evan snaps, apologizes, and brushes Alex’s knee during a silent beat before he tries to explain. The exchange ends on "Just one
 more." in every route. "Yo. Want a hit?" appears only while Alex carries ichor (either vial). The dialogue still ends
 the level, so the completion screen and its inventory text are unchanged. Format: `design/rules/cinematics.md`.

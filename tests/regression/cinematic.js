@@ -38,7 +38,14 @@
   while (dlg.length && !dlg[0].ch) interact();
   ok('opening choice offered', dlg[0]?.ch?.map(c => c[0]).join('|') === "What're you drawing?|C'mon. Come back inside.");
   choose(0);
-  g = 0; while (S.cine && dlg[0]?.node !== 'contact' && g++ < 50) interact();
+  const roofLines = new Set();
+  g = 0;
+  while (S.cine && dlg[0]?.node !== 'contact' && g++ < 400) {
+    if (S.cine.block) step(dt);
+    else { roofLines.add(dlg[0]?.s); interact(); }
+  }
+  ok('Alex tries small talk before asking about Chuck', roofLines.has("Yo, so you know Corbin, right?") && roofLines.has("You free tomorrow? Skate park?") && roofLines.has("How's things with your dad?"));
+  ok('Evan snaps and Alex backs off before the brush', roofLines.has("I really don't want to talk about it. That's what's up.") && roofLines.has("S'okay, man."));
   step(dt);
   ok('contact beat: the box is hidden and the portrait is off', S.cine.block && !S.cine.portraits && dlg[0]?.node === 'contact');
   const line = dlg[0]; interact(); interact();
@@ -54,7 +61,7 @@
   ok('the hand passes through the reach frame on withdrawal', waitPose('evan_reach'));
   ok('Alex holds his pose while Evan changes his', S.cine.actors.alex.pose === 'alex_seated');
   g = 0; while (S.cine.block && g++ < 400) step(dt);
-  ok('Evan pulls back and the narration follows the beat', S.cine.actors.evan.pose === 'evan_seated' && ev.face === 1 && dlg[0]?.s === 'Neither of them mentions it.');
+  ok('Evan pulls back before telling Alex he wants to stop thinking', S.cine.actors.evan.pose === 'evan_seated' && ev.face === 1 && dlg[0]?.who === 'Evan' && dlg[0]?.s === "Look, man. I just… I don't want to think.");
   ok('without ichor only staying is offered', dlg[0]?.ch?.map(c => c[0]).join('|') === 'Stay beside him.');
   choose(0); interact();
   ok('every route ends on "Just one more."', dlg[0]?.s === 'Just one more.' && dlg[0].who === 'Evan' && !portraitFor(dlg[0]));
@@ -73,7 +80,8 @@
   put(way('Roof')); interact(); put({x: 752, z: 76}); interact(); finishes.length = 0;
   keys = {inv: true}; run(Math.ceil(.7 / dt)); keys = {};
   ok('holding Esc skips staging and stops at the first unresolved choice', S.cine?.skipping && dlg[0]?.ch && dlg[0].node === 'a' && !S.invOpen);
-  choose(1); run(10);
+  choose(1);
+  g = 0; while (S.cine && !dlg[0]?.ch && g++ < 80) step(dt);
   ok('after the pick the skip fast-forwards to the next choice', S.cine?.skipping && dlg[0]?.node === 'contact' && !S.cine.block);
   ok('the half vial unlocks the offer', dlg[0].ch.map(c => c[0]).includes('Yo. Want a hit?'));
   choose(dlg[0].ch.findIndex(c => c[0] === 'Yo. Want a hit?')); run(30);
