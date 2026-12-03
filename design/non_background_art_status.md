@@ -20,7 +20,7 @@ The first six characters appear in the matched room preview. Emera has a separat
 
 | Element | Updated coverage | Regular game |
 | --- | --- | --- |
-| Evan | Four source idle poses and eight walk poses. 15 compatible atlas slots. Finer face, hair and clothing; revised walk extraction and hip alignment. | Earlier atlas active. New set pending activation. |
+| Evan | Four source idle poses and eight walk poses in 15 compatible atlas slots. Six additional dialogue poses approved and uploaded. Finer face, hair and clothing; revised walk extraction and hip alignment. | Earlier atlas active. New set pending activation. |
 | Alex | Gray hoodie and beanie. Four idle, eight walk and four talking poses. 21 compatible atlas slots. | Earlier atlas active. New set pending activation. |
 | Mira | Two idle and two talking poses. Four atlas slots; matches the new illustrated style. | Earlier street NPC active. |
 | Jon | Two idle and two talking poses. Four atlas slots; purple hair and original outfit retained. | Earlier street NPC active. |
@@ -29,7 +29,7 @@ The first six characters appear in the matched room preview. Emera has a separat
 | Emera | 52 source actor poses mapped to 62 slots: all 43 existing movement, talk, work, hurt and interaction keys, plus repair, deployment and rifle actions. Four independent toolbox/turret states. | Earlier 43-key atlas active. New set pending scene checks and activation. |
 | Chuck | Four approved sharpened source sheets: 52 poses covering idle, walk, talk, run, jump/land, radio/watch, investigation, sidearm and all six diner poses. | Active at four atlas pixels per logical pixel. Both diner chapters use the six seated poses. Portraits and separate gear use the earlier source. |
 
-Across eight characters, 148 approved source poses map to 166 atlas slots. Emera has four independent props. Chuck stands 70 logical pixels tall beside Evan at 68.
+Across eight characters, 148 processed source poses map to 166 atlas slots. Evan has six additional approved dialogue poses awaiting extraction. Emera has four independent props. Chuck stands 70 logical pixels tall beside Evan at 68.
 
 Sources: [Approved cast package](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/sheets/haven_illustrated/cast.json); [Frame approval and integration record](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/character_art_registry.json).
 
@@ -45,7 +45,7 @@ This table tracks the new illustrated versions only. Earlier production animatio
 | --- | --- | --- |
 | Idle | Updated: four source poses under seven keys. | Updated: four source poses under seven keys. |
 | Walk | Updated: eight source frames. | Updated: eight source frames. |
-| Talk / gestures | Pending. | Updated: four source poses under six keys. |
+| Talk / gestures | [Six approved dialogue poses](../art/source/haven_illustrated_2026-12-03/evan_talk_gesture_v1.png) for `talk0`–`talk5`, in reading order on a 3 × 2 sheet. Source uploaded December 3, 2026. Extraction and activation pending. | Updated: four source poses under six keys. |
 | Run / dash | Pending. | Pending. |
 | Jump / landing | Pending. | Pending. |
 | Combat / hurt | Pending. The separate attack atlas also needs a matching pass. | Pending. New street set does not cover these actions. |
