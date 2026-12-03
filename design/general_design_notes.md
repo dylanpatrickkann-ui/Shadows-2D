@@ -114,3 +114,35 @@ The narration ends with Haven's intentions. The boys enter through their own voi
 - Treat the morning scene as an introductory vignette. The existing playable opening remains `prologue_party` (The Party); this cinematic does not replace it or move the study ahead of established story events.
 - The precise time transition from the morning vignette into the party still needs to be authored during integration. Preserve the approved cinematic beats and existing campaign chronology.
 - This update records design only; no cinematic playback, new gameplay flags, runtime IDs or engine effects are implemented here.
+
+## Book One campaign architecture (2026-12-02)
+
+### Five-act structure
+
+| Act | Campaign function |
+| --- | --- |
+| I · Haven and the Project | Open play as Alex looking for Evan at the party. Establish their lives in Haven before the Project and hospital escape. |
+| II · Three routes through the Empire | Evan travels with Rainoc. Alex travels with Rose. Sophetia hunts Rainoc with Tulio and Gretta. Sophetia’s pursuit is a full third storyline with its own objectives and payoffs. |
+| III · Kantsville | Bring all three routes together during the siege. The reunion at the Honeyed Ham pays off the time the player spent on opposite sides of the search. |
+| IV · The pursuit | Follow the reunited group as they chase Rainoc toward the Gate. Continue assigning the lead by level while the companions travel together. |
+| V · The Precursor city and the Gate | Follow the separation in the city, the confrontation between Evan and Alex, and the fallout. Carry the ending through the return to Haven and the view of the Mist below. |
+
+### Playable leads and viewpoint
+
+- **Evan, Alex, and Sophetia are the three playable characters.** This decision supersedes earlier playable-roster and companion-combat plans for Book One. Build ordinary encounters for the assigned lead to handle alone.
+- **The campaign author chooses the route order and the lead for each level**, including after Kantsville. Give each Act II route enough uninterrupted time to pursue a local objective and see its outcome.
+- Rose, Emera, Veraken, Tulio, and Gretta contribute through dialogue, knowledge, support, and authored story actions. Veraken using the Chain to save the group can remain a decisive moment in his own right.
+- Tell most of the story from the three leads’ viewpoints. Use occasional supporting-cast cutscenes where witnessing the discovery matters. Emera reading Ellis’s journal is a candidate.
+
+### Progression and exploration
+
+- Each lead earns and retains their own XP, levels, and Body, Mind, or Art choices. Grinding a side area as Alex advances Alex alone. Players can also bypass optional fights. Balance required encounters around the growth available on that lead’s main route.
+- Allow backtracking among rooms and side areas within the current area. A viewpoint cut preserves that character’s place and access when play returns to them. **Once the character leaves an area, the player cannot travel back to it.** Make departures recognizable so players know when to finish exploring.
+
+### Investigations and combat
+
+Build each of Sophetia’s investigations around its particular discovery. At Kantsville, for example, sensing one isolated warlock near a group of others can be a brief authored interaction. Story, character development, and combat take priority over a recurring investigation mechanic.
+
+The adaptation has broad latitude to add original enemies, minibosses, and combat sequences wherever the setting and pacing support them. Quiet scenes can carry a level on their own. Give extended fights to encounters that develop through play, particularly Evan facing abilities the player learned firsthand as Alex.
+
+**Encounter proposals for later design.** At the Honeyed Ham, Alex could hold off the horror before Evan arrives and the player lands the shadow spear. An optional Kantsville miniboss could occupy a shortcut the player used before the siege, leaving a longer route open. Both are examples for level planning. Their placement and mechanics are provisional.
