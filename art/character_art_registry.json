@@ -53,6 +53,17 @@
       "path": "art/source/chuck_brewer/2026-12-01_chuck_brewer_approved_v1.png",
       "sha256": "7047efab0320a4b2cc5682fc0aaef9839a5f4260913e4f8928296ad35f6f4afd",
       "note": "Author-approved Chuck design; raw source archive. Gameplay atlas extraction remains pending."
+    },
+    "emera": {
+      "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_core_candidate_v1.png",
+      "sha256": "33e43abf21f1724f8cd11ccc61524ec0bf1391d40a2a1b6f0d82632b0a6d8adf",
+      "approved": "2026-12-03",
+      "note": "Author-approved illustrated Emera reference. The new Evan supplies the shared detail standard; Emera retains her own identity and work outfit. Original candidate filename and bytes retained.",
+      "detail_reference": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+      "previous_reference": {
+        "path": "art/source/2026-11-28_emera_base_v1.png",
+        "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
+      }
     }
   },
   "records": [
@@ -2032,6 +2043,151 @@
       ],
       "integration_commit": null,
       "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "emera_illustrated_haven_v1",
+      "character_id": "emera",
+      "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack",
+      "package": "illustrated movement, conversation, repair, deployment and rifle poses; independent toolbox and turret states",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/2026-11-28_emera_base_v1.png",
+        "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
+      },
+      "detail_reference": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+      "candidate_source": {
+        "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_core_candidate_v1.png",
+        "sha256": "33e43abf21f1724f8cd11ccc61524ec0bf1391d40a2a1b6f0d82632b0a6d8adf",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "supplementary_sources": [
+        {
+          "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_movement_candidate_v1.png",
+          "sha256": "4e65fac833a002a04ddb527c5956a3c1637b864fdeed650ce85c79d1ba351be3",
+          "source_dimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_work_candidate_v1.png",
+          "sha256": "b4fe71d82467948ea5acf3b3ee900e714cc6503e7706765bbb34d11b4ec0885b",
+          "source_dimensions": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art/source/emera_illustrated_2026-12-03/2026-12-03_emera_equipment_candidate_v1.png",
+          "sha256": "cf01ace40b76bd54d3ab43e344337920562e5a5608a3417337c4c15c47083693",
+          "source_dimensions": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/emera/atlas.png",
+        "meta": "art/sheets/haven_illustrated/emera/atlas.json",
+        "manifest": "art/requests/emera_illustrated_candidate.json",
+        "frame_report": "art/sheets/haven_illustrated/emera/frames.json",
+        "package": "art/sheets/haven_illustrated/emera/package.json",
+        "props": "art/sheets/haven_illustrated/emera/props.json",
+        "motion_preview": "art/sheets/haven_illustrated/emera/motion.gif",
+        "builder": "tools/build_emera_illustrated.py",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7",
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "talk0",
+          "talk1",
+          "talk2",
+          "talk3",
+          "talk4",
+          "talk5",
+          "crouch_work0",
+          "crouch_work1",
+          "crouch_work2",
+          "crouch_work3",
+          "crouch_work4",
+          "hurt0",
+          "hurt1",
+          "interact",
+          "repair0",
+          "repair1",
+          "repair2",
+          "repair3",
+          "repair4",
+          "repair5",
+          "crouch_hold",
+          "deploy0",
+          "deploy1",
+          "deploy2",
+          "deploy3",
+          "deploy4",
+          "deploy5",
+          "rifle_aim0",
+          "rifle_aim1",
+          "rifle_fire0",
+          "rifle_fire1",
+          "rifle_recoil0",
+          "rifle_recover0"
+        ]
+      },
+      "source_actor_poses": 52,
+      "actor_atlas_slots": 62,
+      "existing_hero_keys_covered": 43,
+      "additional_action_keys": 19,
+      "independent_prop_states": 4,
+      "logical_height": 64,
+      "atlas_density": 4,
+      "active_revision": null,
+      "previous_active_revision": null,
+      "current_production_record": "emera_base",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved.",
+        "scope": "All four illustrated source boards, using the new Evan as detail reference."
+      },
+      "review_notes": "All four source boards approved by author. Normalized scale comparisons reviewed against illustrated Evan. First two work-board rows use documented 0.8 anatomy correction. Atlas slots include recorded aliases. Uploaded assets remain separate from the active prototype.",
+      "visual_debt": [
+        "Review motion cadence, mirrored facing and jump/land transitions in the regular game.",
+        "Check repair/deploy hand contact, prop placement, collision alignment and scene occlusion in the mining-drone bay.",
+        "Four prop sizes are proposed; no scene placements or collision values changed.",
+        "Review portrait and scene-override consistency before activation.",
+        "Extra action art does not define or activate new gameplay mechanics."
+      ],
+      "integration_commit": null,
+      "test_status": "Source hashes, 43/43 required keys, 62 atlas names, animation references, alpha, bounds and 64-pixel logical standing scale checked. Evan scale proofs and motion GIF available. Production runtime activation and browser scene checks pending."
     }
   ],
   "scene_animation_debt": [

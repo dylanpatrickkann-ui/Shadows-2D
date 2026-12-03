@@ -39,6 +39,16 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Activate atlas + metadata together only after required coverage is present. Keep legacy sheets as rollback sources; do not fill missing poses by stretching unrelated frames.
 - Checks: content validator passes; source byte/hash preservation, frame bounds, transparent alpha and logical-size checks pass. No production engine source or active atlas metadata changed.
 
+### Illustrated Emera and independent equipment
+
+- Status: ready (author-approved source/frame package; normalized and uploaded; production scene checks pending).
+- Approval: December 3, 2026, “Approved.” for all four illustrated boards. Preserve Emera’s identity and use the new Evan as detail reference.
+- Handoff: `design/levels/emera_illustrated_review/INTEGRATION.md`.
+- Source manifest: `art/requests/emera_illustrated_candidate.json`; reproducible builder: `python tools/build_emera_illustrated.py`.
+- Outputs: `art/sheets/haven_illustrated/emera/`; 52 source actor poses mapped to 62 slots, retaining all 43 existing keys, plus four independent toolbox/turret states. Density 4; standing height 64 logical pixels. Kneeling scale correction and aliases are documented.
+- Done when: atlas, metadata and mappings are activated together after regular-renderer parity, mirrored movement, jump/land and mining-bay hand/prop checks; rebuild and run affected regression checks.
+- Checks: source hashes, key coverage, alpha, frame bounds and scale pass; motion GIF and Evan comparisons available. Active prototype metadata remains unchanged. Additional rifle/deployment art does not authorize new gameplay behavior.
+
 ## Add an item
 
 Copy this block under Pending:

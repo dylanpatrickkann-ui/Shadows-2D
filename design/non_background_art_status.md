@@ -2,9 +2,9 @@
 
 City of Shadows — non-background elements
 
-Reviewed December 3, 2026. [Source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14).
+Reviewed December 3, 2026. Runtime inventory: [source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14). Artwork status includes the subsequently approved Emera package.
 
-The illustrated upgrade currently covers six characters in the review scene. Their approved source sheets and processed atlases are uploaded, but the regular game still loads the earlier character atlases. Rendering at 1920 × 1088 is already implemented.
+The illustrated upgrade currently covers seven characters: six in the matched cast review scene, plus Emera in a separate animation preview. Their approved source sheets and processed atlases are uploaded, but the regular game still loads the earlier character atlases. Rendering at 1920 × 1088 is already implemented.
 
 Painted backgrounds are excluded. “Pending” means not yet converted to the newly approved illustrated standard; it does not mean the earlier asset is absent or was never improved.
 
@@ -12,11 +12,11 @@ Painted backgrounds are excluded. “Pending” means not yet converted to the n
 
 Use the approved illustrated Evan as the detail reference for every asset reviewed in this tracker: [approved Evan style](../art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png). Match the clarity of the line work, facial features, material shading and readable detail. Pair that standard with each asset’s own approved reference to preserve its identity, outfit, shape and function.
 
-Review assets one family at a time. Current review: **Emera’s base sheet** (original sheet displayed; illustrated replacement pending). Painted backgrounds remain excluded.
+Review assets one family at a time. **Emera’s illustrated replacement is approved and normalized**: 52 source actor poses, 62 atlas slots covering all 43 existing keys, and four independent equipment states. Her scale and animation preview are recorded in `art/sheets/haven_illustrated/emera/`; production scene checks and activation remain pending. Source manifest: `art/requests/emera_illustrated_candidate.json` (original filename retained). Next character review: **Chuck**, using his existing approved sheet for identity and the new Evan for detail. Painted backgrounds remain excluded.
 
 ## 1. Updated artwork
 
-These are the approved assets in the new illustrated package. Every character below is available in the dedicated review preview; none is activated in the regular game yet.
+These are the approved assets in the new illustrated packages. The first six appear in the matched room preview; Emera has a separate scale comparison and motion preview. None is activated in the regular game yet.
 
 | Element | Updated coverage | Regular game |
 | --- | --- | --- |
@@ -26,10 +26,13 @@ These are the approved assets in the new illustrated package. Every character be
 | Jon | Two idle and two talking poses. Four atlas slots; purple hair and original outfit retained. | Earlier street NPC active. |
 | Sana | Two idle and two talking poses. Four atlas slots; stocky build and blue hair retained. | Earlier street NPC active. |
 | Outside diner patron | Two idle and two talking poses. Four atlas slots; dreadlocks and long coat retained. | Earlier street NPC active. |
+| Emera | 52 source actor poses mapped to 62 slots: all 43 existing movement, talk, work, hurt and interaction keys, plus repair, deployment and rifle actions. Four independent toolbox/turret states. | Earlier 43-key atlas active. New set pending scene checks and activation. |
 
-Total: 44 source poses mapped to 52 atlas slots. Repeated semantic keys preserve compatibility; the slot count is not a count of distinct drawings. All six use four source pixels per logical pixel, with existing character sizes retained.
+Total: 96 source actor poses mapped to 114 atlas slots, plus four independent props. Repeated semantic keys preserve compatibility; the slot count is not a count of distinct drawings. All seven use four source pixels per logical pixel, with existing character sizes retained. Emera remains 64 logical pixels tall beside Evan at 68.
 
 Sources: [Approved cast package](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/sheets/haven_illustrated/cast.json); [Frame approval and integration record](https://github.com/dylanpatrickkann-ui/Shadows-2D/blob/c33adb4a94ad71e61e29ae268d149314596fbb14/art/character_art_registry.json).
+
+Latest Emera records: [Approved package](../art/sheets/haven_illustrated/emera/package.json); [Current lifecycle register](../art/character_art_registry.json); [Integration handoff](levels/emera_illustrated_review/INTEGRATION.md).
 
 ## 2. Evan and Alex animation coverage
 
@@ -61,7 +64,6 @@ The following assets exist in earlier packages or planning data. No conversion t
 | Chuck | Approved full source sheet exists. Six seated diner frames are active. | Match the new style; process standing/actions and revise the seated booth poses. |
 | Darcy | 35-frame live atlas, including conversation, movement and wardrobe actions. | Re-extract or redraw at the new detail level; retain outfit and prop alignment. |
 | Tim | Three-frame live idle/talk atlas. | Upgrade the basic idle/talk set; preserve his established appearance. |
-| Emera | 43-frame live hero atlas, including repair/crouch actions. | Match the illustrated style across movement, talk, hurt and repair poses. |
 | Rose | 154-frame street atlas and 78-frame hospital-disguise atlas are wired into the engine. | Assess source detail, then match both outfits and interaction families. |
 | Evan in diner | Four seated frames use a separate atlas. | Match the new Evan; preserve booth, table and seated anchors. |
 | Rooftop scene | Four cinematic pose frames use a separate atlas. | Match both boys’ new designs and preserve contact / sitting alignment. |
@@ -84,6 +86,7 @@ These families need an assessment against the new characters. Existing detailed 
 | Medical staff / participants | Earlier shared cast contains doctors, nurses, technicians and study participants. | Pending: richer bodies, expressions, seated states and interactions. |
 | Constructs / drones | Existing drone and kit sprites are active; detailed security-construct source art also exists. | Pending: ordinary moving constructs. Compare the boss sources before redrawing. |
 | Furniture / interactive props | Existing modular kits, diner objects, medical equipment and room props remain in use. | Not upgraded by this pass. Re-extract useful source detail and check scale beside the new cast. |
+| Emera’s equipment | Four new independent states: toolbox closed/open and turret folded/deployed. | Approved and extracted. Proposed sizes recorded; scene placement, hand alignment and collision checks remain pending. |
 | Debris / held objects | Existing refuse, bottles, vials, phones, tools and board assets remain available. | Not upgraded by this pass. Check edges, detail and hand/contact alignment. |
 | Raster FX / mist | Existing Beyond, attack and fog libraries remain in use. | Review pending: detail, transparency and consistency at the new presentation size. |
 | Lighting / procedural FX | Code-drawn lighting and effects continue through the 2× renderer. | Existing rendering works. Check appearance; no blanket redraw required. |
@@ -103,6 +106,7 @@ The rendering upgrade is ahead of the production asset replacement. Use the appr
 | High-density sprite loader | Updated and live. The engine supports denser atlas cells without enlarging characters. |
 | Earlier Evan 2× atlas | Available as an opt-in 53-frame comparison. It is not the new illustrated set. |
 | New cast extraction | Updated and uploaded. Reproducible source crops, scaling, hip registration and alpha checks. |
+| Emera extraction | Updated and uploaded. All 43 current keys retained; kneeling scale correction and aliases documented. Separate props and animation GIF available. |
 | Matched cast review | Updated. Video, stills and interactive HTML demonstrate all six figures together. |
 | Production activation | Pending. New sidecar atlases are not wired into the regular game’s active mappings. |
 | General room-render parity | Pending for this new package. The dedicated review tool handles it; check new density and actor mappings in the standard renderer when integrating. |
