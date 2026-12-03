@@ -27,6 +27,18 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Used in: `hospital_awakening`, `emera_drone_bay`.
 - Done when: author approves narration, frames and the open choices listed in the record; merge to main.
 
+### Illustrated Haven character upgrade
+
+- Status: ready (source/frame family approved and uploaded; production activation pending full animation coverage).
+- Author direction: December 3, 2026 approval of richer Evan artwork and the matching Alex/street-cast sheets; explicit request to upload.
+- Sources and hashes: `art/source/haven_illustrated_2026-12-03/`; `art/character_art_registry.json`.
+- Extraction manifest: `art/requests/haven_illustrated_cast.json`; regenerate with `python tools/build_haven_illustrated.py`. Six characters, 52 compatible atlas slots: Evan 15, Alex 21, four street civilians 4 each.
+- Outputs: `art/sheets/haven_illustrated/`; independent atlases use density4 with a112 logical cell and feet at56,108. Existing render resolution stays1920×1088; authored character heights stay68/66 logical pixels for Evan/Alex.
+- Review: `python tools/preview_haven_illustrated.py` produces the matched diner-street video, PNG, and a self-contained HTML reviewer; archived room still in `design/levels/haven_illustrated_review/`. This is staged animation review with frozen scenery.
+- Next work: complete Evan's missing talk, run, jump/land, cast, sketch and actions; complete Alex's run, jump/land, skateboard and actions; review special outfits/scene poses and other named Haven characters. New street NPCs currently cover idle and talk; locomotion is deferred until needed.
+- Activate atlas + metadata together only after required coverage is present. Keep legacy sheets as rollback sources; do not fill missing poses by stretching unrelated frames.
+- Checks: content validator passes; source byte/hash preservation, frame bounds, transparent alpha and logical-size checks pass. No production engine source or active atlas metadata changed.
+
 ## Add an item
 
 Copy this block under Pending:

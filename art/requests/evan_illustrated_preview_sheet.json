@@ -1,0 +1,217 @@
+{
+  "format": "shadows2d.character_sheet/1",
+  "id": "evan_illustrated_preview",
+  "_notes": "Experimental illustrated Evan. 272 atlas pixels tall, res 4 => 68 logical pixels tall. Existing room scale/camera unchanged. Generated source preserved intact; alpha threshold removes the generator residual background. Hip registration prevents foot-centroid changes from shifting the torso. Test only: idle and walk, no combat frames.",
+  "atlas": "art/atlases/prototype/evan_illustrated_preview_atlas.png",
+  "library": "art/sheets/evan_illustrated_preview",
+  "cell": 448,
+  "ax": 224,
+  "ay": 432,
+  "res": 4,
+  "cols": 4,
+  "preview_cols": 4,
+  "sources": {
+    "main": {
+      "path": "art/source/evan_illustrated_preview/idle_walk_source.png",
+      "matte": "alpha",
+      "threshold": 232,
+      "scale": 0.8802588996763754
+    }
+  },
+  "frames": [
+    {
+      "name": "idle0",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -2
+    },
+    {
+      "name": "idle1",
+      "rect": [
+        0,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -2
+    },
+    {
+      "name": "idle2",
+      "rect": [
+        384,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -4
+    },
+    {
+      "name": "idle3",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -5
+    },
+    {
+      "name": "idle4",
+      "rect": [
+        768,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -5
+    },
+    {
+      "name": "idle5",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -1
+    },
+    {
+      "name": "idle6",
+      "rect": [
+        1152,
+        0,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -1
+    },
+    {
+      "name": "walk0",
+      "rect": [
+        0,
+        341,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -4
+    },
+    {
+      "name": "walk1",
+      "rect": [
+        384,
+        341,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -1
+    },
+    {
+      "name": "walk2",
+      "rect": [
+        768,
+        341,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -2
+    },
+    {
+      "name": "walk3",
+      "rect": [
+        1152,
+        341,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": 2
+    },
+    {
+      "name": "walk4",
+      "rect": [
+        0,
+        682,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": 18
+    },
+    {
+      "name": "walk5",
+      "rect": [
+        384,
+        682,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": -1
+    },
+    {
+      "name": "walk6",
+      "rect": [
+        768,
+        682,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": 0
+    },
+    {
+      "name": "walk7",
+      "rect": [
+        1152,
+        682,
+        384,
+        341
+      ],
+      "keep": "main",
+      "dx": 0
+    }
+  ],
+  "anims": {
+    "idle": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "idle4",
+      "idle5",
+      "idle6"
+    ],
+    "walk": [
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7"
+    ]
+  },
+  "fps": {
+    "idle": 5,
+    "walk": 8
+  },
+  "preview_loops": [
+    "idle",
+    "walk"
+  ]
+}

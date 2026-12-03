@@ -183,3 +183,14 @@ In the Ricos Plaza alley, let Alex recognize home through ordinary street conver
 Use dedicated cinematic framing and larger, pose-specific sprites for intimate scenes. Show speaker portraits during ordinary overworld conversations. The rooftop hand gesture and Chuck sliding his remaining breakfast across the diner table are reference scenes for the cinematic work. The diner gesture lets Chuck notice that Evan is hungry even while the two struggle to talk. The precise point at which his worry becomes clear to the player is still an authoring choice.
 
 For the medicine sequence, possible staging includes keeping Alex’s exchange with Yarth private, leaving the skateboard visible beside Rose’s bed as the player walks out, and letting Alex walk past the recruiter because Rose needs him. These are scene-direction suggestions.
+
+
+## Haven illustrated character standard — approved 2026-12-03
+
+The author approved the finer illustrated Evan study and its diner-street animation preview as the target for Haven, then approved the matching Evan, Alex and street NPC source sheets and requested upload. Preserve the painted environment direction and render at 1920×1088 using the existing 960×544 logical viewport. Higher source density supplies the extra detail; changing room scale or enlarging every character is not part of the upgrade.
+
+Use the approved Evan style reference in `art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`. Match fine contour lines, natural adult proportions, readable facial features and richer cloth shading. Preserve each character's identity, outfit and body shape. Alex's initial street outfit is the gray hoodie and beanie from his original reference. Do not substitute the later Herald outfit.
+
+The first matched batch contains Evan, Alex, Mira, Jon, Sana and the outside diner patron. Source boards are immutable; `tools/build_haven_illustrated.py` produces independent, four-density, feet- and hip-aligned atlases from `art/requests/haven_illustrated_cast.json`. Source-frame count and atlas slot count are distinct: hero idle aliases retain seven compatible semantic keys from four source idle frames.
+
+`tools/preview_haven_illustrated.py` produces the matched-room video, still, and a self-contained interactive animation review using the existing room artwork, authored actor sizes and depth order. Scenery is held still; this is an animation review, not a recorded gameplay session. Required source-frame coverage is recorded in the lifecycle register. Finish the remaining hero action, run/jump, skateboard and scene/outfit families before atomically replacing production atlases.

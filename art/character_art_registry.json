@@ -1,17 +1,29 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "canonical_bibles": {
     "evan": {
-      "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
-      "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
-      "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
+      "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+      "sha256": "d29489fae609e93569b6876b58243bac51ab5d3e4942962bdadad4d43db8adb1",
+      "approved": "2026-12-03",
+      "note": "Author-approved illustrated Haven reference. Earlier pixel reference retained for costume identity and older production variants.",
+      "previous_reference": {
+        "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+        "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
+        "note": "retrieved from the Git checkout and visually inspected 2026-11-29 (not included in the handoff)"
+      }
     },
     "alex": {
-      "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
-      "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
-      "note": "identical bytes to the handoff reference copy; not re-archived"
+      "path": "art/source/haven_illustrated_2026-12-03/alex_idle_walk_talk_v1.png",
+      "sha256": "5a68f8a802cced0afa725f871ed4ce171b99b4a4d23bb93922732d7648e8463e",
+      "approved": "2026-12-03",
+      "note": "Author-approved illustrated Haven reference. Earlier pixel reference retained for costume identity and older production variants.",
+      "previous_reference": {
+        "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+        "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
+        "note": "identical bytes to the handoff reference copy; not re-archived"
+      }
     },
     "sadem": {
       "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
@@ -1758,6 +1770,268 @@
         "Six authored poses provide a low-frame-count coffee and gesture cycle; no additional in-between artwork.",
         "Standing, combat, gear and portrait rows are outside this diner pass."
       ]
+    },
+    {
+      "id": "evan_illustrated_haven_v1",
+      "character_id": "evan",
+      "outfit": "pre-Awakening street",
+      "package": "illustrated idle and walk",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+        "sha256": "d29489fae609e93569b6876b58243bac51ab5d3e4942962bdadad4d43db8adb1"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/evan_polished_idle_walk_v1.png",
+        "sha256": "d73c20c33afd757855b510c24681540d9e5821ef23704601f4efc0cf6befe9c2",
+        "source_dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/evan/atlas.png",
+        "meta": "art/sheets/haven_illustrated/evan/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Complete remaining hero animation families before production activation."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "alex_illustrated_haven_v1",
+      "character_id": "alex",
+      "outfit": "pre-Awakening street",
+      "package": "illustrated locomotion and conversation",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+        "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/alex_idle_walk_talk_v1.png",
+        "sha256": "5a68f8a802cced0afa725f871ed4ce171b99b4a4d23bb93922732d7648e8463e",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/alex/atlas.png",
+        "meta": "art/sheets/haven_illustrated/alex/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "talk0",
+          "talk1",
+          "talk2",
+          "talk3",
+          "talk4",
+          "talk5"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Complete remaining hero animation families before production activation."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "district_mira_illustrated_haven_v1",
+      "character_id": "district_mira",
+      "outfit": "Haven street civilian",
+      "package": "illustrated idle and conversation",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/haven_illustrated_2026-12-03/original_street_npcs_reference.png",
+        "sha256": "75ad993283d8387a506da0aa190f11750f9873963820d2c3cab7bf218e7d221e"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/street_npcs_idle_talk_v1.png",
+        "sha256": "17c065b2a54273e9be503527df19085d060d487536f4434e12fed1f3bedac368",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/district_mira/atlas.png",
+        "meta": "art/sheets/haven_illustrated/district_mira/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "talk0",
+          "talk1"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Add locomotion when a scene requires this NPC to move."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "district_jon_illustrated_haven_v1",
+      "character_id": "district_jon",
+      "outfit": "Haven street civilian",
+      "package": "illustrated idle and conversation",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/haven_illustrated_2026-12-03/original_street_npcs_reference.png",
+        "sha256": "75ad993283d8387a506da0aa190f11750f9873963820d2c3cab7bf218e7d221e"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/street_npcs_idle_talk_v1.png",
+        "sha256": "17c065b2a54273e9be503527df19085d060d487536f4434e12fed1f3bedac368",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/district_jon/atlas.png",
+        "meta": "art/sheets/haven_illustrated/district_jon/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "talk0",
+          "talk1"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Add locomotion when a scene requires this NPC to move."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "district_sana_illustrated_haven_v1",
+      "character_id": "district_sana",
+      "outfit": "Haven street civilian",
+      "package": "illustrated idle and conversation",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/haven_illustrated_2026-12-03/original_street_npcs_reference.png",
+        "sha256": "75ad993283d8387a506da0aa190f11750f9873963820d2c3cab7bf218e7d221e"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/street_npcs_idle_talk_v1.png",
+        "sha256": "17c065b2a54273e9be503527df19085d060d487536f4434e12fed1f3bedac368",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/district_sana/atlas.png",
+        "meta": "art/sheets/haven_illustrated/district_sana/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "talk0",
+          "talk1"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Add locomotion when a scene requires this NPC to move."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+    },
+    {
+      "id": "diner_patron_outside_illustrated_haven_v1",
+      "character_id": "diner_patron_outside",
+      "outfit": "Haven street civilian",
+      "package": "illustrated idle and conversation",
+      "status": "frame_approved",
+      "canonical_reference": {
+        "path": "art/source/haven_illustrated_2026-12-03/original_street_npcs_reference.png",
+        "sha256": "75ad993283d8387a506da0aa190f11750f9873963820d2c3cab7bf218e7d221e"
+      },
+      "candidate_source": {
+        "path": "art/source/haven_illustrated_2026-12-03/street_npcs_idle_talk_v1.png",
+        "sha256": "17c065b2a54273e9be503527df19085d060d487536f4434e12fed1f3bedac368",
+        "source_dimensions": [
+          1254,
+          1254
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/sheets/haven_illustrated/diner_patron_outside/atlas.png",
+        "meta": "art/sheets/haven_illustrated/diner_patron_outside/atlas.json",
+        "manifest": "art/requests/haven_illustrated_cast.json",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "talk0",
+          "talk1"
+        ]
+      },
+      "active_revision": null,
+      "previous_active_revision": null,
+      "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "visual_debt": [
+        "Add locomotion when a scene requires this NPC to move."
+      ],
+      "integration_commit": null,
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
     }
   ],
   "scene_animation_debt": [
