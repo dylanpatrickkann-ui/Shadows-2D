@@ -8,6 +8,12 @@ The illustrated upgrade currently covers six characters in the review scene. The
 
 Painted backgrounds are excluded. “Pending” means not yet converted to the newly approved illustrated standard; it does not mean the earlier asset is absent or was never improved.
 
+## Reference for every upgrade
+
+Use the approved illustrated Evan as the detail reference for every asset reviewed in this tracker: [approved Evan style](../art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png). Match the clarity of the line work, facial features, material shading and readable detail. Pair that standard with each asset’s own approved reference to preserve its identity, outfit, shape and function.
+
+Review assets one family at a time. Current review: **Emera’s base sheet** (original sheet displayed; illustrated replacement pending). Painted backgrounds remain excluded.
+
 ## 1. Updated artwork
 
 These are the approved assets in the new illustrated package. Every character below is available in the dedicated review preview; none is activated in the regular game yet.
