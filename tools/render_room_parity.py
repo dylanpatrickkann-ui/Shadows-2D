@@ -125,6 +125,7 @@ def main():
                     help='Max %% of pixels off by >16/255 (default .25: nearest-neighbour seams on non-integer sprite scales and fallback-font text)')
     a = ap.parse_args()
     src = browser.preview_source().replace('window.__captureRoom=', HOOK + '\nwindow.__captureRoom=')
+    # compares against the Pillow port at game scale: browser.INIT pins render scale 1 (cv.width = logical size here)
     # the engine tints only the 960x544 screen rect; the full-room canvas must be tinted whole, like the screen
     src = src.replace(DINER_TINT, "ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,cv.width,cv.height)")
     if a.keep:

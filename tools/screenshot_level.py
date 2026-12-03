@@ -5,9 +5,11 @@
     python tools/screenshot_level.py <shots.json> <out_dir>
 
 shots.json: [{"name": "hallway", "js": "HERO='alex';begin('sneak');...", "frames": 30}]  ("frames": steps simulated
-at 1/60 s after the JS, with draw()). Output: <out_dir>/<name>.png at the canvas size (960x544). Generated; not committed.
+at 1/60 s after the JS, with draw()). Output: <out_dir>/<name>.png at the canvas size: 960x544, or 1920x1088 with
+S2D_RENDER_SCALE=2 in the environment. Generated; not committed.
 """
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -28,6 +30,7 @@ def main():
         br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         page = br.new_page(viewport={'width': 1100, 'height': 900})
         page.route('http*://**', lambda r: r.abort()); page.add_init_script(SEED)
+        page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(pg.as_uri()); page.wait_for_function("typeof window.__ev==='function'"); page.wait_for_timeout(900)
         for s in shots:

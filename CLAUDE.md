@@ -18,6 +18,8 @@ Read `README.md` for the layout and the four rules. Short version:
 - Mechanics v4 data (`CHARS`, `CLASSES`, `ABILITIES`, `ARTTREES`, `UTILITIES`, `ENEMIES`, `RULES`, `CAMPAIGN`) is
   injected from `content/` too; in the code copy they are `{}` placeholders. Spec: `design/rules/spec/`; open items and
   placeholders: `design/rules/open-questions.md`. Never promote a DRAFT/placeholder to locked without the user.
+- Render scale (`design/rules/render-scale.md`): the canvas is 1920×1088 by default but everything is drawn in the
+  960×544 logical space. Never use `cv.width`/`cv.height` as logical sizes: use `LW()`/`LH()` and `setCanvasLogical(w,h)`.
 - After any engine change: `python tests/regression/harness.py run` must print OK. A baseline value may only change if
   it is added to `tests/regression/expected_changes.json` with a reason.
 - The prologue's room master and dialogue, including the rooftop scene, live in

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 
 INIT = """(() => {
+  window.S2D_RENDER_SCALE=window.S2D_RENDER_SCALE||1;  // PNG at game scale unless --scale 2
   let seed=12345;
   Math.random=()=>((seed=(seed*1103515245+12345)%2147483648)/2147483648);
   window.requestAnimationFrame=()=>0;
@@ -54,7 +55,7 @@ def preview_source():
 
 
 def render(level_path, room_id, output, *, guides=False, spawn=None, time=0,
-           browser=None):
+           browser=None, scale=1):
     from playwright.sync_api import sync_playwright
     doc = json.loads(level_path.read_text(encoding='utf-8'))
     if not any(r['id'] == room_id for r in doc['rooms']):
@@ -69,6 +70,7 @@ def render(level_path, room_id, output, *, guides=False, spawn=None, time=0,
         br = pw.chromium.launch(**launch)
         try:
             page = br.new_page(viewport={'width': 1100, 'height': 900})
+            page.add_init_script(f'window.S2D_RENDER_SCALE={int(scale)};')
             page.add_init_script(INIT)
             page.on('pageerror', lambda e: errors.append(str(e)))
 
@@ -118,6 +120,8 @@ def main():
     p.add_argument('--guides', action='store_true', help='Show placement/collision guides')
     p.add_argument('--spawn', help='Named spawn for camera/player placement')
     p.add_argument('--time', type=float, default=0, help='Fixed animation time in seconds')
+    p.add_argument('--scale', type=int, choices=(1, 2), default=1,
+                   help='Render scale: 1 = 960x544 frame (default), 2 = 1920x1088 (same framing, twice the resolution)')
     p.add_argument('--browser', help='Chrome/Chromium executable; defaults to Playwright Chromium')
     args = p.parse_args()
     level = Path(args.level)
@@ -126,7 +130,7 @@ def main():
     out = args.output or ROOT / 'build' / 'room_renders' / (level.stem + '_' + args.room.replace(',', '_') + '.png')
     try:
         render(level, args.room, out, guides=args.guides, spawn=args.spawn,
-               time=args.time, browser=args.browser)
+               time=args.time, browser=args.browser, scale=args.scale)
     except Exception as e:
         p.exit(1, f'Render failed: {e}\n')
     print(out.resolve())

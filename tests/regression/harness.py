@@ -9,7 +9,7 @@ Usage:
 
 How it works: serves the page from a mocked test URL, injects a test-only hook
 (window.__ev = s => eval(s)) inside the engine's block scope, seeds Math.random, blocks network,
-then evaluates probe.js (and v4_acceptance.js, level3.js, ..., level5_systems.js, menu.js, enemy_ai.js, fog.js) in headless Chrome. The shipped build is untouched.
+then evaluates probe.js (and v4_acceptance.js, render_scale.js, level3.js, ..., level5_systems.js, menu.js, enemy_ai.js, fog.js) in headless Chrome. The shipped build is untouched.
 """
 import json
 import os
@@ -36,6 +36,9 @@ def run_probes(html_path, probes):
         page = br.new_page()
         page.route("http*://**", lambda r: r.abort())
         page.add_init_script(SEED)
+        # Probes sample pixels in logical (960x544) coordinates, so they run at render scale 1 unless
+        # S2D_RENDER_SCALE=2 is set (used to check that gameplay is identical at 2x). render_scale.js switches itself.
+        page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
         url = "http://study.test/prototype/index.html"
@@ -90,7 +93,7 @@ def main():
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_prototype.py")], check=True)
         base = json.loads((HERE / "baseline.json").read_text())
-        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "prologue.js", "level6.js", "hospital_escape.js", "utilities.js", "utilities_batch2.js", "cover.js", "chuck_booth.js", "enemy_ai.js", "fog.js", "crown_reveal.js", "lobby_dressing.js", "cinematic.js"])
+        new = run_probes(ROOT / "engine" / "prototype" / "index.html", ["probe.js", "v4_acceptance.js", "level3.js", "camera.js", "lighting.js", "level4.js", "level4_scene.js", "level5_systems.js", "menu.js", "level5.js", "prologue.js", "level6.js", "hospital_escape.js", "utilities.js", "utilities_batch2.js", "cover.js", "chuck_booth.js", "enemy_ai.js", "fog.js", "crown_reveal.js", "lobby_dressing.js", "cinematic.js", "render_scale.js"])
         (ROOT / "build" / "regression_latest.json").write_text(json.dumps(new, indent=1, sort_keys=True))
     diffs, expected = compare(base, new)
     print(f"Regression: {len(dict(flatten(base['probes']['probe.js'])))} baseline values checked, "
@@ -125,7 +128,7 @@ def main():
             for c in l3["checks"]:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
-    for probe, label in (("lobby_dressing.js", "Lobby dressing and flicker"), ("crown_reveal.js", "Crown tower reveal"), ("chuck_booth.js", "Chuck booth"), ("cover.js", "Market cover"), ("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("prologue.js", "Prologue visual rebuild"), ("level6.js", "Interlude I + Level 6 opening"), ("hospital_escape.js", "Hospital escape + drone bay"), ("enemy_ai.js", "Enemy AI + boss"), ("fog.js", "Room fog"), ("cinematic.js", "Cinematics + dialogue portraits")):
+    for probe, label in (("lobby_dressing.js", "Lobby dressing and flicker"), ("crown_reveal.js", "Crown tower reveal"), ("chuck_booth.js", "Chuck booth"), ("cover.js", "Market cover"), ("camera.js", "Camera and interior scale"), ("lighting.js", "Room lighting"), ("level4.js", "Level 4 bedroom"), ("level4_scene.js", "Level 4 scene pass"), ("level5_systems.js", "Level 5 scenery and perception"), ("menu.js", "Game menu"), ("level5.js", "Level 5: The Study"), ("prologue.js", "Prologue visual rebuild"), ("level6.js", "Interlude I + Level 6 opening"), ("hospital_escape.js", "Hospital escape + drone bay"), ("enemy_ai.js", "Enemy AI + boss"), ("fog.js", "Room fog"), ("cinematic.js", "Cinematics + dialogue portraits"), ("render_scale.js", "Render scale 2x")):
         cam = new["probes"].get(probe)
         if cam is None:
             continue

@@ -45,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -56,6 +56,38 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
 {
 const cv=document.getElementById('g'),ctx=cv.getContext('2d');
 const W=960,H=544,FT=300,D=220;            // floor top on screen, floor depth
+// ---------- render scale (rules: design/rules/render-scale.md) ----------
+// The game lives in a fixed W×H (960×544) LOGICAL space: room coordinates, camera framing, HUD, input and every
+// offscreen cache are logical. RS is how many canvas pixels the main canvas uses per logical pixel (1 or 2, default 2
+// → 1920×1088). RS sits only in this context's base transform, so drawing code never sees it: setTransform and
+// getTransform below speak logical units, and logical size of the canvas is cv.width/RS × cv.height/RS.
+// Config, first match wins: ?render_scale=1|2 in the URL, window.S2D_RENDER_SCALE (tools/tests), localStorage
+// 's2d_render_scale' (the start-screen toggle), else 2.
+const RS_KEY='s2d_render_scale';
+let RS=(()=>{const ok=v=>v!=null&&v!==''&&(+v===1||+v===2);let v=null;
+  try{v=new URLSearchParams(location.search).get('render_scale')}catch(e){}
+  if(!ok(v))v=window.S2D_RENDER_SCALE;
+  if(!ok(v))try{v=localStorage.getItem(RS_KEY)}catch(e){}
+  return ok(v)?+v:2})();
+{const setT=ctx.setTransform.bind(ctx),getT=ctx.getTransform.bind(ctx),drawI=ctx.drawImage.bind(ctx);
+  ctx.setTransform=(a,b,c,d,e,f)=>{if(a&&typeof a==='object')({a,b,c,d,e,f}=a);return setT(a*RS,b*RS,c*RS,d*RS,e*RS,f*RS)};
+  ctx.resetTransform=()=>ctx.setTransform(1,0,0,1,0,0);
+  ctx.getTransform=()=>{const m=getT();return RS===1?m:new DOMMatrix([m.a/RS,m.b/RS,m.c/RS,m.d/RS,m.e/RS,m.f/RS])};
+  // A blit that is 1:1 in logical pixels (most sprites and cached backgrounds) is upscaled by exactly RS: keep it
+  // nearest-neighbour so it looks the same as at 1×. Scaled draws keep the caller's smoothing setting, so they
+  // resample at the higher resolution instead of being upscaled twice.
+  ctx.drawImage=(im,...a)=>{if(RS===1||!ctx.imageSmoothingEnabled)return drawI(im,...a);
+    const n=a.length,sw=n>4?a[2]:im.width,sh=n>4?a[3]:im.height,dw=n>4?a[6]:n>2?a[2]:sw,dh=n>4?a[7]:n>2?a[3]:sh,m=getT();
+    if(Math.abs(Math.hypot(m.a,m.b)*Math.abs(dw)-RS*Math.abs(sw))<.01&&Math.abs(Math.hypot(m.c,m.d)*Math.abs(dh)-RS*Math.abs(sh))<.01){
+      ctx.imageSmoothingEnabled=false;try{return drawI(im,...a)}finally{ctx.imageSmoothingEnabled=true}}
+    return drawI(im,...a)}}
+const LW=()=>cv.width/RS,LH=()=>cv.height/RS;    // logical canvas size (W×H unless a tool enlarges the canvas)
+function setCanvasLogical(w,h){cv.width=Math.round(w*RS);cv.height=Math.round(h*RS);ctx.setTransform(1,0,0,1,0,0)}
+function setRenderScale(s){s=+s===1?1:2;const w=LW(),h=LH();RS=s;try{localStorage.setItem(RS_KEY,String(s))}catch(e){}
+  setCanvasLogical(w,h);const b=document.getElementById('rscale');if(b)b.textContent=rsLabel();try{draw()}catch(e){}}
+window.s2dRenderScale=()=>RS;   // read-only, for tools: logical canvas size = cv.width/RS × cv.height/RS
+const rsLabel=()=>`Render ${RS}× (${W*RS}×${H*RS})`;
+setCanvasLogical(W,H);
 const sy=(z,y)=>FT+z-y;                     // oblique projection: depth goes down-screen, height goes up
 const DRN='@asset:art/atlases/prototype/drone.png';
 const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
@@ -2816,7 +2848,7 @@ function roomCam(r){const c=r.camera;if(!c||typeof c!=='object')return null; // 
   return {zoom:z>0&&isFinite(z)?z:1,mode:c.mode==='follow'?'follow':'fixed',fill:c.outside_fill||'#0b0910',
     center:c.center?{x:jx(c.center.x),y:FT+jz(c.center.y)}:null,
     b:{x0:jx(b.x),x1:jx(b.x+b.w),y0:FT+jz(b.y),y1:FT+jz(b.y+b.h)}}}
-function camViewport(){const cw=cv.width,ch=cv.height;if(!room||!room.camCfg)return{vx:0,vy:0,vw:cw,vh:ch};
+function camViewport(){const cw=LW(),ch=LH();if(!room||!room.camCfg)return{vx:0,vy:0,vw:cw,vh:ch};
   return{vx:0,vy:HUD_RESERVE.top,vw:cw,vh:Math.max(1,ch-HUD_RESERVE.top-HUD_RESERVE.bottom)}}
 // one axis: centre when the room is smaller than the visible span, else clamp (never an inverted interval)
 const camAxis=(lo,hi,span,want)=>hi-lo<=span?(lo+hi)/2-span/2:Math.max(lo,Math.min(hi-span,want));
@@ -3080,7 +3112,7 @@ function drawEnt(e,a){if(e.sprite&&e.space!=='actor'&&drawEntSprite(e,a))return;
   ctx.restore()}
 // after world lighting, inside the room clip (camera rooms), screen-space overlays; HUD, prompts and dialogue come later
 function drawPerception(){if(!pcVisible())return;const C=PC.cur;ctx.save();ctx.setTransform(1,0,0,1,0,0);const x=V.vx,y=V.vy,w=V.vw,h=V.vh;
-  if(C.distortion>.01){ctx.globalAlpha=Math.min(.35,C.distortion*.35);ctx.drawImage(cv,Math.round(Math.sin(t*1.7)*C.distortion*14),Math.round(Math.cos(t*1.3)*C.distortion*5));ctx.globalAlpha=1}
+  if(C.distortion>.01){ctx.globalAlpha=Math.min(.35,C.distortion*.35);ctx.drawImage(cv,Math.round(Math.sin(t*1.7)*C.distortion*14),Math.round(Math.cos(t*1.3)*C.distortion*5),LW(),LH());ctx.globalAlpha=1}
   if(C.desaturate>.01){ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgba(128,128,128,'+C.desaturate+')';ctx.fillRect(x,y,w,h)}
   if(C.tint>.01){ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba('+PC.col.map(v=>Math.round(v*255))+','+Math.min(1,C.tint*.9)+')';ctx.fillRect(x,y,w,h)}
   ctx.globalCompositeOperation='source-over';
@@ -3088,7 +3120,7 @@ function drawPerception(){if(!pcVisible())return;const C=PC.cur;ctx.save();ctx.s
   for(const e of PC.ents){const a=pcEnv(e);if(a>.003)drawEnt(e,a)}
   if(C.vignette>.01){const cx=x+w/2,cy=y+h/2,g=ctx.createRadialGradient(cx,cy,Math.min(w,h)*.28,cx,cy,Math.hypot(w,h)*.55);g.addColorStop(0,'rgba(14,6,24,0)');g.addColorStop(1,'rgba(14,6,24,'+Math.min(.92,C.vignette*.95)+')');ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}
   ctx.restore()}
-function drawCineFade(){const F=PC&&PC.fade;if(!F||F.v<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,F.v);ctx.fillStyle=F.col;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore()}
+function drawCineFade(){const F=PC&&PC.fade;if(!F||F.v<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,F.v);ctx.fillStyle=F.col;ctx.fillRect(0,0,LW(),LH());ctx.restore()}
 // debug panel (F8): scenery speed, Sanity state preview, scripted cue intensity, accessibility. Never shown otherwise.
 const PC_BANDS=[null,'lucid','strained','fraying','breaking','breakdown'];
 function pcDebugKey(code){const D=PC.dbg;
@@ -3783,7 +3815,7 @@ function drawAssist(a){const SS=SPR[a.id]||SPR.evan,s=SS.idle0;if(!s)return;ctx.
 function drawSanityFx(){if(!isWarlock(HERO))return;const ch=CH(),st=sanState(ch.sanity);if(!st||st.id==='lucid')return;
   const k={strained:.08,fraying:.16,breaking:.26,breakdown:.34}[st.id]||0;const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);
   g.addColorStop(0,'rgba(40,10,60,0)');g.addColorStop(1,`rgba(40,10,60,${k*2})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  if(st.id!=='strained'){ctx.globalAlpha=k*.6;ctx.drawImage(cv,Math.sin(t*3.1)*k*30,Math.cos(t*2.3)*k*12);ctx.globalAlpha=1}}
+  if(st.id!=='strained'){ctx.globalAlpha=k*.6;ctx.drawImage(cv,Math.sin(t*3.1)*k*30,Math.cos(t*2.3)*k*12,LW(),LH());ctx.globalAlpha=1}}
 const ATK={wind:BC.wind_s,act:BC.active_s,rec:BC.recovery_s};
 function startAttack(n){if(S.dis.has('offense'))return;p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
 function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
@@ -4757,10 +4789,10 @@ function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMo
   P.cx=m.x0+Math.sin(phase)*jx(m.range_x||0);
   P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K;
 }}
-function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg;
+function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
   ctx.save();
   if(C){ // camera room: dark outside fill, clip to viewport ∩ room bounds (+ headroom above), nearest-neighbour pixels
-    ctx.fillStyle=C.fill;ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle=C.fill;ctx.fillRect(0,0,LW(),LH());
     const a=w2s(C.b.x0,C.b.y0-CAM_HEADROOM),b=w2s(C.b.x1,C.b.y1),x0=Math.max(V.vx,Math.round(a.x)),y0=Math.max(V.vy,Math.round(a.y)),x1=Math.min(V.vx+V.vw,Math.round(b.x)),y1=Math.min(V.vy+V.vh,Math.round(b.y));
     ctx.beginPath();ctx.rect(x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0));ctx.clip();ctx.imageSmoothingEnabled=false}
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
@@ -4786,7 +4818,7 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
-  if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.restore()}
+  if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3,LW(),LH());ctx.restore()}
   for(const q of pops)ui(q.x,sy(q.z,q.y),()=>{ctx.textAlign='center';ctx.font='700 18px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,q.t*2);ctx.fillStyle='#120a16';ctx.fillText(q.txt,q.x+1,sy(q.z,q.y)+1);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,sy(q.z,q.y));ctx.globalAlpha=1});
   for(const n of npcsHere())if(nearNpc(n)&&!dlg.length&&!S.run&&!S.cine){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
   for(const o of things())if(near(o)&&!dlg.length&&!S.cine){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y,o.label))}
@@ -4839,12 +4871,13 @@ addEventListener('keyup',e=>{const k=map[e.code];if(k)press(k,false)});
 addEventListener('keydown',e=>{if(e.code==='F9'){camDbg=!camDbg;e.preventDefault()}}); // camera/collision debug overlay
 addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;e.preventDefault();return}  // scenery/perception debug panel
   if(running&&PC&&PC.dbg.panel&&!e.repeat&&pcDebugKey(e.code)){e.preventDefault();e.stopImmediatePropagation()}},true);
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*LW()/r.width,y:(e.clientY-r.top)*LH()/r.height}});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
+{const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 document.getElementById('boot-help').hidden=true;

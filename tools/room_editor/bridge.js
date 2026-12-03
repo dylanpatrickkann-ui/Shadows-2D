@@ -23,7 +23,7 @@ window.roomEditor = {
   srcRoom(){return this.source&&this.source.rooms.find(r=>r.id===this.roomId);},
   point(x,y){const w=s2w(x,y);return{x:Math.round(w.x/K*100)/100,y:Math.round((FY0+(w.y-FT)/K)*100)/100};},
   screen(x,y){return w2s(jx(x),FT+jz(y));},
-  viewCenter(){return this.point(cv.width/2,cv.height*.62);},
+  viewCenter(){return this.point(LW()/2,LH()*.62);},  // logical canvas size (render scale independent)
   // Every editable thing in the room: path into the room JSON, type, the point that moves, and its rectangle (level units).
   objects(){
     const r=this.srcRoom(),list=[];if(!r)return list;
@@ -103,7 +103,7 @@ let reDown=false;
 for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])cv.addEventListener(type,event=>{
   const E=window.roomEditor;if(E.playing){cv.style.cursor='';return;}
   event.preventDefault();event.stopImmediatePropagation();
-  const rect=cv.getBoundingClientRect(),x=(event.clientX-rect.left)*cv.width/rect.width,y=(event.clientY-rect.top)*cv.height/rect.height;
+  const rect=cv.getBoundingClientRect(),x=(event.clientX-rect.left)*LW()/rect.width,y=(event.clientY-rect.top)*LH()/rect.height;
   if(type==='pointerdown'){cv.setPointerCapture(event.pointerId);reDown=true;}
   if(type==='pointerup'||type==='pointercancel')reDown=false;
   let hits=null;

@@ -69,7 +69,7 @@ def main():
 
             def to_page(x, y):
                 box = page.locator("#game").bounding_box()
-                r = F("(()=>{const cv=document.querySelector('canvas'),r=cv.getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height,cw:cv.width,ch:cv.height}})()")
+                r = F("(()=>{const cv=document.querySelector('canvas'),r=cv.getBoundingClientRect();return{l:r.left,t:r.top,w:r.width,h:r.height,cw:cv.width/(window.s2dRenderScale?s2dRenderScale():1),ch:cv.height/(window.s2dRenderScale?s2dRenderScale():1)}})()")
                 return box["x"] + r["l"] + x * r["w"] / r["cw"], box["y"] + r["t"] + y * r["h"] / r["ch"]
 
             def doc_room():

@@ -68,6 +68,7 @@ def main():
             args=["--no-sandbox"])
         try:
             page = browser.new_page(viewport={"width": 1100, "height": 900})
+            page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")  # 1920x1088 with S2D_RENDER_SCALE=2
             page.add_init_script(INIT)
             page.on("pageerror", lambda e: errors.append(str(e)))
 
