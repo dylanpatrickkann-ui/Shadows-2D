@@ -38,9 +38,9 @@ value for tools.
 - `tests/regression/harness.py` runs probes at 1× (they sample pixels in logical coordinates). `S2D_RENDER_SCALE=2`
   runs the whole suite at 2×: every gameplay baseline value and logic probe passes. Probes that read pixels with
   `getImageData` or resize `cv.width` directly then fail by construction.
-- `tests/regression/render_scale.js` covers 2×: canvas size, framing identical in every room, picture equivalence
+- `tests/regression/render_scale.js` (20 checks) covers 2×: canvas size, framing identical in every room, picture equivalence
   (pixel-level for rooms without painted backdrops, 4×4-block layout check for painted ones), HUD transform, pointer
-  mapping, self-copy effects, fades, identical gameplay for identical input, and `setCanvasLogical`.
+  mapping, self-copy effects, fades, identical gameplay for identical input, `setCanvasLogical`, and res-2 atlas frames.
 - Room editor (`tools/room_editor/`): runs at the engine default (2×); the bridge maps pointers with `LW()/LH()`.
 - `tools/render_room_browser.py --scale 1|2` (default 1). `tools/render_room_parity.py` stays at 1× to compare
   against the Pillow port. `tools/render_room.py` (Pillow) is unchanged and renders at game scale.
@@ -50,12 +50,28 @@ value for tools.
 ## Cost
 About 4× the pixels per frame. Headless measurement in the Level 5 scenery room: static room ~2.4 ms/frame at 2×.
 
-## Higher-resolution sprites (not wired yet)
-Sprite cells are still authored at logical size (112 px cells, 160 px cast cells), so characters look the same at
-2× as at 1×. To use sprites at twice the resolution, an atlas needs a resolution factor (cell 224 / 320 with
-`"res": 2` in `atlas_meta.json`), and the engine's sprite draws must use the logical cell size as the destination size
-(`loadAtlas` builds per-frame cell canvases; `drawHeroUnscaled`, `drawNpcUnscaled` and the cast-sheet draws blit them
-1:1 at `AX`/`AY`).
+## Higher-resolution sprites
+An atlas can hold sprites at more than one atlas pixel per logical pixel: `"res": 2` in its `atlas_meta.json` entry, with
+`cell`, `ax`, `ay` in atlas pixels (224 / 112 / 216 for a hero sheet). `loadAtlas` slices the atlas-size cells, then
+makes `m.cell`, `m.ax`, `m.ay` logical (atlas size kept in `m.acell`) and tags each frame canvas with `.res`. The
+context's `drawImage` draws a `.res` canvas given as `drawImage(frame, x, y)` at `width/res × height/res`, so every
+existing sprite draw works unchanged. At render scale 2 a res-2 frame is one atlas pixel per canvas pixel
+(nearest-neighbour); at 1× it is downsampled.
+
+**Evan 2× (comparison, opt-in).** `evan_2x_atlas.png` (`art/requests/evan_2x_sheet.json`, review strip in
+`art/sheets/evan_2x/`): the same 53 frames and names as `evan_atlas`, cut by `tools/cut_character_sheet.py` from the
+canonical board `Evan Brewer Character Sprite Sheet.webp`.
+- One scale per animation row, because the board draws its rows at different sizes. The live atlas was normalised the
+  same way, and every 2× frame is twice its live height (idle 136 px).
+- Each frame is registered to its live frame's silhouette with a per-frame `dx` (correlation 0.95–0.99; `create` 0.79
+  because its spell cube differs), so Evan stands in the same place in every pose.
+- Idle, talk, investigate, draw, create and help are below the board's native size, so they are a true 2×. Walk (1.12),
+  run (1.16), jump/land (1.17), sketch (1.22) and cast (1.29) are slightly enlarged from the board: they carry all the
+  board's detail (≈1.8–1.9× the live atlas) but not a full 2×. A true 2× for those rows needs a board that draws them
+  at the idle row's size.
+- Switch: `?evan_2x=1` (or `0`), `window.S2D_EVAN_2X`, or `localStorage['s2d_evan_2x'] = '1'`. Default: the live
+  atlas. The harness runs with it when `S2D_EVAN_2X=1`. `tools/render_room.py` keeps using `evan_atlas`.
+- Cutter additions: manifest `"res"` (written to the meta entry) and per-frame `"erase"` boxes (label fragments).
 
 The source boards in `art/source/` are full resolution (rule 4), so higher-resolution cells can be regenerated.
 Where character art is shrunk today:

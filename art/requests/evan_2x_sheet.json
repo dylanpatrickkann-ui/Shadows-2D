@@ -1,0 +1,804 @@
+{
+ "format": "shadows2d.character_sheet/1",
+ "id": "evan_2x",
+ "_notes": "Evan at twice the resolution, for the render-scale comparison (design/rules/render-scale.md). Same 53 frames and names as the live evan_atlas (which came from the original prototype at ~0.51x of this board), cut from the canonical board 'Evan Brewer Character Sprite Sheet.webp' with one scale per animation row (the board draws its rows at different sizes; the live atlas was normalised the same way): each scale is the median of 2 x live frame height / board frame height, so every frame is twice its live size (idle 136 px). Rows drawn small on the board (walk 1.12, run 1.16, jump/land 1.17, sketch 1.22, cast 1.29) are slightly enlarged from the board, so they carry the board's full detail but not a true 2x; idle, talk and the four action poses are below the board's native size. Atlas pixels: cell 224, feet at 112,216; res 2 tells the engine to draw each cell at 112 logical px. Rects from tools/detect_board_frames.py, labels excluded by hand (walk0, run0, land0) and keep main everywhere except the cast row and create (detached spell FX). Opt-in in the engine: ?evan_2x=1 or localStorage s2d_evan_2x=1. Per-frame dx (atlas px) registers each frame to the live frame's silhouette (cross-correlation), so Evan holds the same position in every pose as with the live atlas.",
+ "atlas": "art/atlases/prototype/evan_2x_atlas.png",
+ "library": "art/sheets/evan_2x",
+ "cell": 224,
+ "ax": 112,
+ "ay": 216,
+ "res": 2,
+ "cols": 16,
+ "preview_cols": 10,
+ "sources": {
+  "idle": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.9713
+  },
+  "walk": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.123
+  },
+  "run": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.1589
+  },
+  "jump": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.1701
+  },
+  "land": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.1633
+  },
+  "cast": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.2917
+  },
+  "sketch": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 1.2241
+  },
+  "talk": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.9677
+  },
+  "investigate": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.8271
+  },
+  "draw": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.8206
+  },
+  "create": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.7264
+  },
+  "help": {
+   "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
+   "matte": "border",
+   "tol": 22,
+   "scale": 0.8212
+  }
+ },
+ "frames": [
+  {
+   "name": "idle0",
+   "source": "idle",
+   "rect": [
+    134,
+    11,
+    47,
+    139
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "idle1",
+   "source": "idle",
+   "rect": [
+    253,
+    10,
+    51,
+    140
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "idle2",
+   "source": "idle",
+   "rect": [
+    371,
+    10,
+    52,
+    140
+   ],
+   "keep": "main",
+   "dx": 4
+  },
+  {
+   "name": "idle3",
+   "source": "idle",
+   "rect": [
+    491,
+    10,
+    52,
+    140
+   ],
+   "keep": "main",
+   "dx": 4
+  },
+  {
+   "name": "idle4",
+   "source": "idle",
+   "rect": [
+    609,
+    10,
+    53,
+    140
+   ],
+   "keep": "main",
+   "dx": 8
+  },
+  {
+   "name": "idle5",
+   "source": "idle",
+   "rect": [
+    727,
+    10,
+    54,
+    140
+   ],
+   "keep": "main",
+   "dx": 6
+  },
+  {
+   "name": "idle6",
+   "source": "idle",
+   "rect": [
+    845,
+    10,
+    53,
+    140
+   ],
+   "keep": "main",
+   "dx": 6
+  },
+  {
+   "name": "walk0",
+   "source": "walk",
+   "rect": [
+    143,
+    167,
+    63,
+    118
+   ],
+   "keep": "main",
+   "erase": [
+    [
+     136,
+     155,
+     160,
+     195
+    ]
+   ],
+   "dx": -4
+  },
+  {
+   "name": "walk1",
+   "source": "walk",
+   "rect": [
+    259,
+    166,
+    59,
+    119
+   ],
+   "keep": "main",
+   "dx": -12
+  },
+  {
+   "name": "walk2",
+   "source": "walk",
+   "rect": [
+    366,
+    167,
+    56,
+    118
+   ],
+   "keep": "main",
+   "dx": -2
+  },
+  {
+   "name": "walk3",
+   "source": "walk",
+   "rect": [
+    464,
+    167,
+    66,
+    118
+   ],
+   "keep": "main",
+   "dx": -6
+  },
+  {
+   "name": "walk4",
+   "source": "walk",
+   "rect": [
+    568,
+    167,
+    68,
+    118
+   ],
+   "keep": "main",
+   "dx": -4
+  },
+  {
+   "name": "walk5",
+   "source": "walk",
+   "rect": [
+    672,
+    167,
+    68,
+    117
+   ],
+   "keep": "main",
+   "dx": -8
+  },
+  {
+   "name": "walk6",
+   "source": "walk",
+   "rect": [
+    781,
+    167,
+    72,
+    118
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "walk7",
+   "source": "walk",
+   "rect": [
+    896,
+    166,
+    54,
+    119
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "run0",
+   "source": "run",
+   "rect": [
+    122,
+    304,
+    90,
+    105
+   ],
+   "keep": "main",
+   "erase": [
+    [
+     115,
+     296,
+     146,
+     330
+    ]
+   ],
+   "dx": -4
+  },
+  {
+   "name": "run1",
+   "source": "run",
+   "rect": [
+    240,
+    304,
+    76,
+    105
+   ],
+   "keep": "main",
+   "dx": -46
+  },
+  {
+   "name": "run2",
+   "source": "run",
+   "rect": [
+    348,
+    301,
+    79,
+    107
+   ],
+   "keep": "main",
+   "dx": -48
+  },
+  {
+   "name": "run3",
+   "source": "run",
+   "rect": [
+    448,
+    301,
+    83,
+    109
+   ],
+   "keep": "main",
+   "dx": -12
+  },
+  {
+   "name": "run4",
+   "source": "run",
+   "rect": [
+    563,
+    302,
+    81,
+    107
+   ],
+   "keep": "main",
+   "dx": -48
+  },
+  {
+   "name": "run5",
+   "source": "run",
+   "rect": [
+    665,
+    301,
+    88,
+    106
+   ],
+   "keep": "main",
+   "dx": -50
+  },
+  {
+   "name": "run6",
+   "source": "run",
+   "rect": [
+    777,
+    303,
+    87,
+    104
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "run7",
+   "source": "run",
+   "rect": [
+    897,
+    304,
+    78,
+    106
+   ],
+   "keep": "main",
+   "dx": -40
+  },
+  {
+   "name": "jump0",
+   "source": "jump",
+   "rect": [
+    138,
+    430,
+    60,
+    102
+   ],
+   "keep": "main",
+   "dx": -8
+  },
+  {
+   "name": "jump1",
+   "source": "jump",
+   "rect": [
+    245,
+    431,
+    60,
+    101
+   ],
+   "keep": "main",
+   "dx": -18
+  },
+  {
+   "name": "jump2",
+   "source": "jump",
+   "rect": [
+    337,
+    425,
+    60,
+    70
+   ],
+   "keep": "main",
+   "dx": -18
+  },
+  {
+   "name": "jump3",
+   "source": "jump",
+   "rect": [
+    429,
+    441,
+    61,
+    90
+   ],
+   "keep": "main",
+   "dx": -2
+  },
+  {
+   "name": "land0",
+   "source": "land",
+   "rect": [
+    718,
+    451,
+    55,
+    80
+   ],
+   "keep": "main",
+   "dx": -8
+  },
+  {
+   "name": "land1",
+   "source": "land",
+   "rect": [
+    836,
+    428,
+    45,
+    103
+   ],
+   "keep": "main",
+   "dx": -2
+  },
+  {
+   "name": "cast0",
+   "source": "cast",
+   "rect": [
+    151,
+    573,
+    42,
+    85
+   ]
+  },
+  {
+   "name": "cast1",
+   "source": "cast",
+   "rect": [
+    267,
+    559,
+    65,
+    99
+   ],
+   "dx": -6
+  },
+  {
+   "name": "cast2",
+   "source": "cast",
+   "rect": [
+    383,
+    560,
+    68,
+    97
+   ],
+   "dx": -8
+  },
+  {
+   "name": "cast3",
+   "source": "cast",
+   "rect": [
+    502,
+    550,
+    78,
+    108
+   ],
+   "dx": -16
+  },
+  {
+   "name": "cast4",
+   "source": "cast",
+   "rect": [
+    622,
+    548,
+    84,
+    110
+   ],
+   "dx": -28
+  },
+  {
+   "name": "cast5",
+   "source": "cast",
+   "rect": [
+    743,
+    545,
+    72,
+    113
+   ],
+   "dx": -14
+  },
+  {
+   "name": "sketch0",
+   "source": "sketch",
+   "rect": [
+    142,
+    702,
+    49,
+    106
+   ],
+   "keep": "main",
+   "dx": 6
+  },
+  {
+   "name": "sketch1",
+   "source": "sketch",
+   "rect": [
+    246,
+    700,
+    58,
+    108
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "sketch2",
+   "source": "sketch",
+   "rect": [
+    348,
+    700,
+    60,
+    108
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "sketch3",
+   "source": "sketch",
+   "rect": [
+    450,
+    700,
+    60,
+    108
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "sketch4",
+   "source": "sketch",
+   "rect": [
+    555,
+    700,
+    58,
+    108
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "sketch5",
+   "source": "sketch",
+   "rect": [
+    660,
+    700,
+    57,
+    108
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "sketch6",
+   "source": "sketch",
+   "rect": [
+    762,
+    700,
+    59,
+    108
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "sketch7",
+   "source": "sketch",
+   "rect": [
+    866,
+    700,
+    53,
+    108
+   ],
+   "keep": "main",
+   "dx": -2
+  },
+  {
+   "name": "talk0",
+   "source": "talk",
+   "rect": [
+    140,
+    854,
+    50,
+    135
+   ],
+   "keep": "main",
+   "dx": 6
+  },
+  {
+   "name": "talk1",
+   "source": "talk",
+   "rect": [
+    248,
+    855,
+    53,
+    134
+   ],
+   "keep": "main",
+   "dx": 4
+  },
+  {
+   "name": "talk2",
+   "source": "talk",
+   "rect": [
+    354,
+    849,
+    72,
+    140
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "talk3",
+   "source": "talk",
+   "rect": [
+    463,
+    848,
+    76,
+    141
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "talk4",
+   "source": "talk",
+   "rect": [
+    579,
+    848,
+    61,
+    141
+   ],
+   "keep": "main",
+   "dx": 2
+  },
+  {
+   "name": "talk5",
+   "source": "talk",
+   "rect": [
+    690,
+    848,
+    51,
+    141
+   ],
+   "keep": "main",
+   "dx": 4
+  },
+  {
+   "name": "investigate",
+   "source": "investigate",
+   "rect": [
+    876,
+    863,
+    81,
+    99
+   ],
+   "keep": "main",
+   "dx": -6
+  },
+  {
+   "name": "draw",
+   "source": "draw",
+   "rect": [
+    1044,
+    861,
+    72,
+    95
+   ],
+   "keep": "main"
+  },
+  {
+   "name": "create",
+   "source": "create",
+   "rect": [
+    1204,
+    823,
+    119,
+    135
+   ],
+   "dx": -22
+  },
+  {
+   "name": "help",
+   "source": "help",
+   "rect": [
+    1421,
+    845,
+    84,
+    114
+   ],
+   "keep": "main",
+   "dx": 8
+  }
+ ],
+ "anims": {
+  "idle": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "idle4",
+   "idle5",
+   "idle6"
+  ],
+  "walk": [
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "walk4",
+   "walk5",
+   "walk6",
+   "walk7"
+  ],
+  "run": [
+   "run0",
+   "run1",
+   "run2",
+   "run3",
+   "run4",
+   "run5",
+   "run6",
+   "run7"
+  ],
+  "jump": [
+   "jump0",
+   "jump1",
+   "jump2",
+   "jump3"
+  ],
+  "land": [
+   "land0",
+   "land1"
+  ],
+  "cast": [
+   "cast0",
+   "cast1",
+   "cast2",
+   "cast3",
+   "cast4",
+   "cast5"
+  ],
+  "sketch": [
+   "sketch0",
+   "sketch1",
+   "sketch2",
+   "sketch3",
+   "sketch4",
+   "sketch5",
+   "sketch6",
+   "sketch7"
+  ],
+  "talk": [
+   "talk0",
+   "talk1",
+   "talk2",
+   "talk3",
+   "talk4",
+   "talk5"
+  ],
+  "investigate": [
+   "investigate"
+  ],
+  "draw": [
+   "draw"
+  ],
+  "create": [
+   "create"
+  ],
+  "help": [
+   "help"
+  ]
+ },
+ "fps": {}
+}

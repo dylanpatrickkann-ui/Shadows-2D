@@ -92,6 +92,20 @@
     ok('setCanvasLogical: 1280x720 logical → 2560x1440 canvas, viewport 1280 wide', cv.width === 2560 && V.vw === 1280, [cv.width, V.vw]);
     setCanvasLogical(W, H); draw(); }
 
+  // 8. high-resolution atlases ("res": 2, e.g. evan_2x): a frame lands at its logical size at both scales, one atlas
+  //    pixel per canvas pixel at 2x, and the atlas metadata is logical after loading
+  { const c = document.createElement('canvas'); c.width = c.height = 8; c.res = 2; const g = c.getContext('2d');
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = (x + y) % 2 ? '#ff0000' : '#0000ff'; g.fillRect(x, y, 1, 1); }
+    const box = (s) => { setRenderScale(s); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 20, 20); ctx.drawImage(c, 2, 2);
+      const d = ctx.getImageData(0, 0, 20 * s, 20 * s).data; let n = 0, x1 = -1, chk = true;
+      for (let y = 0; y < 20 * s; y++) for (let x = 0; x < 20 * s; x++) { const i = (y * 20 * s + x) * 4; if (d[i + 3] > 0) { n++; x1 = Math.max(x1, x); } }
+      if (s === 2) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const i = ((4 + y) * 40 + 4 + x) * 4; if ((x + y) % 2 ? d[i] < 250 || d[i + 2] > 5 : d[i + 2] < 250 || d[i] > 5) chk = false; }
+      return { n, x1, chk }; };
+    const a1 = box(1), a2 = box(2);
+    ok('res-2 frame draws at logical size (4x4 at 1x, 8x8 canvas px at 2x)', a1.n === 16 && a2.n === 64 && a2.x1 === 11, { a1, a2 });
+    ok('res-2 frame at 2x: one atlas pixel per canvas pixel (no smoothing)', a2.chk, a2);
+    const m = META.evan_2x; ok('evan_2x atlas is listed with res 2 and 53 frames', m && m.res === 2 && m.names.length === 53, m && [m.res, m.names.length]); }
+
   setRenderScale(1); try { localStorage.removeItem('s2d_render_scale'); } catch (e) {}
   return { checks };
 })()

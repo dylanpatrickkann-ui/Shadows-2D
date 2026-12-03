@@ -16,6 +16,9 @@ Multi-board form (2026-11-29, Rose): "sources": {key: {"path", "matte": "magenta
 kept, e.g. to leave a door or terminal drawn beside the figure behind), per source "deshadow": true (clear the grey
 ground-shadow bar painted under the boots, bottom 8 rows only), "keep": "main" (keep only the largest
 connected part and parts overlapping its box: drops detached FX marks, floor props, falling phones).
+"res" (default 1): atlas pixels per logical pixel. A res-2 sheet uses cell 224 / ax 112 / ay 216 and "height" in
+atlas px (2 x the engine height); the engine draws it at logical size (design/rules/render-scale.md).
+per frame "erase": [[x0, y0, x1, y1], ...] board boxes cleared before "keep" (a row label overlapping the rect).
 "deferred": [...] lists reviewed rects that are deliberately NOT emitted (combat rows, prop composites); they are
 copied into the report so nothing is silently dropped.
 Writes the atlas PNG, adds/updates the "<id>" entry in art/atlases/prototype/atlas_meta.json (names + "anims"), and a
@@ -79,6 +82,8 @@ def cut_frame(src, S, f):
         c0, c1 = f['clip']
         cols = np.arange(sub.shape[1]) + x0
         alpha = alpha & ((cols >= c0) & (cols < c1))[None, :]
+    for ex0, ey0, ex1, ey1 in f.get('erase', []):   # board-space boxes cleared (label fragments inside the rect)
+        alpha[max(0, ey0 - y0):max(0, ey1 - y0), max(0, ex0 - x0):max(0, ex1 - x0)] = False
     if S.get('deshadow'):                     # boards that paint a grey ground-shadow bar under the boots
         alpha = deshadow(rgb, alpha)
     if f.get('keep') == 'main':
@@ -125,6 +130,8 @@ def main():
     meta = json.loads(meta_p.read_text())
     meta[M['id']] = {'src': Path(M['atlas']).name, 'cell': cell, 'ax': ax, 'ay': ay, 'cols': cols,
                      'names': [f['name'] for f in M['frames']], 'anims': M['anims'], 'fps': M.get('fps', {})}
+    if M.get('res', 1) != 1:   # atlas pixels per logical px: the engine draws each cell at cell/res (render-scale.md)
+        meta[M['id']]['res'] = M['res']
     meta_p.write_text(json.dumps(meta, indent=2) + '\n')
     # review strip: every frame at 3x with Alex's idle0 for scale
     alex = Image.open(ROOT / 'art/atlases/prototype/alex_atlas.png').crop((0, 0, 112, 112))
