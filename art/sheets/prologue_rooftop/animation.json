@@ -1,0 +1,47 @@
+{
+  "atlas": "rooftop_cine_atlas.png",
+  "cell": 160,
+  "cols": 4,
+  "names": [
+    "alex_seated",
+    "evan_seated",
+    "evan_reach",
+    "evan_contact"
+  ],
+  "seat_anchor_px": [
+    82,
+    88
+  ],
+  "density": 2,
+  "alex_hold": "alex_seated",
+  "evan_timeline": [
+    {
+      "frame": "evan_seated",
+      "duration_ms": 1000
+    },
+    {
+      "frame": "evan_reach",
+      "duration_ms": 170
+    },
+    {
+      "frame": "evan_contact",
+      "duration_ms": 480
+    },
+    {
+      "frame": "evan_reach",
+      "duration_ms": 170
+    },
+    {
+      "frame": "evan_seated",
+      "duration_ms": 1000
+    }
+  ],
+  "review_layout": {
+    "seat_y": "same for both actors",
+    "evan_seat_offset_x_at_density_2": 81,
+    "draw_order": [
+      "alex",
+      "evan"
+    ]
+  }
+}
