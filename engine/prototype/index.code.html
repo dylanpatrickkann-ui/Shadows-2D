@@ -85,6 +85,11 @@ if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
 if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// dialogue portraits (tools/build_portrait_atlas.py from art/sheets/<character>/portraits/; design/rules/cinematics.md)
+const PORT={};
+const PORTIM=new Image();PORTIM.src='@asset:art/atlases/prototype/portraits_atlas.png';
+// cinematics: masters content/levels/<level>/cinematics/*.cinematic.json (design/rules/cinematics.md)
+const CINE={};
 {const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
@@ -1264,15 +1269,19 @@ function buildLevel(L,opt){const rooms={};
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.heroSeating=r.hero_seating||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);R.fog=roomFog(r);
     rooms[r.id]=R}
   return rooms}
+// Each line is [display name, text, portrait character, expression]. The portrait character comes from the dialogue's
+// speaker mapping ("character", else the speaker id); narrators, "portrait": false speakers and "@" ids get none (null).
 function regDialogue(J){const spk=s=>s==='narrator'?'':((J.speakers[s]||{}).name??s);const nodes={};
+  const pch=s=>{const d=J.speakers[s]||{};if(s==='narrator'||d.portrait===false)return null;const c=d.character||s;return c==='narrator'?null:c};
   for(const k in J.nodes){const n=J.nodes[k];nodes[k]={s:n.lines.map(line=>{
       const speaker=typeof line==='string'?n.speaker:line.speaker,text=typeof line==='string'?line:line.text;
-      return [spk(speaker),speaker==='narrator'?text.replace(/^\*|\*$/g,''):text];
+      const expr=(typeof line==='object'&&line.expression)||n.expression||(J.speakers[speaker]||{}).expression||null;
+      return [spk(speaker),speaker==='narrator'?text.replace(/^\*|\*$/g,''):text,pch(speaker),expr];
     }),
     ch:n.choices&&n.choices.map(c=>{const a=/^\*.*\*$/.test(c.text);return[a?c.text.slice(1,-1):c.text,c.next==='@end'?null:c.next,c.if?()=>cond(c.if):null,a,c.effects?()=>runEffects(c.effects):null]}),
     next:n.next&&n.next!=='@end'?n.next:undefined,do:n.effects?()=>runEffects(n.effects):undefined}}
@@ -2343,7 +2352,8 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='anim'){if(!v.target||v.target===HERO)p.pose={n:v.name,t:0,once:!!v.once,live:!!v.live,hold:p.pose&&p.pose.hold?1:0}}
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
   else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
-  else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}      // scripted beat: control off until the last step
+  else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
+  else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
   else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}
@@ -2415,6 +2425,122 @@ function scriptCameraReveal(Q,v){
   if(Q.t<rise+hold+back)return false;
   camShot=null;p.kin=false;Q.camera=null;snapCam();return true;
 }
+// ---------- cinematic mode (design/rules/cinematics.md; masters content/levels/<level>/cinematics/*.cinematic.json) ----------
+// A cinematic borrows an ordinary room. While it runs it owns control, the camera (camShot, with its own zoom), actor
+// poses, the HUD and the letterbox. Dialogue still advances only on player input. Cues keyed by dialogue node ("node" =
+// first line, "node#N" = line N) stage each line once; a cue that waits (hold/wait, a move or shot with "wait") hides the
+// box and ignores input until its beat has played, so every reader sees the same acting. Skip (hold Esc/Tab/I or the
+// on-screen button) finishes staging at once and fast-forwards dialogue to the next unresolved choice, then to the end;
+// node effects therefore run exactly once, and the cinematic's "end" effects run once on completion or skip. Abort
+// (room change, reload, level reset) restores the room and never applies "end". Nothing here is saved.
+const CINE_SKIP_HOLD=.6;
+function startCine(id){const J=CINE[id];
+  if(!J||S.cine||S.run||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
+  const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:0,lbOn:J.letterbox!==false,
+    portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
+    p0:{x:p.x,z:p.z,y:p.y,face:p.face}};
+  for(const[k,a]of Object.entries(J.actors||{}))C.actors[k]={key:k,ref:a.ref==='hero'?'hero':a.npc,scale:a.scale??1,pose:null,pt:0,face:null};
+  p.vx=p.vz=p.vy=0;p.atk=null;p.dash=null;p.lurch=null;bq=[];bcur=null;keys={};for(const n of room.npcs||[])n.bub=null;
+  return true}
+const cineTimeline=steps=>({q:(steps||[]).slice(),cur:null,t:0,started:false});
+const cineActor=k=>S.cine&&S.cine.actors[k];
+function cineFor(ref){const C=S&&S.cine;if(!C)return null;for(const k in C.actors)if(C.actors[k].ref===ref)return C.actors[k];return null}
+function cineObj(a){if(!a)return null;if(a.ref==='hero')return p;return (room.npcs||[]).find(n=>n.id===a.ref)||null}
+function cineKeep(a,o){const C=S.cine;if(a.ref==='hero')C.heroMoved=true;else if(!C.npc0[a.ref])C.npc0[a.ref]={x:o.x,z:o.z,y:o.y,face:o.face}}
+function cineFace(k,dir){const a=cineActor(k),o=cineObj(a);if(!o)return;cineKeep(a,o);if(a.ref==='hero')C_heroFace(dir);else o.face=dir==='left'?-1:1;a.face=dir==='left'?-1:1}
+function C_heroFace(dir){p.face=dir==='left'?-1:1}
+// one timeline step at a time; returns true when the timeline is finished. instant (skipping) completes each step at once.
+function cineRun(T,dt,instant){const C=S.cine;T.t+=dt;
+  for(;;){
+    if(!T.cur){if(!T.q.length)return true;T.cur=T.q.shift();T.t=0;T.started=false;T.posed=false}
+    const[k,v]=Object.entries(T.cur)[0];
+    if(k==='wait'||k==='hold'){if(!instant&&T.t<v)return false}
+    else if(k==='shot'){if(!T.started){T.started=true;cineShot(v,instant)}if(v.wait&&!instant&&C.cam.t<C.cam.d)return false}
+    else if(k==='walk'){if(!cineWalk(T,v,instant))return false}
+    else if(k==='move'||k==='place'){if(!cineMove(T,k==='place'?{...v,t:0}:v,instant||k==='place'))return false}
+    else if(k==='pose'){const a=cineActor(v.actor);if(a){a.pose=v.pose||null;a.pt=0}}
+    else if(k==='face'){cineFace(v.actor,v.dir)}
+    else if(k==='letterbox'){C.lbOn=!!v}
+    else if(k==='portraits'){C.portraits=!!v}
+    else if(k==='effects'){runEffects(v)}
+    else if(k==='end'){C.endReq=true}
+    else console.warn('[cinematic] unknown step '+k);
+    if(S.cine!==C)return true;
+    T.cur=null;T.t=0;T.started=false}}
+// camera: a shot frames a room point (JSON x, floor y, height h above the floor) at zoom, placed at frame_y of the view
+// height (0.5 = centre). cut (default) or move:{seconds}. Clamped to the room's camera bounds like the room camera.
+function cineShot(v,instant){const C=S.cine,cfg=room.camCfg,vp=camViewport(),z0=V.zoom||(cfg?cfg.zoom:1);
+  const now=C.cam?cineCamAt(C.cam):{x:camX+vp.vw/z0/2,y:camY+vp.vh/z0/2,z:z0,fy:.5};
+  const to={x:jx(v.x),y:FT+jz(v.y)-(v.h||0)*K,z:v.zoom||(cfg?cfg.zoom:1),fy:v.frame_y??.5};
+  C.cam={from:now,to,t:0,d:instant||!v.move?0:v.move,ease:v.ease||'smooth'};cineCamApply()}
+function cineCamAt(c){const u=c.d>0?Math.min(1,c.t/c.d):1,e=c.ease==='linear'?u:u*u*(3-2*u),L=(a,b)=>a+(b-a)*e;
+  return{x:L(c.from.x,c.to.x),y:L(c.from.y,c.to.y),z:L(c.from.z,c.to.z),fy:L(c.from.fy,c.to.fy)}}
+function cineCamApply(){const C=S.cine;if(!C||!C.cam)return;const q=cineCamAt(C.cam),cfg=room.camCfg,vp=camViewport(),sw=vp.vw/q.z,sh=vp.vh/q.z;
+  let x=q.x-sw/2,y=q.y-sh*q.fy;
+  if(cfg){x=camAxis(cfg.b.x0,cfg.b.x1,sw,x);y=camAxis(cfg.b.y0,cfg.b.y1,sh,y)}else{x=Math.max(0,Math.min(RW()-sw,x));y=Math.max(0,Math.min(H-sh,y))}
+  camShot={room:rk,x,y,zoom:q.z};camX=x;camY=y;camRoom=rk}
+// the hero walks an authored straight path (no collision: author it clear); other actors move with "move"
+function cineWalk(T,v,instant){const C=S.cine,tx=jx(v.x),tz=v.y!=null?jz(v.y):p.z,dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),sp=(v.speed||80)*K,dt=1/60;
+  if(!T.started){T.started=true;C.heroMoved=true}
+  if(instant||d<=sp*Math.max(dt,.001)*1.5||T.t>(v.max||8)){p.x=tx;p.z=tz;p.vx=p.vz=0;if(v.face)C_heroFace(v.face);return true}
+  p.vx=dx/d*sp;p.vz=dz/d*sp;p.x+=p.vx*dt;p.z+=p.vz*dt;if(Math.abs(dx)>2)p.face=dx>0?1:-1;p.anim+=dt*sp*.05;return false}
+function cineMove(T,v,instant){const a=cineActor(v.actor),o=cineObj(a);if(!o)return true;
+  if(!T.started){T.started=true;cineKeep(a,o);T.from={x:o.x,z:o.z,y:o.y||0}}
+  const u=instant||!(v.t>0)?1:Math.min(1,T.t/v.t),f=T.from,e=v.ease==='linear'?u:u*u*(3-2*u);
+  o.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*e;o.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*e;
+  o.y=f.y+((v.h!=null?v.h*K:f.y)-f.y)*e+(v.arc&&u<1?Math.sin(u*Math.PI)*v.arc*K:0);
+  if(a.ref==='hero'){p.vx=p.vz=p.vy=0;p.on=true;p.kin=true}
+  if(v.pose&&!T.posed){T.posed=true;a.pose=v.pose;a.pt=0}
+  if(v.face)cineFace(v.actor,v.face);return u>=1}
+function cineCue(C,d){const cues=C.J.cues;if(!cues||!d.node||d.tree!=='dlg_'+C.J.dialogue)return null;
+  const a=d.li===1?cues[d.node]:null,b=cues[d.node+'#'+d.li];return a&&b?[...a,...b]:(a||b||null)}
+function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C.cam){C.cam.t=C.cam.d;cineCamApply()}}
+function stepCine(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
+  updMotion(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;
+  C.lb=Math.max(0,Math.min(1,C.lb+(C.lbOn?dt:-dt)*3));
+  if(C.cam&&C.cam.t<C.cam.d){C.cam.t=Math.min(C.cam.d,C.cam.t+dt);cineCamApply()}
+  if(J.skippable!==false&&!C.skipping){C.skipHold=keys.inv?C.skipHold+dt:0;if(C.skipHold>=CINE_SKIP_HOLD||C.skipReq)cineSkip()}
+  if(dlg.length&&dlg[0]!==C.line){C.line=dlg[0];const cue=cineCue(C,dlg[0]);C.cue=cue?cineTimeline(cue):null}
+  if(C.cue){if(cineRun(C.cue,dt,C.skipping)){C.cue=null}else{C.block=true;return}if(S.cine!==C)return}
+  C.block=false;
+  if(C.endReq){if(C.owned&&dlg.length)dlg=[];cineRun(cineTimeline(J.outro),0,true);endCine('complete');return}
+  if(C.phase==='intro'){if(!cineRun(C.T,dt,C.skipping)||S.cine!==C)return;
+    if(C.owned&&J.dialogue){C.phase='dialogue';if(J.start_node)enterNode('dlg_'+J.dialogue,J.start_node);else talkTree('dlg_'+J.dialogue)}
+    else{C.phase='outro';C.T=cineTimeline(J.outro)}return}
+  if(C.phase==='dialogue'){
+    if(dlg.length){if(C.skipping&&!dlg[0].ch){dlgNext();dlgEnded()}else dlgInput();return}
+    if(!C.owned){endCine('complete');return}
+    C.phase='outro';C.T=cineTimeline(J.outro)}
+  if(C.phase==='outro'&&cineRun(C.T,dt,C.skipping))endCine('complete')}
+// how: 'complete' (also after a skip) or 'abort'. Restores camera, controls, actors and HUD in every case.
+function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;
+  for(const id in C.npc0){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)Object.assign(n,C.npc0[id])}
+  if(C.heroMoved||how==='abort'){const r=how!=='abort'&&C.J.release,q=r?{x:jx(r.x),z:jz(r.y),y:0,face:r.face==='left'?-1:r.face==='right'?1:C.p0.face}:C.p0;
+    p.x=q.x;p.z=q.z;p.y=q.y||0;p.face=q.face}
+  p.vx=p.vz=p.vy=0;p.on=true;p.kin=false;p.pose=null;p.hidden=false;keys={};
+  if(how==='abort'){if(C.owned){dlg=[];S.heroSeat=null}return}
+  if(rk===C.room)snapCam();
+  runEffects(J_end(C));
+  if(S.finishAfter&&!dlg.length&&!S.cine)finish()}
+const J_end=C=>C.J.end||[];
+// cinematic pose frames: {atlas, frames, fps, once, anchor:[x,y] frame px (default the atlas feet anchor), density
+// (art px per world px; 1 = gameplay scale), offset:[dx, up] JSON px, mirror (frame art faces left), booth (drawn through the booth seating)}.
+function cinePoseFrame(a){const C=S.cine,P=a&&a.pose&&C&&C.J.poses&&C.J.poses[a.pose];if(!P)return null;
+  const fr=P.frames||[],i=P.fps?Math.floor(a.pt*P.fps):0,name=fr[P.once?Math.min(i,fr.length-1):i%fr.length];
+  const set=SPR[P.atlas]||NSH[P.atlas],img=set&&set[name];if(!img)return null;const m=META[P.atlas]||{};
+  return{P,img,ax:P.anchor?P.anchor[0]:(m.ax??AX),ay:P.anchor?P.anchor[1]:(m.ay??AY),d:P.density||1,cell:img[0].width}}
+function drawCineActor(a,X,Y,face,scale){const F=cinePoseFrame(a);if(!F||F.P.booth)return false;const f=(a.face??face)>0?1:-1,P=F.P,o=P.offset||[0,0],s=(scale||1)*(a.scale||1)/F.d;
+  if(P.shadow){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,16*s*F.d,4,0,0,7);ctx.fill()}
+  ctx.save();paintedActorLight(X,Y-30);ctx.translate(Math.round(X+o[0]*K*f),Math.round(Y-o[1]*K));if(s!==1)ctx.scale(s,s);
+  const g=P.mirror?-f:f;ctx.drawImage(F.img[g>0?0:1],-(g>0?F.ax:F.cell-F.ax),-F.ay);ctx.restore();return true}
+// letterbox + skip control (screen space); the HUD is hidden while a cinematic runs
+function drawCineBars(){const C=S.cine,h=Math.round(H*.085*C.lb);if(h>0){ctx.fillStyle='#000';ctx.fillRect(0,0,W,h);ctx.fillRect(0,H-h,W,h)}
+  if(C.J.skippable===false||C.skipping){C.skipRect=null;return}
+  const touch=matchMedia&&matchMedia('(pointer:coarse)').matches,lab=touch?'Skip ▸▸':'Hold Esc · Skip';ctx.font='600 14px Barlow, sans-serif';
+  const w=Math.ceil(ctx.measureText(lab).width)+24,x=W-w-14,y=10;C.skipRect=[x,y,w,26];
+  ctx.fillStyle='rgba(12,9,18,.72)';ctx.fillRect(x,y,w,26);ctx.strokeStyle='#4a3a55';ctx.strokeRect(x+.5,y+.5,w-1,25);
+  if(C.skipHold>0){ctx.fillStyle='rgba(208,112,60,.55)';ctx.fillRect(x+1,y+1,(w-2)*Math.min(1,C.skipHold/CINE_SKIP_HOLD),24)}
+  ctx.fillStyle='#d8c8a8';ctx.textAlign='center';ctx.fillText(lab,x+w/2,y+18)}
 // scripted prop motion (e.g. the interlude's thrown phone): {id, x, y (JSON px), h (height above floor, JSON px), t, ease,
 // arc (JSON px), spin (turns), fade_from (0-1: alpha fades out after this share of t), hide (gone at the end), wait}.
 // Presentation only: never collides, never saved (rooms are rebuilt on load).
@@ -2701,9 +2827,9 @@ function camTargetY(){if(camShot&&camShot.room===rk)return camShot.y;const C=roo
   return camAxis(C.b.y0,C.b.y1,span,want)}
 function snapCam(){camX=camTarget();camY=camTargetY();camRoom=rk}
 function camFrame(){if(camRoom!==rk)snapCam(); // room changed since last frame: never draw the old framing
-  const C=room.camCfg,vp=camViewport(),zoom=C?C.zoom:1;
+  const C=room.camCfg,vp=camViewport(),shot=camShot&&camShot.room===rk&&camShot.zoom,zoom=shot||(C?C.zoom:1);   // a cinematic shot carries its own zoom
   if(C&&C.mode==='fixed'){camX=camTarget();camY=camTargetY()} // also tracks resizes
-  return V={zoom,...vp,ox:vp.vx-Math.round(camX*zoom),oy:vp.vy-Math.round(camY*zoom),legacy:!C,cfg:C,lit:!!room.lightCfg}}
+  return V={zoom,...vp,ox:vp.vx-Math.round(camX*zoom),oy:vp.vy-Math.round(camY*zoom),legacy:!C&&zoom===1,cfg:C,lit:!!room.lightCfg}}
 const w2s=(wx,wy)=>({x:V.ox+V.zoom*wx,y:V.oy+V.zoom*wy});
 const s2w=(sx,sy_)=>({x:(sx-V.ox)/V.zoom,y:(sy_-V.oy)/V.zoom});
 // world-anchored UI (name tags, E prompts, bubbles, damage numbers): anchored in world, drawn at screen scale.
@@ -3135,7 +3261,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -3172,7 +3298,7 @@ function go(o){
 const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
 function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
-  const lines=(nd.s||[]).map(l=>Array.isArray(l)?{who:l[0],s:fmt(l[1])}:{who:tr.who,s:fmt(l)});
+  const lines=(nd.s||[]).map((l,i)=>({...(Array.isArray(l)?{who:l[0],s:fmt(l[1]),pc:l[2],pe:l[3]}:{who:tr.who,s:fmt(l)}),tree:id,node:n,li:i+1}));
   if(!lines.length)lines.push({who:'',s:'...'});const last=lines[lines.length-1];
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
   dlg.push(...lines);addCharmChoice(last,id);
@@ -3189,6 +3315,7 @@ function use(){if(S.lockAction)return;S.talkNpc=null;
   if(S.atDoor?.label&&inArea(S.atDoor.area,6)){interactDoor(S.atDoor);return}
   for(const n of npcsHere()){if(n.id===room.observer?.npc||!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
     if(npcRefuses(n)){say([[n.name,'Stay out of my head. We have nothing to discuss.']]);return}S.talkNpc=n;
+    if(n.cinematic&&CINE[n.cinematic]&&startCine(n.cinematic))return;
     if(n.tree)talkTree(n.tree);else if(n.barks){n.bub={s:n.barks[n.talks%n.barks.length],t:2.8};n.talks++}else{dlg.push({who:n.name,s:n.lines[n.talks%n.lines.length]});n.talks++}return}
   if(examineUtilityProp())return;
   if(S.atInspect){const tr=S.atInspect;tr.fired=true;runEffects(tr.effects,tr);return}
@@ -3953,19 +4080,25 @@ function drawAIZones(){for(const z of aiZones()){const Y=sy(z.z,0),u=Math.min(1,
   ctx.fillStyle=z.col;ctx.globalAlpha=live?.45:.22;ctx.beginPath();ctx.ellipse(z.x,Y,z.r*(z.grow?u:1)*(live?1:u),z.r*.6*.7*(live?1:u),0,0,7);ctx.fill();ctx.restore()}}
 function drawAIShot(s){const Y=sy(s.z,s.y);ctx.save();ctx.fillStyle=s.col;ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(s.x,Y,s.r+3,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(s.x,Y,s.r*.55,0,7);ctx.fill();ctx.restore();
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(s.x,sy(s.z,0),s.r,2.5,0,0,7);ctx.fill()}
+// Shared dialogue input: choices (up/down/pick, E/Space) and advancing. While a cinematic owns the scene the level
+// finish waits for the cinematic to end (its outro and end effects run first).
+function dlgInput(){const d=dlg[0];
+  if(d.ch){if(pressed.up)d.sel=(d.sel+d.ch.length-1)%d.ch.length;if(pressed.down)d.sel=(d.sel+1)%d.ch.length;
+    if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
+    if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(typeof c[4]==="function")c[4]();if(!c[3])dlg.push({who:heroName(),s:c[0],pc:HERO});if(c[1])enterNode(d.tree,c[1])}}
+  else if(pressed.use||pressed.jump)dlgNext();
+  dlgEnded()}
+function dlgNext(){const d=dlg.shift();if(d&&d.next)enterNode(d.next[0],d.next[1])}
+function dlgEnded(){if(dlg.length)return;S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter&&!S.cine)finish()}
 function step(dt){
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
+  if(S.cine){stepCine(dt);pressed={};return}
   if(pressed.utility&&!S.invOpen&&!S.run){contextUtility();pressed.utility=false;if(S.utilityModal){pressed={};return}}
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
   updMotion(dt);updPerception(dt);updPropMoves(dt);
-  if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;const d=dlg[0];
-    if(d.ch){if(pressed.up)d.sel=(d.sel+d.ch.length-1)%d.ch.length;if(pressed.down)d.sel=(d.sel+1)%d.ch.length;
-      if(pressed.pick!=null&&pressed.pick<d.ch.length)d.sel=pressed.pick;
-      if(pressed.use||pressed.jump||pressed.pick!=null){const c=d.ch[d.sel];dlg.shift();if(typeof c[4]==="function")c[4]();if(!c[3])dlg.push({who:heroName(),s:c[0]});if(c[1])enterNode(d.tree,c[1])}}
-    else if(pressed.use||pressed.jump){dlg.shift();if(d.next)enterNode(d.next[0],d.next[1])}
-    if(!dlg.length){S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter)finish()}pressed={};return}
+  if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;dlgInput();pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
   if(pressed.inv&&!S.run){menuOpen();pressed={};return}
@@ -4260,6 +4393,7 @@ function drawSeatedHero(seat){
   return true;
 }
 function drawHero(){if(p.hidden||room.hideHero)return;const seat=activeHeroSeat();if(seat&&drawSeatedHero(seat))return;
+  {const ca=cineFor('hero');if(ca&&ca.pose&&drawCineActor(ca,p.x,sy(p.z,p.y),p.face,room.heroScale??1))return}
   const scale=room.heroScale??1;if(scale===1)return drawHeroUnscaled();
   ctx.save();ctx.translate(p.x,sy(p.z,p.y));ctx.scale(scale,scale);ctx.translate(-(p.x),-(sy(p.z,p.y)));
   try{return drawHeroUnscaled()}finally{ctx.restore()}}
@@ -4298,10 +4432,10 @@ function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnsc
   try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
 // Full seated poses share one booth anchor. Only the table crosses in front of Chuck;
 // his knees and boots remain visible in front of the bench.
-function drawChuckInBooth(n,talking){
+function drawChuckInBooth(n,talking,pose){
   const P=room.props.find(p=>p.id===n.boothProp);if(!P||!PIM.complete)return false;
   const A=META.chuck_diner,mode=talking?'talk':'idle',seq=A?.anims[mode];
-  const frame=seq&&NSH.chuck_diner?.[seq[Math.floor(t*A.fps[mode])%seq.length]];
+  const frame=pose||(seq&&NSH.chuck_diner?.[seq[Math.floor(t*A.fps[mode])%seq.length]]);   // pose: a cinematic booth frame on the same anchor
   if(!frame)return false;
   const seat=A.seating,by=sy(P.zf,P.elev||0),q=PROPR[seat.booth_cell],sc=P.m.s;
   const left=P.cx-q[2]*sc/2,top=by-q[3]*sc;
@@ -4313,7 +4447,9 @@ function drawChuckInBooth(n,talking){
   return true;
 }
 function drawNpcUnscaled(n){
-  if(n.boothProp&&drawChuckInBooth(n,!!(dlg.length&&dlg[0].who===n.name)))return;
+  const ca=cineFor(n.id),cf=ca&&ca.pose&&cinePoseFrame(ca);
+  if(n.boothProp&&drawChuckInBooth(n,!!(dlg.length&&dlg[0].who===n.name),cf&&cf.P.booth?cf.img:null))return;
+  if(cf&&drawCineActor(ca,n.x,sy(n.z,n.y||0),n.face))return;
   if(n.resting){const frame=SPR.alex.land0[0];ctx.save();ctx.translate(n.x-23,sy(n.z,14));
     ctx.rotate(Math.PI/2);ctx.drawImage(frame,-AX,-AY);ctx.restore();return}
   let im;const talking=dlg.length&&dlg[0].who===n.name;
@@ -4560,7 +4696,7 @@ menuTab({id:'powers',label:'Powers',order:50,
     if(ch.pending>0&&artOpen(id)&&artOptions(id).length)out.push({header:1,label:ch.pending+' level-up choice'+(ch.pending>1?'s':'')+' waiting'});
     return out}});
 
-function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
+function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars();   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
   if(!cine){ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
@@ -4578,12 +4714,42 @@ function drawUI(){const cine=LEVELS[LEVEL].cine;   // cinematic levels (player.h
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
-  if(dlg.length){const d=dlg[0];const nCh=d.ch?d.ch.length:0;const bh=124+nCh*30,by=H-26-bh;ctx.fillStyle='rgba(16,11,22,.94)';ctx.fillRect(40,by,W-80,bh);ctx.strokeStyle='#b89560';ctx.lineWidth=2;ctx.strokeRect(41,by+1,W-82,bh-2);ctx.lineWidth=1;
-    ctx.textAlign='left';let y=by+32;if(d.who){ctx.fillStyle='#d0703c';ctx.font='700 20px Oswald, sans-serif';ctx.fillText(d.who,64,y);y+=28}
-    ctx.fillStyle=d.who?'#efe6dc':'#cbbfcf';ctx.font=(d.who?'':'italic ')+'20px Barlow, sans-serif';for(const l of wrap(d.s,W-140)){ctx.fillText(l,64,y);y+=26}
-    if(d.ch){y+=6;d._rows=[];d.ch.forEach((c,i)=>{const on=i===d.sel;if(on){ctx.fillStyle='rgba(208,112,60,.22)';ctx.fillRect(56,y-20,W-152,27)}ctx.fillStyle=c[3]?(on?'#bfe6dc':'#8fb3aa'):(on?'#ffd0a8':'#a89aa8');ctx.font=(c[3]?'italic ':'')+(on?'600 ':'')+'18px Barlow, sans-serif';ctx.textAlign='left';ctx.fillText((on?'▸ ':'   ')+(c[3]?'['+c[0]+']':c[0]),64,y);d._rows.push([y-20,y+7]);y+=30});
-      ctx.fillStyle='#6b5a6e';ctx.font='13px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText('↑↓ choose · E pick',W-60,H-38)}
-    else{ctx.fillStyle='#a89aa8';ctx.font='14px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText((Math.floor(t*2)%2?'▸ ':'  ')+'E / Space',W-60,H-38)}}}
+  if(dlg.length&&!(S.cine&&S.cine.block))drawDialogue()}
+// ---------- conversation box (screen space) ----------
+// The current line's portrait sits left of the speaker name and text: speaker -> character via the dialogue's speaker
+// mapping (line.pc), neutral by default, an authored "expression" when that character has it (explicit-use-only
+// variants only when named). Narrators, unknown speakers, characters without portrait art, or a cinematic shot with
+// portraits off get the full-width text layout: no empty frame and never the previous speaker's face.
+// Narrow screens (canvas scaled below 640 CSS px) get larger type so text, choices and prompts stay readable.
+let PORTNAME=null;
+function portraitFor(d){if(!d||(S.cine&&!S.cine.portraits)||!PORT.chars)return null;let c=d.pc;
+  if(c===undefined){if(d.who&&d.who===heroName())c=HERO;else{if(!PORTNAME){PORTNAME={};const seen={};for(const id in CHARS){const n=CHARS[id].name;if(!n)continue;seen[n]=(seen[n]||0)+1;PORTNAME[n]=id}for(const n in seen)if(seen[n]>1)delete PORTNAME[n]}c=PORTNAME[d.who]}}   // engine-authored lines: unambiguous names only
+  const set=c&&PORT.chars[c];if(!set)return null;
+  if(d.pe&&set[d.pe])return set[d.pe];
+  return set.neutral&&!set.neutral.explicit?set.neutral:null}
+function dlgUiScale(){const w=cv.clientWidth||W;return Math.max(1,Math.min(1.75,640/w))}
+function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=PORTIM.complete&&PORTIM.naturalWidth?portraitFor(d):null;
+  const R=x=>Math.round(x*u),narrow=u>1.2,ps=narrow?.78:1,pw=pt?Math.round(PORT.cell[0]*ps):0,ph=pt?Math.round(PORT.cell[1]*ps):0;
+  const bx=narrow?14:40,bw=W-bx*2,pad=narrow?14:24,tx=bx+pad+(pt?pw+(narrow?12:18):0),tw=bx+bw-pad-tx-(narrow?0:16);
+  const fBody=(d.who?'':'italic ')+R(20)+'px Barlow, sans-serif',fCh=on=>(on?'600 ':'')+R(18)+'px Barlow, sans-serif';
+  ctx.font=fBody;const lines=wrap(d.s,tw);const rowH=R(30),lineH=R(26),nameH=d.who?R(28):0;
+  ctx.font=fCh(true);const chs=(d.ch||[]).map(c=>wrap((c[3]?'['+c[0]+']':c[0]),tw-R(28)));
+  const chH=chs.reduce((a,l)=>a+rowH+(l.length-1)*R(22),0);
+  const need=R(32)+nameH+lines.length*lineH+(nCh?R(6)+chH:0)+R(14);
+  const bh=Math.max(Math.round((124+nCh*30)*(u>1?u:1)),need,pt?ph+28:0),by=H-(narrow?10:26)-bh;
+  ctx.fillStyle='rgba(16,11,22,.94)';ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle='#b89560';ctx.lineWidth=2;ctx.strokeRect(bx+1,by+1,bw-2,bh-2);ctx.lineWidth=1;
+  if(pt){const px=bx+(narrow?10:14),py=by+14,c=PORT.cell,i=pt.i;ctx.fillStyle='#07050a';ctx.fillRect(px-2,py-2,pw+4,ph+4);
+    ctx.save();ctx.imageSmoothingEnabled=ps!==1;ctx.imageSmoothingQuality='high';ctx.drawImage(PORTIM,(i%PORT.cols)*c[0],Math.floor(i/PORT.cols)*c[1],c[0],c[1],px,py,pw,ph);ctx.restore();
+    ctx.strokeStyle='#b89560';ctx.strokeRect(px-1.5,py-1.5,pw+3,ph+3)}
+  ctx.textAlign='left';let y=by+R(32);if(d.who){ctx.fillStyle='#d0703c';ctx.font='700 '+R(20)+'px Oswald, sans-serif';ctx.fillText(d.who,tx,y);y+=nameH}
+  ctx.fillStyle=d.who?'#efe6dc':'#cbbfcf';ctx.font=fBody;for(const l of lines){ctx.fillText(l,tx,y);y+=lineH}
+  const hint=R(13)+'px Barlow, sans-serif',hx=bx+bw-(narrow?12:20),hy=by+bh-R(12);
+  if(d.ch){y+=R(6);d._rows=[];d.ch.forEach((c,i)=>{const on=i===d.sel,ls=chs[i],h=rowH+(ls.length-1)*R(22);
+      if(on){ctx.fillStyle='rgba(208,112,60,.22)';ctx.fillRect(tx-8,y-R(20),bx+bw-pad-tx+8,h-R(3))}
+      ctx.fillStyle=c[3]?(on?'#bfe6dc':'#8fb3aa'):(on?'#ffd0a8':'#a89aa8');ctx.font=(c[3]?'italic ':'')+fCh(on);ctx.textAlign='left';
+      ls.forEach((l,j)=>ctx.fillText((j?'   ':on?'▸ ':'   ')+l,tx,y+j*R(22)));d._rows.push([y-R(20),y-R(20)+h-R(3)]);y+=h});
+    ctx.fillStyle='#6b5a6e';ctx.font=hint;ctx.textAlign='right';ctx.fillText('↑↓ choose · E pick',hx,hy)}
+  else{ctx.fillStyle='#a89aa8';ctx.font=R(14)+'px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText((Math.floor(t*2)%2?'▸ ':'  ')+'E / Space',hx,hy)}}
 // Cosmetic patrols use the world clock: pause with gameplay, no enemy AI or collision.
 function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMotion;if(!m)continue;
   const phase=t*2*Math.PI/Math.max(1,m.period_s||12)+(m.phase||0);
@@ -4602,7 +4768,7 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
   else ctx.drawImage(drawBg(rk),0,0);
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
-  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   if(room.aiZones&&room.aiZones.length)drawAIZones();
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
@@ -4621,9 +4787,9 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
   if(S.drunk){ctx.save();ctx.setTransform(1,0,0,1,V.legacy?-cx:0,0);ctx.globalAlpha=.15;ctx.drawImage(cv,Math.sin(t*.8)*7,Math.cos(t*.6)*3);ctx.restore()}
   for(const q of pops)ui(q.x,sy(q.z,q.y),()=>{ctx.textAlign='center';ctx.font='700 18px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,q.t*2);ctx.fillStyle='#120a16';ctx.fillText(q.txt,q.x+1,sy(q.z,q.y)+1);ctx.fillStyle=q.col;ctx.fillText(q.txt,q.x,sy(q.z,q.y));ctx.globalAlpha=1});
-  for(const n of npcsHere())if(nearNpc(n)&&!dlg.length&&!S.run){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
-  for(const o of things())if(near(o)&&!dlg.length){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y,o.label))}
-  for(const n of npcsHere())if(n.bub){const by=sy(n.z,0)-(n.sit?78:80);ui(n.x,by,()=>bubble(n.x,by,n.bub.s))}
+  for(const n of npcsHere())if(nearNpc(n)&&!dlg.length&&!S.run&&!S.cine){const Y=n.sit?sy(n.z,n.y)-46:sy(n.z,0)-76;ui(n.x,Y,()=>{ctx.font='600 14px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(n.name).width+40;ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(n.x-w/2,Y-22,w,22);ctx.strokeStyle='#d0703c';ctx.strokeRect(n.x-w/2+.5,Y-21.5,w-1,21);ctx.fillStyle='#efe6dc';ctx.fillText(n.name+'  ·  E',n.x,Y-6)})}
+  for(const o of things())if(near(o)&&!dlg.length&&!S.cine){const x=o.x,y=sy(o.z,0)-(o.k==='hatch'?30:o.k==='ladder'?180:o.k==='tim'?84:o.k==='sign'?84:56);ui(x,y,()=>ePrompt(x,y,o.label))}
+  for(const n of npcsHere())if(n.bub&&!S.cine){const by=sy(n.z,0)-(n.sit?78:80);ui(n.x,by,()=>bubble(n.x,by,n.bub.s))}
   if(bcur&&heroBark()){const hx=p.x,hy=sy(p.z,p.y)-80;ui(hx,hy,()=>bubble(hx,hy,bcur.s,'rgba(255,232,206,.97)'))}
   if(S.lockAction&&!dlg.length){
     const x=p.x,y=sy(p.z,p.y+86);
@@ -4636,7 +4802,7 @@ function draw(){updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cf
     ui(x,y,()=>{ctx.save();ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';
       ctx.fillText(S.suspicion>0?'!  '+Math.ceil(S.suspicion*100)+'%':n.observerWatching?(n.face>0?'Watch →':'← Watch'):'At terminal',x,y);ctx.restore()});
   }
-  for(const D of (S.lockAction?[]:[S.atInspect,S.atDoor]))if(D&&!dlg.length&&(V.legacy||!heroBark())&&(D===S.atDoor||D.label||!npcsHere().some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
+  for(const D of (S.lockAction?[]:[S.atInspect,S.atDoor]))if(D&&!dlg.length&&!S.cine&&(V.legacy||!heroBark())&&(D===S.atDoor||D.label||!npcsHere().some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   drawUtilityWorld();
   if(V.lit&&(!room.painting||room.painting.lighting))applyLighting();
@@ -4674,7 +4840,7 @@ addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;
   if(running&&PC&&PC.dbg.panel&&!e.repeat&&pcDebugKey(e.code)){e.preventDefault();e.stopImmediatePropagation()}},true);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMouse={x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}});
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
-cv.addEventListener('pointerdown',e=>{if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
+cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};

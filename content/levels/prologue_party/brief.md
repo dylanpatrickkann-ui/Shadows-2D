@@ -30,3 +30,10 @@ seated on the roof parapet, with the conversation reachable from the floor.
 The rebuild uses the live Alex and Evan atlases. Alex still wears the older grey
 hoodie rather than the approved white tank top. Evan uses the existing cross-legged
 drawing pose. Furniture, skyline and reflections are part of the static plates.
+
+## Rooftop cinematic (2026-12-02)
+
+Talking to Evan on the roof plays `cinematics/prologue_rooftop_sit.cinematic.json`: Alex sits beside him on the
+parapet, the talk plays in a two-shot, and the knee brush is a silent beat in the shared shot. The exchange ends on "Just one
+more." in every route. "Yo. Want a hit?" appears only while Alex carries ichor (either vial). The dialogue still ends
+the level, so the completion screen and its inventory text are unchanged. Format: `design/rules/cinematics.md`.

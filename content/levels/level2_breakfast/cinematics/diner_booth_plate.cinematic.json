@@ -1,0 +1,30 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "diner_booth_plate",
+ "title": "Diner booth: Chuck slides his plate across",
+ "_notes": "Reuse demonstration. Attached to diner_sunday_breakfast at node 'breakfast' (effect cinematic). Frames Evan and Chuck across the approved booth; the booth seating draws Chuck and Evan so the tabletop still occludes both. Chuck has no hand-on-plate art and the room has no plate prop, so the slide is staged with his existing gesture frame (seat_talk) and a silent beat before the narration; art_needed names what is missing. Ends at 'breakfast_finish': the conversation then continues in the normal booth framing.",
+ "room": "diner",
+ "dialogue": "diner_sunday_breakfast",
+ "attach": true,
+ "actors": {
+  "evan": {"ref": "hero"},
+  "chuck": {"ref": "npc", "npc": "chuck_at_booth"}
+ },
+ "poses": {
+  "chuck_slide": {"atlas": "chuck_diner", "frames": ["seat_talk"], "booth": true,
+   "art_needed": "chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"},
+  "chuck_settle": {"atlas": "chuck_diner", "frames": ["coffee_rest"], "booth": true}
+ },
+ "cues": {
+  "breakfast": [{"shot": {"x": 635, "y": 255, "h": 30, "zoom": 3, "frame_y": 0.3}}],
+  "breakfast__3#3": [
+   {"portraits": false},
+   {"pose": {"actor": "chuck", "pose": "chuck_slide"}},
+   {"hold": 1.3},
+   {"pose": {"actor": "chuck", "pose": "chuck_settle"}},
+   {"hold": 0.5}
+  ],
+  "breakfast_finish": [{"end": true}]
+ },
+ "end": []
+}

@@ -39,6 +39,9 @@ def master_value(kind, rel, suffix="dialogue"):
     p = ROOT / rel
     if kind == "file":
         return json.loads(p.read_text(encoding="utf-8"))
+    if kind == "glob":
+        files = sorted(f for d in sorted(ROOT.glob(rel)) for f in d.glob(f"*.{suffix}.json") if not f.name.startswith("_"))
+        return {d["id"]: d for d in (json.loads(f.read_text(encoding="utf-8")) for f in files)}
     return {d["id"]: d for d in (json.loads(f.read_text(encoding="utf-8"))
                                  for f in sorted(p.glob(f"*.{suffix}.json")) if not f.name.startswith("_"))}
 

@@ -50,6 +50,7 @@ TYPES = {  # suffix -> (type name, required fields)
     "dialogue": ("dialogue", ["id", "entry", "nodes"]),
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
     "presentation": ("presentation", ["id", "format", "profiles", "cues"]),
+    "cinematic": ("cinematic", ["id", "format", "room", "actors"]),
 }
 SYSTEM_SPEAKERS = {"narrator"}
 SPECIAL_NODES = {"@end"}
@@ -62,6 +63,7 @@ REF_KEYS = {
     "speaker": "speaker", "character": "person", "in_party": "character",
     "end_level": "level",
     "art_requires_flag": "flag", "story_flag": "flag", "modifies": "ability",
+    "cinematic": "cinematic",
 }
 
 
@@ -325,6 +327,95 @@ def hero_seating_checks(docs):
             if not atlas.get("seating") or not atlas.get("anims", {}).get("idle"):
                 errors.append(f"{where}: atlas needs seating metadata and idle frames")
     return errors
+
+
+def cinematic_checks(docs):
+    """Cinematics (design/rules/cinematics.md) and dialogue portrait expressions: every reference must resolve.
+
+    Errors: unknown room/dialogue/node/actor/pose/atlas frame, cue keys that name no line, steps naming unknown actors or
+    poses. Warnings: zoomed shots in rooms without a camera object, an attached cinematic no dialogue starts, poses that
+    are temporary gameplay-frame fallbacks (art_needed), and dialogue expressions the speaker's portraits lack.
+    """
+    errors, warnings = [], []
+    meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+    frames = {k: set(v.get("names", [])) for k, v in meta.items()}
+    for v in meta.values():
+        for c in v.get("chars", {}):
+            frames[c] = set(v.get("names", []))
+    port_p = ROOT / "art/atlases/prototype/portraits.json"
+    portraits = json.loads(port_p.read_text(encoding="utf-8")).get("chars", {}) if port_p.exists() else {}
+    dialogues = {d["id"]: d for _, k, d in docs if k == "dialogue"}
+    levels = {Path(rel).parent: d for rel, k, d in docs if k == "level"}
+    starters = {}
+    for rel, kind, data in docs:
+        for path, k, v in walk(data):
+            if k == "cinematic" and isinstance(v, str):
+                starters.setdefault(v, []).append(str(rel))
+        if kind == "dialogue":
+            spk = data.get("speakers", {})
+            for nid, node in data.get("nodes", {}).items():
+                for line in node.get("lines", []):
+                    s_id = line.get("speaker") if isinstance(line, dict) else node.get("speaker")
+                    expr = (line.get("expression") if isinstance(line, dict) else None) or node.get("expression")
+                    char = (spk.get(s_id) or {}).get("character", s_id)
+                    if expr and expr not in portraits.get(char, {}):
+                        warnings.append(f"{rel}: node {nid}: expression {expr!r} has no {char} portrait (shows neutral or none)")
+    for rel, kind, J in docs:
+        if kind != "cinematic":
+            continue
+        where = f"{rel}"
+        level = levels.get(Path(rel).parent.parent)
+        room = next((r for r in (level or {}).get("rooms", []) if r.get("id") == J.get("room")), None)
+        if room is None:
+            errors.append(f"{where}: room {J.get('room')!r} is not a room of this level")
+            continue
+        dlg = dialogues.get(J.get("dialogue")) if J.get("dialogue") else None
+        if J.get("dialogue") and dlg is None:
+            errors.append(f"{where}: unknown dialogue {J['dialogue']!r}")
+        nodes = (dlg or {}).get("nodes", {})
+        if J.get("start_node") and J["start_node"] not in nodes:
+            errors.append(f"{where}: start_node {J['start_node']!r} is not a node")
+        if J.get("id") not in starters:
+            warnings.append(f"{where}: nothing starts this cinematic (npc 'cinematic' or effect {{'cinematic': id}})")
+        if J.get("attach") and not J.get("dialogue"):
+            errors.append(f"{where}: attach needs the dialogue it attaches to")
+        npcs = {n.get("id") for n in room.get("npcs", [])}
+        actors = J.get("actors", {})
+        for aid, a in actors.items():
+            if a.get("ref") == "npc" and a.get("npc") not in npcs:
+                errors.append(f"{where}: actor {aid}: npc {a.get('npc')!r} is not in room {room['id']}")
+        poses = J.get("poses", {})
+        for pid, P in poses.items():
+            missing = [f for f in P.get("frames", []) if f not in frames.get(P.get("atlas"), set())]
+            if P.get("atlas") not in frames:
+                errors.append(f"{where}: pose {pid}: unknown atlas {P.get('atlas')!r}")
+            elif missing:
+                errors.append(f"{where}: pose {pid}: atlas {P['atlas']} has no frame(s) {', '.join(missing)}")
+            if P.get("art_needed"):
+                warnings.append(f"{where}: pose {pid} is a gameplay-frame fallback; art needed: {P['art_needed']}")
+        room_zoom = (room.get("camera") or {}).get("zoom") if isinstance(room.get("camera"), dict) else None
+        lists = [("intro", J.get("intro", [])), ("outro", J.get("outro", []))] + [(f"cue {k}", v) for k, v in J.get("cues", {}).items()]
+        for label, steps in lists:
+            for st in steps:
+                if not isinstance(st, dict) or len(st) != 1:
+                    continue
+                (k, v), = st.items()
+                if isinstance(v, dict):
+                    if "actor" in v and v["actor"] not in actors:
+                        errors.append(f"{where}: {label}: {k} names unknown actor {v['actor']!r}")
+                    if v.get("pose") and v["pose"] not in poses:
+                        errors.append(f"{where}: {label}: {k} names unknown pose {v['pose']!r}")
+                    if k == "walk" and actors.get(v.get("actor"), {}).get("ref") != "hero":
+                        errors.append(f"{where}: {label}: walk is for the hero actor; use move for others")
+                    if k == "shot" and v.get("zoom") and room_zoom is None:
+                        warnings.append(f"{where}: {label}: zoomed shot in a room without a camera object")
+        for key in J.get("cues", {}):
+            nid, _, li = key.partition("#")
+            if nid not in nodes:
+                errors.append(f"{where}: cue {key!r}: no node {nid!r} in {J.get('dialogue')}")
+            elif li and not (li.isdigit() and 1 <= int(li) <= len(nodes[nid].get("lines", []))):
+                errors.append(f"{where}: cue {key!r}: node {nid} has {len(nodes[nid].get('lines', []))} line(s)")
+    return errors, warnings
 
 
 def painting_checks(docs):
@@ -648,7 +739,7 @@ def main():
     known = {"flag": flags, "item": by_type["item"], "enemy": by_type["enemy"],
              "dialogue": by_type["dialogue"], "speaker": speakers, "ability": by_type["ability"],
              "character": by_type["character"], "level": by_type["level"],
-             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS}
+             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS, "cinematic": by_type["cinematic"]}
 
     errors += v4_checks(docs, by_type, flags)
     errors += utility_checks(docs, by_type["dialogue"])
@@ -661,6 +752,9 @@ def main():
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
     ce += ai_checks(docs)
+    ke, kw = cinematic_checks(docs)
+    ce += ke
+    cw += kw
     me, mw = motion_perception_checks(docs)
     errors += ce + me
     warnings += cw + mw

@@ -188,7 +188,37 @@ ROOM_INTERACTION["allOf"] = [
      "then": {"required": ["text"]},
      "else": {"oneOf": [{"required": ["to_room", "to_spawn"]}, {"required": ["prompt", "destinations"]}]}},
 ]
-DIALOGUE_LINE = {"anyOf": [{"type": "string"}, obj(["speaker", "text"], {"speaker": ID, "text": TEXT}, extra=False)]}
+DIALOGUE_LINE = {"anyOf": [{"type": "string"}, obj(["speaker", "text"], {"speaker": ID, "text": TEXT, "expression": ID}, extra=False)]}
+
+# Cinematics (design/rules/cinematics.md). Steps are one-key objects; validate.py checks the references.
+_POINT = {"x": NUM, "y": NUM, "h": NUM}
+CINE_SHOT = obj(["x", "y"], {**_POINT, "zoom": {"type": "number", "exclusiveMinimum": 0}, "frame_y": {"type": "number", "minimum": 0, "maximum": 1},
+                             "move": {"type": "number", "minimum": 0}, "ease": {"enum": ["smooth", "linear"]}, "wait": {"type": "boolean"}}, extra=False)
+CINE_STEP = {"type": "object", "minProperties": 1, "maxProperties": 1, "properties": {
+    "wait": {"type": "number", "minimum": 0}, "hold": {"type": "number", "minimum": 0}, "shot": CINE_SHOT,
+    "walk": obj(["actor", "x"], {"actor": ID, "x": NUM, "y": NUM, "speed": {"type": "number", "exclusiveMinimum": 0}, "face": {"enum": ["left", "right"]}, "max": NUM}, extra=False),
+    "move": obj(["actor"], {"actor": ID, **_POINT, "t": {"type": "number", "minimum": 0}, "arc": NUM, "ease": {"enum": ["smooth", "linear"]}, "pose": ID, "face": {"enum": ["left", "right"]}}, extra=False),
+    "place": obj(["actor"], {"actor": ID, **_POINT, "pose": ID, "face": {"enum": ["left", "right"]}}, extra=False),
+    "pose": obj(["actor", "pose"], {"actor": ID, "pose": {"anyOf": [ID, {"type": "null"}]}}, extra=False),
+    "face": obj(["actor", "dir"], {"actor": ID, "dir": {"enum": ["left", "right"]}}, extra=False),
+    "letterbox": {"type": "boolean"}, "portraits": {"type": "boolean"}, "effects": {"type": "array"}, "end": {"const": True},
+}, "additionalProperties": False}
+CINE_STEPS = {"type": "array", "items": CINE_STEP}
+CINEMATIC = obj(["id", "format", "room", "actors"], {
+    "id": ID, "format": {"const": "shadows2d.cinematic/1"}, "title": TEXT, "room": {"type": "string"}, "dialogue": ID,
+    "start_node": ID, "attach": {"type": "boolean"}, "skippable": {"type": "boolean"}, "letterbox": {"type": "boolean"},
+    "portraits": {"type": "boolean"},
+    "actors": {"type": "object", "additionalProperties": {"anyOf": [
+        obj(["ref"], {"ref": {"const": "hero"}, "scale": {"type": "number", "exclusiveMinimum": 0}}, extra=False),
+        obj(["ref", "npc"], {"ref": {"const": "npc"}, "npc": ID, "scale": {"type": "number", "exclusiveMinimum": 0}}, extra=False)]}},
+    "poses": {"type": "object", "additionalProperties": obj(["atlas", "frames"], {
+        "atlas": ID, "frames": {**IDS, "minItems": 1}, "fps": {"type": "number", "minimum": 0}, "once": {"type": "boolean"},
+        "anchor": {"type": "array", "items": NUM, "minItems": 2, "maxItems": 2}, "offset": {"type": "array", "items": NUM, "minItems": 2, "maxItems": 2},
+        "density": {"type": "number", "exclusiveMinimum": 0}, "mirror": {"type": "boolean"}, "booth": {"type": "boolean"},
+        "shadow": {"type": "boolean"}, "art_needed": TEXT}, extra=False)},
+    "release": obj(["x", "y"], {"x": NUM, "y": NUM, "face": {"enum": ["left", "right"]}}, extra=False),
+    "intro": CINE_STEPS, "outro": CINE_STEPS, "cues": {"type": "object", "additionalProperties": CINE_STEPS}, "end": {"type": "array"},
+})
 CONTROL_HINT = obj(["actions", "text", "duration"], {
     "actions": {**IDS, "minItems": 1}, "text": TEXT, "once": {"type": "boolean"},
     "duration": {"type": "number", "exclusiveMinimum": 0},
@@ -316,6 +346,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
     "room_interaction": ("shadows2d.room_interaction/1", ROOM_INTERACTION),
     "dialogue_line": ("shadows2d.dialogue_line/1", DIALOGUE_LINE),
+    "cinematic": ("shadows2d.cinematic/1", CINEMATIC),  # content/levels/<level>/cinematics/*.cinematic.json
     "control_hint": ("shadows2d.control_hint/1", CONTROL_HINT),
     "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
     "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),

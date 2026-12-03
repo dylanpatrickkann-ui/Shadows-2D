@@ -1,0 +1,170 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "prologue_rooftop_sit",
+ "title": "Rooftop: Alex sits with Evan",
+ "_notes": "Starts when Alex talks to Evan on the roof (npc evan_sit 'cinematic'). Direction: uneasy intimacy. Alex sits beside Evan on the parapet; two-shot for the talk; the knee brush is a silent beat in the shared shot (cue on 'contact'); ends on 'Just one more.' and a held reaction, then the dialogue's end_level shows the prologue completion screen. Poses marked art_needed are temporary gameplay-frame fallbacks.",
+ "room": "2,-1",
+ "dialogue": "prologue_rooftop_evan",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "evan_sit"
+  }
+ },
+ "poses": {
+  "alex_seated": {
+   "atlas": "alex",
+   "frames": [
+    "land0"
+   ],
+   "offset": [
+    0,
+    -1
+   ],
+   "art_needed": "alex cinematic 'parapet_sit': Alex (white tank top, beanie) seated on a low parapet, legs over the front, facing right, hands loose on his thighs; seat anchor at the hips; 2x density"
+  },
+  "evan_seated": {
+   "atlas": "evan",
+   "frames": [
+    "draw"
+   ],
+   "art_needed": "evan cinematic 'parapet_sit': Evan seated beside Alex, sketchbook closed in his lap, looking out (right); same seat anchor; 2x density"
+  },
+  "evan_reach": {
+   "atlas": "evan",
+   "frames": [
+    "help"
+   ],
+   "offset": [
+    8,
+    0
+   ],
+   "art_needed": "evan cinematic 'knee_brush' (3 frames): from parapet_sit, left hand moves to Alex's knee, rests, pulls back to his lap; head turned toward Alex so both faces stay visible; same seat anchor; 2x density",
+   "mirror": true
+  }
+ },
+ "release": {
+  "x": 486,
+  "y": 236,
+  "face": "right"
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 470,
+    "y": 230,
+    "h": 26,
+    "zoom": 2,
+    "frame_y": 0.52,
+    "move": 1.2
+   }
+  },
+  {
+   "walk": {
+    "actor": "alex",
+    "x": 480,
+    "y": 236,
+    "face": "right"
+   }
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 486,
+    "y": 224.1,
+    "h": 28.6,
+    "t": 0.45,
+    "arc": 5,
+    "pose": "alex_seated",
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_seated"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "shot": {
+    "x": 500,
+    "y": 224,
+    "h": 44,
+    "zoom": 3,
+    "frame_y": 0.36
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "a": [
+   {
+    "portraits": true
+   }
+  ],
+  "contact": [
+   {
+    "portraits": false
+   },
+   {
+    "shot": {
+     "x": 500,
+     "y": 224,
+     "h": 40,
+     "zoom": 3,
+     "frame_y": 0.4
+    }
+   },
+   {
+    "hold": 0.8
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   },
+   {
+    "hold": 1.6
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_seated"
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "hold": 1.0
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 1.6
+  }
+ ],
+ "end": []
+}

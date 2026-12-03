@@ -44,7 +44,7 @@ lifecycle register: `art/character_art_registry.json`.
 
 Rose / Blue Rose (2026-11-29): originals in `art/source/rose_blue_rose/<category>/` + `PROVENANCE.json`. Rose hero atlas:
 `requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png` (multi-board, `border` matte, per-board scale; frame report and
-`deferred` rows in `sheets/rose/`). Portraits (library only): `tools/crop_portraits.py requests/rose_portraits.json`. Dock kit,
+`deferred` rows in `sheets/rose/`). Portraits: `tools/crop_portraits.py requests/<character>_portraits.json` (Rose, Evan, Alex, Emera), then `tools/build_portrait_atlas.py` packs every library into `atlases/prototype/portraits_atlas.png` for the dialogue box (design/rules/cinematics.md). Dock kit,
 Blue Rose exterior, atmosphere (soft alpha `alpha_soft`) and the burner phone: `requests/haven_dock_extraction.json` ->
 `sheets/haven_dock/` + `haven_dock_kit_atlas` (im 6). Dockworkers: `tools/cut_cast_sheet.py requests/haven_dockworkers.json` ->
 `haven_dock_cast_atlas`. Rect proposals for illustrated boards: `tools/detect_board_frames.py` (review aid only).

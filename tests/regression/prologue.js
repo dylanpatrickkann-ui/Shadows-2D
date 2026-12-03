@@ -9,6 +9,12 @@
   const put = ({x,z}) => Object.assign(p, {x,z,y:0,vx:0,vz:0,vy:0,on:true});
   const way = label => room.things.find(o => o.label === label);
   const useAt = spot => { put(spot); interact(); };
+  // the rooftop is a cinematic (content/levels/prologue_party/cinematics): play it through, picking choices by label
+  const playRoof = pick => { let seen = null, guard = 0;
+    while ((S.cine || dlg.length) && running && guard++ < 4000) {
+      if (dlg[0]?.ch && !S.cine?.block) { seen = seen || dlg[0].ch.map(c => c[0]); const i = dlg[0].ch.findIndex(c => c[0] === pick); choose(i < 0 ? 0 : i); }
+      else if (dlg.length && !S.cine?.block) interact(); else step(dt); }
+    return seen; };
 
   begin('party');
   ok('campaign and runtime lookup both identify the authored prologue',
@@ -100,9 +106,12 @@
   useAt(way('Walkway'));
   ok('roof stair returns to the walkway', rk === '2,0');
   useAt(way('Roof'));
-  useAt({x:752,z:76}); advance();
-  ok('Evan speaks from the parapet to Alex on the floor', dlg[0]?.who === 'Evan' && dlg[0]?.ch?.some(c => c[1] === 'share'));
-  choose(0); advance();
+  useAt({x:752,z:76});
+  ok('talking to Evan starts the rooftop cinematic', S.cine?.id === 'prologue_rooftop_sit');
+  let roofChoices = []; { let g = 0; while (S.cine && g++ < 4000) { if (dlg[0]?.ch && !S.cine.block) { roofChoices.push(dlg[0].ch.map(c => c[0])); if (dlg[0].ch.some(c => c[0] === 'Yo. Want a hit?')) break; choose(0); } else if (dlg.length && !S.cine.block) interact(); else step(dt); } }
+  ok('Evan speaks from the parapet beside Alex and the vial offer is available', roofChoices.at(-1)?.includes('Yo. Want a hit?') && roofChoices[0]?.includes("What're you drawing?"), roofChoices);
+  playRoof('Yo. Want a hit?');
+  ok('the exchange ended on "Just one more."', S.flags.roof_ichor_offer_offered && S.flags.prologue_rooftop_evan_completed);
   ok('existing conversation completes the prologue', !running && !document.getElementById('end').hidden && document.getElementById('endh').textContent === 'Prologue complete');
   ok('completion lists the vial and Erik agreement', document.getElementById('endtxt').textContent ===
     'Alex found Evan on the roof. In his pocket: Ichor vial. And a maybe with Erik. Next: Level 1, the morning after.');
@@ -124,9 +133,10 @@
     LEVEL === 'party' && S.marks === 0 && S.inv[0]?.name === 'Ichor (half vial)' && S.flags.prologue_ichor_bought);
 
   begin('party'); advance(); useAt(way('Walkway')); useAt(way('Roof'));
-  useAt({x:752,z:76}); advance();
-  ok('the rooftop offer is hidden without a purchase', !dlg[0].ch.some(c => c[1] === 'share'));
-  choose(1); advance();
+  useAt({x:752,z:76});
+  { let g = 0, offers = []; while (S.cine && g++ < 4000) { if (dlg[0]?.ch && !S.cine.block) { offers.push(...dlg[0].ch.map(c => c[0])); if (dlg[0].node === 'contact') break; choose(0); } else if (dlg.length && !S.cine.block) interact(); else step(dt); }
+    ok('the rooftop offer is hidden without ichor', dlg[0]?.node === 'contact' && !offers.includes('Yo. Want a hit?'), offers); }
+  playRoof('Stay beside him.');
   ok('the no-purchase ending has the original empty-inventory text', !running && document.getElementById('endtxt').textContent ===
     'Alex found Evan on the roof. He left the party with nothing but a headache. Next: Level 1, the morning after.');
   return {checks};

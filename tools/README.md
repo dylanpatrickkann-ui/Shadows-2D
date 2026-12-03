@@ -12,7 +12,8 @@
 | `cut_library_pieces.py` | Cuts a handoff board set into a library + engine atlas from a crop manifest (`art/requests/*_extraction.json`) |
 | `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (`art/requests/darcy_sheet.json`) |
 | `detect_board_frames.py` | Proposes frame rects on illustrated boards (row or 2D mode) + debug overlay; review aid, never writes manifests |
-| `crop_portraits.py` | Crops portrait cells from an approved portrait board into a library (no runtime use) |
+| `crop_portraits.py` | Crops portrait cells from an approved portrait board into a library |
+| `build_portrait_atlas.py` | Packs every `art/sheets/*/portraits/` library into the prototype portrait atlas (`PORT`) |
 | `layout_level6.py` | Interlude I + Level 6 opening; imports the Level 5 station/plaza so the geometry has one source |
 | `assess_alex_candidates.py` | Frame-by-frame assessment of the Level 4 Alex candidate boards; review-only candidate atlas (never touches `alex_atlas.png`) |
 | `layout_alex_bedroom.py` / `layout_level4.py` | Level 4 room layouts in engine px -> merged into the level JSON (bedroom / every other room) |

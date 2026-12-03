@@ -4,10 +4,16 @@
  "title": "Rooftop: Evan",
  "speakers": {
   "evan": {
-   "name": "Evan"
+   "name": "Evan",
+   "character": "evan"
   },
   "alex": {
-   "name": "Alex"
+   "name": "Alex",
+   "character": "alex"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
   }
  },
  "entry": [
@@ -21,7 +27,8 @@
    "lines": [
     {
      "speaker": "alex",
-     "text": "Yo. There you are."
+     "text": "Yo. There you are.",
+     "expression": "smirk"
     },
     "Hey.",
     {
@@ -36,13 +43,6 @@
      "next": "draw"
     },
     {
-     "text": "Want some?",
-     "next": "share",
-     "if": {
-      "flag": "prologue_ichor_bought"
-     }
-    },
-    {
      "text": "C'mon. Come back inside.",
      "next": "inside"
     }
@@ -51,26 +51,18 @@
   "draw": {
    "speaker": "evan",
    "lines": [
-    "Nothing. The moon.",
+    {
+     "speaker": "evan",
+     "text": "Nothing. The moon.",
+     "expression": "in_thought"
+    },
     "...It looks rusty tonight.",
     {
      "speaker": "alex",
      "text": "...Yeah. It kinda does."
     }
    ],
-   "next": "end"
-  },
-  "share": {
-   "speaker": "evan",
-   "lines": [
-    {
-     "speaker": "narrator",
-     "text": "Alex holds up the vial. Evan looks at it for a long moment."
-    },
-    "...Later.",
-    "Not tonight, okay?"
-   ],
-   "next": "end"
+   "next": "open"
   },
   "inside": {
    "speaker": "evan",
@@ -81,26 +73,98 @@
      "text": "...Cool. I'll wait."
     }
    ],
-   "next": "end"
+   "next": "open"
   },
-  "end": {
+  "open": {
+   "speaker": "alex",
+   "lines": [
+    "You good, man? For real.",
+    {
+     "speaker": "evan",
+     "text": "Yeah.",
+     "expression": "concerned"
+    }
+   ],
+   "next": "contact"
+  },
+  "contact": {
+   "speaker": "narrator",
+   "lines": [
+    "*Neither of them mentions it.*"
+   ],
+   "choices": [
+    {
+     "text": "Yo. Want a hit?",
+     "next": "hit",
+     "if": {
+      "any": [
+       {
+        "has_item": "ichor"
+       },
+       {
+        "has_item": "ichor_vial"
+       },
+       {
+        "has_item": "ichor_half_vial"
+       }
+      ]
+     }
+    },
+    {
+     "text": "*Stay beside him.*",
+     "next": "stay"
+    }
+   ],
+   "effects": [
+    {
+     "set_flag": "roof_evan_contact_unremarked"
+    }
+   ]
+  },
+  "hit": {
    "speaker": "evan",
    "lines": [
     {
      "speaker": "narrator",
-     "text": "Alex sits down next to him on the ledge. Below them, Haven's lights hum."
+     "text": "*Alex holds up the vial.*"
     },
-    {
-     "speaker": "narrator",
-     "text": "Neither of them says the thing they came up here to say."
-    }
+    "Yeah. Sure. Just one more."
    ],
    "effects": [
+    {
+     "set_flag": "roof_ichor_offer_offered"
+    },
+    {
+     "set_flag": "prologue_rooftop_evan_completed"
+    },
+    {
+     "end_level": true
+    }
+   ],
+   "next": "@end"
+  },
+  "stay": {
+   "speaker": "evan",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "*Evan takes a small bag from his hoodie pocket.*"
+    },
+    "Just one more."
+   ],
+   "effects": [
+    {
+     "set_flag": "roof_ichor_offer_not_offered"
+    },
+    {
+     "set_flag": "prologue_rooftop_evan_completed"
+    },
     {
      "end_level": true
     }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "Played as the cinematic prologue_rooftop_sit (cinematics/prologue_rooftop_sit.cinematic.json): Alex sits beside Evan on the parapet. Opening lines and the draw/inside branches are the existing prototype text. Connective lines in 'open', 'contact', 'hit' and 'stay' are brief adaptation text for the revised direction (contact beat, ends on 'Just one more.'). The silent knee-brush beat is staged by the cinematic cue on 'contact', not written as text. The ichor offer appears only while Alex carries ichor (either vial size); it is not consumed here, so the completion text still lists it. Every route sets prologue_rooftop_evan_completed and ends the level, which shows the prologue completion screen (Level 1 has no prologue handover yet)."
 }

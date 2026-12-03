@@ -22,6 +22,8 @@ Read `README.md` for the layout and the four rules. Short version:
   it is added to `tests/regression/expected_changes.json` with a reason.
 - The prologue's room master and dialogue, including the rooftop scene, live in
   `content/levels/prologue_party/`. The prototype build injects both through `tools/proto_map.py`.
+- Cinematics live in `content/levels/<level>/cinematics/*.cinematic.json` and dialogue portraits in
+  `art/sheets/<character>/portraits/` (packed by `python tools/build_portrait_atlas.py`); see `design/rules/cinematics.md`.
 - If a newer `index.html` arrives (e.g. downloaded from the artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
