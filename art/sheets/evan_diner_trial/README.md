@@ -1,8 +1,8 @@
 # Evan opposite Chuck: seating trial
 
-Existing four-frame Study sitting animation, mirrored onto the right-hand booth seat.
-The Study chair is masked out and the booth table is drawn in front of Evan.
-His Study hair and clothes remain provisional. Gameplay and hero masters are unchanged.
+Approved illustrated four-frame listening animation, mirrored onto the right-hand booth seat.
+The booth table is drawn in front of Evan.
+The preview uses the playable prototype atlas.
 
 Regenerate with python tools/render_evan_diner_preview.py (Pillow, NumPy, Playwright).
 The exact source, mask and seat settings are in art/requests/evan_diner_preview.json.
