@@ -85,7 +85,7 @@
     flags: Object.keys(S.flags).filter(f => f.startsWith('diner_') || f.startsWith('afternoon_') || f.startsWith('l2_')).sort() };
   press1('attack'); L2o.attack_blocked = !p.atk;
   press1('dash'); L2o.dash_blocked = !p.dash;
-  toRoom('diner', 20, 265); tick(5);
+  for(let i=0;i<180&&(S.cine||S.run);i++)tick(1);
   L2o.departure = { running, flag: !!S.flags.l2_departed, endh: document.getElementById('endh').textContent };
   out.level2 = L2o;
 

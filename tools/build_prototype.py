@@ -49,6 +49,9 @@ def master_value(kind, rel, suffix="dialogue"):
 def mark_painted_assets(level):
     """Route authored room images through the same bundler as atlas images."""
     for room in level.get("rooms", []):
+        for prop in room.get("props", []):
+            if composite := prop.get("composite"):
+                composite["image"] = "@asset:" + composite["image"]
         painting = room.get("painted")
         if painting:
             for layer in [painting, *painting.get("layers", [])]:

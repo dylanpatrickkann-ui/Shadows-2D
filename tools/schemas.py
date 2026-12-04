@@ -201,6 +201,8 @@ CINE_STEP = {"type": "object", "minProperties": 1, "maxProperties": 1, "properti
     "place": obj(["actor"], {"actor": ID, **_POINT, "pose": ID, "face": {"enum": ["left", "right"]}}, extra=False),
     "pose": obj(["actor", "pose"], {"actor": ID, "pose": {"anyOf": [ID, {"type": "null"}]}}, extra=False),
     "face": obj(["actor", "dir"], {"actor": ID, "dir": {"enum": ["left", "right"]}}, extra=False),
+    "prop_frame": obj(["id", "index"], {"id": ID, "index": {"type": "integer", "minimum": 0},
+                                        "includes_hero": {"type": "boolean"}}, extra=False),
     "letterbox": {"type": "boolean"}, "portraits": {"type": "boolean"}, "effects": {"type": "array"}, "end": {"const": True},
 }, "additionalProperties": False}
 CINE_STEPS = {"type": "array", "items": CINE_STEP}

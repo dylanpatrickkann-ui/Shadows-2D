@@ -20,11 +20,27 @@
     "reason": "The seeded prologue soak already ended in the kitchen on the pre-rebuild checkout. The same input sequence reaches the kitchen via the painted door in the rebuild."
   },
   "level2.dialogue.steps": {
-    "new": 166,
-    "reason": "Cinematics 2026-12-02: diner_sunday_breakfast node 'breakfast' attaches the diner_booth_plate cinematic. Its silent plate-slide beat (1.3 s + 0.5 s, about 108 frames) hides the box and ignores E, so this probe's press-every-frame loop spends those frames waiting (each counted as a step, and as a 'choice' frame because the choice line is already queued). Same route, same choices taken, same flags."
+    "new": 95,
+    "reason": "The plate slide holds for 0.65 seconds in the continuous breakfast cinematic."
   },
   "level2.dialogue.choices": {
-    "new": 116,
-    "reason": "Cinematics 2026-12-02: diner_sunday_breakfast node 'breakfast' attaches the diner_booth_plate cinematic. Its silent plate-slide beat (1.3 s + 0.5 s, about 108 frames) hides the box and ignores E, so this probe's press-every-frame loop spends those frames waiting (each counted as a step, and as a 'choice' frame because the choice line is already queued). Same route, same choices taken, same flags."
+    "new": 46,
+    "reason": "The probe counts frames at a choice, including the shorter plate-slide hold."
+  },
+  "level1.handover.level": {
+    "new": "errand",
+    "reason": "Breakfast now plays in The Errand when Evan reaches the booth."
+  },
+  "level1.start.rooms": {
+    "new": [
+      "diner",
+      "diner_district",
+      "market_crossing",
+      "market_row",
+      "residential_street",
+      "service_yard",
+      "steamworks_train"
+    ],
+    "reason": "The Errand now includes the Steamworks-bound train."
   }
 }

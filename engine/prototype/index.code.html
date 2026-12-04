@@ -45,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play2">Level 2: Breakfast with Dad</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -1294,6 +1294,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
   const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+    composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
   if(pr.solid&&fp)R.blocks.push({k:(ef||m.parts.length)?'prop':(m.block||'prop'),x:jx(fp.x),z:jz(fp.y),w:jx(fp.w),d:fp.h*K,h:oldH,blocksDrone:!!pr.blocks_drone,prop:P});
@@ -2514,7 +2515,7 @@ function startCine(id){const J=CINE[id];
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
     p0:{x:p.x,z:p.z,y:p.y,face:p.face}};
   for(const[k,a]of Object.entries(J.actors||{}))C.actors[k]={key:k,ref:a.ref==='hero'?'hero':a.npc,scale:a.scale??1,pose:null,pt:0,face:null};
-  p.vx=p.vz=p.vy=0;p.atk=null;p.dash=null;p.lurch=null;bq=[];bcur=null;keys={};for(const n of room.npcs||[])n.bub=null;
+  p.vx=p.vz=p.vy=0;p.atk=null;p.dash=null;p.lurch=null;bq=[];bcur=null;keys={};toast.t=0;for(const n of room.npcs||[])n.bub=null;
   return true}
 const cineTimeline=steps=>({q:(steps||[]).slice(),cur:null,t:0,started:false});
 const cineActor=k=>S.cine&&S.cine.actors[k];
@@ -2534,6 +2535,7 @@ function cineRun(T,dt,instant){const C=S.cine;T.t+=dt;
     else if(k==='move'||k==='place'){if(!cineMove(T,k==='place'?{...v,t:0}:v,instant||k==='place'))return false}
     else if(k==='pose'){const a=cineActor(v.actor);if(a){a.pose=v.pose||null;a.pt=0}}
     else if(k==='face'){cineFace(v.actor,v.dir)}
+    else if(k==='prop_frame'){C.propFrame=v;p.hidden=!!v.includes_hero}
     else if(k==='letterbox'){C.lbOn=!!v}
     else if(k==='portraits'){C.portraits=!!v}
     else if(k==='effects'){runEffects(v)}
@@ -3247,7 +3249,16 @@ function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propB
 function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
   ctx.save();ctx.translate(P.cx,P.wy-(P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(P.wy-(P.elev||0)));
   try{return drawPropUnscaled(P)}finally{ctx.restore()}}
-function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
+function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
+  const board=P.composite;
+  if(board&&board.image.naturalWidth){
+    const cue=S.cine?.propFrame,index=cue?.id===P.id?cue.index:0;
+    const w=board.image.naturalWidth/board.columns,h=board.image.naturalHeight/board.rows;
+    const dw=jx(board.width),dh=jx(board.height);
+    ctx.drawImage(board.image,index%board.columns*w,Math.floor(index/board.columns)*h,w,h,
+      P.cx-dw/2,sy(P.zf,P.elev||0)-dh,dw,dh);return
+  }
+  const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
   if(P.label==='necklace'&&!P.env){const at=utilityPropPoint(P),y=sy(at.z,8);ctx.save();ctx.strokeStyle='#d6b76b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(at.x,y,11,5,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a75b76';ctx.fillRect(at.x-3,y+2,6,6);ctx.restore();return} // practice-room placeholder
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
@@ -3314,6 +3325,7 @@ function reset(carry){
   for(const [id,R] of Object.entries(ROOMS)){
     // Decoded painting assets are immutable and cannot survive the JSON clone.
     if(LEVELS[LEVEL].rooms[id].painting)R.painting=LEVELS[LEVEL].rooms[id].painting;
+    R.props?.forEach((prop,i)=>{if(prop.composite)prop.composite=LEVELS[LEVEL].rooms[id].props[i].composite});
     for(const b of R.blocks||[])if(b.prop?.id){const P=(R.props||[]).find(P=>P.id===b.prop.id);if(P)b.prop=P}
   }
   S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:0,inv:[],drunk:!!LEVELS[LEVEL].drunk,stT:4,invOpen:false};
@@ -3836,6 +3848,15 @@ function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
     sv.chars[id].loadout=[...sv.chars[id].loadout,...Array(RULES.loadout.active_slots).fill(null)].slice(0,RULES.loadout.active_slots)}
+  const retiredBreakfast=sv.level==='level2_breakfast'||sv.level==='breakfast';
+  const betweenScenes=sv.level==='level1_errand'&&sv.flags?.diner_breakfast_completed&&sv.cp?.room!=='steamworks_train';
+  if(retiredBreakfast||betweenScenes){
+    const aboard=!!sv.flags?.l2_breakfast_done;
+    const roomId=aboard?'steamworks_train':'diner';
+    const spawn=LEVELS.errand.rooms[roomId].spawns[aboard?'start':'near_booth'];
+    sv.level='level1_errand';sv.cp={room:roomId,x:spawn.x,z:spawn.z};
+    sv.goal=aboard?'Ride to the Steamworks with Dad.':'Meet Dad at his booth.'
+  }
   sv.party=(sv.party||[]).filter(id=>CHARS[id]);return sv}
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
@@ -4534,6 +4555,7 @@ function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnsc
 // his knees and boots remain visible in front of the bench.
 function drawChuckInBooth(n,talking,pose){
   const P=room.props.find(p=>p.id===n.boothProp);if(!P||!PIM.complete)return false;
+  if(P.composite?.image.naturalWidth)return true;
   const A=META.chuck_diner,mode=talking?'talk':'idle',seq=A?.anims[mode];
   const frame=pose||(seq&&NSH.chuck_diner?.[seq[Math.floor(t*A.fps[mode])%seq.length]]);   // pose: a cinematic booth frame on the same anchor
   if(!frame)return false;
@@ -4943,7 +4965,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play2').onclick=()=>{HERO='evan';begin('breakfast')};document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();

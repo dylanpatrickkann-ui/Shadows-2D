@@ -23,9 +23,9 @@
     for (const lv of ['party', 'errand', 'breakfast', 'arkham', 'camtest', 'sneak']) {
       HERO = lv === 'party' || lv === 'camtest' || lv === 'sneak' ? 'alex' : 'evan'; begin(lv);
       if (perceptionLevel()) bad.push(lv + ': perception');
-      for (const k in ROOMS) { if (ROOMS[k].motion) bad.push(k + ': motion'); enter(k); quiet(); step(1 / 60); draw(); if (pcVisible() || PC.cues.length || PC.fade) bad.push(k + ': perception drawn'); }
+      for (const k in ROOMS) { if (!!ROOMS[k].motion !== (k === 'steamworks_train')) bad.push(k + ': motion'); enter(k); quiet(); step(1 / 60); draw(); if (pcVisible() || PC.cues.length || PC.fade) bad.push(k + ': perception drawn'); }
     }
-    ok('earlier levels: no animated layers, no perception, nothing drawn by either system', !bad.length, bad);
+    ok('earlier levels: only the Steamworks train has animated scenery; perception remains quiet', !bad.length, bad);
     HERO = 'evan'; begin('errand'); S.flags.awakening_evan = 1; CH().sanity = 30; run(2);
     ok('earlier level, awakened Evan at Sanity 30: controller stays neutral (legacy Sanity overlay keeps the job)', PCH.every(k => PC.cur[k] === 0) && !PC.st, PC.cur);
   }

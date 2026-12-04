@@ -8,7 +8,7 @@
    sheet[name]?.length===2&&sheet[name].every(frame=>frame.res===4&&frame.width===448&&frame.height===448)));
   ok(key+' resolves all animation frames',Object.values(meta.anims).every(seq=>seq.length&&seq.every(name=>sheet[name])));
  }
- for(const lv of ['errand','breakfast']){
+ for(const lv of ['breakfast']){
   HERO='evan';begin(lv);enter('diner');
   const n=room.npcs.find(n=>n.id==='chuck_at_booth'),b=room.props.find(p=>p.id===n.boothProp);
   ok(lv+': standard booth is an independent solid prop',b&&JSON.stringify(b.m)===JSON.stringify(PROPMAP['empty booth'])&&b.solid);
@@ -26,9 +26,36 @@
   }
   ok(lv+': booth approach remains open',!blocker(jx(580),jz(275),0));
  }
- // The next chapter keeps the approved room and stages the actual conversation.
- const first=L1.rooms.find(r=>r.id==='diner'),next=L2.rooms.find(r=>r.id==='diner');
- ok('both chapters share diner furniture and framing',['size','floor','camera','background','props'].every(k=>JSON.stringify(first[k])===JSON.stringify(next[k])));
+ // Play the integrated scene from its actual proximity trigger, including a skip and all three greetings.
+ for(let branch=0;branch<3;branch++){
+  HERO='evan';begin('errand');enter('diner');dlg=[];keys={};pressed={};hitstop=0;
+  p.x=jx(390);p.z=jz(275);step(1/60);
+  ok('breakfast waits until Evan approaches',!S.cine);
+  p.x=jx(590);step(1/60);
+  ok('approach starts the diner cinematic',LEVEL==='errand'&&S.cine?.id==='sunday_breakfast');
+  const booth=room.props.find(prop=>prop.composite);
+  ok('booth art survives room initialization',booth?.composite.image.naturalWidth>0);
+  let choices=0,black=false,frames=new Set();
+  for(let ticks=0;ticks<1500&&(rk!=='steamworks_train'||S.run);ticks++){
+   if(branch===2&&S.cine&&!S.cine.skipping)cineSkip();
+   if(dlg[0]?.ch&&!S.cine?.block){pressed={pick:Math.min(branch,dlg[0].ch.length-1)};choices++}
+   else pressed={use:1};
+   step(1/60);
+   if(S.cine?.propFrame)frames.add(S.cine.propFrame.index);
+   black ||= PC.fade?.v>=.99;
+  }
+  ok('dialogue choices survive the handoff',choices>=3&&S.flags.diner_breakfast_completed&&S.flags.afternoon_with_chuck_committed);
+  ok('both Brewers arrive on the Steamworks train',rk==='steamworks_train'&&HERO==='evan'&&room.npcs.some(n=>n.id==='chuck_on_train'));
+  ok('fade plays and train checkpoint restores',black&&S.cp.room===rk&&loadGame(readSave())&&rk==='steamworks_train');
+  if(branch!==2)ok('all four new breakfast beats appear',[2,3,4,5].every(i=>frames.has(i)));
+ }
+ const aboard=serialize();
+ ok('completed legacy breakfast save resumes aboard the train',
+   loadGame({...aboard,level:'level2_breakfast'})&&rk==='steamworks_train');
+ ok('save between the final line and the fade resumes aboard the train',
+   loadGame({...aboard,cp:{room:'diner'}})&&rk==='steamworks_train');
+ ok('unfinished legacy breakfast save resumes in the diner',
+   loadGame({...aboard,level:'level2_breakfast',flags:{l1_met_chuck:1}})&&rk==='diner');
  const dt=1/60,advance=()=>{pressed={use:1};step(dt)},choose=i=>{pressed={pick:i};step(dt)};
  for(let branch=0;branch<3;branch++){
   HERO='evan';begin('breakfast');hitstop=0;keys={};pressed={};dlg=[];
