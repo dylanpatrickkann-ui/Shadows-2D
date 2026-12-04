@@ -1,10 +1,11 @@
 {
   "alex": {
     "src": "alex_atlas.png",
-    "cell": 112,
-    "ax": 56,
-    "ay": 108,
-    "cols": 16,
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 8,
     "names": [
       "idle0",
       "idle1",
@@ -41,24 +42,166 @@
       "push3",
       "push4",
       "push5",
-      "push6",
       "ride0",
       "ride1",
       "ride2",
       "ride3",
       "ride4",
       "ride5",
-      "ride6",
       "ollie0",
       "ollie1",
       "ollie2",
       "ollie3",
       "ollie4",
       "ollie5",
-      "interact",
       "talk",
-      "hurt"
-    ]
+      "talk0",
+      "talk1",
+      "talk2",
+      "talk3",
+      "interact",
+      "hurt",
+      "hurt0",
+      "hurt1",
+      "kneel",
+      "cast0",
+      "cast1",
+      "cast2",
+      "cast3",
+      "cast4",
+      "cast5",
+      "carry_walk0",
+      "carry_walk1",
+      "carry_walk2",
+      "carry_walk3",
+      "carry_idle0",
+      "carry_idle1"
+    ],
+    "anims": {
+      "idle": [
+        "idle0",
+        "idle1",
+        "idle2",
+        "idle3",
+        "idle4",
+        "idle5",
+        "idle6"
+      ],
+      "walk": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ],
+      "run": [
+        "run0",
+        "run1",
+        "run2",
+        "run3",
+        "run4",
+        "run5",
+        "run6",
+        "run7"
+      ],
+      "jump": [
+        "jump0",
+        "jump1",
+        "jump2",
+        "jump3"
+      ],
+      "land": [
+        "land0",
+        "land1"
+      ],
+      "push": [
+        "push0",
+        "push1",
+        "push2",
+        "push3",
+        "push4",
+        "push5"
+      ],
+      "ride": [
+        "ride0",
+        "ride1",
+        "ride2",
+        "ride3",
+        "ride4",
+        "ride5"
+      ],
+      "ollie": [
+        "ollie0",
+        "ollie1",
+        "ollie2",
+        "ollie3",
+        "ollie4",
+        "ollie5"
+      ],
+      "talk": [
+        "talk"
+      ],
+      "interact": [
+        "interact"
+      ],
+      "hurt": [
+        "hurt",
+        "hurt0",
+        "hurt1"
+      ],
+      "kneel": [
+        "kneel"
+      ],
+      "cast": [
+        "cast0",
+        "cast1",
+        "cast2",
+        "cast3",
+        "cast4",
+        "cast5"
+      ],
+      "carry_walk": [
+        "carry_walk0",
+        "carry_walk1",
+        "carry_walk2",
+        "carry_walk3"
+      ],
+      "carry_idle": [
+        "carry_idle0",
+        "carry_idle1"
+      ],
+      "gesture": [
+        "talk0",
+        "talk1",
+        "talk2",
+        "talk3"
+      ]
+    },
+    "fps": {
+      "idle": 5,
+      "walk": 8,
+      "run": 11,
+      "jump": 7,
+      "land": 6,
+      "push": 6,
+      "ride": 5,
+      "ollie": 8,
+      "cast": 10,
+      "carry_walk": 6,
+      "carry_idle": 1,
+      "gesture": 1,
+      "hurt": 4
+    },
+    "aliases": {
+      "ollie3": "ollie2 (apex hold; the source has five ollie poses)",
+      "talk": "gesture_a",
+      "interact": "gesture_c (hand forward)"
+    },
+    "outfit": "hoodie",
+    "status": "integrated"
   },
   "evan": {
     "src": "evan_atlas.png",
@@ -2839,6 +2982,7 @@
     "cell": 448,
     "ax": 224,
     "ay": 432,
+    "res": 4,
     "cols": 8,
     "names": [
       "idle0",
@@ -2847,9 +2991,7 @@
       "walk2",
       "walk3",
       "walk4",
-      "walk5",
-      "walk6",
-      "walk7"
+      "walk5"
     ],
     "anims": {
       "idle": [
@@ -2861,16 +3003,15 @@
         "walk2",
         "walk3",
         "walk4",
-        "walk5",
-        "walk6",
-        "walk7"
+        "walk5"
       ]
     },
     "fps": {
       "idle": 1,
-      "walk": 7
+      "walk": 6
     },
-    "res": 4
+    "outfit": "hospital",
+    "status": "integrated"
   },
   "chuck_diner": {
     "src": "chuck_diner_illustrated.png",
@@ -3330,5 +3471,560 @@
       "hurt1"
     ],
     "res": 4
+  },
+  "alex_scenes": {
+    "src": "alex_scenes_atlas.png",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "board_set0",
+      "board_set1",
+      "board_off0",
+      "board_off1",
+      "window0",
+      "window1",
+      "window2",
+      "window3",
+      "window4",
+      "window5",
+      "ladder0",
+      "ladder1",
+      "ladder2",
+      "ladder3",
+      "ladder4",
+      "ladder5",
+      "ladder_alt0",
+      "ladder_alt1",
+      "ladder_alt2",
+      "ladder_alt3",
+      "ladder_alt4",
+      "ladder_alt5",
+      "dump_drop",
+      "dump_lid",
+      "dump_fall",
+      "dump_hands",
+      "dump_peek",
+      "dump_crawl",
+      "dump_step",
+      "dump_brush",
+      "lookback0",
+      "lookback1",
+      "lookback2",
+      "lookback3",
+      "lookback4",
+      "lookback5"
+    ],
+    "anims": {
+      "board_set": [
+        "board_set0",
+        "board_set1"
+      ],
+      "board_off": [
+        "board_off0",
+        "board_off1"
+      ],
+      "window": [
+        "window0",
+        "window1",
+        "window2",
+        "window3",
+        "window4",
+        "window5"
+      ],
+      "ladder": [
+        "ladder0",
+        "ladder1",
+        "ladder2",
+        "ladder3",
+        "ladder4",
+        "ladder5"
+      ],
+      "ladder_alt": [
+        "ladder_alt0",
+        "ladder_alt1",
+        "ladder_alt2",
+        "ladder_alt3",
+        "ladder_alt4",
+        "ladder_alt5"
+      ],
+      "dump_drop": [
+        "dump_drop"
+      ],
+      "dump_lid": [
+        "dump_lid"
+      ],
+      "dump_fall": [
+        "dump_fall"
+      ],
+      "dump_hands": [
+        "dump_hands"
+      ],
+      "dump_peek": [
+        "dump_peek"
+      ],
+      "dump_crawl": [
+        "dump_crawl"
+      ],
+      "dump_step": [
+        "dump_step"
+      ],
+      "dump_brush": [
+        "dump_brush"
+      ],
+      "lookback": [
+        "lookback0",
+        "lookback1",
+        "lookback2",
+        "lookback3",
+        "lookback4",
+        "lookback5"
+      ]
+    },
+    "fps": {
+      "board_set": 5,
+      "board_off": 5,
+      "window": 5,
+      "ladder": 6,
+      "ladder_alt": 6,
+      "lookback": 3
+    },
+    "hold_last": [
+      "board_set",
+      "board_off",
+      "window",
+      "lookback"
+    ],
+    "no_mirror": [
+      "ladder",
+      "ladder_alt"
+    ],
+    "outfit": "hoodie",
+    "status": "integrated"
+  },
+  "alex_tank_top": {
+    "src": "alex_tank_top_atlas.png",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "idle4",
+      "idle5",
+      "idle6",
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7",
+      "run0",
+      "run1",
+      "run2",
+      "run3",
+      "run4",
+      "run5",
+      "run6",
+      "run7",
+      "jump0",
+      "jump1",
+      "jump2",
+      "jump3",
+      "land0",
+      "land1",
+      "push0",
+      "push1",
+      "push2",
+      "push3",
+      "push4",
+      "push5",
+      "ride0",
+      "ride1",
+      "ride2",
+      "ride3",
+      "ride4",
+      "ride5",
+      "ollie0",
+      "ollie1",
+      "ollie2",
+      "ollie3",
+      "ollie4",
+      "ollie5",
+      "talk",
+      "talk0",
+      "talk1",
+      "talk2",
+      "talk3",
+      "talk4",
+      "talk5",
+      "interact",
+      "hurt",
+      "hurt0",
+      "hurt1",
+      "kneel",
+      "cast0",
+      "cast1",
+      "cast2",
+      "cast3",
+      "cast4",
+      "cast5",
+      "stereo0",
+      "stereo1",
+      "stereo2",
+      "stereo3",
+      "stereo4",
+      "stereo5",
+      "aerosol0",
+      "aerosol1",
+      "aerosol2",
+      "aerosol3",
+      "aerosol4",
+      "aerosol5",
+      "bodyspray0",
+      "bodyspray1",
+      "bodyspray2",
+      "bodyspray3",
+      "bodyspray4",
+      "bodyspray5",
+      "dress0",
+      "dress1",
+      "dress2",
+      "dress3",
+      "dress4",
+      "dress5"
+    ],
+    "anims": {
+      "idle": [
+        "idle0",
+        "idle1",
+        "idle2",
+        "idle3",
+        "idle4",
+        "idle5",
+        "idle6"
+      ],
+      "walk": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ],
+      "run": [
+        "run0",
+        "run1",
+        "run2",
+        "run3",
+        "run4",
+        "run5",
+        "run6",
+        "run7"
+      ],
+      "jump": [
+        "jump0",
+        "jump1",
+        "jump2",
+        "jump3"
+      ],
+      "land": [
+        "land0",
+        "land1"
+      ],
+      "push": [
+        "push0",
+        "push1",
+        "push2",
+        "push3",
+        "push4",
+        "push5"
+      ],
+      "ride": [
+        "ride0",
+        "ride1",
+        "ride2",
+        "ride3",
+        "ride4",
+        "ride5"
+      ],
+      "ollie": [
+        "ollie0",
+        "ollie1",
+        "ollie2",
+        "ollie3",
+        "ollie4",
+        "ollie5"
+      ],
+      "talk": [
+        "talk"
+      ],
+      "interact": [
+        "interact"
+      ],
+      "hurt": [
+        "hurt",
+        "hurt0",
+        "hurt1"
+      ],
+      "kneel": [
+        "kneel"
+      ],
+      "cast": [
+        "cast0",
+        "cast1",
+        "cast2",
+        "cast3",
+        "cast4",
+        "cast5"
+      ],
+      "stereo": [
+        "stereo0",
+        "stereo1",
+        "stereo2",
+        "stereo3",
+        "stereo4",
+        "stereo5"
+      ],
+      "aerosol": [
+        "aerosol0",
+        "aerosol1",
+        "aerosol2",
+        "aerosol3",
+        "aerosol4",
+        "aerosol5"
+      ],
+      "bodyspray": [
+        "bodyspray0",
+        "bodyspray1",
+        "bodyspray2",
+        "bodyspray3",
+        "bodyspray4",
+        "bodyspray5"
+      ],
+      "dress": [
+        "dress0",
+        "dress1",
+        "dress2",
+        "dress3",
+        "dress4",
+        "dress5"
+      ],
+      "gesture": [
+        "talk0",
+        "talk1",
+        "talk2",
+        "talk3",
+        "talk4",
+        "talk5"
+      ]
+    },
+    "fps": {
+      "idle": 5,
+      "walk": 8,
+      "run": 11,
+      "jump": 7,
+      "land": 6,
+      "push": 6,
+      "ride": 5,
+      "ollie": 8,
+      "cast": 10,
+      "gesture": 1,
+      "hurt": 4,
+      "stereo": 2.5,
+      "aerosol": 4,
+      "bodyspray": 4,
+      "dress": 4
+    },
+    "hold_last": [
+      "stereo",
+      "aerosol",
+      "bodyspray",
+      "dress"
+    ],
+    "aliases": {
+      "ollie3": "ollie2 (apex hold)",
+      "talk": "talk_0",
+      "interact": "talk_2 (hand forward)"
+    },
+    "outfit": "tank_top",
+    "switch": {
+      "dress": {
+        "frame": 5,
+        "outfit": "hoodie",
+        "note": "frame 5 shows the hoodie on; the hoodie atlas takes over when the dressing action ends"
+      }
+    },
+    "status": "integrated"
+  },
+  "alex_hospital_illustrated": {
+    "src": "alex_hospital_atlas.png",
+    "cell": 640,
+    "ax": 320,
+    "ay": 600,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "sleep",
+      "curl",
+      "sit",
+      "stand",
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7",
+      "loot0",
+      "loot1",
+      "loot2",
+      "loot3"
+    ],
+    "anims": {
+      "sleep": [
+        "sleep"
+      ],
+      "curl": [
+        "curl"
+      ],
+      "sit": [
+        "sit"
+      ],
+      "idle": [
+        "stand"
+      ],
+      "rise": [
+        "curl",
+        "sit",
+        "stand"
+      ],
+      "walk": [
+        "walk0",
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "walk5",
+        "walk6",
+        "walk7"
+      ],
+      "loot": [
+        "loot0",
+        "loot1",
+        "loot2",
+        "loot3"
+      ]
+    },
+    "fps": {
+      "walk": 6,
+      "loot": 2.5,
+      "rise": 1.2
+    },
+    "hold_last": [
+      "loot",
+      "rise"
+    ],
+    "no_shadow": [
+      "sleep",
+      "curl"
+    ],
+    "outfit": "hospital",
+    "status": "integrated"
+  },
+  "alex_study_illustrated": {
+    "src": "alex_study_atlas.png",
+    "cell": 640,
+    "ax": 320,
+    "ay": 600,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "snicker",
+      "vial0",
+      "vial1",
+      "vial2",
+      "vial3",
+      "vial4",
+      "seat0",
+      "seat1",
+      "seat2",
+      "seat3",
+      "slump0",
+      "slump1",
+      "slump2",
+      "slump3",
+      "floor0",
+      "floor1",
+      "floor2"
+    ],
+    "anims": {
+      "idle": [
+        "seat0",
+        "seat0",
+        "seat1"
+      ],
+      "seat": [
+        "seat0",
+        "seat0",
+        "seat1"
+      ],
+      "seat_wait": [
+        "seat2",
+        "seat3"
+      ],
+      "slump": [
+        "slump0",
+        "slump1",
+        "slump2",
+        "slump3"
+      ],
+      "floor": [
+        "floor0",
+        "floor1",
+        "floor2"
+      ],
+      "snicker": [
+        "snicker"
+      ],
+      "vial_inspect": [
+        "vial0"
+      ],
+      "vial_drink": [
+        "vial1",
+        "vial2"
+      ],
+      "vial_after": [
+        "vial3",
+        "vial4"
+      ]
+    },
+    "fps": {
+      "idle": 0.7,
+      "seat": 0.7,
+      "seat_wait": 0.5,
+      "slump": 1.6,
+      "floor": 0.6,
+      "vial_drink": 1.4,
+      "vial_after": 0.8
+    },
+    "hold_last": [
+      "slump",
+      "vial_drink",
+      "vial_after"
+    ],
+    "outfit": "hoodie",
+    "status": "integrated"
   }
 }

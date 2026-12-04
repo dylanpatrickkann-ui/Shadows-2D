@@ -143,8 +143,32 @@ class Engine:
                 self.META[ch] = dict(spec, cell=A['cell'], ax=A['ax'], ay=A['ay'])
                 out['NSH:' + ch] = {'file': f, 'meta': A}
         for name in ('EVX', 'CHK'):
+            m = re.search(r'const ' + name + r"=loadAtlas\(META\.(\w+),'@asset:([^']+)'\)", c)
+            if m:                                  # atlas_meta entry (EVX: evan_attacks)
+                out[name] = {'file': m.group(2), 'meta': M[m.group(1)]}
+                continue
             m = _need(re.search(r'const ' + name + r"=loadAtlas\((\{.*?\}),'@asset:([^']+)'\)", c), name)
             out[name] = {'file': m.group(2), 'meta': jslit.parse(m.group(1))}
+        # Level 5 companion Alex plays the hero hoodie frames (engine: NSH.alex_companion=SPR.alex)
+        if 'SPR:alex' in out and 'alex_companion' in (M.get('level5_cast') or {}).get('chars', {}) and M['alex'].get('anims'):
+            A = M['alex']
+            self.META['alex_companion'] = dict(M['level5_cast']['chars']['alex_companion'], cell=A['cell'], ax=A['ax'], ay=A['ay'],
+                                               anims=dict(idle=A['anims']['idle'], walk=A['anims']['walk'], talk=['talk0'], interact=['interact']),
+                                               fps=dict(idle=5, walk=10, talk=1))
+            out['NSH:alex_companion'] = out['SPR:alex']
+        # Lazily loaded sheets (LAZY_SHEETS: Alex's outfits, scene actions and illustrated NPC replacements)
+        lazy = re.search(r'const LAZY_SHEETS=\{(.*?)\};', c, re.S)
+        for k, mk, f, rest in re.findall(r"(\w+):\{meta:'(\w+)',src:'@asset:([^']+)',([^}]*)\}", lazy.group(1) if lazy else ''):
+            if mk not in M:
+                continue
+            into = re.search(r"into:'(\w+)'", rest).group(1)
+            merge = re.search(r"merge:'(\w+)'", rest)
+            repl = re.search(r"replaces:'(\w+)'", rest)
+            if into == 'NSH' and repl:
+                out['NSH:' + repl.group(1)] = {'file': f, 'meta': M[mk]}
+                self.META[repl.group(1)] = M[mk]
+            elif not merge:
+                out['SPR:' + k] = {'file': f, 'meta': M[mk]}
         return out
 
     # ---------- images ----------

@@ -51,7 +51,7 @@
 
   // 02 gear: hoodie and board are flags, never items
   const inv0 = S.inv.length;
-  press('take_hoodie'); press('take_board'); press('take_board'); tick(5);
+  press('take_hoodie'); settle(); press('take_board'); press('take_board'); tick(5);
   ok('hoodie and board collected once, no duplicate items', S.flags.l4_hoodie_collected && S.flags.l4_board_collected && S.inv.length === inv0, S.inv);
   ok('board prop removed, chair shows the plain state', !cond(room.props.find(q => q.id === 'board').cond) && propSprite(room.props.find(q => q.id === 'chair')) === 'chair_hoodie_plain', null);
   said.length = 0; press('window_darcy'); tick(3);
@@ -68,7 +68,8 @@
   // 04 Darcy's doorway
   ok('Darcy\'s door leads to her room', useDoor('to_darcy_room') && rk === 'darcy_bedroom', rk);
   { const d = npc('darcy_room'), f = META.darcy, a = SPR.alex.idle0[0];
-    const hgt = c => { const g = c.getContext('2d').getImageData(0, 0, 112, 112).data; let y0 = 112, y1 = 0; for (let y = 0; y < 112; y++) for (let x = 0; x < 112; x++) if (g[(y * 112 + x) * 4 + 3]) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return [y0, y1]; };
+    // logical rows (an atlas with res > 1 holds res canvas px per logical px; Alex's illustrated atlas is res 4)
+    const hgt = c => { const r = c.res || 1, n = c.width, g = c.getContext('2d').getImageData(0, 0, n, n).data; let y0 = n, y1 = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (g[(y * n + x) * 4 + 3] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return [Math.floor(y0 / r), Math.floor(y1 / r)]; };
     const dh = hgt(NSH.darcy.idle0[0]), ah = hgt(a);
     ok('Darcy is present at the mirror with the dress animation', shown('darcy_room') && d.anim === 'dresses', d && d.anim);
     ok('Darcy is a little taller than Alex (69-72 vs 66) and shares his feet line', dh[1] - dh[0] + 1 >= 69 && dh[1] - dh[0] + 1 <= 72 && dh[1] === ah[1], { darcy: dh, alex: ah });
@@ -185,7 +186,8 @@
   { enter('opening_street'); const g = T('guilt_beat'); Object.assign(p, { x: jx(g.area.x) - 70, z: 50, y: 0, vx: 300, vz: 0, on: true, board: true, face: 1, hurtT: 0 });
     pressed.jump = 1; keys = { right: true, jump: true }; let startedAir = false;
     for (let i = 0; i < 60; i++) { step(DT); if (S.run && !p.on) startedAir = true; if (p.on && i > 5) break; } keys = {};
-    let faced = false, stopped = false; for (let i = 0; i < 2000; i++) { step(DT); if (dlg.length) tick(); if (S.run && S.run.cur && S.run.cur.wait && p.face < 0) { faced = true; stopped = Math.hypot(p.vx, p.vz) < 1; } if (S.flags.l4_guilt_scene_complete && !S.run) break; }
+    // approved quiet look-back (2026-12-03 art): Alex stays on the board facing the road and turns his head back toward home
+    let faced = false, stopped = false; for (let i = 0; i < 2000; i++) { step(DT); if (dlg.length) tick(); if (S.run && S.run.cur && S.run.cur.wait && p.pose && p.pose.n === 'lookback') { faced = true; stopped = Math.hypot(p.vx, p.vz) < 1; } if (S.flags.l4_guilt_scene_complete && !S.run) break; }
     ok('guilt beat never starts mid-ollie (waits for landing)', !startedAir, null);
     ok('quiet stretch: coasts to a stop, looks back, then resumes on the board with control back', faced && stopped && S.flags.l4_guilt_scene_complete && p.board && p.face > 0 && !S.run, { faced, stopped, board: p.board });
     const sv = readSave(); ok('checkpoint after the guilt beat; reload returns control', sv && sv.cp && sv.cp.room === 'opening_street', sv && sv.cp);

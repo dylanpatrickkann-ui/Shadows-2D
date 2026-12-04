@@ -24,6 +24,15 @@ reference-only and superseded boards in `art/reference/level5_reference_only/`. 
 soft alpha), `glow` (bright art on black, soft alpha); derive op `relabel` (replace generated board text). Character art
 lifecycle register: `art/character_art_registry.json`.
 
+Alex illustrated package (2026-12-03 handoff, AlexImages.zip): originals and the archive in
+`art/source/alex_illustrated_2026-12-03/`; manifest `requests/alex_illustrated.json` (every source rect, per-sheet scale
+calibration, anchor family, runtime mapping); `python tools/build_alex_illustrated.py` writes `sheets/alex_illustrated/`
+(full-resolution transparent crops, `frames.json`, contact sheets, animation previews) and the runtime atlases
+`alex_atlas` (hoodie hero, replaces the legacy 112 px sheet), `alex_scenes` (Level 4 story actions), `alex_tank_top`,
+`alex_hospital`, `alex_study` and the paired `evan_alex_hospital`, all density 4. In-game review captures:
+`python tools/preview_alex_illustrated.py` (after `tools/build_prototype.py`). Portraits: `requests/alex_portraits.json`.
+Record: `design/levels/alex_illustrated_handoff/INTEGRATION.md`.
+
 ## Naming
 - Source: `art/source/<YYYY-MM-DD>_<request_id>_v<N>.png` (keep every version; never overwrite)
 - Sheets: `art/sheets/<id>.png` + `<id>.json`
@@ -41,6 +50,7 @@ lifecycle register: `art/character_art_registry.json`.
 ## Engine sizes
 - Character cell 112×112 (feet x56 y108) in the old atlases; new sheets 128 px cells, feet y120.
 - On screen: Evan ~68 px, Alex ~66 px, NPCs ~62–64 px. Haven env/kit atlases are native size (scale 1).
+- Illustrated heroes (Evan, Alex, Chuck): 448 px cells at density 4 (`res: 4`) = the same 112 logical cell, feet at (56,108).
 
 Rose / Blue Rose (2026-11-29): originals in `art/source/rose_blue_rose/<category>/` + `PROVENANCE.json`. Rose hero atlas:
 `requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png` (multi-board, `border` matte, per-board scale; frame report and

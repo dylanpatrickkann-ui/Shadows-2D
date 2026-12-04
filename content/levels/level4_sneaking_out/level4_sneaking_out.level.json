@@ -18,6 +18,31 @@
    "powers",
    "board",
    "dash"
+  ],
+  "appearance": [
+   {
+    "character": "alex",
+    "if": {
+     "not_flag": "l4_hoodie_collected"
+    },
+    "outfit": "tank_top",
+    "notes": "Bedroom at night: the approved tank-top outfit until Alex pulls on the charcoal hoodie (take_hoodie)."
+   },
+   {
+    "character": "alex",
+    "if": {
+     "all": [
+      {
+       "flag": "l4_board_collected"
+      },
+      {
+       "not_flag": "l4_skate_started"
+      }
+     ]
+    },
+    "carry": "board",
+    "notes": "Board under the arm while walking until the board goes down in the alley."
+   }
   ]
  },
  "rooms": [
@@ -450,7 +475,7 @@
      "states": [
       {
        "if": {
-        "flag": "l4_hoodie_collected"
+        "flag": "l4_hoodie_taken"
        },
        "sprite": "chair_hoodie_plain"
       }
@@ -599,15 +624,18 @@
        "script": [
         {
          "walk_to": {
-          "x": 70.91,
-          "y": 209.09
+          "x": 82.5,
+          "y": 216.59
          }
         },
         {
-         "face": "right"
+         "face": "left"
         },
         {
-         "pose": "interact"
+         "pose": {
+          "name": "stereo",
+          "once": true
+         }
         },
         {
          "say": "l4_stereo_diagnosis"
@@ -618,7 +646,7 @@
        ]
       }
      ],
-     "notes": "Scene 01: diagnosis (no repair minigame)."
+     "notes": "Scene 01: diagnosis (no repair minigame). Alex sits on the desk chair (approved capacitor-inspection sheet, alex_tank_top stereo0-5; no chair is baked into the art)."
     },
     {
      "id": "lamp_a",
@@ -805,7 +833,13 @@
          "face": "right"
         },
         {
-         "pose": "interact"
+         "pose": {
+          "name": "bodyspray",
+          "once": true
+         }
+        },
+        {
+         "wait": 0.5
         },
         {
          "set_flag": "l4_darcy_at_door"
@@ -864,16 +898,41 @@
      },
      "effects": [
       {
-       "set_flag": "l4_hoodie_collected"
-      },
-      {
-       "bark": {
-        "speaker": "alex",
-        "text": "Can't go out like this."
-       }
+       "script": [
+        {
+         "walk_to": {
+          "x": 85.91,
+          "y": 218.64
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "set_flag": "l4_hoodie_taken"
+        },
+        {
+         "pose": {
+          "name": "dress",
+          "once": true
+         }
+        },
+        {
+         "wait": 1.5
+        },
+        {
+         "set_flag": "l4_hoodie_collected"
+        },
+        {
+         "bark": {
+          "speaker": "alex",
+          "text": "Can't go out like this."
+         }
+        }
+       ]
       }
      ],
-     "notes": "Outfit/chair state only; the live atlas is the canonical hoodied Alex."
+     "notes": "Tank-top Alex pulls on the charcoal hoodie (alex_tank_top dress0-5); the flag switches player.appearance to the hoodie atlas when the dressing ends."
     },
     {
      "id": "look_posters",
@@ -1124,10 +1183,16 @@
          }
         },
         {
-         "pose": "interact"
+         "face": "left"
         },
         {
-         "wait": 0.3
+         "pose": {
+          "name": "window",
+          "once": true
+         }
+        },
+        {
+         "wait": 1.0
         },
         {
          "set_flag": "l4_bedroom_escaped"
@@ -2289,7 +2354,7 @@
           "y": 198.18,
           "h": 31.36,
           "t": 1.3,
-          "pose": "jump0"
+          "pose": "ladder"
          }
         },
         {
@@ -2305,8 +2370,14 @@
           "h": 27.27,
           "t": 0.25,
           "ease": "fall",
-          "pose": "jump3"
+          "pose": "dump_drop"
          }
+        },
+        {
+         "pose": "dump_lid"
+        },
+        {
+         "wait": 0.2
         },
         {
          "set_flag": "l4_dumpster_collapsed"
@@ -2324,7 +2395,7 @@
           "h": 0,
           "t": 0.22,
           "ease": "fall",
-          "pose": "hurt"
+          "pose": "dump_fall"
          }
         },
         {
@@ -2334,10 +2405,19 @@
          }
         },
         {
-         "pose": "land0"
+         "hide_below": null
+        },
+        {
+         "pose": "dump_hands"
         },
         {
          "wait": 0.8
+        },
+        {
+         "pose": "dump_peek"
+        },
+        {
+         "wait": 0.6
         },
         {
          "move_to": {
@@ -2346,11 +2426,8 @@
           "h": 20.45,
           "t": 0.7,
           "ease": "out",
-          "pose": "interact"
+          "pose": "dump_crawl"
          }
-        },
-        {
-         "hide_below": null
         },
         {
          "move_to": {
@@ -2359,11 +2436,8 @@
           "h": 0,
           "t": 0.35,
           "ease": "fall",
-          "pose": "jump3"
+          "pose": "dump_step"
          }
-        },
-        {
-         "pose": "land0"
         },
         {
          "wait": 0.4
@@ -2378,7 +2452,7 @@
          }
         },
         {
-         "pose": "interact"
+         "pose": "dump_brush"
         },
         {
          "set_flag": "l4_dumpster_sequence_complete"
@@ -2398,7 +2472,7 @@
        ]
       }
      ],
-     "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item."
+     "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face); it clips the fall into the dumpster. The hands-on-rim and peek poses are drawn only above the lid (no clip). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item. Poses: approved back-view ladder descent and the eight-pose dumpster mishap (alex_scenes atlas, tools/build_alex_illustrated.py)."
     },
     {
      "id": "look_dumpster_after",
@@ -3626,13 +3700,13 @@
          }
         },
         {
-         "board": "off"
+         "face": "right"
         },
         {
-         "face": "left"
-        },
-        {
-         "pose": "idle0"
+         "pose": {
+          "name": "lookback",
+          "once": true
+         }
         },
         {
          "wait": 1.4
@@ -3644,13 +3718,7 @@
          }
         },
         {
-         "wait": 0.5
-        },
-        {
-         "face": "right"
-        },
-        {
-         "board": "on"
+         "wait": 0.6
         },
         {
          "set_flag": "l4_guilt_scene_complete"
@@ -3664,7 +3732,7 @@
        ]
       }
      ],
-     "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). Look-back uses the live idle frame facing home."
+     "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). The approved quiet look-back: Alex stays on the board, looks back toward home and pushes off (alex_scenes lookback0-5)."
     },
     {
      "id": "meet_evan_marker",

@@ -42,10 +42,10 @@
   // state swaps keep size and anchor; lighting follows the lamp flag
   {
     const snap = id => { const f = fr(id), b = propBase(P(id)); return [f.w, f.h, Math.round(b.x), Math.round(b.y)].join(); };
-    const s0 = ['window', 'chair'].map(snap); S.flags.l4_bedroom_window_open = 1; S.flags.l4_hoodie_collected = 1;
+    const s0 = ['window', 'chair'].map(snap); S.flags.l4_bedroom_window_open = 1; S.flags.l4_hoodie_taken = 1;   // the chair goes plain when Alex picks the hoodie up (start of dressing)
     const s1 = ['window', 'chair'].map(snap), spr = ['window', 'chair'].map(id => propSprite(P(id)));
     ok('window and chair states swap sprites without moving', String(s0) === String(s1) && spr[0] === 'bedroom_window_open' && spr[1] === 'chair_hoodie_plain', { s0, s1, spr });
-    delete S.flags.l4_bedroom_window_open; delete S.flags.l4_hoodie_collected;
+    delete S.flags.l4_bedroom_window_open; delete S.flags.l4_hoodie_taken;
     const door0 = HF('bedroom_door_closed'), door1 = HF('bedroom_door_open');
     ok('door open/closed share one canvas', door0.w === door1.w && door0.h === door1.h, [door0, door1]);
     const L = room.lightCfg.sources[0], lamp = P('desk_lamp'), lb = propBase(lamp);

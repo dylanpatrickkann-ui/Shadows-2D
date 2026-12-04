@@ -35,7 +35,7 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Extraction manifest: `art/requests/haven_illustrated_cast.json`; regenerate with `python tools/build_haven_illustrated.py`. Six characters, 52 compatible atlas slots: Evan 15, Alex 21, four street civilians 4 each.
 - Outputs: `art/sheets/haven_illustrated/`; independent atlases use density4 with a112 logical cell and feet at56,108. Existing render resolution stays1920×1088; authored character heights stay68/66 logical pixels for Evan/Alex.
 - Review: `python tools/preview_haven_illustrated.py` produces the matched diner-street video, PNG, and a self-contained HTML reviewer; archived room still in `design/levels/haven_illustrated_review/`. This is staged animation review with frozen scenery.
-- Next work: complete Evan's missing talk, run, jump/land, cast, sketch and actions; complete Alex's run, jump/land, skateboard and actions; review special outfits/scene poses and other named Haven characters. New street NPCs currently cover idle and talk; locomotion is deferred until needed.
+- Next work: complete Evan's missing talk, run, jump/land, cast, sketch and actions; review other named Haven characters. Alex: done by the December 3 Alex handoff below (the recoloured Early Haven board supersedes this package's Alex sheet). New street NPCs currently cover idle and talk; locomotion is deferred until needed.
 - Activate atlas + metadata together only after required coverage is present. Keep legacy sheets as rollback sources; do not fill missing poses by stretching unrelated frames.
 - Checks: content validator passes; source byte/hash preservation, frame bounds, transparent alpha and logical-size checks pass. No production engine source or active atlas metadata changed.
 
@@ -70,6 +70,14 @@ Copy this block under Pending:
 - Integration commit / checks:
 
 ## Completed
+
+### Alex illustrated handoff (AlexImages.zip)
+
+- Status: integrated (this change; commit recorded at merge). Record: `design/levels/alex_illustrated_handoff/INTEGRATION.md`.
+- 35 approved boards → hoodie hero atlas, Level 4 scene actions, tank-top outfit, hospital NPC, Level 5 vial beat, paired hospital walk and 24 portraits; `python tools/build_alex_illustrated.py`.
+- Checks: validator OK; regression harness shows only the three failures an untouched checkout already has; in-game review captures in `art/sheets/alex_illustrated/review/`.
+- Open: board not visible in the window/ladder/dumpster boards; tee vs tank top in the bedroom action boards; no illustrated looting or attack frames.
+
 
 ### Rose hospital disguise and records props
 

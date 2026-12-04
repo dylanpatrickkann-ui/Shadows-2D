@@ -147,23 +147,24 @@ fe = {"id": "fire_escape", "name": "Fire escape", "style": {"d": "kit", "grid": 
    {"id": "climb_down", "on": "interact", "once": False, "area": area(158, 0, 186, 22), "if": ALL(F("l4_bedroom_escaped"), NF("l4_dumpster_sequence_complete")),
     "effects": [{"script": [
       {"walk_to": {"x": J(178), "y": FY(12)}}, {"face": "left"},
-      {"move_to": {"x": J(178), "y": FY(12), "h": J(46), "t": 1.3, "pose": "jump0"}},
+      {"move_to": {"x": J(178), "y": FY(12), "h": J(46), "t": 1.3, "pose": "ladder"}},
       {"bark": {"speaker": "alex", "text": "Okay. Easy. Just drop."}},
-      {"move_to": {"x": J(178), "y": FY(16), "h": J(40), "t": .25, "ease": "fall", "pose": "jump3"}},
+      {"move_to": {"x": J(178), "y": FY(16), "h": J(40), "t": .25, "ease": "fall", "pose": "dump_drop"}},
+      {"pose": "dump_lid"}, {"wait": .2},
       {"set_flag": "l4_dumpster_collapsed"},
       {"hide_below": {"prop": "story_dumpster", "h": J(48)}},
-      {"move_to": {"x": J(178), "y": FY(16), "h": 0, "t": .22, "ease": "fall", "pose": "hurt"}},
+      {"move_to": {"x": J(178), "y": FY(16), "h": 0, "t": .22, "ease": "fall", "pose": "dump_fall"}},
       {"bark": {"speaker": "alex", "text": "Fuck!"}},
-      {"pose": "land0"}, {"wait": .8},
-      {"move_to": {"x": J(184), "y": FY(30), "h": J(30), "t": .7, "ease": "out", "pose": "interact"}},
       {"hide_below": None},
-      {"move_to": {"x": J(194), "y": FY(40), "h": 0, "t": .35, "ease": "fall", "pose": "jump3"}},
-      {"pose": "land0"}, {"wait": .4}, {"face": "right"},
+      {"pose": "dump_hands"}, {"wait": .8}, {"pose": "dump_peek"}, {"wait": .6},
+      {"move_to": {"x": J(184), "y": FY(30), "h": J(30), "t": .7, "ease": "out", "pose": "dump_crawl"}},
+      {"move_to": {"x": J(194), "y": FY(40), "h": 0, "t": .35, "ease": "fall", "pose": "dump_step"}},
+      {"wait": .4}, {"face": "right"},
       {"bark": {"speaker": "alex", "text": "Of course. Trash goes in the trash can."}},
-      {"pose": "interact"}, {"set_flag": "l4_dumpster_sequence_complete"},
+      {"pose": "dump_brush"}, {"set_flag": "l4_dumpster_sequence_complete"},
       {"bark": {"speaker": "alex", "text": "Good luck covering that up with bodyspray. Man..."}},
       {"checkpoint": True}, {"objective": "Head down the alley."}]}],
-    "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item."},
+    "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face); it clips the fall into the dumpster. The hands-on-rim and peek poses are drawn only above the lid (no clip). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item. Poses: approved back-view ladder descent and the eight-pose dumpster mishap (alex_scenes atlas, tools/build_alex_illustrated.py)."},
    look("look_dumpster_after", (146, 30, 210, 46), "Yeah. That's staying like that.", **{"if": F("l4_dumpster_sequence_complete")})],
  "notes": "Short descent: window -> landing -> ladder -> scripted drop onto the story dumpster. Structure colliders are separate from the platform/rail art."}
 
@@ -255,11 +256,11 @@ st = segment("opening_street", "Street corner", [3, 1], 960, [
   [{"id": "guilt_beat", "on": "enter", "once": True, "grounded": True, "area": area(X(560), 0, X(760), D), "if": NF("l4_guilt_scene_complete"), "effects": [{"script": [
       {"bark": {"speaker": "alex", "text": "Help her tomorrow. Make it up to her."}},
       {"bark": {"speaker": "alex", "text": "Not like last time."}},
-      {"coast_stop": {"brake": J(260)}}, {"board": "off"}, {"face": "left"}, {"pose": "idle0"}, {"wait": 1.4},
-      {"bark": {"speaker": "alex", "text": "Yeah. This'll be different."}}, {"wait": .5},
-      {"face": "right"}, {"board": "on"}, {"set_flag": "l4_guilt_scene_complete"}, {"checkpoint": True},
+      {"coast_stop": {"brake": J(260)}}, {"face": "right"}, {"pose": {"name": "lookback", "once": True}}, {"wait": 1.4},
+      {"bark": {"speaker": "alex", "text": "Yeah. This'll be different."}}, {"wait": .6},
+      {"set_flag": "l4_guilt_scene_complete"}, {"checkpoint": True},
       {"objective": "Meet Evan."}]}],
-    "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). Look-back uses the live idle frame facing home."},
+    "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). The approved quiet look-back: Alex stays on the board, looks back toward home and pushes off (alex_scenes lookback0-5)."},
    {"id": "meet_evan_marker", "on": "enter", "once": True, "area": area(X(930), 0, Wt, D), "if": F("l4_guilt_scene_complete"),
     "effects": [{"end_level": True}], "notes": "Temporary end marker: the Evan meeting is not authored yet."}],
   {"from_service": at(30, 50)},
@@ -278,7 +279,12 @@ def main():
                     "asks Darcy to cover for him, escapes down the fire escape (and into a dumpster) and skates off to meet Evan.")
     L["goal"] = "Look at the stereo on your desk."
     L["player"] = {"party": ["alex"], "start_room": "alex_bedroom", "start_spawn": "start", "goal_room": "opening_street",
-                   "disabled": ["attack", "powers", "board", "dash"]}
+                   "disabled": ["attack", "powers", "board", "dash"],
+                   "appearance": [
+                       {"character": "alex", "if": NF("l4_hoodie_collected"), "outfit": "tank_top",
+                        "notes": "Bedroom at night: the approved tank-top outfit until Alex pulls on the charcoal hoodie (take_hoodie)."},
+                       {"character": "alex", "if": ALL(F("l4_board_collected"), NF("l4_skate_started")), "carry": "board",
+                        "notes": "Board under the arm while walking until the board goes down in the alley."}]}
     L["end"] = {"title": "Level 4: traversal test complete",
                 "text": "Alex slipped out, survived the dumpster and skated toward Evan. The meeting with Evan isn't authored yet (temporary end marker)."}
     L["notes"] = ("Design: design/levels/level4_handoff/ (supersedes design/levels/level4_sneaking_out.md where they differ) and design/levels/level4_bedroom/. "

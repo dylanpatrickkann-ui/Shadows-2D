@@ -1931,6 +1931,12 @@ class Renderer:
         R = self.room
         if R.heroSprite and self.E.has_frame('SPR:' + R.heroSprite, 'idle0'):
             return R.heroSprite
+        for rule in (self.L.get('player') or {}).get('appearance') or []:   # engine heroLook(): first matching outfit rule
+            if rule.get('character', self.HERO) == self.HERO and 'outfit' in rule and self.cond(rule.get('if')):
+                key = self.HERO + '_' + rule['outfit'] if rule['outfit'] else self.HERO
+                if self.E.has_frame('SPR:' + key, 'idle0'):
+                    return key
+                break
         if self.HERO == 'rose' and R.heroOutfit == 'rose_hospital' and self.E.has_frame('SPR:rose_hospital', 'idle0'):
             return 'rose_hospital'
         return self.HERO
