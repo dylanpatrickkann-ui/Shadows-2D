@@ -2049,6 +2049,10 @@
     "from_district": {
      "x": 80,
      "y": 275
+    },
+    "near_booth": {
+     "x": 600,
+     "y": 275
     }
    },
    "background": [
@@ -2968,7 +2972,14 @@
       "w": 116,
       "h": 16
      },
-     "depth_offset": -1
+     "depth_offset": -1,
+     "composite": {
+      "image": "art/atlases/prototype/diner_breakfast.webp",
+      "columns": 3,
+      "rows": 2,
+      "width": 76,
+      "height": 65
+     }
     }
    ],
    "npcs": [
@@ -3167,7 +3178,7 @@
      "kind": "door"
     }
    ],
-   "notes": "Arrival version of the same furnished diner as Level 2. Chuck uses his approved full seated poses in the standard red booth. Clear aisle and unchanged arrival trigger; camera follows at 2x. No breakfast dialogue here. Diner furnishing pass: three red booths, six counter stools, seated commuters, coffee sideboard, pastries, coat hooks and brass sconces. Main walking aisle at y=260–310 and Chuck's approach remain clear; identical furnishings in both chapter versions. Busy breakfast pass: six booths, two additional furnished tables, five more seated customers; continuous aisle near y=270 and route to Chuck remain open. Chuck uses the same red booth asset as the other booths; his approved seated frames are drawn behind its table front with boots visible.",
+   "notes": "Chuck waits in the red booth. The clear aisle in front of him starts Sunday breakfast.",
    "triggers": [
     {
      "id": "l1_reach_booth",
@@ -3177,17 +3188,639 @@
       "w": 130,
       "h": 60
      },
-     "once": true,
+     "once": false,
      "effects": [
       {
        "set_flag": "l1_met_chuck"
       },
       {
-       "end_level": "level2_breakfast"
+       "cinematic": "sunday_breakfast"
       }
      ],
-     "notes": "Level 1 ends at Chuck's booth; Level 2 opens the authored breakfast scene (diner_sunday_breakfast) at its arrival node."
+     "notes": "Approaching the booth starts the conversation.",
+     "if": {
+      "not_flag": "diner_breakfast_completed"
+     }
     }
+   ],
+   "disabled": [
+    "attack",
+    "dash",
+    "board",
+    "powers"
+   ]
+  },
+  {
+   "id": "steamworks_train",
+   "name": "Air-train to the Steamworks",
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     1
+    ]
+   },
+   "size": {
+    "w": 334.09,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 220.0
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 106.82,
+     "w": 334.09,
+     "h": 114.54
+    },
+    "outside_fill": "#07060c",
+    "notes": "Engine px: 490 wide, wall 100 + ceiling 22, floor depth 44. Follow camera, 3x like Level 4."
+   },
+   "background_motion": {
+    "speed": 260,
+    "in_dialogue": "move",
+    "camera_anchor_x": 167.05,
+    "masks": {
+     "windows": [
+      {
+       "x": 40.91,
+       "y": 166.82,
+       "w": 53.18,
+       "h": 30.68
+      },
+      {
+       "x": 132.95,
+       "y": 166.82,
+       "w": 53.18,
+       "h": 30.68
+      },
+      {
+       "x": 255.68,
+       "y": 166.82,
+       "w": 53.18,
+       "h": 30.68
+      }
+     ]
+    },
+    "notes": "One shared phase behind all three windows. Train and actors stay put; only the scenery moves. Travel factors: sky 0, far .09, mid .30, near .65, trackside 1.0 (outline values, provisional)."
+   },
+   "lighting": {
+    "ambient": "#8a7f8e",
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 2.73
+      },
+      "radius": 61.36,
+      "color": "#ffd9a0",
+      "intensity": 0.7,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "tr_lamp_0"
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 2.73
+      },
+      "radius": 61.36,
+      "color": "#ffd9a0",
+      "intensity": 0.7,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "tr_lamp_1"
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 2.73
+      },
+      "radius": 61.36,
+      "color": "#ffd9a0",
+      "intensity": 0.7,
+      "falloff": "smooth",
+      "glow": 0.3,
+      "prop": "tr_lamp_2"
+     },
+     {
+      "id": "info_glow",
+      "at": {
+       "x": 216.14,
+       "y": 191.36,
+       "h": 65.45
+      },
+      "radius": 27.27,
+      "color": "#8fe0ff",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "notes": "door display: modest cyan spill"
+     }
+    ],
+    "notes": "Night car: warm Deco lamps between windows, dim ambient; windows show the moving night city (no baked scenery)."
+   },
+   "spawns": {
+    "start": {
+     "x": 293.18,
+     "y": 207.73
+    }
+   },
+   "background": [
+    {
+     "sprite": "train_end_section",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_wall_window",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_pillar",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 97.5,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_wall_window",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 120.0,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_door_interior",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 189.55,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_wall_window",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 242.73,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_pillar",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 312.27,
+      "y": 190.0
+     }
+    },
+    {
+     "sprite": "train_ceiling",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 106.82
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "train_floor",
+     "atlas": "level5_kit_atlas",
+     "floor": true
+    },
+    {
+     "sprite": "px_sky_night",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 166.82
+     },
+     "motion": {
+      "id": "sky",
+      "mask": "windows",
+      "travel_factor": 0,
+      "camera_factor": 0.9
+     }
+    },
+    {
+     "sprite": "airship_distant_a",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 145.0
+     },
+     "motion": {
+      "id": "airships_far",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0.8,
+      "velocity": {
+       "x": -3,
+       "y": 0
+      },
+      "gap": 300
+     }
+    },
+    {
+     "sprite": "px_city_distant",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 175.0
+     },
+     "motion": {
+      "id": "far_city",
+      "mask": "windows",
+      "travel_factor": 0.09,
+      "camera_factor": 0.6
+     }
+    },
+    {
+     "sprite": "px_industrial_distant",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.36
+     },
+     "motion": {
+      "id": "far_industrial",
+      "mask": "windows",
+      "travel_factor": 0.14,
+      "camera_factor": 0.55,
+      "gap": 520,
+      "initial_phase": 180
+     }
+    },
+    {
+     "sprite": "airship_passenger",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 142.27
+     },
+     "motion": {
+      "id": "airships_near",
+      "mask": "windows",
+      "travel_factor": 0.08,
+      "camera_factor": 0.5,
+      "velocity": {
+       "x": -6,
+       "y": 0
+      },
+      "gap": 620,
+      "initial_phase": 90
+     }
+    },
+    {
+     "sprite": "px_city_mid",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 180.45
+     },
+     "motion": {
+      "id": "mid_city",
+      "mask": "windows",
+      "travel_factor": 0.3,
+      "camera_factor": 0.35
+     }
+    },
+    {
+     "sprite": "px_city_near",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 185.91
+     },
+     "motion": {
+      "id": "near_city",
+      "mask": "windows",
+      "travel_factor": 0.65,
+      "camera_factor": 0.15
+     }
+    },
+    {
+     "sprite": "px_transit_near",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "motion": {
+      "id": "trackside",
+      "mask": "windows",
+      "travel_factor": 1.0,
+      "camera_factor": 0
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "tr_lamp_0",
+     "sprite": "train_lamp",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 109.09,
+      "y": 147.73
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_lamp_1",
+     "sprite": "train_lamp",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 182.73,
+      "y": 147.73
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_lamp_2",
+     "sprite": "train_lamp",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 323.18,
+      "y": 147.73
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_info_display",
+     "sprite": "train_info_display",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 216.14,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_poster",
+     "sprite": "train_poster",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 108.41,
+      "y": 169.55
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_utility",
+     "sprite": "train_utility_panel",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 13.64,
+      "y": 162.73
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_banner",
+     "sprite": "train_banner",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 323.18,
+      "y": 166.82
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_0",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 47.73,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_1",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 75.0,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_2",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 139.77,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_3",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 167.05,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_4",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 262.5,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_strap_5",
+     "sprite": "train_strap",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 289.77,
+      "y": 119.09
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_bench_a",
+     "sprite": "train_bench_long",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 62.73,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 40.91,
+      "y": 190.0,
+      "w": 43.64,
+      "h": 4.09
+     },
+     "height": 9.55
+    },
+    {
+     "id": "tr_bench_b",
+     "sprite": "train_bench_long",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 154.77,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 132.95,
+      "y": 190.0,
+      "w": 43.64,
+      "h": 4.09
+     },
+     "height": 9.55
+    },
+    {
+     "id": "tr_bench_c",
+     "sprite": "train_bench_long",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 277.5,
+      "y": 194.09
+     },
+     "solid": true,
+     "footprint": {
+      "x": 255.68,
+      "y": 190.0,
+      "w": 43.64,
+      "h": 4.09
+     },
+     "height": 9.55
+    },
+    {
+     "id": "tr_pole_a",
+     "sprite": "train_pole",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 109.09,
+      "y": 210.45
+     },
+     "solid": false
+    },
+    {
+     "id": "tr_pole_b",
+     "sprite": "train_pole",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 231.82,
+      "y": 210.45
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "commuter_reading",
+     "character": "commuter_c",
+     "name": "Passenger",
+     "pos": {
+      "x": 55.91,
+      "y": 194.77
+     },
+     "facing": "right",
+     "anim": "read"
+    },
+    {
+     "id": "commuter_phone",
+     "character": "commuter_a",
+     "name": "Passenger",
+     "pos": {
+      "x": 70.91,
+      "y": 194.77
+     },
+     "facing": "right"
+    },
+    {
+     "id": "commuter_suit",
+     "character": "commuter_d",
+     "name": "Passenger",
+     "pos": {
+      "x": 40.91,
+      "y": 194.77
+     },
+     "facing": "right",
+     "anim": "rest"
+    },
+    {
+     "id": "chuck_on_train",
+     "character": "chuck",
+     "name": "Chuck",
+     "anim": "idle",
+     "facing": "left",
+     "pos": {
+      "x": 313,
+      "y": 205
+     },
+     "barks": [
+      "Our stop’s coming up."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "continue_after_steamworks",
+     "on": "interact",
+     "label": "Continue to the next chapter",
+     "area": {
+      "x": 198,
+      "y": 190,
+      "w": 37,
+      "h": 22
+     },
+     "effects": [
+      {
+       "end_level": "level3_arkham_park"
+      }
+     ]
+    }
+   ],
+   "exits": [],
+   "notes": "Sunday afternoon with Dad. The city moves past the windows.",
+   "disabled": [
+    "attack",
+    "dash",
+    "board",
+    "powers"
    ]
   }
  ],

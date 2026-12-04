@@ -1,0 +1,152 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "sunday_breakfast",
+ "title": "Sunday breakfast with Dad",
+ "room": "diner",
+ "dialogue": "diner_sunday_breakfast",
+ "actors": {},
+ "portraits": false,
+ "intro": [
+  {
+   "shot": {
+    "x": 635,
+    "y": 255,
+    "h": 48,
+    "zoom": 4.4,
+    "frame_y": 0.37,
+    "move": 0.65,
+    "wait": true
+   }
+  }
+ ],
+ "cues": {
+  "night": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 1,
+     "includes_hero": true
+    }
+   }
+  ],
+  "night__2": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 2,
+     "includes_hero": true
+    }
+   }
+  ],
+  "order": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 3,
+     "includes_hero": true
+    }
+   }
+  ],
+  "reflection": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 1,
+     "includes_hero": true
+    }
+   }
+  ],
+  "drinking_question": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 2,
+     "includes_hero": true
+    }
+   }
+  ],
+  "afternoon": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 1,
+     "includes_hero": true
+    }
+   }
+  ],
+  "breakfast__3#3": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 4,
+     "includes_hero": true
+    }
+   },
+   {
+    "hold": 0.65
+   }
+  ],
+  "breakfast_finish": [
+   {
+    "prop_frame": {
+     "id": "diner_chuck_standard_booth",
+     "index": 5,
+     "includes_hero": true
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "effects": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "l2_departed"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1
+     }
+    },
+    {
+     "wait": 0.05
+    },
+    {
+     "go": {
+      "room": "steamworks_train",
+      "spawn": "start"
+     }
+    },
+    {
+     "objective": "Ride to the Steamworks with Dad."
+    },
+    {
+     "checkpoint": true
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 1.1
+     }
+    },
+    {
+     "wait": 1.1
+    }
+   ]
+  }
+ ]
+}

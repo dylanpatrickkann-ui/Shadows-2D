@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture the playable Level 2 breakfast, advancing its authored dialogue."""
+"""Capture the playable diner breakfast, advancing its authored dialogue."""
 import base64
 import json
 import os
@@ -11,21 +11,20 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "art/sheets/level2_diner"
 INIT = """
-window.requestAnimationFrame=()=>0;window.__images=[];
-const Original=window.Image;
-window.Image=class extends Original{constructor(...args){super(...args);window.__images.push(this)}};
+window.requestAnimationFrame=()=>0;
 let seed=12345;Math.random=()=>((seed=(seed*1103515245+12345)%2147483648)/2147483648);
 """
 SETUP = """(()=>{
- HERO='evan';begin('breakfast');MENU.screen=null;dlg=[];keys={};pressed={};
+ HERO='evan';begin('errand');enter('diner');MENU.screen=null;dlg=[];keys={};pressed={};
  Object.assign(p,{x:jx(580),z:jz(275),y:0,vx:0,vz:0,on:true});step(1/60);
  const advance=()=>{pressed={use:1};step(1/60)};
- let guard=0;while(dlg.length&&!dlg[0].ch&&guard++<30)advance();
+ let guard=0;while(!dlg[0]?.ch&&guard++<150)advance();
  if(dlg[0]?.ch?.length!==3)throw Error('Missing breakfast greeting choices');
  pressed={pick:1};step(1/60);guard=0;
- while(dlg.length&&!activeHeroSeat()&&guard++<30)advance();
- if(!activeHeroSeat())throw Error('Breakfast did not reach the approved seating');
- return {level:LEVEL,room:rk,line:dlg[0].s,seated:!!activeHeroSeat(),walkable:!blocker(p.x,p.z,0)};
+ while(dlg.length&&dlg[0].node!=='night'&&guard++<30)advance();
+ step(1/60);
+ if(!S.cine?.propFrame?.includes_hero)throw Error('Breakfast did not reach the approved seating');
+ return {level:LEVEL,room:rk,line:dlg[0].s,seated:p.hidden,walkable:!blocker(p.x,p.z,0)};
 })()"""
 
 
@@ -52,13 +51,7 @@ def main():
             page.goto("http://diner.test/", wait_until="load")
             page.wait_for_function("typeof window.__ev==='function'")
             checks = page.evaluate("s=>window.__ev(s)", SETUP)
-            page.evaluate("""async()=>{
-              let count=-1;
-              while(count!==window.__images.length){
-                count=window.__images.length;
-                await Promise.all(window.__images.map(image=>image.decode()));
-              }
-            }""")
+            page.evaluate("""()=>window.__ev('Promise.all([PIM,...ENVIMG(),room.props.find(p=>p.composite).composite.image].map(image=>image.decode()))').then(()=>true)""")
             data = page.evaluate("s=>window.__ev(s)", "t=.01;draw();cv.toDataURL('image/png')")
             (OUT / "breakfast.png").write_bytes(base64.b64decode(data.split(",", 1)[1]))
             if errors or not checks["walkable"]:
@@ -69,12 +62,12 @@ def main():
               "renderer": "Playable engine; authored greeting advanced to the night node; no sprite overrides."}
     (OUT / "render_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (OUT / "README.md").write_text(
-        "# Level 2: Breakfast with Dad\n\n"
+        "# Breakfast with Dad\n\n"
         "The approved diner and opposite booth seats in the playable breakfast conversation.\n"
         "Regenerate after building the game with `python tools/render_breakfast_diner.py`.\n"
         "The capture advances the real greeting dialogue and uses the gameplay renderer.\n",
         encoding="utf-8")
-    print("OK: live Level 2 breakfast rendered with Evan seated opposite Chuck")
+    print("OK: live diner breakfast rendered with Evan seated opposite Chuck")
 
 
 if __name__ == "__main__":
