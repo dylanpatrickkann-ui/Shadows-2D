@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -15,14 +15,14 @@
       }
     },
     "alex": {
-      "path": "art/source/haven_illustrated_2026-12-03/alex_idle_walk_talk_v1.png",
-      "sha256": "5a68f8a802cced0afa725f871ed4ce171b99b4a4d23bb93922732d7648e8463e",
+      "path": "art/source/alex_illustrated_2026-12-03/early_haven_alex_sprite_sheet.png",
+      "sha256": "59403566a6568a6f3f29ad90497317ef2cc9e1d995657d2396dc4f206c2b8585",
       "approved": "2026-12-03",
-      "note": "Author-approved illustrated Haven reference. Earlier pixel reference retained for costume identity and older production variants.",
+      "note": "Approved hoodie base board of the December 3 handoff (default street outfit). Detail/rendering reference: the upgraded Evan sheet (art/source/Evan_Brewer_Master.png).",
       "previous_reference": {
-        "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
-        "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c",
-        "note": "identical bytes to the handoff reference copy; not re-archived"
+        "path": "art/source/haven_illustrated_2026-12-03/alex_idle_walk_talk_v1.png",
+        "sha256": "5a68f8a802cced0afa725f871ed4ce171b99b4a4d23bb93922732d7648e8463e",
+        "note": "Author-approved illustrated Haven reference. Earlier pixel reference retained for costume identity and older production variants."
       }
     },
     "sadem": {
@@ -177,7 +177,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author: Alex seated and collapse candidates accepted for Alpha only",
-      "review_notes": "Only seated (4), collapse-seated (4) and floor (3) frames extracted; dark-haired Evan, effects, labels and dossier not extracted.",
+      "review_notes": "Only seated (4), collapse-seated (4) and floor (3) frames extracted; dark-haired Evan, effects, labels and dossier not extracted. 2026-12-03: seat/slump/floor cells are carried into alex_study_atlas.png unchanged (upscaled to density 4) beside the new illustrated vial frames; still provisional.",
       "visual_debt": [
         "Seated frames include a dark wooden chair; the empty chair revealed after the fall is the grey study chair",
         "Board resolution: small source frames upscaled ~1.5x (softer pixels than the live atlas)",
@@ -191,7 +191,7 @@
       "id": "alex_companion",
       "character_id": "alex",
       "outfit": "pre-Awakening street",
-      "package": "companion NPC (copies of live alex_atlas idle/walk/talk cells)",
+      "package": "companion NPC: plays the illustrated hoodie hero frames (alex_atlas) with its own anims/fps",
       "status": "integrated",
       "canonical_reference": {
         "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
@@ -200,7 +200,7 @@
       },
       "candidate_source": {
         "path": "art/atlases/prototype/alex_atlas.png",
-        "note": "live atlas cells copied unchanged"
+        "note": "live illustrated hoodie atlas (tools/build_alex_illustrated.py); the engine maps alex_companion onto SPR.alex"
       },
       "normalized_outputs": {
         "atlas": "art/atlases/prototype/level5_cast_atlas.png",
@@ -234,7 +234,8 @@
         "Lethargic board-carry pose missing (handoff requested; not available)"
       ],
       "integration_commit": "pending (this change)",
-      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested",
+      "runtime_status": "level5_the_study companion NPC; legacy alex_companion__* cells remain in level5_cast_atlas but are no longer drawn"
     },
     {
       "id": "sadem_base",
@@ -1614,7 +1615,7 @@
       "package": "Legacy hospital extraction and unchanged Alex and Rose NPC sources. Evan and paired poses are supplied by evan_brewer_master.",
       "status": "integrated",
       "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-      "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite).",
+      "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite). 2026-12-03: the corridor/stairwell paired hero sprite now comes from the approved six-pose support sheet (record evan_alex_hospital_support_v2); the subject-room Alex NPC from alex_hospital_illustrated_v1.",
       "candidate_sources": [
         {
           "path": "art/source/hospital_escape/source_sheet/evans_hospital_waking_sprite_sheet.png",
@@ -1844,7 +1845,7 @@
       "character_id": "alex",
       "outfit": "pre-Awakening street",
       "package": "illustrated locomotion and conversation",
-      "status": "frame_approved",
+      "status": "superseded",
       "canonical_reference": {
         "path": "art/source/Alex Conant Pixel Sprite Sheet.webp",
         "sha256": "82be98026aedbbca362c124c3ab4055a59cc838e7d6e8bc290d8ce4b8a7d1f4c"
@@ -1888,12 +1889,13 @@
       "active_revision": null,
       "previous_active_revision": null,
       "approval": "2026-12-03 author: Way better. Upload. following illustrated Evan scene approval and matched cast sheet review.",
-      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package.",
+      "review_notes": "Approved source/frame family; uploaded for integration. Independent four-density atlases preserve existing logical size. Production atlases are not replaced by this partial animation package. Superseded 2026-12-03 by the warmer charcoal-hoodie revision of the same 16-pose board (early_haven_alex_sprite_sheet.png) in the approved Alex handoff.",
       "visual_debt": [
         "Complete remaining hero animation families before production activation."
       ],
       "integration_commit": null,
-      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending."
+      "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending.",
+      "superseded_by": "alex_illustrated_v2_hoodie"
     },
     {
       "id": "district_mira_illustrated_haven_v1",
@@ -2290,6 +2292,637 @@
       },
       "approval": "Approved illustrated master and frame assignment supplied by the author.",
       "test_status": "Verified source, keyed edges on light and dark backgrounds, logical scale, and prototype scene checks."
+    },
+    {
+      "id": "alex_illustrated_v2_hoodie",
+      "outfit": "worn charcoal hoodie, approved beanie, jeans and sneakers (default street outfit)",
+      "package": "hero locomotion, gestures, jump/land, skateboard push/ride/ollie, living-shadow cast, hurt/kneel, board carry; Level 4 story actions (window, ladder, dumpster mishap, look-back, board set/pick-up); seated vial beat",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/early_haven_alex_sprite_sheet.png",
+          "sha256": "59403566a6568a6f3f29ad90497317ef2cc9e1d995657d2396dc4f206c2b8585",
+          "original_filename": "Early Haven Alex sprite sheet.png",
+          "source_dimensions": [
+            1254,
+            1254
+          ],
+          "visible_poses": 16
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/eight_frame_alex_hoodie_run.png",
+          "sha256": "eef8dcf7bb7804ba297a48539ac5f4bc762e80ac276b94e91841ddcded5430d1",
+          "original_filename": "Eight-frame Alex hoodie run.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_hoodie_jump_cycle.png",
+          "sha256": "2e02f65df7f9f7649c99d6d875faa85853078a57036dbe54fa52b58b84040a8f",
+          "original_filename": "Alex’s six-frame hoodie jump cycle.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/six_frame_skateboard_push_sequence.png",
+          "sha256": "e04847d889494819aa874486e39f6b7ed6e980321abd8160fce1874f53e8b011",
+          "original_filename": "Six-frame skateboard push sequence.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/six_frame_hoodie_skateboard_motion_sheet.png",
+          "sha256": "3659455e5c5fa5aec74e952382e93338b36946a6e38b17539c833f5409496eef",
+          "original_filename": "Six-frame hoodie skateboard motion sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_charcoal_pullover_ollie.png",
+          "sha256": "63298b070c5844d70385c76ae8cb597585c75ef0a2e15282c009c5ceff87eb19",
+          "original_filename": "Alex’s Charcoal Pullover Ollie.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 5
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_hoodie_shadow_sheet.png",
+          "sha256": "6449cb8ce656afd7b17ccb15765499168790229d68f4cc139742cf5a85c0e01b",
+          "original_filename": "Alex's six-frame hoodie shadow sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_three_hoodie_sprites.png",
+          "sha256": "106627e902496a2f9952b2a83dd16bb6f9d42711ab216a80cbfcd64e51dce6dd",
+          "original_filename": "Alex’s Three Hoodie Sprites.png",
+          "source_dimensions": [
+            2172,
+            724
+          ],
+          "visible_poses": 3
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_skateboard_carry_and_ride_sprite_sheet.png",
+          "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1",
+          "original_filename": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+          "source_dimensions": [
+            1448,
+            1086
+          ],
+          "visible_poses": 12
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_fire_escape_climb.png",
+          "sha256": "6ac7ba709dfc13407b0e6fdedd1acdcd2f34f368f7b316fb2380f23a19ae6703",
+          "original_filename": "Alex's fire escape climb.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_descends_the_fire_escape.png",
+          "sha256": "40a54222ac15822370f5f404f2585234933af0ec7c36dbc4d874a69bd2036c6a",
+          "original_filename": "Alex descends the fire escape.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/mirrored_climber_pose_sheet.png",
+          "sha256": "6345547bbc0e32a9f3dfe8a27d1f007159dca88c953c5c63addfb75ead66a32b",
+          "original_filename": "Mirrored climber pose sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_fire_escape_dumpster_mishap.png",
+          "sha256": "2f6ae24e3c4d50ee572962c1dc9ee4ddf34415c98e5047ebde8de830fc3c64c5",
+          "original_filename": "Alex's Fire Escape Dumpster Mishap.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_quiet_look_back_skate_sequence.png",
+          "sha256": "26937797755140679e6d3fcd044403d54319afdbd1040ca526a6dd8d66931117",
+          "original_filename": "Alex’s quiet look-back skate sequence.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_ichor_sample_sprite_sheet.png",
+          "sha256": "8d02e94e1155bcc24c11a8f085fe90ab686d5744920b4df15edf36ef3ed307ff",
+          "original_filename": "Alex's Ichor Sample Sprite Sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        }
+      ],
+      "normalized_outputs": {
+        "full_crops": "art/sheets/alex_illustrated/full/hoodie/",
+        "frames": "art/sheets/alex_illustrated/frames.json",
+        "contact": "art/sheets/alex_illustrated/contact_hoodie.png",
+        "hero_atlas": "art/atlases/prototype/alex_atlas.png",
+        "scene_atlas": "art/atlases/prototype/alex_scenes_atlas.png",
+        "study_atlas": "art/atlases/prototype/alex_study_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#alex,alex_scenes,alex_study_illustrated"
+      },
+      "active_revision": "alex_illustrated_v2_hoodie",
+      "previous_active_revision": "alex_atlas legacy 112 px pixel sheet",
+      "frame_status": "verified: alpha on light/dark grounds, scale against the standing reference, anchors, cell bounds, previews",
+      "runtime_status": "integrated: prologue_party, level4_sneaking_out (after the dressing beat), test levels; Level 5 companion and study NPC",
+      "visual_debt": [
+        "The window-climb and ladder/dumpster boards draw no skateboard: the carried board is not visible during those beats.",
+        "Window climb is performed in front of the bedroom window (the sill is not under his hands); the scripted fade covers the exit.",
+        "Ollie sheet has five poses: ollie3 reuses ollie2 as the apex hold.",
+        "Hoodie run, ollie, hurt and seated frames have no standing pose on their boards; their scale is a documented pose factor or head-size match."
+      ],
+      "character_id": "alex",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved higher-detail designs (\"Alex Conant - approved art handoff for Claude\")",
+        "scope": "35 unique boards in AlexImages.zip; routine slicing, masking, alignment, naming, wiring and verification pre-approved"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "source_manifest": "art/requests/alex_illustrated.json",
+      "builder": "tools/build_alex_illustrated.py",
+      "archive": {
+        "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+        "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+        "duplicate_aliases": [
+          {
+            "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+            "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+            "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+          },
+          {
+            "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+            "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+            "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+          },
+          {
+            "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+            "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+            "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+          },
+          {
+            "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+            "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+            "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+          }
+        ]
+      },
+      "integration_commit": null
+    },
+    {
+      "id": "alex_illustrated_v2_tank_top",
+      "outfit": "tank top (separate approved outfit); bedroom action boards draw a dark short-sleeved tee",
+      "package": "idle, walk, run (neutral expression), jump/land, push/ride/ollie, cast, hurt/kneel, six talk gestures; capacitor inspection, aerosol, Sword bodyspray gag, dressing into the hoodie",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/tank_top_alex_seven_frame_idle_loop.png",
+          "sha256": "3019e13c7ae15d418372d613e66ab527acac4a33b8cedd7cdb0c9fa95fbfa519",
+          "original_filename": "Tank-top Alex seven-frame idle loop.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 7
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_tank_top_walk_cycle.png",
+          "sha256": "6188fbba48ca5bb60e2421ddaae1bf335e9267d5e3ea3f0631103bf7f8a1e1cc",
+          "original_filename": "Alex’s tank-top walk cycle.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_eight_frame_run_sheet_neutral_expression.png",
+          "sha256": "4d783f181e61b85f8a83ab9a49256fcee74ed32dd77df8acb98aa309d94daaec",
+          "original_filename": "Alex's Eight-Frame Run Sheet, Neutral Expression.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/tank_top_alex_jump_cycle_sheet.png",
+          "sha256": "67a0c728e6c9561c05f6ac9f53bb7ccad68b73b6b6e0ce3509e9156698d9e024",
+          "original_filename": "Tank-Top Alex Jump Cycle Sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_skateboard_push.png",
+          "sha256": "6460186ad0cd3aef3190b9ab93b3918aa334f7c13f34034f662bbd385f8ee52b",
+          "original_filename": "Alex's six-frame skateboard push.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_skate_ride_loop.png",
+          "sha256": "60a9cb1a5b7ea4e0c2d8e003373a650d3ce6b83c06db8a1bb889aa2f80b4cd9f",
+          "original_filename": "Alex’s six-frame skate ride loop.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_five_frame_ollie_sprite_sheet.png",
+          "sha256": "1beb0942f8bdc1f7559b010f4e6196212a6be8d131f1fc6838240ce38480f2eb",
+          "original_filename": "Alex’s Five-Frame Ollie Sprite Sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 5
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_living_shadow_casting_sheet.png",
+          "sha256": "5aca189c152708237294ea9280182040f57073b98410292553f54e5d9ee71b8b",
+          "original_filename": "Alex's Living Shadow Casting Sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_hurt_poses_and_kneeling_interaction.png",
+          "sha256": "8d29ef0788d13d34f2136031afdd0a6a48cefcfe9149bcc52086577fc5645097",
+          "original_filename": "Alex’s hurt poses and kneeling interaction.png",
+          "source_dimensions": [
+            2172,
+            724
+          ],
+          "visible_poses": 3
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_conant_six_pose_talk_sheet.png",
+          "sha256": "ca1c601391b5b48f260302bfbb45a6626b78a667af885ea7677da792fb19399f",
+          "original_filename": "Alex Conant six-pose talk sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_inspects_a_broken_capacitor.png",
+          "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9",
+          "original_filename": "Alex Inspects a Broken Capacitor.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_aerosol_can_sheet.png",
+          "sha256": "f1a0fcbf84fa794bc2a7ca41998de34db90b54ebea0d677c5d5f72f1ba11cd72",
+          "original_filename": "Alex’s six-frame aerosol can sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/six_frame_sword_bodyspray_mishap.png",
+          "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53",
+          "original_filename": "Six-frame sword bodyspray mishap.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_pulls_on_his_charcoal_hoodie.png",
+          "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b",
+          "original_filename": "Alex pulls on his charcoal hoodie.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        }
+      ],
+      "superseded_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/early_haven_alex_eight_frame_run.png",
+          "sha256": "155d726cb4160c3ac408e3931d73dd31cc9f7299931dd76d3b6b7630bab35389",
+          "original_filename": "Early Haven Alex Eight-Frame Run.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8,
+          "superseded_by": "art/source/alex_illustrated_2026-12-03/alexs_eight_frame_run_sheet_neutral_expression.png",
+          "note": "retained as superseded reference; extracted for review, not packed"
+        }
+      ],
+      "normalized_outputs": {
+        "full_crops": "art/sheets/alex_illustrated/full/tank_top/",
+        "contact": "art/sheets/alex_illustrated/contact_tank_top.png",
+        "atlas": "art/atlases/prototype/alex_tank_top_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#alex_tank_top"
+      },
+      "active_revision": "alex_illustrated_v2_tank_top",
+      "previous_active_revision": null,
+      "runtime_status": "level4_sneaking_out bedroom (player.appearance until l4_hoodie_collected): stereo diagnosis, Sword bodyspray interruption, dressing",
+      "visual_debt": [
+        "Capacitor, aerosol, bodyspray and dressing boards show a dark tee, not the tank top; between those actions the tank-top idle/walk is shown.",
+        "The aerosol board is extracted and packed but not scripted (the bodyspray board plays the spray beat)."
+      ],
+      "character_id": "alex",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved higher-detail designs (\"Alex Conant - approved art handoff for Claude\")",
+        "scope": "35 unique boards in AlexImages.zip; routine slicing, masking, alignment, naming, wiring and verification pre-approved"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "source_manifest": "art/requests/alex_illustrated.json",
+      "builder": "tools/build_alex_illustrated.py",
+      "archive": {
+        "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+        "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+        "duplicate_aliases": [
+          {
+            "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+            "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+            "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+          },
+          {
+            "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+            "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+            "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+          },
+          {
+            "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+            "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+            "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+          },
+          {
+            "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+            "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+            "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+          }
+        ]
+      },
+      "integration_commit": null
+    },
+    {
+      "id": "alex_hospital_illustrated_v1",
+      "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
+      "package": "floor/curl/sit/stand poses and the eight-pose unsteady walk for the subject-room NPC",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_four_hospital_awakening_poses.png",
+          "sha256": "295c4bfa3beb4f62c0ed86c37b7a1da64d1b95d5fa3d6db3768153a51012f981",
+          "original_filename": "Alex's Four Hospital Awakening Poses.png",
+          "source_dimensions": [
+            2172,
+            724
+          ],
+          "visible_poses": 4
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_first_unsteady_hospital_walk.png",
+          "sha256": "c58522886eaf52df40a18338fe2a094ed76eefc04d7dc9ddbc676e80f53b2d13",
+          "original_filename": "Alex’s First Unsteady Hospital Walk.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "visible_poses": 8
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/alex_hospital_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#alex_hospital_illustrated",
+        "contact": "art/sheets/alex_illustrated/contact_hospital.png"
+      },
+      "runtime_status": "hospital_awakening subject room: replaces the cast actor alex_hospital (sleep, curl, idle, walk); loot0-3 carried over from the legacy cast cells",
+      "visual_debt": [
+        "No approved illustrated cabinet-looting frames: loot keeps the legacy pixel cells (visibly lower detail).",
+        "sit and rise anims are available but no script plays them (the wake-up is staged with paired Evan poses)."
+      ],
+      "character_id": "alex",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved higher-detail designs (\"Alex Conant - approved art handoff for Claude\")",
+        "scope": "35 unique boards in AlexImages.zip; routine slicing, masking, alignment, naming, wiring and verification pre-approved"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "source_manifest": "art/requests/alex_illustrated.json",
+      "builder": "tools/build_alex_illustrated.py",
+      "archive": {
+        "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+        "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+        "duplicate_aliases": [
+          {
+            "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+            "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+            "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+          },
+          {
+            "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+            "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+            "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+          },
+          {
+            "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+            "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+            "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+          },
+          {
+            "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+            "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+            "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+          }
+        ]
+      },
+      "integration_commit": null
+    },
+    {
+      "id": "evan_alex_hospital_support_v2",
+      "character_id_pair": [
+        "evan",
+        "alex"
+      ],
+      "outfit": "hospital clothes",
+      "package": "paired hero sprite: Evan supports a hazy, weak Alex (one composite actor, one transform)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/evan_helps_alex_walk_in_the_hospital.png",
+          "sha256": "879337a2bb25d46b9e04755e5294877563e41ca38acf1060a5df65cbe87dcf67",
+          "original_filename": "Evan Helps Alex Walk in the Hospital.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#evan_alex_hospital"
+      },
+      "previous_active_revision": "evan_brewer_master hospital_player (idle + eight-frame walk)",
+      "runtime_status": "hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps",
+      "visual_debt": [
+        "The six-pose cycle starts on a feet-together standing pose, so the walk has a brief settle each loop."
+      ],
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved higher-detail designs (\"Alex Conant - approved art handoff for Claude\")",
+        "scope": "35 unique boards in AlexImages.zip; routine slicing, masking, alignment, naming, wiring and verification pre-approved"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "source_manifest": "art/requests/alex_illustrated.json",
+      "builder": "tools/build_alex_illustrated.py",
+      "archive": {
+        "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+        "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+        "duplicate_aliases": [
+          {
+            "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+            "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+            "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+          },
+          {
+            "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+            "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+            "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+          },
+          {
+            "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+            "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+            "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+          },
+          {
+            "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+            "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+            "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+          }
+        ]
+      },
+      "integration_commit": null
+    },
+    {
+      "id": "alex_portraits_v2",
+      "outfit": "hoodie (default) and tank top (outfit variants)",
+      "package": "24 dialogue portraits",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alexs_worn_charcoal_hoodie_portraits.png",
+          "sha256": "e911b77ac9591f5035e026b4d20446c7184786507668fff658d84d61023b3dcf",
+          "source_dimensions": [
+            1448,
+            1086
+          ]
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_conants_twelve_dialogue_portraits.png",
+          "sha256": "c902352b59670d9607cb7420eb1919b1fd3b64281190f9d0223adfdca9dfcee5",
+          "source_dimensions": [
+            1448,
+            1086
+          ]
+        }
+      ],
+      "normalized_outputs": {
+        "library": "art/sheets/alex/portraits/",
+        "request": "art/requests/alex_portraits.json",
+        "atlas": "art/atlases/prototype/portraits_atlas.png"
+      },
+      "previous_active_revision": "art/reference/evan_alex_portraits_v4.png crops",
+      "runtime_status": "12 hoodie ids keep the existing expression names (hurt explicit-only); 12 tank_top_* ids are shown only while Alex wears the tank top",
+      "character_id": "alex",
+      "approval": {
+        "date": "2026-12-03",
+        "decision": "Approved higher-detail designs (\"Alex Conant - approved art handoff for Claude\")",
+        "scope": "35 unique boards in AlexImages.zip; routine slicing, masking, alignment, naming, wiring and verification pre-approved"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "source_manifest": "art/requests/alex_illustrated.json",
+      "builder": "tools/build_alex_illustrated.py",
+      "archive": {
+        "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+        "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+        "duplicate_aliases": [
+          {
+            "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+            "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+            "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+          },
+          {
+            "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+            "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+            "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+          },
+          {
+            "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+            "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+            "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+          },
+          {
+            "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+            "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+            "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+          }
+        ]
+      },
+      "integration_commit": null
     }
   ],
   "scene_animation_debt": [
@@ -2300,7 +2933,7 @@
     },
     {
       "scene": "level5_the_study",
-      "missing": "Alex lethargic idle and board-under-arm carry (live idle frames; board only in narration)",
+      "missing": "Alex lethargic idle; board-under-arm carry frames now exist (alex_atlas carry_walk/carry_idle) but Level 5 does not use them yet",
       "fallback": "narrator stage direction / existing pose"
     },
     {
@@ -2335,8 +2968,8 @@
     },
     {
       "scene": "level5_the_study",
-      "missing": "Alex snicker; Alex drinking the vial (no Alex hold/drink frames)",
-      "fallback": "narrator stage direction / existing pose"
+      "missing": "(resolved 2026-12-03) Alex snicker and vial inspect/drink/after now play from the approved ichor sample sheet",
+      "fallback": "alex_study_illustrated snicker / vial_* anims"
     },
     {
       "scene": "level5_the_study",

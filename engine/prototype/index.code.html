@@ -96,7 +96,7 @@ setCanvasLogical(W,H);
 const sy=(z,y)=>FT+z-y;                     // oblique projection: depth goes down-screen, height goes up
 const DRN='@asset:art/atlases/prototype/drone.png';
 const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
-const CELL=META.alex.cell,AX=META.alex.ax,AY=META.alex.ay;
+const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),AY=META.alex.ay/(META.alex.res||1);   // logical 112 cell, feet 56,108 (hero atlases may be denser: res)
 // "res" atlases (render-scale.md): cells hold res atlas px per logical px. After loading, m.cell/ax/ay are logical (atlas
 // size kept in m.acell) and each frame canvas carries .res, so every 3-argument drawImage of it lands at logical size.
 function loadAtlas(m,src,out={},skip){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs}const ac=m.acell||m.cell;const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=ac;c.height=ac;if(rs>1)c.res=rs;const g=c.getContext('2d');if(f<0){g.translate(ac,0);g.scale(-1,1)}g.drawImage(im,k*ac,r*ac,ac,ac,0,0,ac,ac);return c})})};im.src=src;return out}
@@ -119,6 +119,23 @@ if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atl
 if(META.emera)SPR.emera=loadAtlas(META.emera,'@asset:art/atlases/prototype/emera_atlas.png');
 if(META.evan_alex_hospital)SPR.evan_alex_hospital=loadAtlas(META.evan_alex_hospital,'@asset:art/atlases/prototype/evan_alex_hospital_atlas.png');
 if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:art/sheets/prologue_rooftop/rooftop_cine_atlas.png','@asset:art/atlases/prototype/rooftop_cine_evan_illustrated.png');
+// Alex's illustrated package (tools/build_alex_illustrated.py, art/requests/alex_illustrated.json). The hoodie atlas is the
+// default hero sheet above; the tank-top outfit, the Level 4 scene actions and the illustrated NPC sheets that replace the
+// cast's hospital and study Alex load when a level that uses them starts (into: hero sheets SPR / NPC sheets NSH; merge:
+// frames join an existing sheet; replaces: the cast actor whose META/NSH entries switch over together once requested).
+const LAZY_SHEETS={
+  alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
+  alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
+  alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
+  alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']}};
+function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
+  if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge]);else SPR[k]=loadAtlas(m,L.src);return}
+  NSH[L.replaces]=loadAtlas(m,L.src);META[L.replaces]=m}
+const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
+// Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
+function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
+  if(A)for(const r of A)if((!r.character||r.character===HERO)&&cond(r.if)){if(r.outfit!==undefined&&o.outfit===undefined)o.outfit=r.outfit;if(r.carry!==undefined&&o.carry===undefined)o.carry=r.carry}
+  return o}
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
@@ -130,6 +147,10 @@ if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
 // are additive scene poses for the controlled hero (script "pose": anim name); the hero atlases stay untouched.
 if(META.level5_cast){const A=META.level5_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/level5_cast_atlas.png','@asset:art/atlases/prototype/level5_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// Level 5 companion Alex plays the hero hoodie frames (the cast copy held the legacy pixel cells); same logical anchor.
+if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH.alex_companion=SPR.alex;
+  META.alex_companion={...META.level5_cast.chars.alex_companion,anims:{idle:META.alex.anims.idle,walk:META.alex.anims.walk,talk:['talk0','talk0','talk1','talk2','talk2','talk3'],interact:['interact']},
+    fps:{idle:5,walk:10,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
@@ -2406,7 +2427,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
-  else if(k==='board'){p.board=v===true||v==='on';if(p.board)S.dis.delete('board')}
+  else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
   else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)
   else if(k==='sparks'){const n=v.n||6,sp=v.spread||.35,x=jx(v.x),z=jz(v.y),y=(v.h||0)*K;   // small contact sparks (presentation only)
@@ -3254,6 +3275,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
+for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
 const LEVEL_BY_ID={prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
@@ -3292,6 +3314,8 @@ function reset(carry){
   S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
   if(!carry&&LV.hero)HERO=LV.hero;
   if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
+  if(HERO==='alex')ensureSheet('alex_scenes');for(const r of LV.appearance||[])if(r.outfit)ensureSheet((r.character||HERO)+'_'+r.outfit);
+  for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
@@ -4176,7 +4200,7 @@ function step(dt){
   if(pressed.switch)switchChar();
   updAttack(dt);updCast(dt);updAssists(dt);
   if(pressed.board&&HERO==='alex'&&room.skate&&!p.board&&(!p.on||p.hurtT>0))pressed.board=false;  // remount only grounded and recovered
-  if(pressed.board&&HERO==='alex'){p.board=!p.board;if(room.skate&&p.board){p.sk=null;S.wiped=false}toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
+  if(pressed.board&&HERO==='alex'){p.board=!p.board;p.boardFx={n:p.board?'board_set':'board_off',t0:t};if(room.skate&&p.board){p.sk=null;S.wiped=false}toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
   let ax=S.run?S.run.ax:R-L,az=S.run?S.run.az:Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
   const SK=room.skate&&p.board?room.skate:null; // skate rooms: board keeps momentum (JSON px/s values, scaled by K)
   let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
@@ -4415,7 +4439,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
   ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
-function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
+function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
+  {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&!room.painting.lighting&&room.lightCfg;
   if(!lighting)return;
@@ -4447,26 +4472,40 @@ function drawHero(){if(p.hidden||room.hideHero)return;const seat=activeHeroSeat(
   const scale=room.heroScale??1;if(scale===1)return drawHeroUnscaled();
   ctx.save();ctx.translate(p.x,sy(p.z,p.y));ctx.scale(scale,scale);ctx.translate(-(p.x),-(sy(p.z,p.y)));
   try{return drawHeroUnscaled()}finally{ctx.restore()}}
+// Alex's talk poses are selectable gestures: one per dialogue line (stable for the line), not a looping cycle.
+function lineGesture(d,c){const s=String(d.s||'');let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%c}
+const noMirror=(sheet,n)=>((META[sheet]||{}).no_mirror||[]).includes(n)||(HERO==='alex'&&((META.alex_scenes||{}).no_mirror||[]).includes(n));
+// Scripted Alex poses: a single named frame, or <anim>0..n at the fps of the sheet (or the scene-action atlas), stopping on the
+// last frame for "once" steps and hold_last anims (story actions such as the dressing, dumpster and look-back beats).
+function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=frameCount(SS,P.n),A=META[sheet]||{},B=META.alex_scenes||{};
+  const fp=(A.fps||{})[P.n]||(B.fps||{})[P.n]||7,hold=P.once||(A.hold_last||[]).includes(P.n)||(B.hold_last||[]).includes(P.n),i=Math.floor(P.t*fp);
+  return P.n+(hold?Math.min(i,c-1):i%c)}
 function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {const HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
-  if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*7)%7);else n='ride'+(Math.floor(t*5)%7)}
-  else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%7);else n='ride'+(Math.floor(t*5)%7)}
+  const PC=frameCount(SS,'push'),RC=frameCount(SS,'ride'),look=HERO==='alex'?heroLook():{};
+  const bfx=p.boardFx&&p.on&&SS[p.boardFx.n+'0']&&t-p.boardFx.t0<.4&&Math.hypot(p.vx,p.vz)<60?p.boardFx:null;   // board down / up: a short visual transition, physics unchanged
+  if(HERO==='alex'&&p.pose&&p.pose.hold&&(SS[p.pose.n]||SS[p.pose.n+'0']))n=alexPose(SS,sheet);   // scripted story poses win over board/air states
+  else if(bfx)n=bfx.n+Math.min(frameCount(SS,bfx.n)-1,Math.floor((t-bfx.t0)/.2));
+  else if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*PC)%PC);else n='ride'+(Math.floor(t*5)%RC)}
+  else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%PC);else n='ride'+(Math.floor(t*5)%RC)}
   else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
-  else if(p.cast)n=HERO==='evan'?'cast'+Math.min(5,Math.floor(p.cast.t*24)):'interact';
+  else if(p.cast)n=HERO==='evan'?'cast'+Math.min(5,Math.floor(p.cast.t*24)):SS.cast0?'cast'+Math.min(frameCount(SS,'cast')-1,Math.floor(p.cast.t*24)):'interact';
   else if(p.dash)n='run'+(Math.floor(t*22)%8);
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
-  else if(mv)n='walk'+(Math.floor(sheet==='evan_alex_hospital'?t*META[sheet].fps.walk:p.anim)%8);
+  else if(mv&&look.carry==='board'&&SS.carry_walk0)n='carry_walk'+(Math.floor(p.anim/2)%frameCount(SS,'carry_walk'));   // board under the arm
+  else if(mv)n='walk'+(Math.floor(sheet==='evan_alex_hospital'?t*META[sheet].fps.walk:p.anim)%frameCount(SS,'walk'));
   else if(p.pose&&!SS[p.pose.n+'0']&&SS[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
   else if(p.pose&&SS[p.pose.n+'0']){let c=0;while(SS[p.pose.n+c])c++;const fp=((META[sheet]||{}).fps||{})[p.pose.n]||7,i=Math.floor(p.pose.t*fp);n=p.pose.n+(p.pose.once?Math.min(i,c-1):i%c)}
-  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&SS.talk0)?'talk'+(Math.floor(t*6)%6):'talk';
+  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&SS.talk0)?'talk'+(Math.floor(t*6)%6):(SS.talk0?'talk'+lineGesture(dlg[0],frameCount(SS,'talk')):'talk');
+  else if(look.carry==='board'&&SS.carry_idle0)n='carry_idle'+(Math.floor(t*.5)%frameCount(SS,'carry_idle'));
   else n='idle'+(Math.floor(t*5)%7);
   const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
-  const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0?0:1],FX=p.x,FY=sy(p.z,p.y);
+  const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0||(p.pose&&noMirror(sheet,p.pose.n))?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
@@ -4775,6 +4814,7 @@ let PORTNAME=null;
 function portraitFor(d){if(!d||(S.cine&&!S.cine.portraits)||!PORT.chars)return null;let c=d.pc;
   if(c===undefined){if(d.who&&d.who===heroName())c=HERO;else{if(!PORTNAME){PORTNAME={};const seen={};for(const id in CHARS){const n=CHARS[id].name;if(!n)continue;seen[n]=(seen[n]||0)+1;PORTNAME[n]=id}for(const n in seen)if(seen[n]>1)delete PORTNAME[n]}c=PORTNAME[d.who]}}   // engine-authored lines: unambiguous names only
   const set=c&&PORT.chars[c];if(!set)return null;
+  {const o=c===HERO&&heroLook().outfit;if(o){const v=set[o+'_'+(d.pe||'neutral')];if(v)return v}}   // outfit portraits (e.g. Alex tank_top_*) while that outfit is worn
   if(d.pe&&set[d.pe])return set[d.pe];
   return set.neutral&&!set.neutral.explicit?set.neutral:null}
 function dlgUiScale(){const w=cv.clientWidth||W;return Math.max(1,Math.min(1.75,640/w))}

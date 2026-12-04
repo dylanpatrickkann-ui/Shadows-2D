@@ -1,0 +1,4054 @@
+{
+ "format": "shadows2d.alex_illustrated/1",
+ "_notes": "Master extraction manifest for the December 3, 2026 approved Alex art handoff (AlexImages.zip). Rects are x,y,w,h on the source board (top-left origin), proposed by figure detection and reviewed on numbered previews. Build: python tools/build_alex_illustrated.py",
+ "approval": "2026-12-03 author: approved higher-detail designs (handoff \"Alex Conant - approved art handoff for Claude\"). Sources design_approved; normalized outputs and runtime integration are verified separately.",
+ "archive": {
+  "path": "art/source/alex_illustrated_2026-12-03/AlexImages.zip",
+  "sha256": "a906fc0e67eeaa39572725b84b94f4cfe62eb242f751d95da584f16a443eab7d",
+  "entries": 39
+ },
+ "aliases": [
+  {
+   "alias": "85617ab0-2eab-4d4a-adb7-bb5c44452272.png",
+   "same_bytes_as": "Alex pulls on his charcoal hoodie.png",
+   "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b"
+  },
+  {
+   "alias": "404056ee-8277-417b-bed8-415d91acab5b.png",
+   "same_bytes_as": "Six-frame sword bodyspray mishap.png",
+   "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53"
+  },
+  {
+   "alias": "449ab9c2-8403-4c39-9512-0c56f0f6d4a9.png",
+   "same_bytes_as": "Alex Inspects a Broken Capacitor.png",
+   "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9"
+  },
+  {
+   "alias": "bc8eec9b-a992-45b2-8314-b397d4cc09d6.png",
+   "same_bytes_as": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+   "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1"
+  }
+ ],
+ "density": 4,
+ "cell": 448,
+ "anchor": [
+  224,
+  432
+ ],
+ "logical_cell": 112,
+ "outfits": {
+  "hoodie": {
+   "standing_height": 66,
+   "note": "default street outfit"
+  },
+  "tank_top": {
+   "standing_height": 66,
+   "note": "separate approved outfit; bedroom scene sheets draw a dark short-sleeved tee (see report)"
+  },
+  "hospital": {
+   "standing_height": 66,
+   "note": "matches the existing hospital NPC standing height"
+  }
+ },
+ "evan_standing_height": 68,
+ "sheets": {
+  "hoodie_base": {
+   "file": "art/source/alex_illustrated_2026-12-03/early_haven_alex_sprite_sheet.png",
+   "original_filename": "Early Haven Alex sprite sheet.png",
+   "zip_entry": "Early Haven Alex sprite sheet.png",
+   "sha256": "59403566a6568a6f3f29ad90497317ef2cc9e1d995657d2396dc4f206c2b8585",
+   "size_px": [
+    1254,
+    1254
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie base poses: idle, walk, conversation gestures",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "idle_a",
+     "idle_b",
+     "idle_c",
+     "idle_d"
+    ]
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "idle_a",
+     "rect": [
+      102,
+      4,
+      119,
+      308
+     ]
+    },
+    {
+     "id": "idle_b",
+     "rect": [
+      415,
+      4,
+      119,
+      308
+     ]
+    },
+    {
+     "id": "idle_c",
+     "rect": [
+      726,
+      4,
+      122,
+      308
+     ]
+    },
+    {
+     "id": "idle_d",
+     "rect": [
+      1040,
+      6,
+      122,
+      306
+     ]
+    },
+    {
+     "id": "walk_0",
+     "rect": [
+      62,
+      320,
+      191,
+      299
+     ]
+    },
+    {
+     "id": "walk_1",
+     "rect": [
+      386,
+      320,
+      141,
+      299
+     ]
+    },
+    {
+     "id": "walk_2",
+     "rect": [
+      719,
+      320,
+      113,
+      297
+     ]
+    },
+    {
+     "id": "walk_3",
+     "rect": [
+      1003,
+      320,
+      191,
+      297
+     ]
+    },
+    {
+     "id": "walk_4",
+     "rect": [
+      57,
+      633,
+      209,
+      295
+     ]
+    },
+    {
+     "id": "walk_5",
+     "rect": [
+      389,
+      633,
+      151,
+      297
+     ]
+    },
+    {
+     "id": "walk_6",
+     "rect": [
+      721,
+      633,
+      116,
+      296
+     ]
+    },
+    {
+     "id": "walk_7",
+     "rect": [
+      999,
+      633,
+      198,
+      296
+     ]
+    },
+    {
+     "id": "gesture_a",
+     "rect": [
+      101,
+      944,
+      164,
+      308
+     ]
+    },
+    {
+     "id": "gesture_b",
+     "rect": [
+      393,
+      944,
+      183,
+      308
+     ]
+    },
+    {
+     "id": "gesture_c",
+     "rect": [
+      723,
+      945,
+      170,
+      306
+     ]
+    },
+    {
+     "id": "gesture_d",
+     "rect": [
+      1039,
+      946,
+      122,
+      306
+     ]
+    }
+   ],
+   "visible_poses": 16
+  },
+  "hoodie_run": {
+   "file": "art/source/alex_illustrated_2026-12-03/eight_frame_alex_hoodie_run.png",
+   "original_filename": "Eight-frame Alex hoodie run.png",
+   "zip_entry": "Eight-frame Alex hoodie run.png",
+   "sha256": "eef8dcf7bb7804ba297a48539ac5f4bc762e80ac276b94e91841ddcded5430d1",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Default hoodie run",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.9,
+    "note": "run median height = 0.90 x standing (legacy Alex 59.5/66, upgraded Evan 61/68)"
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "run_0",
+     "rect": [
+      41,
+      30,
+      347,
+      398
+     ]
+    },
+    {
+     "id": "run_1",
+     "rect": [
+      571,
+      30,
+      210,
+      397
+     ]
+    },
+    {
+     "id": "run_2",
+     "rect": [
+      948,
+      22,
+      293,
+      406
+     ]
+    },
+    {
+     "id": "run_3",
+     "rect": [
+      1391,
+      7,
+      348,
+      365
+     ]
+    },
+    {
+     "id": "run_4",
+     "rect": [
+      41,
+      473,
+      347,
+      397
+     ]
+    },
+    {
+     "id": "run_5",
+     "rect": [
+      572,
+      473,
+      210,
+      397
+     ]
+    },
+    {
+     "id": "run_6",
+     "rect": [
+      943,
+      465,
+      300,
+      405
+     ]
+    },
+    {
+     "id": "run_7",
+     "rect": [
+      1390,
+      449,
+      350,
+      364
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "hoodie_jump": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_hoodie_jump_cycle.png",
+   "original_filename": "Alex\u2019s six-frame hoodie jump cycle.png",
+   "zip_entry": "Alex\u2019s six-frame hoodie jump cycle.png",
+   "sha256": "2e02f65df7f9f7649c99d6d875faa85853078a57036dbe54fa52b58b84040a8f",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie jump and recovery",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "jump_5"
+    ]
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "jump_0",
+     "rect": [
+      124,
+      95,
+      268,
+      378
+     ]
+    },
+    {
+     "id": "jump_1",
+     "rect": [
+      661,
+      16,
+      239,
+      458
+     ]
+    },
+    {
+     "id": "jump_2",
+     "rect": [
+      1163,
+      16,
+      204,
+      362
+     ]
+    },
+    {
+     "id": "jump_3",
+     "rect": [
+      144,
+      538,
+      230,
+      447
+     ]
+    },
+    {
+     "id": "jump_4",
+     "rect": [
+      628,
+      631,
+      284,
+      355
+     ]
+    },
+    {
+     "id": "jump_5",
+     "rect": [
+      1182,
+      517,
+      155,
+      469
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_push": {
+   "file": "art/source/alex_illustrated_2026-12-03/six_frame_skateboard_push_sequence.png",
+   "original_filename": "Six-frame skateboard push sequence.png",
+   "zip_entry": "Six-frame skateboard push sequence.png",
+   "sha256": "e04847d889494819aa874486e39f6b7ed6e980321abd8160fce1874f53e8b011",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie skateboard push",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "push_0",
+     "push_5"
+    ],
+    "factor": 0.971,
+    "note": "upright stance on the board; board_ride / carry_idle in the carry sheet = 331/341 = 0.971"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "push_0",
+     "rect": [
+      147,
+      17,
+      254,
+      461
+     ]
+    },
+    {
+     "id": "push_1",
+     "rect": [
+      625,
+      31,
+      271,
+      447
+     ]
+    },
+    {
+     "id": "push_2",
+     "rect": [
+      1106,
+      36,
+      357,
+      445
+     ]
+    },
+    {
+     "id": "push_3",
+     "rect": [
+      31,
+      552,
+      427,
+      439
+     ]
+    },
+    {
+     "id": "push_4",
+     "rect": [
+      640,
+      534,
+      271,
+      443
+     ]
+    },
+    {
+     "id": "push_5",
+     "rect": [
+      1133,
+      519,
+      264,
+      458
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_ride": {
+   "file": "art/source/alex_illustrated_2026-12-03/six_frame_hoodie_skateboard_motion_sheet.png",
+   "original_filename": "Six-frame hoodie skateboard motion sheet.png",
+   "zip_entry": "Six-frame hoodie skateboard motion sheet.png",
+   "sha256": "3659455e5c5fa5aec74e952382e93338b36946a6e38b17539c833f5409496eef",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie skateboard ride",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "ride_0",
+     "ride_5"
+    ],
+    "factor": 0.971,
+    "note": "upright stance on the board; board_ride / carry_idle in the carry sheet = 331/341 = 0.971"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "ride_0",
+     "rect": [
+      147,
+      18,
+      254,
+      461
+     ]
+    },
+    {
+     "id": "ride_1",
+     "rect": [
+      631,
+      26,
+      263,
+      453
+     ]
+    },
+    {
+     "id": "ride_2",
+     "rect": [
+      1108,
+      35,
+      281,
+      444
+     ]
+    },
+    {
+     "id": "ride_3",
+     "rect": [
+      146,
+      537,
+      273,
+      452
+     ]
+    },
+    {
+     "id": "ride_4",
+     "rect": [
+      636,
+      531,
+      268,
+      458
+     ]
+    },
+    {
+     "id": "ride_5",
+     "rect": [
+      1133,
+      528,
+      262,
+      461
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_ollie": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_charcoal_pullover_ollie.png",
+   "original_filename": "Alex\u2019s Charcoal Pullover Ollie.png",
+   "zip_entry": "Alex\u2019s Charcoal Pullover Ollie.png",
+   "sha256": "63298b070c5844d70385c76ae8cb597585c75ef0a2e15282c009c5ceff87eb19",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie ollie",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "height_px",
+    "frame": "ollie_3",
+    "logical": 56.0,
+    "note": "no standing pose; head size matched to the standing scale of the same outfit at game density"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "ollie_0",
+     "rect": [
+      91,
+      118,
+      322,
+      359
+     ]
+    },
+    {
+     "id": "ollie_1",
+     "rect": [
+      593,
+      53,
+      297,
+      423
+     ]
+    },
+    {
+     "id": "ollie_2",
+     "rect": [
+      1057,
+      20,
+      408,
+      356
+     ]
+    },
+    {
+     "id": "ollie_3",
+     "rect": [
+      79,
+      538,
+      345,
+      412
+     ]
+    },
+    {
+     "id": "ollie_4",
+     "rect": [
+      612,
+      590,
+      288,
+      385
+     ]
+    }
+   ],
+   "visible_poses": 5
+  },
+  "hoodie_cast": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_hoodie_shadow_sheet.png",
+   "original_filename": "Alex's six-frame hoodie shadow sheet.png",
+   "zip_entry": "Alex's six-frame hoodie shadow sheet.png",
+   "sha256": "6449cb8ce656afd7b17ccb15765499168790229d68f4cc139742cf5a85c0e01b",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie shadow casting",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "cast_0"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "cast_0",
+     "rect": [
+      75,
+      13,
+      192,
+      493
+     ]
+    },
+    {
+     "id": "cast_1",
+     "rect": [
+      587,
+      13,
+      228,
+      493
+     ]
+    },
+    {
+     "id": "cast_2",
+     "rect": [
+      1099,
+      13,
+      259,
+      493
+     ]
+    },
+    {
+     "id": "cast_3",
+     "rect": [
+      75,
+      525,
+      341,
+      493
+     ]
+    },
+    {
+     "id": "cast_4",
+     "rect": [
+      587,
+      525,
+      393,
+      493
+     ]
+    },
+    {
+     "id": "cast_5",
+     "rect": [
+      1099,
+      525,
+      297,
+      493
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_hurt": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_three_hoodie_sprites.png",
+   "original_filename": "Alex\u2019s Three Hoodie Sprites.png",
+   "zip_entry": "Alex\u2019s Three Hoodie Sprites.png",
+   "sha256": "106627e902496a2f9952b2a83dd16bb6f9d42711ab216a80cbfcd64e51dce6dd",
+   "size_px": [
+    2172,
+    724
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Hoodie hurt / doubled-over / kneeling interaction",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "same_scale_as",
+    "sheet": "tank_top_hurt",
+    "note": "calibrated visually; see report"
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "hurt_0",
+     "rect": [
+      133,
+      23,
+      476,
+      680
+     ]
+    },
+    {
+     "id": "hurt_1",
+     "rect": [
+      781,
+      129,
+      483,
+      574
+     ]
+    },
+    {
+     "id": "kneel",
+     "rect": [
+      1409,
+      218,
+      635,
+      485
+     ]
+    }
+   ],
+   "visible_poses": 3
+  },
+  "hoodie_board": {
+   "file": "art/source/alex_illustrated_2026-12-03/alex_skateboard_carry_and_ride_sprite_sheet.png",
+   "original_filename": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+   "zip_entry": "Alex Skateboard Carry and Ride Sprite Sheet.png",
+   "sha256": "4c81db43115895c001e8a82b02e3cae33639143f6623bd41d34c2b9db82b4cf1",
+   "size_px": [
+    1448,
+    1086
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Board-carry movement and board interactions",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "carry_idle_a",
+     "carry_idle_b"
+    ]
+   },
+   "anchors": {
+    "default": "hip",
+    "board_step_on": "board",
+    "board_ride": "board",
+    "board_push": "board"
+   },
+   "frames": [
+    {
+     "id": "carry_walk_0",
+     "rect": [
+      59,
+      7,
+      246,
+      349
+     ]
+    },
+    {
+     "id": "carry_walk_1",
+     "rect": [
+      427,
+      8,
+      204,
+      348
+     ]
+    },
+    {
+     "id": "carry_walk_2",
+     "rect": [
+      774,
+      8,
+      249,
+      348
+     ]
+    },
+    {
+     "id": "carry_walk_3",
+     "rect": [
+      1161,
+      7,
+      176,
+      349
+     ]
+    },
+    {
+     "id": "carry_idle_a",
+     "rect": [
+      86,
+      363,
+      176,
+      352
+     ]
+    },
+    {
+     "id": "board_set",
+     "rect": [
+      411,
+      399,
+      251,
+      312
+     ]
+    },
+    {
+     "id": "board_step_on",
+     "rect": [
+      766,
+      373,
+      271,
+      334
+     ]
+    },
+    {
+     "id": "board_ride",
+     "rect": [
+      1161,
+      363,
+      210,
+      341
+     ]
+    },
+    {
+     "id": "board_push",
+     "rect": [
+      42,
+      733,
+      277,
+      343
+     ]
+    },
+    {
+     "id": "board_step_off",
+     "rect": [
+      421,
+      723,
+      277,
+      353
+     ]
+    },
+    {
+     "id": "board_pick_up",
+     "rect": [
+      767,
+      787,
+      277,
+      287
+     ]
+    },
+    {
+     "id": "carry_idle_b",
+     "rect": [
+      1158,
+      724,
+      178,
+      352
+     ]
+    }
+   ],
+   "visible_poses": 12
+  },
+  "hoodie_window": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_fire_escape_climb.png",
+   "original_filename": "Alex's fire escape climb.png",
+   "zip_entry": "Alex's fire escape climb.png",
+   "sha256": "6ac7ba709dfc13407b0e6fdedd1acdcd2f34f368f7b316fb2380f23a19ae6703",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Fire-escape approach: climbing out over the window sill",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "window_5"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "window_0",
+     "rect": [
+      122,
+      22,
+      294,
+      448
+     ]
+    },
+    {
+     "id": "window_1",
+     "rect": [
+      615,
+      24,
+      281,
+      445
+     ]
+    },
+    {
+     "id": "window_2",
+     "rect": [
+      1083,
+      29,
+      306,
+      439
+     ]
+    },
+    {
+     "id": "window_3",
+     "rect": [
+      150,
+      531,
+      239,
+      466
+     ]
+    },
+    {
+     "id": "window_4",
+     "rect": [
+      581,
+      522,
+      340,
+      477
+     ]
+    },
+    {
+     "id": "window_5",
+     "rect": [
+      1155,
+      502,
+      204,
+      497
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_ladder": {
+   "file": "art/source/alex_illustrated_2026-12-03/alex_descends_the_fire_escape.png",
+   "original_filename": "Alex descends the fire escape.png",
+   "zip_entry": "Alex descends the fire escape.png",
+   "sha256": "40a54222ac15822370f5f404f2585234933af0ec7c36dbc4d874a69bd2036c6a",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Ladder descent, back view",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing_backview",
+    "frames": [
+     "ladder_5"
+    ],
+    "note": "both feet on one rung, legs straight; the raised fists add ~8% above the beanie, so the fist-inclusive height = 1.08 x standing",
+    "factor": 1.08
+   },
+   "anchors": {
+    "default": "ladder"
+   },
+   "frames": [
+    {
+     "id": "ladder_0",
+     "rect": [
+      162,
+      17,
+      220,
+      486
+     ]
+    },
+    {
+     "id": "ladder_1",
+     "rect": [
+      657,
+      14,
+      191,
+      487
+     ]
+    },
+    {
+     "id": "ladder_2",
+     "rect": [
+      1168,
+      17,
+      193,
+      478
+     ]
+    },
+    {
+     "id": "ladder_3",
+     "rect": [
+      159,
+      523,
+      195,
+      489
+     ]
+    },
+    {
+     "id": "ladder_4",
+     "rect": [
+      659,
+      534,
+      190,
+      472
+     ]
+    },
+    {
+     "id": "ladder_5",
+     "rect": [
+      1169,
+      536,
+      192,
+      458
+     ]
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_offset": {
+    "ladder": [
+     0,
+     -41
+    ]
+   }
+  },
+  "hoodie_ladder_alt": {
+   "file": "art/source/alex_illustrated_2026-12-03/mirrored_climber_pose_sheet.png",
+   "original_filename": "Mirrored climber pose sheet.png",
+   "zip_entry": "Mirrored climber pose sheet.png",
+   "sha256": "6345547bbc0e32a9f3dfe8a27d1f007159dca88c953c5c63addfb75ead66a32b",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Ladder climbing, back view (alternate hand/foot order)",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "same_scale_as",
+    "sheet": "hoodie_ladder"
+   },
+   "anchors": {
+    "default": "ladder"
+   },
+   "frames": [
+    {
+     "id": "ladder_alt_0",
+     "rect": [
+      162,
+      17,
+      221,
+      485
+     ]
+    },
+    {
+     "id": "ladder_alt_1",
+     "rect": [
+      657,
+      14,
+      191,
+      487
+     ]
+    },
+    {
+     "id": "ladder_alt_2",
+     "rect": [
+      1168,
+      17,
+      193,
+      477
+     ]
+    },
+    {
+     "id": "ladder_alt_3",
+     "rect": [
+      178,
+      523,
+      187,
+      486
+     ]
+    },
+    {
+     "id": "ladder_alt_4",
+     "rect": [
+      658,
+      525,
+      190,
+      481
+     ]
+    },
+    {
+     "id": "ladder_alt_5",
+     "rect": [
+      1169,
+      536,
+      192,
+      457
+     ]
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_offset": {
+    "ladder": [
+     0,
+     -41
+    ]
+   }
+  },
+  "hoodie_dumpster": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_fire_escape_dumpster_mishap.png",
+   "original_filename": "Alex's Fire Escape Dumpster Mishap.png",
+   "zip_entry": "Alex's Fire Escape Dumpster Mishap.png",
+   "sha256": "2f6ae24e3c4d50ee572962c1dc9ee4ddf34415c98e5047ebde8de830fc3c64c5",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Fall, landing, mishap, and recovery",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "dump_brush"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet",
+    "dump_hands": "bottom_center",
+    "dump_peek": "bottom_center",
+    "dump_crawl": "bottom_center"
+   },
+   "frames": [
+    {
+     "id": "dump_drop",
+     "rect": [
+      132,
+      7,
+      201,
+      403
+     ]
+    },
+    {
+     "id": "dump_lid",
+     "rect": [
+      547,
+      98,
+      268,
+      324
+     ]
+    },
+    {
+     "id": "dump_fall",
+     "rect": [
+      953,
+      108,
+      308,
+      311
+     ]
+    },
+    {
+     "id": "dump_hands",
+     "rect": [
+      1444,
+      296,
+      214,
+      60
+     ],
+     "note": "two detached hands, one pose; hands on the folded lid edge: bottom 22 logical px above the feet anchor, measured in game (fire-escape script, Alex inside the dumpster)",
+     "offset": [
+      0,
+      -22
+     ]
+    },
+    {
+     "id": "dump_peek",
+     "rect": [
+      115,
+      643,
+      214,
+      119
+     ],
+     "offset": [
+      0,
+      -22
+     ],
+     "note": "hands on the folded lid edge: bottom 22 logical px above the feet anchor, measured in game (fire-escape script, Alex inside the dumpster)"
+    },
+    {
+     "id": "dump_crawl",
+     "rect": [
+      500,
+      543,
+      341,
+      234
+     ]
+    },
+    {
+     "id": "dump_step",
+     "rect": [
+      929,
+      470,
+      311,
+      404
+     ]
+    },
+    {
+     "id": "dump_brush",
+     "rect": [
+      1461,
+      446,
+      158,
+      436
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "hoodie_lookback": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_quiet_look_back_skate_sequence.png",
+   "original_filename": "Alex\u2019s quiet look-back skate sequence.png",
+   "zip_entry": "Alex\u2019s quiet look-back skate sequence.png",
+   "sha256": "26937797755140679e6d3fcd044403d54319afdbd1040ca526a6dd8d66931117",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Look-back and departure story beat",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "lookback_3",
+     "lookback_4"
+    ],
+    "factor": 0.971,
+    "note": "upright stance on the board; board_ride / carry_idle in the carry sheet = 331/341 = 0.971"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "lookback_0",
+     "rect": [
+      104,
+      13,
+      286,
+      462
+     ]
+    },
+    {
+     "id": "lookback_1",
+     "rect": [
+      569,
+      39,
+      341,
+      437
+     ]
+    },
+    {
+     "id": "lookback_2",
+     "rect": [
+      1124,
+      12,
+      315,
+      464
+     ]
+    },
+    {
+     "id": "lookback_3",
+     "rect": [
+      122,
+      519,
+      315,
+      475
+     ]
+    },
+    {
+     "id": "lookback_4",
+     "rect": [
+      599,
+      525,
+      321,
+      469
+     ]
+    },
+    {
+     "id": "lookback_5",
+     "rect": [
+      1056,
+      549,
+      397,
+      443
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "hoodie_vial": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_ichor_sample_sprite_sheet.png",
+   "original_filename": "Alex's Ichor Sample Sprite Sheet.png",
+   "zip_entry": "Alex's Ichor Sample Sprite Sheet.png",
+   "sha256": "8d02e94e1155bcc24c11a8f085fe90ab686d5744920b4df15edf36ef3ed307ff",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "hoodie",
+   "action": "Seated vial inspection / use / reaction",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "height_px",
+    "note": "no standing pose; head size matched to the standing scale of the same outfit at game density",
+    "frame": "vial_5",
+    "logical": 49.0
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "vial_0",
+     "rect": [
+      86,
+      23,
+      322,
+      475
+     ]
+    },
+    {
+     "id": "vial_1",
+     "rect": [
+      581,
+      23,
+      325,
+      475
+     ]
+    },
+    {
+     "id": "vial_2",
+     "rect": [
+      1086,
+      24,
+      328,
+      474
+     ]
+    },
+    {
+     "id": "vial_3",
+     "rect": [
+      84,
+      524,
+      328,
+      481
+     ]
+    },
+    {
+     "id": "vial_4",
+     "rect": [
+      582,
+      525,
+      328,
+      480
+     ]
+    },
+    {
+     "id": "vial_5",
+     "rect": [
+      1084,
+      525,
+      330,
+      480
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_idle": {
+   "file": "art/source/alex_illustrated_2026-12-03/tank_top_alex_seven_frame_idle_loop.png",
+   "original_filename": "Tank-top Alex seven-frame idle loop.png",
+   "zip_entry": "Tank-top Alex seven-frame idle loop.png",
+   "sha256": "3019e13c7ae15d418372d613e66ab527acac4a33b8cedd7cdb0c9fa95fbfa519",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top idle",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "idle_0",
+     "idle_1",
+     "idle_2",
+     "idle_3",
+     "idle_4",
+     "idle_5",
+     "idle_6"
+    ]
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "idle_0",
+     "rect": [
+      139,
+      13,
+      165,
+      414
+     ]
+    },
+    {
+     "id": "idle_1",
+     "rect": [
+      584,
+      12,
+      164,
+      415
+     ]
+    },
+    {
+     "id": "idle_2",
+     "rect": [
+      1026,
+      12,
+      164,
+      415
+     ]
+    },
+    {
+     "id": "idle_3",
+     "rect": [
+      1471,
+      12,
+      164,
+      415
+     ]
+    },
+    {
+     "id": "idle_4",
+     "rect": [
+      140,
+      457,
+      164,
+      414
+     ]
+    },
+    {
+     "id": "idle_5",
+     "rect": [
+      583,
+      457,
+      165,
+      414
+     ]
+    },
+    {
+     "id": "idle_6",
+     "rect": [
+      1026,
+      457,
+      165,
+      414
+     ]
+    }
+   ],
+   "visible_poses": 7
+  },
+  "tank_top_walk": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_tank_top_walk_cycle.png",
+   "original_filename": "Alex\u2019s tank-top walk cycle.png",
+   "zip_entry": "Alex\u2019s tank-top walk cycle.png",
+   "sha256": "6188fbba48ca5bb60e2421ddaae1bf335e9267d5e3ea3f0631103bf7f8a1e1cc",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top walk",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.97,
+    "note": "walk median = 0.97 x standing (legacy Alex 64/66; Early Haven walk/idle)"
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "walk_0",
+     "rect": [
+      92,
+      6,
+      271,
+      428
+     ]
+    },
+    {
+     "id": "walk_1",
+     "rect": [
+      550,
+      6,
+      200,
+      427
+     ]
+    },
+    {
+     "id": "walk_2",
+     "rect": [
+      1008,
+      6,
+      167,
+      428
+     ]
+    },
+    {
+     "id": "walk_3",
+     "rect": [
+      1429,
+      6,
+      270,
+      429
+     ]
+    },
+    {
+     "id": "walk_4",
+     "rect": [
+      79,
+      450,
+      309,
+      429
+     ]
+    },
+    {
+     "id": "walk_5",
+     "rect": [
+      538,
+      450,
+      212,
+      429
+     ]
+    },
+    {
+     "id": "walk_6",
+     "rect": [
+      1018,
+      450,
+      157,
+      429
+     ]
+    },
+    {
+     "id": "walk_7",
+     "rect": [
+      1421,
+      450,
+      288,
+      428
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "tank_top_run": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_eight_frame_run_sheet_neutral_expression.png",
+   "original_filename": "Alex's Eight-Frame Run Sheet, Neutral Expression.png",
+   "zip_entry": "Alex's Eight-Frame Run Sheet, Neutral Expression.png",
+   "sha256": "4d783f181e61b85f8a83ab9a49256fcee74ed32dd77df8acb98aa309d94daaec",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Preferred tank-top run (neutral expression)",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.9
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "run_0",
+     "rect": [
+      40,
+      29,
+      348,
+      399
+     ]
+    },
+    {
+     "id": "run_1",
+     "rect": [
+      572,
+      29,
+      205,
+      399
+     ]
+    },
+    {
+     "id": "run_2",
+     "rect": [
+      949,
+      22,
+      291,
+      406
+     ]
+    },
+    {
+     "id": "run_3",
+     "rect": [
+      1392,
+      7,
+      348,
+      366
+     ]
+    },
+    {
+     "id": "run_4",
+     "rect": [
+      40,
+      472,
+      348,
+      399
+     ]
+    },
+    {
+     "id": "run_5",
+     "rect": [
+      572,
+      473,
+      209,
+      398
+     ]
+    },
+    {
+     "id": "run_6",
+     "rect": [
+      944,
+      464,
+      298,
+      407
+     ]
+    },
+    {
+     "id": "run_7",
+     "rect": [
+      1390,
+      449,
+      350,
+      366
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "tank_top_jump": {
+   "file": "art/source/alex_illustrated_2026-12-03/tank_top_alex_jump_cycle_sheet.png",
+   "original_filename": "Tank-Top Alex Jump Cycle Sheet.png",
+   "zip_entry": "Tank-Top Alex Jump Cycle Sheet.png",
+   "sha256": "67a0c728e6c9561c05f6ac9f53bb7ccad68b73b6b6e0ce3509e9156698d9e024",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top jump and recovery",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "jump_5"
+    ]
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "jump_0",
+     "rect": [
+      124,
+      95,
+      266,
+      378
+     ]
+    },
+    {
+     "id": "jump_1",
+     "rect": [
+      662,
+      16,
+      238,
+      458
+     ]
+    },
+    {
+     "id": "jump_2",
+     "rect": [
+      1174,
+      16,
+      194,
+      362
+     ]
+    },
+    {
+     "id": "jump_3",
+     "rect": [
+      155,
+      538,
+      220,
+      448
+     ]
+    },
+    {
+     "id": "jump_4",
+     "rect": [
+      637,
+      630,
+      275,
+      356
+     ]
+    },
+    {
+     "id": "jump_5",
+     "rect": [
+      1184,
+      515,
+      153,
+      471
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_push": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_skateboard_push.png",
+   "original_filename": "Alex's six-frame skateboard push.png",
+   "zip_entry": "Alex's six-frame skateboard push.png",
+   "sha256": "6460186ad0cd3aef3190b9ab93b3918aa334f7c13f34034f662bbd385f8ee52b",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top skateboard push",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "push_0",
+     "push_5"
+    ],
+    "factor": 0.971,
+    "note": "upright stance on the board; board_ride / carry_idle in the carry sheet = 331/341 = 0.971"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "push_0",
+     "rect": [
+      147,
+      16,
+      254,
+      462
+     ]
+    },
+    {
+     "id": "push_1",
+     "rect": [
+      628,
+      30,
+      268,
+      448
+     ]
+    },
+    {
+     "id": "push_2",
+     "rect": [
+      1106,
+      35,
+      357,
+      447
+     ]
+    },
+    {
+     "id": "push_3",
+     "rect": [
+      30,
+      553,
+      428,
+      439
+     ]
+    },
+    {
+     "id": "push_4",
+     "rect": [
+      639,
+      534,
+      272,
+      444
+     ]
+    },
+    {
+     "id": "push_5",
+     "rect": [
+      1135,
+      519,
+      262,
+      459
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_ride": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_skate_ride_loop.png",
+   "original_filename": "Alex\u2019s six-frame skate ride loop.png",
+   "zip_entry": "Alex\u2019s six-frame skate ride loop.png",
+   "sha256": "60a9cb1a5b7ea4e0c2d8e003373a650d3ce6b83c06db8a1bb889aa2f80b4cd9f",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top skateboard ride",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "ride_0",
+     "ride_5"
+    ],
+    "factor": 0.971,
+    "note": "upright stance on the board; board_ride / carry_idle in the carry sheet = 331/341 = 0.971"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "ride_0",
+     "rect": [
+      147,
+      16,
+      254,
+      462
+     ]
+    },
+    {
+     "id": "ride_1",
+     "rect": [
+      629,
+      25,
+      265,
+      453
+     ]
+    },
+    {
+     "id": "ride_2",
+     "rect": [
+      1107,
+      35,
+      282,
+      443
+     ]
+    },
+    {
+     "id": "ride_3",
+     "rect": [
+      145,
+      536,
+      275,
+      453
+     ]
+    },
+    {
+     "id": "ride_4",
+     "rect": [
+      634,
+      529,
+      271,
+      460
+     ]
+    },
+    {
+     "id": "ride_5",
+     "rect": [
+      1131,
+      527,
+      265,
+      462
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_ollie": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_five_frame_ollie_sprite_sheet.png",
+   "original_filename": "Alex\u2019s Five-Frame Ollie Sprite Sheet.png",
+   "zip_entry": "Alex\u2019s Five-Frame Ollie Sprite Sheet.png",
+   "sha256": "1beb0942f8bdc1f7559b010f4e6196212a6be8d131f1fc6838240ce38480f2eb",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top ollie",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "height_px",
+    "frame": "ollie_3",
+    "logical": 56.0,
+    "note": "no standing pose; head size matched to the standing scale of the same outfit at game density"
+   },
+   "anchors": {
+    "default": "board"
+   },
+   "frames": [
+    {
+     "id": "ollie_0",
+     "rect": [
+      91,
+      118,
+      323,
+      358
+     ]
+    },
+    {
+     "id": "ollie_1",
+     "rect": [
+      594,
+      53,
+      296,
+      423
+     ]
+    },
+    {
+     "id": "ollie_2",
+     "rect": [
+      1057,
+      19,
+      408,
+      356
+     ]
+    },
+    {
+     "id": "ollie_3",
+     "rect": [
+      79,
+      538,
+      345,
+      412
+     ]
+    },
+    {
+     "id": "ollie_4",
+     "rect": [
+      612,
+      589,
+      289,
+      387
+     ]
+    }
+   ],
+   "visible_poses": 5
+  },
+  "tank_top_cast": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_living_shadow_casting_sheet.png",
+   "original_filename": "Alex's Living Shadow Casting Sheet.png",
+   "zip_entry": "Alex's Living Shadow Casting Sheet.png",
+   "sha256": "5aca189c152708237294ea9280182040f57073b98410292553f54e5d9ee71b8b",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top living-shadow casting",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "cast_0"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "cast_0",
+     "rect": [
+      156,
+      14,
+      192,
+      492
+     ]
+    },
+    {
+     "id": "cast_1",
+     "rect": [
+      668,
+      14,
+      227,
+      492
+     ]
+    },
+    {
+     "id": "cast_2",
+     "rect": [
+      1180,
+      14,
+      258,
+      492
+     ]
+    },
+    {
+     "id": "cast_3",
+     "rect": [
+      156,
+      525,
+      341,
+      493
+     ]
+    },
+    {
+     "id": "cast_4",
+     "rect": [
+      668,
+      525,
+      393,
+      493
+     ]
+    },
+    {
+     "id": "cast_5",
+     "rect": [
+      1180,
+      525,
+      292,
+      493
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_hurt": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_hurt_poses_and_kneeling_interaction.png",
+   "original_filename": "Alex\u2019s hurt poses and kneeling interaction.png",
+   "zip_entry": "Alex\u2019s hurt poses and kneeling interaction.png",
+   "sha256": "8d29ef0788d13d34f2136031afdd0a6a48cefcfe9149bcc52086577fc5645097",
+   "size_px": [
+    2172,
+    724
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top hurt / kneeling interaction",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "height_px",
+    "note": "kneeling, leaning forward; head size matched to the standing tank-top idle",
+    "frame": "kneel",
+    "logical": 37.0
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "hurt_0",
+     "rect": [
+      133,
+      21,
+      478,
+      684
+     ]
+    },
+    {
+     "id": "hurt_1",
+     "rect": [
+      779,
+      127,
+      487,
+      578
+     ]
+    },
+    {
+     "id": "kneel",
+     "rect": [
+      1434,
+      216,
+      636,
+      489
+     ]
+    }
+   ],
+   "visible_poses": 3
+  },
+  "tank_top_talk": {
+   "file": "art/source/alex_illustrated_2026-12-03/alex_conant_six_pose_talk_sheet.png",
+   "original_filename": "Alex Conant six-pose talk sheet.png",
+   "zip_entry": "Alex Conant six-pose talk sheet.png",
+   "sha256": "ca1c601391b5b48f260302bfbb45a6626b78a667af885ea7677da792fb19399f",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Tank-top dialogue gestures",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "talk_0",
+     "talk_1",
+     "talk_2",
+     "talk_3",
+     "talk_4",
+     "talk_5"
+    ]
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "talk_0",
+     "rect": [
+      165,
+      13,
+      179,
+      460
+     ]
+    },
+    {
+     "id": "talk_1",
+     "rect": [
+      676,
+      13,
+      191,
+      460
+     ]
+    },
+    {
+     "id": "talk_2",
+     "rect": [
+      1188,
+      13,
+      213,
+      460
+     ]
+    },
+    {
+     "id": "talk_3",
+     "rect": [
+      165,
+      524,
+      228,
+      460
+     ]
+    },
+    {
+     "id": "talk_4",
+     "rect": [
+      676,
+      524,
+      192,
+      460
+     ]
+    },
+    {
+     "id": "talk_5",
+     "rect": [
+      1188,
+      524,
+      179,
+      460
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_stereo": {
+   "file": "art/source/alex_illustrated_2026-12-03/alex_inspects_a_broken_capacitor.png",
+   "original_filename": "Alex Inspects a Broken Capacitor.png",
+   "zip_entry": "Alex Inspects a Broken Capacitor.png",
+   "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Seated inspection / tinkering (capacitor)",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "height_px",
+    "note": "no standing pose; head size matched to the standing scale of the same outfit at game density",
+    "frame": "stereo_0",
+    "logical": 48.0
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "stereo_0",
+     "rect": [
+      88,
+      24,
+      328,
+      459
+     ]
+    },
+    {
+     "id": "stereo_1",
+     "rect": [
+      595,
+      46,
+      323,
+      437
+     ]
+    },
+    {
+     "id": "stereo_2",
+     "rect": [
+      1102,
+      23,
+      300,
+      460
+     ]
+    },
+    {
+     "id": "stereo_3",
+     "rect": [
+      87,
+      526,
+      281,
+      471
+     ]
+    },
+    {
+     "id": "stereo_4",
+     "rect": [
+      596,
+      526,
+      284,
+      471
+     ]
+    },
+    {
+     "id": "stereo_5",
+     "rect": [
+      1088,
+      525,
+      303,
+      472
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_aerosol": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_aerosol_can_sheet.png",
+   "original_filename": "Alex\u2019s six-frame aerosol can sheet.png",
+   "zip_entry": "Alex\u2019s six-frame aerosol can sheet.png",
+   "sha256": "f1a0fcbf84fa794bc2a7ca41998de34db90b54ebea0d677c5d5f72f1ba11cd72",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Aerosol use",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "aerosol_0",
+     "aerosol_1",
+     "aerosol_3"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "aerosol_0",
+     "rect": [
+      161,
+      9,
+      163,
+      493
+     ]
+    },
+    {
+     "id": "aerosol_1",
+     "rect": [
+      670,
+      13,
+      166,
+      489
+     ]
+    },
+    {
+     "id": "aerosol_2",
+     "rect": [
+      1178,
+      10,
+      225,
+      492
+     ]
+    },
+    {
+     "id": "aerosol_3",
+     "rect": [
+      172,
+      522,
+      162,
+      491
+     ]
+    },
+    {
+     "id": "aerosol_4",
+     "rect": [
+      661,
+      518,
+      175,
+      495
+     ]
+    },
+    {
+     "id": "aerosol_5",
+     "rect": [
+      1173,
+      517,
+      178,
+      496
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_bodyspray": {
+   "file": "art/source/alex_illustrated_2026-12-03/six_frame_sword_bodyspray_mishap.png",
+   "original_filename": "Six-frame sword bodyspray mishap.png",
+   "zip_entry": "Six-frame sword bodyspray mishap.png",
+   "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Sword Bodyspray gag and reaction",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "bodyspray_0",
+     "bodyspray_1",
+     "bodyspray_3"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "bodyspray_0",
+     "rect": [
+      161,
+      10,
+      163,
+      492
+     ]
+    },
+    {
+     "id": "bodyspray_1",
+     "rect": [
+      670,
+      13,
+      166,
+      489
+     ]
+    },
+    {
+     "id": "bodyspray_2",
+     "rect": [
+      1178,
+      11,
+      227,
+      491
+     ]
+    },
+    {
+     "id": "bodyspray_3",
+     "rect": [
+      172,
+      522,
+      162,
+      491
+     ]
+    },
+    {
+     "id": "bodyspray_4",
+     "rect": [
+      665,
+      519,
+      171,
+      494
+     ]
+    },
+    {
+     "id": "bodyspray_5",
+     "rect": [
+      1177,
+      517,
+      192,
+      496
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_dress": {
+   "file": "art/source/alex_illustrated_2026-12-03/alex_pulls_on_his_charcoal_hoodie.png",
+   "original_filename": "Alex pulls on his charcoal hoodie.png",
+   "zip_entry": "Alex pulls on his charcoal hoodie.png",
+   "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Dressing transition into the charcoal hoodie",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "dress_0",
+     "dress_5"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "dress_0",
+     "rect": [
+      162,
+      10,
+      204,
+      492
+     ]
+    },
+    {
+     "id": "dress_1",
+     "rect": [
+      668,
+      15,
+      180,
+      487
+     ]
+    },
+    {
+     "id": "dress_2",
+     "rect": [
+      1167,
+      22,
+      202,
+      480
+     ]
+    },
+    {
+     "id": "dress_3",
+     "rect": [
+      122,
+      521,
+      253,
+      492
+     ]
+    },
+    {
+     "id": "dress_4",
+     "rect": [
+      637,
+      521,
+      199,
+      492
+     ]
+    },
+    {
+     "id": "dress_5",
+     "rect": [
+      1175,
+      521,
+      173,
+      492
+     ]
+    }
+   ],
+   "visible_poses": 6
+  },
+  "tank_top_run_early": {
+   "file": "art/source/alex_illustrated_2026-12-03/early_haven_alex_eight_frame_run.png",
+   "original_filename": "Early Haven Alex Eight-Frame Run.png",
+   "zip_entry": "Early Haven Alex Eight-Frame Run.png",
+   "sha256": "155d726cb4160c3ac408e3931d73dd31cc9f7299931dd76d3b6b7630bab35389",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "outfit": "tank_top",
+   "action": "Earlier tank-top run; superseded reference",
+   "approval": "design_approved",
+   "matte": "magenta",
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.9
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "run_0",
+     "rect": [
+      40,
+      28,
+      348,
+      401
+     ]
+    },
+    {
+     "id": "run_1",
+     "rect": [
+      571,
+      29,
+      206,
+      399
+     ]
+    },
+    {
+     "id": "run_2",
+     "rect": [
+      948,
+      22,
+      292,
+      406
+     ]
+    },
+    {
+     "id": "run_3",
+     "rect": [
+      1392,
+      6,
+      348,
+      367
+     ]
+    },
+    {
+     "id": "run_4",
+     "rect": [
+      40,
+      473,
+      348,
+      399
+     ]
+    },
+    {
+     "id": "run_5",
+     "rect": [
+      572,
+      473,
+      209,
+      399
+     ]
+    },
+    {
+     "id": "run_6",
+     "rect": [
+      943,
+      465,
+      299,
+      407
+     ]
+    },
+    {
+     "id": "run_7",
+     "rect": [
+      1390,
+      449,
+      350,
+      367
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "hospital_floor": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_four_hospital_awakening_poses.png",
+   "original_filename": "Alex's Four Hospital Awakening Poses.png",
+   "zip_entry": "Alex's Four Hospital Awakening Poses.png",
+   "sha256": "295c4bfa3beb4f62c0ed86c37b7a1da64d1b95d5fa3d6db3768153a51012f981",
+   "size_px": [
+    2172,
+    724
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hospital",
+   "action": "Hospital floor, rise and standing poses",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "stand"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "lie",
+     "rect": [
+      27,
+      500,
+      666,
+      159
+     ],
+     "offset": [
+      0,
+      -15
+     ],
+     "note": "raised 15 logical px like the legacy cast cell it replaces: the subject-room NPC lies on the hospital bed"
+    },
+    {
+     "id": "curl",
+     "rect": [
+      717,
+      460,
+      528,
+      200
+     ],
+     "offset": [
+      0,
+      -15
+     ],
+     "note": "raised 15 logical px like the legacy cast cell it replaces: the subject-room NPC lies on the hospital bed"
+    },
+    {
+     "id": "sit",
+     "rect": [
+      1279,
+      271,
+      437,
+      387
+     ]
+    },
+    {
+     "id": "stand",
+     "rect": [
+      1881,
+      52,
+      233,
+      605
+     ]
+    }
+   ],
+   "visible_poses": 4
+  },
+  "hospital_walk": {
+   "file": "art/source/alex_illustrated_2026-12-03/alexs_first_unsteady_hospital_walk.png",
+   "original_filename": "Alex\u2019s First Unsteady Hospital Walk.png",
+   "zip_entry": "Alex\u2019s First Unsteady Hospital Walk.png",
+   "sha256": "c58522886eaf52df40a18338fe2a094ed76eefc04d7dc9ddbc676e80f53b2d13",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hospital",
+   "action": "Weak hospital walk",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.95,
+    "ref_sheet": "hospital_floor",
+    "note": "hunched walk median = 0.95 x the hunched standing pose (head size matched to the awakening stand)"
+   },
+   "anchors": {
+    "default": "hip"
+   },
+   "frames": [
+    {
+     "id": "walk_0",
+     "rect": [
+      130,
+      6,
+      169,
+      428
+     ]
+    },
+    {
+     "id": "walk_1",
+     "rect": [
+      568,
+      8,
+      169,
+      423
+     ]
+    },
+    {
+     "id": "walk_2",
+     "rect": [
+      1010,
+      12,
+      207,
+      417
+     ]
+    },
+    {
+     "id": "walk_3",
+     "rect": [
+      1446,
+      17,
+      191,
+      411
+     ]
+    },
+    {
+     "id": "walk_4",
+     "rect": [
+      125,
+      463,
+      187,
+      408
+     ]
+    },
+    {
+     "id": "walk_5",
+     "rect": [
+      527,
+      465,
+      254,
+      405
+     ]
+    },
+    {
+     "id": "walk_6",
+     "rect": [
+      985,
+      463,
+      214,
+      410
+     ]
+    },
+    {
+     "id": "walk_7",
+     "rect": [
+      1438,
+      461,
+      207,
+      412
+     ]
+    }
+   ],
+   "visible_poses": 8
+  },
+  "hospital_pair": {
+   "file": "art/source/alex_illustrated_2026-12-03/evan_helps_alex_walk_in_the_hospital.png",
+   "original_filename": "Evan Helps Alex Walk in the Hospital.png",
+   "zip_entry": "Evan Helps Alex Walk in the Hospital.png",
+   "sha256": "879337a2bb25d46b9e04755e5294877563e41ca38acf1060a5df65cbe87dcf67",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hospital",
+   "action": "Evan supports Alex (paired)",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "scale_ref": {
+    "method": "evan_height",
+    "frames": [
+     "pair_0"
+    ],
+    "note": "Evan standing = 68 logical"
+   },
+   "anchors": {
+    "default": "pair"
+   },
+   "frames": [
+    {
+     "id": "pair_0",
+     "rect": [
+      129,
+      5,
+      230,
+      500
+     ]
+    },
+    {
+     "id": "pair_1",
+     "rect": [
+      624,
+      6,
+      250,
+      499
+     ]
+    },
+    {
+     "id": "pair_2",
+     "rect": [
+      1127,
+      8,
+      315,
+      496
+     ]
+    },
+    {
+     "id": "pair_3",
+     "rect": [
+      100,
+      524,
+      282,
+      492
+     ]
+    },
+    {
+     "id": "pair_4",
+     "rect": [
+      603,
+      523,
+      276,
+      492
+     ]
+    },
+    {
+     "id": "pair_5",
+     "rect": [
+      1135,
+      519,
+      281,
+      497
+     ]
+    }
+   ],
+   "visible_poses": 6
+  }
+ },
+ "runtime": {
+  "alex_hoodie": {
+   "meta_key": "alex",
+   "src": "alex_atlas.png",
+   "frames": {
+    "idle0": "hoodie_base.idle_a",
+    "idle1": "hoodie_base.idle_a",
+    "idle2": "hoodie_base.idle_b",
+    "idle3": "hoodie_base.idle_c",
+    "idle4": "hoodie_base.idle_c",
+    "idle5": "hoodie_base.idle_d",
+    "idle6": "hoodie_base.idle_d",
+    "walk0": "hoodie_base.walk_0",
+    "walk1": "hoodie_base.walk_1",
+    "walk2": "hoodie_base.walk_2",
+    "walk3": "hoodie_base.walk_3",
+    "walk4": "hoodie_base.walk_4",
+    "walk5": "hoodie_base.walk_5",
+    "walk6": "hoodie_base.walk_6",
+    "walk7": "hoodie_base.walk_7",
+    "run0": "hoodie_run.run_0",
+    "run1": "hoodie_run.run_1",
+    "run2": "hoodie_run.run_2",
+    "run3": "hoodie_run.run_3",
+    "run4": "hoodie_run.run_4",
+    "run5": "hoodie_run.run_5",
+    "run6": "hoodie_run.run_6",
+    "run7": "hoodie_run.run_7",
+    "jump0": "hoodie_jump.jump_0",
+    "jump1": "hoodie_jump.jump_1",
+    "jump2": "hoodie_jump.jump_2",
+    "jump3": "hoodie_jump.jump_3",
+    "land0": "hoodie_jump.jump_4",
+    "land1": "hoodie_jump.jump_5",
+    "push0": "hoodie_push.push_0",
+    "push1": "hoodie_push.push_1",
+    "push2": "hoodie_push.push_2",
+    "push3": "hoodie_push.push_3",
+    "push4": "hoodie_push.push_4",
+    "push5": "hoodie_push.push_5",
+    "ride0": "hoodie_ride.ride_0",
+    "ride1": "hoodie_ride.ride_1",
+    "ride2": "hoodie_ride.ride_2",
+    "ride3": "hoodie_ride.ride_3",
+    "ride4": "hoodie_ride.ride_4",
+    "ride5": "hoodie_ride.ride_5",
+    "ollie0": "hoodie_ollie.ollie_0",
+    "ollie1": "hoodie_ollie.ollie_1",
+    "ollie2": "hoodie_ollie.ollie_2",
+    "ollie3": "hoodie_ollie.ollie_2",
+    "ollie4": "hoodie_ollie.ollie_3",
+    "ollie5": "hoodie_ollie.ollie_4",
+    "talk": "hoodie_base.gesture_a",
+    "talk0": "hoodie_base.gesture_a",
+    "talk1": "hoodie_base.gesture_b",
+    "talk2": "hoodie_base.gesture_c",
+    "talk3": "hoodie_base.gesture_d",
+    "interact": "hoodie_base.gesture_c",
+    "hurt": "hoodie_hurt.hurt_0",
+    "hurt0": "hoodie_hurt.hurt_0",
+    "hurt1": "hoodie_hurt.hurt_1",
+    "kneel": "hoodie_hurt.kneel",
+    "cast0": "hoodie_cast.cast_0",
+    "cast1": "hoodie_cast.cast_1",
+    "cast2": "hoodie_cast.cast_2",
+    "cast3": "hoodie_cast.cast_3",
+    "cast4": "hoodie_cast.cast_4",
+    "cast5": "hoodie_cast.cast_5",
+    "carry_walk0": "hoodie_board.carry_walk_0",
+    "carry_walk1": "hoodie_board.carry_walk_1",
+    "carry_walk2": "hoodie_board.carry_walk_2",
+    "carry_walk3": "hoodie_board.carry_walk_3",
+    "carry_idle0": "hoodie_board.carry_idle_a",
+    "carry_idle1": "hoodie_board.carry_idle_b"
+   },
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "run": [
+     "run0",
+     "run1",
+     "run2",
+     "run3",
+     "run4",
+     "run5",
+     "run6",
+     "run7"
+    ],
+    "jump": [
+     "jump0",
+     "jump1",
+     "jump2",
+     "jump3"
+    ],
+    "land": [
+     "land0",
+     "land1"
+    ],
+    "push": [
+     "push0",
+     "push1",
+     "push2",
+     "push3",
+     "push4",
+     "push5"
+    ],
+    "ride": [
+     "ride0",
+     "ride1",
+     "ride2",
+     "ride3",
+     "ride4",
+     "ride5"
+    ],
+    "ollie": [
+     "ollie0",
+     "ollie1",
+     "ollie2",
+     "ollie3",
+     "ollie4",
+     "ollie5"
+    ],
+    "talk": [
+     "talk"
+    ],
+    "interact": [
+     "interact"
+    ],
+    "hurt": [
+     "hurt",
+     "hurt0",
+     "hurt1"
+    ],
+    "kneel": [
+     "kneel"
+    ],
+    "cast": [
+     "cast0",
+     "cast1",
+     "cast2",
+     "cast3",
+     "cast4",
+     "cast5"
+    ],
+    "carry_walk": [
+     "carry_walk0",
+     "carry_walk1",
+     "carry_walk2",
+     "carry_walk3"
+    ],
+    "carry_idle": [
+     "carry_idle0",
+     "carry_idle1"
+    ],
+    "gesture": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3"
+    ]
+   },
+   "outfit": "hoodie",
+   "status": "integrated",
+   "fps": {
+    "idle": 5,
+    "walk": 8,
+    "run": 11,
+    "jump": 7,
+    "land": 6,
+    "push": 6,
+    "ride": 5,
+    "ollie": 8,
+    "cast": 10,
+    "carry_walk": 6,
+    "carry_idle": 1,
+    "gesture": 1,
+    "hurt": 4
+   },
+   "aliases": {
+    "ollie3": "ollie2 (apex hold; the source has five ollie poses)",
+    "talk": "gesture_a",
+    "interact": "gesture_c (hand forward)"
+   }
+  },
+  "alex_scenes": {
+   "meta_key": "alex_scenes",
+   "src": "alex_scenes_atlas.png",
+   "frames": {
+    "board_set0": "hoodie_board.board_set",
+    "board_set1": "hoodie_board.board_step_on",
+    "board_off0": "hoodie_board.board_step_off",
+    "board_off1": "hoodie_board.board_pick_up",
+    "window0": "hoodie_window.window_0",
+    "window1": "hoodie_window.window_1",
+    "window2": "hoodie_window.window_2",
+    "window3": "hoodie_window.window_3",
+    "window4": "hoodie_window.window_4",
+    "window5": "hoodie_window.window_5",
+    "ladder0": "hoodie_ladder.ladder_0",
+    "ladder1": "hoodie_ladder.ladder_1",
+    "ladder2": "hoodie_ladder.ladder_2",
+    "ladder3": "hoodie_ladder.ladder_3",
+    "ladder4": "hoodie_ladder.ladder_4",
+    "ladder5": "hoodie_ladder.ladder_5",
+    "ladder_alt0": "hoodie_ladder_alt.ladder_alt_0",
+    "ladder_alt1": "hoodie_ladder_alt.ladder_alt_1",
+    "ladder_alt2": "hoodie_ladder_alt.ladder_alt_2",
+    "ladder_alt3": "hoodie_ladder_alt.ladder_alt_3",
+    "ladder_alt4": "hoodie_ladder_alt.ladder_alt_4",
+    "ladder_alt5": "hoodie_ladder_alt.ladder_alt_5",
+    "dump_drop": "hoodie_dumpster.dump_drop",
+    "dump_lid": "hoodie_dumpster.dump_lid",
+    "dump_fall": "hoodie_dumpster.dump_fall",
+    "dump_hands": "hoodie_dumpster.dump_hands",
+    "dump_peek": "hoodie_dumpster.dump_peek",
+    "dump_crawl": "hoodie_dumpster.dump_crawl",
+    "dump_step": "hoodie_dumpster.dump_step",
+    "dump_brush": "hoodie_dumpster.dump_brush",
+    "lookback0": "hoodie_lookback.lookback_0",
+    "lookback1": "hoodie_lookback.lookback_1",
+    "lookback2": "hoodie_lookback.lookback_2",
+    "lookback3": "hoodie_lookback.lookback_3",
+    "lookback4": "hoodie_lookback.lookback_4",
+    "lookback5": "hoodie_lookback.lookback_5"
+   },
+   "anims": {
+    "board_set": [
+     "board_set0",
+     "board_set1"
+    ],
+    "board_off": [
+     "board_off0",
+     "board_off1"
+    ],
+    "window": [
+     "window0",
+     "window1",
+     "window2",
+     "window3",
+     "window4",
+     "window5"
+    ],
+    "ladder": [
+     "ladder0",
+     "ladder1",
+     "ladder2",
+     "ladder3",
+     "ladder4",
+     "ladder5"
+    ],
+    "ladder_alt": [
+     "ladder_alt0",
+     "ladder_alt1",
+     "ladder_alt2",
+     "ladder_alt3",
+     "ladder_alt4",
+     "ladder_alt5"
+    ],
+    "dump_drop": [
+     "dump_drop"
+    ],
+    "dump_lid": [
+     "dump_lid"
+    ],
+    "dump_fall": [
+     "dump_fall"
+    ],
+    "dump_hands": [
+     "dump_hands"
+    ],
+    "dump_peek": [
+     "dump_peek"
+    ],
+    "dump_crawl": [
+     "dump_crawl"
+    ],
+    "dump_step": [
+     "dump_step"
+    ],
+    "dump_brush": [
+     "dump_brush"
+    ],
+    "lookback": [
+     "lookback0",
+     "lookback1",
+     "lookback2",
+     "lookback3",
+     "lookback4",
+     "lookback5"
+    ]
+   },
+   "outfit": "hoodie",
+   "fps": {
+    "board_set": 5,
+    "board_off": 5,
+    "window": 5,
+    "ladder": 6,
+    "ladder_alt": 6,
+    "lookback": 3
+   },
+   "hold_last": [
+    "board_set",
+    "board_off",
+    "window",
+    "lookback"
+   ],
+   "no_mirror": [
+    "ladder",
+    "ladder_alt"
+   ],
+   "status": "integrated"
+  },
+  "alex_tank_top": {
+   "meta_key": "alex_tank_top",
+   "src": "alex_tank_top_atlas.png",
+   "frames": {
+    "idle0": "tank_top_idle.idle_0",
+    "idle1": "tank_top_idle.idle_1",
+    "idle2": "tank_top_idle.idle_2",
+    "idle3": "tank_top_idle.idle_3",
+    "idle4": "tank_top_idle.idle_4",
+    "idle5": "tank_top_idle.idle_5",
+    "idle6": "tank_top_idle.idle_6",
+    "walk0": "tank_top_walk.walk_0",
+    "walk1": "tank_top_walk.walk_1",
+    "walk2": "tank_top_walk.walk_2",
+    "walk3": "tank_top_walk.walk_3",
+    "walk4": "tank_top_walk.walk_4",
+    "walk5": "tank_top_walk.walk_5",
+    "walk6": "tank_top_walk.walk_6",
+    "walk7": "tank_top_walk.walk_7",
+    "run0": "tank_top_run.run_0",
+    "run1": "tank_top_run.run_1",
+    "run2": "tank_top_run.run_2",
+    "run3": "tank_top_run.run_3",
+    "run4": "tank_top_run.run_4",
+    "run5": "tank_top_run.run_5",
+    "run6": "tank_top_run.run_6",
+    "run7": "tank_top_run.run_7",
+    "jump0": "tank_top_jump.jump_0",
+    "jump1": "tank_top_jump.jump_1",
+    "jump2": "tank_top_jump.jump_2",
+    "jump3": "tank_top_jump.jump_3",
+    "land0": "tank_top_jump.jump_4",
+    "land1": "tank_top_jump.jump_5",
+    "push0": "tank_top_push.push_0",
+    "push1": "tank_top_push.push_1",
+    "push2": "tank_top_push.push_2",
+    "push3": "tank_top_push.push_3",
+    "push4": "tank_top_push.push_4",
+    "push5": "tank_top_push.push_5",
+    "ride0": "tank_top_ride.ride_0",
+    "ride1": "tank_top_ride.ride_1",
+    "ride2": "tank_top_ride.ride_2",
+    "ride3": "tank_top_ride.ride_3",
+    "ride4": "tank_top_ride.ride_4",
+    "ride5": "tank_top_ride.ride_5",
+    "ollie0": "tank_top_ollie.ollie_0",
+    "ollie1": "tank_top_ollie.ollie_1",
+    "ollie2": "tank_top_ollie.ollie_2",
+    "ollie3": "tank_top_ollie.ollie_2",
+    "ollie4": "tank_top_ollie.ollie_3",
+    "ollie5": "tank_top_ollie.ollie_4",
+    "talk": "tank_top_talk.talk_0",
+    "talk0": "tank_top_talk.talk_0",
+    "talk1": "tank_top_talk.talk_1",
+    "talk2": "tank_top_talk.talk_2",
+    "talk3": "tank_top_talk.talk_3",
+    "talk4": "tank_top_talk.talk_4",
+    "talk5": "tank_top_talk.talk_5",
+    "interact": "tank_top_talk.talk_2",
+    "hurt": "tank_top_hurt.hurt_0",
+    "hurt0": "tank_top_hurt.hurt_0",
+    "hurt1": "tank_top_hurt.hurt_1",
+    "kneel": "tank_top_hurt.kneel",
+    "cast0": "tank_top_cast.cast_0",
+    "cast1": "tank_top_cast.cast_1",
+    "cast2": "tank_top_cast.cast_2",
+    "cast3": "tank_top_cast.cast_3",
+    "cast4": "tank_top_cast.cast_4",
+    "cast5": "tank_top_cast.cast_5",
+    "stereo0": "tank_top_stereo.stereo_0",
+    "stereo1": "tank_top_stereo.stereo_1",
+    "stereo2": "tank_top_stereo.stereo_2",
+    "stereo3": "tank_top_stereo.stereo_3",
+    "stereo4": "tank_top_stereo.stereo_4",
+    "stereo5": "tank_top_stereo.stereo_5",
+    "aerosol0": "tank_top_aerosol.aerosol_0",
+    "aerosol1": "tank_top_aerosol.aerosol_1",
+    "aerosol2": "tank_top_aerosol.aerosol_2",
+    "aerosol3": "tank_top_aerosol.aerosol_3",
+    "aerosol4": "tank_top_aerosol.aerosol_4",
+    "aerosol5": "tank_top_aerosol.aerosol_5",
+    "bodyspray0": "tank_top_bodyspray.bodyspray_0",
+    "bodyspray1": "tank_top_bodyspray.bodyspray_1",
+    "bodyspray2": "tank_top_bodyspray.bodyspray_2",
+    "bodyspray3": "tank_top_bodyspray.bodyspray_3",
+    "bodyspray4": "tank_top_bodyspray.bodyspray_4",
+    "bodyspray5": "tank_top_bodyspray.bodyspray_5",
+    "dress0": "tank_top_dress.dress_0",
+    "dress1": "tank_top_dress.dress_1",
+    "dress2": "tank_top_dress.dress_2",
+    "dress3": "tank_top_dress.dress_3",
+    "dress4": "tank_top_dress.dress_4",
+    "dress5": "tank_top_dress.dress_5"
+   },
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "run": [
+     "run0",
+     "run1",
+     "run2",
+     "run3",
+     "run4",
+     "run5",
+     "run6",
+     "run7"
+    ],
+    "jump": [
+     "jump0",
+     "jump1",
+     "jump2",
+     "jump3"
+    ],
+    "land": [
+     "land0",
+     "land1"
+    ],
+    "push": [
+     "push0",
+     "push1",
+     "push2",
+     "push3",
+     "push4",
+     "push5"
+    ],
+    "ride": [
+     "ride0",
+     "ride1",
+     "ride2",
+     "ride3",
+     "ride4",
+     "ride5"
+    ],
+    "ollie": [
+     "ollie0",
+     "ollie1",
+     "ollie2",
+     "ollie3",
+     "ollie4",
+     "ollie5"
+    ],
+    "talk": [
+     "talk"
+    ],
+    "interact": [
+     "interact"
+    ],
+    "hurt": [
+     "hurt",
+     "hurt0",
+     "hurt1"
+    ],
+    "kneel": [
+     "kneel"
+    ],
+    "cast": [
+     "cast0",
+     "cast1",
+     "cast2",
+     "cast3",
+     "cast4",
+     "cast5"
+    ],
+    "stereo": [
+     "stereo0",
+     "stereo1",
+     "stereo2",
+     "stereo3",
+     "stereo4",
+     "stereo5"
+    ],
+    "aerosol": [
+     "aerosol0",
+     "aerosol1",
+     "aerosol2",
+     "aerosol3",
+     "aerosol4",
+     "aerosol5"
+    ],
+    "bodyspray": [
+     "bodyspray0",
+     "bodyspray1",
+     "bodyspray2",
+     "bodyspray3",
+     "bodyspray4",
+     "bodyspray5"
+    ],
+    "dress": [
+     "dress0",
+     "dress1",
+     "dress2",
+     "dress3",
+     "dress4",
+     "dress5"
+    ],
+    "gesture": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ]
+   },
+   "outfit": "tank_top",
+   "status": "integrated",
+   "fps": {
+    "idle": 5,
+    "walk": 8,
+    "run": 11,
+    "jump": 7,
+    "land": 6,
+    "push": 6,
+    "ride": 5,
+    "ollie": 8,
+    "cast": 10,
+    "gesture": 1,
+    "hurt": 4,
+    "stereo": 2.5,
+    "aerosol": 4,
+    "bodyspray": 4,
+    "dress": 4
+   },
+   "hold_last": [
+    "stereo",
+    "aerosol",
+    "bodyspray",
+    "dress"
+   ],
+   "switch": {
+    "dress": {
+     "frame": 5,
+     "outfit": "hoodie",
+     "note": "frame 5 shows the hoodie on; the hoodie atlas takes over when the dressing action ends"
+    }
+   },
+   "aliases": {
+    "ollie3": "ollie2 (apex hold)",
+    "talk": "talk_0",
+    "interact": "talk_2 (hand forward)"
+   }
+  },
+  "alex_hospital": {
+   "meta_key": "alex_hospital_illustrated",
+   "src": "alex_hospital_atlas.png",
+   "logical_cell": 160,
+   "logical_anchor": [
+    80,
+    150
+   ],
+   "frames": {
+    "sleep": "hospital_floor.lie",
+    "curl": "hospital_floor.curl",
+    "sit": "hospital_floor.sit",
+    "stand": "hospital_floor.stand",
+    "walk0": "hospital_walk.walk_0",
+    "walk1": "hospital_walk.walk_1",
+    "walk2": "hospital_walk.walk_2",
+    "walk3": "hospital_walk.walk_3",
+    "walk4": "hospital_walk.walk_4",
+    "walk5": "hospital_walk.walk_5",
+    "walk6": "hospital_walk.walk_6",
+    "walk7": "hospital_walk.walk_7",
+    "loot0": {
+     "atlas": "hospital_escape_cast",
+     "name": "alex_hospital__loot0",
+     "note": "no approved illustrated loot frames; legacy cell carried over"
+    },
+    "loot1": {
+     "atlas": "hospital_escape_cast",
+     "name": "alex_hospital__loot1",
+     "note": "no approved illustrated loot frames; legacy cell carried over"
+    },
+    "loot2": {
+     "atlas": "hospital_escape_cast",
+     "name": "alex_hospital__loot2",
+     "note": "no approved illustrated loot frames; legacy cell carried over"
+    },
+    "loot3": {
+     "atlas": "hospital_escape_cast",
+     "name": "alex_hospital__loot3",
+     "note": "no approved illustrated loot frames; legacy cell carried over"
+    }
+   },
+   "anims": {
+    "sleep": [
+     "sleep"
+    ],
+    "curl": [
+     "curl"
+    ],
+    "sit": [
+     "sit"
+    ],
+    "idle": [
+     "stand"
+    ],
+    "rise": [
+     "curl",
+     "sit",
+     "stand"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "loot": [
+     "loot0",
+     "loot1",
+     "loot2",
+     "loot3"
+    ]
+   },
+   "fps": {
+    "walk": 6,
+    "loot": 2.5,
+    "rise": 1.2
+   },
+   "hold_last": [
+    "loot",
+    "rise"
+   ],
+   "no_shadow": [
+    "sleep",
+    "curl"
+   ],
+   "outfit": "hospital",
+   "status": "integrated",
+   "replaces": "hospital_escape_cast.chars.alex_hospital"
+  },
+  "evan_alex_hospital": {
+   "meta_key": "evan_alex_hospital",
+   "src": "evan_alex_hospital_atlas.png",
+   "frames": {
+    "idle0": "hospital_pair.pair_0",
+    "walk0": "hospital_pair.pair_0",
+    "walk1": "hospital_pair.pair_1",
+    "walk2": "hospital_pair.pair_2",
+    "walk3": "hospital_pair.pair_3",
+    "walk4": "hospital_pair.pair_4",
+    "walk5": "hospital_pair.pair_5"
+   },
+   "anims": {
+    "idle": [
+     "idle0"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5"
+    ]
+   },
+   "fps": {
+    "idle": 1,
+    "walk": 6
+   },
+   "outfit": "hospital",
+   "status": "integrated",
+   "note": "Replaces the Evan-master hospital_player pair (idle + 8 walk). One composite actor: Evan and Alex share one transform."
+  },
+  "alex_study": {
+   "meta_key": "alex_study_illustrated",
+   "src": "alex_study_atlas.png",
+   "logical_cell": 160,
+   "logical_anchor": [
+    80,
+    150
+   ],
+   "frames": {
+    "snicker": "hoodie_vial.vial_0",
+    "vial0": "hoodie_vial.vial_1",
+    "vial1": "hoodie_vial.vial_2",
+    "vial2": "hoodie_vial.vial_3",
+    "vial3": "hoodie_vial.vial_4",
+    "vial4": "hoodie_vial.vial_5",
+    "seat0": {
+     "atlas": "level5_cast",
+     "name": "alex_study__seat0",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "seat1": {
+     "atlas": "level5_cast",
+     "name": "alex_study__seat1",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "seat2": {
+     "atlas": "level5_cast",
+     "name": "alex_study__seat2",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "seat3": {
+     "atlas": "level5_cast",
+     "name": "alex_study__seat3",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "slump0": {
+     "atlas": "level5_cast",
+     "name": "alex_study__slump0",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "slump1": {
+     "atlas": "level5_cast",
+     "name": "alex_study__slump1",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "slump2": {
+     "atlas": "level5_cast",
+     "name": "alex_study__slump2",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "slump3": {
+     "atlas": "level5_cast",
+     "name": "alex_study__slump3",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "floor0": {
+     "atlas": "level5_cast",
+     "name": "alex_study__floor0",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "floor1": {
+     "atlas": "level5_cast",
+     "name": "alex_study__floor1",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    },
+    "floor2": {
+     "atlas": "level5_cast",
+     "name": "alex_study__floor2",
+     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
+    }
+   },
+   "anims": {
+    "idle": [
+     "seat0",
+     "seat0",
+     "seat1"
+    ],
+    "seat": [
+     "seat0",
+     "seat0",
+     "seat1"
+    ],
+    "seat_wait": [
+     "seat2",
+     "seat3"
+    ],
+    "slump": [
+     "slump0",
+     "slump1",
+     "slump2",
+     "slump3"
+    ],
+    "floor": [
+     "floor0",
+     "floor1",
+     "floor2"
+    ],
+    "snicker": [
+     "snicker"
+    ],
+    "vial_inspect": [
+     "vial0"
+    ],
+    "vial_drink": [
+     "vial1",
+     "vial2"
+    ],
+    "vial_after": [
+     "vial3",
+     "vial4"
+    ]
+   },
+   "fps": {
+    "idle": 0.7,
+    "seat": 0.7,
+    "seat_wait": 0.5,
+    "slump": 1.6,
+    "floor": 0.6,
+    "vial_drink": 1.4,
+    "vial_after": 0.8
+   },
+   "hold_last": [
+    "slump",
+    "vial_drink",
+    "vial_after"
+   ],
+   "outfit": "hoodie",
+   "status": "integrated",
+   "replaces": "level5_cast.chars.alex_study",
+   "underlay": {
+    "kit": "level5_kit.json",
+    "image": "level5_kit_atlas.png",
+    "frame": "study_chair",
+    "offset": [
+     -4.1,
+     -4.0
+    ],
+    "frames": [
+     "snicker",
+     "vial0",
+     "vial1",
+     "vial2",
+     "vial3",
+     "vial4"
+    ],
+    "note": "The approved vial sheet has no chair (the legacy seat/slump cells have one baked in). The group room study_chair is drawn behind these frames at the position of the gr_alex_chair prop relative to the NPC (offset in logical px from the NPC anchor), so the chair never vanishes or doubles between actions."
+   }
+  }
+ },
+ "previews": {
+  "hoodie_idle": {
+   "frames": [
+    "hoodie_base.idle_a",
+    "hoodie_base.idle_a",
+    "hoodie_base.idle_b",
+    "hoodie_base.idle_c",
+    "hoodie_base.idle_c",
+    "hoodie_base.idle_d",
+    "hoodie_base.idle_d"
+   ],
+   "fps": 5
+  },
+  "hoodie_walk": {
+   "frames": [
+    "hoodie_base.walk_0",
+    "hoodie_base.walk_1",
+    "hoodie_base.walk_2",
+    "hoodie_base.walk_3",
+    "hoodie_base.walk_4",
+    "hoodie_base.walk_5",
+    "hoodie_base.walk_6",
+    "hoodie_base.walk_7"
+   ],
+   "fps": 8
+  },
+  "hoodie_run": {
+   "frames": [
+    "hoodie_run.run_0",
+    "hoodie_run.run_1",
+    "hoodie_run.run_2",
+    "hoodie_run.run_3",
+    "hoodie_run.run_4",
+    "hoodie_run.run_5",
+    "hoodie_run.run_6",
+    "hoodie_run.run_7"
+   ],
+   "fps": 11
+  },
+  "hoodie_jump_land": {
+   "frames": [
+    "hoodie_jump.jump_0",
+    "hoodie_jump.jump_1",
+    "hoodie_jump.jump_2",
+    "hoodie_jump.jump_3",
+    "hoodie_jump.jump_4",
+    "hoodie_jump.jump_5"
+   ],
+   "fps": 6
+  },
+  "hoodie_push": {
+   "frames": [
+    "hoodie_push.push_0",
+    "hoodie_push.push_1",
+    "hoodie_push.push_2",
+    "hoodie_push.push_3",
+    "hoodie_push.push_4",
+    "hoodie_push.push_5"
+   ],
+   "fps": 6
+  },
+  "hoodie_ride": {
+   "frames": [
+    "hoodie_ride.ride_0",
+    "hoodie_ride.ride_1",
+    "hoodie_ride.ride_2",
+    "hoodie_ride.ride_3",
+    "hoodie_ride.ride_4",
+    "hoodie_ride.ride_5"
+   ],
+   "fps": 5
+  },
+  "hoodie_ollie": {
+   "frames": [
+    "hoodie_ollie.ollie_0",
+    "hoodie_ollie.ollie_1",
+    "hoodie_ollie.ollie_2",
+    "hoodie_ollie.ollie_2",
+    "hoodie_ollie.ollie_3",
+    "hoodie_ollie.ollie_4"
+   ],
+   "fps": 6
+  },
+  "hoodie_cast": {
+   "frames": [
+    "hoodie_cast.cast_0",
+    "hoodie_cast.cast_1",
+    "hoodie_cast.cast_2",
+    "hoodie_cast.cast_3",
+    "hoodie_cast.cast_4",
+    "hoodie_cast.cast_5"
+   ],
+   "fps": 6
+  },
+  "hoodie_carry_walk": {
+   "frames": [
+    "hoodie_board.carry_walk_0",
+    "hoodie_board.carry_walk_1",
+    "hoodie_board.carry_walk_2",
+    "hoodie_board.carry_walk_3"
+   ],
+   "fps": 6
+  },
+  "tank_top_idle": {
+   "frames": [
+    "tank_top_idle.idle_0",
+    "tank_top_idle.idle_1",
+    "tank_top_idle.idle_2",
+    "tank_top_idle.idle_3",
+    "tank_top_idle.idle_4",
+    "tank_top_idle.idle_5",
+    "tank_top_idle.idle_6"
+   ],
+   "fps": 5
+  },
+  "tank_top_walk": {
+   "frames": [
+    "tank_top_walk.walk_0",
+    "tank_top_walk.walk_1",
+    "tank_top_walk.walk_2",
+    "tank_top_walk.walk_3",
+    "tank_top_walk.walk_4",
+    "tank_top_walk.walk_5",
+    "tank_top_walk.walk_6",
+    "tank_top_walk.walk_7"
+   ],
+   "fps": 8
+  },
+  "tank_top_run": {
+   "frames": [
+    "tank_top_run.run_0",
+    "tank_top_run.run_1",
+    "tank_top_run.run_2",
+    "tank_top_run.run_3",
+    "tank_top_run.run_4",
+    "tank_top_run.run_5",
+    "tank_top_run.run_6",
+    "tank_top_run.run_7"
+   ],
+   "fps": 11
+  },
+  "tank_top_push": {
+   "frames": [
+    "tank_top_push.push_0",
+    "tank_top_push.push_1",
+    "tank_top_push.push_2",
+    "tank_top_push.push_3",
+    "tank_top_push.push_4",
+    "tank_top_push.push_5"
+   ],
+   "fps": 6
+  },
+  "tank_top_ride": {
+   "frames": [
+    "tank_top_ride.ride_0",
+    "tank_top_ride.ride_1",
+    "tank_top_ride.ride_2",
+    "tank_top_ride.ride_3",
+    "tank_top_ride.ride_4",
+    "tank_top_ride.ride_5"
+   ],
+   "fps": 5
+  },
+  "tank_top_cast": {
+   "frames": [
+    "tank_top_cast.cast_0",
+    "tank_top_cast.cast_1",
+    "tank_top_cast.cast_2",
+    "tank_top_cast.cast_3",
+    "tank_top_cast.cast_4",
+    "tank_top_cast.cast_5"
+   ],
+   "fps": 6
+  },
+  "hospital_walk": {
+   "frames": [
+    "hospital_walk.walk_0",
+    "hospital_walk.walk_1",
+    "hospital_walk.walk_2",
+    "hospital_walk.walk_3",
+    "hospital_walk.walk_4",
+    "hospital_walk.walk_5",
+    "hospital_walk.walk_6",
+    "hospital_walk.walk_7"
+   ],
+   "fps": 6
+  },
+  "hospital_support": {
+   "frames": [
+    "hospital_pair.pair_0",
+    "hospital_pair.pair_1",
+    "hospital_pair.pair_2",
+    "hospital_pair.pair_3",
+    "hospital_pair.pair_4",
+    "hospital_pair.pair_5"
+   ],
+   "fps": 6
+  },
+  "ladder": {
+   "frames": [
+    "hoodie_ladder.ladder_0",
+    "hoodie_ladder.ladder_1",
+    "hoodie_ladder.ladder_2",
+    "hoodie_ladder.ladder_3",
+    "hoodie_ladder.ladder_4",
+    "hoodie_ladder.ladder_5"
+   ],
+   "fps": 5
+  },
+  "dumpster": {
+   "frames": [
+    "hoodie_dumpster.dump_drop",
+    "hoodie_dumpster.dump_lid",
+    "hoodie_dumpster.dump_fall",
+    "hoodie_dumpster.dump_hands",
+    "hoodie_dumpster.dump_peek",
+    "hoodie_dumpster.dump_crawl",
+    "hoodie_dumpster.dump_step",
+    "hoodie_dumpster.dump_brush"
+   ],
+   "fps": 2
+  }
+ }
+}

@@ -62,7 +62,7 @@
 
   // ---------------------------------------------------------------- 2. corridor, Rose, stairwell, outside
   settle();
-  ok('corridor: Evan and Alex move as one paired hero sprite; Alex senses the occupants', heroSpriteKey() === 'evan_alex_hospital' && SPR.evan_alex_hospital.walk7 &&
+  ok('corridor: Evan and Alex move as one paired hero sprite; Alex senses the occupants', heroSpriteKey() === 'evan_alex_hospital' && SPR.evan_alex_hospital.walk5 && frameCount(SPR.evan_alex_hospital, 'walk') === META.evan_alex_hospital.anims.walk.length &&   // six-pose approved support walk (2026-12-03)
      S.flags.he_sensed && has(/feel people behind them/) && poses.has('pair_sense'));
   ok('plaques read verbatim: C-49 and B-52', press('he_plaques') && (settle(), has(/C-49 and B-52/)) && poses.has('pair_point'));
   { const ex = room.exits.find(e => e.id === 'to_stairs'); standIn(ex.area); tick(3); }

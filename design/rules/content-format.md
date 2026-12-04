@@ -245,3 +245,22 @@ Full format and authoring example: `design/rules/cinematics.md`.
   anywhere effects run (an `"attach": true` cinematic stages the conversation that started it).
 - Dialogue lines may carry `"expression": "<portrait expression>"` (line object, node, or speaker entry). Speakers may
   set `"portrait": false`. Portraits resolve through the speaker's `character`.
+
+## Alex illustrated outfits (2026-12-03; all optional, absent = old behaviour)
+- Level `player.appearance`: ordered rules `{"character", "if", "outfit" | "carry", "notes"}`. The first matching rule per field
+  wins. `outfit: "<name>"` draws the controlled hero from the `<hero>_<name>` atlas (Alex: `tank_top`); `carry: "board"` makes
+  Alex walk and idle with the board under his arm (`carry_walk`, `carry_idle`) while he is off the board. Level 4 uses both:
+  tank top until `l4_hoodie_collected`, board carried from `l4_board_collected` until `l4_skate_started`.
+- While a non-default outfit is worn, the dialogue box prefers that outfit's portrait (`alex_portrait_tank_top_<expression>`,
+  explicit-use cells) and falls back to the regular expression.
+- Alex script poses (`{"pose": ...}` during a script) take priority over the board and airborne states, so story actions such
+  as `lookback`, `dump_*`, `ladder` and `window` play on top of the board or a kinematic `move_to`. Scene-action anims listed
+  in an atlas `hold_last` stop on their last frame; `no_mirror` anims (the back-view ladder) are never flipped.
+- `board` on/off (B or the script step) shows a 0.4 s set-down / pick-up transition (`board_set`, `board_off`) when Alex is
+  grounded and nearly still. Physics and timing are unchanged.
+- Alex talk frames are gestures: one gesture is held per dialogue line (stable for that line), not a looping cycle.
+- Frame counts are read from the atlas (`push`, `ride`, `walk` ...): an atlas may carry fewer or more poses than the legacy
+  112 px sheet (Alex push/ride: 6; the paired hospital walk: 6).
+- Shared-cast actors can be replaced by a dedicated illustrated atlas (`alex_hospital`, `alex_study`); legacy cells for
+  actions without approved art are carried over into the new atlas at the same logical anchor (see the build report).
+

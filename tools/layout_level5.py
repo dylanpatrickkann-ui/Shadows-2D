@@ -352,9 +352,9 @@ def npc_anim(i, a): return {"npc_anim": {"id": i, "anim": a}}
 session = [
    {"set_flag": "l5_group_session_started"}, {"walk_to": at(*EVAN_SEAT)}, {"face": "right"}, {"pose": "study_seat"}, {"set_flag": "l5_group_seated"},
    {"wait": .6}, say("l5_group_admin"),
-   *[npc_anim(i, "hold") for i, _, _ in P], {"pose": "study_hold"}, {"wait": 1.2},
-   *[x for i, _, _ in P for x in (npc_anim(i, "drink"), {"wait": .12})], {"pose": "study_drink"}, {"wait": 1.8},
-   *[npc_anim(i, "seat") for i, _, _ in P], {"pose": "study_seat"},
+   *[npc_anim(i, "hold") for i, _, _ in P], npc_anim("alex", "vial_inspect"), {"pose": "study_hold"}, {"wait": 1.2},
+   *[x for i, _, _ in P for x in (npc_anim(i, "drink"), {"wait": .12})], npc_anim("alex", "vial_drink"), {"pose": "study_drink"}, {"wait": 1.8},
+   *[npc_anim(i, "seat") for i, _, _ in P], npc_anim("alex", "vial_after"), {"pose": "study_seat"},
    # onset: pleasant haze, the room thinning, fleeting graphite geometry (Evan's viewpoint: shared + evan pools)
    {"perception": {"cue": "l5_onset"}}, {"wait": 1.6}, say("l5_group_onset_a"), {"perception": {"cue": "l5_vista"}}, {"wait": 1.6}, say("l5_group_onset_b"),
    # weakness: voices indistinct; Evan reaches for the chair, misses, falls. Others go down over several beats
@@ -673,8 +673,10 @@ D = [
                                                       "participant_06": {"name": "Young woman", "character": "participant_06"}}, chain([
    N("The attending physician addresses the room."),
    ("attending_doctor", ["This evening we'll be conducting our first series of physiological tests. You'll shortly be receiving your promised dosage of ichor."]),
-   ("participant_06", ["Hey, enough waiting around. Let's get that free shit."]), N("Alex snickers."),
-   ("attending_doctor", ["Now, your dosage has been based on your biological metrics, psychological profile, and past history of use, so do not exchange samples.", "And take the entire dose."]),
+   ("participant_06", ["Hey, enough waiting around. Let's get that free shit."]),
+   ("narrator", ["*Alex snickers.*"], {"effects": [npc_anim("alex", "snicker")]}),
+   ("attending_doctor", ["Now, your dosage has been based on your biological metrics, psychological profile, and past history of use, so do not exchange samples.", "And take the entire dose."],
+    {"effects": [npc_anim("alex", "seat")]}),
    N("An attendant opens a metal case of labelled, ruby-rust vials and distributes the samples.")]),
    notes="Section 3, linear. No inventory item, payment or refusal branch.", src="group_session"),
  dlg("l5_group_onset_a", "Group room: onset 1", SP, chain([N("Evan and Alex take their samples. For a moment, everything seems pleasantly hazy."), ("evan_thought", ["Huh. That's nice."])]),

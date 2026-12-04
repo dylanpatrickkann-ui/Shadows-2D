@@ -1,10 +1,26 @@
 {
   "_notes": "Every story flag. 'groups' are mutually exclusive values, expanded to <group>_<value>. Add a line whenever a level or dialogue sets a new flag.",
   "flags": [
-    {"id": "l3_crown_seen", "set_in": "arkham_crown_reveal", "meaning": "Evan has seen the lone lit window beneath the apartment tower crown."},
-    {"id": "prologue_ted_paid", "set_in": "prologue_ted", "meaning": "Ted already repaid Alex"},
-    {"id": "prologue_ichor_bought", "set_in": "prologue_stairwell_dealer", "meaning": "Alex bought either size of vial"},
-    {"id": "prologue_erik", "set_in": "prologue_erik", "meaning": "Alex and Erik agreed to meet at Steamworks"},
+    {
+      "id": "l3_crown_seen",
+      "set_in": "arkham_crown_reveal",
+      "meaning": "Evan has seen the lone lit window beneath the apartment tower crown."
+    },
+    {
+      "id": "prologue_ted_paid",
+      "set_in": "prologue_ted",
+      "meaning": "Ted already repaid Alex"
+    },
+    {
+      "id": "prologue_ichor_bought",
+      "set_in": "prologue_stairwell_dealer",
+      "meaning": "Alex bought either size of vial"
+    },
+    {
+      "id": "prologue_erik",
+      "set_in": "prologue_erik",
+      "meaning": "Alex and Erik agreed to meet at Steamworks"
+    },
     {
       "id": "prologue_rooftop_evan_completed",
       "set_in": "prologue_rooftop_evan",
@@ -131,9 +147,14 @@
       "meaning": "Alex's bedroom window is open"
     },
     {
+      "id": "l4_hoodie_taken",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex has picked his hoodie up from the chair (start of the dressing action; the chair shows its plain state)"
+    },
+    {
       "id": "l4_hoodie_collected",
       "set_in": "level4_sneaking_out",
-      "meaning": "Alex has taken his black hoodie from the chair"
+      "meaning": "Alex has pulled on his charcoal hoodie (end of the dressing action; his outfit switches from the tank top)"
     },
     {
       "id": "l4_stereo_inspected",
@@ -204,6 +225,96 @@
       "id": "l5t_study_done",
       "set_in": "test_level5_systems",
       "meaning": "Test level: the placeholder study script reached its final fade"
+    },
+    {
+      "id": "int_blue_rose_done",
+      "set_in": "interlude_01_blue_rose",
+      "meaning": "Interlude I (Durran's call at the Blue Rose) has played; the level hands over to Level 6"
+    },
+    {
+      "id": "l6_arrived",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose has arrived at New Innsmouth Station (arrival thought shown)"
+    },
+    {
+      "id": "l6_staff_pass_found",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose took Durran's staff pass from the plaza dead drop (pz_bin); granted once"
+    },
+    {
+      "id": "l6_admitted",
+      "set_in": "level6_infiltration",
+      "meaning": "The guard accepted Rose's pass"
+    },
+    {
+      "id": "l6_service_open",
+      "set_in": "level6_infiltration",
+      "meaning": "The service door is unlocked"
+    },
+    {
+      "id": "l6_supply_open",
+      "set_in": "level6_infiltration",
+      "meaning": "The supply room is unlocked"
+    },
+    {
+      "id": "l6_manifest",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose laid the manifest on the table"
+    },
+    {
+      "id": "l6_photographed",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose photographed the manifest"
+    },
+    {
+      "id": "l6_restored",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose replaced the manifest and closed the drawer"
+    },
+    {
+      "id": "l6_vial_a",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose collected the first supply vial"
+    },
+    {
+      "id": "l6_vial_b",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose collected the second supply vial"
+    },
+    {
+      "id": "l6_vials_transferred",
+      "set_in": "level6_infiltration",
+      "meaning": "The later reward handoff was processed"
+    },
+    {
+      "id": "l6_stairs",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose reached the landing after restoring the records"
+    },
+    {
+      "id": "test_ai_squad_clear",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the yard squad is cleared (unlocks the foundry)"
+    },
+    {
+      "id": "test_ai_boss_started",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the Foreman fight has started (enables the breaker)"
+    },
+    {
+      "id": "test_ai_breaker_used",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the breaker was pulled this attempt (cleared on knockout)"
+    },
+    {
+      "id": "test_ai_power_cut",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: one-shot signal the Foreman consumes to enter overloaded"
+    },
+    {
+      "id": "test_ai_boss_down",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the Foreman is beaten"
     },
     {
       "id": "l5_train_call_done",
@@ -326,71 +437,6 @@
       "meaning": "The study scene ended at 'Sleep' (spec label l5_study_complete)"
     },
     {
-      "id": "int_blue_rose_done",
-      "set_in": "interlude_01_blue_rose",
-      "meaning": "Interlude I (Durran's call at the Blue Rose) has played; the level hands over to Level 6"
-    },
-    {
-      "id": "l6_arrived",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose has arrived at New Innsmouth Station (arrival thought shown)"
-    },
-    {
-      "id": "l6_staff_pass_found",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose took Durran's staff pass from the plaza dead drop (pz_bin); granted once"
-    },
-    {
-      "id": "l6_admitted",
-      "set_in": "level6_infiltration",
-      "meaning": "The guard accepted Rose's pass"
-    },
-    {
-      "id": "l6_service_open",
-      "set_in": "level6_infiltration",
-      "meaning": "The service door is unlocked"
-    },
-    {
-      "id": "l6_supply_open",
-      "set_in": "level6_infiltration",
-      "meaning": "The supply room is unlocked"
-    },
-    {
-      "id": "l6_manifest",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose laid the manifest on the table"
-    },
-    {
-      "id": "l6_photographed",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose photographed the manifest"
-    },
-    {
-      "id": "l6_restored",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose replaced the manifest and closed the drawer"
-    },
-    {
-      "id": "l6_vial_a",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose collected the first supply vial"
-    },
-    {
-      "id": "l6_vial_b",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose collected the second supply vial"
-    },
-    {
-      "id": "l6_vials_transferred",
-      "set_in": "level6_infiltration",
-      "meaning": "The later reward handoff was processed"
-    },
-    {
-      "id": "l6_stairs",
-      "set_in": "level6_infiltration",
-      "meaning": "Rose reached the landing after restoring the records"
-    },
-    {
       "id": "he_awake",
       "set_in": "hospital_awakening",
       "meaning": "Evan is awake and on his feet"
@@ -509,12 +555,7 @@
       "id": "bay_lift",
       "set_in": "emera_drone_bay",
       "meaning": "Emera took the lift (level complete)"
-    },
-    {"id": "test_ai_squad_clear", "set_in": "test_enemy_ai", "meaning": "Test level: the yard squad is cleared (unlocks the foundry)"},
-    {"id": "test_ai_boss_started", "set_in": "test_enemy_ai", "meaning": "Test level: the Foreman fight has started (enables the breaker)"},
-    {"id": "test_ai_breaker_used", "set_in": "test_enemy_ai", "meaning": "Test level: the breaker was pulled this attempt (cleared on knockout)"},
-    {"id": "test_ai_power_cut", "set_in": "test_enemy_ai", "meaning": "Test level: one-shot signal the Foreman consumes to enter overloaded"},
-    {"id": "test_ai_boss_down", "set_in": "test_enemy_ai", "meaning": "Test level: the Foreman is beaten"}
+    }
   ],
   "groups": [
     {

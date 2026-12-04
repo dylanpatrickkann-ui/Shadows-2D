@@ -16,8 +16,10 @@ REQUEST = ROOT / 'art/requests/evan_master.json'
 ATLAS = ROOT / 'art/atlases/prototype'
 SHARED = {'rooftop': 'rooftop_cine', 'study': 'level5_cast',
           'hospital_scene': 'hospital_escape_cast'}
-DEDICATED = {'street': 'evan', 'combat': 'evan_attacks', 'diner': 'evan_diner',
-             'hospital_player': 'evan_alex_hospital'}
+# The paired hospital hero sprite (evan_alex_hospital) is built from the approved two-person sheet by
+# tools/build_alex_illustrated.py since the December 3, 2026 Alex handoff; its hospital_player crops stay in
+# art/requests/evan_master.json as history and are no longer packed here.
+DEDICATED = {'street': 'evan', 'combat': 'evan_attacks', 'diner': 'evan_diner'}
 
 
 def write_json(path, data, indent=2):
