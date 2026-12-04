@@ -2962,6 +2962,688 @@
     }
    ],
    "visible_poses": 6
+  },
+  "add_hit_stagger": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/hit_stagger.png",
+   "original_filename": "sheets/hit_stagger.png",
+   "zip_entry": "sheets/hit_stagger.png",
+   "sha256": "8dcc6dac705625bd100c291968195a2843f1b369fb4c61639b9b851130b59b79",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Hit stagger: once after a physical hit (f2 impact, f4 catch step, f6 rejoins idle)",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "once",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "stagger_0",
+     "stagger_5"
+    ]
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "stagger_0",
+   "frames": [
+    {
+     "id": "stagger_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "idle"
+    },
+    {
+     "id": "stagger_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "impact"
+    },
+    {
+     "id": "stagger_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "recoil"
+    },
+    {
+     "id": "stagger_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "catch_step"
+    },
+    {
+     "id": "stagger_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "guard_ribs"
+    },
+    {
+     "id": "stagger_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "idle_recovered"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_standing_instability": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/standing_instability.png",
+   "original_filename": "sheets/standing_instability.png",
+   "zip_entry": "sheets/standing_instability.png",
+   "sha256": "fb9d074a3582e8fb24e4aab0ee4c6f45c14050057f6ede3a1a0124e737869810",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Whisper reaction: feet planted, f4 strongest temple clutch",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "once",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "instability_0",
+     "instability_5"
+    ]
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "instability_0",
+   "frames": [
+    {
+     "id": "instability_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "idle"
+    },
+    {
+     "id": "instability_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "hears_whisper"
+    },
+    {
+     "id": "instability_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "touches_temple"
+    },
+    {
+     "id": "instability_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "peak_distress"
+    },
+    {
+     "id": "instability_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "releases_temple"
+    },
+    {
+     "id": "instability_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "composed"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_knockdown_recovery": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/knockdown_recovery.png",
+   "original_filename": "sheets/knockdown_recovery.png",
+   "zip_entry": "sheets/knockdown_recovery.png",
+   "sha256": "01748dfdf7c6898641889dd38fdce194e2156c4cb640d5d38097bd2f852982f9",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Knockdown recovery: enters grounded (f1), standing at f6",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "once",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "getup_5"
+    ]
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "getup_5",
+   "frames": [
+    {
+     "id": "getup_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "down_on_side"
+    },
+    {
+     "id": "getup_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "props_up"
+    },
+    {
+     "id": "getup_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "plants_foot"
+    },
+    {
+     "id": "getup_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "half_kneel"
+    },
+    {
+     "id": "getup_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "pushes_upright"
+    },
+    {
+     "id": "getup_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "idle"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_standing_pickup": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/standing_pickup.png",
+   "original_filename": "sheets/standing_pickup.png",
+   "zip_entry": "sheets/standing_pickup.png",
+   "sha256": "d4c81d62ff44dfe295982f30af0960d1978c1160285a1613e7cab86577a3812e",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Standing pickup (corrected sheet): f3 reach, f4 grasp, pocketed by f5; collectible kept separate",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "once",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "pickup_0",
+     "pickup_5"
+    ]
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "pickup_0",
+   "frames": [
+    {
+     "id": "pickup_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "idle"
+    },
+    {
+     "id": "pickup_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "spots_item"
+    },
+    {
+     "id": "pickup_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "reach"
+    },
+    {
+     "id": "pickup_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "grasp"
+    },
+    {
+     "id": "pickup_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "item_pocketed"
+    },
+    {
+     "id": "pickup_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "idle"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_standing_turn": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/standing_turn.png",
+   "original_filename": "sheets/standing_turn.png",
+   "zip_entry": "sheets/standing_turn.png",
+   "sha256": "0f98e6d112b478bfd6b5a896d3eb03399d253a922e2f210f1d0cbacdf5a2eee9",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Standing turn right -> left; f6 already faces left",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "once",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "turn_0",
+     "turn_5"
+    ]
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "turn_0",
+   "frames": [
+    {
+     "id": "turn_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "faces_right"
+    },
+    {
+     "id": "turn_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "glances"
+    },
+    {
+     "id": "turn_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "turns_toward_camera"
+    },
+    {
+     "id": "turn_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "looks_left"
+    },
+    {
+     "id": "turn_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "pivots_left"
+    },
+    {
+     "id": "turn_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "faces_left"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_study_seated_collapse": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/study_seated_collapse.png",
+   "original_filename": "sheets/study_seated_collapse.png",
+   "zip_entry": "sheets/study_seated_collapse.png",
+   "sha256": "dfe07ee05739c54b401bd03056e688bb844611eddee6174c2ffcd74bb2745397",
+   "size_px": [
+    2172,
+    724
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Level 5 group study: seated collapse to the floor, hold f6",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "hold_last",
+   "scale_ref": {
+    "method": "height_px",
+    "frame": "collapse_0",
+    "logical": 49.0,
+    "note": "seated on the study chair: same seated height as the approved vial board (vial_5 = 49 logical)"
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "collapse_0",
+   "frames": [
+    {
+     "id": "collapse_0",
+     "rect": [
+      0,
+      0,
+      724,
+      432
+     ],
+     "pose": "seated"
+    },
+    {
+     "id": "collapse_1",
+     "rect": [
+      724,
+      0,
+      724,
+      432
+     ],
+     "pose": "chin_drops"
+    },
+    {
+     "id": "collapse_2",
+     "rect": [
+      1448,
+      0,
+      724,
+      432
+     ],
+     "pose": "slips_from_chair"
+    },
+    {
+     "id": "collapse_3",
+     "rect": [
+      0,
+      432,
+      724,
+      292
+     ],
+     "pose": "on_floor_braced"
+    },
+    {
+     "id": "collapse_4",
+     "rect": [
+      724,
+      432,
+      724,
+      292
+     ],
+     "pose": "rolls_onto_side"
+    },
+    {
+     "id": "collapse_5",
+     "rect": [
+      1448,
+      432,
+      724,
+      292
+     ],
+     "pose": "motionless"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor); frame 1 is then aligned to the study chair seat in game",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
+  },
+  "add_party_walk": {
+   "file": "art/source/alex_additional_2026-12-04/sheets/party_walk.png",
+   "original_filename": "sheets/party_walk.png",
+   "zip_entry": "sheets/party_walk.png",
+   "sha256": "522d54f6960219fd16f57edec5232aa7f9a71b3e4e4b5480d475a7466e9a7a2c",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "png_mode": "RGBA",
+   "outfit": "hoodie",
+   "action": "Prologue drunk walk loop (6)",
+   "approval": "design_approved",
+   "matte": "alpha",
+   "alpha_ramp": [
+    20,
+    230
+   ],
+   "playback": "loop",
+   "scale_ref": {
+    "method": "same_scale_as",
+    "sheet": "add_hit_stagger",
+    "note": "same 512-cell batch: the drunk-walk poses measure 469-478 px, as tall as the batch's standing idles (465-478 px), so the batch scale applies"
+   },
+   "anchors": {
+    "default": "cell_ref"
+   },
+   "anchor_ref": "drunk_walk_0",
+   "frames": [
+    {
+     "id": "drunk_walk_0",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "pose": "stride"
+    },
+    {
+     "id": "drunk_walk_1",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "pose": "loads_weight"
+    },
+    {
+     "id": "drunk_walk_2",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "pose": "checks_footing"
+    },
+    {
+     "id": "drunk_walk_3",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "pose": "catch_step"
+    },
+    {
+     "id": "drunk_walk_4",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "pose": "steadies"
+    },
+    {
+     "id": "drunk_walk_5",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "pose": "passes_into_stride"
+    }
+   ],
+   "visible_poses": 6,
+   "anchor_note": "cell_ref: x of the first frame's planted feet at the same place in every supplied rectangle (keeps drawn displacement); y = each frame's lowest body row (floor)",
+   "keep": "main",
+   "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
+   "min_alpha": 0.04
   }
  },
  "runtime": {
@@ -3204,7 +3886,43 @@
     "lookback2": "hoodie_lookback.lookback_2",
     "lookback3": "hoodie_lookback.lookback_3",
     "lookback4": "hoodie_lookback.lookback_4",
-    "lookback5": "hoodie_lookback.lookback_5"
+    "lookback5": "hoodie_lookback.lookback_5",
+    "stagger0": "add_hit_stagger.stagger_0",
+    "stagger1": "add_hit_stagger.stagger_1",
+    "stagger2": "add_hit_stagger.stagger_2",
+    "stagger3": "add_hit_stagger.stagger_3",
+    "stagger4": "add_hit_stagger.stagger_4",
+    "stagger5": "add_hit_stagger.stagger_5",
+    "instability0": "add_standing_instability.instability_0",
+    "instability1": "add_standing_instability.instability_1",
+    "instability2": "add_standing_instability.instability_2",
+    "instability3": "add_standing_instability.instability_3",
+    "instability4": "add_standing_instability.instability_4",
+    "instability5": "add_standing_instability.instability_5",
+    "getup0": "add_knockdown_recovery.getup_0",
+    "getup1": "add_knockdown_recovery.getup_1",
+    "getup2": "add_knockdown_recovery.getup_2",
+    "getup3": "add_knockdown_recovery.getup_3",
+    "getup4": "add_knockdown_recovery.getup_4",
+    "getup5": "add_knockdown_recovery.getup_5",
+    "pickup0": "add_standing_pickup.pickup_0",
+    "pickup1": "add_standing_pickup.pickup_1",
+    "pickup2": "add_standing_pickup.pickup_2",
+    "pickup3": "add_standing_pickup.pickup_3",
+    "pickup4": "add_standing_pickup.pickup_4",
+    "pickup5": "add_standing_pickup.pickup_5",
+    "turn0": "add_standing_turn.turn_0",
+    "turn1": "add_standing_turn.turn_1",
+    "turn2": "add_standing_turn.turn_2",
+    "turn3": "add_standing_turn.turn_3",
+    "turn4": "add_standing_turn.turn_4",
+    "turn5": "add_standing_turn.turn_5",
+    "drunk_walk0": "add_party_walk.drunk_walk_0",
+    "drunk_walk1": "add_party_walk.drunk_walk_1",
+    "drunk_walk2": "add_party_walk.drunk_walk_2",
+    "drunk_walk3": "add_party_walk.drunk_walk_3",
+    "drunk_walk4": "add_party_walk.drunk_walk_4",
+    "drunk_walk5": "add_party_walk.drunk_walk_5"
    },
    "anims": {
     "board_set": [
@@ -3270,6 +3988,54 @@
      "lookback3",
      "lookback4",
      "lookback5"
+    ],
+    "stagger": [
+     "stagger0",
+     "stagger1",
+     "stagger2",
+     "stagger3",
+     "stagger4",
+     "stagger5"
+    ],
+    "instability": [
+     "instability0",
+     "instability1",
+     "instability2",
+     "instability3",
+     "instability4",
+     "instability5"
+    ],
+    "getup": [
+     "getup0",
+     "getup1",
+     "getup2",
+     "getup3",
+     "getup4",
+     "getup5"
+    ],
+    "pickup": [
+     "pickup0",
+     "pickup1",
+     "pickup2",
+     "pickup3",
+     "pickup4",
+     "pickup5"
+    ],
+    "turn": [
+     "turn0",
+     "turn1",
+     "turn2",
+     "turn3",
+     "turn4",
+     "turn5"
+    ],
+    "drunk_walk": [
+     "drunk_walk0",
+     "drunk_walk1",
+     "drunk_walk2",
+     "drunk_walk3",
+     "drunk_walk4",
+     "drunk_walk5"
     ]
    },
    "outfit": "hoodie",
@@ -3279,19 +4045,38 @@
     "window": 5,
     "ladder": 6,
     "ladder_alt": 6,
-    "lookback": 3
+    "lookback": 3,
+    "stagger": 18.75,
+    "instability": 5,
+    "getup": 5,
+    "pickup": 6,
+    "turn": 8,
+    "drunk_walk": 6
    },
    "hold_last": [
-    "board_set",
     "board_off",
-    "window",
-    "lookback"
+    "board_set",
+    "getup",
+    "instability",
+    "lookback",
+    "pickup",
+    "stagger",
+    "turn",
+    "window"
    ],
    "no_mirror": [
     "ladder",
     "ladder_alt"
    ],
-   "status": "integrated"
+   "status": "integrated",
+   "playback_notes": {
+    "stagger": "engine: plays over the 0.32 s hurt timer when Alex takes a hit off the board",
+    "turn": "engine: plays when a script turns a standing Alex; drawn as-is for right->left, mirrored for left->right, then the normal facing resumes",
+    "drunk_walk": "engine: replaces walk while the level status is drunk (prologue); loops 6 frames per stride",
+    "instability": "script pose; no current trigger",
+    "pickup": "script pose; no current trigger (collectible stays a separate prop)",
+    "getup": "script pose; no current trigger"
+   }
   },
   "alex_tank_top": {
    "meta_key": "alex_tank_top",
@@ -3694,87 +4479,34 @@
     "vial2": "hoodie_vial.vial_3",
     "vial3": "hoodie_vial.vial_4",
     "vial4": "hoodie_vial.vial_5",
-    "seat0": {
-     "atlas": "level5_cast",
-     "name": "alex_study__seat0",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "seat1": {
-     "atlas": "level5_cast",
-     "name": "alex_study__seat1",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "seat2": {
-     "atlas": "level5_cast",
-     "name": "alex_study__seat2",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "seat3": {
-     "atlas": "level5_cast",
-     "name": "alex_study__seat3",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "slump0": {
-     "atlas": "level5_cast",
-     "name": "alex_study__slump0",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "slump1": {
-     "atlas": "level5_cast",
-     "name": "alex_study__slump1",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "slump2": {
-     "atlas": "level5_cast",
-     "name": "alex_study__slump2",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "slump3": {
-     "atlas": "level5_cast",
-     "name": "alex_study__slump3",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "floor0": {
-     "atlas": "level5_cast",
-     "name": "alex_study__floor0",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "floor1": {
-     "atlas": "level5_cast",
-     "name": "alex_study__floor1",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    },
-    "floor2": {
-     "atlas": "level5_cast",
-     "name": "alex_study__floor2",
-     "note": "no approved illustrated frame for this pose; provisional legacy cell carried over"
-    }
+    "collapse0": "add_study_seated_collapse.collapse_0",
+    "collapse1": "add_study_seated_collapse.collapse_1",
+    "collapse2": "add_study_seated_collapse.collapse_2",
+    "collapse3": "add_study_seated_collapse.collapse_3",
+    "collapse4": "add_study_seated_collapse.collapse_4",
+    "collapse5": "add_study_seated_collapse.collapse_5"
    },
    "anims": {
     "idle": [
-     "seat0",
-     "seat0",
-     "seat1"
+     "collapse0"
     ],
     "seat": [
-     "seat0",
-     "seat0",
-     "seat1"
+     "collapse0"
     ],
     "seat_wait": [
-     "seat2",
-     "seat3"
+     "collapse0"
     ],
     "slump": [
-     "slump0",
-     "slump1",
-     "slump2",
-     "slump3"
+     "collapse1",
+     "collapse2"
     ],
     "floor": [
-     "floor0",
-     "floor1",
-     "floor2"
+     "collapse3",
+     "collapse4",
+     "collapse5"
+    ],
+    "floor_still": [
+     "collapse5"
     ],
     "snicker": [
      "snicker"
@@ -3792,40 +4524,24 @@
     ]
    },
    "fps": {
-    "idle": 0.7,
-    "seat": 0.7,
-    "seat_wait": 0.5,
-    "slump": 1.6,
-    "floor": 0.6,
+    "idle": 1,
+    "seat": 1,
+    "seat_wait": 1,
+    "slump": 1.2,
+    "floor": 1.4,
     "vial_drink": 1.4,
     "vial_after": 0.8
    },
    "hold_last": [
     "slump",
+    "floor",
     "vial_drink",
     "vial_after"
    ],
    "outfit": "hoodie",
    "status": "integrated",
    "replaces": "level5_cast.chars.alex_study",
-   "underlay": {
-    "kit": "level5_kit.json",
-    "image": "level5_kit_atlas.png",
-    "frame": "study_chair",
-    "offset": [
-     -4.1,
-     -4.0
-    ],
-    "frames": [
-     "snicker",
-     "vial0",
-     "vial1",
-     "vial2",
-     "vial3",
-     "vial4"
-    ],
-    "note": "The approved vial sheet has no chair (the legacy seat/slump cells have one baked in). The group room study_chair is drawn behind these frames at the position of the gr_alex_chair prop relative to the NPC (offset in logical px from the NPC anchor), so the chair never vanishes or doubles between actions."
-   }
+   "note": "All frames are approved illustrated art without a chair; the room prop gr_alex_chair is always drawn behind Alex (its l5_alex_down condition was removed when the legacy cells with a baked-in chair were retired)."
   }
  },
  "previews": {
@@ -4049,6 +4765,93 @@
     "hoodie_dumpster.dump_brush"
    ],
    "fps": 2
+  },
+  "stagger": {
+   "frames": [
+    "add_hit_stagger.stagger_0",
+    "add_hit_stagger.stagger_1",
+    "add_hit_stagger.stagger_2",
+    "add_hit_stagger.stagger_3",
+    "add_hit_stagger.stagger_4",
+    "add_hit_stagger.stagger_5"
+   ],
+   "fps": 6
+  },
+  "instability": {
+   "frames": [
+    "add_standing_instability.instability_0",
+    "add_standing_instability.instability_1",
+    "add_standing_instability.instability_2",
+    "add_standing_instability.instability_3",
+    "add_standing_instability.instability_4",
+    "add_standing_instability.instability_5"
+   ],
+   "fps": 5
+  },
+  "getup": {
+   "frames": [
+    "add_knockdown_recovery.getup_0",
+    "add_knockdown_recovery.getup_1",
+    "add_knockdown_recovery.getup_2",
+    "add_knockdown_recovery.getup_3",
+    "add_knockdown_recovery.getup_4",
+    "add_knockdown_recovery.getup_5"
+   ],
+   "fps": 4
+  },
+  "pickup": {
+   "frames": [
+    "add_standing_pickup.pickup_0",
+    "add_standing_pickup.pickup_1",
+    "add_standing_pickup.pickup_2",
+    "add_standing_pickup.pickup_3",
+    "add_standing_pickup.pickup_4",
+    "add_standing_pickup.pickup_5"
+   ],
+   "fps": 5
+  },
+  "turn": {
+   "frames": [
+    "add_standing_turn.turn_0",
+    "add_standing_turn.turn_1",
+    "add_standing_turn.turn_2",
+    "add_standing_turn.turn_3",
+    "add_standing_turn.turn_4",
+    "add_standing_turn.turn_5"
+   ],
+   "fps": 5
+  },
+  "drunk_walk": {
+   "frames": [
+    "add_party_walk.drunk_walk_0",
+    "add_party_walk.drunk_walk_1",
+    "add_party_walk.drunk_walk_2",
+    "add_party_walk.drunk_walk_3",
+    "add_party_walk.drunk_walk_4",
+    "add_party_walk.drunk_walk_5"
+   ],
+   "fps": 6
+  },
+  "collapse": {
+   "frames": [
+    "add_study_seated_collapse.collapse_0",
+    "add_study_seated_collapse.collapse_1",
+    "add_study_seated_collapse.collapse_2",
+    "add_study_seated_collapse.collapse_3",
+    "add_study_seated_collapse.collapse_4",
+    "add_study_seated_collapse.collapse_5"
+   ],
+   "fps": 2
   }
- }
+ },
+ "additional_archives": [
+  {
+   "path": "art/source/alex_additional_2026-12-04/Alex_Additional_Sprites_Claude_Handoff.zip",
+   "sha256": "c12096c05104481927c4ba1308438461b89f47f68bef46e44c4d28c209e3ff11",
+   "date": "2026-12-04",
+   "handoff": "art/source/alex_additional_2026-12-04/README.md",
+   "frames": "art/source/alex_additional_2026-12-04/frames.json",
+   "note": "Seven approved additional hoodie sheets; rectangles are the supplied padded separation regions (frames.json), used unchanged."
+  }
+ ]
 }

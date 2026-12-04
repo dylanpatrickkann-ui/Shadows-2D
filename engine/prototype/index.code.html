@@ -2476,7 +2476,7 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
       p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
       p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)break}
     else if(k==='pose'){p.pose={n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // once: stop on the last frame; live: keeps animating during dialogue
-    else if(k==='face'){p.face=v==='left'?-1:1}
+    else if(k==='face'){const f=v==='left'?-1:1;if(HERO==='alex'&&f!==p.face&&p.on&&!p.board)p.turnFx={t0:t,to:f};p.face=f}   // Alex: standing turn (visual)
     else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
     else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)break}
     else if(k==='hide_hero'){p.hidden=!!v}   // staged composite overlays that already contain the hero (shown only while the script runs)
@@ -4493,17 +4493,21 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
   const PC=frameCount(SS,'push'),RC=frameCount(SS,'ride'),look=HERO==='alex'?heroLook():{};
   const bfx=p.boardFx&&p.on&&SS[p.boardFx.n+'0']&&t-p.boardFx.t0<.4&&Math.hypot(p.vx,p.vz)<60?p.boardFx:null;   // board down / up: a short visual transition, physics unchanged
+  // scripted face change while standing: the approved right->left turn (6 frames at 8 fps); mirrored for left->right
+  const tfx=p.turnFx&&SS.turn0&&!mv&&!p.board&&p.on&&t-p.turnFx.t0<frameCount(SS,'turn')/8?p.turnFx:null;
   if(HERO==='alex'&&p.pose&&p.pose.hold&&(SS[p.pose.n]||SS[p.pose.n+'0']))n=alexPose(SS,sheet);   // scripted story poses win over board/air states
   else if(bfx)n=bfx.n+Math.min(frameCount(SS,bfx.n)-1,Math.floor((t-bfx.t0)/.2));
+  else if(tfx)n='turn'+Math.min(frameCount(SS,'turn')-1,Math.floor((t-tfx.t0)*8));
   else if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*PC)%PC);else n='ride'+(Math.floor(t*5)%RC)}
   else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%PC);else n='ride'+(Math.floor(t*5)%RC)}
-  else if(p.hurtT>0)n=HERO==='alex'?'hurt':(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');
+  else if(p.hurtT>0)n=HERO==='alex'?(SS.stagger0?'stagger'+Math.max(0,Math.min(frameCount(SS,'stagger')-1,Math.floor((1-p.hurtT/.32)*frameCount(SS,'stagger')))):'hurt'):(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');   // Alex: approved hit stagger over the 0.32 s hurt
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
   else if(p.cast)n=HERO==='evan'?'cast'+Math.min(5,Math.floor(p.cast.t*24)):SS.cast0?'cast'+Math.min(frameCount(SS,'cast')-1,Math.floor(p.cast.t*24)):'interact';
   else if(p.dash)n='run'+(Math.floor(t*22)%8);
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
+  else if(mv&&S.drunk&&SS.drunk_walk0)n='drunk_walk'+(Math.floor(p.anim*.75)%frameCount(SS,'drunk_walk'));   // prologue drunk walk (6 poses per stride)
   else if(mv&&look.carry==='board'&&SS.carry_walk0)n='carry_walk'+(Math.floor(p.anim/2)%frameCount(SS,'carry_walk'));   // board under the arm
   else if(mv)n='walk'+(Math.floor(sheet==='evan_alex_hospital'?t*META[sheet].fps.walk:p.anim)%frameCount(SS,'walk'));
   else if(p.pose&&!SS[p.pose.n+'0']&&SS[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
@@ -4512,7 +4516,7 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
   else if(look.carry==='board'&&SS.carry_idle0)n='carry_idle'+(Math.floor(t*.5)%frameCount(SS,'carry_idle'));
   else n='idle'+(Math.floor(t*5)%7);
   const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
-  const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[p.face>0||(p.pose&&noMirror(sheet,p.pose.n))?0:1],FX=p.x,FY=sy(p.z,p.y);
+  const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[n.startsWith('turn')&&tfx?(tfx.to>0?1:0):p.face>0||(p.pose&&noMirror(sheet,p.pose.n))?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
