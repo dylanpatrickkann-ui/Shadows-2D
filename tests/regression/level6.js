@@ -148,9 +148,13 @@
     const cabinet = room.props.find(P => P.id === 'recent_files'), papers = room.props.find(P => P.id === 'manifest');
     ok('records start closed with the table clear', propSprite(cabinet) === 'records_cabinet_closed' && !cond(papers.cond));
     press('find_manifest'); settle();
-    ok('laying out the manifest opens the matching cabinet and reveals the papers',
-      propSprite(cabinet) === 'records_cabinet_missing' && cond(papers.cond) &&
+    ok('taking the manifest opens the cabinet and leaves the table clear',
+      S.flags.l6_manifest_carried && !cond(papers.cond) && !cond(T('photograph').if) &&
+      propSprite(cabinet) === 'records_cabinet_missing' &&
       HF(propSprite(cabinet)).w === HF(cabinet.env).w && HF(propSprite(cabinet)).h === HF(cabinet.env).h);
+    press('lay_out_manifest'); settle();
+    ok('laying out the manifest at the table reveals the papers and enables the photo',
+      !S.flags.l6_manifest_carried && cond(papers.cond) && cond(T('photograph').if));
     press('photograph'); settle();
     const onlyPhotographed = S.flags.l6_photographed && !S.flags.l6_restored;
     press('restore_manifest'); settle();
@@ -220,8 +224,9 @@
   const walkedRecords = walk(465, 65) && walk(41, 65) && walk(40, 28);
   interact();
   const walkedEvidence = rk === 'admittance_records' &&
-    walk(221, 31) && (interact(), !!S.flags.l6_manifest) &&
-    walk(219, 77) && walk(136, 77) && (interact(), !!S.flags.l6_photographed) &&
+    walk(221, 31) && (interact(), !!S.flags.l6_manifest_carried) &&
+    walk(219, 77) && walk(136, 77) && (interact(), !!S.flags.l6_manifest && !S.flags.l6_photographed) &&
+    (interact(), !!S.flags.l6_photographed) &&
     walk(221, 76) && walk(222, 30) && (interact(), !!S.flags.l6_restored);
   const walkedBranch = walkedEvidence && walk(220, 98) && walk(132, 99) &&
     (interact(), rk === 'records_corridor') && walk(61, 66) && walk(250, 66) &&
