@@ -12,7 +12,18 @@ The approved Dr. Sadem character sprite sheet generated on 2026-11-29 is the aut
 - Future artwork must use this actual reference image, not just a text description or a newly invented design. Match existing Evan/Alex pixel-art proportions, right-facing atlas convention and established feet anchors during normalization. Preserve raw source art.
 - The Level 5 player-facing identity remains unknown until the story reveals his name. Do not use the sheet's dossier labels as evidence for additional canon or expose them in the player-facing interface.
 
-## Runtime (Level 5)
+## Runtime (Level 5) — earlier cast atlas (superseded)
 Cast atlas actor `sadem` (`art/requests/level5_cast.json` -> `art/atlases/prototype/level5_cast_atlas.png`): idle 6, talk 6, examine 6 (`lean` = examine2-3), sleep 6, cut from the Bible, 70 engine px. Player-facing label "White-haired doctor". Eye glow is an actor-local perception intrusion. Visual debt: `art/character_art_registry.json`.
 
+## Runtime (Level 5) — illustrated, 2026-12-04
+Dedicated atlas `sadem_illustrated` (`tools/build_illustrated_npc.py art/requests/sadem_illustrated.json` ->
+`art/atlases/prototype/sadem_illustrated_atlas.png`, 448 px cells at density 4, feet at 56,108 logical) replaces the cast
+actor `sadem` when Level 5 starts: idle 6, walk 8, talk 6, glasses 6, clipboard 6, examine 6 (`lean` = examine2-3), sleep 6;
+70 logical px (Evan 68). Ordinary frames keep restrained red irises; the crimson glow appears only in sleep2-3 and the
+`mental_intrusion` portrait (explicit use: the "Sleep." line). Portraits `sadem_portrait_{neutral,professional_smile,stern,
+mental_intrusion}`. The intrusion eye glow is placed from the atlas `eye` point. Player-facing label stays "White-haired
+doctor". Master sheet and handoff notes: `art/sheets/sadem_illustrated/`, `design/levels/xeras_sadem_handoff/README.md`.
+The cast atlas cells remain as the earlier Bible-derived version (not drawn).
+
 Changelog: 2026-11-29 — author approved the sheet and explicitly required it as the reference for all subsequent Sadem artwork.
+2026-12-04 — approved illustrated Dr. Sadem boards integrated (see the handoff README).

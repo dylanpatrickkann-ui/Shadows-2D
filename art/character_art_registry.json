@@ -26,18 +26,24 @@
       }
     },
     "sadem": {
-      "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
-      "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
-      "source_asset_id": "file_00000000f03881f78c4f6bdd8e73f1fc",
-      "original_filename": "a_detailed_pixel_art_game_character_sprite_sheet_i.png",
-      "handoff_status": "canonical_reference"
+      "path": "art/source/xeras_sadem_illustrated_2026-12-04/silver_haired_dr_sadem_in_lab_coat.png",
+      "sha256": "143f6e51d2ce6770b964867e14a47d1a63c10c07b5f6dfc3cdb8d32310682e02",
+      "approved": "2026-12-04",
+      "note": "Approved full-body standing reference of the 2026-12-04 handoff. Quality benchmark: the upgraded Evan sheet (art/source/Evan_Brewer_Master.png).",
+      "previous_reference": {
+        "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
+        "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490"
+      }
     },
     "xeras": {
-      "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
-      "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
-      "source_asset_id": "file_000000009e8882129953f5fad5b30a6e",
-      "original_filename": "a_highly_detailed_pixel_art_character_sprite_sheet.png",
-      "handoff_status": "canonical_reference"
+      "path": "art/source/xeras_sadem_illustrated_2026-12-04/general_xeras_in_command.png",
+      "sha256": "11d16b35332818e356fc928120beac51fae301b73176d0b5fed1e9d739d2f72c",
+      "approved": "2026-12-04",
+      "note": "Approved full-body standing reference of the 2026-12-04 handoff. Quality benchmark: the upgraded Evan sheet (art/source/Evan_Brewer_Master.png).",
+      "previous_reference": {
+        "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
+        "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d"
+      }
     },
     "rose": {
       "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
@@ -242,7 +248,7 @@
       "character_id": "sadem",
       "outfit": "lab coat",
       "package": "idle, talk, examine/lean, sleep",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": {
         "path": "art/source/level5/character_bibles/2026-11-29_sadem_base_v1.png",
         "sha256": "8af16b6880706f30e433c882cb0297fa056bd6327a02c15d170bc5f486afb490",
@@ -292,20 +298,21 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved Bible 2026-11-29",
-      "review_notes": "Frames cut from the Bible itself; walk, glasses/clipboard rows not extracted yet. Player-facing label \"White-haired doctor\".",
+      "review_notes": "Frames cut from the Bible itself; walk, glasses/clipboard rows not extracted yet. Player-facing label \"White-haired doctor\". 2026-12-04: replaced at runtime by the approved illustrated Dr. Sadem package; cast-atlas cells kept for history.",
       "visual_debt": [
         "Moves between the woman and Evan by two placements (the engine has no scripted NPC walking); hidden in the intrusion darkness",
         "Sleep frames cropped to 133-138 px source to drop board text; check the raised-hand frames"
       ],
       "integration_commit": "pending (this change)",
-      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested",
+      "superseded_by": "sadem_illustrated_v1"
     },
     {
       "id": "xeras_base",
       "character_id": "xeras",
       "outfit": "uniform",
       "package": "authority idle",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": {
         "path": "art/source/level5/character_bibles/2026-11-29_xeras_base_v1.png",
         "sha256": "50c2e0e316eecd1583b12067a776cd120ffe6c34be76329472c953010ad49f5d",
@@ -337,13 +344,14 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved Bible 2026-11-29",
-      "review_notes": "Never mirrored (eyepatch/scar side): no_mirror in the cast meta. Height 80 engine px vs heroes 66-68 (provisional). Player-facing label \"Scarred man\".",
+      "review_notes": "Never mirrored (eyepatch/scar side): no_mirror in the cast meta. Height 80 engine px vs heroes 66-68 (provisional). Player-facing label \"Scarred man\". 2026-12-04: replaced at runtime by the approved illustrated General Xeras package; cast-atlas cells kept for history.",
       "visual_debt": [
         "Only the front-facing idle row is used; walk/turn/talk rows not extracted",
         "Border matte on a dark board: verify coat edges at end-of-Alpha"
       ],
       "integration_commit": "pending (this change)",
-      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
+      "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested",
+      "superseded_by": "xeras_illustrated_v1"
     },
     {
       "id": "interview_doctor",
@@ -2923,6 +2931,319 @@
         ]
       },
       "integration_commit": null
+    },
+    {
+      "id": "xeras_illustrated_v1",
+      "character_id": "xeras",
+      "outfit": "uniform as approved",
+      "package": "idle 6, walk 8, talk 6, orders 8, terminal 6 + 8 directional reference views + console prop; 4 portraits",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-04",
+        "decision": "Approved Xeras and Dr. Sadem artwork (handoff \"Process the approved Xeras and Dr. Sadem artwork\")",
+        "scope": "17 approved boards in SademXeras.zip; 4 older magenta-backed Sadem boards excluded"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "candidate_sources": [
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/general_xeras_in_command.png",
+          "sha256": "11d16b35332818e356fc928120beac51fae301b73176d0b5fed1e9d739d2f72c",
+          "original_filename": "General Xeras in Command.png",
+          "source_dimensions": [
+            1024,
+            1536
+          ],
+          "kind": "reference",
+          "visible_poses": 1
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_six_frame_idle_sprite_strip.png",
+          "sha256": "cdb09450bd32dd4257726a31ae76e1826f3aed20c01af2480e5c470ca6829f76",
+          "original_filename": "Xeras six-frame idle sprite strip.png",
+          "source_dimensions": [
+            2172,
+            724
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_eight_frame_military_walk_cycle.png",
+          "sha256": "4f0856cba843a15291875fe9ea73b0b39b28d8095d3f4a89429b29f8b2f3e6f8",
+          "original_filename": "Xeras eight-frame military walk cycle.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_commander_briefing_sprite_sheet.png",
+          "sha256": "4849f5dec6ec272a2f1988a89978b167a4867159ee95bfd07b3644a21a973aa7",
+          "original_filename": "Xeras commander briefing sprite sheet.png",
+          "source_dimensions": [
+            1024,
+            1536
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_issues_a_command_sprite_sheet.png",
+          "sha256": "4d4543b171d8789e7dd18222138567a763a60f4c52a66c6e346356d0b8efcc9f",
+          "original_filename": "Xeras issues a command sprite sheet.png",
+          "source_dimensions": [
+            1448,
+            1086
+          ],
+          "kind": "sprite",
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_eight_view_turnaround_sheet.png",
+          "sha256": "f38c1629e3d9dae887b6b1363ec7a3706524280de164cf88ecdcb37c181d85eb",
+          "original_filename": "Xeras Eight-View Turnaround Sheet.png",
+          "source_dimensions": [
+            1448,
+            1086
+          ],
+          "kind": "turnaround",
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_at_the_haven_command_terminal.png",
+          "sha256": "4b7eb45470ca4f908c7f25716bc9a77e2c027a76f74d53fc7a820c5cb80f5969",
+          "original_filename": "Xeras at the Haven command terminal.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_four_faces_of_command.png",
+          "sha256": "616f45a44f8b09c2210e836592836d889fd586761d8d54c8f3dd5384a8222179",
+          "original_filename": "Xeras_ Four Faces of Command.png",
+          "source_dimensions": [
+            1312,
+            1199
+          ],
+          "kind": "portraits",
+          "visible_poses": 4
+        }
+      ],
+      "archive": {
+        "path": "art/source/xeras_sadem_illustrated_2026-12-04/SademXeras.zip",
+        "sha256": "f26867e965f1606d8537de4eaf02842388b1bb14c84b591f32a9dd2af7f96b0b",
+        "excluded": []
+      },
+      "source_manifest": "art/requests/xeras_illustrated.json",
+      "builder": "tools/build_illustrated_npc.py",
+      "normalized_outputs": {
+        "full_crops": "art/sheets/xeras_illustrated/full/",
+        "master_sheet": "art/sheets/xeras_illustrated/xeras_master.png",
+        "master_regions": "art/sheets/xeras_illustrated/xeras_master.json",
+        "frames": "art/sheets/xeras_illustrated/frames.json",
+        "contact": "art/sheets/xeras_illustrated/contact.png",
+        "atlas": "art/atlases/prototype/xeras_illustrated_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#xeras_illustrated",
+        "portraits": "art/sheets/xeras/portraits/"
+      },
+      "active_revision": "xeras_illustrated_v1",
+      "previous_active_revision": "xeras_base (level5_cast cells)",
+      "frame_status": "verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews",
+      "runtime_status": "level5_the_study group_testing: replaces the cast actor xeras (same actor ids, dialogue, story flags and positions); player-facing label unchanged",
+      "integration_commit": null,
+      "visual_debt": [
+        "Walk board: the second row (frames 4-7) turns him toward the viewer compared with the first row, so the loop changes body angle at frames 4 and 0; needs a consistent redraw.",
+        "Walk exists facing right only and he is never mirrored (asymmetric uniform); a left-facing walk would need new art.",
+        "Terminal frames 2-3: fingertips touching the screen lose a few pixels where they blended with the console glow.",
+        "Terminal and orders anims are packed but no current scene plays them; the turnaround is reference only.",
+        "Handoff expected 46 Xeras sprite/view frames; the boards contain 42 plus the full-body reference (43)."
+      ]
+    },
+    {
+      "id": "sadem_illustrated_v1",
+      "character_id": "sadem",
+      "outfit": "white lab coat, white shirt, red tie, black trousers, glasses",
+      "package": "idle 6, walk 8, talk 6, glasses 6, clipboard 6, examine 6, sleep 6, lean 2; 4 portraits",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-04",
+        "decision": "Approved Xeras and Dr. Sadem artwork (handoff \"Process the approved Xeras and Dr. Sadem artwork\")",
+        "scope": "17 approved boards in SademXeras.zip; 4 older magenta-backed Sadem boards excluded"
+      },
+      "detail_reference": "art/source/Evan_Brewer_Master.png",
+      "candidate_sources": [
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/silver_haired_dr_sadem_in_lab_coat.png",
+          "sha256": "143f6e51d2ce6770b964867e14a47d1a63c10c07b5f6dfc3cdb8d32310682e02",
+          "original_filename": "Silver-haired Dr. Sadem in lab coat.png",
+          "source_dimensions": [
+            887,
+            1774
+          ],
+          "kind": "reference",
+          "visible_poses": 1
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_six_frame_idle_sprite_sheet.png",
+          "sha256": "7ec0ba014cee7d1f8d2743def9774926404662caa957819aa1c4b7bbf1ba1015",
+          "original_filename": "Dr. Sadem’s six-frame idle sprite sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_walking_cycle_sprite_sheet.png",
+          "sha256": "56a653f1aecb17b9c3de934a916960bc7ac82fb2b116488e50fef52e9d675251",
+          "original_filename": "Dr. Sadem’s Walking Cycle Sprite Sheet.png",
+          "source_dimensions": [
+            1774,
+            887
+          ],
+          "kind": "sprite",
+          "visible_poses": 8
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clinical_explanation_sprite_sheet.png",
+          "sha256": "840c846d214ea462f44c6e67bfa6db73faa1ed75021742aba1da6621f0872f68",
+          "original_filename": "Dr. Sadem’s Clinical Explanation Sprite Sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadem_adjusts_his_glasses.png",
+          "sha256": "1784e2c07634c6d22fddad26d255ce72cae9bffc5d5137b2081dbda3b2b1a7a5",
+          "original_filename": "Dr. Sadem adjusts his glasses.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clipboard_check_sprite_sheet.png",
+          "sha256": "5e0cc6136ba178e0e7a5bbe2b55da75738d7138630d27930063b4f4c96e5c7dd",
+          "original_filename": "Dr. Sadem’s clipboard check sprite sheet.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clinical_lean_sequence.png",
+          "sha256": "233c5e3dfdc0242797e4d0cc55686993cdd667a67d63befe7fab659c0ffcdb48",
+          "original_filename": "Dr. Sadem’s clinical lean sequence.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_telepathic_sleep_command.png",
+          "sha256": "114e9cf17ff8cb1dbd8ab363b037030d6c0a5ba8bac1dfd297b1c17de2b4cd51",
+          "original_filename": "Dr. Sadem’s telepathic sleep command.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "sprite",
+          "visible_poses": 6
+        },
+        {
+          "path": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_four_clinical_expressions.png",
+          "sha256": "3b57008f7c8c04059b9d680e5b4d72916320191cd707ced6c5e33cdd66fb84d2",
+          "original_filename": "Dr. Sadem's Four Clinical Expressions.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "kind": "portraits",
+          "visible_poses": 4
+        }
+      ],
+      "archive": {
+        "path": "art/source/xeras_sadem_illustrated_2026-12-04/SademXeras.zip",
+        "sha256": "f26867e965f1606d8537de4eaf02842388b1bb14c84b591f32a9dd2af7f96b0b",
+        "excluded": [
+          {
+            "original_filename": "Dr. Sadem’s Upgraded Sprite Sheet.png",
+            "sha256": "26167b38a924aad0e31fc5c4aaedfa11fe0d08905ae0b334fa8caf2d7dc80982",
+            "size_px": [
+              1199,
+              1312
+            ],
+            "png_mode": "RGB",
+            "reason": "older 6-pose overview on an opaque magenta backing; superseded by the approved idle/talk/sleep boards"
+          },
+          {
+            "original_filename": "Sadem's restrained telepathic sleep command.png",
+            "sha256": "d81730d0396a839e866b64d9a852d516163df2840577dc447cd25ad493874b28",
+            "size_px": [
+              1199,
+              1312
+            ],
+            "png_mode": "RGB",
+            "reason": "older Sleep-command board on opaque magenta; superseded by \"Dr. Sadem’s telepathic sleep command.png\""
+          },
+          {
+            "original_filename": "Dr. Sadem’s Twelve Clinical Poses.png",
+            "sha256": "20915ea063e6f7a90b65cc816bdc1e908329f3238073ed0282100d824b56df0c",
+            "size_px": [
+              1199,
+              1312
+            ],
+            "png_mode": "RGB",
+            "reason": "older 12-pose board on opaque magenta; superseded by the approved glasses/clipboard/lean boards"
+          },
+          {
+            "original_filename": "Dr. Sadem Eight-Frame Walk Cycle.png",
+            "sha256": "00a2f3c1f76e9f9b3c45d7d725a2cf6b26608bbdd9cdc7abeb911e4f3a583154",
+            "size_px": [
+              1774,
+              887
+            ],
+            "png_mode": "RGB",
+            "reason": "older walk on opaque magenta; superseded by \"Dr. Sadem’s Walking Cycle Sprite Sheet.png\""
+          }
+        ]
+      },
+      "source_manifest": "art/requests/sadem_illustrated.json",
+      "builder": "tools/build_illustrated_npc.py",
+      "normalized_outputs": {
+        "full_crops": "art/sheets/sadem_illustrated/full/",
+        "master_sheet": "art/sheets/sadem_illustrated/sadem_master.png",
+        "master_regions": "art/sheets/sadem_illustrated/sadem_master.json",
+        "frames": "art/sheets/sadem_illustrated/frames.json",
+        "contact": "art/sheets/sadem_illustrated/contact.png",
+        "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png",
+        "meta": "art/atlases/prototype/atlas_meta.json#sadem_illustrated",
+        "portraits": "art/sheets/sadem/portraits/"
+      },
+      "active_revision": "sadem_illustrated_v1",
+      "previous_active_revision": "sadem_base (level5_cast cells)",
+      "frame_status": "verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews",
+      "runtime_status": "level5_the_study group_testing: replaces the cast actor sadem (same actor ids, dialogue, story flags and positions); player-facing label unchanged",
+      "integration_commit": null,
+      "visual_debt": [
+        "Glasses, clipboard and walk anims are packed but no current Level 5 script plays them.",
+        "The intrusion eye glow (code-drawn) also overlays the art glow during the Sleep frames."
+      ]
     }
   ],
   "scene_animation_debt": [

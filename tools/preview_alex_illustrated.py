@@ -101,18 +101,19 @@ def shots():
     return S
 
 
-def run(only, scale):
+def run(only, scale, shot_set=None, out=None):
     from playwright.sync_api import sync_playwright
     html = (ROOT / 'engine/prototype/index.html').read_text(encoding='utf-8')
     if html.count(ANCHOR) != 1:
         raise SystemExit('engine anchor not found; rebuild with tools/build_prototype.py')
     html = html.replace(ANCHOR, ANCHOR + HOOK)
+    OUT = out or globals()['OUT']
     OUT.mkdir(parents=True, exist_ok=True)
     chrome = os.environ.get('CHROME_EXECUTABLE') or which('google-chrome') or which('chromium')
     written = []
     with sync_playwright() as pw:
         br = pw.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
-        for name, (setup, frames) in shots().items():
+        for name, (setup, frames) in (shot_set or shots()).items():
             if only and name not in only:
                 continue
             page = br.new_page(viewport={'width': 1280, 'height': 800})

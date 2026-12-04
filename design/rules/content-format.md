@@ -263,4 +263,5 @@ Full format and authoring example: `design/rules/cinematics.md`.
   112 px sheet (Alex push/ride: 6; the paired hospital walk: 6).
 - Shared-cast actors can be replaced by a dedicated illustrated atlas (`alex_hospital`, `alex_study`); legacy cells for
   actions without approved art are carried over into the new atlas at the same logical anchor (see the build report).
-
+- Actor eye glow (`intrusion` kind `eye_glow` on an NPC): without an explicit `dy`, the glow sits on the actor atlas's `eye`
+  point (`[dx, height, two_eyed]`, logical px from the feet, facing right). Xeras has one visible eye (`two_eyed` 0).

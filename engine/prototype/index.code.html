@@ -127,7 +127,10 @@ const LAZY_SHEETS={
   alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
   alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
   alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
-  alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']}};
+  alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
+  // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
+  xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
+  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge]);else SPR[k]=loadAtlas(m,L.src);return}
   NSH[L.replaces]=loadAtlas(m,L.src);META[L.replaces]=m}
@@ -3090,7 +3093,7 @@ function pcClear(v){const all=v==='all'||v===true||v==null,o=typeof v==='string'
   for(const e of PC.ents)if(all||(o.cue&&e.cue&&e.cue.id===o.cue)||(o.scope&&e.scope===o.scope)||(o.intrusion&&e.id===o.intrusion))e.rel=e.rel??e.t}
 function pcIntrusion(v,cue){const o=v||{},world=o.npc!=null||o.x!=null;
   const e={id:o.id||null,kind:o.kind||'silhouette',space:o.npc!=null?'actor':world?'world':'edge',npc:o.npc||null,cue:cue||null,ambient:!!o.ambient,
-    x:o.x!=null?jx(o.x):0,z:o.y!=null?jz(o.y):0,h:(o.h||0)*K,dy:(o.dy??40)*K,edge:o.edge||(['left','right'][Math.floor(pcRand()*2)]),at:o.at??(.25+pcRand()*.5),
+    x:o.x!=null?jx(o.x):0,z:o.y!=null?jz(o.y):0,h:(o.h||0)*K,dy:(o.dy??40)*K,dyAuto:o.dy==null,edge:o.edge||(['left','right'][Math.floor(pcRand()*2)]),at:o.at??(.25+pcRand()*.5),
     alpha:pcClamp(o.alpha??.8),life:o.life_s??null,sprite:o.sprite||pcPick(o),attack:o.attack_s??.8,release:o.release_s??1,vx:(o.drift||0)*K,dx:0,color:o.color||null,scale:o.scale||1,
     t:0,rel:null,scope:cue?cue.scope:pcScope(o),owner:cue?cue.owner:(S.run||null),seed:pcRand()*1000};PC.ents.push(e);return e}
 // sprite intrusions: "sprite" (frame id) or "pool": shared|evan|alex|viewpoint (= shared + the controlled hero's own pool)
@@ -3134,9 +3137,13 @@ function pcFade(v){const o=typeof v==='number'?{to:v}:v||{},cur=PC.fade?PC.fade.
 const pcVisible=()=>!!PC&&(PC.ents.length>0||PCH.some(k=>!PAUDIO[k]&&PC.cur[k]>.003));
 // intrusion placeholders (code-drawn; art replaces them later): silhouette, tendril, vista, eye_glow
 function drawEnt(e,a){if(e.sprite&&e.space!=='actor'&&drawEntSprite(e,a))return;const col=e.color;ctx.save();ctx.globalAlpha=Math.min(1,a);
-  if(e.space==='actor'){const n=npcsHere().find(q=>q.id===e.npc);if(!n){ctx.restore();return}const s=w2s(n.x+n.face*3,sy(n.z,n.y||0)-e.dy),z=V.zoom,x=Math.round(s.x),y=Math.round(s.y),r=7*z; // world anchor -> screen (overlay pass is screen space)
+  if(e.space==='actor'){const n=npcsHere().find(q=>q.id===e.npc);if(!n){ctx.restore();return}
+    // eye point from the actor's atlas ("eye": [dx, height, two-eyed 1/0], logical px from the feet, facing right) unless the cue sets dy
+    const em=e.dyAuto&&((META[n.sheet]||{}).eye||(META[n.character]||{}).eye);
+    const s=w2s(n.x+n.face*(em?em[0]:3),sy(n.z,n.y||0)-(em?em[1]:e.dy)),z=V.zoom,x=Math.round(s.x),y=Math.round(s.y),r=7*z; // world anchor -> screen (overlay pass is screen space)
     const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,phRgb(col||'#ff3030',.7));g.addColorStop(1,phRgb(col||'#ff3030',0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
-    ctx.fillStyle=col||'#ff4a3a';ctx.fillRect(Math.round(x-2*z),y,Math.ceil(z),Math.ceil(z));ctx.fillRect(Math.round(x+z),y,Math.ceil(z),Math.ceil(z))}
+    ctx.fillStyle=col||'#ff4a3a';if(em&&!em[2])ctx.fillRect(Math.round(x),y,Math.ceil(z),Math.ceil(z));
+    else{ctx.fillRect(Math.round(x-2*z),y,Math.ceil(z),Math.ceil(z));ctx.fillRect(Math.round(x+z),y,Math.ceil(z),Math.ceil(z))}}
   else if(e.kind==='vista'){const x=V.vx,w=V.vw,h=Math.round(V.vh*.55),y=V.vy,g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(120,150,190,.9)');g.addColorStop(1,'rgba(200,180,220,0)');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
     ctx.strokeStyle='rgba(235,230,250,.55)';ctx.lineWidth=Math.max(2,V.vh*.012);ctx.beginPath();ctx.arc(x+w*.62,y+h*.95,h*.8,Math.PI,2*Math.PI);ctx.stroke();ctx.beginPath();ctx.arc(x+w*.62,y+h*.95,h*.55,Math.PI,2*Math.PI);ctx.stroke();
     ctx.fillStyle='rgba(40,30,70,.55)';for(let i=0;i<9;i++){const sx=x+w*(.08+i*.11),sh=h*(.25+((i*37)%5)*.08);ctx.fillRect(sx,y+h-sh,Math.max(3,w*.012),sh)}}

@@ -1,0 +1,942 @@
+{
+ "id": "sadem",
+ "character": "sadem",
+ "format": "shadows2d.illustrated_npc/1",
+ "approval": "2026-12-04 author handoff \"Process the approved Xeras and Dr. Sadem artwork\": source boards design-approved; crops, scale, anchors and runtime integration verified separately.",
+ "archive": {
+  "path": "art/source/xeras_sadem_illustrated_2026-12-04/SademXeras.zip",
+  "sha256": "f26867e965f1606d8537de4eaf02842388b1bb14c84b591f32a9dd2af7f96b0b",
+  "entries": 21
+ },
+ "density": 4,
+ "logical_cell": 112,
+ "anchor": [
+  224,
+  432
+ ],
+ "alpha_ramp": [
+  20,
+  230
+ ],
+ "alpha_note": "Boards are RGBA, but the bodies sit at alpha ~254 and a grey/black haze of alpha 1-19 covers much of the background (11-21% of pixels on some boards). Alpha is remapped: 0 at 20, 1 at 230; specks dropped.",
+ "standing_height": 70,
+ "standing_note": "Keeps the existing world size of the Level 5 actor (70 logical px; Evan 68).",
+ "excluded": [
+  {
+   "original_filename": "Dr. Sadem’s Upgraded Sprite Sheet.png",
+   "sha256": "26167b38a924aad0e31fc5c4aaedfa11fe0d08905ae0b334fa8caf2d7dc80982",
+   "size_px": [
+    1199,
+    1312
+   ],
+   "png_mode": "RGB",
+   "reason": "older 6-pose overview on an opaque magenta backing; superseded by the approved idle/talk/sleep boards"
+  },
+  {
+   "original_filename": "Sadem's restrained telepathic sleep command.png",
+   "sha256": "d81730d0396a839e866b64d9a852d516163df2840577dc447cd25ad493874b28",
+   "size_px": [
+    1199,
+    1312
+   ],
+   "png_mode": "RGB",
+   "reason": "older Sleep-command board on opaque magenta; superseded by \"Dr. Sadem’s telepathic sleep command.png\""
+  },
+  {
+   "original_filename": "Dr. Sadem’s Twelve Clinical Poses.png",
+   "sha256": "20915ea063e6f7a90b65cc816bdc1e908329f3238073ed0282100d824b56df0c",
+   "size_px": [
+    1199,
+    1312
+   ],
+   "png_mode": "RGB",
+   "reason": "older 12-pose board on opaque magenta; superseded by the approved glasses/clipboard/lean boards"
+  },
+  {
+   "original_filename": "Dr. Sadem Eight-Frame Walk Cycle.png",
+   "sha256": "00a2f3c1f76e9f9b3c45d7d725a2cf6b26608bbdd9cdc7abeb911e4f3a583154",
+   "size_px": [
+    1774,
+    887
+   ],
+   "png_mode": "RGB",
+   "reason": "older walk on opaque magenta; superseded by \"Dr. Sadem’s Walking Cycle Sprite Sheet.png\""
+  }
+ ],
+ "sheets": {
+  "reference": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/silver_haired_dr_sadem_in_lab_coat.png",
+   "original_filename": "Silver-haired Dr. Sadem in lab coat.png",
+   "zip_entry": "Silver-haired Dr. Sadem in lab coat.png",
+   "sha256": "143f6e51d2ce6770b964867e14a47d1a63c10c07b5f6dfc3cdb8d32310682e02",
+   "size_px": [
+    887,
+    1774
+   ],
+   "approval": "design_approved",
+   "kind": "reference",
+   "action": "Full-body standing reference",
+   "visible_poses": 1,
+   "frames": [
+    {
+     "id": "reference",
+     "rect": [
+      173,
+      1,
+      538,
+      1773
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "idle": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_six_frame_idle_sprite_sheet.png",
+   "original_filename": "Dr. Sadem’s six-frame idle sprite sheet.png",
+   "zip_entry": "Dr. Sadem’s six-frame idle sprite sheet.png",
+   "sha256": "7ec0ba014cee7d1f8d2743def9774926404662caa957819aa1c4b7bbf1ba1015",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Idle (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "idle_0",
+     "rect": [
+      204,
+      0,
+      165,
+      492
+     ]
+    },
+    {
+     "id": "idle_1",
+     "rect": [
+      689,
+      0,
+      161,
+      492
+     ]
+    },
+    {
+     "id": "idle_2",
+     "rect": [
+      1171,
+      0,
+      162,
+      491
+     ]
+    },
+    {
+     "id": "idle_3",
+     "rect": [
+      205,
+      512,
+      164,
+      492
+     ]
+    },
+    {
+     "id": "idle_4",
+     "rect": [
+      689,
+      513,
+      165,
+      491
+     ]
+    },
+    {
+     "id": "idle_5",
+     "rect": [
+      1171,
+      513,
+      165,
+      491
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "walk": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_walking_cycle_sprite_sheet.png",
+   "original_filename": "Dr. Sadem’s Walking Cycle Sprite Sheet.png",
+   "zip_entry": "Dr. Sadem’s Walking Cycle Sprite Sheet.png",
+   "sha256": "56a653f1aecb17b9c3de934a916960bc7ac82fb2b116488e50fef52e9d675251",
+   "size_px": [
+    1774,
+    887
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Walk (8, 2x4)",
+   "visible_poses": 8,
+   "frames": [
+    {
+     "id": "walk_0",
+     "rect": [
+      124,
+      1,
+      235,
+      420
+     ]
+    },
+    {
+     "id": "walk_1",
+     "rect": [
+      565,
+      1,
+      198,
+      418
+     ]
+    },
+    {
+     "id": "walk_2",
+     "rect": [
+      1009,
+      1,
+      175,
+      418
+     ]
+    },
+    {
+     "id": "walk_3",
+     "rect": [
+      1451,
+      1,
+      248,
+      418
+     ]
+    },
+    {
+     "id": "walk_4",
+     "rect": [
+      117,
+      443,
+      258,
+      426
+     ]
+    },
+    {
+     "id": "walk_5",
+     "rect": [
+      572,
+      444,
+      183,
+      426
+     ]
+    },
+    {
+     "id": "walk_6",
+     "rect": [
+      1012,
+      443,
+      174,
+      424
+     ]
+    },
+    {
+     "id": "walk_7",
+     "rect": [
+      1450,
+      443,
+      257,
+      424
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "hip"
+   },
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.97,
+    "note": "walk median = 0.97 x standing"
+   }
+  },
+  "talk": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clinical_explanation_sprite_sheet.png",
+   "original_filename": "Dr. Sadem’s Clinical Explanation Sprite Sheet.png",
+   "zip_entry": "Dr. Sadem’s Clinical Explanation Sprite Sheet.png",
+   "sha256": "840c846d214ea462f44c6e67bfa6db73faa1ed75021742aba1da6621f0872f68",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Talk / explain (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "talk_0",
+     "rect": [
+      182,
+      0,
+      169,
+      503
+     ]
+    },
+    {
+     "id": "talk_1",
+     "rect": [
+      675,
+      0,
+      181,
+      503
+     ]
+    },
+    {
+     "id": "talk_2",
+     "rect": [
+      1187,
+      0,
+      221,
+      503
+     ]
+    },
+    {
+     "id": "talk_3",
+     "rect": [
+      182,
+      512,
+      252,
+      503
+     ]
+    },
+    {
+     "id": "talk_4",
+     "rect": [
+      675,
+      512,
+      181,
+      503
+     ]
+    },
+    {
+     "id": "talk_5",
+     "rect": [
+      1187,
+      512,
+      170,
+      503
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "glasses": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadem_adjusts_his_glasses.png",
+   "original_filename": "Dr. Sadem adjusts his glasses.png",
+   "zip_entry": "Dr. Sadem adjusts his glasses.png",
+   "sha256": "1784e2c07634c6d22fddad26d255ce72cae9bffc5d5137b2081dbda3b2b1a7a5",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Adjust glasses (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "glasses_0",
+     "rect": [
+      203,
+      0,
+      170,
+      493
+     ]
+    },
+    {
+     "id": "glasses_1",
+     "rect": [
+      671,
+      0,
+      188,
+      493
+     ]
+    },
+    {
+     "id": "glasses_2",
+     "rect": [
+      1138,
+      0,
+      179,
+      493
+     ]
+    },
+    {
+     "id": "glasses_3",
+     "rect": [
+      203,
+      513,
+      182,
+      493
+     ]
+    },
+    {
+     "id": "glasses_4",
+     "rect": [
+      671,
+      513,
+      180,
+      493
+     ]
+    },
+    {
+     "id": "glasses_5",
+     "rect": [
+      1138,
+      513,
+      170,
+      493
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "clipboard": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clipboard_check_sprite_sheet.png",
+   "original_filename": "Dr. Sadem’s clipboard check sprite sheet.png",
+   "zip_entry": "Dr. Sadem’s clipboard check sprite sheet.png",
+   "sha256": "5e0cc6136ba178e0e7a5bbe2b55da75738d7138630d27930063b4f4c96e5c7dd",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Clipboard (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "clipboard_0",
+     "rect": [
+      175,
+      0,
+      185,
+      496
+     ]
+    },
+    {
+     "id": "clipboard_1",
+     "rect": [
+      684,
+      2,
+      175,
+      494
+     ]
+    },
+    {
+     "id": "clipboard_2",
+     "rect": [
+      1199,
+      3,
+      173,
+      493
+     ]
+    },
+    {
+     "id": "clipboard_3",
+     "rect": [
+      175,
+      514,
+      173,
+      494
+     ]
+    },
+    {
+     "id": "clipboard_4",
+     "rect": [
+      686,
+      511,
+      178,
+      497
+     ]
+    },
+    {
+     "id": "clipboard_5",
+     "rect": [
+      1199,
+      510,
+      182,
+      498
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "examine": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_clinical_lean_sequence.png",
+   "original_filename": "Dr. Sadem’s clinical lean sequence.png",
+   "zip_entry": "Dr. Sadem’s clinical lean sequence.png",
+   "sha256": "233c5e3dfdc0242797e4d0cc55686993cdd667a67d63befe7fab659c0ffcdb48",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Examine / lean in (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "examine_0",
+     "rect": [
+      183,
+      0,
+      169,
+      495
+     ]
+    },
+    {
+     "id": "examine_1",
+     "rect": [
+      655,
+      5,
+      178,
+      490
+     ]
+    },
+    {
+     "id": "examine_2",
+     "rect": [
+      1138,
+      27,
+      218,
+      468
+     ]
+    },
+    {
+     "id": "examine_3",
+     "rect": [
+      132,
+      546,
+      228,
+      462
+     ]
+    },
+    {
+     "id": "examine_4",
+     "rect": [
+      637,
+      523,
+      199,
+      485
+     ]
+    },
+    {
+     "id": "examine_5",
+     "rect": [
+      1176,
+      514,
+      169,
+      493
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "examine_0",
+     "examine_5"
+    ]
+   }
+  },
+  "sleep": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_telepathic_sleep_command.png",
+   "original_filename": "Dr. Sadem’s telepathic sleep command.png",
+   "zip_entry": "Dr. Sadem’s telepathic sleep command.png",
+   "sha256": "114e9cf17ff8cb1dbd8ab363b037030d6c0a5ba8bac1dfd297b1c17de2b4cd51",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "\"Sleep\" mental command (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "sleep_0",
+     "rect": [
+      160,
+      0,
+      176,
+      504
+     ]
+    },
+    {
+     "id": "sleep_1",
+     "rect": [
+      672,
+      0,
+      191,
+      504
+     ]
+    },
+    {
+     "id": "sleep_2",
+     "rect": [
+      1184,
+      0,
+      237,
+      504
+     ]
+    },
+    {
+     "id": "sleep_3",
+     "rect": [
+      160,
+      512,
+      238,
+      504
+     ]
+    },
+    {
+     "id": "sleep_4",
+     "rect": [
+      672,
+      512,
+      191,
+      504
+     ]
+    },
+    {
+     "id": "sleep_5",
+     "rect": [
+      1184,
+      512,
+      176,
+      504
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "sleep_0",
+     "sleep_1"
+    ]
+   }
+  },
+  "portraits": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/dr_sadems_four_clinical_expressions.png",
+   "original_filename": "Dr. Sadem's Four Clinical Expressions.png",
+   "zip_entry": "Dr. Sadem's Four Clinical Expressions.png",
+   "sha256": "3b57008f7c8c04059b9d680e5b4d72916320191cd707ced6c5e33cdd66fb84d2",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "portraits",
+   "action": "Dialogue portraits (2x2)",
+   "visible_poses": 4,
+   "frames": [
+    {
+     "id": "neutral",
+     "rect": [
+      114,
+      0,
+      584,
+      499
+     ],
+     "expression": "neutral"
+    },
+    {
+     "id": "professional_smile",
+     "rect": [
+      818,
+      0,
+      584,
+      499
+     ],
+     "expression": "professional_smile"
+    },
+    {
+     "id": "stern",
+     "rect": [
+      114,
+      509,
+      584,
+      502
+     ],
+     "expression": "stern"
+    },
+    {
+     "id": "mental_intrusion",
+     "rect": [
+      818,
+      509,
+      584,
+      502
+     ],
+     "expression": "mental_intrusion",
+     "status": "variant_not_default",
+     "notes": "crimson mental-intrusion glow: never auto-assigned; explicit use for the Sleep command"
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   }
+  }
+ },
+ "runtime": {
+  "atlas": {
+   "meta_key": "sadem_illustrated",
+   "src": "sadem_illustrated_atlas.png",
+   "frames": {
+    "idle0": "idle.idle_0",
+    "idle1": "idle.idle_1",
+    "idle2": "idle.idle_2",
+    "idle3": "idle.idle_3",
+    "idle4": "idle.idle_4",
+    "idle5": "idle.idle_5",
+    "walk0": "walk.walk_0",
+    "walk1": "walk.walk_1",
+    "walk2": "walk.walk_2",
+    "walk3": "walk.walk_3",
+    "walk4": "walk.walk_4",
+    "walk5": "walk.walk_5",
+    "walk6": "walk.walk_6",
+    "walk7": "walk.walk_7",
+    "talk0": "talk.talk_0",
+    "talk1": "talk.talk_1",
+    "talk2": "talk.talk_2",
+    "talk3": "talk.talk_3",
+    "talk4": "talk.talk_4",
+    "talk5": "talk.talk_5",
+    "glasses0": "glasses.glasses_0",
+    "glasses1": "glasses.glasses_1",
+    "glasses2": "glasses.glasses_2",
+    "glasses3": "glasses.glasses_3",
+    "glasses4": "glasses.glasses_4",
+    "glasses5": "glasses.glasses_5",
+    "clipboard0": "clipboard.clipboard_0",
+    "clipboard1": "clipboard.clipboard_1",
+    "clipboard2": "clipboard.clipboard_2",
+    "clipboard3": "clipboard.clipboard_3",
+    "clipboard4": "clipboard.clipboard_4",
+    "clipboard5": "clipboard.clipboard_5",
+    "examine0": "examine.examine_0",
+    "examine1": "examine.examine_1",
+    "examine2": "examine.examine_2",
+    "examine3": "examine.examine_3",
+    "examine4": "examine.examine_4",
+    "examine5": "examine.examine_5",
+    "sleep0": "sleep.sleep_0",
+    "sleep1": "sleep.sleep_1",
+    "sleep2": "sleep.sleep_2",
+    "sleep3": "sleep.sleep_3",
+    "sleep4": "sleep.sleep_4",
+    "sleep5": "sleep.sleep_5"
+   },
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "talk": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ],
+    "glasses": [
+     "glasses0",
+     "glasses1",
+     "glasses2",
+     "glasses3",
+     "glasses4",
+     "glasses5"
+    ],
+    "clipboard": [
+     "clipboard0",
+     "clipboard1",
+     "clipboard2",
+     "clipboard3",
+     "clipboard4",
+     "clipboard5"
+    ],
+    "examine": [
+     "examine0",
+     "examine1",
+     "examine2",
+     "examine3",
+     "examine4",
+     "examine5"
+    ],
+    "sleep": [
+     "sleep0",
+     "sleep1",
+     "sleep2",
+     "sleep3",
+     "sleep4",
+     "sleep5"
+    ],
+    "lean": [
+     "examine2",
+     "examine3"
+    ]
+   },
+   "fps": {
+    "idle": 4,
+    "walk": 8,
+    "talk": 6,
+    "glasses": 5,
+    "clipboard": 4,
+    "examine": 3,
+    "lean": 1,
+    "sleep": 3
+   },
+   "hold_last": [
+    "examine",
+    "sleep",
+    "glasses",
+    "clipboard"
+   ],
+   "status": "integrated",
+   "replaces": "level5_cast.chars.sadem",
+   "source": "art/requests/sadem_illustrated.json",
+   "eye": [
+    3,
+    66,
+    1
+   ],
+   "eye_note": "eye glow point [dx, height, two-eyed] in logical px from the feet, facing right, measured on idle0: both eyes behind the glasses"
+  }
+ },
+ "previews": {
+  "idle": {
+   "frames": [
+    "idle.idle_0",
+    "idle.idle_1",
+    "idle.idle_2",
+    "idle.idle_3",
+    "idle.idle_4",
+    "idle.idle_5"
+   ],
+   "fps": 4
+  },
+  "walk": {
+   "frames": [
+    "walk.walk_0",
+    "walk.walk_1",
+    "walk.walk_2",
+    "walk.walk_3",
+    "walk.walk_4",
+    "walk.walk_5",
+    "walk.walk_6",
+    "walk.walk_7"
+   ],
+   "fps": 8
+  },
+  "talk": {
+   "frames": [
+    "talk.talk_0",
+    "talk.talk_1",
+    "talk.talk_2",
+    "talk.talk_3",
+    "talk.talk_4",
+    "talk.talk_5"
+   ],
+   "fps": 6
+  },
+  "glasses": {
+   "frames": [
+    "glasses.glasses_0",
+    "glasses.glasses_1",
+    "glasses.glasses_2",
+    "glasses.glasses_3",
+    "glasses.glasses_4",
+    "glasses.glasses_5"
+   ],
+   "fps": 5
+  },
+  "clipboard": {
+   "frames": [
+    "clipboard.clipboard_0",
+    "clipboard.clipboard_1",
+    "clipboard.clipboard_2",
+    "clipboard.clipboard_3",
+    "clipboard.clipboard_4",
+    "clipboard.clipboard_5"
+   ],
+   "fps": 4
+  },
+  "examine": {
+   "frames": [
+    "examine.examine_0",
+    "examine.examine_1",
+    "examine.examine_2",
+    "examine.examine_3",
+    "examine.examine_4",
+    "examine.examine_5"
+   ],
+   "fps": 3
+  },
+  "sleep": {
+   "frames": [
+    "sleep.sleep_0",
+    "sleep.sleep_1",
+    "sleep.sleep_2",
+    "sleep.sleep_3",
+    "sleep.sleep_4",
+    "sleep.sleep_5"
+   ],
+   "fps": 3
+  }
+ }
+}

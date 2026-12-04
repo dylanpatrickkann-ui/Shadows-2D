@@ -33,6 +33,11 @@ calibration, anchor family, runtime mapping); `python tools/build_alex_illustrat
 `python tools/preview_alex_illustrated.py` (after `tools/build_prototype.py`). Portraits: `requests/alex_portraits.json`.
 Record: `design/levels/alex_illustrated_handoff/INTEGRATION.md`.
 
+Illustrated NPCs (Xeras, Dr. Sadem; 2026-12-04 handoff SademXeras.zip): `python tools/build_illustrated_npc.py
+art/requests/<id>_illustrated.json` builds the full crops, a consolidated master sheet with a portrait region, the runtime
+atlas (density 4) and the portrait library from one manifest. Review captures: `python tools/preview_npc_illustrated.py`.
+Record: `design/levels/xeras_sadem_handoff/README.md`.
+
 ## Naming
 - Source: `art/source/<YYYY-MM-DD>_<request_id>_v<N>.png` (keep every version; never overwrite)
 - Sheets: `art/sheets/<id>.png` + `<id>.json`

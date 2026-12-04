@@ -1,0 +1,887 @@
+{
+ "id": "xeras",
+ "character": "xeras",
+ "format": "shadows2d.illustrated_npc/1",
+ "approval": "2026-12-04 author handoff \"Process the approved Xeras and Dr. Sadem artwork\": source boards design-approved; crops, scale, anchors and runtime integration verified separately.",
+ "archive": {
+  "path": "art/source/xeras_sadem_illustrated_2026-12-04/SademXeras.zip",
+  "sha256": "f26867e965f1606d8537de4eaf02842388b1bb14c84b591f32a9dd2af7f96b0b",
+  "entries": 21
+ },
+ "density": 4,
+ "logical_cell": 112,
+ "anchor": [
+  224,
+  432
+ ],
+ "alpha_ramp": [
+  20,
+  230
+ ],
+ "alpha_note": "Boards are RGBA, but the bodies sit at alpha ~254 and a grey/black haze of alpha 1-19 covers much of the background (11-21% of pixels on some boards). Alpha is remapped: 0 at 20, 1 at 230; specks dropped.",
+ "standing_height": 80,
+ "standing_note": "Keeps the existing world size of the Level 5 actor (80 logical px; Evan 68).",
+ "excluded": [],
+ "sheets": {
+  "reference": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/general_xeras_in_command.png",
+   "original_filename": "General Xeras in Command.png",
+   "zip_entry": "General Xeras in Command.png",
+   "sha256": "11d16b35332818e356fc928120beac51fae301b73176d0b5fed1e9d739d2f72c",
+   "size_px": [
+    1024,
+    1536
+   ],
+   "approval": "design_approved",
+   "kind": "reference",
+   "action": "Full-body standing reference",
+   "visible_poses": 1,
+   "frames": [
+    {
+     "id": "reference",
+     "rect": [
+      228,
+      2,
+      551,
+      1531
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "idle": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_six_frame_idle_sprite_strip.png",
+   "original_filename": "Xeras six-frame idle sprite strip.png",
+   "zip_entry": "Xeras six-frame idle sprite strip.png",
+   "sha256": "cdb09450bd32dd4257726a31ae76e1826f3aed20c01af2480e5c470ca6829f76",
+   "size_px": [
+    2172,
+    724
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Idle (6, one row)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "idle_0",
+     "rect": [
+      75,
+      4,
+      271,
+      715
+     ]
+    },
+    {
+     "id": "idle_1",
+     "rect": [
+      433,
+      4,
+      269,
+      715
+     ]
+    },
+    {
+     "id": "idle_2",
+     "rect": [
+      785,
+      0,
+      270,
+      719
+     ]
+    },
+    {
+     "id": "idle_3",
+     "rect": [
+      1141,
+      4,
+      274,
+      715
+     ]
+    },
+    {
+     "id": "idle_4",
+     "rect": [
+      1500,
+      5,
+      267,
+      714
+     ]
+    },
+    {
+     "id": "idle_5",
+     "rect": [
+      1852,
+      5,
+      264,
+      714
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "walk": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_eight_frame_military_walk_cycle.png",
+   "original_filename": "Xeras eight-frame military walk cycle.png",
+   "zip_entry": "Xeras eight-frame military walk cycle.png",
+   "sha256": "4f0856cba843a15291875fe9ea73b0b39b28d8095d3f4a89429b29f8b2f3e6f8",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Military walk (8, 2x4)",
+   "visible_poses": 8,
+   "frames": [
+    {
+     "id": "walk_0",
+     "rect": [
+      72,
+      2,
+      307,
+      493
+     ]
+    },
+    {
+     "id": "walk_1",
+     "rect": [
+      459,
+      2,
+      266,
+      496
+     ]
+    },
+    {
+     "id": "walk_2",
+     "rect": [
+      842,
+      2,
+      224,
+      496
+     ]
+    },
+    {
+     "id": "walk_3",
+     "rect": [
+      1190,
+      2,
+      282,
+      495
+     ]
+    },
+    {
+     "id": "walk_4",
+     "rect": [
+      46,
+      515,
+      338,
+      498
+     ]
+    },
+    {
+     "id": "walk_5",
+     "rect": [
+      457,
+      514,
+      217,
+      501
+     ]
+    },
+    {
+     "id": "walk_6",
+     "rect": [
+      814,
+      515,
+      221,
+      500
+     ]
+    },
+    {
+     "id": "walk_7",
+     "rect": [
+      1173,
+      513,
+      278,
+      503
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "hip"
+   },
+   "scale_ref": {
+    "method": "pose_factor",
+    "factor": 0.97,
+    "note": "walk median = 0.97 x standing (stride lowers the head)"
+   }
+  },
+  "talk": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_commander_briefing_sprite_sheet.png",
+   "original_filename": "Xeras commander briefing sprite sheet.png",
+   "zip_entry": "Xeras commander briefing sprite sheet.png",
+   "sha256": "4849f5dec6ec272a2f1988a89978b167a4867159ee95bfd07b3644a21a973aa7",
+   "size_px": [
+    1024,
+    1536
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Briefing / talk (6, 2x3)",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "talk_0",
+     "rect": [
+      25,
+      8,
+      279,
+      745
+     ]
+    },
+    {
+     "id": "talk_1",
+     "rect": [
+      365,
+      8,
+      280,
+      745
+     ]
+    },
+    {
+     "id": "talk_2",
+     "rect": [
+      707,
+      8,
+      317,
+      745
+     ]
+    },
+    {
+     "id": "talk_3",
+     "rect": [
+      25,
+      776,
+      347,
+      745
+     ]
+    },
+    {
+     "id": "talk_4",
+     "rect": [
+      365,
+      776,
+      281,
+      745
+     ]
+    },
+    {
+     "id": "talk_5",
+     "rect": [
+      708,
+      776,
+      276,
+      745
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "orders": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_issues_a_command_sprite_sheet.png",
+   "original_filename": "Xeras issues a command sprite sheet.png",
+   "zip_entry": "Xeras issues a command sprite sheet.png",
+   "sha256": "4d4543b171d8789e7dd18222138567a763a60f4c52a66c6e346356d0b8efcc9f",
+   "size_px": [
+    1448,
+    1086
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Issue orders (8, 2x4)",
+   "visible_poses": 8,
+   "frames": [
+    {
+     "id": "orders_0",
+     "rect": [
+      95,
+      0,
+      199,
+      522
+     ]
+    },
+    {
+     "id": "orders_1",
+     "rect": [
+      442,
+      0,
+      209,
+      522
+     ]
+    },
+    {
+     "id": "orders_2",
+     "rect": [
+      788,
+      0,
+      243,
+      522
+     ]
+    },
+    {
+     "id": "orders_3",
+     "rect": [
+      1136,
+      0,
+      292,
+      522
+     ]
+    },
+    {
+     "id": "orders_4",
+     "rect": [
+      94,
+      542,
+      293,
+      523
+     ]
+    },
+    {
+     "id": "orders_5",
+     "rect": [
+      442,
+      542,
+      242,
+      523
+     ]
+    },
+    {
+     "id": "orders_6",
+     "rect": [
+      788,
+      542,
+      219,
+      523
+     ]
+    },
+    {
+     "id": "orders_7",
+     "rect": [
+      1136,
+      542,
+      200,
+      523
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "turnaround": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_eight_view_turnaround_sheet.png",
+   "original_filename": "Xeras Eight-View Turnaround Sheet.png",
+   "zip_entry": "Xeras Eight-View Turnaround Sheet.png",
+   "sha256": "f38c1629e3d9dae887b6b1363ec7a3706524280de164cf88ecdcb37c181d85eb",
+   "size_px": [
+    1448,
+    1086
+   ],
+   "approval": "design_approved",
+   "kind": "turnaround",
+   "action": "Eight directional reference views (2x4); not an animated turn",
+   "visible_poses": 8,
+   "frames": [
+    {
+     "id": "front",
+     "rect": [
+      115,
+      0,
+      208,
+      533
+     ]
+    },
+    {
+     "id": "front_3q_right",
+     "rect": [
+      463,
+      0,
+      202,
+      532
+     ]
+    },
+    {
+     "id": "profile_right",
+     "rect": [
+      808,
+      0,
+      153,
+      532
+     ]
+    },
+    {
+     "id": "rear_3q_right",
+     "rect": [
+      1119,
+      0,
+      194,
+      532
+     ]
+    },
+    {
+     "id": "back",
+     "rect": [
+      114,
+      539,
+      215,
+      537
+     ]
+    },
+    {
+     "id": "rear_3q_left",
+     "rect": [
+      460,
+      540,
+      198,
+      538
+     ]
+    },
+    {
+     "id": "profile_left",
+     "rect": [
+      796,
+      540,
+      158,
+      538
+     ]
+    },
+    {
+     "id": "front_3q_left",
+     "rect": [
+      1119,
+      540,
+      205,
+      538
+     ]
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing"
+   }
+  },
+  "terminal": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_at_the_haven_command_terminal.png",
+   "original_filename": "Xeras at the Haven command terminal.png",
+   "zip_entry": "Xeras at the Haven command terminal.png",
+   "sha256": "4b7eb45470ca4f908c7f25716bc9a77e2c027a76f74d53fc7a820c5cb80f5969",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "approval": "design_approved",
+   "kind": "sprite",
+   "action": "Terminal interaction (6, 2x3) with a command console",
+   "visible_poses": 6,
+   "frames": [
+    {
+     "id": "terminal_0",
+     "rect": [
+      102,
+      0,
+      190,
+      503
+     ],
+     "keep": "main",
+     "note": "rect also covers part of a separate console; only the actor is kept"
+    },
+    {
+     "id": "console",
+     "rect": [
+      289,
+      153,
+      135,
+      334
+     ]
+    },
+    {
+     "id": "terminal_1",
+     "rect": [
+      572,
+      5,
+      384,
+      498
+     ]
+    },
+    {
+     "id": "terminal_2",
+     "rect": [
+      1084,
+      6,
+      372,
+      497
+     ]
+    },
+    {
+     "id": "terminal_3",
+     "rect": [
+      80,
+      520,
+      375,
+      497
+     ]
+    },
+    {
+     "id": "terminal_4",
+     "rect": [
+      575,
+      514,
+      258,
+      503
+     ],
+     "keep": "main",
+     "note": "rect also covers part of a separate console; only the actor is kept"
+    },
+    {
+     "id": "terminal_5",
+     "rect": [
+      1104,
+      513,
+      192,
+      504
+     ],
+     "keep": "main",
+     "note": "rect also covers part of a separate console; only the actor is kept"
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   },
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "terminal_0",
+     "terminal_5"
+    ]
+   },
+   "note": "The board draws the console three times (beside frames 0, 4 and 5). Frame 0's clean console is extracted once as the prop; the other two copies are duplicates and are not extracted."
+  },
+  "portraits": {
+   "file": "art/source/xeras_sadem_illustrated_2026-12-04/xeras_four_faces_of_command.png",
+   "original_filename": "Xeras_ Four Faces of Command.png",
+   "zip_entry": "Xeras_ Four Faces of Command.png",
+   "sha256": "616f45a44f8b09c2210e836592836d889fd586761d8d54c8f3dd5384a8222179",
+   "size_px": [
+    1312,
+    1199
+   ],
+   "approval": "design_approved",
+   "kind": "portraits",
+   "action": "Dialogue portraits (2x2)",
+   "visible_poses": 4,
+   "frames": [
+    {
+     "id": "neutral_command",
+     "rect": [
+      0,
+      2,
+      645,
+      578
+     ],
+     "expression": "neutral"
+    },
+    {
+     "id": "assessing",
+     "rect": [
+      653,
+      1,
+      648,
+      579
+     ],
+     "expression": "assessing"
+    },
+    {
+     "id": "warning",
+     "rect": [
+      0,
+      604,
+      645,
+      575
+     ],
+     "expression": "warning"
+    },
+    {
+     "id": "resolute",
+     "rect": [
+      653,
+      604,
+      649,
+      575
+     ],
+     "expression": "resolute"
+    }
+   ],
+   "anchors": {
+    "default": "base_feet"
+   }
+  }
+ },
+ "props": {
+  "console": {
+   "sheet": "terminal",
+   "clean_frame": "console",
+   "separate": [
+    [
+     "terminal",
+     "terminal_1"
+    ],
+    [
+     "terminal",
+     "terminal_2"
+    ],
+    [
+     "terminal",
+     "terminal_3"
+    ]
+   ],
+   "tolerance": 40,
+   "runtime_png": "xeras_console_prop.png",
+   "note": "Clean console from terminal frame 0 (identical within 9/255 mean RGB to the other two clean consoles). In frames 1-3 Xeras touches the screen: console pixels that match the clean console are removed and his hand stays."
+  }
+ },
+ "runtime": {
+  "atlas": {
+   "meta_key": "xeras_illustrated",
+   "src": "xeras_illustrated_atlas.png",
+   "frames": {
+    "idle0": "idle.idle_0",
+    "idle1": "idle.idle_1",
+    "idle2": "idle.idle_2",
+    "idle3": "idle.idle_3",
+    "idle4": "idle.idle_4",
+    "idle5": "idle.idle_5",
+    "walk0": "walk.walk_0",
+    "walk1": "walk.walk_1",
+    "walk2": "walk.walk_2",
+    "walk3": "walk.walk_3",
+    "walk4": "walk.walk_4",
+    "walk5": "walk.walk_5",
+    "walk6": "walk.walk_6",
+    "walk7": "walk.walk_7",
+    "talk0": "talk.talk_0",
+    "talk1": "talk.talk_1",
+    "talk2": "talk.talk_2",
+    "talk3": "talk.talk_3",
+    "talk4": "talk.talk_4",
+    "talk5": "talk.talk_5",
+    "orders0": "orders.orders_0",
+    "orders1": "orders.orders_1",
+    "orders2": "orders.orders_2",
+    "orders3": "orders.orders_3",
+    "orders4": "orders.orders_4",
+    "orders5": "orders.orders_5",
+    "orders6": "orders.orders_6",
+    "orders7": "orders.orders_7",
+    "terminal0": "terminal.terminal_0",
+    "terminal1": "terminal.terminal_1",
+    "terminal2": "terminal.terminal_2",
+    "terminal3": "terminal.terminal_3",
+    "terminal4": "terminal.terminal_4",
+    "terminal5": "terminal.terminal_5",
+    "view_front": "turnaround.front",
+    "view_front_3q_right": "turnaround.front_3q_right",
+    "view_profile_right": "turnaround.profile_right",
+    "view_rear_3q_right": "turnaround.rear_3q_right",
+    "view_back": "turnaround.back",
+    "view_rear_3q_left": "turnaround.rear_3q_left",
+    "view_profile_left": "turnaround.profile_left",
+    "view_front_3q_left": "turnaround.front_3q_left"
+   },
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "talk": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ],
+    "orders": [
+     "orders0",
+     "orders1",
+     "orders2",
+     "orders3",
+     "orders4",
+     "orders5",
+     "orders6",
+     "orders7"
+    ],
+    "terminal": [
+     "terminal0",
+     "terminal1",
+     "terminal2",
+     "terminal3",
+     "terminal4",
+     "terminal5"
+    ],
+    "view_front": [
+     "view_front"
+    ],
+    "view_front_3q_right": [
+     "view_front_3q_right"
+    ],
+    "view_profile_right": [
+     "view_profile_right"
+    ],
+    "view_rear_3q_right": [
+     "view_rear_3q_right"
+    ],
+    "view_back": [
+     "view_back"
+    ],
+    "view_rear_3q_left": [
+     "view_rear_3q_left"
+    ],
+    "view_profile_left": [
+     "view_profile_left"
+    ],
+    "view_front_3q_left": [
+     "view_front_3q_left"
+    ]
+   },
+   "fps": {
+    "idle": 4,
+    "walk": 8,
+    "talk": 5,
+    "orders": 6,
+    "terminal": 4
+   },
+   "hold_last": [
+    "orders",
+    "terminal"
+   ],
+   "no_mirror": true,
+   "status": "integrated",
+   "replaces": "level5_cast.chars.xeras",
+   "source": "art/requests/xeras_illustrated.json",
+   "eye": [
+    1,
+    78,
+    0
+   ],
+   "eye_note": "eye glow point [dx, height, two-eyed] in logical px from the feet, facing right, measured on idle0: single visible (right) eye; the patch covers his left eye"
+  }
+ },
+ "previews": {
+  "idle": {
+   "frames": [
+    "idle.idle_0",
+    "idle.idle_1",
+    "idle.idle_2",
+    "idle.idle_3",
+    "idle.idle_4",
+    "idle.idle_5"
+   ],
+   "fps": 4
+  },
+  "walk": {
+   "frames": [
+    "walk.walk_0",
+    "walk.walk_1",
+    "walk.walk_2",
+    "walk.walk_3",
+    "walk.walk_4",
+    "walk.walk_5",
+    "walk.walk_6",
+    "walk.walk_7"
+   ],
+   "fps": 8
+  },
+  "talk": {
+   "frames": [
+    "talk.talk_0",
+    "talk.talk_1",
+    "talk.talk_2",
+    "talk.talk_3",
+    "talk.talk_4",
+    "talk.talk_5"
+   ],
+   "fps": 5
+  },
+  "orders": {
+   "frames": [
+    "orders.orders_0",
+    "orders.orders_1",
+    "orders.orders_2",
+    "orders.orders_3",
+    "orders.orders_4",
+    "orders.orders_5",
+    "orders.orders_6",
+    "orders.orders_7"
+   ],
+   "fps": 6
+  },
+  "terminal": {
+   "frames": [
+    "terminal.terminal_0",
+    "terminal.terminal_1",
+    "terminal.terminal_2",
+    "terminal.terminal_3",
+    "terminal.terminal_4",
+    "terminal.terminal_5"
+   ],
+   "fps": 4
+  },
+  "turnaround": {
+   "frames": [
+    "turnaround.front",
+    "turnaround.front_3q_right",
+    "turnaround.profile_right",
+    "turnaround.rear_3q_right",
+    "turnaround.back",
+    "turnaround.rear_3q_left",
+    "turnaround.profile_left",
+    "turnaround.front_3q_left"
+   ],
+   "fps": 2
+  }
+ }
+}

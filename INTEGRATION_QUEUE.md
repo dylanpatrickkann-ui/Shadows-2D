@@ -71,6 +71,13 @@ Copy this block under Pending:
 
 ## Completed
 
+### Xeras and Dr. Sadem illustrated handoff (SademXeras.zip)
+
+- Status: integrated (this change). Record: `design/levels/xeras_sadem_handoff/README.md`.
+- 17 approved boards → master sheets, runtime atlases `xeras_illustrated` / `sadem_illustrated`, console prop, 8 portraits; `python tools/build_illustrated_npc.py art/requests/<id>_illustrated.json`.
+- Open: Xeras walk rows differ in body angle (redraw); terminal/orders/glasses/clipboard/walk have no scene yet.
+
+
 ### Alex illustrated handoff (AlexImages.zip)
 
 - Status: integrated (this change; commit recorded at merge). Record: `design/levels/alex_illustrated_handoff/INTEGRATION.md`.

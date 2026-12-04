@@ -691,7 +691,7 @@ D = [
                                                               ("evan_thought", ["Alex..."])]), notes="Section 5.", src="group_session"),
  dlg("l5_group_approach_b", "Group room: crimson", SP, chain([N("The doctor's irises glow crimson. Something seems to reach into Evan's mind.")]),
      notes="Section 5. Eye glow is the actor-local intrusion.", src="group_session"),
- dlg("l5_sleep", "Sleep", {**SP, "sadem": {"name": "White-haired doctor", "character": "sadem"}}, chain([("sadem", ["Sleep."])]),
+ dlg("l5_sleep", "Sleep", {**SP, "sadem": {"name": "White-haired doctor", "character": "sadem"}}, chain([("sadem", ["Sleep."], {"expression": "mental_intrusion"})]),
    notes="The last line; fade to black follows. Speaker label hides the identity.", src="group_session")]
 
 FLAGS = [("l5_train_call_done", "Air-train: opening conversation and Emera's call complete (spec label l5_train_call_complete)"),
