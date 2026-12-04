@@ -16,10 +16,7 @@ The prototype embeds these masters through `tools/proto_map.py`. Run
 
 ## Visual rebuild (2026-11-30)
 
-The clean living room, kitchen, walkway and roof PNGs from the approved Codex handoff
-are preserved byte-for-byte in `art/source/prologue_party/`. Their SHA-256 hashes
-were verified during import. The prototype embeds them at their native resolution
-and draws them at 2× with nearest-neighbor sampling. Floor bounds, furniture
+The playable build embeds the original full-resolution, actor-free paintings from `art/source/prologue_party/`. The living room is 1935×812, the kitchen is 1938×811, and the walkway and roof are 1888×833. Each original reproduces its November 30 handoff plate exactly when reduced to the handoff dimensions with Lanczos sampling. The level JSON sets the world scale independently of image resolution. Floor bounds, furniture
 footprints, entrances and local light pools are authored against the plates.
 The preview composites were used as references.
 

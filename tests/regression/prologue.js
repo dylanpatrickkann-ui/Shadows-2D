@@ -34,13 +34,21 @@
   ok('double-tapping a direction respects the prologue dash restriction', !p.dash);
   pressed = {};
 
+  const plateSizes = {
+    '0,0': [1935, 812, 966, 406],
+    '1,0': [1938, 811, 968, 404],
+    '2,0': [1888, 833, 944, 416],
+    '2,-1': [1888, 833, 944, 416],
+  };
   const inaccessible = [];
   for (const [id, R] of Object.entries(ROOMS)) {
     enter(id);
     const {image,height,lighting} = R.painting;
-    ok(R.name + ' uses its native plate with 2x world enlargement and room lighting',
-      image.src.startsWith('data:image/') && R.w === image.naturalWidth * 2 &&
-      Math.abs(height - image.naturalHeight * 2) < .001 && lighting && R.lightCfg && R.camCfg.zoom === 1);
+    const [sourceWidth, sourceHeight, roomWidth, roomHeight] = plateSizes[id];
+    ok(R.name + ' loads its original painting at the authored room scale',
+      image.src.startsWith('data:image/') && image.naturalWidth === sourceWidth &&
+      image.naturalHeight === sourceHeight && R.w === roomWidth &&
+      Math.abs(height - roomHeight) < .001 && lighting && R.lightCfg && R.camCfg.zoom === 1);
     const safe = (x,z) => x >= 14 && x <= R.w-14 && z >= R.zr[0] && z <= R.zr[1] && !blocker(x,z,0);
     const arrivals = Object.values(R.spawns);
     const queue = [arrivals[0]], seen = new Set();
