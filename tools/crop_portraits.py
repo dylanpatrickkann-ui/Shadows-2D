@@ -19,6 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
     man = Path(sys.argv[1])
     M = json.loads((ROOT / man).read_text())
+    if 'master_group' in M:
+        from build_evan_master import rebuild
+        rebuild({M['master_group']})
+        return
     src = Image.open(ROOT / M['source']).convert('RGB')
     lib = ROOT / M['library']
     lib.mkdir(parents=True, exist_ok=True)

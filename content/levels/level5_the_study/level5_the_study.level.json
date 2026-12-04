@@ -3555,17 +3555,8 @@
       "y": 229.0
      },
      "solid": false,
-     "if": {
-      "any": [
-       {
-        "not_flag": "l5_group_seated"
-       },
-       {
-        "flag": "l5_evan_stood"
-       }
-      ]
-     },
-     "notes": "Evan's seat: shown while empty and after he stands; hidden while his seated composite (which includes a chair) is shown, so never two chairs"
+     "sort_offset": -5,
+     "notes": "Draw Evan's independent chair behind the seated actor and keep it visible after he stands."
     },
     {
      "id": "gr_alex_chair",

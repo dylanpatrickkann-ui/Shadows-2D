@@ -79,7 +79,7 @@
       "character_id": "evan",
       "outfit": "pre-Awakening street",
       "package": "level5 study scene poses (seat, hold, drink, weak, fall, floor)",
-      "status": "provisional_alpha",
+      "status": "superseded",
       "canonical_reference": {
         "path": "art/source/Evan Brewer Character Sprite Sheet.webp",
         "sha256": "fca673a062e15cc5b304d709516393e4dbcf7afbebec68f9142934da6a5114b9",
@@ -126,7 +126,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author: provisional Alpha visual debt (handoff 2026-11-29)",
-      "review_notes": "Additive scene poses (atlas_meta level5_cast.chars.evan_scene); the live evan_atlas and the Bible are unchanged.",
+      "review_notes": "Replaced in the active Study atlas by evan_brewer_master.",
       "visual_debt": [
         "Hair: candidate has a swept, darker blond cut; Bible has spiky bright-blond hair",
         "Outfit: black hoodie/grey tee and dark jeans vs the Bible brown jacket, white tee and light ripped jeans",
@@ -1611,7 +1611,7 @@
       "id": "evan_alex_hospital_escape",
       "character_id": "evan",
       "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
-      "package": "Evan scene poses (sleep, wake_sit, iv_hold, groggy, face, reach, loot, door_check, floor pair waking x8), Alex NPC (sleep, curl, idle, walk, loot), paired corridor poses (8 standing pair frames) and the paired hero sprite Evan-supporting-Alex (idle0 + 4-pose walk)",
+      "package": "Legacy hospital extraction and unchanged Alex and Rose NPC sources. Evan and paired poses are supplied by evan_brewer_master.",
       "status": "integrated",
       "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
       "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite).",
@@ -1658,10 +1658,10 @@
       },
       "debt": [
         "No solo hospital-outfit walk/idle cycle for Evan (one walk frame only): he walks with the temporary hospital_placeholder palette in the subject room.",
-        "Paired walk is 4 unique poses repeated; facing left mirrors the pair (Alex/Evan swap sides).",
         "Outfit colour: sheets show grey tee/sweats; manuscript anchor says white. Unresolved; text avoids the colour.",
         "The eight-frame contact sheet (bed baked in) is not cut; the bedless floor-waking pair sheet is used because the bed is a separate prop.",
-        "Sleeping/seated poses are lifted onto he_bed (cast \"lift\"); their floor shadow is suppressed (no_shadow)."
+        "Sleeping/seated poses are lifted onto he_bed (cast \"lift\"); their floor shadow is suppressed (no_shadow).",
+        "The supported walk now plays eight unique frames from the master at 7 fps."
       ],
       "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
     },
@@ -2268,6 +2268,28 @@
       ],
       "integration_commit": null,
       "test_status": "Verified in the playable breakfast scene at 1920 × 1088 and by 95 Chuck checks across both diner encounters."
+    },
+    {
+      "id": "evan_brewer_master",
+      "character_id": "evan",
+      "outfit": "street and hospital",
+      "package": "Street, combat, diner, rooftop, Study, hospital story and playable pair, and dialogue portraits",
+      "status": "integrated",
+      "canonical_reference": {
+        "path": "art/source/Evan_Brewer_Master.png",
+        "sha256": "ee736b421d1d92b3ae9103dac82fc4d76361c431dd86691096a4a06a958b9d74",
+        "source_dimensions": [
+          4000,
+          5215
+        ]
+      },
+      "source_manifest": "art/requests/evan_master.json",
+      "normalized_outputs": {
+        "atlas_meta": "art/atlases/prototype/atlas_meta.json",
+        "portraits": "art/atlases/prototype/portraits.json"
+      },
+      "approval": "Approved illustrated master and frame assignment supplied by the author.",
+      "test_status": "Verified source, keyed edges on light and dark backgrounds, logical scale, and prototype scene checks."
     }
   ],
   "scene_animation_debt": [

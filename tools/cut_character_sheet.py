@@ -96,6 +96,10 @@ def cut_frame(src, S, f):
 def main():
     man = Path(sys.argv[1])
     M = json.loads((ROOT / man).read_text())
+    if 'master_group' in M:
+        from build_evan_master import rebuild
+        rebuild({M['master_group']})
+        return
     sources = M.get('sources') or {'main': {'path': M['source'], 'matte': 'magenta', 'height': M['height'], 'reference': M['reference']}}
     boards = {k: np.asarray(Image.open(ROOT / s['path']).convert('RGBA' if s['matte'] == 'alpha' else 'RGB')).astype(np.int16) for k, s in sources.items()}
     cell, ax, ay, cols = M.get('cell', 112), M.get('ax', 56), M.get('ay', 108), M.get('cols', 16)

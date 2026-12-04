@@ -26,16 +26,26 @@
   setFog({ layers: [{ sprite: 'fog_sheet_screen_01', depth: 'front', repeat_y: true, alpha: 1 }] }); const sheet = shot(0);
   ok('front sheet changes the whole screen (sampled)', diffShare(base, sheet, 0, 140, cv.width, cv.height) > .97, diffShare(base, sheet, 0, 140, cv.width, cv.height));
   const hb = heroBox();
+  // Sample actual opaque-looking character pixels. Empty pixels inside the old
+  // silhouette's rectangle can legitimately change when fog passes behind them.
+  setFog({layers: []}); p.hidden = true; const empty = shot(0); p.hidden = false;
+  const distance = (a, b, i) => Math.abs(a[i]-b[i]) + Math.abs(a[i+1]-b[i+1]) + Math.abs(a[i+2]-b[i+2]);
+  const body = [];
+  for (let y = hb[1] + 4; y < hb[3] - 4; y++) for (let x = hb[0] + 4; x < hb[2] - 4; x++) {
+    const i = at(base, x, y);
+    if (distance(base, empty, i) > 60) body.push(i);
+  }
+  const bodyDiff = pixels => body.filter(i => distance(base, pixels, i) > 6).length / body.length;
   ok('front sheet veils the hero', diffShare(base, sheet, hb[0], hb[1], hb[2], hb[3], 2) > .9, diffShare(base, sheet, hb[0], hb[1], hb[2], hb[3], 2));
 
   // 3. back layer stays behind characters; front layer of the same frame covers them
   setFog({ layers: [{ sprite: 'fog_bank_near_01', depth: 'back', y: 340, alpha: 1 }] }); const back = shot(0);
   ok('back bank changes the floor beside the hero', diffShare(base, back, hb[2] + 30, hb[3] - 40, hb[2] + 120, hb[3], 2) > .8, diffShare(base, back, hb[2] + 30, hb[3] - 40, hb[2] + 120, hb[3], 2));
-  ok('back bank does not draw over the hero', diffShare(base, back, hb[0] + 4, hb[1] + 4, hb[2] - 4, hb[3] - 4, 1) < .05,
-     diffShare(base, back, hb[0] + 4, hb[1] + 4, hb[2] - 4, hb[3] - 4, 1));
+  ok('back bank does not draw over the hero', bodyDiff(back) < .05,
+     bodyDiff(back));
   setFog({ layers: [{ sprite: 'fog_bank_near_01', depth: 'front', y: 340, alpha: 1 }] }); const front = shot(0);
-  ok('front bank draws over the hero', diffShare(base, front, hb[0] + 4, hb[1] + 4, hb[2] - 4, hb[3] - 4, 1) > .5,
-     diffShare(base, front, hb[0] + 4, hb[1] + 4, hb[2] - 4, hb[3] - 4, 1));
+  ok('front bank draws over the hero', bodyDiff(front) > .5,
+     bodyDiff(front));
 
   // 4. drift: moving layers change over time, still layers do not; speed sign and amount follow the JSON.
   //    Sampled at x 680-950, clear of the hero and Merrit (their idle frames change with t).

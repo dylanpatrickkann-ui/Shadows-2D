@@ -13,6 +13,7 @@
 | `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (`art/requests/darcy_sheet.json`) |
 | `detect_board_frames.py` | Proposes frame rects on illustrated boards (row or 2D mode) + debug overlay; review aid, never writes manifests |
 | `crop_portraits.py` | Crops portrait cells from an approved portrait board into a library |
+| `build_evan_master.py` | Verify and slice the approved Evan master, then rebuild his runtime atlases and portrait library. Run before `build_prototype.py` after changes to `art/requests/evan_master.json`. |
 | `build_portrait_atlas.py` | Packs every `art/sheets/*/portraits/` library into the prototype portrait atlas (`PORT`) |
 | `layout_level6.py` | Interlude I + Level 6 opening; imports the Level 5 station/plaza so the geometry has one source |
 | `assess_alex_candidates.py` | Frame-by-frame assessment of the Level 4 Alex candidate boards; review-only candidate atlas (never touches `alex_atlas.png`) |

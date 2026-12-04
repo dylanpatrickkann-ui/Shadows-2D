@@ -50,7 +50,7 @@ def main():
             if not c["id"].startswith(prefix):
                 raise SystemExit(f"{man}: cell id {c['id']} must start with {prefix}")
             expr = c["id"][len(prefix):]
-            im = Image.open(ROOT / c["path"]).convert("RGB")
+            im = Image.open(ROOT / c["path"]).convert("RGBA")
             im = crop_to_cell(im, fx, top).resize((CELL_W, CELL_H), Image.LANCZOS)
             entry = {"i": len(cells)}
             if c.get("status", "library") != "library":
@@ -58,7 +58,7 @@ def main():
             chars.setdefault(char, {})[expr] = entry
             cells.append(im)
     rows = (len(cells) + COLS - 1) // COLS
-    sheet = Image.new("RGB", (COLS * CELL_W, max(1, rows) * CELL_H), (0, 0, 0))
+    sheet = Image.new("RGBA", (COLS * CELL_W, max(1, rows) * CELL_H), (0, 0, 0, 255))
     for i, im in enumerate(cells):
         sheet.paste(im, ((i % COLS) * CELL_W, (i // COLS) * CELL_H))
     sheet.save(OUT_DIR / "portraits_atlas.png", optimize=True)

@@ -14,7 +14,6 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from room_editor.server import preview
-from cut_evan_diner import extract
 
 REQUEST = ROOT / "art/requests/evan_diner_preview.json"
 OUT = ROOT / "art/sheets/evan_diner_trial"
@@ -22,7 +21,7 @@ OUT = ROOT / "art/sheets/evan_diner_trial"
 SETUP = """
 HERO='evan';begin('breakfast');enter('diner');MENU.screen=null;dlg=[];
 window.__dinerTrial={config:__CONFIG__};
-window.__dinerTrial.frames=loadAtlas({cell:160,cols:4,names:['seat0','seat1','seat2','seat3']},'/repo/art/sheets/evan_diner_trial/evan_seated_trial_atlas.png');
+window.__dinerTrial.frames=NSH.evan_diner;
 window.__dinerTrial.originalHero=drawHero;
 drawHero=function(){
  const D=window.__dinerTrial,C=D.config,P=room.props.find(p=>p.id===C.booth);
@@ -31,7 +30,7 @@ drawHero=function(){
  const seat=META.chuck_diner.seating,q=PROPR[seat.booth_cell],sc=P.m.s;
  const left=P.cx-q[2]*sc/2,top=sy(P.zf,P.elev||0)-q[3]*sc;
  ctx.save();paintedActorLight(P.cx,top+30);
- ctx.drawImage(frame[1],Math.round(left+C.anchor[0]*sc-C.ax),Math.round(top+C.anchor[1]*sc-C.ay));ctx.restore();
+ ctx.drawImage(frame[C.mirror?1:0],Math.round(left+C.anchor[0]*sc-C.ax),Math.round(top+C.anchor[1]*sc-C.ay));ctx.restore();
  for(const[x,y,w,h]of seat.foreground)ctx.drawImage(PIM,q[0]+x,q[1]+y,w,h,Math.round(left+x*sc),Math.round(top+y*sc),Math.round(w*sc),Math.round(h*sc));
 };
 {const P=room.props.find(p=>p.id===window.__dinerTrial.config.booth);
@@ -49,10 +48,9 @@ let seed=12345;Math.random=()=>((seed=(seed*1103515245+12345)%2147483648)/214748
 def main():
     config = json.loads(REQUEST.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
-    source = ROOT / config["source_atlas"]
+    source = ROOT / config["output_atlas"]
     original_hash = hashlib.sha256(source.read_bytes()).hexdigest()
-    derived = extract(config)
-    derived.save(OUT / "evan_seated_trial_atlas.png", optimize=True)
+    (OUT / "evan_seated_trial_atlas.png").write_bytes(source.read_bytes())
     config["source_sha256"] = original_hash
     config["base_revision"] = os.environ.get("GITHUB_SHA", "local")
     (OUT / "placement.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
@@ -119,9 +117,9 @@ def main():
     (OUT / "render_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (OUT / "README.md").write_text(
         "# Evan opposite Chuck: seating trial\n\n"
-        "Existing four-frame Study sitting animation, mirrored onto the right-hand booth seat.\n"
-        "The Study chair is masked out and the booth table is drawn in front of Evan.\n"
-        "His Study hair and clothes remain provisional. Gameplay and hero masters are unchanged.\n\n"
+        "Approved illustrated four-frame listening animation, mirrored onto the right-hand booth seat.\n"
+        "The booth table is drawn in front of Evan.\n"
+        "The preview uses the playable prototype atlas.\n\n"
         "Regenerate with python tools/render_evan_diner_preview.py (Pillow, NumPy, Playwright).\n"
         "The exact source, mask and seat settings are in art/requests/evan_diner_preview.json.\n"
         "scene0.png is the full game render; seated_trial.gif is the four-pose close-up.\n"

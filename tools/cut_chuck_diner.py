@@ -117,7 +117,9 @@ def main():
                       source_sha256=hashlib.sha256((ROOT / source['path']).read_bytes()).hexdigest(),
                       frames=report, deferred=manifest['deferred'])
     (output / 'frames.json').write_text(json.dumps(report_doc, indent=2) + '\n', encoding='utf-8')
-    evan = Image.open(ROOT / 'art/atlases/prototype/evan_atlas.png').crop((0, 0, cell, cell))
+    evan_cell = meta['evan']['cell']
+    evan = Image.open(ROOT / 'art/atlases/prototype/evan_atlas.png').crop((0, 0, evan_cell, evan_cell))
+    evan = evan.resize((cell, cell), Image.Resampling.LANCZOS)
     review = [('Evan idle', evan)] + tiles
     strip = Image.new('RGB', (cell * 4, (cell + 16) * 2), '#454552')
     draw = ImageDraw.Draw(strip)
