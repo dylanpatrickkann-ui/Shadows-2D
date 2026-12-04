@@ -13,7 +13,17 @@ The approved General Xeras character bible sheet generated on 2026-11-29 is the 
 - Preserve original source artwork unchanged. Follow the general red ichor/warlock eye convention where relevant. Do not introduce unapproved supernatural or combat effects in his Level 5 appearance.
 - Level 5 player-facing identity remains unknown until the narrative reveals his name.
 
-## Runtime (Level 5)
+## Runtime (Level 5) — earlier cast atlas (superseded)
 Cast atlas actor `xeras`: authority idle (6 frames) from the Bible, 80 engine px (heroes 66-68; provisional), `no_mirror` so the eyepatch/scar side never flips. Player-facing label "Scarred man". Faint actor-local red eye glow during the exposure. Visual debt: `art/character_art_registry.json`.
 
+## Runtime (Level 5) — illustrated, 2026-12-04
+Dedicated atlas `xeras_illustrated` (`tools/build_illustrated_npc.py art/requests/xeras_illustrated.json` ->
+`art/atlases/prototype/xeras_illustrated_atlas.png`, density 4, feet at 56,108 logical) replaces the cast actor `xeras` when
+Level 5 starts: idle 6, walk 8, talk (briefing) 6, orders 8, terminal 6 (console separated as
+`art/atlases/prototype/xeras_console_prop.png`), and eight `view_*` directional reference frames; 80 logical px; `no_mirror`
+(eyepatch on his anatomical left eye; the uniform is asymmetric). Portraits `xeras_portrait_{neutral,assessing,warning,
+resolute}`. The intrusion eye glow is placed on his one visible eye from the atlas `eye` point. Player-facing label stays
+"Scarred man". Master sheet and handoff notes: `art/sheets/xeras_illustrated/`, `design/levels/xeras_sadem_handoff/README.md`.
+
 Changelog: 2026-11-29 — author approved this bible sheet and locked it as the direct reference for all future Xeras artwork.
+2026-12-04 — approved illustrated General Xeras boards integrated (see the handoff README).

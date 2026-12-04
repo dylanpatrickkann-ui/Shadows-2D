@@ -72,11 +72,13 @@ def matte_magenta(sub):
     return np.clip(rgb, 0, 255), alpha
 
 
-def matte_alpha(sub):
+def matte_alpha(sub, ramp=(40, 200)):
     """RGBA boards whose figures sit on a hidden backdrop: the stored alpha is the matte, but the body is ~240 and a
-    faint haze (alpha 1-40) surrounds it. Remap so the body is opaque and the haze disappears."""
+    faint haze (alpha 1-40) surrounds it. Remap so the body is opaque and the haze disappears (ramp: alpha mapped to
+    0 at ramp[0] and to 1 at ramp[1])."""
     px = sub.astype(np.float32)
-    alpha = np.clip((px[..., 3] - 40) / (200 - 40), 0, 1)
+    lo, hi = ramp
+    alpha = np.clip((px[..., 3] - lo) / (hi - lo), 0, 1)
     return px[..., :3], alpha
 
 
@@ -94,12 +96,12 @@ def isolate(alpha, keep, min_frac=0.002):
     return alpha * np.isin(lab, list(ok))
 
 
-def cut(board, rect, matte, keep):
+def cut(board, rect, matte, keep, ramp=(40, 200)):
     x, y, w, h = rect
     x0, y0 = max(0, x - PAD), max(0, y - PAD)
     x1, y1 = min(board.shape[1], x + w + PAD), min(board.shape[0], y + h + PAD)
     sub = board[y0:y1, x0:x1]
-    rgb, alpha = matte_magenta(sub[..., :3]) if matte == 'magenta' else matte_alpha(sub)
+    rgb, alpha = matte_magenta(sub[..., :3]) if matte == 'magenta' else matte_alpha(sub, ramp)
     alpha = isolate(alpha, keep)
     ys, xs = np.nonzero(alpha > 0)
     if not len(ys):

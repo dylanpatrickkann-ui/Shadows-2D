@@ -23,7 +23,7 @@ OUT_DIR = ROOT / "art" / "atlases" / "prototype"
 CELL_W, CELL_H = 112, 132
 COLS = 12
 # per-library framing: horizontal focus (0..1 of the source width) and top crop (0..1 of the spare height)
-FOCUS = {"rose": (0.52, 0.0)}
+FOCUS = {"rose": (0.52, 0.0), "sadem": (0.62, 0.0), "xeras": (0.55, 0.0)}
 
 
 def crop_to_cell(im, focus_x=0.5, top=0.0):
