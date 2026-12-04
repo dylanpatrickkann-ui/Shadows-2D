@@ -96,13 +96,14 @@ def isolate(alpha, keep, min_frac=0.002):
     return alpha * np.isin(lab, list(ok))
 
 
-def cut(board, rect, matte, keep, ramp=(40, 200)):
+def cut(board, rect, matte, keep, ramp=(40, 200), min_alpha=0.0):
     x, y, w, h = rect
     x0, y0 = max(0, x - PAD), max(0, y - PAD)
     x1, y1 = min(board.shape[1], x + w + PAD), min(board.shape[0], y + h + PAD)
     sub = board[y0:y1, x0:x1]
     rgb, alpha = matte_magenta(sub[..., :3]) if matte == 'magenta' else matte_alpha(sub, ramp)
     alpha = isolate(alpha, keep)
+    alpha[alpha < min_alpha] = 0                     # optional: invisible remnants would only stretch the crop box
     ys, xs = np.nonzero(alpha > 0)
     if not len(ys):
         raise ValueError(f'empty crop at {rect}')
@@ -193,7 +194,7 @@ def extract(M):
             x, y, w, h = F['rect']
             if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > board.shape[1] or y + h > board.shape[0]:
                 raise SystemExit(f'{sid}.{F["id"]}: rectangle outside the source')
-            im, box = cut(board, F['rect'], S['matte'], F.get('keep', S.get('keep', 'all')))
+            im, box = cut(board, F['rect'], S['matte'], F.get('keep', S.get('keep', 'all')), tuple(S.get('alpha_ramp', (40, 200))), S.get('min_alpha', 0.0))
             crops[sid, F['id']] = im
             records[sid, F['id']] = dict(crop_box=box)
     return crops, records
@@ -236,7 +237,22 @@ def calibrate(M, crops):
     return scales, notes
 
 
-def register(M, crops, scales):
+def cell_ref_anchor(M, sid, fid, crops, records, mode_ref):
+    """'cell_ref' anchor: the x of the reference frame's planted feet, taken at the same position inside every frame's
+    source rectangle, so displacement drawn inside the cells (a backward step, a stagger, a slide off a chair) is kept;
+    y is the frame's own lowest body row (the floor)."""
+    S = M['sheets'][sid]
+    rects = {f['id']: f['rect'] for f in S['frames']}
+    ref = S['anchor_ref']
+    rax, _ = anchor(crops[sid, ref], mode_ref)
+    rel = records[sid, ref]['crop_box'][0] + rax - rects[ref][0]
+    ax = rects[fid][0] + rel - records[sid, fid]['crop_box'][0]
+    a = np.asarray(crops[sid, fid])[..., 3] > 128
+    ay = float(np.nonzero(a.any(1))[0][-1] + 1)          # lowest opaque row of the whole frame
+    return ax, ay
+
+
+def register(M, crops, scales, records=None):
     """Scaled sprite + its position inside a cell (atlas pixels) for every frame."""
     D = M['density']
     AX, AY = M['anchor']
@@ -246,7 +262,10 @@ def register(M, crops, scales):
             fid = F['id']
             mode = S['anchors'].get(fid, S['anchors']['default'])
             src = crops[sid, fid]
-            ax, ay = anchor(src, mode)
+            if mode == 'cell_ref':
+                ax, ay = cell_ref_anchor(M, sid, fid, crops, records, S.get('anchor_ref_mode', 'base_feet'))
+            else:
+                ax, ay = anchor(src, mode)
             s = scales[sid]
             sprite = scale_img(src, s, soft=True)
             dx, dy = F.get('offset', [0, 0])
@@ -373,9 +392,12 @@ def build(check_only=False):
     arch = ROOT / M['archive']['path']
     if sha(arch) != M['archive']['sha256']:
         raise SystemExit('archive SHA-256 mismatch')
+    for extra in M.get('additional_archives', []):
+        if sha(ROOT / extra['path']) != extra['sha256']:
+            raise SystemExit(f"{extra['path']}: archive SHA-256 mismatch")
     crops, records = extract(M)
     scales, notes = calibrate(M, crops)
-    placed = register(M, crops, scales)
+    placed = register(M, crops, scales, records)
     if check_only:
         print('sources, rectangles and calibration OK:', len(crops), 'frames')
         return

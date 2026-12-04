@@ -98,6 +98,21 @@ def shots():
     S['compare_evan'] = ("startLevel('study');goRoom('new_innsmouth_station',Object.keys(ROOMS.new_innsmouth_station.spawns)[0]);run(2);",
                          ["(()=>{const n=room.npcs.find(q=>q.id==='alex');p.x=n.x+34;p.z=n.z;p.face=-1;snapCam();return shot()})()",
                           "(()=>{const n=room.npcs.find(q=>q.id==='alex');p.x=n.x+34;p.z=n.z;p.face=-1;n.walking=true;snapCam();return shot()})()"])
+    # 2026-12-04 additional hoodie clips
+    S['prologue_drunk_walk'] = ("startLevel('party','alex');",
+                                [f"p.vx=80;p.anim={i / .75:.3f};shot()" for i in range(7)])
+    S['hit_stagger'] = ("startLevel('party','alex');", [f"p.hurtT={.32 * (1 - (i + .5) / 6):.4f};shot()" for i in range(6)])
+    S['standing_turn'] = ("startLevel('party','alex');p.face=-1;", [f"p.turnFx={{t0:t-{i / 8 + .01:.3f},to:-1}};p.face=-1;shot()" for i in range(6)] + ["p.turnFx=null;p.face=-1;shot()"])
+    for clip in ('instability', 'pickup', 'getup'):
+        S[f'clip_{clip}'] = ("startLevel('party','alex');", [f"pose('{clip}',{i / 5 + .01:.3f},1);shot()" for i in range(6)])
+    S['l5_study_collapse'] = ("startLevel('study');goRoom('group_testing',Object.keys(ROOMS.group_testing.spawns)[0]);flags('l5_group_entered','l5_group_seated');run(5);focus='alex';{const n=room.npcs.find(q=>q.id==='alex');p.x=n.x-70;p.z=n.z;snapCam()}",
+                              ["(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='seat';n.animT=t;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='vial_after';n.animT=t-5;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='slump';n.animT=t;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='slump';n.animT=t-1;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='floor';n.animT=t;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='floor';n.animT=t-.8;return shot()})()",
+                               "(()=>{const n=room.npcs.find(q=>q.id==='alex');n.anim='floor';n.animT=t-3;return shot()})()"])
     return S
 
 

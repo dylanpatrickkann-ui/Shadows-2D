@@ -99,3 +99,28 @@ now reads frame counts from the atlas. Every other legacy key resolves.
 - The paired walk begins each loop on the feet-together pose (a short settle).
 - The rooftop scene keeps the approved `rooftop_cine` seated pose; Alex walks there in the hoodie.
 - The single-file build grew from 54.5 MB to 68.3 MB.
+
+## 2026-12-04 — additional hoodie clips (`Alex_Additional_Sprites_Claude_Handoff.zip`)
+
+Source archive kept unchanged and hash-checked (`additional_archives` in `art/requests/alex_illustrated.json`).
+Frames are cut from the `frames.json` rectangles (row-major; study collapse row break at y=432), alpha-matted
+(`alpha_ramp [20,230]`, `min_alpha 0.04`, `keep: main` so padding never pulls in a neighbour), and registered with the new
+`cell_ref` anchor: every frame keeps its position inside its source cell relative to frame 0, so a clip never slides,
+and the lowest opaque row sits on the floor. One scale per clip, matched to the illustrated idle; crouching/prone frames
+are never enlarged.
+
+| Sheet | Atlas keys | Use in game |
+|---|---|---|
+| hit_stagger | `stagger0-5` (alex_scenes) | Alex hero, off the board: replaces the single `hurt` frame for the 0.32 s combat hurt timer |
+| party_walk | `drunk_walk0-5` | Prologue while `status: drunk`: replaces the walk cycle (6 poses per stride, 6→1 seam checked) |
+| standing_turn | `turn0-5` | Script `face` change while Alex stands: right→left as drawn, mirrored for left→right; the final frame matches the idle facing (no double flip) |
+| standing_instability | `instability0-5` | Script pose `instability` (whisper reaction, feet planted); no scene uses it yet |
+| knockdown_recovery | `getup0-5` | Script pose `getup` (enter from a grounded state); no scene uses it yet |
+| standing_pickup | `pickup0-5` | Script pose `pickup` (collectible stays a separate prop, pocketed by f5); no scene uses it yet |
+| study_seated_collapse | `collapse0-5` (alex_study) | Level 5 `group_testing`: `seat`/`seat_wait` = f1, `slump` = f2-3, `floor` = f4-6, `floor_still` holds f6 |
+
+Level 5: the art has no chair, so `gr_alex_chair` is now always drawn (its `l5_alex_down` condition was removed) and the
+old chair underlay in the vial frames was dropped. After `l5_study_done` Alex holds `floor_still`. The vial_* frames are
+still the earlier illustrated set (purple-tinted hoodie) — a visible colour mismatch against the new collapse frames.
+
+Previews: `art/sheets/alex_illustrated/review/{prologue_drunk_walk,hit_stagger,standing_turn,l5_study_collapse}*`.

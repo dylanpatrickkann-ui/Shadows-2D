@@ -3515,7 +3515,43 @@
       "lookback2",
       "lookback3",
       "lookback4",
-      "lookback5"
+      "lookback5",
+      "stagger0",
+      "stagger1",
+      "stagger2",
+      "stagger3",
+      "stagger4",
+      "stagger5",
+      "instability0",
+      "instability1",
+      "instability2",
+      "instability3",
+      "instability4",
+      "instability5",
+      "getup0",
+      "getup1",
+      "getup2",
+      "getup3",
+      "getup4",
+      "getup5",
+      "pickup0",
+      "pickup1",
+      "pickup2",
+      "pickup3",
+      "pickup4",
+      "pickup5",
+      "turn0",
+      "turn1",
+      "turn2",
+      "turn3",
+      "turn4",
+      "turn5",
+      "drunk_walk0",
+      "drunk_walk1",
+      "drunk_walk2",
+      "drunk_walk3",
+      "drunk_walk4",
+      "drunk_walk5"
     ],
     "anims": {
       "board_set": [
@@ -3581,6 +3617,54 @@
         "lookback3",
         "lookback4",
         "lookback5"
+      ],
+      "stagger": [
+        "stagger0",
+        "stagger1",
+        "stagger2",
+        "stagger3",
+        "stagger4",
+        "stagger5"
+      ],
+      "instability": [
+        "instability0",
+        "instability1",
+        "instability2",
+        "instability3",
+        "instability4",
+        "instability5"
+      ],
+      "getup": [
+        "getup0",
+        "getup1",
+        "getup2",
+        "getup3",
+        "getup4",
+        "getup5"
+      ],
+      "pickup": [
+        "pickup0",
+        "pickup1",
+        "pickup2",
+        "pickup3",
+        "pickup4",
+        "pickup5"
+      ],
+      "turn": [
+        "turn0",
+        "turn1",
+        "turn2",
+        "turn3",
+        "turn4",
+        "turn5"
+      ],
+      "drunk_walk": [
+        "drunk_walk0",
+        "drunk_walk1",
+        "drunk_walk2",
+        "drunk_walk3",
+        "drunk_walk4",
+        "drunk_walk5"
       ]
     },
     "fps": {
@@ -3589,13 +3673,24 @@
       "window": 5,
       "ladder": 6,
       "ladder_alt": 6,
-      "lookback": 3
+      "lookback": 3,
+      "stagger": 18.75,
+      "instability": 5,
+      "getup": 5,
+      "pickup": 6,
+      "turn": 8,
+      "drunk_walk": 6
     },
     "hold_last": [
-      "board_set",
       "board_off",
-      "window",
-      "lookback"
+      "board_set",
+      "getup",
+      "instability",
+      "lookback",
+      "pickup",
+      "stagger",
+      "turn",
+      "window"
     ],
     "no_mirror": [
       "ladder",
@@ -3957,43 +4052,34 @@
       "vial2",
       "vial3",
       "vial4",
-      "seat0",
-      "seat1",
-      "seat2",
-      "seat3",
-      "slump0",
-      "slump1",
-      "slump2",
-      "slump3",
-      "floor0",
-      "floor1",
-      "floor2"
+      "collapse0",
+      "collapse1",
+      "collapse2",
+      "collapse3",
+      "collapse4",
+      "collapse5"
     ],
     "anims": {
       "idle": [
-        "seat0",
-        "seat0",
-        "seat1"
+        "collapse0"
       ],
       "seat": [
-        "seat0",
-        "seat0",
-        "seat1"
+        "collapse0"
       ],
       "seat_wait": [
-        "seat2",
-        "seat3"
+        "collapse0"
       ],
       "slump": [
-        "slump0",
-        "slump1",
-        "slump2",
-        "slump3"
+        "collapse1",
+        "collapse2"
       ],
       "floor": [
-        "floor0",
-        "floor1",
-        "floor2"
+        "collapse3",
+        "collapse4",
+        "collapse5"
+      ],
+      "floor_still": [
+        "collapse5"
       ],
       "snicker": [
         "snicker"
@@ -4011,16 +4097,17 @@
       ]
     },
     "fps": {
-      "idle": 0.7,
-      "seat": 0.7,
-      "seat_wait": 0.5,
-      "slump": 1.6,
-      "floor": 0.6,
+      "idle": 1,
+      "seat": 1,
+      "seat_wait": 1,
+      "slump": 1.2,
+      "floor": 1.4,
       "vial_drink": 1.4,
       "vial_after": 0.8
     },
     "hold_last": [
       "slump",
+      "floor",
       "vial_drink",
       "vial_after"
     ],
