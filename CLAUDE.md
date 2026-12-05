@@ -44,3 +44,6 @@ Read `README.md` for the layout and the four rules. Short version:
 ## Conventions
 Coordinates, conditions, effects and dialogue rules: `design/rules/content-format.md`.
 Art sheet rules and sizes: `art/README.md`.
+Art fidelity: every art asset runs at maximum resolution. When adding assets, evaluate the engine and the existing files
+for anything that lowers visual fidelity (atlas density below the zoom of the rooms that use it, downscaling on import,
+lossy encoding, unsmoothed plate scaling) and report the memory cost per level with the result.
