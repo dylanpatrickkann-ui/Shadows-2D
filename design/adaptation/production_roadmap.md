@@ -15,7 +15,7 @@ Principles: (1) build **reusable systems** ([engine_roadmap.md](engine_roadmap.m
 ## M1 — Haven vertical slice: finish and polish Act I (Ch1–5)
 **Scope**
 1. **Polish existing levels:** activate the illustrated cast (Evan's and Alex's missing animation families per `non_background_art_status.md` §2); replace provisional dialogue with canon where flagged (Tim's lines; "cute"; the flyer seal); code-drawn rooms in L1 (market crossing, service yard, diner district); diegetic reason for the L1 drones; the Blue Line breakdown beat; the wristband beat.
-2. **New:** *steamworks_afternoon* (closes the `afternoon_with_chuck` TODO).
+2. **New:** *steamworks_afternoon*, a **fully scripted, skippable cutscene** per the author's shot list ([act1 §1.4](chapters/act1_haven.md#ch1)). First locate and integrate the approved Skyrail and Steamworks packages (D30), and fix the train room's night sky (D29).
 3. **New:** *valeport_outriders* cinematic (if approved for Ch3 placement).
 4. **New:** *maintenance_room* (TK tutorial [A]).
 5. Extend `emera_drone_bay` → lift and farms → voicemail in *emera_search*.
@@ -25,7 +25,7 @@ Principles: (1) build **reusable systems** ([engine_roadmap.md](engine_roadmap.m
 
 **Systems needed:** E19 (story powers: TK unlocked in the maintenance room; telepathy cue at the split); E5 (phone, voicemail, text, mind-voice); E10 (voices at low intensity; hangover state); E6 (Alex senses; the bar); E7 (followers: Alex supported in the hospital, existing; Chuck alongside at the Steamworks); E15 (boss resolution; involuntary-strike scene); E16 (Fang's Point overlapping POVs); E18 (ceiling and floor cuts, drive failure); E13 (Sophetia's beam, ring, constellation); **E20 audio, at least a prototype** (phones, intercom, machine hum).
 
-**Major assets:** Sophetia package (lead), Steamworks plates (3), maintenance room, Skyway Bar, Fang's Point shared layout, mechanical soldiers, military airship, Blue Rose deck and fall states, security construct extraction, Chuck variant [?], Tim redesign.
+**Major assets:** Sophetia package (lead), approved Skyrail and Steamworks packages (integration), maintenance room, Skyway Bar, Fang's Point shared layout, mechanical soldiers, military airship, Blue Rose deck and fall states, security construct extraction, Tim redesign.
 
 **Risks:** the Fang's Point overlapping POVs are the most complex staging in Act I; Sophetia's package is large; audio absence weakens the phone and voicemail beats.
 
@@ -95,7 +95,7 @@ M0 ─┬─> M1 (Haven slice) ────────────────�
 |---|---|---|
 | No engine time-scale today (E4) | Time stop and precog are core to Alex's and Evan's arcs and the final boss | Do the refactor early (M2) with regression coverage. |
 | No audio pipeline (E20) | Horror, phones and the Gate chorus fall flat | Prototype in M1; make it a parallel track. |
-| Single-file engine growth (370 KB code copy) | Merge conflicts, regressions | Keep systems data-driven; add tests per system; consider modularising when M2 lands (an author and engineering decision). |
+| Single-file engine growth (370 KB code copy) | Merge conflicts, regressions | Keep systems data-driven; add tests per system. The author bible asks to avoid a giant embedded HTML file and to prefer independently loadable atlas groups; an asset-loading reorganisation was reported but **isn't on `main`** (e924b4b). Confirm its status before M2. |
 | Planning-layer conflicts (eight vs three playable) | Rework of Act II content | Resolve in M0. |
 | Large cast of new character packages (11 major) | Art bottleneck | Prioritise by milestone; reuse NPC kits; activate approved sources first (Sophetia, security construct, Gate Alex). |
 | Supporting-cast heroics under the one-lead rule | Canon climaxes lose their actors | E7 ally actions; supporting-cast cutscenes [A permits]. |

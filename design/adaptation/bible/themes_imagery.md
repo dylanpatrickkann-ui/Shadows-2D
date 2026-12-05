@@ -2,6 +2,9 @@
 
 Tags: [C] canon, [A] approved adaptation, [P] proposal.
 
+## Author's thematic frame [A-AB]
+The saga is about identity, freedom, addiction, connection, and the danger of escaping human limits by ceasing to be human; about the difference between being **useful**, **powerful** and **loved**. Evan and Alex are not moral opposites: both are recognisably human before either is a cosmic threat. The Beyond's offer (relief, ecstatic freedom, clarity, the power to remake the world) must be genuinely seductive. Recovery doesn't erase responsibility; love and community help without magically curing. The Chain (connection, shared will) is the counterpoint, but the **Church as an institution can be coercive and cruel**, distinct from the principle. Quiet, mundane scenes, humour and intimacy are load-bearing: horror needs an ordinary world to violate.
+
 ## Themes [C]
 1. **Being someone vs being used.** Haven makes "a nobody… a great somebody" by treating addicts as disposable. Alex's whole arc is the wish to be seen; Evan's is the wish not to be a burden. Both are exploited: Xeras, Rainoc and Mays use Evan; Yarth uses Alex.
 2. **The sins of the father.** Rose's argument with Alex in Avinci; Sophetia's "Did not pass on their sins"; Rainoc's "They started it"; Yarth literally *is* Alex's father. Revenge across generations is the engine of the war [C Ch8, Ch24–26].
@@ -17,8 +20,8 @@ Tags: [C] canon, [A] approved adaptation, [P] proposal.
 |---|---|---|
 | **The red star** | Every power use; the Beyond as "scarlet nightmare" | Consistent UI and VFX element for warlock power (a core glow behind the eyes; star burst on unlock). |
 | **The (red) moon** | "rusty moon" (Ch1); "Had it always looked so red?" (Ch3); "glass towers for the red moon"; Tim's "people behind the moon"; the madwoman's "The moon is watching us" | Grade the moon redder in each act. The Valeport text and Tim must both connect to it. |
-| **Crows and feathers** | Yarth; Evan's dream (crow on a wolf's back); shadow crows; black feathers and seven arms; "The Crow has found our Heralds" | Crows as an ambient omen in Haven before Ch7 (sparingly). Feather particles around Ellis. |
-| **Wolf and Knight** | Titles; the wolf-not-wolf dream; Evan's armoured Beyond-self | A wolf silhouette in Alex's shadow at high corruption; Evan's sketches as armour plates. |
+| **Crows and feathers** | Yarth; Evan's dream (crow on a wolf's back); shadow crows; black feathers and seven arms; "The Crow has found our Heralds" | At most one or two ordinary crows in Haven before Ch7; no occult symbols or Project graffiti scattered through early Haven (author bible §10), so the Pomni graffiti stays unique. Feather particles around Ellis. |
+| **Wolf and Knight** | Titles; the wolf-not-wolf dream; Evan's armoured Beyond-self | Titles only in Book One. **No wolf imagery in Alex's powers** (the pack is Book Two [A-AB]); the dream is the only wolf. Evan's constructs as pencil-line armour plates. |
 | **Drawing / sketching** | Pocket pad; drawing the hospital; shadow flower; the skatepark picture; drawing in the dirt; Mays's geometry; "Paint it better" | Sketch-line VFX (charcoal strokes) for Evan's constructs. Drawing as an interactive coping beat. |
 | **Mirrors and reflections** | Mirror for ichor (Ch1); napkin dispenser (Ch1); hospital mirror (Ch3); Alex's many-eyed mirror (Ch7); mirror labyrinth dream (Ch11); "gallery of mirrors" duel (Ch18); Ellis's window check (Ch18) | Reflections as a reveal surface for hallucinations. |
 | **Eyes** | Valeport graffiti "So many eyes"; eyes along Alex's shadows; Rainoc's "bouquet of eyes"; eyes in mouths; seven goat eyes | Eye density scales with horror. |
@@ -48,7 +51,7 @@ Preserve both ends. A cut setup orphans its payoff.
 | Alex: "Time is precious… the way you spend it says a lot" (Ch4) | Time stop (Ch16) | Keep the line. |
 | Alex: "wrap this whole city around my finger… maybe more" (Ch4) | Opening the Gate to "be someone" (Ch25–26) | Keep. |
 | Coast sighted (Ch4); "striking distance" (Ch4) | First strike, war (Ch8–9) | Window composition. |
-| Sophetia: "Magick that's going to eat you from the inside out" (Ch4) | Withdrawal and voices; Alex's corruption | |
+| Sophetia: "Magick that's going to eat you from the inside out" (Ch4) | Withdrawal and voices; Alex's deepening surrender | |
 | Devour voice when Alex strikes Rose (Ch5) | Devour unlock (Ch11) | [P] voice-line VFX in the Ch5 cinematic. |
 | Xeras: "Such elevation requires sacrifice" (Ch6) | Alex's choice (Ch25–26) | |
 | Alex's visions: "waiting at the Gate, sinking claws into the flesh of the world"; too many eyes, antlers, mouths (Ch7) | Gate (Ch25–26) | Hallucination set for the Huxley/cell scene. |

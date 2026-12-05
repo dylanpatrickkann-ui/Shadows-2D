@@ -38,6 +38,28 @@ Historical: **15 years** since the Fall (Ch4, Ch6, Ch18). Ellis's journal: **Jun
 - Wounds: Rose's back and arms (Ch5) → fever (Ch14–16) → recovering; Veraken's beaten face (Ch8–13); Evan's acid burn (Ch18); Tulio's thigh knife wound (Ch24); Gretta's chest wound (Ch25–26); Alex's black eye from Evan (Ch26).
 - Fugitive status in Haven: Rose (escaped prisoner, hijacked an airship), Alex (escaped, later "hero"), Evan (deserter; also in the "Hall of Heroes"), Emera (stole equipment) [C Ch21].
 
+## Knowledge ledger — who knows what, and when [C]
+Use this to keep dialogue honest: no character says what they couldn't know yet (author bible §8). "—" means they don't know it in Book One.
+
+| Fact | Evan | Alex | Emera | Rose | Sophetia | Tulio | Gretta | Veraken | Rainoc / Mays / Case |
+|---|---|---|---|---|---|---|---|---|---|
+| The study is a military Project that Awakens addicts | Ch4 (Rose: "Awakening") | Ch4; full cynicism Ch6 (Xeras) | Ch5–6 | Before Ch2 (investigating) | Before Ch1 | Ch6 (via Sophetia) | Ch19 | Ch19 | Always |
+| Most subjects die | Ch13 (Rainoc) | Ch9 (Rose) | Ch13 | Ch3 (the manifest) | — | — | — | — | Always |
+| Haven is striking the Empire first | Ch4 (Sophetia) | Ch4; Ch6 (Xeras) | Ch6 | Ch2 | Ch4 | Ch6 | Ch10 (the Mist; doesn't know the cause) | — | Always |
+| The Mist attack was a Haven ritual | Ch11 (suspects); Ch15 (Mays) | Ch17 (Yarth: "conjuring our kin") | Ch11 (suspects) | Ch19 | Ch9 (witnessed) | Ch19 | Ch19 | Ch19 | Always |
+| The Mist won't harm warlocks | Ch10 (felt); Ch17 | Ch17–19 | Ch19 | Ch19 | Ch19 | Ch19 | Ch19 | Ch19 | Always |
+| The Gate exists and the plan for it | Ch15 (Mays) | Ch19 (Evan tells) | Ch19 | Ch19 | Ch19 | Ch19 | Ch19 | Ch19 | Ch12 |
+| Yarth's goal (Alex must open the Gate) | Ch26 (implied) | Ch20 (Yarth's ask) | Ch25 | Ch26 | Ch26 | Ch26 | — (unconscious) | Ch25 | — |
+| Yarth is Ellis Conant / Alex's father | Ch26 (Veraken; the face resembles Alex in Ch18) | **Ch20** | **Ch25** (journal) | Ch26 | Ch26 | Ch26 | — | **Ch25** | Rainoc: Ch19 ("my son") |
+| Elysium opened the Innsmouth Gate and caused the Mist | Ch26 | Ch26 | **Ch25** | Ch26 | Ch26 | Ch26 | — | Ch25 | — (Mays wants revenge on the Empire) |
+| More Gates exist | — | — | Ch23 | — | — | — | — | Ch23 | — |
+| Sophetia's war record (Ludendorf) | Ch26 | Ch26 | Ch26 | Ch26 | Always | — | Ch26 | Ch26 | — |
+| Evan's suicide attempt | Always | Always (stayed with him) | Likely [CANON?] | — | — | — | — | — | Mays: the scar (Ch12); Rainoc says it aloud (Ch18) |
+| Veraken isn't Evan's son | Always | Ch19 | Always | Ch19 | Ch19 | Ch19 | Ch19 | Always | Rainoc: Ch13; Mays: Ch14 |
+| Alex killed the bandits (Devour) | — | Always | — | Ch11 (witnessed) | — | — | — | — | — |
+| Alex stole the medicine with time stop | — | Ch16 | — | — (he won't tell) | — | — | — | — | — |
+| Rose is alive | Ch19 | Always | Ch19 | — | Ch17 (Alex) | **Ch17 (Alex)**, Ch19 | Ch17 | Ch19 | Xeras's camp only |
+
 ## Open threads at the end of Book One [C]
 1. Haven is back above a **mainland drowned in Mist**. How far has it spread?
 2. **Alex** has vanished into the shadows; "I doubt he'll be hard to find."

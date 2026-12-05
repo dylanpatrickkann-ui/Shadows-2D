@@ -6,6 +6,9 @@ This folder is the reference future agents should consult **instead of rereading
 
 **Status: planning only.** No level, dialogue, flag, enemy or engine data was created or changed. Everything marked **[P]** below is a proposal awaiting author approval.
 
+## Sources and authority
+Manuscript (Book One canon) → author decisions for game adaptations → the **author's adaptation bible** (supplied 2026-12-05; developer-only saga knowledge; **not committed** to this public repo, so ask the author) → the sequel outline (not yet supplied). Conflicts go in [decision_log.md](decision_log.md). Author-bible direction is tagged **[A-AB]**.
+
 ## Canon tiers (used in every doc in this folder)
 
 | Tag | Meaning | Authority |
@@ -35,6 +38,7 @@ When two [A] documents disagree, the later one is assumed to win, but the confli
 | [engine_roadmap.md](engine_roadmap.md) | Recurring gameplay and cinematic needs, and the reusable systems recommended to meet them. |
 | [production_roadmap.md](production_roadmap.md) | Milestones, Haven slice first, dependencies, risks, reuse. |
 | [fidelity.md](fidelity.md) | Fidelity rules, gated reveals for powers and horror, list of decisions needed. |
+| [decision_log.md](decision_log.md) | Author approvals, contradictions, assumptions. Start here for anything the author has decided since the first pass. |
 
 ## How to use this when building a level
 

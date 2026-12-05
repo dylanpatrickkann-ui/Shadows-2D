@@ -15,6 +15,9 @@ Tags: [C] canon (chapter), [A] approved adaptation, [P] proposal, [?] open.
 - Lives above the clouds over the ocean. Holes in the clouds show the sea far below. Had not come within sight of land since the Fall, until now [C Ch1, Ch4].
 - Night: "ten million electric bulbs", a rusty or red moon, airships sliding under the clouds [C Ch1]. The moon looks increasingly **red** to the Awakened [C Ch3].
 - [A] Visual direction: Art Deco, 2070s magitek (`design/world/haven.md`). Material families: cream, civic and tech.
+- **[A-AB] Society:** broadly secular, ethnically diverse, culturally modern. Extensive automation, public welfare, guaranteed necessities, socialised healthcare including mental healthcare, broad access to information, a relatively free press, functional institutions. Class gaps and prejudice exist (Alex feels the gulf to the elites). **Not** Victorian, not a neon cyberpunk slum, not a miserable police state, and the population is **not** complicit in the Project. That makes Xeras's secrecy more disturbing, not less. Civilian constructs are approachable and friendly; industrial and military ones grow imposing. Human work is mostly supervision, repair, research, medicine and services.
+- **[A-AB] Art palette:** cream, teal, dark green and brass; warm civic lighting; cyan Aether light. Steamworks: steel, concrete, weathered brass, orange foundry glow, cyan energy. Varied modern streetwear (not everyone in ornate coats).
+- **[A-AB] Names:** some districts use Lovecraft-inspired geography (Arkham, Innsmouth). They are in-world names only; import no Mythos canon. The air-train's approved name is the **Skyrail**.
 
 ### Places
 | Place | Canon detail | Game status |
@@ -74,7 +77,7 @@ Tags: [C] canon (chapter), [A] approved adaptation, [P] proposal, [?] open.
 | **Project Seven / the study** | Manufacture mages via Awakening; most subjects die [C Ch9, Ch13]. | Recruits ichor addicts deliberately. |
 | **Rose–Durran–Sophetia network** | Expose the Project; avert the war [C Ch2, Ch5]. | Haven dissidents allied with an Imperial wizard. |
 | **Bright Order** | Imperial magical service. Sophetia's institutional backing. | Distrusted in Mardenne. |
-| **Church of the Chain / Outriders** | Contain the Mist; mercy for victims; hunt the "tainted" [C Ch3, Ch11]. | Anathema to warlocks. |
+| **Church of the Chain / Outriders** | Contain the Mist; mercy for victims; hunt the "tainted" [C Ch3, Ch11]. | Anathema to warlocks. [A-AB] Its power is real; its hierarchy and politics are distinct from the Chain itself. **LaCoeur's deeper role is later-book material**; it is only a destination name in Book One. |
 | **Imperial Army** | Pitched battle at Kantsville. | Dismissive of "superstition"; slaughtered by the Mist. |
 | **Tulio's privateers** | Loyal to Tulio and Rose. | Help Sophetia; hostile to Evan after the crash. |
 | **Those from Beyond** | To exist. Enter the world; make the Heralds; open the Gate [C passim]. | Treat warlocks as **kin**. |

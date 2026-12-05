@@ -33,7 +33,7 @@ Standards [A]: illustrated character standard (density 4, 112-px cells, feet at 
 | **Gretta** | Outrider gear, runed axe; wounded on her back (Ch25–26) | heavy walk, axe stance, axe raise (ward flare), cleave, slide-gut, grab thief (lift), kneel (coach Veraken), polish axe, ride, collapse | **M** | Axe glow **PG**. |
 | **Yarth (crow)** | Crow; "out of focus" glitch state | perch, fly, hop, peck, eat (teeth materialise), head tilt, flee shriek | **M** | Ambient crows for omen **R** from any bird art. |
 | **Ellis Conant** | Human form (lab coat, rune chest, 7 fingers, jewellery); four-armed with curved swords; flayed (7 goat eyes) and regenerating; burning away | idle, walk barefoot, wave, time-stop smear, feather throw, crow-summon, four-arm sword combo, hostage hold, flayed recoil, regenerate, wax transform (crow ↔ man), embrace (cinematic) | **M** | His face must match the Level 4 hallway photo **E** (check). Rune tattoos animated **PG**. |
-| **Chuck** | Diner (canon uniform [?]); walking with Evan at the Steamworks | Illustrated 52 poses **E** | Uniform and mustache **V** if the author confirms canon. |
+| **Chuck** | Approved detective look (author-confirmed); paired Skyrail/Steamworks sprites | Illustrated 52 poses **E**; corrected train sheet and Steamworks rear-facing railing composites approved per the author but **not in the repo** | Integrate the approved paired sheets. |
 | **Sadem** | Lab coat | **E** illustrated (idle, walk, talk, glasses, clipboard, examine, sleep) | Needs: shadow bullet-catch, shadow coil aura, clap, hand on Alex's shoulder **V**. |
 | **Xeras** | Uniform | **E** illustrated (idle, walk, talk, orders, terminal, eight views) | Needs: shadow tide cast (still body, moving shadows), hatch burst, seated or standing debrief **V**. |
 | **Rainoc** | Black officer coat and cap, two sabres; sleeveless with bandoliers (Ch24) | blind walk (eyes closed), twin-sabre combo, parry flurry, knife throw, precog dodge (ghosted), leap strike, aura blades, kneel dying; ritual pose | **M** | Boss-grade package. Two outfits. |
@@ -100,7 +100,7 @@ Standards [A]: illustrated character standard (density 4, 112-px cells, feet at 
 | Walt's party (4 rooms, roof) | 1 | **E** | — |
 | Haven streets, market, diner district, diner | 1, 26 | **E** (partially code-drawn) | Reuse for the epilogue walk (Ch26). |
 | Blue Line air-train | 1 | **R** (`level5_kit`) | |
-| **Steamworks station, plates corridor, security gate, balcony over the factory floor** | 1 | **M** | New painted plates (3). |
+| **Skyrail (day and night), Steamworks station, industrial entrance, observation hallway, balcony over the factory floor** | 1 | **Approved per the author, not in the repo (D30)** | Locate the handoff and integrate; train room `steamworks_train` exists with a night sky (D29). |
 | Pomni/Arkham Park outskirts, boulevard, crown tower, lobby, Tim's apartment | 2 | **E** | |
 | Conant home, alley, ride streets | 2 | **E** (`level4_kit`) | |
 | New Innsmouth station, plaza, campus, research building rooms | 2 | **E** (`level5_kit`) | |

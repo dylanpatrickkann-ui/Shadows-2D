@@ -59,6 +59,7 @@ Each system lists the scenes it serves (chapter numbers) to justify building it 
 - **Serves:** Ch16 (medicine), Ch17 (coin theft), Ch18–19 (Ellis vs Rainoc), Ch22 (Alex saves Evan), Ch25 (Mays; the axe theft; disarming), Ch26 (the boss's "Pause."; Ellis). Also the future Time tree [A].
 - **Model:** a global time-scale with per-actor exemption. `pause` freezes the world (particles, projectiles, AI, animation); exempt actors move; post-process desaturation ("the color faded"). Enemies with time-stop use the same system (the player is frozen while their ghost path, from E3, is shown to Evan). Requires an engine-wide time-scale variable; **none exists today**, so this is a core refactor and should be done early.
 - [A] Time Stop cost, duration and scheduling remain OPEN (v4). The system only provides the mechanism.
+- [A-AB] Time manipulation must preserve quest flags, dialogue, scripted events and progression. Book One needs **only pause and freeze**; any rewind is out of scope until its design is approved.
 
 <a id="e5"></a>
 ### E5 — Communication channels (mind-voice, phone, voicemail, text, radio, speakers)

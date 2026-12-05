@@ -2,6 +2,15 @@
 
 Tags: [C] canon, [A] approved adaptation, [P] proposal, [?] open. Mechanical values live in `content/` and `design/rules/`; this file is lore and presentation only.
 
+## Developer-only framing [A-AB] — do not state in Book One
+From the author bible (see [decision_log.md](../decision_log.md)). Use it to keep presentation consistent, not as in-game exposition.
+- **The Beyond frees rather than simply corrupts.** It lies outside normal reality's constraints; exposure lets beings and phenomena transcend them, at the cost of coherent identity, stable physics and ordinary life. "Corruption" is a frightened character's word. Power use can feel ecstatic, clarifying or relieving; don't make every use villainous or miserable.
+- **All magick accesses the Beyond.** Conventional mages channel limited effects through symbolic systems (runes, spells). Warlocks have a continuous connection: more direct power, plus voices, dreams and progressive destabilisation. Manufactured warlocks are especially vulnerable and don't understand the full truth.
+- **Ichor is not the power source.** It is a red drug that enhances neuroplasticity, helping a human mind cope with exposure: it stabilises and suppresses intrusions, with psychoactive and dependence effects. Running out can mean withdrawal and reduced control. Present **intoxication, hangover, withdrawal, euphoria and surrender to the Beyond** as distinct states.
+- **Reality destabilisation:** warlocks continuously disturb reality; Gates and concentrations of the Awakened intensify it. **Hallucinations can become real external phenomena.** Establish early uncertainty about what is real, then escalate. After Book One the Beyond spreads independently; Alex is not the sole cause of later incidents.
+- **Heralds** exist as an archetypal court; Evan (Knight) and Alex (Wolf) are two of them. **Book One names only these two titles**; give no other Herald abilities to anyone.
+- **The Chain** draws on human connection and collective will. Veraken's direct ability is rare and grows slowly. The Chain's deeper origin is **not explained in Book One**.
+
 ## The theory (Rainoc's lesson) [C Ch13]
 - Magick = **power** (substance) + **will** (shape).
 - The power is the **Aether**: raw and formless. It floods in and looks to the mage to shape it. The same principle drives Imperial wizards, Elysian mages and **Aethertech** machines.
@@ -21,7 +30,7 @@ Tags: [C] canon, [A] approved adaptation, [P] proposal, [?] open. Mechanical val
 - **Allegiance with the Mist:** "They are like us. We're like Them." The Beyond sees warlocks as kin; the Mist will not harm them [C Ch17, Ch19].
 
 ## Ichor [C]
-Red flakes or dust, "fine grain, vibrant color… ruby rust", inhaled from a mirror or vial. Glows. Street-grade versus medical-grade (glowing vials, bags at 47% by volume in the IV). Users see visions ("cold cities resting beneath black waters", "stars that clawed at the velvet blackness"). Users' eyes glow crimson (Tim). Haven does little about the epidemic, suspiciously [C Ch1–3, Ch9]. Never explained chemically. **Do not explain its origin** in Book One [P].
+Red flakes or dust, "fine grain, vibrant color… ruby rust", inhaled from a mirror or vial. Glows. Street-grade versus medical-grade (glowing vials, bags at 47% by volume in the IV). Users see visions ("cold cities resting beneath black waters", "stars that clawed at the velvet blackness"). Users' eyes glow crimson (Tim). Haven does little about the epidemic, suspiciously [C Ch1–3, Ch9]. Never explained chemically. **Do not explain its origin or mechanism** in Book One. Developer note [A-AB]: a neuroplasticity drug, not a power source (see above).
 
 ## Power ledger — first canonical appearance (gate these in the game)
 

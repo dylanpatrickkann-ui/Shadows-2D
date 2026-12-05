@@ -2,7 +2,7 @@
 
 Act function [A 2026-12-02]: Evan travels with Rainoc; Alex travels with Rose; Sophetia hunts Rainoc with Tulio and Gretta. **Three playable leads only**; supporting characters act through dialogue and authored story actions. The author chooses route order and lead per level. Each route gets uninterrupted time to reach a local outcome. Once a lead leaves an area, they cannot return.
 
-**Planning layers in conflict [?]:** the 2026-11-28 roadmap and boss tracker define a two-part, six-gate Act II (Tulio, Gareth, bandits / serpent, Warhawk, Father Emilio), with Rose, Gretta and Veraken playable at points. The later three-lead decision changes who fights those gates. Below, canon beats are mapped to routes, and each approved gate is placed against canon with its fidelity risks. See [fidelity.md](../fidelity.md#decisions-needed).
+**Planning layers in conflict [?]:** the 2026-11-28 roadmap and boss tracker define a two-part, six-gate Act II (Tulio, Gareth, bandits / serpent, Warhawk, Father Emilio; **Emilio is now discarded by the author**, see the decision log), with Rose, Gretta and Veraken playable at points. The later three-lead decision changes who fights those gates. Below, canon beats are mapped to routes, and each approved gate is placed against canon with its fidelity risks. See [fidelity.md](../fidelity.md#decisions-needed).
 
 **Route summary (canon):**
 

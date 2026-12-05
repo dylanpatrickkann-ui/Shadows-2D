@@ -2,7 +2,8 @@
 
 ## 1. Rules for every agent
 1. **Tag everything.** In briefs, dialogue notes and art requests, mark each beat [C] (with chapter), [A] (with doc and date) or [P]. Never present [P] as canon.
-2. **No new canon.** Do not invent lore explanations (ichor's origin, why Veraken can use the Chain, what Heralds are, the ancients' identity, the Gate network). Game-original characters, quests and enemies are allowed **as adaptation** [A 2026-12-02 "broad latitude"], but they must not state or resolve canon mysteries.
+2. **No new canon, and no early saga knowledge.** The author bible's developer-only material (other Heralds, the Chain's origin, later books) prevents contradictions only. It never appears in Book One text, and Book One must not advertise the saga's ending.
+2a. **No new canon.** Do not invent lore explanations (ichor's origin, why Veraken can use the Chain, what Heralds are, the ancients' identity, the Gate network). Game-original characters, quests and enemies are allowed **as adaptation** [A 2026-12-02 "broad latitude"], but they must not state or resolve canon mysteries.
 3. **Verbatim where it matters.** Keep the manuscript's wording for the lines listed in [themes_imagery.md](bible/themes_imagery.md#foreshadowing-ledger--every-setup-and-its-payoff) and in the "keep" notes in the chapter plans. Paraphrase only connective dialogue.
 4. **Characterisation over convenience.** Evan never becomes a willing soldier-killer without cost; Alex stays sympathetic to the end (he holds back from Evan and blunts his attacks); Rose is never a frightened hostage; Tulio's florid honour is sincere; Gretta's distrust has a reason (her dead comrades); Sophetia carries real war guilt.
 5. **Restraint on self-harm and gore.** Evan's scars and suicide history, the researchers' suicides and the child scout are handled as the manuscript and [A] Level 5 do: implied, quiet, never lingered on. No graphic close-ups.
@@ -52,8 +53,8 @@ Numbered for reference in commits and briefs. ★ marks the ones blocking M1 (Ha
 |---|---|---|---|
 | D1 ★ | Confirm that the 2026-12-02 **three-lead** rule supersedes the roadmap's Rose recruitment, Gretta's playable Couronne opening and Veraken's Faith-tree unlock | [audit #8](audit.md) | Recommend: yes; supporting heroics via ally actions (E7) and supporting-cast cutscenes. |
 | D2 ★ | Currency: Haven "Marks" [A] vs canon dollars | Ch2; L3 sells ichor for Marks but the flyer pays $5,000 | Choose one; fix the inconsistency either way. |
-| D3 ★ | Level 3 location: "Arkham Park" vs canon "Pomni Park" | Ch2 | Rename the display name (ids can stay). |
-| D4 ★ | Chuck's look: canon blue HPD uniform and tawny mustache vs approved shirt, tie, holster and stubble | Ch1, Ch18 | A uniform variant for the diner, plus the mustache. |
+| D3 ★ | Level 3 location: "Arkham Park" vs canon "Pomni Park" | Ch2; Arkham is a valid in-world district name (author bible) | Narrowed: which name does this park carry? |
+| ~~D4~~ | Chuck's look | **Resolved**: keep the approved detective design (author bible §6) | — |
 | D5 ★ | Valeport (Ch3) placement | [act1 §3.1](chapters/act1_haven.md#ch3) | Recommend: between L6 and the hospital awakening, as a short cinematic. |
 | D6 ★ | Tim's dialogue: replace provisional lines with canon | Ch2 | Recommend: canon. |
 | D7 ★ | Remove the precog flash from the approved Xeras scene plan | Power gate | Recommend: remove. |
@@ -67,10 +68,11 @@ Numbered for reference in commits and briefs. ★ marks the ones blocking M1 (Ha
 | D15 | The serpent fight's kill: Emera's shot [C] vs player kill [A] | [act3 §18.1](chapters/act3_kantsville.md#ch18) | Recommend: protect fight; Emera's ally action kills it. |
 | D16 | Bandit trigger: Yarth's urging [A] vs humiliation [C] | [act2 §11.1](chapters/act2_empire.md#ch11) | Recommend: humiliation; at most an ambiguous whisper. |
 | D17 | Is the study's scarred older man Xeras? | Ch2 vs Ch5 | Confirm or recast. |
-| D18 | Sophetia's route expansions (caravan, Gareth, Fort Arres, Warhawk, Emilio): keep under three leads? | [A] roadmap | Recommend: ship the canon spine first; expansions second. |
+| D18 | Sophetia's route expansions (caravan, Gareth, Fort Arres, Warhawk): keep under three leads? **Emilio is removed** (author bible). | [A] roadmap | Recommend: ship the canon spine first; expansions second. |
 | D19 | Optional Act V Sophetia segment vs Case (Gretta lands the kill) | [act5 §24.3](chapters/act5_gate.md#ch24) | Optional. |
 | D20 | Evan's lines in "Come back to Haven": fixed, or variants that all refuse | [act4 §20.2](chapters/act4_pursuit.md#ch20) | Recommend: fixed. |
 | D21 | Manuscript inconsistencies (Tulio's hair and names; Birch/Brellman; Rico's/Ricos; Case's age; Gretta's axe left behind) | [continuity.md](bible/continuity.md#manuscript-inconsistencies-and-ambiguities-) | Author picks. |
 | D22 | Evan's ichor vision on the roof (breaks strict Alex POV) | [act1 §1.1](chapters/act1_haven.md#ch1) | Optional. |
 | D23 | Where these spoiler-heavy docs should live (the public repo) | README | Author call. |
-| D24 | Does "Precursor" appear in player-facing text? | [audit #11](audit.md) | Recommend: internal only. |
+| D24 | Does "Precursor" appear in player-facing text? | Author's term (developer-only) | Default: not in Book One. |
+| D25–D30 | Gretta as "Chainer"; Veraken's age; Evan's mother's death; Rose's coat; the Steamworks train's night sky; the missing Skyrail and Steamworks art | [decision_log.md](decision_log.md) | See the log. |
