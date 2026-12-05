@@ -27,7 +27,15 @@
    "lines": [
     "Already did business. Go back to your party."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "a": {
    "speaker": "stairwell_dealer",
@@ -47,6 +55,14 @@
      "text": "Nah. I'm good.",
      "next": "@end"
     }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "wary"
+     }
+    }
    ]
   },
   "b": {
@@ -63,6 +79,14 @@
     {
      "text": "Nope. Later.",
      "next": "@end"
+    }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "idle"
+     }
     }
    ]
   },
@@ -84,6 +108,14 @@
      "text": "Uh. Nobody.",
      "next": "x_nobody"
     }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "wary"
+     }
+    }
    ]
   },
   "c2": {
@@ -100,6 +132,14 @@
      "text": "I just wanted a smoke.",
      "next": "x_smoke"
     }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "wary"
+     }
+    }
    ]
   },
   "d": {
@@ -115,6 +155,14 @@
     {
      "text": "Whatever you've got.",
      "next": "x_whatever"
+    }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "wary"
+     }
     }
    ]
   },
@@ -147,6 +195,14 @@
      "text": "Twenty? That's robbery.",
      "next": "x_rob"
     }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "price"
+     }
+    }
    ]
   },
   "f": {
@@ -163,6 +219,14 @@
      "text": "Come on, man. Please.",
      "next": "x_beg"
     }
+   ],
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
    ]
   },
   "buy_full": {
@@ -175,6 +239,12 @@
     "You didn't get it from me."
    ],
    "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    },
     {
      "transfer_marks": -20
     },
@@ -203,6 +273,12 @@
    ],
    "effects": [
     {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    },
+    {
      "transfer_marks": -12
     },
     {
@@ -223,49 +299,105 @@
    "lines": [
     "Real funny. Get lost."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_nobody": {
    "speaker": "stairwell_dealer",
    "lines": [
     "Then nobody gets nothing."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_smoke": {
    "speaker": "stairwell_dealer",
    "lines": [
     "Then go bum one off the kids by the railing."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_whatever": {
    "speaker": "stairwell_dealer",
    "lines": [
     "That's not how this works. Go back to your party."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_tab": {
    "speaker": "stairwell_dealer",
    "lines": [
     "Who the hell is Evan?"
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_rob": {
    "speaker": "stairwell_dealer",
    "lines": [
     "Then go rob someone else."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   },
   "x_beg": {
    "speaker": "stairwell_dealer",
    "lines": [
     "Come back when you're sober."
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "sketchy",
+      "anim": "settle"
+     }
+    }
+   ]
   }
  }
 }

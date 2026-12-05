@@ -1,0 +1,145 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "prologue_erik",
+ "title": "Erik",
+ "speakers": {
+  "erik": {
+   "name": "Erik"
+  }
+ },
+ "speaker_aliases": [
+  "erik"
+ ],
+ "entry": [
+  {
+   "if": {
+    "flag": "prologue_erik"
+   },
+   "node": "after"
+  },
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "after": {
+   "speaker": "erik",
+   "lines": [
+    "Tomorrow. Steamworks. Don't forget.",
+    {
+     "speaker": "narrator",
+     "text": "He's smiling into his cup."
+    }
+   ],
+   "next": "@end"
+  },
+  "a": {
+   "speaker": "erik",
+   "lines": [
+    "Hey. You're Alex, right? Evan's friend."
+   ],
+   "choices": [
+    {
+     "text": "That's me. Who's asking?",
+     "next": "f1"
+    },
+    {
+     "text": "Have you seen him?",
+     "next": "seen"
+    },
+    {
+     "text": "Sorry, gotta go.",
+     "next": "@end"
+    }
+   ]
+  },
+  "seen": {
+   "speaker": "erik",
+   "lines": [
+    "Blond guy? He went out toward the walkway a while ago.",
+    "Looked like he wanted to be alone."
+   ],
+   "next": "@end"
+  },
+  "f1": {
+   "speaker": "erik",
+   "lines": [
+    "Erik. I've seen you skating by the Steamworks. You're not bad."
+   ],
+   "choices": [
+    {
+     "text": "Not bad? I'm incredible.",
+     "next": "f2"
+    },
+    {
+     "text": "You've been watching me, huh?",
+     "next": "f2b"
+    },
+    {
+     "text": "Thanks, I guess.",
+     "next": "meh"
+    }
+   ]
+  },
+  "f2": {
+   "speaker": "erik",
+   "lines": [
+    "Ha. Okay, incredible. Prove it sometime."
+   ],
+   "choices": [
+    {
+     "text": "Tomorrow. Bring a board.",
+     "next": "f3"
+    },
+    {
+     "text": "...Maybe.",
+     "next": "meh"
+    }
+   ]
+  },
+  "f2b": {
+   "speaker": "erik",
+   "lines": [
+    "Maybe. You're kind of hard to miss."
+   ],
+   "choices": [
+    {
+     "text": "So are you.",
+     "next": "f3"
+    },
+    {
+     "text": "...Cool. Cool cool cool.",
+     "next": "meh"
+    }
+   ]
+  },
+  "f3": {
+   "speaker": "erik",
+   "lines": [
+    "...Yeah?",
+    {
+     "speaker": "narrator",
+     "text": "Erik smiles, and for a second Alex forgets the floor is moving."
+    },
+    "I'd like that.",
+    "Your friend went upstairs, by the way. The roof, I think."
+   ],
+   "effects": [
+    {
+     "set_flag": "prologue_erik"
+    }
+   ],
+   "next": "@end"
+  },
+  "meh": {
+   "speaker": "erik",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "text": "Erik shrugs, smiling into his cup."
+    }
+   ],
+   "next": "@end"
+  }
+ }
+}
