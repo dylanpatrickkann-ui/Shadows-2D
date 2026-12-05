@@ -1,0 +1,741 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "new_innsmouth_medical_staff",
+ "density": 6,
+ "library": "art/sheets/new_innsmouth_medical_staff",
+ "_notes": "New Innsmouth medical staff (handoff 2026-12-05). Replaces the level5_cast receptionist/nurse/lab_tech/orderly cells under the same ids; standing height 64 as before (lineup board keeps their natural differences, from the lineup heights). Density 6: Level 6 research_lobby is zoom 3. The receptionist alternate board is reference only.",
+ "sources": {
+  "staff_lineup": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/staff_lineup.png",
+   "sha256": "1e40cfbce754e80965bedfa519d59a7f2d76947575039bbe97c94e0fdc1f8c68",
+   "matte": "alpha",
+   "ramp": [
+    110,
+    235
+   ]
+  },
+  "receptionist": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/receptionist_actions.png",
+   "sha256": "fa66ba45b80abef1220cf66e3f57c50e4c73d50a17657555b0695411ae3fbb6b",
+   "matte": "alpha",
+   "ramp": [
+    120,
+    235
+   ]
+  },
+  "nurse_gen": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/nurse_general.png",
+   "sha256": "983cc132076874db2013adab83ddf160a61412d2921f77e2af43490c07cb768a",
+   "matte": "backdrop"
+  },
+  "nurse_exam": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/nurse_examination.png",
+   "sha256": "2846b267e09996ae4e84d39b4c1e57385379e7db2ac424a902daf256aa86aa13",
+   "matte": "alpha",
+   "ramp": [
+    150,
+    240
+   ]
+  },
+  "lab_tech": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/lab_tech_actions.png",
+   "sha256": "5c50f207fdb04dde6f15b8e0f6ad451dfda0a5630e5728ffc5713ba107ad1102",
+   "matte": "backdrop"
+  },
+  "orderly_act": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/orderly_actions.png",
+   "sha256": "77d433afcec5969a3f96dbbcd478ca738c4c68f7635766f065f439d2693b2f21",
+   "matte": "alpha",
+   "ramp": [
+    119,
+    235
+   ]
+  },
+  "orderly_walk": {
+   "path": "art/source/new_innsmouth_medical_staff_2026-12-05/orderly_walk.png",
+   "sha256": "3d3b663c78bdd45b3a581c3bf9688e61ab4e7bf67b8b8e3bdc0568276c436ce5",
+   "matte": "backdrop"
+  }
+ },
+ "casts": [
+  {
+   "id": "medical_staff_cast",
+   "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp",
+   "meta_id": "medical_staff_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "study",
+    "l5test",
+    "infil"
+   ],
+   "notes": "Key poses with irregular idle holds; talk is a short pose sequence; one-shot gestures hold then return to idle.",
+   "characters": {
+    "receptionist": {
+     "height": 64,
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "receptionist",
+       "rect": [
+        67,
+        10,
+        231,
+        761
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "greet",
+       "source": "receptionist",
+       "rect": [
+        390,
+        10,
+        233,
+        761
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "receptionist",
+       "rect": [
+        728,
+        10,
+        237,
+        761
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "read_tablet",
+       "source": "receptionist",
+       "rect": [
+        45,
+        791,
+        226,
+        740
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "enter_information",
+       "source": "receptionist",
+       "rect": [
+        347,
+        789,
+        238,
+        742
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "indicate_rooms",
+       "source": "receptionist",
+       "rect": [
+        650,
+        785,
+        363,
+        746
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "idle",
+       "read_tablet",
+       "idle",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk",
+       "greet"
+      ],
+      "greet": [
+       "greet"
+      ],
+      "read_tablet": [
+       "read_tablet"
+      ],
+      "enter_information": [
+       "read_tablet",
+       "enter_information"
+      ],
+      "indicate_rooms": [
+       "indicate_rooms"
+      ]
+     },
+     "fps": {
+      "idle": 0.7,
+      "talk": 1.5,
+      "enter_information": 1.2
+     },
+     "hold_last": [
+      "greet",
+      "indicate_rooms",
+      "enter_information"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05"
+    },
+    "nurse": {
+     "height": 64,
+     "source_heights": {
+      "nurse_exam": 64
+     },
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "nurse_gen",
+       "rect": [
+        62,
+        14,
+        221,
+        743
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "greet",
+       "source": "nurse_gen",
+       "rect": [
+        352,
+        14,
+        252,
+        743
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "nurse_gen",
+       "rect": [
+        696,
+        15,
+        289,
+        742
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "read_chart",
+       "source": "nurse_gen",
+       "rect": [
+        58,
+        778,
+        241,
+        748
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "enter_readings",
+       "source": "nurse_gen",
+       "rect": [
+        380,
+        778,
+        238,
+        747
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "reassure",
+       "source": "nurse_gen",
+       "rect": [
+        702,
+        781,
+        228,
+        744
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "ready",
+       "source": "nurse_exam",
+       "rect": [
+        56,
+        16,
+        223,
+        733
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "prepare_cuff",
+       "source": "nurse_exam",
+       "rect": [
+        362,
+        25,
+        294,
+        723
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "read_monitor",
+       "source": "nurse_exam",
+       "rect": [
+        715,
+        18,
+        244,
+        729
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "reach_for_pulse",
+       "source": "nurse_exam",
+       "rect": [
+        33,
+        805,
+        321,
+        711
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "check_watch",
+       "source": "nurse_exam",
+       "rect": [
+        364,
+        792,
+        299,
+        725
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "enter_readings_exam",
+       "source": "nurse_exam",
+       "rect": [
+        722,
+        778,
+        262,
+        740
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "idle",
+       "ready",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk",
+       "greet"
+      ],
+      "greet": [
+       "greet"
+      ],
+      "read_chart": [
+       "read_chart"
+      ],
+      "enter_readings": [
+       "enter_readings"
+      ],
+      "reassure": [
+       "reassure"
+      ],
+      "prepare_cuff": [
+       "prepare_cuff"
+      ],
+      "read_monitor": [
+       "read_monitor"
+      ],
+      "reach_for_pulse": [
+       "reach_for_pulse"
+      ],
+      "check_watch": [
+       "check_watch"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.5
+     },
+     "hold_last": [
+      "greet",
+      "reassure",
+      "read_chart",
+      "enter_readings"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05",
+     "notes": "Pulse reach is illustrative; the watch pose is used where no patient contact aligns."
+    },
+    "lab_tech": {
+     "height": 65,
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "lab_tech",
+       "rect": [
+        35,
+        15,
+        239,
+        737
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "lab_tech",
+       "rect": [
+        352,
+        17,
+        239,
+        735
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "point_terminal",
+       "source": "lab_tech",
+       "rect": [
+        659,
+        17,
+        346,
+        735
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "operate_control",
+       "source": "lab_tech",
+       "rect": [
+        27,
+        773,
+        271,
+        741
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "read_results",
+       "source": "lab_tech",
+       "rect": [
+        353,
+        777,
+        255,
+        737
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "confirm",
+       "source": "lab_tech",
+       "rect": [
+        670,
+        774,
+        332,
+        740
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "idle",
+       "read_results",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk"
+      ],
+      "point_terminal": [
+       "point_terminal"
+      ],
+      "operate_control": [
+       "operate_control"
+      ],
+      "read_results": [
+       "read_results"
+      ],
+      "confirm": [
+       "confirm"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.5
+     },
+     "hold_last": [
+      "point_terminal",
+      "confirm"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05"
+    },
+    "orderly": {
+     "height": 68,
+     "source_heights": {
+      "orderly_walk": 66
+     },
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "orderly_act",
+       "rect": [
+        27,
+        12,
+        248,
+        745
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "orderly_act",
+       "rect": [
+        361,
+        14,
+        265,
+        743
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "beckon",
+       "source": "orderly_act",
+       "rect": [
+        738,
+        13,
+        233,
+        744
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "indicate_direction",
+       "source": "orderly_act",
+       "rect": [
+        11,
+        778,
+        372,
+        745
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "prepare_samples",
+       "source": "orderly_act",
+       "rect": [
+        380,
+        778,
+        266,
+        745
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "inspect_sample",
+       "source": "orderly_act",
+       "rect": [
+        701,
+        779,
+        281,
+        744
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "walk0",
+       "source": "orderly_walk",
+       "rect": [
+        14,
+        18,
+        328,
+        695
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "orderly_walk",
+       "rect": [
+        391,
+        18,
+        263,
+        700
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "orderly_walk",
+       "rect": [
+        738,
+        15,
+        264,
+        706
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "orderly_walk",
+       "rect": [
+        15,
+        785,
+        337,
+        696
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "orderly_walk",
+       "rect": [
+        381,
+        785,
+        263,
+        697
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "orderly_walk",
+       "rect": [
+        752,
+        784,
+        210,
+        699
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      }
+     ],
+     "match": {
+      "orderly_walk": [
+       "orderly_act",
+       0.97
+      ]
+     },
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "idle",
+       "idle",
+       "talk",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk"
+      ],
+      "beckon": [
+       "beckon"
+      ],
+      "indicate_direction": [
+       "indicate_direction"
+      ],
+      "prepare_samples": [
+       "prepare_samples"
+      ],
+      "inspect_sample": [
+       "inspect_sample"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.5,
+      "walk": 7
+     },
+     "hold_last": [
+      "beckon",
+      "indicate_direction"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05",
+     "notes": "Broad build; taller than the other staff (lineup). Walk footfall order to confirm in motion; forearm tattoo mirrors."
+    }
+   }
+  }
+ ]
+}

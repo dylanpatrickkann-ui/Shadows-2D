@@ -50,7 +50,17 @@
           "layer": -6,
           "parallax": 0.25,
           "repeat_x": false,
-          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
+          "notes": "Library sky under the room's cold grade + horizon fog; the Arkham fog skyline (hvw_fog_skyline, haven_weathered_kit, 2026-12-05) sits on its horizon."
+        },
+        {
+          "sprite": "hvw_fog_skyline",
+          "skyline": true,
+          "scale": 1,
+          "dy": 0,
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": true,
+          "notes": "Arkham fog skyline (crownlike towers), Arkham_Park_Art_Claude_Handoff 2026-12-05: drawn on the sky's horizon, tiled, graded and fogged with it. Replaces todo_arkham_fog_skyline."
         },
         {
           "sprite": "haven_facade_03",
@@ -241,6 +251,18 @@
             "y": 324
           },
           "solid": false
+        },
+        {
+          "id": "outskirts_signpost",
+          "sprite": "hvw_empty_signpost",
+          "atlas": "haven_weathered_kit_atlas",
+          "label": "blank signpost",
+          "pos": {
+            "x": 585,
+            "y": 222
+          },
+          "solid": false,
+          "notes": "Haven weathered fixtures (Arkham_Park_Art_Claude_Handoff 2026-12-05, haven_weathered_kit; shared Haven library). Empty street signpost."
         }
       ],
       "exits": [
@@ -349,7 +371,17 @@
           "layer": -6,
           "parallax": 0.25,
           "repeat_x": false,
-          "notes": "Interim: library sky under a cold grade + horizon fog (room 'grade'). ART: todo_arkham_fog_skyline (crownlike towers) replaces it."
+          "notes": "Library sky under the room's cold grade + horizon fog; the Arkham fog skyline (hvw_fog_skyline, haven_weathered_kit, 2026-12-05) sits on its horizon."
+        },
+        {
+          "sprite": "hvw_fog_skyline",
+          "skyline": true,
+          "scale": 1,
+          "dy": 0,
+          "layer": -6,
+          "parallax": 0.25,
+          "repeat_x": true,
+          "notes": "Arkham fog skyline (crownlike towers), Arkham_Park_Art_Claude_Handoff 2026-12-05: drawn on the sky's horizon, tiled, graded and fogged with it. Replaces todo_arkham_fog_skyline."
         },
         {
           "sprite": "haven_facade_04",
@@ -565,7 +597,7 @@
           "facing": "left",
           "anim": "idle",
           "dialogue": "arkham_kit_dialogue",
-          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art. Paces \u00b145 px (walk cycle) and stops to face Evan.",
+          "notes": "Optional NPC (Arkham NPC quests v2). Placement checked against the live boulevard/outskirts art. Paces ±45 px (walk cycle) and stops to face Evan.",
           "wander": 45
         }
       ],
@@ -751,6 +783,45 @@
             "y": 285
           },
           "solid": false
+        },
+        {
+          "id": "lobby_mailbox_bank",
+          "sprite": "hvw_mailbox_bank",
+          "atlas": "haven_weathered_kit_atlas",
+          "label": "mailboxes",
+          "pos": {
+            "x": 549,
+            "y": 204
+          },
+          "solid": false,
+          "notes": "Haven weathered fixtures (Arkham_Park_Art_Claude_Handoff 2026-12-05, haven_weathered_kit; shared Haven library). Tenant mailbox bank wall-mounted between the lift and the stairwell.",
+          "elev": 24
+        },
+        {
+          "id": "lobby_directory",
+          "sprite": "hvw_apartment_directory",
+          "atlas": "haven_weathered_kit_atlas",
+          "label": "apartment directory",
+          "pos": {
+            "x": 512,
+            "y": 204
+          },
+          "elev": 46,
+          "solid": false,
+          "notes": "Haven weathered fixtures (Arkham_Park_Art_Claude_Handoff 2026-12-05, haven_weathered_kit; shared Haven library). Wall-mounted beside the lift call button."
+        },
+        {
+          "id": "lobby_intercom",
+          "sprite": "hvw_intercom",
+          "atlas": "haven_weathered_kit_atlas",
+          "label": "intercom",
+          "pos": {
+            "x": 527,
+            "y": 204
+          },
+          "elev": 50,
+          "solid": false,
+          "notes": "Haven weathered fixtures (Arkham_Park_Art_Claude_Handoff 2026-12-05, haven_weathered_kit; shared Haven library)."
         }
       ],
       "exits": [
@@ -798,7 +869,7 @@
     },
     {
       "id": "tim_apartment",
-      "name": "Tim\u2019s apartment",
+      "name": "Tim’s apartment",
       "size": {
         "w": 240,
         "h": 135

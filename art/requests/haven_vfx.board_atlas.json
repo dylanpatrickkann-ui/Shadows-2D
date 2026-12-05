@@ -1,0 +1,768 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_vfx",
+ "density": 3,
+ "library": "art/sheets/haven_vfx",
+ "_notes": "Shared Haven VFX (Emera equipment pack 2026-12-05): explosion, smoke, arcane (violet) discharge, electrical (cyan) discharge for damaged machines and lightning magick, welding arc, device light overlays. Each 3x2 board is one six-frame sequence on fixed canvases (nominal cells, keep canvas) so frames never jitter; ground-centred blasts anchor bottom-centre of the canvas. Additive blending for light and electricity only; smoke uses normal alpha. Explosion and multitool alternates archived, not imported.",
+ "sources": {
+  "fx_explosion": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_explosion.png",
+   "matte": "alpha",
+   "ramp": [
+    30,
+    200
+   ],
+   "sha256": "e21599303f94ba37235ed5df490ac754200f342ec6ac9668618e2a9395721656"
+  },
+  "fx_smoke": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_smoke.png",
+   "matte": "alpha",
+   "ramp": [
+    20,
+    200
+   ],
+   "sha256": "2dfd19bdc9f65be663b3e7b037527a384626bb63783615038cd1bc94db769de9"
+  },
+  "fx_arcane": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_arcane_discharge.png",
+   "matte": "white_fx",
+   "checker": true,
+   "sha256": "28afdbe1ef73639588805941d6cd37bb0d69b00c8cddf52b8b983420c8b840e4"
+  },
+  "fx_electric": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_electrical_discharge.png",
+   "matte": "alpha",
+   "ramp": [
+    20,
+    200
+   ],
+   "sha256": "87847fc654761edae8a3b2aa2bd869c3f365401d2c86a7158b562bb512820fbd"
+  },
+  "fx_welding": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_welding_arc.png",
+   "matte": "alpha",
+   "ramp": [
+    20,
+    200
+   ],
+   "sha256": "1f36a44a2ff65d2eb5fae9a6709eef638f93424fdfbfc9616bd960df79c40a3c"
+  },
+  "fx_lighting": {
+   "path": "art/source/emera_equipment_2026-12-05/fx_device_lighting.png",
+   "matte": "alpha",
+   "ramp": [
+    8,
+    200
+   ],
+   "sha256": "c3efce47544bcc219362edb02452f39fb139bda1970a837a42c01b4e30b21304"
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_vfx",
+   "atlas": "art/atlases/prototype/haven_vfx_atlas.webp",
+   "json": "art/atlases/prototype/haven_vfx.json",
+   "im": 21,
+   "density": 3,
+   "notes": "Shared effects library.",
+   "pieces": [
+    {
+     "id": "vfx_explosion_0",
+     "source": "fx_explosion",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "height": 96
+    },
+    {
+     "id": "vfx_explosion_1",
+     "source": "fx_explosion",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "scale_of": "vfx_explosion_0"
+    },
+    {
+     "id": "vfx_explosion_2",
+     "source": "fx_explosion",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "scale_of": "vfx_explosion_0"
+    },
+    {
+     "id": "vfx_explosion_3",
+     "source": "fx_explosion",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "scale_of": "vfx_explosion_0"
+    },
+    {
+     "id": "vfx_explosion_4",
+     "source": "fx_explosion",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "scale_of": "vfx_explosion_0"
+    },
+    {
+     "id": "vfx_explosion_5",
+     "source": "fx_explosion",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_explosion"
+     ],
+     "scale_of": "vfx_explosion_0"
+    },
+    {
+     "id": "vfx_smoke_0",
+     "source": "fx_smoke",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "height": 96
+    },
+    {
+     "id": "vfx_smoke_1",
+     "source": "fx_smoke",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "scale_of": "vfx_smoke_0"
+    },
+    {
+     "id": "vfx_smoke_2",
+     "source": "fx_smoke",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "scale_of": "vfx_smoke_0"
+    },
+    {
+     "id": "vfx_smoke_3",
+     "source": "fx_smoke",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "scale_of": "vfx_smoke_0"
+    },
+    {
+     "id": "vfx_smoke_4",
+     "source": "fx_smoke",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "scale_of": "vfx_smoke_0"
+    },
+    {
+     "id": "vfx_smoke_5",
+     "source": "fx_smoke",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_smoke"
+     ],
+     "scale_of": "vfx_smoke_0"
+    },
+    {
+     "id": "vfx_arcane_discharge_0",
+     "source": "fx_arcane",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "height": 96
+    },
+    {
+     "id": "vfx_arcane_discharge_1",
+     "source": "fx_arcane",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "scale_of": "vfx_arcane_discharge_0"
+    },
+    {
+     "id": "vfx_arcane_discharge_2",
+     "source": "fx_arcane",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "scale_of": "vfx_arcane_discharge_0"
+    },
+    {
+     "id": "vfx_arcane_discharge_3",
+     "source": "fx_arcane",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "scale_of": "vfx_arcane_discharge_0"
+    },
+    {
+     "id": "vfx_arcane_discharge_4",
+     "source": "fx_arcane",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "scale_of": "vfx_arcane_discharge_0"
+    },
+    {
+     "id": "vfx_arcane_discharge_5",
+     "source": "fx_arcane",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_arcane_discharge"
+     ],
+     "scale_of": "vfx_arcane_discharge_0"
+    },
+    {
+     "id": "vfx_electric_0",
+     "source": "fx_electric",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "height": 64,
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_electric_1",
+     "source": "fx_electric",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "scale_of": "vfx_electric_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_electric_2",
+     "source": "fx_electric",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "scale_of": "vfx_electric_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_electric_3",
+     "source": "fx_electric",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "scale_of": "vfx_electric_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_electric_4",
+     "source": "fx_electric",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "scale_of": "vfx_electric_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_electric_5",
+     "source": "fx_electric",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_electric"
+     ],
+     "scale_of": "vfx_electric_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_0",
+     "source": "fx_welding",
+     "rect": [
+      0,
+      0,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "height": 40,
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_1",
+     "source": "fx_welding",
+     "rect": [
+      483,
+      0,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "scale_of": "vfx_welding_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_2",
+     "source": "fx_welding",
+     "rect": [
+      965,
+      0,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "scale_of": "vfx_welding_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_3",
+     "source": "fx_welding",
+     "rect": [
+      0,
+      543,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "scale_of": "vfx_welding_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_4",
+     "source": "fx_welding",
+     "rect": [
+      483,
+      543,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "scale_of": "vfx_welding_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_welding_5",
+     "source": "fx_welding",
+     "rect": [
+      965,
+      543,
+      483,
+      543
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "fx",
+      "vfx_welding"
+     ],
+     "scale_of": "vfx_welding_0",
+     "blend": "lighter"
+    },
+    {
+     "id": "vfx_light_cyan_wash",
+     "source": "fx_lighting",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "height": 48
+    },
+    {
+     "id": "vfx_light_scan_sweep",
+     "source": "fx_lighting",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "scale_of": "vfx_light_cyan_wash"
+    },
+    {
+     "id": "vfx_light_radar_pulse",
+     "source": "fx_lighting",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "scale_of": "vfx_light_cyan_wash"
+    },
+    {
+     "id": "vfx_light_amber_warning",
+     "source": "fx_lighting",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "scale_of": "vfx_light_cyan_wash"
+    },
+    {
+     "id": "vfx_light_red_fault",
+     "source": "fx_lighting",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "scale_of": "vfx_light_cyan_wash"
+    },
+    {
+     "id": "vfx_light_activation_burst",
+     "source": "fx_lighting",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "blend": "lighter",
+     "tags": [
+      "fx",
+      "device_light"
+     ],
+     "scale_of": "vfx_light_cyan_wash"
+    }
+   ],
+   "anims": {
+    "explosion": {
+     "frames": [
+      "vfx_explosion_0",
+      "vfx_explosion_1",
+      "vfx_explosion_2",
+      "vfx_explosion_3",
+      "vfx_explosion_4",
+      "vfx_explosion_5"
+     ],
+     "fps": 14,
+     "loop": false
+    },
+    "smoke": {
+     "frames": [
+      "vfx_smoke_0",
+      "vfx_smoke_1",
+      "vfx_smoke_2",
+      "vfx_smoke_3",
+      "vfx_smoke_2",
+      "vfx_smoke_3",
+      "vfx_smoke_4",
+      "vfx_smoke_5"
+     ],
+     "fps": 6,
+     "loop": false
+    },
+    "arcane_discharge": {
+     "frames": [
+      "vfx_arcane_discharge_0",
+      "vfx_arcane_discharge_1",
+      "vfx_arcane_discharge_2",
+      "vfx_arcane_discharge_3",
+      "vfx_arcane_discharge_4",
+      "vfx_arcane_discharge_5"
+     ],
+     "fps": 14,
+     "loop": false
+    },
+    "electric": {
+     "frames": [
+      "vfx_electric_0",
+      "vfx_electric_1",
+      "vfx_electric_2",
+      "vfx_electric_3",
+      "vfx_electric_4",
+      "vfx_electric_5"
+     ],
+     "fps": 16,
+     "loop": true
+    },
+    "welding": {
+     "frames": [
+      "vfx_welding_0",
+      "vfx_welding_1",
+      "vfx_welding_2",
+      "vfx_welding_3",
+      "vfx_welding_2",
+      "vfx_welding_3",
+      "vfx_welding_4",
+      "vfx_welding_5"
+     ],
+     "fps": 12,
+     "loop": true
+    }
+   }
+  }
+ ]
+}

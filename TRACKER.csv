@@ -2,11 +2,11 @@ id,type,level,written,art_requested,art_in,integrated,tested,notes
 prologue_party,level,,yes,yes,yes,yes,yes,Alex only; drunk status; roof ending revised 2026-11-27; 19 illustrated guests 2026-12-04 (prologue_guests_* casts)
 level1_errand,level,,yes,partial,yes,yes,yes,"2026-12-04: Haven residents/vendors/constructs + haven_street_kit in streets; Skyrail + Steamworks scripted cutscene (steamworks_* rooms, 5 cinematics; timed key poses, no dialogue yet)"
 level2_breakfast,level,,yes,yes,yes,yes,partial,TRANSITION afternoon_with_chuck is a todo; diner door hands over to level3_arkham_park
-level3_arkham_park,level,,yes,no,partial,yes,yes,ChatGPT handoff 2026-11-28; dialogue provisional (CANON?); backgrounds from Haven recipes + grade; graffiti/flyer code-drawn; final exit todo until level4_new_innsmouth
+level3_arkham_park,level,,yes,yes,yes,yes,yes,"ChatGPT handoff 2026-11-28; dialogue provisional (CANON?); backgrounds from Haven recipes + grade; graffiti/flyer illustrated (recipe decals + flyer close-up); final exit todo until level4_new_innsmouth; 2026-12-05: Arkham handoff: illustrated Tim, fog skyline on outskirts/boulevard sky, weathered fixtures (lobby mailboxes/directory/intercom, outskirts signpost), parcel/sketch/vial inventory art"
 prologue_rooftop_evan,dialogue,prologue_party,yes,,,yes,yes,ichor item ids are guesses
 diner_sunday_breakfast,dialogue,level2_breakfast,yes,,,yes,yes,
-l3_tim,dialogue,level3_arkham_park,yes,,,yes,yes,provisional lines; prices 20/12 borrowed from prologue dealer
-l3_medical_flyer,dialogue,level3_arkham_park,yes,,,yes,yes,flyer wording provisional
+l3_tim,dialogue,level3_arkham_park,yes,,,yes,yes,"provisional lines; prices 20/12 borrowed from prologue dealer; 2026-12-05: npc_anim cues (moon, one-shot sale; generic handoff for the half vial)"
+l3_medical_flyer,dialogue,level3_arkham_park,yes,,,yes,yes,"flyer wording provisional; 2026-12-05: readable flyer close-up on node ""flyer"" (closeup effect)"
 l3_sketch_view,dialogue,level3_arkham_park,yes,,,yes,yes,sets arkham_skyline_sketched (v2)
 arkham_merrit_dialogue,dialogue,level3_arkham_park,yes,,,yes,yes,optional NPC (v2); lines provisional
 arkham_nessa_dialogue,dialogue,level3_arkham_park,yes,,,yes,yes,Technical Difficulties (8 Marks once)
@@ -25,14 +25,14 @@ chuck,npc,level2_breakfast,yes,yes,yes,yes,yes,Full seated replacement uses chuc
 red_cap_guy,npc,prologue_party,yes,no,no,,,no sprite
 cup_girl,npc,prologue_party,yes,no,no,,,no sprite
 bucket_hat_guy,npc,prologue_party,yes,no,no,,,no sprite
-tim,npc,level3_arkham_park,yes,no,no,yes,yes,stand-in npc cell x3; sheet needed (appearance to confirm)
+tim,npc,level3_arkham_park,yes,yes,yes,yes,yes,"2026-12-05: illustrated cast arkham_tim (density 6) replaces the x3 stand-in; debt: sale-board beard, no half-vial art, portraits not wired"
 arkham_merrit,npc,level3_arkham_park,yes,yes,yes,yes,yes,npc_atlas a0 (idle/talk/walk/gest x4)
 arkham_nessa,npc,level3_arkham_park,yes,yes,yes,yes,yes,npc_atlas a1 (idle/talk/walk/gest x4)
 arkham_venn,npc,level3_arkham_park,yes,yes,yes,yes,yes,npc_atlas a2 (idle/talk/walk/gest x4)
 arkham_kit,npc,level3_arkham_park,yes,yes,yes,yes,yes,npc_atlas a3 (idle/talk/walk/gest x4)
 construct_drone,enemy,level1_errand,yes,no,no,yes,yes,code-drawn; drone variants needed
-ichor_vial,item,prologue_party,yes,,,yes,,
-ichor_half_vial,item,prologue_party,yes,,,yes,,
+ichor_vial,item,prologue_party,yes,yes,yes,yes,,"2026-12-05: inventory art item_ichor_vial (Arkham liquid vial, most recent); canon conflict with the Personal Items flake vials pending author decision"
+ichor_half_vial,item,prologue_party,yes,yes,yes,yes,,"2026-12-05: inventory art item_ichor_half_vial (Arkham liquid vial, most recent); canon conflict with the Personal Items flake vials pending author decision"
 mechanics_v4,rules,,yes,,,yes,yes,spec v4 integrated 2026-11-28; placeholders in design/rules/open-questions.md
 book_one,campaign,,yes,,,yes,yes,level cap 20 from data
 shadow_strike,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cost, cooldown_s, cast_s, active_s, recovery_s, hit"
@@ -50,17 +50,17 @@ l4_darcy_doorway,dialogue,level4_sneaking_out,yes,,,yes,yes,accepted draft; cano
 level4_kit,art,level4_sneaking_out,,yes,yes,yes,yes,361 library pieces / 264 world sprites (art/requests/level4_extraction.json)
 alex_l4_candidates,art,level4_sneaking_out,,yes,partial,no,,"spray 6 + phone 6 normalised for review; ladder/window/hoodie/bedroom rows rejected (baked props/wardrobe); superseded 2026-12-03 by the approved Alex handoff (window, ladder, dumpster, dressing, bodyspray, carry integrated)"
 test_level5_systems,level,,yes,no,no,yes,yes,Engine test only (not campaign): animated scenery + perception controller with placeholder art; F8 debug panel
-level5_the_study,level,,yes,yes,yes,partial,yes,"2026-11-29 first full pass + approved dialogue integrated: air-train (animated masked parallax, mandatory call), station, plaza (murals, annex), reception, interview, lounge, testing wing (4 stations), group room scripted exposure ending at Sleep; approved illustrated Evan Study poses; not author-playtested"
+level5_the_study,level,,yes,yes,yes,partial,yes,"2026-11-29 first full pass + approved dialogue integrated: air-train (animated masked parallax, mandatory call), station, plaza (murals, annex), reception, interview, lounge, testing wing (4 stations), group room scripted exposure ending at Sleep; approved illustrated Evan Study poses; not author-playtested; 2026-12-05: six-subject group session (01, 02, 06, 10 + Evan + Alex), illustrated staff and physicians, interview/lounge/vitals/admin scene cues"
 level5_kit_atlas,art,level5_the_study,,yes,yes,yes,yes,"250 pieces: transport, station, campus, murals, clinic, medical equipment, drones, seats (art/requests/level5_extraction.json)"
 level5_fx_atlas,art,level5_the_study,,yes,yes,yes,yes,39 Beyond hallucination frames: shared/evan/alex pools (art/requests/level5_beyond_extraction.json)
-level5_cast_atlas,art,level5_the_study,,yes,yes,yes,yes,Shared cast with approved Evan Study poses. Other cast entries retained.
+level5_cast_atlas,art,level5_the_study,,yes,yes,yes,yes,"Shared cast with approved Evan Study poses. Other cast entries retained. 2026-12-05: participants 01/02/06/10, staff and physicians superseded by study_*/medical_staff casts; 03/04/05/07/08/09/11 archived for Book Two; receptionist kept as receptionist_legacy (Level 6)"
 sadem,npc,level5_the_study,yes,yes,yes,yes,yes,2026-12-04 illustrated atlas (idle/walk/talk/glasses/clipboard/examine/sleep) + 4 portraits; label White-haired doctor
 xeras,npc,level5_the_study,yes,yes,yes,yes,yes,2026-12-04 illustrated atlas (idle/walk/talk/orders/terminal + 8 views) + 4 portraits; never mirrored; label Scarred man
 evan_study_poses,art,level5_the_study,,yes,yes,yes,yes,Six approved illustrated sequences integrated. Separate chair checked through the seated and standing transition.
 alex_study_poses,art,level5_the_study,,yes,yes,yes,yes,author-accepted Alpha subset; 2026-12-03 vial/snicker beat uses approved illustrated frames; 2026-12-04 seat/slump/floor use the approved study_seated_collapse sheet with the study chair prop always drawn; vial frames still a different hoodie tint
 level5_dialogue,dialogue,level5_the_study,yes,,,yes,yes,2026-11-29: all five author-approved drafts (design/dialogues/level5_the_study_*.md) converted to 45 dialogue files; interview branches convergent; vitals raccoon-brain beat; tests/regression/level5.js 66/66; not author-playtested
 interlude_01_blue_rose,level,,yes,yes,yes,yes,yes,"2026-11-29 cinematic after Level 5 Sleep: bay + alcove, 13 verbatim turns, dockworkers, Blue Rose exterior, thrown phone; tests/regression/level6.js; not author-playtested"
-level6_infiltration,level,,partial,yes,yes,partial,yes,Hospital route through stairwell implemented; Rose hospital disguise and records props integrated; two optional rooms; stealth tuning provisional
+level6_infiltration,level,,partial,yes,yes,partial,yes,Hospital route through stairwell implemented; Rose hospital disguise and records props integrated; two optional rooms; stealth tuning provisional; 2026-12-05: illustrated receptionist; guards/employee keep receptionist_legacy
 haven_dock_kit_atlas,art,interlude_01_blue_rose,,yes,yes,yes,yes,"85 pieces: dock kit, Blue Rose markings + exterior, atmosphere (soft alpha), burner phone (art/requests/haven_dock_extraction.json)"
 haven_dock_cast_atlas,art,interlude_01_blue_rose,,yes,yes,yes,yes,"10 dockworker designs, 103 frames (art/requests/haven_dockworkers.json); background composites noted"
 rose_portraits,art,,,yes,yes,no,,"18 crops, library only (no portrait UI)"
@@ -158,3 +158,15 @@ sophetia_sun_ring,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-
 sophetia_unraveling,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
 sophetia_wardcraft,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
 time_stop,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, time_stop"
+opening,level,,yes,yes,partial,yes,yes,"2026-12-05: new-game opening reel: 13 painted shots (BG-001..006, alarm, phone UI, Evan waits / Alex emerges, morning walk + poster, skatepark, sunset, evening) -> fresh prologue_party; skippable; extension dialogue PROPOSED (author review); pending: lights-off masks, red tube flow, candle flicker, audio"
+arkham_tim,art,level3_arkham_park,,yes,yes,yes,yes,2026-12-05: art/requests/arkham_tim.board_atlas.json; density 6
+haven_weathered_kit,art,level3_arkham_park,,yes,yes,yes,yes,"2026-12-05: shared Haven library: 6 worn floors, fixtures, fog skyline (im 17)"
+arkham_story_kit,art,level3_arkham_park,,yes,yes,yes,yes,2026-12-05: story-gated graffiti + Study flyer (world + close-up) (im 18)
+haven_items_kit,art,,,yes,yes,partial,,2026-12-05: Personal Items library (im 19) + Arkham item art bound to 4 items; other items library-only
+haven_engineering_kit,art,,,yes,yes,no,,"library: Emera equipment, tools, grenades (im 20); no placements yet"
+haven_vfx,art,,,yes,yes,no,,library: shared explosion/smoke/electric (also lightning magick)/arcane/welding/light FX (im 21); not wired to abilities yet
+haven_phone_ui,art,opening,,yes,yes,partial,yes,2026-12-05: UI-001 components + templates (im 22); runtime phone overlay (phone effect) used in the opening
+opening_fx,art,opening,,yes,yes,yes,yes,"2026-12-05: dragons, smoke/fire, second shadow, monitor, banner, alarm reach (im 23) + opening_backdrops (im 24)"
+haven_military_cast,art,,,yes,yes,no,,"library: officer, enlisted guard, red-eyed guard, warlock coat, mech soldier; no placements"
+medical_staff_cast,art,level5_the_study,,yes,yes,yes,yes,"2026-12-05: receptionist, nurse, lab tech, orderly (density 6)"
+study_group_cast,art,level5_the_study,,yes,yes,yes,yes,2026-12-05: participants 01/02/06/10 + study_physician_cast + study_hero_scene_cast

@@ -1,0 +1,83 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_waiting",
+ "title": "cine op waiting",
+ "room": "op_waiting",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "hold": 1.2
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.4
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_emerges",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_emerges"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Painted composite: Evan waiting outside. Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_waiting"
+}

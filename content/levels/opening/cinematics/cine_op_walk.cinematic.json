@@ -1,0 +1,92 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_walk",
+ "title": "cine op walk",
+ "room": "op_walk",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 275.92,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "hold": 2.0
+  },
+  {
+   "shot": {
+    "x": 512.41,
+    "y": 330,
+    "h": 179.0,
+    "zoom": 1.35,
+    "move": 5,
+    "ease": "smooth",
+    "wait": true
+   }
+  },
+  {
+   "hold": 2.6
+  }
+ ],
+ "outro": [],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_skatepark",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_skatepark"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Final morning walk (clean-shaven 19-year-old Evan); the camera shifts to the kiosk, where the recruitment poster fills the blank screen. The poster's science graphic is not the canonical emblem (pending). Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party."
+}

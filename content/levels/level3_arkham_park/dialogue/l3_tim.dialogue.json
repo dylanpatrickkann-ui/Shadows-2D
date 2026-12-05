@@ -35,7 +35,15 @@
       "lines": [
         "Oh. Evan."
       ],
-      "next": "moon"
+      "next": "moon",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ]
     },
     "moon": {
       "speaker": "tim",
@@ -43,7 +51,16 @@
         "You ever wonder what’s behind the moon?",
         "The people behind it."
       ],
-      "next": "reply"
+      "next": "reply",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "moon"
+          }
+        }
+      ],
+      "expression": "distant"
     },
     "reply": {
       "speaker": "evan",
@@ -60,9 +77,16 @@
       "next": "shop",
       "effects": [
         {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        },
+        {
           "set_flag": "l3_tim_spoken"
         }
-      ]
+      ],
+      "expression": "conspiratorial"
     },
     "shop": {
       "speaker": "tim",
@@ -85,6 +109,12 @@
             },
             {
               "set_flag": "l3_ichor_bought"
+            },
+            {
+              "npc_anim": {
+                "id": "tim_dealer",
+                "anim": "sale"
+              }
             }
           ]
         },
@@ -103,6 +133,12 @@
             },
             {
               "set_flag": "l3_ichor_bought"
+            },
+            {
+              "npc_anim": {
+                "id": "tim_dealer",
+                "anim": "handoff"
+              }
             }
           ]
         },
@@ -110,29 +146,56 @@
           "text": "Not today.",
           "next": "leave"
         }
-      ]
+      ],
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ],
+      "expression": "amused"
     },
     "sold": {
       "speaker": "tim",
       "lines": [
         "There you go."
       ],
-      "next": "leave"
+      "next": "leave",
+      "expression": "amused"
     },
     "leave": {
       "speaker": "evan",
       "lines": [
         "See you around."
       ],
-      "next": "@end"
+      "next": "@end",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ]
     },
     "after": {
       "speaker": "tim",
       "lines": [
         "You need something else?"
       ],
-      "next": "@end"
+      "next": "@end",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ],
+      "expression": "neutral"
     }
   },
-  "notes": "Provisional adaptation; 20/12 Marks borrowed from prologue dealer example, not confirmed canon Tim pricing. One purchase per visit sequence; if broke, player may still progress."
+  "notes": "Provisional adaptation; 20/12 Marks borrowed from prologue dealer example, not confirmed canon Tim pricing. One purchase per visit sequence; if broke, player may still progress. Art cues (2026-12-05 Arkham handoff): npc_anim on open/moon/answer/shop/leave/after; the full-vial choice plays the one-shot \"sale\" (held on its last key until \"leave\" returns Tim to idle), the half-vial choice the generic \"handoff\" (the drawn vial is full). Lines, choices, marks and flags unchanged. Portraits (2026-12-05): moon distant, answer conspiratorial, shop/sold amused (handoff dialogue_cues.md)."
 }

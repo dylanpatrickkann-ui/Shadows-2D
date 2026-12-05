@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_hall",
+ "title": "cine op hall",
+ "room": "op_hall",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 171.11,
+    "zoom": 1.08,
+    "move": 14,
+    "ease": "smooth"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "hold": 1.2
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_haven",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_haven"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "BG-003: slow push. Candle flicker and banner sway not staged (the plate's banners are baked; op_banner_* stays in the library). Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_narr_hall"
+}

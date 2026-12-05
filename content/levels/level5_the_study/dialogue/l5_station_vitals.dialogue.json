@@ -42,105 +42,290 @@
    "lines": [
     "*Evan sits on the examination table. The doctor finishes taking his blood pressure and reviews the readings.*"
    ],
-   "next": "n1"
+   "next": "n1",
+   "effects": [
+    {
+     "hero_place": {
+      "x": 147,
+      "y": 191,
+      "face": "right"
+     }
+    },
+    {
+     "anim": {
+      "name": "cuff"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "prepare_cuff"
+     }
+    }
+   ]
   },
   "n1": {
    "speaker": "nurse",
    "lines": [
     "Excellent. Do you exercise regularly?"
    ],
-   "next": "n2"
+   "next": "n2",
+   "effects": [
+    {
+     "anim": {
+      "name": "vitals_listen"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n2": {
    "speaker": "evan",
    "lines": [
     "Yeah. Pretty much every day."
    ],
-   "next": "n3"
+   "next": "n3",
+   "effects": [
+    {
+     "anim": {
+      "name": "vitals_talk"
+     }
+    }
+   ]
   },
   "n3": {
    "speaker": "nurse",
    "lines": [
     "It shows. You're in very good shape."
    ],
-   "next": "n4"
+   "next": "n4",
+   "effects": [
+    {
+     "anim": {
+      "name": "vitals_listen"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n4": {
    "speaker": "alex",
    "lines": [
     "Dude practically lives at the gym."
    ],
-   "next": "n5"
+   "next": "n5",
+   "effects": [
+    {
+     "anim": {
+      "name": "amused"
+     }
+    }
+   ]
   },
   "n5": {
    "speaker": "evan",
    "lines": [
     "You could come with me sometime."
    ],
-   "next": "n6"
+   "next": "n6",
+   "effects": [
+    {
+     "anim": {
+      "name": "vitals_talk"
+     }
+    }
+   ]
   },
   "n6": {
    "speaker": "alex",
    "lines": [
     "Yeah, that ain't happening."
    ],
-   "next": "n7"
+   "next": "n7",
+   "effects": [
+    {
+     "anim": {
+      "name": "amused"
+     }
+    }
+   ]
   },
   "n7": {
    "speaker": "narrator",
    "lines": [
     "*Alex takes Evan's place. The doctor checks his pulse.*"
    ],
-   "next": "n8"
+   "next": "n8",
+   "effects": [
+    {
+     "hero_place": {
+      "x": 126,
+      "y": 197,
+      "face": "right",
+      "pose": null
+     }
+    },
+    {
+     "set_flag": "l5_vitals_alex_on_table"
+    },
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "offer_wrist"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "reach_for_pulse"
+     }
+    }
+   ]
   },
   "n8": {
    "speaker": "nurse",
    "lines": [
     "Your heart rate's a little elevated."
    ],
-   "next": "n9"
+   "next": "n9",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "offer_wrist"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "check_watch"
+     }
+    }
+   ]
   },
   "n9": {
    "speaker": "alex",
    "lines": [
     "Probably my meds. They keep my raccoon brain from bouncing off the walls."
    ],
-   "next": "n10"
+   "next": "n10",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "joke"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n10": {
    "speaker": "narrator",
    "lines": [
     "*The doctor consults his medical chart.*"
    ],
-   "next": "n11"
+   "next": "n11",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "neutral"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "read_chart"
+     }
+    }
+   ]
   },
   "n11": {
    "speaker": "nurse",
    "lines": [
     "Ah, yes. Attention Disorder."
    ],
-   "next": "n12"
+   "next": "n12",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "look_away"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n12": {
    "speaker": "alex",
    "lines": [
     "Yep..."
    ],
-   "next": "n13"
+   "next": "n13",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "look_away"
+     }
+    }
+   ]
   },
   "n13": {
    "speaker": "narrator",
    "lines": [
     "*Evan suppresses a smile. Alex looks toward the opposite wall.*"
    ],
-   "next": "n14"
+   "next": "n14",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "look_away"
+     }
+    }
+   ]
   },
   "n14": {
    "speaker": "nurse",
    "lines": [
     "Alright. Everything else looks fine."
    ],
-   "next": "n15"
+   "next": "n15",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex_vitals",
+      "anim": "neutral"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n15": {
    "speaker": "narrator",
@@ -150,10 +335,19 @@
    "next": "@end",
    "effects": [
     {
+     "npc_anim": {
+      "id": "doctor_vitals",
+      "anim": "enter_readings"
+     }
+    },
+    {
      "set_flag": "l5_vitals_done"
     },
     {
      "objective": "Proceed to blood sampling."
+    },
+    {
+     "clear_flag": "l5_vitals_alex_on_table"
     }
    ]
   },
@@ -165,5 +359,5 @@
    "next": "@end"
   }
  },
- "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Expanded vitals beat (author-directed addition): linear; no measured values, drug or dose. Exam-table and pulse-check poses narrated (visual debt). Speaker label 'Doctor' on the reusable nurse actor."
+ "notes": "Source: design/dialogues/level5_the_study_lounge.md (authoritative; edit there, then re-run tools/layout_level5.py). Expanded vitals beat (author-directed addition): linear; no measured values, drug or dose. Exam-table and pulse-check poses narrated (visual debt). Speaker label 'Doctor' on the reusable nurse actor. Art cues (Study cinematics handoff 2026-12-05): Evan on the exam table (evan_scene_b cuff / vitals_listen / vitals_talk / amused; the cuff is baked into \"cuff\", no overlay), then Alex in the same place (alex_vitals NPC on alex_scene_b, shown while l5_vitals_alex_on_table; offer_wrist for the pulse check, never pulse_ready with the nurse hand) and the nurse poses (prepare_cuff, reach_for_pulse, check_watch, read_chart, enter_readings). Lines, entry and l5_vitals_done unchanged."
 }

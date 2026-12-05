@@ -1,0 +1,385 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "arkham_env",
+ "density": 3,
+ "library": "art/sheets/arkham_env",
+ "_notes": "Arkham Park handoff 2026-12-05. haven_weathered_kit = reusable Haven material (Book One and Two): weathered floor panels (perspective patches, not seamless tiles), fixtures, fog skyline (matted from its baked checker: emissive unmix against the fitted checker; fog stays translucent). arkham_story_kit = story-gated pieces (hooded graffiti, medical-study flyer + close-up) kept separate so ordinary rooms never get story decals. Fixture heights are physical estimates vs Evan 68 (mailbox bank 34 = ~0.9 m).",
+ "sources": {
+  "flooring": {
+   "path": "art/source/arkham_2026-12-05/weathered_flooring.png",
+   "sha256": "9c1a0d0898dc4b8473c2854d94effad126e568ba852d3cc7c5275f60e1953b17",
+   "matte": "alpha",
+   "ramp": [
+    150,
+    240
+   ]
+  },
+  "fixtures": {
+   "path": "art/source/arkham_2026-12-05/weathered_fixtures.png",
+   "sha256": "e5e892a5de1f0e1fd9253aae10bbf25988083d5796b4af06d758170fa8cb1456",
+   "matte": "alpha",
+   "ramp": [
+    125,
+    240
+   ]
+  },
+  "graffiti": {
+   "path": "art/source/arkham_2026-12-05/hooded_graffiti.png",
+   "sha256": "189df0e30439b6cfd1d53a6322e9f32fe941db57355b8ec23fd9a689709616f8",
+   "matte": "alpha",
+   "ramp": [
+    150,
+    240
+   ]
+  },
+  "flyer": {
+   "path": "art/source/arkham_2026-12-05/study_flyer.png",
+   "sha256": "2cceb30974a814594b0b11b449cf7dee9df08b69593020b349cade1fa2de4d1d",
+   "matte": "alpha",
+   "ramp": [
+    150,
+    240
+   ]
+  },
+  "skyline": {
+   "path": "art/source/arkham_2026-12-05/arkham_fog_skyline.png",
+   "sha256": "da7961cadfefdd9a3282e23df9f3b35ef44e022e1c6111f5e03f4c283829f734",
+   "matte": "white_fx",
+   "checker": true
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_weathered_kit",
+   "atlas": "art/atlases/prototype/haven_weathered_kit_atlas.webp",
+   "json": "art/atlases/prototype/haven_weathered_kit.json",
+   "im": 17,
+   "density": 3,
+   "notes": "Shared Haven library (weathered district): floors, fixtures, fog skyline.",
+   "pieces": [
+    {
+     "id": "hvw_floor_pavers",
+     "source": "flooring",
+     "rect": [
+      12,
+      90,
+      576,
+      321
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_floor_cracked_concrete",
+     "source": "flooring",
+     "rect": [
+      602,
+      90,
+      562,
+      321
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_floor_curb_drain",
+     "source": "flooring",
+     "rect": [
+      1179,
+      89,
+      583,
+      322
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_floor_deco_marble",
+     "source": "flooring",
+     "rect": [
+      17,
+      494,
+      571,
+      324
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_floor_green_tiles",
+     "source": "flooring",
+     "rect": [
+      597,
+      493,
+      566,
+      326
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_floor_deco_terrazzo",
+     "source": "flooring",
+     "rect": [
+      1172,
+      494,
+      585,
+      324
+     ],
+     "keep": "all",
+     "width": 200,
+     "role": "floor",
+     "tags": [
+      "floor",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_mailbox_bank",
+     "source": "fixtures",
+     "rect": [
+      50,
+      32,
+      437,
+      430
+     ],
+     "keep": "all",
+     "height": 34,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_empty_signpost",
+     "source": "fixtures",
+     "rect": [
+      605,
+      10,
+      344,
+      440
+     ],
+     "keep": "all",
+     "height": 70,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_apartment_directory",
+     "source": "fixtures",
+     "rect": [
+      1031,
+      10,
+      301,
+      428
+     ],
+     "keep": "all",
+     "height": 26,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_intercom",
+     "source": "fixtures",
+     "rect": [
+      1465,
+      33,
+      238,
+      389
+     ],
+     "keep": "all",
+     "height": 16,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_public_letterbox",
+     "source": "fixtures",
+     "rect": [
+      117,
+      468,
+      255,
+      409
+     ],
+     "keep": "all",
+     "height": 34,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_junction_box",
+     "source": "fixtures",
+     "rect": [
+      500,
+      474,
+      393,
+      393
+     ],
+     "keep": "all",
+     "height": 26,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_vent_grille",
+     "source": "fixtures",
+     "rect": [
+      965,
+      556,
+      414,
+      254
+     ],
+     "keep": "all",
+     "height": 14,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ]
+    },
+    {
+     "id": "hvw_amber_sconce",
+     "source": "fixtures",
+     "rect": [
+      1501,
+      466,
+      193,
+      385
+     ],
+     "keep": "all",
+     "height": 18,
+     "role": "prop",
+     "tags": [
+      "fixture",
+      "weathered"
+     ],
+     "emissive": true
+    },
+    {
+     "id": "hvw_fog_skyline",
+     "source": "skyline",
+     "rect": [
+      0,
+      0,
+      2172,
+      724
+     ],
+     "keep": "all",
+     "width": 960,
+     "role": "backdrop",
+     "tags": [
+      "skyline",
+      "fog",
+      "parallax"
+     ],
+     "notes": "Optional distant parallax plate. Not certified seamless: place once, no tiling."
+    }
+   ]
+  },
+  {
+   "id": "arkham_story_kit",
+   "atlas": "art/atlases/prototype/arkham_story_kit_atlas.webp",
+   "json": "art/atlases/prototype/arkham_story_kit.json",
+   "im": 18,
+   "density": 3,
+   "notes": "Story-gated Arkham decals (story_gated): only in Level 3 notice wall and later story locations.",
+   "pieces": [
+    {
+     "id": "ark_graffiti_hooded",
+     "source": "graffiti",
+     "rect": [
+      47,
+      20,
+      1447,
+      989
+     ],
+     "keep": "all",
+     "height": 70,
+     "role": "decal",
+     "tags": [
+      "story_gated",
+      "graffiti"
+     ]
+    },
+    {
+     "id": "ark_study_flyer",
+     "source": "flyer",
+     "rect": [
+      41,
+      13,
+      943,
+      1509
+     ],
+     "keep": "all",
+     "height": 14,
+     "role": "decal",
+     "tags": [
+      "story_gated",
+      "flyer"
+     ],
+     "notes": "World size: taped on the graffiti figure's outstretched hand."
+    },
+    {
+     "id": "ark_study_flyer_closeup",
+     "source": "flyer",
+     "rect": [
+      41,
+      13,
+      943,
+      1509
+     ],
+     "keep": "all",
+     "height": 300,
+     "role": "closeup",
+     "tags": [
+      "story_gated",
+      "flyer",
+      "closeup"
+     ],
+     "notes": "Readable close-up (closeup effect)."
+    }
+   ]
+  }
+ ]
+}

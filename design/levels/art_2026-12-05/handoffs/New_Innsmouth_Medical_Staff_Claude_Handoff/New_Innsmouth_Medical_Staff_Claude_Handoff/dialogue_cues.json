@@ -1,0 +1,87 @@
+{
+  "notes": "Suggested visual cues only. Existing dialogue and effect logic are authoritative; confirm against current main. Frame keys are handoff names; map to runtime clips/held frames.",
+  "dialogues": {
+    "l5_reception": {
+      "character": "receptionist",
+      "actor": "receptionist",
+      "nodes": {
+        "n0": "greet",
+        "n2": "talk",
+        "n3": [
+          "read_tablet",
+          "enter_information"
+        ],
+        "n4": "talk",
+        "n6": "talk",
+        "n8": "indicate_rooms",
+        "n9": "indicate_rooms"
+      },
+      "after": "idle; keep existing fade to interview"
+    },
+    "l5_station_vitals": {
+      "character": "nurse",
+      "actor": "doctor_vitals",
+      "nodes": {
+        "n0": "read_monitor",
+        "n1": "talk",
+        "n3": "talk",
+        "n7": "reach_for_pulse OR check_watch (use watch if no patient alignment)",
+        "n8": "talk",
+        "n10": "read_chart",
+        "n11": "talk",
+        "n14": "reassure",
+        "n15": "enter_readings",
+        "done": "reassure"
+      }
+    },
+    "l5_station_samples": {
+      "character": "orderly",
+      "actor": "staff_samples",
+      "nodes": {
+        "n0": "talk",
+        "n1": [
+          "prepare_samples",
+          "inspect_sample"
+        ],
+        "done": "idle"
+      }
+    },
+    "l5_station_aetheric": {
+      "character": "lab_tech",
+      "actor": "staff_aetheric",
+      "nodes": {
+        "n0": "talk",
+        "n1": [
+          "operate_control",
+          "read_results"
+        ],
+        "done": "confirm"
+      }
+    },
+    "l5_station_questionnaire": {
+      "character": "lab_tech",
+      "actor": "staff_aetheric (only if visible and suitable)",
+      "nodes": {
+        "n0": "point_terminal",
+        "n1": "idle"
+      }
+    },
+    "l5_lounge_staff": {
+      "character": "orderly",
+      "actor": "staff",
+      "nodes": {
+        "n0": "walk if existing movement is staged, otherwise idle",
+        "n1": "beckon",
+        "n4": "talk",
+        "n5": "indicate_direction; do not alter transition"
+      }
+    },
+    "l5_tests_summons": {
+      "character": "orderly",
+      "actor": "resolve current room actor or keep narration",
+      "nodes": {
+        "n1": "beckon or indicate_direction"
+      }
+    }
+  }
+}

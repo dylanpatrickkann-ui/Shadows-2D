@@ -78,6 +78,10 @@ measured values: design/rules/skateboard-movement.md, design/levels/level4_hando
 player has landed.
 Background entries: `"rows": n` stacks a sprite upward (masonry); `{"exterior": "night", "sprite", "sprite_x",
 "sprite_drop", "pos", "size"}` paints a night sky and an optional skyline sprite (a separate layer, never baked into walls).
+Background entries (2026-12-05): `"skyline": true` with a kit frame (`hvw_fog_skyline`), optional `scale`, `dy`: drawn on
+the sky's horizon, tiled, with the sky's parallax, grade and fog (Haven recipe rooms).
+Items (2026-12-05): an item's `"icon"` naming a kit frame (`item_*`, `haven_items_kit`) is drawn in the inventory detail pane.
+Wall decals in Haven facade recipes draw their illustrated frame (`ark_<kind>` or the decal's `"f"`) when it exists.
 Props: `"if": condition` (present only while true; use for non-solid props), `"elev"` (draw lifted by JSON px, e.g. a
 fire-escape deck). NPCs: `"if"` (present only while true), `"name"`, and for sheets with named animations
 (`atlas_meta.json` entries with `anims`, e.g. `darcy`) `"anim"` and `"anim_states": [{"if", "anim"}]`; a talking NPC
@@ -157,6 +161,14 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
   until finished), `{"hide_below": {prop, h}}` / `null` (masks the hero below a prop's rim), `{"coast_stop": {brake}}`.
   Gate a script's trigger with flags it sets at the end, so it can't replay.
 - `npc_anim`: `{"id", "anim"}` switches an NPC sheet animation (also from dialogue node effects).
+- `closeup` (2026-12-05): `{"sprite": kit frame, "hold": "dialogue"?}` shows readable inspection art (e.g.
+  `ark_study_flyer_closeup`) centred over the scene while the dialogue node that set it shows (or the whole conversation
+  with `"hold": "dialogue"`). Never blocks input.
+- `hero_place` (2026-12-05): `{"x", "y", "face", "pose"}` places the hero instantly inside a conversation (scripts wait for
+  dialogue to close, so they can't stage a node); `"pose"` sets a scene pose or `null` clears it. Used by the vitals station.
+- `anim` on the hero inside a dialogue node keeps a script's held pose; hero scene poses resolve from `<hero>_scene`, then
+  `<hero>_scene_b` (Study cinematics cast, 2026-12-05). Script step `{"pose": null}` returns to the gameplay pose.
+- `phone`: see design/rules/cinematics.md (reels).
 - `objective`: shows "Goal: ..." (text only). `board`: `"on"`/`"off"` puts Alex on/off his board.
 - `end_level`: a level id hands over to that level; `true` ends with the level's `end` text.
 

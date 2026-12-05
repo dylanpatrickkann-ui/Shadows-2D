@@ -64,8 +64,23 @@ The level finish (`end_level`) waits for the outro and `end` effects, then the n
 - Abort: a room change, reload or level reset. The camera override, poses, letterbox and lock are dropped. Hero and NPCs
   return to their pre-cinematic places. An owned conversation is closed. No outcome is applied, and the scene can be
   replayed. Nothing about a cinematic is saved.
-- Shares camera ownership with the Crown Tower `camera_reveal` script step: a cinematic won't start during a script
-  (`S.run`), and both use `camShot`, which `enter()` clears.
+- Shares camera ownership with the Crown Tower `camera_reveal` script step: a cinematic never runs during a script
+  (`S.run`), and both use `camShot`, which `enter()` clears. A `{"cinematic": id}` requested while a script runs (e.g. the
+  last step after a `go`) is queued and starts as soon as that script ends (2026-12-05).
+- `skip_end` (optional, 2026-12-05): effects applied instead of `end` when the cinematic finishes by a skip. The opening
+  reel uses it so that a skip on any shot goes straight to the Prologue, while `end` chains to the next shot.
+
+### Reels of painted shots (opening, 2026-12-05)
+A reel is a level whose rooms are painted plates (`hide_hero`, fixed camera, `"smooth": true` plate scaling), one
+cinematic per room. Each room's cinematic `end` runs a script `fade -> go next room -> fade in -> {"cinematic": next}`;
+`skip_end` ends the level. A level with `LEVELS[k].freshNext` (the opening) hands over to the next level as a fresh start
+(no carried marks, inventory, flags or hero), exactly like that level's own start button. Generator:
+`tools/layout_opening.py` (content/levels/opening/). Effects used in reels:
+- `phone`: runtime phone UI (UI-001) over a close-up plate: `{"quad": [[x, y] x4 logical screen px, TL TR BR BL], "time",
+  "contact", "messages": [{"from": "in"|"out", "text", "at"}, {"typing": "in"|"out", "at", "until"}]}`; `null` clears.
+  Text is never baked; the gold/cyan bubbles are 3-sliced from `haven_phone_ui`.
+- Overlay props on plates: kit frames with `anims` (+ `prop_anim` to restart them), `ambient_motion` for drifting smoke,
+  clouds and dragons, and flags in prop `"if"` to show a one-off overlay (alarm arm, second shadow).
 
 ### Authoring example (two people, one gesture)
 ```json
@@ -122,7 +137,7 @@ The shared conversation box shows the current speaker's portrait beside the name
 
 Libraries: `art/sheets/<character>/portraits/` (cut by `tools/crop_portraits.py art/requests/<character>_portraits.json`
 from the approved boards). Pack: `python tools/build_portrait_atlas.py` → `art/atlases/prototype/portraits_atlas.png` +
-`portraits.json` (generated; injected as `PORT`). Current sets: Alex, Evan, Emera (12 each), Rose (18).
+`portraits.json` (generated; injected as `PORT`). Current sets: Alex, Evan, Emera (12 each), Rose (18), Tim (6; 2026-12-05).
 
 Expression override example:
 ```json

@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_fall",
+ "title": "cine op fall",
+ "room": "op_fall",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "shot": {
+    "x": 354.75,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.06,
+    "move": 14,
+    "ease": "smooth"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "hold": 1.4
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_hall",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_hall"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "BG-002: dragons at three depths, a drifting smoke bank. District lights-off masks are pending (visual debt). Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_narr_fall"
+}

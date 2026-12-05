@@ -1,0 +1,926 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_items",
+ "density": 8,
+ "library": "art/sheets/haven_items",
+ "_notes": "Haven personal items (Haven_Personal_Items_Pack 2026-12-05) + Arkham quest item art (arkham_items board). Logical size = inspection size (48 px tall or 72 px wide), not physical size: world props set a placement scale. Inventory detail art: items/*.item.json \"art\". The corked flake ichor vials and the Arkham liquid vials conflict in canon (see integration record); item ids bind the Arkham pair (most recent approval).",
+ "sources": {
+  "ichor": {
+   "path": "art/source/haven_personal_items_2026-12-05/ichor.png",
+   "sha256": "4af963af10592e54f8b890f6e08c5f92d4f1ad5d4e6fe9bf7a2b42f1872b27ae",
+   "matte": "magenta"
+  },
+  "evan_sketchpad": {
+   "path": "art/source/haven_personal_items_2026-12-05/evan_sketchpad.png",
+   "sha256": "adbf966d9a01b3fa612104bf008298f02980e74f396aaaefc9994fc1670cfb36",
+   "matte": "magenta"
+  },
+  "evan_wristband": {
+   "path": "art/source/haven_personal_items_2026-12-05/evan_wristband.png",
+   "sha256": "a3794338187347d3124c2182379116106381bc746da19007e409e4c3e3a40e2e",
+   "matte": "magenta"
+  },
+  "haven_phone": {
+   "path": "art/source/haven_personal_items_2026-12-05/haven_phone.png",
+   "sha256": "7f03dedf865afc5a55e312b60dd8e30e29125a154d9f9043ee2d168c2347e170",
+   "matte": "magenta"
+  },
+  "medical_supplies": {
+   "path": "art/source/haven_personal_items_2026-12-05/medical_supplies.png",
+   "sha256": "885fd85442f4975e0ece5af0dab81ddd5aa6a1da882cc0a328e0f37a40194a41",
+   "matte": "magenta"
+  },
+  "haven_food_drink": {
+   "path": "art/source/haven_personal_items_2026-12-05/haven_food_drink.png",
+   "sha256": "952a45f2d69bef4a95ef0ac944ea699e58fa2ffb975a92d27106e40d41c300a6",
+   "matte": "magenta"
+  },
+  "haven_belongings": {
+   "path": "art/source/haven_personal_items_2026-12-05/haven_belongings.png",
+   "sha256": "afbf417689c4ae04bd91ac53477e029a8107e67e34a52ee1c566585ebb7c45ae",
+   "matte": "magenta"
+  },
+  "ark_items": {
+   "path": "art/source/arkham_2026-12-05/arkham_items.png",
+   "sha256": "86aac7a7e994f157bc86a61a1c1ec890267b6f788e07ad04ab3dddab33798056",
+   "matte": "alpha",
+   "ramp": [
+    50,
+    180
+   ]
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_items_kit",
+   "atlas": "art/atlases/prototype/haven_items_kit_atlas.webp",
+   "json": "art/atlases/prototype/haven_items_kit.json",
+   "im": 19,
+   "density": 8,
+   "notes": "Shared Haven item library (Book One and Two).",
+   "pieces": [
+    {
+     "id": "hvi_ichor_vial_cork_full",
+     "source": "ichor",
+     "rect": [
+      179,
+      31,
+      154,
+      447
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48,
+     "notes": "Corked vial with glowing flakes (Personal Items canon). Not bound to ichor_vial: see the vial conflict in the integration record."
+    },
+    {
+     "id": "hvi_ichor_vial_cork_angled",
+     "source": "ichor",
+     "rect": [
+      562,
+      103,
+      409,
+      337
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48,
+     "notes": "Corked vial with glowing flakes (Personal Items canon). Not bound to ichor_vial: see the vial conflict in the integration record."
+    },
+    {
+     "id": "hvi_ichor_vial_cork_empty",
+     "source": "ichor",
+     "rect": [
+      1203,
+      31,
+      155,
+      447
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48,
+     "notes": "Corked vial with glowing flakes (Personal Items canon). Not bound to ichor_vial: see the vial conflict in the integration record."
+    },
+    {
+     "id": "hvi_ichor_pouch_front",
+     "source": "ichor",
+     "rect": [
+      81,
+      575,
+      350,
+      391
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_ichor_pouch_angled",
+     "source": "ichor",
+     "rect": [
+      534,
+      599,
+      452,
+      344
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_ichor_supply_box",
+     "source": "ichor",
+     "rect": [
+      1061,
+      546,
+      441,
+      448
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "ichor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_sketchpad_closed",
+     "source": "evan_sketchpad",
+     "rect": [
+      78,
+      52,
+      341,
+      418
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_sketchpad_angled",
+     "source": "evan_sketchpad",
+     "rect": [
+      488,
+      64,
+      470,
+      407
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_sketchpad_blank",
+     "source": "evan_sketchpad",
+     "rect": [
+      986,
+      81,
+      529,
+      358
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_sketchpad_drawings",
+     "source": "evan_sketchpad",
+     "rect": [
+      25,
+      571,
+      544,
+      381
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_sketchpad_half_open",
+     "source": "evan_sketchpad",
+     "rect": [
+      601,
+      517,
+      421,
+      462
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_wristband_front",
+     "source": "evan_wristband",
+     "rect": [
+      59,
+      102,
+      406,
+      360
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_wristband_seam",
+     "source": "evan_wristband",
+     "rect": [
+      565,
+      106,
+      415,
+      359
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_wristband_angled",
+     "source": "evan_wristband",
+     "rect": [
+      1059,
+      54,
+      431,
+      445
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_wristband_flat",
+     "source": "evan_wristband",
+     "rect": [
+      33,
+      644,
+      479,
+      276
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "width": 72
+    },
+    {
+     "id": "hvi_evan_wristband_folded",
+     "source": "evan_wristband",
+     "rect": [
+      543,
+      592,
+      457,
+      378
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_wristband_navy",
+     "source": "evan_wristband",
+     "rect": [
+      1053,
+      584,
+      429,
+      381
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_wristband"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_haven_phone_off",
+     "source": "haven_phone",
+     "rect": [
+      186,
+      27,
+      219,
+      444
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48,
+     "pair": "haven_phone_front",
+     "align": "register"
+    },
+    {
+     "id": "hvi_haven_phone_back",
+     "source": "haven_phone",
+     "rect": [
+      656,
+      27,
+      224,
+      444
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_haven_phone_angled",
+     "source": "haven_phone",
+     "rect": [
+      1080,
+      24,
+      328,
+      458
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_haven_phone_call",
+     "source": "haven_phone",
+     "rect": [
+      179,
+      528,
+      228,
+      472
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48,
+     "pair": "haven_phone_front",
+     "align": "register"
+    },
+    {
+     "id": "hvi_haven_phone_message",
+     "source": "haven_phone",
+     "rect": [
+      654,
+      528,
+      228,
+      472
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48,
+     "pair": "haven_phone_front",
+     "align": "register"
+    },
+    {
+     "id": "hvi_haven_phone_home",
+     "source": "haven_phone",
+     "rect": [
+      1133,
+      528,
+      228,
+      472
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_phone"
+     ],
+     "height": 48,
+     "pair": "haven_phone_front",
+     "align": "register"
+    },
+    {
+     "id": "hvi_gauze_roll",
+     "source": "medical_supplies",
+     "rect": [
+      50,
+      81,
+      462,
+      388
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_antiseptic_bottle",
+     "source": "medical_supplies",
+     "rect": [
+      658,
+      28,
+      221,
+      443
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_medicine_bottle",
+     "source": "medical_supplies",
+     "rect": [
+      1146,
+      18,
+      245,
+      457
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_dressing_packet",
+     "source": "medical_supplies",
+     "rect": [
+      53,
+      552,
+      403,
+      433
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_first_aid_kit_closed",
+     "source": "medical_supplies",
+     "rect": [
+      529,
+      554,
+      468,
+      411
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_first_aid_kit_open",
+     "source": "medical_supplies",
+     "rect": [
+      1042,
+      506,
+      451,
+      490
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "medical_supplies"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_takeaway_coffee",
+     "source": "haven_food_drink",
+     "rect": [
+      124,
+      26,
+      308,
+      455
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_diner_coffee_mug",
+     "source": "haven_food_drink",
+     "rect": [
+      579,
+      79,
+      401,
+      378
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_soft_drink_can",
+     "source": "haven_food_drink",
+     "rect": [
+      1136,
+      24,
+      249,
+      465
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_water_bottle",
+     "source": "haven_food_drink",
+     "rect": [
+      167,
+      507,
+      201,
+      498
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_snack_bag",
+     "source": "haven_food_drink",
+     "rect": [
+      522,
+      532,
+      373,
+      441
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_wrapped_sandwich",
+     "source": "haven_food_drink",
+     "rect": [
+      982,
+      558,
+      516,
+      396
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_food_drink"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_keyring",
+     "source": "haven_belongings",
+     "rect": [
+      44,
+      26,
+      382,
+      437
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_wallet",
+     "source": "haven_belongings",
+     "rect": [
+      501,
+      35,
+      465,
+      393
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_transit_pass",
+     "source": "haven_belongings",
+     "rect": [
+      1035,
+      61,
+      487,
+      372
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_earbuds",
+     "source": "haven_belongings",
+     "rect": [
+      33,
+      517,
+      412,
+      471
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_backpack",
+     "source": "haven_belongings",
+     "rect": [
+      476,
+      448,
+      476,
+      550
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_messenger_bag",
+     "source": "haven_belongings",
+     "rect": [
+      1020,
+      504,
+      490,
+      458
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "haven_belongings"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_drawing_tools",
+     "source": "evan_sketchpad",
+     "rect": [
+      1092,
+      541,
+      399,
+      436
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "height": 48
+    },
+    {
+     "id": "hvi_evan_pencil_a",
+     "source": "evan_sketchpad",
+     "rect": [
+      1092,
+      555,
+      85,
+      394
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "scale_of": "hvi_evan_drawing_tools"
+    },
+    {
+     "id": "hvi_evan_pencil_b",
+     "source": "evan_sketchpad",
+     "rect": [
+      1178,
+      580,
+      76,
+      364
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "scale_of": "hvi_evan_drawing_tools"
+    },
+    {
+     "id": "hvi_evan_pencil_c",
+     "source": "evan_sketchpad",
+     "rect": [
+      1260,
+      541,
+      78,
+      436
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "scale_of": "hvi_evan_drawing_tools"
+    },
+    {
+     "id": "hvi_evan_eraser",
+     "source": "evan_sketchpad",
+     "rect": [
+      1357,
+      715,
+      134,
+      175
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "evan_sketchpad"
+     ],
+     "scale_of": "hvi_evan_drawing_tools"
+    },
+    {
+     "id": "item_arkham_sealed_parcel",
+     "source": "ark_items",
+     "rect": [
+      71,
+      68,
+      634,
+      413
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "inventory"
+     ],
+     "width": 72
+    },
+    {
+     "id": "item_arkham_forgotten_towers",
+     "source": "ark_items",
+     "rect": [
+      749,
+      22,
+      723,
+      497
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "inventory"
+     ],
+     "height": 48
+    },
+    {
+     "id": "item_ichor_vial",
+     "source": "ark_items",
+     "rect": [
+      340,
+      532,
+      195,
+      463
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "inventory"
+     ],
+     "height": 48
+    },
+    {
+     "id": "item_ichor_half_vial",
+     "source": "ark_items",
+     "rect": [
+      997,
+      533,
+      194,
+      461
+     ],
+     "keep": "all",
+     "role": "item",
+     "tags": [
+      "item",
+      "inventory"
+     ],
+     "scale_of": "item_ichor_vial"
+    }
+   ]
+  }
+ ]
+}

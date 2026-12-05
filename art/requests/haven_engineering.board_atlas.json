@@ -1,0 +1,1056 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_engineering",
+ "density": 8,
+ "library": "art/sheets/haven_engineering",
+ "_notes": "Emera equipment pack 2026-12-05 (primary sheets; alternates archived, not imported). States/views, not animations. Screens get companion light from haven_vfx device lighting (engine-driven intensity). The wrench stays recognisable for the two Wolf knock-out sequences.",
+ "sources": {
+  "emera_wrench": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_wrench.png",
+   "sha256": "2736797d24f10e71950d8bd15f28a3d39a9891f79cdf544203db14f99e994ffc",
+   "matte": "alpha",
+   "ramp": [
+    40,
+    170
+   ]
+  },
+  "emera_rifle": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_rifle.png",
+   "sha256": "075147fd24f3e61a8b533e6d3d3c9b491603c63a389df841adcfe28537afad31",
+   "matte": "backdrop"
+  },
+  "emera_multitool": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_multitool.png",
+   "sha256": "b1ac30ba728567dbbbf04887f0d625f4dc62b8c1e0edf47bcb3dd92b8873e130",
+   "matte": "alpha",
+   "ramp": [
+    40,
+    170
+   ]
+  },
+  "emera_trail_sensor": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_trail_sensor.png",
+   "sha256": "f5c329bf6df43182359d893895cbb58801a2605d0c1fb1af591c9711e7fa42b9",
+   "matte": "backdrop"
+  },
+  "emera_repair_kit": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_repair_kit.png",
+   "sha256": "68c02640687f8dcfac85994fd2027b1b363457f85e7587431443012c02535dce",
+   "matte": "alpha",
+   "ramp": [
+    121,
+    240
+   ]
+  },
+  "emera_diagnostic_tablet": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_diagnostic_tablet.png",
+   "sha256": "183ccb5c0e4577bbbef4515dc5ed146ff0158ca53fc6bc6dd9a2338c721a33cb",
+   "matte": "alpha",
+   "ramp": [
+    105,
+    235
+   ]
+  },
+  "engineering_components": {
+   "path": "art/source/emera_equipment_2026-12-05/engineering_components.png",
+   "sha256": "a9ffdf28a56fd1503ba96eed0f562bd3a6ac1f7c581bd910b6f11cd83a5d01a2",
+   "matte": "alpha",
+   "ramp": [
+    123,
+    240
+   ]
+  },
+  "emera_grenades": {
+   "path": "art/source/emera_equipment_2026-12-05/emera_grenades.png",
+   "sha256": "ceb4ea481dc0a79236d03b3771294cf69820fb918a7360c311ac31b4765f9edd",
+   "matte": "backdrop",
+   "dark": true
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_engineering_kit",
+   "atlas": "art/atlases/prototype/haven_engineering_kit_atlas.webp",
+   "json": "art/atlases/prototype/haven_engineering_kit.json",
+   "im": 20,
+   "density": 8,
+   "notes": "Emera equipment and engineering components (shared Haven library).",
+   "pieces": [
+    {
+     "id": "emera_wrench_left_profile",
+     "source": "emera_wrench",
+     "rect": [
+      33,
+      206,
+      471,
+      163
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_wrench_upright",
+     "source": "emera_wrench",
+     "rect": [
+      691,
+      27,
+      151,
+      465
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_wrench_diagonal_up",
+     "source": "emera_wrench",
+     "rect": [
+      1129,
+      70,
+      362,
+      374
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_wrench_oblique",
+     "source": "emera_wrench",
+     "rect": [
+      36,
+      674,
+      420,
+      260
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_wrench_right_profile",
+     "source": "emera_wrench",
+     "rect": [
+      533,
+      677,
+      467,
+      164
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_wrench_diagonal_down",
+     "source": "emera_wrench",
+     "rect": [
+      1110,
+      594,
+      384,
+      362
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_wrench"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_rifle_left_profile",
+     "source": "emera_rifle",
+     "rect": [
+      14,
+      152,
+      493,
+      162
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_rifle_front_oblique",
+     "source": "emera_rifle",
+     "rect": [
+      556,
+      132,
+      446,
+      240
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_rifle_right_profile",
+     "source": "emera_rifle",
+     "rect": [
+      1030,
+      152,
+      492,
+      162
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_rifle_rear_oblique",
+     "source": "emera_rifle",
+     "rect": [
+      18,
+      618,
+      478,
+      303
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_rifle_top_oblique",
+     "source": "emera_rifle",
+     "rect": [
+      533,
+      547,
+      472,
+      411
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_rifle_opposite_oblique",
+     "source": "emera_rifle",
+     "rect": [
+      1034,
+      595,
+      485,
+      293
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_rifle"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_multitool_closed_front",
+     "source": "emera_multitool",
+     "rect": [
+      207,
+      65,
+      190,
+      389
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_multitool_closed_back",
+     "source": "emera_multitool",
+     "rect": [
+      626,
+      67,
+      177,
+      390
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_multitool_closed_oblique",
+     "source": "emera_multitool",
+     "rect": [
+      1105,
+      75,
+      287,
+      392
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_multitool_partial_open",
+     "source": "emera_multitool",
+     "rect": [
+      75,
+      579,
+      417,
+      395
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_multitool_pliers_open",
+     "source": "emera_multitool",
+     "rect": [
+      562,
+      511,
+      330,
+      459
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_multitool_probe_deployed",
+     "source": "emera_multitool",
+     "rect": [
+      1004,
+      513,
+      485,
+      429
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_multitool"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_trail_sensor_inactive_front",
+     "source": "emera_trail_sensor",
+     "rect": [
+      100,
+      17,
+      327,
+      449
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48,
+     "pair": "emera_trail_sensor_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_trail_sensor_back",
+     "source": "emera_trail_sensor",
+     "rect": [
+      632,
+      17,
+      308,
+      447
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_trail_sensor_inactive_oblique",
+     "source": "emera_trail_sensor",
+     "rect": [
+      1053,
+      17,
+      358,
+      437
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_trail_sensor_scanning",
+     "source": "emera_trail_sensor",
+     "rect": [
+      101,
+      511,
+      328,
+      456
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48,
+     "pair": "emera_trail_sensor_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_trail_sensor_detected",
+     "source": "emera_trail_sensor",
+     "rect": [
+      556,
+      511,
+      330,
+      456
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48,
+     "pair": "emera_trail_sensor_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_trail_sensor_deployed",
+     "source": "emera_trail_sensor",
+     "rect": [
+      939,
+      594,
+      586,
+      399
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_trail_sensor"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_closed_front",
+     "source": "emera_repair_kit",
+     "rect": [
+      71,
+      66,
+      403,
+      339
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_closed_back",
+     "source": "emera_repair_kit",
+     "rect": [
+      560,
+      67,
+      403,
+      335
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_closed_oblique",
+     "source": "emera_repair_kit",
+     "rect": [
+      1075,
+      79,
+      390,
+      343
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_open_front",
+     "source": "emera_repair_kit",
+     "rect": [
+      41,
+      482,
+      414,
+      488
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_open_oblique",
+     "source": "emera_repair_kit",
+     "rect": [
+      493,
+      477,
+      460,
+      512
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_repair_kit_deployed_workstation",
+     "source": "emera_repair_kit",
+     "rect": [
+      1007,
+      490,
+      500,
+      463
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_repair_kit"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_diagnostic_tablet_inactive_front",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      18,
+      97,
+      485,
+      320
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "width": 72,
+     "pair": "emera_diagnostic_tablet_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_diagnostic_tablet_back",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      542,
+      98,
+      480,
+      315
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "width": 72
+    },
+    {
+     "id": "emera_diagnostic_tablet_inactive_oblique",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      1041,
+      83,
+      462,
+      343
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "height": 48
+    },
+    {
+     "id": "emera_diagnostic_tablet_schematic",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      18,
+      578,
+      485,
+      328
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "height": 48,
+     "pair": "emera_diagnostic_tablet_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_diagnostic_tablet_fault",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      513,
+      578,
+      485,
+      328
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "height": 48,
+     "pair": "emera_diagnostic_tablet_screen",
+     "align": "register"
+    },
+    {
+     "id": "emera_diagnostic_tablet_success",
+     "source": "emera_diagnostic_tablet",
+     "rect": [
+      1015,
+      578,
+      486,
+      327
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "emera_diagnostic_tablet"
+     ],
+     "height": 48,
+     "pair": "emera_diagnostic_tablet_screen",
+     "align": "register"
+    },
+    {
+     "id": "eng_brass_gear",
+     "source": "engineering_components",
+     "rect": [
+      38,
+      33,
+      316,
+      316
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_steel_gear",
+     "source": "engineering_components",
+     "rect": [
+      418,
+      22,
+      323,
+      325
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_bearing",
+     "source": "engineering_components",
+     "rect": [
+      811,
+      38,
+      283,
+      303
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_wire_coil",
+     "source": "engineering_components",
+     "rect": [
+      1167,
+      51,
+      342,
+      286
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_actuator",
+     "source": "engineering_components",
+     "rect": [
+      19,
+      384,
+      340,
+      285
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_valve",
+     "source": "engineering_components",
+     "rect": [
+      436,
+      375,
+      293,
+      287
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_coupling",
+     "source": "engineering_components",
+     "rect": [
+      799,
+      412,
+      319,
+      227
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_control_board",
+     "source": "engineering_components",
+     "rect": [
+      1161,
+      387,
+      356,
+      271
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_charged_cell",
+     "source": "engineering_components",
+     "rect": [
+      31,
+      696,
+      341,
+      292
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_battery_pack",
+     "source": "engineering_components",
+     "rect": [
+      413,
+      696,
+      336,
+      296
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_depleted_cell",
+     "source": "engineering_components",
+     "rect": [
+      790,
+      696,
+      333,
+      288
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "eng_crystal_reactor",
+     "source": "engineering_components",
+     "rect": [
+      1186,
+      690,
+      308,
+      306
+     ],
+     "keep": "all",
+     "role": "component",
+     "tags": [
+      "component",
+      "engineering"
+     ],
+     "height": 36
+    },
+    {
+     "id": "emera_grenade_elemental_capsule",
+     "source": "emera_grenades",
+     "rect": [
+      23,
+      13,
+      336,
+      440
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "scale_of": "emera_grenade_smoke_capsule"
+    },
+    {
+     "id": "emera_grenade_smoke_capsule",
+     "source": "emera_grenades",
+     "rect": [
+      422,
+      14,
+      311,
+      441
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "height": 40
+    },
+    {
+     "id": "emera_grenade_arcane_capsule",
+     "source": "emera_grenades",
+     "rect": [
+      810,
+      14,
+      311,
+      441
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "scale_of": "emera_grenade_smoke_capsule"
+    },
+    {
+     "id": "emera_grenade_top_view",
+     "source": "emera_grenades",
+     "rect": [
+      1169,
+      19,
+      203,
+      191
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "scale_of": "emera_grenade_smoke_capsule"
+    },
+    {
+     "id": "emera_grenade_bottom_view",
+     "source": "emera_grenades",
+     "rect": [
+      1162,
+      236,
+      215,
+      214
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "scale_of": "emera_grenade_smoke_capsule"
+    },
+    {
+     "id": "emera_grenade_side_view",
+     "source": "emera_grenades",
+     "rect": [
+      1417,
+      29,
+      95,
+      390
+     ],
+     "keep": "all",
+     "role": "equipment",
+     "tags": [
+      "equipment",
+      "emera",
+      "grenade"
+     ],
+     "scale_of": "emera_grenade_smoke_capsule"
+    }
+   ]
+  }
+ ]
+}

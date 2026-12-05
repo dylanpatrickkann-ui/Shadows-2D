@@ -1,0 +1,104 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_alarm",
+ "title": "cine op alarm",
+ "room": "op_alarm",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "effects": [
+    {
+     "set_flag": "op_alarm_reach"
+    },
+    {
+     "prop_anim": {
+      "id": "alarm_arm",
+      "anim": "reach"
+     }
+    }
+   ]
+  },
+  {
+   "hold": 2.6
+  },
+  {
+   "effects": [
+    {
+     "clear_flag": "op_alarm_reach"
+    }
+   ]
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "outro": [],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_phone",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_phone"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Alex's hand reaches from the blankets and silences the 07:00 alarm (contact on the fourth key), then withdraws. Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party."
+}

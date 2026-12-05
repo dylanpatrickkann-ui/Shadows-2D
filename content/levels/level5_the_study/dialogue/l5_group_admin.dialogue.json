@@ -40,14 +40,30 @@
    "lines": [
     "*The attending physician addresses the room.*"
    ],
-   "next": "n1"
+   "next": "n1",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "attending_doctor",
+      "anim": "tablet_read"
+     }
+    }
+   ]
   },
   "n1": {
    "speaker": "attending_doctor",
    "lines": [
     "This evening we'll be conducting our first series of physiological tests. You'll shortly be receiving your promised dosage of ichor."
    ],
-   "next": "n2"
+   "next": "n2",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "attending_doctor",
+      "anim": "idle"
+     }
+    }
+   ]
   },
   "n2": {
    "speaker": "participant_06",
@@ -81,6 +97,12 @@
    "effects": [
     {
      "npc_anim": {
+      "id": "attending_doctor",
+      "anim": "instruct"
+     }
+    },
+    {
+     "npc_anim": {
       "id": "alex",
       "anim": "seat"
      }
@@ -92,8 +114,16 @@
    "lines": [
     "*An attendant opens a metal case of labelled, ruby-rust vials and distributes the samples.*"
    ],
-   "next": "@end"
+   "next": "@end",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "attending_doctor",
+      "anim": "observe"
+     }
+    }
+   ]
   }
  },
- "notes": "Source: design/dialogues/level5_the_study_group_session.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 3, linear. No inventory item, payment or refusal branch."
+ "notes": "Source: design/dialogues/level5_the_study_group_session.md (authoritative; edit there, then re-run tools/layout_level5.py). Section 3, linear. No inventory item, payment or refusal branch. Art cues (2026-12-05): attending doctor tablet_read -> talk -> instruct -> observe (study_physician_cast). Lines unchanged."
 }

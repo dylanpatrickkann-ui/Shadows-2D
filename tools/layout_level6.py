@@ -317,8 +317,9 @@ def adaptation(id_, title, lines, speakers=SP6):
 
 reception = shared(L5.lobby, "lb")
 reception.update(hero_outfit="rose_hospital", npcs=[
+    # guards/employees keep the legacy receptionist look (receptionist_legacy) since the receptionist herself was redrawn (2026-12-05)
     npc("receptionist", "receptionist", 214, 4, "Receptionist", "right"),
-    npc("admission_guard", "receptionist", 383, 9, "Security", "left", barks=["Staff entrance is through here."]),
+    npc("admission_guard", "receptionist_legacy", 383, 9, "Security", "left", barks=["Staff entrance is through here."]),
 ], triggers=[
     beat("pass_scan", (324, 10, 374, 48), [{"script": [
         {"pose": {"name": "staff_pass", "once": True}}, {"wait": .75}, say("l6_admission"), {"set_flag": "l6_admitted"},
@@ -332,7 +333,7 @@ reception.update(hero_outfit="rose_hospital", npcs=[
 reception["props"].append(L5.wall("pass_scanner", "med_monitor_scan", 382, 32))
 level6["rooms"].append(reception)
 adaptation("l6_admission", "Staff admission", [("guard", ["You're cleared. Go ahead."])],
-           {"guard": {"name": "Security", "character": "receptionist"}})
+           {"guard": {"name": "Security", "character": "receptionist_legacy"}})
 
 clinic("staff_corridor", "Hospital staff corridor", 365, 133,
        {"reception": (68, 111), "break_room": (55, 82), "service": (324, 33)},
@@ -358,7 +359,7 @@ clinic("staff_break_room", "Staff break room", 236, 76, {"corridor": (197, 53)},
         L5.deco("chair", "clinic_armchair", 91, 45),
         L5.deco("break_exit_art", "clinic_door", 197, 73)],
        [door("break_exit", (176, 58, 219, 76), "staff_corridor", "break_room", "Staff corridor")],
-       npcs=[npc("resting_employee", "receptionist", 62, 40, "Hospital employee", "right",
+       npcs=[npc("resting_employee", "receptionist_legacy", 62, 40, "Hospital employee", "right",
                  barks=["Someone put the kettle on. I'll take the next shift."])])
 
 clinic("records_corridor", "Admittance Records corridor", 504, 146,
@@ -375,7 +376,7 @@ clinic("records_corridor", "Admittance Records corridor", 504, 146,
         door("stairs_branch", (227, 10, 274, 22), "hospital_cross_corridor", "records", "Stairs")],
        walls=[("alcove_west", 202, 0, 12, 49), ("alcove_east", 283, 0, 12, 49),
               ("lower_wall", 0, 105, 369, 41), ("entry_return", 373, 78, 65, 12)],
-       npcs=[npc("records_guard", "receptionist", 94, 69, "Security patrol", "right")],
+       npcs=[npc("records_guard", "receptionist_legacy", 94, 69, "Security patrol", "right")],
        observer={"npc": "records_guard", "range": J(160), "suspicion_s": 1.1, "recovery_s": .65,
                  "patrol": {"west": J(94), "east": J(380), "travel_s": 4.2, "pause_s": 1.65}})
 
@@ -438,7 +439,7 @@ clinic("hospital_cross_corridor", "Stair approach", 357, 140,
        walls=[("dogleg_inner", 96, 84, 52, 56), ("recess_west", 153, 85, 15, 55),
               ("recess_east", 229, 85, 15, 55), ("south_wall", 244, 85, 113, 55),
               ("stair_inner", 0, 0, 284, 29)],
-       npcs=[npc("stair_guard", "receptionist", 272, 43, "Security at workstation", "right")],
+       npcs=[npc("stair_guard", "receptionist_legacy", 272, 43, "Security at workstation", "right")],
        observer={"npc": "stair_guard", "range": J(214), "suspicion_s": .95, "recovery_s": .6,
                  "workstation": {"work_s": 3.2, "watch_s": 2.2}})
 

@@ -1,0 +1,265 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "arkham_tim",
+ "density": 6,
+ "library": "art/sheets/arkham_tim",
+ "_notes": "Tim (Level 3) from the Arkham Park handoff 2026-12-05 (canonical design: tim_idle_talk). Replaces the legacy 3-frame tim_atlas under the same character id, anims idle/talk and feet line. Same logical height as the legacy sheet (67.5). Density 6: tim_apartment zoom 2.2 x render 2 x actor scale 1.25 = 5.5 screen px per logical px. The Haven_Tim_Military Tim boards (older, different design) are superseded and not used.",
+ "sources": {
+  "tim_idle": {
+   "path": "art/source/arkham_2026-12-05/tim_idle_talk.png",
+   "sha256": "5e47985c22d5e1d95a3bbef00c761e59713b189d5a7b579bea18d9861d3a5d71",
+   "matte": "alpha",
+   "ramp": [
+    111,
+    235
+   ]
+  },
+  "tim_sale": {
+   "path": "art/source/arkham_2026-12-05/tim_ichor_sale.png",
+   "sha256": "6a9f2d818e18101e02c7a9f53565bb334cd8392e8c00bf5164350c26d0c168c7",
+   "matte": "alpha",
+   "ramp": [
+    120,
+    235
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "arkham_tim",
+   "atlas": "art/atlases/prototype/arkham_tim_atlas.webp",
+   "meta_id": "arkham_tim",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "arkham"
+   ],
+   "notes": "Key poses, not cycles: idle holds with occasional variation; the sale is a one-shot that holds, then the dialogue returns him to idle.",
+   "characters": {
+    "tim": {
+     "height": 67.5,
+     "reference": [
+      "idle_slouch",
+      "idle_recover",
+      "idle_pockets"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle_slouch",
+       "source": "tim_idle",
+       "rect": [
+        134,
+        20,
+        180,
+        606
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "look_up",
+       "source": "tim_idle",
+       "rect": [
+        522,
+        17,
+        175,
+        608
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hazy_grin",
+       "source": "tim_idle",
+       "rect": [
+        885,
+        19,
+        196,
+        607
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "open_palm_talk",
+       "source": "tim_idle",
+       "rect": [
+        46,
+        678,
+        293,
+        608
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "point_up",
+       "source": "tim_idle",
+       "rect": [
+        465,
+        673,
+        288,
+        615
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle_recover",
+       "source": "tim_idle",
+       "rect": [
+        903,
+        678,
+        191,
+        606
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle_pockets",
+       "source": "tim_sale",
+       "rect": [
+        106,
+        13,
+        223,
+        620
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "reach_pocket",
+       "source": "tim_sale",
+       "rect": [
+        492,
+        15,
+        242,
+        619
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "retrieve_vial",
+       "source": "tim_sale",
+       "rect": [
+        865,
+        15,
+        243,
+        618
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "present_vial",
+       "source": "tim_sale",
+       "rect": [
+        70,
+        671,
+        274,
+        622
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "offer_vial",
+       "source": "tim_sale",
+       "rect": [
+        396,
+        673,
+        348,
+        620
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "withdraw_empty_hand",
+       "source": "tim_sale",
+       "rect": [
+        893,
+        667,
+        226,
+        626
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle_slouch",
+       "idle_slouch",
+       "idle_slouch",
+       "idle_recover",
+       "idle_slouch",
+       "idle_slouch",
+       "idle_pockets",
+       "idle_pockets"
+      ],
+      "talk": [
+       "open_palm_talk",
+       "open_palm_talk",
+       "hazy_grin",
+       "idle_recover"
+      ],
+      "grin": [
+       "hazy_grin"
+      ],
+      "moon": [
+       "look_up",
+       "point_up"
+      ],
+      "recover": [
+       "idle_recover"
+      ],
+      "sale": [
+       "reach_pocket",
+       "retrieve_vial",
+       "present_vial",
+       "offer_vial",
+       "withdraw_empty_hand"
+      ],
+      "sale_hold": [
+       "offer_vial"
+      ],
+      "pockets": [
+       "idle_pockets"
+      ],
+      "handoff": [
+       "reach_pocket",
+       "withdraw_empty_hand"
+      ]
+     },
+     "fps": {
+      "idle": 0.9,
+      "talk": 1.6,
+      "moon": 1.2,
+      "sale": 1.4,
+      "handoff": 1.4
+     },
+     "hold_last": [
+      "handoff",
+      "moon",
+      "sale"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05",
+     "notes": "Beard is shorter on the sale board than on the canonical idle sheet (handoff note); both boards share one logical height. The drawn vial is full: the half-vial purchase uses the same handoff (limitation recorded). \"handoff\" (reach_pocket -> withdraw_empty_hand) is the generic half-vial sale: the drawn vial is full, so the half purchase never shows it."
+    }
+   }
+  }
+ ]
+}

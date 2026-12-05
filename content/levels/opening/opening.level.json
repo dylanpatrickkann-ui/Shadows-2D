@@ -1,0 +1,1036 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "opening",
+ "title": "Opening",
+ "order": "0",
+ "status": "draft",
+ "summary": "New-game opening reel: Elysium's fall, the Empire, Haven, the Project; then Alex's alarm, Evan's text, the morning walk past the recruitment poster, and the day up to Walt's party.",
+ "goal": null,
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "hero": "alex",
+  "start_room": "op_elysium",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ],
+  "hud": false
+ },
+ "end": {
+  "title": "Opening",
+  "text": "(Fallback only: the opening hands over to the Prologue.)"
+ },
+ "rooms": [
+  {
+   "id": "op_elysium",
+   "name": "Elysium before the fall",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/elysium_before_fall.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "smoke_edge",
+     "sprite": "op_plume_small",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 82.77,
+      "y": 330
+     },
+     "elev": 139.58,
+     "scale": 0.7541,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 6,
+      "period_s": 30,
+      "bob": 0.6
+     }
+    },
+    {
+     "id": "smoke_edge_b",
+     "sprite": "op_bank_light",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 575.48,
+      "y": 330
+     },
+     "elev": 123.81,
+     "scale": 1.1117,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 30,
+      "period_s": 60,
+      "bob": 0
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "opening_start",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 300,
+      "w": 9999,
+      "h": 40
+     },
+     "effects": [
+      {
+       "fade": {
+        "to": 1,
+        "duration": 0
+       }
+      },
+      {
+       "script": [
+        {
+         "wait": 0.4
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 2.0
+         }
+        },
+        {
+         "cinematic": "cine_op_elysium"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "npcs": []
+  },
+  {
+   "id": "op_fall",
+   "name": "The fall of Elysium",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/elysium_fall.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "dragon_far",
+     "sprite": "op_dragon_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 433.58,
+      "y": 330
+     },
+     "elev": 277.54,
+     "scale": 0.3276,
+     "solid": false,
+     "anims": {
+      "fly": {
+       "frames": [
+        "op_dragon_0",
+        "op_dragon_1",
+        "op_dragon_2",
+        "op_dragon_3",
+        "op_dragon_4",
+        "op_dragon_5"
+       ],
+       "fps": 7
+      }
+     },
+     "anim": "fly",
+     "ambient_motion": {
+      "range_x": 300,
+      "period_s": 220,
+      "phase": 1.57,
+      "bob": 2
+     }
+    },
+    {
+     "id": "dragon_mid",
+     "sprite": "op_dragon_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 532.12,
+      "y": 330
+     },
+     "elev": 246.0,
+     "scale": 0.5781,
+     "solid": false,
+     "anims": {
+      "fly": {
+       "frames": [
+        "op_dragon_0",
+        "op_dragon_1",
+        "op_dragon_2",
+        "op_dragon_3",
+        "op_dragon_4",
+        "op_dragon_5"
+       ],
+       "fps": 8
+      }
+     },
+     "anim": "fly",
+     "anim_phase": 0.3,
+     "ambient_motion": {
+      "range_x": 420,
+      "period_s": 200,
+      "phase": 1.9,
+      "bob": 3
+     }
+    },
+    {
+     "id": "dragon_near",
+     "sprite": "op_dragon_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 630.66,
+      "y": 330
+     },
+     "elev": 297.25,
+     "scale": 1.0599,
+     "solid": false,
+     "anims": {
+      "fly": {
+       "frames": [
+        "op_dragon_0",
+        "op_dragon_1",
+        "op_dragon_2",
+        "op_dragon_3",
+        "op_dragon_4",
+        "op_dragon_5"
+       ],
+       "fps": 9
+      }
+     },
+     "anim": "fly",
+     "anim_phase": 0.6,
+     "ambient_motion": {
+      "range_x": 620,
+      "period_s": 160,
+      "phase": 2.2,
+      "bob": 4
+     }
+    },
+    {
+     "id": "smoke_bank",
+     "sprite": "op_bank_heavy",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 204.97,
+      "y": 330
+     },
+     "elev": 92.28,
+     "scale": 1.084,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 40,
+      "period_s": 50,
+      "bob": 0.5
+     }
+    }
+   ],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_hall",
+   "name": "Imperial victory hall",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/imperial_victory_hall.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_haven",
+   "name": "Haven in hiding",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/dusk_sky.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "haven_city",
+     "sprite": "op_haven_isolated",
+     "atlas": "opening_backdrops_atlas",
+     "pos": {
+      "x": 329.52,
+      "y": 330
+     },
+     "elev": 60.75,
+     "scale": 0.7188,
+     "solid": false
+    },
+    {
+     "id": "cloud_far",
+     "sprite": "op_cloud_far",
+     "atlas": "opening_backdrops_atlas",
+     "pos": {
+      "x": 329.52,
+      "y": 330
+     },
+     "elev": 159.29,
+     "scale": 0.7031,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 40,
+      "period_s": 90,
+      "bob": 0
+     }
+    },
+    {
+     "id": "cloud_mid",
+     "sprite": "op_cloud_mid",
+     "atlas": "opening_backdrops_atlas",
+     "pos": {
+      "x": 329.52,
+      "y": 330
+     },
+     "elev": 44.98,
+     "scale": 0.7167,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 70,
+      "period_s": 70,
+      "phase": 1,
+      "bob": 0
+     }
+    },
+    {
+     "id": "cloud_near",
+     "sprite": "op_cloud_near",
+     "atlas": "opening_backdrops_atlas",
+     "pos": {
+      "x": 329.52,
+      "y": 330
+     },
+     "elev": -26.36,
+     "scale": 0.7803,
+     "solid": false,
+     "ambient_motion": {
+      "range_x": 110,
+      "period_s": 60,
+      "phase": 2,
+      "bob": 0
+     }
+    }
+   ],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_project",
+   "name": "The Project",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/project_corridor.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "second_shadow",
+     "sprite": "op_second_shadow_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 512.41,
+      "y": 330
+     },
+     "elev": 147.46,
+     "scale": 0.3955,
+     "solid": false,
+     "anims": {
+      "rise": {
+       "frames": [
+        "op_second_shadow_0",
+        "op_second_shadow_1",
+        "op_second_shadow_2",
+        "op_second_shadow_3",
+        "op_second_shadow_4",
+        "op_second_shadow_5"
+       ],
+       "fps": 1.1,
+       "mode": "once"
+      }
+     },
+     "if": {
+      "flag": "op_shadow_seen"
+     }
+    },
+    {
+     "id": "monitor_screen",
+     "sprite": "op_monitor_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 432.0,
+      "y": 330
+     },
+     "elev": 179.78,
+     "scale": 0.2191,
+     "solid": false,
+     "anims": {
+      "steady": {
+       "frames": [
+        "op_monitor_0",
+        "op_monitor_1"
+       ],
+       "fps": 1.2
+      },
+      "impossible": {
+       "frames": [
+        "op_monitor_0",
+        "op_monitor_1",
+        "op_monitor_2",
+        "op_monitor_3",
+        "op_monitor_1"
+       ],
+       "fps": 1.0,
+       "mode": "once"
+      },
+      "last": {
+       "frames": [
+        "op_monitor_1",
+        "op_monitor_4"
+       ],
+       "fps": 1.2,
+       "mode": "once"
+      }
+     },
+     "anim": "steady"
+    }
+   ],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_alarm",
+   "name": "Alex's alarm",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/alex_alarm_bedroom.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "alarm_arm",
+     "sprite": "op_alarm_reach_0",
+     "atlas": "opening_fx_atlas",
+     "pos": {
+      "x": 299.57,
+      "y": 330
+     },
+     "elev": 33.16,
+     "scale": 1.2646,
+     "solid": false,
+     "anims": {
+      "reach": {
+       "frames": [
+        "op_alarm_reach_0",
+        "op_alarm_reach_1",
+        "op_alarm_reach_2",
+        "op_alarm_reach_3",
+        "op_alarm_reach_4",
+        "op_alarm_reach_5"
+       ],
+       "fps": 2.4,
+       "mode": "once"
+      }
+     },
+     "if": {
+      "flag": "op_alarm_reach"
+     }
+    }
+   ],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_phone",
+   "name": "Alex's phone",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/alex_phone_closeup.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_waiting",
+   "name": "Evan waits",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/evan_waiting.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_emerges",
+   "name": "Alex emerges",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/alex_emerges.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_walk",
+   "name": "Morning walk",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_cinematic_2026-12-05/evan_alex_morning_walk_final.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [
+    {
+     "id": "kiosk_poster",
+     "sprite": "op_recruitment_poster",
+     "atlas": "opening_backdrops_atlas",
+     "pos": {
+      "x": 581.39,
+      "y": 330
+     },
+     "elev": 115.14,
+     "scale": 0.5561,
+     "solid": false
+    }
+   ],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_skatepark",
+   "name": "Afternoon: skatepark",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_extension_2026-12-05/opening_skatepark.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_sunset",
+   "name": "Sunset: overlook",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_extension_2026-12-05/opening_sunset_sketch.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "op_evening",
+   "name": "Evening: approach to the party",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": "Painted plate; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/opening_extension_2026-12-05/opening_evening_party.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  }
+ ],
+ "notes": "Non-interactive reel (tools/layout_opening.py). Hands over to prologue_party as a fresh start, so the prologue's own intro, starting conditions, flags and inventory are exactly those of the Prologue button. No marks, items, flags or saves carry over. Skippable from every shot."
+}

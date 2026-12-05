@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_sunset",
+ "title": "cine op sunset",
+ "room": "op_sunset",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "hold": 2.0
+  }
+ ],
+ "outro": [
+  {
+   "hold": 1.2
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_evening",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_evening"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Sunset overlook (extension): Evan sketches the skyline; a quiet beat before the party question. Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_sunset",
+ "cues": {
+  "n3": [
+   {
+    "hold": 1.6
+   }
+  ]
+ }
+}

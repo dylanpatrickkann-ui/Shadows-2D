@@ -1,0 +1,1363 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "new_innsmouth_study_cine",
+ "density": 6,
+ "library": "art/sheets/new_innsmouth_study_cine",
+ "_notes": "Study group session (New_Innsmouth_Study_Cinematics handoff 2026-12-05): four retained participants (01, 02, 06, 10), interview doctor (standing + seated), attending doctor, and additive Evan/Alex scene poses (interview, lounge, vitals) as evan_scene_b / alex_scene_b. Seated heights match the previous seated cells (Evan seated 53.5). One scale per board; seated frames anchor on planted feet; floor frames on the floor contact. Furniture is separate (room chairs).",
+ "sources": {
+  "p01": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_01.png",
+   "sha256": "e68a51609e8ca87dbce6ce444c853359f5776b38f0e75ecbf503966491536ccc",
+   "matte": "backdrop"
+  },
+  "p02": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_02.png",
+   "sha256": "54ed5b2e598acf42f269579b46e09032e78a88ef7bf964404eca144b9d3d3a02",
+   "matte": "backdrop"
+  },
+  "p06": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_06.png",
+   "sha256": "be90adc42c03c06c6aeef419d50048421ba8dcd41cdeabebdd8f33f6bfdb09bb",
+   "matte": "backdrop"
+  },
+  "p10": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_10.png",
+   "sha256": "0d1095c4ec5497aa011972256e3eacc72dc17cf8bbe8cbd3b6de6b792e509da9",
+   "matte": "alpha",
+   "ramp": [
+    120,
+    235
+   ]
+  },
+  "doc_stand": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/interview_doctor_standing.png",
+   "sha256": "09ef11d0616f3a07b53778e0b97f06929a6b732594b69008ada77c6cbc88b457",
+   "matte": "alpha",
+   "ramp": [
+    113,
+    235
+   ]
+  },
+  "doc_seat": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/interview_doctor_seated.png",
+   "sha256": "59a8cc9ca26410b5763dbebb112d66f877d54e0b5309e964519b5f1e89cc251d",
+   "matte": "backdrop"
+  },
+  "attending": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/attending_doctor.png",
+   "sha256": "d41f3f541820c82dc33b1b442511061cbf1070686b73e58364bdf26754a583eb",
+   "matte": "alpha",
+   "ramp": [
+    99,
+    229
+   ]
+  },
+  "evan_interview": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_interview.png",
+   "sha256": "13c18cd258f9ab40e83c374f10ff4d4ea1d1936c7567958052f6d1c6bb95f78d",
+   "matte": "backdrop"
+  },
+  "evan_lounge": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_lounge.png",
+   "sha256": "e7208f664d18f127dea3c29513f0f18362cd3918ee6923d7e8c07484e9ae7e1d",
+   "matte": "alpha",
+   "ramp": [
+    82,
+    212
+   ]
+  },
+  "evan_vitals": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_vitals.png",
+   "sha256": "6e83dedc91fc06617b98e5b993d6df5fd489809528c2857f5b8e5ef0f68b0621",
+   "matte": "alpha",
+   "ramp": [
+    94,
+    224
+   ]
+  },
+  "alex_vitals": {
+   "path": "art/source/new_innsmouth_study_cine_2026-12-05/alex_vitals.png",
+   "sha256": "806aada7fbf005f343de8efe2ea33c911b010f0802ebdd4950f6f3f42a0717fa",
+   "matte": "alpha",
+   "ramp": [
+    76,
+    206
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "study_group_cast",
+   "atlas": "art/atlases/prototype/study_group_cast_atlas.webp",
+   "meta_id": "study_group_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "study",
+    "l5test"
+   ],
+   "notes": "Group-session participants and physicians.",
+   "characters": {
+    "participant_01": {
+     "height": 54,
+     "reference": [
+      "seat",
+      "hold"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "seat",
+       "source": "p01",
+       "rect": [
+        78,
+        15,
+        318,
+        521
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hold",
+       "source": "p01",
+       "rect": [
+        510,
+        18,
+        311,
+        518
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "drink",
+       "source": "p01",
+       "rect": [
+        993,
+        14,
+        317,
+        522
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dazed",
+       "source": "p01",
+       "rect": [
+        67,
+        542,
+        333,
+        474
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "slump",
+       "source": "p01",
+       "rect": [
+        506,
+        591,
+        375,
+        423
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "floor",
+       "source": "p01",
+       "rect": [
+        914,
+        831,
+        607,
+        179
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "seat"
+      ],
+      "seat": [
+       "seat"
+      ],
+      "hold": [
+       "hold"
+      ],
+      "drink": [
+       "hold",
+       "drink"
+      ],
+      "dazed": [
+       "dazed"
+      ],
+      "slump": [
+       "dazed",
+       "slump"
+      ],
+      "floor": [
+       "floor"
+      ]
+     },
+     "fps": {
+      "drink": 1.2,
+      "slump": 1.0
+     },
+     "hold_last": [
+      "drink",
+      "slump"
+     ],
+     "no_shadow": [
+      "floor"
+     ],
+     "seated": true,
+     "status": "integrated 2026-12-05"
+    },
+    "participant_02": {
+     "height": 54,
+     "reference": [
+      "seat",
+      "hold"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "seat",
+       "source": "p02",
+       "rect": [
+        98,
+        13,
+        267,
+        519
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hold",
+       "source": "p02",
+       "rect": [
+        531,
+        8,
+        266,
+        522
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "drink",
+       "source": "p02",
+       "rect": [
+        1011,
+        17,
+        274,
+        515
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dazed",
+       "source": "p02",
+       "rect": [
+        88,
+        545,
+        285,
+        469
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "slump",
+       "source": "p02",
+       "rect": [
+        481,
+        568,
+        354,
+        447
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "floor",
+       "source": "p02",
+       "rect": [
+        897,
+        847,
+        614,
+        155
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "seat"
+      ],
+      "seat": [
+       "seat"
+      ],
+      "hold": [
+       "hold"
+      ],
+      "drink": [
+       "hold",
+       "drink"
+      ],
+      "dazed": [
+       "dazed"
+      ],
+      "slump": [
+       "dazed",
+       "slump"
+      ],
+      "floor": [
+       "floor"
+      ]
+     },
+     "fps": {
+      "drink": 1.2,
+      "slump": 1.0
+     },
+     "hold_last": [
+      "drink",
+      "slump"
+     ],
+     "no_shadow": [
+      "floor"
+     ],
+     "seated": true,
+     "status": "integrated 2026-12-05"
+    },
+    "participant_06": {
+     "height": 51,
+     "reference": [
+      "seat",
+      "hold"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "seat",
+       "source": "p06",
+       "rect": [
+        111,
+        13,
+        272,
+        524
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hold",
+       "source": "p06",
+       "rect": [
+        531,
+        11,
+        274,
+        527
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "drink",
+       "source": "p06",
+       "rect": [
+        1019,
+        9,
+        282,
+        531
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dazed",
+       "source": "p06",
+       "rect": [
+        85,
+        540,
+        307,
+        475
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "slump",
+       "source": "p06",
+       "rect": [
+        501,
+        577,
+        364,
+        438
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "floor",
+       "source": "p06",
+       "rect": [
+        889,
+        835,
+        620,
+        177
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "seat"
+      ],
+      "seat": [
+       "seat"
+      ],
+      "hold": [
+       "hold"
+      ],
+      "drink": [
+       "hold",
+       "drink"
+      ],
+      "dazed": [
+       "dazed"
+      ],
+      "slump": [
+       "dazed",
+       "slump"
+      ],
+      "floor": [
+       "floor"
+      ]
+     },
+     "fps": {
+      "drink": 1.2,
+      "slump": 1.0
+     },
+     "hold_last": [
+      "drink",
+      "slump"
+     ],
+     "no_shadow": [
+      "floor"
+     ],
+     "seated": true,
+     "status": "integrated 2026-12-05"
+    },
+    "participant_10": {
+     "height": 46,
+     "reference": [
+      "seat",
+      "hold"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "seat",
+       "source": "p10",
+       "rect": [
+        152,
+        11,
+        316,
+        513
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hold",
+       "source": "p10",
+       "rect": [
+        592,
+        14,
+        304,
+        510
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "drink",
+       "source": "p10",
+       "rect": [
+        1045,
+        11,
+        318,
+        512
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dazed",
+       "source": "p10",
+       "rect": [
+        143,
+        533,
+        333,
+        489
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "slump",
+       "source": "p10",
+       "rect": [
+        592,
+        560,
+        330,
+        462
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "unconscious_seated",
+       "source": "p10",
+       "rect": [
+        1049,
+        574,
+        331,
+        448
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "seat"
+      ],
+      "seat": [
+       "seat"
+      ],
+      "hold": [
+       "hold"
+      ],
+      "drink": [
+       "hold",
+       "drink"
+      ],
+      "dazed": [
+       "dazed"
+      ],
+      "slump": [
+       "dazed",
+       "slump",
+       "unconscious_seated"
+      ],
+      "unconscious_seated": [
+       "unconscious_seated"
+      ]
+     },
+     "fps": {
+      "drink": 1.2,
+      "slump": 1.0
+     },
+     "hold_last": [
+      "drink",
+      "slump"
+     ],
+     "no_shadow": [
+      "floor"
+     ],
+     "seated": true,
+     "status": "integrated 2026-12-05"
+    }
+   }
+  },
+  {
+   "id": "study_physician_cast",
+   "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp",
+   "meta_id": "study_physician_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "study",
+    "l5test"
+   ],
+   "notes": "Interview physician (standing + seated) and attending physician.",
+   "characters": {
+    "interview_doctor": {
+     "height": 66,
+     "source_heights": {
+      "doc_seat": 50
+     },
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "doc_stand",
+       "rect": [
+        111,
+        8,
+        185,
+        678
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "doc_stand",
+       "rect": [
+        452,
+        9,
+        266,
+        677
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "listen",
+       "source": "doc_stand",
+       "rect": [
+        816,
+        10,
+        190,
+        676
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "read",
+       "source": "doc_stand",
+       "rect": [
+        101,
+        709,
+        210,
+        678
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "note",
+       "source": "doc_stand",
+       "rect": [
+        456,
+        709,
+        202,
+        678
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "gesture",
+       "source": "doc_stand",
+       "rect": [
+        806,
+        709,
+        279,
+        678
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "seat",
+       "source": "doc_seat",
+       "rect": [
+        124,
+        6,
+        312,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "question",
+       "source": "doc_seat",
+       "rect": [
+        581,
+        6,
+        319,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lean",
+       "source": "doc_seat",
+       "rect": [
+        1022,
+        12,
+        313,
+        493
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "seat_note",
+       "source": "doc_seat",
+       "rect": [
+        121,
+        515,
+        314,
+        500
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "observe",
+       "source": "doc_seat",
+       "rect": [
+        576,
+        516,
+        317,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "waiver_offer",
+       "source": "doc_seat",
+       "rect": [
+        1021,
+        511,
+        416,
+        504
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "listen",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk",
+       "gesture"
+      ],
+      "note": [
+       "read",
+       "note"
+      ],
+      "walk": [
+       "idle"
+      ],
+      "listen": [
+       "listen"
+      ],
+      "read": [
+       "read"
+      ],
+      "gesture": [
+       "gesture"
+      ],
+      "seat": [
+       "seat"
+      ],
+      "question": [
+       "question"
+      ],
+      "lean": [
+       "lean"
+      ],
+      "seat_note": [
+       "seat_note"
+      ],
+      "observe": [
+       "observe"
+      ],
+      "waiver_offer": [
+       "waiver_offer"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.5,
+      "note": 1.0
+     },
+     "hold_last": [
+      "note",
+      "waiver_offer"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05",
+     "notes": "Standing board for entrances; seated board for the interview. Walk: no walk cycle supplied (standing idle held while the scripted move plays)."
+    },
+    "attending_doctor": {
+     "height": 67,
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "attending",
+       "rect": [
+        41,
+        13,
+        233,
+        723
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "tablet_read",
+       "source": "attending",
+       "rect": [
+        374,
+        24,
+        240,
+        712
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "tablet_tap",
+       "source": "attending",
+       "rect": [
+        717,
+        24,
+        249,
+        712
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk",
+       "source": "attending",
+       "rect": [
+        26,
+        772,
+        262,
+        733
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "instruct",
+       "source": "attending",
+       "rect": [
+        356,
+        773,
+        341,
+        731
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "observe",
+       "source": "attending",
+       "rect": [
+        746,
+        772,
+        220,
+        732
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle",
+       "idle",
+       "tablet_read",
+       "idle"
+      ],
+      "talk": [
+       "talk",
+       "idle",
+       "talk",
+       "instruct"
+      ],
+      "tablet_read": [
+       "tablet_read"
+      ],
+      "tablet_tap": [
+       "tablet_read",
+       "tablet_tap"
+      ],
+      "instruct": [
+       "instruct"
+      ],
+      "observe": [
+       "observe"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.4,
+      "tablet_tap": 1.2
+     },
+     "hold_last": [
+      "instruct",
+      "observe"
+     ],
+     "restart_on_change": true,
+     "status": "integrated 2026-12-05"
+    }
+   }
+  },
+  {
+   "id": "study_hero_scene_cast",
+   "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp",
+   "meta_id": "study_hero_scene_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "study",
+    "l5test"
+   ],
+   "notes": "Additive hero scene poses (hero pose step); the hero master atlases and the existing evan_scene / alex_study poses are untouched.",
+   "characters": {
+    "evan_scene_b": {
+     "height": 53.5,
+     "reference": [
+      "interview_seat",
+      "vitals_seat"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "interview_seat",
+       "source": "evan_interview",
+       "rect": [
+        105,
+        6,
+        315,
+        498
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "interview_talk",
+       "source": "evan_interview",
+       "rect": [
+        585,
+        6,
+        328,
+        498
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "wrist_reveal",
+       "source": "evan_interview",
+       "rect": [
+        1081,
+        7,
+        323,
+        497
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "withdrawn",
+       "source": "evan_interview",
+       "rect": [
+        104,
+        515,
+        316,
+        500
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "waiver_accept",
+       "source": "evan_interview",
+       "rect": [
+        587,
+        517,
+        380,
+        498
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "waiver_sign",
+       "source": "evan_interview",
+       "rect": [
+        1085,
+        533,
+        312,
+        482
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_seat",
+       "source": "evan_lounge",
+       "rect": [
+        111,
+        7,
+        302,
+        497
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_recline",
+       "source": "evan_lounge",
+       "rect": [
+        570,
+        8,
+        354,
+        496
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_phone",
+       "source": "evan_lounge",
+       "rect": [
+        1077,
+        17,
+        305,
+        488
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_doorway",
+       "source": "evan_lounge",
+       "rect": [
+        123,
+        518,
+        302,
+        495
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_impatient",
+       "source": "evan_lounge",
+       "rect": [
+        596,
+        534,
+        303,
+        479
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "lounge_relieved",
+       "source": "evan_lounge",
+       "rect": [
+        1077,
+        514,
+        321,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "vitals_seat",
+       "source": "evan_vitals",
+       "rect": [
+        110,
+        8,
+        314,
+        495
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "offer_arm",
+       "source": "evan_vitals",
+       "rect": [
+        561,
+        7,
+        405,
+        496
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "cuff",
+       "source": "evan_vitals",
+       "rect": [
+        1062,
+        9,
+        367,
+        495
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "vitals_listen",
+       "source": "evan_vitals",
+       "rect": [
+        111,
+        516,
+        315,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "vitals_talk",
+       "source": "evan_vitals",
+       "rect": [
+        566,
+        516,
+        340,
+        500
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "amused",
+       "source": "evan_vitals",
+       "rect": [
+        1072,
+        515,
+        317,
+        501
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "interview_seat": [
+       "interview_seat"
+      ],
+      "interview_talk": [
+       "interview_talk"
+      ],
+      "wrist_reveal": [
+       "wrist_reveal"
+      ],
+      "withdrawn": [
+       "withdrawn"
+      ],
+      "waiver_accept": [
+       "waiver_accept"
+      ],
+      "waiver_sign": [
+       "waiver_sign"
+      ],
+      "lounge_seat": [
+       "lounge_seat"
+      ],
+      "lounge_recline": [
+       "lounge_recline"
+      ],
+      "lounge_phone": [
+       "lounge_phone"
+      ],
+      "lounge_doorway": [
+       "lounge_doorway"
+      ],
+      "lounge_impatient": [
+       "lounge_impatient"
+      ],
+      "lounge_relieved": [
+       "lounge_relieved"
+      ],
+      "vitals_seat": [
+       "vitals_seat"
+      ],
+      "offer_arm": [
+       "offer_arm"
+      ],
+      "cuff": [
+       "cuff"
+      ],
+      "vitals_listen": [
+       "vitals_listen"
+      ],
+      "vitals_talk": [
+       "vitals_talk"
+      ],
+      "amused": [
+       "amused"
+      ]
+     },
+     "no_shadow": [],
+     "seated": true,
+     "status": "integrated 2026-12-05",
+     "notes": "Seated poses (feet planted). The cuff is baked into \"cuff\"; vials/paper are baked in (no overlay props)."
+    },
+    "alex_scene_b": {
+     "height": 52,
+     "reference": [
+      "vitals_seat",
+      "neutral"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "vitals_seat",
+       "source": "alex_vitals",
+       "rect": [
+        123,
+        8,
+        303,
+        496
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "offer_wrist",
+       "source": "alex_vitals",
+       "rect": [
+        591,
+        8,
+        379,
+        497
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "pulse_ready",
+       "source": "alex_vitals",
+       "rect": [
+        1080,
+        8,
+        301,
+        497
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "joke",
+       "source": "alex_vitals",
+       "rect": [
+        115,
+        516,
+        329,
+        498
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "look_away",
+       "source": "alex_vitals",
+       "rect": [
+        601,
+        515,
+        323,
+        499
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "neutral",
+       "source": "alex_vitals",
+       "rect": [
+        1082,
+        517,
+        312,
+        497
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "vitals_seat": [
+       "vitals_seat"
+      ],
+      "offer_wrist": [
+       "offer_wrist"
+      ],
+      "pulse_ready": [
+       "pulse_ready"
+      ],
+      "joke": [
+       "joke"
+      ],
+      "look_away": [
+       "look_away"
+      ],
+      "neutral": [
+       "neutral"
+      ]
+     },
+     "seated": true,
+     "status": "integrated 2026-12-05",
+     "notes": "pulse_ready has Alex's own hand on his wrist: offer_wrist is used for the nurse's pulse check."
+    }
+   }
+  }
+ ]
+}

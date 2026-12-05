@@ -1,5 +1,7 @@
 # Level 5 (The Study) rooms, in engine px (Alex = 66) -> the level JSON, dialogues, NPC records and flags.
 # Usage: python tools/layout_level5.py
+# NOTE (2026-12-05): the level JSON has since been hand-tuned (painted rooms, cameras, lighting); this script no longer
+# reproduces it byte-for-byte. Diff before re-running it, and port deliberate changes both ways.
 # Owns content/levels/level5_the_study/ entirely (level + dialogue/), the Level 5 NPC records in content/npcs/ and the
 # l5_* entries in content/flags.json. The level JSON stays the master the build reads; this script is the convenient way
 # to re-tune geometry and re-issue the scene text. Design: design/levels/level5_the_study.md + design/levels/level5_handoff/.
@@ -339,31 +341,31 @@ tests = {"id": "testing_wing", "name": "Testing wing", "style": {"d": "kit", "gr
 
 # ================================================================ 8. group testing room + exposure (scripted)
 W, WALL, D = 480, 100, 92
-P = [("participant_01", 150, 18), ("participant_02", 196, 18), ("participant_03", 242, 18), ("participant_04", 288, 18), ("participant_05", 334, 18),
-     ("participant_06", 120, 50), ("participant_07", 340, 50),
-     ("participant_08", 380, 50), ("participant_09", 260, 82),
-     ("participant_10", 120, 82), ("participant_11", 166, 82)]
-TALKERS = {"participant_06": ("Young woman", "l5_group_woman"), "participant_01": ("Young man", "l5_group_nervous"), "participant_05": ("Student", "l5_group_student"),
-           "participant_10": ("Elderly man", "l5_group_elderly_man"), "participant_11": ("Elderly woman", "l5_group_elderly_woman")}
+# Six subjects (author-approved 2026-12-05, New_Innsmouth_Study_Cinematics handoff): participants 01, 02, 06, 10 + Evan and Alex.
+# 03, 04, 05, 07, 08, 09 and 11 are archived (art/source, level5_cast, content/npcs) for Book Two and must not come back here.
+P = [("participant_01", 150, 18), ("participant_02", 288, 18),
+     ("participant_06", 120, 50),
+     ("participant_10", 260, 82)]
+TALKERS = {"participant_06": ("Young woman", "l5_group_woman"), "participant_01": ("Young man", "l5_group_nervous"),
+           "participant_10": ("Elderly man", "l5_group_elderly_man")}   # l5_group_student (05) and l5_group_elderly_woman (11): library only
 EVAN_SEAT, ALEX_SEAT = (214, 50), (276, 50)
 WOMAN = "participant_06"                      # impatient young woman (provisional assignment)
-FLOOR_ORDER = ["participant_02", "participant_08", "participant_04", "participant_01", "participant_07", "participant_03", "participant_09", "participant_05"]
 def npc_anim(i, a): return {"npc_anim": {"id": i, "anim": a}}
 session = [
    {"set_flag": "l5_group_session_started"}, {"walk_to": at(*EVAN_SEAT)}, {"face": "right"}, {"pose": "study_seat"}, {"set_flag": "l5_group_seated"},
    {"wait": .6}, say("l5_group_admin"),
    *[npc_anim(i, "hold") for i, _, _ in P], npc_anim("alex", "vial_inspect"), {"pose": "study_hold"}, {"wait": 1.2},
-   *[x for i, _, _ in P for x in (npc_anim(i, "drink"), {"wait": .12})], npc_anim("alex", "vial_drink"), {"pose": "study_drink"}, {"wait": 1.8},
+   *[x for i, _, _ in P for x in (npc_anim(i, "drink"), {"wait": .12})], {"wait": round(.12 * (11 - len(P)), 2)}, npc_anim("alex", "vial_drink"), {"pose": "study_drink"}, {"wait": 1.8},
    *[npc_anim(i, "seat") for i, _, _ in P], npc_anim("alex", "vial_after"), {"pose": "study_seat"},
    # onset: pleasant haze, the room thinning, fleeting graphite geometry (Evan's viewpoint: shared + evan pools)
    {"perception": {"cue": "l5_onset"}}, {"wait": 1.6}, say("l5_group_onset_a"), {"perception": {"cue": "l5_vista"}}, {"wait": 1.6}, say("l5_group_onset_b"),
-   # weakness: voices indistinct; Evan reaches for the chair, misses, falls. Others go down over several beats
-   {"perception": {"cue": "l5_weakness"}}, say("l5_group_onset_c"), npc_anim(FLOOR_ORDER[0], "slump"), npc_anim("participant_10", "slump"),
-   {"pose": "study_weak"}, {"set_flag": "l5_evan_stood"}, {"wait": 1.2}, npc_anim(FLOOR_ORDER[0], "floor"), npc_anim(FLOOR_ORDER[1], "slump"), {"wait": .5},
-   {"pose": "study_fall"}, {"wait": 1.3}, npc_anim(FLOOR_ORDER[1], "floor"), npc_anim("participant_11", "slump"), npc_anim("alex", "slump"),
-   {"pose": "study_floor"}, {"wait": .7}, npc_anim(FLOOR_ORDER[2], "slump"), {"wait": .5}, npc_anim(FLOOR_ORDER[2], "floor"), npc_anim(FLOOR_ORDER[3], "floor"),
-   npc_anim("alex", "floor"), {"set_flag": "l5_alex_down"}, {"wait": .6}, npc_anim(FLOOR_ORDER[4], "slump"), npc_anim(FLOOR_ORDER[5], "floor"), {"wait": .5},
-   npc_anim(FLOOR_ORDER[4], "floor"), npc_anim(FLOOR_ORDER[6], "floor"), npc_anim(FLOOR_ORDER[7], "slump"), {"wait": .8}, npc_anim(FLOOR_ORDER[7], "floor"),
+   # weakness: 02 slumps then falls, 10 slumps to unconscious_seated (held, never the floor), 01 slumps then falls as Alex goes
+   # down; the waits of the seven removed subjects are kept so the beat timing is unchanged
+   {"perception": {"cue": "l5_weakness"}}, say("l5_group_onset_c"), npc_anim("participant_02", "slump"), npc_anim("participant_10", "slump"),
+   {"pose": "study_weak"}, {"set_flag": "l5_evan_stood"}, {"wait": 1.2}, npc_anim("participant_02", "floor"), {"wait": .5},
+   {"pose": "study_fall"}, {"wait": 1.3}, npc_anim("alex", "slump"),
+   {"pose": "study_floor"}, {"wait": .7}, npc_anim("participant_01", "slump"), {"wait": .5}, npc_anim("participant_01", "floor"),
+   npc_anim("alex", "floor"), {"set_flag": "l5_alex_down"}, {"wait": .6}, {"wait": .5}, {"wait": .8},
    npc_anim(WOMAN, "slump"), say("l5_group_collapse"),
    # intrusion: darkness, whispers, eyes/tendrils; the white-haired doctor bends over the trembling woman, she goes still
    {"perception": {"cue": "l5_intrusion"}}, {"wait": 1.0}, npc_anim("sadem_woman", "lean"), {"wait": 1.2},
@@ -391,7 +393,8 @@ group = {"id": "group_testing", "name": "Group testing room", "style": {"d": "ki
     "notes": "Draw Evan's independent chair behind the seated actor and keep it visible after he stands."},
    {**deco("alex_chair", "study_chair", ALEX_SEAT[0], ALEX_SEAT[1] - 2),
     "notes": "Alex's chair, always drawn: every Alex study frame is approved illustrated art without a chair (2026-12-04)"},
-   {**deco("alex_board", "skateboard_floor", ALEX_SEAT[0] + 26, ALEX_SEAT[1] + 4, atlas=AI), "notes": "Alex's board, set down beside his chair; stays his"}],
+   {**deco("alex_board", "skateboard_floor", ALEX_SEAT[0] + 26, ALEX_SEAT[1] + 4, atlas=AI), "notes": "Alex's board, set down beside his chair; stays his"},
+   *[{**deco(f"chair_{i[-2:]}", "study_chair", x - 7, z - 2), "notes": f"{i}'s chair, always drawn: the illustrated study_group_cast frames carry no chair"} for i, x, z in P]],
  "npcs": [
    *[npc(i, i, x, z, TALKERS.get(i, ("Participant",))[0], "right", anim="seat", **({"dialogue": TALKERS[i][1]} if i in TALKERS else {})) for i, x, z in P],
    npc("alex", "alex_study", ALEX_SEAT[0], ALEX_SEAT[1], "Alex", "right", anim="seat", anim_states=[{"if": F("l5_study_done"), "anim": "floor_still"}]),
@@ -405,7 +408,7 @@ group = {"id": "group_testing", "name": "Group testing room", "style": {"d": "ki
    {"id": "take_seat", "on": "interact", "once": True, "area": area(192, 40, 236, 60), "if": ALL(F("l5_group_entered"), NF("l5_study_done")),
     "effects": [{"script": session}], "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.'"}],
  "exits": [],
- "notes": f"Dialogue: {DLG_SRC.format('group_session')}. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."}
+ "notes": f"Dialogue: {DLG_SRC.format('group_session')}. Six subjects (Evan, Alex and participants 01, 02, 06, 10: three collapse to the floor, the elderly man loses consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only)."}
 
 PERC = {"ambient": True, "smoothing_s": .7, "cues": {
    "l5_onset": {"channels": {"haze": .4, "tint": .25, "vignette": .15, "muffle": .3}, "tint_color": "#a8b8d0", "attack_s": 3, "release_s": 2, "priority": 1, "scope": "script",
@@ -662,7 +665,7 @@ D = [
                              ("participant_01", "Young man", "l5_group_nervous", "You guys ever done one of these studies before?"),
                              ("participant_05", "Student", "l5_group_student", "Five thousand marks. That's practically my entire semester taken care of."),
                              ("participant_10", "Elderly man", "l5_group_elderly_man", "Very thorough, aren't they? I don't think my own doctor's ever asked me that many questions."),
-                             ("participant_11", "Elderly woman", "l5_group_elderly_woman", "They've all been very pleasant so far.")]],
+                             ("participant_11", "Elderly woman", "l5_group_elderly_woman", "They've all been very pleasant so far.")]],   # 05 / 11: library only
  dlg("l5_group_scarred_man", "Group room: the scarred man", SP, {
    "n0": {"speaker": "evan_thought", "lines": ["That guy doesn't look much like a doctor."], "next": "n1"},
    "n1": {"speaker": "narrator", "lines": ["*For an instant, Evan thinks he sees a faint red glow in the man's eyes.*"], "next": "n2",

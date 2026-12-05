@@ -153,11 +153,11 @@
   // ---------------------------------------------------------------- 8. group room
   ok('group room: arrival exchange, then the seat objective', rk === 'group_testing' && has('Alex: Nah. Just getting bored.') && S.flags.l5_group_entered && !S.run, rk);
   const parts = room.npcs.filter(n => /^participant_/.test(n.id));
-  ok('thirteen subjects (11 + Evan + Alex) and three observers', parts.length === 11 && room.npcs.some(n => n.id === 'alex') && ['attending_doctor', 'sadem_woman', 'xeras'].every(i => room.npcs.some(n => n.id === i)), parts.length);
+  ok('six subjects (participants 01, 02, 06, 10 + Evan + Alex; 2026-12-05) and three observers', parts.length === 4 && ['participant_01', 'participant_02', 'participant_06', 'participant_10'].every(i => parts.some(n => n.id === i)) && room.npcs.some(n => n.id === 'alex') && ['attending_doctor', 'sadem_woman', 'xeras'].every(i => room.npcs.some(n => n.id === i)), parts.length);
   ok('no identity spoilers in labels or dialogue', room.npcs.every(n => !/sadem|xeras/i.test(n.name)) && !said.some(s => /sadem|xeras/i.test(s)), room.npcs.map(n => n.name));
   ok('Evan\'s empty chair is shown before he sits', room.props.some(P => P.id === 'gr_evan_chair' && cond(P.cond)));
-  said.length = 0; for (const id of ['participant_06', 'participant_01', 'participant_05', 'participant_10', 'participant_11']) { talk(id); settle(); }
-  ok('optional participant lines (five)', said.length === 5 && has('Young woman: Been here for hours. They could at least give us something to eat.') && has('Elderly woman: They\'ve all been very pleasant so far.'), said);
+  said.length = 0; for (const id of ['participant_06', 'participant_01', 'participant_10']) { talk(id); settle(); }
+  ok('optional participant lines (three live speakers; student/elderly woman lines are library-only since 2026-12-05)', said.length === 3 && has('Young woman: Been here for hours. They could at least give us something to eat.') && has('Elderly man: Very thorough, aren\'t they? I don\'t think my own doctor\'s ever asked me that many questions.'), said);
   said.length = 0; talk('xeras'); let glowX = false; for (let i = 0; i < 400 && (dlg.length || S.run); i++) { tick(); glowX = glowX || PC.ents.some(e => e.kind === 'eye_glow' && e.npc === 'xeras'); } tick(2);
   ok('scarred man inspection: thoughts + actor-local glow; no name', has('Evan (thinking): That guy doesn\'t look much like a doctor.') && has('Evan (thinking): Must be the lighting.') && glowX, said);
   info.group_draw_ms = med(() => draw());
@@ -182,8 +182,8 @@
   ok('Evan: seated, drinks, weak, falls, floor', ['study_seat', 'study_drink', 'study_weak', 'study_fall', 'study_floor'].every(k => poses.has(k)), [...poses]);
   ok('the white-haired doctor\'s eye glow is actor-local', glow);
   { const an = id => { const n = room.npcs.find(q => q.id === id); return n && n.anim; };
-    const floor = parts.filter(n => an(n.id) === 'floor').length, seated = ['participant_10', 'participant_11'].filter(i => an(i) === 'slump').length;
-    ok('nine on the floor, two elderly slumped seated, Alex down; chairs revealed', floor === 9 && seated === 2 && an('alex') === 'floor' && S.flags.l5_evan_stood && S.flags.l5_alex_down, { floor, seated }); }
+    const floor = parts.filter(n => an(n.id) === 'floor').length, seated = ['participant_10'].filter(i => an(i) === 'slump').length;
+    ok('three on the floor (01, 02, 06), the elderly man unconscious seated, Alex down; chairs revealed', floor === 3 && seated === 1 && room.props.filter(P => /^gr_chair_/.test(P.id)).length === 4 && an('alex') === 'floor' && S.flags.l5_evan_stood && S.flags.l5_alex_down, { floor, seated }); }
 
   // ---------------------------------------------------------------- 9. reload from the pre-session checkpoint
   loadGame(); quiet(); said.length = 0; tick(30);

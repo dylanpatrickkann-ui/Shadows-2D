@@ -1,0 +1,123 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_phone",
+ "title": "cine op phone",
+ "room": "op_phone",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "effects": [
+    {
+     "phone": {
+      "quad": [
+       [
+        420.4,
+        55.5
+       ],
+       [
+        642.3,
+        53.2
+       ],
+       [
+        629.2,
+        430.7
+       ],
+       [
+        419.3,
+        430.7
+       ]
+      ],
+      "time": "07:01",
+      "contact": "Evan",
+      "messages": [
+       {
+        "from": "in",
+        "text": "You awake?",
+        "at": 0.6
+       },
+       {
+        "typing": "out",
+        "at": 1.8,
+        "until": 3.2
+       },
+       {
+        "from": "out",
+        "text": "unfortunately",
+        "at": 3.2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "hold": 4.6
+  }
+ ],
+ "outro": [],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_waiting",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_waiting"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Runtime phone UI inside the blank held-phone close-up: Evan 'You awake?', typing, Alex 'unfortunately' (lowercase). Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party."
+}

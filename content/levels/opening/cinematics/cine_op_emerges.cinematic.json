@@ -1,0 +1,83 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_emerges",
+ "title": "cine op emerges",
+ "room": "op_emerges",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.8
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_walk",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_walk"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "Painted composite: Alex emerges tugging his hoodie. Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_emerges"
+}

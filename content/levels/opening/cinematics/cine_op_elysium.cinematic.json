@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_op_elysium",
+ "title": "cine op elysium",
+ "room": "op_elysium",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 167.17,
+    "zoom": 1.06,
+    "move": 14,
+    "ease": "smooth"
+   }
+  }
+ ],
+ "outro": [
+  {
+   "hold": 1.2
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "go": {
+      "room": "op_fall",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    },
+    {
+     "cinematic": "cine_op_fall"
+    }
+   ]
+  }
+ ],
+ "skip_end": [
+  {
+   "phone": null
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "end_level": "prologue_party"
+  }
+ ],
+ "_notes": "BG-001: slow push; drifting smoke at the edges (the plate's own smoke stays static). Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party.",
+ "dialogue": "op_narr_elysium"
+}

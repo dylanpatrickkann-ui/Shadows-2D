@@ -2414,8 +2414,9 @@
      },
      "facing": "left",
      "dialogue": "l5_interview",
-     "anim": "idle",
-     "clip_below": 166.3873
+     "anim": "seat",
+     "clip_below": 166.3873,
+     "notes": "Seated behind the desk throughout the interview (study_physician_cast seated board, 2026-12-05)."
     }
    ],
    "triggers": [
@@ -2442,7 +2443,16 @@
          "wait": 0.5
         },
         {
+         "walk_to": {
+          "x": 98,
+          "y": 201
+         }
+        },
+        {
          "face": "right"
+        },
+        {
+         "pose": "interview_seat"
         },
         {
          "say": "l5_interview"
@@ -2774,7 +2784,40 @@
       {
        "script": [
         {
+         "walk_to": {
+          "x": 104.6,
+          "y": 194
+         }
+        },
+        {
+         "face": "right"
+        },
+        {
+         "pose": "lounge_seat"
+        },
+        {
          "say": "l5_lounge_sit"
+        },
+        {
+         "wait": 0.8
+        },
+        {
+         "pose": "lounge_recline"
+        },
+        {
+         "wait": 1.2
+        },
+        {
+         "pose": "lounge_phone"
+        },
+        {
+         "wait": 1.2
+        },
+        {
+         "pose": "lounge_impatient"
+        },
+        {
+         "wait": 0.8
         },
         {
          "fade": {
@@ -2789,6 +2832,9 @@
          "set_flag": "l5_alex_returned"
         },
         {
+         "pose": "lounge_relieved"
+        },
+        {
          "fade": {
           "to": 0,
           "duration": 0.8
@@ -2796,6 +2842,9 @@
         },
         {
          "wait": 0.4
+        },
+        {
+         "pose": null
         },
         {
          "say": "l5_lounge"
@@ -2812,7 +2861,7 @@
        ]
       }
      ],
-     "notes": "Empty chair: sit and wait (narrated; no seated pose) -> time transition -> Alex returns (mandatory exchange)."
+     "notes": "Sit and wait in the left armchair (evan_scene_b lounge poses, 2026-12-05: seat -> recline -> phone (a generic waiting gesture, no call) -> impatient) -> time transition -> relieved as Alex returns, then Evan stands for the mandatory exchange."
     },
     {
      "id": "staff_summons",
@@ -3185,7 +3234,26 @@
       "y": 206.0227
      },
      "facing": "right",
-     "dialogue": "l5_tests_alex"
+     "dialogue": "l5_tests_alex",
+     "if": {
+      "not_flag": "l5_vitals_alex_on_table"
+     },
+     "notes": "Hidden while alex_vitals sits on the exam table (vitals station, 2026-12-05)."
+    },
+    {
+     "id": "alex_vitals",
+     "character": "alex_scene_b",
+     "name": "Alex",
+     "pos": {
+      "x": 147,
+      "y": 191
+     },
+     "facing": "right",
+     "anim": "vitals_seat",
+     "if": {
+      "flag": "l5_vitals_alex_on_table"
+     },
+     "notes": "Alex on the exam table during the vitals check (study_hero_scene_cast). Scene-only: shown between nodes n7 and n15 of l5_station_vitals."
     }
    ],
    "triggers": [
@@ -3579,6 +3647,50 @@
      },
      "solid": false,
      "notes": "Alex's board, set down beside his chair; stays his"
+    },
+    {
+     "id": "gr_chair_01",
+     "sprite": "study_chair",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 129.2089,
+      "y": 191.9091
+     },
+     "solid": false,
+     "notes": "participant_01's chair, always drawn (stays after the collapse): the illustrated study_group_cast frames carry no chair (2026-12-05)."
+    },
+    {
+     "id": "gr_chair_02",
+     "sprite": "study_chair",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 279.721,
+      "y": 191.9091
+     },
+     "solid": false,
+     "notes": "participant_02's chair, always drawn (stays after the collapse): the illustrated study_group_cast frames carry no chair (2026-12-05)."
+    },
+    {
+     "id": "gr_chair_06",
+     "sprite": "study_chair",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 108.3687,
+      "y": 229.0
+     },
+     "solid": false,
+     "notes": "participant_06's chair, always drawn (stays after the collapse): the illustrated study_group_cast frames carry no chair (2026-12-05)."
+    },
+    {
+     "id": "gr_chair_10",
+     "sprite": "study_chair",
+     "atlas": "level5_kit_atlas",
+     "pos": {
+      "x": 277.4054,
+      "y": 270.7272
+     },
+     "solid": false,
+     "notes": "participant_10's chair, always drawn (stays after the collapse): the illustrated study_group_cast frames carry no chair (2026-12-05)."
     }
    ],
    "npcs": [
@@ -3599,45 +3711,12 @@
      "character": "participant_02",
      "name": "Participant",
      "pos": {
-      "x": 182.9301,
-      "y": 194.6364
-     },
-     "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_03",
-     "character": "participant_03",
-     "name": "Participant",
-     "pos": {
-      "x": 233.8727,
-      "y": 194.6364
-     },
-     "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_04",
-     "character": "participant_04",
-     "name": "Participant",
-     "pos": {
       "x": 282.4997,
       "y": 194.6364
      },
      "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_05",
-     "character": "participant_05",
-     "name": "Student",
-     "pos": {
-      "x": 331.1267,
-      "y": 194.6364
-     },
-     "facing": "right",
      "anim": "seat",
-     "dialogue": "l5_group_student"
+     "notes": "Moved to the former participant_04 seat (six-subject session, 2026-12-05)."
     },
     {
      "id": "participant_06",
@@ -3652,61 +3731,17 @@
      "dialogue": "l5_group_woman"
     },
     {
-     "id": "participant_07",
-     "character": "participant_07",
-     "name": "Participant",
-     "pos": {
-      "x": 294.0775,
-      "y": 231.7273
-     },
-     "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_08",
-     "character": "participant_08",
-     "name": "Participant",
-     "pos": {
-      "x": 354.2824,
-      "y": 231.7273
-     },
-     "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_09",
-     "character": "participant_09",
-     "name": "Participant",
+     "id": "participant_10",
+     "character": "participant_10",
+     "name": "Elderly man",
      "pos": {
       "x": 280.1841,
       "y": 273.4545
      },
      "facing": "right",
-     "anim": "seat"
-    },
-    {
-     "id": "participant_10",
-     "character": "participant_10",
-     "name": "Elderly man",
-     "pos": {
-      "x": 101.8851,
-      "y": 273.4545
-     },
-     "facing": "right",
      "anim": "seat",
-     "dialogue": "l5_group_elderly_man"
-    },
-    {
-     "id": "participant_11",
-     "character": "participant_11",
-     "name": "Elderly woman",
-     "pos": {
-      "x": 162.09,
-      "y": 273.4545
-     },
-     "facing": "right",
-     "anim": "seat",
-     "dialogue": "l5_group_elderly_woman"
+     "dialogue": "l5_group_elderly_man",
+     "notes": "Moved to the former participant_09 seat (six-subject session, 2026-12-05). Loses consciousness seated; never on the floor."
     },
     {
      "id": "alex",
@@ -3874,55 +3909,13 @@
         },
         {
          "npc_anim": {
-          "id": "participant_03",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_04",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_05",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
           "id": "participant_06",
           "anim": "hold"
          }
         },
         {
          "npc_anim": {
-          "id": "participant_07",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_08",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_09",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
           "id": "participant_10",
-          "anim": "hold"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_11",
           "anim": "hold"
          }
         },
@@ -3958,61 +3951,7 @@
         },
         {
          "npc_anim": {
-          "id": "participant_03",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
-          "id": "participant_04",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
-          "id": "participant_05",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
           "id": "participant_06",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
-          "id": "participant_07",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
-          "id": "participant_08",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
-        },
-        {
-         "npc_anim": {
-          "id": "participant_09",
           "anim": "drink"
          }
         },
@@ -4029,13 +3968,7 @@
          "wait": 0.12
         },
         {
-         "npc_anim": {
-          "id": "participant_11",
-          "anim": "drink"
-         }
-        },
-        {
-         "wait": 0.12
+         "wait": 0.84
         },
         {
          "npc_anim": {
@@ -4063,55 +3996,13 @@
         },
         {
          "npc_anim": {
-          "id": "participant_03",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_04",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_05",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
           "id": "participant_06",
           "anim": "seat"
          }
         },
         {
          "npc_anim": {
-          "id": "participant_07",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_08",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_09",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
           "id": "participant_10",
-          "anim": "seat"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_11",
           "anim": "seat"
          }
         },
@@ -4182,12 +4073,6 @@
          }
         },
         {
-         "npc_anim": {
-          "id": "participant_08",
-          "anim": "slump"
-         }
-        },
-        {
          "wait": 0.5
         },
         {
@@ -4195,18 +4080,6 @@
         },
         {
          "wait": 1.3
-        },
-        {
-         "npc_anim": {
-          "id": "participant_08",
-          "anim": "floor"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_11",
-          "anim": "slump"
-         }
         },
         {
          "npc_anim": {
@@ -4222,18 +4095,12 @@
         },
         {
          "npc_anim": {
-          "id": "participant_04",
+          "id": "participant_01",
           "anim": "slump"
          }
         },
         {
          "wait": 0.5
-        },
-        {
-         "npc_anim": {
-          "id": "participant_04",
-          "anim": "floor"
-         }
         },
         {
          "npc_anim": {
@@ -4254,46 +4121,10 @@
          "wait": 0.6
         },
         {
-         "npc_anim": {
-          "id": "participant_07",
-          "anim": "slump"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_03",
-          "anim": "floor"
-         }
-        },
-        {
          "wait": 0.5
         },
         {
-         "npc_anim": {
-          "id": "participant_07",
-          "anim": "floor"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_09",
-          "anim": "floor"
-         }
-        },
-        {
-         "npc_anim": {
-          "id": "participant_05",
-          "anim": "slump"
-         }
-        },
-        {
          "wait": 0.8
-        },
-        {
-         "npc_anim": {
-          "id": "participant_05",
-          "anim": "floor"
-         }
         },
         {
          "npc_anim": {
@@ -4394,11 +4225,11 @@
        ]
       }
      ],
-     "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.'"
+     "notes": "One-time mandatory linear scene. Presentation only: no Sanity, damage, item, reward or power. Ends once at 'Sleep.' Six subjects (2026-12-05, author-approved): participants 01, 02, 06, 10 + Evan and Alex. 02 slumps then falls at weakness, 10 slumps to unconscious_seated (held), 01 slumps then falls as Alex goes down, 06 slumps before the white-haired doctor leans and falls during the intrusion. Beat timing unchanged (waits of the removed actors kept)."
     }
    ],
    "exits": [],
-   "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Thirteen participants (Evan, Alex, eleven others: nine collapse to the floor, two elderly lose consciousness seated) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only).",
+   "notes": "Dialogue: design/dialogues/level5_the_study_group_session.md. Six subjects (Evan, Alex and participants 01, 02, 06, 10: three collapse to the floor, the elderly man loses consciousness seated; author-approved reduction 2026-12-05) and three observers (attending doctor, white-haired doctor, scarred man; internal ids only).",
    "painted": {
     "image": "art/rooms/study/group_testing.webp",
     "top": 71.7727,

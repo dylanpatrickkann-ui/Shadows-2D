@@ -36,21 +36,60 @@
    "lines": [
     "*Evan sits across from the doctor. She reviews his information and smiles pleasantly.*"
    ],
-   "next": "q1"
+   "next": "q1",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "q1": {
    "speaker": "interview_doctor",
    "lines": [
     "Before we begin, I'd like to ask you a few questions about your history with ichor."
    ],
-   "next": "q1b"
+   "next": "q1b",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "q1b": {
    "speaker": "evan",
    "lines": [
     "Sure."
    ],
-   "next": "q1c"
+   "next": "q1c",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "q1c": {
    "speaker": "interview_doctor",
@@ -70,6 +109,19 @@
      "text": "It depends. Sometimes it helps me concentrate. Sometimes I just want to stop thinking.",
      "next": "c1"
     }
+   ],
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
    ]
   },
   "a1": {
@@ -77,49 +129,140 @@
    "lines": [
     "And how do you feel on days when you don't take it?"
    ],
-   "next": "a2"
+   "next": "a2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "a2": {
    "speaker": "evan",
    "lines": [
     "Not great."
    ],
-   "next": "conv"
+   "next": "conv",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "b1": {
    "speaker": "interview_doctor",
    "lines": [
     "I'm not suggesting otherwise. We're interested in your experience with the substance."
    ],
-   "next": "b2"
+   "next": "b2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "b2": {
    "speaker": "evan",
    "lines": [
     "Right."
    ],
-   "next": "conv"
+   "next": "conv",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "c1": {
    "speaker": "interview_doctor",
    "lines": [
     "Would you describe that second effect as particularly desirable?"
    ],
-   "next": "c2"
+   "next": "c2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "c2": {
    "speaker": "evan",
    "lines": [
     "Sometimes."
    ],
-   "next": "conv"
+   "next": "conv",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "conv": {
    "speaker": "interview_doctor",
    "lines": [
     "I see."
    ],
-   "next": "conv2"
+   "next": "conv2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "conv2": {
    "speaker": "narrator",
@@ -131,7 +274,7 @@
     {
      "npc_anim": {
       "id": "interview_doctor",
-      "anim": "note"
+      "anim": "seat_note"
      }
     }
    ],
@@ -145,9 +288,14 @@
    "next": "q2b",
    "effects": [
     {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
      "npc_anim": {
       "id": "interview_doctor",
-      "anim": "idle"
+      "anim": "question"
      }
     }
    ]
@@ -170,6 +318,19 @@
      "text": "*Say nothing.*",
      "next": "f1"
     }
+   ],
+   "effects": [
+    {
+     "anim": {
+      "name": "withdrawn"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "observe"
+     }
+    }
    ]
   },
   "d1": {
@@ -177,28 +338,80 @@
    "lines": [
     "*He struggles to find the words.*"
    ],
-   "next": "wrist"
+   "next": "wrist",
+   "effects": [
+    {
+     "anim": {
+      "name": "withdrawn"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "observe"
+     }
+    }
+   ]
   },
   "e1": {
    "speaker": "interview_doctor",
    "lines": [
     "We need an accurate medical history to conduct the study."
    ],
-   "next": "e2"
+   "next": "e2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "e2": {
    "speaker": "evan",
    "lines": [
     "Okay."
    ],
-   "next": "wrist"
+   "next": "wrist",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "f1": {
    "speaker": "narrator",
    "lines": [
     "*Evan looks down at his wrist.*"
    ],
-   "next": "wrist"
+   "next": "wrist",
+   "effects": [
+    {
+     "anim": {
+      "name": "withdrawn"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "observe"
+     }
+    }
+   ]
   },
   "wrist": {
    "speaker": "narrator",
@@ -207,9 +420,14 @@
    ],
    "effects": [
     {
+     "anim": {
+      "name": "wrist_reveal"
+     }
+    },
+    {
      "npc_anim": {
       "id": "interview_doctor",
-      "anim": "note"
+      "anim": "seat_note"
      }
     }
    ],
@@ -223,9 +441,14 @@
    "next": "cas1",
    "effects": [
     {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
      "npc_anim": {
       "id": "interview_doctor",
-      "anim": "idle"
+      "anim": "seat"
      }
     }
    ]
@@ -235,28 +458,80 @@
    "lines": [
     "Your mother was Cassandra Brewer, correct?"
    ],
-   "next": "cas2"
+   "next": "cas2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "cas2": {
    "speaker": "evan",
    "lines": [
     "This is supposed to be anonymous."
    ],
-   "next": "cas3"
+   "next": "cas3",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "cas3": {
    "speaker": "interview_doctor",
    "lines": [
     "Everything is confidential, I assure you. She was a medic, lost in the Fall, correct?"
    ],
-   "next": "cas4"
+   "next": "cas4",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "cas4": {
    "speaker": "evan",
    "lines": [
     "Yeah, thanks for the reminder. I got a question. What are we doing for the study?"
    ],
-   "next": "w1"
+   "next": "w1",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_talk"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "w1": {
    "speaker": "interview_doctor",
@@ -264,7 +539,20 @@
     "We want to study the effects of the ichor on subjects in real-time, so we'll medically administer dosages for you.",
     "And we'll be monitoring your physical and psychological responses. Please just sign this waiver."
    ],
-   "next": "w2"
+   "next": "w2",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "question"
+     }
+    }
+   ]
   },
   "w2": {
    "speaker": "narrator",
@@ -280,6 +568,19 @@
      "text": "*Sign the waiver.*",
      "next": "sign"
     }
+   ],
+   "effects": [
+    {
+     "anim": {
+      "name": "waiver_accept"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "waiver_offer"
+     }
+    }
    ]
   },
   "read": {
@@ -292,6 +593,13 @@
      "text": "*Sign the waiver.*",
      "next": "sign"
     }
+   ],
+   "effects": [
+    {
+     "anim": {
+      "name": "waiver_accept"
+     }
+    }
    ]
   },
   "sign": {
@@ -299,14 +607,40 @@
    "lines": [
     "*Evan signs and passes the clipboard back.*"
    ],
-   "next": "thanks"
+   "next": "thanks",
+   "effects": [
+    {
+     "anim": {
+      "name": "waiver_sign"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "thanks": {
    "speaker": "interview_doctor",
    "lines": [
     "Excellent. Thank you."
    ],
-   "next": "out"
+   "next": "out",
+   "effects": [
+    {
+     "anim": {
+      "name": "interview_seat"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "interview_doctor",
+      "anim": "seat"
+     }
+    }
+   ]
   },
   "out": {
    "speaker": "narrator",
@@ -336,6 +670,9 @@
        "wait": 0.7
       },
       {
+       "pose": null
+      },
+      {
        "go": {
         "room": "research_lounge",
         "spawn": "from_interview"
@@ -352,5 +689,5 @@
    ]
   }
  },
- "notes": "Source: design/dialogues/level5_the_study_interview.md (authoritative; edit there, then re-run tools/layout_level5.py). Choices change only Evan's manner of answering and converge (no flags, stats, Sanity or relationships). Spoken choices are shown once as Evan's line (target nodes never repeat them). Waiver inspection is optional; signing is the single required action."
+ "notes": "Source: design/dialogues/level5_the_study_interview.md (authoritative; edit there, then re-run tools/layout_level5.py). Choices change only Evan's manner of answering and converge (no flags, stats, Sanity or relationships). Spoken choices are shown once as Evan's line (target nodes never repeat them). Waiver inspection is optional; signing is the single required action. Art cues (Study cinematics handoff 2026-12-05, CUES.md): Evan sits in the painted chair (evan_scene_b interview poses) and the doctor stays seated behind the desk (interview_doctor seated board: seat / question / seat_note / observe / waiver_offer; the standing note/idle cues became their seated equivalents). Lines, choices and flags unchanged; the hero pose is cleared on black before the lounge."
 }

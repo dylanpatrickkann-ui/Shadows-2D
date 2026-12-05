@@ -1,0 +1,965 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_military",
+ "density": 6,
+ "library": "art/sheets/haven_military",
+ "_notes": "Haven military cast (Haven_Tim_Military_Art_Handoff 2026-12-05): officer, enlisted guard, red-eyed guard, black long-coat warlock uniform, mechanical soldier. Library casts for Book One/Two; no Book One room places them yet (lazy_levels empty). Heights are proposals relative to Evan 68 (author review).",
+ "sources": {
+  "officer": {
+   "path": "art/source/haven_tim_military_2026-12-05/military/officer.png",
+   "sha256": "f51822692790eaf6a1099ca1aa87fc48ef9a57cf3eebcd1f76f962b738544ae3",
+   "matte": "alpha",
+   "ramp": [
+    113,
+    235
+   ]
+  },
+  "enlisted": {
+   "path": "art/source/haven_tim_military_2026-12-05/military/enlisted_guard.png",
+   "sha256": "f3b5bf1822697e207d77a4f55389f86e37981d16dd3d8ac31af22bd3010fd7f5",
+   "matte": "alpha",
+   "ramp": [
+    105,
+    235
+   ]
+  },
+  "red_eyed": {
+   "path": "art/source/haven_tim_military_2026-12-05/military/red_eyed_guard.png",
+   "sha256": "fd8bfcea833636927a57d6dd90f2b296ad7d1ebbd240cbc27f3b0c4fd2b281f1",
+   "matte": "alpha",
+   "ramp": [
+    107,
+    235
+   ]
+  },
+  "warlock_coat": {
+   "path": "art/source/haven_tim_military_2026-12-05/military/warlock_long_coat.png",
+   "sha256": "32e58e13c30145b387ad86044e4bce03db3914acb461fbf5741eebd1e0edfc14",
+   "matte": "backdrop"
+  },
+  "mech_walk": {
+   "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/walk.png",
+   "sha256": "073d3863992a7c11a4caecab9750eb70aebff905f5af6a85c2d4851ab97b474b",
+   "matte": "alpha",
+   "ramp": [
+    66,
+    196
+   ]
+  },
+  "mech_raise": {
+   "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/raise_rifle.png",
+   "sha256": "c2ded42e7c793c4977efef05496949483d9af3172eeb054d23afaf1157a67817",
+   "matte": "alpha",
+   "ramp": [
+    51,
+    181
+   ]
+  },
+  "mech_block": {
+   "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/intercept_block.png",
+   "sha256": "6b0de2ec7b72a1d9caf0780130518a6f461059319fa18d9355657a1b3c66c839",
+   "matte": "alpha",
+   "ramp": [
+    88,
+    218
+   ]
+  },
+  "mech_mauled": {
+   "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/mauled_arm.png",
+   "sha256": "f8c83da4f7802ff21c73845d2ef5ba87da41c3256cff30e1ea7167b8caf4e046",
+   "matte": "backdrop"
+  }
+ },
+ "casts": [
+  {
+   "id": "haven_military_cast",
+   "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp",
+   "meta_id": "haven_military_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Human military pose sets.",
+   "characters": {
+    "haven_officer": {
+     "height": 70,
+     "reference": [
+      "attention",
+      "rest"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "attention",
+       "source": "officer",
+       "rect": [
+        101,
+        8,
+        215,
+        641
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "look_up",
+       "source": "officer",
+       "rect": [
+        499,
+        8,
+        215,
+        641
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hands_behind_back",
+       "source": "officer",
+       "rect": [
+        896,
+        8,
+        215,
+        641
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "speak",
+       "source": "officer",
+       "rect": [
+        81,
+        664,
+        235,
+        639
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "gesture",
+       "source": "officer",
+       "rect": [
+        455,
+        664,
+        363,
+        638
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "rest",
+       "source": "officer",
+       "rect": [
+        898,
+        664,
+        220,
+        637
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "attention",
+       "attention",
+       "attention",
+       "rest"
+      ],
+      "talk": [
+       "speak",
+       "attention"
+      ],
+      "attention": [
+       "attention"
+      ],
+      "look_up": [
+       "look_up"
+      ],
+      "hands_behind_back": [
+       "hands_behind_back"
+      ],
+      "speak": [
+       "speak"
+      ],
+      "gesture": [
+       "gesture"
+      ],
+      "rest": [
+       "rest"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.4
+     },
+     "status": "library 2026-12-05",
+     "no_mirror": false,
+     "notes": "Pose set, not locomotion. Bronze bracer on the anatomical LEFT arm: mirroring swaps it (author review before mirrored use). Generic uniform; not bound to Mays/Rainoc/Case or Xeras's aide."
+    },
+    "haven_enlisted_guard": {
+     "height": 71,
+     "reference": [
+      "attention",
+      "rest"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "attention",
+       "source": "enlisted",
+       "rect": [
+        107,
+        5,
+        202,
+        631
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "alert",
+       "source": "enlisted",
+       "rect": [
+        498,
+        5,
+        206,
+        631
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hands_behind_back",
+       "source": "enlisted",
+       "rect": [
+        885,
+        5,
+        206,
+        632
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "speak",
+       "source": "enlisted",
+       "rect": [
+        97,
+        664,
+        215,
+        629
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "halt",
+       "source": "enlisted",
+       "rect": [
+        459,
+        664,
+        304,
+        630
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "rest",
+       "source": "enlisted",
+       "rect": [
+        891,
+        664,
+        206,
+        630
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "attention",
+       "attention",
+       "attention",
+       "rest"
+      ],
+      "talk": [
+       "speak",
+       "attention"
+      ],
+      "attention": [
+       "attention"
+      ],
+      "alert": [
+       "alert"
+      ],
+      "hands_behind_back": [
+       "hands_behind_back"
+      ],
+      "speak": [
+       "speak"
+      ],
+      "halt": [
+       "halt"
+      ],
+      "rest": [
+       "rest"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.4
+     },
+     "status": "library 2026-12-05",
+     "no_mirror": false,
+     "notes": "Pose set, not locomotion. Bronze bracer on the anatomical LEFT arm: mirroring swaps it (author review before mirrored use). Generic uniform; not bound to Mays/Rainoc/Case or Xeras's aide."
+    },
+    "haven_red_eyed_guard": {
+     "height": 71,
+     "reference": [
+      "attention",
+      "rest"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "attention",
+       "source": "red_eyed",
+       "rect": [
+        94,
+        8,
+        195,
+        628
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "look_up",
+       "source": "red_eyed",
+       "rect": [
+        472,
+        8,
+        197,
+        628
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "alert_lean",
+       "source": "red_eyed",
+       "rect": [
+        848,
+        39,
+        230,
+        597
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "speak",
+       "source": "red_eyed",
+       "rect": [
+        74,
+        658,
+        228,
+        636
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "halt",
+       "source": "red_eyed",
+       "rect": [
+        453,
+        661,
+        307,
+        633
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "rest",
+       "source": "red_eyed",
+       "rect": [
+        861,
+        658,
+        215,
+        636
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "attention",
+       "attention",
+       "attention",
+       "rest"
+      ],
+      "talk": [
+       "speak",
+       "attention"
+      ],
+      "attention": [
+       "attention"
+      ],
+      "look_up": [
+       "look_up"
+      ],
+      "alert_lean": [
+       "alert_lean"
+      ],
+      "speak": [
+       "speak"
+      ],
+      "halt": [
+       "halt"
+      ],
+      "rest": [
+       "rest"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.4
+     },
+     "status": "library 2026-12-05",
+     "no_mirror": false,
+     "notes": "Pose set, not locomotion. Bronze bracer on the anatomical LEFT arm: mirroring swaps it (author review before mirrored use). Generic uniform; not bound to Mays/Rainoc/Case or Xeras's aide."
+    },
+    "haven_warlock_coat": {
+     "height": 70,
+     "reference": [
+      "attention",
+      "rest"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "attention",
+       "source": "warlock_coat",
+       "rect": [
+        93,
+        5,
+        217,
+        649
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "hands_behind_back",
+       "source": "warlock_coat",
+       "rect": [
+        497,
+        5,
+        220,
+        649
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "alternate_idle",
+       "source": "warlock_coat",
+       "rect": [
+        912,
+        5,
+        211,
+        649
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "speak",
+       "source": "warlock_coat",
+       "rect": [
+        73,
+        662,
+        232,
+        646
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "halt",
+       "source": "warlock_coat",
+       "rect": [
+        492,
+        661,
+        334,
+        646
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "rest",
+       "source": "warlock_coat",
+       "rect": [
+        920,
+        661,
+        208,
+        647
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "attention",
+       "attention",
+       "attention",
+       "rest"
+      ],
+      "talk": [
+       "speak",
+       "attention"
+      ],
+      "attention": [
+       "attention"
+      ],
+      "hands_behind_back": [
+       "hands_behind_back"
+      ],
+      "alternate_idle": [
+       "alternate_idle"
+      ],
+      "speak": [
+       "speak"
+      ],
+      "halt": [
+       "halt"
+      ],
+      "rest": [
+       "rest"
+      ]
+     },
+     "fps": {
+      "idle": 0.6,
+      "talk": 1.4
+     },
+     "status": "library 2026-12-05",
+     "no_mirror": false,
+     "notes": "Pose set, not locomotion. Bronze bracer on the anatomical LEFT arm: mirroring swaps it (author review before mirrored use). Generic uniform; not bound to Mays/Rainoc/Case or Xeras's aide."
+    }
+   }
+  },
+  {
+   "id": "haven_mech_soldier_cast",
+   "atlas": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp",
+   "meta_id": "haven_mech_soldier_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Military construct (skeletal chassis, cyan optics).",
+   "characters": {
+    "haven_mech_soldier": {
+     "height": 74,
+     "reference": [
+      "raise0",
+      "block_ready"
+     ],
+     "anchor": "base_feet",
+     "match": {
+      "mech_walk": [
+       "mech_raise",
+       0.98
+      ],
+      "mech_block": [
+       "mech_raise",
+       1.0
+      ],
+      "mech_mauled": [
+       "mech_raise",
+       1.0
+      ]
+     },
+     "frames": [
+      {
+       "name": "walk0",
+       "source": "mech_walk",
+       "rect": [
+        193,
+        10,
+        237,
+        477
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "mech_walk",
+       "rect": [
+        650,
+        11,
+        252,
+        473
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "mech_walk",
+       "rect": [
+        1078,
+        10,
+        322,
+        476
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "mech_walk",
+       "rect": [
+        141,
+        521,
+        295,
+        486
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "mech_walk",
+       "rect": [
+        649,
+        518,
+        253,
+        487
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "mech_walk",
+       "rect": [
+        1135,
+        520,
+        239,
+        484
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "raise0",
+       "source": "mech_raise",
+       "rect": [
+        158,
+        12,
+        216,
+        481
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "raise1",
+       "source": "mech_raise",
+       "rect": [
+        642,
+        12,
+        236,
+        481
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "raise2",
+       "source": "mech_raise",
+       "rect": [
+        1140,
+        12,
+        256,
+        481
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "raise3",
+       "source": "mech_raise",
+       "rect": [
+        151,
+        525,
+        268,
+        480
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "raise4",
+       "source": "mech_raise",
+       "rect": [
+        641,
+        526,
+        267,
+        479
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "aim_hold",
+       "source": "mech_raise",
+       "rect": [
+        1153,
+        526,
+        275,
+        479
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "block_ready",
+       "source": "mech_block",
+       "rect": [
+        142,
+        11,
+        252,
+        488
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "intercept_step",
+       "source": "mech_block",
+       "rect": [
+        568,
+        39,
+        391,
+        450
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "plant",
+       "source": "mech_block",
+       "rect": [
+        1060,
+        51,
+        382,
+        443
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "raise_block",
+       "source": "mech_block",
+       "rect": [
+        92,
+        532,
+        346,
+        473
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "braced_block",
+       "source": "mech_block",
+       "rect": [
+        562,
+        559,
+        387,
+        443
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "block_recover",
+       "source": "mech_block",
+       "rect": [
+        1103,
+        528,
+        301,
+        476
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mauled_impact",
+       "source": "mech_mauled",
+       "rect": [
+        137,
+        10,
+        327,
+        487
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mauled_stumble",
+       "source": "mech_mauled",
+       "rect": [
+        594,
+        26,
+        280,
+        467
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "damaged_stance",
+       "source": "mech_mauled",
+       "rect": [
+        1056,
+        16,
+        303,
+        477
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "regain_balance",
+       "source": "mech_mauled",
+       "rect": [
+        132,
+        518,
+        259,
+        491
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "damaged_idle",
+       "source": "mech_mauled",
+       "rect": [
+        645,
+        507,
+        212,
+        504
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "damaged_step",
+       "source": "mech_mauled",
+       "rect": [
+        1064,
+        524,
+        292,
+        485
+       ],
+       "keep": "all",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "raise": [
+       "raise0",
+       "raise1",
+       "raise2",
+       "raise3",
+       "raise4",
+       "aim_hold"
+      ],
+      "aim_hold": [
+       "aim_hold"
+      ],
+      "block": [
+       "block_ready",
+       "intercept_step",
+       "plant",
+       "raise_block",
+       "braced_block"
+      ],
+      "block_hold": [
+       "braced_block"
+      ],
+      "block_recover": [
+       "block_recover"
+      ],
+      "mauled": [
+       "mauled_impact",
+       "mauled_stumble",
+       "damaged_stance",
+       "regain_balance"
+      ],
+      "damaged_idle": [
+       "damaged_idle"
+      ],
+      "damaged_step": [
+       "damaged_idle",
+       "damaged_step"
+      ],
+      "idle": [
+       "raise0"
+      ]
+     },
+     "fps": {
+      "walk": 6,
+      "raise": 8,
+      "block": 9,
+      "mauled": 6,
+      "damaged_step": 2
+     },
+     "hold_last": [
+      "raise",
+      "block",
+      "mauled"
+     ],
+     "status": "library 2026-12-05",
+     "notes": "NPC-001. No firing, muzzle flash or destruction frames supplied (none fabricated). Walk loop order unverified by the author; damaged-arm is a stance, not a damaged walk cycle."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# City of Shadows — Opening cinematic art handoff
+
+21 author-approved source images. Preserve the originals. This is a source-art handoff, not a runtime atlas or tested implementation. The final morning walk replaces both previous walk versions; Evan is 19, clean-shaven, with a softer youthful face. The other Evan shots were approved separately before this correction; check continuity against the final walk and the approved Evan reference. Do not invent new story beats or alter the playable prologue.
+
+## Canonical sequence
+Follow `design/general_design_notes.md`, Opening cinematic — approved direction (2026-11-30). Proposed implementation: slow pans, understated parallax and small animated details; narration and text rendered separately, not baked into plates.
+
+1. BG-001 — Elysium before the fall. “Fifteen years ago, the Great War brought an end to Elysium.” Add subtle distant drifting smoke and small light animation. Existing smoke in plate is static; avoid doubling it visibly.
+2. BG-002 — same skyline destroyed. “Its towers fell. Its people scattered. The Empire declared its victory.” Animate district lights extinguishing with registered masks, fly dragons at different depths, and add smoke/fire overlays. Baked dragons/banners remain in plate; avoid obvious duplicate motion; inpaint only if needed. The lion standard is the approved visual motif in these images.
+3. BG-003 — Imperial hall. “And in the years that followed, victory became certainty.” Captured machinery and celebrating nobles. Subtle candle flicker and optional banner sway. Nobles are baked into the plate; independent crowd silhouettes are not supplied.
+4. BG-004 — Haven. “But Elysium’s survivors had built a refuge. Hidden beyond the Empire’s reach, Haven waited.” Use dusk sky, distant cloud strips, isolated city, middle/foreground cloud strips. Start concealed, reveal a few cyan lights, then silhouette. The full composition is a reference/fallback, not the backplate for a second city.
+5. BG-005 — Project corridor. “They studied. They rebuilt. And where others had forbidden inquiry, they continued.” Push in toward observation window. Keep patient still and obscured; mask second shadow behind glass near bed. Replace monitor display with perspective-mapped overlay states. Animate red fluid in existing tubes using masked shader/overlay. “They would be ready for the next war.” One last irregular pulse; cut to black and match its sound to Alex’s alarm. No explicit creature reveal.
+6. Alex bedroom closeup: overlay reaching arm, align blanket edge and clock top, silence alarm on contact. Phone closeup: use runtime UI text on screen, Evan: “You awake?” Alex: “unfortunately”. Keep spelling and case. 
+7. Evan waits outside; Alex emerges tugging hoodie. Evan: “You said you were ready.” Alex: “I am ready. Look at me. Dressed and everything.” These are approved painted composites, not separable character animations; use cuts, gentle camera motion, or existing approved sprite assets for additional movement. 
+8. Final morning walk composite: use the younger clean-shaven Evan version. Shift focus toward kiosk, map poster into blank screen. “PAID RESEARCH PARTICIPANTS WANTED”. The poster includes a decorative science graphic; institutional emblem remains pending and must not be treated as canonical. Leave or mask the graphic if it conflicts with later emblem design. Preserve the existing transition into `prologue_party`; exact time transition remains an authoring decision. 
+
+## Sheet extraction
+All grid values are columns × rows, reading order. Inspect actual bounds before slicing; not all generated boards have equal content sizes. Preserve pivots across animation, do not independently scale each pose. Alpha quality varies: check actual channel, remove baked checker/white background or stray pixels and halos where present; smoke, clouds and shadow need soft alpha rather than hard character-style alpha. Do not destroy pale smoke or fire highlights during cleanup. Use 1920×1088 target canvas (960×544 logical); supplied plates are original generation dimensions, not all native 1920×1088. Scale to cover with minimal crop, or pad/extend for panning as needed; avoid distorting aspect ratio. 
+
+- Dragon: six flight frames, left-facing; use mirrored copies if needed. Anchor body center, not wing tips.
+- Smoke/fire: row 1 small/medium/large rising plumes; row 2 light/medium/heavy drifting banks; row 3 small/medium/large flames. Independent assets, not nine sequential frames. Animate via motion/opacity or separate procedural flicker.
+- Cloud: three wide strips from distant wisps to foreground banks. Crop rows manually if needed; loop or crossfade with overlap; no claim of seamless texture.
+- Shadow: six rising/fading frames; anchor base, use low opacity; remove any white halo if distracting.
+- Monitor: frames 1–2 ordinary, 3 double pulse, 4 impossible geometric pattern, 5 irregular spike, 6 fading noise. Cut after irregular pulse as scripted; frame 6 optional. Perspective fit to visible screen, not entire medical unit.
+- Banner: six sway frames, anchor rod/finials.
+- Alarm reach: six reach/tap/retract poses; align blanket edge and clock, mask overlap. Final contact is frame 4. Use a clean empty frame before/after.
+
+## Remaining compositing and validation
+District lights-off masks, candle and small light animations, red tube flow, crowd motion/silhouettes if required, poster and phone screen perspective transforms, and audio cues are implementation work. The decorative poster emblem is not yet canonical. Several approved composites have baked people and effects; do not claim they are clean multilayer plates. The original user approved these images individually, but has not reviewed the implementation. Verify at 2×, test skip and transition to party, and update TRACKER.csv only for actual completion. No push or integration has been performed by this handoff.

@@ -6,7 +6,9 @@
 
 Manifest (shadows2d.board_atlas/1)
   "sources": {key: {"path", "sha256", "matte", "ramp", "grid": [cols, rows]}}   boards are immutable (hash checked)
-      matte  "magenta"  soft key of a flat magenta backing (alpha from the magenta excess, backing unmixed, despill)
+      matte  "backdrop" RGB board on a baked light checkerboard / near-white (or "dark": true, near-black) backdrop:
+                        flat backdrop regions (border-connected and large enclosed holes) removed, soft unmixed rim
+         "magenta"  soft key of a flat magenta backing (alpha from the magenta excess, backing unmixed, despill)
              "alpha"    RGBA board: stored alpha remapped by "ramp" [lo, hi] (drops background haze, keeps soft edges)
              "white_fx" RGB board on a baked near-white backdrop (no real alpha): emissive art (fire, sparks, Aether) is
                         unmixed from white; with "steam": true the region is filled and feathered so pale steam keeps
@@ -82,25 +84,56 @@ def matte_alpha(px, ramp=(40, 200)):
     return rgb, alpha
 
 
-def matte_white_fx(px, steam=False):
+def checker_model(px):
+    """Per-pixel backdrop luminance of a baked checkerboard: period, phase and the two tones fitted on the visible
+    backdrop (bright, unsaturated, flat). A uniform near-white backdrop comes out as a constant map."""
+    g = px[..., :3].astype(np.float32).mean(-1)
+    sat = px[..., :3].max(-1).astype(np.float32) - px[..., :3].min(-1)
+    bgl = (sat < 12) & (g > 222)
+    ys, xs = np.nonzero(bgl)
+    if len(ys) < 500:
+        return np.full(g.shape, 252.0, np.float32)
+    sel = np.random.default_rng(0).choice(len(ys), min(len(ys), 60000), replace=False)
+    ys, xs, gv = ys[sel], xs[sel], g[ys[sel], xs[sel]]
+    lo, hi = np.percentile(gv, 10), np.percentile(gv, 90)
+    best = (np.abs(gv - np.median(gv)).mean(), None)
+    if hi - lo > 6:
+        for P in range(4, 49):
+            for ox in range(0, P, max(1, P // 8)):
+                for oy in range(0, P, max(1, P // 8)):
+                    par = (((xs + ox) // P) + ((ys + oy) // P)) % 2
+                    t0, t1 = np.median(gv[par == 0]), np.median(gv[par == 1])
+                    err = np.abs(gv - np.where(par == 0, t0, t1)).mean()
+                    if err < best[0]:
+                        best = (err, (P, ox, oy, t0, t1))
+    H, W = g.shape
+    if best[1] is None:
+        return np.full(g.shape, float(np.median(gv)), np.float32)
+    P, ox, oy, t0, t1 = best[1]
+    yy, xx = np.mgrid[0:H, 0:W]
+    return np.where((((xx + ox) // P) + ((yy + oy) // P)) % 2 == 0, t0, t1).astype(np.float32)
+
+
+def matte_white_fx(px, steam=False, checker=False):
     """Art on a baked near-white backdrop (Steamworks effects board, values 247-255 with faint noise).
     Emissive: for each pixel the smallest alpha that explains it as a colour over white, a = max_c (W - O_c) / W,
     colour unmixed F = W - (W - O) / a. Saturated fire, sparks and Aether cores come out opaque with their own colour;
     their glow falls off to transparent. Steam is pale grey on white, so its interior would vanish under that model:
     the steam region (anything measurably darker than the backdrop, closed and hole-filled) is feathered into a soft
     body alpha (0.82 max) and its own shading kept as colour."""
+    W = checker_model(px)[..., None] if checker else 252.0
     px = px[..., :3].astype(np.float32)
-    W = 252.0
     d = np.clip(W - px, 0, None)
-    a_em = np.clip(d.max(-1) / W, 0, 1)
+    a_em = np.clip(d.max(-1) / (W[..., 0] if checker else W), 0, 1)
     a_em = np.clip((a_em - 0.035) / 0.965, 0, 1)                 # backdrop noise (+-5) is not art
     if steam:
-        dark = (W - px.mean(-1)) > 9
+        Wl = W[..., 0] if checker else W
+        dark = (Wl - px.mean(-1)) > 9
         reg = ndi.binary_closing(dark, iterations=6)
         reg = ndi.binary_fill_holes(reg)
         reg = ndi.binary_opening(reg, iterations=2)
         body = ndi.gaussian_filter(reg.astype(np.float32), 5) * 0.82
-        shade = np.clip((W - px.mean(-1)) / 120, 0, 1)
+        shade = np.clip((Wl - px.mean(-1)) / 120, 0, 1)
         alpha = np.clip(np.maximum(body * (0.55 + 0.45 * shade) + shade * .35, a_em * 0), 0, 1)
         alpha[~ndi.binary_dilation(reg, iterations=8)] = 0
         rgb = np.clip(px * 0.98, 0, 255)                          # steam keeps its own pale shading
@@ -112,14 +145,70 @@ def matte_white_fx(px, steam=False):
     return np.clip(rgb, 0, 255), a_em
 
 
+def matte_backdrop(px, dark=False, flat_std=3.0, min_area=300, feather=1.6, light_min=222):
+    """RGB board on a baked backdrop: a near-white / light-grey checkerboard (most 2026-12-05 boards) or, with dark=True,
+    a near-black matte. Background = backdrop-coloured pixels that are locally flat (painted whites carry texture),
+    grown from the border AND from enclosed holes large enough to be real gaps (between an arm and the body).
+    The boundary is soft: alpha from a short distance feather, colour unmixed from the local backdrop colour, so
+    antialiased outlines keep their weight without a white (or black) fringe."""
+    px = px[..., :3].astype(np.float32)
+    mx, mn = px.max(-1), px.min(-1)
+    like = (mx < 26) if dark else ((mx - mn < 14) & (mn > light_min))
+    g = px.mean(-1)
+    std = np.sqrt(np.clip(ndi.uniform_filter(g * g, 3) - ndi.uniform_filter(g, 3) ** 2, 0, None))
+    flat = like & (std < flat_std) | (like & ndi.binary_erosion(like, iterations=1))
+    lab, n = ndi.label(like)
+    if n:
+        area = ndi.sum(np.ones_like(g), lab, range(1, n + 1))
+        flatfrac = ndi.mean(flat.astype(np.float32), lab, range(1, n + 1))
+        border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+        ok = [i + 1 for i in range(n) if (i + 1 in border and area[i] > 30) or (area[i] >= min_area and flatfrac[i] > .6)]
+        bg = np.isin(lab, ok)
+        # small enclosed gaps (between curls, fingers, straps): only when flat, the exact backdrop tones seen on the
+        # border, and close to the silhouette. Painted whites (eyes, coats, paper) are shaded or off the palette.
+        if bg.any():
+            tones = np.unique(np.round(g[bg] / 2) * 2)
+            cnt = np.array([(np.round(g[bg] / 2) * 2 == t).sum() for t in tones])
+            tones = tones[cnt > cnt.sum() * .02]
+            near_bg = ndi.distance_transform_edt(~bg) < 70
+            mean_g = ndi.mean(g, lab, range(1, n + 1))
+            sd_g = ndi.standard_deviation(g, lab, range(1, n + 1))
+            com = ndi.labeled_comprehension(near_bg, lab, range(1, n + 1), np.mean, float, 0)
+            small = [i + 1 for i in range(n) if i + 1 not in ok and area[i] >= 4 and flatfrac[i] > .7 and sd_g[i] < 4
+                     and com[i] > .5 and (np.abs(tones - mean_g[i]).min() if len(tones) else 99) < 4]
+            bg |= np.isin(lab, small)
+    else:
+        bg = np.zeros(like.shape, bool)
+    bg = ndi.binary_opening(bg, iterations=1) | (bg & ndi.binary_erosion(bg, iterations=2))
+    dist = ndi.distance_transform_edt(~bg)                      # px from the backdrop, inside the subject
+    alpha = np.clip(dist / feather, 0, 1)
+    # rim (<= rim px): strand and fringe pixels are a mix of the backdrop and the nearby subject colour; alpha by colour
+    # between the local backdrop luminance and the darkest subject luminance nearby (hair against the checker)
+    rim = (dist > 0) & (dist <= 3)
+    if rim.any() and not dark:
+        Bl = g if not bg.any() else g[tuple(ndi.distance_transform_edt(~bg, return_indices=True)[1])]
+        S_ = ndi.grey_erosion(np.where(bg, 255, g), size=7)
+        ac = np.clip((Bl - g) / np.maximum(Bl - S_, 12), 0, 1)
+        alpha = np.where(rim & (g > S_ + 8), np.minimum(alpha, np.maximum(ac, .0)), alpha)
+    # local backdrop colour (nearest backdrop pixel) for unmixing the soft rim
+    _, (iy, ix) = ndi.distance_transform_edt(~bg, return_indices=True)
+    B = px[iy, ix] if bg.any() else np.full_like(px, 0 if dark else 250)
+    a = np.maximum(alpha, 1e-3)[..., None]
+    rgb = np.where(alpha[..., None] < 1, (px - (1 - a) * B) / a, px)
+    alpha[alpha < .05] = 0
+    return np.clip(rgb, 0, 255), alpha
+
+
 def apply_matte(sub, S):
     m = S['matte']
     if m == 'magenta':
         return matte_magenta(sub)
     if m == 'alpha':
         return matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
+    if m == 'backdrop':
+        return matte_backdrop(sub, S.get('dark', False), S.get('flat_std', 3.0), S.get('min_area', 300), S.get('feather', 1.6), S.get('light_min', 222))
     if m == 'white_fx':
-        return matte_white_fx(sub, S.get('steam', False))
+        return matte_white_fx(sub, S.get('steam', False), S.get('checker', False))
     if m == 'none':                      # opaque painted plate (panorama): kept whole
         return sub[..., :3].astype(np.float32), np.ones(sub.shape[:2], np.float32)
     raise SystemExit(f'unknown matte {m}')
@@ -166,6 +255,11 @@ class Board:
         # "keep" or an explicit erase box (board coordinates)
         for ex, ey, ew, eh in erase:
             alpha[max(0, ey - y0):max(0, ey + eh - y0), max(0, ex - x0):max(0, ex + ew - x0)] = 0
+        if keep == 'canvas':                     # animation frame: keep the exact reviewed rect (fixed canvas, no jitter)
+            bx0, by0, bx1, by1 = x - x0, y - y0, x - x0 + w, y - y0 + h
+            rgb = rgb * (alpha[..., None] > 0)
+            rgba = np.dstack([rgb, alpha * 255])[by0:by1, bx0:bx1]
+            return Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), 'RGBA'), [int(x), int(y), int(w), int(h)]
         alpha = isolate(alpha, keep)
         ys, xs = np.nonzero(alpha > 0)
         if not len(ys):

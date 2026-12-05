@@ -45,7 +45,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playO">New game (opening)</button><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
 <button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
@@ -257,7 +257,7 @@ function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
-if(META.tim)NSH.tim=loadAtlas(META.tim,'@asset:art/atlases/prototype/tim_atlas.png');
+// Tim: illustrated cast arkham_tim (LAZY_CASTS, 2026-12-05); the x3 stand-in tim_atlas.png is retired.
 if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png');
 if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png');
 if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png');
@@ -288,8 +288,20 @@ const LAZY_CASTS={
   skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.webp',
   skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.webp',
   steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.webp',
-  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.webp'};
+  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.webp',
+  // 2026-12-05 handoffs
+  arkham_tim:'@asset:art/atlases/prototype/arkham_tim_atlas.webp',
+  medical_staff_cast:'@asset:art/atlases/prototype/medical_staff_cast_atlas.webp',
+  study_group_cast:'@asset:art/atlases/prototype/study_group_cast_atlas.webp',
+  study_physician_cast:'@asset:art/atlases/prototype/study_physician_cast_atlas.webp',
+  study_hero_scene_cast:'@asset:art/atlases/prototype/study_hero_scene_cast_atlas.webp',
+  haven_military_cast:'@asset:art/atlases/prototype/haven_military_cast_atlas.webp',
+  haven_mech_soldier_cast:'@asset:art/atlases/prototype/haven_mech_soldier_cast_atlas.webp'};
 const CASTSET={};
+// A redrawn character can keep its previous look under an alias for actors that only borrowed the cell (2026-12-05: the
+// Level 6 guards and employee keep the legacy receptionist while the receptionist herself uses medical_staff_cast).
+const LEGACY_ALIAS={receptionist:'receptionist_legacy'};
+for(const c in LEGACY_ALIAS)if(META[c]&&NSH[c]){META[LEGACY_ALIAS[c]]=META[c];NSH[LEGACY_ALIAS[c]]=NSH[c]}
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
 // A cast's frames are cut on first use and released with its level (AM, scope "level"); rooms that show a cast character
@@ -1476,7 +1488,7 @@ function buildLevel(L,opt){const rooms={};
   for(const r of L.rooms){const st={...(ROOMSTYLE[r.id]||{d:'res',grid:[0,0]}),...(((opt||{}).style||{})[r.id]||{})};
     if(r.style)Object.assign(st,r.style,((opt||{}).style||{})[r.id]||{});
     const R={id:r.id,name:r.name,d:st.d,grid:st.grid,dis:r.disabled||null,skate:r.skate||null,w:Math.round(jx(r.size.w)),jw:r.size.w,blocks:[],props:[],npcs:[],things:(r.interactions||[]).map(buildInteraction),spawns:{},introDialogue:r.intro_dialogue,
-      env:(()=>{const bg=r.background||[],sk=bg.find(b=>HENV.frames[b.sprite]&&HENV.frames[b.sprite].role==='sky'),fc=bg.find(b=>HENV.facades[b.sprite]),fl=r.floor&&HENV.floors[r.floor.tile]?r.floor.tile:null;return fc?{sky:sk&&sk.sprite,par:sk?sk.parallax:.25,facade:fc.sprite,floor:fl,grade:r.grade||null}:null})(),exits:r.exits||[],triggers:(r.triggers||[]).map(t=>({...t,fired:false,inside:false})),encounters:(r.encounters||[]).map(e=>({...e})),enemies:[],cam:r.camera,camCfg:roomCam(r),painting:roomPainting(r.painted)};
+      env:(()=>{const bg=r.background||[],sk=bg.find(b=>HENV.frames[b.sprite]&&HENV.frames[b.sprite].role==='sky'),fc=bg.find(b=>HENV.facades[b.sprite]),fl=r.floor&&HENV.floors[r.floor.tile]?r.floor.tile:null;const sl=bg.find(b=>b.skyline&&HENV.frames[b.sprite]);return fc?{sky:sk&&sk.sprite,par:sk?sk.parallax:.25,skyline:sl?{f:sl.sprite,s:sl.scale??1,dy:sl.dy??0}:null,facade:fc.sprite,floor:fl,grade:r.grade||null}:null})(),exits:r.exits||[],triggers:(r.triggers||[]).map(t=>({...t,fired:false,inside:false})),encounters:(r.encounters||[]).map(e=>({...e})),enemies:[],cam:r.camera,camCfg:roomCam(r),painting:roomPainting(r.painted)};
     const fl=r.floor||{},padding=fl.walk_padding==null?null:jx(fl.walk_padding);
     R.floorY=[FT+jz(fl.top??FY0),FT+jz(fl.bottom??FY0+150)];
     if(fl.top!=null&&fl.bottom!=null&&(padding!==null||fl.top!==FY0||fl.bottom!==FY0+150)){
@@ -2547,6 +2559,9 @@ const L5DLG={};
 // Interlude I: The Blue Rose (cinematic) and Level 6: Infiltration (opening slice). Masters content/levels/<id>/ (layout: tools/layout_level6.py)
 const INT1={};
 const INT1DLG={};
+// Opening reel (new game -> prologue_party). Master content/levels/opening/ (layout: tools/layout_opening.py)
+const OPEN={};
+const OPENDLG={};
 const AWAKE={};
 const AWAKEDLG={};
 const BAY={};
@@ -2554,7 +2569,7 @@ const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's
 const L6={};
 const L6DLG={};
 const ITEMS={};
-const DLGS={...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
+const DLGS={...OPENDLG,...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
@@ -2577,6 +2592,9 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
   else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
+  else if(k==='hero_place'){p.x=jx(v.x);p.z=jz(v.y);p.y=0;p.vx=p.vz=p.vy=0;if(v.face)p.face=v.face==='left'?-1:1;if('pose' in v)p.pose=v.pose?{n:v.pose,t:0}:null}   // instant staging inside a conversation (scripts wait for dialogue)
+  else if(k==='phone'){S.phone=v?{...v,t0:t}:null}   // runtime phone UI over a close-up plate (haven_phone_ui; text is never baked)
+  else if(k==='closeup'){const c=typeof v==='string'?{sprite:v}:v;S.closeup=c&&c.sprite?{...c,at:ENTERING,t0:t}:null}   // readable inspection art over the scene while its dialogue node shows
   else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
@@ -2624,7 +2642,7 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
       const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
       p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
       p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)break}
-    else if(k==='pose'){p.pose={n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // once: stop on the last frame; live: keeps animating during dialogue
+    else if(k==='pose'){p.pose=v==null?null:{n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // {pose:null}: back to the gameplay pose   // once: stop on the last frame; live: keeps animating during dialogue
     else if(k==='face'){const f=v==='left'?-1:1;if(HERO==='alex'&&f!==p.face&&p.on&&!p.board)p.turnFx={t0:t,to:f};p.face=f}   // Alex: standing turn (visual)
     else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
     else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)break}
@@ -2658,6 +2676,7 @@ function scriptCameraReveal(Q,v){
 // (room change, reload, level reset) restores the room and never applies "end". Nothing here is saved.
 const CINE_SKIP_HOLD=.6;
 function startCine(id){thawFreeze('cinematic');const J=CINE[id];
+  if(J&&S.run&&!S.cine&&!S.cineQ){S.cineQ=id;return true}   // requested from a script (e.g. after a 'go'): starts when the script ends
   if(!J||S.cine||S.run||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
   const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:0,lbOn:J.letterbox!==false,
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
@@ -2746,7 +2765,7 @@ function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;
   if(rk===C.room)snapCam();
   runEffects(J_end(C));
   if(S.finishAfter&&!dlg.length&&!S.cine)finish()}
-const J_end=C=>C.J.end||[];
+const J_end=C=>(C.skipping&&C.J.skip_end)||C.J.end||[];   // skip_end: what a skip does instead (e.g. the opening reel skips to the prologue)
 // cinematic pose frames: {atlas, frames, fps, once, anchor:[x,y] frame px (default the atlas feet anchor), density
 // (art px per world px; 1 = gameplay scale), offset:[dx, up] JSON px, mirror (frame art faces left), booth (drawn through the booth seating)}.
 function cinePoseFrame(a){const C=S.cine,P=a&&a.pose&&C&&C.J.poses&&C.J.poses[a.pose];if(!P)return null;
@@ -2934,6 +2953,17 @@ const HSKP={};const HSKK={};const HSTK={};const HSTF={};
 for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.webp'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.webp'],
   ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.webp'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
+// 2026-12-05 handoffs (tools/build_board_atlas.py): haven_weathered_kit (im:17, worn floors, mailboxes, intercom, signpost, fog
+// skyline), arkham_story_kit (im:18, story-gated graffiti + Study flyer), haven_items_kit (im:19, personal items + inventory art),
+// haven_engineering_kit (im:20, Emera's equipment), haven_vfx (im:21, shared explosion/smoke/electric/arcane/welding/light FX),
+// haven_phone_ui (im:22, phone UI components; text drawn at run time), opening_fx (im:23) and opening_backdrops (im:24).
+// Level-scoped: an atlas is fetched only when a frame of it is first drawn or a room lists it in its needs.
+const HHW={};const HARK={};const HITM={};const HENG={};const HVFX={};const HPUI={};const HOPF={};const HOPB={};
+for(const[k,src]of[['haven_weathered_kit','@asset:art/atlases/prototype/haven_weathered_kit_atlas.webp'],['arkham_story_kit','@asset:art/atlases/prototype/arkham_story_kit_atlas.webp'],
+  ['haven_items_kit','@asset:art/atlases/prototype/haven_items_kit_atlas.webp'],['haven_engineering_kit','@asset:art/atlases/prototype/haven_engineering_kit_atlas.webp'],
+  ['haven_vfx','@asset:art/atlases/prototype/haven_vfx_atlas.webp'],['haven_phone_ui','@asset:art/atlases/prototype/haven_phone_ui_atlas.webp'],
+  ['opening_fx','@asset:art/atlases/prototype/opening_fx_atlas.webp'],['opening_backdrops','@asset:art/atlases/prototype/opening_backdrops_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HHW,HARK,HITM,HENG,HVFX,HPUI,HOPF,HOPB])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -2945,6 +2975,9 @@ function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   g.drawImage(ENVIMG()[f.im||0],f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
+// a kit frame drawn at s x its logical size (smooth resampling; used where a recipe gives a size, e.g. wall decals)
+function hBlitS(g,n,x,y,s){const f=HF(n);if(!f)return;const r=f.res||1,sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,Math.round(x),Math.round(y),f.w*s,f.h*s);g.imageSmoothingEnabled=sm}
 function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
 // 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
 function hTileXY(g,n,x0,y0,x1,y1){const f=HF(n);if(!f)return;for(let y=y1-f.h;y>y0-f.h;y-=f.h){const s=Math.max(0,y0-y);for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,s,Math.min(f.w,x1-x),f.h-s,x,y+s)}}
@@ -3007,8 +3040,12 @@ const PGR={};
 function hGrade(c,G){if(!G)return c;const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const g=o.getContext('2d');
   g.filter=`saturate(${G.saturate??1}) brightness(${G.brightness??1})`;g.drawImage(c,0,0);g.filter='none';
   if(G.tint&&G.tint_alpha){g.globalAlpha=G.tint_alpha;g.globalCompositeOperation='source-atop';g.fillStyle=G.tint;g.fillRect(0,0,o.width,o.height);g.globalCompositeOperation='source-over';g.globalAlpha=1}return o}
-// code-drawn wall decals until their art exists (Level 3 notice wall)
+// wall decals (Level 3 notice wall): the illustrated arkham_story_kit frames (2026-12-05) when present, with the hand of
+// the hooded figure at x + 48u as before; the code-drawn versions remain only as a fallback.
 function hDecal(g,d){const x=d.x,b=FT-4,h=d.h||110,u=h/110;
+  const art=HF(d.f||('ark_'+d.kind));
+  if(art&&d.kind==='graffiti_hooded'){const s=104*u/art.h;hBlitS(g,d.f||'ark_graffiti_hooded',x+53*u-art.w*s,b-art.h*s,s);return}
+  if(art&&d.kind==='study_flyer'){const s=38*u/art.h;g.save();g.translate(x+48*u,b-70*u);g.rotate(-.06);hBlitS(g,d.f||'ark_study_flyer',-art.w*s/2,-art.h*s/2,s);g.restore();return}
   if(d.kind==='graffiti_hooded'){g.save();g.fillStyle='#141217';g.strokeStyle='#141217';g.lineCap='round';
     // featherlike tendrils sweeping up and back from the shoulders
     for(let i=0;i<8;i++){const a=-2.95+i*.2,len=(38+(i%3)*12)*u,sx=x-10*u,sy=b-(64-i*2)*u,ex=sx+Math.cos(a)*len,ey=sy+Math.sin(a)*len;
@@ -3041,6 +3078,8 @@ function hEnvBg(k){const R=ROOMS[k],w=Math.max(RW2(R),W)/* rooms narrower than t
   return o}
 function hSky(k){const R=ROOMS[k],f=HF(R.env.sky),c=document.createElement('canvas');c.width=W+Math.ceil((RW2(R)-W)*R.env.par)+4;c.height=FT;const g=c.getContext('2d');
   hPart(g,R.env.sky,0,0,Math.min(f.w,c.width),Math.min(f.h,FT),0,0);if(c.width>f.w)hPart(g,R.env.sky,0,0,c.width-f.w,Math.min(f.h,FT),f.w,0);
+  // optional skyline plate on the sky's horizon (background entry with "skyline": true; same parallax as the sky), tiled
+  const SL=R.env.skyline,sf=SL&&HF(SL.f);if(sf){const w=sf.w*SL.s,h=sf.h*SL.s;for(let x=0;x<c.width;x+=w)hBlitS(g,SL.f,x,FT-h+SL.dy,SL.s)}
   const G=R.env.grade;if(!G)return c;const o=hGrade(c,G),go=o.getContext('2d');
   if(G.fog){const fg=go.createLinearGradient(0,FT*.25,0,FT);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,G.fog_color||'#c9d0d6');go.globalAlpha=G.fog;go.fillStyle=fg;go.fillRect(0,0,o.width,FT);go.globalAlpha=1}
   return o}
@@ -3475,6 +3514,7 @@ LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSK
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
+LEVELS.opening={cine:OPEN.player?.hud===false,freshNext:true,rooms:buildLevel(OPEN),goal:OPEN.player?.start_room,start:OPEN.player?.start_room,spawn:OPEN.player?.start_spawn,goalText:null,title:OPEN.title,dis:OPEN.player?.disabled,party:OPEN.player?.party,hero:OPEN.player?.hero,end:OPEN.end||null};
 LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
 LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
 for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
@@ -3485,7 +3525,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3581,7 +3621,8 @@ function go(o){
 }
 const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
-function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];if(nd.do)nd.do();
+let ENTERING=null;   // the dialogue node whose effects are running (closeup binds to it)
+function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];ENTERING=[id,n];try{if(nd.do)nd.do()}finally{ENTERING=null}
   const lines=(nd.s||[]).map((l,i)=>({...(Array.isArray(l)?{who:l[0],s:fmt(l[1]),pc:l[2],pe:l[3]}:{who:tr.who,s:fmt(l)}),tree:id,node:n,li:i+1}));
   if(!lines.length)lines.push({who:'',s:'...'});const last=lines[lines.length-1];
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
@@ -4654,6 +4695,7 @@ function step(dt){
   if(picking)pressed.use=false;
   if(pressed.inv&&!S.run){menuOpen();pressed={};return}
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
+  if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
@@ -4961,7 +5003,8 @@ function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=fr
   return P.n+(hold?Math.min(i,c-1):i%c)}
 function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
   const SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
-  {const HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
+  {let HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];
+   if(p.pose&&!fr&&META[HERO+'_scene_b']?.anims?.[p.pose.n]){HK=HERO+'_scene_b';HS=META[HK];fr=HS.anims[p.pose.n]}   // second scene cast (Study cinematics 2026-12-05: interview, lounge, vitals)   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
   const PC=frameCount(SS,'push'),RC=frameCount(SS,'ride'),look=HERO==='alex'?heroLook():{};
@@ -5244,7 +5287,8 @@ menuTab({id:'inventory',label:'Inventory',order:40,
         out.push({label:i.name+((i.qty||1)>1?' ×'+i.qty:''),right:own?'on '+mName(own):(it&&it.price_marks?it.price_marks+' m':''),hint:fx_?'E use':'',pick:fx_?()=>useItem(i.id):null,
           detail:D=>{mText(i.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mText(lab.replace(/s$/,''),D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});
             let y=mWrap(i.desc||(it&&it.description)||'',D.x,D.y+72,D.w)+8;if(own){mText('Equipped by '+mName(own)+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:MC.acc});y+=24}
-            if(!fx_&&it&&it.kind==='key')mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint})}})}}
+            if(!fx_&&it&&it.kind==='key'){mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});y+=24}
+            const art=it&&it.icon&&HF(it.icon);if(art){const room_=D.y+D.h-y-12,s=Math.min(D.w*.8/art.w,room_/art.h,4);if(s>0.3)hBlitS(ctx,it.icon,D.x+(D.w-art.w*s)/2,y+8+(room_-art.h*s)/2,s)}}})}}
     return out}});
 
 function abilityLine(a){const c=a.cost||{},b=[];if(c.sanity)b.push(c.sanity+' Sanity');if(c.mana)b.push(c.mana+' Mana');
@@ -5292,7 +5336,41 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
+  if(S.phone)drawPhone(S.phone);
+  if(S.closeup)drawCloseup();
   if(dlg.length&&!(S.cine&&S.cine.block))drawDialogue()}
+// phone effect (UI-001 Haven phone, 2026-12-05): {quad: [[x,y]x4] logical screen px of the inner glass (TL, TR, BR, BL),
+// time, contact, messages: [{from: "in"|"out", text, at: s}, {typing: "in"|"out", at, until}]}. Drawn into a rectangle
+// and mapped onto the glass with an affine fit (TL/TR/BL), clipped to the quad. Deep teal glass, gold incoming / cyan
+// outgoing bubbles (3-slice from the kit), cream text; all text is runtime.
+function drawPhone(P){const q=P.quad;if(!q)return;const W0=300,H0=540,el=t-P.t0,g=ctx;
+  g.save();g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)g.lineTo(q[i][0],q[i][1]);g.closePath();g.clip();
+  g.transform((q[1][0]-q[0][0])/W0,(q[1][1]-q[0][1])/W0,(q[3][0]-q[0][0])/H0,(q[3][1]-q[0][1])/H0,q[0][0],q[0][1]);
+  const bg=g.createLinearGradient(0,0,0,H0);bg.addColorStop(0,'#0f3b3d');bg.addColorStop(1,'#0a2a2d');g.fillStyle=bg;g.fillRect(0,0,W0,H0);
+  g.fillStyle='rgba(120,230,230,.06)';for(let y=0;y<H0;y+=4)g.fillRect(0,y,W0,1);
+  g.fillStyle='#f2e6c8';g.font='600 18px Barlow, sans-serif';g.textAlign='left';g.fillText(P.time||'07:00',16,28);
+  const sg=HF('ui_signal'),bt=HF('ui_battery');if(sg)hBlitS(g,'ui_signal',W0-92,12,22/sg.h);if(bt)hBlitS(g,'ui_battery',W0-56,14,18/bt.h);
+  g.fillStyle='rgba(212,170,90,.55)';g.fillRect(12,44,W0-24,1.5);
+  g.fillStyle='#f2e6c8';g.font='700 22px Oswald, sans-serif';g.textAlign='center';g.fillText(P.contact||'',W0/2,78);
+  let y=110;g.font='20px Barlow, sans-serif';
+  for(const m of P.messages||[]){if(el<(m.at||0)||(m.until!=null&&el>=m.until))continue;const a=Math.min(1,(el-(m.at||0))/.25),side=m.typing||m.from,out=side==='out';
+    g.globalAlpha=a;
+    if(m.typing){const f=HF('ui_typing_indicator');if(f){const s=40/f.h,x=out?W0-14-f.w*s:14;hBlitS(g,'ui_typing_indicator',x,y,s)}y+=52;g.globalAlpha=1;continue}
+    const n=out?'ui_bubble_out_short':'ui_bubble_in_short',f=HF(n),tw=g.measureText(m.text).width,h=48,w=Math.min(W0-28,Math.max(90,tw+44)),x=out?W0-14-w:14;
+    if(f){const s=h/f.h,cap=Math.min(f.w*.3,24/s);   // 3-slice: caps keep their trim, the middle stretches with the text
+      const r=f.res||1,im=ENVIMG()[f.im||0];g.imageSmoothingEnabled=true;
+      g.drawImage(im,f.x,f.y,cap*r,f.h*r,x,y,cap*s,h);g.drawImage(im,f.x+(f.w-cap)*r,f.y,cap*r,f.h*r,x+w-cap*s,y,cap*s,h);
+      g.drawImage(im,f.x+cap*r,f.y,(f.w-2*cap)*r,f.h*r,x+cap*s,y,w-2*cap*s,h)}
+    else{g.fillStyle=out?'#12565c':'#2c2a22';g.fillRect(x,y,w,h)}
+    g.fillStyle='#f2e6c8';g.textAlign='center';g.fillText(m.text,x+w/2,y+h/2+7);y+=h+12;g.globalAlpha=1}
+  g.restore()}
+// closeup effect: a kit frame (e.g. ark_study_flyer_closeup) centred above the dialogue box, drawn from its own atlas density.
+// Bound to the dialogue node that set it ("hold": "dialogue" keeps it until the conversation ends); never blocks input.
+function drawCloseup(){const c=S.closeup,d=dlg[0];
+  if(!d||(c.at&&c.hold!=='dialogue'&&(d.tree!==c.at[0]||d.node!==c.at[1]))){if(!d||c.shown){S.closeup=null;return}}else c.shown=1;
+  if(!c.shown)return;const f=HF(c.sprite);if(!f)return;const a=Math.min(1,(t-c.t0)/.25),mh=LH()*.62,s=Math.min(mh/f.h,(LW()*.5)/f.w,c.scale||9),w=f.w*s,h=f.h*s,x=(LW()-w)/2,y=Math.max(12,LH()*.36-h/2);
+  ctx.save();ctx.globalAlpha=a*.55;ctx.fillStyle='#000';ctx.fillRect(0,0,LW(),LH());ctx.globalAlpha=a;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+  hBlitS(ctx,c.sprite,x,y,s);ctx.restore()}
 // ---------- conversation box (screen space) ----------
 // The current line's portrait sits left of the speaker name and text: speaker -> character via the dialogue's speaker
 // mapping (line.pc), neutral by default, an authored "expression" when that character has it (explicit-use-only
@@ -5402,6 +5480,7 @@ let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
   // the clock waits while the room's art loads (AM): first a held frame, then the loading screen after a quarter second
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
+  if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
@@ -5425,7 +5504,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();

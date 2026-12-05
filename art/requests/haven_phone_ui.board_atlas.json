@@ -1,0 +1,515 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_phone_ui",
+ "density": 2,
+ "library": "art/sheets/haven_phone_ui",
+ "_notes": "UI-001 Haven phone (2026-12-05). Screen-space art: logical px = 1/2 source px, density 2 (1:1 with source on the 1920x1088 canvas). Text, times, names, states, typing dots and progress fill are runtime. Bubbles are nine-sliced by the engine (corner = 22 logical px). The example-states board is reference only.",
+ "sources": {
+  "ui_components": {
+   "path": "art/source/haven_phone_ui_2026-12-05/ui001_components.png",
+   "sha256": "ca988168cf72b4250c0a15f8f62ed928f9b97e697c464d61ccf9ce8db2d7b228",
+   "matte": "backdrop",
+   "light_min": 206,
+   "flat_std": 22
+  },
+  "ui_templates": {
+   "path": "art/source/haven_phone_ui_2026-12-05/ui001_screen_templates.png",
+   "sha256": "4bd7cd792b26a2fe55c640bfb6c0e83693df5b8a6cbdf93f0ba67695d82d46bc",
+   "matte": "backdrop"
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_phone_ui",
+   "atlas": "art/atlases/prototype/haven_phone_ui_atlas.webp",
+   "json": "art/atlases/prototype/haven_phone_ui.json",
+   "im": 22,
+   "density": 2,
+   "notes": "Phone UI components and screen templates.",
+   "pieces": [
+    {
+     "id": "ui_bubble_in_short",
+     "source": "ui_components",
+     "rect": [
+      48,
+      41,
+      441,
+      119
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_bubble_out_short",
+     "source": "ui_components",
+     "rect": [
+      704,
+      41,
+      561,
+      119
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_bubble_in_long",
+     "source": "ui_components",
+     "rect": [
+      38,
+      189,
+      633,
+      143
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_bubble_out_long",
+     "source": "ui_components",
+     "rect": [
+      733,
+      189,
+      765,
+      141
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_notification_banner",
+     "source": "ui_components",
+     "rect": [
+      400,
+      360,
+      770,
+      178
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_typing_indicator",
+     "source": "ui_components",
+     "rect": [
+      50,
+      403,
+      280,
+      122
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_avatar",
+     "source": "ui_components",
+     "rect": [
+      1225,
+      351,
+      263,
+      292
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_accept",
+     "source": "ui_components",
+     "rect": [
+      54,
+      573,
+      164,
+      182
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_decline",
+     "source": "ui_components",
+     "rect": [
+      250,
+      573,
+      165,
+      182
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_play",
+     "source": "ui_components",
+     "rect": [
+      453,
+      603,
+      129,
+      130
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_pause",
+     "source": "ui_components",
+     "rect": [
+      602,
+      603,
+      129,
+      131
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_waveform",
+     "source": "ui_components",
+     "rect": [
+      761,
+      618,
+      491,
+      107
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_progress_track",
+     "source": "ui_components",
+     "rect": [
+      204,
+      778,
+      1096,
+      60
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_signal",
+     "source": "ui_components",
+     "rect": [
+      65,
+      866,
+      143,
+      113
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_battery",
+     "source": "ui_components",
+     "rect": [
+      270,
+      882,
+      166,
+      89
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_lock",
+     "source": "ui_components",
+     "rect": [
+      490,
+      863,
+      93,
+      119
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_back",
+     "source": "ui_components",
+     "rect": [
+      648,
+      877,
+      82,
+      101
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_add",
+     "source": "ui_components",
+     "rect": [
+      971,
+      863,
+      125,
+      126
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_more",
+     "source": "ui_components",
+     "rect": [
+      1142,
+      861,
+      129,
+      128
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_missed_call",
+     "source": "ui_components",
+     "rect": [
+      1313,
+      856,
+      141,
+      139
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_send",
+     "source": "ui_components",
+     "rect": [
+      785,
+      868,
+      132,
+      124
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_progress_knob",
+     "source": "ui_components",
+     "rect": [
+      572,
+      778,
+      58,
+      60
+     ],
+     "keep": "main",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_lock",
+     "source": "ui_templates",
+     "rect": [
+      46,
+      14,
+      335,
+      600
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_thread",
+     "source": "ui_templates",
+     "rect": [
+      426,
+      14,
+      335,
+      599
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_contacts",
+     "source": "ui_templates",
+     "rect": [
+      813,
+      14,
+      336,
+      599
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_incoming_call",
+     "source": "ui_templates",
+     "rect": [
+      47,
+      645,
+      334,
+      616
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_active_call",
+     "source": "ui_templates",
+     "rect": [
+      427,
+      646,
+      334,
+      615
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    },
+    {
+     "id": "ui_screen_voicemail",
+     "source": "ui_templates",
+     "rect": [
+      812,
+      645,
+      336,
+      616
+     ],
+     "keep": "all",
+     "role": "ui",
+     "tags": [
+      "ui",
+      "phone",
+      "screen"
+     ],
+     "scale": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,840 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "opening_fx",
+ "density": 2,
+ "library": "art/sheets/opening_fx",
+ "_notes": "Opening cinematic overlays (Opening_Cinematic_Art_Handoff 2026-12-05). Density 2 matches the painted plates (1672 px over 960 logical). Sequences on fixed canvases (nominal cells). Smoke/fire are nine independent assets (white_fx unmix keeps flames; smoke reads dark against the dusk sky). Plates themselves are drawn straight from art/source (no runtime copies). The poster's science graphic is not a canonical emblem.",
+ "sources": {
+  "dragon": {
+   "matte": "backdrop",
+   "path": "art/source/opening_cinematic_2026-12-05/dragon_flight.png",
+   "sha256": "a04af8e9cdcc3a0703a2c1f4551fb864d96820b34b2cc9be29733304ecc71fa1"
+  },
+  "smoke_fire": {
+   "matte": "white_fx",
+   "path": "art/source/opening_cinematic_2026-12-05/smoke_fire_board.png",
+   "sha256": "2beccdf1b316442e1f251122b83f6633d3b4be3fb058b2a92f37306b5a46c56d"
+  },
+  "clouds": {
+   "matte": "backdrop",
+   "path": "art/source/opening_cinematic_2026-12-05/cloud_parallax.png",
+   "sha256": "2b7725f9d31ac19d061be23410bdb700f39de6c13f22dda2d1b5c1ce89ca9c50"
+  },
+  "shadow": {
+   "matte": "alpha",
+   "ramp": [
+    6,
+    200
+   ],
+   "path": "art/source/opening_cinematic_2026-12-05/second_shadow.png",
+   "sha256": "1f851ad4930357518920a78c48a55cac21f1dbf275294f51f411c4c9de827ca8"
+  },
+  "monitor": {
+   "matte": "backdrop",
+   "path": "art/source/opening_cinematic_2026-12-05/monitor_states.png",
+   "sha256": "2dfadf40396292eaaee52a2479b16c5a657cf0c6c72f62e0b1f33da2727346e5"
+  },
+  "banner": {
+   "matte": "alpha",
+   "ramp": [
+    100,
+    230
+   ],
+   "path": "art/source/opening_cinematic_2026-12-05/imperial_banner_sway.png",
+   "sha256": "9f2a5c0d693a81369f6b604a4525ccd5b841460092f6945cf8e4112efb2e779c"
+  },
+  "alarm": {
+   "matte": "alpha",
+   "ramp": [
+    30,
+    200
+   ],
+   "path": "art/source/opening_cinematic_2026-12-05/alex_alarm_reach.png",
+   "sha256": "d853a6400a7d19ef839650f2ad3781d0871a15ab63870b0e32381fc2e8d1c7e0"
+  },
+  "haven_iso": {
+   "matte": "alpha",
+   "ramp": [
+    110,
+    235
+   ],
+   "path": "art/source/opening_cinematic_2026-12-05/haven_isolated.png",
+   "sha256": "930ac401a200c470119f4af86d03516361068b26fc7791638de4b37ee921328a"
+  },
+  "poster": {
+   "matte": "backdrop",
+   "path": "art/source/opening_cinematic_2026-12-05/recruitment_poster.png",
+   "sha256": "2d42ec6c1586fcea93c06a8251068faf08af8ac86914fecd99d0c9536b59807e"
+  }
+ },
+ "kits": [
+  {
+   "id": "opening_fx",
+   "atlas": "art/atlases/prototype/opening_fx_atlas.webp",
+   "json": "art/atlases/prototype/opening_fx.json",
+   "im": 23,
+   "density": 2,
+   "notes": "Opening cinematic overlays.",
+   "pieces": [
+    {
+     "id": "op_dragon_0",
+     "source": "dragon",
+     "rect": [
+      0,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "height": 60
+    },
+    {
+     "id": "op_dragon_1",
+     "source": "dragon",
+     "rect": [
+      724,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "scale_of": "op_dragon_0"
+    },
+    {
+     "id": "op_dragon_2",
+     "source": "dragon",
+     "rect": [
+      1448,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "scale_of": "op_dragon_0"
+    },
+    {
+     "id": "op_dragon_3",
+     "source": "dragon",
+     "rect": [
+      0,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "scale_of": "op_dragon_0"
+    },
+    {
+     "id": "op_dragon_4",
+     "source": "dragon",
+     "rect": [
+      724,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "scale_of": "op_dragon_0"
+    },
+    {
+     "id": "op_dragon_5",
+     "source": "dragon",
+     "rect": [
+      1448,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "dragon"
+     ],
+     "scale_of": "op_dragon_0"
+    },
+    {
+     "id": "op_plume_small",
+     "source": "smoke_fire",
+     "rect": [
+      55,
+      171,
+      267,
+      281
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_plume_medium",
+     "source": "smoke_fire",
+     "rect": [
+      430,
+      34,
+      432,
+      415
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_plume_large",
+     "source": "smoke_fire",
+     "rect": [
+      914,
+      0,
+      605,
+      456
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "height": 150
+    },
+    {
+     "id": "op_bank_light",
+     "source": "smoke_fire",
+     "rect": [
+      18,
+      550,
+      390,
+      145
+     ],
+     "keep": "all",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_bank_medium",
+     "source": "smoke_fire",
+     "rect": [
+      411,
+      540,
+      417,
+      128
+     ],
+     "keep": "all",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_bank_heavy",
+     "source": "smoke_fire",
+     "rect": [
+      906,
+      505,
+      606,
+      198
+     ],
+     "keep": "all",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_flame_small",
+     "source": "smoke_fire",
+     "rect": [
+      84,
+      813,
+      198,
+      181
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_flame_medium",
+     "source": "smoke_fire",
+     "rect": [
+      512,
+      789,
+      268,
+      201
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_flame_large",
+     "source": "smoke_fire",
+     "rect": [
+      986,
+      742,
+      391,
+      253
+     ],
+     "keep": "main",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "smoke_fire"
+     ],
+     "scale_of": "op_plume_large"
+    },
+    {
+     "id": "op_second_shadow_0",
+     "source": "shadow",
+     "rect": [
+      0,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "height": 190
+    },
+    {
+     "id": "op_second_shadow_1",
+     "source": "shadow",
+     "rect": [
+      724,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "scale_of": "op_second_shadow_0"
+    },
+    {
+     "id": "op_second_shadow_2",
+     "source": "shadow",
+     "rect": [
+      1448,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "scale_of": "op_second_shadow_0"
+    },
+    {
+     "id": "op_second_shadow_3",
+     "source": "shadow",
+     "rect": [
+      0,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "scale_of": "op_second_shadow_0"
+    },
+    {
+     "id": "op_second_shadow_4",
+     "source": "shadow",
+     "rect": [
+      724,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "scale_of": "op_second_shadow_0"
+    },
+    {
+     "id": "op_second_shadow_5",
+     "source": "shadow",
+     "rect": [
+      1448,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "shadow"
+     ],
+     "scale_of": "op_second_shadow_0"
+    },
+    {
+     "id": "op_monitor_0",
+     "source": "monitor",
+     "rect": [
+      0,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "height": 190
+    },
+    {
+     "id": "op_monitor_1",
+     "source": "monitor",
+     "rect": [
+      724,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "scale_of": "op_monitor_0"
+    },
+    {
+     "id": "op_monitor_2",
+     "source": "monitor",
+     "rect": [
+      1448,
+      0,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "scale_of": "op_monitor_0"
+    },
+    {
+     "id": "op_monitor_3",
+     "source": "monitor",
+     "rect": [
+      0,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "scale_of": "op_monitor_0"
+    },
+    {
+     "id": "op_monitor_4",
+     "source": "monitor",
+     "rect": [
+      724,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "scale_of": "op_monitor_0"
+    },
+    {
+     "id": "op_monitor_5",
+     "source": "monitor",
+     "rect": [
+      1448,
+      362,
+      724,
+      362
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "monitor"
+     ],
+     "scale_of": "op_monitor_0"
+    },
+    {
+     "id": "op_banner_0",
+     "source": "banner",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "height": 256
+    },
+    {
+     "id": "op_banner_1",
+     "source": "banner",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "scale_of": "op_banner_0"
+    },
+    {
+     "id": "op_banner_2",
+     "source": "banner",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "scale_of": "op_banner_0"
+    },
+    {
+     "id": "op_banner_3",
+     "source": "banner",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "scale_of": "op_banner_0"
+    },
+    {
+     "id": "op_banner_4",
+     "source": "banner",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "scale_of": "op_banner_0"
+    },
+    {
+     "id": "op_banner_5",
+     "source": "banner",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "banner"
+     ],
+     "scale_of": "op_banner_0"
+    },
+    {
+     "id": "op_alarm_reach_0",
+     "source": "alarm",
+     "rect": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "height": 256
+    },
+    {
+     "id": "op_alarm_reach_1",
+     "source": "alarm",
+     "rect": [
+      512,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "scale_of": "op_alarm_reach_0"
+    },
+    {
+     "id": "op_alarm_reach_2",
+     "source": "alarm",
+     "rect": [
+      1024,
+      0,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "scale_of": "op_alarm_reach_0"
+    },
+    {
+     "id": "op_alarm_reach_3",
+     "source": "alarm",
+     "rect": [
+      0,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "scale_of": "op_alarm_reach_0"
+    },
+    {
+     "id": "op_alarm_reach_4",
+     "source": "alarm",
+     "rect": [
+      512,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "scale_of": "op_alarm_reach_0"
+    },
+    {
+     "id": "op_alarm_reach_5",
+     "source": "alarm",
+     "rect": [
+      1024,
+      512,
+      512,
+      512
+     ],
+     "keep": "canvas",
+     "role": "fx",
+     "tags": [
+      "opening",
+      "alarm"
+     ],
+     "scale_of": "op_alarm_reach_0"
+    }
+   ]
+  },
+  {
+   "id": "opening_backdrops",
+   "atlas": "art/atlases/prototype/opening_backdrops_atlas.webp",
+   "json": "art/atlases/prototype/opening_backdrops.json",
+   "im": 24,
+   "density": 2,
+   "notes": "Opening wide overlays: cloud strips, isolated Haven, recruitment poster.",
+   "pieces": [
+    {
+     "id": "op_cloud_far",
+     "source": "clouds",
+     "rect": [
+      21,
+      20,
+      2082,
+      141
+     ],
+     "keep": "all",
+     "role": "backdrop",
+     "width": 1100,
+     "tags": [
+      "opening",
+      "cloud"
+     ]
+    },
+    {
+     "id": "op_cloud_mid",
+     "source": "clouds",
+     "rect": [
+      5,
+      170,
+      2162,
+      236
+     ],
+     "keep": "all",
+     "role": "backdrop",
+     "scale_of": "op_cloud_far",
+     "tags": [
+      "opening",
+      "cloud"
+     ]
+    },
+    {
+     "id": "op_cloud_near",
+     "source": "clouds",
+     "rect": [
+      4,
+      405,
+      2162,
+      312
+     ],
+     "keep": "all",
+     "role": "backdrop",
+     "scale_of": "op_cloud_far",
+     "tags": [
+      "opening",
+      "cloud"
+     ]
+    },
+    {
+     "id": "op_haven_isolated",
+     "source": "haven_iso",
+     "rect": [
+      0,
+      0,
+      2172,
+      724
+     ],
+     "keep": "all",
+     "role": "backdrop",
+     "width": 1100,
+     "tags": [
+      "opening",
+      "haven"
+     ]
+    },
+    {
+     "id": "op_recruitment_poster",
+     "source": "poster",
+     "rect": [
+      0,
+      0,
+      887,
+      1774
+     ],
+     "keep": "all",
+     "role": "overlay",
+     "height": 420,
+     "tags": [
+      "opening",
+      "poster"
+     ]
+    }
+   ]
+  }
+ ]
+}

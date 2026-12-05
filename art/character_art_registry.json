@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
-  "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched.",
-  "updated": "2026-12-04",
+  "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
+  "updated": "2026-12-05",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -358,7 +358,7 @@
       "character_id": "interview_doctor",
       "outfit": "clinic",
       "package": "generic Haven medical staff: interviewing physician (role assignment provisional)",
-      "status": "provisional_alpha",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_physician_candidate_b_v1.png",
@@ -403,7 +403,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "provisional_alpha",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by interview_doctor_study_v2.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -413,7 +413,7 @@
       "character_id": "attending_doctor",
       "outfit": "clinic",
       "package": "generic Haven medical staff: attending doctor (tablet loop)",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
@@ -436,7 +436,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "approved_source",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by attending_doctor_study_v2.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -446,7 +446,7 @@
       "character_id": "receptionist",
       "outfit": "clinic",
       "package": "generic Haven medical staff: receptionist (front view, static)",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
@@ -466,7 +466,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "approved_source",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by receptionist_illustrated_v1 (cell kept as receptionist_legacy for Level 6).",
       "visual_debt": [
         "Static single frame (no talk/walk cycle yet)"
       ],
@@ -478,7 +478,7 @@
       "character_id": "nurse",
       "outfit": "clinic",
       "package": "generic Haven medical staff: nurse (front view, static)",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
@@ -498,7 +498,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "approved_source",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by nurse_illustrated_v1.",
       "visual_debt": [
         "Static single frame (no talk/walk cycle yet)"
       ],
@@ -510,7 +510,7 @@
       "character_id": "orderly",
       "outfit": "clinic",
       "package": "generic Haven medical staff: orderly used as a sample-draw nurse (front view, static)",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
@@ -530,7 +530,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "approved_source",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by orderly_illustrated_v1.",
       "visual_debt": [
         "Static single frame (no talk/walk cycle yet)"
       ],
@@ -542,7 +542,7 @@
       "character_id": "lab_tech",
       "outfit": "clinic",
       "package": "generic Haven medical staff: lab tech (front view, static)",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/medical_npcs/2026-11-29_staff_atlas_a_v1.png",
@@ -562,7 +562,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "approved_source",
-      "review_notes": "Generic reusable library actor (not Level 5 exclusive).",
+      "review_notes": "Generic reusable library actor (not Level 5 exclusive). SUPERSEDED 2026-12-05 by lab_tech_illustrated_v1.",
       "visual_debt": [
         "Static single frame (no talk/walk cycle yet)"
       ],
@@ -574,7 +574,7 @@
       "character_id": "participant_01",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -598,7 +598,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "young man, curly hair, grey hoodie; collapses to the floor",
+      "review_notes": "young man, curly hair, grey hoodie; collapses to the floor SUPERSEDED 2026-12-05 by participant_01_study_v2.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -608,7 +608,7 @@
       "character_id": "participant_02",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -632,7 +632,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "young woman, black bun, tank top; collapses to the floor",
+      "review_notes": "young woman, black bun, tank top; collapses to the floor SUPERSEDED 2026-12-05 by participant_02_study_v2.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -642,7 +642,7 @@
       "character_id": "participant_03",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -666,7 +666,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "young man, blond, grey hoodie; collapses to the floor",
+      "review_notes": "young man, blond, grey hoodie; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -676,7 +676,7 @@
       "character_id": "participant_04",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -700,7 +700,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "young woman, curly hair, mustard jacket; collapses to the floor",
+      "review_notes": "young woman, curly hair, mustard jacket; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -710,7 +710,7 @@
       "character_id": "participant_05",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -734,7 +734,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "young man, glasses, plaid shirt; collapses to the floor",
+      "review_notes": "young man, glasses, plaid shirt; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -744,7 +744,7 @@
       "character_id": "participant_06",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -768,7 +768,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "impatient young woman (provisional assignment), pink hair; collapses to the floor",
+      "review_notes": "impatient young woman (provisional assignment), pink hair; collapses to the floor SUPERSEDED 2026-12-05 by participant_06_study_v2.",
       "visual_debt": [
         "participant_06 is the provisional impatient young woman"
       ],
@@ -780,7 +780,7 @@
       "character_id": "participant_07",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -804,7 +804,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "man, braces and rolled sleeves; collapses to the floor",
+      "review_notes": "man, braces and rolled sleeves; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -814,7 +814,7 @@
       "character_id": "participant_08",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -838,7 +838,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "teen, dark hair, shorts; collapses to the floor",
+      "review_notes": "teen, dark hair, shorts; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -848,7 +848,7 @@
       "character_id": "participant_09",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump/floor+chair",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -872,7 +872,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "teen, auburn hair, grey hoodie; collapses to the floor",
+      "review_notes": "teen, auburn hair, grey hoodie; collapses to the floor ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -882,7 +882,7 @@
       "character_id": "participant_10",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump",
-      "status": "integrated",
+      "status": "superseded",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -905,7 +905,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "elderly man, beard; loses consciousness seated",
+      "review_notes": "elderly man, beard; loses consciousness seated SUPERSEDED 2026-12-05 by participant_10_study_v2.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -915,7 +915,7 @@
       "character_id": "participant_11",
       "outfit": "street",
       "package": "study participant seated/hold/drink/slump",
-      "status": "integrated",
+      "status": "archived",
       "canonical_reference": null,
       "candidate_source": {
         "path": "art/source/level5/study/2026-11-29_participants_v1.png",
@@ -938,7 +938,7 @@
       "active_revision": "level5_cast/1",
       "previous_active_revision": null,
       "approval": "author-approved participant sheet 2026-11-29",
-      "review_notes": "elderly woman, cardigan; loses consciousness seated",
+      "review_notes": "elderly woman, cardigan; loses consciousness seated ARCHIVED 2026-12-05: removed from the six-subject Study session (author-approved); design kept in level5_cast for Book Two.",
       "visual_debt": [],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested"
@@ -3244,6 +3244,834 @@
         "Glasses, clipboard and walk anims are packed but no current Level 5 script plays them.",
         "The intrusion eye glow (code-drawn) also overlays the art glow during the Sleep frames."
       ]
+    },
+    {
+      "id": "tim_arkham_v1",
+      "character_id": "tim",
+      "package": "idle/talk key poses + six-key sale (+ generic half-vial handoff); 6 dialogue portraits (art/sheets/tim/portraits)",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Arkham_Park_Art_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/arkham_2026-12-05/tim_ichor_sale.png",
+          "sha256": "6a9f2d818e18101e02c7a9f53565bb334cd8392e8c00bf5164350c26d0c168c7",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/arkham_2026-12-05/tim_idle_talk.png",
+          "sha256": "5e47985c22d5e1d95a3bbef00c761e59713b189d5a7b579bea18d9861d3a5d71",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/arkham_2026-12-05/tim_portraits.png",
+          "sha256": "1f2a39417eed353dcc37887905f514e08a5d1b0a07338efe9b13d04663a7cdca",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/arkham_tim_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#arkham_tim",
+        "manifest": "art/requests/arkham_tim.board_atlas.json",
+        "anims": [
+          "grin",
+          "handoff",
+          "idle",
+          "moon",
+          "pockets",
+          "recover",
+          "sale",
+          "sale_hold",
+          "talk"
+        ]
+      },
+      "active_revision": "arkham_tim/1",
+      "review_notes": "Replaces the x3 stand-in under id tim (position, dialogue, 20/12 marks unchanged). Density 6 (room zoom 2.2 x render 2 x scale 1.25 = 5.5).",
+      "visual_debt": [
+        "Beard is shorter on the sale board than on the canonical idle sheet (handoff note): redraw the sale board for continuity.",
+        "The drawn vial is full: the half-vial purchase uses a generic reach/withdraw handoff; a half-vial variant is missing."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "haven_officer_v1",
+      "character_id": "haven_officer",
+      "package": "Haven military library cast",
+      "status": "library",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/officer.png",
+          "sha256": "f51822692790eaf6a1099ca1aa87fc48ef9a57cf3eebcd1f76f962b738544ae3",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_military_cast",
+        "manifest": "art/requests/haven_military.board_atlas.json",
+        "anims": [
+          "attention",
+          "gesture",
+          "hands_behind_back",
+          "idle",
+          "look_up",
+          "rest",
+          "speak",
+          "talk"
+        ]
+      },
+      "active_revision": "haven_military_cast/1",
+      "review_notes": "Library only (no placements); logical height 70; reusable for Book Two.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "haven_enlisted_guard_v1",
+      "character_id": "haven_enlisted_guard",
+      "package": "Haven military library cast",
+      "status": "library",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/enlisted_guard.png",
+          "sha256": "f3b5bf1822697e207d77a4f55389f86e37981d16dd3d8ac31af22bd3010fd7f5",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_military_cast",
+        "manifest": "art/requests/haven_military.board_atlas.json",
+        "anims": [
+          "alert",
+          "attention",
+          "halt",
+          "hands_behind_back",
+          "idle",
+          "rest",
+          "speak",
+          "talk"
+        ]
+      },
+      "active_revision": "haven_military_cast/1",
+      "review_notes": "Library only (no placements); logical height 71; reusable for Book Two.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "haven_red_eyed_guard_v1",
+      "character_id": "haven_red_eyed_guard",
+      "package": "Haven military library cast",
+      "status": "library",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/red_eyed_guard.png",
+          "sha256": "fd8bfcea833636927a57d6dd90f2b296ad7d1ebbd240cbc27f3b0c4fd2b281f1",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_military_cast",
+        "manifest": "art/requests/haven_military.board_atlas.json",
+        "anims": [
+          "alert_lean",
+          "attention",
+          "halt",
+          "idle",
+          "look_up",
+          "rest",
+          "speak",
+          "talk"
+        ]
+      },
+      "active_revision": "haven_military_cast/1",
+      "review_notes": "Library only (no placements); logical height 71; reusable for Book Two.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "haven_warlock_coat_v1",
+      "character_id": "haven_warlock_coat",
+      "package": "Haven military library cast",
+      "status": "library",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/tim/tim_idle_talk_handoff.png",
+          "sha256": "437cc475dc741591044afd1e7fad4f4dbf95a6f8cfe3d0892f387492c91f5763",
+          "status": "superseded"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/tim/tim_portraits.png",
+          "sha256": "5447d393e1e782d59f0175913438fd700cd51def7e44165fed7841693e03d788",
+          "status": "superseded"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/enlisted_guard.png",
+          "sha256": "f3b5bf1822697e207d77a4f55389f86e37981d16dd3d8ac31af22bd3010fd7f5",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/officer.png",
+          "sha256": "f51822692790eaf6a1099ca1aa87fc48ef9a57cf3eebcd1f76f962b738544ae3",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/red_eyed_guard.png",
+          "sha256": "fd8bfcea833636927a57d6dd90f2b296ad7d1ebbd240cbc27f3b0c4fd2b281f1",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/warlock_long_coat.png",
+          "sha256": "32e58e13c30145b387ad86044e4bce03db3914acb461fbf5741eebd1e0edfc14",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/intercept_block.png",
+          "sha256": "6b0de2ec7b72a1d9caf0780130518a6f461059319fa18d9355657a1b3c66c839",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/mauled_arm.png",
+          "sha256": "f8c83da4f7802ff21c73845d2ef5ba87da41c3256cff30e1ea7167b8caf4e046",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/raise_rifle.png",
+          "sha256": "c2ded42e7c793c4977efef05496949483d9af3172eeb054d23afaf1157a67817",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/walk.png",
+          "sha256": "073d3863992a7c11a4caecab9750eb70aebff905f5af6a85c2d4851ab97b474b",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/reference_only/warlock_long_coat_alternate.png",
+          "sha256": "8d2eab87621ff195237096845d913962d0f15e7f8c07b005e2dc916d9c5349d3",
+          "status": "reference_only"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_military_cast",
+        "manifest": "art/requests/haven_military.board_atlas.json",
+        "anims": [
+          "alternate_idle",
+          "attention",
+          "halt",
+          "hands_behind_back",
+          "idle",
+          "rest",
+          "speak",
+          "talk"
+        ]
+      },
+      "active_revision": "haven_military_cast/1",
+      "review_notes": "Library only (no placements); logical height 70; reusable for Book Two.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "haven_mech_soldier_v1",
+      "character_id": "haven_mech_soldier",
+      "package": "mech soldier: walk, raise, aim_hold, block, mauled, damaged states",
+      "status": "library",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/tim/tim_idle_talk_handoff.png",
+          "sha256": "437cc475dc741591044afd1e7fad4f4dbf95a6f8cfe3d0892f387492c91f5763",
+          "status": "superseded"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/tim/tim_portraits.png",
+          "sha256": "5447d393e1e782d59f0175913438fd700cd51def7e44165fed7841693e03d788",
+          "status": "superseded"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/enlisted_guard.png",
+          "sha256": "f3b5bf1822697e207d77a4f55389f86e37981d16dd3d8ac31af22bd3010fd7f5",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/officer.png",
+          "sha256": "f51822692790eaf6a1099ca1aa87fc48ef9a57cf3eebcd1f76f962b738544ae3",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/red_eyed_guard.png",
+          "sha256": "fd8bfcea833636927a57d6dd90f2b296ad7d1ebbd240cbc27f3b0c4fd2b281f1",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/military/warlock_long_coat.png",
+          "sha256": "32e58e13c30145b387ad86044e4bce03db3914acb461fbf5741eebd1e0edfc14",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/intercept_block.png",
+          "sha256": "6b0de2ec7b72a1d9caf0780130518a6f461059319fa18d9355657a1b3c66c839",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/mauled_arm.png",
+          "sha256": "f8c83da4f7802ff21c73845d2ef5ba87da41c3256cff30e1ea7167b8caf4e046",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/raise_rifle.png",
+          "sha256": "c2ded42e7c793c4977efef05496949483d9af3172eeb054d23afaf1157a67817",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/mechanical_soldiers/walk.png",
+          "sha256": "073d3863992a7c11a4caecab9750eb70aebff905f5af6a85c2d4851ab97b474b",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/haven_tim_military_2026-12-05/reference_only/warlock_long_coat_alternate.png",
+          "sha256": "8d2eab87621ff195237096845d913962d0f15e7f8c07b005e2dc916d9c5349d3",
+          "status": "reference_only"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_mech_soldier_cast",
+        "manifest": "art/requests/haven_military.board_atlas.json",
+        "anims": [
+          "aim_hold",
+          "block",
+          "block_hold",
+          "block_recover",
+          "damaged_idle",
+          "damaged_step",
+          "idle",
+          "mauled",
+          "raise",
+          "walk"
+        ]
+      },
+      "active_revision": "haven_mech_soldier_cast/1",
+      "review_notes": "Library only; enemy stats not set.",
+      "visual_debt": [
+        "No attack/projectile or death frames: combat use needs attack, hit and death animations."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "receptionist_illustrated_v1",
+      "character_id": "receptionist",
+      "package": "New Innsmouth medical staff",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Medical_Staff_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/receptionist_actions.png",
+          "sha256": "fa66ba45b80abef1220cf66e3f57c50e4c73d50a17657555b0695411ae3fbb6b",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/reference_only/receptionist_alternate.png",
+          "sha256": "3c80b876ae03c8f41a4e197b5069ab934988cf0806d5b73a127d2be3fa1be223",
+          "status": "reference_only"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#medical_staff_cast",
+        "manifest": "art/requests/new_innsmouth_medical_staff.board_atlas.json",
+        "anims": [
+          "enter_information",
+          "greet",
+          "idle",
+          "indicate_rooms",
+          "read_tablet",
+          "talk"
+        ]
+      },
+      "active_revision": "medical_staff_cast/1",
+      "review_notes": "Lazy for study/l5test/infil; density 6 (Level 6 research_lobby zoom 3 x 2). Level 6 guards and the resting employee keep the legacy look via receptionist_legacy.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "nurse_illustrated_v1",
+      "character_id": "nurse",
+      "package": "New Innsmouth medical staff",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Medical_Staff_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/nurse_examination.png",
+          "sha256": "2846b267e09996ae4e84d39b4c1e57385379e7db2ac424a902daf256aa86aa13",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/nurse_general.png",
+          "sha256": "983cc132076874db2013adab83ddf160a61412d2921f77e2af43490c07cb768a",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#medical_staff_cast",
+        "manifest": "art/requests/new_innsmouth_medical_staff.board_atlas.json",
+        "anims": [
+          "check_watch",
+          "enter_readings",
+          "greet",
+          "idle",
+          "prepare_cuff",
+          "reach_for_pulse",
+          "read_chart",
+          "read_monitor",
+          "reassure",
+          "talk"
+        ]
+      },
+      "active_revision": "medical_staff_cast/1",
+      "review_notes": "Lazy for study/l5test/infil; density 6 (Level 6 research_lobby zoom 3 x 2).",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "lab_tech_illustrated_v1",
+      "character_id": "lab_tech",
+      "package": "New Innsmouth medical staff",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Medical_Staff_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/lab_tech_actions.png",
+          "sha256": "5c50f207fdb04dde6f15b8e0f6ad451dfda0a5630e5728ffc5713ba107ad1102",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#medical_staff_cast",
+        "manifest": "art/requests/new_innsmouth_medical_staff.board_atlas.json",
+        "anims": [
+          "confirm",
+          "idle",
+          "operate_control",
+          "point_terminal",
+          "read_results",
+          "talk"
+        ]
+      },
+      "active_revision": "medical_staff_cast/1",
+      "review_notes": "Lazy for study/l5test/infil; density 6 (Level 6 research_lobby zoom 3 x 2).",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "orderly_illustrated_v1",
+      "character_id": "orderly",
+      "package": "New Innsmouth medical staff",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Medical_Staff_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/orderly_actions.png",
+          "sha256": "77d433afcec5969a3f96dbbcd478ca738c4c68f7635766f065f439d2693b2f21",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_medical_staff_2026-12-05/orderly_walk.png",
+          "sha256": "3d3b663c78bdd45b3a581c3bf9688e61ab4e7bf67b8b8e3bdc0568276c436ce5",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#medical_staff_cast",
+        "manifest": "art/requests/new_innsmouth_medical_staff.board_atlas.json",
+        "anims": [
+          "beckon",
+          "idle",
+          "indicate_direction",
+          "inspect_sample",
+          "prepare_samples",
+          "talk",
+          "walk"
+        ]
+      },
+      "active_revision": "medical_staff_cast/1",
+      "review_notes": "Lazy for study/l5test/infil; density 6 (Level 6 research_lobby zoom 3 x 2).",
+      "visual_debt": [
+        "Orderly walk board was matched x0.97 to the general board's height."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "participant_01_study_v2",
+      "character_id": "participant_01",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_01.png",
+          "sha256": "e68a51609e8ca87dbce6ce444c853359f5776b38f0e75ecbf503966491536ccc",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_group_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_group_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "dazed",
+          "drink",
+          "floor",
+          "hold",
+          "idle",
+          "seat",
+          "slump"
+        ]
+      },
+      "active_revision": "study_group_cast/1",
+      "review_notes": "Six-subject group session (01, 02, 06, 10 + Evan + Alex); chairs are separate study_chair props.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "participant_02_study_v2",
+      "character_id": "participant_02",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_02.png",
+          "sha256": "54ed5b2e598acf42f269579b46e09032e78a88ef7bf964404eca144b9d3d3a02",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_group_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_group_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "dazed",
+          "drink",
+          "floor",
+          "hold",
+          "idle",
+          "seat",
+          "slump"
+        ]
+      },
+      "active_revision": "study_group_cast/1",
+      "review_notes": "Six-subject group session (01, 02, 06, 10 + Evan + Alex); chairs are separate study_chair props.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "participant_06_study_v2",
+      "character_id": "participant_06",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_06.png",
+          "sha256": "be90adc42c03c06c6aeef419d50048421ba8dcd41cdeabebdd8f33f6bfdb09bb",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_group_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_group_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "dazed",
+          "drink",
+          "floor",
+          "hold",
+          "idle",
+          "seat",
+          "slump"
+        ]
+      },
+      "active_revision": "study_group_cast/1",
+      "review_notes": "Six-subject group session (01, 02, 06, 10 + Evan + Alex); chairs are separate study_chair props.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "participant_10_study_v2",
+      "character_id": "participant_10",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/participant_10.png",
+          "sha256": "0d1095c4ec5497aa011972256e3eacc72dc17cf8bbe8cbd3b6de6b792e509da9",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_group_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_group_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "dazed",
+          "drink",
+          "hold",
+          "idle",
+          "seat",
+          "slump",
+          "unconscious_seated"
+        ]
+      },
+      "active_revision": "study_group_cast/1",
+      "review_notes": "Six-subject group session (01, 02, 06, 10 + Evan + Alex); chairs are separate study_chair props.",
+      "visual_debt": [
+        "Never on the floor by design: slump ends in unconscious_seated (held)."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "interview_doctor_study_v2",
+      "character_id": "interview_doctor",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/interview_doctor_seated.png",
+          "sha256": "59a8cc9ca26410b5763dbebb112d66f877d54e0b5309e964519b5f1e89cc251d",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/interview_doctor_standing.png",
+          "sha256": "09ef11d0616f3a07b53778e0b97f06929a6b732594b69008ada77c6cbc88b457",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_physician_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "gesture",
+          "idle",
+          "lean",
+          "listen",
+          "note",
+          "observe",
+          "question",
+          "read",
+          "seat",
+          "seat_note",
+          "talk",
+          "waiver_offer",
+          "walk"
+        ]
+      },
+      "active_revision": "study_physician_cast/1",
+      "review_notes": "Seated board used throughout the interview; standing board kept for reuse.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "attending_doctor_study_v2",
+      "character_id": "attending_doctor",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/attending_doctor.png",
+          "sha256": "d41f3f541820c82dc33b1b442511061cbf1070686b73e58364bdf26754a583eb",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_physician_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "idle",
+          "instruct",
+          "observe",
+          "tablet_read",
+          "tablet_tap",
+          "talk"
+        ]
+      },
+      "active_revision": "study_physician_cast/1",
+      "review_notes": "Scene poses on a separate lazy cast; hero master atlases untouched.",
+      "visual_debt": [],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "evan_scene_b_study_v2",
+      "character_id": "evan",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_interview.png",
+          "sha256": "13c18cd258f9ab40e83c374f10ff4d4ea1d1936c7567958052f6d1c6bb95f78d",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_lounge.png",
+          "sha256": "e7208f664d18f127dea3c29513f0f18362cd3918ee6923d7e8c07484e9ae7e1d",
+          "status": "approved"
+        },
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/evan_vitals.png",
+          "sha256": "6e83dedc91fc06617b98e5b993d6df5fd489809528c2857f5b8e5ef0f68b0621",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_hero_scene_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "amused",
+          "cuff",
+          "interview_seat",
+          "interview_talk",
+          "lounge_doorway",
+          "lounge_impatient",
+          "lounge_phone",
+          "lounge_recline",
+          "lounge_relieved",
+          "lounge_seat",
+          "offer_arm",
+          "vitals_listen",
+          "vitals_seat",
+          "vitals_talk",
+          "waiver_accept",
+          "waiver_sign",
+          "withdrawn",
+          "wrist_reveal"
+        ]
+      },
+      "active_revision": "study_hero_scene_cast/1",
+      "review_notes": "Scene poses on a separate lazy cast; hero master atlases untouched.",
+      "visual_debt": [
+        "lounge_doorway imported but not staged (no doorway beat in the narrated wait).",
+        "Vitals: the plate's exam table is higher than the seated frame, so Evan sits at the table's front edge (seat-height mismatch)."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
+    },
+    {
+      "id": "alex_scene_b_study_v2",
+      "character_id": "alex",
+      "package": "Study cinematic key poses",
+      "status": "integrated",
+      "approval": {
+        "date": "2026-12-05",
+        "decision": "author-approved boards (New_Innsmouth_Study_Cinematics_Claude_Handoff)"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/new_innsmouth_study_cine_2026-12-05/alex_vitals.png",
+          "sha256": "806aada7fbf005f343de8efe2ea33c911b010f0802ebdd4950f6f3f42a0717fa",
+          "status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#study_hero_scene_cast",
+        "manifest": "art/requests/new_innsmouth_study_cine.board_atlas.json",
+        "anims": [
+          "joke",
+          "look_away",
+          "neutral",
+          "offer_wrist",
+          "pulse_ready",
+          "vitals_seat"
+        ]
+      },
+      "active_revision": "study_hero_scene_cast/1",
+      "review_notes": "Scene poses on a separate lazy cast; hero master atlases untouched.",
+      "visual_debt": [
+        "pulse_ready (own hand on wrist) imported but unused by design; offer_wrist carries the pulse check.",
+        "Alex on the exam table shares Evan's seat-height mismatch."
+      ],
+      "integration_commit": "pending (this change)",
+      "test_status": "tests/regression/harness.py (see design/levels/art_2026-12-05/INTEGRATION.md); not author-playtested"
     }
   ],
   "scene_animation_debt": [
