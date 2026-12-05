@@ -50,7 +50,7 @@ D1–D3, D5–D17, D19–D23 in [fidelity.md](fidelity.md#decisions-needed). D3 
 
 ### Assumptions made
 - The author bible's Book One guidance overrides my earlier [P] proposals wherever they touch (Steamworks interactivity, the wolf motif).
-- The developer-only saga knowledge (the eight Heralds, the Hierophant and True Chain, Books Two to Five) is used only to **avoid contradictions**. None of it is written into player-facing plans, and none of it is summarised in this public repo beyond what Book One needs.
+- The developer-only saga knowledge (later books, the wider Herald court, the Chain's origin) is used only to **avoid contradictions**. None of it is written into player-facing plans, and none of it is summarised in this public repo beyond what Book One needs.
 
 ---
 
