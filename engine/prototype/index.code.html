@@ -45,7 +45,8 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
+<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -171,7 +172,11 @@ const LAZY_CASTS={
   haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.png',
   haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.png',
   haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.png',
-  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.png'};
+  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.png',
+  skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.png',
+  skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.png',
+  steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.png',
+  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.png'};
 const CASTSET={};
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
@@ -1317,7 +1322,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||null,animName:pr.anim||null,animT:-(pr.anim_phase||0),visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
     composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
@@ -2410,6 +2415,7 @@ const L2DLG={
 const L3={};
 const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
+const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
 const L4={};
@@ -2454,6 +2460,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
   else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
+  else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
@@ -2803,6 +2810,13 @@ const KITS_12=[];  // later kits (im 12+) register here, in im order: {k, im}
 const HHV={};
 {const im=new Image();im.src='@asset:art/atlases/prototype/haven_street_kit_atlas.png';KITS_12.push({k:'haven_street_kit',im})}
 Object.assign(HENV.frames,HHV.frames||{});
+// skyrail_plates (im:13: carriage + day/night panoramas), skyrail_kit (im:14: air traffic, parallax, doors, carriage props),
+// steamworks_kit (im:15: arms, constructs, machinery, crane and conveyor parts, railing modules), steamworks_fx (im:16: steam,
+// sparks, molten metal, Aether current). tools/build_board_atlas.py; haven_skyrail / haven_steamworks manifests.
+const HSKP={};const HSKK={};const HSTK={};const HSTF={};
+for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.png'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.png'],
+  ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.png'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.png']]){const im=new Image();im.src=src;KITS_12.push({k,im})}
+for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
 const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete&&BHDIM.complete&&KITS_12.every(q=>q.im.complete);
 const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
 const HF=n=>HENV.frames[n];
@@ -3016,7 +3030,7 @@ function roomMotion(r){const bg=r.background||[];if(!bg.some(e=>e&&e.motion))ret
     const L={i:layers.length,id:m.id||e.sprite||('layer_'+layers.length),sprite:e.sprite&&!e.placeholder?e.sprite:null,ph_spec:e.placeholder||null,
       size:e.size?{w:Math.max(1,Math.round(jx(e.size.w))),h:Math.max(1,Math.round(jx(e.size.h)))}:null,
       x0:jx(ps.x),yb:FT+jz(ps.y),tf:m.travel_factor??1,cf:m.camera_factor||0,cfy:m.camera_factor_y||0,vx:(v.x||0)*K,vy:(v.y||0)*K,
-      rx:m.repeat_x!==false,ry:!!m.repeat_y,gap:jx(m.gap||0),ph0:jx(m.initial_phase||0),mask:m.mask||null,alpha:m.alpha??1};
+      rx:m.repeat_x!==false,ry:!!m.repeat_y,gap:jx(m.gap||0),ph0:jx(m.initial_phase||0),mask:m.mask||null,alpha:m.alpha??1,tint:m.tint==='night'?(bm.night||{color:'#18234a',amount:.62}):(m.tint||null)};
     layers.push(L);order.push({layer:L})}
   order.push({seg});
   return{speed:jx(bm.speed||0),dialogue:bm.in_dialogue==='pause'?'pause':'move',masks,layers,order,
@@ -3063,13 +3077,22 @@ function updMotion(dt){const M=room&&room.motion;if(!M)return;if(MOT.rk!==rk)mot
     if(dm&&L.rx)ph=pmod(ph,Math.max(1,Math.round(dm.w+L.gap)));if(dm&&L.ry)py=pmod(py,dm.h);MOT.ph[L.i]=ph;MOT.py[L.i]=py}}
 function setSceneSpeed(v){if(!room||!room.motion)return;if(MOT.rk!==rk)motionReset();const o=typeof v==='number'?{target:v}:v||{},to=jx(+o.target||0),dur=+o.duration||0;
   MOT.tw=dur>0&&isFinite(dur)?{from:MOT.speed,to,dur,t:0,ease:o.ease==='linear'?'linear':'smooth'}:null;if(!MOT.tw)MOT.speed=to}
+const TINTC={};
+function tintedFrame(n,T){const k=n+'|'+JSON.stringify(T);if(TINTC[k])return TINTC[k];const f=HF(n);if(!f)return null;const r=f.res||1,w=Math.round(f.w*r),h=Math.round(f.h*r);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(ENVIMG()[f.im||0],f.x,f.y,w,h,0,0,w,h);
+  const d=g.getImageData(0,0,w,h),a=d.data,col=T.color||'#18234a',tr=parseInt(col.slice(1,3),16),tg=parseInt(col.slice(3,5),16),tb=parseInt(col.slice(5,7),16),am=T.amount??.62,keep=T.keep_emissive!==false;
+  for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const R=a[i],G=a[i+1],B=a[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx?(mx-mn)/mx:0;
+    // emissive: bright and saturated cyan/teal (Aether) or warm (lamps, windows)
+    const em=keep?Math.max(0,Math.min(1,(mx/255-.62)*3))*Math.max(0,Math.min(1,(sat-.35)*3))*((B>R&&G>R)||(R>B&&G>B*1.1)?1:0):0,k=am*(1-em);
+    const lum=(R*.3+G*.59+B*.11)/255;a[i]=R*(1-k)+tr*lum*k*1.6;a[i+1]=G*(1-k)+tg*lum*k*1.6;a[i+2]=B*(1-k)+tb*lum*k*1.6}
+  g.putImageData(d,0,0);c.res=r;return TINTC[k]=c}
 function paintLayer(L,cx,cy){const dm=layerDim(L);if(!dm)return;const M=room.motion,rects=(L.mask&&M.masks[L.mask])||[{x:0,y:0,w:Math.max(RW(),W),h:H}];if(!rects.length)return;
   let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;for(const q of rects){bx0=Math.min(bx0,q.x);bx1=Math.max(bx1,q.x+q.w);by0=Math.min(by0,q.y);by1=Math.max(by1,q.y+q.h)}
   const per=Math.max(1,Math.round(dm.w+L.gap));let ox=L.x0-MOT.ph[L.i]+cx*L.cf,oy=L.yb-dm.h+MOT.py[L.i]+cy*L.cfy;
   if(L.rx)ox=bx0+pmod(ox-bx0,per)-per;if(L.ry)oy=by0+pmod(oy-by0,dm.h)-dm.h;ox=Math.round(ox);oy=Math.round(oy);
-  const im=L.ph_spec?phImg(L.ph_spec,dm.w,dm.h):null;if(!im&&!ENVOK())return;
+  const im=L.ph_spec?phImg(L.ph_spec,dm.w,dm.h):L.tint&&ENVOK()?tintedFrame(L.sprite,L.tint):null;if(!im&&!ENVOK())return;
   ctx.save();ctx.beginPath();for(const q of rects)ctx.rect(q.x,q.y,q.w,q.h);ctx.clip();if(L.alpha!==1)ctx.globalAlpha=L.alpha;
-  for(let y=oy;L.ry?y<by1:y===oy;y+=dm.h)for(let x=ox;L.rx?x<bx1:x===ox;x+=per){if(x+dm.w<=bx0)continue;if(im)ctx.drawImage(im,x,y);else hBlit(ctx,L.sprite,x,y)}
+  for(let y=oy;L.ry?y<by1:y===oy;y+=dm.h)for(let x=ox;L.rx?x<bx1:x===ox;x+=per){if(x+dm.w<=bx0)continue;if(im)ctx.drawImage(im,x,y,dm.w,dm.h);else hBlit(ctx,L.sprite,x,y)}
   ctx.restore()}
 function drawMotion(){const M=room.motion;if(MOT.rk!==rk)motionReset();
   const left=(V.vx-V.ox)/V.zoom,top=(V.vy-V.oy)/V.zoom,cx=left+V.vw/V.zoom/2-M.ax,cy=M.ay==null?0:top+V.vh/V.zoom/2-M.ay; // camera displacement from the anchor, read from the actual transform
@@ -3279,13 +3302,19 @@ function drawDayBg(k){const R=ROOMS[k],d=R.d,w=RW2(R),c=document.createElement('
   return c}
 const skyCache={};
 // prop sprite states: first matching {"if": condition} or {"light": source id} wins, else the base sprite
-function propSprite(P){for(const st of P.states||[]){if(st.light?room.lightCfg&&room.lightCfg.sources.some(L=>L.id===st.light&&lightOn(L)):cond(st.if))return st.sprite}return P.env}
+function propAnimFrame(P){const A=P.anims[P.animName];if(!A||!A.frames||!A.frames.length)return null;const n=A.frames.length,fr=(t-P.animT)*(A.fps||6);
+  let i;if(A.mode==='once')i=Math.min(n-1,Math.max(0,Math.floor(fr)));else if(A.mode==='pingpong'){const per=Math.max(1,2*n-2),k=Math.floor(fr+(A.hold_s?0:0))%per;i=k<n?k:per-k}
+  else{const hold=(A.hold_s||0)*(A.fps||6),per=n+hold,k=((fr%per)+per)%per;i=Math.min(n-1,Math.floor(k))}return A.frames[i]}
+function propSprite(P){if(P.anims&&P.animName){const f=propAnimFrame(P);if(f)return f}for(const st of P.states||[]){if(st.light?room.lightCfg&&room.lightCfg.sources.some(L=>L.id===st.light&&lightOn(L)):cond(st.if))return st.sprite}return P.env}
 // where a prop's base sits in projected world space: feet on the floor, a wall item's bottom, or on top of furniture
 function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id===P.top.of),bf=B&&HF(Rb?B.env:propSprite(B)); // at build time (Rb given): base spriteif(!B||!bf)return{x:P.cx,y:sy(P.zf,0)};
     return{x:B.cx+P.top.dx,y:sy(B.zf,0)-bf.h+P.top.inset}}
   return{x:P.cx,y:P.layer==='wall'?P.wy:sy(P.zf,0)}}
 function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);
-  if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2));ctx.restore();return}
+  if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;if(P.blend)ctx.globalCompositeOperation=P.blend;
+    if(P.pivotTop){ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),0)}
+    else{ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2))}ctx.restore();return}
+  if(P.blend){ctx.save();ctx.globalCompositeOperation=P.blend;hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h);ctx.restore();return}
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
@@ -3323,6 +3352,7 @@ const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_ro
   arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks,topUpMarks:true}};let LEVEL='errand';
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
+LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
@@ -4920,7 +4950,9 @@ function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=
 function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMotion;if(!m)continue;
   const phase=t*2*Math.PI/Math.max(1,m.period_s||12)+(m.phase||0);
   P.cx=m.x0+Math.sin(phase)*jx(m.range_x||0);
-  P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K;
+  P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K+(m.range_y?(.5-.5*Math.cos(phase))*jx(m.range_y):0);
+  if(m.sway)P.rot=Math.sin(phase*(m.sway_rate||1))*m.sway;   // radians (cargo, hanging hooks); pivot "top" swings from the cable
+  if(m.pulse)P.alpha=1-m.pulse*(.5+.5*Math.sin(phase*(m.pulse_rate||1)));   // lighting / Aether glow pulse
 }}
 function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
   ctx.save();
@@ -5008,7 +5040,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();

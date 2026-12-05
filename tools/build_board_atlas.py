@@ -120,6 +120,8 @@ def apply_matte(sub, S):
         return matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
     if m == 'white_fx':
         return matte_white_fx(sub, S.get('steam', False))
+    if m == 'none':                      # opaque painted plate (panorama): kept whole
+        return sub[..., :3].astype(np.float32), np.ones(sub.shape[:2], np.float32)
     raise SystemExit(f'unknown matte {m}')
 
 
@@ -146,6 +148,7 @@ class Board:
             raise SystemExit(f'{p}: SHA-256 mismatch (sources are immutable)')
         with Image.open(p) as im:
             self.px = np.asarray(im.convert('RGBA' if S['matte'] == 'alpha' else 'RGB'))
+        self.matte = S['matte']
         self.h, self.w = self.px.shape[:2]
 
     @classmethod

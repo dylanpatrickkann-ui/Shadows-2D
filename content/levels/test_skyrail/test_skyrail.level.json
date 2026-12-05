@@ -1,0 +1,1229 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_skyrail",
+ "title": "Test: Skyrail day / night",
+ "order": "test",
+ "summary": "The reusable Skyrail carriage (2026-12-04 pack): day panorama, and night with the night panorama and runtime-tinted day parallax.",
+ "goal": "Look at the carriage.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "skyrail_day",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "dash",
+   "board",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "skyrail_day",
+   "name": "Skyrail (day)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 285.0,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 222.39
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 72.38,
+     "w": 285.0,
+     "h": 160.4
+    },
+    "outside_fill": "#07060c",
+    "notes": "whole carriage in frame at zoom 2 (density-4 plate lands 1:1 at 2x render)"
+   },
+   "background_motion": {
+    "speed": 240,
+    "in_dialogue": "move",
+    "camera_anchor_x": 142.5,
+    "masks": {
+     "windows": [
+      {
+       "x": 10.91,
+       "y": 164.26,
+       "w": 46.53,
+       "h": 27.1
+      },
+      {
+       "x": 66.48,
+       "y": 164.26,
+       "w": 47.209999999999994,
+       "h": 27.1
+      },
+      {
+       "x": 172.5,
+       "y": 164.26,
+       "w": 46.360000000000014,
+       "h": 27.1
+      },
+      {
+       "x": 227.39,
+       "y": 164.26,
+       "w": 46.870000000000005,
+       "h": 27.1
+      },
+      {
+       "x": 135.0,
+       "y": 164.09,
+       "w": 6.310000000000002,
+       "h": 23.18
+      },
+      {
+       "x": 144.38,
+       "y": 164.09,
+       "w": 6.300000000000011,
+       "h": 23.18
+      }
+     ]
+    },
+    "notes": "back to front: panorama, far islands, air traffic (own drift, both directions), clouds, mid towers and bridges, near pillars; nearer = faster"
+   },
+   "lighting": {
+    "ambient": "#b9b2a8",
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 67.33,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 142.84,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 218.18,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.35,
+      "falloff": "smooth",
+      "glow": 0.25
+     }
+    ]
+   },
+   "spawns": {
+    "start": {
+     "x": 142.5,
+     "y": 205
+    }
+   },
+   "background": [
+    {
+     "sprite": "sky_pano_day",
+     "atlas": "skyrail_plates_atlas",
+     "pos": {
+      "x": 0,
+      "y": 190.26
+     },
+     "motion": {
+      "id": "panorama",
+      "mask": "windows",
+      "travel_factor": 0.015,
+      "camera_factor": 0,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sky_sky_island_ring_day",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 156.26
+     },
+     "motion": {
+      "id": "sky_sky_island_ring_day",
+      "mask": "windows",
+      "travel_factor": 0.04,
+      "camera_factor": 0,
+      "gap": 260
+     }
+    },
+    {
+     "sprite": "sky_sky_islands_bridge_day",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 150.26
+     },
+     "motion": {
+      "id": "sky_sky_islands_bridge_day_120",
+      "mask": "windows",
+      "travel_factor": 0.05,
+      "camera_factor": 0,
+      "gap": 350,
+      "initial_phase": 120
+     }
+    },
+    {
+     "sprite": "sky_sky_island_small_day",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 144.26
+     },
+     "motion": {
+      "id": "sky_sky_island_small_day_240",
+      "mask": "windows",
+      "travel_factor": 0.06,
+      "camera_factor": 0,
+      "gap": 440,
+      "initial_phase": 240
+     }
+    },
+    {
+     "sprite": "sky_airship_liner_distant",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 118.26
+     },
+     "motion": {
+      "id": "sky_airship_liner_distant",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0,
+      "gap": 420,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      }
+     }
+    },
+    {
+     "sprite": "sky_airship_cargo_distant",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 127.26
+     },
+     "motion": {
+      "id": "sky_airship_cargo_distant_200",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0,
+      "gap": 590,
+      "velocity": {
+       "x": 4,
+       "y": 0
+      },
+      "initial_phase": 200
+     }
+    },
+    {
+     "sprite": "sky_airship_shuttle_day",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 136.26
+     },
+     "motion": {
+      "id": "sky_airship_shuttle_day_400",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0,
+      "gap": 760,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      },
+      "initial_phase": 400
+     }
+    },
+    {
+     "sprite": "sky_cloud_large",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 168.26
+     },
+     "motion": {
+      "id": "sky_cloud_large",
+      "mask": "windows",
+      "travel_factor": 0.1,
+      "camera_factor": 0,
+      "gap": 230,
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_low",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 158.26
+     },
+     "motion": {
+      "id": "sky_cloud_low_70",
+      "mask": "windows",
+      "travel_factor": 0.16,
+      "camera_factor": 0,
+      "gap": 300,
+      "initial_phase": 70,
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_wisps",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 148.26
+     },
+     "motion": {
+      "id": "sky_cloud_wisps_140",
+      "mask": "windows",
+      "travel_factor": 0.24,
+      "camera_factor": 0,
+      "gap": 200,
+      "initial_phase": 140,
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_thin",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 138.26
+     },
+     "motion": {
+      "id": "sky_cloud_thin_210",
+      "mask": "windows",
+      "travel_factor": 0.3,
+      "camera_factor": 0,
+      "gap": 160,
+      "initial_phase": 210,
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_garden_tower_waterfall",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_garden_tower_waterfall",
+      "mask": "windows",
+      "travel_factor": 0.32,
+      "camera_factor": 0,
+      "gap": 340
+     }
+    },
+    {
+     "sprite": "sky_residential_towers",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_residential_towers_160",
+      "mask": "windows",
+      "travel_factor": 0.36,
+      "camera_factor": 0,
+      "gap": 420,
+      "initial_phase": 160
+     }
+    },
+    {
+     "sprite": "sky_garden_dome_waterfall",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_garden_dome_waterfall_260",
+      "mask": "windows",
+      "travel_factor": 0.4,
+      "camera_factor": 0,
+      "gap": 380,
+      "initial_phase": 260
+     }
+    },
+    {
+     "sprite": "sky_bridge_double",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_bridge_double_60",
+      "mask": "windows",
+      "travel_factor": 0.5,
+      "camera_factor": 0,
+      "gap": 150,
+      "initial_phase": 60
+     }
+    },
+    {
+     "sprite": "sky_bridge_with_train",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_bridge_with_train_300",
+      "mask": "windows",
+      "travel_factor": 0.55,
+      "camera_factor": 0,
+      "gap": 520,
+      "initial_phase": 300
+     }
+    },
+    {
+     "sprite": "sky_aether_pillar",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_aether_pillar",
+      "mask": "windows",
+      "travel_factor": 1.0,
+      "camera_factor": 0,
+      "gap": 210
+     }
+    },
+    {
+     "sprite": "sky_bridge_pier",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_bridge_pier_90",
+      "mask": "windows",
+      "travel_factor": 1.1,
+      "camera_factor": 0,
+      "gap": 380,
+      "initial_phase": 90
+     }
+    },
+    {
+     "sprite": "sky_double_lamp",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_double_lamp_150",
+      "mask": "windows",
+      "travel_factor": 1.2,
+      "camera_factor": 0,
+      "gap": 300,
+      "initial_phase": 150
+     }
+    },
+    {
+     "sprite": "sky_carriage",
+     "atlas": "skyrail_plates_atlas",
+     "pos": {
+      "x": 0,
+      "y": 232.78
+     },
+     "direct": true,
+     "notes": "carriage plate, drawn live at density 4 above the exterior layers"
+    }
+   ],
+   "props": [
+    {
+     "id": "skyrail_day_carriage_door",
+     "sprite": "sky_door_open0",
+     "atlas": "skyrail_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 142.84,
+      "y": 186.93
+     },
+     "solid": false,
+     "anim": "closed",
+     "anims": {
+      "closed": {
+       "frames": [
+        "sky_door_open0"
+       ]
+      },
+      "open": {
+       "frames": [
+        "sky_door_open0",
+        "sky_door_open1",
+        "sky_door_open2",
+        "sky_door_open3",
+        "sky_door_open4",
+        "sky_door_open5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      },
+      "close": {
+       "frames": [
+        "sky_door_close0",
+        "sky_door_close1",
+        "sky_door_close2",
+        "sky_door_close3",
+        "sky_door_close4",
+        "sky_door_close5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     },
+     "notes": "canonical animated door over the painted central doorway (occludes it); open/close via prop_anim"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pass_newspaper",
+     "character": "passenger_newspaper",
+     "name": "Passenger",
+     "pos": {
+      "x": 23.86,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_phone",
+     "character": "passenger_phone",
+     "name": "Passenger",
+     "pos": {
+      "x": 54.2,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "evan_alex_seated",
+     "character": "pair_evan_alex_train",
+     "name": "Alex",
+     "pos": {
+      "x": 95.45,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "relaxed_pair"
+    },
+    {
+     "id": "pass_book",
+     "character": "passenger_book",
+     "name": "Passenger",
+     "pos": {
+      "x": 173.52,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_window",
+     "character": "passenger_window",
+     "name": "Passenger",
+     "pos": {
+      "x": 206.59,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_headphones",
+     "character": "passenger_headphones",
+     "name": "Passenger",
+     "pos": {
+      "x": 233.52,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_worker",
+     "character": "passenger_worker",
+     "name": "Passenger",
+     "pos": {
+      "x": 263.86,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "conductor",
+     "character": "transit_conductor",
+     "name": "Conductor",
+     "pos": {
+      "x": 164.49,
+      "y": 200
+     },
+     "facing": "left",
+     "anim": "idle"
+    }
+   ],
+   "hide_hero": true,
+   "disabled": [
+    "attack",
+    "dash",
+    "board",
+    "powers"
+   ],
+   "notes": "Skyrail carriage (approved 2026-12-04 pack). Reusable: day/night by panorama + tint; seats are painted (no extra seat props).",
+   "triggers": [],
+   "exits": [
+    {
+     "id": "to_night",
+     "area": {
+      "x": 265.0,
+      "y": 190,
+      "w": 20,
+      "h": 40
+     },
+     "to_room": "skyrail_night",
+     "to_spawn": "start",
+     "kind": "edge"
+    }
+   ]
+  },
+  {
+   "id": "skyrail_night",
+   "name": "Skyrail (night)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 285.0,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 222.39
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 72.38,
+     "w": 285.0,
+     "h": 160.4
+    },
+    "outside_fill": "#07060c",
+    "notes": "whole carriage in frame at zoom 2 (density-4 plate lands 1:1 at 2x render)"
+   },
+   "background_motion": {
+    "speed": 240,
+    "in_dialogue": "move",
+    "camera_anchor_x": 142.5,
+    "masks": {
+     "windows": [
+      {
+       "x": 10.91,
+       "y": 164.26,
+       "w": 46.53,
+       "h": 27.1
+      },
+      {
+       "x": 66.48,
+       "y": 164.26,
+       "w": 47.209999999999994,
+       "h": 27.1
+      },
+      {
+       "x": 172.5,
+       "y": 164.26,
+       "w": 46.360000000000014,
+       "h": 27.1
+      },
+      {
+       "x": 227.39,
+       "y": 164.26,
+       "w": 46.870000000000005,
+       "h": 27.1
+      },
+      {
+       "x": 135.0,
+       "y": 164.09,
+       "w": 6.310000000000002,
+       "h": 23.18
+      },
+      {
+       "x": 144.38,
+       "y": 164.09,
+       "w": 6.300000000000011,
+       "h": 23.18
+      }
+     ]
+    },
+    "night": {
+     "color": "#16204a",
+     "amount": 0.64,
+     "keep_emissive": true
+    },
+    "notes": "back to front: panorama, far islands, air traffic (own drift, both directions), clouds, mid towers and bridges, near pillars; nearer = faster"
+   },
+   "lighting": {
+    "ambient": "#6f6a86",
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 67.33,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 142.84,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 218.18,
+       "y": 190,
+       "h": 81.82
+      },
+      "radius": 50,
+      "color": "#ffd9a0",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.25
+     }
+    ]
+   },
+   "spawns": {
+    "start": {
+     "x": 142.5,
+     "y": 205
+    }
+   },
+   "background": [
+    {
+     "sprite": "sky_pano_night",
+     "atlas": "skyrail_plates_atlas",
+     "pos": {
+      "x": 0,
+      "y": 190.26
+     },
+     "motion": {
+      "id": "panorama",
+      "mask": "windows",
+      "travel_factor": 0.015,
+      "camera_factor": 0,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sky_sky_island_ring_night",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 156.26
+     },
+     "motion": {
+      "id": "sky_sky_island_ring_night",
+      "mask": "windows",
+      "travel_factor": 0.04,
+      "camera_factor": 0,
+      "gap": 260
+     }
+    },
+    {
+     "sprite": "sky_skyline_night",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 150.26
+     },
+     "motion": {
+      "id": "sky_skyline_night_120",
+      "mask": "windows",
+      "travel_factor": 0.05,
+      "camera_factor": 0,
+      "gap": 350,
+      "initial_phase": 120
+     }
+    },
+    {
+     "sprite": "sky_airship_liner_night",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 118.26
+     },
+     "motion": {
+      "id": "sky_airship_liner_night",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0,
+      "gap": 420,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      }
+     }
+    },
+    {
+     "sprite": "sky_airship_ferry_night",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 127.26
+     },
+     "motion": {
+      "id": "sky_airship_ferry_night_200",
+      "mask": "windows",
+      "travel_factor": 0.03,
+      "camera_factor": 0,
+      "gap": 590,
+      "velocity": {
+       "x": 4,
+       "y": 0
+      },
+      "initial_phase": 200
+     }
+    },
+    {
+     "sprite": "sky_cloud_large",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 168.26
+     },
+     "motion": {
+      "id": "sky_cloud_large",
+      "mask": "windows",
+      "travel_factor": 0.1,
+      "camera_factor": 0,
+      "gap": 230,
+      "tint": "night",
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_low",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 158.26
+     },
+     "motion": {
+      "id": "sky_cloud_low_70",
+      "mask": "windows",
+      "travel_factor": 0.16,
+      "camera_factor": 0,
+      "gap": 300,
+      "initial_phase": 70,
+      "tint": "night",
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_wisps",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 148.26
+     },
+     "motion": {
+      "id": "sky_cloud_wisps_140",
+      "mask": "windows",
+      "travel_factor": 0.24,
+      "camera_factor": 0,
+      "gap": 200,
+      "initial_phase": 140,
+      "tint": "night",
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_cloud_thin",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 138.26
+     },
+     "motion": {
+      "id": "sky_cloud_thin_210",
+      "mask": "windows",
+      "travel_factor": 0.3,
+      "camera_factor": 0,
+      "gap": 160,
+      "initial_phase": 210,
+      "tint": "night",
+      "alpha": 0.92
+     }
+    },
+    {
+     "sprite": "sky_garden_tower_waterfall",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_garden_tower_waterfall",
+      "mask": "windows",
+      "travel_factor": 0.32,
+      "camera_factor": 0,
+      "gap": 340,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_residential_towers",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_residential_towers_160",
+      "mask": "windows",
+      "travel_factor": 0.36,
+      "camera_factor": 0,
+      "gap": 420,
+      "initial_phase": 160,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_garden_dome_waterfall",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_garden_dome_waterfall_260",
+      "mask": "windows",
+      "travel_factor": 0.4,
+      "camera_factor": 0,
+      "gap": 380,
+      "initial_phase": 260,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_bridge_double",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_bridge_double_60",
+      "mask": "windows",
+      "travel_factor": 0.5,
+      "camera_factor": 0,
+      "gap": 150,
+      "initial_phase": 60,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_bridge_with_train",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 176.26
+     },
+     "motion": {
+      "id": "sky_bridge_with_train_300",
+      "mask": "windows",
+      "travel_factor": 0.55,
+      "camera_factor": 0,
+      "gap": 520,
+      "initial_phase": 300,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_aether_pillar",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_aether_pillar",
+      "mask": "windows",
+      "travel_factor": 1.0,
+      "camera_factor": 0,
+      "gap": 210,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_bridge_pier",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_bridge_pier_90",
+      "mask": "windows",
+      "travel_factor": 1.1,
+      "camera_factor": 0,
+      "gap": 380,
+      "initial_phase": 90,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_double_lamp",
+     "atlas": "skyrail_kit_atlas",
+     "pos": {
+      "x": 0,
+      "y": 194.26
+     },
+     "motion": {
+      "id": "sky_double_lamp_150",
+      "mask": "windows",
+      "travel_factor": 1.2,
+      "camera_factor": 0,
+      "gap": 300,
+      "initial_phase": 150,
+      "tint": "night"
+     }
+    },
+    {
+     "sprite": "sky_carriage",
+     "atlas": "skyrail_plates_atlas",
+     "pos": {
+      "x": 0,
+      "y": 232.78
+     },
+     "direct": true,
+     "notes": "carriage plate, drawn live at density 4 above the exterior layers"
+    }
+   ],
+   "props": [
+    {
+     "id": "skyrail_night_carriage_door",
+     "sprite": "sky_door_open0",
+     "atlas": "skyrail_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 142.84,
+      "y": 186.93
+     },
+     "solid": false,
+     "anim": "closed",
+     "anims": {
+      "closed": {
+       "frames": [
+        "sky_door_open0"
+       ]
+      },
+      "open": {
+       "frames": [
+        "sky_door_open0",
+        "sky_door_open1",
+        "sky_door_open2",
+        "sky_door_open3",
+        "sky_door_open4",
+        "sky_door_open5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      },
+      "close": {
+       "frames": [
+        "sky_door_close0",
+        "sky_door_close1",
+        "sky_door_close2",
+        "sky_door_close3",
+        "sky_door_close4",
+        "sky_door_close5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     },
+     "notes": "canonical animated door over the painted central doorway (occludes it); open/close via prop_anim"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pass_newspaper",
+     "character": "passenger_newspaper",
+     "name": "Passenger",
+     "pos": {
+      "x": 23.86,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_phone",
+     "character": "passenger_phone",
+     "name": "Passenger",
+     "pos": {
+      "x": 54.2,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "evan_alex_seated",
+     "character": "pair_evan_alex_train",
+     "name": "Alex",
+     "pos": {
+      "x": 95.45,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "quiet_ride"
+    },
+    {
+     "id": "pass_book",
+     "character": "passenger_book",
+     "name": "Passenger",
+     "pos": {
+      "x": 173.52,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_window",
+     "character": "passenger_window",
+     "name": "Passenger",
+     "pos": {
+      "x": 206.59,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_headphones",
+     "character": "passenger_headphones",
+     "name": "Passenger",
+     "pos": {
+      "x": 233.52,
+      "y": 191.5
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "pass_worker",
+     "character": "passenger_worker",
+     "name": "Passenger",
+     "pos": {
+      "x": 263.86,
+      "y": 191.5
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "conductor",
+     "character": "transit_conductor",
+     "name": "Conductor",
+     "pos": {
+      "x": 164.49,
+      "y": 200
+     },
+     "facing": "left",
+     "anim": "idle"
+    }
+   ],
+   "hide_hero": true,
+   "disabled": [
+    "attack",
+    "dash",
+    "board",
+    "powers"
+   ],
+   "notes": "Skyrail carriage (approved 2026-12-04 pack). Reusable: day/night by panorama + tint; seats are painted (no extra seat props).",
+   "triggers": [],
+   "exits": [
+    {
+     "id": "to_day",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 20,
+      "h": 40
+     },
+     "to_room": "skyrail_day",
+     "to_spawn": "start",
+     "kind": "edge"
+    }
+   ]
+  }
+ ],
+ "notes": "Generated by tools/layout_steamworks_cinematic.py."
+}

@@ -493,6 +493,13 @@ def motion_perception_checks(docs):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames |= set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
+    for f in sorted((ROOT / "art" / "atlases" / "prototype").glob("*.json")):   # kits from tools/build_board_atlas.py
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("format") == "shadows2d.kit_atlas/1":
+            frames |= set(d.get("frames", {}))
     pres = [d for _, t, d in docs if t == "presentation"]
     lib = pres[0] if pres else {}
     rules = next((d for _, t, d in docs if t == "rules"), {})

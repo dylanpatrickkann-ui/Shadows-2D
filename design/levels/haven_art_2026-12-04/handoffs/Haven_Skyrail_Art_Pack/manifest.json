@@ -1,0 +1,404 @@
+{
+  "pack": "Haven Skyrail Art Pack",
+  "version": 1,
+  "status": "approved source art; unsliced and unintegrated",
+  "id_note": "Proposed IDs only; use todo_ naming for new sprite frames where required by the existing pipeline and reconcile with current registry before integration.",
+  "assets": [
+    {
+      "path": "backgrounds/01_carriage_side.png",
+      "original_filename": "elysian_art_deco_skyrail_interior.png",
+      "kind": "background",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "sha256": "75f80dd7032b1e2877173c549b4fc7ddf34ee51e0bbc53c0bd185a90f5b70424",
+      "layout": null,
+      "notes": "RGBA; preserve transparent window openings and clean residual alpha fringe; fixed carriage layer. Seats and tables already painted into base; use modular props only where appropriate."
+    },
+    {
+      "path": "backgrounds/02_haven_day.png",
+      "original_filename": "haven_skyrail_city_above_the_clouds.png",
+      "kind": "background",
+      "dimensions": [
+        1916,
+        821
+      ],
+      "mode": "RGB",
+      "sha256": "bc46d0bc84e147d8af199f2e8a0d27167ac4b58b3e3b1bc7df0a1ca1672adf46",
+      "layout": null,
+      "notes": "Slow exterior panorama; not guaranteed seamless at edges."
+    },
+    {
+      "path": "backgrounds/03_haven_night.png",
+      "original_filename": "haven_sky_city_under_moonlight.png",
+      "kind": "background",
+      "dimensions": [
+        1916,
+        821
+      ],
+      "mode": "RGB",
+      "sha256": "63c63d674f1f6915c8b1ee397e1f6adcd1695c2900fe7cddbbe9b4b5b6691154",
+      "layout": null,
+      "notes": "Dedicated nighttime panorama; not guaranteed seamless at edges."
+    },
+    {
+      "path": "sprites/01_air_traffic.png",
+      "original_filename": "a_clean_crisp_digital_concept_art_sprite_sheet.png",
+      "kind": "props",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "sha256": "5e390ba37aa8cce1901765fd47165355603e11eaa43263e9aa34f3d32a0a7172",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "airship_liner_day",
+            "airship_shuttle_day",
+            "airship_ferry_day",
+            "airship_cargo_day"
+          ],
+          [
+            "airship_liner_distant",
+            "airship_shuttle_distant",
+            "airship_ferry_distant",
+            "airship_cargo_distant"
+          ],
+          [
+            "airship_liner_night",
+            "airship_shuttle_night",
+            "airship_ferry_night",
+            "airship_cargo_night"
+          ]
+        ]
+      },
+      "notes": "Use independent drift and scale; preserve cyan lights; despawn offscreen."
+    },
+    {
+      "path": "sprites/02_foreground_props.png",
+      "original_filename": "a_crisp_highly_detailed_hand_painted_comic_sty.png",
+      "kind": "props",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "sha256": "60b2411563830b54d6ebda464c733d0112740f497e9f83935826039efbbcd850",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "bench_double",
+            "seat_single",
+            "seat_end_panel",
+            "table_round",
+            "table_lamp",
+            "luggage_rack_loaded"
+          ],
+          [
+            "grab_pole",
+            "grab_rail",
+            "case_teal",
+            "case_brown",
+            "case_cream",
+            "backpack"
+          ],
+          [
+            "door_alt_closed",
+            "door_alt_partial",
+            "door_alt_open"
+          ]
+        ]
+      },
+      "notes": "Irregular layout: tall grab pole spans lower rows. Alternate doors have baked-in scenery and are not canonical animated doors; use only as optional static variants or omit. Manually crop."
+    },
+    {
+      "path": "sprites/03_passenger_base.png",
+      "original_filename": "a_clean_illustration_character_sprite_sheet_on_a_f.png",
+      "kind": "characters",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "41154f33c47989a897ea09bf7abff5fd26993bfd5a0b27e3eca3ba3bb19b08d2",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "passenger_newspaper",
+            "passenger_phone",
+            "passenger_headphones"
+          ],
+          [
+            "passenger_book",
+            "passenger_window",
+            "passenger_worker"
+          ]
+        ]
+      },
+      "notes": "Six static full-body seated poses; no seats."
+    },
+    {
+      "path": "sprites/04_passenger_anim_a.png",
+      "original_filename": "a_clean_high_detail_comic_style_sprite_sheet_on_a.png",
+      "kind": "animations",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e6d23fe4d700dddf37f9a9b012dce49b53aed1dadaff3546a3ede260cd66db49",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          {
+            "id": "passenger_newspaper",
+            "animation": "page_turn",
+            "frames": 6
+          },
+          {
+            "id": "passenger_phone",
+            "animation": "scroll",
+            "frames": 6
+          },
+          {
+            "id": "passenger_headphones",
+            "animation": "doze",
+            "frames": 6
+          }
+        ]
+      },
+      "notes": "Anchor seated pelvis and feet across frames; use intermittent page turn and slow ambient loops."
+    },
+    {
+      "path": "sprites/05_passenger_anim_b.png",
+      "original_filename": "a_high_detail_illustration_sprite_sheet_on_a_unifo.png",
+      "kind": "animations",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "777e385ec57e84e2fa784c7c3f621374e3f8d5627a6ce2fe820e3bdf63026cdc",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          {
+            "id": "passenger_book",
+            "animation": "page_turn",
+            "frames": 6
+          },
+          {
+            "id": "passenger_window",
+            "animation": "look_up",
+            "frames": 6
+          },
+          {
+            "id": "passenger_worker",
+            "animation": "relaxed_idle",
+            "frames": 6
+          }
+        ]
+      },
+      "notes": "Anchor seated pelvis and feet; use intermittent ambient actions."
+    },
+    {
+      "path": "sprites/06_exterior_parallax.png",
+      "original_filename": "haven_skyrail_floating_city_sprite_sheet.png",
+      "kind": "props",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "fb5f23d78fc2556f167b9256e71301e17891a12cbd6c5593104c67489ba767f5",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "cloud_large",
+            "cloud_medium",
+            "cloud_low",
+            "cloud_wisps",
+            "cloud_thin"
+          ],
+          [
+            "bridge_double",
+            "bridge_single",
+            "bridge_short",
+            "aether_cable_span",
+            "bridge_with_train"
+          ],
+          [
+            "bridge_pier",
+            "aether_pillar",
+            "banner_lamp",
+            "double_lamp",
+            "overhead_conduit"
+          ],
+          [
+            "garden_tower_waterfall",
+            "residential_towers",
+            "garden_dome_waterfall",
+            "garden_platform",
+            "small_dome"
+          ],
+          [
+            "sky_island_ring_day",
+            "sky_islands_bridge_day",
+            "sky_island_small_day",
+            "sky_island_ring_night",
+            "skyline_night"
+          ]
+        ]
+      },
+      "notes": "25 individual silhouettes/props. Runtime night darkener for daytime props; do not double-darken dedicated night variants. Clouds and cyan glows require careful edge despill."
+    },
+    {
+      "path": "sprites/07_carriage_doors.png",
+      "original_filename": "art_deco_skyrail_door_sprite_sheet.png",
+      "kind": "animations",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "9cf628d91dc5872909b209fdfa1b5d56456b2cf5698cf0236e7ec62988aa0e45",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          {
+            "id": "carriage_door",
+            "animation": "open",
+            "frames": 6
+          },
+          {
+            "id": "carriage_door",
+            "animation": "close",
+            "frames": 6
+          },
+          [
+            "door_large_closed",
+            "door_large_partial",
+            "door_large_open",
+            "door_corridor_static"
+          ]
+        ]
+      },
+      "notes": "Top two rows canonical animation: crop to common pivot and consistent frame size; third row optional large states; final corridor variant has baked scenery. Key window and doorway openings."
+    },
+    {
+      "path": "sprites/08_transit_staff.png",
+      "original_filename": "haven_skyrail_transit_staff_sprite_sheet.png",
+      "kind": "characters",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "23e217a7e447dc1f3c7a35d275f1cf8048e5d84e04166adf08b1c081c848c745",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          {
+            "id": "transit_conductor",
+            "poses": [
+              "idle",
+              "talk",
+              "check_tablet",
+              "point"
+            ]
+          },
+          {
+            "id": "transit_ticket_attendant",
+            "poses": [
+              "idle",
+              "talk",
+              "scan_ticket",
+              "direct"
+            ],
+            "occlusion_only": true
+          },
+          {
+            "id": "transit_service_clerk",
+            "poses": [
+              "idle",
+              "talk",
+              "check_tablet",
+              "direct"
+            ]
+          },
+          {
+            "id": "transit_platform_worker",
+            "poses": [
+              "idle",
+              "talk",
+              "check_tablet",
+              "point"
+            ]
+          }
+        ]
+      },
+      "notes": "Second row female attendant is cropped below the knees; use only behind counter or other occluding geometry, never free-standing/walking. No walk cycles on this sheet."
+    },
+    {
+      "path": "sprites/09_evan_chuck_seated.png",
+      "original_filename": "a_highly_detailed_comic_graphic_novel_style_illust.png",
+      "kind": "paired_poses",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "18dd7672e97b5d662cc2b43fdfdcf6da9468eb08d38771d87b6e7e0fc6a19da1",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "quiet_hangover",
+            "chuck_explains",
+            "evan_headache"
+          ],
+          [
+            "evan_responds",
+            "evan_withdraws",
+            "shared_silence"
+          ]
+        ]
+      },
+      "notes": "Approved replacement with blond Chuck, ivory rolled sleeves, navy tie and holster. Pair kept together; no chairs. Discrete dialogue poses, not sequential animation."
+    },
+    {
+      "path": "sprites/10_evan_alex_seated.png",
+      "original_filename": "six_relaxed_conversations_between_friends.png",
+      "kind": "paired_poses",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "ba7b87801dc0ac61c42e58a2ba21468270a71c84ea823a803de6b871963c6c1c",
+      "layout": {
+        "reading_order": "left_to_right_then_top_to_bottom",
+        "rows": [
+          [
+            "alex_reclines",
+            "alex_jokes",
+            "alex_shows_phone"
+          ],
+          [
+            "alex_explains",
+            "quiet_ride",
+            "relaxed_pair"
+          ]
+        ]
+      },
+      "notes": "Approved six paired compositions, no chairs. Discrete dialogue poses, not sequential animation."
+    }
+  ]
+}

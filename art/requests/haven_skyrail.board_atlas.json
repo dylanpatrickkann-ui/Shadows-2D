@@ -1,0 +1,2378 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_skyrail",
+ "density": 4,
+ "library": "art/sheets/haven_skyrail",
+ "_notes": "Haven Skyrail approved pack (2026-12-04). Carriage plate at 4 px per logical px (bench height = 17.5 logical against a 63 px adult); panoramas and parallax at their window scale; canonical 12-frame door animation registered on its frame surround; alternate doors with baked scenery and the corridor door are not imported (optional per README). Seated casts measured feet-to-head with the base poses matched to their animation boards.",
+ "sources": {
+  "sky_carriage": {
+   "path": "art/source/haven_skyrail_2026-12-04/backgrounds/01_carriage_side.png",
+   "sha256": "75f80dd7032b1e2877173c549b4fc7ddf34ee51e0bbc53c0bd185a90f5b70424",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "sky_day": {
+   "path": "art/source/haven_skyrail_2026-12-04/backgrounds/02_haven_day.png",
+   "sha256": "bc46d0bc84e147d8af199f2e8a0d27167ac4b58b3e3b1bc7df0a1ca1672adf46",
+   "matte": "none"
+  },
+  "sky_night": {
+   "path": "art/source/haven_skyrail_2026-12-04/backgrounds/03_haven_night.png",
+   "sha256": "63c63d674f1f6915c8b1ee397e1f6adcd1695c2900fe7cddbbe9b4b5b6691154",
+   "matte": "none"
+  },
+  "sky_air": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/01_air_traffic.png",
+   "sha256": "5e390ba37aa8cce1901765fd47165355603e11eaa43263e9aa34f3d32a0a7172",
+   "matte": "magenta"
+  },
+  "sky_par": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/06_exterior_parallax.png",
+   "sha256": "fb5f23d78fc2556f167b9256e71301e17891a12cbd6c5593104c67489ba767f5",
+   "matte": "magenta"
+  },
+  "sky_fg": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/02_foreground_props.png",
+   "sha256": "60b2411563830b54d6ebda464c733d0112740f497e9f83935826039efbbcd850",
+   "matte": "magenta"
+  },
+  "sky_doors": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/07_carriage_doors.png",
+   "sha256": "9cf628d91dc5872909b209fdfa1b5d56456b2cf5698cf0236e7ec62988aa0e45",
+   "matte": "magenta"
+  },
+  "sky_pass_a": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/04_passenger_anim_a.png",
+   "sha256": "e6d23fe4d700dddf37f9a9b012dce49b53aed1dadaff3546a3ede260cd66db49",
+   "matte": "magenta"
+  },
+  "sky_pass_b": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/05_passenger_anim_b.png",
+   "sha256": "777e385ec57e84e2fa784c7c3f621374e3f8d5627a6ce2fe820e3bdf63026cdc",
+   "matte": "magenta"
+  },
+  "sky_pass_base": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/03_passenger_base.png",
+   "sha256": "41154f33c47989a897ea09bf7abff5fd26993bfd5a0b27e3eca3ba3bb19b08d2",
+   "matte": "magenta"
+  },
+  "sky_staff": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/08_transit_staff.png",
+   "sha256": "23e217a7e447dc1f3c7a35d275f1cf8048e5d84e04166adf08b1c081c848c745",
+   "matte": "magenta"
+  },
+  "sky_evan_chuck": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/09_evan_chuck_seated.png",
+   "sha256": "18dd7672e97b5d662cc2b43fdfdcf6da9468eb08d38771d87b6e7e0fc6a19da1",
+   "matte": "magenta"
+  },
+  "sky_evan_alex": {
+   "path": "art/source/haven_skyrail_2026-12-04/sprites/10_evan_alex_seated.png",
+   "sha256": "ba7b87801dc0ac61c42e58a2ba21468270a71c84ea823a803de6b871963c6c1c",
+   "matte": "magenta"
+  }
+ },
+ "kits": [
+  {
+   "id": "skyrail_plates",
+   "atlas": "art/atlases/prototype/skyrail_plates_atlas.png",
+   "json": "art/atlases/prototype/skyrail_plates.json",
+   "im": 13,
+   "density": 4,
+   "pieces": [
+    {
+     "id": "sky_carriage",
+     "source": "sky_carriage",
+     "rect": [
+      0,
+      0,
+      1672,
+      941
+     ],
+     "width": 418,
+     "role": "plate",
+     "keep": "none",
+     "notes": "side-view carriage; alpha windows (parallax shows through the window masks only). 4 plate px per logical px"
+    },
+    {
+     "id": "sky_pano_day",
+     "source": "sky_day",
+     "rect": [
+      0,
+      0,
+      1916,
+      821
+     ],
+     "height": 140,
+     "role": "panorama",
+     "keep": "none",
+     "notes": "not seamless: tiled with its mirror"
+    },
+    {
+     "id": "sky_pano_night",
+     "source": "sky_night",
+     "rect": [
+      0,
+      0,
+      1916,
+      821
+     ],
+     "height": 140,
+     "role": "panorama",
+     "keep": "none",
+     "notes": "dedicated night panorama (never tinted again)"
+    }
+   ],
+   "notes": "carriage and panoramas (drawn live: background entries with \"direct\")"
+  },
+  {
+   "id": "skyrail_kit",
+   "atlas": "art/atlases/prototype/skyrail_kit_atlas.png",
+   "json": "art/atlases/prototype/skyrail_kit.json",
+   "im": 14,
+   "density": 4,
+   "pieces": [
+    {
+     "id": "sky_airship_liner_day",
+     "source": "sky_air",
+     "rect": [
+      19,
+      75,
+      509,
+      229
+     ],
+     "width": 88,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_shuttle_day",
+     "source": "sky_air",
+     "rect": [
+      557,
+      123,
+      290,
+      143
+     ],
+     "width": 34,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_ferry_day",
+     "source": "sky_air",
+     "rect": [
+      883,
+      85,
+      423,
+      182
+     ],
+     "width": 56,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_cargo_day",
+     "source": "sky_air",
+     "rect": [
+      1330,
+      78,
+      432,
+      233
+     ],
+     "width": 74,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_liner_distant",
+     "source": "sky_air",
+     "rect": [
+      60,
+      402,
+      431,
+      138
+     ],
+     "width": 44.0,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_shuttle_distant",
+     "source": "sky_air",
+     "rect": [
+      619,
+      436,
+      166,
+      76
+     ],
+     "width": 17.0,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_ferry_distant",
+     "source": "sky_air",
+     "rect": [
+      919,
+      407,
+      311,
+      106
+     ],
+     "width": 28.0,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_cargo_distant",
+     "source": "sky_air",
+     "rect": [
+      1365,
+      417,
+      339,
+      124
+     ],
+     "width": 37.0,
+     "role": "air_traffic",
+     "tags": []
+    },
+    {
+     "id": "sky_airship_liner_night",
+     "source": "sky_air",
+     "rect": [
+      41,
+      625,
+      463,
+      190
+     ],
+     "width": 88,
+     "role": "air_traffic",
+     "tags": [
+      "night"
+     ],
+     "notes": "dedicated night variant: not tinted"
+    },
+    {
+     "id": "sky_airship_shuttle_night",
+     "source": "sky_air",
+     "rect": [
+      590,
+      690,
+      205,
+      93
+     ],
+     "width": 34,
+     "role": "air_traffic",
+     "tags": [
+      "night"
+     ],
+     "notes": "dedicated night variant: not tinted"
+    },
+    {
+     "id": "sky_airship_ferry_night",
+     "source": "sky_air",
+     "rect": [
+      909,
+      657,
+      359,
+      133
+     ],
+     "width": 56,
+     "role": "air_traffic",
+     "tags": [
+      "night"
+     ],
+     "notes": "dedicated night variant: not tinted"
+    },
+    {
+     "id": "sky_airship_cargo_night",
+     "source": "sky_air",
+     "rect": [
+      1348,
+      650,
+      397,
+      163
+     ],
+     "width": 74,
+     "role": "air_traffic",
+     "tags": [
+      "night"
+     ],
+     "notes": "dedicated night variant: not tinted"
+    },
+    {
+     "id": "sky_cloud_large",
+     "source": "sky_par",
+     "rect": [
+      10,
+      18,
+      314,
+      183
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 130,
+     "tags": []
+    },
+    {
+     "id": "sky_cloud_medium",
+     "source": "sky_par",
+     "rect": [
+      319,
+      58,
+      271,
+      118
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 100,
+     "tags": []
+    },
+    {
+     "id": "sky_cloud_low",
+     "source": "sky_par",
+     "rect": [
+      592,
+      76,
+      282,
+      105
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 110,
+     "tags": []
+    },
+    {
+     "id": "sky_cloud_wisps",
+     "source": "sky_par",
+     "rect": [
+      879,
+      79,
+      275,
+      89
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 90,
+     "tags": []
+    },
+    {
+     "id": "sky_bridge_double",
+     "source": "sky_par",
+     "rect": [
+      11,
+      240,
+      418,
+      144
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 230,
+     "tags": []
+    },
+    {
+     "id": "sky_bridge_single",
+     "source": "sky_par",
+     "rect": [
+      456,
+      243,
+      239,
+      125
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 130,
+     "tags": []
+    },
+    {
+     "id": "sky_bridge_short",
+     "source": "sky_par",
+     "rect": [
+      734,
+      243,
+      125,
+      122
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 70,
+     "tags": []
+    },
+    {
+     "id": "sky_aether_cable_span",
+     "source": "sky_par",
+     "rect": [
+      904,
+      225,
+      255,
+      149
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 150,
+     "tags": []
+    },
+    {
+     "id": "sky_bridge_with_train",
+     "source": "sky_par",
+     "rect": [
+      1180,
+      261,
+      258,
+      104
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 150,
+     "tags": []
+    },
+    {
+     "id": "sky_bridge_pier",
+     "source": "sky_par",
+     "rect": [
+      28,
+      418,
+      259,
+      182
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 96,
+     "tags": []
+    },
+    {
+     "id": "sky_aether_pillar",
+     "source": "sky_par",
+     "rect": [
+      372,
+      397,
+      73,
+      204
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 120,
+     "tags": []
+    },
+    {
+     "id": "sky_banner_lamp",
+     "source": "sky_par",
+     "rect": [
+      564,
+      398,
+      102,
+      203
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 82,
+     "tags": []
+    },
+    {
+     "id": "sky_double_lamp",
+     "source": "sky_par",
+     "rect": [
+      773,
+      401,
+      97,
+      195
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 78,
+     "tags": []
+    },
+    {
+     "id": "sky_overhead_conduit",
+     "source": "sky_par",
+     "rect": [
+      968,
+      426,
+      459,
+      142
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 170,
+     "tags": []
+    },
+    {
+     "id": "sky_garden_tower_waterfall",
+     "source": "sky_par",
+     "rect": [
+      18,
+      623,
+      257,
+      219
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 78,
+     "tags": []
+    },
+    {
+     "id": "sky_residential_towers",
+     "source": "sky_par",
+     "rect": [
+      328,
+      618,
+      231,
+      224
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 80,
+     "tags": []
+    },
+    {
+     "id": "sky_garden_dome_waterfall",
+     "source": "sky_par",
+     "rect": [
+      605,
+      626,
+      269,
+      216
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 70,
+     "tags": []
+    },
+    {
+     "id": "sky_garden_platform",
+     "source": "sky_par",
+     "rect": [
+      921,
+      661,
+      294,
+      144
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 110,
+     "tags": []
+    },
+    {
+     "id": "sky_small_dome",
+     "source": "sky_par",
+     "rect": [
+      1255,
+      627,
+      168,
+      205
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "height": 60,
+     "tags": []
+    },
+    {
+     "id": "sky_sky_island_ring_day",
+     "source": "sky_par",
+     "rect": [
+      11,
+      853,
+      260,
+      210
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 120,
+     "tags": []
+    },
+    {
+     "id": "sky_sky_islands_bridge_day",
+     "source": "sky_par",
+     "rect": [
+      311,
+      889,
+      303,
+      147
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 150,
+     "tags": []
+    },
+    {
+     "id": "sky_sky_island_small_day",
+     "source": "sky_par",
+     "rect": [
+      643,
+      892,
+      170,
+      139
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 70,
+     "tags": []
+    },
+    {
+     "id": "sky_sky_island_ring_night",
+     "source": "sky_par",
+     "rect": [
+      856,
+      871,
+      269,
+      180
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 120,
+     "tags": [
+      "night"
+     ]
+    },
+    {
+     "id": "sky_skyline_night",
+     "source": "sky_par",
+     "rect": [
+      1157,
+      911,
+      280,
+      106
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 140,
+     "tags": [
+      "night"
+     ]
+    },
+    {
+     "id": "sky_cloud_thin",
+     "source": "sky_par",
+     "rect": [
+      1163,
+      93,
+      274,
+      73
+     ],
+     "role": "parallax",
+     "keep": "all",
+     "width": 60,
+     "tags": []
+    },
+    {
+     "id": "sky_bench_double",
+     "source": "sky_fg",
+     "rect": [
+      31,
+      16,
+      397,
+      274
+     ],
+     "height": 26,
+     "role": "prop"
+    },
+    {
+     "id": "sky_seat_single",
+     "source": "sky_fg",
+     "rect": [
+      466,
+      16,
+      220,
+      276
+     ],
+     "height": 26,
+     "role": "prop"
+    },
+    {
+     "id": "sky_seat_end_panel",
+     "source": "sky_fg",
+     "rect": [
+      719,
+      14,
+      146,
+      279
+     ],
+     "height": 26,
+     "role": "prop"
+    },
+    {
+     "id": "sky_table_round",
+     "source": "sky_fg",
+     "rect": [
+      899,
+      74,
+      238,
+      219
+     ],
+     "height": 20,
+     "role": "prop"
+    },
+    {
+     "id": "sky_table_lamp",
+     "source": "sky_fg",
+     "rect": [
+      1162,
+      54,
+      155,
+      235
+     ],
+     "height": 13,
+     "role": "prop"
+    },
+    {
+     "id": "sky_luggage_rack_loaded",
+     "source": "sky_fg",
+     "rect": [
+      1340,
+      57,
+      411,
+      211
+     ],
+     "height": 20,
+     "role": "prop"
+    },
+    {
+     "id": "sky_grab_pole",
+     "source": "sky_fg",
+     "rect": [
+      32,
+      304,
+      68,
+      571
+     ],
+     "height": 96,
+     "role": "prop"
+    },
+    {
+     "id": "sky_grab_rail",
+     "source": "sky_fg",
+     "rect": [
+      119,
+      386,
+      262,
+      51
+     ],
+     "width": 4,
+     "role": "prop"
+    },
+    {
+     "id": "sky_case_teal",
+     "source": "sky_fg",
+     "rect": [
+      459,
+      314,
+      269,
+      178
+     ],
+     "height": 13,
+     "role": "prop"
+    },
+    {
+     "id": "sky_case_brown",
+     "source": "sky_fg",
+     "rect": [
+      812,
+      327,
+      223,
+      163
+     ],
+     "height": 11,
+     "role": "prop"
+    },
+    {
+     "id": "sky_case_cream",
+     "source": "sky_fg",
+     "rect": [
+      1110,
+      336,
+      149,
+      147
+     ],
+     "height": 9,
+     "role": "prop"
+    },
+    {
+     "id": "sky_backpack",
+     "source": "sky_fg",
+     "rect": [
+      1321,
+      317,
+      191,
+      170
+     ],
+     "height": 11,
+     "role": "prop"
+    },
+    {
+     "id": "sky_door_open0",
+     "source": "sky_doors",
+     "rect": [
+      45,
+      25,
+      204,
+      266
+     ],
+     "role": "door",
+     "height": 79,
+     "pair": "door",
+     "align": "register",
+     "stable_band": 1.0
+    },
+    {
+     "id": "sky_door_open1",
+     "source": "sky_doors",
+     "rect": [
+      279,
+      25,
+      205,
+      266
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_open2",
+     "source": "sky_doors",
+     "rect": [
+      513,
+      25,
+      204,
+      266
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_open3",
+     "source": "sky_doors",
+     "rect": [
+      747,
+      25,
+      204,
+      266
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_open4",
+     "source": "sky_doors",
+     "rect": [
+      980,
+      25,
+      205,
+      266
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_open5",
+     "source": "sky_doors",
+     "rect": [
+      1215,
+      25,
+      204,
+      266
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close0",
+     "source": "sky_doors",
+     "rect": [
+      45,
+      322,
+      204,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close1",
+     "source": "sky_doors",
+     "rect": [
+      279,
+      322,
+      205,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close2",
+     "source": "sky_doors",
+     "rect": [
+      513,
+      322,
+      205,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close3",
+     "source": "sky_doors",
+     "rect": [
+      747,
+      322,
+      204,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close4",
+     "source": "sky_doors",
+     "rect": [
+      980,
+      322,
+      205,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_close5",
+     "source": "sky_doors",
+     "rect": [
+      1215,
+      322,
+      205,
+      267
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0",
+     "pair": "door"
+    },
+    {
+     "id": "sky_door_large_closed",
+     "source": "sky_doors",
+     "rect": [
+      48,
+      637,
+      269,
+      346
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0"
+    },
+    {
+     "id": "sky_door_large_partial",
+     "source": "sky_doors",
+     "rect": [
+      408,
+      637,
+      271,
+      346
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0"
+    },
+    {
+     "id": "sky_door_large_open",
+     "source": "sky_doors",
+     "rect": [
+      770,
+      637,
+      271,
+      346
+     ],
+     "role": "door",
+     "scale_of": "sky_door_open0"
+    }
+   ],
+   "notes": "air traffic, exterior parallax (day art tinted at runtime for night), doors, carriage props"
+  }
+ ],
+ "casts": [
+  {
+   "id": "skyrail_cast",
+   "atlas": "art/atlases/prototype/skyrail_cast_atlas.png",
+   "meta_id": "skyrail_cast",
+   "cell": [
+    80,
+    112
+   ],
+   "anchor": [
+    40,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "skyrailtest"
+   ],
+   "board_heights": {
+    "sky_pass_a": 45,
+    "sky_pass_b": 45,
+    "sky_staff": 64
+   },
+   "characters": {
+    "passenger_newspaper": {
+     "reference": [
+      "page_turn0",
+      "page_turn1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "page_turn0",
+       "source": "sky_pass_a",
+       "rect": [
+        41,
+        5,
+        207,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn1",
+       "source": "sky_pass_a",
+       "rect": [
+        298,
+        6,
+        206,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn2",
+       "source": "sky_pass_a",
+       "rect": [
+        553,
+        6,
+        208,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn3",
+       "source": "sky_pass_a",
+       "rect": [
+        809,
+        6,
+        208,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn4",
+       "source": "sky_pass_a",
+       "rect": [
+        1065,
+        6,
+        207,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn5",
+       "source": "sky_pass_a",
+       "rect": [
+        1322,
+        6,
+        207,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        143,
+        9,
+        299,
+        493
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_a",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn1",
+       "page_turn2",
+       "page_turn3",
+       "page_turn4",
+       "page_turn5",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0"
+      ],
+      "page_turn": [
+       "page_turn0",
+       "page_turn1",
+       "page_turn2",
+       "page_turn3",
+       "page_turn4",
+       "page_turn5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "page_turn": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "passenger_phone": {
+     "reference": [
+      "scroll0",
+      "scroll1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "scroll0",
+       "source": "sky_pass_a",
+       "rect": [
+        56,
+        339,
+        172,
+        323
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scroll1",
+       "source": "sky_pass_a",
+       "rect": [
+        312,
+        340,
+        172,
+        322
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scroll2",
+       "source": "sky_pass_a",
+       "rect": [
+        568,
+        340,
+        172,
+        322
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scroll3",
+       "source": "sky_pass_a",
+       "rect": [
+        824,
+        339,
+        172,
+        323
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scroll4",
+       "source": "sky_pass_a",
+       "rect": [
+        1080,
+        340,
+        172,
+        322
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scroll5",
+       "source": "sky_pass_a",
+       "rect": [
+        1336,
+        339,
+        172,
+        323
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        660,
+        2,
+        266,
+        499
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_a",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll1",
+       "scroll2",
+       "scroll3",
+       "scroll4",
+       "scroll5",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0",
+       "scroll0"
+      ],
+      "scroll": [
+       "scroll0",
+       "scroll1",
+       "scroll2",
+       "scroll3",
+       "scroll4",
+       "scroll5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "scroll": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "passenger_headphones": {
+     "reference": [
+      "doze0",
+      "doze1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "doze0",
+       "source": "sky_pass_a",
+       "rect": [
+        46,
+        663,
+        197,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "doze1",
+       "source": "sky_pass_a",
+       "rect": [
+        302,
+        663,
+        196,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "doze2",
+       "source": "sky_pass_a",
+       "rect": [
+        558,
+        664,
+        196,
+        351
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "doze3",
+       "source": "sky_pass_a",
+       "rect": [
+        814,
+        669,
+        197,
+        346
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "doze4",
+       "source": "sky_pass_a",
+       "rect": [
+        1070,
+        674,
+        197,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "doze5",
+       "source": "sky_pass_a",
+       "rect": [
+        1327,
+        663,
+        196,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        1114,
+        10,
+        276,
+        492
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_a",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze1",
+       "doze2",
+       "doze3",
+       "doze4",
+       "doze5",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0",
+       "doze0"
+      ],
+      "doze": [
+       "doze0",
+       "doze1",
+       "doze2",
+       "doze3",
+       "doze4",
+       "doze5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "doze": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "passenger_book": {
+     "reference": [
+      "page_turn0",
+      "page_turn1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "page_turn0",
+       "source": "sky_pass_b",
+       "rect": [
+        51,
+        4,
+        197,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn1",
+       "source": "sky_pass_b",
+       "rect": [
+        307,
+        4,
+        197,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn2",
+       "source": "sky_pass_b",
+       "rect": [
+        560,
+        4,
+        200,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn3",
+       "source": "sky_pass_b",
+       "rect": [
+        817,
+        4,
+        198,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn4",
+       "source": "sky_pass_b",
+       "rect": [
+        1074,
+        4,
+        197,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "page_turn5",
+       "source": "sky_pass_b",
+       "rect": [
+        1329,
+        4,
+        198,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        171,
+        507,
+        306,
+        511
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_b",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn1",
+       "page_turn2",
+       "page_turn3",
+       "page_turn4",
+       "page_turn5",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0",
+       "page_turn0"
+      ],
+      "page_turn": [
+       "page_turn0",
+       "page_turn1",
+       "page_turn2",
+       "page_turn3",
+       "page_turn4",
+       "page_turn5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "page_turn": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "passenger_window": {
+     "reference": [
+      "look_up0",
+      "look_up1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "look_up0",
+       "source": "sky_pass_b",
+       "rect": [
+        37,
+        346,
+        181,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "look_up1",
+       "source": "sky_pass_b",
+       "rect": [
+        293,
+        347,
+        181,
+        332
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "look_up2",
+       "source": "sky_pass_b",
+       "rect": [
+        549,
+        346,
+        181,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "look_up3",
+       "source": "sky_pass_b",
+       "rect": [
+        804,
+        345,
+        181,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "look_up4",
+       "source": "sky_pass_b",
+       "rect": [
+        1061,
+        345,
+        180,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "look_up5",
+       "source": "sky_pass_b",
+       "rect": [
+        1317,
+        347,
+        180,
+        332
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        622,
+        513,
+        285,
+        507
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_b",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up1",
+       "look_up2",
+       "look_up3",
+       "look_up4",
+       "look_up5",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0",
+       "look_up0"
+      ],
+      "look_up": [
+       "look_up0",
+       "look_up1",
+       "look_up2",
+       "look_up3",
+       "look_up4",
+       "look_up5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "look_up": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "passenger_worker": {
+     "reference": [
+      "relaxed_idle0",
+      "relaxed_idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "relaxed_idle0",
+       "source": "sky_pass_b",
+       "rect": [
+        34,
+        689,
+        212,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "relaxed_idle1",
+       "source": "sky_pass_b",
+       "rect": [
+        290,
+        688,
+        212,
+        335
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "relaxed_idle2",
+       "source": "sky_pass_b",
+       "rect": [
+        546,
+        686,
+        212,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "relaxed_idle3",
+       "source": "sky_pass_b",
+       "rect": [
+        802,
+        685,
+        212,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "relaxed_idle4",
+       "source": "sky_pass_b",
+       "rect": [
+        1058,
+        692,
+        212,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "relaxed_idle5",
+       "source": "sky_pass_b",
+       "rect": [
+        1314,
+        692,
+        212,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "base",
+       "source": "sky_pass_base",
+       "rect": [
+        1082,
+        508,
+        317,
+        513
+       ],
+       "keep": "main"
+      }
+     ],
+     "match": {
+      "sky_pass_base": [
+       "sky_pass_b",
+       1.0
+      ]
+     },
+     "anims": {
+      "idle": [
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle1",
+       "relaxed_idle2",
+       "relaxed_idle3",
+       "relaxed_idle4",
+       "relaxed_idle5",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0",
+       "relaxed_idle0"
+      ],
+      "relaxed_idle": [
+       "relaxed_idle0",
+       "relaxed_idle1",
+       "relaxed_idle2",
+       "relaxed_idle3",
+       "relaxed_idle4",
+       "relaxed_idle5"
+      ],
+      "static": [
+       "base"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "relaxed_idle": 4
+     },
+     "restart_on_change": true,
+     "seated": true,
+     "role": "passenger",
+     "status": "integrated 2026-12-04",
+     "notes": "seated on the painted bench (no seat in the art); feet planted, sparse play-once actions in the idle"
+    },
+    "transit_conductor": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "sky_staff",
+       "rect": [
+        174,
+        1,
+        127,
+        312
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "sky_staff",
+       "rect": [
+        466,
+        1,
+        179,
+        312
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "check_tablet",
+       "source": "sky_staff",
+       "rect": [
+        782,
+        5,
+        130,
+        308
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "sky_staff",
+       "rect": [
+        1050,
+        1,
+        231,
+        312
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "check_tablet": [
+       "check_tablet"
+      ],
+      "point": [
+       "point"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "staff",
+     "status": "integrated 2026-12-04",
+     "notes": "standing gesture poses, no walk"
+    },
+    "transit_ticket_attendant": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "sky_staff",
+       "rect": [
+        189,
+        313,
+        98,
+        225
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "sky_staff",
+       "rect": [
+        473,
+        313,
+        153,
+        225
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "scan_ticket",
+       "source": "sky_staff",
+       "rect": [
+        786,
+        313,
+        134,
+        225
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "direct",
+       "source": "sky_staff",
+       "rect": [
+        1076,
+        313,
+        193,
+        225
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "scan_ticket": [
+       "scan_ticket"
+      ],
+      "direct": [
+       "direct"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "staff",
+     "status": "integrated 2026-12-04",
+     "notes": "OCCLUSION-ONLY: lower legs missing in the art. Place only behind an opaque counter/kiosk (clip_below).",
+     "occlusion_only": true
+    },
+    "transit_service_clerk": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "sky_staff",
+       "rect": [
+        194,
+        538,
+        91,
+        264
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "sky_staff",
+       "rect": [
+        473,
+        539,
+        153,
+        264
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "check_tablet",
+       "source": "sky_staff",
+       "rect": [
+        787,
+        539,
+        122,
+        264
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "direct",
+       "source": "sky_staff",
+       "rect": [
+        1076,
+        539,
+        200,
+        264
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "check_tablet": [
+       "check_tablet"
+      ],
+      "direct": [
+       "direct"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "staff",
+     "status": "integrated 2026-12-04",
+     "notes": "standing gesture poses, no walk"
+    },
+    "transit_platform_worker": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "sky_staff",
+       "rect": [
+        181,
+        804,
+        108,
+        282
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "sky_staff",
+       "rect": [
+        458,
+        804,
+        184,
+        282
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "check_tablet",
+       "source": "sky_staff",
+       "rect": [
+        783,
+        804,
+        125,
+        282
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "sky_staff",
+       "rect": [
+        1063,
+        804,
+        216,
+        282
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "check_tablet": [
+       "check_tablet"
+      ],
+      "point": [
+       "point"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "staff",
+     "status": "integrated 2026-12-04",
+     "notes": "standing gesture poses, no walk"
+    }
+   },
+   "notes": "passengers (seated) and transit staff"
+  },
+  {
+   "id": "skyrail_pairs",
+   "atlas": "art/atlases/prototype/skyrail_pairs_atlas.png",
+   "meta_id": "skyrail_pairs",
+   "cell": [
+    80,
+    64
+   ],
+   "anchor": [
+    40,
+    60
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "skyrailtest"
+   ],
+   "board_heights": {
+    "sky_evan_chuck": 47,
+    "sky_evan_alex": 46
+   },
+   "characters": {
+    "pair_evan_chuck_train": {
+     "reference": [
+      "quiet_hangover",
+      "chuck_explains",
+      "evan_headache",
+      "evan_responds",
+      "evan_withdraws",
+      "shared_silence"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "quiet_hangover",
+       "source": "sky_evan_chuck",
+       "rect": [
+        18,
+        14,
+        481,
+        486
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "chuck_explains",
+       "source": "sky_evan_chuck",
+       "rect": [
+        527,
+        16,
+        483,
+        484
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "evan_headache",
+       "source": "sky_evan_chuck",
+       "rect": [
+        1049,
+        14,
+        473,
+        486
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "evan_responds",
+       "source": "sky_evan_chuck",
+       "rect": [
+        21,
+        523,
+        480,
+        489
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "evan_withdraws",
+       "source": "sky_evan_chuck",
+       "rect": [
+        533,
+        521,
+        479,
+        491
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "shared_silence",
+       "source": "sky_evan_chuck",
+       "rect": [
+        1042,
+        511,
+        482,
+        501
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "quiet_hangover": [
+       "quiet_hangover"
+      ],
+      "chuck_explains": [
+       "chuck_explains"
+      ],
+      "evan_headache": [
+       "evan_headache"
+      ],
+      "evan_responds": [
+       "evan_responds"
+      ],
+      "evan_withdraws": [
+       "evan_withdraws"
+      ],
+      "shared_silence": [
+       "shared_silence"
+      ],
+      "idle": [
+       "quiet_hangover"
+      ]
+     },
+     "fps": {},
+     "seated": true,
+     "pair": true,
+     "role": "paired_dialogue",
+     "status": "integrated 2026-12-04",
+     "notes": "approved blond Chuck (ivory rolled sleeves, navy tie, holster); Evan hungover. Discrete dialogue key poses (not a loop), kept as composites, seats are the painted bench."
+    },
+    "pair_evan_alex_train": {
+     "reference": [
+      "alex_reclines",
+      "alex_jokes",
+      "alex_shows_phone",
+      "alex_explains",
+      "quiet_ride",
+      "relaxed_pair"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "alex_reclines",
+       "source": "sky_evan_alex",
+       "rect": [
+        24,
+        96,
+        431,
+        425
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "alex_jokes",
+       "source": "sky_evan_alex",
+       "rect": [
+        505,
+        89,
+        440,
+        430
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "alex_shows_phone",
+       "source": "sky_evan_alex",
+       "rect": [
+        988,
+        98,
+        434,
+        421
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "alex_explains",
+       "source": "sky_evan_alex",
+       "rect": [
+        25,
+        611,
+        439,
+        424
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "quiet_ride",
+       "source": "sky_evan_alex",
+       "rect": [
+        514,
+        593,
+        415,
+        441
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "relaxed_pair",
+       "source": "sky_evan_alex",
+       "rect": [
+        966,
+        593,
+        460,
+        445
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "alex_reclines": [
+       "alex_reclines"
+      ],
+      "alex_jokes": [
+       "alex_jokes"
+      ],
+      "alex_shows_phone": [
+       "alex_shows_phone"
+      ],
+      "alex_explains": [
+       "alex_explains"
+      ],
+      "quiet_ride": [
+       "quiet_ride"
+      ],
+      "relaxed_pair": [
+       "relaxed_pair"
+      ],
+      "idle": [
+       "alex_reclines"
+      ]
+     },
+     "fps": {},
+     "seated": true,
+     "pair": true,
+     "role": "paired_dialogue",
+     "status": "integrated 2026-12-04",
+     "notes": "approved casual Evan/Alex pair. Discrete dialogue key poses (not a loop), kept as composites, seats are the painted bench."
+    }
+   },
+   "notes": "paired seated dialogue composites"
+  }
+ ]
+}

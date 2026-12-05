@@ -1,0 +1,110 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "steamworks_station",
+ "title": "Steamworks station",
+ "room": "steamworks_station",
+ "portraits": false,
+ "_notes": "Wide establishing shot: reliefs and flag; the pair crosses from the platform to the turnstiles. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
+ "actors": {
+  "pair": {
+   "ref": "npc",
+   "npc": "evan_chuck"
+  }
+ },
+ "poses": {
+  "walk": {
+   "atlas": "pair_stw_walk",
+   "frames": [
+    "pair_stw_walk__walk0",
+    "pair_stw_walk__walk1",
+    "pair_stw_walk__walk2",
+    "pair_stw_walk__walk3",
+    "pair_stw_walk__walk4",
+    "pair_stw_walk__walk5"
+   ],
+   "fps": 5
+  },
+  "stand": {
+   "atlas": "pair_stw_walk",
+   "frames": [
+    "pair_stw_walk__walk2"
+   ]
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "walk"
+   }
+  },
+  {
+   "face": {
+    "actor": "pair",
+    "dir": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 320,
+    "y": 300,
+    "h": 120,
+    "zoom": 1
+   }
+  },
+  {
+   "move": {
+    "actor": "pair",
+    "x": 330,
+    "y": 326,
+    "t": 9.0
+   }
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "stand"
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "outro": [],
+ "end": [
+  {
+   "set_flag": "stw_station_seen"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.9
+     }
+    },
+    {
+     "wait": 0.9
+    },
+    {
+     "go": {
+      "room": "steamworks_entrance",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 1.0
+     }
+    },
+    {
+     "wait": 0.25
+    }
+   ]
+  }
+ ]
+}

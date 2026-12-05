@@ -1,0 +1,3513 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_steamworks",
+ "density": 3,
+ "library": "art/sheets/haven_steamworks",
+ "_notes": "Haven Steamworks cinematic pack (2026-12-04). Machines/arms/constructs as 4-state registered groups (stable base); cranes and conveyors as modular parts (tracks, trolleys, heads, loads; motion via ambient_motion: range_x / range_y / sway); railing modules at the rear-composite rail scale; effects board matted from its baked near-white backdrop (steam: region body + feather; sparks/molten/Aether: unmixed from white, sparks and Aether drawn additively). Backgrounds are painted rooms that reference the approved source PNGs directly (no runtime copies).",
+ "sources": {
+  "st_arms": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/01_robotic_arms.png",
+   "sha256": "b58136c140316cc993e2a9f2a3218c6785397fdec4d81cbf47699b98e68f91be",
+   "matte": "magenta"
+  },
+  "st_constructs": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/04_industrial_constructs.png",
+   "sha256": "79b8dc9243303ce78a7887acd0f231f91e066952edb6cb9202d7a25770a9336a",
+   "matte": "magenta"
+  },
+  "st_machines": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/05_elemental_machinery.png",
+   "sha256": "893a33e2ba2d1dd5c3c5e38ba1839077397dbd95f45ef3f564f21dab2d126041",
+   "matte": "magenta"
+  },
+  "st_cranes": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/02_cranes.png",
+   "sha256": "367469a2a3bc69a227c75427f1a637f6e96c93ad43ac677759a1ba46f86db8bc",
+   "matte": "magenta"
+  },
+  "st_conv": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/03_conveyors.png",
+   "sha256": "c228c861565e29f105bcd4a98153738906c1eabbcba5cd6d8bd8b83b963fc59b",
+   "matte": "magenta"
+  },
+  "st_rail": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/10_railing_modules.png",
+   "sha256": "da7087d3f4cdbb9c18749c1268d142eb3a161df76ef79d8b918cecc1be47059f",
+   "matte": "magenta"
+  },
+  "st_fx_steam": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/07_effects.png",
+   "sha256": "2ad123e559a4fec6bd3cfbc03d7289e0af26b19ba50f194ac80e09788a2183d3",
+   "matte": "white_fx",
+   "steam": true
+  },
+  "st_fx_emissive": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/07_effects.png",
+   "sha256": "2ad123e559a4fec6bd3cfbc03d7289e0af26b19ba50f194ac80e09788a2183d3",
+   "matte": "white_fx",
+   "steam": false
+  },
+  "st_workers": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/06_workers.png",
+   "sha256": "926cbab7276c0bf7323153b98ec891d67ad2570fb2508b3173a82f878b7d3415",
+   "matte": "magenta"
+  },
+  "st_walk": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/08_evan_chuck_walk_talk.png",
+   "sha256": "e024cbc4b68c978cebfd5a82470868982e8f2c387c41ddb9e3c56facd5d98af8",
+   "matte": "magenta"
+  },
+  "st_rear": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/09_evan_chuck_balcony_rear.png",
+   "sha256": "07d0008a84e84d8bb5b35c961619b0a0917ba1424c7a16c0bffa5d87ae613903",
+   "matte": "magenta"
+  },
+  "st_dlg_a": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/11_evan_chuck_balcony_dialogue_a.png",
+   "sha256": "3ab496fad00bcb0a28c100f0c194ff840fd70cd34089fd3fb741465823541b89",
+   "matte": "magenta"
+  },
+  "st_dlg_b": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/12_evan_chuck_balcony_dialogue_b.png",
+   "sha256": "5e95e252a6d1250a58e35d85fe761e2729a996d5510a46b3230b83b64d3b54e9",
+   "matte": "magenta"
+  }
+ },
+ "kits": [
+  {
+   "id": "steamworks_kit",
+   "atlas": "art/atlases/prototype/steamworks_kit_atlas.png",
+   "json": "art/atlases/prototype/steamworks_kit.json",
+   "im": 15,
+   "density": 2.5,
+   "pieces": [
+    {
+     "id": "stw_precision_assembly_0",
+     "source": "st_arms",
+     "rect": [
+      38,
+      43,
+      204,
+      187
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_precision_assembly",
+     "tags": [
+      "precision_assembly"
+     ],
+     "height": 58,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_precision_assembly_1",
+     "source": "st_arms",
+     "rect": [
+      345,
+      36,
+      301,
+      194
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_precision_assembly",
+     "tags": [
+      "precision_assembly"
+     ],
+     "scale_of": "stw_precision_assembly_0"
+    },
+    {
+     "id": "stw_precision_assembly_2",
+     "source": "st_arms",
+     "rect": [
+      689,
+      69,
+      260,
+      161
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_precision_assembly",
+     "tags": [
+      "precision_assembly"
+     ],
+     "scale_of": "stw_precision_assembly_0"
+    },
+    {
+     "id": "stw_precision_assembly_3",
+     "source": "st_arms",
+     "rect": [
+      1035,
+      20,
+      394,
+      210
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_precision_assembly",
+     "tags": [
+      "precision_assembly"
+     ],
+     "scale_of": "stw_precision_assembly_0"
+    },
+    {
+     "id": "stw_welding_0",
+     "source": "st_arms",
+     "rect": [
+      16,
+      277,
+      230,
+      207
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_welding",
+     "tags": [
+      "welding"
+     ],
+     "height": 58,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_welding_1",
+     "source": "st_arms",
+     "rect": [
+      312,
+      291,
+      320,
+      193
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_welding",
+     "tags": [
+      "welding"
+     ],
+     "scale_of": "stw_welding_0"
+    },
+    {
+     "id": "stw_welding_2",
+     "source": "st_arms",
+     "rect": [
+      652,
+      284,
+      283,
+      201
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_welding",
+     "tags": [
+      "welding"
+     ],
+     "scale_of": "stw_welding_0"
+    },
+    {
+     "id": "stw_welding_3",
+     "source": "st_arms",
+     "rect": [
+      999,
+      286,
+      428,
+      198
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_welding",
+     "tags": [
+      "welding"
+     ],
+     "scale_of": "stw_welding_0"
+    },
+    {
+     "id": "stw_cargo_manipulator_0",
+     "source": "st_arms",
+     "rect": [
+      7,
+      543,
+      241,
+      228
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_cargo_manipulator",
+     "tags": [
+      "cargo_manipulator"
+     ],
+     "height": 58,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_cargo_manipulator_1",
+     "source": "st_arms",
+     "rect": [
+      304,
+      527,
+      338,
+      244
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_cargo_manipulator",
+     "tags": [
+      "cargo_manipulator"
+     ],
+     "scale_of": "stw_cargo_manipulator_0"
+    },
+    {
+     "id": "stw_cargo_manipulator_2",
+     "source": "st_arms",
+     "rect": [
+      658,
+      566,
+      314,
+      205
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_cargo_manipulator",
+     "tags": [
+      "cargo_manipulator"
+     ],
+     "scale_of": "stw_cargo_manipulator_0"
+    },
+    {
+     "id": "stw_cargo_manipulator_3",
+     "source": "st_arms",
+     "rect": [
+      1017,
+      505,
+      409,
+      266
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_cargo_manipulator",
+     "tags": [
+      "cargo_manipulator"
+     ],
+     "scale_of": "stw_cargo_manipulator_0"
+    },
+    {
+     "id": "stw_material_scoop_0",
+     "source": "st_arms",
+     "rect": [
+      5,
+      811,
+      278,
+      237
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_material_scoop",
+     "tags": [
+      "material_scoop"
+     ],
+     "height": 58,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_material_scoop_1",
+     "source": "st_arms",
+     "rect": [
+      302,
+      812,
+      349,
+      236
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_material_scoop",
+     "tags": [
+      "material_scoop"
+     ],
+     "scale_of": "stw_material_scoop_0"
+    },
+    {
+     "id": "stw_material_scoop_2",
+     "source": "st_arms",
+     "rect": [
+      650,
+      820,
+      316,
+      238
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_material_scoop",
+     "tags": [
+      "material_scoop"
+     ],
+     "scale_of": "stw_material_scoop_0"
+    },
+    {
+     "id": "stw_material_scoop_3",
+     "source": "st_arms",
+     "rect": [
+      985,
+      798,
+      450,
+      250
+     ],
+     "role": "arms",
+     "keep": "all",
+     "pair": "stw_material_scoop",
+     "tags": [
+      "material_scoop"
+     ],
+     "scale_of": "stw_material_scoop_0"
+    },
+    {
+     "id": "stw_heavy_lifter_0",
+     "source": "st_constructs",
+     "rect": [
+      61,
+      6,
+      267,
+      268
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_heavy_lifter",
+     "tags": [
+      "heavy_lifter"
+     ],
+     "height": 62,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_heavy_lifter_1",
+     "source": "st_constructs",
+     "rect": [
+      422,
+      25,
+      311,
+      253
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_heavy_lifter",
+     "tags": [
+      "heavy_lifter"
+     ],
+     "scale_of": "stw_heavy_lifter_0"
+    },
+    {
+     "id": "stw_heavy_lifter_2",
+     "source": "st_constructs",
+     "rect": [
+      814,
+      11,
+      277,
+      263
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_heavy_lifter",
+     "tags": [
+      "heavy_lifter"
+     ],
+     "scale_of": "stw_heavy_lifter_0"
+    },
+    {
+     "id": "stw_heavy_lifter_3",
+     "source": "st_constructs",
+     "rect": [
+      1209,
+      6,
+      256,
+      268
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_heavy_lifter",
+     "tags": [
+      "heavy_lifter"
+     ],
+     "scale_of": "stw_heavy_lifter_0"
+    },
+    {
+     "id": "stw_foundry_pour_0",
+     "source": "st_constructs",
+     "rect": [
+      31,
+      284,
+      301,
+      241
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_foundry_pour",
+     "tags": [
+      "foundry_pour"
+     ],
+     "height": 62,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_foundry_pour_1",
+     "source": "st_constructs",
+     "rect": [
+      410,
+      285,
+      312,
+      240
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_foundry_pour",
+     "tags": [
+      "foundry_pour"
+     ],
+     "scale_of": "stw_foundry_pour_0"
+    },
+    {
+     "id": "stw_foundry_pour_2",
+     "source": "st_constructs",
+     "rect": [
+      796,
+      283,
+      338,
+      245
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_foundry_pour",
+     "tags": [
+      "foundry_pour"
+     ],
+     "scale_of": "stw_foundry_pour_0"
+    },
+    {
+     "id": "stw_foundry_pour_3",
+     "source": "st_constructs",
+     "rect": [
+      1185,
+      285,
+      295,
+      240
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_foundry_pour",
+     "tags": [
+      "foundry_pour"
+     ],
+     "scale_of": "stw_foundry_pour_0"
+    },
+    {
+     "id": "stw_tracked_maintenance_0",
+     "source": "st_constructs",
+     "rect": [
+      23,
+      539,
+      274,
+      204
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_tracked_maintenance",
+     "tags": [
+      "tracked_maintenance"
+     ],
+     "height": 62,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_tracked_maintenance_1",
+     "source": "st_constructs",
+     "rect": [
+      399,
+      541,
+      336,
+      202
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_tracked_maintenance",
+     "tags": [
+      "tracked_maintenance"
+     ],
+     "scale_of": "stw_tracked_maintenance_0"
+    },
+    {
+     "id": "stw_tracked_maintenance_2",
+     "source": "st_constructs",
+     "rect": [
+      786,
+      546,
+      356,
+      197
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_tracked_maintenance",
+     "tags": [
+      "tracked_maintenance"
+     ],
+     "scale_of": "stw_tracked_maintenance_0"
+    },
+    {
+     "id": "stw_tracked_maintenance_3",
+     "source": "st_constructs",
+     "rect": [
+      1184,
+      538,
+      256,
+      207
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_tracked_maintenance",
+     "tags": [
+      "tracked_maintenance"
+     ],
+     "scale_of": "stw_tracked_maintenance_0"
+    },
+    {
+     "id": "stw_mobile_assembly_0",
+     "source": "st_constructs",
+     "rect": [
+      40,
+      769,
+      296,
+      253
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_mobile_assembly",
+     "tags": [
+      "mobile_assembly"
+     ],
+     "height": 62,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_mobile_assembly_1",
+     "source": "st_constructs",
+     "rect": [
+      414,
+      762,
+      315,
+      261
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_mobile_assembly",
+     "tags": [
+      "mobile_assembly"
+     ],
+     "scale_of": "stw_mobile_assembly_0"
+    },
+    {
+     "id": "stw_mobile_assembly_2",
+     "source": "st_constructs",
+     "rect": [
+      806,
+      784,
+      306,
+      238
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_mobile_assembly",
+     "tags": [
+      "mobile_assembly"
+     ],
+     "scale_of": "stw_mobile_assembly_0"
+    },
+    {
+     "id": "stw_mobile_assembly_3",
+     "source": "st_constructs",
+     "rect": [
+      1191,
+      765,
+      304,
+      257
+     ],
+     "role": "constructs",
+     "keep": "all",
+     "pair": "stw_mobile_assembly",
+     "tags": [
+      "mobile_assembly"
+     ],
+     "scale_of": "stw_mobile_assembly_0"
+    },
+    {
+     "id": "stw_smeltery_0",
+     "source": "st_machines",
+     "rect": [
+      4,
+      3,
+      377,
+      247
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_smeltery",
+     "tags": [
+      "smeltery"
+     ],
+     "height": 66,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_smeltery_1",
+     "source": "st_machines",
+     "rect": [
+      388,
+      3,
+      376,
+      247
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_smeltery",
+     "tags": [
+      "smeltery"
+     ],
+     "scale_of": "stw_smeltery_0"
+    },
+    {
+     "id": "stw_smeltery_2",
+     "source": "st_machines",
+     "rect": [
+      772,
+      3,
+      377,
+      247
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_smeltery",
+     "tags": [
+      "smeltery"
+     ],
+     "scale_of": "stw_smeltery_0"
+    },
+    {
+     "id": "stw_smeltery_3",
+     "source": "st_machines",
+     "rect": [
+      1157,
+      3,
+      376,
+      247
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_smeltery",
+     "tags": [
+      "smeltery"
+     ],
+     "scale_of": "stw_smeltery_0"
+    },
+    {
+     "id": "stw_aether_reactor_0",
+     "source": "st_machines",
+     "rect": [
+      51,
+      250,
+      282,
+      259
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_aether_reactor",
+     "tags": [
+      "aether_reactor"
+     ],
+     "height": 66,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_aether_reactor_1",
+     "source": "st_machines",
+     "rect": [
+      435,
+      250,
+      283,
+      259
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_aether_reactor",
+     "tags": [
+      "aether_reactor"
+     ],
+     "scale_of": "stw_aether_reactor_0"
+    },
+    {
+     "id": "stw_aether_reactor_2",
+     "source": "st_machines",
+     "rect": [
+      819,
+      250,
+      282,
+      259
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_aether_reactor",
+     "tags": [
+      "aether_reactor"
+     ],
+     "scale_of": "stw_aether_reactor_0"
+    },
+    {
+     "id": "stw_aether_reactor_3",
+     "source": "st_machines",
+     "rect": [
+      1203,
+      250,
+      283,
+      259
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_aether_reactor",
+     "tags": [
+      "aether_reactor"
+     ],
+     "scale_of": "stw_aether_reactor_0"
+    },
+    {
+     "id": "stw_heat_exchanger_0",
+     "source": "st_machines",
+     "rect": [
+      2,
+      513,
+      380,
+      242
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_heat_exchanger",
+     "tags": [
+      "heat_exchanger"
+     ],
+     "height": 66,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_heat_exchanger_1",
+     "source": "st_machines",
+     "rect": [
+      386,
+      513,
+      380,
+      242
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_heat_exchanger",
+     "tags": [
+      "heat_exchanger"
+     ],
+     "scale_of": "stw_heat_exchanger_0"
+    },
+    {
+     "id": "stw_heat_exchanger_2",
+     "source": "st_machines",
+     "rect": [
+      770,
+      505,
+      380,
+      250
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_heat_exchanger",
+     "tags": [
+      "heat_exchanger"
+     ],
+     "scale_of": "stw_heat_exchanger_0"
+    },
+    {
+     "id": "stw_heat_exchanger_3",
+     "source": "st_machines",
+     "rect": [
+      1154,
+      513,
+      380,
+      242
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_heat_exchanger",
+     "tags": [
+      "heat_exchanger"
+     ],
+     "scale_of": "stw_heat_exchanger_0"
+    },
+    {
+     "id": "stw_refinement_chamber_0",
+     "source": "st_machines",
+     "rect": [
+      29,
+      759,
+      326,
+      260
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_refinement_chamber",
+     "tags": [
+      "refinement_chamber"
+     ],
+     "height": 66,
+     "align": "register",
+     "stable_band": 0.25
+    },
+    {
+     "id": "stw_refinement_chamber_1",
+     "source": "st_machines",
+     "rect": [
+      413,
+      759,
+      327,
+      260
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_refinement_chamber",
+     "tags": [
+      "refinement_chamber"
+     ],
+     "scale_of": "stw_refinement_chamber_0"
+    },
+    {
+     "id": "stw_refinement_chamber_2",
+     "source": "st_machines",
+     "rect": [
+      797,
+      759,
+      327,
+      260
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_refinement_chamber",
+     "tags": [
+      "refinement_chamber"
+     ],
+     "scale_of": "stw_refinement_chamber_0"
+    },
+    {
+     "id": "stw_refinement_chamber_3",
+     "source": "st_machines",
+     "rect": [
+      1181,
+      758,
+      327,
+      261
+     ],
+     "role": "machines",
+     "keep": "all",
+     "pair": "stw_refinement_chamber",
+     "tags": [
+      "refinement_chamber"
+     ],
+     "scale_of": "stw_refinement_chamber_0"
+    },
+    {
+     "id": "stw_crane_track_long",
+     "source": "st_cranes",
+     "rect": [
+      24,
+      9,
+      802,
+      131
+     ],
+     "role": "crane",
+     "keep": "all",
+     "width": 300
+    },
+    {
+     "id": "stw_crane_track_mid",
+     "source": "st_cranes",
+     "rect": [
+      851,
+      30,
+      252,
+      85
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_track_short",
+     "source": "st_cranes",
+     "rect": [
+      1136,
+      30,
+      149,
+      84
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_track_end",
+     "source": "st_cranes",
+     "rect": [
+      1321,
+      17,
+      101,
+      113
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_a",
+     "source": "st_cranes",
+     "rect": [
+      37,
+      152,
+      321,
+      131
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_winch",
+     "source": "st_cranes",
+     "rect": [
+      414,
+      159,
+      225,
+      123
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_b",
+     "source": "st_cranes",
+     "rect": [
+      709,
+      153,
+      191,
+      131
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_c",
+     "source": "st_cranes",
+     "rect": [
+      976,
+      158,
+      212,
+      122
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_end",
+     "source": "st_cranes",
+     "rect": [
+      1253,
+      155,
+      156,
+      125
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_small",
+     "source": "st_cranes",
+     "rect": [
+      41,
+      305,
+      53,
+      202
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_large",
+     "source": "st_cranes",
+     "rect": [
+      150,
+      306,
+      53,
+      198
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_magnet_head",
+     "source": "st_cranes",
+     "rect": [
+      238,
+      306,
+      130,
+      192
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_claw_head",
+     "source": "st_cranes",
+     "rect": [
+      401,
+      305,
+      105,
+      202
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_spreader_bar",
+     "source": "st_cranes",
+     "rect": [
+      548,
+      305,
+      150,
+      200
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_chain_sling",
+     "source": "st_cranes",
+     "rect": [
+      730,
+      305,
+      110,
+      197
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_winch",
+     "source": "st_cranes",
+     "rect": [
+      872,
+      328,
+      165,
+      109
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hoist_motor",
+     "source": "st_cranes",
+     "rect": [
+      1065,
+      327,
+      173,
+      110
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_control_box",
+     "source": "st_cranes",
+     "rect": [
+      1264,
+      326,
+      157,
+      111
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_crate_large",
+     "source": "st_cranes",
+     "rect": [
+      28,
+      522,
+      182,
+      113
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_crate_x",
+     "source": "st_cranes",
+     "rect": [
+      255,
+      532,
+      159,
+      103
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_crate_small",
+     "source": "st_cranes",
+     "rect": [
+      449,
+      536,
+      147,
+      99
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_aether_cylinder",
+     "source": "st_cranes",
+     "rect": [
+      619,
+      527,
+      171,
+      108
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_ingot_pallet",
+     "source": "st_cranes",
+     "rect": [
+      818,
+      538,
+      183,
+      98
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_gear_assembly",
+     "source": "st_cranes",
+     "rect": [
+      1028,
+      516,
+      198,
+      117
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_load_pipe_bundle",
+     "source": "st_cranes",
+     "rect": [
+      1249,
+      527,
+      179,
+      109
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_example_crate",
+     "source": "st_cranes",
+     "rect": [
+      17,
+      662,
+      380,
+      271
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_example_magnet_ingots",
+     "source": "st_cranes",
+     "rect": [
+      415,
+      661,
+      344,
+      273
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_example_cylinder",
+     "source": "st_cranes",
+     "rect": [
+      777,
+      657,
+      301,
+      271
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_example_swing",
+     "source": "st_cranes",
+     "rect": [
+      1112,
+      658,
+      318,
+      274
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_move0",
+     "source": "st_cranes",
+     "rect": [
+      17,
+      973,
+      109,
+      65
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_move1",
+     "source": "st_cranes",
+     "rect": [
+      133,
+      972,
+      131,
+      65
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_trolley_move2",
+     "source": "st_cranes",
+     "rect": [
+      271,
+      971,
+      131,
+      66
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_lower0",
+     "source": "st_cranes",
+     "rect": [
+      449,
+      948,
+      38,
+      60
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_lower1",
+     "source": "st_cranes",
+     "rect": [
+      520,
+      950,
+      36,
+      96
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_lower2",
+     "source": "st_cranes",
+     "rect": [
+      589,
+      950,
+      36,
+      117
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_hook_lower3",
+     "source": "st_cranes",
+     "rect": [
+      657,
+      950,
+      37,
+      129
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_claw_open",
+     "source": "st_cranes",
+     "rect": [
+      761,
+      955,
+      58,
+      103
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_claw_close0",
+     "source": "st_cranes",
+     "rect": [
+      853,
+      956,
+      69,
+      101
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_claw_close1",
+     "source": "st_cranes",
+     "rect": [
+      944,
+      955,
+      102,
+      103
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_magnet_off",
+     "source": "st_cranes",
+     "rect": [
+      1098,
+      955,
+      95,
+      86
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_magnet_on",
+     "source": "st_cranes",
+     "rect": [
+      1214,
+      955,
+      95,
+      94
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_crane_magnet_active",
+     "source": "st_cranes",
+     "rect": [
+      1328,
+      955,
+      99,
+      111
+     ],
+     "scale_of": "stw_crane_track_long",
+     "role": "crane",
+     "keep": "all"
+    },
+    {
+     "id": "stw_conveyor_00",
+     "source": "st_conv",
+     "rect": [
+      28,
+      11,
+      817,
+      115
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "width": 300
+    },
+    {
+     "id": "stw_conveyor_01",
+     "source": "st_conv",
+     "rect": [
+      877,
+      20,
+      212,
+      89
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_02",
+     "source": "st_conv",
+     "rect": [
+      1129,
+      20,
+      135,
+      89
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_03",
+     "source": "st_conv",
+     "rect": [
+      1319,
+      12,
+      95,
+      105
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_04",
+     "source": "st_conv",
+     "rect": [
+      14,
+      152,
+      184,
+      104
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_05",
+     "source": "st_conv",
+     "rect": [
+      217,
+      126,
+      167,
+      129
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_06",
+     "source": "st_conv",
+     "rect": [
+      404,
+      145,
+      183,
+      106
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_07",
+     "source": "st_conv",
+     "rect": [
+      604,
+      129,
+      145,
+      126
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_08",
+     "source": "st_conv",
+     "rect": [
+      772,
+      128,
+      158,
+      125
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_09",
+     "source": "st_conv",
+     "rect": [
+      951,
+      137,
+      159,
+      118
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_10",
+     "source": "st_conv",
+     "rect": [
+      1128,
+      137,
+      199,
+      115
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_11",
+     "source": "st_conv",
+     "rect": [
+      1346,
+      158,
+      87,
+      79
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_12",
+     "source": "st_conv",
+     "rect": [
+      14,
+      280,
+      233,
+      70
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_13",
+     "source": "st_conv",
+     "rect": [
+      270,
+      281,
+      161,
+      69
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_14",
+     "source": "st_conv",
+     "rect": [
+      453,
+      281,
+      83,
+      69
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_15",
+     "source": "st_conv",
+     "rect": [
+      566,
+      281,
+      170,
+      69
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_16",
+     "source": "st_conv",
+     "rect": [
+      767,
+      281,
+      105,
+      69
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_17",
+     "source": "st_conv",
+     "rect": [
+      898,
+      275,
+      148,
+      76
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_18",
+     "source": "st_conv",
+     "rect": [
+      1068,
+      278,
+      234,
+      66
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_19",
+     "source": "st_conv",
+     "rect": [
+      1334,
+      279,
+      98,
+      70
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_20",
+     "source": "st_conv",
+     "rect": [
+      22,
+      369,
+      237,
+      143
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_21",
+     "source": "st_conv",
+     "rect": [
+      314,
+      367,
+      242,
+      143
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_22",
+     "source": "st_conv",
+     "rect": [
+      605,
+      367,
+      263,
+      145
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_23",
+     "source": "st_conv",
+     "rect": [
+      909,
+      373,
+      250,
+      139
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_24",
+     "source": "st_conv",
+     "rect": [
+      1195,
+      364,
+      238,
+      144
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_25",
+     "source": "st_conv",
+     "rect": [
+      26,
+      520,
+      290,
+      182
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_26",
+     "source": "st_conv",
+     "rect": [
+      361,
+      518,
+      273,
+      184
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_27",
+     "source": "st_conv",
+     "rect": [
+      669,
+      524,
+      375,
+      176
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_28",
+     "source": "st_conv",
+     "rect": [
+      1086,
+      523,
+      338,
+      175
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_29",
+     "source": "st_conv",
+     "rect": [
+      30,
+      713,
+      162,
+      113
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_30",
+     "source": "st_conv",
+     "rect": [
+      219,
+      720,
+      115,
+      95
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_31",
+     "source": "st_conv",
+     "rect": [
+      364,
+      720,
+      44,
+      94
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_32",
+     "source": "st_conv",
+     "rect": [
+      443,
+      720,
+      64,
+      95
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_33",
+     "source": "st_conv",
+     "rect": [
+      544,
+      732,
+      221,
+      66
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_34",
+     "source": "st_conv",
+     "rect": [
+      806,
+      731,
+      108,
+      67
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_35",
+     "source": "st_conv",
+     "rect": [
+      943,
+      737,
+      117,
+      61
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_36",
+     "source": "st_conv",
+     "rect": [
+      1085,
+      737,
+      93,
+      61
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_37",
+     "source": "st_conv",
+     "rect": [
+      1206,
+      710,
+      37,
+      88
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_38",
+     "source": "st_conv",
+     "rect": [
+      1283,
+      728,
+      50,
+      66
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_39",
+     "source": "st_conv",
+     "rect": [
+      1368,
+      730,
+      52,
+      64
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_40",
+     "source": "st_conv",
+     "rect": [
+      23,
+      837,
+      152,
+      86
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_41",
+     "source": "st_conv",
+     "rect": [
+      191,
+      845,
+      124,
+      75
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_42",
+     "source": "st_conv",
+     "rect": [
+      331,
+      845,
+      136,
+      78
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_43",
+     "source": "st_conv",
+     "rect": [
+      484,
+      837,
+      149,
+      87
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_44",
+     "source": "st_conv",
+     "rect": [
+      651,
+      827,
+      131,
+      91
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_45",
+     "source": "st_conv",
+     "rect": [
+      801,
+      832,
+      113,
+      90
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_46",
+     "source": "st_conv",
+     "rect": [
+      949,
+      830,
+      127,
+      90
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_47",
+     "source": "st_conv",
+     "rect": [
+      1106,
+      815,
+      141,
+      106
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_48",
+     "source": "st_conv",
+     "rect": [
+      1278,
+      814,
+      143,
+      107
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_49",
+     "source": "st_conv",
+     "rect": [
+      21,
+      943,
+      49,
+      112
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_50",
+     "source": "st_conv",
+     "rect": [
+      89,
+      952,
+      103,
+      100
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_51",
+     "source": "st_conv",
+     "rect": [
+      202,
+      974,
+      115,
+      72
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_52",
+     "source": "st_conv",
+     "rect": [
+      325,
+      955,
+      88,
+      93
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_53",
+     "source": "st_conv",
+     "rect": [
+      417,
+      967,
+      107,
+      75
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_54",
+     "source": "st_conv",
+     "rect": [
+      526,
+      955,
+      76,
+      88
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_55",
+     "source": "st_conv",
+     "rect": [
+      608,
+      953,
+      95,
+      94
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_56",
+     "source": "st_conv",
+     "rect": [
+      717,
+      958,
+      180,
+      84
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_57",
+     "source": "st_conv",
+     "rect": [
+      908,
+      949,
+      166,
+      96
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_58",
+     "source": "st_conv",
+     "rect": [
+      1088,
+      950,
+      168,
+      95
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_conveyor_59",
+     "source": "st_conv",
+     "rect": [
+      1266,
+      940,
+      168,
+      113
+     ],
+     "role": "conveyor",
+     "keep": "all",
+     "scale_of": "stw_conveyor_00"
+    },
+    {
+     "id": "stw_rail_long",
+     "source": "st_rail",
+     "rect": [
+      25,
+      75,
+      1724,
+      279
+     ],
+     "role": "railing",
+     "keep": "all",
+     "height": 40
+    },
+    {
+     "id": "stw_rail_end_left",
+     "source": "st_rail",
+     "rect": [
+      58,
+      517,
+      133,
+      279
+     ],
+     "role": "railing",
+     "keep": "all",
+     "scale_of": "stw_rail_long"
+    },
+    {
+     "id": "stw_rail_fan_panel",
+     "source": "st_rail",
+     "rect": [
+      246,
+      515,
+      503,
+      280
+     ],
+     "role": "railing",
+     "keep": "all",
+     "scale_of": "stw_rail_long"
+    },
+    {
+     "id": "stw_rail_plain_panel",
+     "source": "st_rail",
+     "rect": [
+      802,
+      517,
+      460,
+      275
+     ],
+     "role": "railing",
+     "keep": "all",
+     "scale_of": "stw_rail_long"
+    },
+    {
+     "id": "stw_rail_illuminated_post",
+     "source": "st_rail",
+     "rect": [
+      1306,
+      367,
+      185,
+      458
+     ],
+     "role": "railing",
+     "keep": "all",
+     "scale_of": "stw_rail_long"
+    },
+    {
+     "id": "stw_rail_end_right",
+     "source": "st_rail",
+     "rect": [
+      1583,
+      517,
+      133,
+      278
+     ],
+     "role": "railing",
+     "keep": "all",
+     "scale_of": "stw_rail_long"
+    }
+   ]
+  },
+  {
+   "id": "steamworks_fx",
+   "atlas": "art/atlases/prototype/steamworks_fx_atlas.png",
+   "json": "art/atlases/prototype/steamworks_fx.json",
+   "im": 16,
+   "density": 3,
+   "pieces": [
+    {
+     "id": "stw_fx_steam_0",
+     "source": "st_fx_steam",
+     "rect": [
+      2,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "height": 46
+    },
+    {
+     "id": "stw_fx_steam_1",
+     "source": "st_fx_steam",
+     "rect": [
+      258,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "scale_of": "stw_fx_steam_0"
+    },
+    {
+     "id": "stw_fx_steam_2",
+     "source": "st_fx_steam",
+     "rect": [
+      514,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "scale_of": "stw_fx_steam_0"
+    },
+    {
+     "id": "stw_fx_steam_3",
+     "source": "st_fx_steam",
+     "rect": [
+      770,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "scale_of": "stw_fx_steam_0"
+    },
+    {
+     "id": "stw_fx_steam_4",
+     "source": "st_fx_steam",
+     "rect": [
+      1026,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "scale_of": "stw_fx_steam_0"
+    },
+    {
+     "id": "stw_fx_steam_5",
+     "source": "st_fx_steam",
+     "rect": [
+      1282,
+      2,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "steam",
+     "keep": "all",
+     "scale_of": "stw_fx_steam_0"
+    },
+    {
+     "id": "stw_fx_welding_sparks_0",
+     "source": "st_fx_emissive",
+     "rect": [
+      2,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "height": 24
+    },
+    {
+     "id": "stw_fx_welding_sparks_1",
+     "source": "st_fx_emissive",
+     "rect": [
+      258,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_welding_sparks_0"
+    },
+    {
+     "id": "stw_fx_welding_sparks_2",
+     "source": "st_fx_emissive",
+     "rect": [
+      514,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_welding_sparks_0"
+    },
+    {
+     "id": "stw_fx_welding_sparks_3",
+     "source": "st_fx_emissive",
+     "rect": [
+      770,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_welding_sparks_0"
+    },
+    {
+     "id": "stw_fx_welding_sparks_4",
+     "source": "st_fx_emissive",
+     "rect": [
+      1026,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_welding_sparks_0"
+    },
+    {
+     "id": "stw_fx_welding_sparks_5",
+     "source": "st_fx_emissive",
+     "rect": [
+      1282,
+      258,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "welding_sparks",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_welding_sparks_0"
+    },
+    {
+     "id": "stw_fx_molten_metal_0",
+     "source": "st_fx_emissive",
+     "rect": [
+      2,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "height": 40
+    },
+    {
+     "id": "stw_fx_molten_metal_1",
+     "source": "st_fx_emissive",
+     "rect": [
+      258,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "scale_of": "stw_fx_molten_metal_0"
+    },
+    {
+     "id": "stw_fx_molten_metal_2",
+     "source": "st_fx_emissive",
+     "rect": [
+      514,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "scale_of": "stw_fx_molten_metal_0"
+    },
+    {
+     "id": "stw_fx_molten_metal_3",
+     "source": "st_fx_emissive",
+     "rect": [
+      770,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "scale_of": "stw_fx_molten_metal_0"
+    },
+    {
+     "id": "stw_fx_molten_metal_4",
+     "source": "st_fx_emissive",
+     "rect": [
+      1026,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "scale_of": "stw_fx_molten_metal_0"
+    },
+    {
+     "id": "stw_fx_molten_metal_5",
+     "source": "st_fx_emissive",
+     "rect": [
+      1282,
+      514,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "molten_metal",
+     "keep": "all",
+     "scale_of": "stw_fx_molten_metal_0"
+    },
+    {
+     "id": "stw_fx_aether_current_0",
+     "source": "st_fx_emissive",
+     "rect": [
+      2,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "height": 26
+    },
+    {
+     "id": "stw_fx_aether_current_1",
+     "source": "st_fx_emissive",
+     "rect": [
+      258,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_aether_current_0"
+    },
+    {
+     "id": "stw_fx_aether_current_2",
+     "source": "st_fx_emissive",
+     "rect": [
+      514,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_aether_current_0"
+    },
+    {
+     "id": "stw_fx_aether_current_3",
+     "source": "st_fx_emissive",
+     "rect": [
+      770,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_aether_current_0"
+    },
+    {
+     "id": "stw_fx_aether_current_4",
+     "source": "st_fx_emissive",
+     "rect": [
+      1026,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_aether_current_0"
+    },
+    {
+     "id": "stw_fx_aether_current_5",
+     "source": "st_fx_emissive",
+     "rect": [
+      1282,
+      770,
+      252,
+      252
+     ],
+     "role": "fx",
+     "kind": "aether_current",
+     "keep": "all",
+     "blend": "lighter",
+     "scale_of": "stw_fx_aether_current_0"
+    }
+   ]
+  }
+ ],
+ "casts": [
+  {
+   "id": "steamworks_cast",
+   "atlas": "art/atlases/prototype/steamworks_cast_atlas.png",
+   "meta_id": "steamworks_cast",
+   "cell": [
+    96,
+    112
+   ],
+   "anchor": [
+    48,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand"
+   ],
+   "board_heights": {
+    "st_workers": 64
+   },
+   "characters": {
+    "stw_technician_a": {
+     "reference": [
+      "p0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "p0",
+       "source": "st_workers",
+       "rect": [
+        155,
+        1,
+        98,
+        266
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p1",
+       "source": "st_workers",
+       "rect": [
+        498,
+        1,
+        118,
+        266
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p2",
+       "source": "st_workers",
+       "rect": [
+        791,
+        75,
+        194,
+        190
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p3",
+       "source": "st_workers",
+       "rect": [
+        1173,
+        1,
+        152,
+        266
+       ],
+       "keep": "all"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "p0"
+      ],
+      "talk": [
+       "p3",
+       "p0"
+      ],
+      "inspect": [
+       "p1"
+      ],
+      "carry": [
+       "p2"
+      ],
+      "gesture": [
+       "p3"
+      ]
+     },
+     "fps": {
+      "idle": 1.0,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "worker",
+     "status": "integrated 2026-12-04",
+     "notes": "independent key poses; baked machinery stays aligned with its pose"
+    },
+    "stw_technician_b": {
+     "reference": [
+      "p0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "p0",
+       "source": "st_workers",
+       "rect": [
+        151,
+        273,
+        104,
+        265
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p1",
+       "source": "st_workers",
+       "rect": [
+        452,
+        274,
+        198,
+        262
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p2",
+       "source": "st_workers",
+       "rect": [
+        797,
+        272,
+        165,
+        266
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p3",
+       "source": "st_workers",
+       "rect": [
+        1168,
+        265,
+        148,
+        273
+       ],
+       "keep": "all"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "p0"
+      ],
+      "talk": [
+       "p3",
+       "p0"
+      ],
+      "pipe_work": [
+       "p1"
+      ],
+      "walk_key": [
+       "p2"
+      ],
+      "toolbox": [
+       "p3"
+      ]
+     },
+     "fps": {
+      "idle": 1.0,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "worker",
+     "status": "integrated 2026-12-04",
+     "notes": "independent key poses; baked machinery stays aligned with its pose"
+    },
+    "stw_overseer_a": {
+     "reference": [
+      "p0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "p0",
+       "source": "st_workers",
+       "rect": [
+        155,
+        542,
+        93,
+        267
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p1",
+       "source": "st_workers",
+       "rect": [
+        496,
+        543,
+        115,
+        266
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p2",
+       "source": "st_workers",
+       "rect": [
+        810,
+        542,
+        186,
+        267
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p3",
+       "source": "st_workers",
+       "rect": [
+        1159,
+        543,
+        149,
+        266
+       ],
+       "keep": "all"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "p0"
+      ],
+      "talk": [
+       "p3",
+       "p0"
+      ],
+      "clipboard": [
+       "p1"
+      ],
+      "point": [
+       "p2"
+      ],
+      "explain": [
+       "p3"
+      ]
+     },
+     "fps": {
+      "idle": 1.0,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "worker",
+     "status": "integrated 2026-12-04",
+     "notes": "independent key poses; baked machinery stays aligned with its pose"
+    },
+    "stw_overseer_b": {
+     "reference": [
+      "p0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "p0",
+       "source": "st_workers",
+       "rect": [
+        141,
+        812,
+        117,
+        274
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p1",
+       "source": "st_workers",
+       "rect": [
+        478,
+        815,
+        123,
+        271
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p2",
+       "source": "st_workers",
+       "rect": [
+        795,
+        817,
+        205,
+        269
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "p3",
+       "source": "st_workers",
+       "rect": [
+        1164,
+        813,
+        116,
+        273
+       ],
+       "keep": "all"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "p0"
+      ],
+      "talk": [
+       "p3",
+       "p0"
+      ],
+      "review": [
+       "p1"
+      ],
+      "direct": [
+       "p2"
+      ],
+      "hands_back": [
+       "p3"
+      ]
+     },
+     "fps": {
+      "idle": 1.0,
+      "talk": 1.5
+     },
+     "restart_on_change": true,
+     "role": "worker",
+     "status": "integrated 2026-12-04",
+     "notes": "independent key poses; baked machinery stays aligned with its pose"
+    }
+   },
+   "notes": "Steamworks technicians and overseers"
+  },
+  {
+   "id": "steamworks_pairs",
+   "atlas": "art/atlases/prototype/steamworks_pairs_atlas.png",
+   "meta_id": "steamworks_pairs",
+   "cell": [
+    96,
+    112
+   ],
+   "anchor": [
+    48,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand"
+   ],
+   "board_heights": {
+    "st_walk": 66,
+    "st_rear": 70,
+    "st_dlg_a": 68,
+    "st_dlg_b": 68
+   },
+   "characters": {
+    "pair_stw_walk": {
+     "reference": [
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "walk0",
+       "source": "st_walk",
+       "rect": [
+        63,
+        10,
+        387,
+        464
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "walk1",
+       "source": "st_walk",
+       "rect": [
+        563,
+        11,
+        386,
+        465
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "walk2",
+       "source": "st_walk",
+       "rect": [
+        1063,
+        9,
+        440,
+        467
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "walk3",
+       "source": "st_walk",
+       "rect": [
+        38,
+        521,
+        429,
+        477
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "walk4",
+       "source": "st_walk",
+       "rect": [
+        568,
+        527,
+        383,
+        471
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "walk5",
+       "source": "st_walk",
+       "rect": [
+        1052,
+        517,
+        450,
+        489
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "walk0": [
+       "walk0"
+      ],
+      "walk1": [
+       "walk1"
+      ],
+      "walk2": [
+       "walk2"
+      ],
+      "walk3": [
+       "walk3"
+      ],
+      "walk4": [
+       "walk4"
+      ],
+      "walk5": [
+       "walk5"
+      ],
+      "idle": [
+       "walk0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "walk": 4
+     },
+     "pair": true,
+     "role": "paired_cinematic",
+     "status": "integrated 2026-12-04",
+     "notes": "Evan/Chuck paired key poses (approved blond Chuck); composites, never split."
+    },
+    "pair_stw_rear": {
+     "reference": [
+      "rear0",
+      "rear1",
+      "rear2",
+      "rear3",
+      "rear4",
+      "rear5"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "rear0",
+       "source": "st_rear",
+       "rect": [
+        10,
+        63,
+        463,
+        424
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "rear1",
+       "source": "st_rear",
+       "rect": [
+        493,
+        62,
+        463,
+        425
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "rear2",
+       "source": "st_rear",
+       "rect": [
+        975,
+        79,
+        463,
+        408
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "rear3",
+       "source": "st_rear",
+       "rect": [
+        10,
+        600,
+        463,
+        431
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "rear4",
+       "source": "st_rear",
+       "rect": [
+        493,
+        624,
+        462,
+        409
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "rear5",
+       "source": "st_rear",
+       "rect": [
+        975,
+        608,
+        463,
+        424
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "rear0": [
+       "rear0"
+      ],
+      "rear1": [
+       "rear1"
+      ],
+      "rear2": [
+       "rear2"
+      ],
+      "rear3": [
+       "rear3"
+      ],
+      "rear4": [
+       "rear4"
+      ],
+      "rear5": [
+       "rear5"
+      ],
+      "idle": [
+       "rear0"
+      ]
+     },
+     "fps": {},
+     "pair": true,
+     "role": "paired_cinematic",
+     "status": "integrated 2026-12-04",
+     "notes": "Evan/Chuck paired key poses (approved blond Chuck); composites, never split. Rear view: railing baked in; aligned with the railing modules."
+    },
+    "pair_stw_talk_a": {
+     "reference": [
+      "chuck_gestures",
+      "evan_listens",
+      "chuck_explains",
+      "evan_responds",
+      "hand_on_shoulder",
+      "outward_gaze"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "chuck_gestures",
+       "source": "st_dlg_a",
+       "rect": [
+        57,
+        11,
+        438,
+        489
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "evan_listens",
+       "source": "st_dlg_a",
+       "rect": [
+        574,
+        12,
+        387,
+        488
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "chuck_explains",
+       "source": "st_dlg_a",
+       "rect": [
+        1067,
+        11,
+        407,
+        488
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "evan_responds",
+       "source": "st_dlg_a",
+       "rect": [
+        70,
+        519,
+        367,
+        492
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "hand_on_shoulder",
+       "source": "st_dlg_a",
+       "rect": [
+        575,
+        523,
+        371,
+        489
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "outward_gaze",
+       "source": "st_dlg_a",
+       "rect": [
+        1097,
+        515,
+        341,
+        497
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "chuck_gestures": [
+       "chuck_gestures"
+      ],
+      "evan_listens": [
+       "evan_listens"
+      ],
+      "chuck_explains": [
+       "chuck_explains"
+      ],
+      "evan_responds": [
+       "evan_responds"
+      ],
+      "hand_on_shoulder": [
+       "hand_on_shoulder"
+      ],
+      "outward_gaze": [
+       "outward_gaze"
+      ],
+      "idle": [
+       "chuck_gestures"
+      ]
+     },
+     "fps": {},
+     "pair": true,
+     "role": "paired_cinematic",
+     "status": "integrated 2026-12-04",
+     "notes": "Evan/Chuck paired key poses (approved blond Chuck); composites, never split."
+    },
+    "pair_stw_talk_b": {
+     "reference": [
+      "contemplation",
+      "vulnerability",
+      "concern",
+      "reassurance",
+      "strained_smile",
+      "shared_silence"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "contemplation",
+       "source": "st_dlg_b",
+       "rect": [
+        84,
+        5,
+        338,
+        496
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "vulnerability",
+       "source": "st_dlg_b",
+       "rect": [
+        584,
+        12,
+        357,
+        489
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "concern",
+       "source": "st_dlg_b",
+       "rect": [
+        1095,
+        19,
+        356,
+        481
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "reassurance",
+       "source": "st_dlg_b",
+       "rect": [
+        76,
+        524,
+        357,
+        488
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "strained_smile",
+       "source": "st_dlg_b",
+       "rect": [
+        589,
+        522,
+        353,
+        490
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "shared_silence",
+       "source": "st_dlg_b",
+       "rect": [
+        1101,
+        519,
+        346,
+        493
+       ],
+       "keep": "all",
+       "anchor": "bottom_center"
+      }
+     ],
+     "anims": {
+      "contemplation": [
+       "contemplation"
+      ],
+      "vulnerability": [
+       "vulnerability"
+      ],
+      "concern": [
+       "concern"
+      ],
+      "reassurance": [
+       "reassurance"
+      ],
+      "strained_smile": [
+       "strained_smile"
+      ],
+      "shared_silence": [
+       "shared_silence"
+      ],
+      "idle": [
+       "contemplation"
+      ]
+     },
+     "fps": {},
+     "pair": true,
+     "role": "paired_cinematic",
+     "status": "integrated 2026-12-04",
+     "notes": "Evan/Chuck paired key poses (approved blond Chuck); composites, never split."
+    }
+   },
+   "notes": "Evan and Chuck paired key poses for the Steamworks cinematic"
+  }
+ ]
+}

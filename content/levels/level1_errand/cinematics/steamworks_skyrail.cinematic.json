@@ -1,0 +1,203 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "steamworks_skyrail",
+ "title": "Skyrail to the Steamworks",
+ "room": "steamworks_train",
+ "portraits": false,
+ "_notes": "Evan (hungover) and Chuck (engaged) on the Skyrail. Six approved seated key poses. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
+ "actors": {
+  "pair": {
+   "ref": "npc",
+   "npc": "evan_chuck_seated"
+  }
+ },
+ "poses": {
+  "quiet_hangover": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__quiet_hangover"
+   ]
+  },
+  "chuck_explains": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__chuck_explains"
+   ]
+  },
+  "evan_headache": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__evan_headache"
+   ]
+  },
+  "evan_responds": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__evan_responds"
+   ]
+  },
+  "evan_withdraws": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__evan_withdraws"
+   ]
+  },
+  "shared_silence": {
+   "atlas": "pair_evan_chuck_train",
+   "frames": [
+    "pair_evan_chuck_train__shared_silence"
+   ]
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "quiet_hangover"
+   }
+  },
+  {
+   "shot": {
+    "x": 142,
+    "y": 190,
+    "h": 40,
+    "zoom": 2
+   }
+  },
+  {
+   "hold": 2.4
+  },
+  {
+   "shot": {
+    "x": 95,
+    "y": 191,
+    "h": 26,
+    "zoom": 3,
+    "move": 2.2,
+    "ease": "smooth",
+    "wait": true
+   }
+  },
+  {
+   "hold": 1.2
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "chuck_explains"
+   }
+  },
+  {
+   "hold": 2.6
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "evan_headache"
+   }
+  },
+  {
+   "hold": 2.2
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "evan_responds"
+   }
+  },
+  {
+   "hold": 2.4
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "evan_withdraws"
+   }
+  },
+  {
+   "hold": 2.2
+  },
+  {
+   "pose": {
+    "actor": "pair",
+    "pose": "shared_silence"
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 142,
+    "y": 190,
+    "h": 40,
+    "zoom": 2,
+    "move": 2.0,
+    "wait": true
+   }
+  },
+  {
+   "effects": [
+    {
+     "background_speed": {
+      "target": 0,
+      "duration": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "hold": 3.0
+  },
+  {
+   "effects": [
+    {
+     "prop_anim": {
+      "id": "carriage_door",
+      "anim": "open"
+     }
+    }
+   ]
+  },
+  {
+   "hold": 1.4
+  }
+ ],
+ "outro": [],
+ "end": [
+  {
+   "set_flag": "stw_skyrail_seen"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.9
+     }
+    },
+    {
+     "wait": 0.9
+    },
+    {
+     "go": {
+      "room": "steamworks_station",
+      "spawn": "start"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 1.0
+     }
+    },
+    {
+     "wait": 0.25
+    }
+   ]
+  }
+ ]
+}

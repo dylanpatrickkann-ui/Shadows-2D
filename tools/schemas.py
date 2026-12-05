@@ -157,7 +157,7 @@ ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "arra
                                      "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 
 # Painted room images use content units for placement and source pixels for aligned state patches.
-ROOM_IMAGE = {"type": "string", "pattern": r"^art/(?:rooms|source)/[a-z0-9_/]+\.(png|webp)$"}
+ROOM_IMAGE = {"type": "string", "pattern": r"^art/(?:rooms|source)/[a-z0-9_/-]+\.(png|webp)$"}
 ROOM_PAINTING = obj(["image", "top", "height"], {
     "image": ROOM_IMAGE,
     "top": NUM,
@@ -236,6 +236,8 @@ ROOM_BACKGROUND_MOTION = {**obj([], {
     "in_dialogue": {"enum": ["move", "pause"]},       # default move: ordinary dialogue is not a pause
     "camera_anchor_x": NUM, "camera_anchor_y": NUM,   # camera displacement is measured from here (default: room centre x)
     "masks": {"type": "object", "propertyNames": ID, "additionalProperties": {"type": "array", "minItems": 1, "items": RECT}},
+    # night wash for layers with "tint": "night" (Skyrail): colour, strength, keep emissive pixels (Aether, lamps)
+    "night": obj([], {"color": COLOR, "amount": FRAC, "keep_emissive": {"type": "boolean"}}, extra=False),
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 BACKGROUND_LAYER_MOTION = {**obj([], {
     "id": ID, "mask": ID,
@@ -245,6 +247,7 @@ BACKGROUND_LAYER_MOTION = {**obj([], {
     "velocity": obj([], {"x": FINITE, "y": FINITE}, extra=False),     # own drift, JSON px/s (clouds, Mist)
     "repeat_x": {"type": "boolean"}, "repeat_y": {"type": "boolean"},
     "gap": {"type": "number", "minimum": 0, "maximum": 10000}, "initial_phase": FINITE, "alpha": FRAC,
+    "tint": {"anyOf": [{"enum": ["night"]}, obj([], {"color": COLOR, "amount": FRAC, "keep_emissive": {"type": "boolean"}}, extra=False)]},
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
 # Room fog (design/rules/room-fog.md). Optional: rooms without "fog" are unchanged. Positions are room JSON px,
 # speeds JSON px/s. Layers tile one fog frame (fog_atlas or any atlas frame) across the whole visible view.
