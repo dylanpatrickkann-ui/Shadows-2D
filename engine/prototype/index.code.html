@@ -99,7 +99,9 @@ const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16
 const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),AY=META.alex.ay/(META.alex.res||1);   // logical 112 cell, feet 56,108 (hero atlases may be denser: res)
 // "res" atlases (render-scale.md): cells hold res atlas px per logical px. After loading, m.cell/ax/ay are logical (atlas
 // size kept in m.acell) and each frame canvas carries .res, so every 3-argument drawImage of it lands at logical size.
-function loadAtlas(m,src,out={},skip){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs}const ac=m.acell||m.cell;const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=ac;c.height=ac;if(rs>1)c.res=rs;const g=c.getContext('2d');if(f<0){g.translate(ac,0);g.scale(-1,1)}g.drawImage(im,k*ac,r*ac,ac,ac,0,0,ac,ac);return c})})};im.src=src;return out}
+function loadAtlas(m,src,out={},skip){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=aw;c.height=ac;if(rs>1)c.res=rs;const g=c.getContext('2d');if(f<0){g.translate(aw,0);g.scale(-1,1)}g.drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);return c})})};im.src=src;return out}
+// Rectangular cells ("cw": cell width in atlas px, tools/build_board_atlas.py): tall actors keep their full height without
+// paying for a square cell. ax is the cell centre, so mirrored frames stay on their anchor.
 // Shared atlases keep their original cast. Illustrated replacement cells use the same
 // logical anchors and are loaded separately so the other cast can keep its own density.
 function loadSharedAtlas(m,base,illustrated){
@@ -159,6 +161,18 @@ if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
 if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// Cast atlases cut by tools/build_board_atlas.py (2026-12-04 handoffs). Each actor gets its NSH/META entry at boot (rooms are
+// built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
+// a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
+const LAZY_CASTS={
+  prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.png',
+  prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.png',
+  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.png'};
+const CASTSET={};
+for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
+  const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
+function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A||CASTSET[k].__loading)continue;
+  if((A.lazy_levels||[]).includes(level)){CASTSET[k].__loading=1;loadAtlas(A,LAZY_CASTS[k],CASTSET[k])}}}
 // dialogue portraits (tools/build_portrait_atlas.py from art/sheets/<character>/portraits/; design/rules/cinematics.md)
 const PORT={};
 const PORTIM=new Image();PORTIM.src='@asset:art/atlases/prototype/portraits_atlas.png';
@@ -2769,10 +2783,20 @@ Object.assign(HENV.frames,HMR.frames||{});
 const HFOG={};
 const FOGIM=new Image();FOGIM.src='@asset:art/atlases/prototype/fog_atlas.png';
 Object.assign(HENV.frames,HFOG.frames||{});
-const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete;
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM];
+// 2026-12-04 handoff kits (tools/build_board_atlas.py; frames carry "res" = atlas px per logical px, see hPart).
+// alex_bedroom_hd (im:11) overrides the interior_kit pixel-board frames with the same ids.
+const HBHD={};
+const BHDIM=new Image();BHDIM.src='@asset:art/atlases/prototype/alex_bedroom_hd_atlas.png';
+Object.assign(HENV.frames,HBHD.frames||{});
+const KITS_12=[];  // later kits (im 12+) register here: {k, im}
+const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete&&BHDIM.complete&&KITS_12.every(q=>q.im.complete);
+const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
 const HF=n=>HENV.frames[n];
-function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
+function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;const r=f.res||1;
+  if(r===1)return g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh);
+  // high-density kit frame: source rect in atlas px, destination in logical px; resampled smoothly unless it lands 1:1
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.drawImage(ENVIMG()[f.im||0],f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
 function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
 // 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
@@ -3036,7 +3060,11 @@ function paintLayer(L,cx,cy){const dm=layerDim(L);if(!dm)return;const M=room.mot
 function drawMotion(){const M=room.motion;if(MOT.rk!==rk)motionReset();
   const left=(V.vx-V.ox)/V.zoom,top=(V.vy-V.oy)/V.zoom,cx=left+V.vw/V.zoom/2-M.ax,cy=M.ay==null?0:top+V.vh/V.zoom/2-M.ay; // camera displacement from the anchor, read from the actual transform
   M.order.forEach((o,i)=>{if(!i)return;if(o.layer)return paintLayer(o.layer,cx,cy);if(!o.seg.length&&i<M.order.length-1)return;
-    const ck=LEVEL+rk+':'+i;let c=MSEG[ck];if(!c){c=kitBg(room,{list:o.seg,last:i===M.order.length-1});if(!c)return;if(ENVOK())MSEG[ck]=c}ctx.drawImage(c,0,0)})}
+    const ck=LEVEL+rk+':'+i;let c=MSEG[ck];if(!c){c=kitBg(room,{list:o.seg,last:i===M.order.length-1});if(!c)return;if(ENVOK())MSEG[ck]=c}ctx.drawImage(c,0,0);drawDirectBg(o.seg)})}
+// "direct" background entries (high-density plates such as the Skyrail carriage): bottom-left at pos, drawn every frame
+function drawDirectBg(list){if(!ENVOK())return;for(const e of list||[]){if(!e.direct)continue;const f=HF(e.sprite);if(!f)continue;
+  const x0=Math.round(jx(e.pos.x)),yb=Math.round(FT+jz(e.pos.y)),a=e.alpha??1;if(a<1){ctx.save();ctx.globalAlpha=a}
+  if(e.repeat_x){const x1=Math.round(e.to_x!=null?jx(e.to_x):room.w);for(let x=x0;x<x1;x+=f.w)hPart(ctx,e.sprite,0,0,Math.min(f.w,x1-x),f.h,x,yb-f.h)}else hBlit(ctx,e.sprite,x0,yb-f.h);if(a<1)ctx.restore()}}
 
 // ---------- room fog (rules: design/rules/room-fog.md) ----------
 // Opt-in per room ("fog": {layers, veil}). Each layer tiles one fog frame across the whole visible view and drifts:
@@ -3109,7 +3137,7 @@ function drawEntSprite(e,a){const f=HF(e.sprite);if(!f||!ENVOK())return false;co
   else{const sc=V.vh/H*1.7*e.scale;w=f.w*sc;h=f.h*sc;x=(e.edge==='right'?V.vx+V.vw-w*.75:V.vx-w*.25)+e.dx*V.vh/H;y=V.vy+V.vh*(.25+e.at*.5)-h/2}
   ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation=f.blend==='screen'?'screen':f.blend==='lighter'?'lighter':'source-over';ctx.imageSmoothingEnabled=false;
   const bob=Math.sin(t*.7*PACC.motion+e.seed)*2*V.vh/H;if(e.space==='edge'&&e.edge==='right'){ctx.translate(Math.round(x+w),0);ctx.scale(-1,1);x=0}
-  ctx.drawImage(img,f.x,f.y,f.w,f.h,Math.round(x),Math.round(y+bob),Math.round(w),Math.round(h));ctx.restore();return true}
+  const r_=f.res||1;if(r_>1)ctx.imageSmoothingEnabled=true;ctx.drawImage(img,f.x,f.y,f.w*r_,f.h*r_,Math.round(x),Math.round(y+bob),Math.round(w),Math.round(h));ctx.restore();return true}
 function pcEnv(e){const a=e.attack>0?Math.min(1,e.t/e.attack):1;let v=a*a*(3-2*a);
   if(e.life!=null&&e.t>e.life-e.release)v=Math.min(v,Math.max(0,(e.life-e.t)/Math.max(.001,e.release)));
   if(e.rel!=null)v=Math.min(v,Math.max(0,1-(e.t-e.rel)/Math.max(.001,e.release)));
@@ -3334,7 +3362,7 @@ function reset(carry){
   if(!carry&&LV.hero)HERO=LV.hero;
   if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
   if(HERO==='alex')ensureSheet('alex_scenes');for(const r of LV.appearance||[])if(r.outfit)ensureSheet((r.character||HERO)+'_'+r.outfit);
-  for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);
+  for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);castsFor(LEVEL);
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
@@ -4357,7 +4385,7 @@ function kitBg(R,seg){if(!ENVOK())return seg?null:roomShell(R,{wall:'#4a5a66',st
   const w=Math.ceil(R.w),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d'),b=R.camCfg?R.camCfg.b:{y0:0,y1:H},[f0,f1]=R.floorY.map(Math.round);
   const list=seg?seg.list:R.motion?R.motion.order[0].seg:R.bg; // rooms with animated layers: cached segments between them
   if(!seg){g.fillStyle='#17111a';g.fillRect(0,Math.round(b.y0),w,Math.round(b.y1-b.y0))}
-  for(const e of list){if(e.placeholder){phStatic(g,e,R);continue}if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
+  for(const e of list){if(e.direct)continue;if(e.placeholder){phStatic(g,e,R);continue}if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
       sk.addColorStop(0,e.exterior==='dusk'?'#3a4a7a':'#9fb8d0');sk.addColorStop(1,e.exterior==='dusk'?'#d08a5a':'#e8dcc0');g.fillStyle=sk;g.fillRect(x,y-eh,ew,eh);
       g.fillStyle='#4a4a58';for(let i=0;i<ew;i+=5){const bh=Math.round(eh*(.25+((i*37)%11)/30));g.fillRect(x+i,y-bh,Math.min(4,ew-i),bh)}g.fillStyle='#2a2630';g.fillRect(x,y-3,ew,1);g.fillRect(x,y-eh*.45,ew,1);continue}
     const f=HF(e.sprite);if(!f)continue;
@@ -4545,7 +4573,8 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
-  const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(n.animT||0))*fps);
+  if(A.restart_on_change&&n.mode_!==mode){n.mode_=mode;n.modeT=t}   // opt-in: a performance (talk, a cue) starts at its first frame
+  const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(A.restart_on_change?n.modeT:(n.animT||0)))*fps+(A.restart_on_change&&!once?(n.x*.013)%fr.length:0));
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
@@ -4888,7 +4917,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   if(room.painting)drawPainting(room.painting);
-  else ctx.drawImage(drawBg(rk),0,0);
+  else{ctx.drawImage(drawBg(rk),0,0);if(!room.motion)drawDirectBg(room.bg)}
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
