@@ -6,8 +6,9 @@
 | `validate.py` | Checks ids, required fields, references, TODOs, v4 schemas and rules (`--status` lists LOCKED/DRAFT/OPEN) |
 | `schemas.py` | JSON Schemas for the repo-owned v4 formats (used by validate/build_registry) |
 | `build_registry.py` | Writes `build/registry.json` and `build/schemas/*.schema.json` for the gpt-pack |
-| `extract_prototype.py` | Splits the single-file prototype into engine code, images and level/dialogue JSON |
-| `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html`, the masters and images |
+| `extract_prototype.py` | Splits a built prototype page into engine code and level/dialogue JSON (also unpacks images from older single-file builds) |
+| `build_prototype.py` | Rebuilds the playable page from `index.code.html` and the masters; artwork stays external (`--dist DIR`: self-contained folder, `--report`: asset groups and sizes) |
+| `proto_serve.py` | Local HTTP server for the page + repo artwork, used by the harness and the screenshot/preview tools |
 | `proto_map.py` | Which engine constant comes from which master file |
 | `cut_library_pieces.py` | Cuts a handoff board set into a library + engine atlas from a crop manifest (`art/requests/*_extraction.json`) |
 | `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (e.g. `art/requests/rose_sheet.json`; Darcy moved to `tools/build_board_atlas.py`) |

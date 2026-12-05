@@ -34,9 +34,11 @@
   // Validate decoding after begin() clones the runtime room data.
   start();
   const paintedIds = ['research_lobby', 'interview_room', 'research_lounge', 'testing_wing', 'group_testing'];
-  ok('five embedded paintings decode and map to their camera bounds after reset', paintedIds.every(id => {
+  // paintings are external artwork (design/rules/asset-loading.md): loaded from their art/source master file
+  const fromSource = im => { const k = AM.byImg.get(im) || ''; return k.startsWith('art/') && im.src.endsWith(k); };
+  ok('five painted plates load from their repo files and map to their camera bounds after reset', paintedIds.every(id => {
     const R = ROOMS[id], P = R.painting, B = R.camCfg.b;
-    return P?.image.src.startsWith('data:image/') && P.image.naturalHeight > 0 &&
+    return P && fromSource(P.image) && P.image.naturalHeight > 0 &&
       Math.abs(B.x1 - P.height * P.image.naturalWidth / P.image.naturalHeight) < 1 &&
       Math.abs(B.y0 - P.top) < 1 && Math.abs(B.y1 - P.top - P.height) < 1 &&
       P.layers.every(layer => layer.image.naturalWidth > 0);

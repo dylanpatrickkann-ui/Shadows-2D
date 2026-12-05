@@ -135,14 +135,21 @@ def validate_draft(rel, doc):
 def preview():
     from build_prototype import inject
     code, _ = inject((ROOT / 'engine/prototype/index.code.html').read_text(encoding='utf-8'))
-    import re
-    code = re.sub(r'@asset:([\w./-]+)', r'/repo/\1', code)
+    # artwork is loaded at run time by the engine's asset manager (design/rules/asset-loading.md); the editor serves the
+    # repo under /repo/, so only the asset base changes
+    from build_prototype import BASE_TOKEN
+    if BASE_TOKEN not in code:
+        raise ValueError('Engine asset base marker changed; update the editor preview before continuing.')
+    code = code.replace(BASE_TOKEN, "'/repo/'")
     anchor = 'reset();draw();requestAnimationFrame(loop);'
     if code.count(anchor) != 1:
         raise ValueError('Engine preview hook changed; update editor bridge before continuing.')
     code = code.replace(anchor, (UI / 'bridge.js').read_text() + '\n' + anchor)
     # Freeze the simulation in edit mode; normal simulation is used for playtesting.
-    code = code.replace('if(running){step(dt);draw()}', 'if(running){if(!window.roomEditor||window.roomEditor.playing)step(dt);draw();if(window.roomEditor)window.roomEditor.overlay()}')
+    loop = 'else{AM.blockT=0;step(dt);draw();drawAssetBadge()}'
+    if code.count(loop) != 1:
+        raise ValueError('Engine loop changed; update the editor preview before continuing.')
+    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing)step(dt);draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
     code = code.replace('</head>', '<style>.wrap{max-width:none;padding:8px}.wrap>h1,.wrap>.sub,.keys,.pad,.note{display:none}</style></head>')
     return code
 

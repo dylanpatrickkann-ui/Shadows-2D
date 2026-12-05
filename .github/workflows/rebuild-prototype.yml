@@ -1,7 +1,17 @@
 name: Rebuild playable prototype
+# The page (engine/prototype/index.html, ~1 MB) holds code and data only; artwork is loaded at run time from the repo
+# (design/rules/asset-loading.md). On main the page is committed, so a checkout is playable over local HTTP. Every run
+# also uploads a self-contained folder (page + only the artwork it uses) as the "shadows2d-prototype" artifact.
 on:
   push:
     branches: [main]
+    paths:
+      - 'content/**'
+      - 'art/**'
+      - 'engine/prototype/index.code.html'
+      - 'tools/**'
+      - '.github/workflows/rebuild-prototype.yml'
+  pull_request:
     paths:
       - 'content/**'
       - 'art/**'
@@ -12,7 +22,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: rebuild-prototype-main
+  group: rebuild-prototype-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   rebuild:
@@ -22,9 +32,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild from master files
-        run: python tools/build_prototype.py
-      - name: Commit updated playable game
+      - name: Rebuild from master files (artwork stays external)
+        run: python tools/build_prototype.py --report
+      - name: Build the distributable folder
+        run: python tools/build_prototype.py --dist build/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadows2d-prototype
+          path: |
+            build/dist/
+            build/prototype_assets.json
+          retention-days: 14
+      - name: Commit updated playable page
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

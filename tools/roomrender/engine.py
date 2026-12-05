@@ -66,11 +66,12 @@ class Engine:
             self.HENV['frames'].update(self.master(name).get('frames', {}))
         self.PERC = self.master('PERC')
         # environment atlas images, in ENVIMG order (frame "im" indexes this list)
-        srcs = dict(re.findall(r"const (\w+)=new Image\(\);\1\.src='@asset:([^']+)'", c))
+        # images come from the engine's asset manager (AM.img, design/rules/asset-loading.md)
+        srcs = dict(re.findall(r"const (\w+)=AM\.img\('@asset:([^']+)'\)", c))
         order = _need(re.search(r'const ENVIMG=\(\)=>\[([^\]]+)\]', c), 'ENVIMG').group(1).split(',')
         # kits registered in KITS_12 (im 12+), in push order: inline {...im.src=...;KITS_12.push} and the [k, src] loop
-        kits12 = re.findall(r"im\.src='@asset:([^']+)';KITS_12\.push", c)
-        for grp in re.findall(r"for\(const\[k,src\]of\[(.*?)\]\)\{const im=new Image\(\);im\.src=src;KITS_12\.push", c, re.S):
+        kits12 = re.findall(r"const im=AM\.img\('@asset:([^']+)','level'\);KITS_12\.push", c)
+        for grp in re.findall(r"for\(const\[k,src\]of\[(.*?)\]\)\{const im=AM\.img\(src,'level'\);KITS_12\.push", c, re.S):
             kits12 += re.findall(r"'@asset:([^']+)'", grp)
         self.ENV_FILES = [srcs[n.strip()] for n in order if not n.strip().startswith('...')] + kits12
         self.PROPS_FILE = srcs['PIM']

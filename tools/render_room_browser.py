@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+from proto_serve import SETTLE_JS  # noqa: E402  (pins the engine's external artwork)
 
 INIT = """(() => {
   window.S2D_RENDER_SCALE=window.S2D_RENDER_SCALE||1;  // PNG at game scale unless --scale 2
@@ -95,13 +96,7 @@ def render(level_path, room_id, output, *, guides=False, spawn=None, time=0,
             page.wait_for_function("typeof window.__captureRoom==='function'")
             page.evaluate('args=>window.roomEditor.load(...args)', [doc, room_id])
             # Includes Images created outside the DOM and lazy painted layers.
-            page.evaluate("""async()=>{
-              let count=-1;
-              while(count!==window.__images.length){
-                count=window.__images.length;
-                await Promise.all(window.__images.map(im=>im.decode()));
-              }
-            }""")
+            page.evaluate(SETTLE_JS)   # pin and decode all artwork (tools/proto_serve.py)
             url = page.evaluate('o=>window.__captureRoom(o)',
                                 {'guides': guides, 'spawn': spawn, 'time': time})
             if errors:

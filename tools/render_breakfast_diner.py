@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Capture the playable diner breakfast, advancing its authored dialogue."""
 import base64
+import contextlib
 import json
 import os
+import sys
 from pathlib import Path
 from shutil import which
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from proto_serve import PAGE_URL, READY_HOOK, host_args, serve  # noqa: E402
 OUT = ROOT / "art/sheets/level2_diner"
 INIT = """
 window.requestAnimationFrame=()=>0;
@@ -36,20 +40,23 @@ def main():
     source = source.replace(hook, "reset();window.__ev=s=>eval(s);")
     errors = []
     OUT.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as pw:
+    with contextlib.ExitStack() as stack, sync_playwright() as pw:
+        srv = stack.enter_context(serve(source))   # page + repo artwork over local HTTP (tools/proto_serve.py)
         browser = pw.chromium.launch(
             executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
-            args=["--no-sandbox"])
+            args=["--no-sandbox", *host_args(srv.port)])
         try:
             page = browser.new_page(viewport={"width": 1100, "height": 900})
             page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")  # 1920x1088 with S2D_RENDER_SCALE=2
             page.add_init_script(INIT)
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.route("**/*", lambda request: request.abort())
-            page.route("http://diner.test/", lambda request: request.fulfill(
-                status=200, content_type="text/html", body=source))
-            page.goto("http://diner.test/", wait_until="load")
+            page.route("http://study.test/**", lambda request: request.continue_())
+            page.goto(PAGE_URL, wait_until="load")
             page.wait_for_function("typeof window.__ev==='function'")
+            missing = page.evaluate(READY_HOOK)["missing"] + srv.misses
+            if missing:
+                errors.append(f"missing assets: {missing}")
             checks = page.evaluate("s=>window.__ev(s)", SETUP)
             page.evaluate("""()=>window.__ev('Promise.all([PIM,...ENVIMG(),room.props.find(p=>p.composite).composite.image].map(image=>image.decode()))').then(()=>true)""")
             data = page.evaluate("s=>window.__ev(s)", "t=.01;draw();cv.toDataURL('image/png')")

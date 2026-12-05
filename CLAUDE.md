@@ -9,9 +9,12 @@ Read `README.md` for the layout and the four rules. Short version:
 - Raw ChatGPT output (`inbox/`, `art/source/`) is never edited; move it to its home and process copies.
 
 ## Engine
-- `engine/prototype/index.html` is the playable single-file prototype (images embedded, ~5 MB). Don't read it whole.
-- Read and edit `engine/prototype/index.code.html` instead: the same code with every embedded image
-  replaced by `@asset:art/atlases/prototype/<file>`.
+- `engine/prototype/index.html` is the playable page (code + injected data, ~1 MB; generated). Artwork is NOT embedded:
+  the engine's asset manager loads every `@asset:<repo path>` at run time (`design/rules/asset-loading.md`). Play it over
+  HTTP from the repo root: `python -m http.server 8000` → `http://localhost:8000/engine/prototype/index.html`.
+  `python tools/build_prototype.py --dist build/dist` makes a self-contained folder (page + only the artwork it uses).
+- Read and edit `engine/prototype/index.code.html` instead: the same code before the masters are injected. Name images
+  through the asset manager (`loadAtlas(META.x,'@asset:…')`, `LAZY_CASTS`, `AM.img('@asset:…')`), never `data:` URLs.
 - Level, dialogue and atlas data are NOT edited inside the engine: their masters are the files listed in
   `tools/proto_map.py` (`content/levels/...`, `art/atlases/prototype/*.json`), and the build injects them.
 - After editing code or masters, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
@@ -20,13 +23,14 @@ Read `README.md` for the layout and the four rules. Short version:
   placeholders: `design/rules/open-questions.md`. Never promote a DRAFT/placeholder to locked without the user.
 - Render scale (`design/rules/render-scale.md`): the canvas is 1920×1088 by default but everything is drawn in the
   960×544 logical space. Never use `cv.width`/`cv.height` as logical sizes: use `LW()`/`LH()` and `setCanvasLogical(w,h)`.
-- After any engine change: `python tests/regression/harness.py run` must print OK. A baseline value may only change if
+- After any engine change: `python tests/regression/harness.py run` must print OK (it serves the page with the repo's
+  artwork via `tools/proto_serve.py`, pins every asset for the probes, then runs the unpinned asset-loading test). A baseline value may only change if
   it is added to `tests/regression/expected_changes.json` with a reason.
 - The prologue's room master and dialogue, including the rooftop scene, live in
   `content/levels/prologue_party/`. The prototype build injects both through `tools/proto_map.py`.
 - Cinematics live in `content/levels/<level>/cinematics/*.cinematic.json` and dialogue portraits in
   `art/sheets/<character>/portraits/` (packed by `python tools/build_portrait_atlas.py`); see `design/rules/cinematics.md`.
-- If a newer `index.html` arrives (e.g. downloaded from the artifact), run
+- If a newer `index.html` arrives (e.g. a build artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
 
