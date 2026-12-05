@@ -1,0 +1,362 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "alex_bedroom_hd",
+ "density": 6,
+ "library": "art/sheets/alex_bedroom_hd",
+ "_notes": "Alex bedroom props (Alex_Bedroom_Props_Claude_Handoff, 2026-12-04): 8 approved sheets. Each piece takes over the interior_kit frame id it replaces (same logical size), so the room's placement, collision footprints and interactions are unchanged. Density 6 = one atlas px per canvas px at the room's 3x zoom and 2x render. The door sheet is pending author review and is not imported.",
+ "sources": {
+  "bed_skateboard": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/skateboard.png",
+   "sha256": "bd5d8fcad6d03a865d6db913c363287ddbf5b344129fbd1de88b8f91538d5ef9",
+   "matte": "alpha",
+   "handoff": "approved/skateboard.png"
+  },
+  "bed_bayze_stereo": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/bayze_stereo.png",
+   "sha256": "17f27fd1def262d1acbee6d8a94cac0e61a4267e93baa8b1922cc451f1e1a779",
+   "matte": "alpha",
+   "handoff": "approved/bayze_stereo.png"
+  },
+  "bed_desk_lamp": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/desk_lamp.png",
+   "sha256": "ba9471bb59a8651b3c4eb6d1ecce548e4fd1a6b36ab5ac840359b0e4b3115700",
+   "matte": "alpha",
+   "handoff": "approved/desk_lamp.png"
+  },
+  "bed_workbench": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/workbench.png",
+   "sha256": "1ee6423bff7701bfaf142a4c99776bd65c24c6bad03e0a91202c6afb2e67ef6c",
+   "matte": "alpha",
+   "handoff": "approved/workbench.png"
+  },
+  "bed_workbench_chair": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/workbench_chair.png",
+   "sha256": "c7381809450118749937c43cce3a56b925813bc8a8d49908182f272a1751e143",
+   "matte": "alpha",
+   "handoff": "approved/workbench_chair.png"
+  },
+  "bed_bed": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/bed.png",
+   "sha256": "36e8bd91f1972212aeb4aced134ebc6f158d064eea1eb9d192eaddfd30d11848",
+   "matte": "alpha",
+   "handoff": "approved/bed.png"
+  },
+  "bed_nightstand_and_bodyspray": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/nightstand_and_bodyspray.png",
+   "sha256": "98c158e2efe6b5a476642ccb4dc49a17db99af2f275d5cf45057de64f7dde10f",
+   "matte": "alpha",
+   "handoff": "approved/nightstand_and_bodyspray.png"
+  },
+  "bed_bedroom_window": {
+   "path": "art/source/alex_bedroom_props_2026-12-04/bedroom_window.png",
+   "sha256": "c7084d8867ae750dc2afa1c9709bfe9c4e1d2910679f60c16a523dd500996f19",
+   "matte": "alpha",
+   "handoff": "approved/bedroom_window.png"
+  }
+ },
+ "kits": [
+  {
+   "id": "alex_bedroom_hd",
+   "atlas": "art/atlases/prototype/alex_bedroom_hd_atlas.png",
+   "json": "art/atlases/prototype/alex_bedroom_hd.json",
+   "im": 11,
+   "density": 6,
+   "pieces": [
+    {
+     "id": "bed_single_messy",
+     "source": "bed_bed",
+     "rect": [
+      38,
+      13,
+      1756,
+      821
+     ],
+     "width": 78,
+     "role": "prop",
+     "notes": "replaces interior_kit bed_single_messy (pixel board)"
+    },
+    {
+     "id": "nightstand_wood",
+     "source": "bed_nightstand_and_bodyspray",
+     "rect": [
+      241,
+      39,
+      502,
+      651
+     ],
+     "width": 19,
+     "role": "prop"
+    },
+    {
+     "id": "sword_bodyspray",
+     "source": "bed_nightstand_and_bodyspray",
+     "rect": [
+      1577,
+      137,
+      182,
+      469
+     ],
+     "height": 9,
+     "role": "prop",
+     "keep": "main",
+     "notes": "Alex's spray-animation scale; hidden when he picks it up"
+    },
+    {
+     "id": "desk_secondhand",
+     "source": "bed_workbench",
+     "rect": [
+      141,
+      80,
+      1433,
+      777
+     ],
+     "width": 56,
+     "role": "prop",
+     "notes": "drawers left, knee opening right"
+    },
+    {
+     "id": "chair_hoodie",
+     "source": "bed_workbench_chair",
+     "rect": [
+      210,
+      26,
+      478,
+      832
+     ],
+     "height": 35,
+     "role": "prop",
+     "pair": "chair",
+     "align": "register",
+     "stable_band": 0.28
+    },
+    {
+     "id": "chair_hoodie_plain",
+     "source": "bed_workbench_chair",
+     "rect": [
+      1097,
+      93,
+      473,
+      765
+     ],
+     "scale_of": "chair_hoodie",
+     "role": "prop",
+     "pair": "chair"
+    },
+    {
+     "id": "desk_lamp_off",
+     "source": "bed_desk_lamp",
+     "rect": [
+      116,
+      47,
+      719,
+      795
+     ],
+     "height": 19,
+     "role": "prop",
+     "pair": "lamp",
+     "align": "register",
+     "stable_band": 0.22
+    },
+    {
+     "id": "desk_lamp_on",
+     "source": "bed_desk_lamp",
+     "rect": [
+      984,
+      48,
+      719,
+      794
+     ],
+     "scale_of": "desk_lamp_off",
+     "role": "prop",
+     "pair": "lamp"
+    },
+    {
+     "id": "bayze_stereo_open",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      519,
+      167,
+      488,
+      279
+     ],
+     "width": 27,
+     "role": "prop",
+     "pair": "stereo",
+     "align": "register",
+     "stable_band": 0.35
+    },
+    {
+     "id": "bayze_stereo_intact",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      16,
+      171,
+      486,
+      275
+     ],
+     "scale_of": "bayze_stereo_open",
+     "role": "prop",
+     "pair": "stereo"
+    },
+    {
+     "id": "bayze_stereo_open_empty",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      1031,
+      167,
+      487,
+      279
+     ],
+     "scale_of": "bayze_stereo_open",
+     "role": "prop",
+     "pair": "stereo",
+     "notes": "new state: the empty mounting plate once Alex lifts the capacitor"
+    },
+    {
+     "id": "bayze_stereo_cover",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      31,
+      672,
+      462,
+      209
+     ],
+     "scale_of": "bayze_stereo_open",
+     "role": "prop"
+    },
+    {
+     "id": "bayze_stereo_screws",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      1165,
+      687,
+      217,
+      150
+     ],
+     "scale_of": "bayze_stereo_open",
+     "role": "prop",
+     "keep": "all"
+    },
+    {
+     "id": "variable_capacitor",
+     "source": "bed_bayze_stereo",
+     "rect": [
+      532,
+      616,
+      482,
+      280
+     ],
+     "height": 4.5,
+     "role": "prop",
+     "notes": "new: the loose capacitor at hand scale on the bench"
+    },
+    {
+     "id": "bedroom_blinds_closed",
+     "source": "bed_bedroom_window",
+     "rect": [
+      143,
+      29,
+      640,
+      830
+     ],
+     "height": 48,
+     "role": "wall",
+     "pair": "window",
+     "align": "register",
+     "stable_band": 0.12
+    },
+    {
+     "id": "bedroom_window_open",
+     "source": "bed_bedroom_window",
+     "rect": [
+      932,
+      29,
+      765,
+      830
+     ],
+     "scale_of": "bedroom_blinds_closed",
+     "role": "wall",
+     "pair": "window"
+    },
+    {
+     "id": "skateboard_floor",
+     "source": "bed_skateboard",
+     "rect": [
+      550,
+      108,
+      432,
+      295
+     ],
+     "width": 31,
+     "role": "prop",
+     "notes": "wheels-down floor view (was a flat pixel side view)"
+    },
+    {
+     "id": "skateboard_wheels_up",
+     "source": "bed_skateboard",
+     "rect": [
+      1068,
+      93,
+      429,
+      320
+     ],
+     "scale_of": "skateboard_floor",
+     "role": "prop"
+    },
+    {
+     "id": "skateboard_leaning",
+     "source": "bed_skateboard",
+     "rect": [
+      146,
+      529,
+      179,
+      460
+     ],
+     "scale_of": "skateboard_floor",
+     "role": "prop",
+     "notes": "tail-leaning pickup view (library; current staging keeps the floor board)"
+    },
+    {
+     "id": "skateboard_profile",
+     "source": "bed_skateboard",
+     "rect": [
+      36,
+      214,
+      443,
+      98
+     ],
+     "scale_of": "skateboard_floor",
+     "role": "prop",
+     "notes": "side profile for rolling"
+    },
+    {
+     "id": "skateboard_underside",
+     "source": "bed_skateboard",
+     "rect": [
+      526,
+      685,
+      479,
+      148
+     ],
+     "scale_of": "skateboard_floor",
+     "role": "prop",
+     "notes": "carry overlay for empty-handed art"
+    },
+    {
+     "id": "skateboard_overhead",
+     "source": "bed_skateboard",
+     "rect": [
+      1041,
+      692,
+      476,
+      135
+     ],
+     "scale_of": "skateboard_floor",
+     "role": "prop",
+     "notes": "overhead view: six mounting bolts"
+    }
+   ],
+   "notes": "Merged into HENV.frames after interior_kit: same ids override the pixel-board frames."
+  }
+ ]
+}

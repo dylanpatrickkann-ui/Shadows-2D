@@ -419,7 +419,33 @@
       "y": 190
      },
      "solid": false,
-     "notes": "Disassembled Bayze stereo (inspect only)."
+     "notes": "Disassembled Bayze stereo (inspect only). After the diagnosis the capacitor is out: empty plate + loose capacitor (2026-12-04 props handoff).",
+     "states": [
+      {
+       "if": {
+        "flag": "l4_stereo_inspected"
+       },
+       "sprite": "bayze_stereo_open_empty"
+      }
+     ]
+    },
+    {
+     "id": "stereo_capacitor",
+     "sprite": "variable_capacitor",
+     "atlas": "interior_kit_atlas",
+     "on_top": {
+      "of": "workbench",
+      "x": 7.5,
+      "inset": 1.36
+     },
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "solid": false,
+     "if": {
+      "flag": "l4_stereo_inspected"
+     }
     },
     {
      "id": "stereo_screws",
