@@ -192,4 +192,11 @@ are no runtime copies.
 - Marlowe keeps a faint soft shadow that is part of the painting.
 - Two windows in the old interior kit (`bedroom_window_closed`, `bedroom_blinds_partial`) were re-canvassed slightly;
   both are unreferenced.
-- The single-file build is 153 MB (89 MB before): the new atlases add about 35 MB, plus base64 overhead.
+- **Blocker: the single-file build is 153 MB (89 MB before) and is not committed.** GitHub rejects files over
+  100 MB, so committing it would make the branch unpushable, and the `rebuild-prototype` workflow on `main` would fail.
+  Measured options:
+  - Re-encode all inlined images as lossless WebP: about 94 MB raw, about 126 MB built. Still over.
+  - Also make the opaque painted plates lossy (q92): about 76 MB raw, about 102 MB built. Still at the limit.
+  - The remaining routes need a decision: lossy sprite atlases; loading per-level atlases from files next to
+    `index.html` instead of inlining them; or tracking `index.html` with Git LFS.
+  Until then, build it locally with `python tools/build_prototype.py`.
