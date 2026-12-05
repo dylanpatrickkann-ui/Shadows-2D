@@ -126,7 +126,7 @@ def painted(rid, name, image, w, h_json, floor, top=29, grid=(6, 1), hero_scale=
     return {"id": rid, "name": name, "style": {"d": "painted", "grid": list(grid)}, "size": {"w": w, "h": top + h_json},
             "floor": {"top": floor[0], "bottom": floor[1], "walk_padding": 0},
             "camera": {"mode": "fixed", "zoom": zoom, "bounds": {"x": 0, "y": top, "w": w, "h": h_json}, "outside_fill": "#0b0910"},
-            "painted": {"image": image, "top": top, "height": h_json, "lighting": False},
+            "painted": {"image": image, "top": top, "height": h_json, "lighting": False, "smooth": True},
             "hero_scale": hero_scale, "spawns": {"start": {"x": w / 2, "y": floor[1] - 10}}, "props": [], "npcs": [],
             "hide_hero": True, "disabled": ["attack", "dash", "board", "powers"], "notes": notes}
 

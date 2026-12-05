@@ -336,7 +336,7 @@ def build_cast(M, C, check, report):
         for k, v in C.get('extra_meta', {}).items():
             meta[k] = v
     if not check:
-        atlas.save(ROOT / C['atlas'], optimize=True)
+        save_atlas(atlas, ROOT / C['atlas'])
     report.append(f"{C['id']}: {len(cells)} frames, {cols}x{rows} cells of {CW}x{CH} -> {atlas.width}x{atlas.height}")
     return meta, frames_rec, cells, names
 
@@ -365,6 +365,15 @@ def register_on_band(a, b, band=.3, search=None):
             if iou > best[0]:
                 best = (iou, dx, dy)
     return best[1] * k, best[2] * k
+
+
+def save_atlas(im, path):
+    """.webp atlases are lossless WebP (about 30% smaller than optimised PNG, bit-exact; lossy WebP's chroma subsampling
+    smears fine painted detail, so it is never used); .png stays PNG."""
+    if path.suffix == '.webp':
+        im.save(path, 'WEBP', lossless=True, method=6, quality=100, exact=True)
+    else:
+        im.save(path, optimize=True)
 
 
 def pack_shelves(items, maxw=4096):
@@ -468,7 +477,7 @@ def build_kit(M, K, check, report):
     if 'anims' in K:
         out['anims'] = K['anims']
     if not check:
-        atlas.save(ROOT / K['atlas'], optimize=True)
+        save_atlas(atlas, ROOT / K['atlas'])
         (ROOT / K['json']).write_text(json.dumps(out, indent=1) + '\n')
     report.append(f"{K['id']}: {len(frames)} pieces -> {W}x{H} (density {D})")
     return recs, sprites

@@ -162,6 +162,7 @@ ROOM_PAINTING = obj(["image", "top", "height"], {
     "image": ROOM_IMAGE,
     "top": NUM,
     "lighting": {"type": "boolean"},
+    "smooth": {"type": "boolean"},   # filter a finely detailed plate even in nearest-neighbour camera rooms
     "height": {"type": "number", "exclusiveMinimum": 0},
     "layers": {"type": "array", "items": obj(["image", "x", "y"], {
         "image": ROOM_IMAGE,

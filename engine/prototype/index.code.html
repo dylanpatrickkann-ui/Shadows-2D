@@ -95,7 +95,7 @@ window.s2dRenderScale=()=>RS;   // read-only, for tools: logical canvas size = c
 const rsLabel=()=>`Render ${RS}× (${W*RS}×${H*RS})`;
 setCanvasLogical(W,H);
 const sy=(z,y)=>FT+z-y;                     // oblique projection: depth goes down-screen, height goes up
-const DRN='@asset:art/atlases/prototype/drone.png';
+
 const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
 const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),AY=META.alex.ay/(META.alex.res||1);   // logical 112 cell, feet 56,108 (hero atlases may be denser: res)
 // "res" atlases (render-scale.md): cells hold res atlas px per logical px. After loading, m.cell/ax/ay are logical (atlas
@@ -166,17 +166,17 @@ if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtl
 // built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
 // a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
 const LAZY_CASTS={
-  prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.png',
-  prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.png',
-  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.png',
-  haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.png',
-  haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.png',
-  haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.png',
-  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.png',
-  skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.png',
-  skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.png',
-  steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.png',
-  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.png'};
+  prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.webp',
+  prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.webp',
+  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.webp',
+  haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.webp',
+  haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.webp',
+  haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.webp',
+  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.webp',
+  skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.webp',
+  skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.webp',
+  steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.webp',
+  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.webp'};
 const CASTSET={};
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
@@ -188,12 +188,11 @@ const PORTIM=new Image();PORTIM.src='@asset:art/atlases/prototype/portraits_atla
 // cinematics: masters content/levels/<level>/cinematics/*.cinematic.json (design/rules/cinematics.md)
 const CINE={};
 // enemy construct drone: the approved malfunctioning inspection drone (tools/build_board_atlas.py, art/requests/haven_cast.board_atlas.json)
-// at density 4 when present; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). Fallback: the legacy 48x64 strip.
+// at density 4; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). The legacy 48x64 strip (drone.png) was retired 2026-12-04.
 let DRONE_AX=23,DRONE_AY=34;
-if(META.drone_illustrated){const A=META.drone_illustrated,F=loadAtlas(A,'@asset:art/atlases/prototype/drone_illustrated_atlas.png');DRONE_AX=A.ax;DRONE_AY=A.ay;
+if(META.drone_illustrated){const A=META.drone_illustrated,F=loadAtlas(A,'@asset:art/atlases/prototype/drone_illustrated_atlas.webp');DRONE_AX=A.ax;DRONE_AY=A.ay;
   const map=['hover0','hover1','hover2','hover3','charge0','charge1','disabled'];
   const fill=()=>{if(!F.hover0)return setTimeout(fill,50);map.forEach((n,i)=>DSPR[i]=F[n]);DSPR.hit=F.hit0;DSPR.fire=F.fire};fill()}
-else{const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
 const CHARS={};
@@ -1310,7 +1309,7 @@ const EVX=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks
 const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
 const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=new Image();PIM.src='@asset:art/atlases/prototype/haven_props.png';
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt frames
-const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck',
+const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',white_cap_guy:'x4',tattoo_guy:'x0',chuck:'chuck',
   arkham_merrit:'a0',arkham_nessa:'a1',arkham_venn:'a2',arkham_kit:'a3'};
 // 4-frame NPC sheets (codes a*): idle/talk/walk loops + gesture frames shown at the start of their lines
 const NPCGEST={a0:['gest1','gest2'],a1:['gest0','gest2','gest3'],a2:['gest2','gest1'],a3:['gest1','gest2','gest3']};
@@ -1335,14 +1334,17 @@ function paintedImage(src){
 }
 function roomPainting(config){
   if(!config)return null;
-  return {image:paintedImage(config.image),lighting:!!config.lighting,top:sy(jz(config.top),0),height:jx(config.height),
+  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),
     layers:(config.layers||[]).map(layer=>({...layer,image:paintedImage(layer.image)}))}
 }
 function drawPainting(painting){
   const {image,top,height,layers}=painting;
   if(!image.naturalWidth||layers.some(layer=>!layer.image.naturalWidth))return;
   const scale=height/image.naturalHeight;
-  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);
+  // painted.smooth (opt-in): filter a finely detailed plate (Steamworks glass and lattice) even in camera rooms that draw
+  // sprites nearest-neighbour, so it does not alias when resampled at 1x
+  const sm=ctx.imageSmoothingEnabled;if(painting.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
   for(const layer of layers)if(cond(layer.if)){
     const {image,x,y}=layer;
     ctx.drawImage(image,x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
@@ -2803,19 +2805,19 @@ Object.assign(HENV.frames,HFOG.frames||{});
 // 2026-12-04 handoff kits (tools/build_board_atlas.py; frames carry "res" = atlas px per logical px, see hPart).
 // alex_bedroom_hd (im:11) overrides the interior_kit pixel-board frames with the same ids.
 const HBHD={};
-const BHDIM=new Image();BHDIM.src='@asset:art/atlases/prototype/alex_bedroom_hd_atlas.png';
+const BHDIM=new Image();BHDIM.src='@asset:art/atlases/prototype/alex_bedroom_hd_atlas.webp';
 Object.assign(HENV.frames,HBHD.frames||{});
 const KITS_12=[];  // later kits (im 12+) register here, in im order: {k, im}
 // haven_street_kit (im:12): stalls, carts, signage, posters, stickers, street furniture, planters, infrastructure, clutter
 const HHV={};
-{const im=new Image();im.src='@asset:art/atlases/prototype/haven_street_kit_atlas.png';KITS_12.push({k:'haven_street_kit',im})}
+{const im=new Image();im.src='@asset:art/atlases/prototype/haven_street_kit_atlas.webp';KITS_12.push({k:'haven_street_kit',im})}
 Object.assign(HENV.frames,HHV.frames||{});
 // skyrail_plates (im:13: carriage + day/night panoramas), skyrail_kit (im:14: air traffic, parallax, doors, carriage props),
 // steamworks_kit (im:15: arms, constructs, machinery, crane and conveyor parts, railing modules), steamworks_fx (im:16: steam,
 // sparks, molten metal, Aether current). tools/build_board_atlas.py; haven_skyrail / haven_steamworks manifests.
 const HSKP={};const HSKK={};const HSTK={};const HSTF={};
-for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.png'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.png'],
-  ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.png'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.png']]){const im=new Image();im.src=src;KITS_12.push({k,im})}
+for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.webp'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.webp'],
+  ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.webp'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.webp']]){const im=new Image();im.src=src;KITS_12.push({k,im})}
 for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
 const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete&&BHDIM.complete&&KITS_12.every(q=>q.im.complete);
 const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
