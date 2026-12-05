@@ -46,7 +46,7 @@
     const {image,height,lighting} = R.painting;
     const [sourceWidth, sourceHeight, roomWidth, roomHeight] = plateSizes[id];
     ok(R.name + ' loads its original painting at the authored room scale',
-      image.src.startsWith('data:image/') && image.naturalWidth === sourceWidth &&
+      (AM.byImg.get(image) || '').startsWith('art/source/') && image.src.endsWith(AM.byImg.get(image)) && image.naturalWidth === sourceWidth &&
       image.naturalHeight === sourceHeight && R.w === roomWidth &&
       Math.abs(height - roomHeight) < .001 && lighting && R.lightCfg && R.camCfg.zoom === 1);
     const safe = (x,z) => x >= 14 && x <= R.w-14 && z >= R.zr[0] && z <= R.zr[1] && !blocker(x,z,0);

@@ -1,0 +1,4839 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_cast",
+ "density": 4,
+ "library": "art/sheets/haven_cast",
+ "_notes": "Haven residential NPCs (Haven_Residential_NPC_Art_Pack) and vendors/workers/service constructs (Haven_Vendors_Constructs_Environment_Art_Pack), 2026-12-04. Rects proposed by figure detection inside the nominal grid cells, reviewed on overlays. One scale per board (median figure = board height), so natural size differences survive; walk boards matched to the actor's own idle height x 0.97. Additions, not replacements of named characters.",
+ "sources": {
+  "res01": {
+   "path": "art/source/haven_residential_2026-12-04/01_residential_A_idle_talk.png",
+   "sha256": "0e9891db40162978308d9f350873807affd55f5261cf9a9ed58f8bd428bdd083",
+   "matte": "alpha",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "res02": {
+   "path": "art/source/haven_residential_2026-12-04/02_residential_B_idle_talk.png",
+   "sha256": "5c916d7871f4217111abae16533fafd13e1cf37dad4716c4b3c60a2c918eb3ab",
+   "matte": "alpha",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "res03": {
+   "path": "art/source/haven_residential_2026-12-04/03_residential_A_walk.png",
+   "sha256": "76369debaaa034876049d61b0727f99a38d55dea39f11fe934a8c335eb032a07",
+   "matte": "alpha",
+   "grid": [
+    6,
+    3
+   ]
+  },
+  "res04": {
+   "path": "art/source/haven_residential_2026-12-04/04_residential_B_walk.png",
+   "sha256": "1fb282bfd528445b9205b07d3d966a389007eff107dcf68a90fe57a9d2e6e79e",
+   "matte": "alpha",
+   "ramp": [
+    185,
+    240
+   ],
+   "grid": [
+    6,
+    3
+   ]
+  },
+  "res05": {
+   "path": "art/source/haven_residential_2026-12-04/05_ambient_activities.png",
+   "sha256": "4464c852a5c15528e6076062c16ae6a645beb77e48fcac3f283c4cc123400411",
+   "matte": "magenta",
+   "grid": [
+    6,
+    3
+   ]
+  },
+  "res06": {
+   "path": "art/source/haven_residential_2026-12-04/06_residential_C_idle_talk.png",
+   "sha256": "6270d0b801440af1397c7b6962634479714b81c987fd389fc69a2d841607721c",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "res07": {
+   "path": "art/source/haven_residential_2026-12-04/07_residential_D_idle_talk.png",
+   "sha256": "b38cf4d87125277d1bbc82f19637f3bf7ce00c639b55807d30f3f9e4f4c51fd7",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "ven_a": {
+   "path": "art/source/haven_vendors_env_2026-12-04/vendors/vendors_a.png",
+   "sha256": "eb0ae856694f6a51ab49980a0d6f2b2cc6e167563f3198ede13880e22b2a5797",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "ven_b": {
+   "path": "art/source/haven_vendors_env_2026-12-04/vendors/vendors_b.png",
+   "sha256": "08a0dc53c0f547004a776e3f3175d10cedd1a792f9b0b2ffa76227226dbc4274",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "ven_c": {
+   "path": "art/source/haven_vendors_env_2026-12-04/vendors/vendors_c.png",
+   "sha256": "657aca835873a51d591bcffe8f0bbb05988c439954bd0cf95d25df4440a22aeb",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "ven_walk": {
+   "path": "art/source/haven_vendors_env_2026-12-04/vendors/vendors_walk.png",
+   "sha256": "8279476cf5b38f3ef5651eadcd4c0c0d70af3f3ddedbeb6dd94b6dd60720f50f",
+   "matte": "magenta",
+   "grid": [
+    6,
+    3
+   ]
+  },
+  "con_a": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/service_constructs_a.png",
+   "sha256": "f9fd39e0848b54963550a4f503ea28f7ae37550b21eecb32175c41773bbce62e",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "con_b": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/service_constructs_b.png",
+   "sha256": "f2627edcdaab564cbbed4fa228cffc078a3f758819bfca443ee83f96d78cce44",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "con_drones": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/civilian_flying_drones.png",
+   "sha256": "1d3f2d38566c44e24790dc9dbb5b8614b7e1f35da360de082454e54e7829b2a0",
+   "matte": "magenta",
+   "grid": [
+    4,
+    4
+   ]
+  },
+  "con_mal": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/malfunctioning_inspection_drone.png",
+   "sha256": "9f8ddf17bd95c3a2c929720395648c9eaf64eb7dde2b366e2f548efce52c1d4e",
+   "matte": "magenta",
+   "grid": [
+    6,
+    3
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "haven_residents_a",
+   "atlas": "art/atlases/prototype/haven_residents_a_atlas.webp",
+   "meta_id": "haven_residents_a",
+   "cell": [
+    80,
+    112
+   ],
+   "anchor": [
+    40.0,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "breakfast"
+   ],
+   "notes": "Residents A/B idle, talk and walks.",
+   "characters": {
+    "resident_groceries_woman": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res01",
+       "rect": [
+        121,
+        8,
+        112,
+        256
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res01",
+       "rect": [
+        481,
+        7,
+        112,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res01",
+       "rect": [
+        847,
+        7,
+        140,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res01",
+       "rect": [
+        1231,
+        7,
+        104,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res03",
+       "rect": [
+        67,
+        5,
+        197,
+        312
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res03",
+       "rect": [
+        361,
+        5,
+        156,
+        312
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res03",
+       "rect": [
+        614,
+        4,
+        148,
+        313
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res03",
+       "rect": [
+        860,
+        4,
+        148,
+        312
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res03",
+       "rect": [
+        1083,
+        5,
+        188,
+        312
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res03",
+       "rect": [
+        1340,
+        7,
+        158,
+        310
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Woman, burgundy scarf, grocery tote. Walk board shows small outfit drift (bag, shoes): flagged for author review.",
+     "role": "resident",
+     "match": {
+      "res03": [
+       "res01",
+       0.97
+      ]
+     }
+    },
+    "resident_newspaper_man": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res01",
+       "rect": [
+        130,
+        276,
+        108,
+        260
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res01",
+       "rect": [
+        487,
+        276,
+        108,
+        259
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res01",
+       "rect": [
+        848,
+        278,
+        146,
+        258
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res01",
+       "rect": [
+        1213,
+        277,
+        118,
+        258
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Older man, glasses, rolled paper.",
+     "role": "resident"
+    },
+    "resident_teal_scarf": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res01",
+       "rect": [
+        135,
+        551,
+        94,
+        254
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res01",
+       "rect": [
+        497,
+        550,
+        91,
+        255
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res01",
+       "rect": [
+        859,
+        550,
+        129,
+        255
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res01",
+       "rect": [
+        1221,
+        550,
+        122,
+        255
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res03",
+       "rect": [
+        73,
+        338,
+        202,
+        312
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res03",
+       "rect": [
+        359,
+        343,
+        122,
+        307
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res03",
+       "rect": [
+        606,
+        343,
+        114,
+        307
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res03",
+       "rect": [
+        850,
+        338,
+        127,
+        311
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res03",
+       "rect": [
+        1075,
+        343,
+        193,
+        306
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res03",
+       "rect": [
+        1338,
+        340,
+        140,
+        310
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Young curly-haired woman with satchel.",
+     "role": "resident",
+     "match": {
+      "res03": [
+       "res01",
+       0.97
+      ]
+     }
+    },
+    "resident_headphones": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res01",
+       "rect": [
+        138,
+        820,
+        91,
+        258
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res01",
+       "rect": [
+        496,
+        822,
+        86,
+        256
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res01",
+       "rect": [
+        856,
+        819,
+        123,
+        259
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res01",
+       "rect": [
+        1214,
+        821,
+        133,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res03",
+       "rect": [
+        45,
+        666,
+        228,
+        346
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res03",
+       "rect": [
+        348,
+        670,
+        111,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res03",
+       "rect": [
+        606,
+        670,
+        103,
+        338
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res03",
+       "rect": [
+        835,
+        669,
+        126,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res03",
+       "rect": [
+        1066,
+        671,
+        211,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res03",
+       "rect": [
+        1340,
+        671,
+        132,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Young man, headphones, blue jacket.",
+     "role": "resident",
+     "match": {
+      "res03": [
+       "res01",
+       0.97
+      ]
+     }
+    },
+    "resident_umbrella": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res02",
+       "rect": [
+        131,
+        3,
+        120,
+        267
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res02",
+       "rect": [
+        493,
+        2,
+        118,
+        268
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res02",
+       "rect": [
+        856,
+        3,
+        149,
+        267
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res02",
+       "rect": [
+        1220,
+        2,
+        106,
+        267
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res04",
+       "rect": [
+        44,
+        4,
+        221,
+        333
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res04",
+       "rect": [
+        336,
+        4,
+        159,
+        333
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res04",
+       "rect": [
+        613,
+        4,
+        131,
+        334
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res04",
+       "rect": [
+        848,
+        6,
+        155,
+        331
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res04",
+       "rect": [
+        1090,
+        7,
+        212,
+        331
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res04",
+       "rect": [
+        1351,
+        8,
+        177,
+        329
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Bearded man with umbrella and satchel.",
+     "role": "resident",
+     "match": {
+      "res04": [
+       "res02",
+       0.97
+      ]
+     }
+    },
+    "resident_cane": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res02",
+       "rect": [
+        128,
+        275,
+        119,
+        264
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res02",
+       "rect": [
+        484,
+        275,
+        126,
+        264
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res02",
+       "rect": [
+        854,
+        275,
+        148,
+        265
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res02",
+       "rect": [
+        1218,
+        275,
+        121,
+        265
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res04",
+       "rect": [
+        59,
+        350,
+        181,
+        310
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res04",
+       "rect": [
+        341,
+        351,
+        152,
+        310
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res04",
+       "rect": [
+        606,
+        352,
+        120,
+        309
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res04",
+       "rect": [
+        866,
+        355,
+        128,
+        307
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res04",
+       "rect": [
+        1102,
+        356,
+        177,
+        305
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res04",
+       "rect": [
+        1353,
+        358,
+        162,
+        304
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Older woman with cane and glasses.",
+     "role": "resident",
+     "match": {
+      "res04": [
+       "res02",
+       0.97
+      ]
+     }
+    },
+    "resident_student": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res02",
+       "rect": [
+        128,
+        547,
+        100,
+        266
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res02",
+       "rect": [
+        495,
+        546,
+        97,
+        268
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res02",
+       "rect": [
+        851,
+        546,
+        134,
+        267
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res02",
+       "rect": [
+        1214,
+        547,
+        131,
+        267
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Young woman with book, bob haircut.",
+     "role": "resident"
+    },
+    "resident_groceries_man": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res02",
+       "rect": [
+        111,
+        816,
+        126,
+        270
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res02",
+       "rect": [
+        485,
+        815,
+        127,
+        271
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res02",
+       "rect": [
+        835,
+        816,
+        172,
+        270
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res02",
+       "rect": [
+        1203,
+        817,
+        170,
+        269
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "res04",
+       "rect": [
+        27,
+        668,
+        246,
+        355
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "res04",
+       "rect": [
+        336,
+        667,
+        132,
+        354
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "res04",
+       "rect": [
+        602,
+        668,
+        118,
+        352
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "res04",
+       "rect": [
+        837,
+        668,
+        142,
+        354
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "res04",
+       "rect": [
+        1056,
+        670,
+        233,
+        353
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "res04",
+       "rect": [
+        1319,
+        670,
+        215,
+        352
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Broad man with grocery tote; walk hairstyle differs slightly (flagged).",
+     "role": "resident",
+     "match": {
+      "res04": [
+       "res02",
+       0.97
+      ]
+     }
+    }
+   },
+   "board_heights": {
+    "res01": 63,
+    "res02": 62
+   }
+  },
+  {
+   "id": "haven_residents_b",
+   "atlas": "art/atlases/prototype/haven_residents_b_atlas.webp",
+   "meta_id": "haven_residents_b",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56.0,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "breakfast"
+   ],
+   "notes": "Residents C/D and the ambient activity actors (phone pair is one composite).",
+   "characters": {
+    "resident_denim_woman": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res06",
+       "rect": [
+        272,
+        3,
+        105,
+        269
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res06",
+       "rect": [
+        572,
+        3,
+        104,
+        269
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res06",
+       "rect": [
+        859,
+        3,
+        152,
+        269
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res06",
+       "rect": [
+        1110,
+        3,
+        185,
+        269
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_bomber_glasses": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res06",
+       "rect": [
+        272,
+        274,
+        121,
+        276
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res06",
+       "rect": [
+        564,
+        275,
+        112,
+        275
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res06",
+       "rect": [
+        852,
+        275,
+        158,
+        275
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res06",
+       "rect": [
+        1134,
+        275,
+        151,
+        275
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_hoodie_bun": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res06",
+       "rect": [
+        270,
+        550,
+        111,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res06",
+       "rect": [
+        566,
+        551,
+        104,
+        252
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res06",
+       "rect": [
+        856,
+        551,
+        149,
+        252
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res06",
+       "rect": [
+        1134,
+        553,
+        132,
+        250
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_locs": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res06",
+       "rect": [
+        277,
+        802,
+        106,
+        222
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res06",
+       "rect": [
+        564,
+        802,
+        104,
+        222
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res06",
+       "rect": [
+        854,
+        803,
+        150,
+        221
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res06",
+       "rect": [
+        1152,
+        803,
+        102,
+        221
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_teal_jacket": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res07",
+       "rect": [
+        232,
+        1,
+        101,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res07",
+       "rect": [
+        551,
+        1,
+        102,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res07",
+       "rect": [
+        854,
+        1,
+        143,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res07",
+       "rect": [
+        1155,
+        1,
+        163,
+        253
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_navy_hoodie": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res07",
+       "rect": [
+        211,
+        250,
+        140,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res07",
+       "rect": [
+        531,
+        251,
+        140,
+        256
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res07",
+       "rect": [
+        832,
+        251,
+        192,
+        257
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res07",
+       "rect": [
+        1144,
+        251,
+        198,
+        256
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_rust_headphones": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res07",
+       "rect": [
+        220,
+        510,
+        119,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res07",
+       "rect": [
+        540,
+        510,
+        119,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res07",
+       "rect": [
+        839,
+        510,
+        153,
+        253
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res07",
+       "rect": [
+        1152,
+        510,
+        154,
+        253
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "resident_plum_coat": {
+     "reference": [
+      "idle0",
+      "idle1"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "res07",
+       "rect": [
+        212,
+        766,
+        121,
+        258
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "res07",
+       "rect": [
+        532,
+        766,
+        120,
+        258
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "res07",
+       "rect": [
+        834,
+        766,
+        155,
+        258
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "res07",
+       "rect": [
+        1152,
+        766,
+        166,
+        258
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "idle0"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 3
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "resident"
+    },
+    "ambient_newspaper": {
+     "reference": [
+      "activity0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "activity0",
+       "source": "res05",
+       "rect": [
+        86,
+        8,
+        154,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity1",
+       "source": "res05",
+       "rect": [
+        333,
+        8,
+        160,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity2",
+       "source": "res05",
+       "rect": [
+        578,
+        8,
+        163,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity3",
+       "source": "res05",
+       "rect": [
+        824,
+        8,
+        151,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity4",
+       "source": "res05",
+       "rect": [
+        1068,
+        8,
+        163,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity5",
+       "source": "res05",
+       "rect": [
+        1315,
+        9,
+        159,
+        329
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity1",
+       "activity2",
+       "activity3",
+       "activity3",
+       "activity4",
+       "activity5",
+       "activity0",
+       "activity0",
+       "activity0"
+      ],
+      "talk": [
+       "activity3",
+       "activity4"
+      ]
+     },
+     "fps": {
+      "idle": 1.4,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Man reading and turning a newspaper (irregular holds, returns to neutral).",
+     "role": "ambient"
+    },
+    "ambient_phone": {
+     "reference": [
+      "activity0"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "activity0",
+       "source": "res05",
+       "rect": [
+        89,
+        348,
+        123,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity1",
+       "source": "res05",
+       "rect": [
+        334,
+        348,
+        124,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity2",
+       "source": "res05",
+       "rect": [
+        580,
+        349,
+        126,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity3",
+       "source": "res05",
+       "rect": [
+        826,
+        352,
+        129,
+        327
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity4",
+       "source": "res05",
+       "rect": [
+        1076,
+        348,
+        120,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "activity5",
+       "source": "res05",
+       "rect": [
+        1322,
+        348,
+        119,
+        332
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity1",
+       "activity2",
+       "activity3",
+       "activity3",
+       "activity4",
+       "activity5",
+       "activity0",
+       "activity0",
+       "activity0"
+      ],
+      "talk": [
+       "activity3",
+       "activity4"
+      ]
+     },
+     "fps": {
+      "idle": 1.4,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Woman checking and tapping her phone.",
+     "role": "ambient"
+    },
+    "ambient_phone_pair": {
+     "reference": [
+      "activity0"
+     ],
+     "anchor": "bottom_center",
+     "frames": [
+      {
+       "name": "activity0",
+       "source": "res05",
+       "rect": [
+        33,
+        694,
+        209,
+        326
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "activity1",
+       "source": "res05",
+       "rect": [
+        286,
+        695,
+        208,
+        325
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "activity2",
+       "source": "res05",
+       "rect": [
+        543,
+        694,
+        202,
+        326
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "activity3",
+       "source": "res05",
+       "rect": [
+        794,
+        698,
+        201,
+        322
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "activity4",
+       "source": "res05",
+       "rect": [
+        1040,
+        693,
+        208,
+        327
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "activity5",
+       "source": "res05",
+       "rect": [
+        1294,
+        696,
+        209,
+        324
+       ],
+       "keep": "all"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity0",
+       "activity1",
+       "activity2",
+       "activity3",
+       "activity3",
+       "activity4",
+       "activity5",
+       "activity0",
+       "activity0",
+       "activity0"
+      ],
+      "talk": [
+       "activity3",
+       "activity4"
+      ]
+     },
+     "fps": {
+      "idle": 1.4,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "Two women sharing a phone: one anchored composite, never split.",
+     "role": "ambient",
+     "pair": true
+    }
+   },
+   "board_heights": {
+    "res06": 63,
+    "res07": 63,
+    "res05": 63
+   }
+  },
+  {
+   "id": "haven_vendors",
+   "atlas": "art/atlases/prototype/haven_vendors_atlas.webp",
+   "meta_id": "haven_vendors",
+   "cell": [
+    80,
+    112
+   ],
+   "anchor": [
+    40.0,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "breakfast"
+   ],
+   "notes": "Vendors and workers; activity poses are holds, not loops.",
+   "characters": {
+    "produce_vendor": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_a",
+       "rect": [
+        50,
+        5,
+        158,
+        356
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_apple",
+       "source": "ven_a",
+       "rect": [
+        315,
+        7,
+        179,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_a",
+       "rect": [
+        599,
+        8,
+        193,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_grocery_bag",
+       "source": "ven_a",
+       "rect": [
+        873,
+        5,
+        135,
+        355
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "ven_walk",
+       "rect": [
+        89,
+        678,
+        144,
+        340
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "ven_walk",
+       "rect": [
+        308,
+        678,
+        195,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "ven_walk",
+       "rect": [
+        563,
+        677,
+        177,
+        337
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "ven_walk",
+       "rect": [
+        848,
+        679,
+        141,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "ven_walk",
+       "rect": [
+        1105,
+        679,
+        136,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "ven_walk",
+       "rect": [
+        1338,
+        680,
+        163,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "inspect_apple": [
+       "inspect_apple"
+      ],
+      "hold_grocery_bag": [
+       "hold_grocery_bag"
+      ],
+      "walk_carry": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2,
+      "walk_carry": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor",
+     "match": {
+      "ven_walk": [
+       "ven_a",
+       0.97
+      ]
+     }
+    },
+    "barista": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_a",
+       "rect": [
+        70,
+        368,
+        125,
+        351
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_coffee",
+       "source": "ven_a",
+       "rect": [
+        347,
+        367,
+        119,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_coffee",
+       "source": "ven_a",
+       "rect": [
+        617,
+        367,
+        163,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "wipe_hands",
+       "source": "ven_a",
+       "rect": [
+        884,
+        365,
+        124,
+        354
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "wipe_hands",
+       "idle"
+      ],
+      "hold_coffee": [
+       "hold_coffee"
+      ],
+      "offer_coffee": [
+       "offer_coffee"
+      ],
+      "wipe_hands": [
+       "wipe_hands"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "magitech_shopkeeper": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_a",
+       "rect": [
+        61,
+        729,
+        147,
+        355
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_device",
+       "source": "ven_a",
+       "rect": [
+        334,
+        728,
+        147,
+        356
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "present_device",
+       "source": "ven_a",
+       "rect": [
+        584,
+        730,
+        205,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_a",
+       "rect": [
+        852,
+        731,
+        195,
+        353
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "inspect_device": [
+       "inspect_device"
+      ],
+      "present_device": [
+       "present_device"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "general_store_clerk": {
+     "reference": [
+      "idle_arms_crossed"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle_arms_crossed",
+       "source": "ven_a",
+       "rect": [
+        64,
+        1088,
+        145,
+        356
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "read_clipboard",
+       "source": "ven_a",
+       "rect": [
+        318,
+        1091,
+        171,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "write_clipboard",
+       "source": "ven_a",
+       "rect": [
+        577,
+        1091,
+        169,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_a",
+       "rect": [
+        830,
+        1088,
+        229,
+        356
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle_arms_crossed",
+       "idle_arms_crossed",
+       "idle_arms_crossed",
+       "idle_arms_crossed",
+       "read_clipboard",
+       "read_clipboard",
+       "write_clipboard",
+       "write_clipboard",
+       "idle_arms_crossed",
+       "idle_arms_crossed",
+       "idle_arms_crossed"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "idle_arms_crossed": [
+       "idle_arms_crossed"
+      ],
+      "read_clipboard": [
+       "read_clipboard"
+      ],
+      "write_clipboard": [
+       "write_clipboard"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "baker": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_b",
+       "rect": [
+        43,
+        4,
+        174,
+        355
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_bread",
+       "source": "ven_b",
+       "rect": [
+        324,
+        7,
+        165,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_bread_bag",
+       "source": "ven_b",
+       "rect": [
+        592,
+        5,
+        176,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_b",
+       "rect": [
+        838,
+        4,
+        232,
+        355
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "inspect_bread": [
+       "inspect_bread"
+      ],
+      "hold_bread_bag": [
+       "hold_bread_bag"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "florist": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_b",
+       "rect": [
+        73,
+        367,
+        128,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_flower",
+       "source": "ven_b",
+       "rect": [
+        339,
+        368,
+        132,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_bouquet",
+       "source": "ven_b",
+       "rect": [
+        600,
+        367,
+        160,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_bouquet",
+       "source": "ven_b",
+       "rect": [
+        865,
+        368,
+        187,
+        352
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "offer_bouquet",
+       "idle"
+      ],
+      "inspect_flower": [
+       "inspect_flower"
+      ],
+      "hold_bouquet": [
+       "hold_bouquet"
+      ],
+      "offer_bouquet": [
+       "offer_bouquet"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "delivery_courier": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_b",
+       "rect": [
+        58,
+        724,
+        148,
+        357
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "check_device",
+       "source": "ven_b",
+       "rect": [
+        317,
+        724,
+        164,
+        357
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_parcel",
+       "source": "ven_b",
+       "rect": [
+        580,
+        723,
+        171,
+        358
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_parcel",
+       "source": "ven_b",
+       "rect": [
+        847,
+        723,
+        199,
+        358
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "ven_walk",
+       "rect": [
+        80,
+        6,
+        165,
+        336
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "ven_walk",
+       "rect": [
+        332,
+        6,
+        182,
+        335
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "ven_walk",
+       "rect": [
+        580,
+        6,
+        172,
+        331
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "ven_walk",
+       "rect": [
+        843,
+        12,
+        170,
+        327
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "ven_walk",
+       "rect": [
+        1103,
+        12,
+        156,
+        328
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "ven_walk",
+       "rect": [
+        1361,
+        12,
+        155,
+        328
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "offer_parcel",
+       "idle"
+      ],
+      "check_device": [
+       "check_device"
+      ],
+      "hold_parcel": [
+       "hold_parcel"
+      ],
+      "offer_parcel": [
+       "offer_parcel"
+      ],
+      "walk_carry": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2,
+      "walk_carry": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor",
+     "match": {
+      "ven_walk": [
+       "ven_b",
+       0.97
+      ]
+     }
+    },
+    "municipal_maintenance_worker": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_b",
+       "rect": [
+        76,
+        1089,
+        140,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_wrench",
+       "source": "ven_b",
+       "rect": [
+        326,
+        1087,
+        153,
+        356
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_device",
+       "source": "ven_b",
+       "rect": [
+        589,
+        1089,
+        162,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_b",
+       "rect": [
+        836,
+        1089,
+        221,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "ven_walk",
+       "rect": [
+        102,
+        347,
+        100,
+        322
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "ven_walk",
+       "rect": [
+        317,
+        347,
+        192,
+        323
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "ven_walk",
+       "rect": [
+        557,
+        349,
+        197,
+        316
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "ven_walk",
+       "rect": [
+        846,
+        350,
+        121,
+        319
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "ven_walk",
+       "rect": [
+        1102,
+        350,
+        113,
+        319
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "ven_walk",
+       "rect": [
+        1351,
+        350,
+        140,
+        316
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "inspect_wrench": [
+       "inspect_wrench"
+      ],
+      "inspect_device": [
+       "inspect_device"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2,
+      "walk": 8
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor",
+     "match": {
+      "ven_walk": [
+       "ven_b",
+       0.97
+      ]
+     }
+    },
+    "street_musician": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_c",
+       "rect": [
+        50,
+        3,
+        163,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "tune_instrument",
+       "source": "ven_c",
+       "rect": [
+        309,
+        2,
+        210,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "play_instrument",
+       "source": "ven_c",
+       "rect": [
+        592,
+        6,
+        214,
+        350
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_c",
+       "rect": [
+        848,
+        4,
+        226,
+        352
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "play_instrument",
+       "idle",
+       "play_instrument",
+       "idle",
+       "play_instrument",
+       "play_instrument",
+       "tune_instrument",
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "tune_instrument": [
+       "tune_instrument"
+      ],
+      "play_instrument": [
+       "play_instrument"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "window_cleaner": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_c",
+       "rect": [
+        54,
+        363,
+        190,
+        357
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "spray",
+       "source": "ven_c",
+       "rect": [
+        327,
+        366,
+        203,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "squeegee",
+       "source": "ven_c",
+       "rect": [
+        600,
+        366,
+        201,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "wipe_brow",
+       "source": "ven_c",
+       "rect": [
+        860,
+        366,
+        167,
+        353
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "wipe_brow",
+       "idle"
+      ],
+      "spray": [
+       "spray"
+      ],
+      "squeegee": [
+       "squeegee"
+      ],
+      "wipe_brow": [
+       "wipe_brow"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "food_cart_cook": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_c",
+       "rect": [
+        66,
+        726,
+        160,
+        355
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cook",
+       "source": "ven_c",
+       "rect": [
+        292,
+        731,
+        228,
+        350
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_food",
+       "source": "ven_c",
+       "rect": [
+        580,
+        728,
+        223,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "wipe_hands",
+       "source": "ven_c",
+       "rect": [
+        862,
+        727,
+        168,
+        354
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "wipe_hands",
+       "idle"
+      ],
+      "cook": [
+       "cook"
+      ],
+      "offer_food": [
+       "offer_food"
+      ],
+      "wipe_hands": [
+       "wipe_hands"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    },
+    "magitech_repair_artisan": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "ven_c",
+       "rect": [
+        44,
+        1086,
+        184,
+        360
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "inspect_device",
+       "source": "ven_c",
+       "rect": [
+        318,
+        1089,
+        178,
+        357
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "repair_device",
+       "source": "ven_c",
+       "rect": [
+        577,
+        1088,
+        182,
+        358
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk",
+       "source": "ven_c",
+       "rect": [
+        846,
+        1087,
+        229,
+        359
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "talk"
+      ],
+      "inspect_device": [
+       "inspect_device"
+      ],
+      "repair_device": [
+       "repair_device"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 2
+     },
+     "restart_on_change": true,
+     "status": "integrated 2026-12-04",
+     "notes": "",
+     "role": "vendor"
+    }
+   },
+   "board_heights": {
+    "ven_a": 63,
+    "ven_b": 63,
+    "ven_c": 63
+   }
+  },
+  {
+   "id": "haven_constructs",
+   "atlas": "art/atlases/prototype/haven_constructs_atlas.webp",
+   "meta_id": "haven_constructs",
+   "cell": [
+    96,
+    112
+   ],
+   "anchor": [
+    48.0,
+    108
+   ],
+   "density": 4,
+   "lazy_levels": [
+    "errand",
+    "breakfast"
+   ],
+   "notes": "Civilian service constructs and flying drones.",
+   "characters": {
+    "street_sweeper": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_a",
+       "rect": [
+        22,
+        25,
+        245,
+        268
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "brush_down",
+       "source": "con_a",
+       "rect": [
+        292,
+        25,
+        253,
+        286
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep",
+       "source": "con_a",
+       "rect": [
+        564,
+        26,
+        265,
+        295
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "brush_up",
+       "source": "con_a",
+       "rect": [
+        836,
+        24,
+        239,
+        265
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "sweep",
+       "brush_up",
+       "idle"
+      ],
+      "brush_down": [
+       "brush_down"
+      ],
+      "sweep": [
+       "sweep"
+      ],
+      "brush_up": [
+       "brush_up"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "ground_courier_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_a",
+       "rect": [
+        38,
+        355,
+        177,
+        339
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_parcel",
+       "source": "con_a",
+       "rect": [
+        309,
+        355,
+        189,
+        339
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_parcel",
+       "source": "con_a",
+       "rect": [
+        580,
+        357,
+        237,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "gesture",
+       "source": "con_a",
+       "rect": [
+        853,
+        356,
+        220,
+        338
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "offer_parcel",
+       "gesture",
+       "idle"
+      ],
+      "hold_parcel": [
+       "hold_parcel"
+      ],
+      "offer_parcel": [
+       "offer_parcel"
+      ],
+      "gesture": [
+       "gesture"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "maintenance_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_a",
+       "rect": [
+        22,
+        762,
+        217,
+        252
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hold_wrench",
+       "source": "con_a",
+       "rect": [
+        293,
+        762,
+        241,
+        252
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "repair",
+       "source": "con_a",
+       "rect": [
+        561,
+        776,
+        243,
+        237
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "recover",
+       "source": "con_a",
+       "rect": [
+        836,
+        762,
+        217,
+        252
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "repair",
+       "recover",
+       "idle"
+      ],
+      "hold_wrench": [
+       "hold_wrench"
+      ],
+      "repair": [
+       "repair"
+      ],
+      "recover": [
+       "recover"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "concierge_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_a",
+       "rect": [
+        64,
+        1071,
+        125,
+        370
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "wave",
+       "source": "con_a",
+       "rect": [
+        335,
+        1072,
+        157,
+        369
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "con_a",
+       "rect": [
+        607,
+        1072,
+        186,
+        369
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "recover",
+       "source": "con_a",
+       "rect": [
+        877,
+        1072,
+        125,
+        369
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "point",
+       "recover",
+       "idle"
+      ],
+      "wave": [
+       "wave"
+      ],
+      "point": [
+       "point"
+      ],
+      "recover": [
+       "recover"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "gardening_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_b",
+       "rect": [
+        22,
+        27,
+        226,
+        291
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "water",
+       "source": "con_b",
+       "rect": [
+        285,
+        28,
+        255,
+        294
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "prune",
+       "source": "con_b",
+       "rect": [
+        557,
+        28,
+        257,
+        297
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thumbs_up",
+       "source": "con_b",
+       "rect": [
+        831,
+        27,
+        234,
+        290
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "prune",
+       "thumbs_up",
+       "idle"
+      ],
+      "water": [
+       "water"
+      ],
+      "prune": [
+       "prune"
+      ],
+      "thumbs_up": [
+       "thumbs_up"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "cafe_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_b",
+       "rect": [
+        67,
+        363,
+        120,
+        364
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "carry_tray",
+       "source": "con_b",
+       "rect": [
+        328,
+        362,
+        200,
+        363
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer_cup",
+       "source": "con_b",
+       "rect": [
+        596,
+        362,
+        198,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "wave",
+       "source": "con_b",
+       "rect": [
+        870,
+        360,
+        175,
+        367
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "offer_cup",
+       "wave",
+       "idle"
+      ],
+      "carry_tray": [
+       "carry_tray"
+      ],
+      "offer_cup": [
+       "offer_cup"
+      ],
+      "wave": [
+       "wave"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "cargo_porter_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_b",
+       "rect": [
+        18,
+        753,
+        216,
+        332
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lift_crate",
+       "source": "con_b",
+       "rect": [
+        279,
+        757,
+        246,
+        326
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "carry_crate",
+       "source": "con_b",
+       "rect": [
+        560,
+        747,
+        245,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lower_crate",
+       "source": "con_b",
+       "rect": [
+        826,
+        766,
+        248,
+        318
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "carry_crate",
+       "lower_crate",
+       "idle"
+      ],
+      "lift_crate": [
+       "lift_crate"
+      ],
+      "carry_crate": [
+       "carry_crate"
+      ],
+      "lower_crate": [
+       "lower_crate"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "information_hover_construct": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_b",
+       "rect": [
+        45,
+        1147,
+        180,
+        242
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "show_map",
+       "source": "con_b",
+       "rect": [
+        298,
+        1147,
+        245,
+        242
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "con_b",
+       "rect": [
+        570,
+        1149,
+        221,
+        240
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "greet",
+       "source": "con_b",
+       "rect": [
+        842,
+        1148,
+        168,
+        241
+       ],
+       "keep": "main"
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "point",
+       "greet",
+       "idle"
+      ],
+      "show_map": [
+       "show_map"
+      ],
+      "point": [
+       "point"
+      ],
+      "greet": [
+       "greet"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": "hovering kiosk: shadow on the floor, body above it"
+    },
+    "flying_courier": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "centroid",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_drones",
+       "rect": [
+        20,
+        40,
+        239,
+        222
+       ],
+       "keep": "main",
+       "lift": 26
+      },
+      {
+       "name": "hover_variant",
+       "source": "con_drones",
+       "rect": [
+        295,
+        41,
+        237,
+        222
+       ],
+       "keep": "main",
+       "lift": 26
+      },
+      {
+       "name": "deliver_parcel",
+       "source": "con_drones",
+       "rect": [
+        564,
+        42,
+        243,
+        249
+       ],
+       "keep": "main",
+       "lift": 26
+      },
+      {
+       "name": "recover",
+       "source": "con_drones",
+       "rect": [
+        834,
+        40,
+        239,
+        222
+       ],
+       "keep": "main",
+       "lift": 26
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "deliver_parcel",
+       "recover",
+       "idle"
+      ],
+      "hover_variant": [
+       "hover_variant"
+      ],
+      "deliver_parcel": [
+       "deliver_parcel"
+      ],
+      "recover": [
+       "recover"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": "flying: body-centred anchor raised 26 px"
+    },
+    "inspection_drone": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "centroid",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_drones",
+       "rect": [
+        31,
+        359,
+        198,
+        234
+       ],
+       "keep": "main",
+       "lift": 30
+      },
+      {
+       "name": "extend_sensor",
+       "source": "con_drones",
+       "rect": [
+        301,
+        361,
+        196,
+        237
+       ],
+       "keep": "main",
+       "lift": 30
+      },
+      {
+       "name": "scan",
+       "source": "con_drones",
+       "rect": [
+        572,
+        364,
+        247,
+        294
+       ],
+       "keep": "main",
+       "lift": 30
+      },
+      {
+       "name": "recover",
+       "source": "con_drones",
+       "rect": [
+        845,
+        359,
+        197,
+        234
+       ],
+       "keep": "main",
+       "lift": 30
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "scan",
+       "recover",
+       "idle"
+      ],
+      "extend_sensor": [
+       "extend_sensor"
+      ],
+      "scan": [
+       "scan"
+      ],
+      "recover": [
+       "recover"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": "civilian model of the malfunctioning drone"
+    },
+    "flying_assistance_drone": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "centroid",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_drones",
+       "rect": [
+        49,
+        680,
+        153,
+        269
+       ],
+       "keep": "main",
+       "lift": 28
+      },
+      {
+       "name": "wave",
+       "source": "con_drones",
+       "rect": [
+        282,
+        679,
+        220,
+        266
+       ],
+       "keep": "main",
+       "lift": 28
+      },
+      {
+       "name": "point",
+       "source": "con_drones",
+       "rect": [
+        582,
+        680,
+        229,
+        268
+       ],
+       "keep": "main",
+       "lift": 28
+      },
+      {
+       "name": "recover",
+       "source": "con_drones",
+       "rect": [
+        872,
+        680,
+        151,
+        270
+       ],
+       "keep": "main",
+       "lift": 28
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "point",
+       "recover",
+       "idle"
+      ],
+      "wave": [
+       "wave"
+      ],
+      "point": [
+       "point"
+      ],
+      "recover": [
+       "recover"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": ""
+    },
+    "cargo_lift_drone": {
+     "reference": [
+      "idle"
+     ],
+     "anchor": "centroid",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "con_drones",
+       "rect": [
+        14,
+        1004,
+        252,
+        247
+       ],
+       "keep": "main",
+       "lift": 24
+      },
+      {
+       "name": "grip_crate",
+       "source": "con_drones",
+       "rect": [
+        286,
+        1006,
+        247,
+        325
+       ],
+       "keep": "main",
+       "lift": 24
+      },
+      {
+       "name": "carry_crate",
+       "source": "con_drones",
+       "rect": [
+        553,
+        1008,
+        251,
+        349
+       ],
+       "keep": "main",
+       "lift": 24
+      },
+      {
+       "name": "release_crate",
+       "source": "con_drones",
+       "rect": [
+        829,
+        1006,
+        246,
+        365
+       ],
+       "keep": "main",
+       "lift": 24
+      }
+     ],
+     "role": "construct",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "talk": [
+       "carry_crate",
+       "release_crate",
+       "idle"
+      ],
+      "grip_crate": [
+       "grip_crate"
+      ],
+      "carry_crate": [
+       "carry_crate"
+      ],
+      "release_crate": [
+       "release_crate"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "talk": 2.5
+     },
+     "restart_on_change": true,
+     "no_shadow": [],
+     "status": "integrated 2026-12-04",
+     "notes": "crate is baked into the carry frames"
+    }
+   },
+   "board_heights": {
+    "con_a": 52,
+    "con_b": 52,
+    "con_drones": 22
+   }
+  },
+  {
+   "id": "drone_illustrated",
+   "atlas": "art/atlases/prototype/drone_illustrated_atlas.webp",
+   "meta_id": "drone_illustrated",
+   "flat": true,
+   "cell": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    34
+   ],
+   "density": 4,
+   "cols": 6,
+   "notes": "Malfunctioning inspection drone: replaces the 48x64 construct_drone pixel frames (DSPR). Engine states: hover0-3 fly, charge0/1 wind-up, disabled = dead.",
+   "characters": {
+    "drone": {
+     "height": 33,
+     "reference": [
+      "hover0",
+      "hover1"
+     ],
+     "anchor": "centroid",
+     "frames": [
+      {
+       "name": "hover0",
+       "source": "con_mal",
+       "rect": [
+        50,
+        26,
+        205,
+        241
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hover1",
+       "source": "con_mal",
+       "rect": [
+        343,
+        27,
+        223,
+        240
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hover2",
+       "source": "con_mal",
+       "rect": [
+        646,
+        27,
+        205,
+        226
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hover3",
+       "source": "con_mal",
+       "rect": [
+        950,
+        25,
+        205,
+        227
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hover4",
+       "source": "con_mal",
+       "rect": [
+        1255,
+        30,
+        183,
+        223
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hover5",
+       "source": "con_mal",
+       "rect": [
+        1532,
+        27,
+        201,
+        240
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "target_lock",
+       "source": "con_mal",
+       "rect": [
+        41,
+        319,
+        197,
+        234
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "charge0",
+       "source": "con_mal",
+       "rect": [
+        332,
+        320,
+        212,
+        233
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "charge1",
+       "source": "con_mal",
+       "rect": [
+        627,
+        320,
+        222,
+        233
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "fire",
+       "source": "con_mal",
+       "rect": [
+        906,
+        320,
+        331,
+        233
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "recoil",
+       "source": "con_mal",
+       "rect": [
+        1219,
+        320,
+        211,
+        232
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "recover",
+       "source": "con_mal",
+       "rect": [
+        1515,
+        320,
+        195,
+        233
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hit0",
+       "source": "con_mal",
+       "rect": [
+        33,
+        610,
+        201,
+        231
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "hit1",
+       "source": "con_mal",
+       "rect": [
+        328,
+        614,
+        209,
+        231
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "damage",
+       "source": "con_mal",
+       "rect": [
+        619,
+        622,
+        208,
+        220
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "fall0",
+       "source": "con_mal",
+       "rect": [
+        927,
+        638,
+        204,
+        214
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "fall1",
+       "source": "con_mal",
+       "rect": [
+        1200,
+        663,
+        245,
+        192
+       ],
+       "keep": "main",
+       "anchor": "centroid"
+      },
+      {
+       "name": "disabled",
+       "source": "con_mal",
+       "rect": [
+        1490,
+        672,
+        263,
+        184
+       ],
+       "keep": "main",
+       "anchor": "bottom_center",
+       "lift": -16
+      }
+     ],
+     "anims": {
+      "hover": [
+       "hover0",
+       "hover1",
+       "hover2",
+       "hover3",
+       "hover4",
+       "hover5"
+      ],
+      "windup": [
+       "target_lock",
+       "charge0",
+       "charge1"
+      ],
+      "fire": [
+       "fire",
+       "recoil",
+       "recover"
+      ],
+      "hit": [
+       "hit0",
+       "hit1",
+       "damage"
+      ],
+      "fall": [
+       "fall0",
+       "fall1",
+       "disabled"
+      ]
+     },
+     "status": "integrated 2026-12-04"
+    }
+   }
+  }
+ ]
+}

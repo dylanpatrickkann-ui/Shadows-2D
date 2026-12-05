@@ -58,22 +58,35 @@ class Engine:
             self.HENV.setdefault(k, {}).update(hkit.get(k, {}))
         merged = re.findall(r'Object\.assign\(HENV\.frames,(\w+)\.frames', c)
         _need(merged, 'Object.assign(HENV.frames, ...) atlas merges')
+        # 2026-12-04 kits merged in a loop: for(const J of[HSKP,HSKK,...])Object.assign(HENV.frames,J.frames||{})
+        for grp in re.findall(r'for\(const J of\[([\w,]+)\]\)Object\.assign\(HENV\.frames,J\.frames', c):
+            merged += grp.split(',')
+        merged = [m for m in merged if m != 'J']   # the loop variable itself
         for name in merged:
             self.HENV['frames'].update(self.master(name).get('frames', {}))
         self.PERC = self.master('PERC')
         # environment atlas images, in ENVIMG order (frame "im" indexes this list)
-        srcs = dict(re.findall(r"const (\w+)=new Image\(\);\1\.src='@asset:([^']+)'", c))
+        # images come from the engine's asset manager (AM.img, design/rules/asset-loading.md)
+        srcs = dict(re.findall(r"const (\w+)=AM\.img\('@asset:([^']+)'\)", c))
         order = _need(re.search(r'const ENVIMG=\(\)=>\[([^\]]+)\]', c), 'ENVIMG').group(1).split(',')
-        self.ENV_FILES = [srcs[n.strip()] for n in order]
+        # kits registered in KITS_12 (im 12+), in push order: inline {...im.src=...;KITS_12.push} and the [k, src] loop
+        kits12 = re.findall(r"const im=AM\.img\('@asset:([^']+)','level'\);KITS_12\.push", c)
+        for grp in re.findall(r"for\(const\[k,src\]of\[(.*?)\]\)\{const im=AM\.img\(src,'level'\);KITS_12\.push", c, re.S):
+            kits12 += re.findall(r"'@asset:([^']+)'", grp)
+        self.ENV_FILES = [srcs[n.strip()] for n in order if not n.strip().startswith('...')] + kits12
         self.PROPS_FILE = srcs['PIM']
-        self.DRONE_FILE = _need(re.search(r"const DRN='@asset:([^']+)'", c), 'DRN').group(1)
+        _drn = re.search(r"const DRN='@asset:([^']+)'", c)   # legacy drone strip (retired 2026-12-04; enemies are not rendered here)
+        self.DRONE_FILE = _drn.group(1) if _drn else None
         # Mirror loadAtlas: crop at native density and expose logical anchors to scenes.
         for meta in self.META.values():
             density = meta.get('res', 1)
             if density > 1:
                 meta['acell'] = meta['cell']
+                if 'cw' in meta:                      # rectangular cells (tools/build_board_atlas.py)
+                    meta['acw'] = meta['cw']
+                    meta['cw'] = meta['cw'] / density
                 for field in ('cell', 'ax', 'ay'):
-                    meta[field] = meta[field] // density
+                    meta[field] = meta[field] / density if isinstance(meta[field], float) or meta[field] % density else meta[field] // density
         self.atlases = self._atlases()
         self._pics = {}
         self.missing = []
@@ -156,6 +169,15 @@ class Engine:
                                                anims=dict(idle=A['anims']['idle'], walk=A['anims']['walk'], talk=['talk0'], interact=['interact']),
                                                fps=dict(idle=5, walk=10, talk=1))
             out['NSH:alex_companion'] = out['SPR:alex']
+        # Cast atlases loaded per level (LAZY_CASTS, tools/build_board_atlas.py): every actor's NSH entry is the shared sheet
+        casts = re.search(r'const LAZY_CASTS=\{(.*?)\};', c, re.S)
+        for k, f in re.findall(r"(\w+):'@asset:([^']+)'", casts.group(1) if casts else ''):
+            if k not in M:
+                continue
+            A = M[k]
+            for ch, spec in A['chars'].items():
+                self.META[ch] = dict(spec, cell=A['cell'], cw=A.get('cw', A['cell']), ax=A['ax'], ay=A['ay'])
+                out['NSH:' + ch] = {'file': f, 'meta': A}
         # Lazily loaded sheets (LAZY_SHEETS: Alex's outfits, scene actions and illustrated NPC replacements)
         lazy = re.search(r'const LAZY_SHEETS=\{(.*?)\};', c, re.S)
         for k, mk, f, rest in re.findall(r"(\w+):\{meta:'(\w+)',src:'@asset:([^']+)',([^}]*)\}", lazy.group(1) if lazy else ''):
@@ -197,7 +219,8 @@ class Engine:
                 i = m['names'].index(name)
                 r, k = divmod(i, m['cols'])
                 cell = m.get('acell', m['cell'])
-                frame = pic.crop(k * cell, r * cell, cell, cell, mirror)
+                cw = m.get('acw', m.get('cw', cell))   # rectangular cells (tools/build_board_atlas.py)
+                frame = pic.crop(k * cw, r * cell, cw, cell, mirror)
                 frame.res = m.get('res', 1)
                 self._pics[key] = frame
         return self._pics[key]

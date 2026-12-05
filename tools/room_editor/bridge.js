@@ -8,7 +8,7 @@ window.roomEditor = {
     try {
       const previous=keepHero?{x:p.x,z:p.z}:null;
       const doc=JSON.parse(JSON.stringify(level));
-      for(const r of doc.rooms)if(r.painted)for(const l of [r.painted,...(r.painted.layers||[])])l.image='/repo/'+l.image;
+      // painted paths stay repo-relative: the asset manager (AM) resolves them against the preview's /repo/ base
       const key=LEVEL_BY_ID[doc.id];
       if(!key)throw Error('This level is not registered in LEVEL_BY_ID yet. Finish its JSON migration first.');
       const entry=LEVELS[key];

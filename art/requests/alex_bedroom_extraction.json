@@ -388,45 +388,6 @@
    ]
   },
   {
-   "id": "bedroom_window_open",
-   "sheet": "shell",
-   "rect": [
-    780,
-    559,
-    244,
-    260
-   ],
-   "class": "interactable",
-   "role": "wall",
-   "pair": "bedroom_window",
-   "align": "center",
-   "tags": [
-    "residential",
-    "window",
-    "state"
-   ],
-   "notes": "Open window: transparent aperture; casement glass despilled of magenta."
-  },
-  {
-   "id": "bedroom_blinds_closed",
-   "sheet": "shell",
-   "rect": [
-    1063,
-    559,
-    195,
-    261
-   ],
-   "class": "interactable",
-   "role": "wall",
-   "pair": "bedroom_window",
-   "align": "center",
-   "tags": [
-    "residential",
-    "window",
-    "state"
-   ]
-  },
-  {
    "id": "bedroom_blinds_partial",
    "sheet": "shell",
    "rect": [
@@ -546,27 +507,6 @@
    "notes": "Lit state only (no off sprite supplied); not placed: ceiling light is off in the opening scene."
   },
   {
-   "id": "bed_single_messy",
-   "sheet": "furn",
-   "rect": [
-    84,
-    36,
-    556,
-    260
-   ],
-   "class": "environment",
-   "size": {
-    "w": 78
-   },
-   "role": "prop",
-   "tags": [
-    "furniture",
-    "residential",
-    "bed",
-    "alex"
-   ]
-  },
-  {
    "id": "bed_single_made",
    "sheet": "furn",
    "rect": [
@@ -624,47 +564,6 @@
     "furniture",
     "residential",
     "storage"
-   ]
-  },
-  {
-   "id": "nightstand_wood",
-   "sheet": "furn",
-   "rect": [
-    47,
-    385,
-    164,
-    204
-   ],
-   "class": "environment",
-   "size": {
-    "w": 19
-   },
-   "role": "prop",
-   "tags": [
-    "furniture",
-    "residential",
-    "table"
-   ]
-  },
-  {
-   "id": "desk_secondhand",
-   "sheet": "furn",
-   "rect": [
-    268,
-    371,
-    443,
-    237
-   ],
-   "class": "environment",
-   "size": {
-    "w": 56
-   },
-   "role": "prop",
-   "tags": [
-    "furniture",
-    "residential",
-    "desk",
-    "workbench"
    ]
   },
   {
@@ -871,173 +770,6 @@
     "desk",
     "workbench"
    ]
-  },
-  {
-   "id": "desk_lamp_off",
-   "sheet": "elec",
-   "rect": [
-    1644,
-    102,
-    75,
-    96
-   ],
-   "class": "interactable",
-   "size": {
-    "h": 19
-   },
-   "role": "prop",
-   "pair": "desk_lamp",
-   "align": "base",
-   "tags": [
-    "lamp",
-    "light",
-    "workbench",
-    "state"
-   ],
-   "notes": "Neutral body used for both states; the glow comes from room lighting."
-  },
-  {
-   "id": "desk_lamp_on",
-   "sheet": "elec",
-   "rect": [
-    1514,
-    102,
-    100,
-    96
-   ],
-   "class": "interactable",
-   "role": "prop",
-   "pair": "desk_lamp",
-   "align": "base",
-   "tags": [
-    "lamp",
-    "light",
-    "workbench",
-    "state"
-   ],
-   "notes": "Baked glow; kept for icons/library, not used in the lit room."
-  },
-  {
-   "id": "chair_hoodie_plain",
-   "sheet": "elec",
-   "rect": [
-    1515,
-    271,
-    85,
-    122
-   ],
-   "class": "interactable",
-   "size": {
-    "h": 34
-   },
-   "role": "prop",
-   "pair": "workbench_chair",
-   "align": "base",
-   "tags": [
-    "chair",
-    "workbench",
-    "state"
-   ],
-   "notes": "Matches chair_hoodie (same chair) so the hoodie state never swaps furniture."
-  },
-  {
-   "id": "chair_hoodie",
-   "sheet": "elec",
-   "rect": [
-    1636,
-    269,
-    99,
-    126
-   ],
-   "class": "interactable",
-   "role": "prop",
-   "pair": "workbench_chair",
-   "align": "base",
-   "tags": [
-    "chair",
-    "hoodie",
-    "alex",
-    "state"
-   ]
-  },
-  {
-   "id": "bayze_stereo_open",
-   "sheet": "elec",
-   "rect": [
-    1044,
-    304,
-    198,
-    91
-   ],
-   "class": "interactable",
-   "size": {
-    "w": 26
-   },
-   "role": "prop",
-   "pair": "bayze_stereo",
-   "align": "base",
-   "tags": [
-    "electronics",
-    "stereo",
-    "alex",
-    "state"
-   ],
-   "notes": "Default: disassembled Bayze stereo (inspect only in Alpha)."
-  },
-  {
-   "id": "bayze_stereo_intact",
-   "sheet": "elec",
-   "rect": [
-    811,
-    310,
-    189,
-    83
-   ],
-   "class": "interactable",
-   "role": "prop",
-   "pair": "bayze_stereo",
-   "align": "base",
-   "tags": [
-    "electronics",
-    "stereo",
-    "state"
-   ]
-  },
-  {
-   "id": "bayze_stereo_cover",
-   "sheet": "elec",
-   "rect": [
-    1265,
-    311,
-    171,
-    62
-   ],
-   "class": "prop",
-   "role": "prop",
-   "scale_group": "bayze_stereo",
-   "tags": [
-    "electronics",
-    "stereo"
-   ]
-  },
-  {
-   "id": "bayze_stereo_screws",
-   "sheet": "elec",
-   "rect": [
-    1413,
-    353,
-    31,
-    26
-   ],
-   "class": "prop",
-   "role": "prop",
-   "scale_group": "bayze_stereo",
-   "tags": [
-    "electronics",
-    "stereo",
-    "hardware"
-   ],
-   "emera_candidate": true
   },
   {
    "id": "multimeter",
@@ -1591,36 +1323,6 @@
    "emera_candidate": true
   },
   {
-   "id": "bayze_stereo_parts_hd",
-   "sheet": "elec_hd",
-   "rect": [
-    16,
-    7,
-    1041,
-    398
-   ],
-   "class": "inspection",
-   "tags": [
-    "electronics"
-   ],
-   "world": false
-  },
-  {
-   "id": "desk_lamp_hd",
-   "sheet": "elec_hd",
-   "rect": [
-    1068,
-    6,
-    448,
-    487
-   ],
-   "class": "inspection",
-   "tags": [
-    "electronics"
-   ],
-   "world": false
-  },
-  {
    "id": "multimeter_hd",
    "sheet": "elec_hd",
    "rect": [
@@ -1651,23 +1353,6 @@
    ],
    "emera_candidate": true,
    "world": false
-  },
-  {
-   "id": "variable_capacitor_hd",
-   "sheet": "elec_hd",
-   "rect": [
-    122,
-    422,
-    290,
-    160
-   ],
-   "class": "icon",
-   "tags": [
-    "electronics"
-   ],
-   "emera_candidate": true,
-   "world": false,
-   "notes": "The part Alex diagnoses in the stereo (scene step 1). Icon/inspection candidate; repair stays deferred (utility repair exists but is not wired here)."
   },
   {
    "id": "screwdriver_red_hd",
@@ -2816,67 +2501,6 @@
    ]
   },
   {
-   "id": "skateboard_deck_top",
-   "sheet": "belong",
-   "rect": [
-    1442,
-    103,
-    68,
-    221
-   ],
-   "class": "interactable",
-   "size": {
-    "h": 31
-   },
-   "role": "prop",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex",
-    "icon"
-   ],
-   "notes": "Candidate equipment icon for Alex's existing board (engine 'board' toggle); not a new item."
-  },
-  {
-   "id": "skateboard_deck_bottom",
-   "sheet": "belong",
-   "rect": [
-    1526,
-    103,
-    66,
-    221
-   ],
-   "class": "prop",
-   "size": {
-    "h": 31
-   },
-   "role": "prop",
-   "tags": [
-    "personal",
-    "skateboard"
-   ]
-  },
-  {
-   "id": "skateboard_side",
-   "sheet": "belong",
-   "rect": [
-    1611,
-    103,
-    40,
-    220
-   ],
-   "class": "interactable",
-   "size": {
-    "h": 31
-   },
-   "role": "prop",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex"
-   ]
-  },
-  {
    "id": "skateboard_trucks",
    "sheet": "belong",
    "rect": [
@@ -3476,27 +3100,6 @@
    ]
   },
   {
-   "id": "sword_bodyspray",
-   "sheet": "belong",
-   "rect": [
-    1330,
-    535,
-    36,
-    65
-   ],
-   "class": "interactable",
-   "size": {
-    "h": 9
-   },
-   "role": "prop",
-   "tags": [
-    "personal",
-    "alex",
-    "bodyspray",
-    "icon"
-   ]
-  },
-  {
    "id": "takeout_box",
    "sheet": "belong",
    "rect": [
@@ -3842,28 +3445,113 @@
     "personal",
     "sticker"
    ]
+  }
+ ],
+ "superseded": [
+  {
+   "id": "bedroom_window_open",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bedroom_blinds_closed",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bed_single_messy",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "nightstand_wood",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "desk_secondhand",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "desk_lamp_off",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "desk_lamp_on",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "chair_hoodie_plain",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "chair_hoodie",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bayze_stereo_open",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bayze_stereo_intact",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bayze_stereo_cover",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bayze_stereo_screws",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "bayze_stereo_parts_hd",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "desk_lamp_hd",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "variable_capacitor_hd",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "skateboard_deck_top",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "skateboard_deck_bottom",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "skateboard_side",
+   "by": "alex_bedroom_hd (approved high-resolution view)",
+   "date": "2026-12-04"
+  },
+  {
+   "id": "sword_bodyspray",
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
   },
   {
    "id": "skateboard_floor",
-   "sheet": "belong",
-   "rect": [
-    1611,
-    103,
-    40,
-    220
-   ],
-   "class": "interactable",
-   "size": {
-    "w": 31
-   },
-   "role": "prop",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex"
-   ],
-   "rotate": 90,
-   "notes": "Side profile rotated flat: the board lying on the floor."
+   "by": "alex_bedroom_hd",
+   "date": "2026-12-04"
   }
  ]
 }

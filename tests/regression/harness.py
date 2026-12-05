@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless regression harness for engine/prototype/index.html.
+"""Headless regression harness for engine/prototype/index.html (served with its external artwork).
 
 Usage:
   python tests/regression/harness.py capture <index.html> <out.json>   # run probes, save results
@@ -7,7 +7,7 @@ Usage:
   python tests/regression/harness.py run                                # build current, compare to baseline.json,
                                                                         # then run the v4 acceptance probes
 
-How it works: serves the page from a mocked test URL, injects a test-only hook
+How it works: serves the page and the repo's artwork from a mocked test URL (tools/proto_serve.py), loads every asset, injects a test-only hook
 (window.__ev = s => eval(s)) inside the engine's block scope, seeds Math.random, blocks network,
 then evaluates probe.js (and v4_acceptance.js, render_scale.js, level3.js, ..., level5_systems.js, menu.js, enemy_ai.js, fog.js) in headless Chrome. The shipped build is untouched.
 """
@@ -31,8 +31,15 @@ def run_probes(html_path, probes):
         raise SystemExit(f"hook anchor not found exactly once in {html_path}")
     src = src.replace(ANCHOR, ANCHOR + HOOK)
     errors, results = [], {}
-    with sync_playwright() as pw:
-        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"), args=["--no-sandbox"])
+    # The page and the repo's artwork are served by a local HTTP server (tools/proto_serve.py) and Chrome resolves
+    # study.test to it, so the page keeps its mocked origin (localStorage) and loads its external artwork
+    # (design/rules/asset-loading.md). Every other host is still blocked. Before the probes run, every asset is loaded
+    # and pinned (AM.pinAll), so rooms enter synchronously exactly as with the old embedded build.
+    sys.path.insert(0, str(ROOT / "tools"))
+    from proto_serve import PAGE_URL, READY_HOOK, host_args, serve
+    with serve(src) as srv, sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
+                                args=["--no-sandbox", *host_args(srv.port)])
         page = br.new_page()
         page.route("http*://**", lambda r: r.abort())
         page.add_init_script(SEED)
@@ -43,11 +50,12 @@ def run_probes(html_path, probes):
             page.add_init_script(f"window.S2D_EVAN_2X={int(os.environ['S2D_EVAN_2X'])};")
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
-        url = "http://study.test/prototype/index.html"
-        page.route(url, lambda r: r.fulfill(status=200, content_type="text/html", body=src))
-        page.goto(url, timeout=90_000)
+        page.route("http://study.test/**", lambda r: r.continue_())   # registered last, so it wins over the abort-all route
+        page.goto(PAGE_URL, timeout=90_000)
         page.wait_for_function("typeof window.__ev==='function'")
-        page.wait_for_timeout(800)  # let embedded atlases decode
+        assets = page.evaluate(READY_HOOK)   # every asset loaded and pinned
+        if assets["missing"] or srv.misses:
+            errors.append(f"missing assets: {assets['missing'] or srv.misses}")
         for name in probes:
             code = (HERE / name).read_text(encoding="utf-8")
             try:
@@ -57,6 +65,37 @@ def run_probes(html_path, probes):
         br.close()
     errors = [e for e in errors if "net::ERR" not in e and "Failed to load resource" not in e]
     return {"probes": results, "page_errors": errors}
+
+
+def run_asset_loading(html_path):
+    """asset_loading.js in a fresh page that is NOT pinned: lazy loading, prefetch, release, diagnostics."""
+    from playwright.sync_api import sync_playwright
+    src = Path(html_path).read_text(encoding="utf-8").replace(ANCHOR, ANCHOR + HOOK)
+    sys.path.insert(0, str(ROOT / "tools"))
+    from proto_serve import PAGE_URL, host_args, serve
+    console = []
+    with serve(src) as srv, sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
+                                args=["--no-sandbox", *host_args(srv.port)])
+        page = br.new_page()
+        page.route("http*://**", lambda r: r.abort())
+        page.route("http://study.test/**", lambda r: r.continue_())
+        page.add_init_script(SEED)
+        page.add_init_script("window.S2D_RENDER_SCALE=1;window.requestAnimationFrame=()=>0;")   # the probe drives loop()
+        page.on("pageerror", lambda e: console.append("pageerror: " + str(e)))
+        page.on("console", lambda m: console.append(m.type + ": " + m.text) if m.type in ("error", "warning") else None)
+        import time
+        t = time.time()
+        page.goto(PAGE_URL, timeout=90_000)
+        page.wait_for_function("typeof window.__ev==='function'")
+        page_s = time.time() - t
+        res = page.evaluate("c=>window.__ev(c)", (HERE / "asset_loading.js").read_text(encoding="utf-8"))
+        br.close()
+    res["page_load_s"] = round(page_s, 2)
+    res["console"] = [c for c in console if "Failed to load resource" not in c]
+    expected = [c for c in res["console"] if "__asset_loading_probe_missing" in c]
+    res["unexpected_console"] = [c for c in res["console"] if c not in expected]
+    return res
 
 
 def flatten(d, pre=""):
@@ -120,6 +159,17 @@ def main():
             for c in checks:
                 print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
             failed |= bool(bad)
+    al = run_asset_loading(ROOT / "engine" / "prototype" / "index.html") if cmd == "run" else None
+    if al is not None:
+        (ROOT / "build" / "asset_loading_latest.json").write_text(json.dumps(al, indent=1))
+        bad = [c for c in al["checks"] if not c["ok"]]
+        print(f"Asset loading (external artwork): {len(al['checks']) - len(bad)}/{len(al['checks'])} pass")
+        for c in al["checks"]:
+            print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {c.get('got')}"))
+        print(f"  page {al['page_load_s']} s; boot {al['boot']}; chain {al.get('chain')}")
+        for e in al["unexpected_console"][:10]:
+            print("   console:", e)
+        failed |= bool(bad) or bool(al["unexpected_console"])
     l3 = new["probes"].get("level3.js")
     if l3 is not None:
         if "_error" in l3:

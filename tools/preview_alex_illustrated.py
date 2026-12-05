@@ -20,6 +20,8 @@ from shutil import which
 from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from proto_serve import PAGE_URL, READY_HOOK, host_args, serve  # noqa: E402
 OUT = ROOT / 'art/sheets/alex_illustrated/review'
 ANCHOR = "reset();draw();requestAnimationFrame(loop);"
 HOOK = "\nwindow.__ev=(s)=>eval(s);\n"
@@ -126,8 +128,8 @@ def run(only, scale, shot_set=None, out=None):
     OUT.mkdir(parents=True, exist_ok=True)
     chrome = os.environ.get('CHROME_EXECUTABLE') or which('google-chrome') or which('chromium')
     written = []
-    with sync_playwright() as pw:
-        br = pw.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
+    with serve(html) as srv, sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=chrome, args=['--no-sandbox', *host_args(srv.port)])
         for name, (setup, frames) in (shot_set or shots()).items():
             if only and name not in only:
                 continue
@@ -137,11 +139,10 @@ def run(only, scale, shot_set=None, out=None):
             page.route('http*://**', lambda r: r.abort())
             page.add_init_script(SEED)
             page.add_init_script(f'window.S2D_RENDER_SCALE={scale};')
-            url = 'http://study.test/prototype/index.html'
-            page.route(url, lambda r: r.fulfill(status=200, content_type='text/html', body=html))
-            page.goto(url, timeout=120_000)
+            page.route('http://study.test/**', lambda r: r.continue_())   # page + repo artwork (tools/proto_serve.py)
+            page.goto(PAGE_URL, timeout=120_000)
             page.wait_for_function("typeof window.__ev==='function'")
-            page.wait_for_timeout(1500)
+            page.evaluate(READY_HOOK)                                     # all artwork loaded and pinned
             page.evaluate('c=>window.__ev(c)', PRELUDE + setup)
             page.wait_for_timeout(1200)          # lazily loaded outfit/scene atlases decode
             images, boxes = [], []

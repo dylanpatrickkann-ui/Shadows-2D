@@ -1,0 +1,818 @@
+{
+  "format": "haven_art_handoff/1",
+  "status": "author-approved source boards; not sliced or integrated",
+  "sheet_count": 19,
+  "ordering": "Rows top to bottom, frames/items left to right unless irregular_regions notes apply. Frame labels are proposed integration IDs, not verified engine keys.",
+  "background": "Magenta chroma key; inspect each source for halos and colored foreground details.",
+  "excluded": [
+    "Residential NPC boards (already in separate pack)",
+    "Original short-lamppost street furniture board (superseded)",
+    "Dedicated street construction/maintenance board (not generated before author requested packaging)"
+  ],
+  "sheets": [
+    {
+      "id": "vendors_a",
+      "category": "vendors",
+      "file": "source/vendors/vendors_a.png",
+      "original_filename": "a_clean_high_detail_illustrated_sprite_sheet_on_a.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "eb0ae856694f6a51ab49980a0d6f2b2cc6e167563f3198ede13880e22b2a5797",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "produce_vendor",
+          "frames": [
+            "idle",
+            "inspect_apple",
+            "talk",
+            "hold_grocery_bag"
+          ]
+        },
+        {
+          "actor": "barista",
+          "frames": [
+            "idle",
+            "hold_coffee",
+            "offer_coffee",
+            "wipe_hands"
+          ]
+        },
+        {
+          "actor": "magitech_shopkeeper",
+          "frames": [
+            "idle",
+            "inspect_device",
+            "present_device",
+            "talk"
+          ]
+        },
+        {
+          "actor": "general_store_clerk",
+          "frames": [
+            "idle_arms_crossed",
+            "read_clipboard",
+            "write_clipboard",
+            "talk"
+          ]
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "vendors_b",
+      "category": "vendors",
+      "file": "source/vendors/vendors_b.png",
+      "original_filename": "a_highly_detailed_comic_book_graphic_novel_style.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "08a0dc53c0f547004a776e3f3175d10cedd1a792f9b0b2ffa76227226dbc4274",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "baker",
+          "frames": [
+            "idle",
+            "inspect_bread",
+            "hold_bread_bag",
+            "talk"
+          ]
+        },
+        {
+          "actor": "florist",
+          "frames": [
+            "idle",
+            "inspect_flower",
+            "hold_bouquet",
+            "offer_bouquet"
+          ]
+        },
+        {
+          "actor": "delivery_courier",
+          "frames": [
+            "idle",
+            "check_device",
+            "hold_parcel",
+            "offer_parcel"
+          ]
+        },
+        {
+          "actor": "municipal_maintenance_worker",
+          "frames": [
+            "idle",
+            "inspect_wrench",
+            "inspect_device",
+            "talk"
+          ]
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "vendors_walk",
+      "category": "vendors",
+      "file": "source/vendors/vendors_walk.png",
+      "original_filename": "a_clean_highly_detailed_illustrated_sprite_sheet.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "8279476cf5b38f3ef5651eadcd4c0c0d70af3f3ddedbeb6dd94b6dd60720f50f",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "delivery_courier",
+          "frames": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "walk4",
+            "walk5"
+          ]
+        },
+        {
+          "actor": "municipal_maintenance_worker",
+          "frames": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "walk4",
+            "walk5"
+          ]
+        },
+        {
+          "actor": "produce_vendor",
+          "frames": [
+            "walk0",
+            "walk1",
+            "walk2",
+            "walk3",
+            "walk4",
+            "walk5"
+          ]
+        }
+      ],
+      "notes": "Courier and produce vendor carry parcel and groceries respectively; name these carry-walk variants. Check actual gait order, contact poses, and duplicates before using loops; frame 0 may be a standing pose."
+    },
+    {
+      "id": "vendors_c",
+      "category": "vendors",
+      "file": "source/vendors/vendors_c.png",
+      "original_filename": "a_clean_detailed_illustration_on_a_bright_magenta.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "657aca835873a51d591bcffe8f0bbb05988c439954bd0cf95d25df4440a22aeb",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "street_musician",
+          "frames": [
+            "idle",
+            "tune_instrument",
+            "play_instrument",
+            "talk"
+          ]
+        },
+        {
+          "actor": "window_cleaner",
+          "frames": [
+            "idle",
+            "spray",
+            "squeegee",
+            "wipe_brow"
+          ]
+        },
+        {
+          "actor": "food_cart_cook",
+          "frames": [
+            "idle",
+            "cook",
+            "offer_food",
+            "wipe_hands"
+          ]
+        },
+        {
+          "actor": "magitech_repair_artisan",
+          "frames": [
+            "idle",
+            "inspect_device",
+            "repair_device",
+            "talk"
+          ]
+        }
+      ],
+      "notes": "Repair artisan resembles maintenance worker; keep separate role IDs unless author elects to combine. These are activity poses, not automatically continuous animation loops."
+    },
+    {
+      "id": "service_constructs_a",
+      "category": "constructs",
+      "file": "source/constructs/service_constructs_a.png",
+      "original_filename": "a_highly_detailed_illustrated_concept_sprite_sheet.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "f9fd39e0848b54963550a4f503ea28f7ae37550b21eecb32175c41773bbce62e",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "street_sweeper",
+          "frames": [
+            "idle",
+            "brush_down",
+            "sweep",
+            "brush_up"
+          ]
+        },
+        {
+          "actor": "ground_courier_construct",
+          "frames": [
+            "idle",
+            "hold_parcel",
+            "offer_parcel",
+            "gesture"
+          ]
+        },
+        {
+          "actor": "maintenance_construct",
+          "frames": [
+            "idle",
+            "hold_wrench",
+            "repair",
+            "recover"
+          ]
+        },
+        {
+          "actor": "concierge_construct",
+          "frames": [
+            "idle",
+            "wave",
+            "point",
+            "recover"
+          ]
+        }
+      ],
+      "notes": "Inspect dust, debris, and gesture marks; extract as separate FX where practical."
+    },
+    {
+      "id": "service_constructs_b",
+      "category": "constructs",
+      "file": "source/constructs/service_constructs_b.png",
+      "original_filename": "a_highly_detailed_illustrated_sprite_sheet_on_a_br.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "f2627edcdaab564cbbed4fa228cffc078a3f758819bfca443ee83f96d78cce44",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "gardening_construct",
+          "frames": [
+            "idle",
+            "water",
+            "prune",
+            "thumbs_up"
+          ]
+        },
+        {
+          "actor": "cafe_construct",
+          "frames": [
+            "idle",
+            "carry_tray",
+            "offer_cup",
+            "wave"
+          ]
+        },
+        {
+          "actor": "cargo_porter_construct",
+          "frames": [
+            "idle",
+            "lift_crate",
+            "carry_crate",
+            "lower_crate"
+          ]
+        },
+        {
+          "actor": "information_hover_construct",
+          "frames": [
+            "idle",
+            "show_map",
+            "point",
+            "greet"
+          ]
+        }
+      ],
+      "notes": "Hover anchor separate from ground contact. Do not pack hologram, crate or plant as separate prop unless cleanly separable."
+    },
+    {
+      "id": "civilian_flying_drones",
+      "category": "constructs",
+      "file": "source/constructs/civilian_flying_drones.png",
+      "original_filename": "a_high_detail_illustrated_sprite_sheet_on_a_solid.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "sha256": "1d3f2d38566c44e24790dc9dbb5b8614b7e1f35da360de082454e54e7829b2a0",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "flying_courier",
+          "frames": [
+            "idle",
+            "hover_variant",
+            "deliver_parcel",
+            "recover"
+          ]
+        },
+        {
+          "actor": "inspection_drone",
+          "frames": [
+            "idle",
+            "extend_sensor",
+            "scan",
+            "recover"
+          ]
+        },
+        {
+          "actor": "flying_assistance_drone",
+          "frames": [
+            "idle",
+            "wave",
+            "point",
+            "recover"
+          ]
+        },
+        {
+          "actor": "cargo_lift_drone",
+          "frames": [
+            "idle",
+            "grip_crate",
+            "carry_crate",
+            "release_crate"
+          ]
+        }
+      ],
+      "notes": "Use body-centered flight anchor; crate in last row frame 3 should be independent if used for gameplay. Keep cyan scan FX distinct from sprite where possible."
+    },
+    {
+      "id": "malfunctioning_inspection_drone",
+      "category": "constructs",
+      "file": "source/constructs/malfunctioning_inspection_drone.png",
+      "original_filename": "a_high_detail_clean_illustration_sprite_sheet_sty.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "9f8ddf17bd95c3a2c929720395648c9eaf64eb7dde2b366e2f548efce52c1d4e",
+      "layout": "rows",
+      "rows": [
+        {
+          "actor": "malfunctioning_inspection_drone",
+          "frames": [
+            "hover0",
+            "hover1",
+            "hover2",
+            "hover3",
+            "hover4",
+            "hover5"
+          ]
+        },
+        {
+          "actor": "malfunctioning_inspection_drone",
+          "frames": [
+            "target_lock",
+            "charge0",
+            "charge1",
+            "fire",
+            "recoil",
+            "recover"
+          ]
+        },
+        {
+          "actor": "malfunctioning_inspection_drone",
+          "frames": [
+            "hit0",
+            "hit1",
+            "damage",
+            "fall0",
+            "fall1",
+            "disabled"
+          ]
+        }
+      ],
+      "notes": "Enemy variant of civilian inspection model. Match existing construct_drone behavior/telegraph hooks; projectile and collision must remain engine-controlled. Fire FX crosses nominal cell boundary; manually crop and separate muzzle flash/beam if feasible. Preserve red warning cues, smoke and sparks using suitable alpha treatment. Grounded disabled anchor differs from flight anchor."
+    },
+    {
+      "id": "market_stalls",
+      "category": "environment",
+      "file": "source/environment/market_stalls.png",
+      "original_filename": "a_highly_detailed_clean_illustrated_2d_game_asse.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "74401412f9af6999d1de16d236d42c8fa9eae739dd5b701cdf4440910d939885",
+      "layout": "rows",
+      "rows": [
+        [
+          "produce_stall_shell",
+          "produce_counter_front",
+          "produce_merchandise_display"
+        ],
+        [
+          "bakery_stall_shell",
+          "bakery_counter_front",
+          "bakery_merchandise_display"
+        ],
+        [
+          "florist_stall_shell",
+          "florist_counter_front",
+          "florist_merchandise_display"
+        ],
+        [
+          "magitech_stall_shell",
+          "magitech_counter_front",
+          "magitech_merchandise_display"
+        ]
+      ],
+      "notes": "Layer shell behind NPC, counter front ahead of NPC, merchandise above counter as appropriate. Align independent pieces visually, not assumed pixel-perfect. Shell includes canopy and rear props; canopy is not an independent layer in the source."
+    },
+    {
+      "id": "food_carts_vending",
+      "category": "environment",
+      "file": "source/environment/food_carts_vending.png",
+      "original_filename": "a_crisp_highly_detailed_illustration_sheet_on_a_b.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "0f07102af34d50506c520bcc13e3727152ea0f37c522ebe308b5414b2c27c9aa",
+      "layout": "rows",
+      "rows": [
+        [
+          "grill_cart",
+          "espresso_cart",
+          "drink_vending_machine",
+          "snack_vending_machine"
+        ],
+        [
+          "hot_meal_kiosk",
+          "ice_cream_cart",
+          "newspaper_stand",
+          "beverage_dispenser"
+        ]
+      ],
+      "notes": "Carts are composite props; no independently drawn foreground overlays. Use static decor unless custom layering is reviewed."
+    },
+    {
+      "id": "market_signage",
+      "category": "decals",
+      "file": "source/decals/market_signage.png",
+      "original_filename": "haven_market_signage_collection.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "e0c6a95b04491a144e67e2e35ecf813e331441c36128c12db49f691450d21427",
+      "layout": "rows",
+      "rows": [
+        [
+          "sunbeam_grocer_sign",
+          "aether_cafe_sign",
+          "skyrail_ad",
+          "magitech_repair_sign"
+        ],
+        [
+          "flowers_sign",
+          "bakery_sign",
+          "fresh_today_ad",
+          "public_notice_board"
+        ],
+        [
+          "daily_specials_a_frame",
+          "direction_sign",
+          "haven_gazette_display",
+          "city_market_banner"
+        ]
+      ],
+      "notes": "Fictional text is decorative; verify setting terminology before making names canonical."
+    },
+    {
+      "id": "movie_band_posters",
+      "category": "decals",
+      "file": "source/decals/movie_band_posters.png",
+      "original_filename": "city_of_shadows_poster_collection.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "31a1e3360fc5dca791008fba896692306727e526e65876facb60a5c5e8233c61",
+      "layout": "rows",
+      "rows": [
+        [
+          "cloudreach_expedition",
+          "midnight_ledger",
+          "bridge_of_tomorrows",
+          "arcane_drive"
+        ],
+        [
+          "velvet_spires",
+          "rustglass_collective",
+          "lumen_sirens",
+          "shadowdrafts"
+        ]
+      ],
+      "notes": "Preserve paper edges and tape; dates and venue names are incidental set dressing, not canonical scheduling."
+    },
+    {
+      "id": "graffiti_stickers",
+      "category": "decals",
+      "file": "source/decals/graffiti_stickers.png",
+      "original_filename": "a_clean_high_detail_sticker_graffiti_sheet_on_a_m.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "7413d5c01f59a277c8585e129a32f6a66fcf3dd98f7cb2eaa6fa7a8445edad47",
+      "layout": "rows",
+      "rows": [
+        [
+          "rustglass_collective_sticker",
+          "shadowdrafts_sticker",
+          "wolf_decal",
+          "crow_decal",
+          "occult_eye"
+        ],
+        [
+          "think_for_yourself",
+          "no_gods_no_kings",
+          "question_the_project",
+          "who_watches_haven",
+          "anarchy_symbol"
+        ],
+        [
+          "friendly_bot_sticker",
+          "broken_skateboard",
+          "purple_vortex",
+          "inverted_skyline",
+          "lightning_bolt"
+        ],
+        [
+          "crowned_cat",
+          "magitech_fixes_everything",
+          "gas_mask_skull",
+          "teal_tag",
+          "chain_eye"
+        ]
+      ],
+      "notes": "Place Project-related and occult imagery only at author-appropriate story locations; do not scatter as generic early-Haven decoration. Purple artwork needs careful chroma masking."
+    },
+    {
+      "id": "street_furniture_a_revised",
+      "category": "environment",
+      "file": "source/environment/street_furniture_a_revised.png",
+      "original_filename": "a_crisp_highly_detailed_illustrated_sprite_sheet.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "085b1c39da38446a0455476712fd691725cb622e5b19cca920603c1d3b880580",
+      "layout": "irregular_regions",
+      "rows": [
+        [
+          "wood_bench",
+          "deco_bench"
+        ],
+        [
+          "short_amber_bollard",
+          "trash_bin",
+          "recycling_bin",
+          "rectangular_planter"
+        ],
+        [
+          "round_flower_planter",
+          "short_cyan_bollard",
+          "bike_rack",
+          "railing"
+        ],
+        [
+          "tall_cyan_lamppost",
+          "tall_double_lantern_post"
+        ]
+      ],
+      "notes": "APPROVED replacement for original short-lamppost board. Tall posts occupy right side spanning multiple nominal rows. Map visual crop rectangles manually; keep post proportions and target about 2.5–3 adult heights at game scale. Bollards remain short."
+    },
+    {
+      "id": "street_furniture_b",
+      "category": "environment",
+      "file": "source/environment/street_furniture_b.png",
+      "original_filename": "a_high_detail_comic_illustration_game_asset_style.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "d7424e2aa998cf52e52c30a7e3332fc83baf6eacd92397c840c39684dcc4385a",
+      "layout": "rows",
+      "rows": [
+        [
+          "simple_wood_bench",
+          "cafe_table",
+          "cafe_chair",
+          "transit_shelter"
+        ],
+        [
+          "street_clock",
+          "water_refill_station",
+          "bicycle",
+          "bike_rack_variant"
+        ],
+        [
+          "stone_bench",
+          "dual_waste_bin",
+          "postal_box",
+          "parasol"
+        ]
+      ],
+      "notes": "Preserve consistent real-world relative scale; bicycle, shelter and furniture are different world sizes."
+    },
+    {
+      "id": "garden_boxes",
+      "category": "environment",
+      "file": "source/environment/garden_boxes.png",
+      "original_filename": "a_clean_highly_detailed_illustration_sheet_on_a_b.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "944b9b58d1704041e3a912e2a10bd7ae7850914eb3209bfec20cb7267d30d8b0",
+      "layout": "rows",
+      "rows": [
+        [
+          "tropical_rectangular_planter",
+          "flower_rectangular_planter",
+          "square_grass_planter",
+          "vegetable_garden_box"
+        ],
+        [
+          "tall_snake_plant",
+          "round_pink_flower_planter",
+          "pink_blossom_tree_planter",
+          "green_tree_planter"
+        ],
+        [
+          "hedge_box",
+          "hydrangea_bush",
+          "flower_trellis",
+          "herb_flower_box"
+        ]
+      ],
+      "notes": "Manually isolate overlapping foliage if necessary; use ground/base anchors."
+    },
+    {
+      "id": "garden_and_infrastructure",
+      "category": "environment",
+      "file": "source/environment/garden_and_infrastructure.png",
+      "original_filename": "a_highly_detailed_crisp_comic_illustration_con.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "1755848b6ab97b8caf903dcd8e1e470305a9e7786b0e414ea594580e9fe33b92",
+      "layout": "irregular_regions",
+      "rows": [
+        [
+          "potted_spiky_plant",
+          "potted_monstera",
+          "potted_red_plant",
+          "hanging_vine_pedestal",
+          "white_flower_pot",
+          "lavender_pot",
+          "tall_conifer_planter",
+          "bamboo_pot"
+        ],
+        [
+          "long_mixed_planter",
+          "long_flower_planter",
+          "large_blossom_tree_planter",
+          "arched_flower_box"
+        ],
+        [
+          "city_directory",
+          "transit_ticket_machine",
+          "public_comms_terminal",
+          "construct_charging_dock",
+          "civic_net_terminal",
+          "poster_pillar",
+          "banner_post"
+        ],
+        [
+          "transit_shelter_variant",
+          "bike_rack_variant_b",
+          "electrical_cabinet",
+          "piped_utility_cabinet",
+          "water_refill_variant",
+          "short_bollard",
+          "tall_bollard",
+          "access_cover"
+        ]
+      ],
+      "notes": "Irregular layout: blossom tree spans top two rows; banner post spans infrastructure rows. Skip decorative section headers. Avoid duplicating identical assets already in atlas. Generated civic text needs review before canon use."
+    },
+    {
+      "id": "everyday_clutter",
+      "category": "environment",
+      "file": "source/environment/everyday_clutter.png",
+      "original_filename": "a_highly_detailed_colorful_comic_style_illustrati.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "ac1fbb8efe01d1dbd982346748874bad6a899122a18a3c8a610fdcb2a84e3822",
+      "layout": "rows",
+      "rows": [
+        [
+          "coffee_cup",
+          "crushed_coffee_cup",
+          "fallen_coffee_cup",
+          "soda_can",
+          "crushed_soda_can",
+          "water_bottle"
+        ],
+        [
+          "folded_newspaper",
+          "open_newspaper",
+          "project_flyer",
+          "crumpled_paper",
+          "cigarette_butts",
+          "food_wrapper"
+        ],
+        [
+          "shopping_bag",
+          "crumpled_shopping_bag",
+          "takeout_box",
+          "small_parcel",
+          "large_parcel",
+          "snack_bag"
+        ],
+        [
+          "drink_carrier",
+          "glass_bottle",
+          "canvas_tote",
+          "mixed_litter",
+          "newspaper_bundle",
+          "grocery_bag"
+        ]
+      ],
+      "notes": "Project flyer is story-gated. Small props require size calibration; use sparse litter in clean public districts."
+    },
+    {
+      "id": "service_alley_clutter",
+      "category": "environment",
+      "file": "source/environment/service_alley_clutter.png",
+      "original_filename": "a_clean_highly_detailed_comic_graphic_novel_styl.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "sha256": "cfb0437113d1bb727c0bf61bb5bfe96476617ddefb608c843b6d17a133c23cd1",
+      "layout": "rows",
+      "rows": [
+        [
+          "dumpster_closed",
+          "dumpster_open",
+          "trash_bags",
+          "stacked_boxes"
+        ],
+        [
+          "flattened_cardboard",
+          "wood_pallet",
+          "loaded_pallet",
+          "pipe_valve_assembly"
+        ],
+        [
+          "coiled_cable",
+          "cable_spool",
+          "wall_vent",
+          "wall_fan"
+        ],
+        [
+          "utility_cabinet_variant",
+          "equipment_cases",
+          "hand_truck",
+          "janitorial_cart"
+        ]
+      ],
+      "notes": "Open and closed dumpsters are matching state candidates; align pivots and compare dimensions. Janitorial cart and wet-floor sign are a grouping. Check against existing level4 dumpster and service-yard props before activation."
+    }
+  ]
+}

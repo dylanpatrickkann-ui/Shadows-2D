@@ -16,6 +16,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+from proto_serve import SETTLE_JS  # noqa: E402  (pins the engine's external artwork)
 from render_room_browser import INIT, preview_source
 
 
@@ -113,10 +114,7 @@ def capture(out, seconds=10, fps=24):
             page.goto('http://room.test/', wait_until='load')
             page.wait_for_function("typeof window.__evanIllustrated==='object'")
             page.evaluate('args=>window.roomEditor.load(...args)', [doc, 'diner_district'])
-            page.evaluate('''async()=>{
-             let n=-1;while(n!==window.__images.length){n=window.__images.length;
-              await Promise.all(window.__images.map(im=>im.decode()));}
-            }''')
+            page.evaluate(SETTLE_JS)   # pin and decode all artwork (tools/proto_serve.py)
             for name, options in [('evan-haven-still.png', pose_at(0.5)),
                                   ('evan-haven-walking.png', pose_at(2.5)),
                                   ('evan-haven-current-2x.png',dict(pose_at(0.5),baseline=True))]:

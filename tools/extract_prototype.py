@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Split the single-file prototype (index.html) into repo files.
+"""Split a built prototype (index.html) into repo files.
 
 Usage:
   python tools/extract_prototype.py path/to/index.html [--apply]
 
 What it does
-  1. Every embedded image (data:image/...;base64) is written to
+  1. Every embedded image (data:image/...;base64, older single-file builds) is written to
      art/atlases/prototype/<name>.<ext>, named after the variable/key it was assigned to.
+     Current builds load their artwork externally ("@asset:<path>", design/rules/asset-loading.md): those references
+     are kept, the computed ASSET_INFO is emptied and the asset base marker restored.
   2. engine/prototype/index.html      the original, untouched (runs as before)
      engine/prototype/index.code.html  same file with each image replaced by
                                        "@asset:art/atlases/prototype/<file>", small enough
@@ -102,6 +104,20 @@ def image_name(html, start):
     return FRIENDLY.get(m.group(1), m.group(1)) if m else "image"
 
 
+def unmark_painted_assets(level):
+    """Inverse of build_prototype.mark_painted_assets: level masters keep plain repo paths."""
+    def plain(v):
+        return v[len("@asset:"):] if isinstance(v, str) and v.startswith("@asset:") else v
+    for room in level.get("rooms", []):
+        for prop in room.get("props", []):
+            if prop.get("composite"):
+                prop["composite"]["image"] = plain(prop["composite"]["image"])
+        painting = room.get("painted")
+        if painting:
+            for layer in [painting, *painting.get("layers", [])]:
+                layer["image"] = plain(layer["image"])
+
+
 def js_to_json(txt):
     """Best effort: strict JSON first, then strip trailing commas / comments."""
     try:
@@ -147,6 +163,11 @@ def main():
         last = m.end()
     pieces.append(html[last:])
     code = "".join(pieces)
+    # external-asset builds: ASSET_INFO is recomputed by tools/build_prototype.py; a --dist page has an empty asset base
+    m = re.search(r"const ASSET_INFO=\s*", code)
+    if m and code[m.end()] == "{":
+        code = code[:m.end()] + "{}" + code[match_bracket(code, m.end()):]
+    code = code.replace("/*@asset_base*/''", "/*@asset_base*/'../../'")
     report.append(f"## Images ({len(images)})\n" + "\n".join(f"- `{f}` {n:,} bytes" for f, n in images) + "\n")
 
     # ---- 2. engine copies
@@ -186,6 +207,8 @@ def main():
     placed, unplaced = [], []
     if apply:
         for name, data in consts.items():
+            if isinstance(data, dict) and data.get("format") == "shadows2d.level/1":
+                unmark_painted_assets(data)
             if name not in MAP:
                 unplaced.append(f"{name}: not mapped in tools/proto_map.py (left in build/prototype_extract/constants/)")
                 continue

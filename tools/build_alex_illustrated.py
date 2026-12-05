@@ -389,11 +389,13 @@ def preview(M, placed, name, refs, fps, path, ground=(52, 50, 64)):
 
 def build(check_only=False):
     M = json.loads(REQUEST.read_text())
+    # The approved ZIP is kept outside the repository (2026-12-04 size pass; still in git history, see "kept"). Every board
+    # inside it is checked by its own SHA-256 below, so the archive is only verified when a copy is present.
     arch = ROOT / M['archive']['path']
-    if sha(arch) != M['archive']['sha256']:
+    if arch.exists() and sha(arch) != M['archive']['sha256']:
         raise SystemExit('archive SHA-256 mismatch')
     for extra in M.get('additional_archives', []):
-        if sha(ROOT / extra['path']) != extra['sha256']:
+        if (ROOT / extra['path']).exists() and sha(ROOT / extra['path']) != extra['sha256']:
             raise SystemExit(f"{extra['path']}: archive SHA-256 mismatch")
     crops, records = extract(M)
     scales, notes = calibrate(M, crops)

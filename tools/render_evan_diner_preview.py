@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+from proto_serve import SETTLE_JS  # noqa: E402  (pins the engine's external artwork)
 from room_editor.server import preview
 
 REQUEST = ROOT / "art/requests/evan_diner_preview.json"
@@ -88,13 +89,7 @@ def main():
             page.goto("http://room.test/", wait_until="load")
             page.wait_for_function("typeof window.__ev==='function'")
             page.evaluate("source=>window.__ev(source)", SETUP.replace("__CONFIG__", json.dumps(config)))
-            page.evaluate("""async()=>{
-              let count=-1;
-              while(count!==window.__images.length){
-                count=window.__images.length;
-                await Promise.all(window.__images.map(image=>image.decode()));
-              }
-            }""")
+            page.evaluate(SETTLE_JS)   # pin and decode all artwork (tools/proto_serve.py)
             for index in range(len(config["frames"])):
                 expression = "t=" + str(index / config["fps"] + .01) + ";draw();cv.toDataURL('image/png')"
                 data = page.evaluate("source=>window.__ev(source)", expression)

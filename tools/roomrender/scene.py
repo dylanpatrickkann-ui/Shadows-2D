@@ -366,7 +366,8 @@ class Renderer:
         f = self.HF(n)
         if not f or sw <= 0 or sh <= 0:
             return
-        g.drawImage(self.E.env_image(f.get('im') or 0), f['x'] + sx, f['y'] + sy_, sw, sh, jround(dx), jround(dy), sw, sh)
+        r = f.get('res', 1)   # high-density kit frames (tools/build_board_atlas.py): source rect in atlas px, w/h logical
+        g.drawImage(self.E.env_image(f.get('im') or 0), f['x'] + sx * r, f['y'] + sy_ * r, sw * r, sh * r, jround(dx), jround(dy), sw, sh)
 
     def hBlit(self, g, n, x, y):
         f = self.HF(n)

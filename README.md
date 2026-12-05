@@ -42,7 +42,8 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 python tools/new.py <character|npc|enemy|item|ability|tree|utility|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
 python tools/validate.py            # consistency check (add --strict, --todos)
 python tools/build_registry.py      # regenerate build/registry.json + build/schemas/
-python tests/regression/harness.py run   # rebuild prototype, regression + acceptance tests
+python tests/regression/harness.py run   # rebuild prototype, regression + acceptance + asset-loading tests
+python -m http.server 8000                # then play http://localhost:8000/engine/prototype/index.html
 ```
 
 ## Conventions

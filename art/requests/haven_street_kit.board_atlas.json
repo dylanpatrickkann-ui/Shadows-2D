@@ -1,0 +1,2751 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "haven_street_kit",
+ "density": 3,
+ "library": "art/sheets/haven_street_kit",
+ "_notes": "Haven vendors/environment pack (2026-12-04): stalls (shell/counter/merchandise layers), carts and vending, signage, posters, stickers, street furniture (revised tall lampposts), planters, civic infrastructure, everyday and service-alley clutter. Rects: figure detection (reading order checked against the manifest rows; three irregular boards mapped by hand on numbered overlays; section headers skipped). Heights in logical px against a 63 px adult. Density 3 covers zoom-1 street rooms at 2x render and prop scales up to 1.5. story_gated pieces are not scattered as generic decoration.",
+ "sources": {
+  "env_market_stalls": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/market_stalls.png",
+   "sha256": "74401412f9af6999d1de16d236d42c8fa9eae739dd5b701cdf4440910d939885",
+   "matte": "magenta"
+  },
+  "env_food_carts_vending": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/food_carts_vending.png",
+   "sha256": "0f07102af34d50506c520bcc13e3727152ea0f37c522ebe308b5414b2c27c9aa",
+   "matte": "magenta"
+  },
+  "env_market_signage": {
+   "path": "art/source/haven_vendors_env_2026-12-04/decals/market_signage.png",
+   "sha256": "e0c6a95b04491a144e67e2e35ecf813e331441c36128c12db49f691450d21427",
+   "matte": "magenta"
+  },
+  "env_movie_band_posters": {
+   "path": "art/source/haven_vendors_env_2026-12-04/decals/movie_band_posters.png",
+   "sha256": "31a1e3360fc5dca791008fba896692306727e526e65876facb60a5c5e8233c61",
+   "matte": "magenta"
+  },
+  "env_graffiti_stickers": {
+   "path": "art/source/haven_vendors_env_2026-12-04/decals/graffiti_stickers.png",
+   "sha256": "7413d5c01f59a277c8585e129a32f6a66fcf3dd98f7cb2eaa6fa7a8445edad47",
+   "matte": "magenta"
+  },
+  "env_street_furniture_a_revised": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/street_furniture_a_revised.png",
+   "sha256": "085b1c39da38446a0455476712fd691725cb622e5b19cca920603c1d3b880580",
+   "matte": "magenta"
+  },
+  "env_street_furniture_b": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/street_furniture_b.png",
+   "sha256": "d7424e2aa998cf52e52c30a7e3332fc83baf6eacd92397c840c39684dcc4385a",
+   "matte": "magenta"
+  },
+  "env_garden_boxes": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/garden_boxes.png",
+   "sha256": "944b9b58d1704041e3a912e2a10bd7ae7850914eb3209bfec20cb7267d30d8b0",
+   "matte": "magenta"
+  },
+  "env_garden_and_infrastructure": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/garden_and_infrastructure.png",
+   "sha256": "1755848b6ab97b8caf903dcd8e1e470305a9e7786b0e414ea594580e9fe33b92",
+   "matte": "magenta"
+  },
+  "env_everyday_clutter": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/everyday_clutter.png",
+   "sha256": "ac1fbb8efe01d1dbd982346748874bad6a899122a18a3c8a610fdcb2a84e3822",
+   "matte": "magenta"
+  },
+  "env_service_alley_clutter": {
+   "path": "art/source/haven_vendors_env_2026-12-04/environment/service_alley_clutter.png",
+   "sha256": "cfb0437113d1bb727c0bf61bb5bfe96476617ddefb608c843b6d17a133c23cd1",
+   "matte": "magenta"
+  }
+ },
+ "kits": [
+  {
+   "id": "haven_street_kit",
+   "atlas": "art/atlases/prototype/haven_street_kit_atlas.webp",
+   "json": "art/atlases/prototype/haven_street_kit.json",
+   "im": 12,
+   "density": 3,
+   "pieces": [
+    {
+     "id": "hv_produce_stall_shell",
+     "source": "env_market_stalls",
+     "rect": [
+      25,
+      4,
+      498,
+      265
+     ],
+     "height": 92,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_produce_counter_front",
+     "source": "env_market_stalls",
+     "rect": [
+      563,
+      167,
+      418,
+      105
+     ],
+     "height": 30,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_produce_merchandise_display",
+     "source": "env_market_stalls",
+     "rect": [
+      1035,
+      87,
+      483,
+      174
+     ],
+     "height": 22,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_bakery_stall_shell",
+     "source": "env_market_stalls",
+     "rect": [
+      21,
+      269,
+      506,
+      253
+     ],
+     "height": 92,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_bakery_counter_front",
+     "source": "env_market_stalls",
+     "rect": [
+      565,
+      411,
+      422,
+      117
+     ],
+     "height": 30,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_bakery_merchandise_display",
+     "source": "env_market_stalls",
+     "rect": [
+      1032,
+      307,
+      476,
+      217
+     ],
+     "height": 22,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_florist_stall_shell",
+     "source": "env_market_stalls",
+     "rect": [
+      24,
+      522,
+      507,
+      247
+     ],
+     "height": 92,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_florist_counter_front",
+     "source": "env_market_stalls",
+     "rect": [
+      562,
+      665,
+      424,
+      110
+     ],
+     "height": 30,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_florist_merchandise_display",
+     "source": "env_market_stalls",
+     "rect": [
+      1008,
+      554,
+      511,
+      217
+     ],
+     "height": 24,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_magitech_stall_shell",
+     "source": "env_market_stalls",
+     "rect": [
+      24,
+      770,
+      497,
+      240
+     ],
+     "height": 92,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_magitech_counter_front",
+     "source": "env_market_stalls",
+     "rect": [
+      572,
+      896,
+      406,
+      113
+     ],
+     "height": 30,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_magitech_merchandise_display",
+     "source": "env_market_stalls",
+     "rect": [
+      1021,
+      811,
+      486,
+      198
+     ],
+     "height": 20,
+     "role": "stall",
+     "keep": "all",
+     "tags": [
+      "market_stalls"
+     ]
+    },
+    {
+     "id": "hv_grill_cart",
+     "source": "env_food_carts_vending",
+     "rect": [
+      22,
+      30,
+      393,
+      454
+     ],
+     "height": 58,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_espresso_cart",
+     "source": "env_food_carts_vending",
+     "rect": [
+      429,
+      31,
+      410,
+      453
+     ],
+     "height": 60,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_drink_vending_machine",
+     "source": "env_food_carts_vending",
+     "rect": [
+      881,
+      26,
+      282,
+      452
+     ],
+     "height": 72,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_snack_vending_machine",
+     "source": "env_food_carts_vending",
+     "rect": [
+      1215,
+      27,
+      292,
+      451
+     ],
+     "height": 72,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_hot_meal_kiosk",
+     "source": "env_food_carts_vending",
+     "rect": [
+      25,
+      523,
+      389,
+      456
+     ],
+     "height": 74,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_ice_cream_cart",
+     "source": "env_food_carts_vending",
+     "rect": [
+      431,
+      526,
+      326,
+      448
+     ],
+     "height": 62,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_newspaper_stand",
+     "source": "env_food_carts_vending",
+     "rect": [
+      775,
+      538,
+      407,
+      429
+     ],
+     "height": 56,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_beverage_dispenser",
+     "source": "env_food_carts_vending",
+     "rect": [
+      1218,
+      525,
+      288,
+      445
+     ],
+     "height": 48,
+     "role": "cart",
+     "keep": "all",
+     "tags": [
+      "food_carts_vending"
+     ]
+    },
+    {
+     "id": "hv_sunbeam_grocer_sign",
+     "source": "env_market_signage",
+     "rect": [
+      21,
+      8,
+      330,
+      351
+     ],
+     "height": 26,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_aether_cafe_sign",
+     "source": "env_market_signage",
+     "rect": [
+      381,
+      17,
+      340,
+      332
+     ],
+     "height": 28,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_skyrail_ad",
+     "source": "env_market_signage",
+     "rect": [
+      789,
+      13,
+      259,
+      341
+     ],
+     "height": 34,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_magitech_repair_sign",
+     "source": "env_market_signage",
+     "rect": [
+      1126,
+      7,
+      280,
+      352
+     ],
+     "height": 30,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_flowers_sign",
+     "source": "env_market_signage",
+     "rect": [
+      27,
+      369,
+      325,
+      337
+     ],
+     "height": 24,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_bakery_sign",
+     "source": "env_market_signage",
+     "rect": [
+      403,
+      376,
+      273,
+      331
+     ],
+     "height": 24,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_fresh_today_ad",
+     "source": "env_market_signage",
+     "rect": [
+      771,
+      370,
+      266,
+      345
+     ],
+     "height": 32,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_public_notice_board",
+     "source": "env_market_signage",
+     "rect": [
+      1112,
+      370,
+      301,
+      343
+     ],
+     "height": 44,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_daily_specials_a_frame",
+     "source": "env_market_signage",
+     "rect": [
+      24,
+      734,
+      310,
+      340
+     ],
+     "height": 26,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_direction_sign",
+     "source": "env_market_signage",
+     "rect": [
+      381,
+      732,
+      323,
+      335
+     ],
+     "height": 58,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_haven_gazette_display",
+     "source": "env_market_signage",
+     "rect": [
+      740,
+      732,
+      321,
+      340
+     ],
+     "height": 40,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_city_market_banner",
+     "source": "env_market_signage",
+     "rect": [
+      1122,
+      731,
+      294,
+      344
+     ],
+     "height": 46,
+     "role": "sign",
+     "keep": "all",
+     "tags": [
+      "market_signage"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_cloudreach_expedition",
+     "source": "env_movie_band_posters",
+     "rect": [
+      21,
+      27,
+      334,
+      506
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_midnight_ledger",
+     "source": "env_movie_band_posters",
+     "rect": [
+      373,
+      12,
+      347,
+      528
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_bridge_of_tomorrows",
+     "source": "env_movie_band_posters",
+     "rect": [
+      740,
+      26,
+      337,
+      507
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_arcane_drive",
+     "source": "env_movie_band_posters",
+     "rect": [
+      1099,
+      26,
+      331,
+      503
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_velvet_spires",
+     "source": "env_movie_band_posters",
+     "rect": [
+      14,
+      566,
+      338,
+      504
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_rustglass_collective",
+     "source": "env_movie_band_posters",
+     "rect": [
+      362,
+      557,
+      357,
+      519
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_lumen_sirens",
+     "source": "env_movie_band_posters",
+     "rect": [
+      739,
+      553,
+      319,
+      514
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_shadowdrafts",
+     "source": "env_movie_band_posters",
+     "rect": [
+      1086,
+      567,
+      347,
+      500
+     ],
+     "height": 30,
+     "role": "poster",
+     "keep": "all",
+     "tags": [
+      "movie_band_posters"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_rustglass_collective_sticker",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      12,
+      14,
+      330,
+      258
+     ],
+     "height": 7,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_shadowdrafts_sticker",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      359,
+      19,
+      317,
+      242
+     ],
+     "height": 7,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_wolf_decal",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      692,
+      18,
+      247,
+      255
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_crow_decal",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      960,
+      17,
+      250,
+      256
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_occult_eye",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      1228,
+      11,
+      292,
+      264
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_think_for_yourself",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      17,
+      283,
+      324,
+      220
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_no_gods_no_kings",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      351,
+      289,
+      291,
+      207
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_question_the_project",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      660,
+      277,
+      304,
+      215
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_who_watches_haven",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      982,
+      278,
+      312,
+      223
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_anarchy_symbol",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      1305,
+      271,
+      221,
+      234
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_friendly_bot_sticker",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      31,
+      510,
+      257,
+      250
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_broken_skateboard",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      311,
+      531,
+      331,
+      210
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_purple_vortex",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      665,
+      503,
+      291,
+      250
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_inverted_skyline",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      984,
+      495,
+      295,
+      286
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_lightning_bolt",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      1307,
+      506,
+      197,
+      252
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_crowned_cat",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      22,
+      770,
+      250,
+      243
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_magitech_fixes_everything",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      313,
+      768,
+      299,
+      238
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_gas_mask_skull",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      640,
+      763,
+      235,
+      253
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_teal_tag",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      896,
+      786,
+      345,
+      216
+     ],
+     "height": 7,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_chain_eye",
+     "source": "env_graffiti_stickers",
+     "rect": [
+      1250,
+      753,
+      273,
+      268
+     ],
+     "height": 8,
+     "role": "decal",
+     "keep": "all",
+     "tags": [
+      "graffiti_stickers",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_wood_bench",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      39,
+      221,
+      393,
+      251
+     ],
+     "height": 21,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_deco_bench",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      474,
+      228,
+      423,
+      228
+     ],
+     "height": 22,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_short_amber_bollard",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      74,
+      509,
+      108,
+      217
+     ],
+     "height": 15,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_trash_bin",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      244,
+      499,
+      161,
+      229
+     ],
+     "height": 24,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_recycling_bin",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      442,
+      500,
+      162,
+      228
+     ],
+     "height": 24,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_rectangular_planter",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      630,
+      479,
+      390,
+      248
+     ],
+     "height": 28,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_round_flower_planter",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      21,
+      754,
+      237,
+      238
+     ],
+     "height": 26,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_short_cyan_bollard",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      276,
+      757,
+      104,
+      231
+     ],
+     "height": 16,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_bike_rack",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      402,
+      787,
+      264,
+      202
+     ],
+     "height": 18,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_railing",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      690,
+      779,
+      397,
+      203
+     ],
+     "height": 22,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_tall_cyan_lamppost",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      1023,
+      21,
+      111,
+      757
+     ],
+     "height": 172,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_tall_double_lantern_post",
+     "source": "env_street_furniture_a_revised",
+     "rect": [
+      1198,
+      16,
+      306,
+      953
+     ],
+     "height": 180,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_a_revised"
+     ]
+    },
+    {
+     "id": "hv_simple_wood_bench",
+     "source": "env_street_furniture_b",
+     "rect": [
+      39,
+      73,
+      385,
+      254
+     ],
+     "height": 20,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_cafe_table",
+     "source": "env_street_furniture_b",
+     "rect": [
+      445,
+      72,
+      261,
+      237
+     ],
+     "height": 20,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_cafe_chair",
+     "source": "env_street_furniture_b",
+     "rect": [
+      806,
+      29,
+      204,
+      299
+     ],
+     "height": 24,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_transit_shelter",
+     "source": "env_street_furniture_b",
+     "rect": [
+      1048,
+      14,
+      465,
+      322
+     ],
+     "height": 78,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_street_clock",
+     "source": "env_street_furniture_b",
+     "rect": [
+      128,
+      326,
+      148,
+      365
+     ],
+     "height": 74,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_water_refill_station",
+     "source": "env_street_furniture_b",
+     "rect": [
+      422,
+      340,
+      195,
+      338
+     ],
+     "height": 42,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_bicycle",
+     "source": "env_street_furniture_b",
+     "rect": [
+      678,
+      385,
+      440,
+      275
+     ],
+     "height": 26,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_bike_rack_variant",
+     "source": "env_street_furniture_b",
+     "rect": [
+      1185,
+      407,
+      286,
+      247
+     ],
+     "height": 18,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_stone_bench",
+     "source": "env_street_furniture_b",
+     "rect": [
+      48,
+      780,
+      360,
+      192
+     ],
+     "height": 15,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_dual_waste_bin",
+     "source": "env_street_furniture_b",
+     "rect": [
+      474,
+      718,
+      255,
+      267
+     ],
+     "height": 26,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_postal_box",
+     "source": "env_street_furniture_b",
+     "rect": [
+      822,
+      701,
+      223,
+      294
+     ],
+     "height": 30,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_parasol",
+     "source": "env_street_furniture_b",
+     "rect": [
+      1116,
+      670,
+      377,
+      325
+     ],
+     "height": 62,
+     "role": "furniture",
+     "keep": "all",
+     "tags": [
+      "street_furniture_b"
+     ]
+    },
+    {
+     "id": "hv_tropical_rectangular_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      8,
+      9,
+      430,
+      306
+     ],
+     "height": 30,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_flower_rectangular_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      439,
+      17,
+      409,
+      283
+     ],
+     "height": 26,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_square_grass_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      855,
+      15,
+      271,
+      293
+     ],
+     "height": 24,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_vegetable_garden_box",
+     "source": "env_garden_boxes",
+     "rect": [
+      1159,
+      20,
+      355,
+      279
+     ],
+     "height": 28,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_tall_snake_plant",
+     "source": "env_garden_boxes",
+     "rect": [
+      73,
+      321,
+      174,
+      350
+     ],
+     "height": 40,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_round_pink_flower_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      325,
+      355,
+      335,
+      316
+     ],
+     "height": 30,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_pink_blossom_tree_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      707,
+      306,
+      340,
+      361
+     ],
+     "height": 70,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_green_tree_planter",
+     "source": "env_garden_boxes",
+     "rect": [
+      1075,
+      298,
+      450,
+      381
+     ],
+     "height": 66,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_hedge_box",
+     "source": "env_garden_boxes",
+     "rect": [
+      22,
+      753,
+      427,
+      231
+     ],
+     "height": 24,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_hydrangea_bush",
+     "source": "env_garden_boxes",
+     "rect": [
+      478,
+      701,
+      333,
+      291
+     ],
+     "height": 28,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_flower_trellis",
+     "source": "env_garden_boxes",
+     "rect": [
+      836,
+      660,
+      283,
+      342
+     ],
+     "height": 58,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_herb_flower_box",
+     "source": "env_garden_boxes",
+     "rect": [
+      1148,
+      694,
+      364,
+      297
+     ],
+     "height": 22,
+     "role": "planter",
+     "keep": "all",
+     "tags": [
+      "garden_boxes"
+     ]
+    },
+    {
+     "id": "hv_potted_spiky_plant",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      17,
+      11,
+      182,
+      211
+     ],
+     "height": 26,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_potted_monstera",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      187,
+      11,
+      156,
+      207
+     ],
+     "height": 26,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_potted_red_plant",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      341,
+      16,
+      131,
+      202
+     ],
+     "height": 24,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_hanging_vine_pedestal",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      462,
+      11,
+      171,
+      207
+     ],
+     "height": 34,
+     "role": "infrastructure",
+     "keep": "main",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_white_flower_pot",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      638,
+      37,
+      168,
+      181
+     ],
+     "height": 22,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_lavender_pot",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      810,
+      51,
+      127,
+      167
+     ],
+     "height": 20,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_tall_conifer_planter",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1247,
+      2,
+      96,
+      206
+     ],
+     "height": 38,
+     "role": "infrastructure",
+     "keep": "main",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_bamboo_pot",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1352,
+      27,
+      131,
+      181
+     ],
+     "height": 32,
+     "role": "infrastructure",
+     "keep": "main",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_long_mixed_planter",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      37,
+      218,
+      411,
+      190
+     ],
+     "height": 30,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_long_flower_planter",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      468,
+      211,
+      396,
+      176
+     ],
+     "height": 30,
+     "role": "infrastructure",
+     "keep": "main",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_large_blossom_tree_planter",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      898,
+      8,
+      332,
+      379
+     ],
+     "height": 74,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_arched_flower_box",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1137,
+      194,
+      371,
+      204
+     ],
+     "height": 36,
+     "role": "infrastructure",
+     "keep": "main",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_city_directory",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      36,
+      425,
+      248,
+      282
+     ],
+     "height": 56,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_transit_ticket_machine",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      313,
+      440,
+      165,
+      271
+     ],
+     "height": 54,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_public_comms_terminal",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      503,
+      441,
+      168,
+      269
+     ],
+     "height": 54,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_construct_charging_dock",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      703,
+      442,
+      279,
+      265
+     ],
+     "height": 56,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_civic_net_terminal",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1005,
+      435,
+      170,
+      274
+     ],
+     "height": 56,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_poster_pillar",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1210,
+      427,
+      133,
+      288
+     ],
+     "height": 70,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_banner_post",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1354,
+      409,
+      156,
+      362
+     ],
+     "height": 104,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_transit_shelter_variant",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      24,
+      717,
+      381,
+      253
+     ],
+     "height": 76,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_bike_rack_variant_b",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      407,
+      790,
+      226,
+      171
+     ],
+     "height": 18,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_electrical_cabinet",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      649,
+      741,
+      186,
+      215
+     ],
+     "height": 44,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_piped_utility_cabinet",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      846,
+      726,
+      172,
+      230
+     ],
+     "height": 46,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_water_refill_variant",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1035,
+      718,
+      137,
+      240
+     ],
+     "height": 42,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_short_bollard",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1190,
+      811,
+      63,
+      145
+     ],
+     "height": 15,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_tall_bollard",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1254,
+      752,
+      84,
+      201
+     ],
+     "height": 21,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_access_cover",
+     "source": "env_garden_and_infrastructure",
+     "rect": [
+      1345,
+      839,
+      175,
+      89
+     ],
+     "height": 5,
+     "role": "infrastructure",
+     "keep": "all",
+     "tags": [
+      "garden_and_infrastructure"
+     ]
+    },
+    {
+     "id": "hv_coffee_cup",
+     "source": "env_everyday_clutter",
+     "rect": [
+      60,
+      36,
+      154,
+      218
+     ],
+     "height": 3.4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_crushed_coffee_cup",
+     "source": "env_everyday_clutter",
+     "rect": [
+      309,
+      65,
+      148,
+      177
+     ],
+     "height": 2.8,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_fallen_coffee_cup",
+     "source": "env_everyday_clutter",
+     "rect": [
+      528,
+      91,
+      201,
+      149
+     ],
+     "height": 2.4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_soda_can",
+     "source": "env_everyday_clutter",
+     "rect": [
+      816,
+      30,
+      138,
+      233
+     ],
+     "height": 3.0,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_crushed_soda_can",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1040,
+      78,
+      206,
+      149
+     ],
+     "height": 2.2,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_water_bottle",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1351,
+      10,
+      104,
+      260
+     ],
+     "height": 5.0,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_folded_newspaper",
+     "source": "env_everyday_clutter",
+     "rect": [
+      13,
+      312,
+      254,
+      172
+     ],
+     "height": 2.4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_open_newspaper",
+     "source": "env_everyday_clutter",
+     "rect": [
+      263,
+      317,
+      289,
+      166
+     ],
+     "height": 2.6,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_project_flyer",
+     "source": "env_everyday_clutter",
+     "rect": [
+      555,
+      282,
+      201,
+      226
+     ],
+     "height": 6.0,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter",
+      "story_gated"
+     ],
+     "no_mirror": true,
+     "notes": "Project/occult/counterculture imagery: only at author-approved story locations"
+    },
+    {
+     "id": "hv_crumpled_paper",
+     "source": "env_everyday_clutter",
+     "rect": [
+      805,
+      314,
+      175,
+      158
+     ],
+     "height": 2.6,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_cigarette_butts",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1045,
+      341,
+      176,
+      112
+     ],
+     "height": 1.6,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_food_wrapper",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1282,
+      309,
+      241,
+      172
+     ],
+     "height": 2.4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_shopping_bag",
+     "source": "env_everyday_clutter",
+     "rect": [
+      38,
+      502,
+      190,
+      240
+     ],
+     "height": 8,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_crumpled_shopping_bag",
+     "source": "env_everyday_clutter",
+     "rect": [
+      261,
+      564,
+      245,
+      158
+     ],
+     "height": 4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_takeout_box",
+     "source": "env_everyday_clutter",
+     "rect": [
+      533,
+      529,
+      174,
+      200
+     ],
+     "height": 4.2,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_small_parcel",
+     "source": "env_everyday_clutter",
+     "rect": [
+      744,
+      568,
+      214,
+      149
+     ],
+     "height": 5,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_large_parcel",
+     "source": "env_everyday_clutter",
+     "rect": [
+      991,
+      517,
+      287,
+      212
+     ],
+     "height": 10,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_snack_bag",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1328,
+      543,
+      193,
+      178
+     ],
+     "height": 4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_drink_carrier",
+     "source": "env_everyday_clutter",
+     "rect": [
+      14,
+      761,
+      254,
+      223
+     ],
+     "height": 4.6,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_glass_bottle",
+     "source": "env_everyday_clutter",
+     "rect": [
+      337,
+      760,
+      74,
+      227
+     ],
+     "height": 5.0,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_canvas_tote",
+     "source": "env_everyday_clutter",
+     "rect": [
+      481,
+      739,
+      215,
+      263
+     ],
+     "height": 8,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_mixed_litter",
+     "source": "env_everyday_clutter",
+     "rect": [
+      734,
+      808,
+      222,
+      146
+     ],
+     "height": 3.4,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_newspaper_bundle",
+     "source": "env_everyday_clutter",
+     "rect": [
+      990,
+      791,
+      294,
+      184
+     ],
+     "height": 7,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ],
+     "no_mirror": true
+    },
+    {
+     "id": "hv_grocery_bag",
+     "source": "env_everyday_clutter",
+     "rect": [
+      1314,
+      749,
+      195,
+      258
+     ],
+     "height": 9,
+     "role": "litter",
+     "keep": "all",
+     "tags": [
+      "everyday_clutter"
+     ]
+    },
+    {
+     "id": "hv_dumpster_closed",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      24,
+      47,
+      346,
+      252
+     ],
+     "height": 36,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_dumpster_open",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      410,
+      8,
+      322,
+      292
+     ],
+     "height": 40,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_trash_bags",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      755,
+      50,
+      304,
+      238
+     ],
+     "height": 16,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_stacked_boxes",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      1090,
+      27,
+      331,
+      252
+     ],
+     "height": 26,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_flattened_cardboard",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      24,
+      343,
+      346,
+      175
+     ],
+     "height": 5,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_wood_pallet",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      390,
+      343,
+      335,
+      167
+     ],
+     "height": 7,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_loaded_pallet",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      755,
+      312,
+      302,
+      215
+     ],
+     "height": 24,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_pipe_valve_assembly",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      1087,
+      299,
+      339,
+      219
+     ],
+     "height": 26,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_coiled_cable",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      29,
+      557,
+      341,
+      193
+     ],
+     "height": 9,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_cable_spool",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      414,
+      530,
+      287,
+      242
+     ],
+     "height": 18,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_wall_vent",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      764,
+      553,
+      280,
+      182
+     ],
+     "height": 16,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_wall_fan",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      1139,
+      528,
+      236,
+      223
+     ],
+     "height": 20,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_utility_cabinet_variant",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      42,
+      779,
+      306,
+      283
+     ],
+     "height": 44,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_equipment_cases",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      404,
+      779,
+      327,
+      286
+     ],
+     "height": 18,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_hand_truck",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      777,
+      749,
+      217,
+      317
+     ],
+     "height": 28,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    },
+    {
+     "id": "hv_janitorial_cart",
+     "source": "env_service_alley_clutter",
+     "rect": [
+      1120,
+      749,
+      278,
+      319
+     ],
+     "height": 30,
+     "role": "clutter",
+     "keep": "all",
+     "tags": [
+      "service_alley_clutter"
+     ]
+    }
+   ]
+  }
+ ]
+}

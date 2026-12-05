@@ -11,12 +11,13 @@ S2D_RENDER_SCALE=2 in the environment. Generated; not committed.
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests' / 'regression'))
 from harness import ANCHOR, HOOK, SEED  # noqa: E402
+sys.path.insert(0, str(ROOT / 'tools'))
+from proto_serve import PAGE_URL, READY_HOOK, host_args, serve  # noqa: E402
 
 
 def main():
@@ -25,14 +26,19 @@ def main():
     from playwright.sync_api import sync_playwright
     src = (ROOT / 'engine/prototype/index.html').read_text(encoding='utf-8').replace(ANCHOR, ANCHOR + HOOK)
     errors = []
-    with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
-        pg = Path(td) / 'index.html'; pg.write_text(src, encoding='utf-8')
-        br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    # the page loads its artwork at run time, so it is served with the repo (tools/proto_serve.py)
+    with serve(src) as srv, sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get('CHROME_EXECUTABLE', '/usr/bin/google-chrome'),
+                                args=['--no-sandbox', *host_args(srv.port)])
         page = br.new_page(viewport={'width': 1100, 'height': 900})
-        page.route('http*://**', lambda r: r.abort()); page.add_init_script(SEED)
+        page.route('http*://**', lambda r: r.abort()); page.route('http://study.test/**', lambda r: r.continue_())
+        page.add_init_script(SEED)
         page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.goto(pg.as_uri()); page.wait_for_function("typeof window.__ev==='function'"); page.wait_for_timeout(900)
+        page.goto(PAGE_URL); page.wait_for_function("typeof window.__ev==='function'")
+        missing = page.evaluate(READY_HOOK)['missing'] + srv.misses
+        if missing:
+            errors.append(f'missing assets: {missing}')
         for s in shots:
             js = s['js'] + f";for(let i=0;i<{s.get('frames', 2)};i++){{step(1/60)}};draw();cv.toDataURL()"
             url = page.evaluate("c=>window.__ev(c)", js)

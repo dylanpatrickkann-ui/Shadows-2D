@@ -493,6 +493,13 @@ def motion_perception_checks(docs):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames |= set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
+    for f in sorted((ROOT / "art" / "atlases" / "prototype").glob("*.json")):   # kits from tools/build_board_atlas.py
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("format") == "shadows2d.kit_atlas/1":
+            frames |= set(d.get("frames", {}))
     pres = [d for _, t, d in docs if t == "presentation"]
     lib = pres[0] if pres else {}
     rules = next((d for _, t, d in docs if t == "rules"), {})
@@ -600,6 +607,17 @@ def kit_checks(docs):
         f = ROOT / "art" / "atlases" / "prototype" / f"{name}.json"
         if f.exists():
             frames[name + "_atlas"] = set(json.loads(f.read_text(encoding="utf-8")).get("frames", {}))
+    # kits built by tools/build_board_atlas.py (format shadows2d.kit_atlas/1). The engine merges every kit into one frame
+    # table by id, so a later kit can take over an older kit's frame id (alex_bedroom_hd over interior_kit).
+    any_kit = set()
+    for f in sorted((ROOT / "art" / "atlases" / "prototype").glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("format") == "shadows2d.kit_atlas/1":
+            frames[f.stem + "_atlas"] = set(d.get("frames", {}))
+            any_kit |= frames[f.stem + "_atlas"]
     for rel, tname, data in docs:
         if tname != "level":
             continue
@@ -608,9 +626,9 @@ def kit_checks(docs):
             ids = {p.get("id") for p in r.get("props", []) if p.get("id")}
             for e in r.get("background", []) + r.get("props", []):
                 atl = e.get("atlas")
-                if atl in ("interior_kit_atlas", "level4_kit_atlas", "level5_kit_atlas", "haven_dock_kit_atlas", "level6_records_atlas") and atl in frames:  # atlas absent (e.g. a content-only copy): nothing to check against
+                if atl in frames and (atl in ("interior_kit_atlas", "level4_kit_atlas", "level5_kit_atlas", "haven_dock_kit_atlas", "level6_records_atlas") or atl[:-6] + ".json" in {p.name for p in (ROOT / "art/atlases/prototype").glob("*.json")} and atl[:-6] not in ("haven_kit", "haven_env")):  # atlas absent (e.g. a content-only copy): nothing to check against
                     for spr in [e.get("sprite")] + [st.get("sprite") for st in e.get("states", [])]:
-                        if spr and spr not in frames.get(atl, set()):
+                        if spr and spr not in frames.get(atl, set()) and spr not in any_kit:
                             errors.append(f"{where}: sprite '{spr}' not in {atl}")
                 top = e.get("on_top")
                 if top and top.get("of") not in ids:

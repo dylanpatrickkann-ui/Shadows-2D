@@ -45,7 +45,7 @@
    black ||= PC.fade?.v>=.99;
   }
   ok('dialogue choices survive the handoff',choices>=3&&S.flags.diner_breakfast_completed&&S.flags.afternoon_with_chuck_committed);
-  ok('both Brewers arrive on the Steamworks train',rk==='steamworks_train'&&HERO==='evan'&&room.npcs.some(n=>n.id==='chuck_on_train'));
+  ok('both Brewers arrive on the Steamworks train',rk==='steamworks_train'&&HERO==='evan'&&room.npcs.some(n=>n.id==='evan_chuck_seated'&&n.sheet==='pair_evan_chuck_train'));   // 2026-12-04: the approved seated Evan+Chuck pair (Skyrail cinematic)
   ok('fade plays and train checkpoint restores',black&&S.cp.room===rk&&loadGame(readSave())&&rk==='steamworks_train');
   if(branch!==2)ok('all four new breakfast beats appear',[2,3,4,5].every(i=>frames.has(i)));
  }

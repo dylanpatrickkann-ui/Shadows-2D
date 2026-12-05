@@ -45,7 +45,8 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
+<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -94,12 +95,126 @@ window.s2dRenderScale=()=>RS;   // read-only, for tools: logical canvas size = c
 const rsLabel=()=>`Render ${RS}× (${W*RS}×${H*RS})`;
 setCanvasLogical(W,H);
 const sy=(z,y)=>FT+z-y;                     // oblique projection: depth goes down-screen, height goes up
-const DRN='@asset:art/atlases/prototype/drone.png';
+
 const META={"alex":{"src":"alex_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","push0","push1","push2","push3","push4","push5","push6","ride0","ride1","ride2","ride3","ride4","ride5","ride6","ollie0","ollie1","ollie2","ollie3","ollie4","ollie5","interact","talk","hurt"]},"evan":{"src":"evan_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["idle0","idle1","idle2","idle3","idle4","idle5","idle6","walk0","walk1","walk2","walk3","walk4","walk5","walk6","walk7","run0","run1","run2","run3","run4","run5","run6","run7","jump0","jump1","jump2","jump3","land0","land1","cast0","cast1","cast2","cast3","cast4","cast5","sketch0","sketch1","sketch2","sketch3","sketch4","sketch5","sketch6","sketch7","talk0","talk1","talk2","talk3","talk4","talk5","investigate","draw","create","help"]},"npc":{"src":"npc_atlas.png","cell":112,"ax":56,"ay":108,"cols":16,"names":["c0_idle0","c0_idle1","c1_idle0","c1_idle1","c2_idle0","c2_idle1","c3_idle0","c3_idle1","c4_idle0","c4_idle1","c5_idle0","c5_idle1","c6_idle0","c6_idle1","c7_idle0","c7_idle1","c8_idle0","c8_idle1","c9_idle0","c9_idle1","c10_idle0","c10_idle1","c11_idle0","c11_idle1","c0_walk0","c0_walk1","c1_walk0","c1_walk1","c2_walk0","c2_walk1","c3_walk0","c3_walk1","c4_walk0","c4_walk1","c5_walk0","c5_walk1","c6_walk0","c6_walk1","c7_walk0","c7_walk1","c8_walk0","c8_walk1","c9_walk0","c9_walk1","c10_walk0","c10_walk1","c11_walk0","c11_walk1","c0_talk0","c0_talk1","c1_talk0","c1_talk1","c2_talk0","c2_talk1","c3_talk0","c3_talk1","c4_talk0","c4_talk1","c5_talk0","c5_talk1","c6_talk0","c6_talk1","c7_talk0","c7_talk1","c8_talk0","c8_talk1","c9_talk0","c9_talk1","c10_talk0","c10_talk1","c11_talk0","c11_talk1","c0_drink0","c0_drink1","c1_drink0","c1_drink1","c2_drink0","c2_drink1","c3_drink0","c3_drink1","c4_drink0","c4_drink1","c5_drink0","c5_drink1","c6_drink0","c6_drink1","c7_drink0","c7_drink1","c8_drink0","c8_drink1","c9_drink0","c9_drink1","c10_drink0","c10_drink1","c11_drink0","c11_drink1","c0_dance0","c0_dance1","c1_dance0","c1_dance1","c2_dance0","c2_dance1","c3_dance0","c3_dance1","c4_dance0","c4_dance1","c5_dance0","c5_dance1","c6_dance0","c6_dance1","c7_dance0","c7_dance1","c8_dance0","c8_dance1","c9_dance0","c9_dance1","c10_dance0","c10_dance1","c11_dance0","c11_dance1","x0","x1","x2","x3","x4","x5","x6","x7","x8","x9","x10"]}};
 const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),AY=META.alex.ay/(META.alex.res||1);   // logical 112 cell, feet 56,108 (hero atlases may be denser: res)
+// ---- Runtime asset manager (design/rules/asset-loading.md) --------------------------------------------------------------
+// Artwork is not embedded: every "@asset:<repo path>" is fetched from ASSET_BASE + path (relative to this page; "../../" for
+// engine/prototype/index.html in the repo, "" for a tools/build_prototype.py --dist folder; override with ?assets=<base>).
+// Scopes: "shared" loads at boot and is never released (main characters, NPCs, portraits, common kits); "cached" loads on
+// first use and is kept (hero outfit sheets); "level" loads when a room needs it (painted plates, new kits, cast sheets) and
+// is released when the level changes or decoded memory passes AM.budget. Room needs are read from the room itself
+// (frame ids, characters, painted images, cinematics that play there); rooms reachable within two steps are prefetched.
+const ASSET_BASE=(()=>{let b=null;try{b=new URLSearchParams(location.search).get('assets')}catch(e){}return b??window.S2D_ASSET_BASE??/*@asset_base*/'../../'})();
+const ASSET_INFO={};   // injected by tools/build_prototype.py: path -> [bytes, width, height]
+const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set(),want:new Set(),needCache:new Map(),
+  pinned:false,budget:256e6,missing:new Map(),late:new Set(),level:null,room:null,blockT:0,
+  stats:{requested:0,fetched:0,bytes:0,released:0,peakDecoded:0,errors:0},
+  RANK:{shared:0,cached:1,level:2},
+  key(p){return String(p).replace(/^@asset\:/,'')},
+  url(p){return ASSET_BASE+this.key(p)},
+  entry(p,scope){const k=this.key(p);let e=this.E.get(k);
+    if(!e){const I=ASSET_INFO[k];e={k,scope:scope||'shared',state:'idle',kind:null,img:null,bytes:I?I[0]:0,w:I?I[1]:0,h:I?I[2]:0,dec:0,last:0,
+      slicers:[],clears:[],waits:[],by:null};this.E.set(k,e)}
+    else if(scope&&this.RANK[scope]<this.RANK[e.scope])e.scope=scope;
+    return e},
+  // A persistent <img> whose pixels the manager loads and releases (kits, painted plates, portraits). Same object always.
+  img(p,scope='shared'){const e=this.entry(p,scope);if(!e.img){e.kind='img';e.img=new Image();e.img.decoding='async';this.byImg.set(e.img,e.k)}
+    if(e.scope==='shared')this.request(e);return e.img},
+  // A sliced atlas (loadAtlas): fn(img) cuts frames when pixels arrive, clear() drops them on release. The source image is
+  // not kept after slicing: the frame canvases are what the game draws.
+  slice(p,scope,fn,clear){const e=this.entry(p,scope);const was=e.kind;e.kind='slice';e.slicers.push(fn);if(clear)e.clears.push(clear);
+    // already sliced, or only prefetched into the HTTP cache: fetch again (from cache) and cut
+    if(e.state==='ready'&&(was==='slice'||was==='prefetch'))this.request(e,true);else if(e.scope==='shared'||e.scope==='cached')this.request(e);return e},
+  request(e,force){if(typeof e==='string')e=this.entry(e,'level');e.last=performance.now();
+    if(!force&&(e.state==='ready'||e.state==='loading'||e.state==='queued'||e.state==='error'))return this.done(e);
+    e.state='queued';this.stats.requested++;this.queue.push(e);this.pump();return this.done(e)},
+  done(e){return e.state==='ready'||e.state==='error'?Promise.resolve(e):new Promise(r=>e.waits.push(r))},
+  pump(){while(this.active<this.maxActive&&this.queue.length){
+    // rooms being entered (AM.need) jump the queue; prefetches and boot extras follow
+    let i=this.queue.findIndex(q=>this.need.has(q.k));if(i<0)i=0;const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}},
+  start(e){this.active++;e.state='loading';const im=e.kind==='img'?e.img:new Image();const url=this.url(e.k);
+    const fin=ok=>{this.active--;if(ok){e.w=im.naturalWidth;e.h=im.naturalHeight;this.stats.fetched++;this.stats.bytes+=e.bytes;
+        if(e.kind==='slice'){e.dec=0;for(const fn of e.slicers)fn(im,e);im.onload=im.onerror=null;im.removeAttribute('src')}else e.dec=e.kind==='img'?e.w*e.h*4:0;
+        e.state='ready';this.noteDecoded()}
+      else{e.state='error';this.stats.errors++;if(e.kind==='img')im.removeAttribute('src');this.report(e,url)}
+      const w=e.waits;e.waits=[];w.forEach(r=>r(e));this.pump()};
+    im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>fin(true))};im.onerror=()=>fin(false);im.src=url},
+  release(e){if(this.pinned||e.scope!=='level'||e.state!=='ready')return;
+    if(e.kind==='img')e.img.removeAttribute('src');else for(const c of e.clears)c();
+    e.state='idle';e.dec=0;this.stats.released++},
+  decoded(){let d=0;for(const e of this.E.values())d+=e.dec;return d},
+  noteDecoded(){const d=this.decoded();if(d>this.stats.peakDecoded)this.stats.peakDecoded=d},
+  report(e,url){const where=(this.level||'boot')+(this.room?'/'+this.room:'');if(!this.missing.has(e.k))this.missing.set(e.k,{url,where,scope:e.scope});
+    console.error('[assets] missing '+e.k+' (fetched '+url+', needed by '+where+', scope '+e.scope+'). Check the path, run tools/build_prototype.py, and serve the repo root over HTTP (python -m http.server).')},
+  // Kit frame drawn although no room asked for it: load it now and say so once (the room's needs missed a reference).
+  lateFrame(f,n){const q=KITS_12[f.im-12];if(!q)return;const e=this.E.get(q.a);if(!e||e.state==='ready'||e.state==='loading'||e.state==='queued')return;
+    if(!this.late.has(n)){this.late.add(n);console.warn('[assets] frame '+n+' ('+q.a+') drawn in '+this.level+'/'+this.room+' before it was requested; loading it now')}
+    this.need.add(e.k);this.request(e)},
+  ready(keys){for(const k of keys){const e=this.E.get(k);if(e&&e.state!=='ready'&&e.state!=='error')return false}return true},
+  sharedReady(){for(const e of this.E.values())if(e.scope==='shared'&&e.state!=='ready'&&e.state!=='error')return false;return true},
+  blocking(){return !this.sharedReady()||!this.ready(this.need)},
+  progress(){let a=0,b=0;for(const e of this.E.values()){if(!(e.scope==='shared'||this.need.has(e.k)))continue;const s=e.bytes||1;b+=s;if(e.state==='ready'||e.state==='error')a+=s}return b?a/b:1},
+  // What a room draws: walk its data for kit frame ids, cast characters, painted images, room ids (prefetch) and cinematics.
+  roomNeeds(k){const ck=LEVEL+'|'+k;if(this.needCache.has(ck))return this.needCache.get(ck);
+    const keys=new Set(),rooms=new Set(),seen=new Set(),R=ROOMS[k];
+    const walk=v=>{if(v==null)return;const t=typeof v;
+      if(t==='string'){const f=HENV.frames[v];if(f&&f.im>=12){const q=KITS_12[f.im-12];if(q)keys.add(q.a)}
+        const c=META[v]?._cast;if(c&&LAZY_CASTS[c])keys.add(regCast(c).k);
+        if(v!==k&&ROOMS[v])rooms.add(v);if(CINE[v])walk(CINE[v]);return}
+      if(t!=='object'||seen.has(v))return;seen.add(v);
+      if(v instanceof HTMLImageElement){const q=this.byImg.get(v);if(q)keys.add(q);return}
+      if(v instanceof HTMLCanvasElement)return;
+      if(Array.isArray(v)){for(const x of v)walk(x);return}
+      for(const x in v)walk(v[x])};
+    if(R){walk(R);const L=LEVELS[LEVEL];if(L?.rooms?.[k]?.painting)walk(L.rooms[k].painting);
+      for(const id in CINE)if(CINE[id].room===k)walk(CINE[id])}
+    const out={keys,rooms};this.needCache.set(ck,out);return out},
+  enterLevel(level){this.needCache.clear();if(level!==this.level){this.level=level;this.levelSwitch=true}},
+  enterRoom(k){this.room=k;const N=this.roomNeeds(k);this.need=new Set(N.keys);
+    for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
+    for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}
+    // prefetch: rooms reachable within two steps (exits, doors, scripted moves, cinematic hand-offs)
+    const want=new Set(),seenR=new Set([k]);let ring=[...N.rooms];
+    for(let d=0;d<2&&ring.length;d++){const nx=[];for(const r of ring){if(seenR.has(r))continue;seenR.add(r);const M=this.roomNeeds(r);
+      for(const q of M.keys)if(!this.need.has(q))want.add(q);nx.push(...M.rooms)}ring=nx}
+    this.want=want;for(const q of want){const e=this.E.get(q);if(e&&e.state==='idle')this.request(e)}
+    this.evict()},
+  // Release level assets: everything outside this level's needs after a level change; least recently used beyond budget.
+  evict(){if(this.pinned)return;const keep=q=>this.need.has(q)||this.want.has(q);
+    if(this.levelSwitch){this.levelSwitch=false;for(const e of this.E.values())if(e.scope==='level'&&!keep(e.k))this.release(e)}
+    let d=this.decoded();if(d<=this.budget)return;
+    const c=[...this.E.values()].filter(e=>e.scope==='level'&&e.state==='ready'&&!keep(e.k)).sort((a,b)=>a.last-b.last);
+    for(const e of c){if(d<=this.budget)break;d-=e.dec;this.release(e)}},
+  // Tools and the regression harness: load every asset and never release (deterministic, synchronous room entry).
+  pinAll(){this.pinned=true;for(const c in LAZY_CASTS)ensureCast(c);
+    for(const k in LAZY_SHEETS){const e=this.entry(LAZY_SHEETS[k].src,'cached');if(e.state==='idle'&&!e.slicers.length){e.kind='prefetch';this.request(e)}}
+    for(const e of this.E.values())if(e.state==='idle')this.request(e);
+    return Promise.all([...this.E.values()].map(e=>this.done(e))).then(()=>this.summary())},
+  summary(){const by={};for(const e of this.E.values()){const s=by[e.scope]=by[e.scope]||{count:0,bytes:0,ready:0,decoded:0};s.count++;s.bytes+=e.bytes;
+      if(e.state==='ready'){s.ready++;s.decoded+=e.dec}}
+    return {base:ASSET_BASE,scopes:by,decoded:this.decoded(),peakDecoded:this.stats.peakDecoded,missing:[...this.missing.keys()],late:[...this.late],stats:{...this.stats},level:this.level,room:this.room,need:[...this.need],want:[...this.want]}}};
+window.S2D_ASSETS=AM;
+// Loading screen while the current room's art (or the shared set) is still arriving; the game clock is paused meanwhile.
+function drawLoading(){const W=LW(),H=LH();ctx.save();ctx.fillStyle='#07060a';ctx.fillRect(0,0,W,H);
+  const p=AM.progress(),bw=Math.round(W*.36),bx=Math.round((W-bw)/2),by=Math.round(H*.56);
+  ctx.fillStyle='#d9c9a3';ctx.font='16px Georgia, serif';ctx.textAlign='center';ctx.fillText('Loading…',W/2,by-14);
+  ctx.fillStyle='#2a2430';ctx.fillRect(bx,by,bw,6);ctx.fillStyle='#b89560';ctx.fillRect(bx,by,Math.round(bw*p),6);
+  if(AM.missing.size){ctx.fillStyle='#e0605a';ctx.font='12px monospace';ctx.fillText(AM.missing.size+' asset(s) missing: see the browser console',W/2,by+26)}
+  ctx.restore()}
+// Missing-art badge (shown over gameplay so a broken path is never silent).
+function drawAssetBadge(){if(!AM.missing.size)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.font='12px monospace';ctx.textAlign='left';
+  const s='⚠ '+AM.missing.size+' missing asset(s): '+[...AM.missing.keys()][0].split('/').pop()+(AM.missing.size>1?' …':'')+' (console)';
+  ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(4,4,ctx.measureText(s).width+10,18);ctx.fillStyle='#ff7a70';ctx.fillText(s,9,17);ctx.restore()}
 // "res" atlases (render-scale.md): cells hold res atlas px per logical px. After loading, m.cell/ax/ay are logical (atlas
 // size kept in m.acell) and each frame canvas carries .res, so every 3-argument drawImage of it lands at logical size.
-function loadAtlas(m,src,out={},skip){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs}const ac=m.acell||m.cell;const im=new Image();im.onload=()=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;out[n]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=ac;c.height=ac;if(rs>1)c.res=rs;const g=c.getContext('2d');if(f<0){g.translate(ac,0);g.scale(-1,1)}g.drawImage(im,k*ac,r*ac,ac,ac,0,0,ac,ac);return c})})};im.src=src;return out}
+// A frame is [right-facing canvas, left-facing canvas]. The left-facing copy is cut on first use (most frames never face
+// left), from the right-facing canvas with the same mirror transform as before: identical pixels, about half the memory.
+function mirrorPair(c,e){let f=null;const pair=[c];Object.defineProperty(pair,1,{enumerable:true,get(){if(!f){f=document.createElement('canvas');f.width=c.width;f.height=c.height;if(c.res)f.res=c.res;
+  const g=f.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(c,0,0);if(e&&e.state==='ready')e.dec+=c.width*c.height*4}return f}});return pair}
+function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;AM.slice(src,scope,(im,e)=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;const c=document.createElement('canvas');c.width=aw;c.height=ac;if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);if(e)e.dec+=aw*ac*4;out[n]=mirrorPair(c,e)})},()=>{m.names.forEach(n=>{if(!skip?.has(n))delete out[n]})});return out}
+// Rectangular cells ("cw": cell width in atlas px, tools/build_board_atlas.py): tall actors keep their full height without
+// paying for a square cell. ax is the cell centre, so mirrored frames stay on their anchor.
 // Shared atlases keep their original cast. Illustrated replacement cells use the same
 // logical anchors and are loaded separately so the other cast can keep its own density.
 function loadSharedAtlas(m,base,illustrated){
@@ -132,8 +247,8 @@ const LAZY_SHEETS={
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
   sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
-  if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge]);else SPR[k]=loadAtlas(m,L.src);return}
-  NSH[L.replaces]=loadAtlas(m,L.src);META[L.replaces]=m}
+  if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
+  NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
 function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
@@ -159,12 +274,40 @@ if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
 if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+// Cast atlases cut by tools/build_board_atlas.py (2026-12-04 handoffs). Each actor gets its NSH/META entry at boot (rooms are
+// built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
+// a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
+const LAZY_CASTS={
+  prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.webp',
+  prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.webp',
+  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.webp',
+  haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.webp',
+  haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.webp',
+  haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.webp',
+  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.webp',
+  skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.webp',
+  skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.webp',
+  steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.webp',
+  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.webp'};
+const CASTSET={};
+for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
+  const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
+// A cast's frames are cut on first use and released with its level (AM, scope "level"); rooms that show a cast character
+// request it through their needs, and the meta's "lazy_levels" loads it for the whole level.
+function regCast(k){if(!CASTSET[k].__reg){CASTSET[k].__reg=1;loadAtlas(META[k],LAZY_CASTS[k],CASTSET[k],null,'level')}return AM.entry(LAZY_CASTS[k],'level')}
+function ensureCast(k){return META[k]?AM.request(regCast(k)):Promise.resolve(null)}
+function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;CASTSET[k].__level=(A.lazy_levels||[]).includes(level);if(CASTSET[k].__level)ensureCast(k)}}
 // dialogue portraits (tools/build_portrait_atlas.py from art/sheets/<character>/portraits/; design/rules/cinematics.md)
 const PORT={};
-const PORTIM=new Image();PORTIM.src='@asset:art/atlases/prototype/portraits_atlas.png';
+const PORTIM=AM.img('@asset:art/atlases/prototype/portraits_atlas.png');
 // cinematics: masters content/levels/<level>/cinematics/*.cinematic.json (design/rules/cinematics.md)
 const CINE={};
-{const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
+// enemy construct drone: the approved malfunctioning inspection drone (tools/build_board_atlas.py, art/requests/haven_cast.board_atlas.json)
+// at density 4; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). The legacy 48x64 strip (drone.png) was retired 2026-12-04.
+let DRONE_AX=23,DRONE_AY=34;
+if(META.drone_illustrated){const A=META.drone_illustrated,F=loadAtlas(A,'@asset:art/atlases/prototype/drone_illustrated_atlas.webp');DRONE_AX=A.ax;DRONE_AY=A.ay;
+  const map=['hover0','hover1','hover2','hover3','charge0','charge1','disabled'];
+  const fill=()=>{if(!F.hover0)return setTimeout(fill,50);map.forEach((n,i)=>DSPR[i]=F[n]);DSPR.hit=F.hit0;DSPR.fire=F.fire};fill()}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
 const CHARS={};
@@ -1279,9 +1422,9 @@ const L1DLG={
 };
 const EVX=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');
 const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
-const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=new Image();PIM.src='@asset:art/atlases/prototype/haven_props.png';
+const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=AM.img('@asset:art/atlases/prototype/haven_props.png');
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt frames
-const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',marlowe:'c5',blue_hair_girl:'x2',white_cap_guy:'x4',dreadlocks_guy:'x3',tattoo_guy:'x0',chuck:'chuck',
+const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',white_cap_guy:'x4',tattoo_guy:'x0',chuck:'chuck',
   arkham_merrit:'a0',arkham_nessa:'a1',arkham_venn:'a2',arkham_kit:'a3'};
 // 4-frame NPC sheets (codes a*): idle/talk/walk loops + gesture frames shown at the start of their lines
 const NPCGEST={a0:['gest1','gest2'],a1:['gest0','gest2','gest3'],a2:['gest2','gest1'],a3:['gest1','gest2','gest3']};
@@ -1293,7 +1436,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||null,animName:pr.anim||null,animT:-(pr.anim_phase||0),visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
     composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
@@ -1301,19 +1444,22 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   else if(pr.solid)R.blocks.push({k:ef?'prop':(m.block||'prop'),x:cx-w/2,z:Math.max(0,zf+4-dep),w,d:Math.min(dep,zf+4),h:oldH,prop:P})}
 const paintedImages=new Map();
 function paintedImage(src){
-  if(!paintedImages.has(src)){const image=new Image();image.src=src;paintedImages.set(src,image)}
+  if(!paintedImages.has(src))paintedImages.set(src,AM.img(src,'level'))
   return paintedImages.get(src)
 }
 function roomPainting(config){
   if(!config)return null;
-  return {image:paintedImage(config.image),lighting:!!config.lighting,top:sy(jz(config.top),0),height:jx(config.height),
+  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),
     layers:(config.layers||[]).map(layer=>({...layer,image:paintedImage(layer.image)}))}
 }
 function drawPainting(painting){
   const {image,top,height,layers}=painting;
   if(!image.naturalWidth||layers.some(layer=>!layer.image.naturalWidth))return;
   const scale=height/image.naturalHeight;
-  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);
+  // painted.smooth (opt-in): filter a finely detailed plate (Steamworks glass and lattice) even in camera rooms that draw
+  // sprites nearest-neighbour, so it does not alias when resampled at 1x
+  const sm=ctx.imageSmoothingEnabled;if(painting.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
   for(const layer of layers)if(cond(layer.if)){
     const {image,x,y}=layer;
     ctx.drawImage(image,x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
@@ -2386,6 +2532,7 @@ const L2DLG={
 const L3={};
 const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
+const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
 const L4={};
@@ -2430,6 +2577,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
   else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
+  else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
@@ -2728,51 +2876,74 @@ function updTriggers(){S.atInspect=null;if(S.run)return;for(const tr of room.tri
 // ---------- Haven environment library (haven_env_atlas + facade recipes) ----------
 // Frames are native game size (scale 1). Facade recipes are in engine px, y measured up from the wall base (FT).
 const HENV={"frames":{"haven_band_01":{"x":1371,"y":423,"w":34,"h":23,"role":"band"},"haven_band_02":{"x":557,"y":423,"w":63,"h":48,"role":"band"},"haven_cornice_01":{"x":1299,"y":423,"w":22,"h":25,"role":"cornice"},"haven_cornice_02":{"x":244,"y":423,"w":50,"h":59,"role":"cornice"},"haven_crest_01":{"x":1120,"y":423,"w":84,"h":29,"role":"crest"},"haven_crest_02":{"x":780,"y":423,"w":65,"h":34,"role":"crest"},"haven_door_01":{"x":311,"y":302,"w":105,"h":114,"role":"door"},"haven_door_02":{"x":1097,"y":302,"w":39,"h":96,"role":"door"},"haven_door_03":{"x":418,"y":302,"w":73,"h":114,"role":"door"},"haven_door_04":{"x":856,"y":302,"w":56,"h":104,"role":"door"},"haven_entry_01":{"x":493,"y":302,"w":139,"h":114,"role":"entrance"},"haven_entry_02":{"x":634,"y":302,"w":125,"h":114,"role":"entrance"},"haven_entry_03":{"x":761,"y":302,"w":93,"h":113,"role":"entrance"},"haven_entry_04":{"x":1822,"y":0,"w":88,"h":132,"role":"entrance"},"haven_fixture_01":{"x":847,"y":423,"w":11,"h":34,"role":"wall_fixture"},"haven_fixture_02":{"x":1235,"y":423,"w":13,"h":26,"role":"wall_fixture"},"haven_fixture_03":{"x":1323,"y":423,"w":14,"h":24,"role":"wall_fixture"},"haven_fixture_04":{"x":622,"y":423,"w":21,"h":46,"role":"wall_fixture"},"haven_fixture_05":{"x":1206,"y":423,"w":27,"h":28,"role":"wall_fixture"},"haven_fixture_06":{"x":1339,"y":423,"w":30,"h":24,"role":"wall_fixture"},"haven_floor_01":{"x":920,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_02":{"x":970,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_03":{"x":1020,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_04":{"x":1070,"y":423,"w":48,"h":32,"role":"floor"},"haven_panel_01":{"x":1912,"y":0,"w":116,"h":119,"role":"ground_wall"},"haven_panel_02":{"x":0,"y":302,"w":104,"h":119,"role":"ground_wall"},"haven_panel_03":{"x":106,"y":302,"w":88,"h":119,"role":"ground_wall"},"haven_pilaster_01":{"x":1595,"y":0,"w":26,"h":169,"role":"pilaster","sl":[24,69]},"haven_pilaster_02":{"x":1558,"y":0,"w":35,"h":171,"role":"pilaster","sl":[43,66]},"haven_pilaster_03":{"x":1502,"y":0,"w":54,"h":172,"role":"pilaster","sl":[34,72]},"haven_plant_01":{"x":296,"y":423,"w":100,"h":54,"role":"prop"},"haven_plant_02":{"x":505,"y":423,"w":50,"h":50,"role":"prop"},"haven_plant_03":{"x":1623,"y":0,"w":141,"h":168,"role":"prop"},"haven_plant_04":{"x":1322,"y":0,"w":178,"h":176,"role":"prop"},"haven_plant_05":{"x":220,"y":423,"w":22,"h":62,"role":"prop"},"haven_plinth_01":{"x":860,"y":423,"w":58,"h":34,"role":"plinth"},"haven_shopwin_01":{"x":196,"y":302,"w":113,"h":118,"role":"ground_window"},"haven_shopwin_02":{"x":1138,"y":302,"w":142,"h":96,"role":"storefront"},"haven_shopwin_03":{"x":1282,"y":302,"w":146,"h":96,"role":"storefront"},"haven_sky_01":{"x":0,"y":0,"w":1320,"h":300,"role":"sky"},"haven_street_01":{"x":673,"y":423,"w":61,"h":42,"role":"prop"},"haven_street_02":{"x":1766,"y":0,"w":54,"h":150,"role":"prop"},"haven_street_03":{"x":1250,"y":423,"w":47,"h":26,"role":"prop"},"haven_street_04":{"x":736,"y":423,"w":42,"h":36,"role":"prop"},"haven_street_05":{"x":645,"y":423,"w":26,"h":44,"role":"prop"},"haven_tech_01":{"x":398,"y":423,"w":57,"h":54,"role":"prop"},"haven_tech_02":{"x":1719,"y":302,"w":52,"h":82,"role":"prop"},"haven_tech_03":{"x":143,"y":423,"w":35,"h":74,"role":"prop"},"haven_tech_04":{"x":1643,"y":302,"w":74,"h":88,"role":"prop"},"haven_tech_05":{"x":1908,"y":302,"w":94,"h":80,"role":"prop"},"haven_wall_01":{"x":49,"y":423,"w":92,"h":76,"role":"wall_fill"},"haven_wall_02":{"x":1430,"y":302,"w":128,"h":96,"role":"wall_fill"},"haven_wall_03":{"x":457,"y":423,"w":46,"h":53,"role":"wall_fill"},"haven_window_01":{"x":914,"y":302,"w":82,"h":102,"role":"window"},"haven_window_02":{"x":998,"y":302,"w":97,"h":97,"role":"window"},"haven_window_03":{"x":1773,"y":302,"w":66,"h":82,"role":"window"},"haven_window_04":{"x":1841,"y":302,"w":65,"h":81,"role":"window"},"haven_window_05":{"x":1560,"y":302,"w":81,"h":92,"role":"window"},"haven_window_06":{"x":0,"y":423,"w":47,"h":77,"role":"window"},"haven_window_07":{"x":180,"y":423,"w":38,"h":71,"role":"window"}},"types":{"residential_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_01","haven_panel_02","haven_panel_01","haven_shopwin_01","haven_panel_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_01","haven_window_01","haven_window_02"],"pilaster":"haven_pilaster_02","cornice":"haven_cornice_01","crest":"haven_crest_01"},"residential_cream_b":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_02",{"gap":20},"haven_door_01",{"gap":20},"haven_shopwin_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":6,"upper_cycle":["haven_window_05","haven_window_04","haven_window_05","haven_window_03"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"civic_tan":{"family":"civic","wall":"haven_wall_02","ground_wall":"haven_wall_03","plinth":null,"ground_h":132,"ground_cycle":["haven_door_04",{"gap":40}],"module_gap":0,"band":"haven_band_02","upper_h":100,"bay":96,"margin":6,"sill":10,"upper_cycle":["haven_window_06","haven_window_07"],"pilaster":"haven_pilaster_03","cornice":"haven_cornice_02","crest":"haven_crest_02"}},"facades":{"haven_facade_01":{"room":"residential_street","buildings":[{"type":"residential_cream","x":-72,"w":584,"floors":1,"seed":0,"crest_x":264,"fixtures":[{"f":"haven_fixture_02","x":346,"y":40},{"f":"haven_fixture_04","x":474,"y":150}]},{"type":"civic_tan","x":512,"w":392,"floors":1,"seed":0,"anchors":[{"f":"haven_entry_04","x":708}],"fixtures":[{"f":"haven_fixture_01","x":556,"y":82},{"f":"haven_fixture_01","x":860,"y":82},{"f":"haven_fixture_06","x":892,"y":118}]},{"type":"residential_cream_b","x":968,"w":488,"floors":1,"seed":1,"fixtures":[{"f":"haven_fixture_03","x":1222,"y":48}]},{"type":"residential_cream","x":1456,"w":320,"floors":0,"seed":2,"ground_cycle":["haven_panel_01","haven_entry_03","haven_panel_01"],"roof":[{"f":"haven_plant_01","x":1530},{"f":"haven_plant_05","x":1616},{"f":"haven_plant_01","x":1702}]}],"decor":[{"f":"haven_plant_04","x":936,"dy":4},{"f":"haven_street_02","x":1828,"dy":2},{"f":"haven_street_02","x":508,"dy":2}]}},"floors":{"haven_floor_01":{"variants":["haven_floor_01","haven_floor_02","haven_floor_03","haven_floor_04"],"back_shadow":22}}};
-const HIM=new Image();HIM.src='@asset:art/atlases/prototype/haven_env_atlas.png';
-const KIM=new Image();KIM.src='@asset:art/atlases/prototype/haven_kit_atlas.png';
+const HIM=AM.img('@asset:art/atlases/prototype/haven_env_atlas.png');
+const KIM=AM.img('@asset:art/atlases/prototype/haven_kit_atlas.png');
 // haven_kit_atlas: Diner & Market kit (market storefronts, awnings, signage, stalls, diner fixtures). Same native scale as haven_env_atlas.
 const HKIT={"frames":{"haven_mktfront_01":{"x":0,"y":0,"w":116,"h":132,"role":"storefront","im":1},"haven_mktfront_02":{"x":118,"y":0,"w":115,"h":132,"role":"storefront","im":1},"haven_mktfront_03":{"x":235,"y":0,"w":111,"h":132,"role":"storefront","im":1},"haven_mktfront_04":{"x":348,"y":0,"w":105,"h":132,"role":"storefront","im":1},"haven_mktfront_05":{"x":455,"y":0,"w":157,"h":132,"role":"storefront","im":1},"haven_mktfront_06":{"x":614,"y":0,"w":98,"h":132,"role":"storefront","im":1},"haven_mktpier_01":{"x":714,"y":0,"w":34,"h":132,"role":"pier","im":1},"haven_mktpier_02":{"x":750,"y":0,"w":26,"h":132,"role":"pier","im":1},"haven_bannerpole_01":{"x":778,"y":0,"w":51,"h":132,"role":"prop","im":1},"haven_lamp_01":{"x":831,"y":0,"w":30,"h":128,"role":"prop","im":1},"haven_shopfront_04":{"x":863,"y":0,"w":158,"h":120,"role":"storefront","im":1},"haven_shoppanel_01":{"x":1023,"y":0,"w":116,"h":119,"role":"ground_wall","im":1},"haven_shoppanel_02":{"x":1141,"y":0,"w":104,"h":119,"role":"ground_wall","im":1},"haven_shopfront_03":{"x":1247,"y":0,"w":113,"h":118,"role":"storefront","im":1},"haven_shopdoor_01":{"x":1362,"y":0,"w":105,"h":114,"role":"door","im":1},"haven_shopdoor_02":{"x":1469,"y":0,"w":151,"h":114,"role":"door","im":1},"haven_shopdoor_03":{"x":1622,"y":0,"w":102,"h":114,"role":"door","im":1},"haven_shopfront_01":{"x":1726,"y":0,"w":169,"h":106,"role":"storefront","im":1},"haven_shopfront_02":{"x":0,"y":134,"w":186,"h":106,"role":"storefront","im":1},"haven_stall_01":{"x":188,"y":134,"w":186,"h":104,"role":"prop","im":1},"haven_stall_02":{"x":376,"y":134,"w":141,"h":104,"role":"prop","im":1},"haven_stall_03":{"x":519,"y":134,"w":143,"h":104,"role":"prop","im":1},"haven_stall_04":{"x":664,"y":134,"w":142,"h":104,"role":"prop","im":1},"haven_diner_fridge_01":{"x":808,"y":134,"w":98,"h":102,"role":"prop","im":1},"haven_umbrella_01":{"x":908,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_umbrella_02":{"x":975,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_diner_pass_01":{"x":1042,"y":134,"w":169,"h":84,"role":"wall","im":1},"haven_kiosk_02":{"x":1213,"y":134,"w":90,"h":78,"role":"prop","im":1},"haven_board_01":{"x":1305,"y":134,"w":44,"h":78,"role":"prop","im":1},"haven_kiosk_01":{"x":1351,"y":134,"w":102,"h":76,"role":"prop","im":1},"haven_diner_jukebox_01":{"x":1455,"y":134,"w":58,"h":76,"role":"prop","im":1},"haven_kiosk_03":{"x":1515,"y":134,"w":127,"h":69,"role":"prop","im":1},"haven_canopy_03":{"x":1644,"y":134,"w":86,"h":58,"role":"canopy","im":1},"haven_canopy_01":{"x":1732,"y":134,"w":152,"h":57,"role":"canopy","im":1},"haven_canopy_02":{"x":1886,"y":134,"w":107,"h":54,"role":"canopy","im":1},"haven_awning_05":{"x":0,"y":242,"w":67,"h":53,"role":"awning","im":1},"haven_awning_06":{"x":69,"y":242,"w":66,"h":53,"role":"awning","im":1},"haven_mktwall_01":{"x":137,"y":242,"w":53,"h":52,"role":"wall_fill","im":1},"haven_mktwall_02":{"x":192,"y":242,"w":30,"h":52,"role":"wall_fill","im":1},"haven_awning_03":{"x":224,"y":242,"w":87,"h":51,"role":"awning","im":1},"haven_awning_04":{"x":313,"y":242,"w":77,"h":51,"role":"awning","im":1},"haven_awning_01":{"x":392,"y":242,"w":115,"h":48,"role":"awning","im":1},"haven_awning_02":{"x":509,"y":242,"w":112,"h":48,"role":"awning","im":1},"haven_banner_01":{"x":623,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_03":{"x":650,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_04":{"x":677,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_05":{"x":704,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_06":{"x":731,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_diner_neon_02":{"x":758,"y":242,"w":44,"h":46,"role":"neon","im":1},"haven_holo_01":{"x":804,"y":242,"w":41,"h":44,"role":"sign","im":1},"haven_planter_01":{"x":847,"y":242,"w":60,"h":44,"role":"prop","im":1},"haven_planter_02":{"x":909,"y":242,"w":64,"h":44,"role":"prop","im":1},"haven_diner_neon_04":{"x":975,"y":242,"w":61,"h":44,"role":"neon","im":1},"haven_diner_cart_01":{"x":1038,"y":242,"w":56,"h":44,"role":"prop","im":1},"haven_sign_01":{"x":1096,"y":242,"w":56,"h":43,"role":"sign","im":1},"haven_crates_01":{"x":1154,"y":242,"w":70,"h":42,"role":"prop","im":1},"haven_transom_01":{"x":1226,"y":242,"w":118,"h":41,"role":"transom","im":1},"haven_transom_02":{"x":1346,"y":242,"w":107,"h":41,"role":"transom","im":1},"haven_transom_03":{"x":1455,"y":242,"w":119,"h":41,"role":"transom","im":1},"haven_diner_neon_01":{"x":1576,"y":242,"w":48,"h":40,"role":"neon","im":1},"haven_diner_stove_01":{"x":1626,"y":242,"w":54,"h":40,"role":"prop","im":1},"haven_banner_02":{"x":1682,"y":242,"w":26,"h":39,"role":"sign","im":1},"haven_diner_pastry_01":{"x":1710,"y":242,"w":65,"h":38,"role":"counter_item","im":1},"haven_aframe_01":{"x":1777,"y":242,"w":9,"h":34,"role":"prop","im":1},"haven_diner_neon_03":{"x":1788,"y":242,"w":48,"h":34,"role":"neon","im":1},"haven_dinerfloor_01":{"x":1838,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_dinerfloor_02":{"x":1888,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_trim_03":{"x":1938,"y":242,"w":72,"h":31,"role":"trim","im":1},"haven_trim_04":{"x":0,"y":297,"w":82,"h":31,"role":"trim","im":1},"haven_trim_05":{"x":84,"y":297,"w":151,"h":31,"role":"trim","im":1},"haven_bench_01":{"x":237,"y":297,"w":60,"h":30,"role":"prop","im":1},"haven_chair_01":{"x":299,"y":297,"w":18,"h":30,"role":"prop","im":1},"haven_chair_02":{"x":319,"y":297,"w":17,"h":30,"role":"prop","im":1},"haven_lantern_01":{"x":338,"y":297,"w":22,"h":30,"role":"prop","im":1},"haven_diner_coffee_01":{"x":362,"y":297,"w":30,"h":30,"role":"counter_item","im":1},"haven_diner_clock_01":{"x":394,"y":297,"w":44,"h":30,"role":"wall","im":1},"haven_trim_02":{"x":440,"y":297,"w":84,"h":29,"role":"trim","im":1},"haven_diner_espresso_01":{"x":526,"y":297,"w":35,"h":28,"role":"counter_item","im":1},"haven_diner_pies_01":{"x":563,"y":297,"w":38,"h":28,"role":"counter_item","im":1},"haven_cafetable_01":{"x":603,"y":297,"w":22,"h":26,"role":"prop","im":1},"haven_diner_register_01":{"x":627,"y":297,"w":29,"h":26,"role":"counter_item","im":1},"haven_diner_shake_01":{"x":658,"y":297,"w":27,"h":24,"role":"counter_item","im":1},"haven_bunting_01":{"x":687,"y":297,"w":91,"h":22,"role":"sign","im":1},"haven_diner_warmer_01":{"x":780,"y":297,"w":31,"h":22,"role":"counter_item","im":1},"haven_trim_01":{"x":813,"y":297,"w":168,"h":21,"role":"trim","im":1},"haven_diner_blender_01":{"x":983,"y":297,"w":13,"h":20,"role":"counter_item","im":1},"haven_diner_straws_01":{"x":998,"y":297,"w":7,"h":14,"role":"counter_item","im":1},"haven_diner_sauce_01":{"x":1007,"y":297,"w":13,"h":13,"role":"counter_item","im":1},"haven_diner_cruet_01":{"x":1022,"y":297,"w":15,"h":13,"role":"counter_item","im":1},"haven_diner_napkin_01":{"x":1039,"y":297,"w":12,"h":12,"role":"counter_item","im":1},"haven_diner_bread_01":{"x":1053,"y":297,"w":15,"h":12,"role":"counter_item","im":1},"haven_diner_mug_01":{"x":1070,"y":297,"w":9,"h":8,"role":"counter_item","im":1},"haven_diner_counter_01":{"x":0,"y":330,"w":440,"h":94,"role":"prop","im":1}},"types":{"commercial_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":[],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_05","haven_window_01","haven_window_04"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"market_graphite":{"family":"tech","wall":"haven_mktwall_01","plinth":null,"ground_h":132,"ground_cycle":[],"module_gap":0,"band":null,"upper_h":0,"bay":96,"margin":0,"sill":0,"upper_cycle":[],"pilaster":"haven_pilaster_01","cornice":"haven_trim_05","crest":"haven_trim_02"}},"facades":{"haven_facade_02":{"room":"market_row","buildings":[{"type":"commercial_cream","x":-40,"w":772,"floors":1,"seed":0,"anchors":[{"f":"haven_shopfront_02","x":69},{"f":"haven_shopdoor_01","x":222},{"f":"haven_shopfront_01","x":367},{"f":"haven_shoppanel_02","x":510},{"f":"haven_shopdoor_03","x":619}],"fixtures":[{"f":"haven_awning_03","x":25,"y":86},{"f":"haven_awning_03","x":112,"y":86},{"f":"haven_canopy_01","x":222,"y":104},{"f":"haven_awning_05","x":333,"y":86},{"f":"haven_awning_05","x":401,"y":86},{"f":"haven_sign_01","x":69,"y":126},{"f":"haven_banner_02","x":553,"y":62},{"f":"haven_canopy_02","x":619,"y":104},{"f":"haven_fixture_04","x":560,"y":150}]},{"type":"market_graphite","x":732,"w":593,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":749},{"f":"haven_mktfront_01","x":824},{"f":"haven_mktpier_02","x":895},{"f":"haven_mktfront_02","x":965},{"f":"haven_mktpier_02","x":1036},{"f":"haven_mktfront_03","x":1104},{"f":"haven_mktpier_02","x":1173},{"f":"haven_mktfront_04","x":1238},{"f":"haven_mktpier_01","x":1308}],"fixtures":[{"f":"haven_banner_01","x":895,"y":66},{"f":"haven_banner_04","x":1036,"y":66},{"f":"haven_banner_06","x":1173,"y":66}],"roof":[{"f":"haven_bunting_01","x":780},{"f":"haven_bunting_01","x":872},{"f":"haven_bunting_01","x":964},{"f":"haven_bunting_01","x":1056},{"f":"haven_bunting_01","x":1148},{"f":"haven_bunting_01","x":1240}]},{"type":"commercial_cream","x":1325,"w":591,"floors":2,"seed":1,"anchors":[{"f":"haven_shopfront_04","x":1431},{"f":"haven_shopdoor_02","x":1595},{"f":"haven_shopfront_03","x":1737},{"f":"haven_shoppanel_01","x":1858}],"fixtures":[{"f":"haven_awning_04","x":1392,"y":98},{"f":"haven_awning_04","x":1470,"y":98},{"f":"haven_canopy_03","x":1595,"y":100},{"f":"haven_awning_06","x":1737,"y":98},{"f":"haven_holo_01","x":1737,"y":134},{"f":"haven_fixture_02","x":1503,"y":40},{"f":"haven_fixture_02","x":1687,"y":40}],"crest_x":1595},{"type":"market_graphite","x":1918,"w":490,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":1935},{"f":"haven_mktfront_05","x":2030},{"f":"haven_mktpier_02","x":2122},{"f":"haven_mktfront_06","x":2184},{"f":"haven_mktpier_02","x":2246},{"f":"haven_mktfront_02","x":2316},{"f":"haven_mktpier_01","x":2391}],"fixtures":[{"f":"haven_banner_06","x":2122,"y":66},{"f":"haven_banner_05","x":2246,"y":66}],"roof":[{"f":"haven_planter_02","x":1960},{"f":"haven_planter_02","x":2080},{"f":"haven_planter_02","x":2200},{"f":"haven_planter_02","x":2320}]}],"decor":[{"f":"haven_street_02","x":742,"dy":2},{"f":"haven_bannerpole_01","x":1334,"dy":2},{"f":"haven_street_02","x":1922,"dy":2},{"f":"haven_umbrella_02","x":965,"dy":4},{"f":"haven_chair_01","x":935,"dy":8},{"f":"haven_chair_02","x":995,"dy":8},{"f":"haven_planter_01","x":306,"dy":4},{"f":"haven_board_01","x":1699,"dy":3},{"f":"haven_street_05","x":1168,"dy":4},{"f":"haven_planter_02","x":2290,"dy":4}]},"haven_diner_interior_01":{"room":"diner","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_jukebox_01","x":64,"dy":6},{"f":"haven_diner_cart_01","x":742,"dy":6}]},"haven_diner_interior_02":{"room":"diner (level2_breakfast)","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_cart_01","x":742,"dy":6}]}},"floors":{"haven_dinerfloor_01":{"variants":["haven_dinerfloor_01"],"back_shadow":18}}};
 for(const k of ['frames','types','facades','floors'])Object.assign(HENV[k],HKIT[k]);
 // interior_kit_atlas: residential interiors + furniture + electronics + belongings (Alex bedroom handoff), native scale, im:2
 const HINT={};
-const BIM=new Image();BIM.src='@asset:art/atlases/prototype/interior_kit_atlas.png';
+const BIM=AM.img('@asset:art/atlases/prototype/interior_kit_atlas.png');
 Object.assign(HENV.frames,HINT.frames||{});
 // level4_kit_atlas: Level 4 handoff library (Darcy's room, hallway, fire escape, dumpster states, night alley, skate obstacles), native scale, im:3
 const HL4={};
-const LIM=new Image();LIM.src='@asset:art/atlases/prototype/level4_kit_atlas.png';
+const LIM=AM.img('@asset:art/atlases/prototype/level4_kit_atlas.png');
 Object.assign(HENV.frames,HL4.frames||{});
 // level5_kit_atlas: Level 5 handoff library (air-train, station, campus, murals, clinic, medical equipment, drones), native scale, im:4
 const HL5={};
-const L5IM=new Image();L5IM.src='@asset:art/atlases/prototype/level5_kit_atlas.png';
+const L5IM=AM.img('@asset:art/atlases/prototype/level5_kit_atlas.png');
 Object.assign(HENV.frames,HL5.frames||{});
 // level5_fx_atlas: Beyond hallucination pools (frames carry "pool": shared|evan|alex, "kind", "blend"), im:5. Cosmetic only.
 const HL5FX={};
-const L5FX=new Image();L5FX.src='@asset:art/atlases/prototype/level5_fx_atlas.png';
+const L5FX=AM.img('@asset:art/atlases/prototype/level5_fx_atlas.png');
 Object.assign(HENV.frames,HL5FX.frames||{});
 // haven_dock_kit_atlas: Rose / Blue Rose interlude library (lower-district dock kit, Blue Rose exterior, atmosphere with soft alpha, burner phone), im:6
 const HDK={};
-const DKIM=new Image();DKIM.src='@asset:art/atlases/prototype/haven_dock_kit_atlas.png';
+const DKIM=AM.img('@asset:art/atlases/prototype/haven_dock_kit_atlas.png');
 Object.assign(HENV.frames,HDK.frames||{});
 const HREC={};
-const RECIM=new Image();RECIM.src='@asset:art/atlases/prototype/level6_records_atlas.png';
+const RECIM=AM.img('@asset:art/atlases/prototype/level6_records_atlas.png');
 Object.assign(HENV.frames,HREC.frames||{});
 // hospital_escape_kit_atlas (im:8) / machine_room_kit_atlas (im:9): tools/cut_escape_scenes.py (2026-12-01 handoff). Actor-free painted
 // plates at hero scale (kit-room background entries), aligned state overlays ("place" in their plate) and separate props.
 const HHE={};
-const HEIM=new Image();HEIM.src='@asset:art/atlases/prototype/hospital_escape_kit_atlas.png';
+const HEIM=AM.img('@asset:art/atlases/prototype/hospital_escape_kit_atlas.png');
 Object.assign(HENV.frames,HHE.frames||{});
 const HMR={};
-const MRIM=new Image();MRIM.src='@asset:art/atlases/prototype/machine_room_kit_atlas.png';
+const MRIM=AM.img('@asset:art/atlases/prototype/machine_room_kit_atlas.png');
 Object.assign(HENV.frames,HMR.frames||{});
 // fog_atlas (im:10): generated by tools/fog.py atlas from art/requests/fog_atlas.json. Tileable fog banks, ribbons and
 // whole-screen sheets for room "fog" layers (design/rules/room-fog.md).
 const HFOG={};
-const FOGIM=new Image();FOGIM.src='@asset:art/atlases/prototype/fog_atlas.png';
+const FOGIM=AM.img('@asset:art/atlases/prototype/fog_atlas.png');
 Object.assign(HENV.frames,HFOG.frames||{});
-const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete;
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM];
-const HF=n=>HENV.frames[n];
-function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh)}
+// 2026-12-04 handoff kits (tools/build_board_atlas.py; frames carry "res" = atlas px per logical px, see hPart).
+// alex_bedroom_hd (im:11) overrides the interior_kit pixel-board frames with the same ids.
+const HBHD={};
+const BHDIM=AM.img('@asset:art/atlases/prototype/alex_bedroom_hd_atlas.webp');
+Object.assign(HENV.frames,HBHD.frames||{});
+const KITS_12=[];  // later kits (im 12+) register here, in im order: {k, im}
+// haven_street_kit (im:12): stalls, carts, signage, posters, stickers, street furniture, planters, infrastructure, clutter
+const HHV={};
+{const im=AM.img('@asset:art/atlases/prototype/haven_street_kit_atlas.webp','level');KITS_12.push({k:'haven_street_kit',im,a:AM.byImg.get(im)})}
+Object.assign(HENV.frames,HHV.frames||{});
+// skyrail_plates (im:13: carriage + day/night panoramas), skyrail_kit (im:14: air traffic, parallax, doors, carriage props),
+// steamworks_kit (im:15: arms, constructs, machinery, crane and conveyor parts, railing modules), steamworks_fx (im:16: steam,
+// sparks, molten metal, Aether current). tools/build_board_atlas.py; haven_skyrail / haven_steamworks manifests.
+const HSKP={};const HSKK={};const HSTK={};const HSTF={};
+for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.webp'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.webp'],
+  ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.webp'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
+// environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
+// caches are only baked then, so a room never caches missing art.
+const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
+const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
+const HF=n=>{const f=HENV.frames[n];if(f&&f.im>=12&&!AM.pinned&&KITS_12[f.im-12]?.im.naturalWidth===0)AM.lateFrame(f,n);return f};
+function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;const r=f.res||1;
+  if(r===1)return g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh);
+  // high-density kit frame: source rect in atlas px, destination in logical px; resampled smoothly unless it lands 1:1
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.drawImage(ENVIMG()[f.im||0],f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
 function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
 // 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
@@ -2978,7 +3149,7 @@ function roomMotion(r){const bg=r.background||[];if(!bg.some(e=>e&&e.motion))ret
     const L={i:layers.length,id:m.id||e.sprite||('layer_'+layers.length),sprite:e.sprite&&!e.placeholder?e.sprite:null,ph_spec:e.placeholder||null,
       size:e.size?{w:Math.max(1,Math.round(jx(e.size.w))),h:Math.max(1,Math.round(jx(e.size.h)))}:null,
       x0:jx(ps.x),yb:FT+jz(ps.y),tf:m.travel_factor??1,cf:m.camera_factor||0,cfy:m.camera_factor_y||0,vx:(v.x||0)*K,vy:(v.y||0)*K,
-      rx:m.repeat_x!==false,ry:!!m.repeat_y,gap:jx(m.gap||0),ph0:jx(m.initial_phase||0),mask:m.mask||null,alpha:m.alpha??1};
+      rx:m.repeat_x!==false,ry:!!m.repeat_y,gap:jx(m.gap||0),ph0:jx(m.initial_phase||0),mask:m.mask||null,alpha:m.alpha??1,tint:m.tint==='night'?(bm.night||{color:'#18234a',amount:.62}):(m.tint||null)};
     layers.push(L);order.push({layer:L})}
   order.push({seg});
   return{speed:jx(bm.speed||0),dialogue:bm.in_dialogue==='pause'?'pause':'move',masks,layers,order,
@@ -3025,18 +3196,31 @@ function updMotion(dt){const M=room&&room.motion;if(!M)return;if(MOT.rk!==rk)mot
     if(dm&&L.rx)ph=pmod(ph,Math.max(1,Math.round(dm.w+L.gap)));if(dm&&L.ry)py=pmod(py,dm.h);MOT.ph[L.i]=ph;MOT.py[L.i]=py}}
 function setSceneSpeed(v){if(!room||!room.motion)return;if(MOT.rk!==rk)motionReset();const o=typeof v==='number'?{target:v}:v||{},to=jx(+o.target||0),dur=+o.duration||0;
   MOT.tw=dur>0&&isFinite(dur)?{from:MOT.speed,to,dur,t:0,ease:o.ease==='linear'?'linear':'smooth'}:null;if(!MOT.tw)MOT.speed=to}
+const TINTC={};
+function tintedFrame(n,T){const k=n+'|'+JSON.stringify(T);if(TINTC[k])return TINTC[k];const f=HF(n);if(!f)return null;const r=f.res||1,w=Math.round(f.w*r),h=Math.round(f.h*r);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(ENVIMG()[f.im||0],f.x,f.y,w,h,0,0,w,h);
+  const d=g.getImageData(0,0,w,h),a=d.data,col=T.color||'#18234a',tr=parseInt(col.slice(1,3),16),tg=parseInt(col.slice(3,5),16),tb=parseInt(col.slice(5,7),16),am=T.amount??.62,keep=T.keep_emissive!==false;
+  for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const R=a[i],G=a[i+1],B=a[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),sat=mx?(mx-mn)/mx:0;
+    // emissive: bright and saturated cyan/teal (Aether) or warm (lamps, windows)
+    const em=keep?Math.max(0,Math.min(1,(mx/255-.62)*3))*Math.max(0,Math.min(1,(sat-.35)*3))*((B>R&&G>R)||(R>B&&G>B*1.1)?1:0):0,k=am*(1-em);
+    const lum=(R*.3+G*.59+B*.11)/255;a[i]=R*(1-k)+tr*lum*k*1.6;a[i+1]=G*(1-k)+tg*lum*k*1.6;a[i+2]=B*(1-k)+tb*lum*k*1.6}
+  g.putImageData(d,0,0);c.res=r;return TINTC[k]=c}
 function paintLayer(L,cx,cy){const dm=layerDim(L);if(!dm)return;const M=room.motion,rects=(L.mask&&M.masks[L.mask])||[{x:0,y:0,w:Math.max(RW(),W),h:H}];if(!rects.length)return;
   let bx0=1e9,bx1=-1e9,by0=1e9,by1=-1e9;for(const q of rects){bx0=Math.min(bx0,q.x);bx1=Math.max(bx1,q.x+q.w);by0=Math.min(by0,q.y);by1=Math.max(by1,q.y+q.h)}
   const per=Math.max(1,Math.round(dm.w+L.gap));let ox=L.x0-MOT.ph[L.i]+cx*L.cf,oy=L.yb-dm.h+MOT.py[L.i]+cy*L.cfy;
   if(L.rx)ox=bx0+pmod(ox-bx0,per)-per;if(L.ry)oy=by0+pmod(oy-by0,dm.h)-dm.h;ox=Math.round(ox);oy=Math.round(oy);
-  const im=L.ph_spec?phImg(L.ph_spec,dm.w,dm.h):null;if(!im&&!ENVOK())return;
+  const im=L.ph_spec?phImg(L.ph_spec,dm.w,dm.h):L.tint&&ENVOK()?tintedFrame(L.sprite,L.tint):null;if(!im&&!ENVOK())return;
   ctx.save();ctx.beginPath();for(const q of rects)ctx.rect(q.x,q.y,q.w,q.h);ctx.clip();if(L.alpha!==1)ctx.globalAlpha=L.alpha;
-  for(let y=oy;L.ry?y<by1:y===oy;y+=dm.h)for(let x=ox;L.rx?x<bx1:x===ox;x+=per){if(x+dm.w<=bx0)continue;if(im)ctx.drawImage(im,x,y);else hBlit(ctx,L.sprite,x,y)}
+  for(let y=oy;L.ry?y<by1:y===oy;y+=dm.h)for(let x=ox;L.rx?x<bx1:x===ox;x+=per){if(x+dm.w<=bx0)continue;if(im)ctx.drawImage(im,x,y,dm.w,dm.h);else hBlit(ctx,L.sprite,x,y)}
   ctx.restore()}
 function drawMotion(){const M=room.motion;if(MOT.rk!==rk)motionReset();
   const left=(V.vx-V.ox)/V.zoom,top=(V.vy-V.oy)/V.zoom,cx=left+V.vw/V.zoom/2-M.ax,cy=M.ay==null?0:top+V.vh/V.zoom/2-M.ay; // camera displacement from the anchor, read from the actual transform
   M.order.forEach((o,i)=>{if(!i)return;if(o.layer)return paintLayer(o.layer,cx,cy);if(!o.seg.length&&i<M.order.length-1)return;
-    const ck=LEVEL+rk+':'+i;let c=MSEG[ck];if(!c){c=kitBg(room,{list:o.seg,last:i===M.order.length-1});if(!c)return;if(ENVOK())MSEG[ck]=c}ctx.drawImage(c,0,0)})}
+    const ck=LEVEL+rk+':'+i;let c=MSEG[ck];if(!c){c=kitBg(room,{list:o.seg,last:i===M.order.length-1});if(!c)return;if(ENVOK())MSEG[ck]=c}ctx.drawImage(c,0,0);drawDirectBg(o.seg)})}
+// "direct" background entries (high-density plates such as the Skyrail carriage): bottom-left at pos, drawn every frame
+function drawDirectBg(list){if(!ENVOK())return;for(const e of list||[]){if(!e.direct)continue;const f=HF(e.sprite);if(!f)continue;
+  const x0=Math.round(jx(e.pos.x)),yb=Math.round(FT+jz(e.pos.y)),a=e.alpha??1;if(a<1){ctx.save();ctx.globalAlpha=a}
+  if(e.repeat_x){const x1=Math.round(e.to_x!=null?jx(e.to_x):room.w);for(let x=x0;x<x1;x+=f.w)hPart(ctx,e.sprite,0,0,Math.min(f.w,x1-x),f.h,x,yb-f.h)}else hBlit(ctx,e.sprite,x0,yb-f.h);if(a<1)ctx.restore()}}
 
 // ---------- room fog (rules: design/rules/room-fog.md) ----------
 // Opt-in per room ("fog": {layers, veil}). Each layer tiles one fog frame across the whole visible view and drifts:
@@ -3109,7 +3293,7 @@ function drawEntSprite(e,a){const f=HF(e.sprite);if(!f||!ENVOK())return false;co
   else{const sc=V.vh/H*1.7*e.scale;w=f.w*sc;h=f.h*sc;x=(e.edge==='right'?V.vx+V.vw-w*.75:V.vx-w*.25)+e.dx*V.vh/H;y=V.vy+V.vh*(.25+e.at*.5)-h/2}
   ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation=f.blend==='screen'?'screen':f.blend==='lighter'?'lighter':'source-over';ctx.imageSmoothingEnabled=false;
   const bob=Math.sin(t*.7*PACC.motion+e.seed)*2*V.vh/H;if(e.space==='edge'&&e.edge==='right'){ctx.translate(Math.round(x+w),0);ctx.scale(-1,1);x=0}
-  ctx.drawImage(img,f.x,f.y,f.w,f.h,Math.round(x),Math.round(y+bob),Math.round(w),Math.round(h));ctx.restore();return true}
+  const r_=f.res||1;if(r_>1)ctx.imageSmoothingEnabled=true;ctx.drawImage(img,f.x,f.y,f.w*r_,f.h*r_,Math.round(x),Math.round(y+bob),Math.round(w),Math.round(h));ctx.restore();return true}
 function pcEnv(e){const a=e.attack>0?Math.min(1,e.t/e.attack):1;let v=a*a*(3-2*a);
   if(e.life!=null&&e.t>e.life-e.release)v=Math.min(v,Math.max(0,(e.life-e.t)/Math.max(.001,e.release)));
   if(e.rel!=null)v=Math.min(v,Math.max(0,1-(e.t-e.rel)/Math.max(.001,e.release)));
@@ -3237,13 +3421,19 @@ function drawDayBg(k){const R=ROOMS[k],d=R.d,w=RW2(R),c=document.createElement('
   return c}
 const skyCache={};
 // prop sprite states: first matching {"if": condition} or {"light": source id} wins, else the base sprite
-function propSprite(P){for(const st of P.states||[]){if(st.light?room.lightCfg&&room.lightCfg.sources.some(L=>L.id===st.light&&lightOn(L)):cond(st.if))return st.sprite}return P.env}
+function propAnimFrame(P){const A=P.anims[P.animName];if(!A||!A.frames||!A.frames.length)return null;const n=A.frames.length,fr=(t-P.animT)*(A.fps||6);
+  let i;if(A.mode==='once')i=Math.min(n-1,Math.max(0,Math.floor(fr)));else if(A.mode==='pingpong'){const per=Math.max(1,2*n-2),k=Math.floor(fr+(A.hold_s?0:0))%per;i=k<n?k:per-k}
+  else{const hold=(A.hold_s||0)*(A.fps||6),per=n+hold,k=((fr%per)+per)%per;i=Math.min(n-1,Math.floor(k))}return A.frames[i]}
+function propSprite(P){if(P.anims&&P.animName){const f=propAnimFrame(P);if(f)return f}for(const st of P.states||[]){if(st.light?room.lightCfg&&room.lightCfg.sources.some(L=>L.id===st.light&&lightOn(L)):cond(st.if))return st.sprite}return P.env}
 // where a prop's base sits in projected world space: feet on the floor, a wall item's bottom, or on top of furniture
 function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id===P.top.of),bf=B&&HF(Rb?B.env:propSprite(B)); // at build time (Rb given): base spriteif(!B||!bf)return{x:P.cx,y:sy(P.zf,0)};
     return{x:B.cx+P.top.dx,y:sy(B.zf,0)-bf.h+P.top.inset}}
   return{x:P.cx,y:P.layer==='wall'?P.wy:sy(P.zf,0)}}
 function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);
-  if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2));ctx.restore();return}
+  if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;if(P.blend)ctx.globalCompositeOperation=P.blend;
+    if(P.pivotTop){ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),0)}
+    else{ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2))}ctx.restore();return}
+  if(P.blend){ctx.save();ctx.globalCompositeOperation=P.blend;hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h);ctx.restore();return}
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
@@ -3281,6 +3471,7 @@ const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_ro
   arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks,topUpMarks:true}};let LEVEL='errand';
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
+LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
@@ -3334,7 +3525,7 @@ function reset(carry){
   if(!carry&&LV.hero)HERO=LV.hero;
   if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
   if(HERO==='alex')ensureSheet('alex_scenes');for(const r of LV.appearance||[])if(r.outfit)ensureSheet((r.character||HERO)+'_'+r.outfit);
-  for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);
+  for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);AM.enterLevel(LEVEL);castsFor(LEVEL);
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
@@ -3354,7 +3545,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -4357,7 +4548,7 @@ function kitBg(R,seg){if(!ENVOK())return seg?null:roomShell(R,{wall:'#4a5a66',st
   const w=Math.ceil(R.w),c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d'),b=R.camCfg?R.camCfg.b:{y0:0,y1:H},[f0,f1]=R.floorY.map(Math.round);
   const list=seg?seg.list:R.motion?R.motion.order[0].seg:R.bg; // rooms with animated layers: cached segments between them
   if(!seg){g.fillStyle='#17111a';g.fillRect(0,Math.round(b.y0),w,Math.round(b.y1-b.y0))}
-  for(const e of list){if(e.placeholder){phStatic(g,e,R);continue}if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
+  for(const e of list){if(e.direct)continue;if(e.placeholder){phStatic(g,e,R);continue}if(e.exterior==='night'){nightView(g,e);continue}if(e.exterior){const x=Math.round(jx(e.pos.x)),y=Math.round(FT+jz(e.pos.y)),ew=Math.round(jx(e.size.w)),eh=Math.round(jx(e.size.h)),sk=g.createLinearGradient(0,y-eh,0,y);
       sk.addColorStop(0,e.exterior==='dusk'?'#3a4a7a':'#9fb8d0');sk.addColorStop(1,e.exterior==='dusk'?'#d08a5a':'#e8dcc0');g.fillStyle=sk;g.fillRect(x,y-eh,ew,eh);
       g.fillStyle='#4a4a58';for(let i=0;i<ew;i+=5){const bh=Math.round(eh*(.25+((i*37)%11)/30));g.fillRect(x+i,y-bh,Math.min(4,ew-i),bh)}g.fillStyle='#2a2630';g.fillRect(x,y-3,ew,1);g.fillRect(x,y-eh*.45,ew,1);continue}
     const f=HF(e.sprite);if(!f)continue;
@@ -4545,7 +4736,8 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
-  const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(n.animT||0))*fps);
+  if(A.restart_on_change&&n.mode_!==mode){n.mode_=mode;n.modeT=t}   // opt-in: a performance (talk, a cue) starts at its first frame
+  const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(A.restart_on_change?n.modeT:(n.animT||0)))*fps+(A.restart_on_change&&!once?(n.x*.013)%fr.length:0));
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
@@ -4600,8 +4792,8 @@ function drawDroneUnscaled(e){const X=e.x,Y=sy(e.z,e.y);
   ctx.save();let sx=0;if(e.state==='windup')sx=(Math.random()-.5)*4;ctx.translate(X+sx,Y);
   ctx.rotate(e.dead?Math.min(1.2,e.deadT*2)*e.face:e.state==='charge'?.28*e.face:e.state==='stall'?Math.sin(t*20)*.12:Math.sin(t*3)*.04);
   if(e.dead)ctx.globalAlpha=Math.max(0,1-(e.deadT-1.2));
-  ctx.drawImage(im[e.face>0?0:1],-23,-34);
-  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(im[e.face>0?0:1],-23,-34);ctx.globalCompositeOperation='source-over'}
+  const fi=e.flash>0&&DSPR.hit?DSPR.hit:im;ctx.drawImage(fi[e.face>0?0:1],-DRONE_AX,-DRONE_AY);
+  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(fi[e.face>0?0:1],-DRONE_AX,-DRONE_AY);ctx.globalCompositeOperation='source-over'}
   ctx.restore();ctx.globalAlpha=1;
   if(!e.dead&&e.hp<e.max){const w=44;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-44,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-43,w*e.hp/e.max,4)}}
 function heroKey(){const seat=activeHeroSeat();if(seat)return seat.depth;if(p.hideBelow)return p.hideBelow.z+.5;let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
@@ -4877,7 +5069,9 @@ function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=
 function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMotion;if(!m)continue;
   const phase=t*2*Math.PI/Math.max(1,m.period_s||12)+(m.phase||0);
   P.cx=m.x0+Math.sin(phase)*jx(m.range_x||0);
-  P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K;
+  P.elev=m.e0+Math.sin(phase*2)*(m.bob||0)*K+(m.range_y?(.5-.5*Math.cos(phase))*jx(m.range_y):0);
+  if(m.sway)P.rot=Math.sin(phase*(m.sway_rate||1))*m.sway;   // radians (cargo, hanging hooks); pivot "top" swings from the cable
+  if(m.pulse)P.alpha=1-m.pulse*(.5+.5*Math.sin(phase*(m.pulse_rate||1)));   // lighting / Aether glow pulse
 }}
 function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
   ctx.save();
@@ -4888,7 +5082,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   if(room.painting)drawPainting(room.painting);
-  else ctx.drawImage(drawBg(rk),0,0);
+  else{ctx.drawImage(drawBg(rk),0,0);if(!room.motion)drawDirectBg(room.bg)}
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
@@ -4940,7 +5134,9 @@ const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled
 function ePrompt(x,y,label){ctx.font='700 14px Barlow, sans-serif';const text=label?label+'  ·  E':'E',w=label?Math.ceil(ctx.measureText(text).width)+16:24;
   ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-w/2,y-20,w,20);ctx.strokeStyle='#b89560';ctx.strokeRect(x-w/2+.5,y-19.5,w-1,19);
   ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(text,x,y-5)}
-let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(running){step(dt);draw()}requestAnimationFrame(loop)}
+let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
+  // the clock waits while the room's art loads (AM): first a held frame, then the loading screen after a quarter second
+  if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
@@ -4965,7 +5161,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();

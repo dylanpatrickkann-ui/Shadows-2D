@@ -13,7 +13,7 @@ Level-specific art requests live in `content/levels/<level_id>/artreq/`.
 
 ## Crop manifests
 Boards that don't follow the grid rules (handoff boards with labels, irregular spacing) are cut from a crop manifest in `requests/` (format `shadows2d.art_extraction/1`, e.g. `requests/alex_bedroom_extraction.json`) by `python tools/cut_library_pieces.py <manifest>`. It writes the library and its engine atlas (`atlases/prototype/interior_kit_atlas.png`; Level 4: `requests/level4_extraction.json` -> `sheets/level4/` + `atlases/prototype/level4_kit_atlas.png`).
-Character animation boards are normalised by `python tools/cut_character_sheet.py <manifest>` (e.g. `requests/darcy_sheet.json` -> `atlases/prototype/darcy_atlas.png`, 112 px cells, feet x56 y108). Candidate boards for an existing character are assessed, never merged into its live atlas (`tools/assess_alex_candidates.py`).
+Character animation boards are normalised by `python tools/cut_character_sheet.py <manifest>` (e.g. `requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png`, 112 px cells, feet x56 y108; Darcy is illustrated since 2026-12-04: `requests/darcy_illustrated.board_atlas.json`). Candidate boards for an existing character are assessed, never merged into its live atlas (`tools/assess_alex_candidates.py`).
 
 Level 5 (2026-11-29): originals in `art/source/level5/<category>/` with `PROVENANCE.json` (hashes, asset ids, statuses);
 reference-only and superseded boards in `art/reference/level5_reference_only/`. Kit: `requests/level5_extraction.json` ->

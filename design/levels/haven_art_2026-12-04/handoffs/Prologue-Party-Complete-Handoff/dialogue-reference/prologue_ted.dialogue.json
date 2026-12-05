@@ -1,0 +1,86 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "prologue_ted",
+ "title": "Ted",
+ "speakers": {
+  "ted": {
+   "name": "Ted"
+  }
+ },
+ "speaker_aliases": [
+  "ted"
+ ],
+ "entry": [
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "a": {
+   "speaker": "ted",
+   "lines": [
+    "ALEX! My guy!"
+   ],
+   "choices": [
+    {
+     "text": "Have you seen Evan?",
+     "next": "ev"
+    },
+    {
+     "text": "You still owe me eight marks.",
+     "next": "pay",
+     "if": {
+      "not_flag": "prologue_ted_paid"
+     }
+    },
+    {
+     "text": "Later, Ted.",
+     "next": "@end"
+    }
+   ]
+  },
+  "ev": {
+   "speaker": "ted",
+   "lines": [
+    "Evan? Blond Evan? Sad Evan? ...Nah. Is he here?"
+   ],
+   "next": "@end"
+  },
+  "pay": {
+   "speaker": "ted",
+   "lines": [
+    "...Do I?"
+   ],
+   "choices": [
+    {
+     "text": "The rum. Last week. Remember?",
+     "next": "pay2"
+    },
+    {
+     "text": "Forget it.",
+     "next": "@end"
+    }
+   ]
+  },
+  "pay2": {
+   "speaker": "ted",
+   "lines": [
+    "...Okay. Okay okay okay. Here.",
+    {
+     "speaker": "narrator",
+     "text": "Ted digs out eight crumpled marks. Alex has {marks}."
+    },
+    "Don't tell Andre."
+   ],
+   "effects": [
+    {
+     "transfer_marks": 8
+    },
+    {
+     "set_flag": "prologue_ted_paid"
+    }
+   ],
+   "next": "@end"
+  }
+ }
+}

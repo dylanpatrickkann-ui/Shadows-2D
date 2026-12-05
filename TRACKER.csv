@@ -1,6 +1,6 @@
 id,type,level,written,art_requested,art_in,integrated,tested,notes
-prologue_party,level,,yes,yes,yes,yes,yes,Alex only; drunk status; roof ending revised 2026-11-27
-level1_errand,level,,yes,partial,partial,yes,yes,market_crossing/service_yard/diner_district still code-drawn
+prologue_party,level,,yes,yes,yes,yes,yes,Alex only; drunk status; roof ending revised 2026-11-27; 19 illustrated guests 2026-12-04 (prologue_guests_* casts)
+level1_errand,level,,yes,partial,yes,yes,yes,"2026-12-04: Haven residents/vendors/constructs + haven_street_kit in streets; Skyrail + Steamworks scripted cutscene (steamworks_* rooms, 5 cinematics; timed key poses, no dialogue yet)"
 level2_breakfast,level,,yes,yes,yes,yes,partial,TRANSITION afternoon_with_chuck is a todo; diner door hands over to level3_arkham_park
 level3_arkham_park,level,,yes,no,partial,yes,yes,ChatGPT handoff 2026-11-28; dialogue provisional (CANON?); backgrounds from Haven recipes + grade; graffiti/flyer code-drawn; final exit todo until level4_new_innsmouth
 prologue_rooftop_evan,dialogue,prologue_party,yes,,,yes,yes,ichor item ids are guesses
@@ -41,7 +41,7 @@ shadow_blade,ability,,yes,no,no,yes,yes,Evan modifier; numbers placeholders
 devour,ability,,yes,no,no,yes,yes,Alex toggle; draft numbers
 precognition,ability,,yes,no,no,yes,yes,Evan toggle; draft numbers; reads enemy intent
 level4_sneaking_out,level,,yes,yes,yes,partial,yes,"2026-11-29 handoff: Darcy's room, hallway (father photo), fire escape + scripted dumpster, three ride segments (residential/service/street) with the skateboard model (push/coast/brake/steer/ollie/stumble/wipe-out/remount; playtest values measured); scene sequence from the accepted draft; Evan meeting = temporary end marker; alley geometry/heights + Alex special frames await author review; no repair/scoring/tricks/powers"
-darcy,npc,level4_sneaking_out,yes,yes,yes,yes,yes,"darcy_atlas (35 frames, 70 px); dress/spray/fold story poses"
+darcy,npc,level4_sneaking_out,yes,yes,yes,yes,yes,"darcy_atlas illustrated 2026-12-04 (density 4, 36 frames incl. spray5; dress_reach legacy cell; art/requests/darcy_illustrated.board_atlas.json)"
 l4_stereo_diagnosis,dialogue,level4_sneaking_out,yes,,,yes,yes,scene 01 opening; no repair
 l4_darcy_interrupt,dialogue,level4_sneaking_out,yes,,,yes,yes,accepted draft; canonical route B/D
 l4_evan_message,dialogue,level4_sneaking_out,yes,,,yes,yes,text message; no payment
@@ -87,3 +87,10 @@ chuck_illustrated,art_family,level2_breakfast,yes,yes,yes,yes,yes,52 approved po
 alex_illustrated_2026_12_03,art,,,yes,yes,yes,yes,"AlexImages.zip: 35 boards, 217 source frames -> alex/alex_scenes/alex_tank_top/alex_hospital/alex_study/evan_alex_hospital atlases + 24 portraits; tools/build_alex_illustrated.py"
 xeras_sadem_illustrated_2026_12_04,art,level5_the_study,,yes,yes,yes,yes,"SademXeras.zip: 17 approved boards (4 older Sadem boards excluded) -> xeras/sadem illustrated atlases, master sheets, 8 portraits; tools/build_illustrated_npc.py; Xeras walk body-angle defect reported"
 alex_additional_2026_12_04,art,,,yes,yes,yes,yes,"Alex_Additional_Sprites_Claude_Handoff.zip: 7 hoodie sheets -> stagger/drunk_walk/turn/instability/getup/pickup (alex_scenes) + collapse (alex_study); hooks: combat hurt, prologue drunk walk, scripted face turn"
+haven_residents,art,level1_errand,,yes,yes,yes,yes,16 residents + 3 ambient (haven_residents_a/b); 2026-12-04 Haven_Residential_NPC_Art_Pack
+haven_vendors_constructs,art,level1_errand,,yes,yes,yes,yes,"12 vendors/workers, 12 service constructs, malfunctioning inspection drone (enemy construct_drone art)"
+haven_street_kit,art,level1_errand,,yes,yes,yes,yes,"163 pieces: stalls, carts, signage, posters, stickers (story-gated tagged), furniture, planters, infrastructure, clutter"
+alex_bedroom_hd,art,level4_sneaking_out,,yes,yes,yes,yes,22 hi-res props replacing interior_kit frames by id; bedroom door pending author review
+haven_skyrail,art,level1_errand,,yes,yes,yes,yes,"carriage day/night (test_skyrail), passengers, staff, Evan/Chuck and Evan/Alex seated pairs"
+steamworks_cinematic,cinematic,level1_errand,no,yes,yes,yes,yes,"station, entrance, hallway (tracking), balcony (dialogue A/B, rear pullback); dialogue to author"
+test_skyrail,level,,yes,,yes,yes,yes,Skyrail carriage day/night test level (start menu)
