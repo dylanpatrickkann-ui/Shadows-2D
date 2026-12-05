@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalise a character animation board (or several boards) into an engine atlas (112 px cells, feet x56 y108).
 
-    python tools/cut_character_sheet.py art/requests/darcy_sheet.json
+    python tools/cut_character_sheet.py art/requests/rose_sheet.json
     python tools/cut_character_sheet.py art/requests/rose_sheet.json
 
 Manifest (shadows2d.character_sheet/1): "source" board (magenta backing), "height" = standing height in engine px

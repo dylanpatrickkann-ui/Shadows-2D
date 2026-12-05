@@ -10,7 +10,7 @@
 | `build_prototype.py` | Rebuilds the playable single-file prototype from `index.code.html`, the masters and images |
 | `proto_map.py` | Which engine constant comes from which master file |
 | `cut_library_pieces.py` | Cuts a handoff board set into a library + engine atlas from a crop manifest (`art/requests/*_extraction.json`) |
-| `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (`art/requests/darcy_sheet.json`) |
+| `cut_character_sheet.py` | Normalises a character animation board into a 112 px atlas + `atlas_meta.json` entry (e.g. `art/requests/rose_sheet.json`; Darcy moved to `tools/build_board_atlas.py`) |
 | `detect_board_frames.py` | Proposes frame rects on illustrated boards (row or 2D mode) + debug overlay; review aid, never writes manifests |
 | `crop_portraits.py` | Crops portrait cells from an approved portrait board into a library |
 | `build_evan_master.py` | Verify and slice the approved Evan master, then rebuild his runtime atlases and portrait library. Run before `build_prototype.py` after changes to `art/requests/evan_master.json`. |

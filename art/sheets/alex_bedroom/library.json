@@ -549,70 +549,7 @@
    "world": {
     "frame": "bedroom_window_closed",
     "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 45,
-    "h": 48,
-    "scale": 0.18533
-   },
-   "pair": "bedroom_window"
-  },
-  {
-   "id": "bedroom_window_open",
-   "class": "interactable",
-   "tags": [
-    "residential",
-    "window",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/01_shell_modules.png",
-    "rect": [
-     780,
-     559,
-     244,
-     260
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bedroom_window_open.png",
-    "w": 242,
-    "h": 259
-   },
-   "world": {
-    "frame": "bedroom_window_open",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 45,
-    "h": 48,
-    "scale": 0.18533
-   },
-   "pair": "bedroom_window",
-   "notes": "Open window: transparent aperture; casement glass despilled of magenta."
-  },
-  {
-   "id": "bedroom_blinds_closed",
-   "class": "interactable",
-   "tags": [
-    "residential",
-    "window",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/01_shell_modules.png",
-    "rect": [
-     1063,
-     559,
-     195,
-     261
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bedroom_blinds_closed.png",
-    "w": 194,
-    "h": 259
-   },
-   "world": {
-    "frame": "bedroom_blinds_closed",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 45,
+    "w": 36,
     "h": 48,
     "scale": 0.18533
    },
@@ -643,7 +580,7 @@
    "world": {
     "frame": "bedroom_blinds_partial",
     "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 45,
+    "w": 36,
     "h": 48,
     "scale": 0.18533
    },
@@ -800,37 +737,6 @@
    "notes": "Lit state only (no off sprite supplied); not placed: ceiling light is off in the opening scene."
   },
   {
-   "id": "bed_single_messy",
-   "class": "environment",
-   "tags": [
-    "furniture",
-    "residential",
-    "bed",
-    "alex"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/02_secondhand_furniture.png",
-    "rect": [
-     84,
-     36,
-     556,
-     260
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bed_single_messy.png",
-    "w": 555,
-    "h": 260
-   },
-   "world": {
-    "frame": "bed_single_messy",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 78,
-    "h": 37,
-    "scale": 0.14054
-   }
-  },
-  {
    "id": "bed_single_made",
    "class": "environment",
    "tags": [
@@ -918,67 +824,6 @@
     "w": 40,
     "h": 38,
     "scale": 0.14652
-   }
-  },
-  {
-   "id": "nightstand_wood",
-   "class": "environment",
-   "tags": [
-    "furniture",
-    "residential",
-    "table"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/02_secondhand_furniture.png",
-    "rect": [
-     47,
-     385,
-     164,
-     204
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/nightstand_wood.png",
-    "w": 162,
-    "h": 202
-   },
-   "world": {
-    "frame": "nightstand_wood",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 19,
-    "h": 24,
-    "scale": 0.11728
-   }
-  },
-  {
-   "id": "desk_secondhand",
-   "class": "environment",
-   "tags": [
-    "furniture",
-    "residential",
-    "desk",
-    "workbench"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/02_secondhand_furniture.png",
-    "rect": [
-     268,
-     371,
-     443,
-     237
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/desk_secondhand.png",
-    "w": 441,
-    "h": 235
-   },
-   "world": {
-    "frame": "desk_secondhand",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 56,
-    "h": 30,
-    "scale": 0.12698
    }
   },
   {
@@ -1285,262 +1130,6 @@
     "scale": 0.27317
    },
    "scale_group": "workbench"
-  },
-  {
-   "id": "desk_lamp_off",
-   "class": "interactable",
-   "tags": [
-    "lamp",
-    "light",
-    "workbench",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1644,
-     102,
-     75,
-     96
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/desk_lamp_off.png",
-    "w": 78,
-    "h": 96
-   },
-   "world": {
-    "frame": "desk_lamp_off",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 19,
-    "h": 19,
-    "scale": 0.19792
-   },
-   "pair": "desk_lamp",
-   "notes": "Neutral body used for both states; the glow comes from room lighting."
-  },
-  {
-   "id": "desk_lamp_on",
-   "class": "interactable",
-   "tags": [
-    "lamp",
-    "light",
-    "workbench",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1514,
-     102,
-     100,
-     96
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/desk_lamp_on.png",
-    "w": 94,
-    "h": 96
-   },
-   "world": {
-    "frame": "desk_lamp_on",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 19,
-    "h": 19,
-    "scale": 0.19792
-   },
-   "pair": "desk_lamp",
-   "notes": "Baked glow; kept for icons/library, not used in the lit room."
-  },
-  {
-   "id": "chair_hoodie_plain",
-   "class": "interactable",
-   "tags": [
-    "chair",
-    "workbench",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1515,
-     271,
-     85,
-     122
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/chair_hoodie_plain.png",
-    "w": 85,
-    "h": 122
-   },
-   "world": {
-    "frame": "chair_hoodie_plain",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 28,
-    "h": 35,
-    "scale": 0.27869
-   },
-   "pair": "workbench_chair",
-   "notes": "Matches chair_hoodie (same chair) so the hoodie state never swaps furniture."
-  },
-  {
-   "id": "chair_hoodie",
-   "class": "interactable",
-   "tags": [
-    "chair",
-    "hoodie",
-    "alex",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1636,
-     269,
-     99,
-     126
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/chair_hoodie.png",
-    "w": 99,
-    "h": 124
-   },
-   "world": {
-    "frame": "chair_hoodie",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 28,
-    "h": 35,
-    "scale": 0.27869
-   },
-   "pair": "workbench_chair"
-  },
-  {
-   "id": "bayze_stereo_open",
-   "class": "interactable",
-   "tags": [
-    "electronics",
-    "stereo",
-    "alex",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1044,
-     304,
-     198,
-     91
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bayze_stereo_open.png",
-    "w": 197,
-    "h": 91
-   },
-   "world": {
-    "frame": "bayze_stereo_open",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 27,
-    "h": 12,
-    "scale": 0.13198
-   },
-   "pair": "bayze_stereo",
-   "notes": "Default: disassembled Bayze stereo (inspect only in Alpha)."
-  },
-  {
-   "id": "bayze_stereo_intact",
-   "class": "interactable",
-   "tags": [
-    "electronics",
-    "stereo",
-    "state"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     811,
-     310,
-     189,
-     83
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bayze_stereo_intact.png",
-    "w": 189,
-    "h": 83
-   },
-   "world": {
-    "frame": "bayze_stereo_intact",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 27,
-    "h": 12,
-    "scale": 0.13198
-   },
-   "pair": "bayze_stereo"
-  },
-  {
-   "id": "bayze_stereo_cover",
-   "class": "prop",
-   "tags": [
-    "electronics",
-    "stereo"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1265,
-     311,
-     171,
-     62
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bayze_stereo_cover.png",
-    "w": 171,
-    "h": 66
-   },
-   "world": {
-    "frame": "bayze_stereo_cover",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 23,
-    "h": 9,
-    "scale": 0.13198
-   },
-   "scale_group": "bayze_stereo"
-  },
-  {
-   "id": "bayze_stereo_screws",
-   "class": "prop",
-   "tags": [
-    "electronics",
-    "stereo",
-    "hardware"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_game_scale_reference.png",
-    "rect": [
-     1413,
-     353,
-     31,
-     26
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bayze_stereo_screws.png",
-    "w": 31,
-    "h": 27
-   },
-   "world": {
-    "frame": "bayze_stereo_screws",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 4,
-    "h": 4,
-    "scale": 0.13198
-   },
-   "scale_group": "bayze_stereo",
-   "emera_candidate": true
   },
   {
    "id": "multimeter",
@@ -2364,48 +1953,6 @@
    "emera_candidate": true
   },
   {
-   "id": "bayze_stereo_parts_hd",
-   "class": "inspection",
-   "tags": [
-    "electronics"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_high_detail.png",
-    "rect": [
-     16,
-     7,
-     1041,
-     398
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/bayze_stereo_parts_hd.png",
-    "w": 1039,
-    "h": 401
-   }
-  },
-  {
-   "id": "desk_lamp_hd",
-   "class": "inspection",
-   "tags": [
-    "electronics"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_high_detail.png",
-    "rect": [
-     1068,
-     6,
-     448,
-     487
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/desk_lamp_hd.png",
-    "w": 450,
-    "h": 485
-   }
-  },
-  {
    "id": "multimeter_hd",
    "class": "icon",
    "tags": [
@@ -2448,29 +1995,6 @@
     "h": 172
    },
    "emera_candidate": true
-  },
-  {
-   "id": "variable_capacitor_hd",
-   "class": "icon",
-   "tags": [
-    "electronics"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/03_electronics_high_detail.png",
-    "rect": [
-     122,
-     422,
-     290,
-     160
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/variable_capacitor_hd.png",
-    "w": 289,
-    "h": 158
-   },
-   "emera_candidate": true,
-   "notes": "The part Alex diagnoses in the stereo (scene step 1). Icon/inspection candidate; repair stays deferred (utility repair exists but is not wired here)."
   },
   {
    "id": "screwdriver_red_hd",
@@ -4101,97 +3625,6 @@
    }
   },
   {
-   "id": "skateboard_deck_top",
-   "class": "interactable",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex",
-    "icon"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
-    "rect": [
-     1442,
-     103,
-     68,
-     221
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/skateboard_deck_top.png",
-    "w": 68,
-    "h": 221
-   },
-   "world": {
-    "frame": "skateboard_deck_top",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 10,
-    "h": 31,
-    "scale": 0.14027
-   },
-   "notes": "Candidate equipment icon for Alex's existing board (engine 'board' toggle); not a new item."
-  },
-  {
-   "id": "skateboard_deck_bottom",
-   "class": "prop",
-   "tags": [
-    "personal",
-    "skateboard"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
-    "rect": [
-     1526,
-     103,
-     66,
-     221
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/skateboard_deck_bottom.png",
-    "w": 66,
-    "h": 221
-   },
-   "world": {
-    "frame": "skateboard_deck_bottom",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 9,
-    "h": 31,
-    "scale": 0.14027
-   }
-  },
-  {
-   "id": "skateboard_side",
-   "class": "interactable",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
-    "rect": [
-     1611,
-     103,
-     40,
-     220
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/skateboard_side.png",
-    "w": 40,
-    "h": 221
-   },
-   "world": {
-    "frame": "skateboard_side",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 6,
-    "h": 31,
-    "scale": 0.14027
-   }
-  },
-  {
    "id": "skateboard_trucks",
    "class": "prop",
    "tags": [
@@ -5091,37 +4524,6 @@
    }
   },
   {
-   "id": "sword_bodyspray",
-   "class": "interactable",
-   "tags": [
-    "personal",
-    "alex",
-    "bodyspray",
-    "icon"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
-    "rect": [
-     1330,
-     535,
-     36,
-     65
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/sword_bodyspray.png",
-    "w": 36,
-    "h": 69
-   },
-   "world": {
-    "frame": "sword_bodyspray",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 5,
-    "h": 9,
-    "scale": 0.13043
-   }
-  },
-  {
    "id": "takeout_box",
    "class": "prop",
    "tags": [
@@ -5647,38 +5049,6 @@
     "h": 8,
     "scale": 0.14545
    }
-  },
-  {
-   "id": "skateboard_floor",
-   "class": "interactable",
-   "tags": [
-    "personal",
-    "skateboard",
-    "alex"
-   ],
-   "source": {
-    "file": "art/source/alex_bedroom/04_personal_belongings_clutter.png",
-    "rect": [
-     1611,
-     103,
-     40,
-     220
-    ]
-   },
-   "full": {
-    "path": "art/sheets/alex_bedroom/full/skateboard_floor.png",
-    "w": 221,
-    "h": 40
-   },
-   "world": {
-    "frame": "skateboard_floor",
-    "atlas": "art/atlases/prototype/interior_kit.json",
-    "w": 31,
-    "h": 6,
-    "scale": 0.14027
-   },
-   "notes": "Side profile rotated flat: the board lying on the floor.",
-   "rotate": 90
   }
  ]
 }
