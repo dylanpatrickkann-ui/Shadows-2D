@@ -31,8 +31,24 @@ def run_probes(html_path, probes):
         raise SystemExit(f"hook anchor not found exactly once in {html_path}")
     src = src.replace(ANCHOR, ANCHOR + HOOK)
     errors, results = [], {}
+    # The page is served by a local HTTP server and Chrome resolves study.test to it, so the page keeps its mocked
+    # origin (and localStorage) while a large single-file build loads at file speed: routing a ~150 MB body through
+    # route.fulfill grows superlinearly (89 MB: 48 s, 168 MB: 182 s). Every other request is still aborted.
+    import http.server, threading
+    body = src.encode("utf-8")
+
+    class _Page(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Page)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
-        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"), args=["--no-sandbox"])
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
+                                args=["--no-sandbox", f"--host-resolver-rules=MAP study.test 127.0.0.1:{srv.server_address[1]}"])
         page = br.new_page()
         page.route("http*://**", lambda r: r.abort())
         page.add_init_script(SEED)
@@ -44,7 +60,7 @@ def run_probes(html_path, probes):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append("console.error: " + m.text) if m.type == "error" else None)
         url = "http://study.test/prototype/index.html"
-        page.route(url, lambda r: r.fulfill(status=200, content_type="text/html", body=src))
+        page.route(url, lambda r: r.continue_())   # registered last, so it wins over the abort-all route
         page.goto(url, timeout=90_000)
         page.wait_for_function("typeof window.__ev==='function'")
         page.wait_for_timeout(800)  # let embedded atlases decode
@@ -55,6 +71,7 @@ def run_probes(html_path, probes):
             except Exception as e:  # report, keep going
                 results[name] = {"_error": str(e).splitlines()[0]}
         br.close()
+    srv.shutdown()
     errors = [e for e in errors if "net::ERR" not in e and "Failed to load resource" not in e]
     return {"probes": results, "page_errors": errors}
 
