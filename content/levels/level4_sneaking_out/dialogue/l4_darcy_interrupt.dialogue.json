@@ -39,7 +39,15 @@
       "lines": [
         "Oh. I thought you were Mom."
       ],
-      "next": "open2"
+      "next": "open2",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "darcy_interrupt",
+            "anim": "spray_hold"
+          }
+        }
+      ]
     },
     "open2": {
       "speaker": "narrator",
@@ -220,7 +228,15 @@
       "lines": [
         "*Alex squeezes the nozzle.*"
       ],
-      "next": "e1"
+      "next": "e1",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "darcy_interrupt",
+            "anim": "spray"
+          }
+        }
+      ]
     },
     "e1": {
       "speaker": "darcy",

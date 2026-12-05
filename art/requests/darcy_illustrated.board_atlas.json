@@ -1,0 +1,592 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "darcy_illustrated",
+ "density": 4,
+ "library": "art/sheets/darcy",
+ "_notes": "Darcy Conant Level 4 illustrated sheets (Darcy-Level-4-Art-Handoff, 2026-12-04). Every slot of the legacy 112 px atlas maps to an approved pose (frame-map.json); dress_reach keeps the legacy cell (no new equivalent). Standing height 70 logical (Alex 66); one scale per sheet; walk measured at 0.97 of standing; mirror sheet scaled by head-to-feet.",
+ "sources": {
+  "darcy_idle": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_idle.png",
+   "sha256": "bc0072763c4e4f63135dae22bf2ff744d518f4e2e10b9121adb44d9ad5ccefe9",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_idle.png"
+  },
+  "darcy_talk": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_talk.png",
+   "sha256": "7c2aec2e7a7883faccb179037fdaefa62a09c9ccd2b36ec038cec4eb0a5f2b9b",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_talk.png"
+  },
+  "darcy_walk": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_walk.png",
+   "sha256": "ea420da6814b9f2fc7a4d2bde123476fe4155d7a1ea83774fe0f337dc4f93350",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_walk.png"
+  },
+  "darcy_fold": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_fold.png",
+   "sha256": "9a5982a7844becb732437408748f6680c7dc31c77a79ae5c18b51cc6d9b6833d",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_fold.png"
+  },
+  "darcy_spray": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_spray.png",
+   "sha256": "d83d771d0d6883e83dc7e94ac160172d9d43ebef82ae9650331f2d187bf2559e",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_spray.png"
+  },
+  "darcy_dresses": {
+   "path": "art/source/darcy_illustrated_2026-12-04/darcy_dresses.png",
+   "sha256": "35f524ee25e82609067fc2e3b824985d8e075b88a907b4077837024181c2bbfe",
+   "matte": "alpha",
+   "handoff": "sheets/darcy_dresses.png"
+  }
+ },
+ "casts": [
+  {
+   "id": "darcy",
+   "atlas": "art/atlases/prototype/darcy_atlas.png",
+   "meta_id": "darcy",
+   "flat": true,
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 4,
+   "cols": 8,
+   "notes": "Replaces the legacy 112 px pixel sheet; same names, anims and fps.",
+   "characters": {
+    "darcy": {
+     "height": 70,
+     "source_heights": {
+      "darcy_walk": 67.9
+     },
+     "reference": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "talk0",
+      "fold0",
+      "spray0",
+      "dress0",
+      "walk0",
+      "walk1",
+      "walk2",
+      "walk3",
+      "walk4",
+      "walk5",
+      "walk6",
+      "walk7"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "darcy_idle",
+       "rect": [
+        183,
+        23,
+        190,
+        640
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle1",
+       "source": "darcy_idle",
+       "rect": [
+        719,
+        23,
+        189,
+        640
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle2",
+       "source": "darcy_idle",
+       "rect": [
+        186,
+        747,
+        187,
+        640
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle3",
+       "source": "darcy_idle",
+       "rect": [
+        723,
+        748,
+        189,
+        639
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk0",
+       "source": "darcy_talk",
+       "rect": [
+        212,
+        9,
+        149,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk1",
+       "source": "darcy_talk",
+       "rect": [
+        686,
+        9,
+        147,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk2",
+       "source": "darcy_talk",
+       "rect": [
+        1159,
+        9,
+        199,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk3",
+       "source": "darcy_talk",
+       "rect": [
+        209,
+        522,
+        221,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk4",
+       "source": "darcy_talk",
+       "rect": [
+        685,
+        523,
+        151,
+        487
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk5",
+       "source": "darcy_talk",
+       "rect": [
+        1161,
+        522,
+        152,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "walk0",
+       "source": "darcy_walk",
+       "rect": [
+        130,
+        13,
+        227,
+        418
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "darcy_walk",
+       "rect": [
+        568,
+        20,
+        190,
+        412
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "darcy_walk",
+       "rect": [
+        1041,
+        26,
+        169,
+        406
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "darcy_walk",
+       "rect": [
+        1444,
+        14,
+        226,
+        415
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "darcy_walk",
+       "rect": [
+        109,
+        459,
+        243,
+        413
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "darcy_walk",
+       "rect": [
+        584,
+        457,
+        164,
+        417
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk6",
+       "source": "darcy_walk",
+       "rect": [
+        1036,
+        460,
+        176,
+        413
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk7",
+       "source": "darcy_walk",
+       "rect": [
+        1439,
+        453,
+        241,
+        419
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "fold0",
+       "source": "darcy_fold",
+       "rect": [
+        231,
+        9,
+        187,
+        605
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "fold1",
+       "source": "darcy_fold",
+       "rect": [
+        790,
+        11,
+        196,
+        603
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "fold2",
+       "source": "darcy_fold",
+       "rect": [
+        237,
+        643,
+        191,
+        603
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "fold3",
+       "source": "darcy_fold",
+       "rect": [
+        798,
+        644,
+        185,
+        602
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray0",
+       "source": "darcy_spray",
+       "rect": [
+        219,
+        7,
+        135,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray1",
+       "source": "darcy_spray",
+       "rect": [
+        658,
+        7,
+        181,
+        488
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray2",
+       "source": "darcy_spray",
+       "rect": [
+        1102,
+        11,
+        212,
+        485
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray3",
+       "source": "darcy_spray",
+       "rect": [
+        192,
+        523,
+        183,
+        487
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray4",
+       "source": "darcy_spray",
+       "rect": [
+        664,
+        514,
+        226,
+        496
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress_idle",
+       "source": "darcy_idle",
+       "rect": [
+        183,
+        23,
+        190,
+        640
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress_reach",
+       "image": "art/sheets/darcy/legacy/dress_reach.png",
+       "image_scale": 4,
+       "image_anchor": [
+        56,
+        108
+       ],
+       "notes": "legacy 112 px reach (no newly drawn equivalent; handoff frame-map keep_existing)"
+      },
+      {
+       "name": "dress0",
+       "source": "darcy_dresses",
+       "rect": [
+        175,
+        12,
+        229,
+        491
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress1",
+       "source": "darcy_dresses",
+       "rect": [
+        656,
+        11,
+        227,
+        492
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress2",
+       "source": "darcy_dresses",
+       "rect": [
+        1168,
+        11,
+        234,
+        492
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress3",
+       "source": "darcy_dresses",
+       "rect": [
+        179,
+        522,
+        231,
+        493
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress4",
+       "source": "darcy_dresses",
+       "rect": [
+        654,
+        522,
+        236,
+        493
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "dress5",
+       "source": "darcy_dresses",
+       "rect": [
+        1168,
+        524,
+        228,
+        491
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "spray5",
+       "source": "darcy_spray",
+       "rect": [
+        1129,
+        518,
+        155,
+        492
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle1",
+       "idle2",
+       "idle3"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk2",
+       "talk3",
+       "talk4",
+       "talk5"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7"
+      ],
+      "fold": [
+       "fold0",
+       "fold1",
+       "fold2",
+       "fold3"
+      ],
+      "fold_hold": [
+       "fold3"
+      ],
+      "spray": [
+       "spray0",
+       "spray1",
+       "spray2",
+       "spray3",
+       "spray4"
+      ],
+      "dresses": [
+       "dress0",
+       "dress1",
+       "dress2",
+       "dress3",
+       "dress4",
+       "dress5"
+      ],
+      "dresses_talk": [
+       "dress1",
+       "dress2",
+       "dress3",
+       "dress4"
+      ],
+      "spray_hold": [
+       "spray5"
+      ]
+     },
+     "fps": {
+      "idle": 2.2,
+      "talk": 5,
+      "walk": 7,
+      "fold": 4,
+      "spray": 6,
+      "dresses": 2,
+      "dresses_talk": 4
+     },
+     "status": "integrated 2026-12-04"
+    }
+   }
+  }
+ ]
+}
