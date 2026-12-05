@@ -15,7 +15,7 @@ arkham_kit_dialogue,dialogue,level3_arkham_park,yes,,,yes,yes,Last Mile (6 Marks
 arkham_diagnostic_terminal,dialogue,level3_arkham_park,yes,,,yes,yes,explicit-interact terminal readout
 alex,character,,yes,yes,yes,yes,yes,"2026-12-03 illustrated package integrated (hoodie hero, tank top, hospital, Level 4 actions, portraits); attack frames still borrowed (run2/talk/interact); see design/levels/alex_illustrated_handoff/INTEGRATION.md"
 evan,character,,yes,yes,yes,yes,yes,"Approved illustrated master integrated across street, combat, diner, rooftop, Study, hospital and dialogue. Verified in the prototype."
-sophetia,character,,yes,,,,,
+sophetia,character,,yes,partial,,,,"Book One combat trees integrated (Light Bolt basic, 23 nodes); no production atlas: draws a labelled provisional figure. Hero package CH-020 + combat inventory pending."
 tulio,character,,yes,,,,,
 emera,character,,yes,,,,,
 rose,character,level6_infiltration,yes,yes,yes,partial,yes,"2026-11-29 hero atlas candidate (154 frames, 31 anims; art/requests/rose_sheet.json); combat/dodge/lockpick-door frames deferred; author frame review pending; design/characters/rose.md"
@@ -35,11 +35,11 @@ ichor_vial,item,prologue_party,yes,,,yes,,
 ichor_half_vial,item,prologue_party,yes,,,yes,,
 mechanics_v4,rules,,yes,,,yes,yes,spec v4 integrated 2026-11-28; placeholders in design/rules/open-questions.md
 book_one,campaign,,yes,,,yes,yes,level cap 20 from data
-shadow_strike,ability,,yes,no,no,yes,yes,numbers are placeholders; uses evan cast frames / alex interact
-shadow_claw,ability,,yes,no,no,yes,yes,Alex modifier; numbers placeholders
-shadow_blade,ability,,yes,no,no,yes,yes,Evan modifier; numbers placeholders
-devour,ability,,yes,no,no,yes,yes,Alex toggle; draft numbers
-precognition,ability,,yes,no,no,yes,yes,Evan toggle; draft numbers; reads enemy intent
+shadow_strike,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cost, cooldown_s, cast_s, active_s, recovery_s, hit"
+shadow_claw,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+shadow_blade,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+devour,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: toggle, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: on_kill"
+precognition,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: toggle, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: periodic, predict"
 level4_sneaking_out,level,,yes,yes,yes,partial,yes,"2026-11-29 handoff: Darcy's room, hallway (father photo), fire escape + scripted dumpster, three ride segments (residential/service/street) with the skateboard model (push/coast/brake/steer/ollie/stumble/wipe-out/remount; playtest values measured); scene sequence from the accepted draft; Evan meeting = temporary end marker; alley geometry/heights + Alex special frames await author review; no repair/scoring/tricks/powers"
 darcy,npc,level4_sneaking_out,yes,yes,yes,yes,yes,"darcy_atlas illustrated 2026-12-04 (density 4, 36 frames incl. spray5; dress_reach legacy cell; art/requests/darcy_illustrated.board_atlas.json)"
 l4_stereo_diagnosis,dialogue,level4_sneaking_out,yes,,,yes,yes,scene 01 opening; no repair
@@ -60,22 +60,22 @@ evan_study_poses,art,level5_the_study,,yes,yes,yes,yes,Six approved illustrated 
 alex_study_poses,art,level5_the_study,,yes,yes,yes,yes,author-accepted Alpha subset; 2026-12-03 vial/snicker beat uses approved illustrated frames; 2026-12-04 seat/slump/floor use the approved study_seated_collapse sheet with the study chair prop always drawn; vial frames still a different hoodie tint
 level5_dialogue,dialogue,level5_the_study,yes,,,yes,yes,2026-11-29: all five author-approved drafts (design/dialogues/level5_the_study_*.md) converted to 45 dialogue files; interview branches convergent; vitals raccoon-brain beat; tests/regression/level5.js 66/66; not author-playtested
 interlude_01_blue_rose,level,,yes,yes,yes,yes,yes,"2026-11-29 cinematic after Level 5 Sleep: bay + alcove, 13 verbatim turns, dockworkers, Blue Rose exterior, thrown phone; tests/regression/level6.js; not author-playtested"
-level6_infiltration,level,,partial,yes,yes,partial,yes,"Hospital route through stairwell implemented; Rose hospital disguise and records props integrated; two optional rooms; stealth tuning provisional"
+level6_infiltration,level,,partial,yes,yes,partial,yes,Hospital route through stairwell implemented; Rose hospital disguise and records props integrated; two optional rooms; stealth tuning provisional
 haven_dock_kit_atlas,art,interlude_01_blue_rose,,yes,yes,yes,yes,"85 pieces: dock kit, Blue Rose markings + exterior, atmosphere (soft alpha), burner phone (art/requests/haven_dock_extraction.json)"
 haven_dock_cast_atlas,art,interlude_01_blue_rose,,yes,yes,yes,yes,"10 dockworker designs, 103 frames (art/requests/haven_dockworkers.json); background composites noted"
 rose_portraits,art,,,yes,yes,no,,"18 crops, library only (no portrait UI)"
 l5_obs_staff_pass,dialogue,level5_the_study,yes,,,yes,yes,Evan optional bin look (two thoughts; no item/flag)
 hospital_awakening,level,,partial,yes,yes,partial,yes,"2026-12-01 hospital escape: subject room (wake, IV label, mirror, lights, camera, waking Alex, cabinet), corridor (sense, plaques C-49/B-52, Rose), stairwell (multitool exit), outside still; narration provisional; tests/regression/hospital_escape.js; not author-playtested"
-rose_hospital,art,level6_infiltration,,yes,yes,yes,yes,"78 atlas cells; dedicated disguise; author frame review pending; art/requests/rose_hospital_sheet.json"
+rose_hospital,art,level6_infiltration,,yes,yes,yes,yes,78 atlas cells; dedicated disguise; author frame review pending; art/requests/rose_hospital_sheet.json
 level6_records_atlas,art,level6_infiltration,,yes,yes,yes,yes,"12 reusable props; cabinet states, manifest, table and lamp bound in Admittance Records; art/requests/level6_records_extraction.json"
-test_utilities,level,,yes,no,no,partial,partial,"Seven utility handlers plus existing lockpicking; non-canon practice room; 74 logic checks pass; standalone rebuild and visual checks pending"
-alpha_utilities,mechanics,,yes,no,no,partial,partial,"Telekinesis/Telepathy/Strength/Charm/Repair/Arcane/Steal handlers and schemas; see design/rules/utilities-alpha.md"
+test_utilities,level,,yes,no,no,partial,partial,Seven utility handlers plus existing lockpicking; non-canon practice room; 74 logic checks pass; standalone rebuild and visual checks pending
+alpha_utilities,mechanics,,yes,no,no,partial,partial,Telekinesis/Telepathy/Strength/Charm/Repair/Arcane/Steal handlers and schemas; see design/rules/utilities-alpha.md
 emera_drone_bay,level,,partial,yes,yes,partial,yes,"2026-12-01 Emera playable: scripted repair with contact sparks, ignored call (verbatim), lensing array, scrap test; ends at the lift; reached from the title-menu test entry (maintenance room 6.2 not built)"
 hospital_escape_kit_atlas,art,hospital_awakening,,yes,yes,yes,yes,"4 painted plates + beds, IV stands, cabinet states; art/requests/escape_scenes_extraction.json"
 machine_room_kit_atlas,art,emera_drone_bay,,yes,yes,yes,yes,"bay plate, aligned workbench/crate/open-panel overlays, scrap; art/requests/escape_scenes_extraction.json"
 hospital_escape_cast,art,hospital_awakening,,yes,yes,yes,yes,Approved Evan and paired scene poses integrated. Hospital runtime and existing Alex and Rose entries checked.
 evan_alex_hospital,art,hospital_awakening,,yes,yes,yes,yes,2026-12-03: approved six-pose support sheet (Evan Helps Alex Walk in the Hospital) replaces the Evan-master pair; idle + six-frame walk at 6 fps; verified in the corridor
-emera,character,emera_drone_bay,yes,yes,yes,partial,yes,"2026-12-01 hero atlas from the approved base board (43 frames); repair/gadget/rifle rows deferred; author frame review pending"
+emera,character,emera_drone_bay,yes,yes,yes,partial,yes,2026-12-01 hero atlas from the approved base board (43 frames); repair/gadget/rifle rows deferred; author frame review pending
 test_enemy_ai,level,,yes,no,no,yes,yes,Engine test only (not campaign): enemy AI squad + three-phase placeholder boss; design/rules/enemy-ai.md
 street_thug,enemy,test_enemy_ai,yes,no,no,yes,yes,AI module melee_brawler; code-drawn placeholder; stats DRAFT
 construct_gunner,enemy,test_enemy_ai,yes,no,no,yes,yes,AI module ranged_shooter; code-drawn placeholder; stats DRAFT
@@ -94,3 +94,67 @@ alex_bedroom_hd,art,level4_sneaking_out,,yes,yes,yes,yes,22 hi-res props replaci
 haven_skyrail,art,level1_errand,,yes,yes,yes,yes,"carriage day/night (test_skyrail), passengers, staff, Evan/Chuck and Evan/Alex seated pairs"
 steamworks_cinematic,cinematic,level1_errand,no,yes,yes,yes,yes,"station, entrance, hallway (tracking), balcony (dialogue A/B, rear pullback); dialogue to author"
 test_skyrail,level,,yes,,yes,yes,yes,Skyrail carriage day/night test level (start menu)
+alex_acquired_taste,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_ambush,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_chronokinesis,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_embrace_the_beyond,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: passive, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_frenzy,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+alex_gnashing_maw,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, hit"
+alex_insatiable,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_many_hands,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_predatory_instinct,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: passive, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+alex_ravenous_maw,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+alex_savage_rush,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, lunge, hit"
+alex_seeking_bolt,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+alex_shadow_grasp,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, pull"
+alex_shadow_step,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s"
+alex_temporal_drag,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s"
+alex_time_duration,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: tier"
+alex_time_economy,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: tier"
+alex_time_recovery,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: tier"
+alex_time_sink,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_clarity,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: passive, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_clear_vision,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_falling_weight,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, zone"
+evan_foresight,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_greatblade,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_heavy_construction,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_locking_lines,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+evan_piercing_edge,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_quick_study,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: passive, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_reinforced_lines,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_riposte,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+evan_shadow_cleave,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, hit"
+evan_shadow_counter,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, parry"
+evan_shadow_javelin,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: tier"
+evan_shadow_lance,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, hit"
+evan_sketch_creation,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_sketch_platform,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+evan_sketch_snare,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s"
+evan_sketch_ward,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, barrier"
+evan_steady_focus,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+shadow_bolt,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, projectile, hit"
+sophetia_aegis,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s"
+sophetia_arcane_lore,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_crystalline_spears,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s, projectile, hit"
+sophetia_dispel,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s"
+sophetia_eclipse,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, active_s, recovery_s"
+sophetia_efficient_runes,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: passive, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_focused_ray,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+sophetia_greater_seal,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_hall_of_mirrors,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_layered_ward,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_light_bolt,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: basic, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, hit, projectile"
+sophetia_light_lance,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: active_s, recovery_s, beam, hit"
+sophetia_mirror_ward,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: cast_s, recovery_s"
+sophetia_onyx_ring,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: foundation, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_phantasmal_double,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, decoy"
+sophetia_prism_beads,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: prism, hit"
+sophetia_prism_web,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: changes"
+sophetia_reversal,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_sanctuary,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s"
+sophetia_stolen_light,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_sun_ring,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: foundation, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_unraveling,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: modifier, Art choice; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+sophetia_wardcraft,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: utility, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md"
+time_stop,ability,,yes,yes,no,yes,yes,"Book One reviewed combat 2026-12-05: active, grant; numbers are playtest targets; art in art/requests/book_one_combat_art_inventory.md; open: recovery_s, time_stop"

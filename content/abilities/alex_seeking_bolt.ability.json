@@ -1,0 +1,53 @@
+{
+  "id": "alex_seeking_bolt",
+  "name": "Seeking Bolt",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "shadow_bolt"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "shadow_bolt",
+  "changes": {
+    "set": {
+      "cost.sanity": 3,
+      "hit.multiplier": 1.3,
+      "projectile.homing": {
+        "acquire_tiles": 4,
+        "turn_deg_s": 240,
+        "moving_only": true
+      }
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_open_detail": [
+    "changes.set.projectile.homing"
+  ],
+  "_unspecified": [
+    "acquisition radius",
+    "turn rate"
+  ],
+  "description": "Alex's Shadow Bolt writhes toward nearby moving enemies. It still cannot pass through walls.",
+  "art": {
+    "hero_anim": "bolt_cast",
+    "fallback": "cast",
+    "fx": [
+      "fx_seeking_bolt_mouth"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

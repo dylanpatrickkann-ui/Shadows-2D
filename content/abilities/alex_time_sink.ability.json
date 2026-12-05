@@ -1,0 +1,35 @@
+{
+  "id": "alex_time_sink",
+  "name": "Time Sink",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "time",
+  "kind": "modifier",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "alex_temporal_drag"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "alex_temporal_drag",
+  "changes": {
+    "set": {
+      "cost.sanity": 8,
+      "field.duration_s": 5,
+      "field.enemy.move_slow": 0.6,
+      "field.enemy.attack_slow": 0.5,
+      "field.radius_tiles": 3
+    }
+  },
+  "open_values": [],
+  "description": "Temporal Drag becomes a deeper, wider, longer slow. Bosses may resist.",
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

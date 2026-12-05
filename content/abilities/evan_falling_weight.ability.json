@@ -1,0 +1,68 @@
+{
+  "id": "evan_falling_weight",
+  "name": "Falling Weight",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "sketch",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "evan_sketch_creation"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 7,
+  "cast_s": 0.65,
+  "active_s": 0.05,
+  "recovery_s": 0.25,
+  "delivery": "zone",
+  "tags": [
+    "sketch"
+  ],
+  "zone": {
+    "range_tiles": 5,
+    "radius_tiles": 1.5,
+    "delay_s": 0.45,
+    "anchor": "nearest_enemy_in_front"
+  },
+  "hit": {
+    "multiplier": 2.2,
+    "stagger_s": 1.0,
+    "knockback": 0,
+    "damage_type": "physical",
+    "height": 120
+  },
+  "modifiers": [
+    "evan_heavy_construction"
+  ],
+  "open_values": [
+    "recovery_s",
+    "zone"
+  ],
+  "_open_detail": [
+    "zone.delay_s"
+  ],
+  "_unspecified": [
+    "fall time between drawing and impact",
+    "target point when no enemy is in range (proposed: full range ahead)"
+  ],
+  "description": "Draw a heavy object overhead; gravity does the rest.",
+  "art": {
+    "hero_anim": "sketch_cast",
+    "fallback": "sketch",
+    "fx": [
+      "fx_sketch_weight_fall",
+      "fx_sketch_weight_impact"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

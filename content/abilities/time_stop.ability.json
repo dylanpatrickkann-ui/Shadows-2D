@@ -1,0 +1,63 @@
+{
+  "id": "time_stop",
+  "name": "Time Stop",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "time",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "grant",
+  "cost": {
+    "sanity": 10,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "alex_chronokinesis"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": false
+  },
+  "cooldown_s": 20,
+  "cooldown_starts": "on_thaw",
+  "cast_s": 0.0,
+  "active_s": 0.0,
+  "recovery_s": 0.15,
+  "delivery": "time_stop",
+  "tags": [
+    "time"
+  ],
+  "time_stop": {
+    "duration_s": 1.0,
+    "blocked_in_breakdown": true
+  },
+  "modifiers": [
+    "alex_time_duration",
+    "alex_time_economy",
+    "alex_time_recovery"
+  ],
+  "open_values": [
+    "recovery_s",
+    "time_stop"
+  ],
+  "_open_detail": [
+    "time_stop.blocked_in_breakdown"
+  ],
+  "_unspecified": [
+    "startup/recovery",
+    "no recast during Breakdown is proposed for testing only"
+  ],
+  "description": "Freeze the world for a moment. Alex moves, attacks, dashes and uses other Arts while it holds.",
+  "art": {
+    "hero_anim": "time_stop_cast",
+    "fallback": "cast",
+    "fx": [
+      "fx_time_stop_wave",
+      "fx_frozen_actor_tint",
+      "fx_frozen_projectile"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Supersedes the flat 75 signature cost and the activation-start cooldown. Standard Resilience self-cost scaling; no direct damage multiplier."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "evan_riposte",
+  "name": "Riposte",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "evan_shadow_counter"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "evan_shadow_counter",
+  "changes": {
+    "set": {
+      "parry.riposte": {
+        "multiplier": 1.8,
+        "reach": 102,
+        "depth": 26,
+        "damage_type": "eldritch",
+        "knockback": 200
+      }
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_open_detail": [
+    "changes.set.parry.riposte.reach",
+    "changes.set.parry.riposte.knockback"
+  ],
+  "_unspecified": [
+    "riposte reach (placeholder = Blade reach)",
+    "knockback"
+  ],
+  "description": "A successful parry answers with an immediate retaliatory slash at no extra Sanity.",
+  "art": {
+    "hero_anim": "riposte",
+    "fallback": "cross",
+    "fx": [
+      "fx_shadow_riposte_slash"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

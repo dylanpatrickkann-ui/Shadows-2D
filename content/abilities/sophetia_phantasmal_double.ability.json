@@ -1,0 +1,59 @@
+{
+  "id": "sophetia_phantasmal_double",
+  "name": "Phantasmal Double",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "apocrypha",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_arcane_lore"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 10,
+  "cast_s": 0.3,
+  "active_s": 0.05,
+  "recovery_s": 0.2,
+  "delivery": "decoy",
+  "tags": [
+    "illusion",
+    "spell"
+  ],
+  "decoy": {
+    "count": 1,
+    "duration_s": 4,
+    "offset_px": 56
+  },
+  "modifiers": [
+    "sophetia_hall_of_mirrors"
+  ],
+  "open_values": [
+    "recovery_s",
+    "decoy"
+  ],
+  "_open_detail": [
+    "decoy.offset_px"
+  ],
+  "_unspecified": [
+    "where duplicates appear"
+  ],
+  "description": "Conjure a duplicate that mimics her and draws susceptible enemies. It vanishes when struck.",
+  "art": {
+    "hero_anim": "illusion_cast",
+    "fallback": "cast",
+    "fx": [
+      "fx_phantasm_shimmer"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Susceptible = enemies without supernatural perception (enemy senses.sees_through_illusion or eldritch)."
+}

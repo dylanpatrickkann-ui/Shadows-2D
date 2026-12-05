@@ -3,6 +3,7 @@
 | Command | Checks |
 |---|---|
 | `python tests/regression/harness.py run` | Rebuilds the prototype, replays `probe.js` (stats, damage table, Level 1 walkthrough, encounter lock, knockout, hand-over, Level 2 scene, prologue, input soak) and compares it with `baseline.json`; then runs the spec v4 acceptance checks (`v4_acceptance.js`). Fails on any page error. |
+| (in `run`) `book_one_combat.js` | Book One reviewed combat (handoff rev 2): roster 71/69, grants, Art-choice costs, save migration, hit geometry and caps, every reviewed Art, Time Stop freeze at 30/60/120 FPS (0/21/42/63 s). Writes playtest notes and art fallbacks to `build/book_one_combat_report.json`. |
 | `python tests/regression/harness.py capture <index.html> <out.json>` | Records a new baseline from any build (e.g. a git checkout of an older `index.html`). |
 | `python tests/validator/test_v4_rules.py` | Breaks v4 data on purpose and checks `validate.py --strict` rejects it. |
 | `python tests/render_room/test_render_room.py` | Room PNG renderer without a browser: whole-room size and scale, hero at arrival, seated diner, explicit missing-art reports, runs with browser/network/subprocesses blocked. Python + Pillow + numpy only. |
@@ -16,6 +17,7 @@
 Logic-only utility fallback (Python + Node, no Chrome or atlas download required):
 
 ```sh
+# (needs no browser; v4_acceptance.js and book_one_combat.js need the browser harness: encounters don't start under the mock)
 node tests/regression/utilities_node.cjs
 node tests/regression/utilities_node.cjs utilities_batch2.js
 node tests/regression/utilities_node.cjs v4_acceptance.js

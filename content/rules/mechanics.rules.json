@@ -107,6 +107,7 @@
     ],
     "casting_gated": false,
     "signature_cost": 75,
+    "_signature_cost_superseded": "Book One reviewed combat: Time Stop no longer uses the flat 75 signature cost (10 Sanity, standard Resilience self-cost scaling). signature_cost is kept only for any future tier-4 signature Art.",
     "breakdown": {
       "duration_s": 6,
       "recover_to": 15,
@@ -115,6 +116,52 @@
     },
     "open_values": ["regen_out_of_combat_per_s", "regen_in_combat_per_s", "signature_cost", "breakdown"],
     "_notes": "LOCKED: persists between encounters, regenerates naturally, ichor restores it, no withdrawal, Breakdown = temporary instability. State bands and ungated casting are the v3 baseline (draft). Regen values are v3 stats.md; Breakdown numbers are prior-session suggestions (draft, not confirmed)."
+  },
+
+  "units": {
+    "status": "locked",
+    "tile_px": 32,
+    "_notes": "Book One reviewed combat: 1 tile = 32 room-local px. Ability data marks tile distances with *_tiles keys; the engine converts them to runtime px with the room scale K (D/150). Ability hit.reach without a suffix is runtime px (existing Shadow Strike convention)."
+  },
+
+  "spell_attack": {
+    "status": "open",
+    "base_attack": 1,
+    "resilience": 2,
+    "open_values": ["base_attack", "resilience"],
+    "_notes": "OPEN (Book One reviewed combat). Candidate only: Spell Attack = Base Attack (incl. gear attack) + 2 x Resilience. Used for abilities with hit.scaling 'spell' (Sophetia). Never uses her 0.4 melee multiplier."
+  },
+
+  "arts": {
+    "status": "draft",
+    "depth_scale": 0.6,
+    "hit_height": 40,
+    "basic_dash_cancel": true,
+    "open_values": ["depth_scale", "hit_height"],
+    "_notes": "Shared combat primitives (design/rules/combat.md 'Arts'). depth_scale squashes z for round/arc shapes (same 0.6 as enemy ground zones); hit_height is the default altitude band. Dash cancels basic-attack recovery only (also Sophetia's Light Bolt), never Arts."
+  },
+
+  "control": {
+    "status": "draft",
+    "boss_resist": { "displace": 1.0, "root": 0.5, "slow": 0.5, "time": 0 },
+    "large_resist": { "displace": 1.0, "root": 0.5, "slow": 0 },
+    "open_values": ["boss_resist", "large_resist"],
+    "_notes": "Resistance fraction per control type (1 = immune, 0.5 = half duration/strength). Bosses (encounter boss) and enemies with size 'large' use these unless the enemy file sets its own 'resist' block. Time Stop immunity needs an explicit authored resist.time (default 0: bosses freeze). Ordinary stagger immunity stays separate (ai.stagger / boss_rules)."
+  },
+
+  "teleport": {
+    "status": "draft",
+    "max_bypass_height_px": 70,
+    "open_values": ["max_bypass_height_px"],
+    "_notes": "Shadow Step may pass over solids lower than this (small obstacles); taller solids, solids flagged blocksTeleport, locked doors and room edges truncate the landing. Landing must be a free floor position inside the room."
+  },
+
+  "time_freeze": {
+    "status": "draft",
+    "pauses_caster_cooldowns": true,
+    "pauses_caster_regen": true,
+    "defers_enemy_reactions": true,
+    "_notes": "Time Stop freeze clock (design/rules/combat.md 'Time Stop'). Hostile AI, attack phases, movement, projectiles, ground zones, vents and encounter/story triggers wait; the caster acts at the ordinary rate. Damage and kill credit apply at once; stagger, knockback and AI hurt reactions apply on thaw. Never saved."
   },
 
   "stagger": {

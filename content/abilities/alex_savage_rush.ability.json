@@ -1,0 +1,76 @@
+{
+  "id": "alex_savage_rush",
+  "name": "Savage Rush",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 6,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_claw"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 4,
+  "cast_s": 0.08,
+  "active_s": 0.25,
+  "recovery_s": 0.25,
+  "delivery": "lunge",
+  "tags": [
+    "shadow",
+    "melee_art"
+  ],
+  "lunge": {
+    "distance_tiles": 4,
+    "duration_s": 0.25,
+    "pulses": 1,
+    "width_px": 44,
+    "invulnerable": false
+  },
+  "hit": {
+    "multiplier": 1.5,
+    "stagger_s": 0,
+    "knockback": 140,
+    "damage_type": "eldritch",
+    "height": 44
+  },
+  "modifiers": [
+    "alex_frenzy"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "lunge",
+    "hit"
+  ],
+  "_open_detail": [
+    "lunge.duration_s",
+    "lunge.width_px",
+    "hit.knockback"
+  ],
+  "_unspecified": [
+    "lunge speed",
+    "hit width",
+    "stagger (none specified: 0)",
+    "knockback"
+  ],
+  "description": "Lunge four tiles, raking every enemy in the path once. No dash invulnerability.",
+  "art": {
+    "hero_anim": "lunge",
+    "fallback": "run",
+    "fx": [
+      "fx_shadow_claw_trail"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

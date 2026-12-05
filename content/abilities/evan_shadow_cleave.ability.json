@@ -1,0 +1,69 @@
+{
+  "id": "evan_shadow_cleave",
+  "name": "Shadow Cleave",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_blade"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 6,
+  "cast_s": 0.4,
+  "active_s": 0.12,
+  "recovery_s": 0.4,
+  "delivery": "strike",
+  "tags": [
+    "shadow",
+    "melee_art"
+  ],
+  "hit": {
+    "multiplier": 2.0,
+    "shape": "arc",
+    "arc_deg": 180,
+    "reach": 102,
+    "depth": 30,
+    "stagger_s": 0.9,
+    "knockback": 260,
+    "damage_type": "eldritch"
+  },
+  "modifiers": [
+    "evan_greatblade"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "hit"
+  ],
+  "_open_detail": [
+    "hit.reach",
+    "hit.knockback"
+  ],
+  "_unspecified": [
+    "reach TBD (placeholder = Blade Shadow Strike reach 76+26 px)",
+    "windup length (relatively slow)",
+    "knockback"
+  ],
+  "description": "A slow, heavy 180-degree sweep that staggers and knocks enemies back.",
+  "art": {
+    "hero_anim": "cleave",
+    "fallback": "cross",
+    "fx": [
+      "fx_shadow_arc_180"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

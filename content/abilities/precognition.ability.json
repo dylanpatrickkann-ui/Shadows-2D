@@ -4,7 +4,7 @@
   "prerequisites": [],
   "unlock": {
     "story_flag": null,
-    "art": true
+    "art": false
   },
   "id": "precognition",
   "name": "Precognition",
@@ -22,13 +22,27 @@
   },
   "predict": {
     "lead_s": 0.6,
-    "radius_px": 192,
-    "auto_evade": false
+    "radius_tiles": 6,
+    "auto_evade": false,
+    "show_areas": false
   },
   "open_values": [
     "periodic",
     "predict"
   ],
   "description": "While active, drains Sanity and shows enemy attacks before they happen.",
-  "_notes": "LOCKED effect. -2/s, 0.6 s, 192 px are DRAFT. Reveals intent, never auto-evades (recommended). Net drain verified against regen in tests."
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)): 2 Sanity/s, 0.6 s before the normal tell, radius 6 tiles (= 192 room px, converted with K). Reveals intent; never auto-evades or parries.",
+  "acquisition": "grant",
+  "modifiers": [
+    "evan_clear_vision",
+    "evan_foresight",
+    "evan_steady_focus"
+  ],
+  "art": {
+    "hero_anim": null,
+    "fx": [
+      "fx_precog_ghost",
+      "fx_precog_warning"
+    ]
+  }
 }

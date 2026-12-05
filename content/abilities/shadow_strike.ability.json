@@ -4,7 +4,7 @@
   "prerequisites": [],
   "unlock": {
     "story_flag": null,
-    "art": true
+    "art": false
   },
   "id": "shadow_strike",
   "name": "Shadow Strike",
@@ -44,5 +44,26 @@
     "hit"
   ],
   "description": "A lash of living shadow in front of you.",
-  "_notes": "LOCKED: shared base ability, first Shadow attack. All numbers OPEN; cost uses the v3 tier-0 band (0.5–1)."
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)): shared grant, 1 Sanity, 140% Attack, 0.8 s cooldown; existing hit geometry and timings retained. Forms (Blade/Claw) are mutually exclusive owner-specific modifiers.",
+  "acquisition": "grant",
+  "delivery": "strike",
+  "tags": [
+    "shadow",
+    "melee_art"
+  ],
+  "art": {
+    "hero_anim": {
+      "evan": "shadow_lash",
+      "alex": "shadow_lash"
+    },
+    "fallback": "cast",
+    "fx": {
+      "evan": [
+        "fx_shadow_lash_evan"
+      ],
+      "alex": [
+        "fx_shadow_lash_alex"
+      ]
+    }
+  }
 }

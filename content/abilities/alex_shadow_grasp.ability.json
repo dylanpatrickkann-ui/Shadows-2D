@@ -1,0 +1,71 @@
+{
+  "id": "alex_shadow_grasp",
+  "name": "Shadow Grasp",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 4,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_claw"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 4,
+  "cast_s": 0.2,
+  "active_s": 0.25,
+  "recovery_s": 0.3,
+  "delivery": "pull",
+  "tags": [
+    "shadow"
+  ],
+  "hit": {
+    "multiplier": 0.8,
+    "stagger_s": 0.5,
+    "knockback": 0,
+    "damage_type": "eldritch"
+  },
+  "pull": {
+    "range_tiles": 6,
+    "max_targets": 1,
+    "select": "front",
+    "to_px": 42,
+    "duration_s": 0.25
+  },
+  "modifiers": [
+    "alex_many_hands"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "pull"
+  ],
+  "_open_detail": [
+    "pull.to_px",
+    "pull.duration_s"
+  ],
+  "_unspecified": [
+    "cast/recovery",
+    "pull travel time",
+    "final distance from Alex"
+  ],
+  "description": "Tendrils seize an enemy and drag it to Alex. Large enemies resist being moved.",
+  "art": {
+    "hero_anim": "tendril_grasp",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_tendril"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

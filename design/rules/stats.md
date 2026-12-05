@@ -61,6 +61,9 @@ These are tuning baselines, not proof of balance.
 - Regen 1/s out of combat, 0.3/s in combat (DRAFT, v3). Casts never blocked; overcasting drops Sanity to 0 → Breakdown.
 - Powers locked at start; the Art level-up choice is unavailable until they unlock in Haven.
 - Ability cost tiers: 0 basic 0.5–1 (0 before unlock) · 1 = 2–4 · 2 = 6–12 · 3 = 15–30 · 4 signature ~75.
+  Book One reviewed combat (2026-12-05) sets each Art's own cost in its ability file; Time Stop is no longer a tier-4
+  signature (10 Sanity with the normal self-cost reduction). Clarity-type passives multiply the base cost first; the
+  Resilience reduction is then applied once.
 - External loss reduced by Res / (Res + 100); self-inflicted costs at half that rate, cap −25%; tier 4 ignores Res.
 
 | Sanity | State | Effects |
@@ -75,7 +78,11 @@ Bands are continuous: Lucid ≥ 70, Strained ≥ 40, Fraying ≥ 15, Breaking > 
 (prototype: screen vignette/ghosting only).
 
 ### Wizards — Mana
-- Mana regen/s = 1 + (Resilience × 0.04). Can't cast without enough mana.
+- Mana regen/s = 1 + (Resilience × 0.04). Can't cast without enough mana. Sophetia: 150 Mana, 1.56/s at Res 14.
+- Wizard casts never cause Breakdown. Efficient Runes-type passives multiply Mana costs (applied once).
+- **Spell Attack (OPEN)**: candidate only, Base Attack (incl. gear attack) + 2 × Resilience
+  (`content/rules/mechanics.rules.json` → `spell_attack`). Used by abilities with `hit.scaling: "spell"`; never uses
+  the 0.4 melee multiplier; ignores the Strength pierce term. Damage = Spell Attack × multiplier × mitigation.
 
 ### Engineers
 - Reload time = base × (1 − Agility × 0.004), floor 60% of base.
@@ -101,5 +108,5 @@ award. HP regenerates outside combat only; healing effects still work in combat.
 
 ## Open questions
 See `design/rules/open-questions.md`. Settled by v4: Sanity carries between fights (yes); Breakdown is temporary
-instability (yes; numbers draft); guns scale on Dexterity (yes). Still open: Time Stop cost (flat 75 recommended),
-Haven unlock schedule.
+instability (yes; numbers draft); guns scale on Dexterity (yes). Time Stop cost settled by the Book One reviewed
+combat handoff (10 Sanity, 1.0 s, 20 s after thaw). Still open: Haven unlock schedule (grant beats), Spell Attack.

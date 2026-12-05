@@ -1,0 +1,68 @@
+{
+  "id": "evan_sketch_ward",
+  "name": "Sketch Ward",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "sketch",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 4,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "evan_sketch_creation"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 8,
+  "cast_s": 0.4,
+  "active_s": 0.05,
+  "recovery_s": 0.2,
+  "delivery": "barrier",
+  "tags": [
+    "sketch"
+  ],
+  "barrier": {
+    "duration_s": 5,
+    "hits": 2,
+    "heavy_hit_multiplier": 1.5,
+    "offset_tiles": 1.2,
+    "width_px": 14,
+    "depth_tiles": 2.2,
+    "height_px": 96
+  },
+  "modifiers": [
+    "evan_reinforced_lines"
+  ],
+  "open_values": [
+    "recovery_s",
+    "barrier"
+  ],
+  "_open_detail": [
+    "barrier.offset_tiles",
+    "barrier.width_px",
+    "barrier.depth_tiles",
+    "barrier.height_px",
+    "barrier.heavy_hit_multiplier"
+  ],
+  "_unspecified": [
+    "barrier size and offset",
+    "what counts as a heavy hit (proposed: attack multiplier >= 1.5 counts as two hits)"
+  ],
+  "description": "Draw a graphite barrier in front of you that stops enemy movement and projectiles.",
+  "art": {
+    "hero_anim": "sketch_cast",
+    "fallback": "sketch",
+    "fx": [
+      "fx_sketch_wall",
+      "fx_sketch_wall_break"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

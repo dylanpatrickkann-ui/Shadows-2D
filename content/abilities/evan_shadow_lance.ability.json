@@ -1,0 +1,70 @@
+{
+  "id": "evan_shadow_lance",
+  "name": "Shadow Lance",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 3,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_blade"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 3,
+  "cast_s": 0.15,
+  "active_s": 0.1,
+  "recovery_s": 0.35,
+  "delivery": "strike",
+  "tags": [
+    "shadow",
+    "melee_art"
+  ],
+  "hit": {
+    "multiplier": 1.65,
+    "shape": "line",
+    "reach_tiles": 4.4,
+    "depth": 24,
+    "max_targets": 2,
+    "knockback": 120,
+    "stagger_s": 0,
+    "damage_type": "eldritch"
+  },
+  "modifiers": [
+    "evan_piercing_edge"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "hit"
+  ],
+  "_open_detail": [
+    "hit.knockback",
+    "hit.depth"
+  ],
+  "_unspecified": [
+    "cast/active/recovery",
+    "knockback",
+    "stagger (none specified: 0)",
+    "depth band"
+  ],
+  "description": "A straight thrust of shadow that runs through up to two enemies.",
+  "art": {
+    "hero_anim": "lance_thrust",
+    "fallback": "cross",
+    "fx": [
+      "fx_shadow_spear"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "sophetia_dispel",
+  "name": "Dispel",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "apocrypha",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 10,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_arcane_lore"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 8,
+  "cast_s": 0.4,
+  "active_s": 0.05,
+  "recovery_s": 0.2,
+  "delivery": "dispel",
+  "tags": [
+    "spell"
+  ],
+  "dispel": {
+    "range_tiles": 7
+  },
+  "modifiers": [
+    "sophetia_unraveling"
+  ],
+  "open_values": [
+    "recovery_s"
+  ],
+  "description": "Strip one magical ward, buff or enchantment from a target, or break an eligible spell mid-cast. No damage.",
+  "art": {
+    "hero_anim": "dispel",
+    "fallback": "cast",
+    "fx": [
+      "fx_dispel_burst"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Never innate warlock connection, machinery or essential boss mechanics (dispellable:false). A cast needs a target in range; a target with nothing eligible still costs Mana."
+}

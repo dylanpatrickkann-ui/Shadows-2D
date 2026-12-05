@@ -6,7 +6,7 @@
   ],
   "unlock": {
     "story_flag": null,
-    "art": true
+    "art": false
   },
   "id": "shadow_blade",
   "name": "Blade form",
@@ -29,5 +29,14 @@
     "changes"
   ],
   "description": "Shadow Strike becomes a long shadow blade that staggers.",
-  "_notes": "LOCKED: Evan quickly unlocks Blade; modifier of shadow_strike. Numbers OPEN."
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)): default form, granted with Shadow Strike; no extra slot. Numbers are playtest targets.",
+  "acquisition": "grant",
+  "exclusive": "shadow_strike_form",
+  "art": {
+    "hero_anim": "blade_slash",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_blade"
+    ]
+  }
 }

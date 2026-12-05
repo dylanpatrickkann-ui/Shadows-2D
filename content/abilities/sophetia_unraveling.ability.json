@@ -1,0 +1,40 @@
+{
+  "id": "sophetia_unraveling",
+  "name": "Unraveling",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "apocrypha",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "sophetia_dispel"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "sophetia_dispel",
+  "changes": {
+    "set": {
+      "cost.mana": 13,
+      "dispel.on_success": {
+        "magical_damage_taken": 1.2,
+        "duration_s": 5
+      }
+    }
+  },
+  "open_values": [],
+  "description": "A successful Dispel leaves the target taking 20% more magical damage for 5 s. Nothing on a failed Dispel.",
+  "art": {
+    "fx": [
+      "fx_unraveled_vulnerability"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

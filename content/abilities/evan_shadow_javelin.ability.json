@@ -1,0 +1,42 @@
+{
+  "id": "evan_shadow_javelin",
+  "name": "Shadow Javelin",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "shadow_bolt"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "shadow_bolt",
+  "changes": {
+    "set": {
+      "cost.sanity": 4,
+      "hit.multiplier": 1.6,
+      "hit.max_targets": 2
+    }
+  },
+  "open_values": [
+    "tier"
+  ],
+  "description": "Evan's Shadow Bolt becomes a spear-shaped javelin that runs through two enemies.",
+  "art": {
+    "hero_anim": "javelin_throw",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_javelin"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Tier TBD by the author: the integer is a graph-ordering placeholder only."
+}

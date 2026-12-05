@@ -1,0 +1,72 @@
+{
+  "id": "sophetia_light_lance",
+  "name": "Light Lance",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_sun_ring"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 3,
+  "cast_s": 0.3,
+  "active_s": 0.12,
+  "recovery_s": 0.25,
+  "delivery": "beam",
+  "tags": [
+    "light",
+    "light_offensive",
+    "spell"
+  ],
+  "beam": {
+    "range_tiles": 12,
+    "width_px": 20
+  },
+  "hit": {
+    "multiplier": 1.8,
+    "scaling": "spell",
+    "stagger_s": 0.2,
+    "knockback": 60,
+    "damage_type": "light",
+    "height": 50
+  },
+  "modifiers": [
+    "sophetia_focused_ray"
+  ],
+  "open_values": [
+    "active_s",
+    "recovery_s",
+    "beam",
+    "hit"
+  ],
+  "_open_detail": [
+    "beam.width_px",
+    "hit.stagger_s"
+  ],
+  "_unspecified": [
+    "beam width",
+    "stagger",
+    "recovery"
+  ],
+  "description": "An instant beam that strikes every aligned enemy. Solid walls stop it.",
+  "art": {
+    "hero_anim": "ring_cast",
+    "fallback": "cast",
+    "fx": [
+      "fx_light_lance_beam"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

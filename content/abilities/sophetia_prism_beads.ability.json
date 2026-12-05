@@ -1,0 +1,77 @@
+{
+  "id": "sophetia_prism_beads",
+  "name": "Prism Beads",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 10,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_sun_ring"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 8,
+  "cast_s": 0.6,
+  "active_s": 0.05,
+  "recovery_s": 0.25,
+  "delivery": "prism",
+  "tags": [
+    "light",
+    "light_offensive",
+    "spell"
+  ],
+  "prism": {
+    "beads": 3,
+    "place_range_tiles": 5,
+    "spread_tiles": 1.6,
+    "duration_s": 3,
+    "rehit_s": 0.5,
+    "max_hits_per_target": 3
+  },
+  "hit": {
+    "multiplier": 0.8,
+    "scaling": "spell",
+    "stagger_s": 0.1,
+    "knockback": 0,
+    "damage_type": "light",
+    "height": 50
+  },
+  "modifiers": [
+    "sophetia_prism_web"
+  ],
+  "open_values": [
+    "prism",
+    "hit"
+  ],
+  "_open_detail": [
+    "prism.spread_tiles",
+    "prism.duration_s",
+    "prism.rehit_s",
+    "hit.stagger_s"
+  ],
+  "_unspecified": [
+    "network duration",
+    "bead spacing",
+    "re-hit interval"
+  ],
+  "description": "Toss three refractive beads; rays between them burn enemies caught inside the network.",
+  "art": {
+    "hero_anim": "bead_toss",
+    "fallback": "cast",
+    "fx": [
+      "fx_prism_bead",
+      "fx_prism_ray_network"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

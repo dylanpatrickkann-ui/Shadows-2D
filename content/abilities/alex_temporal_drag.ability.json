@@ -1,0 +1,63 @@
+{
+  "id": "alex_temporal_drag",
+  "name": "Temporal Drag",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "time",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 5,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "alex_chronokinesis"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 10,
+  "cast_s": 0.25,
+  "active_s": 0.05,
+  "recovery_s": 0.25,
+  "delivery": "field",
+  "tags": [
+    "time"
+  ],
+  "field": {
+    "anchor": "target",
+    "range_tiles": 6,
+    "radius_tiles": 2.5,
+    "duration_s": 4,
+    "enemy": {
+      "move_slow": 0.4,
+      "attack_slow": 0.3
+    },
+    "resist": "slow"
+  },
+  "modifiers": [
+    "alex_time_sink"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s"
+  ],
+  "_unspecified": [
+    "cast/recovery",
+    "target point (proposed: nearest enemy in front within range, else full range ahead)"
+  ],
+  "description": "Thicken time in an area: enemies inside move and attack more slowly.",
+  "art": {
+    "hero_anim": "cast",
+    "fallback": "cast",
+    "fx": [
+      "fx_time_slow_field"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

@@ -1,641 +1,656 @@
 {
- "_notes": "Every story flag. 'groups' are mutually exclusive values, expanded to <group>_<value>. Add a line whenever a level or dialogue sets a new flag.",
- "flags": [
-  {
-   "id": "l3_crown_seen",
-   "set_in": "arkham_crown_reveal",
-   "meaning": "Evan has seen the lone lit window beneath the apartment tower crown."
-  },
-  {
-   "id": "prologue_ted_paid",
-   "set_in": "prologue_ted",
-   "meaning": "Ted already repaid Alex"
-  },
-  {
-   "id": "prologue_ichor_bought",
-   "set_in": "prologue_stairwell_dealer",
-   "meaning": "Alex bought either size of vial"
-  },
-  {
-   "id": "prologue_erik",
-   "set_in": "prologue_erik",
-   "meaning": "Alex and Erik agreed to meet at Steamworks"
-  },
-  {
-   "id": "prologue_rooftop_evan_completed",
-   "set_in": "prologue_rooftop_evan",
-   "meaning": "Rooftop scene finished"
-  },
-  {
-   "id": "diner_breakfast_completed",
-   "set_in": "diner_sunday_breakfast",
-   "meaning": "Breakfast scene finished"
-  },
-  {
-   "id": "afternoon_with_chuck_committed",
-   "set_in": "diner_sunday_breakfast",
-   "meaning": "Evan agreed to spend the afternoon with Chuck"
-  },
-  {
-   "id": "l2_breakfast_done",
-   "set_in": "diner_sunday_breakfast",
-   "meaning": "Unlocks leaving the diner"
-  },
-  {
-   "id": "l2_departed",
-   "set_in": "level1_errand",
-   "meaning": "Left through the diner door"
-  },
-  {
-   "id": "l1_crossing_clear",
-   "set_in": "level1_errand",
-   "meaning": "Market crossing drone encounter cleared (unlocks exits)"
-  },
-  {
-   "id": "l1_yard_clear",
-   "set_in": "level1_errand",
-   "meaning": "Optional service yard encounter cleared"
-  },
-  {
-   "id": "l1_met_chuck",
-   "set_in": "level1_errand",
-   "meaning": "Evan reached Chuck's booth"
-  },
-  {
-   "id": "awakening_alex",
-   "set_in": "unassigned (Haven unlock order OPEN)",
-   "meaning": "Alex's warlock powers have awakened: Art level-up choice becomes available"
-  },
-  {
-   "id": "awakening_evan",
-   "set_in": "unassigned (Haven unlock order OPEN)",
-   "meaning": "Evan's warlock powers have awakened: Art level-up choice becomes available"
-  },
-  {
-   "id": "l3_tim_spoken",
-   "set_in": "l3_tim",
-   "meaning": "Evan has talked to Tim (unlocks the boulevard east exit)"
-  },
-  {
-   "id": "l3_ichor_bought",
-   "set_in": "l3_tim",
-   "meaning": "Evan bought ichor from Tim (one purchase max in Level 3)"
-  },
-  {
-   "id": "l3_flyer_read",
-   "set_in": "l3_medical_flyer",
-   "meaning": "Evan read the medical-study flyer (unlocks leaving Arkham Park)"
-  },
-  {
-   "id": "l3_departed",
-   "set_in": "level3_arkham_park",
-   "meaning": "Left Arkham Park toward the hospital"
-  },
-  {
-   "id": "arkham_diagnostic_started",
-   "set_in": "arkham_nessa_dialogue",
-   "meaning": "Nessa asked Evan to read the diagnostic terminal"
-  },
-  {
-   "id": "arkham_diagnostic_read",
-   "set_in": "arkham_diagnostic_terminal",
-   "meaning": "Evan read the terminal (31°C, synchronization failure)"
-  },
-  {
-   "id": "arkham_diagnostic_complete",
-   "set_in": "arkham_nessa_dialogue",
-   "meaning": "Reported to Nessa and paid 8 Marks (once)"
-  },
-  {
-   "id": "arkham_delivery_started",
-   "set_in": "arkham_kit_dialogue",
-   "meaning": "Kit handed Evan the sealed parcel"
-  },
-  {
-   "id": "arkham_delivery_delivered",
-   "set_in": "arkham_venn_dialogue",
-   "meaning": "Mrs. Venn received the parcel"
-  },
-  {
-   "id": "arkham_delivery_complete",
-   "set_in": "arkham_kit_dialogue",
-   "meaning": "Kit paid 6 Marks for the delivery (once)"
-  },
-  {
-   "id": "arkham_skyline_sketched",
-   "set_in": "l3_sketch_view",
-   "meaning": "Evan sketched the skyline at the viewpoint"
-  },
-  {
-   "id": "arkham_sketch_shared",
-   "set_in": "arkham_venn_dialogue",
-   "meaning": "Showed the sketch to Mrs. Venn; got The Forgotten Towers (once)"
-  },
-  {
-   "id": "test_bedroom_lamp_off",
-   "set_in": "test_camera_bedroom",
-   "meaning": "Test level only: the bedroom desk lamp is switched off"
-  },
-  {
-   "id": "l4_bedroom_lamp_off",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex's desk lamp is switched off (default on)"
-  },
-  {
-   "id": "l4_bedroom_window_open",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex's bedroom window is open"
-  },
-  {
-   "id": "l4_hoodie_taken",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex has picked his hoodie up from the chair (start of the dressing action; the chair shows its plain state)"
-  },
-  {
-   "id": "l4_hoodie_collected",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex has pulled on his charcoal hoodie (end of the dressing action; his outfit switches from the tank top)"
-  },
-  {
-   "id": "l4_stereo_inspected",
-   "set_in": "l4_stereo_diagnosis",
-   "meaning": "Alex diagnosed the Bayze stereo (no repeat introduction)"
-  },
-  {
-   "id": "l4_darcy_at_door",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Darcy is in Alex's doorway (interruption in progress)"
-  },
-  {
-   "id": "l4_darcy_interrupt_complete",
-   "set_in": "l4_darcy_interrupt",
-   "meaning": "First Darcy conversation finished; Darcy relocates to her room, phone ready"
-  },
-  {
-   "id": "l4_evan_message_read",
-   "set_in": "l4_evan_message",
-   "meaning": "Evan's study message read; hallway door unlocks, gear objective"
-  },
-  {
-   "id": "l4_board_collected",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Board picked up in the bedroom (flag only: the board is innate, no item)"
-  },
-  {
-   "id": "l4_darcy_cover_discussed",
-   "set_in": "l4_darcy_doorway",
-   "meaning": "Doorway exchange finished; window escape allowed once gear is ready"
-  },
-  {
-   "id": "l4_bedroom_escaped",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex climbed out of his window onto the fire escape"
-  },
-  {
-   "id": "l4_dumpster_collapsed",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Story dumpster lid has folded (persists on re-entry)"
-  },
-  {
-   "id": "l4_dumpster_sequence_complete",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex recovered from the dumpster; never replays"
-  },
-  {
-   "id": "l4_phone_off",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Optional: Alex switched his phone off (narrative only)"
-  },
-  {
-   "id": "l4_skate_started",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Alex mounted the board in the alley"
-  },
-  {
-   "id": "l4_guilt_scene_complete",
-   "set_in": "level4_sneaking_out",
-   "meaning": "Quiet look-back beat finished; no replay"
-  },
-  {
-   "id": "l5t_study_started",
-   "set_in": "test_level5_systems",
-   "meaning": "Test level: the placeholder study script has begun (gates its trigger)"
-  },
-  {
-   "id": "l5t_study_done",
-   "set_in": "test_level5_systems",
-   "meaning": "Test level: the placeholder study script reached its final fade"
-  },
-  {
-   "id": "int_blue_rose_done",
-   "set_in": "interlude_01_blue_rose",
-   "meaning": "Interlude I (Durran's call at the Blue Rose) has played; the level hands over to Level 6"
-  },
-  {
-   "id": "l6_arrived",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose has arrived at New Innsmouth Station (arrival thought shown)"
-  },
-  {
-   "id": "l6_staff_pass_found",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose took Durran's staff pass from the plaza dead drop (pz_bin); granted once"
-  },
-  {
-   "id": "l6_admitted",
-   "set_in": "level6_infiltration",
-   "meaning": "The guard accepted Rose's pass"
-  },
-  {
-   "id": "l6_service_open",
-   "set_in": "level6_infiltration",
-   "meaning": "The service door is unlocked"
-  },
-  {
-   "id": "l6_supply_open",
-   "set_in": "level6_infiltration",
-   "meaning": "The supply room is unlocked"
-  },
-  {
-   "id": "l6_manifest",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose laid the manifest on the table"
-  },
-  {
-   "id": "l6_photographed",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose photographed the manifest"
-  },
-  {
-   "id": "l6_restored",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose replaced the manifest and closed the drawer"
-  },
-  {
-   "id": "l6_vial_a",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose collected the first supply vial"
-  },
-  {
-   "id": "l6_vial_b",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose collected the second supply vial"
-  },
-  {
-   "id": "l6_vials_transferred",
-   "set_in": "level6_infiltration",
-   "meaning": "The later reward handoff was processed"
-  },
-  {
-   "id": "l6_stairs",
-   "set_in": "level6_infiltration",
-   "meaning": "Rose reached the landing after restoring the records"
-  },
-  {
-   "id": "test_ai_squad_clear",
-   "set_in": "test_enemy_ai",
-   "meaning": "Test level: the yard squad is cleared (unlocks the foundry)"
-  },
-  {
-   "id": "test_ai_boss_started",
-   "set_in": "test_enemy_ai",
-   "meaning": "Test level: the Foreman fight has started (enables the breaker)"
-  },
-  {
-   "id": "test_ai_breaker_used",
-   "set_in": "test_enemy_ai",
-   "meaning": "Test level: the breaker was pulled this attempt (cleared on knockout)"
-  },
-  {
-   "id": "test_ai_power_cut",
-   "set_in": "test_enemy_ai",
-   "meaning": "Test level: one-shot signal the Foreman consumes to enter overloaded"
-  },
-  {
-   "id": "test_ai_boss_down",
-   "set_in": "test_enemy_ai",
-   "meaning": "Test level: the Foreman is beaten"
-  },
-  {
-   "id": "l5_train_call_done",
-   "set_in": "level5_the_study",
-   "meaning": "Air-train: opening conversation and Emera's call complete (spec label l5_train_call_complete)"
-  },
-  {
-   "id": "l5_train_phone_reflection_seen",
-   "set_in": "level5_the_study",
-   "meaning": "Air-train: optional one-time phone reflection seen"
-  },
-  {
-   "id": "l5_train_arrived",
-   "set_in": "level5_the_study",
-   "meaning": "Air-train: arrival announcement played, scenery stopped, doors unlocked"
-  },
-  {
-   "id": "l5_plaza_reassurance_seen",
-   "set_in": "level5_the_study",
-   "meaning": "Plaza: optional 'sting' conversation with Alex seen"
-  },
-  {
-   "id": "l5_plaza_entrance_done",
-   "set_in": "level5_the_study",
-   "meaning": "Plaza: mandatory 'medical smell' exchange at the annex (spec label l5_annex_arrival_complete)"
-  },
-  {
-   "id": "l5_checked_in",
-   "set_in": "level5_the_study",
-   "meaning": "Reception check-in complete; Alex taken to his own interview (spec label l5_reception_complete)"
-  },
-  {
-   "id": "l5_waiver_signed",
-   "set_in": "level5_the_study",
-   "meaning": "Interview complete, waiver signed (spec labels l5_interview_complete / l5_waiver_signed)"
-  },
-  {
-   "id": "l5_lounge_waiting",
-   "set_in": "level5_the_study",
-   "meaning": "Lounge: the doctor has left Evan to wait"
-  },
-  {
-   "id": "l5_alex_returned",
-   "set_in": "level5_the_study",
-   "meaning": "Lounge: Alex is back (actor shown again)"
-  },
-  {
-   "id": "l5_reunited",
-   "set_in": "level5_the_study",
-   "meaning": "Lounge: mandatory father exchange played (spec label l5_lounge_reunited)"
-  },
-  {
-   "id": "l5_lounge_reflection_seen",
-   "set_in": "level5_the_study",
-   "meaning": "Lounge: optional reflection seen"
-  },
-  {
-   "id": "l5_tests_called",
-   "set_in": "level5_the_study",
-   "meaning": "Lounge: staff called the boys to the preliminary tests"
-  },
-  {
-   "id": "l5_questionnaire_done",
-   "set_in": "level5_the_study",
-   "meaning": "Tests: questionnaire station"
-  },
-  {
-   "id": "l5_vitals_done",
-   "set_in": "level5_the_study",
-   "meaning": "Tests: vitals station"
-  },
-  {
-   "id": "l5_samples_done",
-   "set_in": "level5_the_study",
-   "meaning": "Tests: blood sample station"
-  },
-  {
-   "id": "l5_aetheric_done",
-   "set_in": "level5_the_study",
-   "meaning": "Tests: Aetheric analysis (analyzer in its crimson active state)"
-  },
-  {
-   "id": "l5_tests_done",
-   "set_in": "level5_the_study",
-   "meaning": "Tests complete; summoned to the group session (spec label l5_preliminary_tests_complete)"
-  },
-  {
-   "id": "l5_group_entered",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: arrival exchange played (safe pre-session checkpoint)"
-  },
-  {
-   "id": "l5_group_session_started",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: Evan took his seat; the scripted session began"
-  },
-  {
-   "id": "l5_group_seated",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: Evan seated (presentation)"
-  },
-  {
-   "id": "l5_evan_stood",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: Evan tried to stand (his empty chair is shown)"
-  },
-  {
-   "id": "l5_alex_down",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: Alex has fallen (his empty chair is shown)"
-  },
-  {
-   "id": "l5_sadem_at_evan",
-   "set_in": "level5_the_study",
-   "meaning": "Group room: the white-haired doctor has moved to Evan"
-  },
-  {
-   "id": "l5_study_done",
-   "set_in": "level5_the_study",
-   "meaning": "The study scene ended at 'Sleep' (spec label l5_study_complete)"
-  },
-  {
-   "id": "he_awake",
-   "set_in": "hospital_awakening",
-   "meaning": "Evan is awake and on his feet"
-  },
-  {
-   "id": "he_iv_removed",
-   "set_in": "hospital_awakening",
-   "meaning": "Evan read the IV label and pulled the lines"
-  },
-  {
-   "id": "he_mirror_seen",
-   "set_in": "hospital_awakening",
-   "meaning": "Evan saw his red eyes in the mirror"
-  },
-  {
-   "id": "he_lights_on",
-   "set_in": "hospital_awakening",
-   "meaning": "Subject-room fluorescents on"
-  },
-  {
-   "id": "he_camera_seen",
-   "set_in": "hospital_awakening",
-   "meaning": "Evan noticed the dome camera"
-  },
-  {
-   "id": "he_alex_fell",
-   "set_in": "hospital_awakening",
-   "meaning": "Alex fell from his bed (sleeping Alex hidden)"
-  },
-  {
-   "id": "he_alex_up",
-   "set_in": "hospital_awakening",
-   "meaning": "Alex is awake and standing"
-  },
-  {
-   "id": "he_cabinet_open",
-   "set_in": "hospital_awakening",
-   "meaning": "Cabinet opened (Alex at the cabinet)"
-  },
-  {
-   "id": "he_cabinet_looted",
-   "set_in": "hospital_awakening",
-   "meaning": "Packaged ichor taken (narration only, no item)"
-  },
-  {
-   "id": "he_door_checked",
-   "set_in": "hospital_awakening",
-   "meaning": "Evan checked the room door"
-  },
-  {
-   "id": "he_sensed",
-   "set_in": "hospital_awakening",
-   "meaning": "Alex sensed the other occupants"
-  },
-  {
-   "id": "he_plaques_read",
-   "set_in": "hospital_awakening",
-   "meaning": "Alex read the plaques C-49 and B-52"
-  },
-  {
-   "id": "he_rose_met",
-   "set_in": "hospital_awakening",
-   "meaning": "Rose met them in the corridor"
-  },
-  {
-   "id": "he_exit_open",
-   "set_in": "hospital_awakening",
-   "meaning": "Rose opened the alarmed exit"
-  },
-  {
-   "id": "he_escaped",
-   "set_in": "hospital_awakening",
-   "meaning": "Outside the hospital (level complete)"
-  },
-  {
-   "id": "bay_disconnected",
-   "set_in": "emera_drone_bay",
-   "meaning": "Drive and primary engine disconnected"
-  },
-  {
-   "id": "bay_call_ignored",
-   "set_in": "emera_drone_bay",
-   "meaning": "Emera ignored Evan's call (voicemail heard later, on the lift)"
-  },
-  {
-   "id": "bay_panel_staged",
-   "set_in": "emera_drone_bay",
-   "meaning": "Presentation: the staged open-panel repair layer is showing"
-  },
-  {
-   "id": "bay_diag_done",
-   "set_in": "emera_drone_bay",
-   "meaning": "Diagnostics done; the lensing array is fried"
-  },
-  {
-   "id": "bay_have_lens",
-   "set_in": "emera_drone_bay",
-   "meaning": "Replacement lensing array taken from the parts drawers"
-  },
-  {
-   "id": "bay_lens_replaced",
-   "set_in": "emera_drone_bay",
-   "meaning": "New lensing array installed"
-  },
-  {
-   "id": "bay_powered",
-   "set_in": "emera_drone_bay",
-   "meaning": "Drone power restored (intake glow)"
-  },
-  {
-   "id": "bay_scrap_test",
-   "set_in": "emera_drone_bay",
-   "meaning": "Scrap test passed"
-  },
-  {
-   "id": "bay_lift",
-   "set_in": "emera_drone_bay",
-   "meaning": "Emera took the lift (level complete)"
-  },
-  {
-   "id": "stw_skyrail_seen",
-   "set_in": "level1_errand",
-   "meaning": "Skyrail ride to the Steamworks played (cinematic)"
-  },
-  {
-   "id": "stw_station_seen",
-   "set_in": "level1_errand",
-   "meaning": "Steamworks station shot played"
-  },
-  {
-   "id": "stw_entrance_seen",
-   "set_in": "level1_errand",
-   "meaning": "Steamworks entrance shot played"
-  },
-  {
-   "id": "stw_hallway_seen",
-   "set_in": "level1_errand",
-   "meaning": "Observation hallway tracking shot played"
-  },
-  {
-   "id": "stw_balcony_rear",
-   "set_in": "level1_errand",
-   "meaning": "Balcony: the pair has turned to the railing (rear-view composite shown)"
-  },
-  {
-   "id": "stw_balcony_seen",
-   "set_in": "level1_errand",
-   "meaning": "Steamworks balcony scene finished"
-  }
- ],
- "groups": [
-  {
-   "id": "roof_evan_approach",
-   "values": [
-    "pressed",
-    "gave_space",
-    "deflected"
-   ],
-   "set_in": "prologue_rooftop_evan",
-   "meaning": "How Alex approached Evan (last value set wins)"
-  },
-  {
-   "id": "roof_evan_contact",
-   "values": [
-    "acknowledged",
-    "joked",
-    "unremarked"
-   ],
-   "set_in": "prologue_rooftop_evan",
-   "meaning": "Response to the shoulder/knee contact"
-  },
-  {
-   "id": "roof_ichor_offer",
-   "values": [
-    "offered",
-    "not_offered"
-   ],
-   "set_in": "prologue_rooftop_evan",
-   "meaning": "Whether Alex offered ichor"
-  },
-  {
-   "id": "diner_drinking",
-   "values": [
-    "denied",
-    "admitted",
-    "evaded"
-   ],
-   "set_in": "diner_sunday_breakfast",
-   "meaning": "What Evan told Chuck (not what happened)"
-  },
-  {
-   "id": "diner_afternoon",
-   "values": [
-    "bargained",
-    "challenged",
-    "opened_up"
-   ],
-   "set_in": "diner_sunday_breakfast",
-   "meaning": "Evan's response about the afternoon"
-  }
- ]
+  "_notes": "Every story flag. 'groups' are mutually exclusive values, expanded to <group>_<value>. Add a line whenever a level or dialogue sets a new flag.",
+  "flags": [
+    {
+      "id": "l3_crown_seen",
+      "set_in": "arkham_crown_reveal",
+      "meaning": "Evan has seen the lone lit window beneath the apartment tower crown."
+    },
+    {
+      "id": "prologue_ted_paid",
+      "set_in": "prologue_ted",
+      "meaning": "Ted already repaid Alex"
+    },
+    {
+      "id": "prologue_ichor_bought",
+      "set_in": "prologue_stairwell_dealer",
+      "meaning": "Alex bought either size of vial"
+    },
+    {
+      "id": "prologue_erik",
+      "set_in": "prologue_erik",
+      "meaning": "Alex and Erik agreed to meet at Steamworks"
+    },
+    {
+      "id": "prologue_rooftop_evan_completed",
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Rooftop scene finished"
+    },
+    {
+      "id": "diner_breakfast_completed",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Breakfast scene finished"
+    },
+    {
+      "id": "afternoon_with_chuck_committed",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Evan agreed to spend the afternoon with Chuck"
+    },
+    {
+      "id": "l2_breakfast_done",
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Unlocks leaving the diner"
+    },
+    {
+      "id": "l2_departed",
+      "set_in": "level1_errand",
+      "meaning": "Left through the diner door"
+    },
+    {
+      "id": "l1_crossing_clear",
+      "set_in": "level1_errand",
+      "meaning": "Market crossing drone encounter cleared (unlocks exits)"
+    },
+    {
+      "id": "l1_yard_clear",
+      "set_in": "level1_errand",
+      "meaning": "Optional service yard encounter cleared"
+    },
+    {
+      "id": "l1_met_chuck",
+      "set_in": "level1_errand",
+      "meaning": "Evan reached Chuck's booth"
+    },
+    {
+      "id": "awakening_alex",
+      "set_in": "unassigned (Haven unlock order OPEN)",
+      "meaning": "Alex's warlock powers have awakened: Art level-up choice becomes available"
+    },
+    {
+      "id": "awakening_evan",
+      "set_in": "unassigned (Haven unlock order OPEN)",
+      "meaning": "Evan's warlock powers have awakened: Art level-up choice becomes available"
+    },
+    {
+      "id": "l3_tim_spoken",
+      "set_in": "l3_tim",
+      "meaning": "Evan has talked to Tim (unlocks the boulevard east exit)"
+    },
+    {
+      "id": "l3_ichor_bought",
+      "set_in": "l3_tim",
+      "meaning": "Evan bought ichor from Tim (one purchase max in Level 3)"
+    },
+    {
+      "id": "l3_flyer_read",
+      "set_in": "l3_medical_flyer",
+      "meaning": "Evan read the medical-study flyer (unlocks leaving Arkham Park)"
+    },
+    {
+      "id": "l3_departed",
+      "set_in": "level3_arkham_park",
+      "meaning": "Left Arkham Park toward the hospital"
+    },
+    {
+      "id": "arkham_diagnostic_started",
+      "set_in": "arkham_nessa_dialogue",
+      "meaning": "Nessa asked Evan to read the diagnostic terminal"
+    },
+    {
+      "id": "arkham_diagnostic_read",
+      "set_in": "arkham_diagnostic_terminal",
+      "meaning": "Evan read the terminal (31°C, synchronization failure)"
+    },
+    {
+      "id": "arkham_diagnostic_complete",
+      "set_in": "arkham_nessa_dialogue",
+      "meaning": "Reported to Nessa and paid 8 Marks (once)"
+    },
+    {
+      "id": "arkham_delivery_started",
+      "set_in": "arkham_kit_dialogue",
+      "meaning": "Kit handed Evan the sealed parcel"
+    },
+    {
+      "id": "arkham_delivery_delivered",
+      "set_in": "arkham_venn_dialogue",
+      "meaning": "Mrs. Venn received the parcel"
+    },
+    {
+      "id": "arkham_delivery_complete",
+      "set_in": "arkham_kit_dialogue",
+      "meaning": "Kit paid 6 Marks for the delivery (once)"
+    },
+    {
+      "id": "arkham_skyline_sketched",
+      "set_in": "l3_sketch_view",
+      "meaning": "Evan sketched the skyline at the viewpoint"
+    },
+    {
+      "id": "arkham_sketch_shared",
+      "set_in": "arkham_venn_dialogue",
+      "meaning": "Showed the sketch to Mrs. Venn; got The Forgotten Towers (once)"
+    },
+    {
+      "id": "test_bedroom_lamp_off",
+      "set_in": "test_camera_bedroom",
+      "meaning": "Test level only: the bedroom desk lamp is switched off"
+    },
+    {
+      "id": "l4_bedroom_lamp_off",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex's desk lamp is switched off (default on)"
+    },
+    {
+      "id": "l4_bedroom_window_open",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex's bedroom window is open"
+    },
+    {
+      "id": "l4_hoodie_taken",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex has picked his hoodie up from the chair (start of the dressing action; the chair shows its plain state)"
+    },
+    {
+      "id": "l4_hoodie_collected",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex has pulled on his charcoal hoodie (end of the dressing action; his outfit switches from the tank top)"
+    },
+    {
+      "id": "l4_stereo_inspected",
+      "set_in": "l4_stereo_diagnosis",
+      "meaning": "Alex diagnosed the Bayze stereo (no repeat introduction)"
+    },
+    {
+      "id": "l4_darcy_at_door",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Darcy is in Alex's doorway (interruption in progress)"
+    },
+    {
+      "id": "l4_darcy_interrupt_complete",
+      "set_in": "l4_darcy_interrupt",
+      "meaning": "First Darcy conversation finished; Darcy relocates to her room, phone ready"
+    },
+    {
+      "id": "l4_evan_message_read",
+      "set_in": "l4_evan_message",
+      "meaning": "Evan's study message read; hallway door unlocks, gear objective"
+    },
+    {
+      "id": "l4_board_collected",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Board picked up in the bedroom (flag only: the board is innate, no item)"
+    },
+    {
+      "id": "l4_darcy_cover_discussed",
+      "set_in": "l4_darcy_doorway",
+      "meaning": "Doorway exchange finished; window escape allowed once gear is ready"
+    },
+    {
+      "id": "l4_bedroom_escaped",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex climbed out of his window onto the fire escape"
+    },
+    {
+      "id": "l4_dumpster_collapsed",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Story dumpster lid has folded (persists on re-entry)"
+    },
+    {
+      "id": "l4_dumpster_sequence_complete",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex recovered from the dumpster; never replays"
+    },
+    {
+      "id": "l4_phone_off",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Optional: Alex switched his phone off (narrative only)"
+    },
+    {
+      "id": "l4_skate_started",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Alex mounted the board in the alley"
+    },
+    {
+      "id": "l4_guilt_scene_complete",
+      "set_in": "level4_sneaking_out",
+      "meaning": "Quiet look-back beat finished; no replay"
+    },
+    {
+      "id": "l5t_study_started",
+      "set_in": "test_level5_systems",
+      "meaning": "Test level: the placeholder study script has begun (gates its trigger)"
+    },
+    {
+      "id": "l5t_study_done",
+      "set_in": "test_level5_systems",
+      "meaning": "Test level: the placeholder study script reached its final fade"
+    },
+    {
+      "id": "int_blue_rose_done",
+      "set_in": "interlude_01_blue_rose",
+      "meaning": "Interlude I (Durran's call at the Blue Rose) has played; the level hands over to Level 6"
+    },
+    {
+      "id": "l6_arrived",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose has arrived at New Innsmouth Station (arrival thought shown)"
+    },
+    {
+      "id": "l6_staff_pass_found",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose took Durran's staff pass from the plaza dead drop (pz_bin); granted once"
+    },
+    {
+      "id": "l6_admitted",
+      "set_in": "level6_infiltration",
+      "meaning": "The guard accepted Rose's pass"
+    },
+    {
+      "id": "l6_service_open",
+      "set_in": "level6_infiltration",
+      "meaning": "The service door is unlocked"
+    },
+    {
+      "id": "l6_supply_open",
+      "set_in": "level6_infiltration",
+      "meaning": "The supply room is unlocked"
+    },
+    {
+      "id": "l6_manifest",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose laid the manifest on the table"
+    },
+    {
+      "id": "l6_photographed",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose photographed the manifest"
+    },
+    {
+      "id": "l6_restored",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose replaced the manifest and closed the drawer"
+    },
+    {
+      "id": "l6_vial_a",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose collected the first supply vial"
+    },
+    {
+      "id": "l6_vial_b",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose collected the second supply vial"
+    },
+    {
+      "id": "l6_vials_transferred",
+      "set_in": "level6_infiltration",
+      "meaning": "The later reward handoff was processed"
+    },
+    {
+      "id": "l6_stairs",
+      "set_in": "level6_infiltration",
+      "meaning": "Rose reached the landing after restoring the records"
+    },
+    {
+      "id": "test_ai_squad_clear",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the yard squad is cleared (unlocks the foundry)"
+    },
+    {
+      "id": "test_ai_boss_started",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the Foreman fight has started (enables the breaker)"
+    },
+    {
+      "id": "test_ai_breaker_used",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the breaker was pulled this attempt (cleared on knockout)"
+    },
+    {
+      "id": "test_ai_power_cut",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: one-shot signal the Foreman consumes to enter overloaded"
+    },
+    {
+      "id": "test_ai_boss_down",
+      "set_in": "test_enemy_ai",
+      "meaning": "Test level: the Foreman is beaten"
+    },
+    {
+      "id": "l5_train_call_done",
+      "set_in": "level5_the_study",
+      "meaning": "Air-train: opening conversation and Emera's call complete (spec label l5_train_call_complete)"
+    },
+    {
+      "id": "l5_train_phone_reflection_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Air-train: optional one-time phone reflection seen"
+    },
+    {
+      "id": "l5_train_arrived",
+      "set_in": "level5_the_study",
+      "meaning": "Air-train: arrival announcement played, scenery stopped, doors unlocked"
+    },
+    {
+      "id": "l5_plaza_reassurance_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Plaza: optional 'sting' conversation with Alex seen"
+    },
+    {
+      "id": "l5_plaza_entrance_done",
+      "set_in": "level5_the_study",
+      "meaning": "Plaza: mandatory 'medical smell' exchange at the annex (spec label l5_annex_arrival_complete)"
+    },
+    {
+      "id": "l5_checked_in",
+      "set_in": "level5_the_study",
+      "meaning": "Reception check-in complete; Alex taken to his own interview (spec label l5_reception_complete)"
+    },
+    {
+      "id": "l5_waiver_signed",
+      "set_in": "level5_the_study",
+      "meaning": "Interview complete, waiver signed (spec labels l5_interview_complete / l5_waiver_signed)"
+    },
+    {
+      "id": "l5_lounge_waiting",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: the doctor has left Evan to wait"
+    },
+    {
+      "id": "l5_alex_returned",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: Alex is back (actor shown again)"
+    },
+    {
+      "id": "l5_reunited",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: mandatory father exchange played (spec label l5_lounge_reunited)"
+    },
+    {
+      "id": "l5_lounge_reflection_seen",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: optional reflection seen"
+    },
+    {
+      "id": "l5_tests_called",
+      "set_in": "level5_the_study",
+      "meaning": "Lounge: staff called the boys to the preliminary tests"
+    },
+    {
+      "id": "l5_questionnaire_done",
+      "set_in": "level5_the_study",
+      "meaning": "Tests: questionnaire station"
+    },
+    {
+      "id": "l5_vitals_done",
+      "set_in": "level5_the_study",
+      "meaning": "Tests: vitals station"
+    },
+    {
+      "id": "l5_samples_done",
+      "set_in": "level5_the_study",
+      "meaning": "Tests: blood sample station"
+    },
+    {
+      "id": "l5_aetheric_done",
+      "set_in": "level5_the_study",
+      "meaning": "Tests: Aetheric analysis (analyzer in its crimson active state)"
+    },
+    {
+      "id": "l5_tests_done",
+      "set_in": "level5_the_study",
+      "meaning": "Tests complete; summoned to the group session (spec label l5_preliminary_tests_complete)"
+    },
+    {
+      "id": "l5_group_entered",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: arrival exchange played (safe pre-session checkpoint)"
+    },
+    {
+      "id": "l5_group_session_started",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: Evan took his seat; the scripted session began"
+    },
+    {
+      "id": "l5_group_seated",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: Evan seated (presentation)"
+    },
+    {
+      "id": "l5_evan_stood",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: Evan tried to stand (his empty chair is shown)"
+    },
+    {
+      "id": "l5_alex_down",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: Alex has fallen (his empty chair is shown)"
+    },
+    {
+      "id": "l5_sadem_at_evan",
+      "set_in": "level5_the_study",
+      "meaning": "Group room: the white-haired doctor has moved to Evan"
+    },
+    {
+      "id": "l5_study_done",
+      "set_in": "level5_the_study",
+      "meaning": "The study scene ended at 'Sleep' (spec label l5_study_complete)"
+    },
+    {
+      "id": "he_awake",
+      "set_in": "hospital_awakening",
+      "meaning": "Evan is awake and on his feet"
+    },
+    {
+      "id": "he_iv_removed",
+      "set_in": "hospital_awakening",
+      "meaning": "Evan read the IV label and pulled the lines"
+    },
+    {
+      "id": "he_mirror_seen",
+      "set_in": "hospital_awakening",
+      "meaning": "Evan saw his red eyes in the mirror"
+    },
+    {
+      "id": "he_lights_on",
+      "set_in": "hospital_awakening",
+      "meaning": "Subject-room fluorescents on"
+    },
+    {
+      "id": "he_camera_seen",
+      "set_in": "hospital_awakening",
+      "meaning": "Evan noticed the dome camera"
+    },
+    {
+      "id": "he_alex_fell",
+      "set_in": "hospital_awakening",
+      "meaning": "Alex fell from his bed (sleeping Alex hidden)"
+    },
+    {
+      "id": "he_alex_up",
+      "set_in": "hospital_awakening",
+      "meaning": "Alex is awake and standing"
+    },
+    {
+      "id": "he_cabinet_open",
+      "set_in": "hospital_awakening",
+      "meaning": "Cabinet opened (Alex at the cabinet)"
+    },
+    {
+      "id": "he_cabinet_looted",
+      "set_in": "hospital_awakening",
+      "meaning": "Packaged ichor taken (narration only, no item)"
+    },
+    {
+      "id": "he_door_checked",
+      "set_in": "hospital_awakening",
+      "meaning": "Evan checked the room door"
+    },
+    {
+      "id": "he_sensed",
+      "set_in": "hospital_awakening",
+      "meaning": "Alex sensed the other occupants"
+    },
+    {
+      "id": "he_plaques_read",
+      "set_in": "hospital_awakening",
+      "meaning": "Alex read the plaques C-49 and B-52"
+    },
+    {
+      "id": "he_rose_met",
+      "set_in": "hospital_awakening",
+      "meaning": "Rose met them in the corridor"
+    },
+    {
+      "id": "he_exit_open",
+      "set_in": "hospital_awakening",
+      "meaning": "Rose opened the alarmed exit"
+    },
+    {
+      "id": "he_escaped",
+      "set_in": "hospital_awakening",
+      "meaning": "Outside the hospital (level complete)"
+    },
+    {
+      "id": "bay_disconnected",
+      "set_in": "emera_drone_bay",
+      "meaning": "Drive and primary engine disconnected"
+    },
+    {
+      "id": "bay_call_ignored",
+      "set_in": "emera_drone_bay",
+      "meaning": "Emera ignored Evan's call (voicemail heard later, on the lift)"
+    },
+    {
+      "id": "bay_panel_staged",
+      "set_in": "emera_drone_bay",
+      "meaning": "Presentation: the staged open-panel repair layer is showing"
+    },
+    {
+      "id": "bay_diag_done",
+      "set_in": "emera_drone_bay",
+      "meaning": "Diagnostics done; the lensing array is fried"
+    },
+    {
+      "id": "bay_have_lens",
+      "set_in": "emera_drone_bay",
+      "meaning": "Replacement lensing array taken from the parts drawers"
+    },
+    {
+      "id": "bay_lens_replaced",
+      "set_in": "emera_drone_bay",
+      "meaning": "New lensing array installed"
+    },
+    {
+      "id": "bay_powered",
+      "set_in": "emera_drone_bay",
+      "meaning": "Drone power restored (intake glow)"
+    },
+    {
+      "id": "bay_scrap_test",
+      "set_in": "emera_drone_bay",
+      "meaning": "Scrap test passed"
+    },
+    {
+      "id": "bay_lift",
+      "set_in": "emera_drone_bay",
+      "meaning": "Emera took the lift (level complete)"
+    },
+    {
+      "id": "stw_skyrail_seen",
+      "set_in": "level1_errand",
+      "meaning": "Skyrail ride to the Steamworks played (cinematic)"
+    },
+    {
+      "id": "stw_station_seen",
+      "set_in": "level1_errand",
+      "meaning": "Steamworks station shot played"
+    },
+    {
+      "id": "stw_entrance_seen",
+      "set_in": "level1_errand",
+      "meaning": "Steamworks entrance shot played"
+    },
+    {
+      "id": "stw_hallway_seen",
+      "set_in": "level1_errand",
+      "meaning": "Observation hallway tracking shot played"
+    },
+    {
+      "id": "stw_balcony_rear",
+      "set_in": "level1_errand",
+      "meaning": "Balcony: the pair has turned to the railing (rear-view composite shown)"
+    },
+    {
+      "id": "stw_balcony_seen",
+      "set_in": "level1_errand",
+      "meaning": "Steamworks balcony scene finished"
+    },
+    {
+      "id": "power_sketch_evan",
+      "set_in": "unassigned (Book One grant beat proposed; author to map)",
+      "meaning": "Evan's Sketch power is discovered (grants Sketch Creation + Sketch Platform). Proposed grant beat; no content sets it yet."
+    },
+    {
+      "id": "power_chronokinesis_alex",
+      "set_in": "unassigned (Book One grant beat proposed; author to map)",
+      "meaning": "Alex's first narrative temporal discovery (grants Chronokinesis, opens the Time tree). Proposed grant beat; no content sets it yet."
+    },
+    {
+      "id": "power_time_stop_alex",
+      "set_in": "unassigned (Book One grant beat proposed; author to map)",
+      "meaning": "Alex's Time Stop debut (grants Time Stop). Proposed grant beat; no content sets it yet."
+    }
+  ],
+  "groups": [
+    {
+      "id": "roof_evan_approach",
+      "values": [
+        "pressed",
+        "gave_space",
+        "deflected"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "How Alex approached Evan (last value set wins)"
+    },
+    {
+      "id": "roof_evan_contact",
+      "values": [
+        "acknowledged",
+        "joked",
+        "unremarked"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Response to the shoulder/knee contact"
+    },
+    {
+      "id": "roof_ichor_offer",
+      "values": [
+        "offered",
+        "not_offered"
+      ],
+      "set_in": "prologue_rooftop_evan",
+      "meaning": "Whether Alex offered ichor"
+    },
+    {
+      "id": "diner_drinking",
+      "values": [
+        "denied",
+        "admitted",
+        "evaded"
+      ],
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "What Evan told Chuck (not what happened)"
+    },
+    {
+      "id": "diner_afternoon",
+      "values": [
+        "bargained",
+        "challenged",
+        "opened_up"
+      ],
+      "set_in": "diner_sunday_breakfast",
+      "meaning": "Evan's response about the afternoon"
+    }
+  ]
 }

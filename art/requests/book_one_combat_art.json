@@ -1,0 +1,648 @@
+{
+  "format": "shadows2d.art_request_manifest/1",
+  "id": "book_one_combat_art",
+  "source": "Book One reviewed combat handoff rev 2 (2026-12-05), 'Art and VFX production queue'",
+  "_notes": "Descriptions for every combat animation key and VFX key named in content/abilities/*.ability.json ('art' blocks), plus base families the handoff asks to audit. tools/combat_art_inventory.py checks each key against the live atlases and writes book_one_combat_art_inventory.{md,csv}. Nothing here is approved art; nothing was generated.",
+  "style": {
+    "all": "Illustrated 2D matching the approved upgraded Evan sheet (art/source/Evan_Brewer_Master.png): full body, consistent scale, transparent background (or the approved key colour), generous separation between frames, fixed foot anchor, six frames per sheet by default (frame count is not a timing requirement: action events drive hit windows). Effects are separate sheets/overlays, never baked into the body. Both facings by mirroring unless a key is marked no_mirror. Provide a reduced-flash variant for bright effects.",
+    "evan": "Keep the approved proportions, brown jacket costume and face. Shadow weapons are black living shadow drawn over a neutral grip pose. Every Sketch effect must read as a graphite / pencil drawing (stroke hatching, draw-on frames, eraser dissolve).",
+    "alex": "Default charcoal hoodie, beanie, jeans; neutral resting expression. His shadow is black, writhing, full of teeth and red eyes. No wolf imagery anywhere (no purchasable wolf sprite).",
+    "sophetia": "Establish or reuse an approved character reference first (current: art/source/2026-11-28_sophetia_base_white_magick_v1.png, pre-illustrated pixel board; no production atlas exists). Early-60s imperial wizard/scholar in her robes, vestments, cloak, brooch, spellbook and earrings, with her sun ring and onyx ring. No invented costume, no staff. White/warm light magic."
+  },
+  "hero_anims": {
+    "evan": {
+      "shadow_lash": {
+        "for": [
+          "shadow_strike"
+        ],
+        "desc": "Crude frontal lash: a whip of black shadow snaps forward from the right hand; wind-up, strike, recoil.",
+        "priority": "P1"
+      },
+      "blade_slash": {
+        "for": [
+          "shadow_blade"
+        ],
+        "desc": "Default Blade form of Shadow Strike: a long shadow sword forms in the hand and cuts horizontally, slightly slower and heavier than the lash.",
+        "priority": "P1"
+      },
+      "bolt_cast": {
+        "for": [
+          "shadow_bolt"
+        ],
+        "desc": "Quick 0.2 s one-handed throw/cast releasing a bolt of shadow at chest height.",
+        "priority": "P2"
+      },
+      "javelin_throw": {
+        "for": [
+          "evan_shadow_javelin"
+        ],
+        "desc": "Overhand throw of a spear-shaped shadow javelin.",
+        "priority": "P3"
+      },
+      "lance_thrust": {
+        "for": [
+          "evan_shadow_lance"
+        ],
+        "desc": "Long straight thrust with a shadow spear, lunging front foot, arm fully extended.",
+        "priority": "P2"
+      },
+      "cleave": {
+        "for": [
+          "evan_shadow_cleave"
+        ],
+        "desc": "Slow two-handed 180-degree sweep with a shadow sword; clear wind-up, heavy follow-through.",
+        "priority": "P2"
+      },
+      "greatblade": {
+        "for": [
+          "evan_greatblade"
+        ],
+        "desc": "Same sweep with an oversized manifested greatsword, 270-degree arc, body twisting.",
+        "priority": "P3"
+      },
+      "parry": {
+        "for": [
+          "evan_shadow_counter"
+        ],
+        "desc": "Guard stance: shadow blade raised across the body for a short parry window; deflect pose.",
+        "priority": "P2"
+      },
+      "riposte": {
+        "for": [
+          "evan_riposte"
+        ],
+        "desc": "Immediate retaliatory slash out of the parry pose.",
+        "priority": "P3"
+      },
+      "sketch_cast": {
+        "for": [
+          "evan_sketch_ward",
+          "evan_sketch_snare",
+          "evan_falling_weight",
+          "evan_heavy_construction"
+        ],
+        "desc": "Combat drawing: Evan sketches rapidly in the air with a pencil/finger, lines appearing in front of him; ends in a presenting gesture.",
+        "priority": "P2"
+      },
+      "sketch": {
+        "for": [
+          "evan_sketch_creation",
+          "evan_sketch_platform"
+        ],
+        "desc": "Existing approved sketch frames (contextual drawing at authored sites).",
+        "priority": "P1"
+      }
+    },
+    "alex": {
+      "jab": {
+        "for": [
+          "basic combo"
+        ],
+        "desc": "Physical jab (combo hit 1). Listed as todo in alex.char.json; the combo currently borrows talk/interact/run frames.",
+        "priority": "P1"
+      },
+      "jab2": {
+        "for": [
+          "basic combo"
+        ],
+        "desc": "Physical second jab (combo hit 2).",
+        "priority": "P1"
+      },
+      "kick": {
+        "for": [
+          "basic combo"
+        ],
+        "desc": "Physical finisher (combo hit 3, staggers).",
+        "priority": "P1"
+      },
+      "shadow_lash": {
+        "for": [
+          "shadow_strike"
+        ],
+        "desc": "Crude frontal lash of living shadow with teeth and red eyes.",
+        "priority": "P1"
+      },
+      "claw_slash": {
+        "for": [
+          "shadow_claw"
+        ],
+        "desc": "Default Claw form: fast raking shadow claws over the hands, short reach, quick recovery.",
+        "priority": "P1"
+      },
+      "bolt_cast": {
+        "for": [
+          "shadow_bolt",
+          "alex_seeking_bolt"
+        ],
+        "desc": "Quick cast releasing a writhing shadow projectile.",
+        "priority": "P2"
+      },
+      "tendril_grasp": {
+        "for": [
+          "alex_shadow_grasp",
+          "alex_many_hands"
+        ],
+        "desc": "Arm thrust forward, tendrils lash out, then a hauling pull back toward the body.",
+        "priority": "P2"
+      },
+      "lunge": {
+        "for": [
+          "alex_savage_rush"
+        ],
+        "desc": "Low predatory lunge forward with claws extended (4 tiles of travel; no invulnerability).",
+        "priority": "P2"
+      },
+      "frenzy": {
+        "for": [
+          "alex_frenzy"
+        ],
+        "desc": "Three rapid raking slashes delivered in place after the lunge connects.",
+        "priority": "P3"
+      },
+      "maw": {
+        "for": [
+          "alex_gnashing_maw",
+          "alex_ravenous_maw"
+        ],
+        "desc": "Crouch and release: shadow mouths burst outward in a ring around Alex.",
+        "priority": "P2"
+      },
+      "shadow_step": {
+        "for": [
+          "alex_shadow_step",
+          "alex_ambush"
+        ],
+        "desc": "Vanish into shadow (dissolve) and re-form at the landing point (emerge); two short parts.",
+        "priority": "P2"
+      },
+      "time_stop_cast": {
+        "for": [
+          "time_stop"
+        ],
+        "desc": "Brief time-stop cast pose: hand clenches / snaps, a ripple leaves the body. Separate from the freeze overlay.",
+        "priority": "P1"
+      },
+      "devour": {
+        "for": [
+          "devour"
+        ],
+        "desc": "Essence pulled from a fallen enemy into Alex: inhale/absorb pose (no grab-and-eat gore).",
+        "priority": "P1"
+      },
+      "cast": {
+        "for": [
+          "alex_temporal_drag"
+        ],
+        "desc": "Existing approved living-shadow cast frames.",
+        "priority": "P2"
+      }
+    },
+    "sophetia": {
+      "idle": {
+        "for": [
+          "base"
+        ],
+        "desc": "Idle (6).",
+        "priority": "P1"
+      },
+      "walk": {
+        "for": [
+          "base"
+        ],
+        "desc": "Walk (8).",
+        "priority": "P1"
+      },
+      "run": {
+        "for": [
+          "base"
+        ],
+        "desc": "Run (8).",
+        "priority": "P1"
+      },
+      "jump": {
+        "for": [
+          "base"
+        ],
+        "desc": "Jump (4).",
+        "priority": "P1"
+      },
+      "land": {
+        "for": [
+          "base"
+        ],
+        "desc": "Land (2).",
+        "priority": "P1"
+      },
+      "dash": {
+        "for": [
+          "base"
+        ],
+        "desc": "Short dash/sidestep.",
+        "priority": "P1"
+      },
+      "hurt": {
+        "for": [
+          "base"
+        ],
+        "desc": "Hurt (2).",
+        "priority": "P1"
+      },
+      "ko": {
+        "for": [
+          "base"
+        ],
+        "desc": "Knocked out / collapse.",
+        "priority": "P1"
+      },
+      "talk": {
+        "for": [
+          "base"
+        ],
+        "desc": "Talk (6).",
+        "priority": "P1"
+      },
+      "physical_fallback": {
+        "for": [
+          "basic combo (powers disabled)"
+        ],
+        "desc": "Weak physical fallback strike(s): a reluctant shove/swat, three short beats for the combo.",
+        "priority": "P1"
+      },
+      "light_bolt": {
+        "for": [
+          "sophetia_light_bolt"
+        ],
+        "desc": "Quick ranged cast: light gathers at the sun-ring hand and is flicked forward (0.65 s rhythm).",
+        "priority": "P1"
+      },
+      "ring_cast": {
+        "for": [
+          "sophetia_light_lance"
+        ],
+        "desc": "Sun-ring hand extended, short charge, instantaneous beam release.",
+        "priority": "P2"
+      },
+      "beam_sustain": {
+        "for": [
+          "sophetia_focused_ray"
+        ],
+        "desc": "Planted stance sustaining a ray for 1.2 s, slight redirection of the arm.",
+        "priority": "P3"
+      },
+      "bead_toss": {
+        "for": [
+          "sophetia_prism_beads",
+          "sophetia_prism_web"
+        ],
+        "desc": "Underhand toss scattering refractive glass beads.",
+        "priority": "P2"
+      },
+      "onyx_absorb": {
+        "for": [
+          "sophetia_eclipse"
+        ],
+        "desc": "Onyx-ring hand raised, drawing light inward; surroundings dim.",
+        "priority": "P2"
+      },
+      "spear_volley": {
+        "for": [
+          "sophetia_crystalline_spears"
+        ],
+        "desc": "Both hands sweep forward releasing a fan of luminous spears.",
+        "priority": "P2"
+      },
+      "jewel_ward": {
+        "for": [
+          "sophetia_aegis",
+          "sophetia_mirror_ward"
+        ],
+        "desc": "Touches brooch/earring jewelry; a ward activates around or in front of her.",
+        "priority": "P2"
+      },
+      "seal_inscribe": {
+        "for": [
+          "sophetia_sanctuary",
+          "sophetia_greater_seal"
+        ],
+        "desc": "Kneel or bend to inscribe a rune circle on the ground (0.65 s).",
+        "priority": "P2"
+      },
+      "illusion_cast": {
+        "for": [
+          "sophetia_phantasmal_double",
+          "sophetia_hall_of_mirrors"
+        ],
+        "desc": "Graceful turn as a duplicate peels away from her silhouette.",
+        "priority": "P2"
+      },
+      "dispel": {
+        "for": [
+          "sophetia_dispel"
+        ],
+        "desc": "Pointing cast with an unravelling gesture toward a target.",
+        "priority": "P2"
+      }
+    }
+  },
+  "fx": {
+    "fx_shadow_lash_evan": {
+      "who": "evan",
+      "desc": "Evan's shadow lash trail (charcoal-grain black).",
+      "priority": "P1"
+    },
+    "fx_shadow_blade": {
+      "who": "evan",
+      "desc": "Shadow sword overlay for Blade form, held in a neutral grip.",
+      "priority": "P1"
+    },
+    "fx_shadow_bolt_evan": {
+      "who": "evan",
+      "desc": "Evan's shadow bolt projectile + small impact.",
+      "priority": "P2"
+    },
+    "fx_shadow_javelin": {
+      "who": "evan",
+      "desc": "Spear-shaped shadow projectile that passes through targets.",
+      "priority": "P3"
+    },
+    "fx_shadow_spear": {
+      "who": "evan",
+      "desc": "Shadow spear/lance thrust overlay with piercing streak.",
+      "priority": "P2"
+    },
+    "fx_shadow_arc_180": {
+      "who": "evan",
+      "desc": "180-degree shadow sweep arc.",
+      "priority": "P2"
+    },
+    "fx_shadow_greatblade_270": {
+      "who": "evan",
+      "desc": "Oversized greatblade and 270-degree arc.",
+      "priority": "P3"
+    },
+    "fx_shadow_parry_flash": {
+      "who": "evan",
+      "desc": "Parry spark/deflect flash on the guard.",
+      "priority": "P2"
+    },
+    "fx_shadow_riposte_slash": {
+      "who": "evan",
+      "desc": "Fast retaliatory slash streak.",
+      "priority": "P3"
+    },
+    "fx_sketch_draw_on": {
+      "who": "evan",
+      "desc": "Generic pencil draw-on lines + eraser dissolve (pencil sketch style).",
+      "priority": "P1"
+    },
+    "fx_sketch_platform": {
+      "who": "evan",
+      "desc": "Graphite platform/bridge/steps construct (states: drawing, solid, dissolving).",
+      "priority": "P1"
+    },
+    "fx_sketch_wall": {
+      "who": "evan",
+      "desc": "Graphite physical wall/barrier (states: drawing, intact, cracked).",
+      "priority": "P2"
+    },
+    "fx_sketch_wall_break": {
+      "who": "evan",
+      "desc": "Barrier shattering into pencil strokes.",
+      "priority": "P2"
+    },
+    "fx_sketch_restraints": {
+      "who": "evan",
+      "desc": "Pencil-drawn leg restraints around an enemy's legs.",
+      "priority": "P2"
+    },
+    "fx_sketch_cage": {
+      "who": "evan",
+      "desc": "Pencil-drawn cage holding up to three enemies.",
+      "priority": "P3"
+    },
+    "fx_sketch_weight_fall": {
+      "who": "evan",
+      "desc": "Drawn heavy object (anvil/safe-like weight) appearing overhead and falling, with ground shadow telegraph.",
+      "priority": "P2"
+    },
+    "fx_sketch_weight_impact": {
+      "who": "evan",
+      "desc": "Impact dust and scribble burst.",
+      "priority": "P2"
+    },
+    "fx_sketch_weight_heavy": {
+      "who": "evan",
+      "desc": "Larger, heavier drawn object variant.",
+      "priority": "P3"
+    },
+    "fx_precog_ghost": {
+      "who": "evan",
+      "desc": "Precognition ghost image of an enemy's future position/attack.",
+      "priority": "P1"
+    },
+    "fx_precog_warning": {
+      "who": "evan",
+      "desc": "Warning marker over an enemy about to attack.",
+      "priority": "P1"
+    },
+    "fx_precog_area_telegraph": {
+      "who": "evan",
+      "desc": "Foresight: projected attack area outline on the floor.",
+      "priority": "P3"
+    },
+    "fx_precog_projectile_path": {
+      "who": "evan",
+      "desc": "Foresight: projectile path / charge destination line.",
+      "priority": "P3"
+    },
+    "fx_shadow_lash_alex": {
+      "who": "alex",
+      "desc": "Alex's living-shadow lash with teeth and red eyes.",
+      "priority": "P1"
+    },
+    "fx_shadow_claws": {
+      "who": "alex",
+      "desc": "Shadow claws over Alex's hands (Claw form).",
+      "priority": "P1"
+    },
+    "fx_shadow_bolt_alex": {
+      "who": "alex",
+      "desc": "Alex's writhing shadow bolt.",
+      "priority": "P2"
+    },
+    "fx_seeking_bolt_mouth": {
+      "who": "alex",
+      "desc": "Homing projectile with a snapping mouth.",
+      "priority": "P3"
+    },
+    "fx_shadow_tendril": {
+      "who": "alex",
+      "desc": "Grasping tendril reaching out and pulling back.",
+      "priority": "P2"
+    },
+    "fx_shadow_tendril_multi": {
+      "who": "alex",
+      "desc": "Many tendrils seizing up to three enemies.",
+      "priority": "P3"
+    },
+    "fx_shadow_claw_trail": {
+      "who": "alex",
+      "desc": "Claw-rake trail along a lunge path.",
+      "priority": "P2"
+    },
+    "fx_frenzy_slashes": {
+      "who": "alex",
+      "desc": "Three rapid slash marks.",
+      "priority": "P3"
+    },
+    "fx_shadow_maws_radial": {
+      "who": "alex",
+      "desc": "Ring of living shadow mouths snapping around Alex.",
+      "priority": "P2"
+    },
+    "fx_shadow_step_vanish": {
+      "who": "alex",
+      "desc": "Teleport-in portal/dissolve into shadow.",
+      "priority": "P2"
+    },
+    "fx_shadow_step_emerge": {
+      "who": "alex",
+      "desc": "Teleport-out portal/re-form from shadow.",
+      "priority": "P2"
+    },
+    "fx_ambush_cue": {
+      "who": "alex",
+      "desc": "Ambush-ready cue (red eyes glint / aura) for 2 s.",
+      "priority": "P3"
+    },
+    "fx_time_stop_wave": {
+      "who": "alex",
+      "desc": "Time Stop activation ripple and the frozen-world tint (desaturate/blue).",
+      "priority": "P1"
+    },
+    "fx_frozen_actor_tint": {
+      "who": "alex",
+      "desc": "Overlay/tint marking frozen enemies.",
+      "priority": "P1"
+    },
+    "fx_frozen_projectile": {
+      "who": "alex",
+      "desc": "Frozen projectile overlay (crystallised streak).",
+      "priority": "P2"
+    },
+    "fx_time_slow_field": {
+      "who": "alex",
+      "desc": "Localized slow field (Temporal Drag / Time Sink), ground ring + slowed particles.",
+      "priority": "P2"
+    },
+    "fx_devour_essence": {
+      "who": "alex",
+      "desc": "Essence drawn from a kill into Alex.",
+      "priority": "P1"
+    },
+    "fx_predatory_aura": {
+      "who": "alex",
+      "desc": "Predatory Instinct speed aura (4 s).",
+      "priority": "P3"
+    },
+    "fx_low_sanity_alex": {
+      "who": "alex",
+      "desc": "Low-Sanity visuals for Alex's shadow (more eyes/teeth as Sanity falls).",
+      "priority": "P2",
+      "handoff_only": true
+    },
+    "fx_light_bolt": {
+      "who": "sophetia",
+      "desc": "Light bolt projectile + small flare impact.",
+      "priority": "P1"
+    },
+    "fx_sun_ring_glow": {
+      "who": "sophetia",
+      "desc": "Light gathering around her fingers / sun ring.",
+      "priority": "P1"
+    },
+    "fx_onyx_ring_absorb": {
+      "who": "sophetia",
+      "desc": "Onyx ring drinking in light.",
+      "priority": "P1"
+    },
+    "fx_light_lance_beam": {
+      "who": "sophetia",
+      "desc": "Instant lance/ray of light (start, body, end cap).",
+      "priority": "P2"
+    },
+    "fx_light_ray_sustained": {
+      "who": "sophetia",
+      "desc": "Sustained ray loop for 1.2 s.",
+      "priority": "P3"
+    },
+    "fx_prism_bead": {
+      "who": "sophetia",
+      "desc": "Refractive bead on the ground (idle sparkle).",
+      "priority": "P2"
+    },
+    "fx_prism_ray_network": {
+      "who": "sophetia",
+      "desc": "Rays between beads (tileable beam segment).",
+      "priority": "P2"
+    },
+    "fx_eclipse_dome": {
+      "who": "sophetia",
+      "desc": "Eclipse darkness dome/area.",
+      "priority": "P2"
+    },
+    "fx_stolen_light_charge": {
+      "who": "sophetia",
+      "desc": "Stored-light charge glow on the onyx ring (8 s).",
+      "priority": "P3"
+    },
+    "fx_crystal_spear": {
+      "who": "sophetia",
+      "desc": "Luminous crystalline spear projectile.",
+      "priority": "P2"
+    },
+    "fx_aegis_shell": {
+      "who": "sophetia",
+      "desc": "Mobile damage-absorbing shell around her.",
+      "priority": "P2"
+    },
+    "fx_ward_shatter": {
+      "who": "sophetia",
+      "desc": "Shattered ward when the shell breaks.",
+      "priority": "P2"
+    },
+    "fx_mirror_surface": {
+      "who": "sophetia",
+      "desc": "Reflective surface in front of her.",
+      "priority": "P2"
+    },
+    "fx_reflected_projectile": {
+      "who": "sophetia",
+      "desc": "Reflected projectile recolour/trail.",
+      "priority": "P2"
+    },
+    "fx_sanctuary_runes": {
+      "who": "sophetia",
+      "desc": "Sanctuary rune circle on the ground.",
+      "priority": "P2"
+    },
+    "fx_phantasm_shimmer": {
+      "who": "sophetia",
+      "desc": "Duplicate shimmer/outline (drawn over her own sprite).",
+      "priority": "P2"
+    },
+    "fx_dispel_burst": {
+      "who": "sophetia",
+      "desc": "Dispel unravelling burst on the target.",
+      "priority": "P2"
+    },
+    "fx_unraveled_vulnerability": {
+      "who": "sophetia",
+      "desc": "Vulnerability mark on an unraveled target (5 s).",
+      "priority": "P3"
+    }
+  },
+  "style_references": {
+    "alex_tendrils_eyes": "art/atlases/prototype/level5_fx.json keys axp_tendril, axp_maw, bey_tendril_reach, bey_eye_crimson: Level 5 perception art. Style reference only; not reused silently (perception assets, and the axp_eyes_wolf/axp_wolf_* keys must not be used for Alex's powers)."
+  }
+}

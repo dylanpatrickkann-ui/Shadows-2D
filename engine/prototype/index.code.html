@@ -2657,7 +2657,7 @@ function scriptCameraReveal(Q,v){
 // node effects therefore run exactly once, and the cinematic's "end" effects run once on completion or skip. Abort
 // (room change, reload, level reset) restores the room and never applies "end". Nothing here is saved.
 const CINE_SKIP_HOLD=.6;
-function startCine(id){const J=CINE[id];
+function startCine(id){thawFreeze('cinematic');const J=CINE[id];
   if(!J||S.cine||S.run||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
   const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:0,lbOn:J.letterbox!==false,
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
@@ -3544,8 +3544,8 @@ function reset(carry){
   pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
-  e.deathFired=0;e.encDeath=0;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+  e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
+function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -3561,17 +3561,17 @@ const FW=10,FD=6;
 const solids=()=>room.blocks.filter(b=>b.k!=='gate'||!S.shutter);
 const ov=(x,z,b)=>x-FW<b.x+b.w&&x+FW>b.x&&z-FD<b.z+b.d&&z+FD>b.z;
 function topUnder(x,z){let g=0;for(const b of solids())if(ov(x,z,b))g=Math.max(g,b.h);return g}
-function groundAt(x,z,ref){let g=0;for(const b of solids())if(ov(x,z,b)&&ref>=b.h-5)g=Math.max(g,b.h);
+function groundAt(x,z,ref){let g=0;for(const b of solids())if(!b.passPlayer&&ov(x,z,b)&&ref>=b.h-5)g=Math.max(g,b.h);
   if(g===0&&(room.pits||[]).some(q=>x>q.x&&x<q.x+q.w&&z>q.z&&z<q.z+q.d))return -1e9;return g}
-function blocker(x,z,y,skip){for(const b of solids())if(b!==skip&&ov(x,z,b)&&y<b.h-5)return b;return null}
+function blocker(x,z,y,skip){for(const b of solids())if(b!==skip&&!b.passPlayer&&ov(x,z,b)&&y<b.h-5)return b;return null}
 function crateCan(b,dx,dz){const n={...b,x:b.x+dx,z:b.z+dz};const[z0,z1]=zr();
   if(n.x<0||n.x+n.w>RW()||n.z<z0-FD||n.z+n.d>z1+FD)return false;
   for(const o of solids())if(o!==b&&n.x<o.x+o.w&&n.x+n.w>o.x&&n.z<o.z+o.d&&n.z+n.d>o.z)return false;
   return true}
-function vents(){return (room.vents||[]).map(v=>{const ph=(t+v.ph)%2.4;return {...v,on:ph<1,warn:ph>2.05}})}
+function vents(){return (room.vents||[]).map(v=>{const ph=(t-(S.frozenT||0)+v.ph)%2.4;return {...v,on:ph<1,warn:ph>2.05}})}
 function things(){return room.things||[]}
 const near=o=>Math.abs(p.x-o.x)<42&&Math.abs(p.z-o.z)<(o.z<20?44:30)&&p.y<40;
-function respawn(msg){Object.assign(p,{x:p.spawn.x,z:p.spawn.z,y:p.spawn.y,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,hurtT:0});toast={t:1.8,s:sub(msg)}}
+function respawn(msg){Object.assign(p,{x:p.spawn.x,z:p.spawn.z,y:p.spawn.y,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,hurtT:0,channel:null,lunge:null,tp:null,parry:null});toast={t:1.8,s:sub(msg)}}
 function go(o){
   const at=o.spawn?ROOMS[o.to].spawns[o.spawn]:o.at;
   fade=.5;setTimeout(()=>{},0);p.x=at.x;p.z=at.z;p.y=0;p.vx=p.vz=0;
@@ -3616,13 +3616,15 @@ function use(){if(S.lockAction)return;S.talkNpc=null;
 
 function pop(x,z,y,txt,col){pops.push({x,z,y,txt,col,t:.9})}
 function sparks(x,z,y,n,col){for(let i=0;i<n;i++)fx.push({x,z,y,vx:(Math.random()-.5)*260,vz:(Math.random()-.5)*80,vy:Math.random()*220+40,t:.35+Math.random()*.4,col:col||(Math.random()<.5?'#ffe08a':'#ffffff')})}
-function hurtPlayer(e,mult){
-  if(p.inv>0||(p.dash&&p.dash.inv>0))return;
+function hurtPlayer(e,mult,kind='melee',src){
+  if(p.inv>0||(p.dash&&p.dash.inv>0)||(p.tp&&p.tp.inv>0))return;
+  if(artIncoming(e,mult,kind,src))return;   // decoys, parry, reflection, accuracy (Arts primitives)
   if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
-  const es=enemyStats(e),d=dmgCalc(es.atk,mult,STAT.armor,es.pierce);p.hp-=d;pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
-  p.hurtT=.32;p.inv=.8;p.atk=null;p.cast=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260;p.kbz=Math.sign(p.z-e.z)*60;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
+  const es=enemyStats(e),ab=artAbsorb(artMitigate(dmgCalc(es.atk,mult,STAT.armor,es.pierce))),d=ab.d;p.hp-=d;if(d>0)pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
+  if(!ab.stag){p.inv=.8;sparks(p.x,p.z,p.y+40,8);if(p.hp<=0)knockedOut();return}   // Layered Ward: first ordinary hit's stagger absorbed
+  const sr=allyMods().sr;p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);
   if(p.hp<=0)knockedOut()}
-function knockedOut(){p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
+function knockedOut(){artClearRoom();artHeroClear();p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
   if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
     if(en.reset_effects)runEffects(en.reset_effects)}
   if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
@@ -3673,7 +3675,7 @@ function artOptions(id){return Object.values(ABILITIES).filter(a=>owns(a,id)&&!k
 function recomputeInv(id){const ch=S.chars[id],inv={};for(const c of ch.choices){const add=c.kind==='body'?PROG.choices.body:c.kind==='mind'?(clsOf(id).mind_choice||PROG.choices.mind):null;
   if(add)for(const k in add)inv[k]=(inv[k]||0)+add[k]}ch.inv=inv}
 function learn(id,aid,src){const ch=S.chars[id],a=ABILITIES[aid];if(!a||knows(id,aid))return false;(src==='story'?ch.story:ch.learned).push(aid);
-  if(a.kind==='modifier'){ch.mods=ch.mods.filter(m=>ABILITIES[m].modifies!==a.modifies);ch.mods.push(aid)}   // modifiers stay attached to their base ability
+  if(a.kind==='modifier'){if(a.exclusive)ch.mods=ch.mods.filter(m=>ABILITIES[m].exclusive!==a.exclusive);ch.mods.push(aid)}   // forms are exclusive; upgrades stack on their base ability
   else if(a.kind==='active'&&!ch.loadout.includes(aid)){const i=ch.loadout.indexOf(null);if(i>=0)ch.loadout[i]=aid}
   return true}
 function applyChoice(id,kind,aid){const ch=S.chars[id];if(!ch||ch.pending<=0)return false;
@@ -3687,7 +3689,7 @@ function choicePrompt(){const id=available().find(i=>S.chars[i].pending>0);if(!i
   const nodes={q:{s:[['',c.name+' reached level '+ch.level+'. Choose one.']],ch:opts},
     body:{do:()=>applyChoice(id,'body'),s:[['',c.name+': '+fa(PROG.choices.body)+'.']]},
     mind:{do:()=>applyChoice(id,'mind'),s:[['',c.name+': '+fa(mind)+'.']]},
-    art:{s:[['','Which Art?']],ch:arts.map(a=>[ABILITIES[a].name+({modifier:' (form)',toggle:' (toggle)'}[ABILITIES[a].kind]||''),'a_'+a,null,1])}};
+    art:{s:[['','Which Art?']],ch:arts.map(a=>[ABILITIES[a].name+(ABILITIES[a].kind==='modifier'?(ABILITIES[a].exclusive?' (form)':' (upgrade)'):({toggle:' (toggle)',passive:' (passive)'}[ABILITIES[a].kind]||'')),'a_'+a,null,1])}};
   for(const a of arts)nodes['a_'+a]={do:()=>applyChoice(id,'art',a),s:[['',c.name+' learned '+ABILITIES[a].name+'.']]};
   TREES.__levelup={who:'',start:()=>'q',nodes};talkTree('__levelup');return true}
 // --- respec: safe locations only; keeps level, growth, story grants and quest progress
@@ -3697,7 +3699,7 @@ function respec(id){const R=RULES.respec,ch=S.chars[id];if(!ch||(R.requires_safe
   ch.loadout=ch.loadout.map(a=>a&&ch.story.includes(a)?a:null);for(const k in ch.toggles)if(!ch.story.includes(k))delete ch.toggles[k];
   recomputeInv(id);if(id===HERO)refreshStat();return true}
 // story-granted powers (independent of Art spending): char.story_grants = [{flag, abilities:[...]}]
-function syncStoryGrants(){for(const id of S.party)for(const g of CHARS[id].story_grants||[])if(S.flags[g.flag])for(const a of g.abilities||[])learn(id,a,'story')}
+function syncStoryGrants(){for(const id of S.party)for(const g of CHARS[id].story_grants||[])if(g.flag==null?g.on==='join':S.flags[g.flag])for(const a of g.abilities||[])learn(id,a,'story')}
 // --- Sanity (warlocks): persists, regenerates, ungated casting, Breakdown = temporary instability
 function sanState(v){return v<=0?SAN.states.find(s=>s.id==='breakdown'):SAN.states.find(s=>s.id!=='breakdown'&&v>=s.min)}
 function resOf(id){return charStat(id).res}
@@ -3710,10 +3712,10 @@ function updResources(dt){
   for(const id of S.party){const ch=S.chars[id];if(!ch||!isWarlock(id))continue;if(ch.bdLock>0)ch.bdLock=Math.max(0,ch.bdLock-dt);
     if(ch.bd>0){ch.bd-=dt;if(ch.bd<=0){ch.bd=0;ch.sanity=Math.max(ch.sanity,SAN.breakdown.recover_to);ch.bdLock=SAN.breakdown.retrigger_lockout_s}continue}
     if(id!==HERO)continue;                        // inactive members: no regen/drain (OPEN)
-    for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.periodic&&a.periodic.sanity_self_per_s)sanityChange(id,a.periodic.sanity_self_per_s*dt,'self')}
-    sanityChange(id,(S.inCombat?SAN.regen_in_combat_per_s:SAN.regen_out_of_combat_per_s)*dt,'regen')}
+    for(const k in ch.toggles){const a=effAbility(k,id);if(a&&a.periodic&&a.periodic.sanity_self_per_s)sanityChange(id,a.periodic.sanity_self_per_s*costScale(a,'sanity',id)*dt,'self')}
+    if(!(S.freeze&&RULES.time_freeze.pauses_caster_regen))sanityChange(id,(S.inCombat?SAN.regen_in_combat_per_s:SAN.regen_out_of_combat_per_s)*dt,'regen')}
   const c=CHARS[HERO],ch=CH();
-  if(c.class==='wizard'){const R=clsOf(HERO).resilience;ch.mana=Math.min(c.max_mana||0,ch.mana+(R.mana_regen_base+STAT.res*R.mana_regen_per_res)*dt)}}
+  if(c.class==='wizard'&&!S.freeze){const R=clsOf(HERO).resilience;ch.mana=Math.min(c.max_mana||0,ch.mana+(R.mana_regen_base+STAT.res*R.mana_regen_per_res)*dt)}}
 function chainerCdr(){const R=clsOf(HERO).resilience;return CHARS[HERO].class==='chainer'&&R?Math.min(R.cdr_cap,STAT.res/(STAT.res+R.cdr_k)):0}
 const sanityShown=()=>isWarlock(HERO)&&(artOpen(HERO)||CH().sanity<(CHARS[HERO].max_sanity??SAN.max)||CH().bd>0);
 function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABILITIES[k].name);if(ch.bd>0)out.push('Breakdown');return out}
@@ -3725,38 +3727,232 @@ function toggleArt(aid){if(S.dis.has('offense'))return false;const ch=CH(),a=ABI
   if(powersBlocked()){blockedTip();return false}
   if(ch.bd>0&&SAN.breakdown.disables_toggles){toast={t:1.6,s:"Can't focus."};return false}
   if(ch.toggles[aid])delete ch.toggles[aid];else ch.toggles[aid]=1;toast={t:1.4,s:a.name+(ch.toggles[aid]?' on':' off')};return true}
-function precogToggle(){const ch=CH();for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.predict)return a}return null}
+function precogToggle(){const ch=CH();for(const k in ch.toggles){const a=ABILITIES[k];if(a&&a.predict)return effAbility(k)}return null}
 // --- kills: XP + on-kill toggles (Devour: once per credited kill, even at full HP)
-function killEnemy(e){e.dead=true;e.deadT=0;e.intent=null;sparks(e.x,e.z,e.y,24,'#ffb040');const es=enemyStats(e);
-  toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};if(e.ai&&e.ai.quiet_death)toast.t=0;aiOnDeath(e);
+function killEnemy(e){if(e.killCredited)return;e.killCredited=1;e.dead=true;e.deadT=0;e.intent=null;e.root=null;e.pull=null;sparks(e.x,e.z,e.y,24,'#ffb040');const es=enemyStats(e);
+  toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};if(e.ai&&e.ai.quiet_death)toast.t=0;if(S.freeze&&!frozenImmune(e))S.freeze.deaths.push(e);else aiOnDeath(e);
   grantXP(es.xp);const ch=CH();
-  for(const k in ch.toggles){const a=ABILITIES[k],ok=a&&a.on_kill;if(!ok)continue;
+  for(const k in ch.toggles){const a=effAbility(k),ok=a&&a.on_kill;if(!ok)continue;
     if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max);
-    if(ok.sanity_self)sanityChange(HERO,ok.sanity_self,'self')}}
-// --- active Arts: generic strike runner; modifiers alter the base ability's hit
-function effHit(aid){const a=ABILITIES[aid],h={...a.hit,speed:1};for(const m of CH().mods){const M=ABILITIES[m];if(!M||M.modifies!==aid)continue;const c=M.changes||{};
-  if(c.reach_add)h.reach+=c.reach_add;if(c.stagger_add)h.stagger_s=Math.max(0,(h.stagger_s||0)+c.stagger_add);if(c.speed_scale)h.speed*=c.speed_scale}return h}
-function useArt(slot){if(S.dis.has('offense'))return false;const ch=CH(),aid=ch.loadout[slot],a=aid&&ABILITIES[aid];if(!a||a.kind!=='active'||!knows(HERO,aid))return false;
+    if(ok.sanity_self)sanityChange(HERO,ok.sanity_self*costScale(a,'sanity'),'self');
+    for(const P of passives())if(P.passive.on_devour_buff)grantBuff(P.passive.on_devour_buff,true)}}   // Predatory Instinct: refresh only
+// --- Arts: shared combat primitives (design/rules/combat.md "Arts"; data: content/abilities/*.ability.json, Book One reviewed combat).
+// An ability names a "delivery" (strike, projectile, beam, channel, zone, lunge, pull, parry, teleport, time_stop, barrier, restrain,
+// field, shield, reflect, decoy, dispel, prism); the runner below resolves the character's modifiers and passives, charges the cost
+// once on a valid cast, and hands the effective ability to ART_DELIVERY[delivery]. New abilities are data; new deliveries are one key.
+const TILE=()=>RULES.units.tile_px*K;                // runtime px per tile (1 tile = 32 room px)
+const ART=RULES.arts,CTRL=RULES.control;
+const dget=(o,path)=>path.split('.').reduce((v,k)=>v==null?v:v[k],o);
+function dset(o,path,v){const ks=path.split('.');let c=o;for(let i=0;i<ks.length-1;i++){if(c[ks[i]]==null||typeof c[ks[i]]!=='object')c[ks[i]]={};c=c[ks[i]]}c[ks[ks.length-1]]=v}
+// modifiers replace only listed values: {set:{path:v}, add:{path:n}, scale:{path:k}}; legacy form keys kept (Blade/Claw)
+function applyChanges(o,c){if(c.reach_add)o.hit.reach=(o.hit.reach||0)+c.reach_add;if(c.stagger_add)o.hit.stagger_s=Math.max(0,(o.hit.stagger_s||0)+c.stagger_add);if(c.speed_scale)o.hit.speed*=c.speed_scale;
+  for(const k in c.set||{})dset(o,k,JSON.parse(JSON.stringify(c.set[k])));for(const k in c.add||{})dset(o,k,(dget(o,k)||0)+c.add[k]);for(const k in c.scale||{})dset(o,k,(dget(o,k)||0)*c.scale[k])}
+// effective ability for one character: base + that character's own modifiers (never another owner's), in learn order
+function effAbility(aid,id=HERO){const a=ABILITIES[aid];if(!a)return null;const o=JSON.parse(JSON.stringify(a));o.hit={...(o.hit||{}),speed:1};
+  const ch=S.chars&&S.chars[id];for(const m of ch?ch.mods:[]){const M=ABILITIES[m];if(M&&M.modifies===aid&&owns(M,id))applyChanges(o,M.changes||{})}return o}
+const hReach=h=>h.reach_tiles!=null?h.reach_tiles*TILE():(h.reach||0);
+function effHit(aid){const h=effAbility(aid).hit;return{...h,reach:hReach(h)}}
+const treeOf=(aid,id=HERO)=>(CHARS[id].trees||[]).find(t=>ARTTREES[t]&&ARTTREES[t].nodes.includes(aid));
+function passives(id=HERO){const ch=S.chars[id];return ch?[...ch.story,...ch.learned].map(x=>ABILITIES[x]).filter(a=>a&&a.kind==='passive'&&a.passive):[]}
+// cost multipliers (Clarity, Efficient Runes) are multiplicative and applied to the base cost once; Resilience then applies in sanityChange
+function costScale(a,res,id=HERO){let k=1;for(const P of passives(id)){const c=P.passive.cost_scale;if(!c||c.resource!==res)continue;if(c.tree&&treeOf(a.id,id)!==c.tree)continue;k*=c.value}return k}
+function castScale(a,id=HERO){let k=1;for(const P of passives(id)){const c=P.passive.cast_scale;if(c&&(c.tags||[]).some(t=>(a.tags||[]).includes(t)))k*=c.value}return k}
+// Eldritch band bonus: Embrace the Beyond replaces the bands; no Breakdown bonus is extrapolated
+function eldritchBonus(st,id=HERO){if(!st)return 0;for(const P of passives(id)){const b=P.passive.eldritch_bands;if(b)return b[st.id]||0}return st.eldritch_bonus||0}
+function spellAtk(id=HERO){const R=RULES.spell_attack,c=CHARS[id],g=gearOf(id);return (c.base.attack+g.attack)*R.base_attack+charStat(id).res*R.resilience}
+// --- hero buffs: one-use "next eligible" bonuses (Ambush, Stolen Light) and timed buffs (Predatory Instinct); identical buffs refresh
+const heroBuffs=()=>p.buffs||(p.buffs={});
+function grantBuff(b,quiet){if(!b)return;heroBuffs()[b.id]={...b,t:b.duration_s};if(!quiet)toast={t:1.2,s:b.id.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())+'.'}}
+function buffFor(kind,a){for(const k in heroBuffs()){const b=p.buffs[k];if(!(b.uses>0))continue;
+  if(kind==='basic_melee'&&(b.applies_to||[]).includes('basic_melee'))return b;if(a&&(b.applies_to||[]).includes(a.id))return b;if(a&&(b.applies_to_tags||[]).some(t=>(a.tags||[]).includes(t)))return b}return null}
+const consumeBuff=b=>{if(b)delete p.buffs[b.id]};
+const heroAspd=()=>STAT.aspd*Object.values(heroBuffs()).reduce((k,b)=>k*(b.attack_speed||1),1);
+const heroMspd=()=>STAT.mspd*Object.values(heroBuffs()).reduce((k,b)=>k*(b.move_speed||1),1);
+// --- enemy control resistance: authored "resist" block, else boss / large defaults from rules (1 = immune)
+function resistOf(e,kind){const d=ENEMIES[e.k]||{};if(d.resist&&d.resist[kind]!=null)return d.resist[kind];if(e.boss)return CTRL.boss_resist[kind]??0;if(d.size==='large')return CTRL.large_resist[kind]??0;return 0}
+const seesThrough=e=>{const d=ENEMIES[e.k]||{};return !!((d.ai&&d.ai.senses&&d.ai.senses.sees_through_illusion)||d.sees_through_illusion||d.eldritch)};
+const MAGICAL=['eldritch','light','spell'];
+// --- world state for Arts (room-scoped; cleared on room change, never saved)
+function artWorld(){return S.art||(S.art={shots:[],zones:[],fields:[],beams:[],decoys:[],prisms:[],barriers:[],fx:[]})}
+function artClearRoom(){const A=artWorld();for(const b of A.barriers){const R=ROOMS[b.room];if(R)R.blocks=R.blocks.filter(x=>x!==b)}S.art=null;thawFreeze('room')}
+function artHeroClear(){p.channel=null;p.lunge=null;p.parry=null;p.tp=null;p.shield=null;p.buffs={}}
+// --- hit geometry: box (existing Shadow Strike), line (thrust), arc, radius; depth (z), altitude (y) and per-target caps
+function shapeDist(e,ox,oz,oy,face,h){const hgt=h.height??ART.hit_height;if(Math.abs(e.y-(oy+38))>=hgt)return -1;const dx=e.x-ox,dz=e.z-oz,reach=hReach(h),sh=h.shape||'box';
+  if(sh==='box'||sh==='line'){const f=dx*face;return f>-8&&f<reach&&Math.abs(dz)<(h.depth||22)?Math.max(0,f):-1}
+  const zz=dz/ART.depth_scale,d=Math.hypot(dx,zz);if(d>reach)return -1;if(sh==='radius'||d<12)return d;
+  return Math.abs(Math.atan2(zz,dx*face))*180/Math.PI<=(h.arc_deg||180)/2?d:-1}
+// solid between two floor points at height y (projectiles, beams, thrusts); the hero's own constructs never block hero attacks
+function solidAt(x,z,y){return solids().find(b=>!b.passPlayer&&b.h>12&&y<b.h-5&&ov(x,z,b))||null}
+function losClear(x0,z0,x1,z1,y){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,z1-z0)/8));for(let i=1;i<n;i++)if(solidAt(x0+(x1-x0)*i/n,z0+(z1-z0)*i/n,y))return false;return true}
+function strikeTargets(ox,oz,oy,face,h){const out=[];for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const d=shapeDist(e,ox,oz,oy,face,h);
+    if(d>=0&&(h.shape!=='line'||losClear(ox,oz,e.x,e.z,oy+40)))out.push([d,e])}
+  out.sort((a,b)=>a[0]-b[0]);return out.slice(0,h.max_targets||99).map(x=>x[1])}
+// one hit on one enemy: Attack or Spell Attack x multiplier x mitigation; damage and kill credit now, reactions deferred while time is stopped
+function artDamage(e,h,o={}){if(e.dead||e.invuln>0)return 0;const es=enemyStats(e);let d;
+  if(h.fixed!=null)d=Math.max(1,Math.round(h.fixed));
+  else{const spell=h.scaling==='spell',atk=spell?spellAtk():STAT.atk,band=h.damage_type==='eldritch'&&isWarlock(HERO)?eldritchBonus(sanState(CH().sanity)):0;
+    let m=(o.mult??h.multiplier??1)*(o.bonus||1);if(e.vuln&&e.vuln.t>0&&MAGICAL.includes(h.damage_type))m*=e.vuln.mult;
+    d=dmgCalc(atk*(1+band)*vsMult(e),m,es.armor,Math.min(1,(spell?0:STAT.pierce)+(h.armor_ignore||0)))}
+  e.hp-=d;e.flash=.12;const dir=o.dir??(Math.sign(e.x-p.x)||p.face);pop(e.x,e.z,e.y+26,String(d),o.col||(h.damage_type==='light'?'#fff2b0':h.damage_type==='physical'?'#dcdcdc':'#c9a0ff'));
+  sparks(e.x-dir*6,e.z,e.y,o.sparks??8,o.col||(h.damage_type==='light'?'#fff6c8':'#b48cff'));if(!o.noHitstop)hitstop=o.hitstop??Math.max(hitstop,.05);
+  reactEnemy(e,{kb:dir*(o.kb??h.knockback??0),stagger:h.stagger_s||0,hurt:d});if(e.hp<=0)killEnemy(e);return d}
+function reactEnemy(e,r){if(S.freeze&&!frozenImmune(e)){const q=e.deferred||(e.deferred={kb:0,stagger:0,hurt:0,pull:null});if(r.kb)q.kb=r.kb;q.stagger=Math.max(q.stagger,r.stagger||0);q.hurt+=r.hurt||0;if(r.pull)q.pull=r.pull;return}
+  if(r.kb)e.kb=r.kb;if(r.stagger&&!e.dead)staggerEnemy(e,r.stagger);if(r.pull&&!e.dead)e.pull=r.pull;if(r.hurt&&!e.dead&&e.hp>0)aiHurt(e,r.hurt)}
+// --- the runner
+const powersOn=()=>!powersBlocked()&&!S.dis.has('offense');
+function artCost(a,id=HERO){const c=a.cost||{};let san=(c.sanity||0)*costScale(a,'sanity',id),mana=(c.mana||0)*costScale(a,'mana',id);const b=buffFor(null,a);if(b&&b.mana_mult)mana*=b.mana_mult;return{san,mana,buff:b}}
+function useArt(slot){if(S.dis.has('offense'))return false;const ch=CH(),aid=ch.loadout[slot],base=aid&&ABILITIES[aid];if(!base||base.kind!=='active'||!knows(HERO,aid))return false;
   if(powersBlocked()){blockedTip();return false}
-  if(p.cast||p.atk||p.hurtT>0||p.dash||(ch.cds[aid]||0)>0)return false;const cost=a.cost||{};
-  if(cost.mana){if(ch.mana<cost.mana){toast={t:1.2,s:'Not enough mana.'};return false}ch.mana-=cost.mana}
-  if(cost.sanity)sanityChange(HERO,-cost.sanity,a.tier>=4?'signature':'self');   // not gated: overcast clamps to 0 -> Breakdown
-  ch.cds[aid]=(a.cooldown_s||0)*(1-chainerCdr());
-  p.cast={aid,t:0,ph:'wind',hit:effHit(aid),done:false,wind:a.cast_s||0,act:a.active_s||.1,rec:a.recovery_s||.2};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}return true}
-function updCast(dt){const c=p.cast;if(!c)return;c.t+=dt*STAT.aspd*c.hit.speed;
+  if(p.cast||p.atk||p.hurtT>0||p.dash||p.channel||p.lunge||p.tp||(ch.cds[aid]||0)>1e-6)return false;   // epsilon: float drift never costs a tick
+  const a=effAbility(aid),D=ART_DELIVERY[a.delivery||'strike'];if(!D||(D.can&&!D.can(a)))return false;
+  const cost=artCost(a);if(cost.mana){if(ch.mana<cost.mana){toast={t:1.2,s:'Not enough mana.'};return false}ch.mana-=cost.mana}
+  if(cost.san)sanityChange(HERO,-cost.san,a.tier>=4?'signature':'self');   // not gated: overcast clamps to 0 -> Breakdown
+  const ab=buffFor(null,a);consumeBuff(ab);
+  if(a.cooldown_starts!=='on_thaw')ch.cds[aid]=(a.cooldown_s||0)*(1-chainerCdr());
+  p.cast={aid,a,t:0,ph:'wind',hit:{...a.hit,reach:hReach(a.hit)},done:false,wind:(a.cast_s||0)*castScale(a),act:a.active_s||.1,rec:a.recovery_s||.2,bonus:ab?ab.damage_mult||1:1};
+  p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}if(D.start)D.start(p.cast);return true}
+function updCast(dt){const c=p.cast;if(!c)return;c.t+=dt*heroAspd()*c.hit.speed;
   const ph=c.t<c.wind?'wind':c.t<c.wind+c.act?'act':c.t<c.wind+c.act+c.rec?'rec':'done';c.ph=ph;
-  if(ph==='act'&&!c.done){c.done=true;const h=c.hit,st=sanState(CH().sanity),bonus=h.damage_type==='eldritch'&&isWarlock(HERO)&&st?(st.eldritch_bonus||0):0;
-    for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
-      if(fxd>-8&&fxd<h.reach&&Math.abs(e.z-p.z)<(h.depth||22)&&Math.abs(e.y-(p.y+38))<40){const es=enemyStats(e),d=dmgCalc(STAT.atk*(1+bonus)*vsMult(e),h.multiplier,es.armor,STAT.pierce);
-        e.hp-=d;e.flash=.12;e.kb=p.face*(h.knockback||0);pop(e.x,e.z,e.y+26,String(d),'#c9a0ff');sparks(e.x-p.face*6,e.z,e.y,10,'#b48cff');hitstop=.06;
-        if(h.stagger_s)staggerEnemy(e,h.stagger_s);if(e.hp<=0)killEnemy(e);else aiHurt(e,d)}}}
+  if(ph==='act'&&!c.done){c.done=true;(ART_DELIVERY[c.a.delivery||'strike'].fire)(c)}
   if(ph==='done')p.cast=null}
+// target helpers: nearest enemy in front (or anywhere) within range; ground point fallback ahead
+function nearestEnemy(range,front=true,ox=p.x,oz=p.z){let best=null,bd=range;for(const e of room.enemies||[]){if(e.dead)continue;if(front&&(e.x-ox)*p.face<-8)continue;
+  const d=Math.hypot(e.x-ox,(e.z-oz)/ART.depth_scale);if(d<=bd){bd=d;best=e}}return best}
+function groundPoint(range,anchor){const e=anchor==='self'?null:nearestEnemy(range);if(anchor==='self')return{x:p.x,z:p.z};if(e)return{x:e.x,z:e.z};
+  const[z0,z1]=zr();return{x:Math.max(14,Math.min(RW()-14,p.x+p.face*range)),z:Math.max(z0,Math.min(z1,p.z))}}
+function fireShot(a,h,o){const P=a.projectile,sp=P.speed_px_s||600,n=P.count||1,spread=(P.spread_deg||0)*Math.PI/180;
+  for(let i=0;i<n;i++){const ang=(p.face>0?0:Math.PI)+(n>1?(i/(n-1)-.5)*spread:0)+(o.aimZ||0);
+    artWorld().shots.push({x:p.x+p.face*16,z:p.z,y:p.y+40,vx:Math.cos(ang)*sp,vz:Math.sin(ang)*sp*.7,left:P.range_tiles*TILE(),r:P.radius||8,h,a,hits:new Set(),max:h.max_targets||1,
+      homing:P.homing||null,blocked:P.blocked_by_solids!==false,bonus:o.bonus||1,col:o.col,id:a.id,t:0})}}
+// --- deliveries
+const ART_DELIVERY={
+  strike:{fire:c=>{const h=c.hit;for(const e of strikeTargets(p.x,p.z,p.y,p.face,h))artDamage(e,h,{bonus:c.bonus,dir:p.face,kb:p.face*(h.knockback||0),sparks:10,hitstop:.06})},
+    start:c=>{const pp=c.a.pre_pull;if(!pp)return;for(const e of room.enemies||[]){if(e.dead||shapeDist(e,p.x,p.z,p.y,p.face,{...c.hit,reach:c.hit.reach+pp.tiles*TILE(),shape:'radius'})<0)continue;
+      if(resistOf(e,'displace')>=1)continue;const d=Math.hypot(e.x-p.x,e.z-p.z)||1,k=Math.min(pp.tiles*TILE(),Math.max(0,d-24))/d;reactEnemy(e,{pull:{tx:e.x+(p.x-e.x)*k,tz:e.z+(p.z-e.z)*k,t:0,T:Math.max(.05,c.wind)}})}}},
+  projectile:{fire:c=>{const a=c.a;fireShot(a,{...a.hit},{bonus:c.bonus});if(a.id==='shadow_bolt')sparks(p.x+p.face*16,p.z,p.y+40,6,'#b48cff')}},
+  beam:{fire:c=>beamHit(c.a,c.hit,{bonus:c.bonus,dz:0})},
+  channel:{fire:c=>{const C=c.a.channel;p.channel={a:c.a,h:{...c.hit},t:0,T:C.duration_s,every:C.duration_s/C.ticks,next:0,per:C.total_multiplier/C.ticks,dz:0,bonus:c.bonus}}},
+  zone:{fire:c=>{const Z=c.a.zone,pt=groundPoint(Z.range_tiles*TILE(),Z.anchor);artWorld().zones.push({x:pt.x,z:pt.z,r:Z.radius_tiles*TILE(),t:0,delay:Z.delay_s||0,h:{...c.hit},bonus:c.bonus,done:false,id:c.a.id})}},
+  lunge:{fire:c=>{const L=c.a.lunge,dist=L.distance_tiles*TILE();p.lunge={vx:p.face*dist/L.duration_s,vz:0,t:0,T:L.duration_s,pulses:L.pulses||1,sets:[],h:{...c.hit},w:L.width_px||40,bonus:c.bonus,hold:!!L.hold_on_contact,held:false}}},
+  pull:{fire:c=>{const P=c.a.pull,R=P.range_tiles*TILE();let tg=[];
+      if(P.select==='nearest')tg=(room.enemies||[]).filter(e=>!e.dead&&Math.hypot(e.x-p.x,(e.z-p.z)/ART.depth_scale)<=R).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z));
+      else{const e=nearestEnemy(R,true);if(e&&losClear(p.x,p.z,e.x,e.z,p.y+40))tg=[e]}
+      tg.slice(0,P.max_targets||1).forEach((e,i)=>{artDamage(e,c.hit,{bonus:c.bonus,kb:0});if(e.dead||resistOf(e,'displace')>=1)return;
+        const ang=(i-(Math.min(tg.length,P.max_targets||1)-1)/2)*.8,tx=p.x+p.face*Math.cos(ang)*P.to_px,tz=p.z+Math.sin(ang)*P.to_px*.5;reactEnemy(e,{pull:{tx,tz,t:0,T:P.duration_s||.25}})})}},
+  parry:{fire:c=>{p.parry={t:c.a.parry.window_s,a:c.a}}},
+  teleport:{fire:c=>{const T=c.a.teleport,to=tpLanding(T.distance_tiles*TILE());sparks(p.x,p.z,p.y+30,14,'#3b1f5c');p.tp={t:T.transition_s,inv:T.invuln_s,x:to.x,z:to.z,buff:c.a.grants_buff||null}}},
+  time_stop:{can:a=>{if(S.freeze)return false;if(a.time_stop.blocked_in_breakdown&&CH().bd>0){toast={t:1.4,s:"Can't hold the moment."};return false}return true},
+    fire:c=>startFreeze(c.a)},
+  barrier:{fire:c=>{const B=c.a.barrier,x=p.x+p.face*B.offset_tiles*TILE(),dd=B.depth_tiles*TILE(),[z0,z1]=zr();
+      const b={k:'sketch_ward',art:'barrier',passPlayer:true,blocksDrone:true,x:x-B.width_px/2,z:Math.max(z0,p.z-dd/2),w:B.width_px,d:Math.min(dd,z1-z0),h:B.height_px,hits:B.hits,heavy:B.heavy_hit_multiplier,t:B.duration_s,T:B.duration_s,room:rk,id:c.a.id};
+      room.blocks.push(b);artWorld().barriers.push(b)}},
+  restrain:{fire:c=>{const R=c.a.restrain,first=nearestEnemy(R.range_tiles*TILE(),true);if(!first){toast={t:1,s:'Nothing to bind.'};return}
+      const tg=[first,...(room.enemies||[]).filter(e=>!e.dead&&e!==first&&Math.hypot(e.x-first.x,e.z-first.z)<=(R.cluster_radius_tiles||0)*TILE())].slice(0,R.max_targets||1);
+      for(const e of tg){const k=1-resistOf(e,'root');if(k<=0){pop(e.x,e.z,e.y+30,'Resists','#bbb');continue}e.root={t:R.duration_s*k,T:R.duration_s*k,id:c.a.id}}}},
+  field:{fire:c=>{const F=c.a.field,pt=groundPoint(F.range_tiles*TILE(),F.anchor);
+      artWorld().fields.push({x:pt.x,z:pt.z,r:F.radius_tiles*TILE(),t:F.duration_s,T:F.duration_s,enemy:F.enemy||null,ally:F.ally||null,visual:!!F.visual,resist:F.resist||'slow',id:c.a.id});
+      if(c.a.grants_buff)grantBuff(c.a.grants_buff)}},
+  shield:{fire:c=>{const S_=c.a.shield,amt=STAT.maxHp*S_.fraction_of_max_hp;p.shield={hp:amt,max:amt,t:S_.duration_s,stag:!!S_.absorb_first_stagger,id:c.a.id}}},
+  reflect:{fire:c=>{const R=c.a.reflect;p.reflect={t:R.duration_s,left:R.max,mult:R.damage_mult}}},
+  decoy:{fire:c=>{const D=c.a.decoy,A=artWorld(),o=D.offset_px,L=[[-o,0],[o,-26],[-o*.5,30],[o*.5,30],[-o,-26],[o,0]];A.decoys=[];   // recast replaces
+      for(let i=0;i<D.count;i++)A.decoys.push({ox:L[i%6][0]*p.face,oz:L[i%6][1],x:p.x+L[i%6][0]*p.face,z:p.z+L[i%6][1],t:D.duration_s,id:c.a.id})}},
+  dispel:{can:a=>{if(nearestEnemy(a.dispel.range_tiles*TILE(),true))return true;toast={t:1,s:'No target in range.'};return false},
+    fire:c=>{const e=nearestEnemy(c.a.dispel.range_tiles*TILE(),true);if(!e)return;const ok=dispelOne(e);sparks(e.x,e.z,e.y+20,12,'#e8f0ff');
+      pop(e.x,e.z,e.y+44,ok?'Dispelled':'No effect',ok?'#e8f0ff':'#999');const U=c.a.dispel.on_success;if(ok&&U)e.vuln={mult:U.magical_damage_taken,t:U.duration_s}}},
+  prism:{fire:c=>{const P=c.a.prism,ctr=groundPoint(P.place_range_tiles*TILE(),'target'),r=P.spread_tiles*TILE(),beads=[];
+      for(let i=0;i<P.beads;i++){const ang=i/P.beads*Math.PI*2+Math.PI/2;beads.push({x:ctr.x+Math.cos(ang)*r,z:ctr.z+Math.sin(ang)*r*ART.depth_scale})}
+      artWorld().prisms.push({beads,t:P.duration_s,T:P.duration_s,h:{...c.hit},max:P.max_hits_per_target,rehit:P.rehit_s,hits:new Map(),last:new Map(),bonus:c.bonus,id:c.a.id})}}};
+// beam: instant line from the hero, all aligned enemies until a solid stops it
+function beamHit(a,h,o){const R=a.beam.range_tiles*TILE(),w=a.beam.width_px,y=p.y+40;
+  let len=R;const n=Math.ceil(R/8);for(let i=1;i<=n;i++){const x=p.x+p.face*i*8,z=p.z+o.dz*i/n;if(x<0||x>RW()||solidAt(x,z,y)){len=i*8-4;break}}
+  for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const f=(e.x-p.x)*p.face,lz=p.z+o.dz*Math.max(0,f)/R;if(f>-6&&f<len&&Math.abs(e.z-lz)<w&&Math.abs(e.y-y)<(h.height||50))artDamage(e,h,{mult:o.mult,bonus:o.bonus,dir:p.face,noHitstop:!!o.mult})}
+  artWorld().beams.push({x0:p.x+p.face*14,z0:p.z,x1:p.x+p.face*len,z1:p.z+o.dz*len/R,y,t:.12,w})}
+// Shadow Step landing: room-bound, never across tall/flagged solids or locked doors (room edges), onto free floor
+function tpLanding(dist){const L=keys.left?-1:0,Rr=keys.right?1:0,U=keys.up?-1:0,Dn=keys.down?1:0;let dx=Rr+L,dz=(Dn+U)*.7;if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);dx/=m;dz/=m;
+  const[z0,z1]=zr(),lim=RULES.teleport.max_bypass_height_px,pts=[];
+  for(let s=4;s<=dist;s+=4){const x=p.x+dx*s,z=p.z+dz*s;if(x<14||x>RW()-14||z<z0||z>z1)break;const b=solids().find(b=>!b.passPlayer&&ov(x,z,b)&&p.y<b.h-5);if(b&&(b.h>lim||b.blocksTeleport||b.k==='gate'))break;pts.push({x,z})}
+  for(let i=pts.length-1;i>=0;i--){const q=pts[i];if(!blocker(q.x,q.z,p.y)&&groundAt(q.x,q.z,p.y+1)>-1e8)return q}return{x:p.x,z:p.z}}
+function dispelOne(e){if(e.buffs&&e.buffs.length){const i=e.buffs.findIndex(b=>b.magical&&b.dispellable!==false);if(i>=0){e.buffs.splice(i,1);return true}}
+  const at=e.ai&&e.ph==='tell'&&e.ai.attacks[e.atkId];if(at&&at.magical&&at.dispellable!==false){e.ph=null;e.atkId=null;aiGoto(e,e.ai.engage||e.ai.start);return true}return false}
+// --- Time Stop: a distinct freeze clock. Hostile AI, attack phases, movement, projectiles, zones, vents and story triggers wait;
+// the caster acts normally; reactions (stagger, knockback, pulls, AI hurt events, death reactions) apply once at thaw.
+const frozenImmune=e=>resistOf(e,'time')>=1;
+function startFreeze(a){S.freeze={t:0,T:a.time_stop.duration_s,aid:a.id,cd:a.cooldown_s,deaths:[],hero:HERO};toast={t:1,s:'Time stops.'}}
+function updFreeze(dt){if(S.freeze){S.freeze.t+=dt;S.frozenT=(S.frozenT||0)+dt;if(S.freeze.t>=S.freeze.T-1e-6)thawFreeze('expired')}}
+function thawFreeze(why){const F=S.freeze;if(!F)return;S.freeze=null;
+  for(const R of [room])for(const e of R.enemies||[]){const q=e.deferred;if(!q)continue;e.deferred=null;reactEnemy(e,q)}
+  for(const e of F.deaths)aiOnDeath(e);
+  const ch=S.chars[F.hero];if(ch)ch.cds[F.aid]=(F.cd||0)*(F.hero===HERO?1-chainerCdr():1)}
+// --- per-frame world: hero-side Arts (channels, lunges, parry/teleport windows, shields, buffs) and room constructs
+function updArtHero(dt){const B=heroBuffs();for(const k in B){B[k].t-=dt;if(B[k].t<=0)delete B[k]}
+  if(p.parry&&(p.parry.t-=dt)<=0)p.parry=null;if(p.reflect&&(p.reflect.t-=dt)<=0)p.reflect=null;if(p.shield&&(p.shield.t-=dt)<=0)p.shield=null;
+  if(p.tp&&(p.tp.t-=dt)<=0){p.x=p.tp.x;p.z=p.tp.z;p.vx=p.vz=0;sparks(p.x,p.z,p.y+30,14,'#3b1f5c');if(p.tp.buff)grantBuff(p.tp.buff);p.tp=null}
+  const C=p.channel;if(C){C.t+=dt;const U=(keys.up?-1:0)+(keys.down?1:0),R=C.a.beam.range_tiles*TILE();C.dz=Math.max(-R*.35,Math.min(R*.35,C.dz+U*C.a.channel.turn_px_s*dt));
+    while(C.t>=C.next&&C.next<C.T-1e-9){beamHit(C.a,C.h,{mult:C.per,bonus:C.bonus,dz:C.dz});C.next+=C.every}if(C.t>=C.T)p.channel=null}
+  // lunge: pulses are hit windows (one hit per target per window). hold_on_contact (Frenzy): Alex stops at the first enemy reached
+  // and the pulses land there one window apart, so a well-placed target takes every pulse.
+  const L=p.lunge;if(L){L.t+=dt;const iv=L.T/L.pulses,k=L.held?Math.min(L.pulses-1,Math.floor((L.t-L.tc)/iv+1e-9)):L.hold?0:Math.min(L.pulses-1,Math.floor(L.t/iv)),set=L.sets[k]||(L.sets[k]=new Set());
+    for(const e of room.enemies||[]){if(e.dead||set.has(e)||e.invuln>0)continue;if(Math.abs(e.x-p.x)<L.w&&Math.abs(e.z-p.z)<26&&Math.abs(e.y-(p.y+38))<(L.h.height||44)){set.add(e);artDamage(e,L.h,{bonus:L.bonus,dir:Math.sign(L.vx)||p.face,sparks:6});if(L.hold&&!L.held){L.held=true;L.tc=L.t}}}
+    if(L.held?L.t-L.tc>=(L.pulses-1)*iv+1e-9:L.t>=L.T)p.lunge=null}}
+function updArtWorld(dt){const A=artWorld();
+  for(const s of A.shots){const st=Math.max(1,Math.ceil(Math.hypot(s.vx,s.vz)*dt/6));
+    if(s.homing){const H=s.homing,cand=(room.enemies||[]).filter(e=>!e.dead&&!s.hits.has(e)&&(!H.moving_only||e._spd>8)&&Math.hypot(e.x-s.x,e.z-s.z)<=H.acquire_tiles*TILE()&&(e.x-s.x)*Math.sign(s.vx||1)>-20);
+      const tg=cand.sort((a,b)=>Math.hypot(a.x-s.x,a.z-s.z)-Math.hypot(b.x-s.x,b.z-s.z))[0];if(tg){const cur=Math.atan2(s.vz/.7,s.vx),want=Math.atan2((tg.z-s.z)/.7,tg.x-s.x),sp=Math.hypot(s.vx,s.vz/.7);
+        let d=want-cur;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const mx=H.turn_deg_s*Math.PI/180*dt,na=cur+Math.max(-mx,Math.min(mx,d));s.vx=Math.cos(na)*sp;s.vz=Math.sin(na)*sp*.7}}
+    for(let i=0;i<st&&s.left>0;i++){const ddx=s.vx*dt/st,ddz=s.vz*dt/st;s.x+=ddx;s.z+=ddz;s.left-=Math.hypot(ddx,ddz);
+      if(s.blocked&&solidAt(s.x,s.z,s.y)){s.left=0;sparks(s.x,s.z,s.y,6,s.col||'#b48cff');break}
+      for(const e of room.enemies||[]){if(e.dead||e.invuln>0||s.hits.has(e))continue;if(Math.abs(e.x-s.x)<s.r+14&&Math.abs(e.z-s.z)<s.r*.7+12&&Math.abs(e.y-s.y)<(s.h.height||44)){
+          s.hits.add(e);artDamage(e,s.h,{bonus:s.bonus,dir:Math.sign(s.vx)||p.face,noHitstop:true,col:s.col});if(s.hits.size>=s.max){s.left=0;break}}}}
+    if(s.x<0||s.x>RW())s.left=0}
+  A.shots=A.shots.filter(s=>s.left>0);
+  for(const z of A.zones){z.t+=dt;if(!z.done&&z.t>=z.delay){z.done=true;sparks(z.x,z.z,4,18,'#cfcfcf');for(const e of room.enemies||[])if(!e.dead&&Math.hypot(e.x-z.x,(e.z-z.z)/ART.depth_scale)<=z.r&&e.y<(z.h.height||120))artDamage(e,z.h,{bonus:z.bonus,dir:Math.sign(e.x-z.x)||1,noHitstop:false})}}
+  A.zones=A.zones.filter(z=>z.t<z.delay+.35);
+  for(const f of A.fields)f.t-=dt;A.fields=A.fields.filter(f=>f.t>0);for(const b of A.beams)b.t-=dt;A.beams=A.beams.filter(b=>b.t>0);
+  for(const P of A.prisms){P.t-=dt;P.age=(P.age||0)+dt;const segs=[];for(let i=0;i<P.beads.length;i++)for(let j=i+1;j<P.beads.length;j++)segs.push([P.beads[i],P.beads[j]]);
+    for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const n=P.hits.get(e)||0;if(n>=P.max||(P.age-(P.last.get(e)??-99))<P.rehit-1e-9)continue;
+      if(e.y<70&&segs.some(([a,b])=>segDist(e.x,e.z/ART.depth_scale,a.x,a.z/ART.depth_scale,b.x,b.z/ART.depth_scale)<14)){P.hits.set(e,n+1);P.last.set(e,P.age);artDamage(e,P.h,{bonus:P.bonus,noHitstop:true,dir:Math.sign(e.x-p.x)||1})}}}
+  A.prisms=A.prisms.filter(P=>P.t>0);
+  for(const b of A.barriers){b.t-=dt;if(b.t<=0||b.hits<=0)breakBarrier(b)}A.barriers=A.barriers.filter(b=>b.t>0&&b.hits>0);
+  for(const d of A.decoys){d.t-=dt;d.x=p.x+d.ox;d.z=Math.max(zr()[0],Math.min(zr()[1],p.z+d.oz))}A.decoys=A.decoys.filter(d=>d.t>0);
+  for(const e of room.enemies||[]){if(e.vuln&&(e.vuln.t-=dt)<=0)e.vuln=null;if(e.root&&!S.freeze&&(e.root.t-=dt)<=0)e.root=null;
+    if(e.pull&&!S.freeze){const P=e.pull;P.t+=dt;const u=Math.min(1,P.t/P.T);if(P.x0==null){P.x0=e.x;P.z0=e.z}e.x=P.x0+(P.tx-P.x0)*u;e.z=P.z0+(P.tz-P.z0)*u;if(u>=1)e.pull=null}}}
+function segDist(px,pz,ax,az,bx,bz){const vx=bx-ax,vz=bz-az,l=vx*vx+vz*vz||1,u=Math.max(0,Math.min(1,((px-ax)*vx+(pz-az)*vz)/l));return Math.hypot(px-ax-u*vx,pz-az-u*vz)}
+function breakBarrier(b){const R=ROOMS[b.room];if(R)R.blocks=R.blocks.filter(x=>x!==b);b.t=0;sparks(b.x+b.w/2,b.z+b.d/2,40,12,'#cfcfcf')}
+function barrierHit(b,mult){b.hits-=mult>=(b.heavy||1.5)?2:1;sparks(b.x+b.w/2,b.z+b.d/2,50,8,'#d8d8d8');if(b.hits<=0)breakBarrier(b)}
+function barrierBetween(e){for(const b of artWorld().barriers){if(b.t<=0||b.hits<=0)continue;const n=Math.max(1,Math.ceil(Math.abs(p.x-e.x)/6));for(let i=0;i<=n;i++){const x=e.x+(p.x-e.x)*i/n,z=e.z+(p.z-e.z)*i/n;if(ov(x,z,b))return b}}return null}
+// field effects on one enemy: strongest of each kind (identical effects never multiply), scaled by resistance
+function fieldMods(e){let mv=0,atk=0,acc=0;for(const f of artWorld().fields){if(!f.enemy||Math.hypot(e.x-f.x,(e.z-f.z)/ART.depth_scale)>f.r)continue;const k=1-resistOf(e,f.resist);
+    if(f.enemy.move_slow)mv=Math.max(mv,f.enemy.move_slow*k);if(f.enemy.attack_slow)atk=Math.max(atk,f.enemy.attack_slow*k);
+    if(f.enemy.eldritch_move_slow&&enemyStats(e).eldritch)mv=Math.max(mv,f.enemy.eldritch_move_slow);if(f.enemy.accuracy_penalty&&!(f.visual&&seesThrough(e)))acc=Math.max(acc,f.enemy.accuracy_penalty)}return{mv,atk,acc}}
+function allyMods(){let dr=0,sr=0;for(const f of artWorld().fields){if(!f.ally||Math.hypot(p.x-f.x,(p.z-f.z)/ART.depth_scale)>f.r)continue;dr=Math.max(dr,f.ally.damage_reduction||0);sr=Math.max(sr,f.ally.stagger_reduction||0)}return{dr,sr}}
+// enemy update wrapper: freeze, slow (attack speed = time scale, movement scaled separately), root, decoy targeting
+function decoyFor(e){const D=artWorld().decoys;if(!D.length||seesThrough(e))return null;let best=null,bd=1e9;for(const d of D){const k=Math.hypot(d.x-e.x,d.z-e.z);if(k<bd){bd=k;best=d}}return best}
+function updEnemy(e,dt){if(S.freeze&&!frozenImmune(e)&&!e.dead)return;const x0=e.x,z0=e.z,m=e.dead?{mv:0,atk:0}:fieldMods(e),ta=1-m.atk,tm=1-m.mv,dc=e.dead?null:decoyFor(e);
+  let sv=null;if(dc){sv={x:p.x,z:p.z,y:p.y,vx:p.vx,vz:p.vz};p.x=dc.x;p.z=dc.z;p.y=0;p.vx=p.vz=0;S.decoyT=dc}
+  try{if(e.ai)updAI(e,dt*ta);else updDrone(e,dt*ta)}finally{if(sv){Object.assign(p,sv);S.decoyT=null}}
+  if(!e.dead){if(e.root)e.x=x0,e.z=z0;else if(ta>0&&tm!==ta){e.x=x0+(e.x-x0)*tm/ta;e.z=z0+(e.z-z0)*tm/ta}}e._spd=Math.hypot(e.x-x0,e.z-z0)/Math.max(dt,1e-6)}
+function strikeDecoy(d){sparks(d.x,d.z,40,14,'#e8f0ff');d.t=0;artWorld().decoys=artWorld().decoys.filter(x=>x!==d)}
+// incoming hits on the hero: decoys, parry, reflection, accuracy, Sanctuary and shields. Returns true when the hit is fully handled.
+function artIncoming(e,mult,kind,src){if(S.decoyT){strikeDecoy(S.decoyT);return true}
+  if(p.parry&&e&&(p.parry.a.parry.eligible||[]).includes(kind==='contact'?'melee':kind)){const pa=p.parry.a;p.parry=null;sparks(p.x+p.face*16,p.z,p.y+44,16,'#d9c8ff');pop(p.x,p.z,p.y+80,'Parry','#d9c8ff');
+    if(!e.dead)reactEnemy(e,{stagger:pa.parry.stagger_s});if(pa.parry.riposte&&!e.dead){p.face=Math.sign(e.x-p.x)||p.face;const h={...pa.parry.riposte,stagger_s:0};
+      for(const t_ of strikeTargets(p.x,p.z,p.y,p.face,h))artDamage(t_,h,{dir:p.face});}p.inv=Math.max(p.inv,.15);return true}
+  if(p.reflect&&kind==='projectile'&&src&&src.reflectable!==false&&p.reflect.left>0){p.reflect.left--;const es=e?enemyStats(e):null;
+    artWorld().shots.push({x:src.x,z:src.z,y:src.y,vx:-src.vx,vz:-src.vz,left:600,r:src.r,h:{fixed:es?dmgCalc(es.atk,src.mult,0,es.pierce)*p.reflect.mult:1,damage_type:'light',knockback:60},a:{id:'reflect'},hits:new Set(),max:1,blocked:true,bonus:1,col:'#e8f0ff',t:0,reflected:true});
+    sparks(p.x+p.face*12,p.z,p.y+40,10,'#e8f0ff');return true}
+  if(e&&(kind==='melee'||kind==='projectile')){const m=fieldMods(e);if(m.acc&&Math.random()<m.acc){pop(p.x,p.z,p.y+70,'Miss','#9fb0c8');return true}}
+  return false}
+function artMitigate(d){const{dr}=allyMods();return dr?Math.max(1,Math.round(d*(1-dr))):d}
+function artAbsorb(d){const s=p.shield;if(!s)return{d,stag:true};const a=Math.min(s.hp,d);s.hp-=a;let stag=true;if(s.stag){s.stag=false;stag=false}if(s.hp<=0){p.shield=null;sparks(p.x,p.z,p.y+40,16,'#fff2b0')}
+  if(a)pop(p.x,p.z,p.y+86,'('+Math.round(a)+')','#fff2b0');return{d:d-a,stag}}
+// Sophetia: Light Bolt replaces the melee combo while powers are enabled (free, interval-based); weak physical fallback otherwise
+function heroBasic(){if(!powersOn())return null;const ch=CH();for(const id of [...ch.story,...ch.learned]){const a=ABILITIES[id];if(a&&a.kind==='basic')return effAbility(id)}return null}
 // --- character switching: outside combat only; assists never switch control
 function switchChar(to){if(S.utilityModal||S.lockAction||dlg.length)return false;if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
   const av=available().filter(i=>i!==HERO);if(!av.length)return false;
   let next=to;if(!next){const i=S.party.indexOf(HERO);for(let k=1;k<=S.party.length;k++){const c=S.party[(i+k)%S.party.length];if(av.includes(c)){next=c;break}}}
   if(!av.includes(next))return false;
-  CH().hp=p.hp;HERO=next;const ch=CH();STAT=charStat(HERO);p.hp=ch.hp==null?STAT.maxHp:Math.min(ch.hp,STAT.maxHp);
+  CH().hp=p.hp;artHeroClear();HERO=next;const ch=CH();STAT=charStat(HERO);p.hp=ch.hp==null?STAT.maxHp:Math.min(ch.hp,STAT.maxHp);
   p.board=false;p.atk=null;p.cast=null;toast={t:1.6,s:'Now playing '+CHARS[HERO].name};return true}
 function assist(id){if(S.dis.has('offense'))return false;if(id===HERO||!S.party.includes(id)||!S.chars[id]||S.chars[id].ko)return false;
   S.assists.push({id,x:p.x-p.face*34,z:p.z+6,face:p.face,t:0,st:charStat(id),hit:false});return true}
@@ -3766,6 +3962,12 @@ function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.
   S.assists=S.assists.filter(a=>a.t<.6)}
 // --- innate utility handlers; approved behavior + provisional tuning in content/utilities/
 const UTIL_HANDLERS={repair:startRepair,arcane:startArcane,steal:startSteal,telekinesis:startTelekinesis,telepathy:startTelepathy,strength_utility:startStrength,charm:startCharm,lockpick:door=>{if(!door||S.lockAction||!room.exits.includes(door)||!canPick(door))return false;startLockpick(door);return true}};
+// authored sketch site: {construct, requires (ability id), effects}; required traversal constructs stay drawn via the flags the effects set
+function useSketchSite(P){const S_=P.sketch,need=S_.requires||(S_.construct==='platform'||S_.construct==='bridge'||S_.construct==='steps'?'evan_sketch_platform':'evan_sketch_creation');
+  if(!knows(HERO,need)){toast={t:1.6,s:"Evan can't draw that yet."};return false}if(powersBlocked()){blockedTip();return false}
+  if(utilityFlag('sketched',P)){toast={t:1.2,s:'Already drawn.'};return false}
+  const a=ABILITIES[need],c=(a.cost&&a.cost.sanity||0)*costScale(a,'sanity');if(c)sanityChange(HERO,-c,'self');
+  S.flags[utilityKey('sketched',P.id)]=1;p.pose={n:'sketch',t:0,once:true};sparks(P.cx??p.x,P.zf??p.z,30,14,'#cfcfcf');runEffects(S_.effects||[],P);return true}
 function useUtility(uid,target){if(!(CHARS[HERO].utilities||[]).includes(uid))return{ok:false,reason:'not_owned'};
   if(S.utilityModal||S.run||S.invOpen||p.hp<=0||CH().ko)return{ok:false,reason:'busy'};
   if(isWarlock(HERO)&&(powersBlocked()||!artOpen(HERO)))return{ok:false,reason:'powers_locked'};
@@ -3788,6 +3990,7 @@ function contextUtility(){
   const n=dlg.length?S.talkNpc:utilityNpc();
   if(isWarlock(HERO)){
     if(n?.telepathy)return useUtility('telepathy',n).ok;
+    if(HERO==='evan'&&!dlg.length){const P=nearestAuthoredProp('sketch');if(P)return useSketchSite(P)}
     if(!dlg.length)return useUtility('telekinesis',closestUtilityProp('telekinesis')).ok;
   }
   if(HERO==='gretta'&&!dlg.length)return useUtility('strength_utility',closestUtilityProp('strength')).ok;
@@ -4048,7 +4251,13 @@ function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>
     sv.level='level1_errand';sv.cp={room:roomId,x:spawn.x,z:spawn.z};
     sv.goal=aboard?'Ride to the Steamworks with Dad.':'Meet Dad at his booth.'
   }
+  for(const id in sv.chars||{})migrateArts(id,sv.chars[id]);
   sv.party=(sv.party||[]).filter(id=>CHARS[id]);return sv}
+function migrateArts(id,c){const ok=a=>!!ABILITIES[a];c.story=(c.story||[]).filter(ok);c.learned=(c.learned||[]).filter(ok);c.mods=(c.mods||[]).filter(ok);
+  c.loadout=c.loadout.map(a=>a&&ok(a)&&ABILITIES[a].kind==='active'?a:null);for(const k in c.toggles||{})if(!ok(k))delete c.toggles[k];
+  for(const a of [...c.learned])if(ABILITIES[a].acquisition==='grant'){c.learned=c.learned.filter(x=>x!==a);const i=(c.choices||[]).findIndex(x=>x.kind==='art'&&x.ability===a);
+    if(i>=0){c.choices.splice(i,1);c.pending=(c.pending||0)+1}if(!c.story.includes(a))c.story.push(a)}
+  c.mods=c.mods.filter(m=>c.story.includes(m)||c.learned.includes(m))}
 function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
@@ -4068,6 +4277,51 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
 function drawCastFx(){const c=p.cast,h=c.hit,a=c.ph==='act'?1:Math.max(0,1-(c.t-c.wind-c.act)/c.rec),X=p.x+p.face*h.reach*.55,Y=sy(p.z,p.y+40);
   ctx.save();ctx.globalAlpha=.75*a;ctx.strokeStyle='#3b1f5c';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(X,Y,h.reach*.5,14,0,p.face>0?-1.3:1.84,p.face>0?1.3:4.44);ctx.stroke();
   ctx.strokeStyle='#b48cff';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+// --- Arts drawing: PROVISIONAL procedural effects until the VFX sheets exist (inventory: design/rules/combat-art-inventory.md).
+// Every requested animation key that is not in the hero's sheet is recorded in ART_MISSING (hero:key) and falls back visibly.
+const ART_MISSING=new Set();
+function artAnimKey(a){const w=a&&a.art&&a.art.hero_anim;return w&&typeof w==='object'?w[HERO]:w}
+function artPose(SS){const c=p.cast,a=c?c.a:p.channel?p.channel.a:null,key=artAnimKey(a),tt=c?c.t:p.channel?p.channel.t:0;
+  if(key&&SS[key+'0'])return key+Math.min(frameCount(SS,key)-1,Math.floor(tt*12));if(key)ART_MISSING.add(HERO+':'+key);
+  if(p.lunge)return 'run'+(Math.floor(t*22)%8);return null}
+function drawProvisionalHero(){const X=Math.round(p.x),Y=Math.round(sy(p.z,p.y)),f=p.face,col=HERO==='sophetia'?'#3a3346':'#444';ART_MISSING.add(HERO+':sheet');
+  ctx.save();if(p.tp)ctx.globalAlpha=.25;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(X-12,Y);ctx.lineTo(X+12,Y);ctx.lineTo(X+6,Y-46);ctx.lineTo(X-6,Y-46);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#d8c8b0';ctx.beginPath();ctx.arc(X,Y-54,8,0,7);ctx.fill();ctx.fillStyle='#c9c2d6';ctx.beginPath();ctx.arc(X-f*2,Y-59,6,Math.PI,0);ctx.fill();
+  if(p.cast||p.atk){ctx.fillStyle='#fff2b0';ctx.beginPath();ctx.arc(X+f*16,Y-36,4,0,7);ctx.fill()}
+  ctx.font='600 10px Barlow, sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('provisional',X,Y+12);ctx.restore()}
+function drawArtFloor(){const A=S.art;if(!A)return;ctx.save();
+  for(const f of A.fields){const Y=sy(f.z,0),a=Math.min(1,f.t/.4);ctx.globalAlpha=.55*a;
+    ctx.fillStyle=f.ally?'rgba(240,220,140,.18)':f.visual?'rgba(10,6,20,.55)':'rgba(120,150,220,.18)';ctx.strokeStyle=f.ally?'#f0dc8c':f.visual?'#3a2a50':'#8fb0ff';
+    ctx.beginPath();ctx.ellipse(f.x,Y,f.r,f.r*ART.depth_scale,0,0,7);ctx.fill();ctx.setLineDash(f.ally?[3,5]:[8,6]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}
+  for(const z of A.zones){const Y=sy(z.z,0),u=Math.min(1,z.t/Math.max(.01,z.delay));ctx.globalAlpha=.6;ctx.strokeStyle='#d8d8d8';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.ellipse(z.x,Y,z.r*u,z.r*u*ART.depth_scale,0,0,7);ctx.stroke();if(!z.done){ctx.globalAlpha=.9;ctx.fillStyle='#bdbdbd';const hy=sy(z.z,180*(1-u));ctx.fillRect(z.x-14,hy-18,28,18);ctx.strokeStyle='#555';ctx.strokeRect(z.x-14,hy-18,28,18)}}
+  for(const P of A.prisms){ctx.globalAlpha=.8;ctx.strokeStyle='rgba(255,246,200,.85)';ctx.lineWidth=2;for(let i=0;i<P.beads.length;i++)for(let j=i+1;j<P.beads.length;j++){const a=P.beads[i],b=P.beads[j];ctx.beginPath();ctx.moveTo(a.x,sy(a.z,24));ctx.lineTo(b.x,sy(b.z,24));ctx.stroke()}
+    ctx.fillStyle='#fffbe0';for(const b of P.beads){ctx.beginPath();ctx.arc(b.x,sy(b.z,24),4,0,7);ctx.fill()}}
+  ctx.restore()}
+function drawArtBarrier(b){const x=b.x,y0=sy(b.z,0),y1=sy(b.z+b.d,0);ctx.save();ctx.globalAlpha=Math.min(1,b.t*2)*.9;ctx.strokeStyle='#3a3a3a';ctx.lineWidth=1;
+  for(let i=0;i<10;i++){const yy=y0+(y1-y0)*i/9;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+b.w*.5,yy-b.h);ctx.stroke()}
+  ctx.fillStyle='rgba(225,225,220,.45)';ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.lineTo(x+b.w*.5,y1-b.h);ctx.lineTo(x+b.w*.5,y0-b.h);ctx.closePath();ctx.fill();ctx.strokeStyle='#222';ctx.stroke();ctx.restore()}
+function drawArtFront(){const A=S.art;ctx.save();
+  if(A){for(const s of A.shots){const Y=sy(s.z,s.y),col=s.col||(s.id==='shadow_bolt'?(HERO==='alex'?'#7a1020':'#2a1640'):'#fff2b0');ctx.fillStyle=col;ctx.globalAlpha=.9;ctx.beginPath();ctx.ellipse(s.x,Y,s.r+4,s.r*.7,Math.atan2(s.vz,s.vx),0,7);ctx.fill();
+      ctx.globalAlpha=.4;ctx.beginPath();ctx.ellipse(s.x-s.vx*.02,Y-s.vz*.02,s.r+8,s.r,Math.atan2(s.vz,s.vx),0,7);ctx.fill()}
+    for(const b of A.beams){ctx.globalAlpha=Math.min(1,b.t*10);ctx.strokeStyle='#fff6c8';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(b.x0,sy(b.z0,b.y));ctx.lineTo(b.x1,sy(b.z1,b.y));ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke()}
+    for(const d of A.decoys){ctx.globalAlpha=.45+.1*Math.sin(t*9);const sv={x:p.x,z:p.z};p.x=d.x;p.z=d.z;try{drawProvisionalHero()}finally{p.x=sv.x;p.z=sv.z}}}
+  ctx.globalAlpha=1;const X=p.x,Y=sy(p.z,p.y+40);
+  if(p.shield){ctx.strokeStyle=`rgba(255,240,170,${.4+.4*p.shield.hp/p.shield.max})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y,26,46,0,0,7);ctx.stroke()}
+  if(p.reflect){ctx.strokeStyle='rgba(220,235,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X+p.face*20,Y-34);ctx.lineTo(X+p.face*24,Y+30);ctx.stroke()}
+  if(p.parry){ctx.strokeStyle='rgba(200,170,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X+p.face*10,Y,30,p.face>0?-1:2.1,p.face>0?1:4.2);ctx.stroke()}
+  if(p.buffs&&p.buffs.ambush){ctx.fillStyle='#ff3040';ctx.beginPath();ctx.arc(X-4,Y-30,2,0,7);ctx.arc(X+4,Y-30,2,0,7);ctx.fill()}
+  for(const e of room.enemies||[]){if(e.dead)continue;if(e.root){ctx.strokeStyle='#2e2e2e';ctx.lineWidth=1.5;const yy=sy(e.z,0);for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(e.x+i*5,yy);ctx.lineTo(e.x+i*3,yy-18);ctx.stroke()}}
+    if(e.vuln){ctx.fillStyle='rgba(232,240,255,.8)';ctx.fillText?.('✶',e.x,sy(e.z,e.y)-34)}}
+  if(S.freeze){ctx.globalAlpha=.18;ctx.fillStyle='#8fb0d8';ctx.fillRect(camX-50,0,LW()+100,H);ctx.globalAlpha=.6;ctx.strokeStyle='#cfe0ff';ctx.lineWidth=2;const u=S.freeze.t/S.freeze.T;ctx.beginPath();ctx.arc(p.x,sy(p.z,p.y+40),40+u*600,0,7);ctx.stroke()}
+  ctx.restore()}
+// Foresight: projected attack areas, projectile paths and charge destinations for predicted enemies
+function drawForesight(){const pc=precogToggle();if(!pc||!pc.predict.show_areas)return;ctx.save();ctx.strokeStyle='rgba(190,140,255,.8)';ctx.setLineDash([4,4]);ctx.lineWidth=1.5;
+  for(const e of S.predicted){const a=e.ai&&e.ai.attacks[e.atkId||''];const Y=sy(e.z,0);
+    if(!e.ai){const dx=p.x-e.x,dz=p.z-e.z,m=Math.hypot(dx,dz)||1;ctx.beginPath();ctx.moveTo(e.x,Y);ctx.lineTo(e.x+dx/m*370*.55,sy(e.z+dz/m*370*.7*.55,0));ctx.stroke();continue}
+    const hit=a&&a.active&&(a.active.hit||(a.active.events||[])[0])||{reach:40};ctx.beginPath();ctx.ellipse(e.x+e.face*(hit.reach??40)/2,Y,(hit.reach??40)/2+6,(hit.depth??18)+4,0,0,7);ctx.stroke()}
+  for(const s of room.aiShots||[]){ctx.beginPath();ctx.moveTo(s.x,sy(s.z,s.y));ctx.lineTo(s.x+s.vx*.6,sy(s.z+s.vz*.6,s.y));ctx.stroke()}
+  for(const z of room.aiZones||[]){if(z.t<z.delay){ctx.beginPath();ctx.ellipse(z.x,sy(z.z,0),z.r,z.r*.6,0,0,7);ctx.stroke()}}ctx.restore()}
 function drawIntents(){for(const e of S.predicted){const X=e.x,Y=sy(e.z,e.y);ctx.save();ctx.strokeStyle='rgba(190,140,255,.85)';ctx.setLineDash([6,5]);ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(p.x,sy(p.z,p.y+30));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#c9a0ff';ctx.font='700 18px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('!',X,Y-30);ctx.restore()}}
 function drawAssist(a){const SS=SPR[a.id]||SPR.evan,s=SS.idle0;if(!s)return;ctx.globalAlpha=Math.max(0,.7-a.t);ctx.drawImage(s[a.face>0?0:1],Math.round(a.x-AX),Math.round(sy(a.z,0)-AY));ctx.globalAlpha=1}
@@ -4077,19 +4331,21 @@ function drawSanityFx(){if(!isWarlock(HERO))return;const ch=CH(),st=sanState(ch.
   g.addColorStop(0,'rgba(40,10,60,0)');g.addColorStop(1,`rgba(40,10,60,${k*2})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   if(st.id!=='strained'){ctx.globalAlpha=k*.6;ctx.drawImage(cv,Math.sin(t*3.1)*k*30,Math.cos(t*2.3)*k*12,LW(),LH());ctx.globalAlpha=1}}
 const ATK={wind:BC.wind_s,act:BC.active_s,rec:BC.recovery_s};
-function startAttack(n){if(S.dis.has('offense'))return;p.atk={n,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
-function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*STAT.aspd;
+function startAttack(n){if(S.dis.has('offense'))return;const B=heroBasic();if(B){if(p.atk)return;p.atk={basic:B,n:0,t:0,hit:false,queued:false};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}return}
+  const ab=n===0?buffFor('basic_melee'):null;consumeBuff(ab);p.atk={n,t:0,hit:false,queued:false,bonus:ab?ab.damage_mult:1};p.board=false;if(p.on){p.vx*=.3;p.vz*=.3}}
+function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*heroAspd();
+  if(a.basic){const B=a.basic,w=B.cast_s||.1;a.ph=a.t<w?'wind':a.t<w+.05?'act':a.t<B.interval_s?'rec':'done';if(a.ph!=='wind'&&!a.hit){a.hit=true;fireShot(B,{...B.hit},{col:'#fff2b0'})}if(a.ph==='done')p.atk=null;return}
   const ph=a.t<ATK.wind?'wind':a.t<ATK.wind+ATK.act?'act':a.t<ATK.wind+ATK.act+ATK.rec?'rec':'done';a.ph=ph;
   if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
     for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
-        const mult=H.multiplier,es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;e.kb=p.face*H.knockback;
+        const mult=H.multiplier*(a.bonus||1),es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;
         pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
-        if(H.stagger_s)staggerEnemy(e,H.stagger_s);
-        if(e.hp<=0)killEnemy(e);else aiHurt(e,d)}}}
+        reactEnemy(e,{kb:p.face*H.knockback,stagger:H.stagger_s||0,hurt:d});
+        if(e.hp<=0)killEnemy(e)}}}
   if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
-function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast||p.channel||p.lunge||p.tp)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 // Only authored cover blocks drone charges. Sweep short steps to avoid tunneling.
@@ -4097,7 +4353,7 @@ function moveDroneCharge(e,dt){
   const n=Math.max(1,Math.ceil(Math.hypot(e.cvx*dt,e.cvz*dt)/8));
   for(let i=0;i<n;i++){const x=e.x+e.cvx*dt/n,z=e.z+e.cvz*dt/n;
     const hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
-    if(hit){e.state='stall';e.t=1;e.hitDone=true;sparks(e.x,e.z,e.y,8);return true}
+    if(hit){e.state='stall';e.t=1;e.hitDone=true;sparks(e.x,e.z,e.y,8);if(hit.art)barrierHit(hit,1);return true}
     e.x=x;e.z=z;
   }
   return false;
@@ -4233,7 +4489,7 @@ const AI_MOVES={
       const dx=tg.x-e.x,dz=tg.z-e.z,d=Math.hypot(dx,dz)||1,s=aiSpd(e,m,300);e.mv={vx:dx/d*s,vz:dz/d*s*.7};if(dx)e.face=Math.sign(dx)}
     const n=Math.max(1,Math.ceil(Math.hypot(e.mv.vx*dt,e.mv.vz*dt)/8));
     for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
-      if(hit){sparks(e.x,e.z,e.y+10,10);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
+      if(hit){sparks(e.x,e.z,e.y+10,10);if(hit.art)barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
   leap:(e,m,dt)=>{if(!e.mv){const tg=aiAnchor(e,m.to||'player');e.mv={x0:e.x,z0:e.z,x1:tg.x,z1:tg.z,T:Math.max(.05,e.t),u:0}}
     const L=e.mv;L.u=Math.min(1,L.u+dt/L.T);e.x=L.x0+(L.x1-L.x0)*L.u;e.z=L.z0+(L.z1-L.z0)*L.u;e.y=e.ty+4*(m.height??90)*L.u*(1-L.u);e.face=Math.sign(L.x1-L.x0)||e.face}};
 // ----- actions (single key; anything not listed is run as a level effect: set_flag, start_dialogue, bark {speaker,text}, ...)
@@ -4246,7 +4502,7 @@ const AI_ACTS={
   aggro:(e,v)=>aiAggro(e), sparks:(e,v)=>sparks(e.x,e.z,e.y+20,v.n??v,v.color),
   teleport:(e,v)=>{const a=aiAnchor(e,v.to||v);if(!a)return;sparks(e.x,e.z,e.y+20,10,'#b48cff');e.x=a.x;e.z=a.z;aiClamp(e);sparks(e.x,e.z,e.y+20,10,'#b48cff');e.face=Math.sign(p.x-e.x)||e.face},
   push_player:(e,v)=>{const dir=Math.sign(p.x-e.x)||1;p.kbx=dir*(v.x??v);p.kbz=Math.sign(p.z-e.z)*(v.z??0)},
-  hit:(e,v)=>aiHit(e,v,true),
+  hit:(e,v)=>aiHit(e,v,true), buff:(e,v)=>{(e.buffs||(e.buffs=[])).push({...v})},
   projectile:(e,v)=>aiShoot(e,v), zone:(e,v)=>aiZone(e,v), spawn:(e,v)=>aiSpawn(e,v),
   die:(e,v)=>{e.hp=0;killEnemy(e)}};
 function aiDo(e,list){if(!list)return;for(const a of (Array.isArray(list)?list:[list])){if(e.dead&&!e.dying)return;if(a.if&&!aiCond(e,a.if))continue;
@@ -4256,7 +4512,8 @@ function aiDo(e,list){if(!list)return;for(const a of (Array.isArray(list)?list:[
 function aiHit(e,h,force){const reach=h.reach??38,depth=h.depth??18,hgt=h.height??50;const mult=(h.multiplier??1);
   const ok=h.shape==='around'?(aiDist(e)<=reach&&Math.abs(p.y-e.y)<hgt):h.shape==='contact'?(Math.abs(p.x-e.x)<reach&&Math.abs(p.z-e.z)<depth&&Math.abs(p.y+30-e.y)<hgt):
     ((p.x-e.x)*e.face>-10&&(p.x-e.x)*e.face<reach&&Math.abs(p.z-e.z)<depth&&p.y+38-e.y<hgt);
-  if(!ok)return false;const hp0=p.hp,inv=p.inv>0||(p.dash&&p.dash.inv>0);hurtPlayer(e,mult);
+  if(!ok)return false;{const bb=barrierBetween(e);if(bb){barrierHit(bb,mult);aiFire(e,'player_evaded',{attack:e.atkId});return true}}
+  const hp0=p.hp,inv=p.inv>0||(p.dash&&p.dash.inv>0);hurtPlayer(e,mult);
   if(!inv&&p.hp<hp0){if(h.knockback!=null)p.kbx=(Math.sign(p.x-e.x)||1)*h.knockback;aiFire(e,'hit_player',{attack:e.atkId})}else if(inv)aiFire(e,'player_evaded',{attack:e.atkId});return true}
 // projectiles: {speed, multiplier, aim: player|forward|predict, count, spread (deg), radius, life, height, color, arc}
 function aiShoot(e,v){const n=v.count??1,spread=(v.spread??0)*Math.PI/180;const tg=v.aim==='forward'?{x:e.x+e.face*100,z:e.z}:v.aim==='predict'?{x:p.x+p.vx*.35,z:p.z+p.vz*.35}:{x:p.x,z:p.z};
@@ -4310,13 +4567,14 @@ function endUpd(e,dt){const def=e.ai;if(!(e.mv&&e.mv.u!=null)){const cur=e.ph?de
 function updAIWorld(dt){
   for(const s of aiShots()){s.t+=dt;s.life-=dt;s.x+=s.vx*dt;s.z+=s.vz*dt;if(s.arc){s.vy-=900*dt;s.y=Math.max(0,s.y+s.vy*dt);if(s.y<=0)s.life=0}
     const cov=s.cover&&solids().find(b=>b.blocksDrone&&s.y<b.h+4&&s.x>b.x&&s.x<b.x+b.w&&s.z>b.z&&s.z<b.z+b.d);
-    if(cov){s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(s.owner&&!s.owner.dead)aiFire(s.owner,'shot_blocked');continue}
-    if(Math.abs(p.x-s.x)<s.r+FW&&Math.abs(p.z-s.z)<s.r*.7+FD+4&&Math.abs(p.y+32-s.y)<s.r+30){const hp0=p.hp;hurtPlayer(s.owner,s.mult);s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(p.hp<hp0&&s.owner&&!s.owner.dead)aiFire(s.owner,'hit_player',{attack:'projectile'})}
+    if(cov){s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(cov.art)barrierHit(cov,s.mult);if(s.owner&&!s.owner.dead)aiFire(s.owner,'shot_blocked');continue}
+    {const dc=artWorld().decoys.find(d=>Math.abs(d.x-s.x)<s.r+FW&&Math.abs(d.z-s.z)<s.r*.7+FD+4&&s.y<70);if(dc){strikeDecoy(dc);s.life=0;continue}}
+    if(Math.abs(p.x-s.x)<s.r+FW&&Math.abs(p.z-s.z)<s.r*.7+FD+4&&Math.abs(p.y+32-s.y)<s.r+30){const hp0=p.hp;hurtPlayer(s.owner,s.mult,'projectile',s);s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(p.hp<hp0&&s.owner&&!s.owner.dead)aiFire(s.owner,'hit_player',{attack:'projectile'})}
     if(s.x<0||s.x>room.w)s.life=0}
   room.aiShots=aiShots().filter(s=>s.life>0);
   for(const z of aiZones()){z.t+=dt;if(z.t<z.delay)continue;
     const inR=Math.hypot(p.x-z.x,(p.z-z.z)/.6)<=z.r&&(!z.jumpable||p.y-groundAt(p.x,p.z,p.y+1)<10);
-    if(!z.done&&inR){hurtPlayer(z.owner,z.mult);if(!z.tick)z.done=true}
+    if(!z.done&&inR){hurtPlayer(z.owner,z.mult,'zone');if(!z.tick)z.done=true}
     if(!z.fx){z.fx=1;sparks(z.x,z.z,4,14,z.col)}if(z.tick&&(z.tickT+=dt)>=z.tick){z.tickT=0;z.done=false}if(!z.tick&&!inR)z.done=true}
   room.aiZones=aiZones().filter(z=>z.t<z.delay+z.dur)}
 // ----- player actions broadcast to AI enemies (edge-detected once per frame)
@@ -4396,12 +4654,12 @@ function step(dt){
   if(picking)pressed.use=false;
   if(pressed.inv&&!S.run){menuOpen();pressed={};return}
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
-  if(S.run){pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
+  if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
   if(pressed.use)use();
   if(p.inv>0)p.inv-=dt;if(p.dashCd>0)p.dashCd-=dt;if(p.hurtT>0)p.hurtT-=dt;
-  {const cd=CH().cds;for(const k in cd)if(cd[k]>0)cd[k]=Math.max(0,cd[k]-dt)}
+  if(!(S.freeze&&RULES.time_freeze.pauses_caster_cooldowns)){const cd=CH().cds;for(const k in cd)if(cd[k]>0)cd[k]=Math.max(0,cd[k]-dt)}
   for(const [index,hint] of (LEVELS[LEVEL].controlHints||[]).entries()){
     const blocked=hint.actions.filter(action=>pressed[action]&&S.dis.has(action));
     if(!blocked.length)continue;
@@ -4417,18 +4675,20 @@ function step(dt){
   if(pressed.toggle){const tl=toggleList(HERO);if(tl.length)toggleArt(tl[0])}
   for(let i=0;i<RULES.loadout.active_slots;i++)if(pressed['art'+(i+1)])useArt(i);
   if(pressed.switch)switchChar();
-  updAttack(dt);updCast(dt);updAssists(dt);
+  updAttack(dt);updCast(dt);updAssists(dt);updArtHero(dt);updFreeze(dt);
   if(pressed.board&&HERO==='alex'&&room.skate&&!p.board&&(!p.on||p.hurtT>0))pressed.board=false;  // remount only grounded and recovered
   if(pressed.board&&HERO==='alex'){p.board=!p.board;p.boardFx={n:p.board?'board_set':'board_off',t0:t};if(room.skate&&p.board){p.sk=null;S.wiped=false}toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
   let ax=S.run?S.run.ax:R-L,az=S.run?S.run.az:Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
   const SK=room.skate&&p.board?room.skate:null; // skate rooms: board keeps momentum (JSON px/s values, scaled by K)
-  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*STAT.mspd*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
+  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*heroMspd()*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
   if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
     S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};const barks=LEVELS[LEVEL].drunkBarks;if(barks?.length&&Math.random()<.6)toast={t:1.2,s:barks[Math.floor(Math.random()*barks.length)]}}}
   if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
+  else if(p.lunge){p.vx=p.lunge.held?0:p.lunge.vx;p.vz=0}
+  else if(p.channel||p.tp){p.vx=p.vz=0}
   else if(p.hurtT>0){p.vx=p.kbx;p.vz=p.kbz;p.kbx*=Math.pow(.02,dt);p.kbz*=Math.pow(.02,dt)}
   else if(SK)skateMove(SK,dt,S.run?Math.sign(S.run.ax):R-L,S.run?Math.sign(S.run.az):Dn-U);
-  else{p.vx+=(ax*sp-p.vx)*acc;p.vz+=(az*sp*.7-p.vz)*acc;if(ax&&!p.atk)p.face=ax>0?1:-1;
+  else{p.vx+=(ax*sp-p.vx)*acc;p.vz+=(az*sp*.7-p.vz)*acc;if(ax&&!p.atk&&!p.cast)p.face=ax>0?1:-1;
     if(p.lurch){p.vx+=(p.lurch.vx-p.vx)*.25;p.vz+=(p.lurch.vz-p.vz)*.25;p.lurch.t-=dt;if(p.lurch.t<=0)p.lurch=null}}
   // horizontal: x then z, crate pushing on the ground. Skate rooms sub-step (<=3 px) so fast boards never tunnel.
   const nSub=SK?Math.max(1,Math.ceil(Math.max(Math.abs(p.vx),Math.abs(p.vz))*dt/3)):1,dt0=dt;
@@ -4448,7 +4708,7 @@ function step(dt){
   const[z0,z1]=zr();p.z=Math.max(z0,Math.min(z1,p.z));
   if(!nb(-1))p.x=Math.max(14,p.x);if(!nb(1))p.x=Math.min(RW()-14,p.x);
   if(updateObserver(dt))return;
-  if(room.exits){updExits(R-L);if(p.hp>0){updTriggers();updEncounter()}}
+  if(room.exits){updExits(R-L);if(p.hp>0&&!S.freeze){updTriggers();updEncounter()}}   // story triggers wait for thaw
   if(S.finishAfter&&!dlg.length){pressed={};finish();return}
   // vertical
   if(pressed.jump&&p.on&&!p.atk&&!p.cast&&p.hurtT<=0){p.vy=SK&&SK.ollie_v?SK.ollie_v*K:540;p.on=false}   // skate rooms: board ollie speed from data
@@ -4463,9 +4723,9 @@ function step(dt){
   if(p.pose){p.pose.t+=dt;const hospital=META.rose_hospital,oneShot=!p.pose.hold&&heroSpriteKey()==='rose_hospital'&&['lockpick_recover','take_vial'].includes(p.pose.n);
     if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
     else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
-  aiPlayerEvents();for(const e of [...(room.enemies||[])])if(e.ai)updAI(e,dt);else updDrone(e,dt);updAIWorld(dt);updEncounterAI(dt);
+  if(!S.freeze)aiPlayerEvents();for(const e of [...(room.enemies||[])])updEnemy(e,dt);if(!S.freeze){updAIWorld(dt);updEncounterAI(dt)}updArtWorld(dt);
   updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
-  {const pc=precogToggle();S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=pc.predict.radius_px):[]}
+  {const pc=precogToggle(),R=pc&&(pc.predict.radius_tiles!=null?pc.predict.radius_tiles*TILE():pc.predict.radius_px);S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=R):[]}
   for(const n of npcsHere())if(n.ambientSmoke){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
   for(const f of fx){f.t-=dt;f.x+=f.vx*dt;f.z+=f.vz*dt;f.vy-=(f.smoke?0:700)*dt;f.y=Math.max(0,f.y+f.vy*dt)}fx=fx.filter(f=>f.t>0);
   for(const q of pops){q.t-=dt;q.y+=40*dt}pops=pops.filter(q=>q.t>0);
@@ -4618,7 +4878,7 @@ const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorte
   storage_box(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#4a6a7a';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#365060';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d0703c';ctx.fillRect(x+3,yf+5,w-6,2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,yt,w,1)}};
 const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
-function drawBlock(b){if(b.k==='prop'||(b.k==='collider'&&b.art!=='hospital_wall'))return;if(FURN[b.k])return FURN[b.k](b);
+function drawBlock(b){if(b.art)return drawArtBarrier(b);if(b.k==='prop'||(b.k==='collider'&&b.art!=='hospital_wall'))return;if(FURN[b.k])return FURN[b.k](b);
   // Cut away the tops of hospital walls so the route and guard stay visible behind them.
   const hospital=b.art==='hospital_wall',height=hospital?26:b.h;
   const [top,front]=hospital?['#8d9ba9','#556471']:BK[b.k]||BK.stone;
@@ -4699,7 +4959,8 @@ const noMirror=(sheet,n)=>((META[sheet]||{}).no_mirror||[]).includes(n)||(HERO==
 function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=frameCount(SS,P.n),A=META[sheet]||{},B=META.alex_scenes||{};
   const fp=(A.fps||{})[P.n]||(B.fps||{})[P.n]||7,hold=P.once||(A.hold_last||[]).includes(P.n)||(B.hold_last||[]).includes(P.n),i=Math.floor(P.t*fp);
   return P.n+(hold?Math.min(i,c-1):i%c)}
-function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey(),SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
+function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
+  const SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {const HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
@@ -4715,7 +4976,7 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
   else if(p.hurtT>0)n=HERO==='alex'?(SS.stagger0?'stagger'+Math.max(0,Math.min(frameCount(SS,'stagger')-1,Math.floor((1-p.hurtT/.32)*frameCount(SS,'stagger')))):'hurt'):(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');   // Alex: approved hit stagger over the 0.32 s hurt
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
-  else if(p.cast)n=HERO==='evan'?'cast'+Math.min(5,Math.floor(p.cast.t*24)):SS.cast0?'cast'+Math.min(frameCount(SS,'cast')-1,Math.floor(p.cast.t*24)):'interact';
+  else if(p.cast||p.channel||p.lunge){const ct=p.cast?p.cast.t:1;n=artPose(SS)||(HERO==='evan'?'cast'+Math.min(5,Math.floor(ct*24)):SS.cast0?'cast'+Math.min(frameCount(SS,'cast')-1,Math.floor(ct*24)):'interact')}
   else if(p.dash)n='run'+(Math.floor(t*22)%8);
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
@@ -4730,7 +4991,7 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
   const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
   const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[n.startsWith('turn')&&tfx?(tfx.to>0?1:0):p.face>0||(p.pose&&noMirror(sheet,p.pose.n))?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
-  if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;
+  if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;if(p.tp)ctx.globalAlpha=.15;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
   ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder')ctx.filter='grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
@@ -4989,7 +5250,7 @@ menuTab({id:'inventory',label:'Inventory',order:40,
 function abilityLine(a){const c=a.cost||{},b=[];if(c.sanity)b.push(c.sanity+' Sanity');if(c.mana)b.push(c.mana+' Mana');
   if(a.periodic&&a.periodic.sanity_self_per_s)b.push(Math.abs(a.periodic.sanity_self_per_s)+' Sanity/s');if(a.cooldown_s)b.push(mFmt(a.cooldown_s,1)+' s');return b.join(' · ')}
 function abilityDetail(a,D,extra){mText(a.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});
-  const tr=Object.values(ARTTREES).find(t=>t.nodes&&t.nodes.includes(a.id)),kind={active:'Active',toggle:'Toggle',modifier:'Form',passive:'Passive'}[a.kind]||a.kind;
+  const tr=Object.values(ARTTREES).find(t=>t.nodes&&t.nodes.includes(a.id)),kind={active:'Active',toggle:'Toggle',modifier:a.exclusive?'Form':'Upgrade',passive:'Passive',utility:'Utility',basic:'Basic attack',foundation:'Foundation'}[a.kind]||a.kind;
   mText([kind,a.tier!=null?'Tier '+a.tier:null,tr&&tr.name].filter(Boolean).join('  ·  '),D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});
   let y=mWrap(a.description||'',D.x,D.y+72,D.w)+10;const ln=abilityLine(a);if(ln){mKV('Cost',ln,D.x,y,D.w);y+=24}
   if(a.kind==='modifier'&&ABILITIES[a.modifies]){mKV('Changes',ABILITIES[a.modifies].name,D.x,y,D.w);y+=24}if(extra)mWrap(extra,D.x,y+6,D.w,{font:'13px Barlow, sans-serif',col:MC.faint})}
@@ -5004,7 +5265,9 @@ menuTab({id:'powers',label:'Powers',order:50,
         detail:D=>a?abilityDetail(a,D):mWrap('Empty slot. Press E to put a known Art here.',D.x,D.y+22,D.w,{col:MC.faint})})})}
     if(tog.length){out.push({header:1,label:'Toggles (Q)'});for(const aid of tog){const a=ABILITIES[aid],on=!!ch.toggles[aid];
       out.push({label:a.name,right:on?'on':'off',rightCol:on?MC.good:MC.faint,hint:id===HERO?'E toggle':'',pick:id===HERO?()=>toggleArt(aid):null,detail:D=>abilityDetail(a,D)})}}
-    if(mods.length){out.push({header:1,label:'Forms'});for(const aid of mods){const a=ABILITIES[aid];out.push({label:a.name,right:ABILITIES[a.modifies]?'→ '+ABILITIES[a.modifies].name:'',detail:D=>abilityDetail(a,D)})}}
+    if(mods.length){out.push({header:1,label:'Forms & upgrades'});for(const aid of mods){const a=ABILITIES[aid];out.push({label:a.name,right:ABILITIES[a.modifies]?'→ '+ABILITIES[a.modifies].name:'',detail:D=>abilityDetail(a,D)})}}
+    {const tr=all.filter(a=>['passive','utility','basic','foundation'].includes(ABILITIES[a].kind));if(tr.length){out.push({header:1,label:'Passives & utilities'});
+      for(const aid of tr){const a=ABILITIES[aid];out.push({label:a.name,right:{passive:'Passive',utility:'Utility',basic:'Basic attack',foundation:'Foundation'}[a.kind],detail:D=>abilityDetail(a,D)})}}}
     const ut=(CHARS[id].utilities||[]).filter(u=>UTILITIES[u]);if(ut.length){out.push({header:1,label:'Talents'});
       for(const u of ut){const U=UTILITIES[u];out.push({label:U.name,desc:U.intent&&!/^TODO/.test(U.intent)?U.intent:''})}}
     if(ch.pending>0&&artOpen(id)&&artOptions(id).length)out.push({header:1,label:ch.pending+' level-up choice'+(ch.pending>1?'s':'')+' waiting'});
@@ -5015,6 +5278,7 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
    if(p.dashCd>0){ctx.fillStyle='rgba(159,208,255,.7)';ctx.fillRect(24,49,212*(1-p.dashCd/STAT.dashCd),2)}
+   if(CHARS[HERO].class==='wizard'&&CHARS[HERO].max_mana){const ch=CH();ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle='#e8d27a';ctx.fillRect(24,57,212*ch.mana/CHARS[HERO].max_mana,6)}
    const sv=sanityShown();if(sv){const ch=CH(),mx_=CHARS[HERO].max_sanity??SAN.max;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle=ch.bd>0?'#d0603c':'#9a7fd8';ctx.fillRect(24,57,212*ch.sanity/mx_,6)}
    let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';const cy_=sv?70:60;
    for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
@@ -5086,7 +5350,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
-  if(room.aiZones&&room.aiZones.length)drawAIZones();
+  if(room.aiZones&&room.aiZones.length)drawAIZones();drawArtFloor();
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P)});
@@ -5098,7 +5362,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');
-  if(p.cast&&p.cast.ph!=='wind'&&(HERO!=='evan'||EVAN_2X))drawCastFx();if(S.predicted.length)drawIntents();
+  if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X))drawCastFx();drawArtFront();if(S.predicted.length){drawIntents();drawForesight()}
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}

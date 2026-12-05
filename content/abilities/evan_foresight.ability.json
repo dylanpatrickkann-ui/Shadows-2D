@@ -1,0 +1,38 @@
+{
+  "id": "evan_foresight",
+  "name": "Foresight",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "eldritch",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "evan_clear_vision"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "precognition",
+  "changes": {
+    "set": {
+      "predict.show_areas": true
+    }
+  },
+  "open_values": [],
+  "description": "While Precognition is on, see projected attack areas, projectile paths, charge destinations and impact timing.",
+  "art": {
+    "fx": [
+      "fx_precog_area_telegraph",
+      "fx_precog_projectile_path",
+      "fx_precog_ghost"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

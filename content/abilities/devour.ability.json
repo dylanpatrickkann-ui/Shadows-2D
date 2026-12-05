@@ -4,7 +4,7 @@
   "prerequisites": [],
   "unlock": {
     "story_flag": null,
-    "art": true
+    "art": false
   },
   "id": "devour",
   "name": "Devour",
@@ -26,5 +26,17 @@
     "on_kill"
   ],
   "description": "While active, kills restore HP and cost Sanity.",
-  "_notes": "LOCKED effect. +5% max HP / -4 base Sanity per eligible kill are DRAFT. Once per credited kill, even at full HP (recommended). Eligibility, ally credit, simultaneous kills OPEN."
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)): per qualifying credited kill while toggled, heal 5% max HP and lose 4 base Sanity even at full HP; no passive drain; no permanent stat theft. Construct-kill eligibility OPEN: existing credited-kill behaviour kept (any kill credited to the player counts).",
+  "acquisition": "grant",
+  "modifiers": [
+    "alex_insatiable",
+    "alex_acquired_taste"
+  ],
+  "art": {
+    "hero_anim": "devour",
+    "fallback": null,
+    "fx": [
+      "fx_devour_essence"
+    ]
+  }
 }

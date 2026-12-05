@@ -1,0 +1,53 @@
+{
+  "id": "sophetia_aegis",
+  "name": "Aegis",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "warding",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_wardcraft"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 12,
+  "cast_s": 0.2,
+  "active_s": 0.05,
+  "recovery_s": 0.15,
+  "delivery": "shield",
+  "tags": [
+    "warding",
+    "spell"
+  ],
+  "shield": {
+    "fraction_of_max_hp": 0.3,
+    "duration_s": 8,
+    "absorb_first_stagger": false
+  },
+  "modifiers": [
+    "sophetia_layered_ward"
+  ],
+  "open_values": [
+    "recovery_s"
+  ],
+  "description": "A mobile shell of light absorbs damage. Move and cast freely.",
+  "art": {
+    "hero_anim": "jewel_ward",
+    "fallback": "cast",
+    "fx": [
+      "fx_aegis_shell",
+      "fx_ward_shatter"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Recast replaces the shield (no stacking). Damage beyond the shield spills over to HP."
+}

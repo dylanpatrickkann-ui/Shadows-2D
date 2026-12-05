@@ -1,0 +1,41 @@
+{
+  "id": "alex_many_hands",
+  "name": "Many Hands",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "alex_shadow_grasp"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "alex_shadow_grasp",
+  "changes": {
+    "set": {
+      "cost.sanity": 6,
+      "hit.multiplier": 1.0,
+      "pull.max_targets": 3,
+      "pull.select": "nearest"
+    }
+  },
+  "open_values": [],
+  "description": "Shadow Grasp pulls up to three nearby enemies into a cluster around Alex.",
+  "art": {
+    "hero_anim": "tendril_grasp",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_tendril_multi"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

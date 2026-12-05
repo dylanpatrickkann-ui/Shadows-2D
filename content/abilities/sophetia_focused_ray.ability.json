@@ -1,0 +1,58 @@
+{
+  "id": "sophetia_focused_ray",
+  "name": "Focused Ray",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "modifier",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "sophetia_light_lance"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "sophetia_light_lance",
+  "changes": {
+    "set": {
+      "cost.mana": 14,
+      "cooldown_s": 5,
+      "delivery": "channel",
+      "channel": {
+        "duration_s": 1.2,
+        "ticks": 6,
+        "total_multiplier": 3.2,
+        "turn_px_s": 70,
+        "immobile": true,
+        "interrupt_on_hurt": true
+      }
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_open_detail": [
+    "changes.set.channel.ticks",
+    "changes.set.channel.turn_px_s"
+  ],
+  "_unspecified": [
+    "tick count",
+    "redirection rate"
+  ],
+  "description": "Light Lance becomes a sustained ray that can be slowly redirected. Sophetia cannot move; a hit ends it.",
+  "art": {
+    "hero_anim": "beam_sustain",
+    "fallback": "cast",
+    "fx": [
+      "fx_light_ray_sustained"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

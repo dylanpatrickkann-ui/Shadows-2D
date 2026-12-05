@@ -44,7 +44,7 @@ ABILITY = obj(
         "id": ID, "name": {"type": "string"},
         "owner": {"anyOf": [ID, IDS]},
         "tier": {"type": "integer", "minimum": 0, "maximum": 4},
-        "kind": {"enum": ["active", "passive", "toggle", "modifier", "utility"]},
+        "kind": {"enum": ["active", "passive", "toggle", "modifier", "utility", "basic", "foundation"]},
         "tree_family": ID, "status": STATUS,
         "cost": {"type": "object"},
         "cooldown_s": NUM, "cast_s": NUM, "active_s": NUM, "recovery_s": NUM,
@@ -52,6 +52,12 @@ ABILITY = obj(
         "hit": {"type": "object"}, "changes": {"type": "object"},
         "on_kill": {"type": "object"}, "periodic": {"type": "object"}, "predict": {"type": "object"},
         "unlock": {"type": "object"}, "open_values": OPEN_VALUES,
+        # Book One reviewed combat (design/rules/combat.md "Arts"): shared primitives the engine runner reads.
+        "acquisition": {"enum": ["grant", "art_choice"]},
+        "delivery": {"enum": ["strike", "projectile", "beam", "channel", "zone", "lunge", "pull", "parry", "teleport",
+                              "time_stop", "barrier", "restrain", "field", "shield", "reflect", "decoy", "dispel", "prism"]},
+        "exclusive": ID, "tags": IDS, "cooldown_starts": {"enum": ["on_cast", "on_thaw"]}, "interval_s": NUM,
+        "passive": {"type": "object"}, "art": {"type": "object"},
     },
 )
 
@@ -69,6 +75,8 @@ UTILITY = obj(["id", "name", "owners", "status", "intent"],
 
 # Optional authored utility fragments on level props/NPCs. Tuning stays in utility masters.
 PROP_TELEKINESIS = obj([], {"target": ID, "effects": {"type": "array"}}, extra=False)
+PROP_SKETCH = obj(["construct"], {"construct": {"enum": ["platform", "bridge", "steps", "tool", "key", "weight", "part"]},
+    "requires": ID, "required": {"type": "boolean"}, "effects": {"type": "array"}}, extra=False)
 PROP_STRENGTH = obj(["mode"], {"mode": {"enum": ["push", "mash"]},
     "mash_presses": {"type": "integer", "minimum": 1}, "effects": {"type": "array"}}, extra=False)
 NPC_TELEPATHY = obj(["dialogue"], {"dialogue": ID,
@@ -336,6 +344,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "npc_steal": ("shadows2d.npc_steal/1", STEAL_TARGET),
     "prop_telekinesis": ("shadows2d.prop_telekinesis/1", PROP_TELEKINESIS),
     "prop_strength": ("shadows2d.prop_strength/1", PROP_STRENGTH),
+    "prop_sketch": ("shadows2d.prop_sketch/1", PROP_SKETCH),
     "npc_telepathy": ("shadows2d.npc_telepathy/1", NPC_TELEPATHY),
     "npc_charm": ("shadows2d.npc_charm/1", NPC_CHARM),
     "char": ("shadows2d.character/2", CHARACTER),

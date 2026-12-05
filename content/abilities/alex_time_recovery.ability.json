@@ -1,0 +1,33 @@
+{
+  "id": "alex_time_recovery",
+  "name": "Second Hand",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "time",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "time_stop"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "time_stop",
+  "changes": {
+    "set": {
+      "cooldown_s": 16
+    }
+  },
+  "open_values": [
+    "tier"
+  ],
+  "description": "Time Stop's cooldown after thaw is 16 s.",
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Tier TBD by the author: the integer is a graph-ordering placeholder only."
+}

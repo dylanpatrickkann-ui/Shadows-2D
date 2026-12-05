@@ -1,0 +1,66 @@
+{
+  "id": "sophetia_light_bolt",
+  "name": "Light Bolt",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "basic",
+  "tier": 0,
+  "status": "draft",
+  "acquisition": "grant",
+  "cost": {
+    "mana": 0,
+    "timing": "none"
+  },
+  "prerequisites": [],
+  "unlock": {
+    "story_flag": null,
+    "art": false
+  },
+  "interval_s": 0.65,
+  "cast_s": 0.12,
+  "delivery": "projectile",
+  "tags": [
+    "light",
+    "basic"
+  ],
+  "hit": {
+    "multiplier": 0.65,
+    "scaling": "spell",
+    "stagger_s": 0.08,
+    "knockback": 40,
+    "damage_type": "light",
+    "max_targets": 1,
+    "height": 46
+  },
+  "projectile": {
+    "range_tiles": 8,
+    "speed_px_s": 700,
+    "radius": 7,
+    "blocked_by_solids": true
+  },
+  "open_values": [
+    "cast_s",
+    "hit",
+    "projectile"
+  ],
+  "_open_detail": [
+    "hit.stagger_s",
+    "projectile.speed_px_s"
+  ],
+  "_unspecified": [
+    "release time inside the 0.65 s interval",
+    "'minimal' stagger value",
+    "projectile speed"
+  ],
+  "description": "Sophetia's free ranged basic attack. Replaces her melee combo while her powers are enabled.",
+  "art": {
+    "hero_anim": "light_bolt",
+    "fallback": "cast",
+    "fx": [
+      "fx_light_bolt"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. No Art slot. Weak physical fallback (existing combo x0.4 melee multiplier) when powers are disabled."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "shadow_bolt",
+  "name": "Shadow Bolt",
+  "owner": [
+    "evan",
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 2,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_strike"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 1.5,
+  "cast_s": 0.2,
+  "active_s": 0.05,
+  "recovery_s": 0.2,
+  "delivery": "projectile",
+  "tags": [
+    "shadow",
+    "projectile"
+  ],
+  "hit": {
+    "multiplier": 1.1,
+    "stagger_s": 0.15,
+    "knockback": 80,
+    "damage_type": "eldritch",
+    "max_targets": 1,
+    "height": 44
+  },
+  "projectile": {
+    "range_tiles": 9,
+    "speed_px_s": 620,
+    "radius": 8,
+    "blocked_by_solids": true
+  },
+  "modifiers": [
+    "evan_shadow_javelin",
+    "alex_seeking_bolt"
+  ],
+  "open_values": [
+    "recovery_s",
+    "projectile",
+    "hit"
+  ],
+  "_open_detail": [
+    "projectile.speed_px_s",
+    "projectile.radius",
+    "hit.knockback"
+  ],
+  "_unspecified": [
+    "projectile speed",
+    "projectile radius",
+    "recovery",
+    "knockback"
+  ],
+  "description": "A bolt of shadow that strikes the first enemy in its path. Walls stop it.",
+  "art": {
+    "hero_anim": {
+      "evan": "bolt_cast",
+      "alex": "bolt_cast"
+    },
+    "fallback": "cast",
+    "fx": {
+      "evan": [
+        "fx_shadow_bolt_evan"
+      ],
+      "alex": [
+        "fx_shadow_bolt_alex"
+      ]
+    }
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Shared definition (one file); Javelin is Evan-only, Seeking Bolt Alex-only."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "evan_greatblade",
+  "name": "Greatblade",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "evan_shadow_cleave"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "evan_shadow_cleave",
+  "changes": {
+    "set": {
+      "cost.sanity": 10,
+      "hit.multiplier": 2.5,
+      "hit.arc_deg": 270,
+      "hit.stagger_s": 1.2
+    },
+    "scale": {
+      "hit.reach": 1.25
+    }
+  },
+  "open_values": [],
+  "description": "Shadow Cleave becomes an oversized manifested sword: wider, longer and heavier.",
+  "art": {
+    "hero_anim": "greatblade",
+    "fallback": "cross",
+    "fx": [
+      "fx_shadow_greatblade_270"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

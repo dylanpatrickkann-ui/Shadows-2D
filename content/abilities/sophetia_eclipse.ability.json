@@ -1,0 +1,63 @@
+{
+  "id": "sophetia_eclipse",
+  "name": "Eclipse",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 12,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_onyx_ring"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 12,
+  "cast_s": 0.3,
+  "active_s": 0.05,
+  "recovery_s": 0.25,
+  "delivery": "field",
+  "tags": [
+    "onyx",
+    "spell"
+  ],
+  "field": {
+    "anchor": "self",
+    "range_tiles": 0,
+    "radius_tiles": 3.5,
+    "duration_s": 4,
+    "enemy": {
+      "accuracy_penalty": 0.4
+    },
+    "visual": true
+  },
+  "modifiers": [
+    "sophetia_stolen_light"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s"
+  ],
+  "_unspecified": [
+    "cast/recovery",
+    "placement (proposed: centred on Sophetia)"
+  ],
+  "description": "Drink the light from an area: enemies that rely on sight lose accuracy. Supernatural perception sees through it.",
+  "art": {
+    "hero_anim": "onyx_absorb",
+    "fallback": "cast",
+    "fx": [
+      "fx_eclipse_dome"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

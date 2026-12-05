@@ -20,7 +20,8 @@ OPEN items to run at all; those numbers are **placeholders**, listed in `open_va
 
 ## DRAFT values (v3 baseline or prior suggestions, not confirmed)
 Sanity regen 1 / 0.3 per s · Breakdown 6 s, back to 15, toggles off, 6 s retrigger lockout · signature cost 75 ·
-Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 192 px · class Resilience formulas · Gretta +50 % vs eldritch
+Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 6 tiles (= 192 room px; runtime 281.6 px — previously 192
+runtime px, see below) · class Resilience formulas · Gretta +50 % vs eldritch
 (applied to attack before armour) · Veraken ward 20 + Res × 3.
 
 ## Interpretations made during integration — please confirm
@@ -28,7 +29,8 @@ Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 192 px · class Resi
    Engineers"). If engineers get both, set `mind_choice` in `content/classes/engineer.class.json` to both.
 2. **Level 1 `player.disabled`** is now honoured (`powers`, `board`); the old engine only read it for Level 2.
 3. **Inactive party members** don't regenerate HP/Sanity or tick cooldowns (spec: OPEN).
-4. **Characters with no sprites** (everyone but Evan and Alex) fall back to Evan's sheet if they become active.
+4. **Characters with no sprites** draw a labelled provisional figure (no silent Evan body fallback; Book One reviewed
+   combat). Sophetia is the case that matters for Part One.
 5. **Precognition's 0.6 s** is measured before the enemy's visible tell starts, not before the hit.
 6. **Devour** heals and drains once per kill credited to the active character, even at full HP (recommended).
 
@@ -37,7 +39,7 @@ Devour +5 % HP / −4 Sanity · Precognition −2/s, 0.6 s, 192 px · class Resi
 - Utility handlers: Telekinesis, Telepathy, Strength, Charm, Repair, Arcane and Steal have Alpha implementations (see `utilities-alpha.md`); Rose lockpicking remains provisional. Family-tree assists: primitive exists (`assist`),
   no ability uses it yet (which allies, cost, cooldown OPEN).
 - Weapon items: ammo model exists (finite/unlimited reserve, magazine, reload), no weapon content or firing input.
-- Safe locations for respec, KO/absent-member XP, revival, Time/Sketch trees, ranks, status resistance formulas.
+- Safe locations for respec, KO/absent-member XP, revival, ranks, status resistance formulas.
 - Prologue (`PARTY`) is still engine code, so it isn't in the campaign file.
 
 ## Enemy AI (2026-12-02, `enemy-ai.md`)
@@ -52,3 +54,67 @@ damage types, knife scaling, ranged pierce, hit/crit/dodge order · stagger dura
 ichor amounts, Breakdown timing · equipment slots, shared inventory, crafting economy · respec price and locations ·
 save migration specifics and later caps.
 
+
+## Book One reviewed combat (2026-12-05)
+Source: Book One Reviewed Combat handoff rev 2 (all nine trees author-approved; numbers are playtest targets).
+Live data: `content/abilities/` (`open_values`, `_open_detail`, `_unspecified` per ability). Nothing below is canon
+until the author decides it.
+
+**Proposed grant schedule (not canon; maps only onto existing flags where a beat exists).**
+| Character | Flag | Grants |
+|---|---|---|
+| Evan | `awakening_evan` (existing) | Shadow Strike, Blade form, Precognition |
+| Evan | `power_sketch_evan` (new, set by no content yet) | Sketch Creation, Sketch Platform |
+| Alex | `awakening_alex` (existing) | Shadow Strike, Claw form, Devour |
+| Alex | `power_chronokinesis_alex` (new, unset) | Chronokinesis (opens Time tree) |
+| Alex | `power_time_stop_alex` (new, unset; asset list places the debut at the Kantsville apothecary) | Time Stop |
+| Sophetia | on joining the party | Light Bolt, Sun Ring, Onyx Ring, Wardcraft, Arcane Lore |
+Until the new flags are placed, Sketch and Time trees are unreachable in normal play (by design: no optional talent is
+needed for progression). Story content never checks an optional node (tested).
+
+**Missing tiers (TBD, integer is a graph-ordering placeholder):** Shadow Javelin (2), Stolen Moment / Economy of Motion /
+Second Hand (3).
+
+**Values the handoff leaves unspecified (prototype placeholders):** cast/active/recovery for most Arts; Shadow Bolt and
+spear/bolt projectile speeds and radii; Shadow Cleave reach (102 px = Blade strike reach); knockback values; Light Bolt
+release time and "minimal" stagger (0.08 s); Light Lance width; Focused Ray ticks (6) and turn rate; Prism Beads network
+duration (3 s), spacing and re-hit interval (0.5 s); Falling Weight fall time (0.45 s); Sketch Ward size/offset and
+"heavy hit" (attack multiplier ≥ 1.5 counts double); Locking Lines "nearby" radius (2 tiles); Ravenous Maw inward pull
+(0.5 tile); Shadow Grasp pull time and end distance; Seeking Bolt acquisition (4 tiles) and turn rate (240°/s); Shadow
+Step small-obstacle height (70 px, `rules.teleport`); control resistance for bosses/large enemies (`rules.control`:
+root/slow ×0.5, displacement immune).
+
+**Behaviour chosen where the design was silent (please confirm):**
+1. Spell Attack candidate (Base Attack + 2 × Res) is live for Sophetia; spells ignore Strength pierce. At level 6 with
+   five Mind choices it more than doubles her Light Bolt damage (20 → 48 vs. the drone): likely too steep.
+2. Modifiers: forms (Blade/Claw) are mutually exclusive (`exclusive`); every other upgrade on one base stacks; a
+   modifier never applies to another owner. Upgrades set listed values only.
+3. Parry: negates one enemy melee hit or projectile (not ground zones) inside 0.35 s; staggers the attacker subject
+   to its immunity; Riposte strikes with Blade-reach geometry.
+4. Ambush and Stolen Light are consumed when the eligible attack/spell *starts* (a miss still uses it); expire unused.
+   Light Bolt (the basic) does not consume Stolen Light.
+5. Frenzy: Alex holds at the first enemy reached and the three hit windows land there (that is how one target can take
+   all three).
+6. Temporal Drag "attack speed" slows the enemy's whole action clock (tells, cooldowns, staggers); movement is scaled
+   separately to the movement value. Overlapping identical fields take the strongest, never multiply.
+7. Eclipse accuracy applies to enemy melee hits and projectiles, not ground zones; "supernatural perception" = enemies
+   marked eldritch or `sees_through_illusion` (same rule for decoys).
+8. Sanctuary + Aegis: damage reduction applies first, the shell absorbs the rest; reductions of one kind take the
+   strongest (no additive immunity). Recasting Aegis replaces the shell.
+9. Mirror Ward reflected damage = the original projectile's damage before the player's armour, × the reflect multiplier,
+   not reduced again by the source's armour, credited to the player; ground zones and `reflectable: false` shots are never reflected.
+10. Dispel needs a target in range (no cost otherwise); a target with nothing eligible still costs Mana. "Magical"
+    damage for Unraveling = light, eldritch and spell types. No current enemy has a dispellable buff or magical cast
+    (`buff` AI action and `magical`/`dispellable` attack flags exist for when one does).
+11. Devour on construct kills: existing behaviour kept (any kill credited to the player counts, including Sketch
+    constructs and reflected shots). Author decision still OPEN.
+12. Time Stop: proposed no-recast during Breakdown is on (test rule; global overcast rules unchanged). Toggle drain
+    continues during the freeze; regen and the caster's cooldowns pause. Exits during a freeze end it and start the
+    cooldown; deferred reactions are applied on the way out. Bosses freeze unless an enemy sets `resist.time: 1`.
+13. Precognition radius is now converted from tiles (6 tiles = 192 room px = 281.6 runtime px); before it compared
+    192 directly with runtime px (≈ 4.1 tiles).
+14. Shadow Step direction = held direction, else facing.
+
+**Balance notes (playtest, level 1 vs. construct drone, `build/book_one_combat_report.json`):** Evan combo 4 hits,
+Shadow Strike 3, Bolt 4, Lance 3, Cleave/Falling Weight 2; Alex combo 6, Strike 5, Maw 4, Rush 4; Sophetia Light Bolt
+7, Light Lance 3. Body vs. Mind builds don't change warlock damage (Strength growth only).

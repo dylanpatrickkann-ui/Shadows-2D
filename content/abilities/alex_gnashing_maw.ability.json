@@ -1,0 +1,66 @@
+{
+  "id": "alex_gnashing_maw",
+  "name": "Gnashing Maw",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 8,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_claw"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 6,
+  "cast_s": 0.3,
+  "active_s": 0.1,
+  "recovery_s": 0.35,
+  "delivery": "strike",
+  "tags": [
+    "shadow",
+    "melee_art"
+  ],
+  "hit": {
+    "multiplier": 1.8,
+    "shape": "radius",
+    "reach_tiles": 2,
+    "stagger_s": 0.5,
+    "knockback": 120,
+    "damage_type": "eldritch",
+    "height": 60
+  },
+  "modifiers": [
+    "alex_ravenous_maw"
+  ],
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "hit"
+  ],
+  "_open_detail": [
+    "hit.knockback"
+  ],
+  "_unspecified": [
+    "cast/recovery",
+    "knockback"
+  ],
+  "description": "Living shadow mouths snap all around Alex.",
+  "art": {
+    "hero_anim": "maw",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_maws_radial"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

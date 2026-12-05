@@ -1,0 +1,75 @@
+{
+  "id": "sophetia_crystalline_spears",
+  "name": "Crystalline Spears",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "active",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 16,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_onyx_ring"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 7,
+  "cast_s": 0.3,
+  "active_s": 0.05,
+  "recovery_s": 0.25,
+  "delivery": "projectile",
+  "tags": [
+    "light",
+    "light_offensive",
+    "spell"
+  ],
+  "hit": {
+    "multiplier": 0.7,
+    "scaling": "spell",
+    "stagger_s": 0.1,
+    "knockback": 50,
+    "damage_type": "light",
+    "max_targets": 1,
+    "height": 46
+  },
+  "projectile": {
+    "range_tiles": 9,
+    "speed_px_s": 640,
+    "radius": 7,
+    "count": 5,
+    "spread_deg": 60,
+    "blocked_by_solids": true
+  },
+  "open_values": [
+    "cast_s",
+    "active_s",
+    "recovery_s",
+    "projectile",
+    "hit"
+  ],
+  "_open_detail": [
+    "projectile.speed_px_s",
+    "hit.stagger_s"
+  ],
+  "_unspecified": [
+    "cast/recovery",
+    "speed",
+    "stagger"
+  ],
+  "description": "Five luminous spears in a 60-degree spread; several can strike one close target.",
+  "art": {
+    "hero_anim": "spear_volley",
+    "fallback": "cast",
+    "fx": [
+      "fx_crystal_spear"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

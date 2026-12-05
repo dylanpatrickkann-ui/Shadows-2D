@@ -1,0 +1,48 @@
+{
+  "id": "alex_frenzy",
+  "name": "Frenzy",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "alex_savage_rush"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "alex_savage_rush",
+  "changes": {
+    "set": {
+      "cost.sanity": 9,
+      "lunge.distance_tiles": 5,
+      "lunge.pulses": 3,
+      "hit.multiplier": 0.75,
+      "lunge.hold_on_contact": true
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_unspecified": [
+    "how one target can take all three hits (implemented: Alex holds at the first enemy reached and the remaining hit windows land there)"
+  ],
+  "description": "Savage Rush becomes three raking hits over five tiles; a well-placed enemy takes all three.",
+  "art": {
+    "hero_anim": "frenzy",
+    "fallback": "run",
+    "fx": [
+      "fx_shadow_claw_trail",
+      "fx_frenzy_slashes"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

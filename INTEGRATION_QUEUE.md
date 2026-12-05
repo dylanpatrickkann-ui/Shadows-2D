@@ -55,6 +55,15 @@ All four approved sheets are integrated. The game loads 46 standing and action f
 
 Rebuild with `python tools/build_chuck_illustrated.py` and `python tools/build_prototype.py`. The approved board hashes and extraction information are in `art/requests/chuck_illustrated_candidate.json`.
 
+### Book One reviewed combat (nine talent trees)
+
+- Status: in_progress (implemented in this change; author playtest and decisions pending).
+- Source: Book_One_Reviewed_Combat_Claude_Handoff.zip, revision 2 (2026-12-05), all nine trees author-approved; supersedes Part_One_Combat_Claude_Handoff.zip (its preliminary roster was not imported).
+- Implemented: 64 new ability masters + 5 updated (`content/abilities/`), nine trees, story grants (proposed schedule), rules (`units`, `spell_attack` OPEN, `arts`, `control`, `teleport`, `time_freeze`), shared combat primitives and Time Stop in `engine/prototype/index.code.html`, Sophetia's Light Bolt basic, Mana HUD, save migration for nodes that became grants, validator roster rules, `tests/regression/book_one_combat.js` (188 checks), `tools/combat_art_inventory.py`.
+- Open: grant beats for `power_sketch_evan`, `power_chronokinesis_alex`, `power_time_stop_alex`; missing tiers; Spell Attack; unspecified timings/hitboxes; construct-kill Devour eligibility; all behaviour choices listed in `design/rules/open-questions.md` ("Book One reviewed combat").
+- Art: 102 of 104 combat animation/VFX keys missing (`art/requests/book_one_combat_art_inventory.md`); effects are provisional procedural drawings; Sophetia has no production atlas.
+- Checks: validator OK; v4 acceptance 92/92; Book One combat 188/188; regression baseline 0 unexpected differences; validator negative cases pass (the pre-existing strict-mode failure remains). Same three pre-existing browser failures as main (Level 3 recipe, room lighting, fog drift).
+
 ## Add an item
 
 Copy this block under Pending:

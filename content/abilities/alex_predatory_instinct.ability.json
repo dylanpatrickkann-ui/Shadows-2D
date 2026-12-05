@@ -1,0 +1,38 @@
+{
+  "id": "alex_predatory_instinct",
+  "name": "Predatory Instinct",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "eldritch",
+  "kind": "passive",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "alex_insatiable"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "passive": {
+    "on_devour_buff": {
+      "id": "predatory_instinct",
+      "duration_s": 4,
+      "attack_speed": 1.15,
+      "move_speed": 1.1
+    }
+  },
+  "open_values": [],
+  "description": "Each Devour grants +15% attack speed and +10% movement speed for 4 s. Repeats refresh the duration only.",
+  "art": {
+    "fx": [
+      "fx_predatory_aura"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

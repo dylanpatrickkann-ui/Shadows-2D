@@ -1,0 +1,56 @@
+{
+  "id": "alex_shadow_step",
+  "name": "Shadow Step",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "time",
+  "kind": "active",
+  "tier": 1,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 3,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "alex_chronokinesis"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 4,
+  "cast_s": 0.0,
+  "active_s": 0.2,
+  "recovery_s": 0.1,
+  "delivery": "teleport",
+  "tags": [
+    "time"
+  ],
+  "teleport": {
+    "distance_tiles": 5,
+    "transition_s": 0.2,
+    "invuln_s": 0.2
+  },
+  "modifiers": [
+    "alex_ambush"
+  ],
+  "open_values": [
+    "recovery_s"
+  ],
+  "_unspecified": [
+    "direction (proposed: held direction, else facing)",
+    "small-obstacle height limit (rules.teleport)"
+  ],
+  "description": "Vanish and reappear up to five tiles away, past enemies and small obstacles. No damage.",
+  "art": {
+    "hero_anim": "shadow_step",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_step_vanish",
+      "fx_shadow_step_emerge"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

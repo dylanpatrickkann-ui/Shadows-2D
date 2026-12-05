@@ -18,7 +18,7 @@ LEVEL_CONDS = {"flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_l
                "inventory_empty", "all", "any", "not"}
 ENC_CONDS = {"alive_lte", "elapsed_gte", "wave_cleared", "boss_hp_below"} | LEVEL_CONDS
 AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable", "cooldown", "face_player", "aggro",
-           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die"}
+           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "buff"}
 LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
@@ -29,7 +29,7 @@ ENC_EVENTS = {"start", "wave", "tick", "enemy_died", "clear"}
 PHASES = ("tell", "active", "recover")
 ANCHORS = {"player", "self", "home", "behind_player", "front_of_player", "cover"}
 STATE_KEYS = {"move", "duration", "then", "exit_if", "on_enter", "on_exit", "anim", "y"}
-ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max"}
+ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max", "magical", "dispellable"}
 PHASE_KEYS = {"duration", "move", "hit", "events", "on_start", "on_end", "super_armor", "stagger_immune", "anim", "y",
               "face", "then"}
 

@@ -1,0 +1,44 @@
+{
+  "id": "alex_ravenous_maw",
+  "name": "Ravenous Maw",
+  "owner": [
+    "alex"
+  ],
+  "tree_family": "shadow",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "alex_gnashing_maw"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "alex_gnashing_maw",
+  "changes": {
+    "set": {
+      "cost.sanity": 11,
+      "hit.multiplier": 2.3,
+      "hit.reach_tiles": 2.75,
+      "pre_pull": {
+        "tiles": 0.5
+      }
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_open_detail": [
+    "changes.set.pre_pull.tiles"
+  ],
+  "_unspecified": [
+    "inward pull distance ('slightly')"
+  ],
+  "description": "Gnashing Maw grows and draws susceptible enemies slightly inward before it bites.",
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

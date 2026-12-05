@@ -1,0 +1,62 @@
+{
+  "id": "evan_shadow_counter",
+  "name": "Shadow Counter",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "shadow",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "sanity": 6,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "shadow_blade"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 5,
+  "cast_s": 0.0,
+  "active_s": 0.35,
+  "recovery_s": 0.25,
+  "delivery": "parry",
+  "tags": [
+    "shadow"
+  ],
+  "parry": {
+    "window_s": 0.35,
+    "stagger_s": 0.8,
+    "eligible": [
+      "melee",
+      "projectile"
+    ]
+  },
+  "modifiers": [
+    "evan_riposte"
+  ],
+  "open_values": [
+    "recovery_s",
+    "parry"
+  ],
+  "_open_detail": [
+    "parry.eligible"
+  ],
+  "_unspecified": [
+    "recovery after the window",
+    "which attack types are parryable (proposed: enemy melee hits and projectiles; not ground zones)"
+  ],
+  "description": "Raise a shadow guard: an enemy hit inside the window is negated and the attacker staggered.",
+  "art": {
+    "hero_anim": "parry",
+    "fallback": "cast",
+    "fx": [
+      "fx_shadow_parry_flash"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

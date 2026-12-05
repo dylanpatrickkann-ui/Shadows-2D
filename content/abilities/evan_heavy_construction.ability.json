@@ -1,0 +1,41 @@
+{
+  "id": "evan_heavy_construction",
+  "name": "Heavy Construction",
+  "owner": [
+    "evan"
+  ],
+  "tree_family": "sketch",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "evan_falling_weight"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "evan_falling_weight",
+  "changes": {
+    "set": {
+      "cost.sanity": 12,
+      "hit.multiplier": 3.0,
+      "zone.radius_tiles": 2,
+      "hit.stagger_s": 1.4
+    }
+  },
+  "open_values": [],
+  "description": "Falling Weight draws a larger, heavier object.",
+  "art": {
+    "hero_anim": "sketch_cast",
+    "fallback": "sketch",
+    "fx": [
+      "fx_sketch_weight_heavy"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

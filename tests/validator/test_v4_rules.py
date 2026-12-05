@@ -44,6 +44,13 @@ CASES = [
     ("invalid strength mode", LUT, lambda d: d["rooms"][0]["props"][2]["strength"].__setitem__("mode", "fly"), "prop_strength/1"),
 
     ("char with 2 trees", "content/characters/evan.char.json", lambda d: d["trees"].pop(), "exactly 3 trees"),
+    # Book One reviewed combat roster rules
+    ("grant offered as an Art choice", "content/abilities/shadow_strike.ability.json", lambda d: d["unlock"].__setitem__("art", True), "must not be offered as an Art choice"),
+    ("modifier owner cannot use its base", "content/abilities/alex_seeking_bolt.ability.json", lambda d: d.__setitem__("owner", ["alex", "gretta"]), "can't use base"),
+    ("story grant with unknown flag", "content/characters/evan.char.json", lambda d: d["story_grants"][1].__setitem__("flag", "no_such_flag"), "is not in content/flags.json"),
+    ("story grant names an optional node", "content/characters/evan.char.json", lambda d: d["story_grants"][0]["abilities"].append("evan_shadow_lance"), "is an optional (Art choice) node"),
+    ("utility sold as an Art choice", "content/abilities/evan_sketch_creation.ability.json", lambda d: (d.__setitem__("acquisition", "art_choice"), d["unlock"].__setitem__("art", True)), "can't be bought with an Art choice"),
+    ("grant without a story grant", "content/characters/alex.char.json", lambda d: d["story_grants"].pop(), "grant has no story_grants entry"),
     ("char lists another's tree", "content/characters/evan.char.json",
      lambda d: d["trees"].__setitem__(1, "alex_time"), "owned by 'alex'"),
     ("warlock with one utility", "content/characters/alex.char.json", lambda d: d["utilities"].pop(), "2 innate utilities"),
@@ -111,6 +118,10 @@ def main():
         base = Path(td) / "repo"
         for sub in ("tools", "content"):
             shutil.copytree(ROOT / sub, base / sub)
+        # validate.py also reads atlas metadata (frame keys) and art registries: copy the JSON, not the images
+        for f in list((ROOT / "art").glob("*.json")) + list((ROOT / "art" / "atlases").rglob("*.json")):
+            (base / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, base / f.relative_to(ROOT))
         code, out = run(base)
         sys.path.insert(0, str(ROOT / "tools"))
         from ai_checks import engine_vocab_mismatches

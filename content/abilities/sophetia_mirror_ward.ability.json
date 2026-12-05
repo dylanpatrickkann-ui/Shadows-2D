@@ -1,0 +1,54 @@
+{
+  "id": "sophetia_mirror_ward",
+  "name": "Mirror Ward",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "warding",
+  "kind": "active",
+  "tier": 2,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "mana": 10,
+    "timing": "on_cast"
+  },
+  "prerequisites": [
+    "sophetia_wardcraft"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "cooldown_s": 8,
+  "cast_s": 0.1,
+  "active_s": 0.05,
+  "recovery_s": 0.15,
+  "delivery": "reflect",
+  "tags": [
+    "warding",
+    "spell"
+  ],
+  "reflect": {
+    "duration_s": 1.5,
+    "max": 3,
+    "damage_mult": 1.0
+  },
+  "modifiers": [
+    "sophetia_reversal"
+  ],
+  "open_values": [
+    "cast_s",
+    "recovery_s"
+  ],
+  "description": "A brief reflective surface returns up to three projectiles to their source.",
+  "art": {
+    "hero_anim": "jewel_ward",
+    "fallback": "cast",
+    "fx": [
+      "fx_mirror_surface",
+      "fx_reflected_projectile"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets. Never melee, explosions/ground zones or projectiles flagged reflectable:false (unreflectable boss effects)."
+}

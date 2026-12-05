@@ -164,6 +164,39 @@ def v4_checks(docs, by_type, flags):
         homes = [t for t, (_, td) in trees.items() if aid in td.get("nodes", [])]
         if not homes:
             err.append(f"{rel}: not placed in any tree")
+        # Book One reviewed combat: modifiers never leak across owners; grants never cost an Art choice
+        if a.get("kind") == "modifier" and a.get("modifies") in abil:
+            leak = set(owners(a)) - set(owners(abil[a["modifies"]][1]))
+            if leak:
+                err.append(f"{rel}: modifier owner(s) {sorted(leak)} can't use base '{a['modifies']}'")
+            for t in homes:
+                if trees[t][1]["owner"] not in owners(a):
+                    err.append(f"{rel}: modifier placed in another owner's tree '{t}'")
+        acq = a.get("acquisition")
+        if acq == "grant" and (a.get("unlock") or {}).get("art") is not False:
+            err.append(f"{rel}: a grant must not be offered as an Art choice (unlock.art false)")
+        if acq == "art_choice" and (a.get("unlock") or {}).get("art") is False:
+            err.append(f"{rel}: an optional node must be purchasable (unlock.art true) or marked as a grant")
+        if a.get("kind") in ("basic", "foundation", "utility") and acq == "art_choice":
+            err.append(f"{rel}: kind '{a['kind']}' can't be bought with an Art choice")
+    granted = {}
+    for cid, (rel, c) in chars.items():
+        for g in c.get("story_grants", []):
+            if g.get("flag") is not None and g["flag"] not in flags:
+                err.append(f"{rel}: story grant flag '{g['flag']}' is not in content/flags.json")
+            for x in g.get("abilities", []):
+                if x not in abil:
+                    err.append(f"{rel}: story grant names unknown ability '{x}'")
+                elif cid not in owners(abil[x][1]):
+                    err.append(f"{rel}: story grant '{x}' isn't usable by '{cid}'")
+                elif abil[x][1].get("acquisition") == "art_choice":
+                    err.append(f"{rel}: story grant '{x}' is an optional (Art choice) node")
+                granted.setdefault(cid, set()).add(x)
+    for aid, (rel, a) in abil.items():
+        if a.get("acquisition") == "grant":
+            for o in owners(a):
+                if o in chars and chars[o][1].get("trees") and any(aid in trees[t][1].get("nodes", []) for t in chars[o][1]["trees"] if t in trees) and aid not in granted.get(o, set()):
+                    err.append(f"{rel}: grant has no story_grants entry for '{o}'")
     for cid, (rel, c) in camps.items():
         if c["level_cap"] > c["design_ceiling"]:
             err.append(f"{rel}: level_cap above design_ceiling")
@@ -664,7 +697,7 @@ def utility_checks(docs, dialogues):
         for room in data.get("rooms", []):
             targets = {s.get("id") for en in room.get("encounters", [])
                        for wave in en.get("waves", []) for s in wave.get("spawns", [])}
-            for group, fields in (("props", ("telekinesis", "strength", "repair", "arcane", "steal")), ("npcs", ("telepathy", "charm", "steal"))):
+            for group, fields in (("props", ("telekinesis", "strength", "repair", "arcane", "steal", "sketch")), ("npcs", ("telepathy", "charm", "steal"))):
                 for entry in room.get(group, []):
                     if group == "props" and "examine" in entry and not isinstance(entry["examine"], str):
                         errors.append(f"{rel}: {room.get('id')}/{entry.get('id')}: examine must be text")

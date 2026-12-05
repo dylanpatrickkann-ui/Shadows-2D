@@ -1,0 +1,45 @@
+{
+  "id": "sophetia_stolen_light",
+  "name": "Stolen Light",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "sophetia_eclipse"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "sophetia_eclipse",
+  "changes": {
+    "set": {
+      "grants_buff": {
+        "id": "stolen_light",
+        "duration_s": 8,
+        "damage_mult": 1.3,
+        "mana_mult": 0.75,
+        "applies_to_tags": [
+          "light_offensive"
+        ],
+        "uses": 1
+      }
+    }
+  },
+  "open_values": [],
+  "description": "After Eclipse, the next offensive light spell within 8 s deals 30% more damage for 25% less Mana. One charge.",
+  "art": {
+    "fx": [
+      "fx_stolen_light_charge"
+    ]
+  },
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}

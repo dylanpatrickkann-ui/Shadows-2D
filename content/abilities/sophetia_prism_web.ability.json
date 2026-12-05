@@ -1,0 +1,42 @@
+{
+  "id": "sophetia_prism_web",
+  "name": "Prism Web",
+  "owner": [
+    "sophetia"
+  ],
+  "tree_family": "element",
+  "kind": "modifier",
+  "tier": 3,
+  "status": "draft",
+  "acquisition": "art_choice",
+  "cost": {
+    "timing": "none"
+  },
+  "prerequisites": [
+    "sophetia_prism_beads"
+  ],
+  "unlock": {
+    "story_flag": null,
+    "art": true
+  },
+  "modifies": "sophetia_prism_beads",
+  "changes": {
+    "set": {
+      "cost.mana": 18,
+      "prism.beads": 6,
+      "prism.spread_tiles": 2.4,
+      "prism.max_hits_per_target": 5
+    }
+  },
+  "open_values": [
+    "changes"
+  ],
+  "_open_detail": [
+    "changes.set.prism.spread_tiles"
+  ],
+  "_unspecified": [
+    "'larger area' size"
+  ],
+  "description": "Prism Beads lays six beads over a larger area; up to five hits per enemy.",
+  "_notes": "Reviewed design (Book One reviewed combat handoff rev 2 (2026-12-05)). Numbers are initial playtest targets."
+}
