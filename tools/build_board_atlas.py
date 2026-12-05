@@ -128,7 +128,7 @@ def isolate(alpha, keep, min_frac=0.002, grow=2):
     if keep == 'none':
         return alpha
     solid = alpha > .35
-    lab, n = ndi.label(ndi.binary_dilation(solid, iterations=grow))
+    lab, n = ndi.label(ndi.binary_dilation(solid, iterations=grow) if grow > 0 else solid)
     if n <= 1:
         return alpha
     mass = ndi.sum(alpha, lab, range(1, n + 1))
@@ -208,6 +208,8 @@ def anchor_of(im, mode):
         return (xs.min() + xs.max() + 1) / 2, bottom
     if mode == 'center':          # hover constructs: body centroid, bottom of the body
         return float(xs.mean()), bottom
+    if mode == 'centroid':        # flying: the body's centre of mass sits on the anchor (bob and tilt stay centred)
+        return float(xs.mean()), float(ys.mean())
     raise SystemExit(f'unknown anchor {mode}')
 
 
@@ -233,6 +235,17 @@ def build_cast(M, C, check, report):
         raise SystemExit(f"{C['id']}: anchor x must be the cell centre (mirrored frames are flipped around it)")
     CW, CH, AX, AY = round(cw * D), round(ch * D), ax * D, ay * D
     cells, names, chars, frames_rec = [], [], {}, {}
+    # "board_heights": {source: logical px}: one scale per board (median of every actor's reference poses on it), so
+    # actors drawn together keep their natural size differences (an older resident shorter than a broad one)
+    board_scale, char_logical, chars_scales = {}, {}, {}
+    for src, Hb in C.get('board_heights', {}).items():
+        meds = []
+        for cid, A in C['characters'].items():
+            refs = [F for F in A['frames'] if F.get('source') == src and F['name'] in A.get('reference', [F['name']])]
+            for F in refs:
+                im, _ = Board.get(src, M['sources'][src]).cut(F['rect'], F.get('keep', A.get('keep', 'all')), F.get('erase', ()))
+                meds.append(body_height(im))
+        board_scale[src] = Hb * D / statistics.median(meds)
     for cid, A in C['characters'].items():
         crops = {}
         for F in A['frames']:
@@ -243,12 +256,23 @@ def build_cast(M, C, check, report):
             crops[F['name']] = (im, box, F)
         # one scale per (character, board): the median height of the reference poses on that board -> logical height
         scales = {}
-        for src in {F['source'] for F in A['frames'] if 'image' not in F}:
+        srcs = sorted({F['source'] for F in A['frames'] if 'image' not in F}, key=lambda q: q in A.get('match', {}))
+        for src in srcs:                         # primary boards first, matched boards after
             refs = [n for n in A.get('reference', []) if crops[n][2]['source'] == src] or \
                    [F['name'] for F in A['frames'] if F['source'] == src]
             med = statistics.median(body_height(crops[n][0]) for n in refs)
-            H = A.get('source_heights', {}).get(src, A['height'])
-            scales[src] = H * D / med
+            if src in A.get('match', {}):        # e.g. a walk board: this actor's own height on its idle board x factor
+                prim, fac = A['match'][src]
+                scales[src] = char_logical[cid, prim] * fac * D / med
+            elif A.get('scale_with'):            # share another actor's scale on this board
+                scales[src] = chars_scales[A['scale_with']][src]
+            elif src in board_scale and 'height' not in A:
+                scales[src] = board_scale[src]
+            else:
+                H = A.get('source_heights', {}).get(src, A['height'])
+                scales[src] = H * D / med
+            char_logical[cid, src] = med * scales[src] / D
+        chars_scales[cid] = scales
         for F in A['frames']:
             if F.get('emit') is False:
                 continue

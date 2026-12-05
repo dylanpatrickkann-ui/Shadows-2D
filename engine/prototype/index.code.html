@@ -167,7 +167,11 @@ if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtl
 const LAZY_CASTS={
   prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.png',
   prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.png',
-  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.png'};
+  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.png',
+  haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.png',
+  haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.png',
+  haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.png',
+  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.png'};
 const CASTSET={};
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
@@ -178,7 +182,13 @@ const PORT={};
 const PORTIM=new Image();PORTIM.src='@asset:art/atlases/prototype/portraits_atlas.png';
 // cinematics: masters content/levels/<level>/cinematics/*.cinematic.json (design/rules/cinematics.md)
 const CINE={};
-{const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
+// enemy construct drone: the approved malfunctioning inspection drone (tools/build_board_atlas.py, art/requests/haven_cast.board_atlas.json)
+// at density 4 when present; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). Fallback: the legacy 48x64 strip.
+let DRONE_AX=23,DRONE_AY=34;
+if(META.drone_illustrated){const A=META.drone_illustrated,F=loadAtlas(A,'@asset:art/atlases/prototype/drone_illustrated_atlas.png');DRONE_AX=A.ax;DRONE_AY=A.ay;
+  const map=['hover0','hover1','hover2','hover3','charge0','charge1','disabled'];
+  const fill=()=>{if(!F.hover0)return setTimeout(fill,50);map.forEach((n,i)=>DSPR[i]=F[n]);DSPR.hit=F.hit0;DSPR.fire=F.fire};fill()}
+else{const im=new Image();im.onload=()=>{for(let i=0;i<7;i++)DSPR[i]=[1,-1].map(f=>{const c=document.createElement('canvas');c.width=48;c.height=64;const g=c.getContext('2d');if(f<0){g.translate(48,0);g.scale(-1,1)}g.drawImage(im,i*48,0,48,64,0,0,48,64);return c})};im.src=DRN}
 
 // ---------- v4 data: masters in content/, injected by tools/build_prototype.py (see tools/proto_map.py) ----------
 const CHARS={};
@@ -2788,7 +2798,11 @@ Object.assign(HENV.frames,HFOG.frames||{});
 const HBHD={};
 const BHDIM=new Image();BHDIM.src='@asset:art/atlases/prototype/alex_bedroom_hd_atlas.png';
 Object.assign(HENV.frames,HBHD.frames||{});
-const KITS_12=[];  // later kits (im 12+) register here: {k, im}
+const KITS_12=[];  // later kits (im 12+) register here, in im order: {k, im}
+// haven_street_kit (im:12): stalls, carts, signage, posters, stickers, street furniture, planters, infrastructure, clutter
+const HHV={};
+{const im=new Image();im.src='@asset:art/atlases/prototype/haven_street_kit_atlas.png';KITS_12.push({k:'haven_street_kit',im})}
+Object.assign(HENV.frames,HHV.frames||{});
 const ENVOK=()=>RECIM.complete&&HIM.complete&&KIM.complete&&BIM.complete&&LIM.complete&&L5IM.complete&&L5FX.complete&&DKIM.complete&&HEIM.complete&&MRIM.complete&&FOGIM.complete&&BHDIM.complete&&KITS_12.every(q=>q.im.complete);
 const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
 const HF=n=>HENV.frames[n];
@@ -4629,8 +4643,8 @@ function drawDroneUnscaled(e){const X=e.x,Y=sy(e.z,e.y);
   ctx.save();let sx=0;if(e.state==='windup')sx=(Math.random()-.5)*4;ctx.translate(X+sx,Y);
   ctx.rotate(e.dead?Math.min(1.2,e.deadT*2)*e.face:e.state==='charge'?.28*e.face:e.state==='stall'?Math.sin(t*20)*.12:Math.sin(t*3)*.04);
   if(e.dead)ctx.globalAlpha=Math.max(0,1-(e.deadT-1.2));
-  ctx.drawImage(im[e.face>0?0:1],-23,-34);
-  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(im[e.face>0?0:1],-23,-34);ctx.globalCompositeOperation='source-over'}
+  const fi=e.flash>0&&DSPR.hit?DSPR.hit:im;ctx.drawImage(fi[e.face>0?0:1],-DRONE_AX,-DRONE_AY);
+  if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.8;ctx.drawImage(fi[e.face>0?0:1],-DRONE_AX,-DRONE_AY);ctx.globalCompositeOperation='source-over'}
   ctx.restore();ctx.globalAlpha=1;
   if(!e.dead&&e.hp<e.max){const w=44;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-44,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-43,w*e.hp/e.max,4)}}
 function heroKey(){const seat=activeHeroSeat();if(seat)return seat.depth;if(p.hideBelow)return p.hideBelow.z+.5;let k=p.z;for(const b of solids())if(ov(p.x,p.z,b)&&p.y>=b.h-6)k=Math.max(k,b.z+b.d+.5);return k}
