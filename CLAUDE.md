@@ -40,3 +40,8 @@ Read `README.md` for the layout and the four rules. Short version:
 ## Conventions
 Coordinates, conditions, effects and dialogue rules: `design/rules/content-format.md`.
 Art sheet rules and sizes: `art/README.md`.
+
+## Book One adaptation
+- Before designing levels, dialogue or art for Book One, read `design/adaptation/README.md` (canon bible,
+  chapter-by-chapter plan, audit, asset inventory, engine/production roadmaps, reveal gates, open author decisions).
+  Tag every beat [C] canon / [A] approved adaptation / [P] proposal; never promote [P] to canon without the author.
