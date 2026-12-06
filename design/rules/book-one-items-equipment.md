@@ -69,3 +69,31 @@ Approved by the author in the December 2026 item-design discussion. Book One equ
 
 ## Implementation notes
 The existing gear schema handles attribute, attack and armor bonuses and per-character eligibility; specialized modifiers, upgrade slot UI and persistence, consumable effects, stack counts and currency migration need implementation/verification. Define modifier categories (e.g. heavy shadow, projectile, ward, AoE), stacking and caps consistently with the combat rules. No new mechanics or art were implemented by this design commit. Acquisition placement, prices beyond established ichor prices, rarity and ordinary gear catalog remain open.
+
+## Body equipment — approved December 6, 2026
+20 items; all values are approved initial playtest targets. Eligibility is explicit; only the two named shared pieces are shared in this catalog.
+
+| Level | Item | Eligible | Bonuses | Generic icon type |
+|---|---|---|---|---|
+| 1 | Casual Clothing | Evan, Alex | Armor +2 | ordinary shirt |
+| 6 | Reinforced Hoodie | Evan, Alex | Armor +6; Vigor +2 | hoodie |
+| 3 | Athletic Jacket | Evan | Armor +4; Strength +2 | athletic jacket |
+| 5 | Elysian Field Jacket | Evan | Armor +6; Vigor +3 | field jacket |
+| 8 | Traveler's Coat | Evan | Armor +9; Resilience +3 | coat |
+| 12 | Warded Coat | Evan | Armor +12; Resilience +5 | coat |
+| 16 | Guardian's Coat | Evan | Armor +18; Vigor +6; movement speed -3% | coat |
+| 20 | Architect's Mantle | Evan | Armor +16; Resilience +8; sketch Art Sanity cost -10% | enchanted mantle |
+| 3 | Skater Hoodie | Alex | Armor +3; Agility +3 | hoodie |
+| 5 | Street Jacket | Alex | Armor +5; Dexterity +3 | athletic jacket |
+| 8 | Runner's Hoodie | Alex | Armor +6; dash cooldown -10% | hoodie |
+| 12 | Reaper's Jacket | Alex | Armor +9; Strength +5 | coat |
+| 16 | Shadowwoven Hoodie | Alex | Armor +12; shadow Art damage +10% | hoodie |
+| 20 | Wolf's Mantle | Alex | Armor +14; Agility +7; damage dealt +10% while below 40 Sanity | enchanted mantle |
+| 1 | Bright Mage Robes | Sophetia | Armor +2; Resilience +2 | mage robes |
+| 4 | Enchanter's Robes | Sophetia | Armor +4; max Mana +10 | mage robes |
+| 7 | Warded Vestments | Sophetia | Armor +7; Resilience +4 | mage robes |
+| 11 | Radiant Vestments | Sophetia | Armor +9; light spell damage +10% | mage robes |
+| 15 | Archmage's Robes | Sophetia | Armor +12; Mana cost -10% | mage robes |
+| 20 | Vestments of the Dawn | Sophetia | Armor +15; Resilience +8; warding Art cooldowns -15% | mage robes |
+
+Approved art direction: seven reusable inventory-only icon types (ordinary shirt, hoodie, athletic jacket, field jacket, coat, mage robes, enchanted mantle). Individual icon assignments above are implementation suggestions, not additional art requirements. Equipped body gear does not change character sprites. No new sprites or runtime item definitions were created in recording this approval.
