@@ -15,9 +15,8 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Record: `design/levels/art_2026-12-05/INTEGRATION.md` (integrated assets, unresolved items, superseded files).
 - Author decisions: ichor look (liquid vial vs flakes); extension dialogue wording (skatepark, sunset, evening);
   reassigning the student line to participant_02; removing the superseded files listed in the record.
-- Art still needed: Tim sale board with the canonical beard + a half-vial hand-off; opening district lights-off masks,
-  red tube flow, Haven cyan reveal lights, candle flicker; exam-table-height seated vitals frames (or a lower table
-  plate); institutional emblem for the poster.
+- Art still needed: see "Needed visual assets" in `design/non_background_art_status.md` (needed now / before planned
+  use / optional).
 - Done when: the author has played new game → opening → prologue and the Study, and the items above are closed.
 
 

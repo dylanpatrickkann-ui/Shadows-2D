@@ -2,11 +2,48 @@
 
 City of Shadows — non-background elements
 
-Reviewed December 3, 2026. Runtime inventory: [source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14). Artwork status includes the subsequently approved Emera package and Chuck source boards.
+Updated December 5, 2026 (needed-asset list, Tim, Study, medical staff, props, effects, portraits, UI and the opening). Sections 1–2 still reflect the December 3 review: the character registry now also records later integrations (Evan master sheet, Alex v2 hoodie and tank top, Alex hospital, Xeras, Sadem) that those tables have not been re-audited against. Reviewed December 3, 2026. Runtime inventory: [source snapshot c33adb4](https://github.com/dylanpatrickkann-ui/Shadows-2D/commit/c33adb4a94ad71e61e29ae268d149314596fbb14). Artwork status includes the subsequently approved Emera package and Chuck source boards.
 
 Eight characters have processed illustrated artwork. Chuck’s four approved sheets are integrated into the regular game. The six street characters and Emera have separate review packages. The regular game supports 1920 × 1088 rendering.
 
 Painted backgrounds are excluded. “Pending” means not yet converted to the newly approved illustrated standard; it does not mean the earlier asset is absent or was never improved.
+
+## Needed visual assets (December 5, 2026)
+
+“Needed” means current content shows a gap, or a planned use cannot start without it. “Optional” improves something that already works. Detail and sources: [December 5 integration record](levels/art_2026-12-05/INTEGRATION.md), [combat art inventory](../art/requests/book_one_combat_art_inventory.md), [character registry](../art/character_art_registry.json).
+
+### Needed now (current content shows the gap)
+
+| Asset | Why | For |
+| --- | --- | --- |
+| Talent animations and effects | 102 of 104 combat art keys are missing (43 character animations, 59 effects; 34 are P1). The engine uses placeholders. | Evan, Alex, Sophetia talents ([inventory](../art/requests/book_one_combat_art_inventory.md)) |
+| Tim sale board, redrawn | The sale board's beard is shorter than on the main design. | Level 3 shop |
+| Tim half-vial hand-off | The drawn vial is full, so the half purchase uses a generic reach-and-withdraw. | Level 3 shop |
+| Alex Study group poses (hold, drink, seat, slump, floor) | Current frames are provisional: upscaled, an older chair baked in, no drink frame. They sit beside the new illustrated participants. | Level 5 group session |
+| Seated vitals frames at exam-table height (Evan and Alex), or a plate with a lower table | Both currently sit on the table's front edge. | Level 5 vitals station |
+| Xeras walk, redrawn | The second half of the loop turns him toward the viewer; there is no left-facing walk. | Level 5 |
+| Opening: district lights going out | Approved direction for the fall shot (BG-002). | Opening |
+| Opening: red fluid flow in the tubes | Approved direction for the Project shot (BG-005). | Opening |
+| Opening: Haven's cyan lights revealing the city | Approved direction for the Haven shot (BG-004). | Opening |
+| Official institutional emblem | The poster's science graphic is a stand-in. | Opening poster |
+| Ichor appearance (decision, then art) | Arkham draws a red liquid vial; the Personal Items pack draws red flakes. One set will need redrawing to match. | Items, Level 3 |
+
+### Needed before planned use
+
+| Asset | Blocks |
+| --- | --- |
+| Mechanical soldier attack, hit and death | Any fight with the mech soldier (library only: walk, raise, aim, block, mauled, damaged). |
+| Walk cycles: receptionist, nurse, lab tech, interview doctor | Any scene that moves them (the orderly has one; the interview doctor has a single walk frame). |
+| Haven military walk and combat poses | Placing the officer and guards as moving or hostile characters (library has idle, talk and stance poses only). |
+| Remaining illustrated upgrades in sections 3–4 below | Darcy, Rose's street and disguise sets, diner and rooftop variants, population, constructs, dockworkers. |
+
+### Optional improvements
+
+- Opening: candle flicker in the imperial hall; banner sway on a separate banner layer; a monitor overlay fitted to the screen's perspective; a softer second shadow; Alex landing his skate trick.
+- Study: stand-up transitions from the exam table; a doorway beat for the lounge wait (the `lounge_doorway` pose exists).
+- Alex v2: a visible skateboard during the window climb and ladder/dumpster beats; a distinct `ollie3` apex.
+- Xeras terminal frames 2–3 (fingertip edge loss against the console glow).
+- Emera's alternate multitool and explosion boards (not imported).
 
 ## Reference for every upgrade
 
@@ -65,12 +102,12 @@ The following assets exist in earlier packages or planning data. No conversion t
 | Element | Existing position | Upgrade still needed |
 | --- | --- | --- |
 | Darcy | 35-frame live atlas, including conversation, movement and wardrobe actions. | Re-extract or redraw at the new detail level; retain outfit and prop alignment. |
-| Tim | Three-frame live idle/talk atlas. | Upgrade the basic idle/talk set; preserve his established appearance. |
+| Tim | **Done December 5:** illustrated Arkham design live in Level 3 (key poses, sale sequence, six portraits). | Sale-board beard redraw and a half-vial hand-off (see the needed list). |
 | Rose | 154-frame street atlas and 78-frame hospital-disguise atlas are wired into the engine. | Assess source detail, then match both outfits and interaction families. |
 | Evan in diner | Four seated frames use a separate atlas. | Match the new Evan; preserve booth, table and seated anchors. |
 | Rooftop scene | Four cinematic pose frames use a separate atlas. | Match both boys’ new designs and preserve contact / sitting alignment. |
 | Hospital escape | 50-frame shared cast plus a nine-frame paired hero atlas. | Upgrade patient, paired and support poses consistently. |
-| Study scene | Shared cast includes Evan/Alex poses, Sadem, Xeras and medical staff. | Match new figures; resolve existing provisional outfit and chair inconsistencies. |
+| Study scene | **Updated December 5:** six-subject session with illustrated participants 01, 02, 06, 10, both doctors, Evan/Alex scene poses (interview, lounge, vitals) and separate chairs. Sadem and Xeras are illustrated. | Alex's provisional group poses, exam-table seat height and Xeras's walk (see the needed list). |
 | Other playable cast | Tulio, Sophetia, Veraken and Gretta have character data; no dedicated live hero atlas was found. | Verify available source art and define the required pose coverage. |
 
 Existing live character and shared-cast atlases in this section use the earlier density setting. Approval of those earlier designs remains useful for identity and costume; it does not establish completion of the illustrated upgrade.
@@ -85,15 +122,17 @@ These families need an assessment against the new characters. Existing detailed 
 | --- | --- | --- |
 | Other street / party NPCs | 195-slot shared population atlas remains active. The four new civilians are separate assets. | Pending: remaining designs and any required walking / dancing frames. |
 | Dockworkers / commuters | Dock cast has 103 slots; commuters are in the study cast. | Pending: assess source detail and match the cast family. |
-| Medical staff / participants | Earlier shared cast contains doctors, nurses, technicians and study participants. | Pending: richer bodies, expressions, seated states and interactions. |
+| Medical staff / participants | **Updated December 5:** illustrated receptionist, nurse, lab tech and orderly live in Levels 5 and 6; the Level 6 guards keep the earlier receptionist look. Participants 03, 04, 05, 07, 08, 09 and 11 are archived for Book Two. | Walk cycles for the receptionist, nurse, lab tech and interview doctor before any scene moves them. |
+| Haven military | **Added December 5 (library):** officer, enlisted guard, red-eyed guard, warlock coat and a mechanical soldier. | No placements yet; walk and combat poses, and the mech soldier's attack, hit and death, before use. |
 | Constructs / drones | Existing drone and kit sprites are active; detailed security-construct source art also exists. | Pending: ordinary moving constructs. Compare the boss sources before redrawing. |
 | Furniture / interactive props | Existing modular kits, diner objects, medical equipment and room props remain in use. | Not upgraded by this pass. Re-extract useful source detail and check scale beside the new cast. |
-| Emera’s equipment | Four new independent states: toolbox closed/open and turret folded/deployed. | Approved and extracted. Proposed sizes recorded; scene placement, hand alignment and collision checks remain pending. |
-| Debris / held objects | Existing refuse, bottles, vials, phones, tools and board assets remain available. | Not upgraded by this pass. Check edges, detail and hand/contact alignment. |
-| Raster FX / mist | Existing Beyond, attack and fog libraries remain in use. | Review pending: detail, transparency and consistency at the new presentation size. |
+| Emera’s equipment | Four independent states: toolbox closed/open and turret folded/deployed. **Added December 5 (library):** tablet, grenades, multitool, repair kit, rifle, trail sensor, wrench and 12 engineering components. | Scene placement, hand alignment and collision checks remain pending. |
+| Debris / held objects | Existing refuse, bottles, vials, phones, tools and board assets remain available. **Added December 5:** personal-items library (sketchpad, wristband, belongings, food and drink, phone states, ichor, medical supplies), weathered Haven fixtures and floors, and inventory art for the parcel, sketch and both vials. | Ichor appearance decision; older held objects still unchecked against the new cast. |
+| Raster FX / mist | Existing Beyond, attack and fog libraries remain in use. **Added December 5 (library):** explosion, smoke, electric discharge (base for lightning magick), arcane discharge, welding and six device lights. | None of these covers a talent effect key; the 59 talent effects are still needed. |
 | Lighting / procedural FX | Code-drawn lighting and effects continue through the 2× renderer. | Existing rendering works. Check appearance; no blanket redraw required. |
-| Dialogue portraits | Alex, Evan, Emera and Rose have a live 112 × 132-cell portrait atlas. | Compare identities and style; assess higher-resolution crops where close-ups need them. |
-| HUD / menus / icons | Existing interface is drawn through the upgraded renderer. | Resolution supported. Art-style review pending; no UI redesign approved here. |
+| Dialogue portraits | Alex, Evan, Emera, Rose and (December 5) Tim have a live 112 × 132-cell portrait atlas. | Compare identities and style; assess higher-resolution crops where close-ups need them. |
+| HUD / menus / icons | Existing interface is drawn through the upgraded renderer. **Added December 5:** Haven phone UI components (runtime text), used in the opening. | Art-style review of the rest of the interface pending; no UI redesign approved here. |
+| Opening cinematic | **Added December 5:** 13 painted shots with overlays (dragons, smoke, clouds, monitor, second shadow, alarm arm, poster). | Lights-off masks, tube flow, Haven reveal lights and the emblem (see the needed list). |
 | Gate / gala Alex boss art | Detailed references, combat sheets and aftermath/attack sources are archived. | Source available. No matching live boss-atlas activation verified; assess before recutting or redrawing. |
 
 Sources: [Current atlas and kit files](https://github.com/dylanpatrickkann-ui/Shadows-2D/tree/c33adb4a94ad71e61e29ae268d149314596fbb14/art/atlases/prototype); [Boss source artwork](https://github.com/dylanpatrickkann-ui/Shadows-2D/tree/c33adb4a94ad71e61e29ae268d149314596fbb14/art/source/bosses).
