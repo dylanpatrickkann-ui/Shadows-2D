@@ -120,3 +120,26 @@ Approved art direction: seven reusable inventory-only icon types (ordinary shirt
 | 19 | Gloves of the Radiant Hand | Sophetia | Resilience +8; light spell damage +15% | ceremonial mage gloves |
 
 Approved art direction: five reusable inventory-only icons (fingerless gloves, hand wraps, reinforced gloves, bracers, ceremonial mage gloves). Individual icon assignments are suggested implementation mappings. No character sprite changes. These are design definitions, not implemented runtime items.
+
+## Footwear — approved December 6, 2026
+15 items; bonuses are approved initial playtest targets.
+
+| Level | Item | Eligible | Bonuses | Generic icon type |
+|---|---|---|---|---|
+| 1 | Ordinary Sneakers | Evan, Alex | Armor +1; Agility +1 | sneakers |
+| 5 | Athletic Sneakers | Evan, Alex | Agility +3; movement speed +2% | sneakers |
+| 10 | Enchanted Footwear | Evan, Alex, Sophetia | Armor +3; Dexterity +4 | leather boots |
+| 3 | Training Shoes | Evan | Vigor +3 | sneakers |
+| 7 | Elysian Field Boots | Evan | Armor +5; Vigor +3 | military boots |
+| 13 | Guardian's Boots | Evan | Armor +7; incoming knockback -25% | military boots |
+| 19 | Architect's Boots | Evan | Armor +8; Resilience +6; movement-impairing status duration -30% | leather boots |
+| 3 | Skate Shoes | Alex | Agility +3; dash distance +5% | skate shoes |
+| 7 | Lightweight Sneakers | Alex | Agility +4; movement speed +4% | sneakers |
+| 13 | Reaper's Sneakers | Alex | Dexterity +6; dash cooldown -15% | sneakers |
+| 19 | Wolf's Treads | Alex | Agility +6; Dexterity +6; dash distance +15%; movement speed +5% | skate shoes |
+| 1 | Leather Slippers | Sophetia | Armor +1; Resilience +1 | mage slippers |
+| 5 | Pilgrim's Boots | Sophetia | Armor +3; Vigor +3 | leather boots |
+| 11 | Enchanted Slippers | Sophetia | Resilience +5; natural Mana regen +10% | mage slippers |
+| 19 | Dawnwalker's Boots | Sophetia | Armor +5; Dexterity +6; dash invulnerability duration +15%; Mana cost -5% | leather boots |
+
+Approved art direction: five generic inventory-only sprites (sneakers, skate shoes, military boots, leather boots, mage slippers). Individual icon mappings are implementation suggestions. No character sprite changes. Respect existing movement speed, dash cooldown and invulnerability caps; revisit caps if equipment bonuses become redundant during playtesting. Design only; no runtime item definitions or sprites created.
