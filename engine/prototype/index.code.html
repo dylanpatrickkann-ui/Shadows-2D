@@ -29,6 +29,7 @@ canvas{display:block;width:100%;aspect-ratio:960/544;outline:none;touch-action:n
 button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:2px solid #4a3a55;border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}
 button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
 .go{background:var(--rust);border-color:var(--rust);color:#1a0f0a}
+.ov button.padfocus{outline:3px solid #f4c991;outline-offset:3px}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:14px;margin-top:12px}
 kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a3a55;border-bottom-width:2px;border-radius:4px;padding:1px 6px;color:var(--ink)}
 .pad{display:none;justify-content:space-between;gap:10px;margin-top:12px;user-select:none;-webkit-user-select:none}
@@ -2624,8 +2625,8 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
   if(v<c.bump_speed*K)return;
   S.bails=(S.bails||0)+1;const bl=c.bail_barks||[];
   if(v<c.wipe_speed*K){p.hurtT=c.stumble_s;p.kbx=-sg*v*.25;p.kbz=0;p.sk&&(p.sk.ph=0);if(bl.length&&S.bails%2)queueBark(HERO,bl[(S.bails>>1)%bl.length])}
-  else{p.hurtT=c.wipe_s;p.kbx=-sg*Math.min(160,v*.45);p.kbz=0;p.board=false;S.wiped=true;S.wipes=(S.wipes||0)+1;
-    queueBark(HERO,bl.length?bl[S.wipes%bl.length]:'Ow.');toast={t:2.2,s:'B: board back down'}}}
+  else{padRumble(.8,260);p.hurtT=c.wipe_s;p.kbx=-sg*Math.min(160,v*.45);p.kbz=0;p.board=false;S.wiped=true;S.wipes=(S.wipes||0)+1;
+    queueBark(HERO,bl.length?bl[S.wipes%bl.length]:'Ow.');toast={t:2.2,s:kp('B',G(6))+': board back down'}}}
 // ---------- scripted beats (effect "script": ordered steps; rules: design/rules/content-format.md) ----------
 // Steps: any effect (instant), {wait:s}, {walk_to:{x,y}}, {move_to:{x,y,h,t,ease,arc,pose}} (kinematic: ladders, drops),
 // {pose:name|{name}}, {face:"left"|"right"}, {go:{room,spawn,h}}, {say:dialogue id} and {bark:{speaker,text}} (wait until
@@ -2779,7 +2780,7 @@ function drawCineActor(a,X,Y,face,scale){const F=cinePoseFrame(a);if(!F||F.P.boo
 // letterbox + skip control (screen space); the HUD is hidden while a cinematic runs
 function drawCineBars(){const C=S.cine,h=Math.round(H*.085*C.lb);if(h>0){ctx.fillStyle='#000';ctx.fillRect(0,0,W,h);ctx.fillRect(0,H-h,W,h)}
   if(C.J.skippable===false||C.skipping){C.skipRect=null;return}
-  const touch=matchMedia&&matchMedia('(pointer:coarse)').matches,lab=touch?'Skip ▸▸':'Hold Esc · Skip';ctx.font='600 14px Barlow, sans-serif';
+  const touch=matchMedia&&matchMedia('(pointer:coarse)').matches,lab=touch&&PAD.mode!=='pad'?'Skip ▸▸':kp('Hold Esc · Skip','Hold '+G(9)+' · Skip');ctx.font='600 14px Barlow, sans-serif';
   const w=Math.ceil(ctx.measureText(lab).width)+24,x=W-w-14,y=10;C.skipRect=[x,y,w,26];
   ctx.fillStyle='rgba(12,9,18,.72)';ctx.fillRect(x,y,w,26);ctx.strokeStyle='#4a3a55';ctx.strokeRect(x+.5,y+.5,w-1,25);
   if(C.skipHold>0){ctx.fillStyle='rgba(208,112,60,.55)';ctx.fillRect(x+1,y+1,(w-2)*Math.min(1,C.skipHold/CINE_SKIP_HOLD),24)}
@@ -3534,7 +3535,7 @@ function addItem(id,name,desc,reward){
     else S.inv.push({id,name,desc,rewards:[reward]});
   }else if(!item)S.inv.push({id,name,desc});
   else S.inv=S.inv.map(i=>i===item?{...i,name,desc}:i);
-  toast={t:2.2,s:'Got: '+name+'  (I for menu)'};
+  toast={t:2.2,s:'Got: '+name+'  ('+kp('I',G(9))+' for menu)'};
 }
 function transferHospitalVials(){
   if(S.roster!=='main'||S.flags.l6_vials_transferred||!S.flags.l6_stairs)return 0;
@@ -3663,7 +3664,7 @@ function hurtPlayer(e,mult,kind='melee',src){
   if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
   const es=enemyStats(e),ab=artAbsorb(artMitigate(dmgCalc(es.atk,mult,STAT.armor,es.pierce))),d=ab.d;p.hp-=d;if(d>0)pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
   if(!ab.stag){p.inv=.8;sparks(p.x,p.z,p.y+40,8);if(p.hp<=0)knockedOut();return}   // Layered Ward: first ordinary hit's stagger absorbed
-  const sr=allyMods().sr;p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);
+  const sr=allyMods().sr;padRumble(.55,160);p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);
   if(p.hp<=0)knockedOut()}
 function knockedOut(){artClearRoom();artHeroClear();p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
   if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
@@ -4140,8 +4141,8 @@ function drawUtilityModal(){
   if(m.kind==='telepathy'){
     ctx.fillText('Search their thoughts',W/2,212);const x=180,y=260,w=W-360;
     ctx.fillStyle='#090710';ctx.fillRect(x,y,w,20);ctx.fillStyle='#8c6da3';ctx.fillRect(x+m.start*w,y,m.width*w,20);
-    ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+m.pos*w,y+10,7,0,Math.PI*2);ctx.fill();ctx.font='17px sans-serif';ctx.fillText('Press U or tap when the symbol reaches the highlighted section.',W/2,325);
-  }else{ctx.fillText('Charm · Rolled '+m.roll,W/2,230);ctx.fillText(m.success?'They open up.':'They are unconvinced.',W/2,278);ctx.font='17px sans-serif';ctx.fillText('Press U / E or tap to continue.',W/2,330)}ctx.restore();
+    ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+m.pos*w,y+10,7,0,Math.PI*2);ctx.fill();ctx.font='17px sans-serif';ctx.fillText(kp('Press U or tap','Press '+G(7))+' when the symbol reaches the highlighted section.',W/2,325);
+  }else{ctx.fillText('Charm · Rolled '+m.roll,W/2,230);ctx.fillText(m.success?'They open up.':'They are unconvinced.',W/2,278);ctx.font='17px sans-serif';ctx.fillText(kp('Press U / E or tap to continue.','Press '+G(0)+' to continue.'),W/2,330)}ctx.restore();
 }
 
 // Repair / Arcane are untimed, cancelable puzzles. Steal has no invented detection roll.
@@ -4238,7 +4239,7 @@ function drawAuthoredPuzzle(){
   if(!repair&&m.stage==='interpret'){
     let y=lines(cfg.interpretation,100,80);if(utilityFlag('arcane_done',m.target))y=lines('This inscription has already been altered.',y+10,40);
     for(const clue of cfg.clues||[])y=lines(clue,y+8,45);
-    button('submit',m.slots.length&&!utilityFlag('arcane_done',m.target)?'Alter glyph · E / U':'Close · E / U',W/2-190,180);
+    button('submit',m.slots.length&&!utilityFlag('arcane_done',m.target)?'Alter glyph · '+kp('E / U',G(0)):'Close · '+kp('E / U',G(0)),W/2-190,180);
   }else{
     lines(repair?(cfg.description||'Connect the left input to the right output.'):(cfg.clues||[]).join(' '),85,50);
     const cols=repair?cfg.cols:m.slots.length,count=repair?m.cells.length:m.slots.length,size=repair?48:66;
@@ -4252,10 +4253,10 @@ function drawAuthoredPuzzle(){
       m.hits.push({index:i,x,y,w:size,h:size});
     }
     if(!repair){ctx.font='13px sans-serif';ctx.fillStyle='#c9b4d4';UTILITIES.arcane.glyphs.forEach((g,i)=>ctx.fillText(g.name+': '+g.meaning,W/2,285+i*20))}
-    ctx.font='14px sans-serif';ctx.fillStyle='#f4c991';ctx.fillText(m.message||'Arrows select · U / Space changes · E checks · I / Esc leaves',W/2,H-127);
-    button('submit','Check · E',W/2-190,180);
+    ctx.font='14px sans-serif';ctx.fillStyle='#f4c991';ctx.fillText(m.message||kp('Arrows select · U / Space changes · E checks · I / Esc leaves','D-pad selects · '+G(3)+' / '+G(7)+' changes · '+G(0)+' checks · '+G(1)+' leaves'),W/2,H-127);
+    button('submit','Check · '+kp('E',G(0)),W/2-190,180);
   }
-  button('cancel','Leave · I / Esc',W/2+10,180);ctx.restore();
+  button('cancel','Leave · '+kp('I / Esc',G(1)),W/2+10,180);ctx.restore();
 }
 function examineUtilityProp(){
   const P=(room.props||[]).filter(P=>P.examine&&propInReach(P)).sort((a,b)=>Math.hypot(a.cx-p.x,a.zf-p.z)-Math.hypot(b.cx-p.x,b.zf-p.z))[0];
@@ -4266,7 +4267,7 @@ function drawAuthoredUtilityPrompts(){
   const kind={emera:'repair',sophetia:'arcane',veraken:'steal'}[HERO],P=kind&&nearestAuthoredProp(kind),n=HERO==='veraken'?utilityNpc():null;
   const targets=[];if(P&&!utilityFlag(kind==='repair'?'repaired':kind==='steal'?'stolen':'arcane_done',P)){const at=utilityPropPoint(P);targets.push([P,at.x,at.z])}
   if(n?.steal&&!utilityFlag('stolen',n))targets.push([n,n.x,n.z]);
-  for(const [target,x,z]of targets){const y=sy(z,90);ui(x,y,()=>{ctx.save();ctx.textAlign='center';ctx.font='14px sans-serif';ctx.fillStyle='#efe6dc';ctx.fillText('U · '+({repair:'Repair',arcane:'Interpret',steal:'Steal'}[kind]),x,y);ctx.restore()})}
+  for(const [target,x,z]of targets){const y=sy(z,90);ui(x,y,()=>{ctx.save();ctx.textAlign='center';ctx.font='14px sans-serif';ctx.fillStyle='#efe6dc';ctx.fillText(kp('U',G(7))+' · '+({repair:'Repair',arcane:'Interpret',steal:'Steal'}[kind]),x,y);ctx.restore()})}
 }
 
 // --- weapon ammo: per weapon item; reserve null = unlimited, magazine null = no magazine
@@ -5182,7 +5183,7 @@ function drawMenu(){if(!S.chars[MENU.who]||!menuParty().includes(MENU.who))MENU.
     if(tab.draw)tab.draw(C,MENU.who)}
   // footer: message, general hints, row hint
   const fy=B.y+B.h-16;ctx.fillStyle='rgba(184,149,96,.35)';ctx.fillRect(B.x+16,fy-22,B.w-32,1);
-  mText('←→ tab   ↑↓ select   I / Esc close',B.x+20,fy,{font:'13px Barlow, sans-serif',col:MC.faint});
+  mText(kp('←→ tab   ↑↓ select   I / Esc close','←→ tab   ↑↓ select   '+G(0)+' confirm   '+G(1)+' close'),B.x+20,fy,{font:'13px Barlow, sans-serif',col:MC.faint});
   if(MENU.msg.t>0){ctx.globalAlpha=Math.min(1,MENU.msg.t*2);mText(MENU.msg.s,B.x+B.w/2,fy,{font:'600 14px Barlow, sans-serif',col:MC.xp,align:'center'});ctx.globalAlpha=1}
   else if(tab&&tab.rows){const rows=menuRowsOf(tab),r=rows[menuSel(tab,rows)];const hn=r&&(r.hint||(r.pick?'E select':''));if(hn)mText(hn,B.x+B.w-20,fy,{font:'13px Barlow, sans-serif',col:MC.dim,align:'right'})}}
 
@@ -5303,10 +5304,10 @@ menuTab({id:'powers',label:'Powers',order:50,
   rows(id){const ch=S.chars[id],out=[];if(isWarlock(id)&&!artOpen(id))return out;const all=[...ch.story,...ch.learned].filter(a=>ABILITIES[a]);
     const act=all.filter(a=>ABILITIES[a].kind==='active'),tog=all.filter(a=>ABILITIES[a].kind==='toggle'),mods=ch.mods.filter(a=>ABILITIES[a]);
     if(act.length){out.push({header:1,label:'Equipped Arts (keys 1–'+ch.loadout.length+')'});
-      ch.loadout.forEach((aid,i)=>{const a=aid&&ABILITIES[aid];out.push({label:(i+1)+'   '+(a?a.name:'—'),dim:!a,right:a?abilityLine(a):'',hint:'E cycle   J clear',
+      ch.loadout.forEach((aid,i)=>{const a=aid&&ABILITIES[aid];out.push({label:(i+1)+'   '+(a?a.name:'—'),dim:!a,right:a?abilityLine(a):'',hint:kp('E cycle   J clear',G(0)+' cycle   '+G(2)+' clear'),
         pick:()=>{if(mLocked(RULES.loadout))return;const o=[null,...act],n=o[(o.indexOf(aid)+1)%o.length],j=n?ch.loadout.indexOf(n):-1;if(j>=0)ch.loadout[j]=aid;ch.loadout[i]=n},
         alt:()=>{if(!mLocked(RULES.loadout))ch.loadout[i]=null},
-        detail:D=>a?abilityDetail(a,D):mWrap('Empty slot. Press E to put a known Art here.',D.x,D.y+22,D.w,{col:MC.faint})})})}
+        detail:D=>a?abilityDetail(a,D):mWrap('Empty slot. Press '+kp('E',G(0))+' to put a known Art here.',D.x,D.y+22,D.w,{col:MC.faint})})})}
     if(tog.length){out.push({header:1,label:'Toggles (Q)'});for(const aid of tog){const a=ABILITIES[aid],on=!!ch.toggles[aid];
       out.push({label:a.name,right:on?'on':'off',rightCol:on?MC.good:MC.faint,hint:id===HERO?'E toggle':'',pick:id===HERO?()=>toggleArt(aid):null,detail:D=>abilityDetail(a,D)})}}
     if(mods.length){out.push({header:1,label:'Forms & upgrades'});for(const aid of mods){const a=ABILITIES[aid];out.push({label:a.name,right:ABILITIES[a.modifies]?'→ '+ABILITIES[a.modifies].name:'',detail:D=>abilityDetail(a,D)})}}
@@ -5405,7 +5406,7 @@ function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=
       if(on){ctx.fillStyle='rgba(208,112,60,.22)';ctx.fillRect(tx-8,y-R(20),bx+bw-pad-tx+8,h-R(3))}
       ctx.fillStyle=c[3]?(on?'#bfe6dc':'#8fb3aa'):(on?'#ffd0a8':'#a89aa8');ctx.font=(c[3]?'italic ':'')+fCh(on);ctx.textAlign='left';
       ls.forEach((l,j)=>ctx.fillText((j?'   ':on?'▸ ':'   ')+l,tx,y+j*R(22)));d._rows.push([y-R(20),y-R(20)+h-R(3)]);y+=h});
-    ctx.fillStyle='#6b5a6e';ctx.font=hint;ctx.textAlign='right';ctx.fillText('↑↓ choose · E pick',hx,hy)}
+    ctx.fillStyle='#6b5a6e';ctx.font=hint;ctx.textAlign='right';ctx.fillText('↑↓ choose · '+kp('E',G(0))+' pick',hx,hy)}
   else{ctx.fillStyle='#a89aa8';ctx.font=R(14)+'px Barlow, sans-serif';ctx.textAlign='right';ctx.fillText((Math.floor(t*2)%2?'▸ ':'  ')+'E / Space',hx,hy)}}
 // Cosmetic patrols use the world clock: pause with gameplay, no enemy AI or collision.
 function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMotion;if(!m)continue;
@@ -5453,7 +5454,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   if(S.lockAction&&!dlg.length){
     const x=p.x,y=sy(p.z,p.y+86);
     ui(x,y,()=>{ctx.save();ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';
-      ctx.fillText('Picking lock · Move or press E to cancel',x,y-7);
+      ctx.fillText('Picking lock · Move or press '+kp('E',G(0))+' to cancel',x,y-7);
       ctx.fillRect(x-34,y,68*S.lockAction.elapsed/S.lockAction.door.lockpick.seconds,4);ctx.restore()});
   }
   if(room.observer&&!dlg.length){
@@ -5473,10 +5474,10 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   if(camDbg)drawCamDebug();
   drawUI();drawUtilityModal();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
 const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled hero's barks are speech bubbles over them
-function ePrompt(x,y,label){ctx.font='700 14px Barlow, sans-serif';const text=label?label+'  ·  E':'E',w=label?Math.ceil(ctx.measureText(text).width)+16:24;
+function ePrompt(x,y,label){ctx.font='700 14px Barlow, sans-serif';const key=kp('E',G(0)),text=label?label+'  ·  '+key:key,w=label?Math.ceil(ctx.measureText(text).width)+16:Math.max(24,Math.ceil(ctx.measureText(key).width)+14);
   ctx.fillStyle='rgba(20,15,28,.85)';ctx.fillRect(x-w/2,y-20,w,20);ctx.strokeStyle='#b89560';ctx.strokeRect(x-w/2+.5,y-19.5,w-1,19);
   ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(text,x,y-5)}
-let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;
+let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;padPoll();
   // the clock waits while the room's art loads (AM): first a held frame, then the loading screen after a quarter second
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
@@ -5492,6 +5493,60 @@ function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
     document.getElementById('endtxt').textContent=end.extra?[end.text,...end.extra.filter(part=>cond(part.if)).map(part=>fmt(part.text))].join(' '):end.text;document.getElementById('end').hidden=false;return}
   if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
+// ---------- gamepad (design/rules/gamepad.md). Standard-mapping pads through the browser Gamepad API. The pad feeds the
+// same logical actions as the keyboard (press()), so every system reads keys/pressed as before. A button's action is bound
+// when it goes down and kept until it is released, so a context change while it is held never fires a second action.
+const PAD={on:false,gp:null,mode:'kb',style:'xbox',raw:[],bound:{},held:{},stick:{},dead:.35,rumble:true,id:''};
+const PAD_GLYPH={xbox:['A','B','X','Y','LB','RB','LT','RT','View','Menu'],ps:['✕','○','□','△','L1','R1','L2','R2','Create','Options'],nin:['B','A','Y','X','L','R','ZL','ZR','−','+']};
+const PAD_WORLD={0:'jump',1:'dash',2:'attack',3:'use',4:'switch',6:'board',7:'utility',8:'toggle',9:'inv'}; // 5 (RB) is the Arts modifier
+const PAD_ARTS={0:'art1',1:'art2',2:'art3',3:'art4',6:'art5',7:'art6'};   // RB held + button
+const PAD_UI={0:'use',1:'inv',2:'attack',3:'jump'};                         // menu and puzzles: A confirm, B back, X alternate
+const PAD_DPAD={12:'up',13:'down',14:'left',15:'right'};
+const G=i=>(PAD_GLYPH[PAD.style]||PAD_GLYPH.xbox)[i];
+const kp=(kb,pad)=>PAD.mode==='pad'?pad:kb;   // on-screen hint: keyboard text, or the pad's text while the pad is in use
+function padStyle(id){return /054c|playstation|dualsense|dualshock|^wireless controller/i.test(id)?'ps':/057e|nintendo|pro controller|joy-con/i.test(id)?'nin':'xbox'}
+function padUiMode(){return !!(S&&(S.invOpen||S.utilityModal))}
+function padCanUse(){try{return !!(dlg.length||S.lockAction||S.atDoor||S.atInspect||npcsHere().some(nearNpc)||things().some(near))}catch(e){return false}}
+function padPick(){const list=navigator.getGamepads?[...navigator.getGamepads()]:[];let gp=null;
+  for(const g of list)if(g&&g.connected!==false){if(g.mapping==='standard'){gp=g;break}gp=gp||g}return gp}
+function padRelease(){for(const k in PAD.held)if(PAD.held[k])press(k,false);PAD.held={};PAD.bound={};PAD.raw=[];PAD.stick={}}
+function padRumble(strength,ms){const a=PAD.on&&PAD.rumble&&PAD.mode==='pad'&&PAD.gp&&PAD.gp.vibrationActuator;
+  if(a&&a.playEffect)try{a.playEffect('dual-rumble',{duration:ms,strongMagnitude:strength,weakMagnitude:strength*.6})}catch(e){}}
+function padStickDirs(gp){const ax=gp.axes[0]||0,ay=gp.axes[1]||0,m=Math.hypot(ax,ay),o={},was=Object.values(PAD.stick).some(v=>v);
+  if(m>(was?PAD.dead*.75:PAD.dead)){const c=.38*m;if(ax>c)o.right=1;if(ax<-c)o.left=1;if(ay>c)o.down=1;if(ay<-c)o.up=1}return o} // 8-way, with hysteresis
+function padPoll(){const gp=padPick();
+  if(!gp){if(PAD.on)padRelease();PAD.on=false;PAD.gp=null;return}
+  if(!PAD.on||PAD.id!==gp.id){PAD.id=gp.id;PAD.style=padStyle(gp.id);if(PAD.on)padRelease()}
+  PAD.on=true;PAD.gp=gp;
+  const down=i=>{const q=gp.buttons[i];return !!q&&(q.pressed||q.value>.5)};
+  const n=gp.buttons.length,edge=[];let any=false;
+  for(let i=0;i<n;i++){const d=down(i);if(d)any=true;if(d&&!PAD.raw[i])edge.push(i);if(!d)delete PAD.bound[i];PAD.raw[i]=d}
+  const stick=padStickDirs(gp);if(Object.keys(stick).length)any=true;
+  if(any)PAD.mode='pad';
+  if(!running){padOverlay(edge,stick);PAD.stick=stick;PAD.bound={};return}
+  const ui=padUiMode();
+  for(const i of edge){if(PAD_DPAD[i])continue;
+    const a=ui&&PAD_UI[i]?PAD_UI[i]:(down(5)&&!ui&&PAD_ARTS[i])?PAD_ARTS[i]:(i===0&&!ui&&!p.board&&padCanUse())?'use':PAD_WORLD[i];
+    if(a)PAD.bound[i]=a}
+  const want={};for(const i in PAD.bound)want[PAD.bound[i]]=1;
+  for(const i in PAD_DPAD)if(down(+i))want[PAD_DPAD[i]]=1;
+  for(const k in stick)want[k]=1;
+  const dp={};for(const i in PAD_DPAD)if(down(+i))dp[PAD_DPAD[i]]=1;
+  for(const k in want)if(!PAD.held[k]){if(stick[k]&&!dp[k]&&lastTap.k===k)lastTap.k='';press(k,true)}else if(!keys[k])keys[k]=true; // the stick never double-tap dashes; the d-pad does, like the keys
+  for(const k in PAD.held)if(PAD.held[k]&&!want[k])press(k,false);
+  PAD.held=want;PAD.stick=stick}
+function padOverlay(edge,stick){   // title and end screens: d-pad/stick moves between buttons, A presses the highlighted one
+  const ov=[...document.querySelectorAll('.ov')].find(o=>!o.hidden&&o.offsetParent!==null);if(!ov)return;
+  const bs=[...ov.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled&&b.offsetParent!==null);if(!bs.length)return;
+  let i=bs.findIndex(b=>b.classList.contains('padfocus'));
+  const dir=d=>edge.includes({up:12,down:13,left:14,right:15}[d])||(stick[d]&&!PAD.stick[d]);
+  const step=(dir('right')||dir('down'))?1:(dir('left')||dir('up'))?-1:0;
+  if(step||(edge.length&&i<0)){bs.forEach(b=>b.classList.remove('padfocus'));i=i<0?0:(i+step+bs.length)%bs.length;bs[i].classList.add('padfocus');bs[i].focus({preventScroll:false});return}   // the first input only highlights
+  if(edge.includes(0)&&i>=0){bs[i].classList.remove('padfocus');bs[i].click()}}
+addEventListener('gamepadconnected',e=>{PAD.style=padStyle(e.gamepad.id);if(running)toast={t:2.6,s:'Controller connected'}});
+addEventListener('gamepaddisconnected',()=>{if(running&&PAD.on)toast={t:2.6,s:'Controller disconnected'}});
+addEventListener('keydown',()=>{PAD.mode='kb'},true);
+addEventListener('pointerdown',()=>{PAD.mode='kb'},true);
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
 const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
 function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(!S.utilityModal&&lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}

@@ -14,6 +14,7 @@ Code: `engine/prototype/index.code.html`, section `// ---------- game menu`. Tes
 | J / F | the row's alternate action (`alt`), e.g. unequip, clear slot |
 | C | next party member (the menu shows one member at a time) |
 | I / Tab / Esc | close |
+| Gamepad | d-pad/stick navigate, A confirm, X alternate, LB party member, B or Menu close (see `gamepad.md`) |
 | Pointer | tap a tab or party member; tap a row to select it, tap it again to confirm; tap outside the panel to close |
 
 ## Layout
