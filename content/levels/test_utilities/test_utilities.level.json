@@ -248,7 +248,11 @@
           ],
           "on": "interact",
           "label": "Activate practice drone (combat)"
-        }
+        },
+        {"id": "test_shop_store", "area": {"x": 575, "y": 300, "w": 70, "h": 35}, "on": "interact", "once": false, "label": "Browse: corner store (test)", "effects": [{"open_shop": "test_convenience_store"}]},
+        {"id": "test_shop_outfitters", "area": {"x": 575, "y": 250, "w": 70, "h": 40}, "on": "interact", "once": false, "label": "Browse: outfitters (test)", "effects": [{"open_shop": "test_outfitters"}]},
+        {"id": "test_shop_magitek", "area": {"x": 575, "y": 200, "w": 70, "h": 40}, "on": "interact", "once": false, "label": "Browse: magitek supplier (test)", "effects": [{"open_shop": "test_magitek_supplier"}]},
+        {"id": "test_shop_pharmacy", "area": {"x": 395, "y": 200, "w": 60, "h": 35}, "on": "interact", "once": false, "label": "Browse: pharmacy (test)", "effects": [{"open_shop": "test_pharmacy"}]}
       ],
       "encounters": [
         {

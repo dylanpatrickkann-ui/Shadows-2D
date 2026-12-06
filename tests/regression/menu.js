@@ -6,8 +6,8 @@
   const DT = 1 / 60;
   const tap = k => { pressed = {}; pressed[k] = 1; step(DT); };
   const start = (lvl, hero) => { HERO = hero; begin(lvl); keys = {}; pressed = {}; toast.t = 0; banner = 0; fade = 0; bcur = null; bq = []; dlg = []; };
-  ITEMS.__test_blade = { id: '__test_blade', name: 'Test blade', kind: 'weapon', description: 'probe', equip: { slot: 'weapon', stats: { attack: 5, strength: 2 } } };
-  ITEMS.__test_coat = { id: '__test_coat', name: 'Test coat', kind: 'gear', description: 'probe', equip: { slot: 'body', who: ['evan'], stats: { armor: 4 } } };
+  ITEMS.__test_blade = { id: '__test_blade', name: 'Test gloves', kind: 'gear', level: 1, description: 'probe', equip: { slot: 'hands', stats: { attack: 5, strength: 2 } } };   // slots: book-one-item-system.md
+  ITEMS.__test_coat = { id: '__test_coat', name: 'Test coat', kind: 'gear', level: 1, description: 'probe', equip: { slot: 'body', who: ['evan'], stats: { armor: 4 } } };
 
   // 1. open / close / freeze
   start('errand', 'evan');
@@ -40,16 +40,16 @@
   start('arkham', 'evan');
   const base = charStat('evan');
   addItem('__test_blade', 'Test blade', 'probe'); addItem('__test_coat', 'Test coat', 'probe');
-  ok('equip a weapon from the menu API', equipItem('evan', '__test_blade') && S.chars.evan.equip.weapon === '__test_blade');
+  ok('equip hand gear from the menu API', equipItem('evan', '__test_blade') && S.chars.evan.equip.hands === '__test_blade');
   const st = charStat('evan');
-  ok('weapon attack and attribute bonus flow into derived stats', st.str === base.str + 2 && Math.abs(st.atk - (base.atk + (5 + 4) * (CHARS.evan.melee_multiplier ?? 1))) < 1e-6, [base.atk, st.atk, base.str, st.str]);
+  ok('gear attack and attribute bonus flow into derived stats', st.str === base.str + 2 && Math.abs(st.atk - (base.atk + (5 + 4) * (CHARS.evan.melee_multiplier ?? 1))) < 1e-6, [base.atk, st.atk, base.str, st.str]);
   ok('STAT refreshed for the controlled hero', Math.abs(STAT.atk - st.atk) < 1e-6);
   equipItem('evan', '__test_coat'); ok('armor gear adds to Armor', Math.abs(charStat('evan').armor - (base.armor + 4)) < 1e-6);
   S.inCombat = true; ok('no gear changes mid-fight (rules.equipment.edit_out_of_combat_only)', !unequip('evan', 'body') && S.chars.evan.equip.body === '__test_coat'); S.inCombat = false;
   S.inv = S.inv.filter(i => i.id !== '__test_coat');
   ok('gear that leaves the pockets stops counting', Math.abs(charStat('evan').armor - base.armor) < 1e-6);
-  ok('unequip restores base stats', unequip('evan', 'weapon') && Math.abs(charStat('evan').atk - base.atk) < 1e-6);
-  const sv = serialize(); ok('equipment is saved with the character', sv.chars.evan.equip && 'weapon' in sv.chars.evan.equip);
+  ok('unequip restores base stats', unequip('evan', 'hands') && Math.abs(charStat('evan').atk - base.atk) < 1e-6);
+  const sv = serialize(); ok('equipment is saved with the character', sv.chars.evan.equip && 'hands' in sv.chars.evan.equip);
   delete S.chars.evan.equip; ok('old saves without equip still compute stats', Math.abs(charStat('evan').atk - base.atk) < 1e-6);
 
   // 4. tabs draw for every party member without errors
@@ -59,7 +59,7 @@
   }
   ok('every tab draws in four levels', true);
   start('errand', 'evan'); menuOpen('inventory'); draw();
-  ok('empty pockets show the lint line', menuRowsOf(MENU.tabs.find(t => t.id === 'inventory')).length === 0);
+  ok('empty pockets: only the quick-slot and money rows', menuRowsOf(MENU.tabs.find(t => t.id === 'inventory')).filter(r => r.header).map(r => r.label.split(' ')[0]).join() === 'Quick,Money');
   menuOpen('powers');
   ok('warlock before Awakening: no power rows', !artOpen('evan') && menuRowsOf(MENU.tabs.find(t => t.id === 'powers')).length === 0);
 

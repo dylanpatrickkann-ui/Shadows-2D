@@ -2570,23 +2570,27 @@ const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's
 const L6={};
 const L6DLG={};
 const ITEMS={};
+const ECON={};   // content/rules/book_one_items.economy.json (design/rules/book-one-item-system.md)
+const SHOPS={};   // content/shops/*.shop.json
 const DLGS={...OPENDLG,...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
-    case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
+    case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return hasItem(v);case'not_item':return!hasItem(v);case'in_party':return S.party.includes(v);
     case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
   if(k==='set_flag'){S.flags[v]=1;syncStoryGrants()}else if(k==='clear_flag')delete S.flags[v];
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='transfer_marks')S.marks+=v;
-  else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
+  else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:(v<0?'':'+')+cash(v)}}
   else if(k==='bark')queueBark(v.speaker,v.text);
   else if(k==='checkpoint'){S.cp={room:rk,x:p.x,z:p.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
   else if(k==='start_dialogue')talkTree('dlg_'+v);
-  else if(k==='give_item'){const id=v.id||v,it=ITEMS[id]||{};addItem(id,v.name||it.name||id,v.desc||it.description||'',v.reward)}
-  else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
+  else if(k==='give_item'){const id=iid_(v.id||v),it=ITEMS[id]||{};if(v.qty||it.kind==='upgrade')invAdd(id,v.qty||1);else addItem(id,v.name||it.name||id,v.desc||it.description||'',v.reward)}   // qty: stack (book-one-item-system.md); without it the legacy one-entry rule holds
+  else if(k==='take_item'){const id=iid_(v.id||v);if(v.qty||(ITEMS[id]||{}).kind==='upgrade')invTake(id,v.qty||1);else{S.inv=S.inv.filter(i=>i.id!==id);eqNormalize()}}
+  else if(k==='open_shop')openShop(v);
+  else if(k==='grant_reward')grantReward(v);
   else if(k==='anim'){if(!v.target||v.target===HERO)p.pose={n:v.name,t:0,once:!!v.once,live:!!v.live,hold:p.pose&&p.pose.hold?1:0}}
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
   else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
@@ -2806,7 +2810,7 @@ function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id)
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear)}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;lootCommit(en.id);encFire(en,'clear');runEffects(en.on_clear)}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -2977,8 +2981,8 @@ function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;
   g.drawImage(ENVIMG()[f.im||0],f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
 // a kit frame drawn at s x its logical size (smooth resampling; used where a recipe gives a size, e.g. wall decals)
-function hBlitS(g,n,x,y,s){const f=HF(n);if(!f)return;const r=f.res||1,sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-  g.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,Math.round(x),Math.round(y),f.w*s,f.h*s);g.imageSmoothingEnabled=sm}
+function hBlitS(g,n,x,y,s){const f=HF(n);if(!f)return;const r=f.res||1,sm=g.imageSmoothingEnabled,sq=g.imageSmoothingQuality;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,Math.round(x),Math.round(y),f.w*s,f.h*s);g.imageSmoothingEnabled=sm;g.imageSmoothingQuality=sq}   // restore both: a leaked 'high' changes later scaled draws
 function hTileX(g,n,x0,x1,y){const f=HF(n);if(!f)return;for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,0,Math.min(f.w,x1-x),f.h,x,y)}
 // 2D fill anchored to the bottom edge, so masonry courses always meet the plinth/band cleanly
 function hTileXY(g,n,x0,y0,x1,y1){const f=HF(n);if(!f)return;for(let y=y1-f.h;y>y0-f.h;y-=f.h){const s=Math.max(0,y0-y);for(let x=x0;x<x1;x+=f.w)hPart(g,n,0,s,Math.min(f.w,x1-x),f.h-s,x,y+s)}}
@@ -3527,7 +3531,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
 const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
-function addItem(id,name,desc,reward){
+function addItem(id,name,desc,reward){id=iid_(id);if((ITEMS[id]||{}).kind==='upgrade')return upgradeAdd(id);
   const item=S.inv.find(i=>i.id===id);
   if(reward){
     if(item){const rewards=item.rewards||[];if(rewards.includes(reward))return;
@@ -3572,7 +3576,8 @@ function reset(carry){
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
   STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
-  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  if(carry){S.inv=invNormalize(carry.inv);S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  S.ext=carry&&carry.ext?JSON.parse(JSON.stringify(carry.ext)):null;for(const id in S.chars)itemCharInit(id,S.chars[id]);   // item system state (book-one-item-system.md)
   S.roster=LV.roster||'main';S.rosters=JSON.parse(JSON.stringify((carry&&carry.rosters)||{}));
   if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
     const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
@@ -3581,7 +3586,7 @@ function reset(carry){
   if(LV.marks!=null&&(!carry||LV.topUpMarks))S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
   if(LEVEL==='utiltest'){S.flags.awakening_evan=1;S.flags.awakening_alex=1}
   syncStoryGrants();
-  for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
+  for(const k in ROOMS)(ROOMS[k].enemies||[]).forEach((e,i)=>{e.lootKey=levelIdOf(LEVEL)+':'+k+':'+(e.id||'#'+i);initEnemy(e)});
   pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
@@ -3620,7 +3625,7 @@ function go(o){
   if(o.spawn){p.vy=0;p.on=true;p.lurch=null;snapCam()}
   if(o.say)toast={t:1.6,s:sub(o.say)}
 }
-const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
+const fmt=x=>String(x).replace('{marks}',cash(S.marks)).replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
 let ENTERING=null;   // the dialogue node whose effects are running (closeup binds to it)
 function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];ENTERING=[id,n];try{if(nd.do)nd.do()}finally{ENTERING=null}
@@ -3662,14 +3667,14 @@ function hurtPlayer(e,mult,kind='melee',src){
   if(p.inv>0||(p.dash&&p.dash.inv>0)||(p.tp&&p.tp.inv>0))return;
   if(artIncoming(e,mult,kind,src))return;   // decoys, parry, reflection, accuracy (Arts primitives)
   if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
-  const es=enemyStats(e),ab=artAbsorb(artMitigate(dmgCalc(es.atk,mult,STAT.armor,es.pierce))),d=ab.d;p.hp-=d;if(d>0)pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
+  const es=enemyStats(e),ab=artAbsorb(gearMitigate(artMitigate(dmgCalc(es.atk,mult,STAT.armor,es.pierce)),e,kind,src)),d=ab.d;p.hp-=d;if(d>0)itemHurt();if(d>0)pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
   if(!ab.stag){p.inv=.8;sparks(p.x,p.z,p.y+40,8);if(p.hp<=0)knockedOut();return}   // Layered Ward: first ordinary hit's stagger absorbed
-  const sr=allyMods().sr;padRumble(.55,160);p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);
+  const sr=allyMods().sr;padRumble(.55,160);p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face,kk=modK(HERO,'knockback_taken');p.kbx=dir*260*(1-sr)*kk;p.kbz=Math.sign(p.z-e.z)*60*(1-sr)*kk;hitstop=.06;sparks(p.x,p.z,p.y+40,8);
   if(p.hp<=0)knockedOut()}
 function knockedOut(){artClearRoom();artHeroClear();p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
-  if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
+  if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];lootRollback(en.id);R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
     if(en.reset_effects)runEffects(en.reset_effects)}
-  if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
+  if(LEVEL==='errand'){const en=S.enc;if(en){lootRollback(en.id);const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
     bq=[];bcur=null;const cp=S.cp;if(cp.room!==rk){p.x=cp.x;p.z=cp.z;p.y=0;enter(cp.room);snapCam()}p.spawn={x:cp.x,z:cp.z,y:0};respawn('Evan goes down... and comes to, head ringing.');p.hurtT=0;return}
   for(const e of room.enemies||[])initEnemy(e);respawn(HERO==='alex'?'Alex goes down... and comes to by the steps, head ringing.':'Evan goes down... and comes to by the steps, head ringing.');p.hurtT=0}
 // ---------- mechanics v4 (spec shadows2d_mechanics_v4; numbers in content/rules/mechanics.rules.json) ----------
@@ -3685,12 +3690,12 @@ function vsMult(e){const v=CHARS[HERO].damage_vs;return v&&enemyStats(e).eldritc
 // --- per-character state (HP, resources, level choices, Arts, cooldowns tracked per character)
 const clsOf=id=>CLASSES[CHARS[id].class]||{};
 const isWarlock=id=>!!CHARS[id]&&CHARS[id].class==='warlock';
-function newChar(id){const c=CHARS[id];return{id,level:1,xp:0,pending:0,choices:[],inv:{},hp:null,
+function newChar(id){const c=CHARS[id];return itemCharInit(id,{id,level:1,xp:0,pending:0,choices:[],inv:{},hp:null,
   sanity:isWarlock(id)?(c.max_sanity??SAN.max):0,mana:c.max_mana||0,learned:[],story:[],mods:[],
-  loadout:Array(RULES.loadout.active_slots).fill(null),equip:{},toggles:{},cds:{},bd:0,bdLock:0,ko:false}}
+  loadout:Array(RULES.loadout.active_slots).fill(null),equip:{},toggles:{},cds:{},bd:0,bdLock:0,ko:false,upgrades:[],quick:[null,null],ib:{},qcd:0,status:{}})}   // item state normalised once (idempotent)
 const CH=()=>S.chars[HERO];
 function charStat(id){const ch=S.chars[id],g=gearOf(id),inv={...ch.inv};for(const k in g.attrs)inv[k]=(inv[k]||0)+g.attrs[k];   // gear: RULES.equipment, items[].equip
-  const b=baseOf(id,ch.level,inv);b.atk+=g.attack;b.arm+=g.armor;return derive(b,ch.level)}
+  const b=baseOf(id,ch.level,inv);b.atk+=g.attack;b.arm+=g.armor;return gearDerived(id,derive(b,ch.level))}
 function refreshStat(){const old=STAT.maxHp;STAT=charStat(HERO);if(STAT.maxHp>old)p.hp+=STAT.maxHp-old;p.hp=Math.min(p.hp,STAT.maxHp)}
 // availability = current story party, minus incapacitated members
 const available=()=>S.party.filter(id=>S.chars[id]&&!S.chars[id].ko);
@@ -3747,6 +3752,7 @@ function sanState(v){return v<=0?SAN.states.find(s=>s.id==='breakdown'):SAN.stat
 function resOf(id){return charStat(id).res}
 function sanityChange(id,amt,kind='external'){if(!isWarlock(id)||!S.chars[id])return 0;const ch=S.chars[id],R=clsOf(id).resilience||{};
   if(amt<0&&kind!=='signature'&&kind!=='regen'){const res=resOf(id),ext=res/(res+R.external_loss_k);amt*=1-(kind==='self'?Math.min(R.self_cost_cap,ext*R.self_cost_factor):ext)}
+  if(amt<0&&kind==='external')amt*=modK(id,'external_sanity_loss');
   const before=ch.sanity,mx=CHARS[id].max_sanity??SAN.max;ch.sanity=Math.max(0,Math.min(mx,ch.sanity+amt));
   if(before>0&&ch.sanity<=0&&ch.bdLock<=0&&ch.bd<=0)startBreakdown(id);return ch.sanity-before}
 function startBreakdown(id){const ch=S.chars[id],B=SAN.breakdown;ch.bd=B.duration_s;if(B.disables_toggles)ch.toggles={};if(id===HERO)toast={t:2.4,s:CHARS[id].name+' breaks down.'}}
@@ -3755,9 +3761,9 @@ function updResources(dt){
     if(ch.bd>0){ch.bd-=dt;if(ch.bd<=0){ch.bd=0;ch.sanity=Math.max(ch.sanity,SAN.breakdown.recover_to);ch.bdLock=SAN.breakdown.retrigger_lockout_s}continue}
     if(id!==HERO)continue;                        // inactive members: no regen/drain (OPEN)
     for(const k in ch.toggles){const a=effAbility(k,id);if(a&&a.periodic&&a.periodic.sanity_self_per_s)sanityChange(id,a.periodic.sanity_self_per_s*costScale(a,'sanity',id)*dt,'self')}
-    if(!(S.freeze&&RULES.time_freeze.pauses_caster_regen))sanityChange(id,(S.inCombat?SAN.regen_in_combat_per_s:SAN.regen_out_of_combat_per_s)*dt,'regen')}
+    if(!(S.freeze&&RULES.time_freeze.pauses_caster_regen))sanityChange(id,(S.inCombat?SAN.regen_in_combat_per_s:SAN.regen_out_of_combat_per_s)*dt*modK(id,'sanity_regen'),'regen')}
   const c=CHARS[HERO],ch=CH();
-  if(c.class==='wizard'&&!S.freeze){const R=clsOf(HERO).resilience;ch.mana=Math.min(c.max_mana||0,ch.mana+(R.mana_regen_base+STAT.res*R.mana_regen_per_res)*dt)}}
+  if(c.class==='wizard'&&!S.freeze){const R=clsOf(HERO).resilience;ch.mana=Math.min(maxMana(HERO),ch.mana+(R.mana_regen_base+STAT.res*R.mana_regen_per_res)*dt*modK(HERO,'mana_regen'))}}
 function chainerCdr(){const R=clsOf(HERO).resilience;return CHARS[HERO].class==='chainer'&&R?Math.min(R.cdr_cap,STAT.res/(STAT.res+R.cdr_k)):0}
 const sanityShown=()=>isWarlock(HERO)&&(artOpen(HERO)||CH().sanity<(CHARS[HERO].max_sanity??SAN.max)||CH().bd>0);
 function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABILITIES[k].name);if(ch.bd>0)out.push('Breakdown');return out}
@@ -3773,9 +3779,9 @@ function precogToggle(){const ch=CH();for(const k in ch.toggles){const a=ABILITI
 // --- kills: XP + on-kill toggles (Devour: once per credited kill, even at full HP)
 function killEnemy(e){if(e.killCredited)return;e.killCredited=1;e.dead=true;e.deadT=0;e.intent=null;e.root=null;e.pull=null;sparks(e.x,e.z,e.y,24,'#ffb040');const es=enemyStats(e);
   toast={t:2,s:(!e.k||e.k==='construct_drone')?'The drone sputters, and drops.':es.name+' goes down.'};if(e.ai&&e.ai.quiet_death)toast.t=0;if(S.freeze&&!frozenImmune(e))S.freeze.deaths.push(e);else aiOnDeath(e);
-  grantXP(es.xp);const ch=CH();
+  grantXP(es.xp);rollLoot(e);const ch=CH();
   for(const k in ch.toggles){const a=effAbility(k),ok=a&&a.on_kill;if(!ok)continue;
-    if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max);
+    if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max*(a.id==='devour'?modK(HERO,'devour_heal'):1));
     if(ok.sanity_self)sanityChange(HERO,ok.sanity_self*costScale(a,'sanity'),'self');
     for(const P of passives())if(P.passive.on_devour_buff)grantBuff(P.passive.on_devour_buff,true)}}   // Predatory Instinct: refresh only
 // --- Arts: shared combat primitives (design/rules/combat.md "Arts"; data: content/abilities/*.ability.json, Book One reviewed combat).
@@ -3791,7 +3797,7 @@ function applyChanges(o,c){if(c.reach_add)o.hit.reach=(o.hit.reach||0)+c.reach_a
   for(const k in c.set||{})dset(o,k,JSON.parse(JSON.stringify(c.set[k])));for(const k in c.add||{})dset(o,k,(dget(o,k)||0)+c.add[k]);for(const k in c.scale||{})dset(o,k,(dget(o,k)||0)*c.scale[k])}
 // effective ability for one character: base + that character's own modifiers (never another owner's), in learn order
 function effAbility(aid,id=HERO){const a=ABILITIES[aid];if(!a)return null;const o=JSON.parse(JSON.stringify(a));o.hit={...(o.hit||{}),speed:1};
-  const ch=S.chars&&S.chars[id];for(const m of ch?ch.mods:[]){const M=ABILITIES[m];if(M&&M.modifies===aid&&owns(M,id))applyChanges(o,M.changes||{})}return o}
+  const ch=S.chars&&S.chars[id];for(const m of ch?ch.mods:[]){const M=ABILITIES[m];if(M&&M.modifies===aid&&owns(M,id))applyChanges(o,M.changes||{})}return ch?gearAbility(o,id):o}   // then equipment / item buff modifiers
 const hReach=h=>h.reach_tiles!=null?h.reach_tiles*TILE():(h.reach||0);
 function effHit(aid){const h=effAbility(aid).hit;return{...h,reach:hReach(h)}}
 const treeOf=(aid,id=HERO)=>(CHARS[id].trees||[]).find(t=>ARTTREES[t]&&ARTTREES[t].nodes.includes(aid));
@@ -3833,7 +3839,7 @@ function strikeTargets(ox,oz,oy,face,h){const out=[];for(const e of room.enemies
 function artDamage(e,h,o={}){if(e.dead||e.invuln>0)return 0;const es=enemyStats(e);let d;
   if(h.fixed!=null)d=Math.max(1,Math.round(h.fixed));
   else{const spell=h.scaling==='spell',atk=spell?spellAtk():STAT.atk,band=h.damage_type==='eldritch'&&isWarlock(HERO)?eldritchBonus(sanState(CH().sanity)):0;
-    let m=(o.mult??h.multiplier??1)*(o.bonus||1);if(e.vuln&&e.vuln.t>0&&MAGICAL.includes(h.damage_type))m*=e.vuln.mult;
+    let m=(o.mult??h.multiplier??1)*(o.bonus||1)*(h.gear||1);if(e.vuln&&e.vuln.t>0&&MAGICAL.includes(h.damage_type))m*=e.vuln.mult;
     d=dmgCalc(atk*(1+band)*vsMult(e),m,es.armor,Math.min(1,(spell?0:STAT.pierce)+(h.armor_ignore||0)))}
   e.hp-=d;e.flash=.12;const dir=o.dir??(Math.sign(e.x-p.x)||p.face);pop(e.x,e.z,e.y+26,String(d),o.col||(h.damage_type==='light'?'#fff2b0':h.damage_type==='physical'?'#dcdcdc':'#c9a0ff'));
   sparks(e.x-dir*6,e.z,e.y,o.sparks??8,o.col||(h.damage_type==='light'?'#fff6c8':'#b48cff'));if(!o.noHitstop)hitstop=o.hitstop??Math.max(hitstop,.05);
@@ -3845,7 +3851,7 @@ const powersOn=()=>!powersBlocked()&&!S.dis.has('offense');
 function artCost(a,id=HERO){const c=a.cost||{};let san=(c.sanity||0)*costScale(a,'sanity',id),mana=(c.mana||0)*costScale(a,'mana',id);const b=buffFor(null,a);if(b&&b.mana_mult)mana*=b.mana_mult;return{san,mana,buff:b}}
 function useArt(slot){if(S.dis.has('offense'))return false;const ch=CH(),aid=ch.loadout[slot],base=aid&&ABILITIES[aid];if(!base||base.kind!=='active'||!knows(HERO,aid))return false;
   if(powersBlocked()){blockedTip();return false}
-  if(p.cast||p.atk||p.hurtT>0||p.dash||p.channel||p.lunge||p.tp||(ch.cds[aid]||0)>1e-6)return false;   // epsilon: float drift never costs a tick
+  if(p.cast||p.use||p.atk||p.hurtT>0||p.dash||p.channel||p.lunge||p.tp||(ch.cds[aid]||0)>1e-6)return false;   // epsilon: float drift never costs a tick
   const a=effAbility(aid),D=ART_DELIVERY[a.delivery||'strike'];if(!D||(D.can&&!D.can(a)))return false;
   const cost=artCost(a);if(cost.mana){if(ch.mana<cost.mana){toast={t:1.2,s:'Not enough mana.'};return false}ch.mana-=cost.mana}
   if(cost.san)sanityChange(HERO,-cost.san,a.tier>=4?'signature':'self');   // not gated: overcast clamps to 0 -> Breakdown
@@ -3969,7 +3975,7 @@ function fieldMods(e){let mv=0,atk=0,acc=0;for(const f of artWorld().fields){if(
 function allyMods(){let dr=0,sr=0;for(const f of artWorld().fields){if(!f.ally||Math.hypot(p.x-f.x,(p.z-f.z)/ART.depth_scale)>f.r)continue;dr=Math.max(dr,f.ally.damage_reduction||0);sr=Math.max(sr,f.ally.stagger_reduction||0)}return{dr,sr}}
 // enemy update wrapper: freeze, slow (attack speed = time scale, movement scaled separately), root, decoy targeting
 function decoyFor(e){const D=artWorld().decoys;if(!D.length||seesThrough(e))return null;let best=null,bd=1e9;for(const d of D){const k=Math.hypot(d.x-e.x,d.z-e.z);if(k<bd){bd=k;best=d}}return best}
-function updEnemy(e,dt){if(S.freeze&&!frozenImmune(e)&&!e.dead)return;const x0=e.x,z0=e.z,m=e.dead?{mv:0,atk:0}:fieldMods(e),ta=1-m.atk,tm=1-m.mv,dc=e.dead?null:decoyFor(e);
+function updEnemy(e,dt){if(S.freeze&&!frozenImmune(e)&&!e.dead)return;if(e.smokeT>0)e.smokeT-=dt;const x0=e.x,z0=e.z,m=e.dead?{mv:0,atk:0}:fieldMods(e),ta=1-m.atk,tm=1-m.mv,dc=e.dead?null:decoyFor(e);
   let sv=null;if(dc){sv={x:p.x,z:p.z,y:p.y,vx:p.vx,vz:p.vz};p.x=dc.x;p.z=dc.z;p.y=0;p.vx=p.vz=0;S.decoyT=dc}
   try{if(e.ai)updAI(e,dt*ta);else updDrone(e,dt*ta)}finally{if(sv){Object.assign(p,sv);S.decoyT=null}}
   if(!e.dead){if(e.root)e.x=x0,e.z=z0;else if(ta>0&&tm!==ta){e.x=x0+(e.x-x0)*tm/ta;e.z=z0+(e.z-z0)*tm/ta}}e._spd=Math.hypot(e.x-x0,e.z-z0)/Math.max(dt,1e-6)}
@@ -4279,7 +4285,7 @@ function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap
 const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...(S.ext?{ext:JSON.parse(JSON.stringify(S.ext))}:{}),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -4294,6 +4300,7 @@ function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>
     sv.goal=aboard?'Ride to the Steamworks with Dad.':'Meet Dad at his booth.'
   }
   for(const id in sv.chars||{})migrateArts(id,sv.chars[id]);
+  for(const id in sv.chars||{})itemCharInit(id,sv.chars[id]);sv.inv=invNormalize(sv.inv);for(const r in sv.rosters||{})if(sv.rosters[r])sv.rosters[r].inv=invNormalize(sv.rosters[r].inv);   // idempotent item migration
   sv.party=(sv.party||[]).filter(id=>CHARS[id]);return sv}
 function migrateArts(id,c){const ok=a=>!!ABILITIES[a];c.story=(c.story||[]).filter(ok);c.learned=(c.learned||[]).filter(ok);c.mods=(c.mods||[]).filter(ok);
   c.loadout=c.loadout.map(a=>a&&ok(a)&&ABILITIES[a].kind==='active'?a:null);for(const k in c.toggles||{})if(!ok(k))delete c.toggles[k];
@@ -4305,7 +4312,7 @@ function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
-  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
+  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null,ext:sv.ext||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
   let cp=sv.cp;
   if(LEVEL==='study'&&cp&&ROOMS[cp.room]?.painting&&cp.layout!=='painted'){
@@ -4381,13 +4388,13 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*heroAspd();
   if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
     for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
-        const mult=H.multiplier*(a.bonus||1),es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;
+        const mult=H.multiplier*(a.bonus||1)*basicGear(),es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;
         pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
         reactEnemy(e,{kb:p.face*H.knockback,stagger:H.stagger_s||0,hurt:d});
         if(e.hp<=0)killEnemy(e)}}}
   if(a.queued&&ph==='rec'&&a.n<BC.hits.length-1){startAttack(a.n+1);return}
   if(ph==='done')p.atk=null}
-function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast||p.channel||p.lunge||p.tp)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
+function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast||p.use||p.channel||p.lunge||p.tp)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
   p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 // Only authored cover blocks drone charges. Sweep short steps to avoid tunneling.
@@ -4411,7 +4418,7 @@ function updDrone(e,dt){
   else if(e.state==='hover'){e.face=Math.sign(dx)||1;const tx=p.x-e.face*120,tz=p.z;
     e.x+=Math.sign(tx-e.x)*Math.min(Math.abs(tx-e.x),80*dt)+Math.sin(t*7.3)*14*dt;e.z+=Math.sign(tz-e.z)*Math.min(Math.abs(tz-e.z),55*dt);
     if(e.tw<=0){e.tw=.8+Math.random()*1.4;e.x+=(Math.random()-.5)*26;e.z+=(Math.random()-.5)*14;sparks(e.x,e.z,e.y+4,4)}
-    if(e.t<=0&&dist<280){e.state='windup';e.t=.7}}
+    if(e.t<=0&&dist<280&&!(e.smokeT>0)){e.state='windup';e.t=.7}}
   else if(e.state==='windup'){e.face=Math.sign(dx)||e.face;if(e.t<=0){const m=Math.hypot(dx,dz)||1;e.cvx=dx/m*370;e.cvz=dz/m*370*.7;e.state='charge';e.t=.55;e.hitDone=false}}
   else if(e.state==='charge'){const blocked=moveDroneCharge(e,dt);ty=36;
     if(!blocked&&!e.hitDone&&Math.abs(dx)<26&&Math.abs(dz)<16&&Math.abs(p.y+30-e.y)<40){e.hitDone=true;hurtPlayer(e,1)}
@@ -4454,7 +4461,7 @@ function aiGoto(e,id){if(id==null)return;if(id==='@attack')return aiChoose(e);
   if(id.startsWith('attack:'))return aiStartAttack(e,id.slice(7));
   const S_=e.ai.states[id];if(!S_){console.warn('[ai] unknown state',id,e.k);return}
   aiLeave(e);e.ph=null;e.atkId=null;e.st=id;e.stT=0;e.hits=0;e.t=aiRange(S_.duration??Infinity);e.mv=null;e.state=id;e.pose=S_.anim||id;aiDo(e,S_.on_enter)}
-function aiAttackOk(e,id,a){if(!a||(e.cds[id]||0)>0)return false;const P=e.ai.phases[e.phase];if(P&&P.attacks&&!P.attacks.includes(id))return false;
+function aiAttackOk(e,id,a){if(!a||(e.cds[id]||0)>0||e.smokeT>0)return false;const P=e.ai.phases[e.phase];if(P&&P.attacks&&!P.attacks.includes(id))return false;
   if(a.range){const d=aiDist(e);if(d<a.range[0]||d>a.range[1])return false}
   const h=a.active&&a.active.hit;if(h&&!h.shape&&Math.abs(p.z-e.z)>(a.depth_max??h.depth??18))return false;   // melee waits until lined up in depth
   return aiCond(e,a.if)}
@@ -4556,7 +4563,7 @@ function aiHit(e,h,force){const reach=h.reach??38,depth=h.depth??18,hgt=h.height
     ((p.x-e.x)*e.face>-10&&(p.x-e.x)*e.face<reach&&Math.abs(p.z-e.z)<depth&&p.y+38-e.y<hgt);
   if(!ok)return false;{const bb=barrierBetween(e);if(bb){barrierHit(bb,mult);aiFire(e,'player_evaded',{attack:e.atkId});return true}}
   const hp0=p.hp,inv=p.inv>0||(p.dash&&p.dash.inv>0);hurtPlayer(e,mult);
-  if(!inv&&p.hp<hp0){if(h.knockback!=null)p.kbx=(Math.sign(p.x-e.x)||1)*h.knockback;aiFire(e,'hit_player',{attack:e.atkId})}else if(inv)aiFire(e,'player_evaded',{attack:e.atkId});return true}
+  if(!inv&&p.hp<hp0){if(h.knockback!=null)p.kbx=(Math.sign(p.x-e.x)||1)*h.knockback*modK(HERO,'knockback_taken');aiFire(e,'hit_player',{attack:e.atkId})}else if(inv)aiFire(e,'player_evaded',{attack:e.atkId});return true}
 // projectiles: {speed, multiplier, aim: player|forward|predict, count, spread (deg), radius, life, height, color, arc}
 function aiShoot(e,v){const n=v.count??1,spread=(v.spread??0)*Math.PI/180;const tg=v.aim==='forward'?{x:e.x+e.face*100,z:e.z}:v.aim==='predict'?{x:p.x+p.vx*.35,z:p.z+p.vz*.35}:{x:p.x,z:p.z};
   const base=Math.atan2((tg.z-e.z)/.7,tg.x-e.x),sp=v.speed??260;if(tg.x!==e.x)e.face=Math.sign(tg.x-e.x);
@@ -4631,7 +4638,7 @@ function encCond(en,c){if(!c)return true;if(Array.isArray(c))return c.every(x=>e
     case'boss_hp_below':{const b=en.mobs.find(e=>e.boss);return!!b&&(b.dead||b.hp<b.max*v)}case'all':return v.every(x=>encCond(en,x));case'any':return v.some(x=>encCond(en,x));case'not':return!encCond(en,v)}
   return cond(c)}
 function encSpawnWave(en,wi){if(en.spawned[wi])return;en.spawned[wi]=1;const w=en.waves[wi];en.waveMobs[wi]=[];let i=w.when?0:en.idx;
-  for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e,s);
+  for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e,s);e.encId=en.id;e.lootKey=levelIdOf(LEVEL)+':enc:'+en.id+':'+wi+':'+w.spawns.indexOf(s);
     if(e.ai)aiAggro(e,(s.delay??(w.when?.6:1.3))+i*(w.stagger??1.2));else{e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1}
     sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);en.waveMobs[wi].push(e);i++}
   if(!w.when)en.idx=i;encFire(en,'wave',wi)}
@@ -4713,17 +4720,18 @@ function step(dt){
   }
   if(S.dis.has('offense')){for(const k of ['attack','toggle','art1','art2','art3','art4','art5','art6'])if(pressed[k]){pressed[k]=false;if(!S.seen.offTip){S.seen.offTip=1;toast={t:1.8,s:'Not this time. No fighting.'}}}}
   if(S.dis.size){const bl=['attack','dash','board'].filter(k=>pressed[k]&&S.dis.has(k));if(bl.length&&!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}for(const k of bl)pressed[k]=false}
-  if(pressed.attack&&p.hurtT<=0&&!p.dash&&!p.cast){if(!p.atk)startAttack(0);else p.atk.queued=true}
+  if(pressed.attack&&p.hurtT<=0&&!p.dash&&!p.cast&&!p.use){if(!p.atk)startAttack(0);else p.atk.queued=true}
   if(pressed.dash)startDash(R-L,Dn-U);
   if(pressed.toggle){const tl=toggleList(HERO);if(tl.length)toggleArt(tl[0])}
   for(let i=0;i<RULES.loadout.active_slots;i++)if(pressed['art'+(i+1)])useArt(i);
   if(pressed.switch)switchChar();
-  updAttack(dt);updCast(dt);updAssists(dt);updArtHero(dt);updFreeze(dt);
+  for(let i=0;i<2;i++)if(pressed['quick'+(i+1)])quickUse(i);
+  updAttack(dt);updCast(dt);updAssists(dt);updArtHero(dt);updFreeze(dt);updItemUse(dt);updItemBuffs(dt);updGrenades(dt);
   if(pressed.board&&HERO==='alex'&&room.skate&&!p.board&&(!p.on||p.hurtT>0))pressed.board=false;  // remount only grounded and recovered
   if(pressed.board&&HERO==='alex'){p.board=!p.board;p.boardFx={n:p.board?'board_set':'board_off',t0:t};if(room.skate&&p.board){p.sk=null;S.wiped=false}toast={t:1.4,s:p.board?'Board down. Hold a direction to push.':'Board up.'}}
   let ax=S.run?S.run.ax:R-L,az=S.run?S.run.az:Dn-U;const m=Math.hypot(ax,az)||1;ax/=m;az/=m;
   const SK=room.skate&&p.board?room.skate:null; // skate rooms: board keeps momentum (JSON px/s values, scaled by K)
-  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*heroMspd()*((p.atk||p.cast)&&p.on?.15:1)*(S.drunk?.88:1);
+  let acc=Math.min(1,dt*(p.on?14:6));const sp=(p.board?320:210)*heroMspd()*((p.atk||p.cast||p.use)&&p.on?.15:1)*(S.drunk?.88:1);
   if(S.drunk){const th=.34*Math.sin(t*1.3)+.18*Math.sin(t*3.7);if(ax||az){const c=Math.cos(th),s_=Math.sin(th);[ax,az]=[ax*c-az*s_,ax*s_+az*c]}acc*=.5;
     S.stT-=dt;if(S.stT<=0&&p.on){S.stT=5+Math.random()*5;p.lurch={t:.32,vx:(Math.random()<.5?-1:1)*170,vz:(Math.random()-.5)*110};const barks=LEVELS[LEVEL].drunkBarks;if(barks?.length&&Math.random()<.6)toast={t:1.2,s:barks[Math.floor(Math.random()*barks.length)]}}}
   if(p.dash){p.vx=p.dash.vx;p.vz=p.dash.vz;p.dash.t-=dt;p.dash.inv-=dt;if(p.dash.t<=0){p.dash=null;p.vx*=.4;p.vz*=.4}}
@@ -5115,10 +5123,10 @@ const MBOX={x:36,y:24,w:888,h:496};                                         // p
 const MCONT={x:MBOX.x+204,y:MBOX.y+66,w:MBOX.w-220,h:MBOX.h-66-44},MROW=28,MLISTW=300;
 function menuTab(def){const i=MENU.tabs.findIndex(t=>t.id===def.id);if(i>=0)MENU.tabs[i]=def;else MENU.tabs.push(def);
   MENU.tabs.sort((a,b)=>(a.order??50)-(b.order??50))}
-const menuTabsShown=()=>MENU.tabs.filter(t=>!t.when||t.when(MENU.who));
+const menuTabsShown=()=>MENU.tabs.filter(t=>!!t.shop===!!(S&&S.shop)&&(!t.when||t.when(MENU.who)));   // a merchant shows only its own tabs
 const menuParty=()=>(S.party||[HERO]).filter(id=>S.chars[id]);
 function menuOpen(tab){S.invOpen=true;MENU.who=HERO;if(tab)MENU.tab=tab;menuFixTab();MENU.msg.t=0}
-function menuClose(){S.invOpen=false}
+function menuClose(){S.invOpen=false;S.shop=null}
 function menuFixTab(){const ts=menuTabsShown();if(!ts.some(t=>t.id===MENU.tab))MENU.tab=(ts[0]||{}).id}
 function menuSay(s){MENU.msg={s,t:2.2};return false}
 const menuRowsOf=tab=>(tab&&tab.rows&&tab.rows(MENU.who))||[];
@@ -5201,24 +5209,258 @@ function drawMenuList(tab,rows){const C=MCONT,sel=menuSel(tab,rows),vis=Math.flo
   if(r&&r.detail)r.detail({x:D.x+8,y:D.y+12,w:D.w-16,h:D.h-24});
   else if(r&&r.desc){mText(r.label,D.x+8,D.y+34,{font:'700 20px Oswald, sans-serif'});mWrap(r.desc,D.x+8,D.y+62,D.w-16)}}
 
-// ---------- equipment (gear bonuses feed charStat; slots in RULES.equipment) ----------
+// ---------- items: catalog, inventory, Dollars, equipment modifiers, consumables, shops, loot (design/rules/book-one-item-system.md) ----------
+// Records: content/items (shadows2d.item/3). Rules: ECON (content/rules/book_one_items.economy.json). Merchants: SHOPS (content/shops).
+// Money is still stored in the legacy marks fields (S.marks, add_marks, marks_gte) and only displayed as Dollars.
+const IALIAS=ECON.aliases||{};
+const iid_=id=>IALIAS[id]||id;                                       // legacy ids resolve to one record: no duplicate items
+const itemDef=id=>ITEMS[iid_(id)];
+const cash=n=>{n=+n||0;const r=Math.round(n*100)/100;return(r<0?'-$':'$')+(Math.abs(r)%1?Math.abs(r).toFixed(2):String(Math.abs(r)))};
+const itemPrice=it=>!it?0:typeof it.price==='number'?it.price:typeof it.price_marks==='number'?it.price_marks:0;
+const isStack=it=>!!it&&(it.stack??['consumable','valuable','material'].includes(it.kind));
+function itemsExt(){return S.ext||(S.ext={shops:{},claims:{},rewards:{},ustash:{},seed:(Date.now()^0x5bd1e995)>>>0})}
+const qtyOf=id=>{const e=S.inv.find(i=>i.id===iid_(id));return e?(e.qty||1):0};
+// quantity-aware add / take. Signature upgrades are bound to their lead, not carried in a route's pockets.
+function invAdd(id,n=1,o={}){id=iid_(id);const it=ITEMS[id]||{};if(!(n>0))return false;if(it.kind==='upgrade')return upgradeAdd(id);
+  const e=S.inv.find(i=>i.id===id);
+  if(e)S.inv=S.inv.map(i=>i===e?{...i,qty:(i.qty||1)+n}:i);else S.inv.push({id,name:o.name||it.name||id,desc:o.desc||it.description||'',...(n>1?{qty:n}:{})});
+  return true}
+function invTake(id,n=1){id=iid_(id);const it=ITEMS[id]||{};if(it.kind==='upgrade')return upgradeTake(id);
+  const e=S.inv.find(i=>i.id===id);if(!e)return 0;const have=e.qty||1,k=Math.min(have,n);
+  S.inv=S.inv.flatMap(i=>i!==e?[i]:have-k>0?[{...i,qty:have-k,...(i.rewards?{rewards:i.rewards.slice(k)}:{})}]:[]);eqNormalize();return k}
+function upgradeAdd(id){const it=ITEMS[id],o=it&&it.equip&&it.equip.who[0];if(!o)return false;const ch=S.chars[o];
+  if(ch){ch.upgrades=ch.upgrades||[];if(ch.upgrades.includes(id))return false;ch.upgrades.push(id);return true}
+  const st=itemsExt().ustash;st[o]=st[o]||[];if(st[o].includes(id))return false;st[o].push(id);return true}   // lead not met yet: kept for them
+function upgradeTake(id){const it=ITEMS[id],o=it&&it.equip&&it.equip.who[0],ch=o&&S.chars[o];if(!ch||!(ch.upgrades||[]).includes(id)||it.starter)return 0;
+  ch.upgrades=ch.upgrades.filter(x=>x!==id);if(ch.equip&&ch.equip.upgrade===id)ch.equip.upgrade=starterUpgrade(o);if(o===HERO)refreshStat();return 1}
+const starterUpgrade=cid=>(Object.values(ITEMS).find(i=>i.kind==='upgrade'&&i.starter&&i.equip&&i.equip.who[0]===cid)||{}).id||null;
+const personalOf=cid=>ITEMS[(ECON.personal||{})[cid]]||null;
+// per-character item state, idempotent: old saves and characters created before the item system
+function itemCharInit(cid,ch){const st=starterUpgrade(cid);ch.upgrades=Array.isArray(ch.upgrades)?ch.upgrades.filter(x=>ITEMS[x]&&ITEMS[x].kind==='upgrade'):[];
+  if(st&&!ch.upgrades.includes(st))ch.upgrades.unshift(st);
+  const stash=S&&S.ext&&S.ext.ustash&&S.ext.ustash[cid];if(stash){for(const x of stash)if(!ch.upgrades.includes(x))ch.upgrades.push(x);delete S.ext.ustash[cid]}
+  const eq=ch.equip&&typeof ch.equip==='object'?ch.equip:{},out={},legacy=ECON.legacy_slots||{};
+  for(const k in eq){const to=k in legacy?legacy[k]:k;if(to&&eq[k]&&!(to in out))out[to]=eq[k]}
+  for(const s of eqSlots())if(!(s.id in out))out[s.id]=null;
+  if(!out.upgrade||!ch.upgrades.includes(out.upgrade))out.upgrade=st;
+  ch.equip=out;ch.quick=Array.isArray(ch.quick)?[...ch.quick,null,null].slice(0,(ECON.consumables||{}).quick_slots||2):[null,null];
+  ch.ib=ch.ib&&typeof ch.ib==='object'?ch.ib:{};ch.qcd=ch.qcd||0;ch.status=ch.status&&typeof ch.status==='object'?ch.status:{};return ch}
+// inventory migration: aliases resolve, duplicate entries of a stackable item merge into one count
+function invNormalize(inv){const out=[];for(const e of inv||[]){const id=iid_(e.id),it=ITEMS[id],prev=out.find(x=>x.id===id);
+    if(prev){if(isStack(it)||e.rewards){prev.qty=(prev.qty||1)+(e.qty||1);if(e.rewards)prev.rewards=[...(prev.rewards||[]),...e.rewards]}continue}
+    out.push({...e,id,...(it&&e.id!==id?{name:it.name,desc:it.description}:{})})}return out}
+
+// ----- equipment (gear bonuses feed charStat; slots in RULES.equipment; which item fits: ECON.slot_accepts)
 const eqSlots=()=>(RULES.equipment&&RULES.equipment.slots)||[];
-const eqSpec=iid=>ITEMS[iid]&&ITEMS[iid].equip;
-const hasItem=iid=>S.inv.some(i=>i.id===iid);
-const eqOwner=iid=>menuParty().find(id=>Object.values(S.chars[id].equip||{}).includes(iid));
-function gearOf(id){const ch=S.chars[id],o={attrs:{},attack:0,armor:0};
-  for(const iid of Object.values((ch&&ch.equip)||{})){const e=iid&&hasItem(iid)&&eqSpec(iid);if(!e||!e.stats)continue;   // gear that left the pockets stops counting
-    for(const k in e.stats){const v=+e.stats[k]||0;if(ATTR[k])o.attrs[k]=(o.attrs[k]||0)+v;else if(k==='attack')o.attack+=v;else if(k==='armor')o.armor+=v}}return o}
-function canEquip(id,iid){const e=eqSpec(iid);return !!e&&hasItem(iid)&&eqSlots().some(s=>s.id===e.slot)&&(!e.who||e.who.includes(id))}
+const slotAccepts=sid=>(ECON.slot_accepts||{})[sid]||sid;
+const eqSpec=iid=>{const it=itemDef(iid);return it&&it.equip};
+const upgradeOwned=(iid,who)=>{const it=ITEMS[iid],o=who||(it&&it.equip&&it.equip.who[0]);return !!(o&&S.chars[o]&&(S.chars[o].upgrades||[]).includes(iid))};
+const hasItem=iid=>{const it=itemDef(iid);return it&&it.kind==='upgrade'?upgradeOwned(iid_(iid)):S.inv.some(i=>i.id===iid_(iid))};
+const wears=(cid,iid)=>Object.values((S.chars[cid]&&S.chars[cid].equip)||{}).includes(iid);
+const equippers=iid=>menuParty().filter(id=>wears(id,iid));
+const eqOwner=iid=>equippers(iid)[0];
+// which equipped gear counts: copies in the pockets go to wearers in party order (one copy can never be on two people)
+function gearActive(cid,iid){const it=ITEMS[iid];if(!it||!it.equip)return false;if(it.kind==='upgrade')return upgradeOwned(iid,cid);
+  const w=equippers(iid);return w.includes(cid)&&w.indexOf(cid)<qtyOf(iid)}
+function eqWhyNot(cid,iid,slot){const it=itemDef(iid),e=it&&it.equip,ch=S.chars[cid];if(!e||!ch)return "That isn't equipment.";iid=it.id;
+  if(it.kind==='upgrade'?!upgradeOwned(iid,cid):!hasItem(iid))return 'Not in your pockets.';
+  if(e.who&&!e.who.includes(cid))return mName(cid)+" can't use that.";
+  if((it.level||1)>ch.level)return 'Needs level '+it.level+'.';
+  if(!eqSlots().some(s=>slotAccepts(s.id)===e.slot))return 'No slot for that.';
+  if(slot&&slotAccepts(slot)!==e.slot)return "That doesn't go there.";
+  return null}
+const canEquip=(cid,iid)=>!eqWhyNot(cid,iid);
 function afterGear(id){if(id===HERO)refreshStat()}
-function equipItem(id,iid){if(mLocked(RULES.equipment))return false;if(!canEquip(id,iid))return menuSay(mName(id)+" can't use that.");
-  for(const o of menuParty()){const eq=S.chars[o].equip||{};for(const s in eq)if(eq[s]===iid){eq[s]=null;afterGear(o)}}
-  const ch=S.chars[id];ch.equip=ch.equip||{};ch.equip[eqSpec(iid).slot]=iid;afterGear(id);return true}
-function unequip(id,slot){if(mLocked(RULES.equipment))return false;const ch=S.chars[id];if(!ch.equip||!ch.equip[slot])return false;ch.equip[slot]=null;afterGear(id);return true}
+function equipItem(cid,iid,slot){if(mLocked(RULES.equipment))return false;const why=eqWhyNot(cid,iid,slot);if(why)return menuSay(why);
+  const it=itemDef(iid);iid=it.id;const ch=S.chars[cid],e=it.equip,fits=eqSlots().filter(s=>slotAccepts(s.id)===e.slot).map(s=>s.id);
+  let to=slot||fits.find(s=>ch.equip[s]===iid)||fits.find(s=>!ch.equip[s])||fits[0];
+  for(const s of fits)if(s!==to&&ch.equip[s]===iid)ch.equip[s]=null;          // two different accessories, never the same one twice
+  if(it.kind!=='upgrade'&&!wears(cid,iid)&&qtyOf(iid)<=equippers(iid).length){   // no spare copy: take it from whoever wears it (same party only)
+    const from=equippers(iid).slice(-1)[0];const fe=S.chars[from].equip;for(const s in fe)if(fe[s]===iid)fe[s]=null;afterGear(from)}
+  ch.equip[to]=iid;afterGear(cid);return true}
+function unequip(cid,slot){if(mLocked(RULES.equipment))return false;const ch=S.chars[cid];if(!ch.equip||!ch.equip[slot])return false;
+  if(slot==='upgrade'){const st=starterUpgrade(cid);if(ch.equip.upgrade===st)return menuSay('A signature upgrade is always equipped.');ch.equip.upgrade=st}   // upgrades swap, never empty
+  else ch.equip[slot]=null;afterGear(cid);return true}
+// gear that left the pockets, or copies now short, stop being worn
+function eqNormalize(){for(const cid of menuParty()){const ch=S.chars[cid];if(!ch||!ch.equip)continue;let ch_=false;
+    for(const s in ch.equip){const iid=ch.equip[s];if(!iid)continue;const it=ITEMS[iid];
+      if(!it||(it.kind==='upgrade'?!upgradeOwned(iid,cid):!gearActive(cid,iid))){ch.equip[s]=s==='upgrade'?starterUpgrade(cid):null;ch_=true}}
+    if(ch_)afterGear(cid)}}
+function gearOf(id){const ch=S.chars[id],o={attrs:{},attack:0,armor:0,mods:[]};
+  for(const iid of Object.values((ch&&ch.equip)||{})){if(!iid||!gearActive(id,iid))continue;const e=ITEMS[iid].equip;
+    for(const k in e.stats||{}){const v=+e.stats[k]||0;if(ATTR[k])o.attrs[k]=(o.attrs[k]||0)+v;else if(k==='attack')o.attack+=v;else if(k==='armor')o.armor+=v}
+    for(const m of e.mods||[])o.mods.push(m)}return o}
+
+// ----- modifiers: percentages of one key add, then scale the base once; caps from ECON.modifiers (provisional)
+function charMods(id){const ch=S.chars&&S.chars[id];if(!ch)return[];const o=gearOf(id).mods;for(const k in ch.ib||{})for(const m of ch.ib[k].mods||[])o.push(m);return o}
+function modWhen(id,w){if(!w)return true;const ch=S.chars[id];if(!ch||!isWarlock(id))return false;
+  if(w.sanity_below!=null&&!(ch.sanity<w.sanity_below))return false;
+  if(w.sanity_state){const st=ch.bd>0?{id:'breakdown'}:sanState(ch.sanity);if(!st||st.id!==w.sanity_state)return false}return true}
+const isAoe=a=>{const A=(ECON.modifiers||{}).aoe||{},h=a.hit||{};return (A.deliveries||[]).includes(a.delivery)||(A.shapes||[]).includes(h.shape)||((a.projectile||{}).count||1)>1||(h.max_targets||1)>1};
+const isOffensive=a=>!!(a.hit&&((a.hit.multiplier||0)>0||a.hit.fixed!=null))&&!(a.tags||[]).includes('warding');
+function modHits(m,id,ctx){if(!modWhen(id,m.when))return false;const a=ctx.a;
+  if(m.resource&&ctx.resource!==m.resource)return false;
+  if(m.requires_mod&&!((S.chars[id].mods||[]).includes(m.requires_mod)))return false;
+  if(m.dtype){const dt=ctx.dtype;if(m.dtype==='magical'?!MAGICAL.includes(dt):m.dtype!==dt)return false}
+  const scope=m.scope||(m.k==='damage'?'art':null);
+  if(scope==='basic'&&!ctx.basic)return false;
+  if(scope==='art'&&(!a||ctx.basic))return false;
+  if(scope==='projectile'&&!(a&&(a.delivery==='projectile'||(a.tags||[]).includes('projectile'))))return false;
+  if(!a)return !(m.tags||m.abilities||m.tree||m.group||m.aoe||m.offensive);
+  const tg=a.tags||[];
+  if(m.tags&&!m.tags.some(t=>tg.includes(t)))return false;
+  if(m.abilities&&!m.abilities.includes(a.id))return false;
+  if(m.tree&&a.tree_family!==m.tree)return false;
+  if(m.group&&!((((ECON.modifiers||{}).groups||{})[m.group]||{}).abilities||[]).includes(a.id))return false;
+  if(m.aoe&&!isAoe(a))return false;if(m.offensive&&!isOffensive(a))return false;return true}
+function modPct(id,k,ctx={},uncapped=false){let s=0;for(const m of charMods(id))if(m.k===k&&m.v!=null&&!!m.uncapped===uncapped&&modHits(m,id,ctx))s+=m.v/100;
+  const cap=((ECON.modifiers||{}).caps||{})[k];if(cap!=null&&s<cap)s=cap;return s}
+const modK=(id,k,ctx)=>1+modPct(id,k,ctx);
+function modAdd(id,k){let s=0;for(const m of charMods(id))if(m.k===k&&m.add!=null&&modWhen(id,m.when))s+=m.add;return s}
+const maxMana=id=>(CHARS[id].max_mana||0)+(CHARS[id].max_mana?modAdd(id,'max_mana'):0);
+// derived stats: stats.md caps stay in force (move speed 1.08, attack speed 1.5, dash cooldown 0.5 s, dash invulnerability 0.25 s)
+function gearDerived(id,s){if(!charMods(id).length)return s;
+  s.maxHp*=modK(id,'max_hp');s.aspd=Math.min(1.5,s.aspd*modK(id,'attack_speed'));
+  s.mspd=Math.min(1.08,s.mspd*modK(id,'move_speed'))*(1+modPct(id,'move_speed',{},true));
+  s.dashDist*=modK(id,'dash_distance');s.dashCd=Math.max(.5,s.dashCd*modK(id,'dash_cooldown'));s.dashInv=Math.min(.25,s.dashInv*modK(id,'dash_invuln'));
+  return s}
+// Arts: costs, cooldowns, cast time, durations, constructs, reflection and damage, evaluated when the Art is resolved
+function gearAbility(o,id){if(!charMods(id).length)return o;const ctx={a:o,dtype:o.hit&&o.hit.damage_type,basic:o.kind==='basic'},k=key=>modK(id,key,ctx);
+  if(o.cost){if(o.cost.sanity)o.cost.sanity*=modK(id,'cost',{...ctx,resource:'sanity'});if(o.cost.mana)o.cost.mana*=modK(id,'cost',{...ctx,resource:'mana'})}
+  if(o.periodic&&o.periodic.sanity_self_per_s)o.periodic.sanity_self_per_s*=modK(id,'cost',{...ctx,resource:'sanity'});
+  if(o.cooldown_s)o.cooldown_s*=k('cooldown');if(o.cast_s)o.cast_s*=k('cast_time');
+  const kd=k('duration');if(kd!==1)for(const f of ['barrier','restrain','reflect','field','shield','decoy'])if(o[f]&&o[f].duration_s)o[f].duration_s*=kd;
+  if(o.barrier){o.barrier.duration_s*=k('construct_duration');o.barrier.hits*=k('construct_durability')}
+  if(o.reflect&&o.reflect.damage_mult!=null)o.reflect.damage_mult*=k('reflect_damage');
+  const kg=k('damage');if(kg!==1&&o.hit)o.hit.gear=(o.hit.gear||1)*kg;return o}
+const basicGear=()=>modK(HERO,'damage',{basic:true,dtype:'physical'});
+function incomingType(e,kind,src){const dt=(src&&src.damage_type)||(e&&enemyStats(e).eldritch?'eldritch':'physical');return dt}
+function gearMitigate(d,e,kind,src){const k=modK(HERO,'damage_taken',{dtype:incomingType(e,kind,src)});return k===1?d:Math.max(1,Math.round(d*k))}
+
+// ----- consumables: quick-use slots, shared cooldown, short vulnerable use, buffs that only tick in active play
+const CONS=()=>ECON.consumables||{};
+const hpOf=id=>id===HERO?p.hp:(S.chars[id].hp??charStat(id).maxHp);
+function setHp(id,v){const mx=id===HERO?STAT.maxHp:charStat(id).maxHp;v=Math.min(mx,v);if(id===HERO)p.hp=v;else S.chars[id].hp=v}
+function itemWhyNot(cid,iid,from){const it=itemDef(iid),u=it&&it.use,ch=S.chars[cid];if(!u||it.kind!=='consumable')return "Can't use that.";
+  if(qtyOf(iid)<1)return 'None left.';if(u.who&&!u.who.includes(cid))return mName(cid)+" won't use that.";
+  if(from==='menu'&&u.grenade)return 'Throw it from a quick slot.';
+  if(from==='menu'&&CONS().menu_use_out_of_combat_only&&S.inCombat)return 'Use a quick slot in a fight.';
+  if(u.grenade&&(cid!==HERO||S.dis.has('offense')))return 'Not now.';
+  const mx=cid===HERO?STAT.maxHp:charStat(cid).maxHp;
+  if(u.heal_pct!=null&&!(hpOf(cid)<mx-1e-6))return 'Already at full health.';
+  if(u.sanity!=null&&!(isWarlock(cid)&&ch.sanity<(CHARS[cid].max_sanity??SAN.max)))return isWarlock(cid)?'Sanity is already full.':'No effect.';
+  if(u.mana_pct!=null&&!(maxMana(cid)>0&&ch.mana<maxMana(cid)))return maxMana(cid)?'Mana is already full.':'No effect.';
+  if(u.cure&&!u.cure.some(s=>ch.status[s]))return 'Nothing to treat.';
+  return null}
+function itemApply(cid,iid){const it=itemDef(iid),u=it.use,ch=S.chars[cid],mx=cid===HERO?STAT.maxHp:charStat(cid).maxHp;
+  if(u.heal_pct!=null){const amt=mx*u.heal_pct/100*modK(cid,'heal_items');
+    if(u.over_s)ch.ib['hot_'+it.id]={t:u.over_s,T:u.over_s,mods:[],hot:amt/u.over_s,interrupt:!!u.interrupt_on_damage,item:it.id};else setHp(cid,hpOf(cid)+amt)}
+  if(u.sanity!=null){const k=/ichor/.test(it.id)?modK(cid,'ichor_items'):1;sanityChange(cid,u.sanity*k,'item')}
+  if(u.mana_pct!=null)ch.mana=Math.min(maxMana(cid),ch.mana+maxMana(cid)*u.mana_pct/100);
+  if(u.cure)for(const s of u.cure)delete ch.status[s];
+  if(u.buff)itemBuff(cid,u.buff,it.id);
+  if(u.grenade)throwGrenade(u.grenade,it.id)}
+function itemBuff(cid,b,src){const ch=S.chars[cid];if(b.id!=='alcohol_rebound')delete ch.ib[b.id+'_rebound'];ch.ib[b.id]={t:b.duration_s,T:b.duration_s,mods:b.mods||[],then:b.then||null,item:src};if(cid===HERO)refreshStat()}
+function useItem(iid,cid=HERO){const why=itemWhyNot(cid,iid,'menu');if(why)return menuSay(why);itemApply(cid,iid);invTake(iid,1);menuSay('Used '+itemDef(iid).name+'.');return true}
+function quickUse(slot){const ch=CH(),iid=ch.quick[slot];if(!iid)return false;
+  if(p.use||p.cast||p.atk||p.dash||p.hurtT>0||p.channel||p.lunge||p.tp||p.board||ch.qcd>0)return false;
+  const why=itemWhyNot(HERO,iid,'quick');if(why){toast={t:1.4,s:why};return false}
+  p.use={iid,t:0,T:CONS().use_time_s??.4};if(p.on){p.vx*=.3;p.vz*=.3}return true}
+function quickAssign(cid,iid,slot){if(CONS().edit_quick_slots_out_of_combat_only&&S.inCombat)return menuSay('Not in the middle of a fight.');
+  const q=S.chars[cid].quick;for(let i=0;i<q.length;i++)if(q[i]===iid)q[i]=null;if(slot!=null)q[slot]=iid;return true}
+function updItemUse(dt){const ch=CH();if(S.lootNote&&S.lootNote.t>0)S.lootNote.t-=dt;if(ch.qcd>0)ch.qcd=Math.max(0,ch.qcd-dt);const u=p.use;if(!u)return;
+  if(p.hurtT>0){p.use=null;toast={t:1.2,s:'Interrupted.'};return}                   // the use is vulnerable: a hit cancels it, nothing is consumed
+  u.t+=dt;if(u.t<u.T)return;p.use=null;if(itemWhyNot(HERO,u.iid,'quick'))return;
+  itemApply(HERO,u.iid);invTake(u.iid,1);ch.qcd=CONS().shared_cooldown_s??1;const it=itemDef(u.iid);if(!it.use.grenade)pop(p.x,p.z,p.y+78,it.name,'#d8c8a8')}
+// buffs and heal-over-time: tick in active play only (step() returns earlier for menus, dialogue, cinematics, puzzles)
+function updItemBuffs(dt){for(const cid of S.party){const ch=S.chars[cid];if(!ch||!ch.ib||cid!==HERO)continue;let stat=false;
+    for(const k in ch.ib){const b=ch.ib[k];if(b.hot)setHp(cid,hpOf(cid)+b.hot*Math.min(dt,b.t));b.t-=dt;
+      if(b.t<=0){delete ch.ib[k];if(b.mods&&b.mods.length)stat=true;if(b.then){ch.ib[b.then.id]={t:b.then.duration_s,T:b.then.duration_s,mods:b.then.mods||[],item:b.item};stat=true}}}
+    if(stat)refreshStat()}}
+function itemHurt(){const ch=CH();for(const k in ch.ib)if(ch.ib[k].interrupt)delete ch.ib[k]}   // bandages stop on damage
+// grenades: thrown to the nearest enemy in front (or ahead), explode after a short fuse
+function throwGrenade(g,id){const pt=groundPoint(g.range_tiles*TILE());(S.grenades=S.grenades||[]).push({...g,x:pt.x,z:pt.z,t:0,id,r:g.radius_tiles*TILE()});sparks(p.x+p.face*14,p.z,p.y+44,4,'#bbb')}
+function updGrenades(dt){if(!S.grenades||!S.grenades.length)return;for(const G_ of S.grenades){G_.t+=dt;if(G_.t<(G_.delay_s||.5)||G_.done)continue;G_.done=true;
+    const inR=e=>!e.dead&&Math.hypot(e.x-G_.x,(e.z-G_.z)/ART.depth_scale)<=G_.r;
+    if(G_.type==='smoke'){for(const e of room.enemies||[])if(inR(e)){e.smokeT=G_.blind_s||4;if(e.ai&&e.ph==='tell')aiGoto(e,e.ai.fallback||e.st||e.ai.start)}for(let i=0;i<5;i++)sparks(G_.x,G_.z,20,6,'#9a9aa6')}
+    else{const h={multiplier:G_.multiplier||1,damage_type:G_.damage_type||'physical',stagger_s:G_.stagger_s||0,knockback:G_.knockback||0,gear:modK(HERO,'damage',{dtype:G_.damage_type})};
+      for(const e of (room.enemies||[]).filter(inR))artDamage(e,h,{dir:Math.sign(e.x-G_.x)||1,sparks:12,col:G_.type==='aether'?'#b48cff':'#ffc070'});sparks(G_.x,G_.z,16,22,G_.type==='aether'?'#b48cff':'#ffb040')}}
+  S.grenades=S.grenades.filter(g=>!g.done)}
+
+// ----- merchants (content/shops): fixed stock, unlimited ordinary goods, finite rare stock that never replenishes, 50% resale, buyback
+const shopState=id=>{const X=itemsExt().shops;return X[id]||(X[id]={sold:{},buyback:[]})};
+function shopStock(sid){const sh=SHOPS[sid];return(sh.stock||[]).filter(s=>!s.if||cond(s.if)).map(s=>{const it=itemDef(s.item),sold=shopState(sid).sold[s.item]||0;
+  return{...s,it,price:s.price??itemPrice(it),left:s.qty==null?Infinity:Math.max(0,s.qty-sold)}})}
+const resale=it=>it.kind==='valuable'?(it.sell||0):Math.round(itemPrice(it)*((ECON.merchants||{}).resale_fraction??.5)*100)/100;
+function shopBuys(sid,it){const b=SHOPS[sid].buys||{},M_=ECON.merchants||{};if(!it||(M_.unsellable_kinds||[]).includes(it.kind))return false;
+  if(it.kind==='upgrade'&&it.starter)return false;if(!(b.kinds||[]).includes(it.kind))return false;
+  if(it.kind==='valuable'&&b.valuable_origins&&!b.valuable_origins.includes(it.origin))return false;return true}
+// how many of an item may be sold: never the worn copies of gear, never an equipped upgrade
+function sellable(iid){const it=ITEMS[iid];if(it.kind==='upgrade'){const o=it.equip.who[0];return upgradeOwned(iid,o)&&S.chars[o].equip.upgrade!==iid?1:0}
+  return Math.max(0,qtyOf(iid)-equippers(iid).length)}
+function shopBuy(sid,iid){const s=shopStock(sid).find(x=>x.item===iid);if(!s)return menuSay('Not for sale.');if(s.left<1)return menuSay('Sold out.');
+  if(s.it.kind==='upgrade'&&(upgradeOwned(iid)||(itemsExt().ustash[s.it.equip.who[0]]||[]).includes(iid)))return menuSay('Already have it.');
+  if(S.marks+1e-9<s.price)return menuSay('Not enough money.');S.marks=Math.round((S.marks-s.price)*100)/100;invAdd(iid,1);
+  if(s.qty!=null)shopState(sid).sold[iid]=(shopState(sid).sold[iid]||0)+1;menuSay('Bought '+s.it.name+' for '+cash(s.price)+'.');return true}
+function shopSell(sid,iid,n=1){const it=ITEMS[iid];if(!shopBuys(sid,it))return menuSay("They don't want that.");const k=Math.min(n,sellable(iid));if(k<1)return menuSay(equippers(iid).length?'Take it off first.':'Nothing to sell.');
+  const each=resale(it);invTake(iid,k);for(const cid of S.party){const q=S.chars[cid]&&S.chars[cid].quick;if(q&&qtyOf(iid)<1)for(let i=0;i<q.length;i++)if(q[i]===iid)q[i]=null}
+  S.marks=Math.round((S.marks+each*k)*100)/100;if(it.kind!=='valuable'){const bb=shopState(sid).buyback,e=bb.find(x=>x.id===iid&&x.paid===each);if(e)e.qty+=k;else bb.push({id:iid,qty:k,paid:each})}
+  menuSay('Sold '+it.name+(k>1?' ×'+k:'')+' for '+cash(each*k)+'.');return true}
+function shopBuyback(sid,i){const bb=shopState(sid).buyback,e=bb[i];if(!e)return false;if(S.marks+1e-9<e.paid)return menuSay('Not enough money.');
+  S.marks=Math.round((S.marks-e.paid)*100)/100;invAdd(e.id,1);if(--e.qty<=0)bb.splice(i,1);menuSay('Bought back '+ITEMS[e.id].name+'.');return true}
+function shopSellAllValuables(sid){let tot=0,n=0;for(const e of [...S.inv]){const it=ITEMS[e.id];if(!it||it.kind!=='valuable'||!shopBuys(sid,it))continue;const k=e.qty||1;tot+=resale(it)*k;n+=k;invTake(e.id,k)}
+  if(!n)return menuSay('No valuables they want.');S.marks=Math.round((S.marks+tot)*100)/100;menuSay('Sold '+n+' valuable'+(n>1?'s':'')+' for '+cash(tot)+'.');return true}
+function openShop(sid){if(!SHOPS[sid])return false;S.shop={id:sid};menuOpen('shop_buy');pressed={};return true}   // the press that opened it never buys
+
+// ----- enemy loot and encounter rewards (ECON.loot): independent seeded rolls, one claim per enemy, rolled back with a checkpoint retry
+function lootRng(key){let h=(itemsExt().seed^0x9e3779b9)>>>0;for(let i=0;i<key.length;i++){h=Math.imul(h^key.charCodeAt(i),2654435761)>>>0}
+  return()=>{h=(h+0x6d2b79f5)>>>0;let x=h;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296}}
+function lootGrant(g,rnd,out){const n=g.qty?(Array.isArray(g.qty)?g.qty[0]+Math.floor(rnd()*(g.qty[1]-g.qty[0]+1)):g.qty):1;
+  if(g.cash){const c=Array.isArray(g.cash)?g.cash[0]+Math.floor(rnd()*(g.cash[1]-g.cash[0]+1)):g.cash;out.cash+=c;return}
+  if(g.item){out.items.push([iid_(g.item),n]);return}
+  if(g.grenade){out.items.push([g.grenade[Math.floor(rnd()*g.grenade.length)],1]);return}
+  if(g.gear){const lv=out.level||[1,20],pool=(g.gear.pool||[]).filter(x=>{const it=ITEMS[x];return it&&(it.level||1)>=lv[0]&&(it.level||1)<=lv[1]&&(!it.equip.who||it.equip.who.includes(HERO))});
+    if(pool.length)out.items.push([pool[Math.floor(rnd()*pool.length)],1])}}                 // no eligible gear: no roll
+function lootAward(out){if(out.cash){S.marks=Math.round((S.marks+out.cash)*100)/100;S.earned=(S.earned||0)+out.cash}for(const[i,n]of out.items)invAdd(i,n);
+  const parts=[...out.items.map(([i,n])=>ITEMS[i].name+(n>1?' ×'+n:'')),...(out.cash?[cash(out.cash)]:[])];if(parts.length){S.lootNote={s:parts.join(', '),t:2.6}}}
+function lootFor(e){const L=ECON.loot||{},m=e&&(L.enemies||{})[e.k];if(!m||!e.lootKey)return null;
+  if(m.levels&&!m.levels.includes(levelIdOf(LEVEL)))return null;if((L.excluded||[]).some(f=>e[f]))return null;return{map:m,prof:(L.profiles||{})[m.profile]}}
+function rollLoot(e){const L=lootFor(e);if(!L||!L.prof)return null;const X=itemsExt();if(X.claims[e.lootKey])return null;
+  const rnd=lootRng(e.lootKey),out={cash:0,items:[],level:L.map.levels_range||L.prof.levels};
+  for(const g of L.prof.drops){if((L.map.omit||[]).includes(g.item))continue;if(rnd()<g.chance)lootGrant(g,rnd,out);}
+  X.claims[e.lootKey]={cash:out.cash,items:out.items,enc:e.encId||null,pending:!!(e.encId&&S.enc&&S.enc.id===e.encId)};lootAward(out);return out}
+function lootCommit(enc){for(const k in itemsExt().claims){const c=S.ext.claims[k];if(c.enc===enc)c.pending=false}}
+function lootRollback(enc){const X=itemsExt();for(const k in X.claims){const c=X.claims[k];if(c.enc!==enc||!c.pending)continue;
+    S.marks=Math.round((S.marks-c.cash)*100)/100;S.earned=(S.earned||0)-c.cash;for(const[i,n]of c.items)invTake(i,n);delete X.claims[k]}}
+function grantReward(rid){const R=((ECON.loot||{}).rewards||{})[rid],X=itemsExt();if(!R||X.rewards[rid])return false;X.rewards[rid]=1;const out={cash:0,items:[]};
+  for(const g of R.grants||[]){if(g.cash){out.cash+=g.cash;continue}const it=ITEMS[g.item];
+    if(R.optional&&it&&(it.kind==='upgrade'?upgradeOwned(it.id):it.kind==='gear'&&qtyOf(it.id)>0)){out.cash+=resale(it);continue}   // fixed optional gear already owned: resale value instead
+    out.items.push([iid_(g.item),g.qty||1])}lootAward(out);return true}
+
+// quick slots and pickups on the HUD (under the status chips)
+function drawItemHud(y){const ch=CH();if(!ch)return;const q=ch.quick||[],y2=y+26;ctx.font='600 12px Barlow, sans-serif';ctx.textAlign='left';let x=14;
+  if(q.some(Boolean))q.forEach((iid,i)=>{const it=iid&&itemDef(iid);const lab=kp(i?'G':'R',G(i?11:10))+'  '+(it?it.name+' ×'+qtyOf(iid):'—');const w=ctx.measureText(lab).width+14;
+    ctx.fillStyle=p.use&&p.use.iid===iid?'rgba(208,112,60,.75)':'rgba(12,9,18,.7)';ctx.fillRect(x,y2,w,18);ctx.fillStyle=it&&qtyOf(iid)?'#efe6dc':'#6b5a6e';ctx.fillText(lab,x+7,y2+13);x+=w+6});
+  if(ch.qcd>0){ctx.fillStyle='rgba(208,112,60,.6)';ctx.fillRect(14,y2+19,Math.min(1,ch.qcd/((ECON.consumables||{}).shared_cooldown_s||1))*120,2)}
+  const L=S.lootNote;if(L&&L.t>0){const lab='Picked up: '+L.s,w=ctx.measureText(lab).width+14;ctx.globalAlpha=Math.min(1,L.t);ctx.fillStyle='rgba(12,9,18,.75)';ctx.fillRect(14,y2+24,w,18);ctx.fillStyle='#d8c8a8';ctx.fillText(lab,21,y2+37);ctx.globalAlpha=1}}
+// ----- menu: equipment, inventory, shop tabs
+const STAT_ROWS=[['Max HP','maxHp',0],['Attack','atk',1],['Armor','armor',1],['Pierce','pierce','%'],['Dodge','dodge','%'],['Atk speed','aspd',2],['Move speed','mspd',2]];
 function statPreview(id,mut){const ch=S.chars[id],keep={...(ch.equip||{})};ch.equip={...keep};mut(ch.equip);const s=charStat(id);ch.equip=keep;return s}
-const STAT_ROWS=[['Max HP','maxHp',0],['Attack','atk',1],['Armor','armor',1],['Pierce','pierce','%'],['Dodge','dodge','%'],['Atk speed','aspd',2]];
 function drawStatDiff(x,y,w,a,b){let yy=y;for(const[l,k,d]of STAT_ROWS){const va=a[k],vb=b[k],dv=vb-va,f=v=>d==='%'?pct(v):mFmt(v,d);
     mKV(l,f(vb),x,yy,w-60,{col:Math.abs(dv)<1e-6?MC.txt:dv>0?MC.good:MC.bad});if(Math.abs(dv)>1e-6)mText((dv>0?'▲ ':'▼ ')+(d==='%'?pct(Math.abs(dv)):mFmt(Math.abs(dv),d)),x+w,yy,{font:'13px Barlow, sans-serif',col:dv>0?MC.good:MC.bad,align:'right'});yy+=22}return yy}
+const ICONS=()=>ECON.icons||{};
+function drawItemIcon(it,x,y,w,h){if(!it)return;const k=it.icon,art=k&&HF(k)?k:(ICONS()[k]&&HF(ICONS()[k])?ICONS()[k]:null);
+  if(art){const A=HF(art),s=Math.min(w*.8/A.w,h/A.h,4);if(s>.3){hBlitS(ctx,art,x+(w-A.w*s)/2,y+(h-A.h*s)/2,s);return}}
+  ctx.strokeStyle='rgba(184,149,96,.45)';ctx.setLineDash([4,4]);ctx.strokeRect(x+w/2-34,y+h/2-34,68,68);ctx.setLineDash([]);   // temporary generic icon (art not made yet)
+  mText((k||'item').replace(/^icon_/,'').replace(/_/g,' '),x+w/2,y+h/2+4,{font:'12px Barlow, sans-serif',col:MC.faint,align:'center'})}
+const reqLine=(it,cid)=>{const e=it.equip;if(!e)return'';const who=(e.who||[]).map(mName).join(', ');const lv='Level '+(it.level||1);const ok=!eqWhyNot(cid,it.id);return lv+(who?'  ·  '+who:'')+(ok?'':'')};
+function itemDetail(it,D,cid,extra){mText(it.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});
+  const kind={gear:(eqSlots().find(s=>slotAccepts(s.id)===(it.equip||{}).slot)||{}).name||'Gear',upgrade:'Signature upgrade',consumable:'Consumable',valuable:'Valuable',key:'Key item',personal:'Personal item'}[it.kind]||it.kind;
+  const sub=[kind.replace(/ 1$/,''),it.equip?reqLine(it,cid):null,it.kind==='valuable'?'Sells for '+cash(it.sell||0):null].filter(Boolean).join('  ·  ');
+  mText(sub,D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});let y=mWrap(it.description||'',D.x,D.y+72,D.w,{col:MC.dim})+6;
+  if(it.equip&&cid){const why=eqWhyNot(cid,it.id);if(why&&!/pockets/.test(why)){mText(why,D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.bad});y+=24}}
+  if((it.provisional||[]).length){mText('Provisional: '+it.provisional.join(', '),D.x,y+4,{font:'12px Barlow, sans-serif',col:MC.faint});y+=20}
+  if(extra)y=extra(y)||y;drawItemIcon(it,D.x,y+8,D.w,Math.max(0,D.y+D.h-y-16))}
 
 // ---------- tabs ----------
 menuTab({id:'character',label:'Character',order:10,badge:id=>S.chars[id].pending>0,
@@ -5229,12 +5471,12 @@ menuTab({id:'character',label:'Character',order:10,badge:id=>S.chars[id].pending
     const hp=mHp(id);mKV('Health',Math.max(0,Math.ceil(hp))+' / '+st.maxHp,x,y,w);y+=10;mBar(x,y,w,10,hp/st.maxHp,hp/st.maxHp>.35?MC.hp:MC.bad);y+=34;
     if(isWarlock(id)){const mx=c.max_sanity??SAN.max,s=sanState(ch.sanity),stn=ch.bd>0?'Breakdown':s?s.id[0].toUpperCase()+s.id.slice(1):'';
       if(artOpen(id)||ch.sanity<mx||ch.bd>0){mKV('Sanity',Math.round(ch.sanity)+' / '+mx+'  ·  '+stn,x,y,w,{col:ch.bd>0?MC.bad:MC.txt});y+=10;mBar(x,y,w,10,ch.sanity/mx,ch.bd>0?MC.bad:MC.san);y+=34}}
-    else if(c.max_mana){mKV('Mana',Math.floor(ch.mana)+' / '+c.max_mana,x,y,w);y+=10;mBar(x,y,w,10,ch.mana/c.max_mana,MC.mana);y+=34}
+    else if(c.max_mana){mKV('Mana',Math.floor(ch.mana)+' / '+maxMana(id),x,y,w);y+=10;mBar(x,y,w,10,ch.mana/maxMana(id),MC.mana);y+=34}
     mHead('Status',x,y,w);y+=28;const chips=[];if(id===HERO)chips.push('In control');else chips.push(ch.ko?'Down':'In party');
     if(ch.bd>0)chips.push('Breakdown');for(const k in ch.toggles)if(ABILITIES[k])chips.push(ABILITIES[k].name);if(S.inCombat&&id===HERO)chips.push('In combat');
     let cx=x;for(const s of chips){ctx.font='600 13px Barlow, sans-serif';const cw=ctx.measureText(s).width+18;ctx.fillStyle='rgba(110,80,170,.6)';ctx.fillRect(cx,y-15,cw,22);mText(s,cx+9,y,{font:'600 13px Barlow, sans-serif'});cx+=cw+6}
     y+=34;if(ch.pending>0){mWrap(ch.pending+(ch.pending>1?' level-up choices are':' level-up choice is')+' waiting. You will be asked to choose once things are calm.',x,y,w,{col:MC.xp});y+=44}
-    mHead('Marks',x,y,w);y+=26;mText(S.marks+' marks',x,y,{col:MC.xp,font:'600 16px Barlow, sans-serif'})}});
+    mHead('Money',x,y,w);y+=26;mText(cash(S.marks),x,y,{col:MC.xp,font:'600 16px Barlow, sans-serif'})}});
 
 const ATTR_INFO={strength:'Melee attack, armor pierce',agility:'Attack speed, dash cooldown',vigor:'Max HP, a little armor',dexterity:'Dodge, dash invulnerability',resilience:'Depends on the person'};
 menuTab({id:'stats',label:'Stats',order:20,
@@ -5255,42 +5497,76 @@ menuTab({id:'stats',label:'Stats',order:20,
 
 menuTab({id:'equipment',label:'Equipment',order:30,
   empty:()=>'Nothing to equip.',
-  rows(id){const ch=S.chars[id],eq=ch.equip||{},out=[];if(!eqSlots().length)return out;out.push({header:1,label:'Equipped'});
-    for(const s of eqSlots()){const iid=eq[s.id]&&hasItem(eq[s.id])?eq[s.id]:null,it=iid&&ITEMS[iid];
-      const fits=S.inv.map(i=>i.id).filter(i=>canEquip(id,i)&&eqSpec(i).slot===s.id);
-      out.push({label:s.name,right:it?it.name:'—',rightCol:it?MC.txt:MC.faint,hint:(fits.length?'E cycle':'')+(it?'   J remove':''),
-        pick:()=>{if(!fits.length)return menuSay('Nothing for that slot.');const o=[null,...fits],n=o[(o.indexOf(iid)+1)%o.length];n?equipItem(id,n):unequip(id,s.id)},
+  rows(id){const ch=S.chars[id],eq=ch.equip||{},out=[];if(!eqSlots().length)return out;const P=personalOf(id);
+    out.push({header:1,label:'Equipped'});
+    if(P)out.push({label:P.name,right:'personal',rightCol:MC.faint,hint:'',pick:()=>menuSay('Always with '+mName(id)+'.'),detail:D=>itemDetail(P,D,id,y=>{mText('Permanent. Never sold or dropped.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});return y+24})});
+    for(const s of eqSlots()){const acc=slotAccepts(s.id),iid=eq[s.id]&&gearActive(id,eq[s.id])?eq[s.id]:null,it=iid&&ITEMS[iid];
+      const pool=acc==='upgrade'?(ch.upgrades||[]):S.inv.map(i=>i.id);
+      const fits=pool.filter(i=>{const e=eqSpec(i);return e&&e.slot===acc&&canEquip(id,i)&&!(acc==='accessory'&&Object.entries(eq).some(([k,v])=>k!==s.id&&v===i))});
+      out.push({label:s.name,right:it?it.name:'—',rightCol:it?MC.txt:MC.faint,hint:(fits.length?'E cycle':'')+(it&&!(acc==='upgrade'&&it.starter)?'   J remove':''),
+        pick:()=>{if(!fits.length)return menuSay('Nothing for that slot.');const o=acc==='upgrade'?fits:[null,...fits],n=o[(o.indexOf(iid)+1)%o.length];n?equipItem(id,n,s.id):unequip(id,s.id)},
         alt:()=>unequip(id,s.id),
         detail:D=>{mText(s.name.toUpperCase(),D.x,D.y+14,{font:'700 13px Oswald, sans-serif',col:MC.acc});
-          if(it){mText(it.name,D.x,D.y+42,{font:'700 20px Oswald, sans-serif'});let y=mWrap(it.description||'',D.x,D.y+66,D.w,{col:MC.dim})+10;
-            mText('What it adds:',D.x,y+8,{font:'13px Barlow, sans-serif',col:MC.faint});drawStatDiff(D.x,y+32,D.w,statPreview(id,e=>{e[s.id]=null}),charStat(id))}
-          else mWrap(fits.length?fits.length+' item'+(fits.length>1?'s':'')+' in pockets fit here.':'Empty.',D.x,D.y+44,D.w,{col:MC.faint})}})}
-    const gear=S.inv.filter(i=>eqSpec(i.id));if(gear.length){out.push({header:1,label:'Gear in pockets'});
-      for(const g of gear){const it=ITEMS[g.id],e=it.equip,own=eqOwner(g.id),ok=canEquip(id,g.id),sn=(eqSlots().find(s=>s.id===e.slot)||{}).name||e.slot;
-        out.push({label:it.name,dim:!ok,right:own?'on '+mName(own):sn,rightCol:own===id?MC.acc:MC.dim,hint:ok?(own===id?'J remove':'E equip'):"can't use",
-          pick:()=>{if(own!==id)equipItem(id,g.id)},alt:()=>{if(own===id)unequip(id,e.slot)},
-          detail:D=>{mText(it.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mText(sn+(own?'  ·  on '+mName(own):''),D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});
-            let y=mWrap(it.description||'',D.x,D.y+70,D.w,{col:MC.dim})+10;
-            if(ok&&own!==id){mText('If '+mName(id)+' equips it:',D.x,y+8,{font:'13px Barlow, sans-serif',col:MC.faint});drawStatDiff(D.x,y+32,D.w,charStat(id),statPreview(id,q=>{q[e.slot]=g.id}))}
-            else if(!ok)mText(mName(id)+" can't use this.",D.x,y+8,{font:'italic 14px Barlow, sans-serif',col:MC.faint})}})}}
+          if(it){const D2={...D,y:D.y+20,h:D.h-20};itemDetail(it,D2,id,y=>{mText('What it adds:',D.x,y+8,{font:'13px Barlow, sans-serif',col:MC.faint});
+            return drawStatDiff(D.x,y+32,D.w,statPreview(id,e=>{e[s.id]=acc==='upgrade'?starterUpgrade(id):null}),charStat(id))})}
+          else mWrap(fits.length?fits.length+' item'+(fits.length>1?'s':'')+' fit here.':'Empty.',D.x,D.y+44,D.w,{col:MC.faint})}})}
+    const gear=[...S.inv.filter(i=>eqSpec(i.id)).map(i=>i.id),...(ch.upgrades||[]).filter(u=>eq.upgrade!==u)];
+    if(gear.length){out.push({header:1,label:'Not equipped'});
+      for(const g of gear){const it=ITEMS[g],e=it.equip,own=eqOwner(g),ok=canEquip(id,g),why=eqWhyNot(id,g),sn=(eqSlots().find(s=>slotAccepts(s.id)===e.slot)||{}).name||e.slot;
+        const n=it.kind==='upgrade'?1:qtyOf(g);
+        out.push({label:it.name+(n>1?' ×'+n:''),dim:!ok,right:own?'on '+mName(own):sn.replace(/ 1$/,''),rightCol:own===id?MC.acc:MC.dim,hint:ok?(wears(id,g)?'J remove':'E equip'):why,
+          pick:()=>{if(!wears(id,g))equipItem(id,g)},alt:()=>{if(wears(id,g)){const s=Object.keys(ch.equip).find(k=>ch.equip[k]===g);if(s)unequip(id,s)}},
+          detail:D=>itemDetail(it,D,id,y=>{if(ok&&!wears(id,g)){mText('If '+mName(id)+' equips it:',D.x,y+8,{font:'13px Barlow, sans-serif',col:MC.faint});
+            const s=eqSlots().find(x=>slotAccepts(x.id)===e.slot&&!ch.equip[x.id])||eqSlots().find(x=>slotAccepts(x.id)===e.slot);
+            return drawStatDiff(D.x,y+32,D.w,charStat(id),statPreview(id,q=>{q[s.id]=g}))}return y})})}}
     return out}});
 
-const KIND_ORDER=[['key','Key items'],['consumable','Consumables'],['weapon','Weapons'],['gear','Gear'],['material','Materials']];
-function itemEffects(it){const e=it&&it.effect;if(!e||!it.usable)return null;const l=Object.entries(e).filter(([k,v])=>!(typeof v==='string'&&/^TODO/.test(v))).map(([k,v])=>({[k]:v}));return l.length?l:null}
-function useItem(iid){const it=ITEMS[iid],fx_=itemEffects(it);if(!fx_)return menuSay("Can't use that here.");runEffects(fx_);
-  if(it.kind==='consumable')S.inv=S.inv.flatMap(i=>i.id!==iid?[i]:(i.qty||1)>1?
-    [{...i,qty:i.qty-1,rewards:(i.rewards||[]).slice(1)}]:[]);menuSay('Used '+it.name+'.');return true}
+const KIND_ORDER=[['key','Key items'],['consumable','Consumables'],['valuable','Valuables'],['weapon','Weapons'],['gear','Gear'],['material','Materials']];
+function itemEffects(it){return it&&it.use?[it.use]:null}
 menuTab({id:'inventory',label:'Inventory',order:40,
   empty:()=>"Lint. A lighter that doesn't work.",
-  rows(){const out=[],groups={};for(const i of S.inv){const k=(ITEMS[i.id]&&ITEMS[i.id].kind)||'other';(groups[k]=groups[k]||[]).push(i)}
+  rows(who){const out=[],groups={},ch=S.chars[who],q=ch.quick||[];
+    out.push({header:1,label:'Quick slots  ('+kp('R',G(10))+' / '+kp('G',G(11))+')'});
+    q.forEach((iid,i)=>{const it=iid&&itemDef(iid);out.push({label:'Quick '+(i+1),right:it?it.name+' ×'+qtyOf(iid):'—',rightCol:it?(qtyOf(iid)?MC.txt:MC.faint):MC.faint,hint:it?'J clear':'',
+      alt:()=>{if(it)quickAssign(who,iid,null)},pick:()=>menuSay('Pick a consumable below and press J to put it here.'),
+      desc:it?it.description:'Choose a consumable below, then J to assign it.'})});
+    for(const i of S.inv){const k=(ITEMS[i.id]&&ITEMS[i.id].kind)||'other';(groups[k]=groups[k]||[]).push(i)}
     for(const[k,lab]of[...KIND_ORDER,['other','Other']]){if(!groups[k])continue;out.push({header:1,label:lab});
-      for(const i of groups[k]){const it=ITEMS[i.id],own=eqOwner(i.id),fx_=itemEffects(it);
-        out.push({label:i.name+((i.qty||1)>1?' ×'+i.qty:''),right:own?'on '+mName(own):(it&&it.price_marks?it.price_marks+' m':''),hint:fx_?'E use':'',pick:fx_?()=>useItem(i.id):null,
-          detail:D=>{mText(i.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mText(lab.replace(/s$/,''),D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});
-            let y=mWrap(i.desc||(it&&it.description)||'',D.x,D.y+72,D.w)+8;if(own){mText('Equipped by '+mName(own)+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:MC.acc});y+=24}
-            if(!fx_&&it&&it.kind==='key'){mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});y+=24}
-            const art=it&&it.icon&&HF(it.icon);if(art){const room_=D.y+D.h-y-12,s=Math.min(D.w*.8/art.w,room_/art.h,4);if(s>0.3)hBlitS(ctx,it.icon,D.x+(D.w-art.w*s)/2,y+8+(room_-art.h*s)/2,s)}}})}}
+      for(const i of groups[k]){const it=ITEMS[i.id],own=eqOwner(i.id),usable=it&&it.use,slot=q.indexOf(i.id);
+        const right=own?'on '+mName(own):slot>=0?'Q'+(slot+1):it&&it.kind==='valuable'?cash(it.sell||0):it&&itemPrice(it)?cash(itemPrice(it)):'';
+        out.push({label:i.name+((i.qty||1)>1?' ×'+i.qty:''),right,hint:usable?'E use   J quick slot':'',
+          pick:usable?()=>useItem(i.id,who):null,
+          alt:usable?()=>{const n=slot<0?0:slot+1;quickAssign(who,i.id,n<q.length?n:null)}:null,
+          detail:D=>itemDetail(it||{name:i.name,description:i.desc,kind:k},D,who,y=>{if(own){mText('Equipped by '+mName(own)+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:MC.acc});y+=24}
+            if(!usable&&it&&it.kind==='key'){mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});y+=24}return y})})}}
+    out.push({header:1,label:'Money'});out.push({label:'Dollars',right:cash(S.marks),desc:'Spent at merchants. Earned from jobs, quests, sales and what enemies carry.'});
     return out}});
+
+// merchant tabs: shown (alone) while a shop is open; closing the menu leaves the shop
+const shopTab=(def)=>menuTab({...def,shop:1,when:()=>!!S.shop});
+shopTab({id:'shop_buy',label:'Buy',order:1,empty:()=>'Nothing for sale.',
+  rows(who){const sid=S.shop.id,out=[{header:1,label:SHOPS[sid].name+'  ·  '+cash(S.marks)}];
+    for(const s of shopStock(sid)){const it=s.it,why=it.equip?eqWhyNot(who,it.id):null,cant=it.equip&&why&&!/pockets/.test(why);
+      out.push({label:it.name,dim:s.left<1,right:(s.left<1?'sold out':cash(s.price))+(s.left!==Infinity&&s.left>0?'  ·  '+s.left+' left':''),rightCol:S.marks+1e-9<s.price?MC.bad:MC.txt,
+        hint:'E buy',pick:()=>shopBuy(sid,it.id),
+        detail:D=>itemDetail(it,D,who,y=>{mText((it.equip?'For '+(it.equip.who||[]).map(mName).join(', ')+'.  ':'')+'You have '+(it.kind==='upgrade'?(upgradeOwned(it.id)?'it':'none'):qtyOf(it.id))+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:cant?MC.dim:MC.txt});y+=24;
+          if(it.equip&&cid_ok(who,it)){mText('If '+mName(who)+' equips it:',D.x,y+8,{font:'13px Barlow, sans-serif',col:MC.faint});
+            const e=it.equip,s_=eqSlots().find(x=>slotAccepts(x.id)===e.slot&&!S.chars[who].equip[x.id])||eqSlots().find(x=>slotAccepts(x.id)===e.slot);
+            const had=S.inv.slice(),hadU=(S.chars[who].upgrades||[]).slice();if(it.kind==='upgrade')S.chars[who].upgrades=[...hadU,it.id];else invAdd(it.id,1);const after=statPreview(who,q=>{q[s_.id]=it.id});S.inv=had;S.chars[who].upgrades=hadU;
+            return drawStatDiff(D.x,y+32,D.w,charStat(who),after)}return y})})}
+    return out}});
+const cid_ok=(cid,it)=>{const e=it.equip;return !!e&&(!e.who||e.who.includes(cid))&&(it.level||1)<=S.chars[cid].level};
+shopTab({id:'shop_sell',label:'Sell',order:2,empty:()=>'Nothing they want.',
+  rows(who){const sid=S.shop.id,out=[{header:1,label:'Sell  ·  '+cash(S.marks)}],vals=S.inv.filter(e=>{const it=ITEMS[e.id];return it&&it.kind==='valuable'&&shopBuys(sid,it)});
+    if(vals.length){const tot=vals.reduce((a,e)=>a+resale(ITEMS[e.id])*(e.qty||1),0);out.push({label:'Sell all valuables',right:cash(tot),hint:'E sell all',pick:()=>shopSellAllValuables(sid),desc:'Sells every valuable they buy. Never gear, consumables or key items.'})}
+    const rows=[...S.inv.map(e=>e.id),...menuParty().flatMap(c=>(S.chars[c].upgrades||[]))];
+    for(const iid of [...new Set(rows)]){const it=ITEMS[iid];if(!shopBuys(sid,it))continue;const n=sellable(iid),have=it.kind==='upgrade'?1:qtyOf(iid);
+      out.push({label:it.name+(have>1?' ×'+have:''),dim:n<1,right:cash(resale(it)),hint:n<1?(equippers(iid).length||it.kind==='upgrade'?'equipped':''):'E sell one   J sell all',
+        pick:()=>shopSell(sid,iid,1),alt:()=>shopSell(sid,iid,n),detail:D=>itemDetail(it,D,who,y=>{mText('They pay '+cash(resale(it))+' each.'+(n<have?' '+(have-n)+' equipped.':''),D.x,y+4,{font:'14px Barlow, sans-serif'});return y+24})})}
+    return out}});
+shopTab({id:'shop_buyback',label:'Buy back',order:3,empty:()=>'Nothing sold here yet.',
+  rows(who){const sid=S.shop.id;return shopState(sid).buyback.map((e,i)=>({label:ITEMS[e.id].name+(e.qty>1?' ×'+e.qty:''),right:cash(e.paid),hint:'E buy back',
+    pick:()=>shopBuyback(sid,i),detail:D=>itemDetail(ITEMS[e.id],D,who,y=>{mText('Buy back for what they paid you: '+cash(e.paid)+'.',D.x,y+4,{font:'14px Barlow, sans-serif'});return y+24})}))}});
 
 function abilityLine(a){const c=a.cost||{},b=[];if(c.sanity)b.push(c.sanity+' Sanity');if(c.mana)b.push(c.mana+' Mana');
   if(a.periodic&&a.periodic.sanity_self_per_s)b.push(Math.abs(a.periodic.sanity_self_per_s)+' Sanity/s');if(a.cooldown_s)b.push(mFmt(a.cooldown_s,1)+' s');return b.join(' · ')}
@@ -5323,12 +5599,12 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
    if(p.dashCd>0){ctx.fillStyle='rgba(159,208,255,.7)';ctx.fillRect(24,49,212*(1-p.dashCd/STAT.dashCd),2)}
-   if(CHARS[HERO].class==='wizard'&&CHARS[HERO].max_mana){const ch=CH();ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle='#e8d27a';ctx.fillRect(24,57,212*ch.mana/CHARS[HERO].max_mana,6)}
+   if(CHARS[HERO].class==='wizard'&&CHARS[HERO].max_mana){const ch=CH();ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle='#e8d27a';ctx.fillRect(24,57,212*ch.mana/maxMana(HERO),6)}
    const sv=sanityShown();if(sv){const ch=CH(),mx_=CHARS[HERO].max_sanity??SAN.max;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,56,232,10);ctx.fillStyle='#2a1f30';ctx.fillRect(24,57,212,6);ctx.fillStyle=ch.bd>0?'#d0603c':'#9a7fd8';ctx.fillRect(24,57,212*ch.sanity/mx_,6)}
    let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';const cy_=sv?70:60;
    for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
    if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,cy_+15);cx_+=w+6}
-   {const tx=S.marks+' marks'+(LEVELS[LEVEL].hudMarksSuffix||'');const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
+   drawItemHud(cy_);{const tx=cash(S.marks)+(LEVELS[LEVEL].hudMarksSuffix||'');const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
   if(banner>0&&!cine){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
   if(!cine){const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
@@ -5482,23 +5758,23 @@ let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;p
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
-  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,ext:S.ext};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
   running=false;const s=Math.round((performance.now()-startTime)/1000);
-  if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Money: ${cash(S.marks)}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   if(LEVELS[LEVEL].end){const end=LEVELS[LEVEL].end;
     document.getElementById('endh').textContent=end.title;
     document.getElementById('endtxt').textContent=end.extra?[end.text,...end.extra.filter(part=>cond(part.if)).map(part=>fmt(part.text))].join(' '):end.text;document.getElementById('end').hidden=false;return}
-  if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
-  const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
+  if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Money: ${cash(S.marks)}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Money: ${cash(S.marks)}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
 // ---------- gamepad (design/rules/gamepad.md). Standard-mapping pads through the browser Gamepad API. The pad feeds the
 // same logical actions as the keyboard (press()), so every system reads keys/pressed as before. A button's action is bound
 // when it goes down and kept until it is released, so a context change while it is held never fires a second action.
 const PAD={on:false,gp:null,mode:'kb',style:'xbox',raw:[],bound:{},held:{},stick:{},dead:.35,rumble:true,id:''};
 const PAD_GLYPH={xbox:['A','B','X','Y','LB','RB','LT','RT','View','Menu'],ps:['✕','○','□','△','L1','R1','L2','R2','Create','Options'],nin:['B','A','Y','X','L','R','ZL','ZR','−','+']};
-const PAD_WORLD={0:'jump',1:'dash',2:'attack',3:'use',4:'switch',6:'board',7:'utility',8:'toggle',9:'inv'}; // 5 (RB) is the Arts modifier
+const PAD_WORLD={0:'jump',1:'dash',2:'attack',3:'use',4:'switch',6:'board',7:'utility',8:'toggle',9:'inv',10:'quick1',11:'quick2'}; // 5 (RB) is the Arts modifier
 const PAD_ARTS={0:'art1',1:'art2',2:'art3',3:'art4',6:'art5',7:'art6'};   // RB held + button
 const PAD_UI={0:'use',1:'inv',2:'attack',3:'jump'};                         // menu and puzzles: A confirm, B back, X alternate
 const PAD_DPAD={12:'up',13:'down',14:'left',15:'right'};
@@ -5547,7 +5823,7 @@ addEventListener('gamepadconnected',e=>{PAD.style=padStyle(e.gamepad.id);if(runn
 addEventListener('gamepaddisconnected',()=>{if(running&&PAD.on)toast={t:2.6,s:'Controller disconnected'}});
 addEventListener('keydown',()=>{PAD.mode='kb'},true);
 addEventListener('pointerdown',()=>{PAD.mode='kb'},true);
-const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
+const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6',KeyR:'quick1',KeyG:'quick2'};
 const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
 function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(!S.utilityModal&&lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
 addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
