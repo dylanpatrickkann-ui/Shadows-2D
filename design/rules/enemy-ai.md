@@ -190,6 +190,11 @@ New move types, conditions or actions are one entry each in `AI_MOVES`, `AI_COND
 matching set in `tools/ai_checks.py` and a line in this doc. Enemy art: `render` picks a placeholder (`figure`,
 `brute`, `orb`, or `drone` for flyers) until a sheet exists; `state`/`anim` names are what a sheet's rows will map to.
 
+## Series bestiary
+The approved enemy roster for all five books is `design/bestiary/BESTIARY.md` (lore rules in its §1). Its
+`enemy_catalog.json` is a planning aid, not a registry. `design/bestiary/README.md` maps each entry to runtime ids,
+modules and art, and lists the engine systems (S01–S19) and the ordered backlog the roster needs.
+
 ## Open (for the author)
 - All example stats and timings are placeholders; there's still no enemy stat curve in `stats.md`.
 - Boss anti-stunlock: `boss_rules` uses resist 0.5 and a 4 s cooldown as a draft answer to the OPEN question in `combat.md`.

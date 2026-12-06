@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Series bestiary (2026-12-06)
+
+- Status: ready (filed; implementation not started).
+- Source: `City_of_Shadows_Bestiary_Claude.zip`, author-approved roster; filed unchanged in `design/bestiary/`.
+- Record: `design/bestiary/README.md` (audit against main 26e6d92, Book One requirements, engine gaps S01–S19, art packages A01–A17, ordered work items B-001…).
+- Next: author decisions D01–D09 (`design/bestiary/open_decisions.csv`), then M1 Foundation (S01 sprite-sheet enemy renderer first).
+- Done when: P1 (Haven slice) entries are implemented or explicitly deferred; later phases tracked from the same files.
+
 ### Opening reel and Study cinematics: author review and remaining art (2026-12-05)
 
 - Status: in_progress (integrated on main; author review pending)

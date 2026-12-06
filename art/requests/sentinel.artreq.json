@@ -1,0 +1,70 @@
+{
+  "_notes": "DRAFT from the 2026-12-06 bestiary integration (art package A03). Rows 4-5 (combat) depend on D06; rows 0-3 are needed either way (patrol, friendly idle, alert). Density >= 4; native size; baton arc and electric VFX on a separate sheet.",
+  "format": "shadows2d.artreq/1",
+  "id": "sentinel",
+  "kind": "enemy",
+  "for": [
+    "sentinel"
+  ],
+  "grid": {
+    "cols": 6,
+    "rows": 6,
+    "cell": 448,
+    "baseline_y": 432,
+    "deliver_px": [
+      2688,
+      2688
+    ]
+  },
+  "background": "transparent (hard alpha 0/255 only), or flat magenta #FF00FF if transparency is unavailable",
+  "facing": "right",
+  "rows": [
+    {
+      "row": 0,
+      "anim": "idle",
+      "frames": 4
+    },
+    {
+      "row": 1,
+      "anim": "friendly_idle",
+      "frames": 4,
+      "_notes": "nod, small wave, scan, at ease"
+    },
+    {
+      "row": 2,
+      "anim": "walk",
+      "frames": 6
+    },
+    {
+      "row": 3,
+      "anim": "alert",
+      "frames": 4,
+      "_notes": "notice, visor flare, raise baton, ready"
+    },
+    {
+      "row": 4,
+      "anim": "baton",
+      "frames": 6,
+      "_notes": "tell, tell, strike, strike-follow, recover, recover"
+    },
+    {
+      "row": 5,
+      "anim": "block_hurt",
+      "frames": 6,
+      "_notes": "block raise, block hold, guard break, hurt, shutdown kneel, defeat"
+    }
+  ],
+  "vfx_sheet": {
+    "id": "sentinel_fx",
+    "items": [
+      "baton electric arc x4",
+      "hit spark x3",
+      "visor flare x2"
+    ]
+  },
+  "style_refs": [
+    "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+    "art/source/haven_vendors_env_2026-12-04/constructs/service_constructs_a.png"
+  ],
+  "prompt": "Side-view 2.5D action RPG sprite sheet. Haven 'Sentinel' domestic security construct: humanoid, about Evan's height, streamlined Art Deco armour plating in clean civic colours, a security insignia on the chest, a single optical visor, an electrified baton. It's restraint-oriented and approachable when not alerted, and plainly a civilian public-safety machine, distinct from Haven's skeletal bronze military soldiers. Match the crisp, detailed illustrated rendering of the approved Evan style reference. 6 columns x 6 rows, one pose per 448 px cell, the same scale in every frame, feet on one baseline at y=432, complete body, generous gaps, facing right. Rows: idle; friendly idle (nod, small wave, scan, at ease); walk cycle; alert (notice, visor flare, raise baton, ready); baton attack (two tell frames, strike, follow-through, two recover); block and damage (block raise, block hold, guard break, hurt, shutdown kneel, defeated). No electric glow, sparks or shadows baked in; no text or labels."
+}
