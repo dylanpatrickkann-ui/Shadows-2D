@@ -1,0 +1,35 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "eldritch_ring",
+ "name": "Eldritch Ring",
+ "kind": "gear",
+ "description": "eldritch damage +15%; Sanity cost +10%",
+ "level": 11,
+ "price": 150,
+ "stack": false,
+ "icon": "icon_ring",
+ "equip": {
+  "slot": "accessory",
+  "who": [
+   "evan",
+   "alex"
+  ],
+  "mods": [
+   {
+    "k": "damage",
+    "v": 15.0,
+    "scope": "any",
+    "dtype": "eldritch"
+   },
+   {
+    "k": "cost",
+    "v": 10.0,
+    "resource": "sanity"
+   }
+  ]
+ },
+ "provisional": [
+  "price"
+ ]
+}

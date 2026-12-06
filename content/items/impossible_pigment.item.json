@@ -1,0 +1,37 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "impossible_pigment",
+ "name": "Impossible Pigment",
+ "kind": "upgrade",
+ "description": "Base Attack +12; sketch damage +25% while Lucid",
+ "level": 20,
+ "price": 800,
+ "stack": false,
+ "icon": "icon_drawing_materials",
+ "starter": false,
+ "equip": {
+  "slot": "upgrade",
+  "who": [
+   "evan"
+  ],
+  "stats": {
+   "attack": 12
+  },
+  "mods": [
+   {
+    "k": "damage",
+    "v": 25.0,
+    "tags": [
+     "sketch"
+    ],
+    "when": {
+     "sanity_state": "lucid"
+    }
+   }
+  ]
+ },
+ "provisional": [
+  "price"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "prepared_meal",
+ "name": "Prepared Meal",
+ "kind": "consumable",
+ "description": "+15% max HP for 5 minutes of active play.",
+ "price": 12,
+ "stack": true,
+ "icon": "icon_meal",
+ "use": {
+  "buff": {
+   "id": "prepared_meal",
+   "duration_s": 300,
+   "mods": [
+    {
+     "k": "max_hp",
+     "v": 15
+    }
+   ]
+  }
+ }
+}

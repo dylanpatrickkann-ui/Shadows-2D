@@ -1,0 +1,25 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "arcane_elixir",
+ "name": "Arcane Elixir",
+ "kind": "consumable",
+ "description": "+20% magical damage for 30 seconds.",
+ "price": 30,
+ "stack": true,
+ "icon": "icon_elixir",
+ "use": {
+  "buff": {
+   "id": "arcane_elixir",
+   "duration_s": 30,
+   "mods": [
+    {
+     "k": "damage",
+     "v": 20,
+     "scope": "any",
+     "dtype": "magical"
+    }
+   ]
+  }
+ }
+}

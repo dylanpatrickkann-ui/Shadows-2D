@@ -1,0 +1,45 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "the_world_is_a_lie",
+ "name": "The World Is a Lie",
+ "kind": "upgrade",
+ "description": "Eldritch damage +20%; shadow Art cooldowns -15%; shadow Sanity cost +20%",
+ "level": 20,
+ "price": 800,
+ "stack": false,
+ "icon": "icon_sticker",
+ "starter": false,
+ "equip": {
+  "slot": "upgrade",
+  "who": [
+   "alex"
+  ],
+  "mods": [
+   {
+    "k": "damage",
+    "v": 20.0,
+    "scope": "any",
+    "dtype": "eldritch"
+   },
+   {
+    "k": "cooldown",
+    "v": -15.0,
+    "tags": [
+     "shadow"
+    ]
+   },
+   {
+    "k": "cost",
+    "v": 20.0,
+    "resource": "sanity",
+    "tags": [
+     "shadow"
+    ]
+   }
+  ]
+ },
+ "provisional": [
+  "price"
+ ]
+}

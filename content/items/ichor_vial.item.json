@@ -1,13 +1,14 @@
 {
-  "id": "ichor_vial",
-  "name": "Ichor vial",
-  "kind": "consumable",
-  "description": "Quickly restores Sanity.",
-  "price_marks": 20,
-  "effect": {
-    "sanity": "TODO: amount"
-  },
-  "usable": false,
-  "icon": "item_ichor_vial",
-  "_notes": "Id is a guess used by prologue_rooftop_evan; narration says 'small bag', inventory says 'vial'."
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master. Id first used by prologue_rooftop_evan (narration says 'small bag', inventory says 'vial').",
+ "format": "shadows2d.item/3",
+ "id": "ichor_vial",
+ "name": "Ichor vial",
+ "kind": "consumable",
+ "description": "Quickly restores 50 Sanity.",
+ "price": 20,
+ "stack": true,
+ "icon": "item_ichor_vial",
+ "use": {
+  "sanity": 50
+ }
 }

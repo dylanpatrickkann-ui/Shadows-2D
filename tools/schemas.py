@@ -124,13 +124,46 @@ AMMO = obj(["magazine", "reserve", "reload_s"],
            {"magazine": {"type": ["integer", "null"], "minimum": 1},
             "reserve": {"type": ["integer", "null"], "minimum": 0},
             "reload_s": NUM}, extra=False)
+# Item modifiers (shadows2d.item/3, design/rules/book-one-item-system.md): percentages of one key add, then scale once.
+MOD_KEYS = ["max_hp", "max_mana", "damage", "cost", "cooldown", "cast_time", "duration", "construct_duration", "construct_durability",
+            "reflect_damage", "move_speed", "dash_distance", "dash_cooldown", "dash_invuln", "attack_speed", "sanity_regen",
+            "mana_regen", "devour_heal", "heal_items", "ichor_items", "external_sanity_loss", "damage_taken", "knockback_taken",
+            "impair_duration"]
+ITEM_MOD = obj(["k"], {"k": {"enum": MOD_KEYS}, "v": NUM, "add": NUM, "tags": IDS, "abilities": IDS, "tree": ID, "group": ID,
+                       "scope": {"enum": ["art", "basic", "projectile", "any"]}, "dtype": ID, "resource": {"enum": ["sanity", "mana"]},
+                       "aoe": {"type": "boolean"}, "offensive": {"type": "boolean"}, "requires_mod": ID, "uncapped": {"type": "boolean"},
+                       "when": obj([], {"sanity_below": NUM, "sanity_state": ID}, extra=False)}, extra=False)
+BUFF = obj(["id", "duration_s", "mods"], {"id": ID, "duration_s": {"type": "number", "exclusiveMinimum": 0},
+                                          "mods": {"type": "array", "items": ITEM_MOD}, "then": {"type": "object"}}, extra=False)
+ITEM_USE = obj([], {"heal_pct": NUM, "over_s": NUM, "interrupt_on_damage": {"type": "boolean"}, "sanity": NUM, "mana_pct": NUM,
+                    "buff": BUFF, "cure": IDS, "who": IDS,
+                    "grenade": obj(["type", "range_tiles", "radius_tiles"], {"type": {"enum": ["fragmentation", "smoke", "aether"]}}),
+                    }, extra=False)
 ITEM = {**obj(["id", "name", "kind", "description"],
-              {"id": ID, "name": {"type": "string"}, "kind": {"enum": ["consumable", "key", "weapon", "gear", "material"]},
+              {"format": {"enum": ["shadows2d.item/3"]}, "id": ID, "name": {"type": "string"},
+               "kind": {"enum": ["consumable", "key", "weapon", "gear", "material", "upgrade", "valuable", "personal"]},
                "ammo": AMMO, "damage": NUM, "scaling": {"enum": ["strength", "dexterity"]},
-               # menu Equipment tab: slot id from rules.equipment.slots; stats = attribute keys, "attack", "armor"
-               "equip": obj(["slot"], {"slot": ID, "who": IDS, "stats": {"type": "object", "additionalProperties": NUM}}, extra=False)}),
+               "level": {"type": "integer", "minimum": 1, "maximum": 50}, "price": {"type": "number", "minimum": 0},
+               "price_marks": {"type": ["number", "string"]}, "sell": {"type": "number", "minimum": 0}, "stack": {"type": "boolean"},
+               "origin": {"enum": ["haven", "empire", "eldritch", "precursor"]}, "who": IDS, "starter": {"type": "boolean"},
+               "provisional": {"type": "array", "items": {"type": "string"}}, "use": ITEM_USE,
+               # menu Equipment tab: slot = rules.equipment slot type; stats = attribute keys, "attack", "armor"; mods = ITEM_MOD
+               "equip": obj(["slot"], {"slot": ID, "who": IDS, "stats": {"type": "object", "additionalProperties": NUM},
+                                       "mods": {"type": "array", "items": ITEM_MOD}}, extra=False)}),
         "allOf": [{"if": {"properties": {"kind": {"const": "weapon"}}},
                    "then": {"required": ["ammo", "scaling"]}}]}
+
+# content/shops/*.shop.json (design/rules/book-one-item-system.md "Shops")
+SHOP = obj(["format", "id", "name", "merchant", "stock"], {
+    "format": {"const": "shadows2d.shop/1"}, "id": ID, "name": {"type": "string"}, "merchant": ID,
+    "region": {"enum": ["haven", "empire"]}, "test": {"type": "boolean"},
+    "stock": {"type": "array", "items": obj(["item"], {"item": ID, "qty": {"type": "integer", "minimum": 1}, "price": NUM,
+                                                       "if": {"type": "object"}}, extra=False)},
+    "buys": obj([], {"kinds": {"type": "array", "items": ID}, "valuable_origins": IDS}, extra=False)})
+
+# content/rules/book_one_items.economy.json
+ECONOMY = obj(["format", "id", "currency", "personal", "slot_accepts", "modifiers", "consumables", "merchants", "loot"], {
+    "format": {"const": "shadows2d.economy/1"}, "id": ID, "status": STATUS})
 
 # rooms[].camera in level files when it is an object (design/rules/camera-and-interior-scale.md). The legacy
 # strings "follow"/"fixed" stay valid and change nothing. Coordinates are room-local JSON px like everything else.
@@ -354,7 +387,9 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "class": ("shadows2d.class/1", CLASS),
     "campaign": ("shadows2d.campaign/1", CAMPAIGN),
     "rules": ("shadows2d.rules/1", RULES),
-    "item": ("shadows2d.item/2", ITEM),
+    "item": ("shadows2d.item/3", ITEM),
+    "shop": ("shadows2d.shop/1", SHOP),
+    "economy": ("shadows2d.economy/1", ECONOMY),
     "lockpick": ("shadows2d.lockpick/1", LOCKPICK),
     "room_observer": ("shadows2d.room_observer/1", ROOM_OBSERVER),
     "room_hero_seating": ("shadows2d.room_hero_seating/1", ROOM_HERO_SEATING),

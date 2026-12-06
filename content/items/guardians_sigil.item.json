@@ -1,0 +1,34 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "guardians_sigil",
+ "name": "Guardian's Sigil",
+ "kind": "gear",
+ "description": "Vigor +5; Resilience +5; incoming damage -10% while Lucid",
+ "level": 16,
+ "price": 350,
+ "stack": false,
+ "icon": "icon_talisman",
+ "equip": {
+  "slot": "accessory",
+  "who": [
+   "evan"
+  ],
+  "stats": {
+   "vigor": 5,
+   "resilience": 5
+  },
+  "mods": [
+   {
+    "k": "damage_taken",
+    "v": -10.0,
+    "when": {
+     "sanity_state": "lucid"
+    }
+   }
+  ]
+ },
+ "provisional": [
+  "price"
+ ]
+}

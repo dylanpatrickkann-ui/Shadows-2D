@@ -1,12 +1,14 @@
 {
-  "id": "ichor_half_vial",
-  "name": "Ichor (half vial)",
-  "kind": "consumable",
-  "description": "Quickly restores some Sanity.",
-  "price_marks": 12,
-  "effect": {
-    "sanity": "TODO: amount"
-  },
-  "usable": false,
-  "icon": "item_ichor_half_vial"
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master. Legacy id ichor_half (an early Level 3 draft) resolves here through the economy file's aliases.",
+ "format": "shadows2d.item/3",
+ "id": "ichor_half_vial",
+ "name": "Ichor (half vial)",
+ "kind": "consumable",
+ "description": "Quickly restores 25 Sanity.",
+ "price": 12,
+ "stack": true,
+ "icon": "item_ichor_half_vial",
+ "use": {
+  "sanity": 25
+ }
 }

@@ -1,0 +1,24 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "clarity_elixir",
+ "name": "Clarity Elixir",
+ "kind": "consumable",
+ "description": "Spells cost 25% less Mana for 30 seconds.",
+ "price": 35,
+ "stack": true,
+ "icon": "icon_elixir",
+ "use": {
+  "buff": {
+   "id": "clarity_elixir",
+   "duration_s": 30,
+   "mods": [
+    {
+     "k": "cost",
+     "v": -25,
+     "resource": "mana"
+    }
+   ]
+  }
+ }
+}

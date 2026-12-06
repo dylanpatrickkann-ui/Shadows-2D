@@ -70,13 +70,16 @@
   "equipment": {
     "status": "draft",
     "slots": [
-      {"id": "weapon", "name": "Weapon"},
+      {"id": "upgrade", "name": "Signature upgrade"},
       {"id": "body", "name": "Body"},
-      {"id": "charm", "name": "Charm"}
+      {"id": "hands", "name": "Hands"},
+      {"id": "feet", "name": "Feet"},
+      {"id": "accessory_1", "name": "Accessory 1"},
+      {"id": "accessory_2", "name": "Accessory 2"}
     ],
     "edit_out_of_combat_only": true,
-    "open_values": ["slots", "edit_out_of_combat_only"],
-    "_notes": "Menu Equipment tab (design/rules/menu.md). Slot list and the combat lock are placeholders. Gear bonuses come from items[].equip.stats: attribute keys (strength..resilience) add to that attribute, 'attack' adds to Base Attack (the stats.md 'weapon' term), 'armor' to Armor (the 'gear' term)."
+    "open_values": ["edit_out_of_combat_only"],
+    "_notes": "Slot layout approved by the author 2026-12-06 (design/rules/book-one-items-equipment.md): a fixed personal item shown above six configurable slots; it supersedes the provisional weapon/body/charm layout. Which item types fit each slot: content/rules/book_one_items.economy.json slot_accepts. Gear bonuses: items[].equip.stats (attributes, 'attack' = Base Attack, 'armor') and items[].equip.mods (percentages; design/rules/book-one-item-system.md). The combat lock is still a placeholder."
   },
 
   "basic_combo": {

@@ -104,7 +104,23 @@ CASES = [
     ("AI: unknown wave condition", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][1].__setitem__("when", {"enemies_lte": 1}), "unknown encounter condition"),
     ("AI: patch on a legacy enemy", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][0]["spawns"].append({"enemy_type": "construct_drone", "pos": {"x": 600, "y": 260}, "boss": True}), "need an enemy with an \"ai\" block"),
     ("AI: bad spawn patch target", AIL, lambda d: d["rooms"][0]["encounters"][0]["waves"][0]["spawns"][1]["ai"]["add_reactions"][0]["do"].__setitem__(1, {"goto": "run_away"}), "unknown state 'run_away'"),
+    # Book One item system (tools/item_checks.py, schemas item/3, shop/1, economy/1)
+    ("gear for an unknown character", "content/items/athletic_jacket.item.json", lambda d: d["equip"]["who"].append("nobody"), "unknown character 'nobody'"),
+    ("upgrade shared by two leads", "content/items/drafting_pencils.item.json", lambda d: d["equip"]["who"].append("alex"), "exactly one lead"),
+    ("modifier names an unknown Art", "content/items/architectural_drawing_set.item.json", lambda d: d["equip"]["mods"][0]["abilities"].append("no_such_art"), "unknown ability 'no_such_art'"),
+    ("unknown modifier key", "content/items/copper_ring.item.json", lambda d: d["equip"].__setitem__("mods", [{"k": "luck", "v": 5}]), "item/3"),
+    ("equipment without a level", "content/items/copper_ring.item.json", lambda d: d.pop("level"), "needs a level requirement"),
+    ("valuable without its sale price", "content/items/scrap_metal.item.json", lambda d: d.pop("sell"), "approved sale price"),
+    ("shop sells an unknown item", "content/shops/test_pharmacy.shop.json", lambda d: d["stock"].append({"item": "missing"}), "unknown item 'missing'"),
+    ("shop sells a key item", "content/shops/test_pharmacy.shop.json", lambda d: d["stock"].append({"item": "staff_pass"}), "can't be sold by a merchant"),
+    ("loot drops an unknown item", "content/rules/book_one_items.economy.json", lambda d: d["loot"]["profiles"]["small_drone"]["drops"].append({"item": "missing", "chance": 0.5}), "unknown item 'missing'"),
+    ("loot chance above 1", "content/rules/book_one_items.economy.json", lambda d: d["loot"]["profiles"]["small_drone"]["drops"][0].__setitem__("chance", 1.5), "chance must be"),
+    ("loot for an unknown enemy", "content/rules/book_one_items.economy.json", lambda d: d["loot"]["enemies"].__setitem__("no_such_enemy", {"profile": "small_drone"}), "unknown enemy 'no_such_enemy'"),
+    ("alias shadows a real item", "content/rules/book_one_items.economy.json", lambda d: d["aliases"].__setitem__("bandages", "medical_kit"), "also a real item id"),
+    ("open_shop to an unknown shop", LUT, lambda d: d["rooms"][0].setdefault("triggers", []).append({"id": "probe_shop", "area": {"x": 0, "y": 200, "w": 10, "h": 10}, "effects": [{"open_shop": "no_such_shop"}]}), "unknown shop 'no_such_shop'"),
 ]
+
+
 
 
 def run(tmp):

@@ -1,0 +1,26 @@
+{
+ "_notes": "GENERATED from design/rules/book-one-items-equipment.md by tools/book_one_items.py, then the runtime master.",
+ "format": "shadows2d.item/3",
+ "id": "fragmentation_grenade",
+ "name": "Fragmentation Grenade",
+ "kind": "consumable",
+ "description": "Thrown. Physical damage in an area.",
+ "price": 20,
+ "stack": true,
+ "icon": "icon_grenade",
+ "use": {
+  "grenade": {
+   "type": "fragmentation",
+   "range_tiles": 4,
+   "radius_tiles": 1.5,
+   "delay_s": 0.6,
+   "multiplier": 1.6,
+   "damage_type": "physical",
+   "stagger_s": 0.4,
+   "knockback": 140
+  }
+ },
+ "provisional": [
+  "use.grenade"
+ ]
+}

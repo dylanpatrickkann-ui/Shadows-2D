@@ -1,0 +1,792 @@
+{
+ "format": "shadows2d.economy/1",
+ "id": "book_one_items",
+ "status": "draft",
+ "_notes": "Book One item system runtime rules (design/rules/book-one-item-system-handoff.md). Item records live in content/items; shops in content/shops. Values tagged provisional are prototype defaults for testing, not author approval: see design/rules/book-one-item-system.md.",
+ "currency": {
+  "symbol": "$",
+  "name": "Dollars",
+  "_notes": "Displayed everywhere. Stored in the legacy 'marks' fields (S.marks, add_marks, marks_gte, price_marks) so old levels and saves keep working unchanged."
+ },
+ "aliases": {
+  "ichor_half": "ichor_half_vial"
+ },
+ "personal": {
+  "evan": "personal_evan_sketchpad",
+  "alex": "personal_alex_skateboard",
+  "sophetia": "personal_sophetia_sun_ring"
+ },
+ "slot_accepts": {
+  "upgrade": "upgrade",
+  "body": "body",
+  "hands": "hands",
+  "feet": "feet",
+  "accessory_1": "accessory",
+  "accessory_2": "accessory"
+ },
+ "legacy_slots": {
+  "weapon": null,
+  "body": "body",
+  "charm": "accessory_1"
+ },
+ "modifiers": {
+  "status": "provisional",
+  "stacking": "Percentages of the same key add, then multiply the base once (1 + sum). Different keys multiply. Item buffs count like gear while they last.",
+  "caps": {
+   "cooldown": -0.5,
+   "cost": -0.5,
+   "cast_time": -0.5,
+   "damage_taken": -0.6,
+   "knockback_taken": -0.9,
+   "external_sanity_loss": -0.6,
+   "impair_duration": -0.6,
+   "dash_cooldown": -0.5
+  },
+  "groups": {
+   "heavy_shadow": {
+    "abilities": [
+     "evan_shadow_cleave"
+    ],
+    "_notes": "Provisional: which Arts count as 'heavy shadow Arts' is not defined by the design."
+   }
+  },
+  "aoe": {
+   "deliveries": [
+    "zone",
+    "field",
+    "prism"
+   ],
+   "shapes": [
+    "radius",
+    "arc"
+   ],
+   "_notes": "Provisional classification of area-of-effect spells."
+  },
+  "magical_damage_types": [
+   "eldritch",
+   "light",
+   "spell"
+  ],
+  "no_hook_yet": [
+   "impair_duration"
+  ],
+  "_notes": "Move speed, dash and attack-speed bonuses respect the stats.md caps, except buffs marked uncapped (elixirs, energy drink)."
+ },
+ "consumables": {
+  "status": "provisional",
+  "quick_slots": 2,
+  "use_time_s": 0.4,
+  "shared_cooldown_s": 1.0,
+  "edit_quick_slots_out_of_combat_only": true,
+  "menu_use_out_of_combat_only": true,
+  "_notes": "Use time and shared cooldown are prototype defaults. Buffs tick only in active play (not in menus, dialogue, cinematics or puzzles). The same buff refreshes; different buffs coexist."
+ },
+ "merchants": {
+  "resale_fraction": 0.5,
+  "buyback": "paid_price",
+  "sell_all_kinds": [
+   "valuable"
+  ],
+  "unsellable_kinds": [
+   "key",
+   "personal"
+  ]
+ },
+ "loot": {
+  "status": "draft",
+  "_notes": "design/rules/book-one-enemy-loot.md. Independent rolls, one unit unless qty, inclusive cash ranges. Rolls are seeded per save and claim, so reloading never rerolls.",
+  "excluded": [
+   "summoned",
+   "illusion",
+   "hallucination"
+  ],
+  "profiles": {
+   "small_drone": {
+    "region": "haven",
+    "levels": [
+     1,
+     5
+    ],
+    "drops": [
+     {
+      "item": "scrap_metal",
+      "chance": 0.6
+     },
+     {
+      "item": "electronic_components",
+      "chance": 0.25
+     },
+     {
+      "item": "copper_wiring",
+      "chance": 0.1
+     }
+    ]
+   },
+   "security_construct": {
+    "region": "haven",
+    "levels": [
+     3,
+     8
+    ],
+    "drops": [
+     {
+      "item": "scrap_metal",
+      "chance": 0.7
+     },
+     {
+      "item": "electronic_components",
+      "chance": 0.35
+     },
+     {
+      "item": "power_cell",
+      "chance": 0.15
+     },
+     {
+      "item": "magitek_components",
+      "chance": 0.05
+     }
+    ]
+   },
+   "mechanical_soldier": {
+    "region": "haven",
+    "levels": [
+     6,
+     12
+    ],
+    "drops": [
+     {
+      "item": "electronic_components",
+      "chance": 0.6
+     },
+     {
+      "item": "magitek_components",
+      "chance": 0.3
+     },
+     {
+      "item": "power_cell",
+      "chance": 0.2
+     },
+     {
+      "item": "elemental_core",
+      "chance": 0.05
+     }
+    ]
+   },
+   "advanced_military_construct": {
+    "region": "haven",
+    "levels": [
+     10,
+     16
+    ],
+    "drops": [
+     {
+      "item": "magitek_components",
+      "chance": 0.75
+     },
+     {
+      "item": "power_cell",
+      "chance": 0.4
+     },
+     {
+      "item": "elemental_core",
+      "chance": 0.2
+     },
+     {
+      "item": "military_processor",
+      "chance": 0.05
+     }
+    ]
+   },
+   "haven_soldier": {
+    "region": "haven",
+    "levels": [
+     5,
+     15
+    ],
+    "drops": [
+     {
+      "cash": [
+       5,
+       20
+      ],
+      "chance": 0.5
+     },
+     {
+      "item": "bandages",
+      "chance": 0.15
+     },
+     {
+      "item": "medical_kit",
+      "chance": 0.1
+     },
+     {
+      "grenade": [
+       "fragmentation_grenade",
+       "smoke_grenade"
+      ],
+      "chance": 0.05
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "appropriate military gear: pool open"
+      },
+      "chance": 0.03
+     }
+    ]
+   },
+   "hostile_haven_warlock": {
+    "region": "haven",
+    "levels": [
+     7,
+     18
+    ],
+    "drops": [
+     {
+      "item": "ichor_half_vial",
+      "chance": 0.5
+     },
+     {
+      "item": "ichor_vial",
+      "chance": 0.25
+     },
+     {
+      "item": "refined_ichor",
+      "chance": 0.05
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "appropriate warlock accessory: pool open"
+      },
+      "chance": 0.05
+     }
+    ]
+   },
+   "bandit_mercenary": {
+    "region": "empire",
+    "levels": [
+     3,
+     12
+    ],
+    "drops": [
+     {
+      "cash": [
+       5,
+       15
+      ],
+      "chance": 0.65
+     },
+     {
+      "item": "bandages",
+      "chance": 0.2
+     },
+     {
+      "item": "silver_trinket",
+      "chance": 0.1
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "compatible ordinary gear: pool open"
+      },
+      "chance": 0.03
+     }
+    ]
+   },
+   "imperial_soldier": {
+    "region": "empire",
+    "levels": [
+     5,
+     14
+    ],
+    "drops": [
+     {
+      "cash": [
+       8,
+       20
+      ],
+      "chance": 0.5
+     },
+     {
+      "item": "bandages",
+      "chance": 0.2
+     },
+     {
+      "item": "healing_draught",
+      "chance": 0.1
+     },
+     {
+      "item": "silver_trinket",
+      "chance": 0.1
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "military/travel gear: pool open"
+      },
+      "chance": 0.04
+     }
+    ]
+   },
+   "imperial_chainer": {
+    "region": "empire",
+    "levels": [
+     7,
+     16
+    ],
+    "drops": [
+     {
+      "cash": [
+       10,
+       25
+      ],
+      "chance": 0.5
+     },
+     {
+      "item": "healing_draught",
+      "chance": 0.15
+     },
+     {
+      "item": "enchanted_crystal",
+      "chance": 0.08
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "protective gear: pool open"
+      },
+      "chance": 0.05
+     }
+    ]
+   },
+   "battle_mage": {
+    "region": "empire",
+    "levels": [
+     6,
+     18
+    ],
+    "drops": [
+     {
+      "cash": [
+       10,
+       25
+      ],
+      "chance": 0.5
+     },
+     {
+      "item": "lesser_mana_draught",
+      "chance": 0.3
+     },
+     {
+      "item": "greater_mana_draught",
+      "chance": 0.1
+     },
+     {
+      "item": "enchanted_crystal",
+      "chance": 0.15
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "magical gear/rune: pool open"
+      },
+      "chance": 0.05
+     }
+    ]
+   },
+   "imperial_commander": {
+    "region": "empire",
+    "levels": [
+     10,
+     18
+    ],
+    "drops": [
+     {
+      "cash": [
+       25,
+       50
+      ],
+      "chance": 1.0
+     },
+     {
+      "item": "gold_trinket",
+      "chance": 0.3
+     },
+     {
+      "item": "healing_draught",
+      "chance": 0.25
+     },
+     {
+      "gear": {
+       "pool": [],
+       "note": "appropriate equipment: pool open"
+      },
+      "chance": 0.15
+     }
+    ]
+   },
+   "wildlife": {
+    "region": "empire",
+    "levels": [
+     3,
+     10
+    ],
+    "drops": [
+     {
+      "item": "animal_hide",
+      "chance": 0.65
+     },
+     {
+      "item": "animal_fang",
+      "chance": 0.25
+     }
+    ],
+    "_notes": "Animal Fang only where anatomically appropriate: an enemy mapping can drop it with 'omit'."
+   },
+   "magickal_monster": {
+    "region": "empire",
+    "levels": [
+     6,
+     16
+    ],
+    "drops": [
+     {
+      "item": "monster_claw",
+      "chance": 0.6
+     },
+     {
+      "item": "monster_carapace",
+      "chance": 0.35
+     },
+     {
+      "item": "enchanted_crystal",
+      "chance": 0.1
+     }
+    ],
+    "_notes": "Anatomy override per enemy mapping ('omit')."
+   },
+   "minor_mist_horror": {
+    "region": "eldritch",
+    "levels": [
+     5,
+     12
+    ],
+    "drops": [
+     {
+      "item": "shadow_residue",
+      "chance": 0.7
+     },
+     {
+      "item": "eldritch_fang",
+      "chance": 0.15
+     },
+     {
+      "item": "unreal_flesh",
+      "chance": 0.1
+     }
+    ]
+   },
+   "greater_mist_horror": {
+    "region": "eldritch",
+    "levels": [
+     10,
+     18
+    ],
+    "drops": [
+     {
+      "item": "shadow_residue",
+      "chance": 0.8,
+      "qty": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "eldritch_fang",
+      "chance": 0.4
+     },
+     {
+      "item": "unreal_flesh",
+      "chance": 0.3
+     },
+     {
+      "item": "crystallized_ichor",
+      "chance": 0.1
+     },
+     {
+      "item": "impossible_fragment",
+      "chance": 0.03
+     }
+    ]
+   },
+   "elite_horror": {
+    "region": "eldritch",
+    "levels": [
+     14,
+     20
+    ],
+    "drops": [
+     {
+      "item": "unreal_flesh",
+      "chance": 1.0
+     },
+     {
+      "item": "eldritch_fang",
+      "chance": 0.7
+     },
+     {
+      "item": "crystallized_ichor",
+      "chance": 0.35
+     },
+     {
+      "item": "impossible_fragment",
+      "chance": 0.15
+     }
+    ]
+   },
+   "precursor_sentinel": {
+    "region": "precursor",
+    "levels": [
+     15,
+     20
+    ],
+    "drops": [
+     {
+      "item": "ancient_alloy",
+      "chance": 0.7
+     },
+     {
+      "item": "precursor_circuitry",
+      "chance": 0.45
+     },
+     {
+      "item": "ancient_data_crystal",
+      "chance": 0.15
+     },
+     {
+      "item": "precursor_relic",
+      "chance": 0.05
+     }
+    ]
+   },
+   "heavy_precursor_guardian": {
+    "region": "precursor",
+    "levels": [
+     17,
+     20
+    ],
+    "drops": [
+     {
+      "item": "ancient_alloy",
+      "chance": 1.0,
+      "qty": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "precursor_circuitry",
+      "chance": 0.7
+     },
+     {
+      "item": "ancient_data_crystal",
+      "chance": 0.35
+     },
+     {
+      "item": "precursor_relic",
+      "chance": 0.15
+     },
+     {
+      "item": "intact_precursor_core",
+      "chance": 0.05
+     }
+    ]
+   }
+  },
+  "enemies": {
+   "construct_drone": {
+    "profile": "small_drone",
+    "levels": [
+     "level1_errand"
+    ],
+    "_notes": "Only in real campaign encounters; test fixtures get no loot."
+   }
+  },
+  "rewards": {
+   "b01_haven_security_construct": {
+    "grants": [
+     {
+      "item": "elemental_core",
+      "qty": 1
+     },
+     {
+      "item": "magitek_components",
+      "qty": 2
+     }
+    ],
+    "note": "Award automatically before the transition."
+   },
+   "b02_tulio": {
+    "grants": [],
+    "note": "No physical loot; story progression only."
+   },
+   "b09_gareth": {
+    "grants": [
+     {
+      "item": "ichor_vial",
+      "qty": 2
+     },
+     {
+      "item": "refined_ichor",
+      "qty": 1
+     },
+     {
+      "cash": 40
+     }
+    ],
+    "note": "Supplies recovered after the raid, if that fits the final resolution."
+   },
+   "b10_bandit_group": {
+    "grants": [
+     {
+      "cash": 50
+     },
+     {
+      "item": "silver_trinket",
+      "qty": 2
+     }
+    ],
+    "note": "Recovered bandit supplies after the encounter, if the scene permits; no celebratory drop during Alex's distress."
+   },
+   "b07_four_armed_serpent": {
+    "grants": [
+     {
+      "item": "eldritch_fang",
+      "qty": 2
+     },
+     {
+      "item": "unreal_flesh",
+      "qty": 2
+     },
+     {
+      "item": "crystallized_ichor",
+      "qty": 1
+     }
+    ]
+   },
+   "b08_father_emilio": {
+    "grants": [
+     {
+      "cash": 50
+     },
+     {
+      "item": "enchanted_crystal",
+      "qty": 1
+     }
+    ],
+    "note": "Authored area cache only if compatible with the final outcome; never strip personal possessions. (Father Emilio was removed from the adaptation; kept only because the loot draft lists it.)"
+   },
+   "b12_warhawk": {
+    "grants": [
+     {
+      "item": "military_processor",
+      "qty": 2
+     },
+     {
+      "item": "elemental_core",
+      "qty": 2
+     },
+     {
+      "item": "experimental_magitek_core",
+      "qty": 1
+     }
+    ]
+   },
+   "b03_rainoc_kantsville": {
+    "grants": [],
+    "note": "No ordinary loot; scripted loss."
+   },
+   "b04_rainoc_rematch": {
+    "grants": [
+     {
+      "item": "refined_ichor",
+      "qty": 2
+     },
+     {
+      "item": "greater_mana_draught",
+      "qty": 2
+     }
+    ],
+    "note": "Nearby recovery cache, only if pacing allows; no personal loot."
+   },
+   "b05_alex": {
+    "grants": [],
+    "note": "No ordinary loot; story resolution."
+   },
+   "b06_yarth": {
+    "grants": [],
+    "note": "No ordinary loot; ending."
+   },
+   "b11_giant_spider_baby": {
+    "grants": [
+     {
+      "item": "unreal_flesh",
+      "qty": 2
+     },
+     {
+      "item": "eldritch_fang",
+      "qty": 2
+     },
+     {
+      "item": "impossible_fragment",
+      "qty": 1
+     }
+    ],
+    "optional": true
+   },
+   "b13_remereux": {
+    "grants": [
+     {
+      "item": "enchanted_crystal",
+      "qty": 2
+     },
+     {
+      "item": "architectural_drawing_set",
+      "qty": 1
+     }
+    ],
+    "optional": true,
+    "note": "From tower supplies if included; Veraken keeps his bracelet."
+   },
+   "b14_sir_goff": {
+    "grants": [
+     {
+      "item": "ring_of_protection",
+      "qty": 1
+     },
+     {
+      "item": "gold_trinket",
+      "qty": 2
+     }
+    ],
+    "optional": true
+   }
+  }
+ },
+ "icons": {
+  "_notes": "Generic inventory icon types (one per recognizable item type) -> an existing approved frame. Types not listed have no art yet and show a temporary placeholder; tools/item_icon_report.py lists them for generation.",
+  "icon_bandages": "hvi_gauze_roll",
+  "icon_medical_kit": "hvi_first_aid_kit_closed",
+  "icon_coffee": "hvi_takeaway_coffee",
+  "icon_energy_drink": "hvi_soft_drink_can",
+  "icon_snack": "hvi_snack_bag",
+  "icon_meal": "hvi_wrapped_sandwich",
+  "icon_medicine_bottle": "hvi_medicine_bottle",
+  "icon_ichor_vial": "item_ichor_vial",
+  "icon_ichor_half_vial": "item_ichor_half_vial",
+  "icon_sketchpad": "hvi_evan_sketchpad_closed",
+  "icon_drawing_materials": "hvi_evan_drawing_tools",
+  "icon_wristband": "hvi_wristband_navy"
+ }
+}
