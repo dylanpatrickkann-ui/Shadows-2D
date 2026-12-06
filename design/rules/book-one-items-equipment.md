@@ -176,3 +176,37 @@ Approved art direction: five generic inventory-only sprites (sneakers, skate sho
 | 18 | Archmage's Seal | Sophetia | Resilience +8; Mana cost -15% | talisman |
 
 Approved art direction: nine reusable inventory-only sprites (ring, necklace, wristband, bracelet, gemstone, magitek device, talisman, fang necklace, wristwatch). Individual mappings are implementation suggestions. No character art changes. This completes 105 approved Book One equipment definitions in design; runtime implementation and art generation remain pending.
+
+## Miscellaneous loot and valuables — approved December 6, 2026
+26 stackable items, no weight limit, level requirement or character restriction. No direct combat function; sell to appropriate merchants at listed standard sale prices. Provide Sell All Valuables (never sell gear, consumables or quest items through that action). No full crafting system in Book One. Enemies drop thematically appropriate materials rather than universal cash; bandits may carry cash and stolen jewelry.
+
+| Origin | Item | Sale price ($) | Generic icon type |
+|---|---|---:|---|
+| Haven | Scrap Metal | 2 | scrap metal |
+| Haven | Electronic Components | 5 | circuitry |
+| Haven | Copper Wiring | 6 | wiring |
+| Haven | Magitek Components | 15 | circuitry |
+| Haven | Power Cell | 20 | power cell |
+| Haven | Elemental Core | 40 | mechanical core |
+| Haven | Military Processor | 60 | circuitry |
+| Haven | Experimental Magitek Core | 100 | mechanical core |
+| Empire | Animal Hide | 4 | hide |
+| Empire | Animal Fang | 6 | fang |
+| Empire | Monster Claw | 12 | claw |
+| Empire | Monster Carapace | 18 | carapace |
+| Empire | Silver Trinket | 20 | jewelry |
+| Empire | Gold Trinket | 40 | jewelry |
+| Empire | Uncut Gemstone | 50 | crystal |
+| Empire | Enchanted Crystal | 75 | crystal |
+| Eldritch | Shadow Residue | 10 | crystal |
+| Eldritch | Eldritch Fang | 25 | fang |
+| Eldritch | Unreal Flesh | 35 | hide |
+| Eldritch | Crystallized Ichor | 50 | crystal |
+| Eldritch | Impossible Fragment | 100 | ancient relic |
+| Precursor | Ancient Alloy | 35 | scrap metal |
+| Precursor | Precursor Circuitry | 60 | circuitry |
+| Precursor | Ancient Data Crystal | 100 | crystal |
+| Precursor | Precursor Relic | 150 | ancient relic |
+| Precursor | Intact Precursor Core | 250 | mechanical core |
+
+Crystallized Ichor is not consumable. Eldritch valuables become more frequent as the Mist spreads; Precursor valuables concentrate late in Book One. Approved art direction: approximately 12 reusable icons (scrap metal, circuitry, wiring, power cell, mechanical core, hide, fang, claw, carapace, jewelry, crystal, ancient relic), with palette variants for origin when useful. Ichor remains red. Individual icon assignments above are suggested mappings. Prices are initial playtest targets. No runtime items, merchant selling, drops or artwork implemented by this commit.
