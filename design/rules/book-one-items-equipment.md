@@ -143,3 +143,36 @@ Approved art direction: five reusable inventory-only icons (fingerless gloves, h
 | 19 | Dawnwalker's Boots | Sophetia | Armor +5; Dexterity +6; dash invulnerability duration +15%; Mana cost -5% | leather boots |
 
 Approved art direction: five generic inventory-only sprites (sneakers, skate shoes, military boots, leather boots, mage slippers). Individual icon mappings are implementation suggestions. No character sprite changes. Respect existing movement speed, dash cooldown and invulnerability caps; revisit caps if equipment bonuses become redundant during playtesting. Design only; no runtime item definitions or sprites created.
+
+## Accessories — approved December 6, 2026
+25 items. Two accessory slots; equip different accessories, not two copies of the same accessory. Different accessories with similar effects can stack subject to statistical caps and balance. All numbers are initial playtest targets.
+
+| Level | Item | Eligible | Bonuses | Generic icon type |
+|---|---|---|---|---|
+| 1 | Copper Ring | All three leads | Strength +2 | ring |
+| 1 | Silver Necklace | All three leads | Resilience +2 | necklace |
+| 3 | Leather Wristband | All three leads | Vigor +3 | wristband |
+| 4 | Athletic Wristband | All three leads | Agility +3 | wristband |
+| 5 | Quartz Pendant | All three leads | Dexterity +4 | gemstone |
+| 7 | Ring of Protection | All three leads | Armor +6 | ring |
+| 9 | Vitality Amulet | All three leads | max HP +15% | talisman |
+| 11 | Magitek Shielding Bracelet | All three leads | incoming magical damage -15% | bracelet |
+| 13 | Ring of Swiftness | All three leads | movement speed +5%; dash cooldown -10% | ring |
+| 15 | Amulet of Fortitude | All three leads | Vigor +7; incoming physical damage -10% | talisman |
+| 18 | Precursor Combat Processor | All three leads | all Art cooldowns -10% | magitek device |
+| 20 | Impossible Jewel | All three leads | all five primary attributes +4 | gemstone |
+| 5 | Neural Stabilizer | Evan, Alex | natural Sanity regen +15% | magitek device |
+| 8 | Crimson Pendant | Evan, Alex | ichor effectiveness +20% | necklace |
+| 11 | Eldritch Ring | Evan, Alex | eldritch damage +15%; Sanity cost +10% | ring |
+| 14 | Cognitive Regulator | Evan, Alex | external Sanity loss -20% | magitek device |
+| 18 | Fragment of the Beyond | Evan, Alex | damage dealt +20% below 40 Sanity; natural Sanity regen -20% | gemstone |
+| 8 | Artist's Pendant | Evan | sketch Art damage +10%; construct duration +15% | necklace |
+| 16 | Guardian's Sigil | Evan | Vigor +5; Resilience +5; incoming damage -10% while Lucid | talisman |
+| 8 | Wolf Fang Necklace | Alex | Devour healing +30% relative to normal amount | fang necklace |
+| 16 | Broken Watch | Alex | temporal Art cooldowns -20% | wristwatch |
+| 3 | Apprentice's Amulet | Sophetia | max Mana +15 | talisman |
+| 7 | Sapphire Ring | Sophetia | natural Mana regen +20% | ring |
+| 12 | Prism Pendant | Sophetia | offensive light spell damage +15% | gemstone |
+| 18 | Archmage's Seal | Sophetia | Resilience +8; Mana cost -15% | talisman |
+
+Approved art direction: nine reusable inventory-only sprites (ring, necklace, wristband, bracelet, gemstone, magitek device, talisman, fang necklace, wristwatch). Individual mappings are implementation suggestions. No character art changes. This completes 105 approved Book One equipment definitions in design; runtime implementation and art generation remain pending.
