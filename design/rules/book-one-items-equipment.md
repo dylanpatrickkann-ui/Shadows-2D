@@ -210,3 +210,58 @@ Approved art direction: nine reusable inventory-only sprites (ring, necklace, wr
 | Precursor | Intact Precursor Core | 250 | mechanical core |
 
 Crystallized Ichor is not consumable. Eldritch valuables become more frequent as the Mist spreads; Precursor valuables concentrate late in Book One. Approved art direction: approximately 12 reusable icons (scrap metal, circuitry, wiring, power cell, mechanical core, hide, fang, claw, carapace, jewelry, crystal, ancient relic), with palette variants for origin when useful. Ichor remains red. Individual icon assignments above are suggested mappings. Prices are initial playtest targets. No runtime items, merchant selling, drops or artwork implemented by this commit.
+
+## Merchants, pricing and resale — approved December 6, 2026
+Merchant inventories are fixed, profession-appropriate, region- and story-dependent, not dynamically scaled by player level. Common consumables have unlimited stock; rare consumables and equipment may have limited stock. Purchased equipment does not automatically replenish. Show stats, level requirements and character compatibility before purchase.
+
+### Haven merchant types
+- Convenience stores: snacks, meals, coffee, energy drinks, alcohol, bandages, inexpensive personal accessories.
+- Pharmacies: medical kits, status remedies and pharmaceutical consumables.
+- Ichor dealers: half/full vials, occasional refined ichor.
+- Clothing stores: civilian clothing, hoodies, jackets, gloves, footwear.
+- Skate shops: stickers, skate shoes, lightweight clothing, mobility accessories.
+- Art supply stores: pencils, charcoal, drawing supplies and specialized artistic equipment.
+- Magitek suppliers: technological accessories, grenades, specialized gear; buy mechanical salvage.
+- Surplus stores: military clothing, reinforced equipment, field boots, protective accessories.
+
+### Imperial merchant types
+- General merchants: food, bandages, ordinary clothing, inexpensive jewelry and basic supplies.
+- Alchemists: healing and Mana draughts, status remedies, combat enhancements.
+- Blacksmiths: reinforced clothing, armor, protective gloves and durable footwear.
+- Enchanters: enchanted equipment, magical accessories, runes, occasional enchanted drawing materials.
+- Jewelers: rings, necklaces, gemstones and magical accessories.
+- Tavernkeepers: meals, alcohol, inexpensive food; optional rumors and quest opportunities.
+- Curiosity dealers: unusual artifacts and rare accessories; buy eldritch and Precursor valuables.
+
+### Equipment purchase price bands
+Levels 1–5: $15–60; 6–10: $60–150; 11–15: $150–350; 16–20: $350–800. Signature upgrades follow similar bands, but particularly powerful ones should often be exploration, quest or optional boss rewards. Exact per-item prices and placements remain open.
+
+### Consumable purchase prices
+| Item | Price ($) |
+|---|---:|
+| Bandages | 5 |
+| Medical kit / healing draught | 25 |
+| Regeneration draught | 40 |
+| Half ichor vial | 12 |
+| Full ichor vial | 20 |
+| Refined ichor | 45 |
+| Ichor stabilizer | 30 |
+| Lesser Mana draught | 15 |
+| Greater Mana draught | 30 |
+| Clarity elixir | 35 |
+| Coffee | 3 |
+| Energy drink | 5 |
+| Snack | 4 |
+| Prepared meal | 12 |
+| Ordinary status remedies | 10 |
+| Purification draught | 25 |
+| Combat enhancement elixirs | 30 |
+| Fragmentation grenade | 20 |
+| Smoke grenade | 15 |
+| Aether grenade | 35 |
+| Alcohol | 5–15 |
+
+### Resale and economic balance
+Merchants buy unwanted equipment and consumables for 50% of original purchase price; valuables use their approved listed sale prices. Buyback at the amount the merchant paid. Quest objects and permanent personal equipment are unsellable. Main-story players should afford a reasonable loadout and necessary consumables without grinding; exploration, optional quests and combat reward build experimentation. Reuse existing merchant NPC art and generic inventory icons; no new merchant art merely for profession unless a significant named character warrants it.
+
+Book One item design is sufficient as an approved baseline. Detailed enemy loot tables/drop probabilities, shop stock per location, actual equipment prices, remaining quest items, numerical tuning and runtime implementation are not finalized by this design approval.
