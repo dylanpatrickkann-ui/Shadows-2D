@@ -47,3 +47,10 @@ Art sheet rules and sizes: `art/README.md`.
 Art fidelity: every art asset runs at maximum resolution. When adding assets, evaluate the engine and the existing files
 for anything that lowers visual fidelity (atlas density below the zoom of the rooms that use it, downscaling on import,
 lossy encoding, unsmoothed plate scaling) and report the memory cost per level with the result.
+
+## Book One design
+- Game design document: `design/gdd/README.md` (pillars, structure, leads, story power schedule, progression), with the
+  full play-order map in `design/gdd/campaign_map.md`, the three-lead Act II in `design/gdd/act2_three_routes.md`,
+  open decisions in `design/gdd/decisions.md` and level briefs in `design/gdd/briefs/`.
+- Canon and adaptation reference: `design/adaptation/README.md` (bible, chapter plans, reveal and power gates).
+  Tag every beat [C] canon / [A] approved adaptation / [P] proposal; never promote [P] to canon without the author.
