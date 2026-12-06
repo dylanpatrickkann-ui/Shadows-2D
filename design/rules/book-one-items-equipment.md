@@ -97,3 +97,26 @@ The existing gear schema handles attribute, attack and armor bonuses and per-cha
 | 20 | Vestments of the Dawn | Sophetia | Armor +15; Resilience +8; warding Art cooldowns -15% | mage robes |
 
 Approved art direction: seven reusable inventory-only icon types (ordinary shirt, hoodie, athletic jacket, field jacket, coat, mage robes, enchanted mantle). Individual icon assignments above are implementation suggestions, not additional art requirements. Equipped body gear does not change character sprites. No new sprites or runtime item definitions were created in recording this approval.
+
+## Hand equipment — approved December 6, 2026
+15 items; bonuses are approved initial playtest targets. Alex cannot equip heavy gauntlets or cumbersome armor.
+
+| Level | Item | Eligible | Bonuses | Generic icon type |
+|---|---|---|---|---|
+| 1 | Fingerless Gloves | Evan, Alex | Armor +1; Dexterity +1 | fingerless gloves |
+| 5 | Reinforced Gloves | Evan, Alex | Armor +3; Strength +3 | reinforced gloves |
+| 10 | Enchanted Gloves | Evan, Alex, Sophetia | Armor +4; Resilience +4 | ceremonial mage gloves |
+| 3 | Training Wraps | Evan | Strength +3 | hand wraps |
+| 7 | Artist's Gloves | Evan | Dexterity +4; sketch casting time -10% | fingerless gloves |
+| 13 | Warded Bracers | Evan | Armor +6; Resilience +5 | bracers |
+| 19 | Architect's Gloves | Evan | Strength +6; Resilience +6; sketch construct durability +20% | reinforced gloves |
+| 3 | Skater Gloves | Alex | Agility +3 | fingerless gloves |
+| 7 | Brawler's Wraps | Alex | Strength +4; basic attack damage +10% | hand wraps |
+| 13 | Reaper's Gloves | Alex | Agility +6; attack speed +5% | fingerless gloves |
+| 19 | Wolfskin Wraps | Alex | Strength +6; Dexterity +6; Shadow Claw damage +20% | hand wraps |
+| 3 | Silk Gloves | Sophetia | Resilience +3 | ceremonial mage gloves |
+| 7 | Ritual Gloves | Sophetia | max Mana +15; Mana cost -5% | ceremonial mage gloves |
+| 13 | Spellweaver's Gloves | Sophetia | spell damage +10%; casting time -10% | ceremonial mage gloves |
+| 19 | Gloves of the Radiant Hand | Sophetia | Resilience +8; light spell damage +15% | ceremonial mage gloves |
+
+Approved art direction: five reusable inventory-only icons (fingerless gloves, hand wraps, reinforced gloves, bracers, ceremonial mage gloves). Individual icon assignments are suggested implementation mappings. No character sprite changes. These are design definitions, not implemented runtime items.
