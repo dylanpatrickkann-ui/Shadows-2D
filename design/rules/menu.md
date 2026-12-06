@@ -24,10 +24,10 @@ footer with general hints, the selected row's hint, and short messages (`menuSay
 ## Default tabs
 | Order | Tab | Type | Shows |
 |---|---|---|---|
-| 10 | Character | draw | Name, level, XP bar, HP, Sanity (warlocks, once shown on the HUD) or Mana, status chips, pending level-ups, marks |
+| 10 | Character | draw | Name, level, XP bar, HP, Sanity (warlocks, once shown on the HUD) or Mana, status chips, pending level-ups, money ($) |
 | 20 | Stats | draw | The five attributes (bonus from level-up choices + gear in green) and the derived numbers from `stats.md`, plus the per-class Resilience effect where a formula exists in data |
-| 30 | Equipment | list | Slots from `RULES.equipment.slots`, then gear in pockets. E equips / cycles, J removes. The detail panel previews the stat change |
-| 40 | Inventory | list | `S.inv` grouped by item kind. E uses items that are `usable` with a non-TODO `effect` (consumables are removed) |
+| 30 | Equipment | list | The fixed personal item, the six slots from `RULES.equipment.slots`, then unequipped gear and upgrades. E equips / cycles, J removes (the upgrade slot swaps back to the starter). Detail: requirements, eligibility, stat preview |
+| 40 | Inventory | list | Quick slots, then `S.inv` grouped by kind (key, consumable, valuable, gear) with counts, then money. E uses a consumable (out of combat), J cycles it through quick slots 1, 2, none |
 | 50 | Powers | list | Arts loadout slots 1–6 (E cycles known actives, swapping instead of duplicating; J clears), toggles (E toggles for the controlled hero), forms, talents (utilities). Warlocks before Awakening: "No powers yet." |
 
 Classes are never named (`in_game_name` stays null), so the menu never shows them.
@@ -69,18 +69,21 @@ colours in `MC`. `who` is the party member being viewed; it is not always `HERO`
 Candidates for later tabs: Journal / quests (flags), Map (the room grid already drawn on the HUD), Bestiary, Options
 (controls, the perception accessibility values), Save / Load, and Respec at safe locations (`respec(id)` exists; needs `S.safe`).
 
+## Merchant tabs
+While a shop is open (`open_shop` effect, `S.shop`), the menu shows only the tabs registered with `shop: 1`: Buy, Sell,
+Buy back (`book-one-item-system.md`). Closing the menu leaves the shop.
+
 ## Equipment data
-- Slots: `content/rules/mechanics.rules.json` → `equipment.slots` (`id`, `name`). **Draft**; slot list and the combat lock are
-  open values.
-- Gear: an item gets `"equip": {"slot": "<slot id>", "who": ["<char id>", ...] (optional), "stats": {...}}` (schema item/2).
-  `stats` keys: an attribute (`strength`, `agility`, `vigor`, `dexterity`, `resilience`) adds to that attribute; `attack`
-  adds to Base Attack (the "weapon" term of Melee Attack in `stats.md`); `armor` adds to Armor (the "gear" term).
-- State: `S.chars[id].equip = {slot: item_id}`, saved with the character. Old saves without it work. An item can be on one
-  member at a time (equipping moves it). Gear that leaves `S.inv` (e.g. `take_item`) stops counting.
-- No gear items exist in `content/items/` yet; the tests add temporary ones. ChatGPT may propose gear, but the `stats`
-  numbers are set here (rule: ChatGPT never sets combat numbers).
+- Slots: `content/rules/mechanics.rules.json` → `equipment.slots`: `upgrade`, `body`, `hands`, `feet`, `accessory_1`,
+  `accessory_2` (author-approved layout, 2026-12-06). Which item `equip.slot` fits each: economy `slot_accepts`. The combat
+  lock is still a placeholder.
+- Gear: `"equip": {"slot", "who", "stats", "mods"}` (schema item/3). `stats`: attributes, `attack`, `armor`. `mods`: typed
+  percentage modifiers. Full rules, eligibility, copies and upgrades: `book-one-item-system.md`.
+- State: `S.chars[id].equip = {slot: item_id}`, `upgrades`, `quick`, `ib` (item buffs), saved with the character and
+  normalized on load. One owned copy is worn by one character.
+- The 105 approved items are in `content/items/` (generated from the approved catalog by `tools/book_one_items.py`).
 
 ## Open
 - Does Ranged Attack get its own gear key once guns are in (`ranged`)?
 - Should Resilience from gear count for Sanity resistance? (It does now: `resOf` uses the full stat.)
-- Item stacking (counts): `addItem` keeps one entry per id today.
+- Stacking: stackable kinds keep counts (`invAdd`/`invTake`); `give_item` without `qty` keeps the legacy one-entry rule.

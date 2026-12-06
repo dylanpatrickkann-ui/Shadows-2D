@@ -152,7 +152,8 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
-`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`
+`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
+`open_shop`, `grant_reward` (see "Items, money, merchants and rewards" below)
 
 - `script`: an ordered list of steps; player input is off until the last step, then always returned (scripts are never
   saved, so a reload cannot leave input locked). Steps: any effect above (instant), `{"wait": s}`, `{"walk_to": {x, y}}`,
@@ -277,3 +278,15 @@ Full format and authoring example: `design/rules/cinematics.md`.
   actions without approved art are carried over into the new atlas at the same logical anchor (see the build report).
 - Actor eye glow (`intrusion` kind `eye_glow` on an NPC): without an explicit `dy`, the glow sits on the actor atlas's `eye`
   point (`[dx, height, two_eyed]`, logical px from the feet, facing right). Xeras has one visible eye (`two_eyed` 0).
+
+## Items, money, merchants and rewards (2026-12-06, `book-one-item-system.md`)
+- Money is displayed as Dollars ($). The stored fields and keys keep their names: `marks` (level start balance),
+  `add_marks`, `transfer_marks`, `marks_gte`, `marks_lt`, `cost_marks`, and `{marks}` in dialogue text (rendered as `$20`).
+- `give_item: {"id": "bandages", "qty": 3}` stacks a quantity. Without `qty`, the legacy one-entry rule holds. A signature
+  upgrade goes to its lead, not the pockets.
+- `take_item: {"id": "bandages", "qty": 1}` takes that many; `take_item: "id"` removes the entry as before.
+- `open_shop: "<shop id>"` opens a merchant (`content/shops/<id>.shop.json`, schema `shadows2d.shop/1`: `stock` entries
+  `{item, qty?, price?, if?}`, `buys {kinds, valuable_origins?}`).
+- `grant_reward: "<reward id>"` grants an encounter reward from `content/rules/book_one_items.economy.json` `loot.rewards`,
+  once per save.
+- Items: schema `shadows2d.item/3` (see `book-one-item-system.md`). Legacy item ids may be listed in the economy `aliases`.

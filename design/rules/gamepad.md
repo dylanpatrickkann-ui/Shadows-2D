@@ -33,6 +33,7 @@ Code: `engine/prototype/index.code.html`, section `// ---------- gamepad`. Tests
 | RT [7] | utility | utility |
 | View [8] | toggle Art | — |
 | Menu [9] | menu (hold to skip a cinematic) | close |
+| L3 [10] / R3 [11] | quick-use slot 1 / 2 (keyboard R / G) | — |
 
 ## Not done yet
 Remapping screen and dead-zone option (an Options menu tab), analog speed from the stick, right stick (camera

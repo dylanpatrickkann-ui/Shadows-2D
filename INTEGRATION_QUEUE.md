@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Book One item system (2026-12-06)
+
+- Status: implemented framework and catalog; content placement open.
+- Source: `design/rules/book-one-item-system-handoff.md` (+ `book-one-items-equipment.md`, `book-one-enemy-loot.md`).
+- Record: `design/rules/book-one-item-system.md` (what was built, provisional defaults, open decisions); icons: `design/rules/book-one-item-icons.md`.
+- Next: generate the 46 missing inventory icons (`art/requests/book_one_item_icons.artreq.json`); author decisions listed under "Open" in the record; place real merchants, gear pools and boss rewards as levels are built.
+- Done when: real Haven/Imperial merchants are placed, gear drop pools are authored, and the economy is playtested.
+
 ### Opening reel and Study cinematics: author review and remaining art (2026-12-05)
 
 - Status: in_progress (integrated on main; author review pending)
