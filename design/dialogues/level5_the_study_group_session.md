@@ -13,7 +13,7 @@ ALEX: Nah. Just getting bored.
 Optional player-initiated conversations (new):
 - Impatient young woman: Been here for hours. They could at least give us something to eat.
 - Nervous young man: You guys ever done one of these studies before?
-- University student: Five thousand marks. That's practically my entire semester taken care of.
+- University student: Five thousand dollars. That's practically my entire semester taken care of.
 - Elderly man: Very thorough, aren't they? I don't think my own doctor's ever asked me that many questions.
 - Elderly woman: They've all been very pleasant so far.
 

@@ -481,7 +481,7 @@ D = [
    notes="Sections 1-2, unbranched. Emera is a remote speaker (label marks the phone); never spawned.", src="air_train"),
  dlg("l5_train_phone", "Air-train: Evan's phone", SP, {
    "reflect": {"speaker": "evan_thought", "lines": ["We used to end those calls with \"I love you.\""], "effects": [{"set_flag": "l5_train_phone_reflection_seen"}], "next": "@end"},
-   "flyer": {"speaker": "evan_thought", "lines": ["Five thousand marks. They confirmed everything on the flyer when I called."], "next": "@end"}},
+   "flyer": {"speaker": "evan_thought", "lines": ["Five thousand dollars. They confirmed everything on the flyer when I called."], "next": "@end"}},
    entry=[{"if": NF("l5_train_phone_reflection_seen"), "node": "reflect"}, {"node": "flyer"}],
    notes="Section 3: one-time reflection, then the study flyer thought (no flyer prop; the phone stands in, as the spec allows). No compensation granted.", src="air_train"),
  one("l5_train_window", "air_train", "evan_thought", "At least the view's nice.", "Air-train: window"),
@@ -663,7 +663,7 @@ D = [
        notes="Optional player-initiated line (section 1); ends immediately.", src="group_session")
    for pid, lab, d, line in [("participant_06", "Young woman", "l5_group_woman", "Been here for hours. They could at least give us something to eat."),
                              ("participant_01", "Young man", "l5_group_nervous", "You guys ever done one of these studies before?"),
-                             ("participant_05", "Student", "l5_group_student", "Five thousand marks. That's practically my entire semester taken care of."),
+                             ("participant_05", "Student", "l5_group_student", "Five thousand dollars. That's practically my entire semester taken care of."),
                              ("participant_10", "Elderly man", "l5_group_elderly_man", "Very thorough, aren't they? I don't think my own doctor's ever asked me that many questions."),
                              ("participant_11", "Elderly woman", "l5_group_elderly_woman", "They've all been very pleasant so far.")]],   # 05 / 11: library only
  dlg("l5_group_scarred_man", "Group room: the scarred man", SP, {

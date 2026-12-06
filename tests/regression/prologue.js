@@ -105,7 +105,7 @@
   ok('kitchen right door closes the apartment loop', rk === '2,0');
   useAt(room.npcs.find(n => n.id === 'sketchy')); advance();
   choose(1); advance(); choose(0); advance(); choose(0); advance(); choose(0); advance();
-  ok('dealer still trades the recovered twenty marks for a vial', S.marks === 0 && S.flags.prologue_ichor_bought && S.inv.length === 1 && S.inv[0].name === 'Ichor vial');
+  ok('dealer still trades the recovered twenty dollars for a vial', S.marks === 0 && S.flags.prologue_ichor_bought && S.inv.length === 1 && S.inv[0].name === 'Ichor vial');
   useAt(room.npcs.find(n => n.id === 'sketchy'));
   ok('the dealer does business once', !dlg[0]?.ch && dlg[0]?.s === 'Already did business. Go back to your party.' && S.inv.length === 1);
   advance();

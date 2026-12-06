@@ -71,7 +71,7 @@ Window:
 EVAN (thought): At least the view's nice.
 
 Study flyer (or existing tablet/phone if flyer prop unavailable):
-EVAN (thought): Five thousand marks. They confirmed everything on the flyer when I called.
+EVAN (thought): Five thousand dollars. They confirmed everything on the flyer when I called.
 
 Passenger reading, optional ambient line:
 PASSENGER: Sorry, was I in your way?

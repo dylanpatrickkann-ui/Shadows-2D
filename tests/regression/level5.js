@@ -54,7 +54,7 @@
   ok('Alex silent after the call', !said.slice(said.indexOf('Emera (phone): You, too.') + 1).some(s => s.startsWith('Alex:')), last(2));
   ok('after the call: control back, still moving, doors not yet open (arrival is player-initiated)', S.flags.l5_train_call_done && !S.run && MOT.speed > 0 && exitLocked(room.exits.find(e => e.id === 'train_doors')));
   said.length = 0; press('phone'); settle(); press('phone'); settle(); press('look_window'); settle(); talk('commuter_reading'); settle();
-  ok('optional: phone reflection once, then the flyer; window; passenger', JSON.stringify(said) === JSON.stringify(['Evan (thinking): We used to end those calls with "I love you."', 'Evan (thinking): Five thousand marks. They confirmed everything on the flyer when I called.', 'Evan (thinking): At least the view\'s nice.', 'Passenger: Sorry, was I in your way?']), said);
+  ok('optional: phone reflection once, then the flyer; window; passenger', JSON.stringify(said) === JSON.stringify(['Evan (thinking): We used to end those calls with "I love you."', 'Evan (thinking): Five thousand dollars. They confirmed everything on the flyer when I called.', 'Evan (thinking): At least the view\'s nice.', 'Passenger: Sorry, was I in your way?']), said);
   info.train_draw_ms = med(() => draw());
   said.length = 0; press('arrival_cue'); settle();
   ok('arrival: announcement, scenery eased to 0 (no phase reset), doors unlocked', has('Announcement: Now arriving at New Innsmouth.') && S.flags.l5_train_arrived && MOT.speed === 0 && MOT.travel > 0 && !exitLocked(room.exits.find(e => e.id === 'train_doors')), { sp: MOT.speed, said });
