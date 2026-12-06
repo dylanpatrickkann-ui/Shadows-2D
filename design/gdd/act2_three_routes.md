@@ -1,6 +1,6 @@
 # Act II rebuilt for three leads
 
-**Status: [P] v0.1 (2026-12-06).** Act II is the largest act and the one most affected by later decisions. The
+**Status: [P] v0.1 (2026-12-06); G9, G10 and D12 approved by the author 2026-12-06 [A].** Act II is the largest act and the one most affected by later decisions. The
 2026-11-28 roadmap planned it for eight playable characters (Rose, Gretta and Veraken playable at points; Father Emilio
 as a gate). Since then the author decided that **Evan, Alex and Sophetia are the only playable leads** (2026-12-02) and
 **discarded Father Emilio and the Witch Hunters** (author bible, 2026-12-05). This document makes Act II consistent with
@@ -59,10 +59,10 @@ evening (chain gift) → 2.22 session 3 → **2.25 the trial** → 2.26 the bog,
   deeper (the tree) → precog parry (pebble drill) → sabre basic combo [P G4] → the trial tests all of it.
 - **Faction texture:** the route is the only place Haven drones and warlocks walk beside the player. Case's drones
   scout; Mays's dirt drawings cause nausea in the camp hub.
-- **The deer and the scout (D12, D13):** the deer comes first and is *performed*: a snap, the trained prompt, the spear.
-  The scout repeats the same input at night with a pistol. The game never hides that the shot is mandatory; the player
-  may wait as long as they like, and the scene resolves the same way. Fallback if the author rejects an interactive
-  shot: the player confirms the precog read and the shot plays as a cinematic.
+- **The deer and the scout (D12 [A 2026-12-06: cinematic], D13):** the deer comes first and is *performed*: a snap,
+  the trained prompt, the spear. At the night watch the player gets the same precog read of a shape in the dark and
+  confirms it; **the shot itself plays as a cinematic** [A]. The trained input leads to the moment without the player
+  pulling the trigger on a child.
 - **Route end:** Evan accepts Mays's vial. Act III opens with Mays's pitch (3.1).
 
 ### 4.2 Alex — hunger and partnership (≈ 1.5 h)

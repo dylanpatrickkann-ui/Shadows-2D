@@ -62,7 +62,7 @@
   addMember('rose'); S.chars.rose.pending = 1; const rd0 = attrsAt('rose', 1, S.chars.rose.inv);
   applyChoice('rose', 'mind'); const rd1 = attrsAt('rose', 1, S.chars.rose.inv);
   ok('Mind for engineers uses class data (+3 Dexterity)', near(rd1.dex - rd0.dex, 3) && near(rd1.res, rd0.res), [rd1.dex - rd0.dex, rd1.res - rd0.res]);
-  S.flags.awakening_evan = 1;
+  S.flags.awakening_evan = S.flags.power_precognition_evan = 1;
   ok('Art unlocks with the Awakening flag', artOpen('evan'));
   // Book One reviewed combat: Shadow Strike, Blade form and Precognition are free story grants at Awakening, never Art choices
   syncStoryGrants(); const opts = artOptions('evan');
@@ -78,7 +78,7 @@
   ok('reference: Alex Lv20 max HP 317.4, Res 27', near(r20('alex', 20).maxHp, 317.4, 1e-9) && near(r20('alex', 20).res, 27, 1e-9), [r20('alex', 20).maxHp, r20('alex', 20).res]);
   ok('reference: Lv50 Evan 775 / Alex 605.4', near(r20('evan', 50).maxHp, 775, 1e-9) && near(r20('alex', 50).maxHp, 605.4, 1e-9));
   // respec
-  start('errand', 'evan'); S.flags.awakening_evan = 1; syncStoryGrants(); grantXP(xpNeed(1) + xpNeed(2)); dlg = [];
+  start('errand', 'evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; syncStoryGrants(); grantXP(xpNeed(1) + xpNeed(2)); dlg = [];
   applyChoice('evan', 'art', 'shadow_bolt'); applyChoice('evan', 'body');
   learn('evan', 'precognition', 'story');
   ok('respec refused away from a safe location', !respec('evan'));
@@ -89,7 +89,7 @@
   ok('respec removes Art-learned abilities but keeps story grants', !knows('evan', 'shadow_bolt') && knows('evan', 'precognition') && knows('evan', 'shadow_strike'));
 
   // ---------- 3. six-slot loadout, ability runner, modifiers, toggles, utilities ----------
-  start('errand', 'evan'); S.flags.awakening_evan = 1; const E = S.chars.evan;
+  start('errand', 'evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; const E = S.chars.evan;
   ok('six Art slots per character', E.loadout.length === 6 && RULES.loadout.active_slots === 6, E.loadout.length);
   syncStoryGrants();   // reviewed design: these three are Awakening grants (no Art choice spent)
   ok('Shadow Strike equipped into a slot', E.loadout[0] === 'shadow_strike', E.loadout);
@@ -125,12 +125,12 @@
   E.sanity = 80; toggleArt('precognition'); const sp2 = E.sanity; tick(60);
   ok('Precognition drains net Sanity out of combat too', E.sanity < sp2, [sp2, E.sanity]); toggleArt('precognition');
   // Devour (Alex)
-  start('errand', 'alex'); S.dis = new Set(); S.flags.awakening_alex = 1; const A = S.chars.alex; syncStoryGrants();
+  start('errand', 'alex'); S.dis = new Set(); S.flags.awakening_alex = S.flags.power_devour_alex = 1; const A = S.chars.alex; syncStoryGrants();
   fight(); const dv = S.enc.mobs[0];
   const kill = () => { pin(dv); dv.hp = 1; swing(0); };
   p.hp = 50; let sa = A.sanity; kill();
   ok('Devour off: no heal, no Sanity cost', near(p.hp, 50) && near(A.sanity, sa), [p.hp, A.sanity]);
-  start('errand', 'alex'); S.dis = new Set(); S.flags.awakening_alex = 1; syncStoryGrants();
+  start('errand', 'alex'); S.dis = new Set(); S.flags.awakening_alex = S.flags.power_devour_alex = 1; syncStoryGrants();
   toggleArt('devour'); fight();
   const A2 = S.chars.alex, ok2 = ABILITIES.devour.on_kill; const dv2 = S.enc.mobs[0];
   p.hp = 50; sa = A2.sanity; pin(dv2); dv2.hp = 1; swing(0);
@@ -171,7 +171,7 @@
   for (let k = 0; k < 2; k++) { for (let i = 0; i < 6; i++) fireWeapon(fin); reloadWeapon(fin); for (let i = 0; i < 70; i++) updWeapon(fin, DT); }
   ok('finite weapon stops reloading when reserve is empty', fin.reserve === 0 && (() => { for (let i = 0; i < 6; i++) fireWeapon(fin); return !reloadWeapon(fin); })());
   // Sanity & Breakdown
-  start('errand', 'evan'); S.dis = new Set(); S.flags.awakening_evan = 1; const W2 = S.chars.evan; syncStoryGrants();
+  start('errand', 'evan'); S.dis = new Set(); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; const W2 = S.chars.evan; syncStoryGrants();
   toggleArt('precognition'); W2.sanity = 5; sanityChange('evan', -20, 'external');
   ok('Sanity 0 triggers Breakdown (temporary state)', W2.sanity === 0 && W2.bd > 0, [W2.sanity, W2.bd]);
   ok('Breakdown disables toggles', !W2.toggles.precognition && !toggleArt('precognition'));
@@ -191,7 +191,7 @@
   ok('Sanity persists across room transitions', W2.sanity >= 42 && W2.sanity < 43, W2.sanity);
 
   // ---------- 5. save / load, campaign metadata, migration ----------
-  start('errand', 'evan'); S.flags.awakening_evan = 1; grantXP(xpNeed(1)); dlg = []; applyChoice('evan', 'body');
+  start('errand', 'evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; grantXP(xpNeed(1)); dlg = []; applyChoice('evan', 'body');
   S.chars.evan.sanity = 33; S.marks = 7; toRoom('market_crossing', 95, 265); runEffects([{ checkpoint: true }]);
   const saved = readSave();
   ok('checkpoint autosaves a versioned, campaign-tagged save', saved && saved.save_version === CAMPAIGN.save_version && saved.campaign === 'book_one' && saved.level === 'level1_errand', saved && [saved.save_version, saved.campaign, saved.level]);

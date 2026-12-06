@@ -122,7 +122,7 @@ Character canon, voice and limits: `CHARACTER_BIBLE` (project) and `design/adapt
 
 The game's progression spine. Every story power is a **grant** set by a flag in the scene where canon introduces it.
 This revises the proposed grant schedule in `design/rules/open-questions.md` (2026-12-05), which grants Precognition and
-Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is Ch11). **[P, decision G1]**
+Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is Ch11). **[A 2026-12-06, decision G1.]** Applied to `content/characters/{evan,alex}.char.json` for Awakening, Precognition and Devour; Shadow Step as a grant and the telepathy/pull flags are not applied yet (see the notes under the table).
 
 | Order | Scene (level) | Flag (new flags marked *) | Grants | Canon |
 |---|---|---|---|---|
@@ -141,6 +141,8 @@ Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is
 | 13 | The serpent (B07) | `power_sketch_evan` (existing, unset) | Sketch Creation, Sketch Platform | Ch18 |
 | 14 | The serpent, aftermath | `veraken_chain` (story) | Veraken ally action: Chain ward (E1) | Ch18 |
 | 15 | Ch26 duel | — | Scripted: precog sees through time stop (boss mechanic, not a grant) | Ch26 |
+
+**Not yet applied from this table:** (a) Shadow Step as a grant: it is an Art-choice node in the author-reviewed Time tree, and making it a grant leaves Alex 18 optional nodes for 19 choices, so it needs a combat-design confirmation first; until then Huxley and later Alex levels must not require it. (b) Per-character telepathy flags and the pull compass need engine support (telepathy is currently gated by Awakening for both boys).
 
 **Art choices** (level-up picks) open per tree once its root grant exists, so the Sketch tree has 6 levels of play
 before the Gate and the Time tree has 4. That is enough to matter and short enough that the late unlock still reads as

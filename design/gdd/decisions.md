@@ -1,6 +1,6 @@
 # Book One decisions — one sheet
 
-**Status: open (2026-12-06).** Every decision the design is waiting on, in the order the work needs them. Each has a
+**Status: open (2026-12-06).** **Decided 2026-12-06 on the campaign whiteboard: G1 yes, G9 yes, G10 yes, D12 cinematic.** Every decision the design is waiting on, in the order the work needs them. Each has a
 recommended default; until the author answers, work proceeds on the default and marks it [P]. Sources: **D#** from
 `design/adaptation/fidelity.md` and `decision_log.md`; **B-D#** from the bestiary pass (branch
 `design/series-bestiary`, `design/bestiary/open_decisions.csv`); **G#** new in this GDD.
@@ -11,7 +11,7 @@ Reply format that works: "G1 yes, D2 Marks, D3 Arkham, D5 default…". Anything 
 
 | # | Question | Recommended default | Why |
 |---|---|---|---|
-| G1 | Grant story powers in the scene that introduces them (schedule in [README §6](README.md#6-story-power-schedule)): Precognition + Blade at Tulio's ship, Devour at the bandits, Shadow Step with Chronokinesis in Alex's cell, telepathy per character, Awakening at the maintenance room | **Yes** | The current proposed schedule grants Precognition and Devour at Awakening, which breaks the power gates and would let the Guardian fight use precog (D7). |
+| G1 ✅ | **Decided 2026-12-06: yes.** Grant story powers in the scene that introduces them (schedule in [README §6](README.md#6-story-power-schedule)): Precognition + Blade at Tulio's ship, Devour at the bandits, Shadow Step with Chronokinesis in Alex's cell, telepathy per character, Awakening at the maintenance room | **Yes** | The current proposed schedule grants Precognition and Devour at Awakening, which breaks the power gates and would let the Guardian fight use precog (D7). |
 | G2 | Make "supporting-cast vignette" a named type: short light-control scenes for Rose, Emera, Gretta with no combat or XP | **Yes** | Rose's infiltration and Emera's drone bay already are this; naming it reconciles them with the three-lead rule and covers Valeport, the wrench and the journal. |
 | G3 | Alex in the upper corridor: after the involuntary strike, does the player **hold to restrain** the shadows, or is the restraint a cutscene? | **Hold to restrain** | Teaches Alex's core conflict through play; agency lives in the restraint. The escape plan leaves the strike itself involuntary either way. |
 | D1 | Confirm the three-lead rule supersedes Rose's recruitment, Gretta's playable Couronne and Veraken's Faith tree | **Yes** | Already the 2026-12-02 decision; this just closes the older docs. |
@@ -32,14 +32,14 @@ D29 and D30 are **resolved on main**: the Skyrail and Steamworks packages are in
 | # | Question | Recommended default |
 |---|---|---|
 | G8 | Part 1 in canon chapter order (Alex's Haven escape interleaved early) | **Yes**; fallback in [act2_three_routes.md §2](act2_three_routes.md#2-what-changes-and-why) |
-| G9 | Rainoc's blindfold trial as Evan's Part 2 gate; the serpent moves to Act III (Ch18) | **Yes** |
-| G10 | Roadwarden checkpoint replaces Father Emilio as Alex's Part 2 gate | **Yes**; alternative: a natural magickal beast on the forest road |
+| G9 ✅ | **Decided 2026-12-06: yes.** Rainoc's blindfold trial as Evan's Part 2 gate; the serpent moves to Act III (Ch18) | **Yes** |
+| G10 ✅ | **Decided 2026-12-06: yes.** Roadwarden checkpoint replaces Father Emilio as Alex's Part 2 gate | **Yes**; alternative: a natural magickal beast on the forest road |
 | G11 | Monte's camp and Fort Arres as one area; the Warhawk raid is the strike Monte describes | **Yes** |
 | G4 | Evan's basic combo uses Rainoc's sabre from the first training session | **Yes** (canon gives him the sabre in Ch13); check with combat rules |
 | D9 | Tulio: survive, not defeat | **Survive** |
 | D10 | Couronne overrun owner | **Sophetia gap-fill; spider baby as a witnessed cinematic or optional elite** |
 | D11 | Remereux's "silver bracelet" vs the canon levitator chain | **Change Remereux's object** (a ring or locket); the chain stays the evening gift |
-| D12 | The child scout: interactive mandatory shot or cinematic | **Author call.** Design supports either; default is the precog-confirm cinematic until decided |
+| D12 ✅ | The child scout: interactive mandatory shot or cinematic | **Decided 2026-12-06: cinematic.** The player confirms the precog read; the shot plays as a cinematic |
 | D13 | Scout location: Goff's pass or the bog | **The bog**, deer → rebuke → scout → Mays contiguous; Goff's pass stays optional |
 | D14 | Reader-only reveals: Yarth's goal (Ch12), Ellis's name (Ch18) | **Withhold both** (no line, no name card) until Alex learns them |
 | D16 | Bandits: Yarth's urging or the humiliation | **Humiliation**; at most one ambiguous whisper |

@@ -50,7 +50,9 @@
     ok('before Awakening: no Art and no grants', !artOpen('evan') && !knows('evan', 'shadow_strike'));
     S.flags.awakening_evan = 1; syncStoryGrants(); syncStoryGrants();
     const E = CH();
-    ok('Awakening grants Shadow Strike, Blade and Precognition for free', ['shadow_strike', 'shadow_blade', 'precognition'].every(a => E.story.includes(a)) && E.choices.length === 0 && E.pending === 0, E.story);
+    ok('Awakening grants Shadow Strike only; Blade and Precognition wait for Tulio\'s ship (G1)', E.story.includes('shadow_strike') && !knows('evan', 'shadow_blade') && !knows('evan', 'precognition'), E.story);
+    S.flags.power_precognition_evan = 1; syncStoryGrants();
+    ok('the ship grants Blade and Precognition for free', ['shadow_strike', 'shadow_blade', 'precognition'].every(a => E.story.includes(a)) && E.choices.length === 0 && E.pending === 0, E.story);
     ok('grants are idempotent (no duplicates after repeated sync)', new Set(E.story).size === E.story.length, E.story);
     ok('later Book One grants wait for their own story beat (Sketch)', !knows('evan', 'evan_sketch_creation'));
     S.flags.power_sketch_evan = 1; syncStoryGrants();
@@ -63,7 +65,7 @@
     S.safe = true; S.inCombat = false; S.combatT = 0; respec('evan');
     ok('respec refunds optional nodes and keeps every grant', E.pending === 19 && E.learned.length === 0 && ['shadow_strike', 'shadow_blade', 'precognition', 'evan_sketch_creation', 'evan_sketch_platform'].every(a => knows('evan', a)), [E.pending, E.story]);
     // Alex and Sophetia full trees
-    start('alex'); S.flags.awakening_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); const A = CH(); A.pending = 19; bought = 0;
+    start('alex'); S.flags.awakening_alex = S.flags.power_devour_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); const A = CH(); A.pending = 19; bought = 0;
     for (let g = 0; g < 40 && A.pending > 0; g++) { const o = artOptions('alex'); if (!o.length) break; if (applyChoice('alex', 'art', o[0])) bought++; }
     ok('Alex: 19 choices buy all 19 optional nodes; Time Stop is a grant', bought === 19 && knows('alex', 'time_stop') && A.story.includes('time_stop'), [bought, A.story]);
     ok('Time Stop upgrades are independent and all three attach', ['alex_time_duration', 'alex_time_economy', 'alex_time_recovery'].every(m => A.mods.includes(m)) && effAbility('time_stop').time_stop.duration_s === 1.25 && effAbility('time_stop').cost.sanity === 8 && effAbility('time_stop').cooldown_s === 16);
@@ -74,7 +76,7 @@
     ok('Sophetia: 18 optional nodes; the 19th choice has nothing left to buy', bought === 18 && So.pending === 1, [bought, So.pending]);
     ok('Sophetia: Light Bolt never occupies an Art slot', !So.loadout.includes('sophetia_light_bolt') && So.loadout.filter(Boolean).length === 6, So.loadout);
     // shared definitions, owner-specific modifiers
-    start('evan'); S.party = ['evan', 'alex']; S.chars.alex = newChar('alex'); S.flags.awakening_evan = S.flags.awakening_alex = 1; syncStoryGrants();
+    start('evan'); S.party = ['evan', 'alex']; S.chars.alex = newChar('alex'); S.flags.awakening_evan = S.flags.awakening_alex = S.flags.power_precognition_evan = S.flags.power_devour_alex = 1; syncStoryGrants();
     learn('evan', 'shadow_bolt', 'art'); learn('evan', 'evan_shadow_javelin', 'art'); learn('alex', 'shadow_bolt', 'art'); learn('alex', 'alex_seeking_bolt', 'art');
     const eb = effAbility('shadow_bolt', 'evan'), ab_ = effAbility('shadow_bolt', 'alex');
     ok('Shadow Bolt: Javelin changes only Evan\'s, Seeking Bolt only Alex\'s', eb.cost.sanity === 4 && eb.hit.max_targets === 2 && !eb.projectile.homing && ab_.cost.sanity === 3 && ab_.projectile.homing && ab_.hit.max_targets === 1, [eb.cost, ab_.cost]);
@@ -89,12 +91,12 @@
     ok('migration: unknown ability ids dropped from learned/loadout', !JSON.stringify(c1).includes('old_preliminary_talent'), c1.loadout);
     ok('migration is idempotent (no duplicated points)', c2.pending === 2 && c2.choices.length === 1 && JSON.stringify(c1) === JSON.stringify(c2));
     // disabled controls
-    start('evan'); S.flags.awakening_evan = 1; syncStoryGrants(); S.dis = new Set(['powers']);
+    start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; syncStoryGrants(); S.dis = new Set(['powers']);
     ok('player.disabled powers: Arts and toggles refused', !useArt(0) && !toggleArt('precognition'));
     S.dis = new Set();
 
     // ================================================================ 3. geometry, per-target caps, cover
-    start('evan'); S.flags.awakening_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
+    start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
     let d1 = spawn('street_thug', 60), d2 = spawn('street_thug', -60);
     let h0 = d1.hp, h1 = d2.hp; cast('shadow_strike');
     ok('Shadow Strike hits in front only (existing box geometry)', d1.hp < h0 && d2.hp === h1, [h0 - d1.hp, h1 - d2.hp]);
@@ -172,7 +174,7 @@
     ok('Reinforced Lines: 8 s or four hits', w3.hits === 4 && w3.T === 8);
     enter(Object.keys(ROOMS).find(k => k !== rk));
     ok('constructs are removed on room exit', !Object.values(ROOMS).some(R => R.blocks.includes(w3)) && !artWorld().barriers.length);
-    start('evan'); S.flags.awakening_evan = 1; S.flags.power_sketch_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
+    start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; S.flags.power_sketch_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
     learn('evan', 'evan_quick_study', 'art'); learn('evan', 'evan_sketch_ward', 'art'); useArt(slot('evan_sketch_ward'));
     ok('Quick Study: Sketch drawing time x0.75, cooldown and cost unchanged', near(p.cast.wind, 0.3) && near(CH().cds.evan_sketch_ward, 8), [p.cast.wind, CH().cds.evan_sketch_ward]); runCast(); clear();
     // Sketch Snare / Locking Lines
@@ -192,14 +194,14 @@
     learn('evan', 'evan_heavy_construction', 'art'); clear(); d1 = spawn('street_thug', T(4)); d3 = spawn('street_thug', T(4) + T(1.9)); h0 = d1.hp; const h4 = d3.hp; CH().cds = {}; useArt(slot('evan_falling_weight')); runCast(); world(60);
     ok('Heavy Construction: 300% and a 2-tile radius', near(h0 - d1.hp, dmgOf(d1, 'evan_falling_weight')) && d3.hp < h4 && effAbility('evan_falling_weight').cost.sanity === 12);
     // Sketch Creation / Platform at an authored site (contextual; never unrestricted drawing)
-    start('evan'); S.flags.awakening_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100; dlg = [];
+    start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100; dlg = [];
     const site = { id: 'test_sketch_site', cx: p.x + 20, zf: p.z, tags: [], sketch: { construct: 'bridge', effects: [{ set_flag: 'test_sketch_bridge' }] } }; room.props = [...(room.props || []), site];
     ok('Sketch site: nothing without the Sketch grant', !contextUtility() && !S.flags.test_sketch_bridge);
     S.flags.power_sketch_evan = 1; syncStoryGrants(); const sk0 = CH().sanity;
     ok('Sketch Platform at an authored site: 6 Sanity, the site\'s effects run, flag persists', contextUtility() && S.flags.test_sketch_bridge && near(sk0 - CH().sanity, 6 * (1 - red('evan')), 1e-9), [sk0 - CH().sanity]);
     ok('...once per site (already drawn)', !contextUtility() && near(sk0 - CH().sanity, 6 * (1 - red('evan')), 1e-9));
     room.props = room.props.filter(P => P !== site); p.pose = null;
-    start('evan'); S.flags.awakening_evan = 1; S.flags.power_sketch_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100; learn('evan', 'evan_falling_weight', 'art'); learn('evan', 'evan_heavy_construction', 'art');
+    start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; S.flags.power_sketch_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100; learn('evan', 'evan_falling_weight', 'art'); learn('evan', 'evan_heavy_construction', 'art');
     // Precognition upgrades
     clear(); const pc0 = effAbility('precognition');
     ok('Precognition: 0.6 s lead, 6 tiles, 2 Sanity/s, never auto-evades', pc0.predict.lead_s === 0.6 && pc0.predict.radius_tiles === 6 && pc0.periodic.sanity_self_per_s === -2 && pc0.predict.auto_evade === false);
@@ -219,7 +221,7 @@
     ok('...and never evades it for the player', p.hp < pv); p.hp = STAT.maxHp; p.inv = 0; p.hurtT = 0; CH().toggles = {};
 
     // ================================================================ 5. Alex
-    start('alex'); S.flags.awakening_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
+    start('alex'); S.flags.awakening_alex = S.flags.power_devour_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
     ok('Alex Shadow Strike uses Claw form (faster, shorter, less stagger)', near(effHit('shadow_strike').reach, ABILITIES.shadow_strike.hit.reach - 8) && near(effHit('shadow_strike').speed, 1.35));
     learn('alex', 'shadow_bolt', 'art'); learn('alex', 'alex_seeking_bolt', 'art'); d1 = spawn('street_thug', T(5), 70); h0 = d1.hp; d1._spd = 50;
     useArt(slot('shadow_bolt')); runCast(); for (let i = 0; i < 90; i++) { d1._spd = 50; updArtWorld(DT); }
@@ -378,7 +380,7 @@
     ok('...vulnerability applies to magical damage (Focused Ray ticks x1.2)', near(hv - d1.hp, 6 * dmgCalc(spellAtk(), 3.2 / 6 * 1.2, enemyStats(d1).armor, 0), 1), hv - d1.hp);
 
     // ================================================================ 7. Time Stop
-    const tsStart = (fl = []) => { start('alex', 'aitest'); S.flags.awakening_alex = S.flags.power_chronokinesis_alex = S.flags.power_time_stop_alex = 1; syncStoryGrants(); for (const m of fl) learn('alex', m, 'art'); clear(); put(400, 200); CH().loadout[0] = 'time_stop'; };
+    const tsStart = (fl = []) => { start('alex', 'aitest'); S.flags.awakening_alex = S.flags.power_devour_alex = S.flags.power_chronokinesis_alex = S.flags.power_time_stop_alex = 1; syncStoryGrants(); for (const m of fl) learn('alex', m, 'art'); clear(); put(400, 200); CH().loadout[0] = 'time_stop'; };
     const timeline = (fps, secs, fl) => { DT = 1 / fps; tsStart(fl); const out = []; let now = 0;
       for (let i = 0; i < Math.round(secs * fps); i++) { CH().sanity = 100; if (!S.freeze && !p.cast && useArt(0)) out.push(+now.toFixed(4)); tick(1); now += DT; } DT = 1 / 60; return out; };
     for (const fps of [30, 60, 120]) {
@@ -434,7 +436,7 @@
 
     // ================================================================ 8. playtest notes: hits to kill the baseline construct drone (level 1)
     const drone = ENEMIES.construct_drone.stats, row = (who, aid, build) => {
-      start(who, 'aitest'); S.flags.awakening_evan = S.flags.awakening_alex = 1; syncStoryGrants(); const ch = CH();
+      start(who, 'aitest'); S.flags.awakening_evan = S.flags.awakening_alex = S.flags.power_precognition_evan = S.flags.power_devour_alex = 1; syncStoryGrants(); const ch = CH();
       if (build) { ch.level = 6; ch.choices = Array(5).fill({ kind: build }); recomputeInv(who); refreshStat(); }
       const e = { k: 'construct_drone' }; initEnemy(e); const h = aid === 'combo' ? { multiplier: 1 } : effAbility(aid).hit, sp = h.scaling === 'spell';
       const d = dmgCalc((sp ? spellAtk() : STAT.atk) * vsMult(e), h.multiplier, drone.armor, sp ? 0 : STAT.pierce); return { dmg: d, hits: Math.ceil(drone.hp / d) }; };

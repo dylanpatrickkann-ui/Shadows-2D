@@ -84,7 +84,7 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 2.23 | *remereux_tower* (optional) | — | Evan | L/B | Veraken's theft; the rescue; mentorship deepens | Optional B13 (object per D11) | Planned [A optional] |
 | 2.24 | *camp_evening* | 13 | Evan | H | Tag with Veraken; the kiss; the shadow flower; **the chain gift** | — | Planned |
 | 2.25 | *rainoc_trial* | 13 | Evan | B | **Blindfold trial** (Rainoc's "tomorrow"): Evan's Part 2 gate [P, G9] | Rainoc sparring (survive / land one touch) | Planned |
-| 2.26 | *bog_watch* | 14 | Evan | L | The deer; Veraken's rebuke; first watch; **the scout**; the vial | Trained reflex (D12, D13) | Planned |
+| 2.26 | *bog_watch* | 14 | Evan | L | The deer; Veraken's rebuke; first watch; **the scout** (precog confirm, then cinematic [A D12]); the vial | Trained reflex (D13) | Planned |
 | 2.27 | *second_town_inn* | 12 | Alex | H | Stolen memories; "Spicy water."; **Alex gives Rose the pistol** (ally from here) | Rose ally actions (E7) | Planned |
 | 2.28 | *yarth_cat* | 12 | — | I | Yarth feeds (line withheld per D14) | — | Planned |
 | 2.29 | *squad_debate* | 12 | — | I | Case's drone footage; Kantsville; Mays named | — | Planned |
@@ -164,10 +164,10 @@ Changes from `design/book_one_boss_tracker.md` are marked **changed**.
 | B02 | Tulio | Evan | 2.16 | **Survive** until the creature descends; push him back, never knock him out | Precog dodge, protecting Veraken | **changed** (was "Evan defeats Tulio"; D9) |
 | B09 | Gareth (Haven warlock) | Sophetia | 2.18 | Defeat / drive off; summons through the fight | Light vs shadow, protecting refugees | — |
 | B10 | Bandits | Alex | 2.19 | Defeat; scripted hit; Devour triggered by humiliation, not Yarth's coaching | Devour | **changed** trigger (D16) |
-| B-T | Rainoc's blindfold trial | Evan | 2.25 | Survive N exchanges, or land one touch | Precog drill mastery | **new** (G9); replaces serpent as Evan's Part 2 gate |
+| B-T | Rainoc's blindfold trial | Evan | 2.25 | Survive N exchanges, or land one touch | Precog drill mastery | **new** [A 2026-12-06, G9]; replaces serpent as Evan's Part 2 gate |
 | B12 | Warhawk | Sophetia | 2.33 | Drive off; it releases Ticks | Wards vs drones, beams vs flyers | — |
-| B-R | Roadwarden checkpoint | Alex | 2.31 | Defeat / break through; the Chain ward denies his powers inside a zone | Mobility, skate, Rose's shots | **new** (G10); replaces Father Emilio (discarded) |
-| B07 | Four-armed serpent | Evan | 3.8 | Protect Veraken; Emera's ally shot kills it | Sketch debut, shield | **changed**: moved to Act III where canon puts it (G9); Faith tree moot under three leads |
+| B-R | Roadwarden checkpoint | Alex | 2.31 | Defeat / break through; the Chain ward denies his powers inside a zone | Mobility, skate, Rose's shots | **new** [A 2026-12-06, G10]; replaces Father Emilio (discarded) |
+| B07 | Four-armed serpent | Evan | 3.8 | Protect Veraken; Emera's ally shot kills it | Sketch debut, shield | **changed** [A 2026-12-06]: moved to Act III where canon puts it (G9); Faith tree moot under three leads |
 | B03 | Rainoc (Kantsville) | Evan | 3.10 | Scripted loss | Precog vs precog | — |
 | B04 | Rainoc (the city) | Evan | 5.5 | Defeat via unpredictable sources; scripted finisher | Ricochet, ally actions | — |
 | B05 | Alex | Evan | 5.10 | Mercy beat, no kill | Precog through time stop | — |

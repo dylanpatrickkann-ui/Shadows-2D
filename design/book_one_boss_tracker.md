@@ -10,6 +10,15 @@ Throughout this document, **confirmed**, **approved**, **locked**, **fixed**, **
 
 Before committing expanded content to production, review it against narrative necessity, pacing, character development, gameplay variety, and implementation/art scope. Obtain explicit author approval for final inclusion; do not promote brainstorming entries into required engine content or production tasks merely because they appear here. If a boss or area is cut, revisit associated story beats, ability unlocks and progression gates so the remaining campaign remains coherent.
 
+## Author decisions 2026-12-06 (supersede the rows below where they conflict)
+Decided on the campaign whiteboard; detail in `design/gdd/act2_three_routes.md` and `design/gdd/campaign_map.md#bosses`.
+- **B08 Father Emilio is removed** (discarded with the Witch Hunters, author bible). Alex's Part 2 gate is the **B-R Roadwarden
+  checkpoint** on the Kantsville road: a roadwarden captain and a Chainer acolyte whose ward zone denies Alex's powers (G10).
+- **B07 serpent moves to Act III** (Ch18, inside the Kantsville siege, where canon places it). Evan's Part 2 gate is the
+  **B-T Rainoc blindfold trial** (Ch13, nonlethal sparring; resolution: survive the set or land one touch) (G9).
+- **Child scout:** precog confirm by the player, then the shot plays as a cinematic (D12).
+- Still open: Tulio as a *survive* resolution (D9) and the bandits' trigger (D16).
+
 ## Classification
 
 - **Gatelock:** mandatory encounter resolution required to continue the main campaign. Resolution may be victory, scripted loss or another authored outcome.

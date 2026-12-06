@@ -2,6 +2,12 @@
 
 Status: brainstorming draft, v0.20 — not final-cut approved. This is a planning document, not engine data or a claim that the proposed levels are canon or implemented. Update it as level briefs are approved. Existing IDs are taken from TRACKER.csv; draft labels A1, B1, etc. are planning labels only, not registered level IDs.
 
+## Update 2026-12-06
+Author decisions G1, G9, G10 and D12 (see `design/gdd/decisions.md`) supersede parts of this roadmap: story powers are
+granted in their canon scenes (Precognition at Tulio's ship, Devour at the bandits); Father Emilio is replaced by the
+Roadwarden checkpoint; the serpent moves to Act III and Evan's Part 2 gate is Rainoc's blindfold trial; the child scout is
+a cinematic after a precog confirm. The three-lead Act II is in `design/gdd/act2_three_routes.md`.
+
 ## Design note — Brainstorming, not final-cut approval
 
 This roster and the expanded campaign are a brainstorming exercise. Bosses, additional areas, game-original characters, quests, encounters, and extensions of the novel's story are being explored as possible adaptation content, not promised features of the finished game. Any of them may be revised, merged, moved, shortened, made optional, replaced, or cut entirely.

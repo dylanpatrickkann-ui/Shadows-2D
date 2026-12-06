@@ -60,14 +60,17 @@ Source: Book One Reviewed Combat handoff rev 2 (all nine trees author-approved; 
 Live data: `content/abilities/` (`open_values`, `_open_detail`, `_unspecified` per ability). Nothing below is canon
 until the author decides it.
 
-**Proposed grant schedule (not canon; maps only onto existing flags where a beat exists).**
+**Grant schedule — author-approved 2026-12-06 (decision G1, `design/gdd/README.md` §6).** Each power is granted by the
+flag of the scene that introduces it in the novel. Planned scenes are working labels in `design/gdd/campaign_map.md`.
 | Character | Flag | Grants |
 |---|---|---|
-| Evan | `awakening_evan` (existing) | Shadow Strike, Blade form, Precognition |
-| Evan | `power_sketch_evan` (new, set by no content yet) | Sketch Creation, Sketch Platform |
-| Alex | `awakening_alex` (existing) | Shadow Strike, Claw form, Devour |
-| Alex | `power_chronokinesis_alex` (new, unset) | Chronokinesis (opens Time tree) |
-| Alex | `power_time_stop_alex` (new, unset; asset list places the debut at the Kantsville apothecary) | Time Stop |
+| Evan | `awakening_evan` (maintenance room, Ch4) | Shadow Strike |
+| Evan | `power_precognition_evan` (Tulio's ship, Ch7; unset) | Blade form, Precognition |
+| Evan | `power_sketch_evan` (the serpent, Ch18; unset) | Sketch Creation, Sketch Platform |
+| Alex | `awakening_alex` (maintenance room, Ch4) | Shadow Strike, Claw form |
+| Alex | `power_chronokinesis_alex` (Alex's cell, Ch7; unset) | Chronokinesis (opens Time tree) |
+| Alex | `power_devour_alex` (the bandits, B10, Ch11; unset) | Devour |
+| Alex | `power_time_stop_alex` (Kantsville apothecary, Ch16; unset) | Time Stop |
 | Sophetia | on joining the party | Light Bolt, Sun Ring, Onyx Ring, Wardcraft, Arcane Lore |
 Until the new flags are placed, Sketch and Time trees are unreachable in normal play (by design: no optional talent is
 needed for progression). Story content never checks an optional node (tested).
