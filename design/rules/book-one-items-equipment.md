@@ -1,0 +1,71 @@
+# Book One item and equipment design — approved baseline
+
+Approved by the author in the December 2026 item-design discussion. Book One equipment content covers levels 1–20 and the three playable leads Evan, Alex and Sophetia. These decisions supersede the older provisional three-slot equipment layout. Numbers below are approved initial playtest targets, subject to balance tuning. This document is design, not runtime implementation.
+
+## Equipment layout and restrictions
+- A permanent, unsellable, non-discardable personal weapon/focus is displayed above its upgrade slot; it does not occupy an ordinary equipment slot.
+- Six configurable slots: one signature upgrade, Body, Hands, Feet, Accessory 1, Accessory 2. No helmet slot.
+- Exactly one signature upgrade equipped at a time. Collected upgrades remain available; swapping outside combat never destroys a previous upgrade.
+- Evan: sketchpad / drawing materials. Alex: skateboard / stickers. Sophetia: Sun Ring / runes.
+- Upgrades never grant unlearned Arts or bypass story power unlocks. Obtain through merchants, quests, exploration, and optional bosses.
+- Book Two extends this pattern to other characters, including Tulio's sword and Rose's gun; their upgrade catalogs are out of scope for Book One.
+- Equipment eligibility is per item and per character, not merely class/slot. Gretta cannot equip hoodies; Alex cannot equip gauntlets. Other specific compatibility lists remain open.
+- One generic inventory icon per recognizable item type; all stickers share a sprite, all runes share a sprite, drawing materials may share one or use separate pencil/charcoal icons. Icons indicate type; names, descriptions and stats identify variants. No unique art per sticker or equipment-driven character costume animation sets.
+
+## Evan — drawing materials
+| Level | Name | Bonus |
+|---|---|---|
+| 1 | Ordinary Pencil Set | None |
+| 3 | Drafting Pencils | Dexterity +3; sketch casting time -10% |
+| 5 | Artist's Charcoal | Base Attack +4; sketch damage +10% |
+| 7 | Professional Graphite Set | Resilience +4; sketch Sanity cost -10% |
+| 9 | Architectural Drawing Set | Sketch Ward and Sketch Snare duration +25% |
+| 11 | Silverpoint Drawing Set | Base Attack +8; projectile damage +15% |
+| 13 | Enchanted Charcoal | Strength +6; heavy shadow Art damage +15% |
+| 15 | Master Illustrator's Set | Resilience +6; sketch Art cooldowns -15% |
+| 17 | Precursor Graphite | Sketch damage and construct durability +25%; sketch Sanity cost +10% |
+| 20 | Impossible Pigment | Base Attack +12; sketch damage +25% while Lucid |
+
+## Alex — stickers
+| Level | Name | Bonus |
+|---|---|---|
+| 1 | Scuffed Brand Sticker | None |
+| 3 | No Brakes | Agility +3; move speed +3% |
+| 5 | Eat the Rich | Strength +3; basic attack damage +10% |
+| 7 | Bad Influence | Dexterity +4; dash distance +10% |
+| 9 | Bite Back | Devour healing +25% relative to normal amount |
+| 11 | Out of Time | Temporal Art cooldowns -15% |
+| 13 | Stay Feral | Strength +5; Agility +5; natural Sanity regen -10% |
+| 15 | World's Okayest Disaster | Max HP +15%; health-restoring consumable effectiveness +15% |
+| 17 | Hungry Like the Wolf | Shadow Art damage +15%; additional 10% bonus below 40 Sanity |
+| 20 | The World Is a Lie | Eldritch damage +20%; shadow Art cooldowns -15%; shadow Sanity cost +20% |
+
+## Sophetia — runes
+| Level | Name | Bonus |
+|---|---|---|
+| 1 | Rune of Illumination | None |
+| 3 | Rune of Focus | Resilience +3; max Mana +10 |
+| 5 | Rune of Radiance | Offensive light spell damage +10% |
+| 7 | Rune of Economy | Mana cost -10% |
+| 9 | Rune of Reflection | Mirror Ward duration +20%; reflected projectile damage +15% |
+| 11 | Rune of Refraction | Area-of-effect spell damage +15% |
+| 13 | Rune of Preservation | Max HP +10%; defensive ward duration +25% |
+| 15 | Rune of the Zenith | Resilience +7; natural Mana regen +20% |
+| 17 | Rune of the Eclipse | Apocrypha Art damage +25%; their Mana cost +10% |
+| 20 | Rune of the First Light | Spell damage +20%; offensive spell cooldowns -15%; natural Mana regen -15% |
+
+## Related approved consumable and currency decisions
+- Currency displayed as Dollars ($), replacing Marks without changing existing numeric prices. Preserve old level/save compatibility during migration.
+- Inventory stacking, two quick-use consumable slots configurable outside combat, brief vulnerable use animation, short shared cooldown. Pause temporary buffs during dialogue, cinematics and menus. Same buff does not stack; different buffs may coexist.
+- Bandages: 20% max HP over 5s, damage interrupts. Medical kits and healing draughts: 40% max HP immediately. Regeneration draughts: 60% max HP over 15s, not interrupted by damage.
+- Half ichor vial: 25 Sanity, $12. Full vial: 50 Sanity, $20. Refined ichor: 75 Sanity. Ichor stabilizer: increased natural Sanity regen for 30s (magnitude open).
+- Lesser/greater Mana draught: 25%/50% max Mana. Clarity elixir: -25% Mana expenditure for 30s.
+- Coffee: stamina regen or reduced dash recovery (choose once movement mechanics finalized; no new stamina system implied). Energy drink: +15% movement speed, duration open. Snack: 10% max HP. Prepared meal: +15% max HP for 5 minutes of active gameplay.
+- Antidote removes poison; burn salve removes burning; coagulant removes bleeding; purification draught removes conventional magical debuffs, not Breakdown.
+- Strength elixir: +20% physical damage; warding elixir: -20% incoming damage; arcane elixir: +20% magical damage; swiftness elixir: +20% move speed. Each lasts 30s.
+- Grenades restricted to fragmentation, smoke, and Aether. Fragmentation deals physical area damage, smoke disrupts enemy targeting; magical area damage is the proposed Aether effect, not yet approved in detail.
+- Alcohol for Alex: temporary increased Sanity regeneration and suppression of some instability symptoms, impaired combat effectiveness, followed by temporary reduced Sanity regeneration. Exact values and penalties open.
+- Haven pharmaceutical/technological and Imperial herbal/alchemical counterparts may fulfill similar roles. Haven starter scope: bandages, medical kits, full/half ichor, coffee, energy drinks, snacks, meals, alcohol.
+
+## Implementation notes
+The existing gear schema handles attribute, attack and armor bonuses and per-character eligibility; specialized modifiers, upgrade slot UI and persistence, consumable effects, stack counts and currency migration need implementation/verification. Define modifier categories (e.g. heavy shadow, projectile, ward, AoE), stacking and caps consistently with the combat rules. No new mechanics or art were implemented by this design commit. Acquisition placement, prices beyond established ichor prices, rarity and ordinary gear catalog remain open.
