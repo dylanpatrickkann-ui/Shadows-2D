@@ -32,6 +32,9 @@ Evan: Couronne/Tulio (survive); Rainoc blindfold trial (nonlethal). Alex: bandit
 - Across five hubs per route, the nominal target is 25–30 Evan quests, about 25 Sophetia quests and 25–30 or more Alex quests: approximately 75–85 baseline quests assuming two Yarth quests per hub. These are planning targets, not guaranteed counts; pre-recruitment exceptions, mandatory versus optional split, quest length, and whether a boss concludes one of these quests remain to be decided. Do not add a separate quest merely to count a boss twice.
 - Proposed thematic differentiation: Rainoc develops combat and mentorship; Case technology/logistics; Mays research and ritual preparation. Rose-care objectives foreground Alex's attachment and practical survival, Yarth's assignments develop temptation and power, village encounters retain ordinary human stakes. Sophetia's investigations can span supernatural threats, local culture, political tensions and military/refugee needs. Specific quest designs await approval.
 
+## Detailed hub outline
+The author's first regional briefs (Evan's First Camp, Alex's Alainne, Sophetia's Refugee Camp), Alex's second hub name Calais, and west/northwest travel directions are recorded in [Mardenne hub outline](mardenne_hub_outline.md). Use it for new hub-specific planning; the old route maps are not yet reconciled. See its integration questions for conflicting older decisions.
+
 ## Planning questions
 - Map, settlement names, hub boundaries, travel order, hub-specific quests/dungeons/bosses and narrative additions.
 - Reconcile the existing fixed Part 1 and selectable Part 2 progression with five hubs per lead; do not silently change interleaving or permit bypassing required routes. All routes converge at Kantsville.
