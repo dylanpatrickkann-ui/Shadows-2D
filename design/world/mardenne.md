@@ -9,6 +9,11 @@ Many villages nevertheless have a wise woman or hedge mage. Neighbors tend to av
 
 Rogue necromancers, liches and baleful witches also dot the countryside. They pose a genuine threat the Church must guard against. Present the legitimate protective function of the Church alongside its intolerance; neither all mages nor all clergy are alike. Distinguish specific harmful actions from prejudice against a category of people. Local laws, offices, enforcement procedures and detailed motivations remain to be established.
 
+## Naming, trade and access to magick (author canon)
+- Mardenne personal and place names are based on French. Preserve established names; do not rename existing exceptions merely to match the convention.
+- Adjacent Algarte is Tulio's homeland. Its names draw on Spain and the broader Iberian peninsula. Its people are strongly commercial and maritime and do substantial business in Mardenne. Algarte residents and traders can appear within Mardenne without requiring travel to another province in Book One.
+- Anyone can learn magick; some have a natural gift, but aptitude is not a prerequisite. Mardenne's restrictions are therefore social and institutional rather than a division between magically capable and incapable people. Specific trade goods, merchant organizations, laws and new NPCs remain to be developed.
+
 ## Approved encounter concepts
 These four concepts are approved for inclusion in campaign/narrative planning. Exact settlements, names, timing, quest objectives, dialogue, combat requirements, rewards and manuscript wording await map and scene development. Do not treat these as registered levels or automatically make them compulsory. No new companion utility requirements.
 
