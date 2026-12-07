@@ -12,6 +12,7 @@ From the author bible (see [decision_log.md](../decision_log.md)). Use it to kee
 - **The Chain** draws on human connection and collective will. Veraken's direct ability is rare and grows slowly. The Chain's deeper origin is **not explained in Book One**.
 
 ## The theory (Rainoc's lesson) [C Ch13]
+- **Magick is learnable by anyone** (author clarification, December 7, 2026). Some individuals have a natural aptitude, but an innate gift is not a prerequisite for learning. Preserve the established training requirements for conventional magick; aptitude tests identify talent, not a binary ability to use magick. This does not imply automatic Awakening or access to every magical tradition.
 - Magick = **power** (substance) + **will** (shape).
 - The power is the **Aether**: raw and formless. It floods in and looks to the mage to shape it. The same principle drives Imperial wizards, Elysian mages and **Aethertech** machines.
 - An invisible **barrier at the back of the mind**, a veil between self and "the baser fabric of reality", must be parted. Ordinarily this takes **years** of study; even prodigies cannot do it instinctively [C Ch4, Ch13].
