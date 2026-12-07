@@ -7,6 +7,10 @@ Author decisions G1, G9, G10 and D12 (see `design/gdd/decisions.md`) supersede p
 granted in their canon scenes (Precognition at Tulio's ship, Devour at the bandits); Father Emilio is replaced by the
 Roadwarden checkpoint; the serpent moves to Act III and Evan's Part 2 gate is Rainoc's blindfold trial; the child scout is
 a cinematic after a precog confirm. The three-lead Act II is in `design/gdd/act2_three_routes.md`.
+Further decisions the same day (`design/gdd/decisions.md`): Evan, Alex and Sophetia are the only playable leads for
+Book One (Rose, Gretta and Veraken are not recruited as playable); Shadow Step is a story grant; Haven uses dollars and
+the Empire crowns; Level 3's park is Pomni Park; Valeport has no scene; Tulio is survived; Remereux's stolen object is a
+golden locket; Fort Arres and Monte's camp stay separate; Evan does not switch to a sabre combo.
 
 ## Design note — Brainstorming, not final-cut approval
 

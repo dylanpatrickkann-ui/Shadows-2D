@@ -11,6 +11,19 @@ Authority order (AB §1): explicit author decisions for game adaptations → man
 
 ---
 
+## 2026-12-06 — Author answers (chat and campaign whiteboard)
+Full list in `design/gdd/decisions.md`. Canon and bible facts from these answers:
+- **D21:** Tulio's full name is **Tulio Miguel Lisandro**, red hair. The other names are **Brellman** and **Rico's**. **Case is 27.** **Gretta's axe is left behind** (as in the manuscript).
+- **D25:** Gretta is an **Outrider**. Her ancestral axe harms unnatural entities. She knows much of the Church but is **not a Chainer**.
+- **D26:** **Veraken is 12.**
+- **D5:** the Valeport chapter has **no scene** in the game. The reveal-gate default "show the prophecy verbatim in the Valeport cutscene" in fidelity §2 no longer applies; Gretta first appears in Act II.
+- **D14:** Yarth's goal (Ch12) and Ellis's name (Ch18) stay hidden until Alex learns them.
+- **D2:** Haven uses dollars, the Empire **crowns**.
+- **D3:** the Ch2 park is **Pomni Park** (the level id stays `level3_arkham_park`).
+- **D24:** "Precursor" does not appear in player-facing Book One text.
+
+---
+
 ## 2026-12-06 — Game design document pass
 - The Book One GDD (`design/gdd/`) builds on this plan; its decision sheet (`design/gdd/decisions.md`) consolidates D1–D30, the bestiary decisions and new G1–G11.
 - **D29 and D30 resolved on main:** the Skyrail and Steamworks packages are integrated (day layers with runtime night tint; five Steamworks cinematics in `level1_errand`). The Steamworks still has no authored dialogue.

@@ -1,73 +1,80 @@
 # Book One decisions — one sheet
 
-**Status: open (2026-12-06).** **Decided 2026-12-06 on the campaign whiteboard: G1 yes, G9 yes, G10 yes, D12 cinematic.** Every decision the design is waiting on, in the order the work needs them. Each has a
-recommended default; until the author answers, work proceeds on the default and marks it [P]. Sources: **D#** from
-`design/adaptation/fidelity.md` and `decision_log.md`; **B-D#** from the bestiary pass (branch
-`design/series-bestiary`, `design/bestiary/open_decisions.csv`); **G#** new in this GDD.
+**Status: 2026-12-06.** The author answered almost every open question on 2026-12-06 (G1, G9, G10 and D12 on the
+campaign whiteboard; the rest in chat). Answers below are **[A 2026-12-06]** and supersede the defaults in the GDD,
+the adaptation plan (`design/adaptation/fidelity.md`, `decision_log.md`) and the bestiary branch where they differ.
+Sources: **D#** fidelity / decision log; **B-D#** bestiary (`design/bestiary/open_decisions.csv` on branch
+`design/series-bestiary`); **G#** this GDD.
 
-Reply format that works: "G1 yes, D2 Marks, D3 Arkham, D5 default…". Anything unanswered keeps its default.
+## Decided 2026-12-06
 
-## A. Blocks Act I (milestone M1)
-
-| # | Question | Recommended default | Why |
+### Act I
+| # | Question | Decision | What it changes |
 |---|---|---|---|
-| G1 ✅ | **Decided 2026-12-06: yes.** Grant story powers in the scene that introduces them (schedule in [README §6](README.md#6-story-power-schedule)): Precognition + Blade at Tulio's ship, Devour at the bandits, Shadow Step with Chronokinesis in Alex's cell, telepathy per character, Awakening at the maintenance room | **Yes** | The current proposed schedule grants Precognition and Devour at Awakening, which breaks the power gates and would let the Guardian fight use precog (D7). |
-| G2 | Make "supporting-cast vignette" a named type: short light-control scenes for Rose, Emera, Gretta with no combat or XP | **Yes** | Rose's infiltration and Emera's drone bay already are this; naming it reconciles them with the three-lead rule and covers Valeport, the wrench and the journal. |
-| G3 | Alex in the upper corridor: after the involuntary strike, does the player **hold to restrain** the shadows, or is the restraint a cutscene? | **Hold to restrain** | Teaches Alex's core conflict through play; agency lives in the restraint. The escape plan leaves the strike itself involuntary either way. |
-| D1 | Confirm the three-lead rule supersedes Rose's recruitment, Gretta's playable Couronne and Veraken's Faith tree | **Yes** | Already the 2026-12-02 decision; this just closes the older docs. |
-| D2 | Currency: "Marks" or canon dollars (Haven) | **Dollars for Haven, coin for the Empire**; rename Level 3's Marks | Canon prices ($5,000 flyer) are already in dollars. |
-| D3 | Level 3 park: Arkham or Pomni | **Pomni Park in the Arkham district** | Keeps the built crown-tower reveal and the canon name. |
-| D5 | Valeport placement | **Between `level6_infiltration` and `hospital_awakening`**, as a Gretta vignette | Matches the canon rhythm; the first horror is shown, not explained. |
-| D6 | Replace Tim's provisional lines with the canon exchange | **Yes** | It is the first prophecy. |
-| D7 | Remove the precog flash from the Xeras scene | **Yes** | Precognition debuts in Ch7. |
-| D8 / B-D06 | Sophetia's Fang's Point descent: fights or pressure | **Pressure with one short optional Sentinel fight**; the doorknob beat kept | Canon has no fight; the player still gets a first taste of light and wards. |
-| D22 | Show Evan's ichor visions on the roof (breaks strict Alex POV) | **No** for now | Optional; revisit with the Ch23 set-up pass. |
-| B-D02 | Add the Ch5 mechanical soldiers to the bestiary | **Yes, as `haven_mech_soldier`** (art exists) | Needed for the corridor and the airship. |
-| B-D08 | Regenerate the Guardian at native size | **Yes** | The source figures are about 200 px; the boss needs benchmark density. |
+| G1 | Grant each story power in its canon scene | **Yes.** Shadow Step is also a free grant (with Chronokinesis, Alex's cell) | Applied to `content/`: Alex's Time tree has 18 optional nodes for 19 choices |
+| G2 | Supporting-cast vignettes as a named type | **Yes** | Rose, Emera (and others) get short light-control scenes, no combat, no XP |
+| G3 | Alex's restraint in the upper corridor | **Cutscene** | Alex runs to the window (playable); the strike and the restraint play as a cutscene |
+| D1 | Evan, Alex and Sophetia are the only playable leads | **Yes, for Book One** | Retires Rose's recruitment, Gretta's playable Couronne and Veraken's Faith tree for Book One |
+| D2 | Currency | **Haven uses dollars; the Empire uses crowns.** Two separate currencies | Level 3's "Marks" become dollars; the engine needs two wallets (engine work) |
+| D3 | Level 3 park name | **Pomni Park** | Rename player-facing "Arkham Park" text; level id `level3_arkham_park` unchanged |
+| D5 | Valeport (Ch3) | **No scene** | Valeport is cut. Gretta is introduced in Act II. The prophecy has no on-screen source, so the Gate chorus stands on its own |
+| D6 | Tim's lines | **Use the canon exchange** | Needs the manuscript text |
+| D7 | Precog flash at Xeras | **Remove** | — |
+| D8 | Sophetia's descent | **The doorknob moment; pressure, no fights** | No Sentinel fight in the descent |
+| B-D02 | Mechanical soldiers in the bestiary | **Yes** | Add `haven_mech_soldier` (art exists) |
+| B-D08 | Regenerate the Guardian at native size | **Yes** | Art request |
 
-D29 and D30 are **resolved on main**: the Skyrail and Steamworks packages are integrated (day layers with runtime night tint; the five Steamworks cinematics in `level1_errand`). What remains is dialogue staging ([brief](briefs/steamworks_afternoon.md)).
+### Act II
+| # | Question | Decision | What it changes |
+|---|---|---|---|
+| G8 | Part 1 in canon chapter order | **Yes** | Alex's cell, Yarth and Huxley interleave early |
+| G9 | Blindfold trial as Evan's Part 2 gate; serpent to Act III | **Yes** | — |
+| G10 | Roadwarden checkpoint replaces Father Emilio | **Yes** | — |
+| G11 | Merge Monte's camp and Fort Arres | **No** | Separate areas: Fort Arres (Warhawk) first, then the Imperial camp with Monte's map toward Kantsville |
+| G4 | Evan's basic combo uses Rainoc's sabre | **No** | Evan keeps his own combo; the sabre stays a training prop |
+| D9 | Tulio | **Survive** | — |
+| D10 | Couronne overrun | **Sophetia** | She meets Tulio and Gretta; the spider baby is witnessed or optional |
+| D11 | Remereux's stolen object | **A golden locket** | The silver chain stays Evan's gift |
+| D12 | The child scout | **Cinematic** | Precog confirm, then the shot plays as a cinematic |
+| D13 | Scout placement | **After Evan's final Act II hub** (the camp evening) | Order: camp evening → scout sequence; location stays as canon (the bog) unless told otherwise |
+| D14 | Reader-only reveals (Yarth's goal, Ellis's name) | **Hide both** until Alex learns them | — |
+| D16 | What makes Alex snap at the bandits | **Humiliation and fear** (being laughed at), no Yarth coaching | — |
+| D18 | Sophetia's caravan/Gareth and Fort Arres/Warhawk | **Keep both** | — |
+| D25 | Gretta | **An Outrider.** Her ancestral axe harms unnatural entities. She knows much of the Church but is not a Chainer | — |
+| D26 | Veraken's age | **12** | — |
+| D28 | Rose's coat | **Keep the approved art** | — |
 
-## B. Blocks Act II (milestones M3–M4)
-
-| # | Question | Recommended default |
+### Later acts
+| # | Question | Decision |
 |---|---|---|
-| G8 | Part 1 in canon chapter order (Alex's Haven escape interleaved early) | **Yes**; fallback in [act2_three_routes.md §2](act2_three_routes.md#2-what-changes-and-why) |
-| G9 ✅ | **Decided 2026-12-06: yes.** Rainoc's blindfold trial as Evan's Part 2 gate; the serpent moves to Act III (Ch18) | **Yes** |
-| G10 ✅ | **Decided 2026-12-06: yes.** Roadwarden checkpoint replaces Father Emilio as Alex's Part 2 gate | **Yes**; alternative: a natural magickal beast on the forest road |
-| G11 | Monte's camp and Fort Arres as one area; the Warhawk raid is the strike Monte describes | **Yes** |
-| G4 | Evan's basic combo uses Rainoc's sabre from the first training session | **Yes** (canon gives him the sabre in Ch13); check with combat rules |
-| D9 | Tulio: survive, not defeat | **Survive** |
-| D10 | Couronne overrun owner | **Sophetia gap-fill; spider baby as a witnessed cinematic or optional elite** |
-| D11 | Remereux's "silver bracelet" vs the canon levitator chain | **Change Remereux's object** (a ring or locket); the chain stays the evening gift |
-| D12 ✅ | The child scout: interactive mandatory shot or cinematic | **Decided 2026-12-06: cinematic.** The player confirms the precog read; the shot plays as a cinematic |
-| D13 | Scout location: Goff's pass or the bog | **The bog**, deer → rebuke → scout → Mays contiguous; Goff's pass stays optional |
-| D14 | Reader-only reveals: Yarth's goal (Ch12), Ellis's name (Ch18) | **Withhold both** (no line, no name card) until Alex learns them |
-| D16 | Bandits: Yarth's urging or the humiliation | **Humiliation**; at most one ambiguous whisper |
-| D18 | Sophetia expansions (caravan/Gareth, Fort Arres/Warhawk) under three leads | **Keep both** (they make her route a full storyline); other expansions optional |
-| D25 | Gretta "a Chainer" | **Outrider of the Church with an ancestral axe** |
-| D26 | Veraken's age | **Art ~12; never stated** |
-| D28 | Rose's coat | **Keep the approved art** |
-| B-D01, B-D03–05, B-D07, B-D09 | Bestiary decisions (Guardian vs test foreman, Mist creature mapping, wolves, runtime ids, others) | See `design/bestiary/open_decisions.csv` |
-
-## C. Later acts
-
-| # | Question | Recommended default |
-|---|---|---|
-| G5 | Level bands per act ([README §7](README.md#7-progression-and-pacing)) as balance targets | **Yes, as draft targets** |
-| G6 | One-time catch-up XP to the bottom of the band when a lead returns | **Yes** |
-| G7 | Evan's sketches as a persistent sketchbook journal / codex | **Yes** (no Book Two gift) |
-| D15 | Serpent's kill: Emera's shot or the player | **Emera's ally action** |
-| D17 | Is the study's scarred older man Xeras? | **Yes** (already cast) |
-| D19 | Optional Sophetia vs Case in Act V | **Optional, second pass** |
-| D20 | "Come back to Haven": fixed lines or variants that all refuse | **Fixed** |
-| D21 | Manuscript inconsistencies (Tulio's names and hair, Birch/Brellman, Rico's/Ricos, Case's age, Gretta's axe) | **Author picks** |
+| G5 | Level bands per act as balance targets | **Yes** |
+| G6 | One-time catch-up XP | **Yes** |
+| G7 | Sketchbook journal | **Yes** |
+| D15 | Serpent's kill | **Emera, as a cutscene, once the serpent reaches 25% health** |
+| D19 | Optional Sophetia vs Case in Act V | **Yes** (optional) |
+| D20 | "Come back to Haven" | **Fixed lines** |
+| D21 | Manuscript inconsistencies | **Tulio Miguel Lisandro, red hair · Brellman · Rico's · Case is 27 · Gretta's axe is left behind** |
 | D24 | "Precursor" in player-facing text | **Not in Book One** |
 
-## D. Housekeeping
+Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks art) found resolved on main 2026-12-06.
+
+## Still open
 
 | # | Question | Recommended default |
 |---|---|---|
-| D23 | These spoiler-heavy docs live in a public repo | **Author call** (make the repo private, or move `design/adaptation/` and `design/gdd/` to a private one) |
-| — | Merge `book-one-adaptation-plan` and `design/series-bestiary` into main | **Yes**; this branch already carries a copy of the adaptation plan |
-| — | Chuck's height "6;11\"" | **Confirm before any scale change** |
-| — | Ted / Tim display name | **Ted on screen, keep the `tim` id** |
+| D17 | Is the study's scarred older man Xeras? | Yes (already cast) |
+| D22 | Evan's ichor visions on the roof | No for now |
+| D23 | These spoiler-heavy docs are in a public repo | Author call: make the repo private, or move the design folders to a private repo |
+| — | Merge `design/book-one-gdd` (includes the adaptation plan) and `design/series-bestiary` into main | Yes |
+| — | Chuck's height "6;11\"" | Confirm before any scale change |
+| — | Ted / Tim on screen | "Ted" on screen, keep the `tim` id |
+| B-D01, B-D03–05, B-D07, B-D09 | Remaining bestiary decisions | See the bestiary branch |
+
+## Follow-up work the decisions create
+1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.
+2. **D3 Pomni Park:** player-facing strings in `content/levels/level3_arkham_park/` (id unchanged).
+3. **D6 Tim's lines:** needs the manuscript's Ch2 exchange.
+4. **G3, D8:** reflected in [briefs/fangs_point.md](briefs/fangs_point.md).
+5. **D5:** Valeport removed from the campaign map; Gretta's first appearance moves to Act II.
+6. **D11:** the boss tracker and roadmap now say golden locket.
+7. **D21, D25, D26:** recorded in `design/adaptation/decision_log.md` for the bible.

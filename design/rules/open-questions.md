@@ -68,7 +68,7 @@ flag of the scene that introduces it in the novel. Planned scenes are working la
 | Evan | `power_precognition_evan` (Tulio's ship, Ch7; unset) | Blade form, Precognition |
 | Evan | `power_sketch_evan` (the serpent, Ch18; unset) | Sketch Creation, Sketch Platform |
 | Alex | `awakening_alex` (maintenance room, Ch4) | Shadow Strike, Claw form |
-| Alex | `power_chronokinesis_alex` (Alex's cell, Ch7; unset) | Chronokinesis (opens Time tree) |
+| Alex | `power_chronokinesis_alex` (Alex's cell, Ch7; unset) | Chronokinesis (opens Time tree), Shadow Step (grant since 2026-12-06; Time tree: 18 optional nodes) |
 | Alex | `power_devour_alex` (the bandits, B10, Ch11; unset) | Devour |
 | Alex | `power_time_stop_alex` (Kantsville apothecary, Ch16; unset) | Time Stop |
 | Sophetia | on joining the party | Light Bolt, Sun Ring, Onyx Ring, Wardcraft, Arcane Lore |

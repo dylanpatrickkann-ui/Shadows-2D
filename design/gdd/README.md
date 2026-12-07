@@ -81,9 +81,9 @@ Supporting cast (Rose, Emera, Veraken, Tulio, Gretta, Chuck) never become contro
 act through:
 - **Ally actions** (engine E7): authored, cued moments inside a lead's level, such as Emera's shot at the serpent,
   Tulio's wind blades at Rainoc, Veraken's Chain at the hounds.
-- **Vignettes [P, needs D1b]:** short supporting-cast scenes with light movement and one or two contextual actions, no
-  combat, no XP. Already built: `level6_infiltration` (Rose), `emera_drone_bay` (Emera). Proposed: Valeport (Gretta),
-  the wrench throw (Emera), the bunker labs and journal (Emera). These are the existing precedent made into a named
+- **Vignettes [A 2026-12-06, G2]:** short supporting-cast scenes with light movement and one or two contextual actions, no
+  combat, no XP. Already built: `level6_infiltration` (Rose), `emera_drone_bay` (Emera). Planned: the wrench throw
+  (Emera), the bunker labs and journal (Emera). (Valeport is cut, D5.) These are the existing precedent made into a named
   category, so that the three-lead rule and the built levels agree.
 
 ### 3.3 The level rhythm
@@ -132,17 +132,17 @@ Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is
 | 4 | Fang's Point split | `power_telepathy_send_alex`* | Telepathy utility (Alex) | Ch5 |
 | 5 | Fang's Point descent | (on join) | Sophetia's join grants [A]: Light Bolt, Sun Ring, Onyx Ring, Wardcraft, Arcane Lore | Ch5 |
 | 6 | Tulio's ship arrival | `power_telepathy_evan`* | Telepathy utility (Evan) | Ch6 |
-| 7 | Alex's cell | `power_chronokinesis_alex` (existing, unset) | Chronokinesis (opens Time tree) + **Shadow Step as a grant** [P] | Ch7 |
+| 7 | Alex's cell | `power_chronokinesis_alex` (existing, unset) | Chronokinesis (opens Time tree) + **Shadow Step** (grant, A 2026-12-06) | Ch7 |
 | 8 | Escape from Tulio's ship | `power_precognition_evan`* | Precognition (toggle) + Blade form | Ch7 |
 | 9 | Road bandits (B10 gate) | `power_devour_alex`* | Devour (toggle) | Ch11 |
-| 10 | Rainoc's training | — | No new grant; Art choices open up for Precognition upgrades; sabre as Evan's basic weapon [P, G4] | Ch13 |
+| 10 | Rainoc's training | — | No new grant; Art choices open up for Precognition upgrades; the sabre stays a training prop (G4: no) | Ch13 |
 | 11 | Villages, "the pull" | `power_pull_alex`* | Tracking compass toward Evan (presentation, E8) | Ch14 |
 | 12 | Kantsville apothecary | `power_time_stop_alex` (existing, unset) | Time Stop | Ch16 |
 | 13 | The serpent (B07) | `power_sketch_evan` (existing, unset) | Sketch Creation, Sketch Platform | Ch18 |
 | 14 | The serpent, aftermath | `veraken_chain` (story) | Veraken ally action: Chain ward (E1) | Ch18 |
 | 15 | Ch26 duel | — | Scripted: precog sees through time stop (boss mechanic, not a grant) | Ch26 |
 
-**Not yet applied from this table:** (a) Shadow Step as a grant: it is an Art-choice node in the author-reviewed Time tree, and making it a grant leaves Alex 18 optional nodes for 19 choices, so it needs a combat-design confirmation first; until then Huxley and later Alex levels must not require it. (b) Per-character telepathy flags and the pull compass need engine support (telepathy is currently gated by Awakening for both boys).
+**Applied 2026-12-06:** Awakening, Precognition + Blade, Devour, and Shadow Step (now a grant; Alex's Time tree has 18 optional nodes for 19 level-up choices, one spare, author-approved). **Not yet applied:** per-character telepathy flags and the pull compass need engine support (telepathy is currently gated by Awakening for both boys).
 
 **Art choices** (level-up picks) open per tree once its root grant exists, so the Sketch tree has 6 levels of play
 before the Gate and the Time tree has 4. That is enough to matter and short enough that the late unlock still reads as
@@ -150,7 +150,7 @@ the story event it is. Rule kept from the roadmap: story content never requires 
 
 ## 7. Progression and pacing
 
-**Level bands [P, targets for the engineer to balance against, decision G5].** Each lead keeps their own XP. Optional
+**Level bands [A 2026-12-06, G5: draft targets for the engineer to balance against].** Each lead keeps their own XP. Optional
 fights add roughly one level per act over the main path.
 
 | End of | Evan | Alex | Sophetia | Notes |
@@ -162,12 +162,12 @@ fights add roughly one level per act over the main path.
 | Act IV | 15 | 13 | 14 | Alex has one stretch in Act IV; catch-up rule needed (G6). |
 | Act V | 18–20 | 15–16 | — | Cap 20 [A campaign]. Sophetia isn't a lead in Act V; the Sophetia vs Case segment (D19) is optional. |
 
-**Catch-up [P, G6]:** when a lead returns after a long absence, grant enough XP to reach the bottom of the band for that
+**Catch-up [A 2026-12-06, G6]:** when a lead returns after a long absence, grant enough XP to reach the bottom of the band for that
 point, once, so a player who skipped optional content on one route isn't stuck. Never above the band.
 
-**Economy [A items; D2 open].** One currency for Haven and one for the Empire (canon: Haven trades in dollars, the
-Empire in coin; the built Level 3 uses "Marks"). Merchants appear at Arkham Park, Avinci, the second town, Monte's camp
-/ Fort Arres, Kantsville and Mouselles. Equipment eligibility is per character [A].
+**Economy [A items; A 2026-12-06 D2].** Two currencies: **dollars** in Haven, **crowns** in the Empire, kept in separate
+wallets (the built Level 3 uses "Marks" and needs renaming; the engine has one wallet today). Merchants appear at Pomni
+Park, Avinci, the second town, Fort Arres, Monte's camp, Kantsville and Mouselles. Equipment eligibility is per character [A].
 
 **Sanity and ichor [A].** Sanity is the warlocks' resource and pressure meter; ichor restores it; withdrawal is narrative,
 never a timer. Low-Sanity bands raise eldritch damage and perception intensity; Breakdown exists [A v4]. The perception
@@ -203,13 +203,13 @@ Full boss roster for three leads: [campaign_map.md §Bosses](campaign_map.md#bos
   works, Sophetia on what it means). Inspection lines are the main carrier of environmental storytelling.
 - **Ways of knowing** [A roadmap]: Alex has Yarth's scouting and mind-sensing; Evan has Rainoc, memory reading and the
   sketchbook; Sophetia has scrying and Arcane. Each reveals optional rooms, items and lines on its own route.
-- **Sketchbook [P, G7].** Evan's sketches persist as a collectible journal: the drawing interaction in Arkham Park and
+- **Sketchbook [A 2026-12-06, G7].** Evan's sketches persist as a collectible journal: the drawing interaction in Pomni Park and
   the maintenance room, shadow drawings in the ship cell and at camp, the skatepark picture (Ch16). It doubles as the
   game's codex for Evan's route and pays off the character's central object without granting the Book Two sketchpad
   gift early.
 - **Downtime actions.** Every hub offers one ordinary activity: draw (Evan), skate or tinker (Alex), read or teach light
   (Sophetia), plus companion conversations that refresh at each hub.
-- **Optional content.** Game-original quests are welcome where they deepen a place (Arkham Park's set is the model).
+- **Optional content.** Game-original quests are welcome where they deepen a place (Pomni Park's set is the model).
   They must not explain the Project, the Mist, the Gate or Ellis.
 
 ## 10. Presentation
@@ -218,7 +218,7 @@ Full boss roster for three leads: [campaign_map.md §Bosses](campaign_map.md#bos
   story state set either way, [A] Steamworks rule), in-engine scripted scenes with movement, and dialogue scenes with
   portraits.
 - **Telepathy, phone, voicemail, text and the Beyond's voices** each get one consistent on-screen style (E5, E10). The
-  Beyond voice style also renders the Valeport altar text and the Gate chorus, closing that loop [P].
+  Beyond voice style also renders the Gate chorus [P] (Valeport is cut, D5, so the chorus has no earlier text to echo).
 - **Camera reveals** for the big vistas: Haven above the clouds, the coast (Ch6), Couronne in the Mist, Kantsville, the
   City of Shadows, the Mist from Haven's edge.
 - **Audio** (E20) is the biggest missing system. Phones, the Mist's song and the Gate chorus depend on it. Start a

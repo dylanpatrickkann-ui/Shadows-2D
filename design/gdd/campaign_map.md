@@ -23,12 +23,12 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 | 1.2 | `level1_errand` | 1 | Evan | L | Hungover rush across Haven; drone combat baseline | Malfunctioning inspection drones | Partial (code-drawn rooms; train breakdown and wristband beats missing) |
 | 1.3 | `level2_breakfast` | 1 | Evan | D | Chuck; the plate slide | — | Built |
 | 1.4 | *steamworks_afternoon* | 1 | — | C | Skyrail, station, observation hallway, balcony talk; "Sometimes I don't want to be anyone." | — | Built as timed poses (art integrated 2026-12-04); dialogue staging needed: [brief](briefs/steamworks_afternoon.md) |
-| 1.5 | `level3_arkham_park` | 2 | Evan | L/H | Night district, Tim, the flyer; first shop and side quests | — | Built (Tim lines provisional, D6; name D3) |
+| 1.5 | `level3_arkham_park` | 2 | Evan | L/H | Night district, Tim, the flyer; first shop and side quests | — | Built; rename to **Pomni Park** [A D3]; canon Tim lines to apply [A D6] |
 | 1.6 | `level4_sneaking_out` | 2 | Alex | L | Darcy, the stereo, the fire escape, the skate ride | Skate model | Partial (art) |
 | 1.7 | `level5_the_study` | 2 | Evan/Alex | L | New Innsmouth, interviews, the dose, "Sleep." | Perception controller | Built |
 | 1.8 | `interlude_01_blue_rose` | 2 | Rose | C | Rose and Durran; the burner phone | — | Built |
 | 1.9 | `level6_infiltration` | 3 | Rose | V | Records, the manifest, stealth | Observer suspicion | Partial |
-| 1.10 | *valeport_outriders* | 3 | Gretta | V/C | The first true horror; the altar prophecy; introduces Gretta | — | Planned (D5) |
+| 1.10 | ~~*valeport_outriders*~~ | 3 | — | — | **Cut** [A 2026-12-06, D5]. Gretta is introduced in Act II (2.4) | — | Cut |
 | 1.11 | `hospital_awakening` | 3 | Evan | L | The dream, the IV, waking Alex, the escape with Rose | Checkpoints | Built |
 | 1.12 | *maintenance_room* | 4 | Evan | L | Drawing to cope; **telekinesis tutorial**; voicemail; land sighted | Sets `awakening_evan`, `awakening_alex` | Designed; [brief](briefs/maintenance_room.md) |
 | 1.13 | `emera_drone_bay` | 4 | Emera | V | Emera's competence; the lift and farms | Scripted repair | Partial (ends at the lift) |
@@ -36,9 +36,9 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 | 1.15 | *emera_search* | 5 | Emera | C | Montage; the voicemail at last; to Fang's Point | — | Designed [A]; folded into [Fang's Point brief](briefs/fangs_point.md) |
 | 1.16 | *fangs_point* (concourse) | 5 | Evan | B | **B01 Guardian** (security construct): TK exposes its core | Guardian | Designed; [brief](briefs/fangs_point.md) |
 | 1.17 | *fangs_point* (split) | 5 | — | C | Xeras; the ceiling falls; "I'll find you, man!" | Sets telepathy for Alex | Designed |
-| 1.18 | *fangs_point* (descent) | 5 | **Sophetia** | L | Sophetia's first control: light, wards, Evan in tow; the doorknob | Sentinels, light pressure (D8) | Designed |
+| 1.18 | *fangs_point* (descent) | 5 | **Sophetia** | L | Sophetia's first control: light, wards, Evan in tow; the doorknob | Pressure only, no fights [A D8] | Designed |
 | 1.19 | *fangs_point* (lower dock) | 5 | Emera | V | The wrench | — | Designed |
-| 1.20 | *fangs_point* (upper corridor) | 5 | Alex | L | Rose vs Sadem; the involuntary strike; **hold to restrain** | Restrain resolution (E15) | Designed |
+| 1.20 | *fangs_point* (upper corridor) | 5 | Alex | L | Run to the window; Rose vs Sadem; the strike and the restraint play as a **cutscene** [A G3] | — | Designed |
 | 1.21 | *fangs_point* (the fall) | 5 | — | C | Military airship; four of six drives die | — | Designed |
 
 **Act I exit:** Evan, Emera, Sophetia falling; Alex in custody; Rose unconscious. Evan and Alex: Shadow Strike, TK;
@@ -55,7 +55,7 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 2.1 | *blue_rose_fall* | 6 | Evan | L | Hold on; the sea; Emera speaks first; first sight of the coast | Reactive hazards, no combat | Planned |
 | 2.2 | *tulio_ship_arrival* | 6 | Evan | C+L | Tulio; **two-way telepathy tutorial** with Emera | `power_telepathy_evan` | Planned |
 | 2.3 | *xeras_debrief* | 6 | Alex | L/D | The chamber; the **mind-sweep** finds Xeras; "Such elevation requires sacrifice." | Mind radar (E6) | Planned |
-| 2.4 | *gretta_church* | 7 | Gretta | I | "The Crow has found our Heralds." | — | Planned (fold into Valeport if D5 = Act II) |
+| 2.4 | *gretta_church* | 7 | Gretta | I | "The Crow has found our Heralds." | — | Planned; Gretta's first appearance (D5) |
 | 2.5 | *alex_cell_yarth* | 7 | Alex | L | Hallucinations; ichor calms; draw the sigil; the crow; **shadow-step** out | `power_chronokinesis_alex` (+ Shadow Step) | Planned |
 | 2.6 | *huxley_rescue* | 7 | Alex | L | Stealth between shadows; the guard released in time; the pistol; "Like a hawk." | Restrain (non-lethal) | Planned |
 | 2.7 | *tulio_ship_escape* | 7 | Evan | L | Smoke painting; the bluff; **precognition** reveals hazards; cut the rope | `power_precognition_evan` (+ Blade) | Planned |
@@ -67,7 +67,7 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 2.13 | *mays_summoning* | 9 | — | I | "And in They poured." | — | Planned |
 | 2.14 | *avinci_inn* | 9 | Alex | D | Project Seven explained; Yarth: "Destined."; Evan "like a torch" | Compass seed | Planned |
 | 2.15 | *veraken_shack* | 10 | Evan | L/D | The **memory dive**; the knife; the deal | Memory dive (E5b) | Planned |
-| 2.16 | *couronne_mist_escape* | 10 | Evan | L/B | Mist chase; "come with us"; **B02 Tulio (survive)**; the kindred creature | Tulio | Planned |
+| 2.16 | *couronne_mist_escape* | 10 | Evan | L/B | Mist chase; "come with us"; **B02 Tulio (survive, A D9)**; the kindred creature | Tulio | Planned |
 | 2.17 | *couronne_outskirts* | 10 | Sophetia | L | Fleeing the bead-blast; meets Tulio and Gretta; spider baby (cinematic or optional elite) | Mist creatures attack her | Planned (D10) |
 | 2.18 | *refugee_caravan* | — | Sophetia | H/L/B | Caravan hub; supplies; Arcane investigation of the ritual; **B09 Gareth** | Gareth + summons | Planned [A expansion] |
 | 2.19 | *alex_road_bandits* | 11 | Alex | L/B | Starving road; Yarth scouts; **B10 bandits**; **Devour**; "What am I?" | `power_devour_alex` | Planned |
@@ -81,7 +81,7 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 2.20 | *forest_patrol* | 11 | Evan | L | Dream; the radio; **precog arrow dodge**; the Chainer drops Evan; Rainoc | Imperial patrol; Chain field (victim side) | Planned |
 | 2.21 | *rainoc_camp* | 11–13 | Evan | H | Case, Mays (unnamed), Rainoc; the dose; mirror-labyrinth dream | Perception room (E11) | Planned |
 | 2.22 | *rainoc_training* (×3 sessions) | 13 | Evan | L | Fell the tree; the theory; the **pebble drill**; the sabre | Training (no boss) | Planned |
-| 2.23 | *remereux_tower* (optional) | — | Evan | L/B | Veraken's theft; the rescue; mentorship deepens | Optional B13 (object per D11) | Planned [A optional] |
+| 2.23 | *remereux_tower* (optional) | — | Evan | L/B | Veraken's theft; the rescue; mentorship deepens | Optional B13; the stolen object is a **golden locket** [A D11] | Planned [A optional] |
 | 2.24 | *camp_evening* | 13 | Evan | H | Tag with Veraken; the kiss; the shadow flower; **the chain gift** | — | Planned |
 | 2.25 | *rainoc_trial* | 13 | Evan | B | **Blindfold trial** (Rainoc's "tomorrow"): Evan's Part 2 gate [P, G9] | Rainoc sparring (survive / land one touch) | Planned |
 | 2.26 | *bog_watch* | 14 | Evan | L | The deer; Veraken's rebuke; first watch; **the scout** (precog confirm, then cinematic [A D12]); the vial | Trained reflex (D13) | Planned |
@@ -90,8 +90,8 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 2.29 | *squad_debate* | 12 | — | I | Case's drone footage; Kantsville; Mays named | — | Planned |
 | 2.30 | *alex_villages_pull* | 14 | Alex | L | Fever; the temptation dialogue; **the pull** compass; "Partner?" | `power_pull_alex` | Planned |
 | 2.31 | *kantsville_road* | 14 | Alex | B | **Roadwarden checkpoint** (replaces Father Emilio): Chain ward vs Alex's mobility; Rose in the carriage [P, G10] | Roadwarden + acolyte | Planned |
-| 2.32 | *imperial_camp* | 13 | Sophetia | H | Horses and the rancher's guilt; the **scrying bowl**; the sergeant | Scrying (E14) | Planned |
-| 2.33 | *fort_arres* | 13 | Sophetia | L/B | Maginot and his advisers; preparations; **B12 Warhawk** (the strike Monte describes); Monte's map → Kantsville | Warhawk, Ticks | Planned [A expansion; merge per G11] |
+| 2.32 | *fort_arres* | — | Sophetia | L/B | The caravan arrives; Maginot and his advisers; preparations; **B12 Warhawk** | Warhawk, Ticks | Planned [A expansion] |
+| 2.33 | *imperial_camp* | 13 | Sophetia | H | Horses and the rancher's guilt; the **scrying bowl**; the sergeant; Monte's map → Kantsville | Scrying (E14) | Planned (separate from the fort, A G11) |
 
 **Part 2 exit:** all three finales cleared (B-T trial, B12 Warhawk, Roadwarden). Act III opens.
 
@@ -142,7 +142,7 @@ Alex: telepathy and Claw. Sophetia: join grants.
 | 5.3 | *alex_skates_to_gate* | 24 | Alex | L | Listen / refuse loop; **the skate** to the Gate | Skate model | Planned |
 | 5.4 | *evan_void* | 24 | Evan | C | Perception room; the "No!" | E11 | Planned |
 | 5.5 | *rainoc_finale* | 24 | Evan | B | **B04 Rainoc**: damage only from unpredictable sources; the ricochet | E3 + E9 + E7 | Planned |
-| 5.6 | *case_upper_city* (optional) | 24 | Sophetia | B | Sophetia and Gretta vs Case's turrets; Gretta lands the blow (D19) | Case | Planned |
+| 5.6 | *case_upper_city* (optional) | 24 | Sophetia | B | Sophetia and Gretta vs Case's turrets; Gretta lands the blow | Case | Planned [A D19, optional] |
 | 5.7 | *journal* | 25 | Emera | V | The June entries; the photograph; "It was us." | E17 | Planned |
 | 5.8 | *gate_dais* | 25 | Alex | L/C | Mays's barbs; time-stop finisher; Devour for the key | — | Planned |
 | 5.9 | *gate_standoff* | 25 | Evan | C | Alex at the Gate; Evan steps forward | — | Planned |
@@ -163,11 +163,11 @@ Changes from `design/book_one_boss_tracker.md` are marked **changed**.
 | B01 | Guardian (security construct) | Evan | 1.16 | Defeat; cargo thrown by TK exposes the core; winnable without TK | Basic combat, TK | — |
 | B02 | Tulio | Evan | 2.16 | **Survive** until the creature descends; push him back, never knock him out | Precog dodge, protecting Veraken | **changed** (was "Evan defeats Tulio"; D9) |
 | B09 | Gareth (Haven warlock) | Sophetia | 2.18 | Defeat / drive off; summons through the fight | Light vs shadow, protecting refugees | — |
-| B10 | Bandits | Alex | 2.19 | Defeat; scripted hit; Devour triggered by humiliation, not Yarth's coaching | Devour | **changed** trigger (D16) |
+| B10 | Bandits | Alex | 2.19 | Defeat; scripted hit; Devour triggered by humiliation and fear, no Yarth coaching | Devour | **changed** trigger [A D16] |
 | B-T | Rainoc's blindfold trial | Evan | 2.25 | Survive N exchanges, or land one touch | Precog drill mastery | **new** [A 2026-12-06, G9]; replaces serpent as Evan's Part 2 gate |
-| B12 | Warhawk | Sophetia | 2.33 | Drive off; it releases Ticks | Wards vs drones, beams vs flyers | — |
+| B12 | Warhawk | Sophetia | 2.32 | Drive off; it releases Ticks | Wards vs drones, beams vs flyers | — |
 | B-R | Roadwarden checkpoint | Alex | 2.31 | Defeat / break through; the Chain ward denies his powers inside a zone | Mobility, skate, Rose's shots | **new** [A 2026-12-06, G10]; replaces Father Emilio (discarded) |
-| B07 | Four-armed serpent | Evan | 3.8 | Protect Veraken; Emera's ally shot kills it | Sketch debut, shield | **changed** [A 2026-12-06]: moved to Act III where canon puts it (G9); Faith tree moot under three leads |
+| B07 | Four-armed serpent | Evan | 3.8 | Protect Veraken; at 25% health Emera's shot kills it in a cutscene [A D15] | Sketch debut, shield | **changed** [A 2026-12-06]: moved to Act III where canon puts it (G9); Faith tree moot under three leads |
 | B03 | Rainoc (Kantsville) | Evan | 3.10 | Scripted loss | Precog vs precog | — |
 | B04 | Rainoc (the city) | Evan | 5.5 | Defeat via unpredictable sources; scripted finisher | Ricochet, ally actions | — |
 | B05 | Alex | Evan | 5.10 | Mercy beat, no kill | Precog through time stop | — |

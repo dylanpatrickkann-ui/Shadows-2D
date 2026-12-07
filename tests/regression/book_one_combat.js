@@ -26,7 +26,7 @@
   const T = n => n * TILE();
   try {
     // ================================================================ 1. roster and trees
-    const roster = { evan: [24, 8, 5, 19], alex: [24, 8, 5, 19], sophetia: [23, 9, 5, 18] };
+    const roster = { evan: [24, 8, 5, 19], alex: [24, 8, 6, 18], sophetia: [23, 9, 5, 18] };
     let entries = 0; const uniq = new Set();
     for (const cid in roster) {
       const ts = CHARS[cid].trees, nodes = ts.flatMap(t => ARTTREES[t].nodes); entries += nodes.length; nodes.forEach(n => uniq.add(n));
@@ -67,7 +67,7 @@
     // Alex and Sophetia full trees
     start('alex'); S.flags.awakening_alex = S.flags.power_devour_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); const A = CH(); A.pending = 19; bought = 0;
     for (let g = 0; g < 40 && A.pending > 0; g++) { const o = artOptions('alex'); if (!o.length) break; if (applyChoice('alex', 'art', o[0])) bought++; }
-    ok('Alex: 19 choices buy all 19 optional nodes; Time Stop is a grant', bought === 19 && knows('alex', 'time_stop') && A.story.includes('time_stop'), [bought, A.story]);
+    ok('Alex: 18 choices buy all 18 optional nodes (one spare); Time Stop and Shadow Step are grants', bought === 18 && A.pending === 1 && ['time_stop', 'alex_shadow_step'].every(x => A.story.includes(x)), [bought, A.pending, A.story]);
     ok('Time Stop upgrades are independent and all three attach', ['alex_time_duration', 'alex_time_economy', 'alex_time_recovery'].every(m => A.mods.includes(m)) && effAbility('time_stop').time_stop.duration_s === 1.25 && effAbility('time_stop').cost.sanity === 8 && effAbility('time_stop').cooldown_s === 16);
     start('sophetia'); const So = CH();
     ok('Sophetia: Light Bolt, both rings, Wardcraft and Arcane Lore granted on joining', ['sophetia_light_bolt', 'sophetia_sun_ring', 'sophetia_onyx_ring', 'sophetia_wardcraft', 'sophetia_arcane_lore'].every(a => So.story.includes(a)), So.story);
@@ -246,7 +246,7 @@
     learn('alex', 'alex_ravenous_maw', 'art'); clear(); const rv = spawn('street_thug', T(2.6)); const rvh = rv.hp; const rx0 = rv.x; CH().cds = {}; useArt(slot('alex_gnashing_maw')); for (let i = 0; i < 60 && p.cast; i++) { hitstop = 0; updCast(DT); updArtWorld(DT); }
     ok('Ravenous Maw: 2.75 tiles, pulls slightly inward, 230%', rv.x < rx0 && rvh - rv.hp > 0 && effAbility('alex_gnashing_maw').hit.multiplier === 2.3, [rx0 - rv.x, rvh - rv.hp]);
     // Shadow Step and Ambush
-    learn('alex', 'alex_shadow_step', 'art'); clear(); put(300, 200); CH().cds = {}; keys = {}; const x0 = p.x; useArt(slot('alex_shadow_step')); runCast();
+    learn('alex', 'alex_shadow_step', 'story'); clear(); put(300, 200); CH().cds = {}; keys = {}; const x0 = p.x; useArt(slot('alex_shadow_step')); runCast();
     ok('Shadow Step: 5 tiles in the facing direction, no damage', near(p.x - x0, T(5), 4.1), p.x - x0);
     put(300, 200); const tall = { k: 'stall', x: 300 + T(2), z: p.z - 40, w: 30, d: 80, h: 200 }; room.blocks.push(tall); CH().cds = {}; useArt(slot('alex_shadow_step')); runCast();
     ok('...never past a tall obstacle (stops in front of it)', p.x < tall.x && p.x > 300, p.x); room.blocks = room.blocks.filter(b => b !== tall);

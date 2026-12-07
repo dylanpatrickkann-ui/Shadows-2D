@@ -17,7 +17,13 @@ Decided on the campaign whiteboard; detail in `design/gdd/act2_three_routes.md` 
 - **B07 serpent moves to Act III** (Ch18, inside the Kantsville siege, where canon places it). Evan's Part 2 gate is the
   **B-T Rainoc blindfold trial** (Ch13, nonlethal sparring; resolution: survive the set or land one touch) (G9).
 - **Child scout:** precog confirm by the player, then the shot plays as a cinematic (D12).
-- Still open: Tulio as a *survive* resolution (D9) and the bandits' trigger (D16).
+- **B02 Tulio:** survive until the creature descends (D9). **B10 bandits:** Alex snaps from humiliation and fear; no
+  Yarth coaching (D16). **B07 serpent:** at 25% health Emera's shot kills it in a cutscene (D15).
+- **B13 Remereux (optional):** Veraken steals a **golden locket**, not a silver bracelet (D11); the silver chain stays
+  Evan's gift.
+- **B12 Warhawk:** Fort Arres and Monte's camp stay separate areas (G11); the Warhawk is fought at Fort Arres.
+- Under the three-lead rule (D1) the Faith (Chain) tree unlock after the serpent is moot for Book One; Veraken's Chain
+  is an authored ally action.
 
 ## Classification
 

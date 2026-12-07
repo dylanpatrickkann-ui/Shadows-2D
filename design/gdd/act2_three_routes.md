@@ -1,6 +1,6 @@
 # Act II rebuilt for three leads
 
-**Status: [P] v0.1 (2026-12-06); G9, G10 and D12 approved by the author 2026-12-06 [A].** Act II is the largest act and the one most affected by later decisions. The
+**Status: v0.2 (2026-12-06). The author decided every question this document raised on 2026-12-06 (G8, G9, G10, G11, G4, D9, D10, D11, D12, D13, D16); the changes below are [A] except where marked [P].** Act II is the largest act and the one most affected by later decisions. The
 2026-11-28 roadmap planned it for eight playable characters (Rose, Gretta and Veraken playable at points; Father Emilio
 as a gate). Since then the author decided that **Evan, Alex and Sophetia are the only playable leads** (2026-12-02) and
 **discarded Father Emilio and the Witch Hunters** (author bible, 2026-12-05). This document makes Act II consistent with
@@ -14,7 +14,7 @@ both while keeping every approved route beat. Unit numbers refer to [campaign_ma
 - Faction rules: Imperials ally with Sophetia and fight the Haven fugitives; Mist ignores warlocks; Haven machines and
   warlocks spare Evan while he travels with Rainoc.
 - Story beats to preserve regardless of bosses: Precognition on Tulio's ship; Devour at the bandits; Rose given her gun;
-  the bracelet incident (object per D11); Rainoc's mentorship; the night-watch crisis; the chain gift.
+  the theft incident (Remereux's golden locket, D11); Rainoc's mentorship; the night-watch crisis; the chain gift.
 
 ## 2. What changes, and why
 
@@ -26,7 +26,7 @@ both while keeping every approved route beat. Unit numbers refer to [campaign_ma
 | **Tulio is survived, not beaten** | "Evan defeats Tulio" | Survive until the creature descends | Canon: "Evan couldn't fight Tulio"; protects Tulio's later respect arc (D9) |
 | **Evan's Part 2 gate is Rainoc's blindfold trial** | Serpent at the "convergence boundary" | A sparring trial in Ch13; the serpent moves to Act III (Ch18), where canon puts it | The serpent happens after the ritual and the desertion, inside the Kantsville siege. Keeping it as an Act II finale would force Ch15–17 into Act II or the serpent out of order. The trial is canon-anchored ("a blindfold tomorrow") and tests the precog drills the route teaches. (G9) |
 | **Alex's Part 2 gate: the Roadwarden checkpoint** | Father Emilio (discarded) | A game-original checkpoint on the Kantsville road (see §5.3) | Emilio and the Witch Hunters are discarded; the slot needs a boss that tests Alex's route without inventing canon (G10) |
-| **Monte's camp and Fort Arres share one area** | Camp (canon) and fort (expansion) separate | The Imperial camp below Fort Arres; Monte commands the field camp, Maginot the fort; the Warhawk raid is the strike Monte describes ("the Elysians strike and retreat, leaving automata") | Cuts one location and one cast; ties the expansion to a canon line (G11) |
+| **Monte's camp and Fort Arres stay separate** [A G11: no merge] | Camp (canon) and fort (expansion) separate | Fort Arres first (the caravan's destination, the Warhawk), then the Imperial camp where Monte's map points to Kantsville | Author decision |
 
 ## 3. Part 1 sequence (fixed)
 
@@ -56,7 +56,8 @@ The switch screen shows the three routes with their last scene and an honest len
 evening (chain gift) → 2.22 session 3 → **2.25 the trial** → 2.26 the bog, the deer, the scout.
 
 - **Teaching spine:** precog projectile dodge (patrol) → Chain sickness from the victim's side → shadow strike drawn
-  deeper (the tree) → precog parry (pebble drill) → sabre basic combo [P G4] → the trial tests all of it.
+  deeper (the tree) → precog parry (pebble drill) → the trial tests all of it. The sabre is a training prop only; Evan keeps
+  his own combo (G4).
 - **Faction texture:** the route is the only place Haven drones and warlocks walk beside the player. Case's drones
   scout; Mays's dirt drawings cause nausea in the camp hub.
 - **The deer and the scout (D12 [A 2026-12-06: cinematic], D13):** the deer comes first and is *performed*: a snap,
@@ -73,11 +74,11 @@ and the pull → **2.31 the Kantsville road**.
   [P]) → Rose's ally actions → the temptation dialogue (every option ends in "giving in" by design; the canon is the
   point) → the pull compass → the Roadwarden tests mobility under a Chain ward.
 - **Village jobs:** two or three game-original jobs that earn coin for the carriage (canon: "a bribed carriage for
-  Rose"), using Alex's TK, telepathy and tinkering. Model: Arkham Park's side quests.
+  Rose"), using Alex's TK, telepathy and tinkering. Model: Pomni Park's side quests.
 
 ### 4.3 Sophetia — the investigator's war (≈ 1.5–2 h)
-2.32 the Imperial camp (horses, the scrying bowl) → 2.33 Fort Arres (preparations, **B12 Warhawk**, Monte's map) → leads
-to Kantsville.
+2.32 Fort Arres (the caravan arrives; preparations; **B12 Warhawk**) → 2.33 the Imperial camp (horses and the rancher's
+guilt, the scrying bowl, Monte's map) → leads to Kantsville. The Warhawk is the route's gate; the camp is its aftermath.
 
 - **Teaching spine:** scrying (direction plus confidence) → wards against drones → beams against flyers → the
   political texture of an Imperial fort (a capable adviser, a vain lord) through dialogue and preparation tasks.
@@ -120,6 +121,6 @@ and a Chainer acolyte with a runed chain. Mechanics:
 Keep the approved designs (boss tracker). Gareth summons minor abominations, so the caravan fight is the first time
 the player sees Mist-adjacent summons attack someone the lead must protect. The Warhawk releases Ticks [A bestiary].
 
-## 6. Open questions this document raises
-G8 (Part 1 order), G9 (trial gate; serpent to Act III), G10 (Roadwarden), G11 (camp + fort merge), plus D9, D10, D11,
-D12, D13, D16. All in [decisions.md](decisions.md).
+## 6. Decisions
+All decided 2026-12-06; see [decisions.md](decisions.md). D13: the scout sequence comes after Evan's final Act II hub
+(the camp evening, 2.24). D16: Alex snaps from humiliation and fear, with no Yarth coaching.
