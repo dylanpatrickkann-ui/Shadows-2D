@@ -1,0 +1,20 @@
+# Act II — Five hubs per lead (author proposal, December 7, 2026)
+
+Author-proposed expansion of Book One's Mardenne travel. This is a structural planning direction, not final hub map, canon scene approval, or production quota. Companion to act2_three_routes.md, campaign_map.md, ../world/mardenne.md, ../book_one_campaign_roadmap.md and ../book_one_boss_tracker.md.
+
+## Proposed structure
+- Evan, Alex and Sophetia each travel through five sequential hub regions (15 route-hub slots; not necessarily 15 geographically distinct settlements). A hub can be a village, town, fortress, camp or similar regional base, with associated quests, countryside and dungeons.
+- Each hub region is capped by a mandatory boss encounter. Completion advances the lead to the next hub and closes access to the previous hub region permanently. Preserve narrative boss resolutions (survival/sparring/breakthrough rather than forced kills).
+- Within the active region, players can return from surrounding dungeons to the hub; ordinary enemies stay defeated during an area visit and respawn on exit/re-entry per approved area rules. Permanent quests, treasures, boss flags and one-time rewards do not reset. Rest and checkpoints remain major hubs/areas only.
+- Side quests and dungeons expand Mardenne and may yield candidate novel events. Gameplay abstractions need not be novel canon. No companion utility requirements; three playable leads only. Level cap remains 20.
+- Recommend a clear point-of-no-return warning before committing to the final encounter/departure, a chance to finish optional content before departure, and enough main-story rewards to avoid mandatory grinding. Exact quest expiration and hub departure interface remain open.
+
+## Existing Act II anchor encounters (latest GDD decisions, not older superseded tracker rows)
+Evan: Couronne/Tulio (survive); Rainoc blindfold trial (nonlethal). Alex: bandit group/Devour; Roadwarden checkpoint (Father Emilio removed). Sophetia: refugee caravan/Gareth; Fort Arres/Warhawk. These six can occupy slots in the proposed 15, leaving nine additional slots if all are retained. Do not resurrect discarded Witch Hunters, move the Kantsville serpent out of Act III or turn Tulio into a required kill. Fort Arres and Monte's camp remain separate; map must resolve how camp aftermath fits a boss-capped hub. Preserve the existing canon scene order and character power grants, including late Sketch and Time Stop grants. No specific placements of the nine new bosses approved yet.
+
+## Planning questions
+- Map, settlement names, hub boundaries, travel order, hub-specific quests/dungeons/bosses and narrative additions.
+- Reconcile the existing fixed Part 1 and selectable Part 2 progression with five hubs per lead; do not silently change interleaving or permit bypassing required routes. All routes converge at Kantsville.
+- Hub scope and expected length; distribute levels and resources across five regions without increasing the Book One cap. Reuse bestiary, props, environmental primitives and approved item catalog.
+- Use approved Mardenne encounters (blighted harvest, wise woman's cottage, abandoned apprentice, broken ward) where appropriate. Malicious mage and Chainer quest concepts remain candidates until selected. Respect cultural and theological nuance.
+- Current older roadmap's two-gates-per-lead structure remains the previous working plan until this proposed expansion is finalized; this file is the explicit reference for the new proposal. Do not register new levels, enemies, quests or boss definitions from this document alone.
