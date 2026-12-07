@@ -47,7 +47,7 @@ After Couronne and the Mist, Sophetia and her allies defend a refugee encampment
 Regional mandatory boss: remaining Mist entity in Scavengers. Additional boss in The Leylines; necromancer encounter in The Corpse Taker. Their progression/optional flags beyond the author's explicit mandatory designation are not yet finalized. S2–S5 not yet outlined.
 
 ## Integration questions — do not silently resolve
-- Alainne is the author's newly supplied first inn location. Older campaign/bible documents use Avinci. Determine whether this is a rename or separate settlement; use Alainne in this new outline meanwhile. Calais is named for Alex's second hub.
+- Author confirmed Alainne is the name to use for Alex's first inn settlement, superseding the older Avinci label for that location. Calais is named for Alex's second hub. Preserve older manuscript citations as historical source wording, not active game naming.
 - Couronne/Tulio remains a pre-camp narrative anchor unless explicitly revised; new E1 is the first military camp, not the Couronne escape itself. Rainoc's mandatory sparring is now in E1; whether the older blindfold trial is folded into it, moved or retained separately awaits decision.
 - Earlier route design discarded Father Emilio and the Witch Hunters. The Leylines explicitly introduces a local Witch Hunter annex and insane Witch Hunter. Record this new encounter as authored; clarify whether this is a limited exception/restoration of the institution without restoring Emilio's plot. Do not remove the new quest or resurrect the old antagonist by implication.
 - Sophetia's first mandatory gate is now a remaining Mist entity. Gareth and Fort Arres/Warhawk were existing anchor encounters; their placement in the remaining hubs remains to be decided.
