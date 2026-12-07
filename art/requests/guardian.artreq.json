@@ -1,0 +1,74 @@
+{
+  "_notes": "DRAFT from the 2026-12-06 bestiary integration (design/bestiary/README.md, art package A02). Do not generate until D08 (regenerate vs reuse the security_construct source) is answered. Cut with tools/build_board_atlas.py at density >= 4 for the boss's logical height; deliver at native size, never upscaled. VFX on the separate sheet listed below.",
+  "format": "shadows2d.artreq/1",
+  "id": "guardian",
+  "kind": "enemy",
+  "for": [
+    "guardian"
+  ],
+  "grid": {
+    "cols": 4,
+    "rows": 6,
+    "cell": 512,
+    "baseline_y": 488,
+    "deliver_px": [
+      2048,
+      3072
+    ]
+  },
+  "background": "transparent (hard alpha 0/255 only), or flat magenta #FF00FF if transparency is unavailable",
+  "facing": "right",
+  "rows": [
+    {
+      "row": 0,
+      "anim": "idle",
+      "frames": 4
+    },
+    {
+      "row": 1,
+      "anim": "walk",
+      "frames": 4
+    },
+    {
+      "row": 2,
+      "anim": "sweep",
+      "frames": 4,
+      "_notes": "tell, tell-hold, active, recover"
+    },
+    {
+      "row": 3,
+      "anim": "charge",
+      "frames": 4,
+      "_notes": "brace (marks direction), run, run, impact/skid"
+    },
+    {
+      "row": 4,
+      "anim": "suppress_fire",
+      "frames": 4,
+      "_notes": "aim tell, shot, recoil, recover"
+    },
+    {
+      "row": 5,
+      "anim": "stagger_core",
+      "frames": 4,
+      "_notes": "stagger, chest open (power assembly exposed), shutdown slump, defeat"
+    }
+  ],
+  "vfx_sheet": {
+    "id": "guardian_fx",
+    "items": [
+      "core glow loop x4",
+      "sparks burst x4",
+      "muzzle flash x3",
+      "suppression bolt x2",
+      "warning light x2",
+      "smoke x3"
+    ]
+  },
+  "style_refs": [
+    "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
+    "art/source/bosses/security_construct/combat.png",
+    "art/source/bosses/security_construct/breakdown.png"
+  ],
+  "prompt": "Side-view 2.5D action RPG boss sprite sheet. Haven dock security construct (the 'Guardian'): heavy civilian security frame in streamlined Art Deco industrial plating, reinforced oversized arms, one arm a shield-like block with hazard stripes, compact sensor visor glowing amber, suppression launcher on the other forearm, an internal power assembly behind chest plates. Keep the design of the supplied security_construct reference, redrawn at the detail and crisp illustrated rendering of the approved Evan style reference. Civilian security, not military: no skulls, no rifles, no bronze skeletal chassis. 4 columns x 6 rows, one pose per 512 px cell, every frame at the same scale (about 1.4x the height of a 68 px-tall human at game scale), feet on one baseline at y=488, complete body in every cell with generous gaps, facing right. Rows: idle; walk; arm sweep (tell, hold, strike, recover); charging rush (brace, run, run, impact); suppression shot (aim, fire, recoil, recover); stagger and exposed core (stagger, chest plates open showing a glowing power assembly, shutdown slump, defeated). No glow halos, sparks, smoke or ground shadows baked in (those go on a separate effects sheet). No text, labels or panels."
+}

@@ -1,0 +1,1788 @@
+{
+  "format": "city_of_shadows_bestiary_planning/1",
+  "status": "approved design roster; planning only, not engine schema",
+  "design_id_note": "Proposed identifiers only; map against current registry. See BESTIARY.md for required cross-cutting behavior and lore.",
+  "entry_count": 178,
+  "entries": [
+    {
+      "design_id": "inspection_drone",
+      "name": "Inspection drone",
+      "family": "Haven civilian and domestic security",
+      "role": "Basic aerial / tutorial",
+      "appearance": "Small civilian hovering inspection machine; clean industrial styling.",
+      "behavior_notes": "Hover, flare and shake, charge straight, stall and recover. Existing construct_drone behavior; preserve current implementation.",
+      "asset_notes": "Hover, tell, charge, stalled/sparking, hurt, defeat.",
+      "existing_engine_id": "construct_drone"
+    },
+    {
+      "design_id": "inspection_drone_swarm",
+      "name": "Inspection drone swarm",
+      "family": "Haven civilian and domestic security",
+      "role": "Group encounter",
+      "appearance": "Several inspection drones; no new body.",
+      "behavior_notes": "Use the same drone behavior in a group, with readable overlapping tells.",
+      "asset_notes": "Reuse inspection drone; encounter preset rather than distinct species.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "maintenance_construct",
+      "name": "Maintenance construct",
+      "family": "Haven civilian and domestic security",
+      "role": "Basic melee / ambient",
+      "appearance": "Roughly humanoid industrial chassis, interchangeable tools, reinforced arms.",
+      "behavior_notes": "Slow improvised tool strikes, obvious windup and long recovery; normally nonhostile.",
+      "asset_notes": "Tool work, idle, walk, strike, hurt, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "loader",
+      "name": "Loader",
+      "family": "Haven civilian and domestic security",
+      "role": "Heavy melee / ambient",
+      "appearance": "Autonomous forklift-like machine, oversized hydraulic arms and reinforced lower body.",
+      "behavior_notes": "Slow punches, overhead slam and attempted grab; predictable recovery.",
+      "asset_notes": "Lift/carry, walk, slam, grab, stagger, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "welder",
+      "name": "Welder",
+      "family": "Haven civilian and domestic security",
+      "role": "Short-range controller / ambient",
+      "appearance": "Welding visor and elemental tool arm.",
+      "behavior_notes": "Brief heat/spark effect, then cool-down window.",
+      "asset_notes": "Work loop, windup, heat burst, cooldown, hurt, defeat; sparks separate.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "sentinel",
+      "name": "Sentinel",
+      "family": "Haven civilian and domestic security",
+      "role": "Basic security melee",
+      "appearance": "Humanoid, streamlined Art Deco armor, security insignia, optical visor.",
+      "behavior_notes": "Blocks, punches and electrified baton attacks; restraint-oriented by default.",
+      "asset_notes": "Patrol, baton, block, hurt, defeat, friendly idle.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "marshal",
+      "name": "Marshal",
+      "family": "Haven civilian and domestic security",
+      "role": "Heavy security melee",
+      "appearance": "Larger reinforced Sentinel, substantial arms.",
+      "behavior_notes": "Grapple and knockdown attempts, defensive heavy strikes; release/recovery window.",
+      "asset_notes": "Grapple, knockdown, heavy strike, block, release, stagger.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "security_watcher",
+      "name": "Watcher (security)",
+      "family": "Haven civilian and domestic security",
+      "role": "Flying security / support",
+      "appearance": "Small surveillance drone with clean domestic finish.",
+      "behavior_notes": "Hover, evade, telegraphed electrical pulses; normally monitors public spaces.",
+      "asset_notes": "Hover, survey, pulse, evade, hurt, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "bulwark",
+      "name": "Bulwark",
+      "family": "Haven civilian and domestic security",
+      "role": "Defensive support",
+      "appearance": "Armored security construct with physical or elemental shield.",
+      "behavior_notes": "Slow advance, frontal defense, shield bash and push; counter through stagger, flank or Arts.",
+      "asset_notes": "Shield stance, walk, bash, guard break, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "construct_gunner",
+      "name": "Construct gunner",
+      "family": "Haven civilian and domestic security",
+      "role": "Ranged",
+      "appearance": "Existing prototype concept; domestic appearance distinct from military designs.",
+      "behavior_notes": "Maintains range, stops to telegraph and fire, then recovers.",
+      "asset_notes": "Aim, fire, recoil, locomotion, hurt, defeat; final appearance unsettled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "guardian",
+      "name": "Guardian",
+      "family": "Haven civilian and domestic security",
+      "role": "Heavy security / boss-capable",
+      "appearance": "Existing dock security concept, reinforced industrial frame, large arms, internal power assembly.",
+      "behavior_notes": "Heavy sweeps, charge, suppression fire, exposed machinery during stagger.",
+      "asset_notes": "Heavy strike, charge, fire, exposed/staggered, defeat. Verify relationship to foreman boss.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "street_brawler",
+      "name": "Street brawler",
+      "family": "Haven human combatants",
+      "role": "Basic human melee",
+      "appearance": "Ordinary casual clothes; existing street thug concept.",
+      "behavior_notes": "Punches, kicks, hesitation, flinching and retreat; readable recovery.",
+      "asset_notes": "Human melee base, punch/kick, hurt, fear, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "blade_fighter",
+      "name": "Blade fighter",
+      "family": "Haven human combatants",
+      "role": "Fast melee",
+      "appearance": "Casual street fighter with blade.",
+      "behavior_notes": "Quick lunges, evasion, disengage; fragile when caught.",
+      "asset_notes": "Reuse human locomotion; blade attacks, dodge.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "enforcer",
+      "name": "Enforcer",
+      "family": "Haven human combatants",
+      "role": "Bruiser",
+      "appearance": "Larger, experienced gang member.",
+      "behavior_notes": "Heavy punches, kicks, grabs or improvised weapon swings; stronger stagger resistance, visible frustration.",
+      "asset_notes": "Heavy melee, grab, stagger.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "gunman",
+      "name": "Gunman",
+      "family": "Haven human combatants",
+      "role": "Ranged",
+      "appearance": "Criminal carrying conventional Haven firearm.",
+      "behavior_notes": "Maintains distance, aims, fires, vulnerable in close combat.",
+      "asset_notes": "Aim, fire, recoil, retreat, hurt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "tech_runner",
+      "name": "Tech runner",
+      "family": "Haven human combatants",
+      "role": "Construct support",
+      "appearance": "Human with improvised technical equipment.",
+      "behavior_notes": "Operates existing constructs and temporary magitech effects; no unique criminal construct bodies needed.",
+      "asset_notes": "Control gesture and human base; reuse existing constructs with green LEDs and/or sparks layered separately.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "street_mage",
+      "name": "Street mage",
+      "family": "Haven human combatants",
+      "role": "Conventional ranged caster",
+      "appearance": "Ordinary human with magical implements.",
+      "behavior_notes": "Structured elemental casting; interruptible, prefers distance.",
+      "asset_notes": "Cast, interrupt, recover; ordered geometric effects.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "rogue_construct",
+      "name": "Rogue construct",
+      "family": "Haven human combatants",
+      "role": "Variant, not new chassis",
+      "appearance": "Existing civilian/security construct modified by criminals.",
+      "behavior_notes": "Inherits base machine behavior; distinguish faction and effects.",
+      "asset_notes": "Reuse existing assets, optional altered plating/graffiti; green LED/spark overlays for tech runner machines.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "security_officer",
+      "name": "Security officer",
+      "family": "Haven human combatants",
+      "role": "Trained human melee",
+      "appearance": "Professional protective uniform and suppression equipment.",
+      "behavior_notes": "Disciplined defense and coordinated combat.",
+      "asset_notes": "Human combat base, guard, suppression attack.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "military_operative",
+      "name": "Military operative",
+      "family": "Haven human combatants",
+      "role": "Advanced human hybrid",
+      "appearance": "Lightweight Haven military armor, integrated magitech.",
+      "behavior_notes": "Professional mixed-range combat, controlled movement.",
+      "asset_notes": "Melee, ranged, dodge, cover/guard poses as supported.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "military_engineer",
+      "name": "Military engineer",
+      "family": "Haven human combatants",
+      "role": "Support",
+      "appearance": "Technical equipment and small support constructs.",
+      "behavior_notes": "Repairs constructs, uses temporary shields and support effects.",
+      "asset_notes": "Repair, deploy, shield cast; reuse existing constructs.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "haven_combat_mage",
+      "name": "Combat mage (Haven)",
+      "family": "Haven human combatants",
+      "role": "Elite conventional caster",
+      "appearance": "Military mage with magitech apparatus.",
+      "behavior_notes": "Structured offensive and defensive casting with geometric projected effects.",
+      "asset_notes": "Cast, ward, interrupt, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warlock_summoner",
+      "name": "Summoner",
+      "family": "Manufactured warlocks",
+      "role": "Beyond summoning",
+      "appearance": "Human warlock, soft red iris glow in dark settings.",
+      "behavior_notes": "Conjures approved Beyond entities, avoids direct combat; pressure escalates if uninterrupted.",
+      "asset_notes": "Human base; shadow conjuration, distortion, interrupt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warlock_skipper",
+      "name": "Skipper",
+      "family": "Manufactured warlocks",
+      "role": "Teleport skirmisher",
+      "appearance": "Human warlock; spatial distortions.",
+      "behavior_notes": "Teleports around arena, harasses with brief strikes, disappears and reappears with readable cues.",
+      "asset_notes": "Vanish, appear, attack, recover; distortion overlays.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warlock_telepath",
+      "name": "Telepath",
+      "family": "Manufactured warlocks",
+      "role": "Mental control",
+      "appearance": "Human warlock; subtle psychic effects.",
+      "behavior_notes": "Deals Sanity damage and creates illusions, false enemies or misleading visual cues; vulnerable in melee.",
+      "asset_notes": "Psychic cast, interrupt, recover; hallucination overlays.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warlock_brawler",
+      "name": "Brawler (warlock)",
+      "family": "Manufactured warlocks",
+      "role": "Shadow melee / defense",
+      "appearance": "Human warlock with shadow-enhanced limbs.",
+      "behavior_notes": "Melee shadow strikes, extended reach, shadow shield; recognizable shield and attack windows.",
+      "asset_notes": "Shadow punch, extended strike, shield, shield break, hurt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "tick",
+      "name": "Tick",
+      "family": "Haven military terror constructs",
+      "role": "Flying suicide construct",
+      "appearance": "Small airborne construct, essentially an intelligent missile; NOT a crawling insect.",
+      "behavior_notes": "Flies toward player, visible detonation tell, bursts; fragile and creates immediate combat pressure. Warhawk deploys this exact enemy.",
+      "asset_notes": "Flight, turn, warning, burst, destroyed; no ground skitter or leg-based locomotion required.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "construct_spider",
+      "name": "Spider",
+      "family": "Haven military terror constructs",
+      "role": "Ambush melee",
+      "appearance": "Small central chassis, long articulated blade limbs.",
+      "behavior_notes": "Patient stillness, sudden lunge and slashes, withdrawal and recovery.",
+      "asset_notes": "Crouch/stillness, lunge, blade flurry, retreat, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "leech",
+      "name": "Leech",
+      "family": "Haven military terror constructs",
+      "role": "Disruption support",
+      "appearance": "Elongated segmented body, gripping appendages.",
+      "behavior_notes": "Temporarily interferes with player movement or abilities; weak direct damage; possible engineering interactions.",
+      "asset_notes": "Crawl, leap/latch, release, disruption, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "construct_hound",
+      "name": "Hound",
+      "family": "Haven military terror constructs",
+      "role": "Pursuit melee",
+      "appearance": "Mechanical quadruped, elongated body, compact sensor head.",
+      "behavior_notes": "Sprint, lunge and knockdown; committed attack gives evasion/recovery opportunity.",
+      "asset_notes": "Run, pounce, knockdown, recovery, hurt, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "shrike",
+      "name": "Shrike",
+      "family": "Haven military terror constructs",
+      "role": "Flying skirmisher",
+      "appearance": "Angular light flying construct with birdlike silhouette.",
+      "behavior_notes": "Hover, ranged attacks and swoops; vulnerable when descending.",
+      "asset_notes": "Flight, hover, swoop, fire, recovery, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "construct_warden",
+      "name": "Warden",
+      "family": "Haven military terror constructs",
+      "role": "Area control",
+      "appearance": "Broad armored machine with visible energy equipment.",
+      "behavior_notes": "Creates temporary readable hazard zones and pressure; deliberate movement.",
+      "asset_notes": "Advance, energy cast, zone effect, cooldown, defeat. Domestic lineage undecided.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "bull",
+      "name": "Bull",
+      "family": "Haven military terror constructs",
+      "role": "Heavy shock melee",
+      "appearance": "Quadruped, wedge-shaped front and heavy armor.",
+      "behavior_notes": "Pause, telegraphed charge, long recovery; heavy between attacks.",
+      "asset_notes": "Walk, brace, charge, recovery, stagger, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "reaper",
+      "name": "Reaper",
+      "family": "Haven military terror constructs",
+      "role": "Heavy melee",
+      "appearance": "Industrial, insectile, multi-limbed silhouette.",
+      "behavior_notes": "Broad sweeps and rotating multi-hit attacks with exposed recovery.",
+      "asset_notes": "Multi-limb strike, spin, recovery, stagger, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "construct_wraith",
+      "name": "Wraith (construct)",
+      "family": "Haven military terror constructs",
+      "role": "Elite evasive",
+      "appearance": "Expensive, sleek integrated chassis, fluid motion.",
+      "behavior_notes": "Rapid reposition, evasive combat and sudden attacks; possible magitech concealment not settled.",
+      "asset_notes": "Dodge, reposition, strike, recovery, optional distortion, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "harvester",
+      "name": "Harvester",
+      "family": "Haven military terror constructs",
+      "role": "Recovery support elite",
+      "appearance": "Asymmetric mobile industrial body with manipulator arms and compartments.",
+      "behavior_notes": "Repairs other constructs; possible reactivation of defeated machines, pending engine design.",
+      "asset_notes": "Move, manipulate, repair, recover, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warhawk",
+      "name": "Warhawk",
+      "family": "Haven military terror constructs",
+      "role": "Boss reference / aerial-ground elite",
+      "appearance": "Large construct with mechanical claws and aethertech cannon.",
+      "behavior_notes": "Airborne ranged/area-control phase, grounded melee phase; releases existing Tick enemies.",
+      "asset_notes": "Flight, landing, takeoff, cannon, claw strikes, Tick release, phase transitions. Boss appendix scope.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "bandit",
+      "name": "Bandit",
+      "family": "Imperial irregular combatants",
+      "role": "Basic melee",
+      "appearance": "Mismatched clothes, leather armor, scavenged sword/club/axe.",
+      "behavior_notes": "Crude strikes, overextension, hesitation and retreat.",
+      "asset_notes": "Shared human melee; weapon variants.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "brigand",
+      "name": "Brigand",
+      "family": "Imperial irregular combatants",
+      "role": "Bruiser",
+      "appearance": "Experienced bandit with heavier weapons/armor.",
+      "behavior_notes": "Blocks and deliberate counterattacks; heavier strikes.",
+      "asset_notes": "Heavy weapon, block, counter.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "highwayman",
+      "name": "Highwayman",
+      "family": "Imperial irregular combatants",
+      "role": "Fast melee",
+      "appearance": "Light armor and short sword or dagger.",
+      "behavior_notes": "Quick strikes, evasion and disengage.",
+      "asset_notes": "Blade attack, dash, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "poacher",
+      "name": "Poacher",
+      "family": "Imperial irregular combatants",
+      "role": "Ranged / ambient hunter",
+      "appearance": "Light equipment and hunting bow.",
+      "behavior_notes": "Maintains distance, draws and shoots, retreats when approached.",
+      "asset_notes": "Bow draw/release, retreat, hunter idle.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hedge_mage",
+      "name": "Hedge mage",
+      "family": "Imperial irregular combatants",
+      "role": "Basic conventional caster",
+      "appearance": "Inexpensive staff, handwritten scrolls or implements.",
+      "behavior_notes": "Simple elemental casting, less disciplined than guild mages.",
+      "asset_notes": "Cast, interrupt, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "levy",
+      "name": "Levy",
+      "family": "Imperial infantry and knights",
+      "role": "Basic infantry",
+      "appearance": "Padded armor, simple spear or sword; provincial variation.",
+      "behavior_notes": "Basic military movement and strikes, stronger in groups.",
+      "asset_notes": "Shared infantry base and weapon poses.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "swordsman",
+      "name": "Swordsman",
+      "family": "Imperial infantry and knights",
+      "role": "Professional melee",
+      "appearance": "Sword, mail/partial plate, provincial tabard.",
+      "behavior_notes": "Disciplined strikes, defense, occasional parry.",
+      "asset_notes": "Sword combo, guard, parry.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "spearman",
+      "name": "Spearman",
+      "family": "Imperial infantry and knights",
+      "role": "Reach melee",
+      "appearance": "Professional spear soldier.",
+      "behavior_notes": "Thrusts and sweeps; weaker when player closes distance.",
+      "asset_notes": "Spear ready, thrust, sweep, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "shieldbearer",
+      "name": "Shieldbearer",
+      "family": "Imperial infantry and knights",
+      "role": "Defensive infantry",
+      "appearance": "Large shield and short weapon.",
+      "behavior_notes": "Frontal blocks, shield bashes, slow advance; flank/stagger/Arts counter.",
+      "asset_notes": "Guard, bash, guard break.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "archer",
+      "name": "Archer",
+      "family": "Imperial infantry and knights",
+      "role": "Professional ranged",
+      "appearance": "Military bow and provincial equipment.",
+      "behavior_notes": "Readable draw and release; vulnerable in melee.",
+      "asset_notes": "Bow draw, fire, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "crossbowman",
+      "name": "Crossbowman",
+      "family": "Imperial infantry and knights",
+      "role": "Slow ranged",
+      "appearance": "Crossbow and infantry equipment.",
+      "behavior_notes": "Powerful shot followed by long recognizable reload.",
+      "asset_notes": "Aim, fire, reload.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "man_at_arms",
+      "name": "Man-at-arms",
+      "family": "Imperial infantry and knights",
+      "role": "Heavy infantry",
+      "appearance": "Veteran with substantial armor and heavy weapon.",
+      "behavior_notes": "Deliberate powerful attacks, higher stagger resistance; recovery window.",
+      "asset_notes": "Heavy strike, guard, stagger.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "knight",
+      "name": "Knight",
+      "family": "Imperial infantry and knights",
+      "role": "Elite defensive warrior",
+      "appearance": "Heavy armor, enchanted sword and shield.",
+      "behavior_notes": "Strong defense, deliberate combinations, magical equipment effects.",
+      "asset_notes": "Sword combo, shield, parry, enchant effect.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "greatsword_knight",
+      "name": "Greatsword knight",
+      "family": "Imperial infantry and knights",
+      "role": "Elite offensive warrior",
+      "appearance": "Heavy armor and two-handed sword.",
+      "behavior_notes": "Wide heavy strikes, stagger pressure, weaker defense than shield knight.",
+      "asset_notes": "Greatsword swings, windup, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "spellblade",
+      "name": "Spellblade",
+      "family": "Imperial infantry and knights",
+      "role": "Martial caster",
+      "appearance": "Knight with enchanted weapon and conventional spell effects.",
+      "behavior_notes": "Weapon enchantment, elemental strikes, short-range defensive spells.",
+      "asset_notes": "Enchant, sword strikes, ward.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "champion",
+      "name": "Champion",
+      "family": "Imperial infantry and knights",
+      "role": "Miniboss-capable knight",
+      "appearance": "Individualized heraldry and enchanted gear.",
+      "behavior_notes": "Combines martial techniques, intelligent reactions and distinctive abilities.",
+      "asset_notes": "Shared knight base plus bespoke moves.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "pyromancer",
+      "name": "Pyromancer",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Offensive caster",
+      "appearance": "Guild mage with fire effects.",
+      "behavior_notes": "Fire projectiles, bursts, temporary hazard areas; interruptible.",
+      "asset_notes": "Cast, fire, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "cryomancer",
+      "name": "Cryomancer",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Movement controller",
+      "appearance": "Guild mage with ice effects.",
+      "behavior_notes": "Slows, creates barriers, fires ice projectiles.",
+      "asset_notes": "Cast, ice barrier, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "storm_mage",
+      "name": "Storm mage",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Mobile ranged",
+      "appearance": "Guild mage with wind/electric effects.",
+      "behavior_notes": "Fast projectiles and bursts of magical movement.",
+      "asset_notes": "Cast, wind movement, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "geomancer",
+      "name": "Geomancer",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Defensive caster",
+      "appearance": "Guild mage with stone effects.",
+      "behavior_notes": "Barriers, stone armor and localized ground eruptions.",
+      "asset_notes": "Cast, armor, eruption, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "ward_mage",
+      "name": "Ward mage",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Defensive support",
+      "appearance": "Guild mage with luminous protective geometry.",
+      "behavior_notes": "Shields and reinforces allies; changes target priority.",
+      "asset_notes": "Ward cast, maintain, interrupt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "battle_mage",
+      "name": "Battle mage",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Elite caster / melee hybrid",
+      "appearance": "Armored military spellcaster, enchanted weapon or implement.",
+      "behavior_notes": "Combines conventional offensive/defensive magic and competent melee.",
+      "asset_notes": "Weapon attacks, cast, ward.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "chainer_acolyte",
+      "name": "Chainer acolyte",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Anti-Beyond support",
+      "appearance": "Junior Church practitioner.",
+      "behavior_notes": "Minor protective effects and eldritch suppression; especially relevant to warlocks.",
+      "asset_notes": "Chain invocation, ward, interrupt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "chain_knight",
+      "name": "Chain knight",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Anti-Beyond melee",
+      "appearance": "Consecrated armor and weapons.",
+      "behavior_notes": "Disciplined defense, weakens Beyond manifestations; attacks especially threatening to warlocks.",
+      "asset_notes": "Weapon combo, guard, Chain strike.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "inquisitor",
+      "name": "Inquisitor",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Anti-Art controller",
+      "appearance": "Experienced supernatural-threat specialist.",
+      "behavior_notes": "Temporarily suppresses Arts, disrupts summons, creates localized restrictive effects.",
+      "asset_notes": "Seal/Chain invocation, suppression, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "high_chainer",
+      "name": "High Chainer",
+      "family": "Imperial mages and Church of the Chain",
+      "role": "Elite / miniboss",
+      "appearance": "Powerful practitioner with luminous interlocking chains.",
+      "behavior_notes": "Substantial Chain manifestations and wards; story-specific or miniboss role.",
+      "asset_notes": "Large invocation, ward, suppression, stagger.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "shambler",
+      "name": "Shambler",
+      "family": "Lesser and greater undead",
+      "role": "Basic undead melee",
+      "appearance": "Reanimated corpse using civilian/infantry clothing variants.",
+      "behavior_notes": "Slow advance, grabs, strikes and bites; little defensive behavior.",
+      "asset_notes": "Shamble, grab, bite, collapse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "revenant",
+      "name": "Revenant",
+      "family": "Lesser and greater undead",
+      "role": "Coordinated undead melee",
+      "appearance": "Reanimated body with retained motor skills.",
+      "behavior_notes": "Runs and uses former martial techniques; can wield weapons.",
+      "asset_notes": "Reuse human animations with undead poses and effects.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "skeleton",
+      "name": "Skeleton",
+      "family": "Lesser and greater undead",
+      "role": "Agile undead weapon user",
+      "appearance": "Animated bones held by necromantic magic.",
+      "behavior_notes": "Jerky movement, weapon attacks; collapses into bones on defeat.",
+      "asset_notes": "Walk, weapon variants, bone collapse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "ghoul",
+      "name": "Ghoul",
+      "family": "Lesser and greater undead",
+      "role": "Fast undead skirmisher",
+      "appearance": "Hunched, elongated clawed limbs.",
+      "behavior_notes": "Moves on all fours, rises to lunge and strike.",
+      "asset_notes": "Quadrupedal movement, rise, pounce, claw.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "corpse_swarm",
+      "name": "Corpse swarm",
+      "family": "Lesser and greater undead",
+      "role": "Small swarm",
+      "appearance": "Animated hands, arms and fragments.",
+      "behavior_notes": "Small crawling entities pressure movement in groups.",
+      "asset_notes": "Crawl, strike, disperse; reusable necromantic effect.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "wight",
+      "name": "Wight",
+      "family": "Lesser and greater undead",
+      "role": "Intelligent undead warrior",
+      "appearance": "Ancient undead warrior with retained memories.",
+      "behavior_notes": "Parries, evades and uses disciplined martial techniques.",
+      "asset_notes": "Shared armored combat, spectral accents.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "death_knight",
+      "name": "Death knight",
+      "family": "Lesser and greater undead",
+      "role": "Heavy undead elite",
+      "appearance": "Damaged ancient armor, internal necromantic glow.",
+      "behavior_notes": "Resilient enchanted strikes and defensive techniques.",
+      "asset_notes": "Heavy knight combat, necromantic effect, collapse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "abomination",
+      "name": "Abomination",
+      "family": "Lesser and greater undead",
+      "role": "Heavy undead / miniboss",
+      "appearance": "Asymmetrical creature assembled from corpses; physical anatomy still constrained.",
+      "behavior_notes": "Slow broad strikes and great physical strength.",
+      "asset_notes": "Lumber, slam, sweep, stagger, collapse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "lich",
+      "name": "Lich",
+      "family": "Lesser and greater undead",
+      "role": "Elite caster / boss-capable",
+      "appearance": "Necromancer preserving consciousness after death; skeletal, mummified or humanlike.",
+      "behavior_notes": "Necromantic spells, undead summons and wards; individualized.",
+      "asset_notes": "Cast, summon, ward, interrupt, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "ghost",
+      "name": "Ghost",
+      "family": "Spectral undead",
+      "role": "Spectral / neutral possible",
+      "appearance": "Recognizable deceased person's appearance, translucent.",
+      "behavior_notes": "Drifts and manifests spectral attacks if hostile; may be a peaceful NPC.",
+      "asset_notes": "Float, manifest, spectral strike, fade.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "spectral_wraith",
+      "name": "Wraith (spectral)",
+      "family": "Spectral undead",
+      "role": "Spectral skirmisher",
+      "appearance": "Powerful spirit with obscured former identity.",
+      "behavior_notes": "Briefly disappears, manifests for sudden attacks; physical resistance while incorporeal is a design option.",
+      "asset_notes": "Float, vanish, appear, strike, fade.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "banshee",
+      "name": "Banshee",
+      "family": "Spectral undead",
+      "role": "Sound / emotional controller",
+      "appearance": "Spectral figure expressing anguish.",
+      "behavior_notes": "Telegraphed cries stagger/disrupt; possible Sanity effects from terror, not eldritch truth.",
+      "asset_notes": "Float, inhale/tell, cry, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "poltergeist",
+      "name": "Poltergeist",
+      "family": "Spectral undead",
+      "role": "Environmental ranged",
+      "appearance": "Intermittently visible spirit with floating objects.",
+      "behavior_notes": "Manipulates debris and furniture, manifests during stronger actions.",
+      "asset_notes": "Appear, cast, fade; reuse prop assets.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "necromancer_animator",
+      "name": "Animator",
+      "family": "Necromancers",
+      "role": "Undead summoner",
+      "appearance": "Ritual caster with necromantic implements.",
+      "behavior_notes": "Raises lesser undead; stronger variants may restore fallen undead.",
+      "asset_notes": "Raise, interrupt, recover; reuse undead catalog.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "necromancer_fleshweaver",
+      "name": "Fleshweaver",
+      "family": "Necromancers",
+      "role": "Organic controller",
+      "appearance": "Caster with bone/tissue manifestations.",
+      "behavior_notes": "Creates or reinforces undead, uses bone armor and skeletal appendages.",
+      "asset_notes": "Cast, armor, appendage strike, summon.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "necromancer_soulbinder",
+      "name": "Soulbinder",
+      "family": "Necromancers",
+      "role": "Spectral caster",
+      "appearance": "Ritual caster with translucent spiritual effects.",
+      "behavior_notes": "Summons ghosts/wraiths, spectral attacks and bindings; evasive.",
+      "asset_notes": "Bind, summon, spectral attack, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "necromancer_death_mage",
+      "name": "Death mage",
+      "family": "Necromancers",
+      "role": "Offensive debuffer",
+      "appearance": "Necromantic caster with ritual effects.",
+      "behavior_notes": "Curses, life-draining effects and weakening projectiles; potential healing suppression.",
+      "asset_notes": "Cast, curse, drain, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "necromancer_lord",
+      "name": "Necromancer lord",
+      "family": "Necromancers",
+      "role": "Elite / named boss-capable",
+      "appearance": "Experienced individualized necromancer.",
+      "behavior_notes": "Combines multiple disciplines and commands undead; Wulfric is a potential named example, not a generic sprite.",
+      "asset_notes": "Shared necromancer base plus bespoke moves.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "imp",
+      "name": "Imp",
+      "family": "Demons",
+      "role": "Small skirmisher / NPC",
+      "appearance": "Small expressive demon, optional wings/horns/tail.",
+      "behavior_notes": "Quick strikes, minor projectiles and evasion; may be friendly or mischievous.",
+      "asset_notes": "Idle, scurry/flight as appropriate, strike, cast, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hellhound",
+      "name": "Hellhound",
+      "family": "Demons",
+      "role": "Demonic quadruped",
+      "appearance": "Recognizable canine with smoking fur, burning eyes or elemental markings.",
+      "behavior_notes": "Lunge, bite and short magical bursts; distinct from Beyond wolves. Alex canid rule applies.",
+      "asset_notes": "Canid locomotion, bite, magic burst, flee.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "gargoyle",
+      "name": "Gargoyle",
+      "family": "Demons",
+      "role": "Armored flying melee",
+      "appearance": "Winged demon with stone-like skin.",
+      "behavior_notes": "Stillness, swoop, grounded claw attacks and defense.",
+      "asset_notes": "Perch, flight, land, claw, guard.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "fiend",
+      "name": "Fiend",
+      "family": "Demons",
+      "role": "Basic demonic melee",
+      "appearance": "Humanoid demon, variable horns/claws/features.",
+      "behavior_notes": "Aggressive melee, natural or wielded weapons.",
+      "asset_notes": "Humanlike locomotion, claw/weapon attacks.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "ravager",
+      "name": "Ravager",
+      "family": "Demons",
+      "role": "Heavy demonic melee",
+      "appearance": "Large powerful demonic beast.",
+      "behavior_notes": "Heavy strikes, charges and short-range magic.",
+      "asset_notes": "Heavy locomotion, charge, strike, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "infernal_knight",
+      "name": "Infernal knight",
+      "family": "Demons",
+      "role": "Elite demonic warrior",
+      "appearance": "Intelligent armored demon with supernatural gear.",
+      "behavior_notes": "Blocks, parries and enchanted strikes; may cooperate or resent contract.",
+      "asset_notes": "Knight-style attacks, guard, cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "tempter",
+      "name": "Tempter",
+      "family": "Demons",
+      "role": "Illusion controller",
+      "appearance": "Intelligent demon, individualized appearance.",
+      "behavior_notes": "Illusory doubles and enchantments; can bargain; not Beyond exposure.",
+      "asset_notes": "Cast, illusion, fade, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "archdemon",
+      "name": "Archdemon",
+      "family": "Demons",
+      "role": "Elite / boss / NPC",
+      "appearance": "Individualized powerful realm inhabitant.",
+      "behavior_notes": "Unique magic and possible lesser demon command; binding difficulty varies.",
+      "asset_notes": "Bespoke; defer to named encounter design.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "wisp",
+      "name": "Wisp",
+      "family": "Spirits and elementals",
+      "role": "Small floating spirit",
+      "appearance": "Luminous orb with subtle effects.",
+      "behavior_notes": "Minor projectile, guidance or illumination; may be friendly.",
+      "asset_notes": "Float, pulse, cast, fade; color variations.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "sylph",
+      "name": "Sylph",
+      "family": "Spirits and elementals",
+      "role": "Fast air spirit",
+      "appearance": "Light translucent form.",
+      "behavior_notes": "Rapid flight, wind attacks and evasion.",
+      "asset_notes": "Float, dash, wind cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "salamander",
+      "name": "Salamander",
+      "family": "Spirits and elementals",
+      "role": "Fire spirit",
+      "appearance": "Reptilian/serpentine form partly composed of flame.",
+      "behavior_notes": "Flame bursts, lunges, short fiery effects.",
+      "asset_notes": "Slither/crawl, lunge, flame cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "undine",
+      "name": "Undine",
+      "family": "Spirits and elementals",
+      "role": "Water spirit / support",
+      "appearance": "Fluid, often humanoid form.",
+      "behavior_notes": "Water sweeps and protective effects.",
+      "asset_notes": "Flow, sweep, ward.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "earth_gnome",
+      "name": "Gnome (earth spirit)",
+      "family": "Spirits and elementals",
+      "role": "Heavy earth spirit",
+      "appearance": "Compact body of stone and earth, not a humanoid race.",
+      "behavior_notes": "Slow powerful strikes, barriers and ground effects.",
+      "asset_notes": "Lumber, strike, barrier.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "greater_elemental",
+      "name": "Greater elemental",
+      "family": "Spirits and elementals",
+      "role": "Elite elemental",
+      "appearance": "Larger manifestation of an elemental realm.",
+      "behavior_notes": "Enhanced corresponding elemental abilities; may be guardian or summon.",
+      "asset_notes": "Reuse elemental language with larger dedicated forms.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_conjurer",
+      "name": "Conjurer",
+      "family": "Witches",
+      "role": "Demon/spirit summoner",
+      "appearance": "Occult scholar with books, charms and seals.",
+      "behavior_notes": "Forms seal, activates contract/binding, manifests demon or spirit.",
+      "asset_notes": "Seal cast, summon, interrupt.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_binder",
+      "name": "Binder",
+      "family": "Witches",
+      "role": "Control caster",
+      "appearance": "Ritual specialist with restraint symbols.",
+      "behavior_notes": "Seals, magical chains and temporary restrictions; effectiveness on Beyond entities not settled.",
+      "asset_notes": "Bind, maintain, interrupt, release.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_hexer",
+      "name": "Hexer",
+      "family": "Witches",
+      "role": "Debuff / illusion caster",
+      "appearance": "Ritual witch, personalized implements.",
+      "behavior_notes": "Curses, defense reduction and distracting illusions; fragile.",
+      "asset_notes": "Hex, cast, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_familiar_keeper",
+      "name": "Familiar keeper",
+      "family": "Witches",
+      "role": "Paired support",
+      "appearance": "Witch with a persistent contracted companion.",
+      "behavior_notes": "Heals, shields and enchants familiar; familiar protects witch.",
+      "asset_notes": "Support cast, companion interactions; reuse familiar entity.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_pact",
+      "name": "Pact witch",
+      "family": "Witches",
+      "role": "Hybrid caster",
+      "appearance": "Witch channeling patron traits through agreement.",
+      "behavior_notes": "Temporarily manifests coherent supernatural armor, limbs or elements.",
+      "asset_notes": "Pact cast, transformation effect, attack, revert.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "witch_coven_elder",
+      "name": "Coven elder",
+      "family": "Witches",
+      "role": "Elite / miniboss",
+      "appearance": "Experienced ritual specialist.",
+      "behavior_notes": "Complex seals, wards, powerful summons and varied witchcraft.",
+      "asset_notes": "Shared witch base plus bespoke cast/seal.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "deer",
+      "name": "Deer",
+      "family": "Passive wildlife and livestock",
+      "role": "Story-critical passive wildlife",
+      "appearance": "Realistic adult deer; antlered and antlerless variants.",
+      "behavior_notes": "Grazes, startles and flees; no routine combat. Evan shoots a deer in a required scene.",
+      "asset_notes": "PRIORITY: graze, walk, look, startled, run, hit reaction, collapse and stable dead pose.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "rabbit",
+      "name": "Rabbit",
+      "family": "Passive wildlife and livestock",
+      "role": "Ambient",
+      "appearance": "Small woodland/field animal.",
+      "behavior_notes": "Pauses, startles and rapidly flees.",
+      "asset_notes": "Idle, hop, run.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "squirrel",
+      "name": "Squirrel",
+      "family": "Passive wildlife and livestock",
+      "role": "Ambient",
+      "appearance": "Small woodland animal.",
+      "behavior_notes": "Scurries, investigates, exits behind scenery.",
+      "asset_notes": "Idle, scurry, investigate.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "crow",
+      "name": "Crow",
+      "family": "Passive wildlife and livestock",
+      "role": "Ambient / symbolism",
+      "appearance": "Ordinary scavenging bird.",
+      "behavior_notes": "Perches, gathers near remains, flies away when approached; not always a Yarth signal.",
+      "asset_notes": "Perch, peck, takeoff, flight, land.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "cow",
+      "name": "Cow",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock",
+      "appearance": "Farm animal.",
+      "behavior_notes": "Feeds, walks, startles.",
+      "asset_notes": "Idle, feed, walk, startled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "sheep",
+      "name": "Sheep",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock",
+      "appearance": "Farm animal.",
+      "behavior_notes": "Feeds, walks, startles.",
+      "asset_notes": "Idle, feed, walk, startled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "goat",
+      "name": "Goat",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock",
+      "appearance": "Farm animal.",
+      "behavior_notes": "Feeds, walks, startles.",
+      "asset_notes": "Idle, feed, walk, startled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "pig",
+      "name": "Pig",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock",
+      "appearance": "Farm animal.",
+      "behavior_notes": "Feeds, walks, startles.",
+      "asset_notes": "Idle, feed, walk, startled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "chicken",
+      "name": "Chicken",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock",
+      "appearance": "Farm bird.",
+      "behavior_notes": "Pecks, walks, startles.",
+      "asset_notes": "Idle, peck, walk, flutter.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "horse",
+      "name": "Horse",
+      "family": "Passive wildlife and livestock",
+      "role": "Livestock / mount",
+      "appearance": "Riding and farm animal.",
+      "behavior_notes": "Feeds, walks, startles; supports mounted NPCs.",
+      "asset_notes": "Idle, graze, walk, trot/gallop, startled, mounted alignment.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "dog",
+      "name": "Dog",
+      "family": "Passive wildlife and livestock",
+      "role": "Ambient / temporary ally",
+      "appearance": "Ordinary domestic canid, varied breeds.",
+      "behavior_notes": "Normal animal/NPC behavior; Alex canid rule applies.",
+      "asset_notes": "Idle, walk, run, follow, bite if allied, flee.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "fox",
+      "name": "Fox",
+      "family": "Passive wildlife and livestock",
+      "role": "Ambient canid",
+      "appearance": "Small elusive predator.",
+      "behavior_notes": "Usually flees humans; Alex canid rule applies.",
+      "asset_notes": "Idle, walk, run, follow, attack/flee as needed.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "wolf",
+      "name": "Wolf",
+      "family": "Ordinary hostile wildlife",
+      "role": "Pack melee / ally-capable",
+      "appearance": "Ordinary realistic wolf.",
+      "behavior_notes": "Lunges, bites, evades; animal self-preservation; Alex canid rule applies.",
+      "asset_notes": "Idle, walk, run, lunge, bite, hurt, flee, follow.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "wild_boar",
+      "name": "Wild boar",
+      "family": "Ordinary hostile wildlife",
+      "role": "Woodland bruiser",
+      "appearance": "Muscular tusked animal.",
+      "behavior_notes": "Telegraphed charge and tusk attacks, stagger pressure.",
+      "asset_notes": "Walk, brace, charge, tusk strike, flee.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "bear",
+      "name": "Bear",
+      "family": "Ordinary hostile wildlife",
+      "role": "Heavy wildlife",
+      "appearance": "Large territorial animal.",
+      "behavior_notes": "Quadrupedal movement, rises to swipe, retreats when appropriate.",
+      "asset_notes": "Walk, rear up, swipe, roar, hurt, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "mountain_lion",
+      "name": "Mountain lion",
+      "family": "Ordinary hostile wildlife",
+      "role": "Ambush predator",
+      "appearance": "Solitary feline.",
+      "behavior_notes": "Low stalking, sudden pounce, agile melee.",
+      "asset_notes": "Stalk, run, pounce, claw, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "giant_constrictor",
+      "name": "Giant constrictor",
+      "family": "Ordinary hostile wildlife",
+      "role": "Serpentine predator",
+      "appearance": "Large snake from warmer provinces.",
+      "behavior_notes": "Bite, body sweep, constriction.",
+      "asset_notes": "Slither, coil, strike, constrict, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "viper",
+      "name": "Viper",
+      "family": "Ordinary hostile wildlife",
+      "role": "Poison hazard",
+      "appearance": "Small venomous snake.",
+      "behavior_notes": "Stillness, quick short-range strike, venom effect.",
+      "asset_notes": "Coil, slither, strike, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "crocodile",
+      "name": "Crocodile",
+      "family": "Ordinary hostile wildlife",
+      "role": "Aquatic ambush",
+      "appearance": "River/marsh reptile.",
+      "behavior_notes": "Submerged movement and brief lunges; slower on land.",
+      "asset_notes": "Swim, emerge, lunge, bite, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "warhound",
+      "name": "Warhound",
+      "family": "Ordinary hostile wildlife",
+      "role": "Trained animal / ally-capable",
+      "appearance": "Large trained canine used by soldiers/hunters/mercenaries.",
+      "behavior_notes": "Fast bite and knockdown lunge; Alex canid rule applies, including trained canids.",
+      "asset_notes": "Reuse canid locomotion; trained idle, pounce, flee/follow.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "direwolf",
+      "name": "Direwolf",
+      "family": "Lesser magickal beasts",
+      "role": "Heavy pack predator / ally-capable",
+      "appearance": "Large coherent natural wolf relative.",
+      "behavior_notes": "Stronger wolf combat, possible minor innate magick; Alex canid rule applies.",
+      "asset_notes": "Wolf-derived poses, larger dedicated art.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "thunderstag",
+      "name": "Thunderstag",
+      "family": "Lesser magickal beasts",
+      "role": "Neutral / defensive",
+      "appearance": "Large deerlike creature, electrical antlers.",
+      "behavior_notes": "Peaceful unless threatened; charge and static discharge.",
+      "asset_notes": "Deer-derived gait, charge, antler discharge.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "emberfox",
+      "name": "Emberfox",
+      "family": "Lesser magickal beasts",
+      "role": "Ambient magickal canid",
+      "appearance": "Fox with glowing markings and embers.",
+      "behavior_notes": "Generally elusive, flame burst then flee; Alex canid rule applies.",
+      "asset_notes": "Fox-derived movement, flame cast, flee/follow.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "frostfang",
+      "name": "Frostfang",
+      "family": "Lesser magickal beasts",
+      "role": "Cold predator",
+      "appearance": "Large feline with crystalline fur and frost breath.",
+      "behavior_notes": "Lunge, claw and short cold effect.",
+      "asset_notes": "Feline movement, pounce, cold attack.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "stoneback",
+      "name": "Stoneback",
+      "family": "Lesser magickal beasts",
+      "role": "Armored bruiser",
+      "appearance": "Boarlike animal with mineralized shoulder/back armor.",
+      "behavior_notes": "Durable, charges and tusk strikes; directional armor.",
+      "asset_notes": "Boar-like movement, brace, charge.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "giant_spider",
+      "name": "Giant spider",
+      "family": "Lesser magickal beasts",
+      "role": "Natural arthropod",
+      "appearance": "Oversized but biologically coherent arachnid.",
+      "behavior_notes": "Bites, venom and web restraint.",
+      "asset_notes": "Crawl, bite, web, recoil.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "giant_scorpion",
+      "name": "Giant scorpion",
+      "family": "Lesser magickal beasts",
+      "role": "Armored arthropod",
+      "appearance": "Large dry-region scorpion.",
+      "behavior_notes": "Pincer attacks, telegraphed venomous tail strike.",
+      "asset_notes": "Scuttle, pinch, tail windup/strike.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "razorwing",
+      "name": "Razorwing",
+      "family": "Lesser magickal beasts",
+      "role": "Aerial predator",
+      "appearance": "Large bird with magickally reinforced feathers.",
+      "behavior_notes": "Swoops, talons and feather projectiles.",
+      "asset_notes": "Flight, dive, talon strike, feather cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "griffon",
+      "name": "Griffon",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Flying elite / mount",
+      "appearance": "Feline-avian predator, trainable but difficult.",
+      "behavior_notes": "Flight, dive and grounded combat; territorial or domesticated.",
+      "asset_notes": "Ground gait, takeoff, flight, dive, landing, claw.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hippogryph",
+      "name": "Hippogryph",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Flying mount / skirmisher",
+      "appearance": "Lighter flying beast than griffon.",
+      "behavior_notes": "Agile flight and diving, ground claw strikes; domesticated variants.",
+      "asset_notes": "Ground gait, flight, dive, landing; mounted/unmounted alignment.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "manticore",
+      "name": "Manticore",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Wilderness miniboss",
+      "appearance": "Large feline, scorpionlike tail, possible additional features.",
+      "behavior_notes": "Melee, venomous tail attacks and ranged magical effects.",
+      "asset_notes": "Feline gait, claw, tail strike, cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "basilisk",
+      "name": "Basilisk",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Petrification controller",
+      "appearance": "Large reptile.",
+      "behavior_notes": "Telegraphed gaze gradually petrifies rather than instant defeat.",
+      "asset_notes": "Walk, gaze tell, gaze, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "cockatrice",
+      "name": "Cockatrice",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Small petrification skirmisher",
+      "appearance": "Avian/reptilian animal.",
+      "behavior_notes": "Rapid pecks, leaps, weaker petrification effects.",
+      "asset_notes": "Walk, hop, peck, gaze/cast.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "chimera",
+      "name": "Chimera",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Hybrid elite",
+      "appearance": "Variable composite anatomy, multiple heads/limbs possible.",
+      "behavior_notes": "Different body parts provide distinct melee, venom and elemental attacks.",
+      "asset_notes": "Bespoke per silhouette; distinguish tells.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "troll",
+      "name": "Troll",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Regenerating heavy",
+      "appearance": "Large naturally magickal humanoid, intelligence varies.",
+      "behavior_notes": "Heavy strikes, grabs and improvised weapons; regeneration; may be peaceful.",
+      "asset_notes": "Walk, heavy strike, grab, regenerate, retreat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hydra",
+      "name": "Hydra",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Boss-capable regenerator",
+      "appearance": "Multiheaded reptile.",
+      "behavior_notes": "Alternating head attacks, broad strikes, regeneration.",
+      "asset_notes": "Dedicated multibody animation; boss scope.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "lesser_drake",
+      "name": "Lesser drake",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Terrestrial predator",
+      "appearance": "Smaller terrestrial draconic animal.",
+      "behavior_notes": "Bite, claw, tail sweep; some elemental breath.",
+      "asset_notes": "Gait, bite, claw, tail, breath variant.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "greater_drake",
+      "name": "Greater drake",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Heavy / mount-capable",
+      "appearance": "Larger armored terrestrial drake.",
+      "behavior_notes": "Heavy physical attacks and developed elemental abilities; wild or military.",
+      "asset_notes": "Heavy gait, bite, tail, breath.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "wyvern",
+      "name": "Wyvern",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Flying elite",
+      "appearance": "Two hind legs and winged forelimbs.",
+      "behavior_notes": "Flight, dive, bites; optional venom or elemental ability.",
+      "asset_notes": "Flight, landing, ground gait, bite, dive.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "dragon",
+      "name": "Dragon",
+      "family": "Greater magickal beasts and draconic family",
+      "role": "Rare / NPC / boss-capable",
+      "appearance": "Four legs, wings, individualized innate magick and intelligence.",
+      "behavior_notes": "Varies by individual; may be friendly, neutral, territorial or hostile.",
+      "asset_notes": "Dedicated animation and named encounter design.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "kelpie",
+      "name": "Kelpie",
+      "family": "Aquatic magickal beasts",
+      "role": "Aquatic predator",
+      "appearance": "Horse-like supernatural creature.",
+      "behavior_notes": "Water magick, kicks and shallow-water movement; concealment.",
+      "asset_notes": "Swim, emerge, kick, water cast; classification as beast/spirit unsettled.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "marsh_lurker",
+      "name": "Marsh lurker",
+      "family": "Aquatic magickal beasts",
+      "role": "Ambush predator",
+      "appearance": "Mottled amphibious creature, broad jaws, powerful forelimbs.",
+      "behavior_notes": "Conceals, emerges, attacks; localized natural mist or camouflage.",
+      "asset_notes": "Submerged, emerge, lunge, hide; not capital-M Mist.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "electric_eel",
+      "name": "Electric eel",
+      "family": "Aquatic magickal beasts",
+      "role": "Aquatic controller",
+      "appearance": "Large magickal eel.",
+      "behavior_notes": "Localized electrical effects in water and occasional shoreline lunge.",
+      "asset_notes": "Swim, electric tell/burst, lunge.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "sea_serpent",
+      "name": "Sea serpent",
+      "family": "Aquatic magickal beasts",
+      "role": "Large aquatic / boss-capable",
+      "appearance": "Enormous aquatic reptilian creature.",
+      "behavior_notes": "Ship/coastal encounters; large body strikes.",
+      "asset_notes": "Partial body above water, emerge, sweep, dive; bespoke.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "treant",
+      "name": "Treant",
+      "family": "Ancient and unusual creatures",
+      "role": "Neutral / territorial heavy",
+      "appearance": "Mobile living tree organism.",
+      "behavior_notes": "Slow heavy strikes, roots and conditional regeneration.",
+      "asset_notes": "Dormant tree, awaken, root cast, strike.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "myconid",
+      "name": "Myconid",
+      "family": "Ancient and unusual creatures",
+      "role": "Colony creature",
+      "appearance": "Mobile fungal organism, unusual anatomy.",
+      "behavior_notes": "Spores, poison, physical strikes; may be neutral.",
+      "asset_notes": "Walk, spore release, strike, idle.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "crystal_crawler",
+      "name": "Crystal crawler",
+      "family": "Ancient and unusual creatures",
+      "role": "Cave wildlife / defense",
+      "appearance": "Arthropod with magickal crystal exoskeleton.",
+      "behavior_notes": "Defensive crystal growth, minor elemental discharges.",
+      "asset_notes": "Crawl, crystal guard, pulse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "phoenix",
+      "name": "Phoenix",
+      "family": "Ancient and unusual creatures",
+      "role": "Rare neutral / NPC / boss-capable",
+      "appearance": "Avian fire creature with regeneration.",
+      "behavior_notes": "Usually benevolent, neutral or indifferent; hostile encounter bespoke.",
+      "asset_notes": "Perch, flight, flame, regeneration.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_crawler",
+      "name": "Crawler",
+      "family": "Beyond lesser manifestations",
+      "role": "Basic melee",
+      "appearance": "Low elongated black flesh, too many limbs; human/insect approximation.",
+      "behavior_notes": "Rapid crawl, impossible folding, short lunge and erratic claws.",
+      "asset_notes": "Crawl, fold, lunge, claw, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_watcher",
+      "name": "Watcher (Beyond)",
+      "family": "Beyond lesser manifestations",
+      "role": "Sanity / ranged support",
+      "appearance": "Floating cluster of independently moving eyes in shadow.",
+      "behavior_notes": "Tracks characters, deals Sanity damage and creates perceptual distortion; vulnerable close up; may be atmospheric only.",
+      "asset_notes": "Float, eye tracking, psychic tell, pulse, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "maw",
+      "name": "Maw",
+      "family": "Beyond lesser manifestations",
+      "role": "Aggressive melee",
+      "appearance": "Mobile shadow and teeth; little other anatomy.",
+      "behavior_notes": "Sinks into ground, emerges for expanding bite, contracts again.",
+      "asset_notes": "Sink, emerge, expand/bite, contract, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "whisperer",
+      "name": "Whisperer",
+      "family": "Beyond lesser manifestations",
+      "role": "Mental pressure",
+      "appearance": "Indistinct elongated humanoid.",
+      "behavior_notes": "Slow movement, voices and gradual Sanity pressure, short-range shadow manifestation.",
+      "asset_notes": "Idle, drift, whisper, shadow cast, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "skitterer",
+      "name": "Skitterer",
+      "family": "Beyond lesser manifestations",
+      "role": "Small swarm",
+      "appearance": "Shifting arthropod-like body, limbs reappear in different positions.",
+      "behavior_notes": "Rapid erratic movement and weak strikes in groups.",
+      "asset_notes": "Discontinuous crawl, strike, disperse; readable tells.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "tendril",
+      "name": "Tendril",
+      "family": "Beyond lesser manifestations",
+      "role": "Stationary enemy / hazard",
+      "appearance": "Appendage emerging from wall/floor/surface.",
+      "behavior_notes": "Sweep, grab, extend, retract; reusable in unstable environments.",
+      "asset_notes": "Emergence, tell, extend, sweep, retract, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_stalker",
+      "name": "Stalker",
+      "family": "Beyond intermediate horrors",
+      "role": "Ambush skirmisher",
+      "appearance": "Tall emaciated humanoid, inappropriate joint angles.",
+      "behavior_notes": "Stillness, shadow disappearance, reappearance and exaggerated melee strikes.",
+      "asset_notes": "Idle, vanish, appear, stride, strike, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "many_limbed_horror",
+      "name": "Many-Limbed Horror",
+      "family": "Beyond intermediate horrors",
+      "role": "Large melee / story-critical",
+      "appearance": "Irregular arachnid-like entity with impossible appendages; Kantsville horror.",
+      "behavior_notes": "Sweeping limbs, lunge and restraint attempts; impossible reach with clear warnings.",
+      "asset_notes": "Limb idle, sweep, lunge, restrain, stagger, defeat; story-specific death as needed.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "mimic",
+      "name": "Mimic",
+      "family": "Beyond intermediate horrors",
+      "role": "Disguised enemy",
+      "appearance": "Imperfect civilian approximation.",
+      "behavior_notes": "Initially appears ordinary, then unfolds into monstrous manifestation; hostile phase has visible tells.",
+      "asset_notes": "Reuse civilian assets, dedicated transformation, attack, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "doppelganger",
+      "name": "Doppelganger",
+      "family": "Beyond intermediate horrors",
+      "role": "Character imitation",
+      "appearance": "Approximation of specific party member, subtly wrong expressions/shadows.",
+      "behavior_notes": "Copies selected character actions; imperfect and readable distortion.",
+      "asset_notes": "Reuse character animations with altered effects; transformation/defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hollow",
+      "name": "Hollow",
+      "family": "Beyond intermediate horrors",
+      "role": "Beyond summoning support",
+      "appearance": "Humanoid body opens onto impossible dark interior with eyes and shapes.",
+      "behavior_notes": "Manifests attacks and lesser horrors from its interior; interruptible summon phase.",
+      "asset_notes": "Open body, summon, close, attack, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "shrieker",
+      "name": "Shrieker",
+      "family": "Beyond intermediate horrors",
+      "role": "Flying / Sanity pressure",
+      "appearance": "Vaguely avian/batlike anatomy that changes.",
+      "behavior_notes": "Swoops, cries causing Sanity pressure/stagger, eldritch bursts.",
+      "asset_notes": "Flight, swoop, cry tell, burst, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "shoggoth",
+      "name": "Shoggoth",
+      "family": "Greater Beyond horrors",
+      "role": "Regenerating heavy",
+      "appearance": "Amorphous organic mass with transient eyes, mouths and limbs.",
+      "behavior_notes": "Pseudopod strikes, sweeps, shape shifts, regeneration; Helena's pet is bespoke.",
+      "asset_notes": "Flow, appendage formation, strike, regenerate, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_colossus",
+      "name": "Colossus",
+      "family": "Greater Beyond horrors",
+      "role": "Heavy melee",
+      "appearance": "Towering humanoid approximation with overlapping faces, arms and ribs.",
+      "behavior_notes": "Immense strikes, local distortions and long recovery.",
+      "asset_notes": "Lumber, reshape, slam, recovery, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_beholder",
+      "name": "Beholder",
+      "family": "Greater Beyond horrors",
+      "role": "Elite ranged / miniboss",
+      "appearance": "Large floating eyes, tendrils and partial structures.",
+      "behavior_notes": "Sanity attacks, illusions, distortion and eldritch projectiles.",
+      "asset_notes": "Hover, eye cast, tendril movement, pulse, disperse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "folded_thing",
+      "name": "The Folded Thing",
+      "family": "Greater Beyond horrors",
+      "role": "Spatial elite",
+      "appearance": "Intersecting planes and impossible overlapping anatomy.",
+      "behavior_notes": "Unfolds, alters apparent reach, displaces characters and manifests attacks away from body.",
+      "asset_notes": "Fold, unfold, spatial tell, remote strike, recover.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "living_fracture",
+      "name": "Living Fracture",
+      "family": "Greater Beyond horrors",
+      "role": "Elite / encounter objective",
+      "appearance": "Moving tear in reality, distorted scenery, partial eyes/appendages.",
+      "behavior_notes": "Releases lesser horrors, creates unreality zones; vulnerable only in defined phases.",
+      "asset_notes": "Fracture loop, spawn, open vulnerability, close, collapse.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_wolf_common",
+      "name": "Common wolf (Beyond)",
+      "family": "Alex's eldritch wolves",
+      "role": "Pack melee / companion",
+      "appearance": "Wolf-sized antlered semi-humanoid lycanthrope, elongated forelimbs and claws.",
+      "behavior_notes": "Lunge, claw, bite and shadow-assisted movement; can play, rest, investigate and comfort Alex.",
+      "asset_notes": "Quadrupedal/semi-upright gait, bite, claw, shadow movement, sit, play, affection, rest, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_wolf_flying",
+      "name": "Flying wolf",
+      "family": "Alex's eldritch wolves",
+      "role": "Pack aerial",
+      "appearance": "Smaller lankier antlered wolf with batlike wings.",
+      "behavior_notes": "Flight, diving attacks, rapid reposition; lands to interact with pack.",
+      "asset_notes": "Takeoff, flight, dive, landing, idle/social.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_wolf_brute",
+      "name": "Brute wolf",
+      "family": "Alex's eldritch wolves",
+      "role": "Pack heavy",
+      "appearance": "Much larger wolf with huge forelimbs, shoulders and heavy build.",
+      "behavior_notes": "Slams, charges, sweeps; slower and less clever, playful around Alex.",
+      "asset_notes": "Heavy gait, slam, charge, sweep, play/rest.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_wolf_elite",
+      "name": "Elite wolf",
+      "family": "Alex's eldritch wolves",
+      "role": "Pack honor guard",
+      "appearance": "More upright wolf in imitation Haven military coat; some carry rifles.",
+      "behavior_notes": "Disciplined protection of Alex; introduced after LaCoeur captivity.",
+      "asset_notes": "Guard, walk, melee, optional rifle poses, protective stance, social idle.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_wolf_pup",
+      "name": "Wolf pup",
+      "family": "Alex's eldritch wolves",
+      "role": "Scout / companion, not routine enemy",
+      "appearance": "Small antlered pack manifestation.",
+      "behavior_notes": "Scouts, plays and seeks attention; cries for pack assistance when threatened.",
+      "asset_notes": "Scurry, investigate, play, follow, distress call.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_lost",
+      "name": "Lost",
+      "family": "Humans touched by the Beyond",
+      "role": "Altered human / often noncombatant",
+      "appearance": "Recognizable civilian with altered behavior and expressions.",
+      "behavior_notes": "Wanders, reacts to unseen stimuli, may be hostile; many are noncombatants.",
+      "asset_notes": "Reuse civilian sprites; disturbed idle, wander, reaction.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_distorted",
+      "name": "Distorted",
+      "family": "Humans touched by the Beyond",
+      "role": "Transformed human melee",
+      "appearance": "Living human with shifting limbs and features.",
+      "behavior_notes": "Temporary bodily transformations augment physical attacks.",
+      "asset_notes": "Human base, distortion transition, transformed strike, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "beyond_unbound",
+      "name": "Unbound",
+      "family": "Humans touched by the Beyond",
+      "role": "Unstable awakened human",
+      "appearance": "Physically unstable but potentially intelligent and aware.",
+      "behavior_notes": "Rudimentary/involuntary spatial and shadow manifestations and Sanity bursts; relevant after mass Awakening.",
+      "asset_notes": "Human base, unstable cast, spatial/shadow effects, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "watching_walls",
+      "name": "Watching walls",
+      "family": "Beyond environmental hazards",
+      "role": "Atmospheric / Sanity hazard",
+      "appearance": "Eyes emerging from surfaces and following party.",
+      "behavior_notes": "Atmosphere or gradual Sanity pressure when concentrated.",
+      "asset_notes": "Looping eye overlays; no enemy body needed.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "hungry_shadows",
+      "name": "Hungry shadows",
+      "family": "Beyond environmental hazards",
+      "role": "Environmental attack",
+      "appearance": "Moving darkness with teeth/claws.",
+      "behavior_notes": "Telegraphed reach and manifested strikes.",
+      "asset_notes": "Reuse shadow casting effects; reach/retract.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "spatial_fractures",
+      "name": "Spatial fractures",
+      "family": "Beyond environmental hazards",
+      "role": "Displacement hazard",
+      "appearance": "Localized geometric breakdown.",
+      "behavior_notes": "Warns then briefly displaces character or exposes hostile manifestation.",
+      "asset_notes": "Distortion overlay, activation, recovery.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "living_architecture",
+      "name": "Living architecture",
+      "family": "Beyond environmental hazards",
+      "role": "Environmental / encounter objective",
+      "appearance": "Breathing doors, watching walls, contracting surfaces and impossible stairs.",
+      "behavior_notes": "Animated scenery or readable localized hazard/objective as level requires.",
+      "asset_notes": "Layered environment loops and state changes.",
+      "existing_engine_id": null
+    }
+  ]
+}
