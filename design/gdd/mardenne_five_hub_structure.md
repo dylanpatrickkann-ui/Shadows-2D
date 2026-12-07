@@ -12,6 +12,12 @@ Author-proposed expansion of Book One's Mardenne travel. This is a structural pl
 ## Existing Act II anchor encounters (latest GDD decisions, not older superseded tracker rows)
 Evan: Couronne/Tulio (survive); Rainoc blindfold trial (nonlethal). Alex: bandit group/Devour; Roadwarden checkpoint (Father Emilio removed). Sophetia: refugee caravan/Gareth; Fort Arres/Warhawk. These six can occupy slots in the proposed 15, leaving nine additional slots if all are retained. Do not resurrect discarded Witch Hunters, move the Kantsville serpent out of Act III or turn Tulio into a required kill. Fort Arres and Monte's camp remain separate; map must resolve how camp aftermath fits a boss-capped hub. Preserve the existing canon scene order and character power grants, including late Sketch and Time Stop grants. No specific placements of the nine new bosses approved yet.
 
+## Route direction (general concept endorsed by author)
+- Evan: moral consequences of the war, Veraken, Rainoc's mentorship and growing disillusionment.
+- Alex: survival, religious hostility, partnership with Rose, supplies and medicine, and experimentation with the Beyond.
+- Sophetia: Imperial institutions, supernatural investigations, clergy/mage relations, refugees and military crisis.
+- Naming and regional culture follow ../world/mardenne.md; use French-inspired Mardenne names and Iberian-inspired Algarte names for visitors and traders. All routes stay within Mardenne. Specific new hub names, scenes and boss placements remain unapproved.
+
 ## Planning questions
 - Map, settlement names, hub boundaries, travel order, hub-specific quests/dungeons/bosses and narrative additions.
 - Reconcile the existing fixed Part 1 and selectable Part 2 progression with five hubs per lead; do not silently change interleaving or permit bypassing required routes. All routes converge at Kantsville.
