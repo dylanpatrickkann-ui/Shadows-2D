@@ -17,6 +17,8 @@ Companion files in this folder:
 - [campaign_map.md](campaign_map.md): every level and cutscene of Book One in play order, with lead, type, chapter,
   teaching goal, boss and exit flag.
 - [act2_three_routes.md](act2_three_routes.md): Act II rebuilt for the three-lead rule (the largest design change).
+- [mardenne_hub_outline.md](mardenne_hub_outline.md): author-approved fifteen regional hubs and 76 quests, plus recurring character throughlines (current Act II working design).
+- [kantsville_act3_outline.md](kantsville_act3_outline.md): author-approved nineteen Act III sequences, shared town states, siege infestation, bosses, story gates and cinematic direction (current Act III working design).
 - [decisions.md](decisions.md): every open decision with a recommended default, ordered by what it blocks.
 - [briefs/](briefs/): level briefs in the roadmap's brief format, starting with the unbuilt Act I levels.
 
