@@ -1,0 +1,29 @@
+# Book One — Checkpoints, rest and defeat
+
+Author decisions, December 6, 2026. Design only; engine and art implementation pending.
+
+## Checkpoints and rest
+- Checkpoints exist only at major areas and hubs. Do not automatically create a checkpoint at every room, encounter or minor transition.
+- Resting is available only at major hubs or on authored changes of day. No unrestricted field resting.
+- The precise checkpoint locations, rest resource effects, manual save behavior and day-change triggers will be specified during campaign/level design. Ordinary out-of-combat regeneration and existing consumable recovery are separate from resting.
+
+## Defeat and retry
+- Death/knockout penalty is simply reloading the dungeon or area. No additional punitive mechanic, such as currency loss, equipment loss, XP penalty or corpse retrieval.
+- Implementation interpretation: retry restores a consistent area-entry checkpoint snapshot, rolling back inventory changes, loot claims, enemy defeats, puzzle state and other local progress together, rather than permitting duplicated rewards or losing spent resources independently. Confirm exact scope at area boundaries and preserve progress from previously completed areas and other isolated campaign routes.
+- Scripted narrative defeats (e.g. Rainoc at Kantsville) retain authored outcomes and must not invoke ordinary game-over logic.
+- Do not infer that ordinary room revisits respawn enemies. Respawn policy outside defeat/retry remains open.
+
+## Character-specific game-over/continue presentation
+### Evan
+Evan falls into a blank canvas. Random objects sketch themselves into existence and erase themselves around him. Continue action label: **Attempt another sketch**.
+
+### Alex
+Alex collapses into a void filled with eyes, teeth and broken clocks. Continue action label: **Rewind**.
+
+Both actions invoke the same area retry mechanic; their differences are thematic presentation, not additional powers, costs or narrative consequences. Use established character art and each character's visual vocabulary. Scene animation, layout, music/audio, exact object pool and other menu actions remain to be designed. No new illustration or animation is included in this commit.
+
+### Sophetia
+Game-over presentation and continue label not yet specified; retain a functional ordinary retry until author designs her version.
+
+## Integration
+Review existing automatic checkpoint calls and old knockout behavior documented in combat.md. Replace conflicting behavior through the established checkpoint/area system, preserving scripted progression and save compatibility. Test major-area/hub checkpoint placement, no accidental minor checkpoints, resting availability, retry integrity and no reward duplication, correct controlled-character game-over presentation, and scripted loss exceptions. Difficulty settings, ordinary respawn policy and exact hub placement remain open.
