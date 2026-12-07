@@ -11,7 +11,8 @@ Author decisions, December 6, 2026. Design only; engine and art implementation p
 - Death/knockout penalty is simply reloading the dungeon or area. No additional punitive mechanic, such as currency loss, equipment loss, XP penalty or corpse retrieval.
 - Implementation interpretation: retry restores a consistent area-entry checkpoint snapshot, rolling back inventory changes, loot claims, enemy defeats, puzzle state and other local progress together, rather than permitting duplicated rewards or losing spent resources independently. Confirm exact scope at area boundaries and preserve progress from previously completed areas and other isolated campaign routes.
 - Scripted narrative defeats (e.g. Rainoc at Kantsville) retain authored outcomes and must not invoke ordinary game-over logic.
-- Do not infer that ordinary room revisits respawn enemies. Respawn policy outside defeat/retry remains open.
+- Ordinary enemies stay defeated throughout a visit to a dungeon or area, including movement between its rooms. Leaving the area and subsequently returning respawns ordinary enemies. Area boundaries, not room boundaries, control the reset. Permanent story/boss completion and one-time rewards remain governed by their authored flags.
+- No difficulty options for now. Book One uses a single authored balance baseline; difficulty selection and scaling modes are deferred.
 
 ## Character-specific game-over/continue presentation
 ### Evan
@@ -26,4 +27,4 @@ Both actions invoke the same area retry mechanic; their differences are thematic
 Game-over presentation and continue label not yet specified; retain a functional ordinary retry until author designs her version.
 
 ## Integration
-Review existing automatic checkpoint calls and old knockout behavior documented in combat.md. Replace conflicting behavior through the established checkpoint/area system, preserving scripted progression and save compatibility. Test major-area/hub checkpoint placement, no accidental minor checkpoints, resting availability, retry integrity and no reward duplication, correct controlled-character game-over presentation, and scripted loss exceptions. Difficulty settings, ordinary respawn policy and exact hub placement remain open.
+Review existing automatic checkpoint calls and old knockout behavior documented in combat.md. Replace conflicting behavior through the established checkpoint/area system, preserving scripted progression and save compatibility. Test major-area/hub checkpoint placement, no accidental minor checkpoints, resting availability, retry integrity and no reward duplication, correct controlled-character game-over presentation, and scripted loss exceptions. Test intra-area revisits versus exit/re-entry and preserve the visit's defeated-enemy state on save/load. No difficulty selection. Exact hub placement and area boundaries remain open.
