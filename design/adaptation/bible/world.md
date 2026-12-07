@@ -63,6 +63,7 @@ Tags: [C] canon (chapter), [A] approved adaptation, [P] proposal, [?] open.
 - The entire Book One journey through the Empire takes place within Mardenne. LaCoeur is its provincial capital; this does not establish that the party visits LaCoeur in Book One.
 - The Church of the Chain rules Mardenne. Nobility also exist and handle much of the day-to-day administration. There is tension between the nobility and the clergy; precise institutional powers and legal arrangements remain unspecified.
 - The Chain has massive cultural influence. Magick not drawn from the Chain is treated with suspicion or outright contempt, forcing most practitioners to conceal their practice or leave for other provinces. Mages of the Imperial colleges are begrudgingly tolerated.
+- Despite prejudice, many Mardenne villages still have a local wise woman or hedge mage. Villagers ordinarily avoid them, yet seek their assistance when a child is ill, crops face blight, or similar needs arise. These practitioners almost always help, regarding themselves as members of the community and links in the Chain, if unusual ones. Their marginalization does not necessarily imply rejection of the Chain or communal faith. This is established author canon, not a universal claim about every practitioner or village.
 - These attitudes are specific to Mardenne; do not automatically generalize them to all Imperial provinces. Specific factions, local laws, settlements and new narrative events require separate author approval.
 
 ### Imperial institutions [C]
