@@ -58,17 +58,18 @@ Sources: **D#** fidelity / decision log; **B-D#** bestiary (`design/bestiary/ope
 
 Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks art) found resolved on main 2026-12-06.
 
-## Still open
-
-| # | Question | Recommended default |
+### Final answers (2026-12-06, later)
+| # | Question | Decision |
 |---|---|---|
-| D17 | Is the study's scarred older man Xeras? | Yes (already cast) |
-| D22 | Evan's ichor visions on the roof | No for now |
-| D23 | These spoiler-heavy docs are in a public repo | Author call: make the repo private, or move the design folders to a private repo |
-| — | Merge `design/book-one-gdd` (includes the adaptation plan) and `design/series-bestiary` into main | Yes |
-| — | Chuck's height "6;11\"" | Confirm before any scale change |
-| — | Ted / Tim on screen | "Ted" on screen, keep the `tim` id |
-| B-D01, B-D03–05, B-D07, B-D09 | Remaining bestiary decisions | See the bestiary branch |
+| D17 | Is the study's scarred older man Xeras? | **Yes** |
+| D22 | Evan's ichor visions on the roof (breaks strict Alex POV) | **Yes, show them**: a brief hallucination layer on Evan's side of the frame when he inhales (drowned city, clawing stars), setting up the City of Shadows |
+| D23 | Spoiler-heavy docs in a public repo | **Leave public** |
+| — | Merge the design branches into main | **Yes** (done 2026-12-06) |
+| — | Chuck's height | **6 ft 11 in** (scale change is art work) |
+| — | Dealer's name on screen | **Ted** on screen; keep the `tim` id |
+
+## Still open
+Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 
 ## Follow-up work the decisions create
 1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.
@@ -78,3 +79,6 @@ Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks 
 5. **D5:** Valeport removed from the campaign map; Gretta's first appearance moves to Act II.
 6. **D11:** the boss tracker and roadmap now say golden locket.
 7. **D21, D25, D26:** recorded in `design/adaptation/decision_log.md` for the bible.
+8. **D22:** roof vision layer in `prologue_party` (Evan sketched-hallucination pool, perception cue at the inhale).
+9. **Ted:** player-facing "Tim" → "Ted" in Level 3 (NPC name, speaker labels, "Tim's apartment"); ids unchanged.
+10. **Chuck 6 ft 11 in:** rescale Chuck's sprites relative to Evan (5 ft 11 in) in every scene he appears in.

@@ -21,6 +21,10 @@ Full list in `design/gdd/decisions.md`. Canon and bible facts from these answers
 - **D2:** Haven uses dollars, the Empire **crowns**.
 - **D3:** the Ch2 park is **Pomni Park** (the level id stays `level3_arkham_park`).
 - **D24:** "Precursor" does not appear in player-facing Book One text.
+- **D17:** the scarred older man in the study is **Xeras**.
+- **D22:** Evan's ichor visions on the roof are shown (a brief layer on his side of the frame), an approved exception to the strict Alex POV.
+- **D23:** the repo stays public.
+- **Chuck is 6 ft 11 in.** The dealer is **Ted** on screen (the `tim` id stays).
 
 ---
 
