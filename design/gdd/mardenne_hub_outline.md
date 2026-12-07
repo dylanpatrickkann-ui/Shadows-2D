@@ -5,6 +5,18 @@ Source: author's supplied Hub Outline. Preserve the specified quest concepts and
 ## Overall geography
 All three groups travel in broadly the same direction. Rainoc's group heads west toward Kantsville and then the Gate. Sophetia follows his group and is somewhat behind. Alex starts farther south and travels northwest. All Imperial travel in Book One remains in Mardenne.
 
+## Evan and Alex — recurring romantic throughline [A 2026-12-07]
+**Author direction:** Across Evan's five camps, make his substantial romantic feelings for Alex readily apparent to the player, even while Evan himself struggles to acknowledge or name them. Their physical separation should intensify Evan's awareness of his attachment. Do not leave the romance entirely on Alex's side or rely on the Honeyed Ham kiss alone to establish reciprocity.
+
+Required recurring motifs, distributed across the route:
+- Evan repeatedly notices ways in which Case reminds him of Alex, particularly during technical work, tinkering and ordinary banter. Case is a reminder of the absent Alex, not a romantic alternative.
+- Evan draws Alex, returns to sketches of him and recalls shared moments in Haven. Preserve the Ch16 shadow drawing of Alex skating and Evan sketching at the skatepark in The Guy Who Saved Me. Use noncombat drawing, without granting Sketch weapons prematurely.
+- Evan brings Alex up in conversation, reminisces about him and wonders how he is doing. His concern and affection should surface during ordinary interactions as well as major story scenes.
+- In private narration, quiet cinematics or equivalent subjective presentation, Evan admits to himself that he wants to hold Alex close again. Make this physically affectionate longing legible rather than treating it as purely concern for a missing friend.
+- Preserve Emera's recognition of Evan's feelings in Somewhere Quiet; she sees the attachment more clearly than he does. Her gentle rejection does not make her a romantic antagonist or require Evan to confess everything aloud.
+
+[P] Suggested placement: First Camp establishes the absence and habitual memories; Ostet adds spontaneous references to Alex and sketches; Hope's Crossing uses Somewhere Quiet to make the romantic implication clearer; Camp Four contrasts Case's Alex-like tinkering and Evan's artistic identity with his increasingly rigid soldier persona; Fifth Camp gives particular weight to the desire to hold Alex again and the canonical skatepark shadow drawing. These are placement suggestions, not fixed new quest scripts or invented manuscript quotations. Use recurring ambient dialogue, mandatory cinematic/internal beats and existing quest scenes rather than creating a new quest solely for the romance. Do not make all evidence optional, and do not resolve their relationship or reunite them before the Honeyed Ham sequence. Preserve Evan's guilt, friendships and responsibility toward Emera and Veraken alongside the longing. The emotional payoff of the reunion and kiss should be that the player has seen both boys missing and loving one another throughout the separation, even if the boys themselves have not fully understood or communicated it.
+
 ## Evan
 
 ### E1 — First Camp (near the ruins of Couronne)
