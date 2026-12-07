@@ -18,6 +18,13 @@ Evan: Couronne/Tulio (survive); Rainoc blindfold trial (nonlethal). Alex: bandit
 - Sophetia: Imperial institutions, supernatural investigations, clergy/mage relations, refugees and military crisis.
 - Naming and regional culture follow ../world/mardenne.md; use French-inspired Mardenne names and Iberian-inspired Algarte names for visitors and traders. All routes stay within Mardenne. Specific new hub names, scenes and boss placements remain unapproved.
 
+## Hub identity by lead (author clarification, December 7, 2026)
+- Alex and Sophetia generally stay in villages or shelter in ruins, rather than sharing Evan's military camp structure.
+- Evan's hubs, once he joins the military warlocks, are their camps. There is often a civilian village within reach, but the military camp remains his home base. Preserve Couronne and the canonical sequence before his recruitment by Rainoc; no premature military allegiance.
+- Evan's quests come from two sources: assignments from Rainoc, Case or Mays, and encounters he stumbles upon in nearby villages. Do not make all of his objectives official military orders or all civilian quests explicit notice-board jobs.
+- Each hub remains a regional progression unit. Camp, nearby village (where appropriate), roads and dungeons can belong to one region; five hubs does not require five separate military settlements or five paired villages.
+- Proposed design opportunities, not yet approved individual quests: Rainoc's training and reconnaissance, Case's construct/technology assignments, Mays's magical research, civilian requests that contrast with military objectives. Rest/checkpoint placement, supplies, civilian access, faction reactions and camp relocation details await individual hub briefs. Preserve story reveal gates, power unlocks and the character's eventual disillusionment; do not add a branching allegiance or morality system by implication.
+
 ## Planning questions
 - Map, settlement names, hub boundaries, travel order, hub-specific quests/dungeons/bosses and narrative additions.
 - Reconcile the existing fixed Part 1 and selectable Part 2 progression with five hubs per lead; do not silently change interleaving or permit bypassing required routes. All routes converge at Kantsville.
