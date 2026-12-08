@@ -87,5 +87,8 @@ lossy encoding, unsmoothed plate scaling) and report the memory cost per level w
 - Game design document: `design/gdd/README.md` (pillars, structure, leads, story power schedule, progression), with the
   full play-order map in `design/gdd/campaign_map.md`, the three-lead Act II in `design/gdd/act2_three_routes.md`,
   open decisions in `design/gdd/decisions.md` and level briefs in `design/gdd/briefs/`.
+- Production register: `design/gdd/production/units.csv` lists every Book One unit (Act I, the fifteen Act II hubs and
+  their quests, K01–K19, P01–P14, G01–G19) with brief, level id, status and blockers. Update its row when a unit is
+  briefed, registered or built, then run `python tools/production_report.py` (must print OK).
 - Canon and adaptation reference: `design/adaptation/README.md` (bible, chapter plans, reveal and power gates).
   Tag every beat [C] canon / [A] approved adaptation / [P] proposal; never promote [P] to canon without the author.
