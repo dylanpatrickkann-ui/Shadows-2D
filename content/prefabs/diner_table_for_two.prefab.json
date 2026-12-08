@@ -1,0 +1,117 @@
+{
+ "format": "shadows2d.prefab/1",
+ "id": "diner_table_for_two",
+ "title": "Diner table for two",
+ "category": "furniture",
+ "description": "Haven diner table with two chairs, napkins and a mug (on_top items follow the table).",
+ "tags": [
+  "diner",
+  "seating"
+ ],
+ "size": {
+  "w": 50,
+  "h": 11
+ },
+ "objects": {
+  "props": [
+   {
+    "id": "diner_west_table",
+    "sprite": "haven_ark_table_01",
+    "pos": {
+     "x": 25,
+     "y": 0
+    },
+    "w": 39,
+    "h": 23,
+    "label": "dining table",
+    "solid": true,
+    "atlas": "haven_kit_atlas",
+    "footprint": {
+     "x": 9,
+     "y": -12,
+     "w": 32,
+     "h": 12
+    }
+   },
+   {
+    "id": "diner_west_chair_l",
+    "sprite": "haven_ark_chair_01",
+    "pos": {
+     "x": 0,
+     "y": 11
+    },
+    "w": 17,
+    "h": 27,
+    "label": "dining chair",
+    "solid": true,
+    "atlas": "haven_kit_atlas",
+    "footprint": {
+     "x": -6.5,
+     "y": 1,
+     "w": 13,
+     "h": 10
+    }
+   },
+   {
+    "id": "diner_west_chair_r",
+    "sprite": "haven_ark_chair_01",
+    "pos": {
+     "x": 50,
+     "y": 11
+    },
+    "w": 17,
+    "h": 27,
+    "label": "dining chair",
+    "solid": true,
+    "atlas": "haven_kit_atlas",
+    "footprint": {
+     "x": 43.5,
+     "y": 1,
+     "w": 13,
+     "h": 10
+    }
+   },
+   {
+    "id": "diner_west_napkins",
+    "sprite": "haven_diner_napkin_01",
+    "pos": {
+     "x": 25,
+     "y": 0
+    },
+    "w": 8,
+    "h": 8,
+    "label": "napkin holder",
+    "solid": false,
+    "atlas": "haven_kit_atlas",
+    "on_top": {
+     "of": "diner_west_table",
+     "x": -6,
+     "inset": 4
+    }
+   },
+   {
+    "id": "diner_west_mug",
+    "sprite": "haven_diner_mug_01",
+    "pos": {
+     "x": 25,
+     "y": 0
+    },
+    "w": 6,
+    "h": 5,
+    "label": "coffee mug",
+    "solid": false,
+    "atlas": "haven_kit_atlas",
+    "on_top": {
+     "of": "diner_west_table",
+     "x": 8,
+     "inset": 4
+    }
+   }
+  ]
+ },
+ "source": {
+  "level": "level1_errand",
+  "room": "diner"
+ },
+ "_notes": "Room editor prefab. Positions are relative to the group origin (0,0 = smallest x and depth of the group). Placed copies are tagged _prefab {id, instance}."
+}

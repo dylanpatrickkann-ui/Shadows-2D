@@ -342,17 +342,22 @@ FLAGS = [
 ]
 
 
+G = None   # tools/generated_guard.Guard, created in main()
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    G.write(path, obj, indent=1)
 
 
 def main():
+    global G
+    from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+    G = Guard(__file__)
     for lvl in (hospital, bayl):
         d = ROOT / 'content/levels' / lvl['id']
         (d / 'dialogue').mkdir(parents=True, exist_ok=True)
-        for old in (d / 'dialogue').glob('*.dialogue.json'):
-            old.unlink()
+        G.prune((d / 'dialogue').glob('*.dialogue.json'))
         write(d / f"{lvl['id']}.level.json", lvl)
         for x in DLG[lvl['id']]:
             write(d / 'dialogue' / f"{x['id']}.dialogue.json", x)
@@ -364,7 +369,8 @@ def main():
     fp = ROOT / 'content/flags.json'
     fl = json.loads(fp.read_text(encoding="utf-8"))
     fl['flags'] = [f for f in fl['flags'] if not f['id'].startswith(('he_', 'bay_'))] + [{"id": i, "set_in": s, "meaning": m} for i, s, m in FLAGS]
-    fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    G.write(fp, fl, indent=2, owns=lambda k: k.startswith(('flag:he_', 'flag:bay_')))
+    G.finish()
     print(f"{HA}: {len(hospital['rooms'])} rooms, {len(DLG[HA])} dialogues; {BA}: {len(bayl['rooms'])} room, {len(DLG[BA])} dialogues; {len(FLAGS)} flags")
 
 

@@ -162,14 +162,17 @@ def merge_rooms(path, rooms, after="steamworks_train"):
     i = next((k for k, r in enumerate(L["rooms"]) if r["id"] == after), len(L["rooms"]))
     out = keep[:i] + rooms + keep[i:]
     L["rooms"] = out
-    path.write_text(json.dumps(L, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    G.write(path, L, indent=1, owns=lambda k: k in {"room:" + i for i in ids})
 
 
 if __name__ == "__main__":
     import steamworks_staging as staging    # positions, props and cinematics (tools/steamworks_staging.py)
+    from generated_guard import Guard       # ownership: never overwrite hand edits (tools/generated_guard.py)
+    G = staging.G = Guard(__file__)
     rooms = build_rooms()
     staging.stage(rooms)
     merge_rooms(ROOT / "content/levels/level1_errand/level1_errand.level.json", list(rooms))
     staging.write_cinematics(ROOT)
     staging.write_test_level(ROOT, skyrail_room, train_cast)
+    G.finish()
     print("rooms:", ", ".join(r["id"] for r in rooms))

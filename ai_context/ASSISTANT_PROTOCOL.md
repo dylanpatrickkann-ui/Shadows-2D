@@ -85,6 +85,46 @@ repo is never evidence of approval. Ask the author, or record the decision in th
 - Tag story beats [C] canon, [A] approved adaptation or [P] proposal (`design/adaptation/README.md`).
 - Never edit generated files: `ai_context/` (except this protocol), `build/`, `engine/prototype/index.html`.
 
+## 8. Proposing room changes (room editor round trip)
+
+Do not fetch the repository to adjust a room. The author exports a **room context** from the room editor
+(`python tools/room_editor/server.py`, AI tab, "Export room context") and attaches the zip. It contains everything a
+room change needs:
+
+| File | Contents |
+|---|---|
+| `README.md` | Ids, exits in and out, dialogue and trigger references, assets, warnings, and how to reply |
+| `room.json` | The room exactly as it is in the level master |
+| `room_clean.webp` / `room_annotated.webp` | Whole room at game scale / editor view with object ids |
+| `context.json` | The same facts, machine-readable: `file_sha256`, `room_sha256`, `git`, ownership, references, assets, validation |
+| `patch_template.json` | The reply format with `base.room_sha256` filled in |
+
+Reply with **one `shadows2d.room_patch/1` JSON** (spec: `tools/room_patch.py`):
+
+```json
+{"format": "shadows2d.room_patch/1", "level": "level3_arkham_park", "room": "tim_apartment",
+ "base": {"room_sha256": "<copied from context.json>"},
+ "ops": [
+  {"op": "set", "target": "props/tim_lamp", "path": "pos.x", "value": 120, "expect": 112},
+  {"op": "merge", "target": "npcs/tim_dealer", "value": {"facing": "left"}},
+  {"op": "add", "collection": "props", "value": {"id": "tim_crate_2", "sprite": "<kit frame id>", "atlas": "<kit>_atlas", "pos": {"x": 90, "y": 230}, "solid": false}},
+  {"op": "remove", "target": "colliders/old_box"}],
+ "notes": "Why."}
+```
+
+- Address objects by id: `props/<id>`, `npcs/<id>`, `colliders/<id>`, `triggers/<id>`, `exits/<id>`, `lights/<id>`,
+  `interactions/<id>`, `spawns/<name>`, `background/<index>`, or `room`. `path` is dot-separated inside the target.
+- Put the current value in `expect` on every `set`. If the room changes after the export, the patch still applies
+  when all `expect` values match. Otherwise it is rejected and nothing changes.
+- Only the named values change. All other fields, including unknown ones, are kept. The author previews the change
+  list, applies it as one undoable edit and saves through the validator.
+- Coordinates are level units: x to the right, y = floor depth (feet). New sprites must be kit frames that exist
+  (`registry/environments.json` → kit json). New NPCs must be registered characters or NPCs. To reuse a group of
+  objects, name a prefab from `registry/prefabs.json` in your notes; the author places it.
+- If `context.json` lists the room as generated (`ownership`), say so: the generator refuses to overwrite hand edits
+  until they are ported or the room is adopted (`tools/generated_guard.py`).
+- Never set combat numbers. Never add conditions or effects that are not listed in `registry/engine_capabilities.json`.
+
 ## Commands (Claude, or anyone with a checkout)
 
 ```
@@ -94,6 +134,9 @@ python tools/build_ai_context.py --select rose,level3_arkham_park   # refresh pr
 python tools/build_ai_context.py --force          # rebuild every preview (~3 min, 2 parallel room renders)
 python tools/build_ai_context.py --check          # exit 1 if a text file is out of date
 python tests/ai_context/test_build_ai_context.py  # generator tests
+python tools/room_patch.py check <patch.json>     # dry-run a room patch against the level on disk (apply: validated save)
+python tools/room_graph.py <level id>             # room connectivity and broken exits, derived from the level
+python tools/generated_guard.py status            # which rooms/files the layout generators own; adopt hand-edited ones
 ```
 
 The GitHub Actions workflow `.github/workflows/ai-context.yml` runs the generator after changes on `main` and commits

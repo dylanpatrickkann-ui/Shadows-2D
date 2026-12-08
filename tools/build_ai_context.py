@@ -1029,6 +1029,20 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                                                        "code, e.g. item icons or the phone UI, list none).",
                                              "environments": envs})
 
+    # ---- prefabs (room editor object groups, content/prefabs/)
+    pf = []
+    for f in files:
+        if f.startswith("content/prefabs/") and f.endswith(".prefab.json"):
+            d = jload(f)
+            objs = d.get("objects") or {}
+            pf.append({"id": d.get("id"), "title": d.get("title"), "category": d.get("category"), "tags": d.get("tags") or [],
+                       "file": f, "objects": {k: len(v) for k, v in objs.items() if v}, "size": d.get("size"),
+                       "global_refs": len(d.get("global_refs") or []), "source": d.get("source")})
+    T["registry/prefabs.json"] = dumps({"format": "shadows2d.ai_prefabs/1",
+                                        "_notes": "Reusable room object groups (format shadows2d.prefab/1). Positions are relative "
+                                                  "to the group origin. Placed copies are tagged _prefab {id, instance}.",
+                                        "prefabs": pf})
+
     # ---- previews (incremental)
     man_path = out / "manifest.json"
     old = json.loads(man_path.read_text(encoding="utf-8")) if man_path.is_file() else {}
@@ -1163,7 +1177,10 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                ["what is approved / sliced / packed / integrated", "`registry/art_status.json`"],
                ["exact file paths, sizes, sha256", "`registry/assets_runtime.json`, `registry/assets_source.json`"],
                ["animation frame counts", "`registry/animations.json`"],
-               ["docs that disagree with the code", "`DRIFT.md`"]]), "",
+               ["docs that disagree with the code", "`DRIFT.md`"],
+               ["reusable object groups (prefabs)", "`registry/prefabs.json`, files in `content/prefabs/`"],
+               ["propose a change to one room", "a room context zip exported from the room editor; reply with a "
+                "`shadows2d.room_patch/1` (`tools/room_patch.py`, protocol section 8)"]]), "",
            "## Counts", "",
            table(["what", "n"], [["characters (heroes / npcs / art-only)",
                                   f"{len(chars_out)} ({sum(c['kind'] == 'hero' for c in chars_out)} / "

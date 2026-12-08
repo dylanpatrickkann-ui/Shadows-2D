@@ -1,28 +1,51 @@
 #!/usr/bin/env python3
-"""Desktop room editor. Run: python tools/room_editor/server.py [--port 8765]."""
+"""Shadows 2D room editor (developer studio). Run: python tools/room_editor/server.py [--port 8765].
+
+Local only: binds 127.0.0.1, checks Host on every request and Host + Origin + a per-session token on every write.
+Writes only level JSON under content/levels/ (validated, revision-checked, atomic, lossless) and prefab files under
+content/prefabs/. Everything else (art, AI context registries, generated files) is read-only here.
+"""
 import argparse
+import base64
 import hashlib
+import io
 import json
 import math
+import mimetypes
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
 import sys
 import tempfile
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlparse, unquote
+import threading
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 UI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(UI))
 TOKEN = secrets.token_urlsafe(32)
-MAX_BODY = 8 * 1024 * 1024
+MAX_BODY = 24 * 1024 * 1024
+HTTPServer = ThreadingHTTPServer
+PREFAB_FORMAT = 'shadows2d.prefab/1'
+WRITE_LOCK = threading.Lock()   # one write at a time (the server is threaded so thumbnails never block a save)
+
+
+class Conflict(Exception):
+    """The file on disk is not the revision the edit was based on."""
 
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def canon_sha(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
 def level_path(rel):
@@ -114,6 +137,9 @@ def check_document(doc, previous):
         floor = room.get('floor', {})
         if floor.get('top', 190) >= floor.get('bottom', 340):
             raise ValueError('Floor top must be above floor bottom.')
+    editor_only = [k for r in doc['rooms'] for k in r if k.startswith('_editor')]
+    if editor_only:
+        raise ValueError('Editor-only data (scale reference, overlays) must never be saved into a level.')
 
 
 def validate_draft(rel, doc):
@@ -124,6 +150,7 @@ def validate_draft(rel, doc):
         for name in ('art', 'design', 'build'):
             if (ROOT / name).exists():
                 (stage / name).symlink_to(ROOT / name, target_is_directory=True)
+        (stage / rel).parent.mkdir(parents=True, exist_ok=True)
         (stage / rel).write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
         code = 'import sys;sys.path.insert(0,sys.argv[1]);import validate;from pathlib import Path;validate.ROOT=Path(sys.argv[2]);validate.C=validate.ROOT/"content";validate.main()'
         r = subprocess.run([sys.executable, '-c', code, str(ROOT / 'tools'), str(stage)], capture_output=True, text=True, timeout=60)
@@ -132,19 +159,79 @@ def validate_draft(rel, doc):
         return r.stdout[-6000:]
 
 
+def atomic_write(p, data):
+    mode = (p.stat().st_mode & 0o777) if p.exists() else 0o644   # keep the file's permissions (mkstemp makes 0600)
+    fd, temp = tempfile.mkstemp(prefix='.room-editor-', dir=p.parent)
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(data); f.flush(); os.fsync(f.fileno())
+        os.chmod(temp, mode)
+        os.replace(temp, p)
+    finally:
+        if os.path.exists(temp): os.unlink(temp)
+
+
+def save_level(rel, revision, document):
+    """Lossless, validated, revision-checked, atomic save. Returns {revision, validation, unchanged?}."""
+    p = level_path(rel); raw = p.read_bytes()
+    if digest(raw) != revision:
+        raise Conflict('File changed on disk. Save an export, then reload before merging your edits.')
+    previous = json.loads(raw)
+    check_document(document, previous)
+    document = reconcile(document, previous)
+    if same(document, previous):
+        # Opening and saving without edits must not touch the file (no reformatting, no 90.0 -> 90).
+        return {'revision': revision, 'validation': 'No changes: file left untouched.', 'unchanged': True}
+    report = validate_draft(str(p.relative_to(ROOT)), document)
+    # Check again after validation in case another process edited the file.
+    if digest(p.read_bytes()) != revision:
+        raise Conflict('File changed during validation. Source unchanged.')
+    data = serialize(document, file_style(raw))
+    atomic_write(p, data)
+    return {'revision': digest(data), 'validation': report}
+
+
+# ---------------------------------------------------------------- engine preview (the real game renderer)
+def level_keys(code):
+    """level id -> LEVELS key, read from the engine's own LEVELS definitions (covers levels missing from LEVEL_BY_ID)."""
+    from proto_map import MAP
+    out = {}
+    for a, b, const in re.findall(r"(?:LEVELS\.(\w+)\s*=\s*\{|[{,]\s*(\w+)\s*:\s*\{)[^{}]*?rooms\s*:\s*buildLevel\(\s*(\w+)", code):
+        ent = MAP.get(const)
+        if ent and ent[0] == 'file' and ent[1].endswith('.level.json') and (ROOT / ent[1]).is_file():
+            out[json.loads((ROOT / ent[1]).read_text(encoding='utf-8'))['id']] = a or b
+    return out
+
+
+def interaction_constants(code):
+    """The engine's own reach tests, so the editor's interaction overlay matches the game."""
+    m = re.search(r"const nearNpc=n=>Math\.abs\(p\.x-n\.x\)<(\d+)&&Math\.abs\(p\.z-n\.z\)<\(n\.sit\?(\d+):(\d+)\)", code)
+    t = re.search(r"const near=o=>Math\.abs\(p\.x-o\.x\)<(\d+)&&Math\.abs\(p\.z-o\.z\)<\(o\.z<20\?(\d+):(\d+)\)", code)
+    u = re.search(r"Math\.hypot\(at\.x-p\.x,at\.z-p\.z\)<(\d+)\*K", code)
+    return {'npc': [int(x) for x in m.groups()] if m else None, 'thing': [int(x) for x in t.groups()] if t else None,
+            'utility': int(u.group(1)) if u else None}
+
+
 def preview():
-    from build_prototype import inject
+    from build_prototype import inject, BASE_TOKEN
     code, _ = inject((ROOT / 'engine/prototype/index.code.html').read_text(encoding='utf-8'))
     # artwork is loaded at run time by the engine's asset manager (design/rules/asset-loading.md); the editor serves the
     # repo under /repo/, so only the asset base changes
-    from build_prototype import BASE_TOKEN
     if BASE_TOKEN not in code:
         raise ValueError('Engine asset base marker changed; update the editor preview before continuing.')
     code = code.replace(BASE_TOKEN, "'/repo/'")
+    # Renderer parity: record the LEVELS build options (per-room backdrop styles) the game passes for each level, so the
+    # editor rebuilds a level exactly as the game does (tools/RENDER_ROOM.md "Browser renderer" discrepancy).
+    hook = 'function buildLevel(L,opt){'
+    if code.count(hook) != 1:
+        raise ValueError('Engine buildLevel signature changed; update the editor preview before continuing.')
+    code = code.replace(hook, hook + "if(L&&L.id){const B=(window.__editorBuildOpts||={});if(!(L.id in B))B[L.id]=opt?JSON.parse(JSON.stringify(opt)):null}")
     anchor = 'reset();draw();requestAnimationFrame(loop);'
     if code.count(anchor) != 1:
         raise ValueError('Engine preview hook changed; update editor bridge before continuing.')
-    code = code.replace(anchor, (UI / 'bridge.js').read_text() + '\n' + anchor)
+    consts = ('window.__EDITOR_LEVEL_KEYS=' + json.dumps(level_keys(code)) + ';window.__EDITOR_REACH='
+              + json.dumps(interaction_constants(code)) + ';\n')
+    code = code.replace(anchor, consts + (UI / 'bridge.js').read_text() + '\n' + anchor)
     # Freeze the simulation in edit mode; normal simulation is used for playtesting.
     loop = 'else{AM.blockT=0;step(dt);draw();drawAssetBadge()}'
     if code.count(loop) != 1:
@@ -154,11 +241,267 @@ def preview():
     return code
 
 
+# ---------------------------------------------------------------- level context (ownership, dialogue, graph)
+def ownership_for(rel):
+    try:
+        import generated_guard as G
+        G.ROOT, G.LEDGER = ROOT, ROOT / 'content' / 'generated_ledger.json'
+        return G.ownership(rel)
+    except Exception as e:   # the ledger is advisory for the editor
+        return {'_error': str(e)}
+
+
+def level_extras(p):
+    from room_graph import level_extras as extras
+    dlg, cin = extras(p)
+    return dlg, cin
+
+
+def dialogue_summary(dlg):
+    out = []
+    for d in dlg:
+        nodes = d.get('nodes') or {}
+        nodes = nodes if isinstance(nodes, dict) else {str(i): n for i, n in enumerate(nodes)}
+        speakers = sorted({n.get('speaker') for n in nodes.values() if isinstance(n, dict) and n.get('speaker')})
+        out.append({'id': d.get('id'), 'title': d.get('title'), 'nodes': len(nodes), 'speakers': speakers})
+    return out
+
+
+def room_refs(room):
+    """Ids this room uses that live elsewhere: dialogue, cinematics, flags, items, levels, sprites, characters."""
+    refs = {k: set() for k in ('dialogue', 'cinematic', 'flag', 'item', 'level', 'sprite', 'character', 'image')}
+    keymap = {'start_dialogue': 'dialogue', 'dialogue': 'dialogue', 'intro_dialogue': 'dialogue', 'say': 'dialogue',
+              'cinematic': 'cinematic', 'flag': 'flag', 'not_flag': 'flag', 'set_flag': 'flag', 'clear_flag': 'flag',
+              'has_item': 'item', 'not_item': 'item', 'give_item': 'item', 'take_item': 'item', 'end_level': 'level',
+              'sprite': 'sprite', 'character': 'character', 'image': 'image'}
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k.startswith('_'):
+                    continue
+                if k in keymap and isinstance(v, str):
+                    refs[keymap[k]].add(v[7:] if v.startswith('@asset:') else v)
+                if k in ('give_item', 'take_item') and isinstance(v, dict) and v.get('id'):
+                    refs['item'].add(v['id'])
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(room)
+    return {k: sorted(v) for k, v in refs.items() if v}
+
+
+def asset_dependencies(room):
+    """Runtime files the room draws: kit atlases of its sprites, painted plates, NPC character packages."""
+    import assets as A
+    cat = A.catalog()
+    by_frame = {}
+    for it in cat['items']:
+        if it['kind'] == 'kit_frame':
+            it = {**it, **cat['kits'][it['kit']]}
+            by_frame.setdefault((it['atlas'], it['id']), it)
+            by_frame.setdefault((None, it['id']), it)
+    deps, seen = [], set()
+
+    def add(d):
+        k = json.dumps(d, sort_keys=True)
+        if k not in seen:
+            seen.add(k); deps.append(d)
+    for e in (room.get('background') or []) + (room.get('props') or []):
+        for spr in [e.get('sprite')] + [s.get('sprite') for s in e.get('states') or [] if isinstance(s, dict)]:
+            if not spr:
+                continue
+            it = by_frame.get((e.get('atlas'), spr)) or by_frame.get((None, spr))
+            add({'type': 'sprite', 'id': spr, 'atlas': e.get('atlas') or (it or {}).get('atlas'),
+                 'image': (it or {}).get('image'), 'px': (it or {}).get('px'), 'res': (it or {}).get('res'),
+                 'approval': (it or {}).get('approval', 'unknown')})
+    for k in ('painted', 'painting'):
+        v = room.get(k)
+        if isinstance(v, dict):
+            for s in v.values():
+                if isinstance(s, str) and re.search(r'\.(png|webp|jpg)$', s):
+                    add({'type': 'plate', 'image': s[7:] if s.startswith('@asset:') else s})
+    chars = {c['id']: c for c in (_jload(ROOT / 'ai_context/registry/characters.json') or {}).get('characters', [])}
+    for n in room.get('npcs') or []:
+        cid = n.get('character') or n.get('id')
+        c = chars.get(cid)
+        add({'type': 'character', 'id': cid, 'packages': (c or {}).get('packages', []),
+             'pack': (c or {}).get('pack'), 'preview': (c or {}).get('preview')})
+    return deps
+
+
+def _jload(p):
+    try:
+        return json.loads(Path(p).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def render_draft(level_doc, room_id, out_png):
+    """Clean whole-room render of the (possibly unsaved) draft with tools/render_room.py."""
+    d = ROOT / 'build/editor_cache/drafts' / level_doc['id']
+    d.mkdir(parents=True, exist_ok=True)
+    lp = d / f"{level_doc['id']}.level.json"
+    lp.write_text(json.dumps(level_doc, ensure_ascii=False), encoding='utf-8')
+    r = subprocess.run([sys.executable, str(ROOT / 'tools/render_room.py'), str(lp), room_id, '-o', str(out_png)],
+                       cwd=ROOT, capture_output=True, text=True, timeout=240)
+    if r.returncode or not Path(out_png).is_file():
+        raise ValueError('render_room failed: ' + (r.stderr.strip().splitlines() or ['no output'])[-1])
+    return r.stdout
+
+
+def room_context(rel, revision, doc, room_id, annotated=None, validation=None):
+    """Compact ChatGPT package for one room: README.md, room.json, renders, dependencies, references, patch template."""
+    from room_graph import graph
+    from PIL import Image
+    p = level_path(rel)
+    room = next((r for r in doc['rooms'] if r.get('id') == room_id), None)
+    if room is None:
+        raise ValueError('Unknown room.')
+    dlg, cin = level_extras(p)
+    g = graph(doc, dlg, cin)
+    sha = canon_sha(room)
+    refs = room_refs(room)
+    dsum = {d['id']: d for d in dialogue_summary(dlg)}
+    deps = asset_dependencies(room)
+    owner = {k: v for k, v in ownership_for(rel).items() if k in ('header', f'room:{room_id}')}
+    exits_out = [e for e in g['edges'] if e['from'] == room_id]
+    exits_in = [e for e in g['edges'] if e['to'] == room_id and e['from'] != room_id]
+    issues = [i for i in g['issues'] if i.get('room') == room_id]
+    zbuf = io.BytesIO()
+    with zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_DEFLATED) as z:
+        files = []
+        with tempfile.TemporaryDirectory() as td:
+            png = Path(td) / 'clean.png'
+            try:
+                render_draft(doc, room_id, png)
+                im = Image.open(png).convert('RGB')
+                if im.width > 1600:
+                    im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+                b = io.BytesIO(); im.save(b, 'WEBP', quality=82); z.writestr('room_clean.webp', b.getvalue()); files.append('room_clean.webp')
+                render_note = 'room_clean.webp: whole room at game scale (tools/render_room.py), no guides.'
+            except Exception as e:
+                render_note = f'room_clean.webp: not produced ({e}).'
+        if annotated and annotated.startswith('data:image/png;base64,'):
+            raw = base64.b64decode(annotated.split(',', 1)[1])
+            im = Image.open(io.BytesIO(raw)).convert('RGB')
+            b = io.BytesIO(); im.save(b, 'WEBP', quality=85); z.writestr('room_annotated.webp', b.getvalue()); files.append('room_annotated.webp')
+        z.writestr('room.json', json.dumps(room, indent=1, ensure_ascii=False) + '\n')
+        disk_room = next((r for r in json.loads(p.read_bytes()).get('rooms', []) if r.get('id') == room_id), None)
+        saved = revision == digest(p.read_bytes()) and disk_room is not None and canon_sha(disk_room) == sha
+        meta = {'format': 'shadows2d.room_context/1', 'level': doc['id'], 'room': room_id, 'file': rel,
+                'file_sha256': revision, 'room_sha256': sha, 'saved': saved,
+                'git': _git_head(), 'ownership': owner, 'exits_out': exits_out, 'exits_in': exits_in,
+                'references': refs, 'dialogue': [dsum.get(i, {'id': i, 'missing': True}) for i in refs.get('dialogue', [])],
+                'assets': deps, 'graph_issues': issues, 'validation': (validation or '')[-4000:]}
+        z.writestr('context.json', json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
+        template = {'format': 'shadows2d.room_patch/1', 'level': doc['id'], 'room': room_id,
+                    'base': {'room_sha256': sha, 'file_sha256': revision},
+                    'ops': [{'op': 'set', 'target': 'props/<id>', 'path': 'pos.x', 'value': 0, 'expect': 0}],
+                    'notes': 'Describe the change.'}
+        z.writestr('patch_template.json', json.dumps(template, indent=1) + '\n')
+        z.writestr('README.md', context_readme(meta, room, render_note, files))
+    return zbuf.getvalue()
+
+
+def _git_head():
+    try:
+        r = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, timeout=5)
+        return r.stdout.strip() or None
+    except OSError:
+        return None
+
+
+def context_readme(meta, room, render_note, files):
+    L = [f"# Room context: {meta['level']} / {meta['room']}", '',
+         f"Source `{meta['file']}` · file sha256 `{meta['file_sha256'][:16]}…` · room sha256 `{meta['room_sha256']}`"
+         f" · git `{(meta['git'] or 'unknown')[:12]}`" + ('' if meta['saved'] else ' · **unsaved editor draft**'), '',
+         'Files: `room.json` (the room exactly as in the level master), `context.json` (machine-readable facts below), '
+         + ', '.join(f'`{f}`' for f in files) + ', `patch_template.json`.', '', render_note,
+         'room_annotated.webp: the editor view with object ids (camera view, not the whole room).' if 'room_annotated.webp' in files else '', '',
+         '## Reply with a room patch', '',
+         'Change only what is needed, as a `shadows2d.room_patch/1` JSON (see `patch_template.json`; spec: `tools/room_patch.py`).',
+         'Keep `base.room_sha256` exactly. Address objects as `props/<id>`, `npcs/<id>`, `colliders/<id>`, `triggers/<id>`,',
+         '`exits/<id>`, `lights/<id>`, `spawns/<name>` or `room`. Give `expect` (the current value) on every `set` so the',
+         'patch still applies if someone edits another part of the room meanwhile. Coordinates are level units: x right,',
+         'y = floor depth (bigger = nearer the camera), feet positions. Never set combat numbers; use only effects and',
+         'conditions listed in `ai_context/registry/engine_capabilities.json`.', '',
+         f"Ownership: {json.dumps(meta['ownership']) if meta['ownership'] else 'hand-owned (no generator).'}", '',
+         '## Exits', '']
+    for e in meta['exits_out']:
+        L.append(f"- → `{e['to']}`" + (f"#{e['spawn']}" if e.get('spawn') else '') + f" via {e['via']} `{e.get('id') or ''}`"
+                 + (' (conditional)' if e.get('conditional') else ''))
+    for e in meta['exits_in']:
+        L.append(f"- ← from `{e['from'] or '(dialogue/cinematic)'}` via {e['via']}")
+    L += ['', '## References', '']
+    for k, v in meta['references'].items():
+        L.append(f"- {k}: " + ', '.join(f'`{x}`' for x in v[:40]) + (' …' if len(v) > 40 else ''))
+    if meta['dialogue']:
+        L += ['', '## Dialogue used here', '']
+        for d in meta['dialogue']:
+            L.append(f"- `{d['id']}`: " + ('MISSING' if d.get('missing') else f"{d['nodes']} nodes, speakers {', '.join(d['speakers'])}"))
+    L += ['', '## Assets', '']
+    for a in meta['assets']:
+        if a['type'] == 'sprite':
+            L.append(f"- sprite `{a['id']}` in `{a.get('atlas')}` ({a.get('px')} px, density {a.get('res')}; approval {a.get('approval')})")
+        elif a['type'] == 'plate':
+            L.append(f"- painted plate `{a['image']}`")
+        else:
+            L.append(f"- character `{a['id']}`: packages {', '.join(a['packages']) or 'none'}; pack `{a.get('pack')}`")
+    if meta['graph_issues'] or meta['validation']:
+        L += ['', '## Warnings', '']
+        for i in meta['graph_issues']:
+            L.append(f"- {i['severity']}: {i['message']}")
+        if meta['validation']:
+            L += ['', '```', meta['validation'].strip()[-2500:], '```']
+    return '\n'.join(x for x in L if x is not None) + '\n'
+
+
+# ---------------------------------------------------------------- prefabs
+def prefab_dir():
+    return ROOT / 'content' / 'prefabs'
+
+
+def list_prefabs():
+    out = []
+    for p in sorted(prefab_dir().glob('*.prefab.json')) if prefab_dir().is_dir() else []:
+        d = _jload(p)
+        if isinstance(d, dict):
+            out.append({'path': p.relative_to(ROOT).as_posix(), 'revision': digest(p.read_bytes()), 'prefab': d})
+    return out
+
+
+def save_prefab(prefab, revision=None):
+    if not isinstance(prefab, dict) or prefab.get('format') != PREFAB_FORMAT:
+        raise ValueError(f'A prefab must have format {PREFAB_FORMAT}.')
+    pid = prefab.get('id')
+    if not isinstance(pid, str) or not re.fullmatch(r'[a-z][a-z0-9_]*', pid):
+        raise ValueError('Prefab ids are snake_case.')
+    if not isinstance(prefab.get('objects'), dict) or not any(prefab['objects'].values()):
+        raise ValueError('A prefab needs objects.')
+    p = prefab_dir() / f'{pid}.prefab.json'
+    if p.is_file():
+        if digest(p.read_bytes()) != revision:
+            raise Conflict(f'Prefab {pid} already exists (or changed on disk). Reload prefabs or pick another id.')
+    elif revision:
+        raise Conflict(f'Prefab {pid} was deleted on disk.')
+    rel = p.relative_to(ROOT).as_posix()
+    report = validate_draft(rel, prefab)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    data = (json.dumps(prefab, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+    if p.is_file() and digest(p.read_bytes()) != revision:
+        raise Conflict('Prefab changed during validation.')
+    atomic_write(p, data)
+    return {'path': rel, 'revision': digest(data), 'validation': report}
+
+
+# ---------------------------------------------------------------- HTTP
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
-    def send(self, body, code=200, mime='application/json'):
+    def send(self, body, code=200, mime='application/json', extra=None):
         if not isinstance(body, bytes):
             body = (body if isinstance(body, str) else json.dumps(body)).encode()
         self.send_response(code)
@@ -166,15 +509,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
+
+    def local_host(self):
+        return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}')
 
     def do_GET(self):
         try:
             # Bind to localhost AND reject DNS-rebinding Host values.
-            if self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'):
+            if not self.local_host():
                 return self.send({'error': 'Localhost only.'}, 403)
-            path = unquote(urlparse(self.path).path)
+            url = urlparse(self.path)
+            path, q = unquote(url.path), {k: v[0] for k, v in parse_qs(url.query).items()}
             if path == '/api/levels':
                 rows = []
                 for p in sorted((ROOT / 'content/levels').rglob('*.level.json')):
@@ -184,59 +533,100 @@ class Handler(BaseHTTPRequestHandler):
                     rows.append({'path': str(p.relative_to(ROOT)), 'id': d['id'], 'title': d.get('title', d['id'])})
                 return self.send({'levels': rows, 'token': TOKEN})
             if path == '/api/level':
-                from urllib.parse import parse_qs
-                p = level_path(parse_qs(urlparse(self.path).query)['path'][0])
+                p = level_path(q['path'])
                 raw = p.read_bytes()
-                return self.send({'document': json.loads(raw), 'revision': digest(raw)})
+                doc = json.loads(raw)
+                rel = str(p.relative_to(ROOT))
+                dlg, cin = level_extras(p)
+                flags = _jload(ROOT / 'content/flags.json') or {}
+                flag_ids = [f['id'] for f in flags.get('flags', [])] + [f"{g['id']}_{v}" for g in flags.get('groups', []) for v in g['values']]
+                return self.send({'document': doc, 'revision': digest(raw), 'ownership': ownership_for(rel),
+                                  'dialogues': dialogue_summary(dlg), 'cinematics': [{'id': c.get('id'), 'room': c.get('room')} for c in cin],
+                                  'flags': sorted(flag_ids)})
+            if path == '/api/assets':
+                import assets as A
+                return self.send(A.catalog())
+            if path == '/api/prefabs':
+                return self.send({'prefabs': list_prefabs()})
+            if path == '/api/templates':
+                return self.send(json.loads((UI / 'templates.json').read_text(encoding='utf-8')))
+            if path.startswith('/api/thumb'):
+                import assets as A
+                if path == '/api/thumb':
+                    return self.send(A.thumb_frame(q['kit'], q['frame'], q.get('s', 96)), mime='image/webp', extra={'Cache-Control': 'max-age=3600'})
+                if path == '/api/thumb_anim':
+                    data, n = A.thumb_anim(q['meta'], q.get('anim'), q.get('actor'), q.get('s', 96))
+                    return self.send(data, mime='image/webp', extra={'X-Frames': str(n)})
+                if path == '/api/thumb_portrait':
+                    return self.send(A.thumb_portrait(q['char'], q['expr'], q.get('s', 96)), mime='image/webp')
+                if path == '/api/thumb_plate':
+                    return self.send(A.thumb_plate(q['path'], q.get('s', 160)), mime='image/webp')
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
-                p = (ROOT / path[6:]).resolve()
-                if not p.is_relative_to((ROOT / 'art').resolve()) or not p.is_file():
+                p = Path(os.path.normpath(ROOT / path[6:]))   # normalised (no ..), symlinked art folders allowed
+                ok = p.is_relative_to(ROOT / 'art') or p.is_relative_to(ROOT / 'ai_context/previews')
+                if not ok or not p.is_file():
                     return self.send({'error': 'Not an art asset.'}, 404)
-                import mimetypes
                 return self.send(p.read_bytes(), mime=mimetypes.guess_type(p.name)[0] or 'application/octet-stream')
             name = 'index.html' if path == '/' else path.lstrip('/')
-            if name not in ('index.html', 'editor.js', 'style.css'):
+            allowed = {'index.html', 'editor.js', 'style.css'} | {f'modules/{m.name}' for m in (UI / 'modules').glob('*.js')}
+            if name not in allowed:
                 return self.send({'error': 'Not found'}, 404)
-            import mimetypes
             return self.send((UI / name).read_bytes(), mime=mimetypes.guess_type(name)[0] or 'text/plain')
+        except KeyError as e:
+            self.send({'error': f'Missing parameter {e}'}, 400)
         except Exception as e:
             self.send({'error': str(e)}, 400)
 
     def do_POST(self):
         try:
             host = self.headers.get('Host')
-            if host not in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}') or self.headers.get('Origin') != 'http://' + host or self.headers.get('X-Editor-Token') != TOKEN:
+            if not self.local_host() or self.headers.get('Origin') != 'http://' + host or self.headers.get('X-Editor-Token') != TOKEN:
                 return self.send({'error': 'Invalid editor session.'}, 403)
             length = int(self.headers.get('Content-Length', '0'))
             if not 0 < length <= MAX_BODY:
                 raise ValueError('Invalid request size.')
             req = json.loads(self.rfile.read(length))
-            if self.path != '/api/save':
-                return self.send({'error': 'Not found'}, 404)
-            p = level_path(req['path']); raw = p.read_bytes()
-            if digest(raw) != req['revision']:
-                return self.send({'error': 'File changed on disk. Save an export, then reload before merging your edits.'}, 409)
-            previous = json.loads(raw)
-            check_document(req['document'], previous)
-            document = reconcile(req['document'], previous)
-            if same(document, previous):
-                # Opening and saving without edits must not touch the file (no reformatting, no 90.0 -> 90).
-                return self.send({'revision': req['revision'], 'validation': 'No changes: file left untouched.', 'unchanged': True})
-            report = validate_draft(str(p.relative_to(ROOT)), document)
-            # Check again after validation in case another process edited the file.
-            if digest(p.read_bytes()) != req['revision']:
-                return self.send({'error': 'File changed during validation. Source unchanged.'}, 409)
-            data = serialize(document, file_style(raw))
-            fd, temp = tempfile.mkstemp(prefix='.room-editor-', dir=p.parent)
-            try:
-                with os.fdopen(fd, 'wb') as f:
-                    f.write(data); f.flush(); os.fsync(f.fileno())
-                os.replace(temp, p)
-            finally:
-                if os.path.exists(temp): os.unlink(temp)
-            self.send({'revision': digest(data), 'validation': report})
+            route = urlparse(self.path).path
+            if route == '/api/save':
+                with WRITE_LOCK:
+                    return self.send(save_level(req['path'], req['revision'], req['document']))
+            if route == '/api/validate':
+                p = level_path(req['path'])
+                try:
+                    return self.send({'ok': True, 'report': validate_draft(str(p.relative_to(ROOT)), req['document'])})
+                except ValueError as e:
+                    return self.send({'ok': False, 'report': str(e)})
+            if route == '/api/graph':
+                from room_graph import graph
+                p = level_path(req['path'])
+                return self.send(graph(req['document'], *level_extras(p)))
+            if route == '/api/patch/check':
+                import room_patch
+                level_path(req['path'])
+                rep = room_patch.check(req['document'], req['patch'])
+                return self.send(rep)
+            if route == '/api/context':
+                data = room_context(req['path'], req['revision'], req['document'], req['room'], req.get('annotated'), req.get('validation'))
+                name = f"{req['document']['id']}__{req['room']}__context.zip".replace('/', '_').replace(',', '_')
+                return self.send(data, mime='application/zip', extra={'Content-Disposition': f'attachment; filename="{name}"'})
+            if route == '/api/prefab':
+                with WRITE_LOCK:
+                    return self.send(save_prefab(req['prefab'], req.get('revision')))
+            if route == '/api/ownership/adopt':
+                rel = str(level_path(req['path']).relative_to(ROOT))
+                unit = req['unit']
+                if not unit.startswith(rel + '#'):
+                    raise ValueError('Only units of the open level can be adopted here.')
+                import generated_guard as G
+                G.ROOT, G.LEDGER = ROOT, ROOT / 'content' / 'generated_ledger.json'
+                with WRITE_LOCK:
+                    G.adopt(unit, 'adopted in the room editor: hand-owned, the generator no longer writes it')
+                return self.send({'ownership': ownership_for(rel)})
+            return self.send({'error': 'Not found'}, 404)
+        except Conflict as e:
+            self.send({'error': str(e)}, 409)
         except Exception as e:
             self.send({'error': str(e)}, 400)
 

@@ -99,7 +99,6 @@ Level 3 flyer.
 ## Browser renderer
 
 `tools/render_room_browser.py` is the previous renderer: the real engine in Chromium, one 960 × 544 camera frame with
-the HUD. Keep it for gameplay framing checks. It loads levels through the room editor, which builds them
-**without** the `LEVELS` style options, so rooms whose backdrop style comes from those options show the wrong
-backdrop there. In `test_camera_bedroom` that means the code-drawn street in place of the bedroom and hallway
-interiors. `render_room.py` and `render_room_parity.py` apply the options, as the game does.
+the HUD. Keep it for gameplay framing checks. It loads levels through the room editor. Since 2026-12-08 the editor
+rebuilds every level with the game's own `LEVELS` style options (recorded from the engine at boot), so backdrops match
+the game there too; `tools/room_editor/test_studio_e2e.py` checks it for every room.

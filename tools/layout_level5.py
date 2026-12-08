@@ -751,22 +751,24 @@ def prefix_ids():
 def main():
     prefix_ids()
     (LVL / 'dialogue').mkdir(parents=True, exist_ok=True)
-    for old in (LVL / 'dialogue').glob('l5_*.dialogue.json'):   # generated: stale files never linger
-        old.unlink()
-    (LVL / 'level5_the_study.level.json').write_text(json.dumps(level, indent=1, ensure_ascii=False) + '\n')
+    from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+    G = Guard(__file__)
+    G.prune((LVL / 'dialogue').glob('l5_*.dialogue.json'))   # generated: stale files never linger (unless edited by hand)
+    G.write(LVL / 'level5_the_study.level.json', level, indent=1)
     for d in D:
-        (LVL / 'dialogue' / f"{d['id']}.dialogue.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+        G.write(LVL / 'dialogue' / f"{d['id']}.dialogue.json", d, indent=1)
     for id_, (name, role, bio) in NPCS.items():
         rec = {"id": id_, "name": name, "speaker_id": id_, "role": role, "first_level": "level5_the_study",
                "sprites": {"atlas": "level5_cast_atlas", "cell": 160, "anims": f"art/atlases/prototype/atlas_meta.json -> level5_cast.chars.{id_}"},
                "default_dialogue": None, "default_bark": None}
         if bio:
             rec["bio"] = bio
-        (ROOT / 'content/npcs' / f'{id_}.npc.json').write_text(json.dumps(rec, indent=2) + '\n')
+        G.write(ROOT / 'content/npcs' / f'{id_}.npc.json', rec, indent=2, ensure_ascii=True)
     fp = ROOT / 'content/flags.json'
     fl = json.loads(fp.read_text())
     fl['flags'] = [f for f in fl['flags'] if not f['id'].startswith('l5_')] + [{"id": i, "set_in": "level5_the_study", "meaning": m} for i, m in FLAGS]
-    fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n')
+    G.write(fp, fl, indent=2, owns=lambda k: k.startswith('flag:l5_'))
+    G.finish()
     print(f"level5_the_study: {len(level['rooms'])} rooms, {len(D)} dialogues, {len(NPCS)} NPC records, {len(FLAGS)} flags")
 
 

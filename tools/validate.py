@@ -51,6 +51,7 @@ TYPES = {  # suffix -> (type name, required fields)
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
     "presentation": ("presentation", ["id", "format", "profiles", "cues"]),
     "cinematic": ("cinematic", ["id", "format", "room", "actors"]),
+    "prefab": ("prefab", ["id", "format", "title", "objects"]),   # content/prefabs/ (room editor prefabs)
 }
 SYSTEM_SPEAKERS = {"narrator"}
 SPECIAL_NODES = {"@end"}
@@ -754,7 +755,7 @@ def main():
 
     for p in sorted(C.rglob("*.json")):
         rel = p.relative_to(ROOT)
-        if p.name.startswith("_") or p.name in ("flags.json", "props.json"):
+        if p.name.startswith("_") or p.name in ("flags.json", "props.json", "generated_ledger.json"):
             continue
         parts = p.name.split(".")
         if len(parts) < 3 or parts[-2] not in TYPES:

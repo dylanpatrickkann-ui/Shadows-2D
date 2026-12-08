@@ -1,0 +1,61 @@
+{
+ "format": "shadows2d.prefab/1",
+ "id": "clinic_reception_set",
+ "title": "Clinic reception",
+ "category": "medical",
+ "description": "Reception desk with a row of waiting chairs (New Innsmouth research annex).",
+ "tags": [
+  "medical",
+  "clinic",
+  "interior"
+ ],
+ "size": {
+  "w": 78.55,
+  "h": 3.8
+ },
+ "objects": {
+  "props": [
+   {
+    "id": "lb_reception",
+    "sprite": "clinic_reception_desk",
+    "atlas": "level5_kit_atlas",
+    "pos": {
+     "x": 78.55,
+     "y": 3.8
+    },
+    "solid": true,
+    "footprint": {
+     "x": 35.12,
+     "y": 2.24,
+     "w": 85.6401,
+     "h": 4.6636
+    },
+    "height": 17.73,
+    "hidden": true
+   },
+   {
+    "id": "lb_chairs",
+    "sprite": "clinic_chairs_3",
+    "atlas": "level5_kit_atlas",
+    "pos": {
+     "x": 0,
+     "y": 0
+    },
+    "solid": true,
+    "footprint": {
+     "x": -20.33,
+     "y": 0.27,
+     "w": 40.9717,
+     "h": 3.1909
+    },
+    "height": 9.55,
+    "hidden": true
+   }
+  ]
+ },
+ "source": {
+  "level": "level5_the_study",
+  "room": "research_lobby"
+ },
+ "_notes": "Room editor prefab. Positions are relative to the group origin (0,0 = smallest x and depth of the group). Placed copies are tagged _prefab {id, instance}."
+}

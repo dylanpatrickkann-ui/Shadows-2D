@@ -94,4 +94,6 @@ room={"id":"alex_bedroom","name":"Alex's room","size":{"w":J(W),"h":360},
 L=json.load(open(sys.argv[1]))
 L["rooms"]=[room if r["id"]=="alex_bedroom" else r for r in L["rooms"]]
 if not any(r["id"]=="alex_bedroom" for r in L["rooms"]):L["rooms"].insert(0,room)
-open(sys.argv[1],'w').write(json.dumps(L,indent=1,ensure_ascii=False)+"\n")
+import os as _os;sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__)))
+from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+G=Guard(__file__);G.write(sys.argv[1],L,indent=1,owns=lambda k:k=="room:alex_bedroom");G.finish()
