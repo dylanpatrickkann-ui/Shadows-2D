@@ -2,6 +2,8 @@
 
 Approved by the author in the December 2026 item-design discussion. Book One equipment content covers levels 1–20 and the three playable leads Evan, Alex and Sophetia. These decisions supersede the older provisional three-slot equipment layout. Numbers below are approved initial playtest targets, subject to balance tuning. This document is design, not runtime implementation.
 
+**December 8 author review: item-design pass complete for now.** The reviewed v2 catalog includes the five alcohol varieties below and the separate [quest-item roster](book-one-quest-items.md). No further item expansion needed at this stage; preserve conditional quest entries as conditional. Runtime implementation, art, per-location distribution and playtest tuning remain separate tasks.
+
 ## Equipment layout and restrictions
 - A permanent, unsellable, non-discardable personal weapon/focus is displayed above its upgrade slot; it does not occupy an ordinary equipment slot.
 - Six configurable slots: one signature upgrade, Body, Hands, Feet, Accessory 1, Accessory 2. No helmet slot.
@@ -73,7 +75,7 @@ Retain the earlier dedicated Sketch modifiers for future Book Two equipment desi
 - Strength elixir: +20% physical damage; warding elixir: -20% incoming damage; arcane elixir: +20% magical damage; swiftness elixir: +20% move speed. Each lasts 30s.
 - Resistance tinctures (author-approved category and naming, 2026-12-07): Elemental Resistance Tincture reduces incoming conventional elemental damage; Antitoxin Tincture provides resistance to poisoning without curing an existing poison; Ironheart Tincture reduces incoming knockback and the duration of movement-impairing statuses. Proposed initial playtest values: 30s each; elemental damage -25%, chance of new Poisoned application -50% relative, knockback and movement-impairing duration -30%. Values, stacking/caps, status application hook and exact prices remain provisional. No immunity to Chain/Bound, Breakdown, or eldritch conditions. Use the shared consumable cooldown and status lifecycle; available to all three leads, primarily from Imperial alchemists. Distinct effects can coexist; identical effects do not stack.
 - Grenades restricted to fragmentation, smoke, and Aether. Fragmentation deals physical area damage, smoke disrupts enemy targeting; magical area damage is the proposed Aether effect, not yet approved in detail.
-- Alcohol for Alex: temporary increased Sanity regeneration and suppression of some instability symptoms, impaired combat effectiveness, followed by temporary reduced Sanity regeneration. Exact values and penalties open.
+- Alcohol for Alex: five author-approved consumable types — Beer, Wine, Whiskey, Vodka and Moonshine — replacing the generic Alcohol entry. All use the existing Intoxicated → Hangover lifecycle (see [status effects](book-one-status-effects.md)): temporary increased natural Sanity regeneration and reduced hallucinations, impaired combat effectiveness, then rebound. Different alcohol items do not stack. Proposed in-game intensity order is Beer (mild), Wine (moderate), Whiskey (strong), Vodka (very strong), Moonshine (extreme); stronger types are not straight upgrades. Per-item regeneration, hallucination suppression, impairment, intoxication duration and hangover severity/duration remain provisional; retain the existing generic status baseline until explicitly tuned. No new addiction/withdrawal meter.
 - Haven pharmaceutical/technological and Imperial herbal/alchemical counterparts may fulfill similar roles. Haven starter scope: bandages, medical kits, full/half ichor, coffee, energy drinks, snacks, meals, alcohol.
 
 ## Implementation notes
@@ -299,9 +301,15 @@ Levels 1–5: $15–60; 6–10: $60–150; 11–15: $150–350; 16–20: $350–
 | Fragmentation grenade | 20 |
 | Smoke grenade | 15 |
 | Aether grenade | 35 |
-| Alcohol | 5–15 |
+| Beer | TBD |
+| Wine | TBD |
+| Whiskey | TBD |
+| Vodka | TBD |
+| Moonshine | TBD |
+
+The prior generic alcohol price range was 5–15; individual drink prices and regional availability remain open.
 
 ### Resale and economic balance
 Merchants buy unwanted equipment and consumables for 50% of original purchase price; valuables use their approved listed sale prices. Buyback at the amount the merchant paid. Quest objects and permanent personal equipment are unsellable. Main-story players should afford a reasonable loadout and necessary consumables without grinding; exploration, optional quests and combat reward build experimentation. Reuse existing merchant NPC art and generic inventory icons; no new merchant art merely for profession unless a significant named character warrants it.
 
-Book One item design is sufficient as an approved baseline. Detailed enemy loot tables/drop probabilities, shop stock per location, actual equipment prices, remaining quest items, numerical tuning and runtime implementation are not finalized by this design approval.
+Book One item design is sufficient as an approved baseline. Detailed enemy loot tables/drop probabilities, shop stock per location, actual equipment prices, conditional quest-item mappings, numerical tuning and runtime implementation are not finalized by this design approval.
