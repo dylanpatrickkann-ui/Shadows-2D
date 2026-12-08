@@ -1,6 +1,6 @@
 # City of Shadows — Approved Series Bestiary
 
-**Design baseline:** 6 December 2026. **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass.
+**Design baseline:** 6 December 2026. **Behavior review checkpoint:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass.
 
 ## 1. Canon and cross-cutting rules
 
@@ -8,6 +8,8 @@
 Haven's civilian machines are ordinarily nonhostile. Domestic security is constrained and normally designed for apprehension and suppression. Civilian or security hostility is contextual, not intrinsic. The Empire-facing military terror constructs are deep-strike machines, primarily expendable (except more advanced elite models), associated in the story with disproportionate suffering, disruption and damaged civilian morale and logistics. This is narrative context, not an implementation requirement for simulated harm to civilians. Preserve the contrast between the technology that supports life in Haven and its frightening military application abroad. Art Deco, elemental power and shared manufacturing language can connect both visually. The full conventional frontline military (tanks, piloted war walkers, extensive airships and other battlefield assets) is largely withheld until Book Five; do not substitute these for early terror constructs.
 
 **Tick correction:** the Tick flies; it is essentially an intelligent missile, not a crawling drone. The Warhawk releases Ticks, not a second explosive-drone species. Do not carry forward any earlier crawling/latching Tick design or unapproved Tick subtypes.
+
+**Mechanical soldier timing (8 December):** the separate GDD addendum `haven_mech_soldier` is deferred to Book Two for combat. Retain existing artwork and any already-approved noncombat cinematic staging; do not add Book One fights.
 
 **Tech runner correction:** use existing construct sprites and behaviors, with layered green LED effects and/or sparks. No unique tech-runner chassis is required. Rogue constructs likewise reuse the relevant base machine.
 
@@ -26,6 +28,8 @@ All canids instinctively trust Alex, including wolves, direwolves, dogs and othe
 
 ### The Beyond
 The Beyond frees things from the constraints of reality; avoid framing it as mere corruption. Manifested horrors can violate ordinary anatomy and geometry, exert mental pressure, and disperse when defeated without necessarily destroying the underlying entity. Keep attack tells and player responses readable even when the presentation is impossible. Use existing Sanity mechanics: the November 27 game bible says Sanity is a warlock resource, so do not silently add a universal Sanity meter to other characters; ordinary human fear, confusion and distress may be conveyed narratively or via supported statuses. Telepath warlocks explicitly deal Sanity damage and create illusions. The other Sanity effects in the roster are descriptive intents to map onto actual engine capabilities.
+
+**Devour eligibility (8 December):** corporeal and spectral undead are eligible, as are approved demon, spirit/elemental, organic and Beyond targets, subject to normal activation conditions; purely mechanical constructs are not. Devoured servants cannot be restored during the encounter. See the behavior review for details; no new resource yields or boss eligibility rules.
 
 Warlocks have metaphysical kinship with the Beyond; this does not make all horrors automatically friendly. Heralds have stronger relationships with manifested entities. Being Awakened does not make an NPC inherently hostile. Lost, Distorted and Unbound humans should be treated as tragic and potentially nonhostile people where appropriate. The rejected human-host archetype is excluded from the roster. Do not reintroduce it.
 
@@ -1584,7 +1588,7 @@ Every entry below is an approved design archetype or supporting asset unless exp
 
 **Appearance:** Floating cluster of independently moving eyes in shadow.
 
-**Behavior:** Tracks characters, deals Sanity damage and creates perceptual distortion; vulnerable close up; may be atmospheric only.
+**Behavior:** Tracks characters, deals Sanity damage and creates perceptual distortion; vulnerable close up. Hostile observation pressure breaks with line of sight. Approved atmospheric Watchers observe without attacking, appear behind scenery or even in safe rooms, may disappear when approached, and have no combat UI. Respect story gates.
 
 **Art / animation:** Float, eye tracking, psychic tell, pulse, disperse.
 
@@ -1604,7 +1608,7 @@ Every entry below is an approved design archetype or supporting asset unless exp
 
 **Appearance:** Indistinct elongated humanoid.
 
-**Behavior:** Slow movement, voices and gradual Sanity pressure, short-range shadow manifestation.
+**Behavior:** Slow movement, voices and gradual Sanity pressure, short-range shadow manifestation. Required: whispers target the current playable character. Evan: “You could paint the world better.” Alex: “Failure. Waste. Addict.” Echo the character's desires and insecurities. Expanded dialogue pools and selection logic remain proposed in the behavior review.
 
 **Art / animation:** Idle, drift, whisper, shadow cast, disperse.
 
@@ -1627,6 +1631,16 @@ Every entry below is an approved design archetype or supporting asset unless exp
 **Behavior:** Sweep, grab, extend, retract; reusable in unstable environments.
 
 **Art / animation:** Emergence, tell, extend, sweep, retract, defeat.
+
+#### Flayed Hound
+
+**Planning ID:** `flayed_hound`. **Role:** Pursuit predator (proposed).
+
+**Appearance:** Vaguely dog-like being of exposed muscle. Owner-approved addition.
+
+**Behavior (proposal, pending):** Explosive quadrupedal pursuit, lunging bite/tackle, grab, circling, unnatural folding; muscular contraction/crouch telegraph. Alex's affinity with this creature remains proposed, not assumed.
+
+**Art / animation (proposal):** Idle twitch, walk, sprint, crouch, pounce, bite, grab, stagger, disperse. No runtime ID or encounter placement.
 
 ### Beyond intermediate horrors
 
@@ -1887,6 +1901,6 @@ Every entry below is an approved design archetype or supporting asset unless exp
 ## 5. Open design and verification items
 
 - Current implementation and art inventory must be checked against the live repo; this handoff has not verified them. Guardian vs. prototype foreman is unresolved.
-- Warden's exact relationship to domestic security, Wraith's possible concealment, Harvester's possible reactivation, Binder effectiveness against Beyond beings, and Kelpie's realm classification are intentionally open. Optional effects and qualitative balancing in entries require engine decisions, not silent canon additions.
+- Warden's exact relationship to domestic security, Wraith's approved optical concealment subject to engine support, Harvester's possible reactivation, Binder effectiveness against Beyond beings, and Kelpie's realm classification are intentionally open. Optional effects and qualitative balancing in entries require engine decisions, not silent canon additions.
 - Duplicate common names are intentional: domestic Watcher vs. Beyond Watcher; construct Wraith vs. spectral Wraith; construct Spider vs. natural giant spider and Beyond Many-Limbed Horror; ordinary wolves vs. Alex's manifested pack; street Brawler vs. warlock Brawler. Use scoped design IDs and map to existing runtime names.
 - Generic elite archetypes and large creatures may become bosses, but named boss phases, encounter scripts, individual character design and plot details remain out of scope. No item drops, economy or item effects are finalized here.
