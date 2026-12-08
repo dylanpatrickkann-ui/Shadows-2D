@@ -1,5 +1,5 @@
-# Book One — Exploration, discovery and navigation [P]
-December 8, 2026. Author delegated a rough design pass for playtesting. All new placements, rewards, quantities, UI behavior and economy targets in this document are provisional, not new canon or locked content. Build reusable scaffolding and tune during playtests. Existing approved rules take precedence.
+# Book One — Exploration, discovery and navigation [A framework / P tuning]
+December 8, 2026. Author approved this framework and delegated a concrete reward-placement pass for playtesting. See [discovery placement and reward roster](book-one-discovery-placement.md) for 76 candidate/existing discovery opportunities across the campaign, including 60 regional entries. All new placements, rewards, quantities, UI behavior and economy targets in this document are provisional, not new canon or locked content. Build reusable scaffolding and tune during playtests. Existing approved rules take precedence.
 
 ## 1. Design goals
 - Exploring a side path should offer useful resources, a better route, a piece of the world, a character moment, or a combination. Not every curiosity needs an item, fight, quest or XP award.
@@ -46,6 +46,7 @@ These are placement heuristics, not economy requirements or combat tuning.
 - Movable puzzle props have an accessible reset path, and solved state persists even if the temporary prop disappears. A blocked path must never strand a required quest item.
 
 ## 5. Initial regional placement pass
+The linked placement roster now supplies concrete candidate rewards and quantities; use that roster over the illustrative examples below when authoring a first pass. Do not treat examples and roster rows as additive rewards. 
 All examples below are [P] candidates within existing hubs/quests, not new quests or changes to required objectives. Items are examples from approved catalog, not guaranteed rewards or final placements; select appropriate level/region at production time.
 | Hub | Discoveries and opportunities | Candidate reward |
 |---|---|---|
