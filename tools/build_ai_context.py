@@ -1073,6 +1073,13 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
         T["registry/cinematics.json"] = dumps(json.loads(json.dumps(cc, default=sorted)))
     except Exception as e:   # never block the context build on a report
         T["registry/cinematics.json"] = dumps({"format": "shadows2d.cinematic_coverage/1", "error": str(e)})
+    # narrative (Phase 6): flag and reference index, dialogue summaries (tools/flagindex.py, tools/dialoguefx.py;
+    # design/rules/narrative.md). Quests and the campaign are added by tools/narrative_context.py when present.
+    try:
+        import narrative_context
+        T["registry/narrative.json"] = dumps(narrative_context.registry())
+    except Exception as e:   # never block the context build on a report
+        T["registry/narrative.json"] = dumps({"format": "shadows2d.narrative_registry/1", "error": str(e)})
     tk = jload("design/infrastructure/studio_tracker.json") if "design/infrastructure/studio_tracker.json" in files else {}
     T["registry/handoffs.json"] = dumps({"format": "shadows2d.ai_handoffs/1",
                                          "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in "
@@ -1220,6 +1227,8 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                 "`registry/character_coverage.json` (`art_needed`, `issues`); rules in design/rules/character-appearance.md"],
                ["cinematics, events, templates, staging; what each scene needs and its findings",
                 "`registry/cinematics.json`; per-scene package: `python tools/cinefx.py context <id>`; rules in design/rules/cinematics.md"],
+               ["flags (who sets / checks them), dialogues, quests, campaign units: compact index",
+                "`registry/narrative.json`; one task's briefing: `./shadows task context --type <kind> --id <id>`; rules in design/rules/narrative.md"],
                ["docs that disagree with the code", "`DRIFT.md`"],
                ["reusable object groups (prefabs)", "`registry/prefabs.json`, files in `content/prefabs/`"],
                ["open tasks handed to an AI, and their acceptance tests", "`registry/handoffs.json`, files in `design/handoffs/`"],

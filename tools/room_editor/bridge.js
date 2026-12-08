@@ -240,6 +240,54 @@ window.roomEditor = {
     const npcs=room.npcs||[],ord=[{k:'hero',z:p.z,x:p.x},...npcs.filter(n=>(G.actors||[]).includes(n.id)).map(n=>({k:n.id,z:n.z,x:n.x}))].sort((a,b)=>a.z-b.z);
     ord.forEach((o,i)=>{const s=w2s(o.x,FT+o.z);c.fillStyle='#ffd174';c.fillText('#'+(i+1)+' '+o.k,s.x-14,s.y+16);});
     c.restore();},
+  // ---- Dialogue editor (modules/dialogue.js; Phase 6A; design/rules/narrative.md). The ENGINE's own dialogue runtime
+  // (regDialogue, talkTree, enterNode, dlgInput), conditions (cond) and effects (runEffects, sandbox mode) run the draft.
+  // The configured state is applied to a fresh load of the room and thrown away on stop (the room reloads); saves are
+  // refused while S.preview is set. Explanations evaluate every condition leaf with the engine's own cond().
+  dlgP:null,
+  dlgExplain(c){if(!c)return{ok:true,why:'no condition'};const[k,v]=Object.entries(c)[0];
+    if(k==='all'||k==='any'){const ch=v.map(x=>this.dlgExplain(x)),n=ch.filter(x=>x.ok).length;return{ok:k==='all'?n===ch.length:n>0,why:k+': '+n+'/'+ch.length+' true',children:ch,cond:{[k]:'…'}};}
+    if(k==='not'){const x=this.dlgExplain(v);return{ok:!x.ok,why:'not: inner is '+(x.ok?'true':'false'),children:[x],cond:{not:'…'}};}
+    const ok=!!cond(c);let why;const inv=id=>S.inv.some(i=>i.id===id);
+    if(k==='flag'||k==='not_flag')why='flag '+v+' is '+(S.flags[v]?'set':'not set');
+    else if(k==='has_item'||k==='not_item')why=v+(inv(v)?' in':' not in')+' inventory';
+    else if(k==='marks_gte')why='marks '+S.marks+' (needs ≥ '+v+')';else if(k==='marks_lt')why='marks '+S.marks+' (needs < '+v+')';
+    else if(k==='in_party')why='party is '+(S.party.join(', ')||'(empty)');
+    else if(k==='inventory_empty')why='inventory has '+S.inv.length+' item(s)';
+    else if(k==='sanity_lte')why=isWarlock(HERO)?HERO+' Sanity '+Math.round(CH().sanity)+' (needs ≤ '+v+')':HERO+' is not a warlock';
+    else if((k==='quest'||k==='objective')&&typeof QuestFX!=='undefined')why=QuestFX.explain(k,v,questHost());
+    else why='the engine evaluates '+k+' (unknown keys pass)';
+    return{ok,why,cond:c};},
+  dlgApplyState(cfg){cfg=cfg||{};
+    if(cfg.party&&cfg.party.length){S.party=cfg.party.filter(id=>CHARS[id]);for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);}
+    if(cfg.hero&&CHARS[cfg.hero]){if(!S.party.includes(cfg.hero))S.party.unshift(cfg.hero);if(!S.chars[cfg.hero])S.chars[cfg.hero]=newChar(cfg.hero);HERO=cfg.hero;}
+    if(cfg.flags)for(const f of cfg.flags)S.flags[f]=1;
+    if(cfg.clear_flags)for(const f of cfg.clear_flags)delete S.flags[f];
+    if(cfg.inventory)S.inv=cfg.inventory.map(i=>{const id=typeof i==='string'?i:i.id,it=ITEMS[id]||{};return{id,name:it.name||id,desc:it.description||'',...(typeof i==='object'?i:{})};});
+    if(cfg.marks!=null)S.marks=+cfg.marks||0;
+    if(cfg.sanity)for(const[id,v]of Object.entries(cfg.sanity))if(S.chars[id]&&isWarlock(id))S.chars[id].sanity=+v;
+    if(cfg.abilities)for(const[id,list]of Object.entries(cfg.abilities))if(S.chars[id])for(const a of list)learn(id,a,'story');
+    if(cfg.quests&&typeof QuestFX!=='undefined')for(const[q,st]of Object.entries(cfg.quests))QuestFX.force(q,st,questHost());
+    syncStoryGrants();},
+  dlgStart(J,cfg){if(S.cine)endCine('abort');this.load(this.source,this.roomId,false);this.playing=false;dlg=[];
+    const key='dlg_'+J.id;this.dlgP={id:J.id,J,key,prevTree:TREES[key],visited:[],cfg:cfg||{}};
+    this.dlgApplyState(cfg);const start={flags:{...S.flags},inv:S.inv.map(i=>i.id),marks:S.marks};this.dlgP.start=start;
+    regDialogue(J);S.preview={sandbox:true,dialogue:J.id,suppressed:[],applied:[],diag:[]};
+    const entry=(J.entry||[]).map((e,i)=>({i,node:e.node,if:e.if||null,explain:this.dlgExplain(e.if)}));const chosen=entry.find(e=>e.explain.ok);
+    for(const e of entry)e.chosen=e===chosen;this.dlgP.entry=entry;
+    if(!chosen){S.preview=null;return this.dlgState('no entry rule passes: the NPC would have nothing to say');}
+    talkTree(key);this.dlgTrack();draw();return this.dlgState();},
+  dlgTrack(){const d=dlg[0],P=this.dlgP;if(d&&d.node&&P&&(!P.visited.length||P.visited[P.visited.length-1]!==d.node))P.visited.push(d.node);},
+  dlgAdvance(){if(!dlg.length)return this.dlgState();pressed={use:true};dlgInput();pressed={};this.dlgTrack();draw();return this.dlgState();},
+  dlgChoose(i){const d=dlg[0];if(!d||!d.ch)return this.dlgState('no choice is open');pressed={pick:i};dlgInput();pressed={};this.dlgTrack();draw();return this.dlgState();},
+  dlgState(note){const P=this.dlgP,d=dlg[0];if(!P)return{running:false};const J=P.J;
+    let choices=null;if(d&&d.ch&&d.tree==='dlg_'+J.id){const nd=J.nodes[d.node]||{};choices=(nd.choices||[]).map((c,i)=>({i,text:c.text,next:c.next,if:c.if||null,explain:this.dlgExplain(c.if)}));
+      const shown=d.ch.map(c=>c[0]);let k=0;for(const c of choices){const t=/^\*.*\*$/.test(c.text)?c.text.slice(1,-1):c.text;c.shown=c.explain.ok&&shown[k]===t;if(c.shown)c.pick=k++;}}
+    const diff={set:Object.keys(S.flags).filter(f=>!P.start.flags[f]),cleared:Object.keys(P.start.flags).filter(f=>!S.flags[f])};
+    return{running:!!dlg.length,note:note||null,entry:P.entry,visited:P.visited,line:d?{who:d.who,s:d.s,node:d.node,tree:d.tree,portrait:d.pc||null,expr:d.pe||null,choices:d.ch?d.ch.map(c=>c[0]):null}:null,
+      choices,flags:diff,inventory:S.inv.map(i=>i.id),marks:S.marks,hero:HERO,party:[...S.party],applied:(S.preview&&S.preview.applied)||[],suppressed:(S.preview&&S.preview.suppressed)||[],
+      quests:typeof QuestFX!=='undefined'?QuestFX.summary(questHost()):null};},
+  dlgStop(){const P=this.dlgP;if(P){if(P.prevTree)TREES[P.key]=P.prevTree;else delete TREES[P.key];}this.dlgP=null;S.preview=null;dlg=[];this.load(this.source,this.roomId,false);draw();this.overlay();return{running:false};},
 };
 // Boot copy of every level's rooms as the game built them (parity tests compare the editor's rebuild against it).
 window.__bootRooms={};for(const k in LEVELS)window.__bootRooms[k]=LEVELS[k].rooms;

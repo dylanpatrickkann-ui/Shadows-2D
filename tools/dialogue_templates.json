@@ -1,0 +1,79 @@
+{
+ "format": "shadows2d.dialogue_templates/1",
+ "_notes": "Structural dialogue templates for the Studio 'New dialogue' command and tools/dialoguefx.py new. They hold NO dialogue: every line is a TODO placeholder (the validator counts TODO values), so nothing invented reaches the game. __ID__, __SPEAKER__ and __HERO__ are replaced on creation. Flags they use are named __ID___<state> and must be declared in content/flags.json before the dialogue is integrated.",
+ "templates": {
+  "linear": {
+   "title": "Linear conversation",
+   "doc": "One speaker, two nodes, ends.",
+   "body": {
+    "entry": [{"node": "start"}],
+    "nodes": {
+     "start": {"speaker": "__SPEAKER__", "lines": ["TODO line"], "next": "more"},
+     "more": {"speaker": "__SPEAKER__", "lines": ["TODO line"], "next": "@end"}
+    }
+   }
+  },
+  "branching": {
+   "title": "Branching choices",
+   "doc": "A question with two spoken choices and one action choice, each with its own reply.",
+   "body": {
+    "entry": [{"node": "start"}],
+    "nodes": {
+     "start": {"speaker": "__SPEAKER__", "lines": ["TODO question"], "choices": [
+      {"text": "TODO spoken choice A", "next": "reply_a"},
+      {"text": "TODO spoken choice B", "next": "reply_b"},
+      {"text": "*TODO action choice*", "next": "@end"}]},
+     "reply_a": {"speaker": "__SPEAKER__", "lines": ["TODO reply"], "next": "@end"},
+     "reply_b": {"speaker": "__SPEAKER__", "lines": ["TODO reply"], "next": "@end"}
+    }
+   }
+  },
+  "first_then_repeat": {
+   "title": "First conversation, then a repeat line",
+   "doc": "The first talk sets __ID___spoken; later talks open the short repeat node (conditional entry).",
+   "body": {
+    "entry": [{"if": {"flag": "__ID___spoken"}, "node": "repeat"}, {"node": "first"}],
+    "nodes": {
+     "first": {"speaker": "__SPEAKER__", "lines": ["TODO first meeting line"], "next": "@end", "effects": [{"set_flag": "__ID___spoken"}]},
+     "repeat": {"speaker": "__SPEAKER__", "lines": ["TODO repeat line"], "next": "@end"}
+    }
+   }
+  },
+  "offer_accept_decline": {
+   "title": "Request: accept or come back later",
+   "doc": "A request with accept / later choices; accepting sets __ID___accepted. Pair with a quest's start or its availability.",
+   "body": {
+    "entry": [{"if": {"flag": "__ID___accepted"}, "node": "waiting"}, {"node": "offer"}],
+    "nodes": {
+     "offer": {"speaker": "__SPEAKER__", "lines": ["TODO the request"], "choices": [
+      {"text": "TODO accept", "next": "accepted", "effects": [{"set_flag": "__ID___accepted"}]},
+      {"text": "TODO not now", "next": "@end"}]},
+     "accepted": {"speaker": "__SPEAKER__", "lines": ["TODO thanks"], "next": "@end"},
+     "waiting": {"speaker": "__SPEAKER__", "lines": ["TODO reminder"], "next": "@end"}
+    }
+   }
+  },
+  "inspect_object": {
+   "title": "Inspect an object (narrator + hero thought)",
+   "doc": "A stage direction then the controlled hero's observation.",
+   "body": {
+    "entry": [{"node": "look"}],
+    "nodes": {
+     "look": {"speaker": "narrator", "lines": ["*TODO what the player sees*"], "next": "thought"},
+     "thought": {"speaker": "__HERO__", "lines": ["TODO observation"], "next": "@end"}
+    }
+   }
+  },
+  "multi_speaker_scene": {
+   "title": "Multi-speaker scene",
+   "doc": "A stage direction, then two speakers in one node using line objects.",
+   "body": {
+    "entry": [{"node": "open"}],
+    "nodes": {
+     "open": {"speaker": "narrator", "lines": ["*TODO stage direction*"], "next": "exchange"},
+     "exchange": {"speaker": "__SPEAKER__", "lines": ["TODO line", {"speaker": "__HERO__", "text": "TODO reply"}], "next": "@end"}
+    }
+   }
+  }
+ }
+}

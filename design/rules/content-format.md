@@ -205,7 +205,9 @@ Level, dialogue and artreq formats are unchanged by mechanics v4 (still `/1`).
 - `narrator` lines are stage directions written `*like this*`.
 - Action choices (things the hero does) are written `*like this*`; spoken choices are shown once as the hero's
   line, so the destination node must not repeat them.
-- Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON by a script.
+- Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON with
+  `./shadows dialogue scene <file>` (or written directly in the Studio's text mode). Dialogue editor, text mode,
+  validation, preview and the flag index: `design/rules/narrative.md`. `_layout` (editor node positions) is ignored by the game.
 
 ## State
 No variables. Multi-value state = mutually exclusive flags `<name>_<value>`, declared as a group in

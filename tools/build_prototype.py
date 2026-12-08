@@ -112,6 +112,8 @@ def inject(code):
             mark_painted_assets(value)
         if name in DATA_ONLY:
             value = strip_comments(value)
+        if kind == "dir" and (opt[0] if opt else "dialogue") == "dialogue" and isinstance(value, dict):
+            value = {k: {kk: vv for kk, vv in d.items() if kk != "_layout"} for k, d in value.items()}   # editor-only node positions (Studio Dialogue tab)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]
         done.append(name)
     return expand_includes(code), done
