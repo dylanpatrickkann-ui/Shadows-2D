@@ -2,6 +2,8 @@
 
 Author-approved item/equipment/merchant baseline, December 6, 2026. The enemy loot document is the proposed initial tuning baseline, not final-cut approval of any enemy or boss. This handoff is an implementation brief, not a request to redesign the game.
 
+**December 8 author review:** item-design pass checked off after review of the v2 workbook. Include all five alcohol varieties in place of generic Alcohol; item artwork, tuning and runtime implementation are not yet complete.
+
 ## Read first
 1. [Book One item and equipment design](book-one-items-equipment.md) — authoritative approved catalog: 30 signature upgrades, 20 body, 15 hands, 15 feet, 25 accessories (105 equipment total), 52 valuables, consumables, merchant classes and pricing.
 2. [Enemy loot design](book-one-enemy-loot.md) — original family profiles plus December 7 expanded wildlife, elemental, undead and eldritch profiles, conditional boss rewards, drop semantics, economy and anti-farming rules.
@@ -30,7 +32,7 @@ The author approved the quest framework and temporary key-item cleanup. See [Boo
 
 ### 3. Consumables
 - Implement approved restoration, interruption, buffs, status cures, quick-use slots and shared cooldown. Consumption only after valid activation, with short vulnerable animation; no resource duplication or use of unusable items. Pause active-play timers during menus/dialogue/cinematics; respect combat/time-freeze rules.
-- Implement only fragmentation, smoke and Aether grenade types. Aether's exact effect remains open (magical area damage proposal). No grenade expansion. Alex alcohol effect: temporary relief, impairment and rebound; exact values open. No withdrawal/addiction meter.
+- Implement only fragmentation, smoke and Aether grenade types. Aether's exact effect remains open (magical area damage proposal). No grenade expansion. Alex alcohol variants: Beer, Wine, Whiskey, Vodka, Moonshine; shared non-stacking Intoxicated → Hangover lifecycle. Temporary relief, impairment and rebound; variant-specific strengths, durations and prices remain open. Do not add a sixth generic Alcohol stock item; preserve compatibility for any existing legacy records. No withdrawal/addiction meter.
 - Explicitly label unresolved durations/magnitudes, coffee behavior, grenade details and modifier stacking policy; choose clearly marked prototype defaults where needed for testing, document them and don't imply author approval. Preserve existing HP/Sanity/Mana rules and resource caps. Healing status cures should affect supported statuses only.
 - Do not introduce a separate stamina system simply for coffee.
 
