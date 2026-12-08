@@ -482,6 +482,7 @@ window.addEventListener('message', e => {
   if (m.type === 'keyboard') { window.dispatchEvent(new KeyboardEvent('keydown', m)); return; }
   if (m.type === 'wheel') { if (selPaths().some(p => ['prop', 'npc'].includes(typeOf(p)))) scaleBy(m.deltaY < 0 ? 1.05 : 1 / 1.05); return; }
   if (m.type === 'drop') { Studio.emit('drop', m); return; }
+  if (m.type === 'stage') { Studio.emit('stage', m); return; }   // Cinematic Director staging markers
   try {
     if (m.type === 'pointerdown') {
       const hits = m.hits || [];
@@ -574,8 +575,9 @@ async function reloadKeep(why) {
   note('Reloaded ' + path + ' (' + why + ')');
 }
 function reloadPreview(why) {
-  const room = $('room').value, f = $('game');
-  f.onload = async () => { while (!bridge()) await new Promise(r => setTimeout(r, 100)); bridge().load(doc, room); syncBridge(); render(); note('Preview reloaded (' + why + ')'); f.onload = null; };
+  const f = $('game');
+  // read the room when the preview is ready: the level may have changed while it reloaded (e.g. the Cinematic Director opened another level)
+  f.onload = async () => { while (!bridge()) await new Promise(r => setTimeout(r, 100)); const room = doc.rooms.some(r => r.id === $('room').value) ? $('room').value : doc.rooms[0].id; bridge().load(doc, room); syncBridge(); render(); note('Preview reloaded (' + why + ')'); f.onload = null; };
   f.src = '/preview?t=' + Date.now();
 }
 async function watchChanges() {

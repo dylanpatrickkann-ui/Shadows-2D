@@ -49,62 +49,146 @@
   "y": 236,
   "face": "right"
  },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "shot": {
-    "x": 470,
-    "y": 230,
-    "h": 26,
-    "zoom": 2,
-    "frame_y": 0.52,
-    "move": 1.2
-   }
-  },
-  {
-   "walk": {
-    "actor": "alex",
-    "x": 480,
-    "y": 236,
-    "face": "right"
-   }
-  },
-  {
-   "move": {
-    "actor": "alex",
-    "x": 485.113636,
-    "y": 224.0909090909091,
-    "h": 28.636363636363637,
-    "t": 0.45,
-    "arc": 5,
-    "pose": "alex_seated",
-    "face": "right"
-   }
-  },
-  {
-   "pose": {
-    "actor": "evan",
-    "pose": "evan_seated"
-   }
-  },
-  {
-   "hold": 0.5
-  },
-  {
-   "shot": {
-    "x": 500,
-    "y": 224,
-    "h": 44,
-    "zoom": 3,
-    "frame_y": 0.36
-   }
-  },
-  {
-   "hold": 0.6
+ "markers": {
+  "alex_seat": {
+   "x": 485.113636,
+   "y": 224.0909090909091,
+   "h": 28.636363636363637,
+   "face": "right",
+   "_note": "Alex's place on the parapet beside Evan (seat contact). Staging marker: drag it in the Cinematic Director."
   }
- ],
+ },
+ "timeline": {
+  "_notes": "Phase 5 migration of the approved intro (identical staging and framing). The walk is variable-length, so the seat sync waits for it before Evan settles and the two-shot cuts in.",
+  "tracks": [
+   {
+    "id": "env",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "bars_in",
+      "at": 0,
+      "step": {
+       "letterbox": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "approach_shot",
+      "at": 0,
+      "dur": 1.2,
+      "step": {
+       "shot": {
+        "x": 470,
+        "y": 230,
+        "h": 26,
+        "zoom": 2,
+        "frame_y": 0.52,
+        "move": 1.2
+       }
+      }
+     },
+     {
+      "id": "two_shot",
+      "at": 1.95,
+      "dur": 0.6,
+      "step": {
+       "shot": {
+        "x": 500,
+        "y": 224,
+        "h": 44,
+        "zoom": 3,
+        "frame_y": 0.36
+       }
+      }
+     },
+     {
+      "id": "settle",
+      "at": 1.95,
+      "step": {
+       "hold": 0.6
+      }
+     }
+    ]
+   },
+   {
+    "id": "alex",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "alex_walk",
+      "at": 0,
+      "dur": 1.0,
+      "step": {
+       "walk": {
+        "actor": "alex",
+        "x": 480,
+        "y": 236,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "alex_sit",
+      "at": {
+       "after": "alex_walk"
+      },
+      "dur": 0.45,
+      "step": {
+       "move": {
+        "actor": "alex",
+        "to": "alex_seat",
+        "t": 0.45,
+        "arc": 5,
+        "pose": "alex_seated"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sync",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "seated",
+      "at": {
+       "after": "alex_sit"
+      },
+      "step": {
+       "sync": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_settles",
+      "at": {
+       "after": "alex_sit"
+      },
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_seated"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "markers": {
+   "two_shot": 1.95
+  }
+ },
  "cues": {
   "a": [
    {

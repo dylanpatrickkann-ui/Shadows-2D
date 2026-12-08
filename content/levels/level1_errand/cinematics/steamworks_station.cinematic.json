@@ -31,48 +31,21 @@
    ]
   }
  },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "walk"
-   }
-  },
-  {
-   "face": {
-    "actor": "pair",
-    "dir": "left"
-   }
-  },
-  {
-   "shot": {
-    "x": 320,
-    "y": 300,
-    "h": 120,
-    "zoom": 1
-   }
-  },
-  {
-   "move": {
-    "actor": "pair",
-    "x": 330,
-    "y": 326,
-    "t": 9.0
-   }
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "stand"
-   }
-  },
-  {
-   "hold": 0.8
-  }
- ],
+ "template": "approach_and_hold",
+ "params": {
+  "actor": "pair",
+  "walk_pose": "walk",
+  "stand_pose": "stand",
+  "face": "left",
+  "shot_x": 320,
+  "shot_y": 300,
+  "shot_h": 120,
+  "zoom": 1,
+  "to_x": 330,
+  "to_y": 326,
+  "t": 9.0,
+  "hold": 0.8
+ },
  "outro": [],
  "end": [
   {
@@ -106,5 +79,6 @@
     }
    ]
   }
- ]
+ ],
+ "_template_note": "Phase 5 migration: the approved intro is the approach_and_hold template with these parameters (identical steps); end effects stay here."
 }

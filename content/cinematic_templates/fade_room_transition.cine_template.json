@@ -1,0 +1,44 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "fade_room_transition",
+ "title": "Fade and room transition",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "room": {
+   "type": "room",
+   "req": true
+  },
+  "spawn": {
+   "type": "spawn",
+   "req": true
+  },
+  "fade": {
+   "type": "number",
+   "req": false,
+   "default": 0.9
+  },
+  "fade_in": {
+   "type": "number",
+   "req": false,
+   "default": 1.0
+  },
+  "settle": {
+   "type": "number",
+   "req": false,
+   "default": 0.25
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "transition": {
+     "room": "${room}",
+     "spawn": "${spawn}",
+     "fade": "${fade}",
+     "fade_in": "${fade_in}",
+     "settle": "${settle}"
+    }
+   }
+  ]
+ }
+}

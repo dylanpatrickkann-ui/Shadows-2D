@@ -1,0 +1,94 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "conversation_alternating",
+ "title": "Conversation with camera focus alternating on the active speaker",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "a": {
+   "type": "actor",
+   "req": true
+  },
+  "a_character": {
+   "type": "string",
+   "req": true,
+   "doc": "speaker character id of actor a"
+  },
+  "b": {
+   "type": "actor",
+   "req": true
+  },
+  "b_character": {
+   "type": "string",
+   "req": true
+  },
+  "node": {
+   "type": "node",
+   "req": false,
+   "default": null
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 3
+  },
+  "move": {
+   "type": "number",
+   "req": false,
+   "default": 0.4
+  }
+ },
+ "body": {
+  "letterbox": true,
+  "speaker_shots": {
+   "${a_character}": {
+    "focus": {
+     "actor": "${a}",
+     "zoom": "${zoom}",
+     "frame_y": 0.4,
+     "move": "${move}"
+    }
+   },
+   "${b_character}": {
+    "focus": {
+     "actor": "${b}",
+     "zoom": "${zoom}",
+     "frame_y": 0.4,
+     "move": "${move}"
+    }
+   }
+  },
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "${a}",
+      "${b}"
+     ],
+     "zoom": "${zoom}",
+     "frame_y": 0.42
+    }
+   },
+   {
+    "face": {
+     "actor": "${a}",
+     "target": "${b}"
+    }
+   },
+   {
+    "face": {
+     "actor": "${b}",
+     "target": "${a}"
+    }
+   },
+   {
+    "dialogue": {
+     "node": "${node}"
+    }
+   }
+  ],
+  "auto_dialogue": false
+ }
+}

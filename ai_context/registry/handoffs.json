@@ -32,13 +32,12 @@
  "open_engineering": [
   {"id": "mirroring", "phase": 2, "status": "partial", "what": "NPC and spawn facing; props unsupported (no engine field)"},
   {"id": "prefab_update_propagation", "phase": 2, "status": "deferred", "what": "Re-apply an edited prefab template to its placed instances"},
-  {"id": "cinematic_timeline_editor", "phase": 3, "status": "planned", "what": "Foundation ready (phase 4): action/appearance/expression/attach/paired interfaces documented in design/rules/character-appearance.md §12; the editor itself is not built."},
-  {"id": "animation_gesture_library", "phase": 3, "status": "partial", "what": "Semantic action library (content/actions) resolved per character/costume; Studio Animation Workbench previews them. A gesture authoring UI is still planned."},
+  {"id": "animation_gesture_library", "phase": 3, "status": "partial", "what": "Semantic action library (content/actions) resolved per character/costume; Studio Animation Workbench previews them. A gesture authoring UI is still planned. Phase 5: the Director lists the actions each actor resolves and opens them in the Workbench."},
   {"id": "dialogue_graph_editor", "phase": 3, "status": "planned", "what": null},
   {"id": "quest_flag_editor", "phase": 3, "status": "planned", "what": "Flags field and narrativeRefs are a starting point"},
   {"id": "encounter_designer", "phase": 3, "status": "planned", "what": null},
   {"id": "ability_interactions", "phase": 3, "status": "planned", "what": null},
-  {"id": "sanity_environment_effects", "phase": 3, "status": "planned", "what": null},
+  {"id": "sanity_environment_effects", "phase": 3, "status": "partial", "what": "Cinematic controls for perception cues, intrusions (eyes, silhouettes, whispers), fog, ambient, lights, fades and sanity branches (phase 5). A sanity environment editor is still planned."},
   {"id": "playtest_state_config", "phase": 3, "status": "planned", "what": "Flags preview is the minimal version"},
   {"id": "campaign_editor", "phase": 3, "status": "planned", "what": null},
   {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
@@ -48,6 +47,9 @@
   {"id": "animation_controller", "phase": 4, "status": "partial", "what": "Priority state machine with one-shot completion, owner-released holds, watchdog and interruption on room change/reload, used for semantic, paired and cinematic actions"},
   {"id": "attachments", "phase": 4, "status": "partial", "what": "Attachment system (anchors per frame/animation/costume, hide/override, mirroring, front/behind) with 6 attachments"},
   {"id": "character_content_migration", "phase": 4, "status": "partial", "what": "20 costumes (Alex 5, Evan 5 + 4 combined, Rose 3, Chuck 2, Emera 1) bound to existing art and legacy ids; levels unchanged (compatibility adapters)"},
-  {"id": "costume_prefetch_per_level", "phase": 4, "status": "deferred", "what": "Automatic costume prefetch from availability.levels"}
+  {"id": "costume_prefetch_per_level", "phase": 4, "status": "deferred", "what": "Automatic costume prefetch from availability.levels"},
+  {"id": "audio_actions", "phase": 5, "status": "partial", "what": "music / ambience / sfx / volume validated and logged (S.audio, audio_no_backend diagnostic, validator warning)"},
+  {"id": "representative_scene_migration", "phase": 5, "status": "partial", "what": "Migrated: prologue rooftop (timeline + staging marker + sync), Steamworks Skyrail (multi-track timeline), Steamworks station (template instance). Every other cinematic runs unchanged."},
+  {"id": "cinematic_asset_loading", "phase": 5, "status": "partial", "what": "Per-cinematic pose/costume atlases and decoded memory in the coverage report; asset_requires_preload warnings for mid-scene costume changes; no downsampling"}
  ]
 }

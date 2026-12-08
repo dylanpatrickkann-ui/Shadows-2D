@@ -119,6 +119,22 @@ def validate_handoff(h, offline=False, root=None):
     for p in (h.get("context") or {}).get("read_first", []):
         if not offline and not (root / p).is_file():
             warns.append(f"context.read_first: {p} not found")
+    if h.get("type") == "cinematic":   # Phase 5: a cinematic task names its cinematic and pins its master revision
+        cid = h.get("cinematic")
+        if not cid or not SNAKE.match(str(cid)):
+            errs.append("a cinematic handoff names its cinematic id ('cinematic')")
+        elif not offline:
+            try:
+                import cinefx
+                C = cinefx.Ctx()
+                if cid in C.cine_files:
+                    rel = str(C.cine_files[cid][0].relative_to(cinefx.ROOT))
+                    if rel not in paths:
+                        warns.append(f"cinematic handoff: list {rel} in inputs with its sha256 so patches can detect conflicts")
+                elif not h.get("new_cinematic"):
+                    errs.append(f"unknown cinematic {cid} (set new_cinematic: true for a new one)")
+            except Exception as e:   # pragma: no cover
+                warns.append(f"cinematic check skipped: {e}")
     if "combat" in json.dumps(h.get("expected") or {}).lower() and h.get("type") != "engine_feature":
         warns.append("expected content mentions combat: ChatGPT never sets combat numbers (design/rules/stats.md)")
     return errs, warns
@@ -158,6 +174,21 @@ def validate_completion(c, offline=False, root=None):
                 errs.append(f"outputs[{i}]: {o['path']} missing")
             elif q.is_file() and sha_file(q) != o["sha256"]:
                 warns.append(f"outputs[{i}]: {o['path']} changed since completion")
+    for i, o in enumerate(c.get("outputs") or []):   # cinematic patches: checked against the current master (never applied here)
+        q = Path(root) / str((o or {}).get("path", ""))
+        if not offline and isinstance(o, dict) and str(o.get("path", "")).endswith(".json") and q.is_file():
+            try:
+                d = json.loads(q.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(d, dict) and d.get("format") == "shadows2d.cinematic_patch/1":
+                try:
+                    import cinefx
+                    rep = cinefx.check_patch(d)
+                    if not rep["ok"]:
+                        errs.append(f"outputs[{i}]: the cinematic patch leaves errors: " + "; ".join(f["msg"] for f in rep["findings"] if f["severity"] == "error")[:400])
+                except Exception as e:
+                    errs.append(f"outputs[{i}]: cinematic patch rejected: {e}")
     if any(t.get("result") == "fail" for t in c.get("tests", []) if isinstance(t, dict)):
         warns.append("completion reports failing acceptance tests")
     return errs, warns

@@ -16,6 +16,11 @@ on:
       - 'content/prefabs/**'
       - 'content/generated_ledger.json'
       - 'engine/prototype/index.code.html'
+      - 'engine/shared/**'
+      - 'tools/cinefx.py'
+      - 'content/cinematic_templates/**'
+      - 'content/staging/**'
+      - 'tests/cinefx/**'
       - '.github/workflows/room-editor.yml'
   pull_request:
     paths:
@@ -28,6 +33,11 @@ on:
       - 'content/prefabs/**'
       - 'content/generated_ledger.json'
       - 'engine/prototype/index.code.html'
+      - 'engine/shared/**'
+      - 'tools/cinefx.py'
+      - 'content/cinematic_templates/**'
+      - 'content/staging/**'
+      - 'tests/cinefx/**'
       - '.github/workflows/room-editor.yml'
   workflow_dispatch:
 permissions:
@@ -52,3 +62,9 @@ jobs:
         run: |
           python tools/room_editor/test_editor_e2e.py
           python tools/room_editor/test_studio_e2e.py
+      - name: Cinematic director (compiler, templates, validation, patches) and Director end-to-end
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          python tests/cinefx/test_cinefx.py
+          python tools/room_editor/test_director_e2e.py

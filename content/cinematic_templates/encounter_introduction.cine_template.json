@@ -1,0 +1,66 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "encounter_introduction",
+ "title": "Encounter introduction: frame the threat, shake, return control",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "x": {
+   "type": "number",
+   "req": true
+  },
+  "y": {
+   "type": "number",
+   "req": true
+  },
+  "h": {
+   "type": "number",
+   "req": false,
+   "default": 40
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 1
+  },
+  "hold": {
+   "type": "number",
+   "req": false,
+   "default": 1.2
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "shot": {
+     "x": "${x}",
+     "y": "${y}",
+     "h": "${h}",
+     "zoom": "${zoom}",
+     "move": 0.8,
+     "wait": true
+    }
+   },
+   {
+    "shake": {
+     "amp": 2,
+     "t": 0.3
+    }
+   },
+   {
+    "hold": "${hold}"
+   },
+   {
+    "restore_camera": {
+     "move": 0.6,
+     "wait": true
+    }
+   },
+   {
+    "letterbox": false
+   }
+  ]
+ }
+}

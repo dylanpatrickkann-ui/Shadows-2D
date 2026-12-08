@@ -1,0 +1,67 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "paired_support",
+ "title": "Paired support action (one character supports another)",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "supporter": {
+   "type": "actor",
+   "req": true
+  },
+  "supported": {
+   "type": "actor",
+   "req": true
+  },
+  "paired": {
+   "type": "string",
+   "req": false,
+   "default": "evan_supports_alex"
+  },
+  "to_x": {
+   "type": "number",
+   "req": true
+  },
+  "to_y": {
+   "type": "number",
+   "req": true
+  },
+  "t": {
+   "type": "number",
+   "req": false,
+   "default": 3
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "paired": {
+     "id": "${paired}",
+     "actors": {
+      "supporter": "${supporter}",
+      "supported": "${supported}"
+     },
+     "anim": "walk"
+    }
+   },
+   {
+    "follow": {
+     "actor": "${supporter}"
+    }
+   },
+   {
+    "move": {
+     "actor": "${supporter}",
+     "x": "${to_x}",
+     "y": "${to_y}",
+     "t": "${t}"
+    }
+   },
+   {
+    "end_paired": true
+   },
+   {
+    "restore_camera": {}
+   }
+  ]
+ }
+}

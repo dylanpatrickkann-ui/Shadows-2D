@@ -143,3 +143,148 @@ Expression override example:
 ```json
 {"speaker": "alex", "text": "Yo. There you are.", "expression": "smirk"}
 ```
+
+## Event scripting and timelines (Infrastructure Phase 5, 2026-12-08)
+
+One runtime, one vocabulary. `engine/shared/cine_vocabulary.json` lists every cinematic step, script step, effect
+(with `persistent`), condition, event trigger and timeline track kind. The engine inlines it (`CVOC`), the validator and
+compiler `tools/cinefx.py` read it, and the Studio Cinematic Director is served it byte for byte. The engine's existing
+cinematic runner (`cineRun`, extended by `cineExt`) and script runner (`scriptStep`) execute everything; there is no
+second runtime and no general-purpose language. Authoring formats (timelines, templates, staging markers, macro steps)
+are compiled into these steps by `tools/cinefx.py` at build time (`tools/build_prototype.py` transform), so the game, the
+Studio preview and the validator read identical data. Legacy cinematics are passed through unchanged.
+
+### Flow steps (cinematic and script runners)
+| Step | Meaning |
+|---|---|
+| `{"sequence": [steps]}` | Steps one after another. |
+| `{"parallel": [[steps], [steps]]}` | Lanes run together; done when every lane is done. Script lanes run on the same step code. |
+| `{"branch": {"if": cond, "then": [...], "else": [...]}}` | Condition evaluated once (ordinary conditions). |
+| `{"wait_until": {"if": cond, "max": s}}` | Waits for a condition, never longer than `max` (required). |
+| `{"marker": "name"}` | Named point (preview jumps here). |
+| `{"event": "id"}` | Queue an event (its conditions and repeat rules apply). |
+| `{"play": {"cinematic": id}}` (script) | The script yields to the cinematic and continues when it ends. |
+| `{"music"|"ambience"|"sfx"|"volume": {...}}` | Audio interface. The prototype has no audio bus yet: commands are validated, logged in `S.audio` and reported (`audio_no_backend`, validator warning). Never silently "played". |
+
+`__ev_done` is an internal script step that closes an event (applies `on_complete`); authors never write it.
+
+### Cinematic steps added (all restored when the cinematic ends)
+- Actors: `action` (semantic action, owner `cine`; `wait` ends at completion or when a held animation reaches its hold,
+  bounded by `max`, default 10 s), `stop_action`, `paired` / `end_paired` (roles map to cinematic actors), `path`
+  (waypoints at `speed`, legs measured from the actor's actual position), `hide` / `show`, `face` with `target`,
+  `appearance` (temporary unless `persist: true`), `expression` (temporary unless `persist: true`), `attach` / `detach`.
+- Camera: `focus` (an actor), `focus_between` (midpoint of actors), `follow`, `shake` (deterministic, no randomness),
+  `restore_camera` (cut or `move` back to the gameplay camera), plus the existing `shot`. Logical coordinates and room
+  camera bounds are kept (`cineCamApply`); camera steps never move actors.
+- Environment: `light` (switch a room source), `ambient`, `fog` (opacity multiplier), `prop` (`visible`, `anim`),
+  `perception` and `intrusion` (scope `cinematic`), `fade`, `transition` (end, then fade / go / fade in / settle /
+  `then` effects).
+- Dialogue: `{"dialogue": {"node", "tree", "until"}}` starts the conversation (or its entry rules when `node` is omitted)
+  and waits until the player has advanced to node `until` (not entered: a later dialogue step starts there and runs its
+  effects once) or the conversation ends. Lines advance only on player input; cues (`"node#N"`) still stage single lines.
+  `speaker_shots` `{speaker: shot/focus step}` frames the active speaker when the speaker changes on a line with no cue.
+- Compiled away by `tools/cinefx.py`: `enter` (show, place at `from`, move), `leave` (move, hide), `camera_marker`, and
+  `"to": "<marker>"` on `walk` / `move` / `place`.
+
+### Timelines (`"timeline"` instead of `"intro"`)
+```json
+"markers": {"seat": {"x": 485, "y": 224, "h": 28.6, "face": "right"}},
+"timeline": {"tracks": [
+  {"id": "camera", "kind": "camera", "clips": [{"id": "wide", "at": 0, "dur": 2.4, "step": {"shot": {"x": 142, "y": 190, "zoom": 2}}}]},
+  {"id": "alex", "kind": "actor", "clips": [{"id": "walk", "at": 0, "dur": 1, "step": {"walk": {"actor": "alex", "x": 480}}},
+                                           {"id": "sit", "at": {"after": "walk"}, "step": {"move": {"actor": "alex", "to": "seat", "t": 0.45}}}]},
+  {"id": "sync", "kind": "gameplay", "clips": [{"id": "seated", "at": {"after": "sit"}, "step": {"sync": true}}]},
+  {"id": "talk", "kind": "dialogue", "clips": [{"id": "d1", "at": 3, "dur": 2, "step": {"dialogue": {"node": "a", "until": "b"}}}]},
+  {"id": "evan", "kind": "actor", "clips": [{"id": "speak", "at": 3, "step": {"pose": {"actor": "evan", "pose": "talking"}}, "until": "d1"}]}],
+ "markers": {"two_shot": 1.95}}
+```
+- Clip: `id`, `at` (seconds, `{"after": clip, "offset"}` or `{"marker": name, "offset"}`), `dur` (timeline length;
+  never changes a step's own timing), `step` (one vocabulary step), `if` (condition: the clip becomes a branch),
+  `until` (a dialogue clip id, or `end`: hold until then, then revert), `revert: true` (revert after `dur`).
+- Tracks become parallel lanes; gaps become waits. Fixed-duration visual sequences are plain timed clips.
+- Sync points: a **dialogue clip** stops the clock at its start until the player has advanced through it, then the
+  timeline resumes at `at + dur` (`dur` is its nominal width in the editor). A **sync** clip is a barrier: every track
+  finishes what it started, then later clips start (offsets from the barrier). A clip may not start inside a dialogue
+  clip's window. Variable-length steps (`walk`, `path`, waited actions) push later clips on their own track.
+- Reverts: `pose` -> gameplay pose, `action` -> stop, `light` / `prop` / `appearance` / `expression` -> the state before
+  the cinematic, `hide` <-> `show`, `attach` -> detach, `ambient` / `fog` -> room values, `follow` -> gameplay camera.
+- Branching: clips with `if`, `branch` steps, and dialogue cues (which already follow the player's choices). Use existing
+  conditions only (flags, items, sanity, party): no separate narrative state.
+
+### Staging, templates
+- `markers` (staging markers, JSON coordinates; `rel` + `dx`/`dy` for relative positioning). The Director drags them in
+  the live room; every step that uses `"to"` follows.
+- `staging`: `[{"arrangement": id, "at": {x, y} | marker, "roles": {role: actor}, "flip", "place", "prefix"}]` with
+  arrangements in `content/staging/*.staging.json` (`shadows2d.staging/1`: seated at a table, face to face, seated side
+  by side, supporting companion, interrogation, medical examination, group conversation, travelling together,
+  confrontation). Generates markers `<prefix>.<role>` and `<prefix>.camera`; `place` (default true) places the actors.
+- Templates: `content/cinematic_templates/*.cine_template.json` (`shadows2d.cine_template/1`, `params` + `body` with
+  `${param}` placeholders). An instance is a cinematic with `"template"` and `"params"`; its own fields override the body
+  (`actors`, `poses`, `markers`, `speaker_shots` merge). Templates never embed flags, rewards, outcomes or dialogue text
+  (validator errors `template_embeds_*`). Shipped: approach_and_hold, conversation_alternating, approach_conversation,
+  seated_conversation, examine_object_scene, receive_item, change_clothing, character_awakens, character_collapses,
+  paired_support, environmental_revelation, fade_room_transition, encounter_introduction, encounter_conclusion.
+
+### Ownership, restoration and failure
+A cinematic owns the camera, input, the actors it names and every presentation change it makes. `cineRelease` restores
+all of it on completion, skip, abort (room change, reload, level reset), error and watchdog: camera, poses, hidden NPCs
+(`cineHid`), props, lights / ambient / fog (`PRES`), perception cues of scope `cinematic`, attachments it added,
+temporary appearance and expression, semantic actions it owns (owner `cine`) and paired actions. Only `persist: true`
+and persistent effects commit. A step that throws aborts the cinematic with a `cinematic_error` diagnostic; a cinematic
+whose non-dialogue time exceeds `max_s` (default 180 s) is aborted (`watchdog`). Missing art, poses, actions, costumes,
+camera targets and audio produce diagnostics (`CDIAG`, the Studio shows them); the actor keeps its gameplay sprite.
+A save taken during a cinematic stores the pre-cinematic checkpoint place and the committed appearance, never staging.
+`"once": true` records `S.seen["cine:<id>"]` and refuses replays; completion effects run exactly once (also on skip).
+
+### Preview, scrub, skip
+- Player skip (unchanged policy): hold Esc / Tab / I or the on-screen control; skippable unless `"skippable": false`.
+  Choices are never skipped; node and `end` effects run exactly once.
+- Authoring preview (`cinePreview`, Studio): `S.preview` suppresses every persistent effect and the outcome (`end`,
+  `skip_end`, `transition`), fires no events, records no once-only state. The suppressed list is shown.
+- Deterministic scrub (`cineSeek`): restart from the room's first spawn and simulate fixed 1/60 s frames, with dialogue
+  autoplay (scripted choices, else the first), to a marker or time. Same input, same result.
+
+### Events (`content/levels/<level>/events/*.event.json`, `shadows2d.event/1`)
+```json
+{"format": "shadows2d.event/1", "id": "roof_arrival", "on": {"room_enter": {"room": "2,-1"}},
+ "if": {"not_flag": "roof_seen"}, "once": true, "checkpoint": "after", "interrupt": ["room_change"],
+ "steps": [{"wait": 0.3}, {"play": {"cinematic": "prologue_rooftop_sit"}}],
+ "on_complete": [{"set_flag": "roof_seen"}], "on_cancel": []}
+```
+- Triggers (`on`, one or a list): `level_start`, `room_enter {room}`, `area {room, area}`, `npc {npc}` (`consume: true`
+  replaces the NPC's own dialogue or cinematic), `dialogue_node {dialogue, node}`, `flag {flag, clear}` (quest
+  progression), `objective`, `item {item}`, `encounter_clear {room}`, `utility {utility}` (exploration abilities),
+  `cinematic_end {cinematic}`, `event_end {event}`, `manual`. Dialogue choices and interact triggers fire an event with
+  the effect `{"event": id}`; `{"cancel_event": id}` cancels the running one.
+- Steps run on the script runner (input locked, never saved, so a reload always returns control). Events are queued
+  while a script, cinematic, conversation or menu is busy. Repeat rules: `once` (default true; completion saved in
+  `S.seen["ev:<id>"]`), `repeat {cooldown_s, max}`. `on_complete` runs exactly once when the steps finish;
+  `on_cancel` when cancelled (`cancel_event`, `interrupt: ["room_change"]`). `checkpoint: before|after`.
+
+### Validation and reports
+`python tools/cinefx.py check` (part of `tools/validate.py`), `./shadows cinematics report` ->
+`build/reports/cinematic_coverage.{json,md}` (build target `cinematic_coverage`) and `ai_context/registry/cinematics.json`.
+Definite errors vs heuristic warnings (`(heuristic)`): missing_actor, missing_appearance, missing_animation,
+missing_portrait, unsupported_action, invalid_attachment(_anchor), invalid_camera_target,
+unresolved_dialogue_reference, invalid_room_transition, unreachable_branch, conflicting_actor_ownership,
+conflicting_camera_tracks, unbounded_wait, missing_completion_behavior, possible_duplicate_persistent_effect,
+asset_requires_preload; plus per-cinematic assets and decoded memory.
+
+### AI collaboration
+`python tools/cinefx.py context <id>` (or Studio "Export AI context") writes a compact zip: context (id, source
+revision, schedule, markers), cinematic and compiled data, room excerpt, actors with costumes / resolvable actions /
+portraits / paired actions, dialogue, flags, vocabulary, camera conventions, props, validation, missing assets, a
+staging screenshot (960 px JPEG) and a patch template. Patches (`shadows2d.cinematic_patch/1`): `add_clip`,
+`remove_clip`, `set_clip`, `set_step`, `set_params`, `move_clip`, `reorder`, `add_track`, `remove_track`, `set_marker`,
+`set` (JSON pointer). A stale `base_revision` is rejected unless every op carries `expect` values that still match.
+`python tools/cinefx.py patch check|apply <patch.json>`; the Studio previews a patch, applies it as one undo step and saves
+only when asked. Handoffs: `design/handoffs/` (`shadows2d.handoff/1`) may name a cinematic and attach the context zip.
+
+### Studio Cinematic Director (tab "Director")
+Cinematic and room selection, actors and appearance, timeline tracks (visibility, locking), clips (add from the
+vocabulary per track kind, drag to move, drag the right edge to resize, copy / paste / delete), zoom and scroll, timeline
+markers (double-click the ruler), play / pause / stop / restart / frame step, scrubbing (click the ruler; deterministic),
+inspector with vocabulary-driven fields, a dialogue-node inspector, "Preview in Animation Workbench" for action clips,
+staging overlay in the live room (draggable markers, movement paths, camera framing per shot, draw order), staging
+arrangements, undo / redo, validated atomic save with revision conflicts, JSON view, patch import and context export.
+Tests: `tools/room_editor/test_director_e2e.py`.

@@ -1,0 +1,70 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "examine_object_scene",
+ "title": "Character examines an object",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "actor": {
+   "type": "actor",
+   "req": true
+  },
+  "to_x": {
+   "type": "number",
+   "req": true
+  },
+  "to_y": {
+   "type": "number",
+   "req": true
+  },
+  "face": {
+   "type": "string",
+   "req": false,
+   "default": "right"
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  },
+  "hold": {
+   "type": "number",
+   "req": false,
+   "default": 0.6
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "walk": {
+     "actor": "${actor}",
+     "x": "${to_x}",
+     "y": "${to_y}",
+     "face": "${face}"
+    }
+   },
+   {
+    "focus": {
+     "actor": "${actor}",
+     "zoom": "${zoom}",
+     "move": 0.4
+    }
+   },
+   {
+    "action": {
+     "actor": "${actor}",
+     "action": "examine_object",
+     "wait": true
+    }
+   },
+   {
+    "hold": "${hold}"
+   },
+   {
+    "restore_camera": {
+     "move": 0.4,
+     "wait": true
+    }
+   }
+  ]
+ }
+}

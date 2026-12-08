@@ -168,8 +168,8 @@ def engine_facts():
     conds = sorted(set(re.findall(r"case'(\w+)'", body("function cond(c)", "function runEffects"))))
     effects = sorted(set(re.findall(r"k==='(\w+)'", body("function runEffects", "// ---------- skateboard")))
                      | set(re.findall(r"k==='(\w+)'", body("function cfxEffect(k,v)", "return false}"))))   # character framework effects
-    steps = sorted(set(re.findall(r"k==='(\w+)'", body("function updScript", "\nfunction ")))
-                   - set(effects))
+    steps = sorted(set(re.findall(r"k==='(\w+)'", body("function scriptStep", "\n// One-shot cinematic camera step")))
+                   - set(effects))   # script steps (scriptStep; updScript/scriptRun drive it since Phase 5)
     charmap = dict(re.findall(r"(\w+):'(\w+)'", body("const CHARMAP=", "};")))
     lazy_sheets = re.findall(r"^\s*(\w+):\{meta:'(\w+)',src:'@asset:([^']+)'[^}]*?(?:replaces:'(\w+)')?",
                              body("const LAZY_SHEETS=", "function ensureSheet"), re.M)
@@ -1065,6 +1065,14 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
         T["registry/character_coverage.json"] = dumps(json.loads(json.dumps(cov, default=sorted)))
     except Exception as e:   # never block the context build on a report
         T["registry/character_coverage.json"] = dumps({"format": "shadows2d.character_coverage/1", "error": str(e)})
+    # cinematic director (Phase 5): findings by kind, per-cinematic actors/assets/memory, events, templates, staging
+    try:
+        import cinefx
+        cc = cinefx.coverage()
+        cc["templates"] = {k: {"title": v.get("title"), "params": v.get("params")} for k, v in cinefx.Ctx().templates.items()}
+        T["registry/cinematics.json"] = dumps(json.loads(json.dumps(cc, default=sorted)))
+    except Exception as e:   # never block the context build on a report
+        T["registry/cinematics.json"] = dumps({"format": "shadows2d.cinematic_coverage/1", "error": str(e)})
     tk = jload("design/infrastructure/studio_tracker.json") if "design/infrastructure/studio_tracker.json" in files else {}
     T["registry/handoffs.json"] = dumps({"format": "shadows2d.ai_handoffs/1",
                                          "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in "
@@ -1210,6 +1218,8 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                ["animation frame counts", "`registry/animations.json`"],
                ["costumes, animations, portraits, actions per character; art still needed (no sheet download)",
                 "`registry/character_coverage.json` (`art_needed`, `issues`); rules in design/rules/character-appearance.md"],
+               ["cinematics, events, templates, staging; what each scene needs and its findings",
+                "`registry/cinematics.json`; per-scene package: `python tools/cinefx.py context <id>`; rules in design/rules/cinematics.md"],
                ["docs that disagree with the code", "`DRIFT.md`"],
                ["reusable object groups (prefabs)", "`registry/prefabs.json`, files in `content/prefabs/`"],
                ["open tasks handed to an AI, and their acceptance tests", "`registry/handoffs.json`, files in `design/handoffs/`"],

@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "character_collapses",
+ "title": "Character collapses",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "actor": {
+   "type": "actor",
+   "req": true
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  },
+  "shake": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "focus": {
+     "actor": "${actor}",
+     "zoom": "${zoom}",
+     "move": 0.3
+    }
+   },
+   {
+    "action": {
+     "actor": "${actor}",
+     "action": "collapse",
+     "wait": true
+    }
+   },
+   {
+    "shake": {
+     "amp": "${shake}",
+     "t": 0.35
+    }
+   },
+   {
+    "hold": 1.0
+   }
+  ]
+ }
+}

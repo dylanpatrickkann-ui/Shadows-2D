@@ -213,7 +213,7 @@ CINE_STEP = {"type": "object", "minProperties": 1, "maxProperties": 1, "properti
     "prop_frame": obj(["id", "index"], {"id": ID, "index": {"type": "integer", "minimum": 0},
                                         "includes_hero": {"type": "boolean"}}, extra=False),
     "letterbox": {"type": "boolean"}, "portraits": {"type": "boolean"}, "effects": {"type": "array"}, "end": {"const": True},
-}, "additionalProperties": False}
+}, "additionalProperties": True}   # other steps: the vocabulary (engine/shared/cine_vocabulary.json), checked by tools/cinefx.py
 CINE_STEPS = {"type": "array", "items": CINE_STEP}
 CINEMATIC = obj(["id", "format", "room", "actors"], {
     "id": ID, "format": {"const": "shadows2d.cinematic/1"}, "title": TEXT, "room": {"type": "string"}, "dialogue": ID,
@@ -229,6 +229,30 @@ CINEMATIC = obj(["id", "format", "room", "actors"], {
         "shadow": {"type": "boolean"}, "art_needed": TEXT}, extra=False)},
     "release": obj(["x", "y"], {"x": NUM, "y": NUM, "face": {"enum": ["left", "right"]}}, extra=False),
     "intro": CINE_STEPS, "outro": CINE_STEPS, "cues": {"type": "object", "additionalProperties": CINE_STEPS}, "end": {"type": "array"},
+})
+# Phase 5: events, cinematic templates and staging arrangements (cross-file rules: tools/cinefx.py)
+EVENT = obj(["id", "format", "on"], {
+    "id": ID, "format": {"const": "shadows2d.event/1"}, "title": TEXT,
+    "on": {"anyOf": [{"type": "object", "minProperties": 1}, {"type": "array", "items": {"type": "object", "minProperties": 1}}]},
+    "if": {"type": "object"}, "once": {"type": "boolean"},
+    "repeat": obj([], {"cooldown_s": {"type": "number", "minimum": 0}, "max": {"type": "integer", "minimum": 1}}, extra=False),
+    "consume": {"type": "boolean"}, "steps": {"type": "array"}, "on_complete": {"type": "array"}, "on_cancel": {"type": "array"},
+    "checkpoint": {"enum": ["before", "after"]}, "interrupt": {"type": "array", "items": {"enum": ["room_change"]}},
+    "owns": obj([], {"actors": {"type": "array"}, "camera": {"type": "boolean"}}, extra=False),
+})
+CINE_TEMPLATE = obj(["id", "format", "title", "params", "body"], {
+    "id": ID, "format": {"const": "shadows2d.cine_template/1"}, "title": TEXT,
+    "params": {"type": "object", "additionalProperties": obj(["type"], {
+        "type": {"enum": ["actor", "npc", "marker", "dialogue", "node", "costume", "action", "room", "spawn", "number", "pose", "expression", "string", "point", "bool"]},
+        "req": {"type": "boolean"}, "default": {}, "doc": TEXT}, extra=False)},
+    "body": {"type": "object"},
+})
+STAGING = obj(["id", "format", "title", "roles"], {
+    "id": ID, "format": {"const": "shadows2d.staging/1"}, "title": TEXT,
+    "roles": {"type": "object", "minProperties": 1, "additionalProperties": obj([], {
+        "dx": NUM, "dy": NUM, "h": NUM, "face": {"enum": ["left", "right"]}, "pose_hint": TEXT, "doc": TEXT}, extra=False)},
+    "camera": obj([], {"dx": NUM, "dy": NUM, "h": NUM, "zoom": {"type": "number", "exclusiveMinimum": 0},
+                       "frame_y": {"type": "number", "minimum": 0, "maximum": 1}}, extra=False),
 })
 CONTROL_HINT = obj(["actions", "text", "duration"], {
     "actions": {**IDS, "minItems": 1}, "text": TEXT, "once": {"type": "boolean"},
@@ -413,7 +437,10 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "room_camera": ("shadows2d.room_camera/1", ROOM_CAMERA),  # fragment, checked per room by validate.py
     "room_interaction": ("shadows2d.room_interaction/1", ROOM_INTERACTION),
     "dialogue_line": ("shadows2d.dialogue_line/1", DIALOGUE_LINE),
-    "cinematic": ("shadows2d.cinematic/1", CINEMATIC),  # content/levels/<level>/cinematics/*.cinematic.json
+    "cinematic": ("shadows2d.cinematic/1", CINEMATIC),
+    "event": ("shadows2d.event/1", EVENT),  # content/levels/<level>/events/*.event.json
+    "cine_template": ("shadows2d.cine_template/1", CINE_TEMPLATE),  # content/cinematic_templates/
+    "staging": ("shadows2d.staging/1", STAGING),  # content/staging/  # content/levels/<level>/cinematics/*.cinematic.json
     "control_hint": ("shadows2d.control_hint/1", CONTROL_HINT),
     "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
     "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),

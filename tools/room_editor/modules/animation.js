@@ -210,5 +210,16 @@
     raf = requestAnimationFrame(tick);
     W.ready = true;
   } });
+  // Cinematic Director hook: show a character's semantic action as the engine resolves it (same runtime, same masters)
+  W.show = (character, action, costume) => {
+    if (!L || !L.byChar[character]) return false;
+    el.character.value = character; setCharacter(character);
+    if (costume && D.COSTUMES[costume] && D.COSTUMES[costume].character === character) { el.costume.value = costume; setCostume(costume); }
+    const r = CharFX.resolveAction(L, character, st.costume, action, {});
+    const anim = r.ok ? (r.anim && r.anim.id) || action : action;
+    if ([...el.anim.options].some(o => o.value === anim)) { el.anim.value = anim; st.anim = anim; st.t = 0; st.step = null; info(); draw(); }
+    const b = document.querySelector('#tabs button[data-tab=animation]'); if (b) b.click();
+    return r.ok;
+  };
   S.animation = W;
 })();

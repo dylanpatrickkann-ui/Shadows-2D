@@ -1,0 +1,1654 @@
+{
+ "format": "shadows2d.cine_vocabulary/1",
+ "_doc": "The finite, validated vocabulary of cinematic steps, script steps, effects, conditions and event triggers (design/rules/cinematics.md, 'Event scripting and timelines'). One source for the engine (inlined by tools/build_prototype.py), the validator (tools/cinefx.py) and the Studio Cinematic Director. support: engine = implemented and tested; no_backend = accepted and logged, nothing audible/visible yet (the engine has no audio bus). persistent = changes saved gameplay state: skipped in preview/scrub, applied exactly once in play. blocking: never | tween (waits only with wait:true or inside a lane) | always (the next step waits for it).",
+ "param_types": [
+  "number",
+  "integer",
+  "string",
+  "bool",
+  "id",
+  "actor",
+  "marker",
+  "cond",
+  "steps",
+  "lanes",
+  "effects",
+  "dir",
+  "point",
+  "points",
+  "any"
+ ],
+ "steps": {
+  "wait": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Timed beat (seconds)."
+  },
+  "hold": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Same as wait; in a dialogue cue it is a silent beat."
+  },
+  "sequence": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "steps",
+     "req": true
+    }
+   },
+   "doc": "Run steps one after another."
+  },
+  "parallel": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "lanes",
+     "req": true
+    }
+   },
+   "doc": "Run lanes (lists of steps) together; done when every lane is done."
+  },
+  "branch": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "if": {
+     "type": "cond",
+     "req": true
+    },
+    "then": {
+     "type": "steps"
+    },
+    "else": {
+     "type": "steps"
+    }
+   },
+   "doc": "Evaluate a condition once and run one branch."
+  },
+  "wait_until": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "if": {
+     "type": "cond",
+     "req": true
+    },
+    "max": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Wait for a condition, never longer than max seconds."
+  },
+  "marker": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Named timeline marker (preview jumps here; no runtime effect)."
+  },
+  "end": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool"
+    }
+   },
+   "doc": "End the cinematic here (in a cue: the conversation continues)."
+  },
+  "dialogue": {
+   "category": "dialogue",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "node": {
+     "type": "id"
+    },
+    "tree": {
+     "type": "id"
+    },
+    "until": {
+     "type": "id"
+    }
+   },
+   "doc": "Start the cinematic's dialogue (or tree) at node (none: the dialogue's own entry rules); wait until the player has advanced to node 'until' (it is not entered: a later dialogue step starts there) or the conversation ends. Lines advance only on player input."
+  },
+  "shot": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame a room point. Cut by default; move = seconds."
+  },
+  "focus": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame an actor (h: height above the feet, default 30)."
+  },
+  "focus_between": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame the midpoint of two or more actors."
+  },
+  "camera_marker": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "marker": {
+     "type": "marker",
+     "req": true
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame a named camera marker of the cinematic (markers{} with zoom/frame_y).",
+   "compiled": true
+  },
+  "follow": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    }
+   },
+   "doc": "Keep framing an actor until the next camera step."
+  },
+  "shake": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "amp": {
+     "type": "number",
+     "req": true
+    },
+    "t": {
+     "type": "number",
+     "req": true
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Screen shake (logical px, seconds). Presentation only."
+  },
+  "restore_camera": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "move": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Hand the camera back to the gameplay camera (cut, or move seconds)."
+  },
+  "walk": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "speed": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Hero walks an authored straight path (no collision)."
+  },
+  "move": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Tween an actor to a point or staging marker."
+  },
+  "place": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Place an actor instantly."
+  },
+  "path": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "points": {
+     "type": "points",
+     "req": true
+    },
+    "speed": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "pose": {
+     "type": "id"
+    }
+   },
+   "doc": "Move an actor along authored points at speed (JSON px/s, default 80). Legs are measured from the actor's actual position at run time (tween; use walk for the hero's walk cycle)."
+  },
+  "enter": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "from": {
+     "type": "point",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Reveal an actor at 'from' and move it to the destination.",
+   "compiled": true
+  },
+  "leave": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Move an actor out and hide it (restored when the cinematic ends).",
+   "compiled": true
+  },
+  "pose": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "pose": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Cinematic pose (poses{}); null = gameplay sprite."
+  },
+  "face": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "dir": {
+     "type": "dir"
+    },
+    "target": {
+     "type": "actor"
+    }
+   },
+   "doc": "Face left/right, or toward another actor (target)."
+  },
+  "action": {
+   "category": "actor",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actor": {
+     "type": "actor"
+    },
+    "action": {
+     "type": "id",
+     "req": true
+    },
+    "wait": {
+     "type": "bool"
+    },
+    "hold": {
+     "type": "bool"
+    },
+    "target": {
+     "type": "actor"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Semantic action through the character framework (content/actions); owner = the cinematic or script. wait: until it completes or reaches its held last frame (the hold stays until stop_action or the end), never longer than max s (default 10)."
+  },
+  "stop_action": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Stop the actor's semantic action / hold."
+  },
+  "paired": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "anim": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Paired action (content/paired_actions); roles map to cinematic actors."
+  },
+  "end_paired": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool"
+    }
+   },
+   "doc": "End the running paired action and restore its participants."
+  },
+  "hide": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Hide an actor (restored at the end)."
+  },
+  "show": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Show a hidden actor."
+  },
+  "appearance": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "costume": {
+     "type": "id"
+    },
+    "persist": {
+     "type": "bool"
+    }
+   },
+   "doc": "Change costume (identity unchanged). Restored at the end unless persist: true (then it is the saved appearance effect)."
+  },
+  "expression": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "character": {
+     "type": "id",
+     "req": true
+    },
+    "expression": {
+     "type": "any",
+     "req": true
+    },
+    "persist": {
+     "type": "bool"
+    }
+   },
+   "doc": "Default portrait expression for a character. Restored at the end unless persist: true."
+  },
+  "attach": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "attachment": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Attach an object (content/attachments). Detached at the end."
+  },
+  "detach": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "attachment": {
+     "type": "id"
+    }
+   },
+   "doc": "Detach one (or every) object."
+  },
+  "light": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "on": {
+     "type": "bool"
+    }
+   },
+   "doc": "Switch a room light source on/off for the cinematic (temporary)."
+  },
+  "ambient": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Override the room's ambient light colour '#rrggbb' (null = room value; temporary)."
+  },
+  "fog": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "alpha": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Multiply the room fog's opacity (temporary)."
+  },
+  "prop": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "visible": {
+     "type": "bool"
+    },
+    "anim": {
+     "type": "string"
+    }
+   },
+   "doc": "Show/hide a room prop or switch its animation (temporary)."
+  },
+  "prop_frame": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "index": {
+     "type": "integer",
+     "req": true
+    },
+    "includes_hero": {
+     "type": "bool"
+    }
+   },
+   "doc": "Show a prop's staged frame."
+  },
+  "perception": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "cue": {
+     "type": "id",
+     "req": true
+    },
+    "intensity": {
+     "type": "number"
+    },
+    "duration": {
+     "type": "number"
+    }
+   },
+   "doc": "Perception cue (content/rules/perception.presentation.json); presentation only, released at the end."
+  },
+  "intrusion": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Perception intrusion (eyes, silhouettes, whispers text): presentation only, released at the end."
+  },
+  "fade": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "to": {
+     "type": "number",
+     "req": true
+    },
+    "duration": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Screen fade (0 = clear, 1 = solid)."
+  },
+  "letterbox": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Letterbox bars on/off."
+  },
+  "portraits": {
+   "category": "dialogue",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Dialogue portraits on/off."
+  },
+  "transition": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "room": {
+     "type": "id",
+     "req": true
+    },
+    "spawn": {
+     "type": "id",
+     "req": true
+    },
+    "fade": {
+     "type": "number"
+    },
+    "then": {
+     "type": "effects"
+    },
+    "fade_in": {
+     "type": "number"
+    },
+    "settle": {
+     "type": "number"
+    }
+   },
+   "doc": "End the cinematic and move to another room of the level: fade out (fade s), go, fade in (fade_in s, default fade), wait settle s, then effects. Runs after the cinematic's end effects."
+  },
+  "music": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "any",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Music cue (null stops). Logged: the engine has no audio bus yet."
+  },
+  "ambience": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "any",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Ambience loop (null stops). Logged only."
+  },
+  "sfx": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    }
+   },
+   "doc": "One-shot sound. Logged only."
+  },
+  "volume": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "channel": {
+     "type": "string",
+     "req": true
+    },
+    "value": {
+     "type": "number",
+     "req": true
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Channel volume. Logged only."
+  },
+  "effects": {
+   "category": "gameplay",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "effects",
+     "req": true
+    }
+   },
+   "doc": "Ordinary effects. Persistent ones are skipped in preview."
+  },
+  "walk_to": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: hero walks (with collision)."
+  },
+  "move_to": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Script: kinematic hero move."
+  },
+  "go": {
+   "category": "environment",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "room": {
+     "type": "id",
+     "req": true
+    },
+    "spawn": {
+     "type": "id",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: room change."
+  },
+  "say": {
+   "category": "dialogue",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script: run a dialogue and wait until it closes."
+  },
+  "bark": {
+   "category": "dialogue",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "speaker": {
+     "type": "id",
+     "req": true
+    },
+    "text": {
+     "type": "string",
+     "req": true
+    }
+   },
+   "doc": "Script: bark and wait."
+  },
+  "paired_action": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "anim": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Script: paired action."
+  },
+  "camera_reveal": {
+   "category": "camera",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number",
+     "req": true
+    },
+    "rise_s": {
+     "type": "number"
+    },
+    "hold_s": {
+     "type": "number"
+    },
+    "return_s": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: camera reveal and return."
+  },
+  "prop_move": {
+   "category": "environment",
+   "runner": [
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script: move a prop."
+  },
+  "hide_hero": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Script: hide the hero while a composite shows them."
+  },
+  "hide_below": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any"
+    }
+   },
+   "doc": "Script: mask the hero below a prop rim."
+  },
+  "coast_stop": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "brake": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: board rolls to a halt."
+  },
+  "play": {
+   "category": "flow",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "cinematic": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script/event: play a cinematic and continue when it ends (completed or aborted)."
+  },
+  "event": {
+   "category": "flow",
+   "runner": [
+    "script",
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Fire another event (its conditions and repeat rules apply)."
+  },
+  "sync": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "compiled": true,
+   "params": {
+    "_": {
+     "type": "any"
+    }
+   },
+   "doc": "Timeline synchronization point: every track finishes what it started before the sync, then clips after it start (offsets measured from the sync). Emits no step."
+  }
+ },
+ "effects": {
+  "set_flag": {
+   "persistent": true
+  },
+  "clear_flag": {
+   "persistent": true
+  },
+  "give_item": {
+   "persistent": true
+  },
+  "take_item": {
+   "persistent": true
+  },
+  "add_marks": {
+   "persistent": true
+  },
+  "transfer_marks": {
+   "persistent": true
+  },
+  "sanity": {
+   "persistent": true
+  },
+  "checkpoint": {
+   "persistent": true
+  },
+  "start_encounter": {
+   "persistent": true
+  },
+  "end_level": {
+   "persistent": true
+  },
+  "objective": {
+   "persistent": true
+  },
+  "unlock_exit": {
+   "persistent": true,
+   "support": "no_backend"
+  },
+  "appearance": {
+   "persistent": true
+  },
+  "expression": {
+   "persistent": true
+  },
+  "event": {
+   "persistent": true
+  },
+  "cancel_event": {
+   "persistent": false
+  },
+  "script": {
+   "persistent": false
+  },
+  "cinematic": {
+   "persistent": false
+  },
+  "start_dialogue": {
+   "persistent": false
+  },
+  "bark": {
+   "persistent": false
+  },
+  "anim": {
+   "persistent": false
+  },
+  "npc_anim": {
+   "persistent": false
+  },
+  "board": {
+   "persistent": false
+  },
+  "todo": {
+   "persistent": false
+  },
+  "perception": {
+   "persistent": false
+  },
+  "perception_clear": {
+   "persistent": false
+  },
+  "intrusion": {
+   "persistent": false
+  },
+  "fade": {
+   "persistent": false
+  },
+  "background_speed": {
+   "persistent": false
+  },
+  "closeup": {
+   "persistent": false
+  },
+  "hero_place": {
+   "persistent": false
+  },
+  "phone": {
+   "persistent": false
+  },
+  "prop_anim": {
+   "persistent": false
+  },
+  "sparks": {
+   "persistent": false
+  },
+  "prefetch_appearance": {
+   "persistent": false
+  },
+  "action": {
+   "persistent": false
+  },
+  "stop_action": {
+   "persistent": false
+  },
+  "attach": {
+   "persistent": false
+  },
+  "detach": {
+   "persistent": false
+  },
+  "paired_action": {
+   "persistent": false
+  },
+  "end_paired_action": {
+   "persistent": false
+  }
+ },
+ "conditions": [
+  "flag",
+  "not_flag",
+  "has_item",
+  "not_item",
+  "inventory_empty",
+  "marks_gte",
+  "marks_lt",
+  "sanity_lte",
+  "in_party",
+  "all",
+  "any",
+  "not"
+ ],
+ "triggers": {
+  "level_start": {
+   "keys": [],
+   "doc": "The level begins (new game, hand-over or load)."
+  },
+  "room_enter": {
+   "keys": [
+    "room"
+   ],
+   "doc": "The hero enters a room."
+  },
+  "area": {
+   "keys": [
+    "room",
+    "area"
+   ],
+   "doc": "The hero walks into an area {x, y, w, h} of a room (edge-triggered)."
+  },
+  "npc": {
+   "keys": [
+    "npc"
+   ],
+   "doc": "The player talks to an NPC. consume: true replaces its dialogue/cinematic."
+  },
+  "dialogue_node": {
+   "keys": [
+    "dialogue",
+    "node"
+   ],
+   "doc": "A dialogue node is entered."
+  },
+  "dialogue_choice": {
+   "keys": [],
+   "doc": "Put {\"event\": id} in the choice's effects (choices already carry effects)."
+  },
+  "flag": {
+   "keys": [
+    "flag"
+   ],
+   "doc": "A flag is set (or cleared with clear: true): quest progression."
+  },
+  "objective": {
+   "keys": [],
+   "doc": "The objective text changes."
+  },
+  "item": {
+   "keys": [
+    "item"
+   ],
+   "doc": "An item is acquired."
+  },
+  "encounter_clear": {
+   "keys": [
+    "room"
+   ],
+   "doc": "An encounter is cleared."
+  },
+  "utility": {
+   "keys": [
+    "utility"
+   ],
+   "doc": "An exploration ability (utility) is used successfully."
+  },
+  "interact": {
+   "keys": [],
+   "doc": "Put {\"event\": id} in an interact trigger's effects."
+  },
+  "cinematic_end": {
+   "keys": [
+    "cinematic"
+   ],
+   "doc": "A cinematic completes (or is skipped); never on abort."
+  },
+  "event_end": {
+   "keys": [
+    "event"
+   ],
+   "doc": "Another event completes."
+  },
+  "manual": {
+   "keys": [],
+   "doc": "Only an {\"event\": id} effect or step fires it."
+  }
+ },
+ "track_kinds": {
+  "actor": {
+   "categories": [
+    "actor"
+   ],
+   "doc": "One actor's clips (moves, poses, actions, appearance, attachments)."
+  },
+  "paired": {
+   "categories": [
+    "actor"
+   ],
+   "steps": [
+    "paired",
+    "end_paired"
+   ],
+   "doc": "Paired actions."
+  },
+  "camera": {
+   "categories": [
+    "camera"
+   ],
+   "doc": "Shots, focus, follow, shake. One camera track per cinematic."
+  },
+  "dialogue": {
+   "categories": [
+    "dialogue"
+   ],
+   "doc": "Dialogue clips are sync points: the timeline waits for the player."
+  },
+  "portraits": {
+   "categories": [
+    "dialogue",
+    "actor"
+   ],
+   "steps": [
+    "portraits",
+    "expression"
+   ],
+   "doc": "Portrait visibility and default expressions."
+  },
+  "props": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "prop",
+    "prop_frame",
+    "attach",
+    "detach"
+   ],
+   "doc": "Props."
+  },
+  "lighting": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "light",
+    "ambient",
+    "fog"
+   ],
+   "doc": "Lights, ambient, fog."
+  },
+  "environment": {
+   "categories": [
+    "environment"
+   ],
+   "doc": "Perception, intrusions, fades, letterbox."
+  },
+  "audio": {
+   "categories": [
+    "audio"
+   ],
+   "doc": "Music, ambience, sound effects (logged until the engine has audio)."
+  },
+  "transitions": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "fade",
+    "transition"
+   ],
+   "doc": "Fades and room transitions."
+  },
+  "gameplay": {
+   "categories": [
+    "gameplay",
+    "flow"
+   ],
+   "doc": "Effects and event calls."
+  }
+ }
+}

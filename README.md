@@ -51,8 +51,10 @@ them; every one takes `--json`. Details: `design/infrastructure/production_pipel
 ./shadows handoff validate FILE     # AI handoff / completion manifests (design/infrastructure/handoffs.md)
 ./shadows review                    # consolidated development report (build/reports/dev_report.md)
 ./shadows audit storage             # read-only storage audit;  ./shadows clean  lists reproducible artifacts (dry run)
-./shadows studio                    # room editor (Animation Workbench tab: costumes, animations, portraits, paired actions)
+./shadows studio                    # room editor (Animation Workbench and Cinematic Director tabs)
 ./shadows characters report         # costume / animation / portrait coverage and art still needed (build/reports/character_coverage.md)
+./shadows cinematics report         # cinematic / event findings, assets, memory (build/reports/cinematic_coverage.md)
+./shadows cinematics context ID     # AI context package for one cinematic;  cinematics patch check|apply FILE;  cinematics handoff ID TASK
 ```
 The standalone scripts still work:
 ```

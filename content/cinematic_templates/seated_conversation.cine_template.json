@@ -1,0 +1,63 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "seated_conversation",
+ "title": "Seated conversation (paired sit_together, two-shot, dialogue)",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "a": {
+   "type": "actor",
+   "req": true
+  },
+  "b": {
+   "type": "actor",
+   "req": true
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 3
+  },
+  "node": {
+   "type": "node",
+   "req": false,
+   "default": null
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "paired": {
+     "id": "sit_together",
+     "actors": {
+      "left": "${a}",
+      "right": "${b}"
+     }
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "${a}",
+      "${b}"
+     ],
+     "zoom": "${zoom}",
+     "frame_y": 0.38,
+     "move": 0.6,
+     "wait": true
+    }
+   },
+   {
+    "dialogue": {
+     "node": "${node}"
+    }
+   },
+   {
+    "end_paired": true
+   }
+  ],
+  "auto_dialogue": false
+ }
+}

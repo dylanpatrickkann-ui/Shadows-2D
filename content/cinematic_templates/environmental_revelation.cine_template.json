@@ -1,0 +1,71 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "environmental_revelation",
+ "title": "Environmental revelation: slow camera move, perception cue, hold, return",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "x": {
+   "type": "number",
+   "req": true
+  },
+  "y": {
+   "type": "number",
+   "req": true
+  },
+  "h": {
+   "type": "number",
+   "req": false,
+   "default": 60
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 1
+  },
+  "move": {
+   "type": "number",
+   "req": false,
+   "default": 3
+  },
+  "cue": {
+   "type": "string",
+   "req": true
+  },
+  "hold": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "shot": {
+     "x": "${x}",
+     "y": "${y}",
+     "h": "${h}",
+     "zoom": "${zoom}",
+     "move": "${move}",
+     "wait": true
+    }
+   },
+   {
+    "perception": {
+     "cue": "${cue}"
+    }
+   },
+   {
+    "hold": "${hold}"
+   },
+   {
+    "restore_camera": {
+     "move": 1.5,
+     "wait": true
+    }
+   }
+  ]
+ }
+}

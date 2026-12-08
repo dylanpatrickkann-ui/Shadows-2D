@@ -49,123 +49,192 @@
    ]
   }
  },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "quiet_hangover"
-   }
-  },
-  {
-   "shot": {
-    "x": 142,
-    "y": 190,
-    "h": 40,
-    "zoom": 2
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "shot": {
-    "x": 95,
-    "y": 191,
-    "h": 26,
-    "zoom": 3,
-    "move": 2.2,
-    "ease": "smooth",
-    "wait": true
-   }
-  },
-  {
-   "hold": 1.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "chuck_explains"
-   }
-  },
-  {
-   "hold": 2.6
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "evan_headache"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "evan_responds"
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "evan_withdraws"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "shared_silence"
-   }
-  },
-  {
-   "hold": 1.6
-  },
-  {
-   "shot": {
-    "x": 142,
-    "y": 190,
-    "h": 40,
-    "zoom": 2,
-    "move": 2.0,
-    "wait": true
-   }
-  },
-  {
-   "effects": [
-    {
-     "background_speed": {
-      "target": 0,
-      "duration": 3.0
+ "timeline": {
+  "_notes": "Phase 5 migration: the approved fixed-duration sequence as tracks (same shots, poses, holds and timings). Visual sequence only: no player input.",
+  "tracks": [
+   {
+    "id": "env",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "bars_in",
+      "at": 0,
+      "step": {
+       "letterbox": true
+      }
      }
-    }
-   ]
-  },
-  {
-   "hold": 3.0
-  },
-  {
-   "effects": [
-    {
-     "prop_anim": {
-      "id": "carriage_door",
-      "anim": "open"
+    ]
+   },
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "wide",
+      "at": 0,
+      "dur": 2.4,
+      "step": {
+       "shot": {
+        "x": 142,
+        "y": 190,
+        "h": 40,
+        "zoom": 2
+       }
+      }
+     },
+     {
+      "id": "push_in",
+      "at": 2.4,
+      "dur": 2.2,
+      "step": {
+       "shot": {
+        "x": 95,
+        "y": 191,
+        "h": 26,
+        "zoom": 3,
+        "move": 2.2,
+        "ease": "smooth",
+        "wait": true
+       }
+      }
+     },
+     {
+      "id": "pull_out",
+      "at": 16.8,
+      "dur": 2.0,
+      "step": {
+       "shot": {
+        "x": 142,
+        "y": 190,
+        "h": 40,
+        "zoom": 2,
+        "move": 2.0,
+        "wait": true
+       }
+      }
      }
-    }
-   ]
-  },
-  {
-   "hold": 1.4
+    ]
+   },
+   {
+    "id": "pair",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "p_quiet",
+      "at": 0,
+      "dur": 5.8,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "quiet_hangover"
+       }
+      }
+     },
+     {
+      "id": "p_explains",
+      "at": 5.8,
+      "dur": 2.6,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "chuck_explains"
+       }
+      }
+     },
+     {
+      "id": "p_headache",
+      "at": 8.4,
+      "dur": 2.2,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "evan_headache"
+       }
+      }
+     },
+     {
+      "id": "p_responds",
+      "at": 10.6,
+      "dur": 2.4,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "evan_responds"
+       }
+      }
+     },
+     {
+      "id": "p_withdraws",
+      "at": 13.0,
+      "dur": 2.2,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "evan_withdraws"
+       }
+      }
+     },
+     {
+      "id": "p_silence",
+      "at": 15.2,
+      "dur": 8.0,
+      "step": {
+       "pose": {
+        "actor": "pair",
+        "pose": "shared_silence"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "world",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "train_slows",
+      "at": 18.8,
+      "dur": 3.0,
+      "step": {
+       "effects": [
+        {
+         "background_speed": {
+          "target": 0,
+          "duration": 3.0
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "door_opens",
+      "at": 21.8,
+      "step": {
+       "effects": [
+        {
+         "prop_anim": {
+          "id": "carriage_door",
+          "anim": "open"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "tail",
+      "at": 21.8,
+      "step": {
+       "hold": 1.4
+      }
+     }
+    ]
+   }
+  ],
+  "markers": {
+   "push_in": 2.4,
+   "arrival": 18.8
   }
- ],
+ },
  "outro": [],
  "end": [
   {

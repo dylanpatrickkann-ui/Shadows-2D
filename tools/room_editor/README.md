@@ -120,6 +120,22 @@ selected props are included.
   named values change. If the room changed since the export, the patch applies only when its `expect` values still
   match; otherwise it is rejected and nothing changes. Command line: `python tools/room_patch.py check|apply <patch>`.
 
+## Cinematic Director (Director tab)
+
+Authors cinematics as timelines and previews them with the engine's own cinematic runtime in the stage. Rules and
+formats: `design/rules/cinematics.md` ("Event scripting and timelines"). Pick a cinematic: the Studio opens its level and
+room. Tracks (camera, actors, dialogue, lighting, ...) hold clips; drag a clip to move it (0.05 s snap), drag its right
+edge to change its length, Ctrl+wheel zooms, wheel scrolls, double-click the ruler for a timeline marker. The inspector's
+fields come from the vocabulary (`engine/shared/cine_vocabulary.json`); dialogue clips show their nodes, lines and
+choices; action clips open in the Animation Workbench. ▶ plays a preview (dialogue waits for you, or autoplays),
+⏭ steps one frame, clicking the ruler scrubs (restart + deterministic simulation). Preview never applies persistent
+effects or the outcome: the skipped effects are listed. The staging overlay draws markers (drag them in the room),
+movement paths, camera framing per shot and draw order. Ctrl+Z / Ctrl+Shift+Z undo and redo, Ctrl+C / Ctrl+V copy
+clips. Save validates through `tools/cinefx.py` and writes atomically; a file changed on disk is a conflict. "Export AI
+context" downloads the package ChatGPT needs; "Import patch" previews a `shadows2d.cinematic_patch/1` and applies it as
+one undo step (a stale revision is rejected). Steps-format cinematics open as JSON and can be converted to a timeline.
+Test: `python tools/room_editor/test_director_e2e.py`.
+
 ## Undo, saving, playtest
 
 - **Undo / redo**: Ctrl+Z, Ctrl+Shift+Z (or Ctrl+Y). One drag (also a group drag), one arrange command, one paste, one

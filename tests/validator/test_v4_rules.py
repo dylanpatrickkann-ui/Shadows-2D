@@ -118,6 +118,9 @@ def main():
         base = Path(td) / "repo"
         for sub in ("tools", "content"):
             shutil.copytree(ROOT / sub, base / sub)
+        # the cinematic vocabulary (tools/cinefx.py, called by validate.py) and the engine code it checks flags against
+        shutil.copytree(ROOT / "engine/shared", base / "engine/shared")
+        shutil.copy2(ROOT / "engine/prototype/index.code.html", (base / "engine/prototype").mkdir(parents=True) or base / "engine/prototype/index.code.html")
         # validate.py also reads atlas metadata (frame keys), art registries and checks that painted room images exist:
         # copy the JSON it reads, and symlink the art (read-only here, never mutated) instead of copying ~1 GB of images
         for f in list((ROOT / "art").glob("*.json")) + list((ROOT / "art" / "atlases").rglob("*.json")):

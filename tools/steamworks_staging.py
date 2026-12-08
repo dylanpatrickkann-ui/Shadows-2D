@@ -144,27 +144,23 @@ def write_cinematics(root):
               "_notes": "Evan (hungover) and Chuck (engaged) on the Skyrail. Six approved seated key poses. " + NOTE,
               "actors": {"pair": {"ref": "npc", "npc": "evan_chuck_seated"}},
               "poses": {n: pose(T, [n]) for n in ["quiet_hangover", "chuck_explains", "evan_headache", "evan_responds", "evan_withdraws", "shared_silence"]},
-              "intro": [{"letterbox": True}, {"pose": {"actor": "pair", "pose": "quiet_hangover"}},
-                        {"shot": {"x": 142, "y": 190, "h": 40, "zoom": 2}}, {"hold": 2.4},
-                        {"shot": {"x": 95, "y": 191, "h": 26, "zoom": 3, "move": 2.2, "ease": "smooth", "wait": True}}, {"hold": 1.2},
-                        {"pose": {"actor": "pair", "pose": "chuck_explains"}}, {"hold": 2.6},
-                        {"pose": {"actor": "pair", "pose": "evan_headache"}}, {"hold": 2.2},
-                        {"pose": {"actor": "pair", "pose": "evan_responds"}}, {"hold": 2.4},
-                        {"pose": {"actor": "pair", "pose": "evan_withdraws"}}, {"hold": 2.2},
-                        {"pose": {"actor": "pair", "pose": "shared_silence"}}, {"hold": 1.6},
-                        {"shot": {"x": 142, "y": 190, "h": 40, "zoom": 2, "move": 2.0, "wait": True}},
-                        {"effects": [{"background_speed": {"target": 0, "duration": 3.0}}]}, {"hold": 3.0},
-                        {"effects": [{"prop_anim": {"id": "carriage_door", "anim": "open"}}]}, {"hold": 1.4}],
+              # Phase 5: the approved fixed-duration sequence as tracks (same shots, poses, holds and timings; tools/cinefx.py compiles it)
+              "timeline": {"_notes": "Phase 5 migration: the approved fixed-duration sequence as tracks (same shots, poses, holds and timings). Visual sequence only: no player input.",
+                           "tracks": [
+                  {"id": "env", "kind": "environment", "clips": [{"id": "bars_in", "at": 0, "step": {"letterbox": True}}]},
+                  {"id": "camera", "kind": "camera", "clips": [{"id": "wide", "at": 0, "dur": 2.4, "step": {"shot": {"x": 142, "y": 190, "h": 40, "zoom": 2}}}, {"id": "push_in", "at": 2.4, "dur": 2.2, "step": {"shot": {"x": 95, "y": 191, "h": 26, "zoom": 3, "move": 2.2, "ease": "smooth", "wait": True}}}, {"id": "pull_out", "at": 16.8, "dur": 2.0, "step": {"shot": {"x": 142, "y": 190, "h": 40, "zoom": 2, "move": 2.0, "wait": True}}}]},
+                  {"id": "pair", "kind": "actor", "clips": [{"id": "p_quiet", "at": 0, "dur": 5.8, "step": {"pose": {"actor": "pair", "pose": "quiet_hangover"}}}, {"id": "p_explains", "at": 5.8, "dur": 2.6, "step": {"pose": {"actor": "pair", "pose": "chuck_explains"}}}, {"id": "p_headache", "at": 8.4, "dur": 2.2, "step": {"pose": {"actor": "pair", "pose": "evan_headache"}}}, {"id": "p_responds", "at": 10.6, "dur": 2.4, "step": {"pose": {"actor": "pair", "pose": "evan_responds"}}}, {"id": "p_withdraws", "at": 13.0, "dur": 2.2, "step": {"pose": {"actor": "pair", "pose": "evan_withdraws"}}}, {"id": "p_silence", "at": 15.2, "dur": 8.0, "step": {"pose": {"actor": "pair", "pose": "shared_silence"}}}]},
+                  {"id": "world", "kind": "gameplay", "clips": [{"id": "train_slows", "at": 18.8, "dur": 3.0, "step": {"effects": [{"background_speed": {"target": 0, "duration": 3.0}}]}}, {"id": "door_opens", "at": 21.8, "step": {"effects": [{"prop_anim": {"id": "carriage_door", "anim": "open"}}]}}, {"id": "tail", "at": 21.8, "step": {"hold": 1.4}}]}],
+                           "markers": {"push_in": 2.4, "arrival": 18.8}},
               "outro": [], "end": [{"set_flag": "stw_skyrail_seen"}, go_next("steamworks_station")]})
     W = "pair_stw_walk"
     C.append({"format": "shadows2d.cinematic/1", "id": "steamworks_station", "title": "Steamworks station", "room": "steamworks_station", "portraits": False,
               "_notes": "Wide establishing shot: reliefs and flag; the pair crosses from the platform to the turnstiles. " + NOTE,
               "actors": {"pair": {"ref": "npc", "npc": "evan_chuck"}}, "poses": {"walk": pose(W, WALK, fps=5), "stand": pose(W, ["walk2"])},
-              "intro": [{"letterbox": True}, {"pose": {"actor": "pair", "pose": "walk"}}, {"face": {"actor": "pair", "dir": "left"}},
-                        {"shot": {"x": 320, "y": 300, "h": 120, "zoom": 1}},
-                        {"move": {"actor": "pair", "x": 330, "y": 326, "t": 9.0}},
-                        {"pose": {"actor": "pair", "pose": "stand"}}, {"hold": .8}],
-              "outro": [], "end": [{"set_flag": "stw_station_seen"}, go_next("steamworks_entrance")]})
+              # Phase 5: the approved intro is the approach_and_hold template (content/cinematic_templates/) with these parameters
+              "template": "approach_and_hold", "params": {"actor": "pair", "walk_pose": "walk", "stand_pose": "stand", "face": "left", "shot_x": 320, "shot_y": 300, "shot_h": 120, "zoom": 1, "to_x": 330, "to_y": 326, "t": 9.0, "hold": 0.8},
+              "outro": [], "end": [{"set_flag": "stw_station_seen"}, go_next("steamworks_entrance")],
+              "_template_note": "Phase 5 migration: the approved intro is the approach_and_hold template with these parameters (identical steps); end effects stay here."})
     C.append({"format": "shadows2d.cinematic/1", "id": "steamworks_entrance", "title": "Steamworks entrance", "room": "steamworks_entrance", "portraits": False,
               "_notes": "Paired walk to the gate, then a slow push in on the industrial hall. " + NOTE,
               "actors": {"pair": {"ref": "npc", "npc": "evan_chuck"}}, "poses": {"walk": pose(W, WALK, fps=5), "stand": pose(W, ["walk2"])},

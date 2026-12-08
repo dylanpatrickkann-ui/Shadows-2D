@@ -1,0 +1,449 @@
+{
+ "format": "shadows2d.cinematic_coverage/1",
+ "vocabulary": "engine/shared/cine_vocabulary.json",
+ "counts": {"cinematics": 21, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 4},
+ "by_code": {
+  "missing_actor": [],
+  "missing_appearance": [],
+  "missing_animation": [],
+  "missing_portrait": [],
+  "unsupported_action": [],
+  "invalid_attachment": [],
+  "invalid_attachment_anchor": [],
+  "invalid_camera_target": [],
+  "unresolved_dialogue_reference": [],
+  "invalid_room_transition": [],
+  "unreachable_branch": [],
+  "conflicting_actor_ownership": [],
+  "conflicting_camera_tracks": [],
+  "unbounded_wait": [],
+  "missing_completion_behavior": [
+   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
+  ],
+  "possible_duplicate_persistent_effect": [
+   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true}
+  ],
+  "asset_requires_preload": []
+ },
+ "findings": [
+  {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
+ ],
+ "cinematics": {
+  "cine_op_alarm": {
+   "level": "opening",
+   "room": "op_alarm",
+   "file": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["hero"],
+   "steps": {"effects": 2, "hold": 3, "letterbox": 1, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 2
+  },
+  "cine_op_elysium": {
+   "level": "opening",
+   "room": "op_elysium",
+   "file": "content/levels/opening/cinematics/cine_op_elysium.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_narr_elysium",
+   "actors": ["hero"],
+   "steps": {"hold": 1, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_emerges": {
+   "level": "opening",
+   "room": "op_emerges",
+   "file": "content/levels/opening/cinematics/cine_op_emerges.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_emerges",
+   "actors": ["hero"],
+   "steps": {"hold": 2, "letterbox": 1, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_evening": {
+   "level": "opening",
+   "room": "op_evening",
+   "file": "content/levels/opening/cinematics/cine_op_evening.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_evening",
+   "actors": ["hero"],
+   "steps": {"hold": 1, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_fall": {
+   "level": "opening",
+   "room": "op_fall",
+   "file": "content/levels/opening/cinematics/cine_op_fall.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_narr_fall",
+   "actors": ["hero"],
+   "steps": {"hold": 1, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_hall": {
+   "level": "opening",
+   "room": "op_hall",
+   "file": "content/levels/opening/cinematics/cine_op_hall.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_narr_hall",
+   "actors": ["hero"],
+   "steps": {"hold": 1, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_haven": {
+   "level": "opening",
+   "room": "op_haven",
+   "file": "content/levels/opening/cinematics/cine_op_haven.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_narr_haven",
+   "actors": ["hero"],
+   "steps": {"hold": 2, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_phone": {
+   "level": "opening",
+   "room": "op_phone",
+   "file": "content/levels/opening/cinematics/cine_op_phone.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["hero"],
+   "steps": {"effects": 1, "hold": 1, "letterbox": 1, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_project": {
+   "level": "opening",
+   "room": "op_project",
+   "file": "content/levels/opening/cinematics/cine_op_project.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_narr_project",
+   "actors": ["hero"],
+   "steps": {"effects": 4, "hold": 3, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 1
+  },
+  "cine_op_skatepark": {
+   "level": "opening",
+   "room": "op_skatepark",
+   "file": "content/levels/opening/cinematics/cine_op_skatepark.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_skatepark",
+   "actors": ["hero"],
+   "steps": {"hold": 1, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_sunset": {
+   "level": "opening",
+   "room": "op_sunset",
+   "file": "content/levels/opening/cinematics/cine_op_sunset.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_sunset",
+   "actors": ["hero"],
+   "steps": {"hold": 3, "letterbox": 1, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_waiting": {
+   "level": "opening",
+   "room": "op_waiting",
+   "file": "content/levels/opening/cinematics/cine_op_waiting.cinematic.json",
+   "format": "steps",
+   "dialogue": "op_waiting",
+   "actors": ["hero"],
+   "steps": {"hold": 2, "letterbox": 1, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_op_walk": {
+   "level": "opening",
+   "room": "op_walk",
+   "file": "content/levels/opening/cinematics/cine_op_walk.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["hero"],
+   "steps": {"hold": 2, "letterbox": 1, "shot": 2},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "diner_booth_plate": {
+   "level": "level2_breakfast",
+   "room": "diner",
+   "file": "content/levels/level2_breakfast/cinematics/diner_booth_plate.cinematic.json",
+   "format": "steps",
+   "dialogue": "diner_sunday_breakfast",
+   "actors": ["chuck", "evan"],
+   "steps": {"end": 1, "hold": 2, "portraits": 1, "pose": 2, "shot": 1},
+   "assets": {"pose_atlases": ["chuck_diner"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 4.8,
+   "errors": 0,
+   "warnings": 0
+  },
+  "prologue_rooftop_sit": {
+   "level": "prologue_party",
+   "room": "2,-1",
+   "file": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json",
+   "format": "timeline",
+   "dialogue": "prologue_rooftop_evan",
+   "actors": ["alex", "evan"],
+   "steps": {"hold": 8, "letterbox": 1, "marker": 1, "move": 1, "parallel": 2, "portraits": 2, "pose": 5, "shot": 4, "wait": 2, "walk": 1},
+   "assets": {"pose_atlases": ["rooftop_cine"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.4,
+   "errors": 0,
+   "warnings": 1
+  },
+  "steamworks_balcony": {
+   "level": "level1_errand",
+   "room": "steamworks_balcony",
+   "file": "content/levels/level1_errand/cinematics/steamworks_balcony.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["pair", "rear"],
+   "steps": {"effects": 4, "hold": 20, "letterbox": 1, "pose": 18, "shot": 4},
+   "assets": {"pose_atlases": ["pair_stw_rear", "pair_stw_talk_a", "pair_stw_talk_b"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "steamworks_entrance": {
+   "level": "level1_errand",
+   "room": "steamworks_entrance",
+   "file": "content/levels/level1_errand/cinematics/steamworks_entrance.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["pair"],
+   "steps": {"hold": 1, "letterbox": 1, "move": 2, "pose": 3, "shot": 2},
+   "assets": {"pose_atlases": ["pair_stw_walk"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "steamworks_hallway": {
+   "level": "level1_errand",
+   "room": "steamworks_hallway",
+   "file": "content/levels/level1_errand/cinematics/steamworks_hallway.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["pair"],
+   "steps": {"hold": 1, "letterbox": 1, "move": 1, "pose": 2, "shot": 2},
+   "assets": {"pose_atlases": ["pair_stw_walk"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "steamworks_skyrail": {
+   "level": "level1_errand",
+   "room": "steamworks_train",
+   "file": "content/levels/level1_errand/cinematics/steamworks_skyrail.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["pair"],
+   "steps": {"effects": 2, "hold": 1, "letterbox": 1, "marker": 2, "parallel": 1, "pose": 6, "shot": 3, "wait": 11},
+   "assets": {"pose_atlases": ["pair_evan_chuck_train"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "steamworks_station": {
+   "level": "level1_errand",
+   "room": "steamworks_station",
+   "file": "content/levels/level1_errand/cinematics/steamworks_station.cinematic.json",
+   "format": "template",
+   "dialogue": null,
+   "actors": ["pair"],
+   "steps": {"face": 1, "hold": 1, "letterbox": 1, "move": 1, "pose": 2, "shot": 1},
+   "assets": {"pose_atlases": ["pair_stw_walk"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "sunday_breakfast": {
+   "level": "level1_errand",
+   "room": "diner",
+   "file": "content/levels/level1_errand/cinematics/sunday_breakfast.cinematic.json",
+   "format": "steps",
+   "dialogue": "diner_sunday_breakfast",
+   "actors": [],
+   "steps": {"effects": 1, "hold": 2, "prop_frame": 8, "shot": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  }
+ },
+ "events": {},
+ "templates": {
+  "approach_and_hold": {
+   "title": "Character enters a room and approaches a spot",
+   "params": {
+    "actor": {"type": "actor", "req": true},
+    "walk_pose": {"type": "pose", "req": true},
+    "stand_pose": {"type": "pose", "req": true},
+    "face": {"type": "string", "req": false, "default": "right"},
+    "shot_x": {"type": "number", "req": true},
+    "shot_y": {"type": "number", "req": true},
+    "shot_h": {"type": "number", "req": false, "default": 120},
+    "zoom": {"type": "number", "req": false, "default": 1},
+    "to_x": {"type": "number", "req": true},
+    "to_y": {"type": "number", "req": true},
+    "t": {"type": "number", "req": true, "doc": "seconds of the approach"},
+    "hold": {"type": "number", "req": false, "default": 0.8}
+   }
+  },
+  "approach_conversation": {
+   "title": "Approach-triggered conversation: walk up, face, talk",
+   "params": {
+    "hero": {"type": "actor", "req": true},
+    "other": {"type": "actor", "req": true},
+    "to_x": {"type": "number", "req": true},
+    "to_y": {"type": "number", "req": true},
+    "node": {"type": "node", "req": false, "default": null},
+    "zoom": {"type": "number", "req": false, "default": 2}
+   }
+  },
+  "change_clothing": {
+   "title": "Character changes clothing (fade, costume, fade back)",
+   "params": {
+    "actor": {"type": "actor", "req": true},
+    "costume": {"type": "costume", "req": true},
+    "persist": {"type": "bool", "req": false, "doc": "true commits the costume (saved appearance)", "default": false}
+   }
+  },
+  "character_awakens": {
+   "title": "Character awakens and stands",
+   "params": {"actor": {"type": "actor", "req": true}, "zoom": {"type": "number", "req": false, "default": 2}}
+  },
+  "character_collapses": {
+   "title": "Character collapses",
+   "params": {
+    "actor": {"type": "actor", "req": true},
+    "zoom": {"type": "number", "req": false, "default": 2},
+    "shake": {"type": "number", "req": false, "default": 2}
+   }
+  },
+  "conversation_alternating": {
+   "title": "Conversation with camera focus alternating on the active speaker",
+   "params": {
+    "a": {"type": "actor", "req": true},
+    "a_character": {"type": "string", "req": true, "doc": "speaker character id of actor a"},
+    "b": {"type": "actor", "req": true},
+    "b_character": {"type": "string", "req": true},
+    "node": {"type": "node", "req": false, "default": null},
+    "zoom": {"type": "number", "req": false, "default": 3},
+    "move": {"type": "number", "req": false, "default": 0.4}
+   }
+  },
+  "encounter_conclusion": {
+   "title": "Encounter conclusion: settle on the hero, letterbox out",
+   "params": {
+    "hero": {"type": "actor", "req": true},
+    "zoom": {"type": "number", "req": false, "default": 2},
+    "hold": {"type": "number", "req": false, "default": 1}
+   }
+  },
+  "encounter_introduction": {
+   "title": "Encounter introduction: frame the threat, shake, return control",
+   "params": {
+    "x": {"type": "number", "req": true},
+    "y": {"type": "number", "req": true},
+    "h": {"type": "number", "req": false, "default": 40},
+    "zoom": {"type": "number", "req": false, "default": 1},
+    "hold": {"type": "number", "req": false, "default": 1.2}
+   }
+  },
+  "environmental_revelation": {
+   "title": "Environmental revelation: slow camera move, perception cue, hold, return",
+   "params": {
+    "x": {"type": "number", "req": true},
+    "y": {"type": "number", "req": true},
+    "h": {"type": "number", "req": false, "default": 60},
+    "zoom": {"type": "number", "req": false, "default": 1},
+    "move": {"type": "number", "req": false, "default": 3},
+    "cue": {"type": "string", "req": true},
+    "hold": {"type": "number", "req": false, "default": 2}
+   }
+  },
+  "examine_object_scene": {
+   "title": "Character examines an object",
+   "params": {
+    "actor": {"type": "actor", "req": true},
+    "to_x": {"type": "number", "req": true},
+    "to_y": {"type": "number", "req": true},
+    "face": {"type": "string", "req": false, "default": "right"},
+    "zoom": {"type": "number", "req": false, "default": 2},
+    "hold": {"type": "number", "req": false, "default": 0.6}
+   }
+  },
+  "fade_room_transition": {
+   "title": "Fade and room transition",
+   "params": {
+    "room": {"type": "room", "req": true},
+    "spawn": {"type": "spawn", "req": true},
+    "fade": {"type": "number", "req": false, "default": 0.9},
+    "fade_in": {"type": "number", "req": false, "default": 1.0},
+    "settle": {"type": "number", "req": false, "default": 0.25}
+   }
+  },
+  "paired_support": {
+   "title": "Paired support action (one character supports another)",
+   "params": {
+    "supporter": {"type": "actor", "req": true},
+    "supported": {"type": "actor", "req": true},
+    "paired": {"type": "string", "req": false, "default": "evan_supports_alex"},
+    "to_x": {"type": "number", "req": true},
+    "to_y": {"type": "number", "req": true},
+    "t": {"type": "number", "req": false, "default": 3}
+   }
+  },
+  "receive_item": {
+   "title": "Character receives an item (the grant itself is the instance's end effect)",
+   "params": {"actor": {"type": "actor", "req": true}, "giver": {"type": "actor", "req": true}, "zoom": {"type": "number", "req": false, "default": 2}}
+  },
+  "seated_conversation": {
+   "title": "Seated conversation (paired sit_together, two-shot, dialogue)",
+   "params": {
+    "a": {"type": "actor", "req": true},
+    "b": {"type": "actor", "req": true},
+    "zoom": {"type": "number", "req": false, "default": 3},
+    "node": {"type": "node", "req": false, "default": null}
+   }
+  }
+ }
+}

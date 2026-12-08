@@ -51,6 +51,9 @@ TYPES = {  # suffix -> (type name, required fields)
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
     "presentation": ("presentation", ["id", "format", "profiles", "cues"]),
     "cinematic": ("cinematic", ["id", "format", "room", "actors"]),
+    "event": ("event", ["id", "format", "on"]),   # Phase 5 (tools/cinefx.py)
+    "cine_template": ("cine_template", ["id", "format", "params", "body"]),
+    "staging": ("staging", ["id", "format", "roles"]),
     "prefab": ("prefab", ["id", "format", "title", "objects"]),   # content/prefabs/ (room editor prefabs)
     # character & animation framework (design/rules/character-appearance.md; cross-file rules in tools/charfx.py)
     "costume": ("costume", ["id", "format", "character", "role", "sheet"]),
@@ -439,11 +442,7 @@ def cinematic_checks(docs):
                 if not isinstance(st, dict) or len(st) != 1:
                     continue
                 (k, v), = st.items()
-                if isinstance(v, dict):
-                    if "actor" in v and v["actor"] not in actors:
-                        errors.append(f"{where}: {label}: {k} names unknown actor {v['actor']!r}")
-                    if v.get("pose") and v["pose"] not in poses:
-                        errors.append(f"{where}: {label}: {k} names unknown pose {v['pose']!r}")
+                if isinstance(v, dict):   # unknown actors/poses (also in nested flow steps): tools/cinefx.py
                     if k == "walk" and actors.get(v.get("actor"), {}).get("ref") != "hero":
                         errors.append(f"{where}: {label}: walk is for the hero actor; use move for others")
                     if k == "shot" and v.get("zoom") and room_zoom is None:
@@ -823,7 +822,19 @@ def main():
     ce += fe
     cw += fw
     ce += ai_checks(docs)
-    ke, kw = cinematic_checks(docs)
+    # authoring cinematics (timelines, templates, staging, markers) are checked as the engine receives them
+    try:
+        import cinefx
+        cctx = cinefx.Ctx()
+        cdocs = [(rel, kind, cinefx.compile_cinematic(d, cctx, str(rel), [])[0] if kind == "cinematic" else d) for rel, kind, d in docs]
+    except Exception as e:   # pragma: no cover
+        cctx, cdocs = None, docs
+        errors.append(f"tools/cinefx.py: {e}")
+    ke, kw = cinematic_checks(cdocs)
+    if cctx is not None:
+        for f in cinefx.check_all(cctx):
+            line = f"{f['where']}: [{f['code']}] {f['msg']}" + (" (heuristic)" if f.get("heuristic") else "")
+            (ke if f["severity"] == "error" else kw).append(line)
     ce += ke
     cw += kw
     me, mw = motion_perception_checks(docs)

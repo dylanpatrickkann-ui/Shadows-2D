@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "receive_item",
+ "title": "Character receives an item (the grant itself is the instance's end effect)",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "actor": {
+   "type": "actor",
+   "req": true
+  },
+  "giver": {
+   "type": "actor",
+   "req": true
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "face": {
+     "actor": "${actor}",
+     "target": "${giver}"
+    }
+   },
+   {
+    "face": {
+     "actor": "${giver}",
+     "target": "${actor}"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "${actor}",
+      "${giver}"
+     ],
+     "zoom": "${zoom}",
+     "move": 0.4
+    }
+   },
+   {
+    "action": {
+     "actor": "${actor}",
+     "action": "pick_up",
+     "wait": true
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ]
+ }
+}

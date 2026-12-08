@@ -1,0 +1,105 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "approach_and_hold",
+ "title": "Character enters a room and approaches a spot",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "actor": {
+   "type": "actor",
+   "req": true
+  },
+  "walk_pose": {
+   "type": "pose",
+   "req": true
+  },
+  "stand_pose": {
+   "type": "pose",
+   "req": true
+  },
+  "face": {
+   "type": "string",
+   "req": false,
+   "default": "right"
+  },
+  "shot_x": {
+   "type": "number",
+   "req": true
+  },
+  "shot_y": {
+   "type": "number",
+   "req": true
+  },
+  "shot_h": {
+   "type": "number",
+   "req": false,
+   "default": 120
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 1
+  },
+  "to_x": {
+   "type": "number",
+   "req": true
+  },
+  "to_y": {
+   "type": "number",
+   "req": true
+  },
+  "t": {
+   "type": "number",
+   "req": true,
+   "doc": "seconds of the approach"
+  },
+  "hold": {
+   "type": "number",
+   "req": false,
+   "default": 0.8
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "pose": {
+     "actor": "${actor}",
+     "pose": "${walk_pose}"
+    }
+   },
+   {
+    "face": {
+     "actor": "${actor}",
+     "dir": "${face}"
+    }
+   },
+   {
+    "shot": {
+     "x": "${shot_x}",
+     "y": "${shot_y}",
+     "h": "${shot_h}",
+     "zoom": "${zoom}"
+    }
+   },
+   {
+    "move": {
+     "actor": "${actor}",
+     "x": "${to_x}",
+     "y": "${to_y}",
+     "t": "${t}"
+    }
+   },
+   {
+    "pose": {
+     "actor": "${actor}",
+     "pose": "${stand_pose}"
+    }
+   },
+   {
+    "hold": "${hold}"
+   }
+  ]
+ }
+}

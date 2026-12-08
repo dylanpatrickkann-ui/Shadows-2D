@@ -23,6 +23,7 @@
     clean [--dry-run|--apply]          remove reproducible generated artifacts (dry run by default)
     studio [--port N]                  launch the room editor / studio (Animation Workbench tab included)
     characters report|check|resolve    costume / animation / portrait / action coverage and art needed (tools/charfx.py)
+    cinematics check|report|compile|context|patch   cinematic / event validation, coverage, compile, AI context, patches (tools/cinefx.py)
 
 Every command accepts --json (machine-readable output on stdout) and prints its run time. Commands that change files
 support --dry-run. The standalone scripts keep working unchanged; this is a thin, documented front end.
@@ -135,13 +136,15 @@ SUITES = [  # name, command, quick?
     ("ai context", [PY, "tests/ai_context/test_build_ai_context.py"], True),
     ("editor server", [PY, "-m", "unittest", "discover", "-s", "tools/room_editor", "-p", "test_*server.py"], True),
     ("pipeline (build graph, art, QC, handoffs, audit)", [PY, "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_*.py"], True),
-    ("character framework", [PY, "tests/charfx/test_charfx.py"], True),   # conformance vectors (Python + engine runtime in node)
+    ("character framework", [PY, "tests/charfx/test_charfx.py"], True),
+    ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
     ("editor e2e", [PY, "tools/room_editor/test_editor_e2e.py"], False),
     ("studio e2e", [PY, "tools/room_editor/test_studio_e2e.py"], False),
     ("animation workbench e2e", [PY, "tools/room_editor/test_workbench_e2e.py"], False),
+    ("cinematic director e2e", [PY, "tools/room_editor/test_director_e2e.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
@@ -199,6 +202,10 @@ def cmd_room(a):
 
 def cmd_characters(a):
     return passthrough([PY, "tools/charfx.py", a.action] + a.args + (["--json"] if JSON and a.action == "report" else []))
+
+
+def cmd_cinematics(a):
+    return passthrough([PY, "tools/cinefx.py", a.action] + a.args)
 
 
 def cmd_studio(a):
@@ -286,12 +293,14 @@ def main(argv=None):
     s = sub.add_parser("studio", help="launch the room editor"); s.add_argument("--port", type=int, default=8765)
     ch = sub.add_parser("characters", help="character framework: coverage report, validation, one resolution")
     ch.add_argument("action", choices=["report", "check", "resolve"]); ch.add_argument("args", nargs="*")
+    cn = sub.add_parser("cinematics", help="cinematic director: validation, coverage, compile, context package, patches")
+    cn.add_argument("action", choices=["check", "report", "compile", "context", "patch", "handoff"]); cn.add_argument("args", nargs="*")
     a = ap.parse_args(argv)
     JSON = a.json
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:

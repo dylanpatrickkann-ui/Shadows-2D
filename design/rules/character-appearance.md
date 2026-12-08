@@ -149,7 +149,7 @@ the engine's own `charfx.js`, served byte for byte, on the real masters. Frames 
 `loadAtlas` cuts them and drawn at logical size × zoom. Read-only. `tools/room_editor/test_workbench_e2e.py` checks
 that it agrees with the engine rules for every costume.
 
-## 12. Interfaces for the cinematic timeline editor (future)
+## 12. Interfaces for the cinematic timeline editor (built in Phase 5: design/rules/cinematics.md "Event scripting and timelines")
 
 Engine functions a timeline can drive (all exist now; the timeline editor itself is deferred):
 - play / stop a semantic action: `cfxAct(actor, action, params, owner)`, `cfxStop(actor, owner?)`, `cfxBusy(actor)`

@@ -159,7 +159,12 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
 `transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
-`end_paired_action`
+`end_paired_action`, `event`, `cancel_event`
+
+- `event` / `cancel_event` (2026-12-08): queue an event (`shadows2d.event/1`) / cancel the running one. Events, timelines,
+  flow steps (`sequence`, `parallel`, `branch`, `wait_until`, `marker`, `play`) and the audio interface (`music`, `ambience`,
+  `sfx`, `volume`; logged, no audio bus yet): design/rules/cinematics.md "Event scripting and timelines". The whole
+  vocabulary is `engine/shared/cine_vocabulary.json`.
 
 - Character framework effects (`appearance` ... `end_paired_action`) and the script steps `action` / `paired_action`:
   see "Character framework (2026-12-08)" below and `design/rules/character-appearance.md`.

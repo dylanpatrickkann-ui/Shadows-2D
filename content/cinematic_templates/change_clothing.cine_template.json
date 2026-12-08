@@ -1,0 +1,57 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "change_clothing",
+ "title": "Character changes clothing (fade, costume, fade back)",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "actor": {
+   "type": "actor",
+   "req": true
+  },
+  "costume": {
+   "type": "costume",
+   "req": true
+  },
+  "persist": {
+   "type": "bool",
+   "req": false,
+   "doc": "true commits the costume (saved appearance)",
+   "default": false
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "effects": [
+     {
+      "prefetch_appearance": "${costume}"
+     }
+    ]
+   },
+   {
+    "fade": {
+     "to": 1,
+     "duration": 0.6,
+     "wait": true
+    }
+   },
+   {
+    "appearance": {
+     "actor": "${actor}",
+     "costume": "${costume}",
+     "persist": "${persist}"
+    }
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.6,
+     "wait": true
+    }
+   }
+  ]
+ }
+}

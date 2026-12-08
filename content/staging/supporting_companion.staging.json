@@ -1,0 +1,23 @@
+{
+ "format": "shadows2d.staging/1",
+ "id": "supporting_companion",
+ "title": "A character supporting an injured companion (paired action roles)",
+ "_notes": "Relative places in JSON px from the arrangement's 'at' point (x right, y depth, h height above the floor). Layout geometry only: no narrative, no art. A cinematic's staging entry maps roles to actors; markers '<prefix>.<role>' and '<prefix>.camera' are generated (tools/cinefx.py). flip: true mirrors it.",
+ "roles": {
+  "supporter": {
+   "dx": 0,
+   "face": "right"
+  },
+  "supported": {
+   "dx": 0,
+   "face": "right",
+   "doc": "drawn by the combined paired sprite"
+  }
+ },
+ "camera": {
+  "dx": 20,
+  "h": 36,
+  "zoom": 2,
+  "frame_y": 0.45
+ }
+}

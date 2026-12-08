@@ -202,12 +202,44 @@ window.roomEditor = {
       else{const a=this.screen(0,g.v),b=this.screen(r.size.w,g.v);c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);}c.stroke();c.setLineDash([]);}
     if(this.box){const B=this.box;c.fillStyle='rgba(120,200,255,.12)';c.strokeStyle='#8fd3ff';c.setLineDash([4,3]);c.fillRect(Math.min(B.x0,B.x1),Math.min(B.y0,B.y1),Math.abs(B.x1-B.x0),Math.abs(B.y1-B.y0));c.strokeRect(Math.min(B.x0,B.x1),Math.min(B.y0,B.y1),Math.abs(B.x1-B.x0),Math.abs(B.y1-B.y0));c.setLineDash([]);}
     this.drawRef(c);
+    this.drawStage(c);
     c.restore();
   },
   // Annotated capture for the AI context export: ids on every object, guides on, no hover.
   annotate(){const g=this.guides,l=this.show.labels,h=this.hover;this.guides=true;this.show.labels=true;this.hover=null;
     try{draw();this.overlay();return cv.toDataURL('image/png');}finally{this.guides=g;this.show.labels=l;this.hover=h;draw();this.overlay();}},
   play(value){this.playing=value;keys={};pressed={};if(!value){dlg=[];this.load(this.source,this.roomId,true);}cv.focus();},
+  // ---- Cinematic Director (modules/cinematics.js). Playback runs the ENGINE's cinematic runtime on the data compiled by
+  // tools/cinefx.py (the build's compiler) in preview mode: persistent effects and outcomes are listed, never applied.
+  stage:null,   // {markers:{name:{x,y,h,face,zoom,frame_y}}, paths:[[{x,y}]], shots:[{x,y,h,zoom,frame_y,label}], actors:[key], drag:null, sel:null}
+  redraw(){draw();this.overlay();},
+  peek(expr){return eval(expr);},   // tests and the Director read engine state through the closure (localhost editor only; never shipped)
+  cineLoad(id,J){CINE[id]=J;},
+  cinePlay(id,J,o){o=o||{};CINE[id]=J;if(S.cine)endCine('abort');this.load(this.source,this.roomId,false);this.playing=false;
+    const ok=cinePreview(id,{auto:!!o.auto,choices:o.choices||[]});if(ok){this.playing=!o.paused;draw();}cv.focus();return this.cineState();},
+  cinePause(v){this.playing=!v&&!!S.cine;if(this.playing)cv.focus();return this.cineState();},
+  cineStepFrames(n){for(let i=0;i<(n||1)&&S.cine;i++)step(1/60);draw();return this.cineState();},
+  cineSeekTo(id,J,target,o){CINE[id]=J;this.playing=false;if(S.cine)endCine('abort');this.load(this.source,this.roomId,false);const r=cineSeek(id,target,{choices:(o&&o.choices)||[]});
+    if(o&&o.extra>0)for(let i=0;i<Math.round(o.extra*60)&&S.cine;i++)step(1/60);draw();return{...r,state:this.cineState()};},
+  cineStop(){if(S.cine)endCine('abort');this.playing=false;this.load(this.source,this.roomId,false);draw();this.overlay();return this.cineState();},
+  cineState(){const C=S&&S.cine,P=S&&S.preview;return{running:!!C,id:C&&C.id,clock:C?C.clock:null,marks:C?{...C.marks}:(CPREV&&CPREV.marks)||{},phase:C&&C.phase,
+    talk:!!(C&&C.talk),block:!!(C&&C.block),line:dlg[0]?{who:dlg[0].who,s:dlg[0].s,node:dlg[0].node,choices:dlg[0].ch?dlg[0].ch.map(c=>c[0]):null}:null,
+    playing:this.playing,diag:CDIAG.slice(-30),suppressed:(P&&P.suppressed)||(CPREV&&CPREV.suppressed)||[],camera:camShot?{x:camShot.x,y:camShot.y,zoom:camShot.zoom}:null,
+    actors:C?Object.fromEntries(Object.entries(C.actors).map(([k,a])=>{const o=cineObj(a);return[k,o?{x:+(o.x/K).toFixed(2),y:+(o.z/K+FY0).toFixed(2),h:+((o.y||0)/K).toFixed(2),pose:a.pose,face:(a.face??o.face)}:null]})):null};},
+  stageHit(x,y){const G=this.stage;if(!G)return null;let best=null,bd=10;for(const[n,m]of Object.entries(G.markers||{})){const s=this.screen(m.x,m.y-(m.h||0));const d=Math.hypot(s.x-x,s.y-y);if(d<bd){bd=d;best=n;}}return best;},
+  drawStage(c){const G=this.stage;if(!G)return;c.save();c.font='11px monospace';
+    for(const sh of G.shots||[]){const z=sh.zoom||(room.camCfg?room.camCfg.zoom:1),vp=camViewport(),w=vp.vw/z/K,h=vp.vh/z/K,cx=sh.x,cy=sh.y-(sh.h??0),fy=sh.frame_y??.5;   // camera framing (logical view at the shot zoom)
+      const a=this.screen(cx-w/2,cy-h*fy),b=this.screen(cx+w/2,cy+h*(1-fy));c.strokeStyle=sh.sel?'#fff389':'rgba(255,255,255,.55)';c.setLineDash([8,4]);c.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);c.setLineDash([]);c.fillStyle=c.strokeStyle;c.fillText((sh.label||'shot')+' ×'+z,a.x+4,a.y+12);}
+    for(const path of G.paths||[]){if(path.length<2)continue;c.strokeStyle='#8be2da';c.lineWidth=1.5;c.setLineDash([4,3]);c.beginPath();path.forEach((q,i)=>{const s=this.screen(q.x,q.y);i?c.lineTo(s.x,s.y):c.moveTo(s.x,s.y);});c.stroke();c.setLineDash([]);
+      for(const q of path){const s=this.screen(q.x,q.y);c.fillStyle='#8be2da';c.fillRect(s.x-2,s.y-2,4,4);}c.lineWidth=1;}
+    for(const[n,m]of Object.entries(G.markers||{})){const s=this.screen(m.x,m.y),top=this.screen(m.x,m.y-(m.h||0)),sel=G.sel===n;c.strokeStyle=sel?'#fff389':'#ff9ad5';
+      c.beginPath();c.arc(top.x,top.y,6,0,7);c.stroke();if(m.h){c.setLineDash([2,2]);c.beginPath();c.moveTo(s.x,s.y);c.lineTo(top.x,top.y);c.stroke();c.setLineDash([]);}
+      if(m.face){c.beginPath();const d=m.face==='left'?-1:1;c.moveTo(top.x+d*8,top.y);c.lineTo(top.x+d*16,top.y);c.stroke();}
+      c.fillStyle=c.strokeStyle;c.fillText(n,top.x+9,top.y-8);}
+    // draw order: actors sorted by depth (the engine draws farther depth first)
+    const npcs=room.npcs||[],ord=[{k:'hero',z:p.z,x:p.x},...npcs.filter(n=>(G.actors||[]).includes(n.id)).map(n=>({k:n.id,z:n.z,x:n.x}))].sort((a,b)=>a.z-b.z);
+    ord.forEach((o,i)=>{const s=w2s(o.x,FT+o.z);c.fillStyle='#ffd174';c.fillText('#'+(i+1)+' '+o.k,s.x-14,s.y+16);});
+    c.restore();},
 };
 // Boot copy of every level's rooms as the game built them (parity tests compare the editor's rebuild against it).
 window.__bootRooms={};for(const k in LEVELS)window.__bootRooms[k]=LEVELS[k].rooms;
@@ -219,6 +251,9 @@ for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])cv.a
   const rect=cv.getBoundingClientRect(),x=(event.clientX-rect.left)*LW()/rect.width,y=(event.clientY-rect.top)*LH()/rect.height;
   if(type==='pointerdown'){cv.setPointerCapture(event.pointerId);reDown=true;}
   if(type==='pointerup'||type==='pointercancel')reDown=false;
+  if(E.stage&&(E.stage.drag||(type==='pointerdown'&&E.stageHit(x,y)))){if(type==='pointerdown')E.stage.drag=E.stageHit(x,y);
+    parent.postMessage({roomEditor:true,type:'stage',phase:type,marker:E.stage.drag,world:E.point(x,y),shift:event.shiftKey},location.origin);
+    if(type==='pointerup'||type==='pointercancel')E.stage.drag=null;return;}
   let hits=null;
   if(type==='pointerdown')hits=E.hits(x,y);
   else if(type==='pointermove'&&!reDown){const h=E.hits(x,y);const top=h[0];E.hover=top&&top.part!=='ref'?top.path:null;cv.style.cursor=top?(top.part==='resize'?RE_CURSOR[top.handle]:'move'):'crosshair';}

@@ -1,0 +1,71 @@
+{
+ "format": "shadows2d.cine_template/1",
+ "id": "approach_conversation",
+ "title": "Approach-triggered conversation: walk up, face, talk",
+ "_notes": "Template (shadows2d.cine_template/1): a reusable sequence with parameters. It never embeds flags, rewards, outcomes or dialogue text: the instance supplies ids, positions, dialogue references and its own end effects. Expanded by tools/cinefx.py at build time.",
+ "params": {
+  "hero": {
+   "type": "actor",
+   "req": true
+  },
+  "other": {
+   "type": "actor",
+   "req": true
+  },
+  "to_x": {
+   "type": "number",
+   "req": true
+  },
+  "to_y": {
+   "type": "number",
+   "req": true
+  },
+  "node": {
+   "type": "node",
+   "req": false,
+   "default": null
+  },
+  "zoom": {
+   "type": "number",
+   "req": false,
+   "default": 2
+  }
+ },
+ "body": {
+  "intro": [
+   {
+    "letterbox": true
+   },
+   {
+    "walk": {
+     "actor": "${hero}",
+     "x": "${to_x}",
+     "y": "${to_y}"
+    }
+   },
+   {
+    "face": {
+     "actor": "${hero}",
+     "target": "${other}"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "${hero}",
+      "${other}"
+     ],
+     "zoom": "${zoom}",
+     "move": 0.5,
+     "wait": true
+    }
+   },
+   {
+    "dialogue": {
+     "node": "${node}"
+    }
+   }
+  ],
+  "auto_dialogue": false
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": "shadows2d.staging/1",
+ "id": "travelling_together",
+ "title": "Characters travelling together (leader and follower)",
+ "_notes": "Relative places in JSON px from the arrangement's 'at' point (x right, y depth, h height above the floor). Layout geometry only: no narrative, no art. A cinematic's staging entry maps roles to actors; markers '<prefix>.<role>' and '<prefix>.camera' are generated (tools/cinefx.py). flip: true mirrors it.",
+ "roles": {
+  "leader": {
+   "dx": 20,
+   "face": "right"
+  },
+  "follower": {
+   "dx": -20,
+   "dy": 6,
+   "face": "right"
+  }
+ },
+ "camera": {
+  "dx": 0,
+  "h": 40,
+  "zoom": 2,
+  "frame_y": 0.45
+ }
+}

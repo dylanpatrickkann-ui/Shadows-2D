@@ -169,11 +169,11 @@ def targets(root=None):
                     ["build/registry.json", "build/schemas/"], cmd=[sys.executable, "tools/build_registry.py"],
                     note="ids ChatGPT may use + JSON schemas (gpt-pack)"))
     T.append(Target("validate", "check", ["content/**", "content/*", "art/atlases/prototype/*.json", "art/*.json", "design/rules/content-format.md"],
-                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py"], [],
+                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
-    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "content/**", "content/*", "art/atlases/prototype/*.json",
+    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",
                                           "@engine_assets"],
-                    ["tools/build_prototype.py", "tools/proto_map.py", "tools/extract_prototype.py"],
+                    ["tools/build_prototype.py", "tools/proto_map.py", "tools/extract_prototype.py", "tools/cinefx.py"],
                     ["engine/prototype/index.html", "build/prototype_assets.json"], cmd=[sys.executable, "tools/build_prototype.py", "--report"],
                     after=art_targets + ["validate"], note="playable page (code + injected masters; artwork stays external)"))
     T.append(Target("ai_context", "context", ["content/**", "content/*", "art/**", "engine/prototype/index.code.html", "TRACKER.csv",
@@ -188,6 +188,14 @@ def targets(root=None):
                     ["tools/charfx.py"], ["build/reports/character_coverage.json", "build/reports/character_coverage.md"],
                     cmd=[sys.executable, "tools/charfx.py", "report"], after=["validate"],
                     note="costume / animation / portrait / action coverage and art needed (design/rules/character-appearance.md)"))
+    # cinematics, timelines, templates, staging and events (Phase 5): compiled into the page by build_prototype (above)
+    T.append(Target("cinematic_coverage", "report", ["content/levels/**", "content/cinematic_templates/*", "content/staging/*", "content/costumes/*",
+                                                     "content/actions/*", "content/paired_actions/*", "content/attachments/*", "content/flags.json",
+                                                     "art/atlases/prototype/atlas_meta.json", "art/atlases/prototype/portraits.json"],
+                    ["tools/cinefx.py", "tools/charfx.py", "engine/shared/cine_vocabulary.json"],
+                    ["build/reports/cinematic_coverage.json", "build/reports/cinematic_coverage.md"],
+                    cmd=[sys.executable, "tools/cinefx.py", "report"], after=["validate"],
+                    note="cinematic / event findings: missing actors, art, portraits, targets, waits, ownership, preloads (design/rules/cinematics.md)"))
     return T
 
 

@@ -35,6 +35,12 @@ Read `README.md` for the layout and the four rules. Short version:
   changes gameplay identity; never inherit an animation from another costume unless it is listed and visually verified.
 - Cinematics live in `content/levels/<level>/cinematics/*.cinematic.json` and dialogue portraits in
   `art/sheets/<character>/portraits/` (packed by `python tools/build_portrait_atlas.py`); see `design/rules/cinematics.md`.
+- Cinematic director and events (`design/rules/cinematics.md` "Event scripting and timelines"): one vocabulary
+  `engine/shared/cine_vocabulary.json` (inlined by the build). Timelines, templates (`content/cinematic_templates/`),
+  staging (`content/staging/`), markers and macro steps are compiled by `tools/cinefx.py` at build time; the engine runs
+  them on its existing cinematic and script runners. Events: `content/levels/<level>/events/*.event.json`. Never put
+  persistent effects in staging (outcomes go in `end` / `on_complete`). Check: `python tools/cinefx.py check` (in
+  validate.py); runtime probe `tests/regression/cinefx.js`; Studio tab "Director".
 - If a newer `index.html` arrives (e.g. a build artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).

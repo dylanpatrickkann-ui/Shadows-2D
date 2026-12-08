@@ -302,6 +302,105 @@ def preview():
     return code
 
 
+# ---------------------------------------------------------------- Cinematic Director (Phase 5; design/rules/cinematics.md)
+# Every interpretation of cinematic data goes through tools/cinefx.py (the build's compiler and the validator), so the
+# Director never keeps an editor-only reading of the format. Writes are atomic and revision-checked.
+def _cinefx():
+    import cinefx
+    return cinefx
+
+
+def cine_list():
+    C = _cinefx().Ctx()
+    rows = []
+    for cid, (f, lv) in sorted(C.cine_files.items()):
+        d = C.cinematics[cid]
+        rows.append({'id': cid, 'title': d.get('title', cid), 'level': lv, 'level_path': str((C.level_dirs[lv] / f"{lv}.level.json").relative_to(ROOT)),
+                     'room': d.get('room'), 'format': 'timeline' if d.get('timeline') else 'template' if d.get('template') else 'steps'})
+    return {'cinematics': rows, 'templates': {k: {'title': v.get('title'), 'params': v.get('params')} for k, v in C.templates.items()},
+            'staging': {k: {'title': v.get('title'), 'roles': v.get('roles'), 'camera': v.get('camera')} for k, v in C.staging.items()},
+            'vocabulary': _cinefx().vocab()}
+
+
+def cine_compile(cid, document, C=None):
+    X = _cinefx()
+    C = C or X.Ctx()
+    if cid not in C.cine_files:
+        raise KeyError(f'unknown cinematic {cid}')
+    out = []
+    J, info = X.compile_cinematic(document, C, cid, out, preview=True)
+    C.cinematics[cid] = document
+    F = X.check_cinematic(cid, C, [])
+    seen = set()
+    F = [f for f in out + F if not (json.dumps(f, sort_keys=True) in seen or seen.add(json.dumps(f, sort_keys=True)))]
+    return {'compiled': J, 'schedule': (info or {}).get('schedule') or {}, 'markers': (info or {}).get('markers') or document.get('markers') or {},
+            'segments': (info or {}).get('segments') or [], 'findings': F}
+
+
+def cine_get(cid):
+    X = _cinefx()
+    C = X.Ctx()
+    if cid not in C.cine_files:
+        raise KeyError(f'unknown cinematic {cid}')
+    f, lv = C.cine_files[cid]
+    raw = f.read_bytes()
+    doc = json.loads(raw)
+    res = cine_compile(cid, doc, C)
+    room = C.room(lv, doc.get('room')) or {}
+    J = res['compiled']
+    character_of, action_ok, _ = X._actor_tools(J, lv, room, C)
+    actors = {}
+    for k in (J.get('actors') or {}):
+        ch = character_of(k)
+        actors[k] = {'character': ch, 'costumes': sorted(c for c, x in C.costumes.items() if x.get('character') == ch),
+                     'actions': sorted(a for a in C.actions if ch and action_ok(ch, a)), 'portraits': sorted(C.portraits.get(ch, {}))}
+    dlg = C.dialogues.get(J.get('dialogue')) if J.get('dialogue') else None
+    nodes = {}
+    for nid, n in ((dlg or {}).get('nodes') or {}).items():
+        nodes[nid] = {'speaker': n.get('speaker'), 'lines': [l if isinstance(l, str) else f"{l.get('speaker')}: {l.get('text')}" for l in n.get('lines', [])],
+                      'next': n.get('next'), 'choices': [{'text': c.get('text'), 'next': c.get('next'), 'if': c.get('if')} for c in n.get('choices') or []]}
+    return {'document': doc, 'revision': X.sha(raw), 'level': lv, 'level_path': str((C.level_dirs[lv] / f"{lv}.level.json").relative_to(ROOT)),
+            'path': str(f.relative_to(ROOT)), 'actors': actors, 'dialogue': {'id': J.get('dialogue'), 'nodes': nodes},
+            'room': {'id': room.get('id'), 'props': [q.get('id') for q in room.get('props', []) if q.get('id')],
+                     'lights': [q.get('id') for q in ((room.get('lighting') or {}) if isinstance(room.get('lighting'), dict) else {}).get('sources', [])],
+                     'npcs': [{'id': n.get('id'), 'x': n.get('x'), 'y': n.get('y')} for n in room.get('npcs', [])], 'spawns': sorted(room.get('spawns') or {})},
+            'cues': sorted(C.cues), 'attachments': sorted(C.attachments), 'paired': sorted(C.paired), **res}
+
+
+def cine_new(level, cid, room, title):
+    X = _cinefx()
+    C = X.Ctx()
+    if level not in C.level_dirs:
+        raise ValueError(f'unknown level {level}')
+    if not re.fullmatch(r'[a-z][a-z0-9_]*', cid or ''):
+        raise ValueError('ids are snake_case')
+    if cid in C.cinematics:
+        raise ValueError(f'cinematic {cid} exists')
+    if C.room(level, room) is None:
+        raise ValueError(f'room {room!r} is not in {level}')
+    d = C.level_dirs[level] / 'cinematics'
+    d.mkdir(exist_ok=True)
+    doc = {'format': 'shadows2d.cinematic/1', 'id': cid, 'title': title or cid, 'room': room, 'actors': {'hero': {'ref': 'hero'}},
+           'timeline': {'tracks': [{'id': 'camera', 'kind': 'camera', 'clips': []}, {'id': 'hero', 'kind': 'actor', 'clips': []},
+                                   {'id': 'dialogue', 'kind': 'dialogue', 'clips': []}], 'markers': {}}, 'end': []}
+    atomic_write(d / f'{cid}.cinematic.json', (json.dumps(doc, indent=1, ensure_ascii=False) + '\n').encode('utf-8'))
+    return cine_get(cid)
+
+
+def cine_save(cid, document, revision):
+    X = _cinefx()
+    C = X.Ctx()
+    res = cine_compile(cid, document, C)
+    errs = [f for f in res['findings'] if f['severity'] == 'error']
+    if errs:
+        raise ValueError('Not saved: ' + '; '.join(f"[{f['code']}] {f['msg']}" for f in errs[:5]))
+    try:
+        rev = X.save_cinematic(cid, document, revision, X.Ctx())
+    except X.PatchConflict as e:
+        raise Conflict(str(e))
+    return {'revision': rev, 'findings': res['findings']}
+
+
 # ---------------------------------------------------------------- level context (ownership, dialogue, graph)
 def ownership_for(rel):
     try:
@@ -645,6 +744,12 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(A.thumb_portrait(q['char'], q['expr'], q.get('s', 96)), mime='image/webp')
                 if path == '/api/thumb_plate':
                     return self.send(A.thumb_plate(q['path'], q.get('s', 160)), mime='image/webp')
+            if path == '/shared/cine_vocabulary.json':
+                return self.send((ROOT / 'engine/shared/cine_vocabulary.json').read_bytes())
+            if path == '/api/cine/list':
+                return self.send(cine_list())
+            if path == '/api/cine/get':
+                return self.send(cine_get(q['id']))
             if path == '/shared/charfx.js':   # the engine's own character runtime (Animation Workbench)
                 return self.send((ROOT / 'engine/shared/charfx.js').read_bytes(), mime='text/javascript')
             if path == '/api/charfx/library':
@@ -701,6 +806,24 @@ class Handler(BaseHTTPRequestHandler):
                 data = room_context(req['path'], req['revision'], req['document'], req['room'], req.get('annotated'), req.get('validation'))
                 name = f"{req['document']['id']}__{req['room']}__context.zip".replace('/', '_').replace(',', '_')
                 return self.send(data, mime='application/zip', extra={'Content-Disposition': f'attachment; filename="{name}"'})
+            if route == '/api/cine/compile':
+                return self.send(cine_compile(req['id'], req['document']))
+            if route == '/api/cine/save':
+                with WRITE_LOCK:
+                    return self.send(cine_save(req['id'], req['document'], req['revision']))
+            if route == '/api/cine/new':
+                with WRITE_LOCK:
+                    return self.send(cine_new(req['level'], req['id'], req['room'], req.get('title')))
+            if route == '/api/cine/patch':
+                X = _cinefx()
+                C = X.Ctx()
+                try:
+                    return self.send(X.check_patch(req['patch'], C, req.get('document'), req.get('revision')))
+                except X.PatchConflict as e:
+                    raise Conflict(str(e))
+            if route == '/api/cine/context':
+                data = _cinefx().context_package(req['id'], annotated=req.get('annotated'))
+                return self.send(data, mime='application/zip', extra={'Content-Disposition': f'attachment; filename="{req["id"]}__cinematic_context.zip"'})
             if route == '/api/prefab':
                 with WRITE_LOCK:
                     return self.send(save_prefab(req['prefab'], req.get('revision')))

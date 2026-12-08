@@ -314,7 +314,7 @@ function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)contin
 const PORT={"format":"shadows2d.portrait_atlas/1","src":"portraits_atlas.png","cell":[112,132],"cols":12,"chars":{"alex":{"neutral":{"i":0},"talk":{"i":1},"smirk":{"i":2},"amused":{"i":3},"surprised":{"i":4},"confused":{"i":5},"happy":{"i":6},"frustrated":{"i":7},"hurt":{"i":8,"explicit":true},"angry":{"i":9},"defiant":{"i":10},"in_thought":{"i":11},"tank_top_neutral":{"i":12,"explicit":true},"tank_top_talk":{"i":13,"explicit":true},"tank_top_smirk":{"i":14,"explicit":true},"tank_top_amused":{"i":15,"explicit":true},"tank_top_surprised":{"i":16,"explicit":true},"tank_top_confused":{"i":17,"explicit":true},"tank_top_happy":{"i":18,"explicit":true},"tank_top_frustrated":{"i":19,"explicit":true},"tank_top_hurt":{"i":20,"explicit":true},"tank_top_angry":{"i":21,"explicit":true},"tank_top_defiant":{"i":22,"explicit":true},"tank_top_in_thought":{"i":23,"explicit":true}},"emera":{"neutral":{"i":24},"talk":{"i":25},"concerned":{"i":26},"determined":{"i":27},"surprised":{"i":28},"confused":{"i":29},"happy":{"i":30},"amused":{"i":31},"frustrated":{"i":32},"hurt":{"i":33,"explicit":true},"angry":{"i":34},"in_thought":{"i":35}},"evan":{"neutral":{"i":36},"talk":{"i":37},"concerned":{"i":38},"determined":{"i":39},"surprised":{"i":40},"confused":{"i":41},"happy":{"i":42},"amused":{"i":43},"frustrated":{"i":44},"hurt":{"i":45,"explicit":true},"angry":{"i":46},"in_thought":{"i":47}},"rose":{"neutral":{"i":48},"smirk":{"i":49},"amused":{"i":50},"flirtatious":{"i":51},"serious":{"i":52},"angry":{"i":53},"concerned":{"i":54},"sad":{"i":55},"tired":{"i":56},"injured":{"i":57,"explicit":true},"surprised":{"i":58},"resolute":{"i":59},"with_cap":{"i":60,"explicit":true},"field_gear":{"i":61,"explicit":true},"wet_rain":{"i":62,"explicit":true},"bloodied":{"i":63,"explicit":true},"profile_left":{"i":64},"profile_right":{"i":65}},"sadem":{"neutral":{"i":66},"professional_smile":{"i":67},"stern":{"i":68},"mental_intrusion":{"i":69,"explicit":true}},"tim":{"neutral":{"i":70},"amused":{"i":71},"laugh":{"i":72},"distant":{"i":73},"conspiratorial":{"i":74},"weary":{"i":75}},"xeras":{"neutral":{"i":76},"assessing":{"i":77},"warning":{"i":78},"resolute":{"i":79}}}};
 const PORTIM=AM.img('@asset:art/atlases/prototype/portraits_atlas.png');
 // cinematics: masters content/levels/<level>/cinematics/*.cinematic.json (design/rules/cinematics.md)
-const CINE={"steamworks_balcony":{"format":"shadows2d.cinematic/1","id":"steamworks_balcony","title":"The balcony","room":"steamworks_balcony","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"},"rear":{"ref":"npc","npc":"evan_chuck_rear"}},"poses":{"chuck_gestures":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__chuck_gestures"]},"evan_listens":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__evan_listens"]},"chuck_explains":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__chuck_explains"]},"evan_responds":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__evan_responds"]},"hand_on_shoulder":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__hand_on_shoulder"]},"outward_gaze":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__outward_gaze"]},"contemplation":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__contemplation"]},"vulnerability":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__vulnerability"]},"concern":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__concern"]},"reassurance":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__reassurance"]},"strained_smile":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__strained_smile"]},"shared_silence":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__shared_silence"]},"rear0":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear0"]},"rear1":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear1"]},"rear2":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear2"]},"rear3":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear3"]},"rear4":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear4"]},"rear5":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear5"]}},"intro":[{"letterbox":true},{"shot":{"x":337.32,"y":331.82,"h":70,"zoom":2}},{"pose":{"actor":"pair","pose":"chuck_gestures"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"evan_listens"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"chuck_explains"}},{"hold":2.8},{"pose":{"actor":"pair","pose":"evan_responds"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"hand_on_shoulder"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"outward_gaze"}},{"hold":2.2},{"shot":{"x":337.32,"y":331.82,"h":60,"zoom":3,"move":2.5,"ease":"smooth","wait":true}},{"pose":{"actor":"pair","pose":"contemplation"}},{"hold":2.4},{"pose":{"actor":"pair","pose":"vulnerability"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"concern"}},{"hold":2.4},{"pose":{"actor":"pair","pose":"reassurance"}},{"hold":2.8},{"pose":{"actor":"pair","pose":"strained_smile"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"shared_silence"}},{"hold":2.6},{"effects":[{"fade":{"to":1,"duration":0.6}}]},{"hold":0.7},{"effects":[{"set_flag":"stw_balcony_rear"}]},{"pose":{"actor":"rear","pose":"rear0"}},{"shot":{"x":337.32,"y":278.15,"h":70,"zoom":2}},{"effects":[{"fade":{"to":0,"duration":1.0}}]},{"hold":1.6},{"pose":{"actor":"rear","pose":"rear1"}},{"hold":2.4},{"pose":{"actor":"rear","pose":"rear2"}},{"hold":2.2},{"pose":{"actor":"rear","pose":"rear3"}},{"hold":2.4},{"pose":{"actor":"rear","pose":"rear5"}},{"hold":1.2},{"shot":{"x":340.0,"y":243.66,"h":300,"zoom":1,"move":9.0,"ease":"smooth","wait":true}},{"pose":{"actor":"rear","pose":"rear4"}},{"hold":3.0}],"outro":[{"effects":[{"fade":{"to":1,"duration":1.6}}]},{"hold":1.7}],"end":[{"set_flag":"stw_balcony_seen"},{"clear_flag":"stw_balcony_rear"},{"end_level":"level3_arkham_park"}]},"steamworks_entrance":{"format":"shadows2d.cinematic/1","id":"steamworks_entrance","title":"Steamworks entrance","room":"steamworks_entrance","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk2"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"shot":{"x":320,"y":300,"h":120,"zoom":1}},{"move":{"actor":"pair","x":390,"y":330,"t":5.0}},{"pose":{"actor":"pair","pose":"stand"}},{"shot":{"x":460,"y":300,"h":120,"zoom":2,"move":3.5,"ease":"smooth","wait":true}},{"hold":1.5},{"pose":{"actor":"pair","pose":"walk"}},{"move":{"actor":"pair","x":470,"y":300,"t":2.4}}],"outro":[],"end":[{"set_flag":"stw_entrance_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_hallway","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"steamworks_hallway":{"format":"shadows2d.cinematic/1","id":"steamworks_hallway","title":"Observation hallway","room":"steamworks_hallway","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"shot":{"x":232.04,"y":294.19,"h":110,"zoom":1}},{"shot":{"x":662.98,"y":294.19,"h":110,"zoom":1,"move":13.0}},{"move":{"actor":"pair","x":646.41,"y":294.19,"t":13.0}},{"pose":{"actor":"pair","pose":"stand"}},{"hold":1.2}],"outro":[],"end":[{"set_flag":"stw_hallway_seen"},{"script":[{"fade":{"to":1,"duration":1.2}},{"wait":1.2},{"go":{"room":"steamworks_balcony","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"steamworks_skyrail":{"format":"shadows2d.cinematic/1","id":"steamworks_skyrail","title":"Skyrail to the Steamworks","room":"steamworks_train","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck_seated"}},"poses":{"quiet_hangover":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__quiet_hangover"]},"chuck_explains":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__chuck_explains"]},"evan_headache":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_headache"]},"evan_responds":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_responds"]},"evan_withdraws":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_withdraws"]},"shared_silence":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__shared_silence"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"quiet_hangover"}},{"shot":{"x":142,"y":190,"h":40,"zoom":2}},{"hold":2.4},{"shot":{"x":95,"y":191,"h":26,"zoom":3,"move":2.2,"ease":"smooth","wait":true}},{"hold":1.2},{"pose":{"actor":"pair","pose":"chuck_explains"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"evan_headache"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"evan_responds"}},{"hold":2.4},{"pose":{"actor":"pair","pose":"evan_withdraws"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"shared_silence"}},{"hold":1.6},{"shot":{"x":142,"y":190,"h":40,"zoom":2,"move":2.0,"wait":true}},{"effects":[{"background_speed":{"target":0,"duration":3.0}}]},{"hold":3.0},{"effects":[{"prop_anim":{"id":"carriage_door","anim":"open"}}]},{"hold":1.4}],"outro":[],"end":[{"set_flag":"stw_skyrail_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_station","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"steamworks_station":{"format":"shadows2d.cinematic/1","id":"steamworks_station","title":"Steamworks station","room":"steamworks_station","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk2"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"face":{"actor":"pair","dir":"left"}},{"shot":{"x":320,"y":300,"h":120,"zoom":1}},{"move":{"actor":"pair","x":330,"y":326,"t":9.0}},{"pose":{"actor":"pair","pose":"stand"}},{"hold":0.8}],"outro":[],"end":[{"set_flag":"stw_station_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_entrance","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"sunday_breakfast":{"format":"shadows2d.cinematic/1","id":"sunday_breakfast","title":"Sunday breakfast with Dad","room":"diner","dialogue":"diner_sunday_breakfast","actors":{},"portraits":false,"intro":[{"shot":{"x":635,"y":255,"h":48,"zoom":4.4,"frame_y":0.37,"move":0.65,"wait":true}}],"cues":{"night":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"night__2":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":2,"includes_hero":true}}],"order":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":3,"includes_hero":true}}],"reflection":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"drinking_question":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":2,"includes_hero":true}}],"afternoon":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"breakfast__3#3":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":4,"includes_hero":true}},{"hold":0.65}],"breakfast_finish":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":5,"includes_hero":true}}]},"outro":[{"effects":[{"fade":{"to":1,"duration":0.75}}]},{"hold":0.8}],"end":[{"set_flag":"l2_departed"},{"script":[{"fade":{"to":1}},{"wait":0.05},{"go":{"room":"steamworks_train","spawn":"start"}},{"objective":"Ride to the Steamworks with Dad."},{"checkpoint":true},{"fade":{"to":0,"duration":1.1}},{"wait":1.1}]}]},"diner_booth_plate":{"format":"shadows2d.cinematic/1","id":"diner_booth_plate","title":"Diner booth: Chuck slides his plate across","room":"diner","dialogue":"diner_sunday_breakfast","attach":true,"actors":{"evan":{"ref":"hero"},"chuck":{"ref":"npc","npc":"chuck_at_booth"}},"poses":{"chuck_slide":{"atlas":"chuck_diner","frames":["seat_talk"],"booth":true,"art_needed":"chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"},"chuck_settle":{"atlas":"chuck_diner","frames":["coffee_rest"],"booth":true}},"cues":{"breakfast":[{"shot":{"x":635,"y":255,"h":30,"zoom":3,"frame_y":0.3}}],"breakfast__3#3":[{"portraits":false},{"pose":{"actor":"chuck","pose":"chuck_slide"}},{"hold":1.3},{"pose":{"actor":"chuck","pose":"chuck_settle"}},{"hold":0.5}],"breakfast_finish":[{"end":true}]},"end":[]},"cine_op_alarm":{"format":"shadows2d.cinematic/1","id":"cine_op_alarm","title":"cine op alarm","room":"op_alarm","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":0.8},{"effects":[{"set_flag":"op_alarm_reach"},{"prop_anim":{"id":"alarm_arm","anim":"reach"}}]},{"hold":2.6},{"effects":[{"clear_flag":"op_alarm_reach"}]},{"hold":0.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_phone","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_phone"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"cine_op_elysium":{"format":"shadows2d.cinematic/1","id":"cine_op_elysium","title":"cine op elysium","room":"op_elysium","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":167.17,"zoom":1.06,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_fall","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_fall"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_elysium"},"cine_op_emerges":{"format":"shadows2d.cinematic/1","id":"cine_op_emerges","title":"cine op emerges","room":"op_emerges","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":0.8}],"outro":[{"hold":0.8}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_walk","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_walk"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_emerges"},"cine_op_evening":{"format":"shadows2d.cinematic/1","id":"cine_op_evening","title":"cine op evening","room":"op_evening","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":171.11,"zoom":1.06,"move":12,"ease":"smooth"}}],"outro":[{"hold":1.0}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":1.4}},{"wait":1.5},{"end_level":"prologue_party"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_evening"},"cine_op_fall":{"format":"shadows2d.cinematic/1","id":"cine_op_fall","title":"cine op fall","room":"op_fall","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":354.75,"y":330,"h":159.29,"zoom":1.06,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_hall","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_hall"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_fall"},"cine_op_hall":{"format":"shadows2d.cinematic/1","id":"cine_op_hall","title":"cine op hall","room":"op_hall","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":171.11,"zoom":1.08,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_haven","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_haven"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_hall"},"cine_op_haven":{"format":"shadows2d.cinematic/1","id":"cine_op_haven","title":"cine op haven","room":"op_haven","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":1.0},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.05,"move":12,"ease":"smooth"}}],"outro":[{"hold":1.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_project","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_project"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_haven"},"cine_op_phone":{"format":"shadows2d.cinematic/1","id":"cine_op_phone","title":"cine op phone","room":"op_phone","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"effects":[{"phone":{"quad":[[420.4,55.5],[642.3,53.2],[629.2,430.7],[419.3,430.7]],"time":"07:01","contact":"Evan","messages":[{"from":"in","text":"You awake?","at":0.6},{"typing":"out","at":1.8,"until":3.2},{"from":"out","text":"unfortunately","at":3.2}]}}]},{"hold":4.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_waiting","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_waiting"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"cine_op_project":{"format":"shadows2d.cinematic/1","id":"cine_op_project","title":"cine op project","room":"op_project","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":441.46,"y":330,"h":179.0,"zoom":1.2,"move":10,"ease":"smooth"}}],"outro":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"last"}}]},{"hold":1.8},{"effects":[{"fade":{"to":1,"duration":0}}]},{"hold":0.6}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_alarm","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_alarm"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_project","cues":{"n0":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"steady"}}]}],"n1":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"impossible"}},{"set_flag":"op_shadow_seen"},{"prop_anim":{"id":"second_shadow","anim":"rise"}}]},{"hold":3.2}]}},"cine_op_skatepark":{"format":"shadows2d.cinematic/1","id":"cine_op_skatepark","title":"cine op skatepark","room":"op_skatepark","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":167.17,"zoom":1.05,"move":10,"ease":"smooth"}}],"outro":[{"hold":1.0}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_sunset","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_sunset"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_skatepark"},"cine_op_sunset":{"format":"shadows2d.cinematic/1","id":"cine_op_sunset","title":"cine op sunset","room":"op_sunset","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":2.0}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_evening","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_evening"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_sunset","cues":{"n3":[{"hold":1.6}]}},"cine_op_waiting":{"format":"shadows2d.cinematic/1","id":"cine_op_waiting","title":"cine op waiting","room":"op_waiting","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":1.2}],"outro":[{"hold":0.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_emerges","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_emerges"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_waiting"},"cine_op_walk":{"format":"shadows2d.cinematic/1","id":"cine_op_walk","title":"cine op walk","room":"op_walk","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":275.92,"y":330,"h":159.29,"zoom":1.0}},{"hold":2.0},{"shot":{"x":512.41,"y":330,"h":179.0,"zoom":1.35,"move":5,"ease":"smooth","wait":true}},{"hold":2.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_skatepark","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_skatepark"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"prologue_rooftop_sit":{"format":"shadows2d.cinematic/1","id":"prologue_rooftop_sit","title":"Rooftop: Alex sits with Evan","room":"2,-1","dialogue":"prologue_rooftop_evan","actors":{"alex":{"ref":"hero"},"evan":{"ref":"npc","npc":"evan_sit"}},"poses":{"alex_seated":{"atlas":"rooftop_cine","frames":["alex_seated"],"density":2},"evan_seated":{"atlas":"rooftop_cine","frames":["evan_seated"],"density":2},"evan_reach":{"atlas":"rooftop_cine","frames":["evan_reach"],"density":2},"evan_contact":{"atlas":"rooftop_cine","frames":["evan_contact"],"density":2}},"release":{"x":486,"y":236,"face":"right"},"intro":[{"letterbox":true},{"shot":{"x":470,"y":230,"h":26,"zoom":2,"frame_y":0.52,"move":1.2}},{"walk":{"actor":"alex","x":480,"y":236,"face":"right"}},{"move":{"actor":"alex","x":485.113636,"y":224.0909090909091,"h":28.636363636363637,"t":0.45,"arc":5,"pose":"alex_seated","face":"right"}},{"pose":{"actor":"evan","pose":"evan_seated"}},{"hold":0.5},{"shot":{"x":500,"y":224,"h":44,"zoom":3,"frame_y":0.36}},{"hold":0.6}],"cues":{"a":[{"portraits":true}],"chuck":[{"shot":{"x":500,"y":224,"h":44,"zoom":4,"frame_y":0.4,"move":0.55}}],"chuck#2":[{"hold":0.65}],"contact":[{"portraits":false},{"shot":{"x":500,"y":224,"h":40,"zoom":4,"frame_y":0.4}},{"hold":1},{"pose":{"actor":"evan","pose":"evan_reach"}},{"hold":0.17},{"pose":{"actor":"evan","pose":"evan_contact"}},{"hold":0.48},{"pose":{"actor":"evan","pose":"evan_reach"}},{"hold":0.17},{"pose":{"actor":"evan","pose":"evan_seated"}},{"hold":1}]},"outro":[{"hold":1.6}],"end":[]}};
+const CINE={"steamworks_balcony":{"format":"shadows2d.cinematic/1","id":"steamworks_balcony","title":"The balcony","room":"steamworks_balcony","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"},"rear":{"ref":"npc","npc":"evan_chuck_rear"}},"poses":{"chuck_gestures":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__chuck_gestures"]},"evan_listens":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__evan_listens"]},"chuck_explains":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__chuck_explains"]},"evan_responds":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__evan_responds"]},"hand_on_shoulder":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__hand_on_shoulder"]},"outward_gaze":{"atlas":"pair_stw_talk_a","frames":["pair_stw_talk_a__outward_gaze"]},"contemplation":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__contemplation"]},"vulnerability":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__vulnerability"]},"concern":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__concern"]},"reassurance":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__reassurance"]},"strained_smile":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__strained_smile"]},"shared_silence":{"atlas":"pair_stw_talk_b","frames":["pair_stw_talk_b__shared_silence"]},"rear0":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear0"]},"rear1":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear1"]},"rear2":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear2"]},"rear3":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear3"]},"rear4":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear4"]},"rear5":{"atlas":"pair_stw_rear","frames":["pair_stw_rear__rear5"]}},"intro":[{"letterbox":true},{"shot":{"x":337.32,"y":331.82,"h":70,"zoom":2}},{"pose":{"actor":"pair","pose":"chuck_gestures"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"evan_listens"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"chuck_explains"}},{"hold":2.8},{"pose":{"actor":"pair","pose":"evan_responds"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"hand_on_shoulder"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"outward_gaze"}},{"hold":2.2},{"shot":{"x":337.32,"y":331.82,"h":60,"zoom":3,"move":2.5,"ease":"smooth","wait":true}},{"pose":{"actor":"pair","pose":"contemplation"}},{"hold":2.4},{"pose":{"actor":"pair","pose":"vulnerability"}},{"hold":2.6},{"pose":{"actor":"pair","pose":"concern"}},{"hold":2.4},{"pose":{"actor":"pair","pose":"reassurance"}},{"hold":2.8},{"pose":{"actor":"pair","pose":"strained_smile"}},{"hold":2.2},{"pose":{"actor":"pair","pose":"shared_silence"}},{"hold":2.6},{"effects":[{"fade":{"to":1,"duration":0.6}}]},{"hold":0.7},{"effects":[{"set_flag":"stw_balcony_rear"}]},{"pose":{"actor":"rear","pose":"rear0"}},{"shot":{"x":337.32,"y":278.15,"h":70,"zoom":2}},{"effects":[{"fade":{"to":0,"duration":1.0}}]},{"hold":1.6},{"pose":{"actor":"rear","pose":"rear1"}},{"hold":2.4},{"pose":{"actor":"rear","pose":"rear2"}},{"hold":2.2},{"pose":{"actor":"rear","pose":"rear3"}},{"hold":2.4},{"pose":{"actor":"rear","pose":"rear5"}},{"hold":1.2},{"shot":{"x":340.0,"y":243.66,"h":300,"zoom":1,"move":9.0,"ease":"smooth","wait":true}},{"pose":{"actor":"rear","pose":"rear4"}},{"hold":3.0}],"outro":[{"effects":[{"fade":{"to":1,"duration":1.6}}]},{"hold":1.7}],"end":[{"set_flag":"stw_balcony_seen"},{"clear_flag":"stw_balcony_rear"},{"end_level":"level3_arkham_park"}]},"steamworks_entrance":{"format":"shadows2d.cinematic/1","id":"steamworks_entrance","title":"Steamworks entrance","room":"steamworks_entrance","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk2"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"shot":{"x":320,"y":300,"h":120,"zoom":1}},{"move":{"actor":"pair","x":390,"y":330,"t":5.0}},{"pose":{"actor":"pair","pose":"stand"}},{"shot":{"x":460,"y":300,"h":120,"zoom":2,"move":3.5,"ease":"smooth","wait":true}},{"hold":1.5},{"pose":{"actor":"pair","pose":"walk"}},{"move":{"actor":"pair","x":470,"y":300,"t":2.4}}],"outro":[],"end":[{"set_flag":"stw_entrance_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_hallway","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"steamworks_hallway":{"format":"shadows2d.cinematic/1","id":"steamworks_hallway","title":"Observation hallway","room":"steamworks_hallway","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0"]}},"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"shot":{"x":232.04,"y":294.19,"h":110,"zoom":1}},{"shot":{"x":662.98,"y":294.19,"h":110,"zoom":1,"move":13.0}},{"move":{"actor":"pair","x":646.41,"y":294.19,"t":13.0}},{"pose":{"actor":"pair","pose":"stand"}},{"hold":1.2}],"outro":[],"end":[{"set_flag":"stw_hallway_seen"},{"script":[{"fade":{"to":1,"duration":1.2}},{"wait":1.2},{"go":{"room":"steamworks_balcony","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"steamworks_skyrail":{"format":"shadows2d.cinematic/1","id":"steamworks_skyrail","title":"Skyrail to the Steamworks","room":"steamworks_train","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck_seated"}},"poses":{"quiet_hangover":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__quiet_hangover"]},"chuck_explains":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__chuck_explains"]},"evan_headache":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_headache"]},"evan_responds":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_responds"]},"evan_withdraws":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__evan_withdraws"]},"shared_silence":{"atlas":"pair_evan_chuck_train","frames":["pair_evan_chuck_train__shared_silence"]}},"outro":[],"end":[{"set_flag":"stw_skyrail_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_station","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}],"intro":[{"parallel":[[{"wait":2.4},{"marker":"push_in"},{"wait":16.4},{"marker":"arrival"}],[{"shot":{"x":142,"y":190,"h":40,"zoom":2}},{"wait":2.4},{"shot":{"x":95,"y":191,"h":26,"zoom":3,"move":2.2,"ease":"smooth","wait":true}},{"wait":12.2},{"shot":{"x":142,"y":190,"h":40,"zoom":2,"move":2.0,"wait":true}}],[{"letterbox":true}],[{"pose":{"actor":"pair","pose":"quiet_hangover"}},{"wait":5.8},{"pose":{"actor":"pair","pose":"chuck_explains"}},{"wait":2.6},{"pose":{"actor":"pair","pose":"evan_headache"}},{"wait":2.2},{"pose":{"actor":"pair","pose":"evan_responds"}},{"wait":2.4},{"pose":{"actor":"pair","pose":"evan_withdraws"}},{"wait":2.2},{"pose":{"actor":"pair","pose":"shared_silence"}}],[{"wait":18.8},{"effects":[{"background_speed":{"target":0,"duration":3.0}}]},{"wait":3.0},{"effects":[{"prop_anim":{"id":"carriage_door","anim":"open"}}]},{"hold":1.4}]]}]},"steamworks_station":{"intro":[{"letterbox":true},{"pose":{"actor":"pair","pose":"walk"}},{"face":{"actor":"pair","dir":"left"}},{"shot":{"x":320,"y":300,"h":120,"zoom":1}},{"move":{"actor":"pair","x":330,"y":326,"t":9.0}},{"pose":{"actor":"pair","pose":"stand"}},{"hold":0.8}],"format":"shadows2d.cinematic/1","id":"steamworks_station","title":"Steamworks station","room":"steamworks_station","portraits":false,"actors":{"pair":{"ref":"npc","npc":"evan_chuck"}},"poses":{"walk":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk0","pair_stw_walk__walk1","pair_stw_walk__walk2","pair_stw_walk__walk3","pair_stw_walk__walk4","pair_stw_walk__walk5"],"fps":5},"stand":{"atlas":"pair_stw_walk","frames":["pair_stw_walk__walk2"]}},"outro":[],"end":[{"set_flag":"stw_station_seen"},{"script":[{"fade":{"to":1,"duration":0.9}},{"wait":0.9},{"go":{"room":"steamworks_entrance","spawn":"start"}},{"fade":{"to":0,"duration":1.0}},{"wait":0.25}]}]},"sunday_breakfast":{"format":"shadows2d.cinematic/1","id":"sunday_breakfast","title":"Sunday breakfast with Dad","room":"diner","dialogue":"diner_sunday_breakfast","actors":{},"portraits":false,"intro":[{"shot":{"x":635,"y":255,"h":48,"zoom":4.4,"frame_y":0.37,"move":0.65,"wait":true}}],"cues":{"night":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"night__2":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":2,"includes_hero":true}}],"order":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":3,"includes_hero":true}}],"reflection":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"drinking_question":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":2,"includes_hero":true}}],"afternoon":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":1,"includes_hero":true}}],"breakfast__3#3":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":4,"includes_hero":true}},{"hold":0.65}],"breakfast_finish":[{"prop_frame":{"id":"diner_chuck_standard_booth","index":5,"includes_hero":true}}]},"outro":[{"effects":[{"fade":{"to":1,"duration":0.75}}]},{"hold":0.8}],"end":[{"set_flag":"l2_departed"},{"script":[{"fade":{"to":1}},{"wait":0.05},{"go":{"room":"steamworks_train","spawn":"start"}},{"objective":"Ride to the Steamworks with Dad."},{"checkpoint":true},{"fade":{"to":0,"duration":1.1}},{"wait":1.1}]}]},"diner_booth_plate":{"format":"shadows2d.cinematic/1","id":"diner_booth_plate","title":"Diner booth: Chuck slides his plate across","room":"diner","dialogue":"diner_sunday_breakfast","attach":true,"actors":{"evan":{"ref":"hero"},"chuck":{"ref":"npc","npc":"chuck_at_booth"}},"poses":{"chuck_slide":{"atlas":"chuck_diner","frames":["seat_talk"],"booth":true,"art_needed":"chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"},"chuck_settle":{"atlas":"chuck_diner","frames":["coffee_rest"],"booth":true}},"cues":{"breakfast":[{"shot":{"x":635,"y":255,"h":30,"zoom":3,"frame_y":0.3}}],"breakfast__3#3":[{"portraits":false},{"pose":{"actor":"chuck","pose":"chuck_slide"}},{"hold":1.3},{"pose":{"actor":"chuck","pose":"chuck_settle"}},{"hold":0.5}],"breakfast_finish":[{"end":true}]},"end":[]},"cine_op_alarm":{"format":"shadows2d.cinematic/1","id":"cine_op_alarm","title":"cine op alarm","room":"op_alarm","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":0.8},{"effects":[{"set_flag":"op_alarm_reach"},{"prop_anim":{"id":"alarm_arm","anim":"reach"}}]},{"hold":2.6},{"effects":[{"clear_flag":"op_alarm_reach"}]},{"hold":0.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_phone","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_phone"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"cine_op_elysium":{"format":"shadows2d.cinematic/1","id":"cine_op_elysium","title":"cine op elysium","room":"op_elysium","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":167.17,"zoom":1.06,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_fall","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_fall"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_elysium"},"cine_op_emerges":{"format":"shadows2d.cinematic/1","id":"cine_op_emerges","title":"cine op emerges","room":"op_emerges","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":0.8}],"outro":[{"hold":0.8}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_walk","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_walk"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_emerges"},"cine_op_evening":{"format":"shadows2d.cinematic/1","id":"cine_op_evening","title":"cine op evening","room":"op_evening","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":171.11,"zoom":1.06,"move":12,"ease":"smooth"}}],"outro":[{"hold":1.0}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":1.4}},{"wait":1.5},{"end_level":"prologue_party"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_evening"},"cine_op_fall":{"format":"shadows2d.cinematic/1","id":"cine_op_fall","title":"cine op fall","room":"op_fall","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":354.75,"y":330,"h":159.29,"zoom":1.06,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_hall","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_hall"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_fall"},"cine_op_hall":{"format":"shadows2d.cinematic/1","id":"cine_op_hall","title":"cine op hall","room":"op_hall","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":171.11,"zoom":1.08,"move":14,"ease":"smooth"}}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_haven","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_haven"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_hall"},"cine_op_haven":{"format":"shadows2d.cinematic/1","id":"cine_op_haven","title":"cine op haven","room":"op_haven","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":1.0},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.05,"move":12,"ease":"smooth"}}],"outro":[{"hold":1.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_project","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_project"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_haven"},"cine_op_phone":{"format":"shadows2d.cinematic/1","id":"cine_op_phone","title":"cine op phone","room":"op_phone","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"effects":[{"phone":{"quad":[[420.4,55.5],[642.3,53.2],[629.2,430.7],[419.3,430.7]],"time":"07:01","contact":"Evan","messages":[{"from":"in","text":"You awake?","at":0.6},{"typing":"out","at":1.8,"until":3.2},{"from":"out","text":"unfortunately","at":3.2}]}}]},{"hold":4.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_waiting","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_waiting"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"cine_op_project":{"format":"shadows2d.cinematic/1","id":"cine_op_project","title":"cine op project","room":"op_project","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":441.46,"y":330,"h":179.0,"zoom":1.2,"move":10,"ease":"smooth"}}],"outro":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"last"}}]},{"hold":1.8},{"effects":[{"fade":{"to":1,"duration":0}}]},{"hold":0.6}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_alarm","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_alarm"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_narr_project","cues":{"n0":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"steady"}}]}],"n1":[{"effects":[{"prop_anim":{"id":"monitor_screen","anim":"impossible"}},{"set_flag":"op_shadow_seen"},{"prop_anim":{"id":"second_shadow","anim":"rise"}}]},{"hold":3.2}]}},"cine_op_skatepark":{"format":"shadows2d.cinematic/1","id":"cine_op_skatepark","title":"cine op skatepark","room":"op_skatepark","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"shot":{"x":329.52,"y":330,"h":167.17,"zoom":1.05,"move":10,"ease":"smooth"}}],"outro":[{"hold":1.0}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_sunset","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_sunset"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_skatepark"},"cine_op_sunset":{"format":"shadows2d.cinematic/1","id":"cine_op_sunset","title":"cine op sunset","room":"op_sunset","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":2.0}],"outro":[{"hold":1.2}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_evening","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_evening"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_sunset","cues":{"n3":[{"hold":1.6}]}},"cine_op_waiting":{"format":"shadows2d.cinematic/1","id":"cine_op_waiting","title":"cine op waiting","room":"op_waiting","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":329.52,"y":330,"h":159.29,"zoom":1.0}},{"hold":1.2}],"outro":[{"hold":0.4}],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_emerges","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_emerges"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}],"dialogue":"op_waiting"},"cine_op_walk":{"format":"shadows2d.cinematic/1","id":"cine_op_walk","title":"cine op walk","room":"op_walk","portraits":false,"skippable":true,"actors":{"hero":{"ref":"hero"}},"intro":[{"letterbox":true},{"shot":{"x":275.92,"y":330,"h":159.29,"zoom":1.0}},{"hold":2.0},{"shot":{"x":512.41,"y":330,"h":179.0,"zoom":1.35,"move":5,"ease":"smooth","wait":true}},{"hold":2.6}],"outro":[],"end":[{"phone":null},{"script":[{"fade":{"to":1,"duration":0.7}},{"wait":0.8},{"go":{"room":"op_skatepark","spawn":"start"}},{"fade":{"to":0,"duration":0.9}},{"cinematic":"cine_op_skatepark"}]}],"skip_end":[{"phone":null},{"fade":{"to":1,"duration":0.4}},{"end_level":"prologue_party"}]},"prologue_rooftop_sit":{"format":"shadows2d.cinematic/1","id":"prologue_rooftop_sit","title":"Rooftop: Alex sits with Evan","room":"2,-1","dialogue":"prologue_rooftop_evan","actors":{"alex":{"ref":"hero"},"evan":{"ref":"npc","npc":"evan_sit"}},"poses":{"alex_seated":{"atlas":"rooftop_cine","frames":["alex_seated"],"density":2},"evan_seated":{"atlas":"rooftop_cine","frames":["evan_seated"],"density":2},"evan_reach":{"atlas":"rooftop_cine","frames":["evan_reach"],"density":2},"evan_contact":{"atlas":"rooftop_cine","frames":["evan_contact"],"density":2}},"release":{"x":486,"y":236,"face":"right"},"cues":{"a":[{"portraits":true}],"chuck":[{"shot":{"x":500,"y":224,"h":44,"zoom":4,"frame_y":0.4,"move":0.55}}],"chuck#2":[{"hold":0.65}],"contact":[{"portraits":false},{"shot":{"x":500,"y":224,"h":40,"zoom":4,"frame_y":0.4}},{"hold":1},{"pose":{"actor":"evan","pose":"evan_reach"}},{"hold":0.17},{"pose":{"actor":"evan","pose":"evan_contact"}},{"hold":0.48},{"pose":{"actor":"evan","pose":"evan_reach"}},{"hold":0.17},{"pose":{"actor":"evan","pose":"evan_seated"}},{"hold":1}]},"outro":[{"hold":1.6}],"end":[],"intro":[{"parallel":[[{"walk":{"actor":"alex","x":480,"y":236,"face":"right"}},{"move":{"actor":"alex","t":0.45,"arc":5,"pose":"alex_seated","x":485.113636,"y":224.0909090909091,"h":28.636363636363637,"face":"right"}}],[{"shot":{"x":470,"y":230,"h":26,"zoom":2,"frame_y":0.52,"move":1.2}}],[{"letterbox":true}]]},{"parallel":[[{"wait":0.5},{"marker":"two_shot"}],[{"wait":0.5},{"shot":{"x":500,"y":224,"h":44,"zoom":3,"frame_y":0.36}},{"hold":0.6}],[{"pose":{"actor":"evan","pose":"evan_seated"}}]]}]}};
 // enemy construct drone: the approved malfunctioning inspection drone (tools/build_board_atlas.py, art/requests/haven_cast.board_atlas.json)
 // at density 4; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). The legacy 48x64 strip (drone.png) was retired 2026-12-04.
 let DRONE_AX=23,DRONE_AY=34;
@@ -955,12 +955,14 @@ function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
     case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
     case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
-  if(k==='set_flag'){S.flags[v]=1;syncStoryGrants()}else if(k==='clear_flag')delete S.flags[v];
+  if(S.preview&&CVOC.effects[k]&&CVOC.effects[k].persistent){S.preview.suppressed.push(ef);continue}   // Studio preview / scrub: never mutate saved gameplay state
+  if(k==='set_flag'){S.flags[v]=1;syncStoryGrants();evHook('flag',{flag:v})}else if(k==='clear_flag'){delete S.flags[v];evHook('flag',{flag:v,clear:true})}
+  else if(k==='event')evQueue(v);else if(k==='cancel_event')evCancel(v,'effect');
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='transfer_marks')S.marks+=v;
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
   else if(k==='bark')queueBark(v.speaker,v.text);
-  else if(k==='checkpoint'){S.cp={room:rk,x:p.x,z:p.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
+  else if(k==='checkpoint'){const q0=S.cine?S.cine.p0:p;S.cp={room:S.cine?S.cine.room:rk,x:q0.x,z:q0.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
   else if(k==='start_dialogue')talkTree('dlg_'+v);
   else if(k==='give_item'){const id=v.id||v,it=ITEMS[id]||{};addItem(id,v.name||it.name||id,v.desc||it.description||'',v.reward)}
@@ -976,7 +978,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='phone'){S.phone=v?{...v,t0:t}:null}   // runtime phone UI over a close-up plate (haven_phone_ui; text is never baked)
   else if(k==='closeup'){const c=typeof v==='string'?{sprite:v}:v;S.closeup=c&&c.sprite?{...c,at:ENTERING,t0:t}:null}   // readable inspection art over the scene while its dialogue node shows
   else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
-  else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v}}
+  else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v};evHook('objective',{})}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
   else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)
@@ -1011,30 +1013,52 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
 // {pose:name|{name}}, {face:"left"|"right"}, {go:{room,spawn,h}}, {say:dialogue id} and {bark:{speaker,text}} (wait until
 // finished), {hide_below:{prop,h}|null} (masks the hero under a prop's rim), {coast_stop:{brake}} (board rolls to a halt; brake JSON px/s²).
 // Player input is ignored while a script runs; it is never saved, so a reload always returns control.
-function updScript(dt){const Q=S.run;Q.t+=dt;
-  while(S.run===Q){
-    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;cfxReleaseOwner('script');break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+function updScript(dt){const Q=S.run;Q.t+=dt;Q.dt=dt;scriptRun(Q,Q)}
+// R = the root script (S.run). A lane of a "parallel" step is a Q of its own run by the same step code. Returns true when Q
+// has no steps left (the root then releases control) and false while a step waits.
+function scriptRun(Q,R){
+  while(S.run===R){
+    if(!Q.cur){if(!Q.q.length){if(Q===R)scriptCleanup();return true}Q.cur=Q.q.shift();Q.t=0;Q.started=false;Q.lanesT=false}
     const st=Q.cur,[k,v]=Object.entries(st)[0];
-    if(k==='camera_reveal'){if(!scriptCameraReveal(Q,v))break}
-    else if(k==='wait'){if(Q.t<v)break}
-    else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;break}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
+    if(!scriptStep(Q,R,k,v,st))return false;
+    Q.cur=null;Q.t=0;Q.started=false}
+  return true}
+function scriptCleanup(){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;cfxReleaseOwner('script')}
+// one step; true = done (go on), false = waiting
+function scriptStep(Q,R,k,v,st){
+    if(k==='camera_reveal'){if(!scriptCameraReveal(Q,v))return false}
+    else if(k==='wait'){if(Q.t<v)return false}
+    else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;return false}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
     else if(k==='move_to'){if(!Q.started){Q.started=true;Q.from={x:p.x,z:p.z,y:p.y};if(v.pose)p.pose={n:v.pose,t:0,hold:1}}
       const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
       p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
-      p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)break}
+      p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)return false}
     else if(k==='pose'){p.pose=v==null?null:{n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // {pose:null}: back to the gameplay pose   // once: stop on the last frame; live: keeps animating during dialogue
     else if(k==='face'){const f=v==='left'?-1:1;if(HERO==='alex'&&f!==p.face&&p.on&&!p.board)p.turnFx={t0:t,to:f};p.face=f}   // Alex: standing turn (visual)
     else if(k==='go'){const sp=ROOMS[v.room]&&ROOMS[v.room].spawns[v.spawn];if(sp){fade=.5;Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room);snapCam()}}
-    else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)break}
+    else if(k==='prop_move'){const P=room.props.find(q=>q.id===v.id);if(P&&!Q.started){Q.started=true;propMove(P,v)}if(P&&v.wait&&P.mv)return false}
     else if(k==='hide_hero'){p.hidden=!!v}   // staged composite overlays that already contain the hero (shown only while the script runs)
     else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
-    else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
-    else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
-    else if(k==='action'){const r=v.actor||'hero';if(!Q.started){Q.started=true;Q.ok=cfxAct(r,v.action,v,'script')}if(v.wait&&Q.ok&&cfxBusy(r))break}   // semantic action (charfx); wait: until it completes
-    else if(k==='paired_action'){if(!Q.started){Q.started=true;cfxPair(v)}if(v.wait&&S.pair&&S.pair.id===v.id)break}
-    else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
+    else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*(R.dt||0);if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))return false;p.vx=p.vz=0}
+    else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);return false}if(dlg.length)return false}
+    else if(k==='action'){const r=v.actor||'hero';if(!Q.started){Q.started=true;Q.ok=cfxAct(r,v.action,v,'script')}if(v.wait&&Q.ok&&cfxBusy(r))return false}   // semantic action (charfx); wait: until it completes
+    else if(k==='paired_action'){if(!Q.started){Q.started=true;cfxPair(v)}if(v.wait&&S.pair&&S.pair.id===v.id)return false}
+    else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);return false}if(bcur||bq.length)return false}
+    // flow (Phase 5; cine_vocabulary.json): branch/sequence splice their steps in front; parallel runs lanes with this code
+    else if(k==='branch'){Q.q.unshift(...((cond(v.if)?v.then:v.else)||[]))}
+    else if(k==='sequence'){Q.q.unshift(...(v||[]))}
+    else if(k==='parallel'){if(!Q.started){Q.started=true;Q.lanes=(v||[]).map(l=>({q:(l||[]).slice(),cur:null,t:0,ax:0,az:0,done:false}))}
+      const d=Q.lanesT?(R.dt||0):0;Q.lanesT=true;let all=true;Q.ax=Q.az=0;
+      for(const L of Q.lanes){if(L.done)continue;L.t+=d;L.done=scriptRun(L,R);if(S.run!==R)return true;if(L.ax||L.az){Q.ax=L.ax;Q.az=L.az}all=all&&L.done}
+      if(!all)return false}
+    else if(k==='wait_until'){if(!cond(v.if)){if(Q.t<(v.max??10))return false;cineDiag('wait_until_timeout',{max:v.max})}}
+    else if(k==='marker'){}
+    else if(k==='play'){const id=v.cinematic||v;if(!Q.started){Q.started=true;Q.ok=startCine(id,{fromScript:true});if(!Q.ok)cineDiag('play_failed',{cinematic:id});return !Q.ok}if(S.cine)return false}   // the script yields to the cinematic and continues after it
+    else if(k==='event'){evQueue(v)}
+    else if(k==='music'||k==='ambience'||k==='sfx'||k==='volume'){audioCmd(k,v)}
+    else if(k==='__ev_done'){evDone(v,'complete')}
     else runEffects([st]);
-    Q.cur=null;Q.t=0;Q.started=false}}
+    return true}
 // One-shot cinematic camera step. The existing script owns control lock; no player movement or save-state changes.
 function scriptCameraReveal(Q,v){
   if(!Q.started){Q.started=true;Q.camera={from:{x:camX,y:camY}};const C=room.camCfg,vp=camViewport(),z=C?C.zoom:1;
@@ -1057,12 +1081,15 @@ function scriptCameraReveal(Q,v){
 // node effects therefore run exactly once, and the cinematic's "end" effects run once on completion or skip. Abort
 // (room change, reload, level reset) restores the room and never applies "end". Nothing here is saved.
 const CINE_SKIP_HOLD=.6;
-function startCine(id){thawFreeze('cinematic');const J=CINE[id];
-  if(J&&S.run&&!S.cine&&!S.cineQ){S.cineQ=id;return true}   // requested from a script (e.g. after a 'go'): starts when the script ends
-  if(!J||S.cine||S.run||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
+function startCine(id,o){o=o||{};thawFreeze('cinematic');const J=CINE[id];
+  if(J&&S.run&&!o.fromScript&&!S.cine&&!S.cineQ){S.cineQ=id;return true}   // requested from a script (e.g. after a 'go'): starts when the script ends (script step "play" yields to it instead)
+  if(J&&J.once&&!o.preview&&S.seen['cine:'+id]){cineDiag('once_already_played',{cinematic:id});return false}
+  if(!J||S.cine||(S.run&&!o.fromScript)||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
   const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:0,lbOn:J.letterbox!==false,
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
-    p0:{x:p.x,z:p.z,y:p.y,face:p.face}};
+    p0:{x:p.x,z:p.z,y:p.y,face:p.face},clock:0,busy:0,marks:{},talk:null,follow:null,shake:null,after:null,spk:null,
+    own:{hid:{},props:{},appearance:{},expr:{},attach:[],pair:false},preview:o.preview||null};
+  if(o.preview)S.preview={cine:id,suppressed:[],diag:[]};
   for(const[k,a]of Object.entries(J.actors||{}))C.actors[k]={key:k,ref:a.ref==='hero'?'hero':a.npc,scale:a.scale??1,pose:null,pt:0,face:null};
   p.vx=p.vz=p.vy=0;p.atk=null;p.dash=null;p.lurch=null;bq=[];bcur=null;keys={};toast.t=0;for(const n of room.npcs||[])n.bub=null;
   return true}
@@ -1074,7 +1101,7 @@ function cineKeep(a,o){const C=S.cine;if(a.ref==='hero')C.heroMoved=true;else if
 function cineFace(k,dir){const a=cineActor(k),o=cineObj(a);if(!o)return;cineKeep(a,o);if(a.ref==='hero')C_heroFace(dir);else o.face=dir==='left'?-1:1;a.face=dir==='left'?-1:1}
 function C_heroFace(dir){p.face=dir==='left'?-1:1}
 // one timeline step at a time; returns true when the timeline is finished. instant (skipping) completes each step at once.
-function cineRun(T,dt,instant){const C=S.cine;T.t+=dt;
+function cineRun(T,dt,instant){const C=S.cine;T.t+=dt;T.dt=dt;
   for(;;){
     if(!T.cur){if(!T.q.length)return true;T.cur=T.q.shift();T.t=0;T.started=false;T.posed=false}
     const[k,v]=Object.entries(T.cur)[0];
@@ -1082,14 +1109,14 @@ function cineRun(T,dt,instant){const C=S.cine;T.t+=dt;
     else if(k==='shot'){if(!T.started){T.started=true;cineShot(v,instant)}if(v.wait&&!instant&&C.cam.t<C.cam.d)return false}
     else if(k==='walk'){if(!cineWalk(T,v,instant))return false}
     else if(k==='move'||k==='place'){if(!cineMove(T,k==='place'?{...v,t:0}:v,instant||k==='place'))return false}
-    else if(k==='pose'){const a=cineActor(v.actor);if(a){a.pose=v.pose||null;a.pt=0}}
-    else if(k==='face'){cineFace(v.actor,v.dir)}
+    else if(k==='pose'){const a=cineActor(v.actor);if(a){a.pose=v.pose||null;a.pt=0;if(a.pose)cinePoseCheck(C,a.pose)}}
+    else if(k==='face'){if(v.target){const me=cineObj(cineActor(v.actor)),o=cineObj(cineActor(v.target));if(me&&o)cineFace(v.actor,o.x<me.x?'left':'right')}else cineFace(v.actor,v.dir)}
     else if(k==='prop_frame'){C.propFrame=v;p.hidden=!!v.includes_hero}
     else if(k==='letterbox'){C.lbOn=!!v}
     else if(k==='portraits'){C.portraits=!!v}
     else if(k==='effects'){runEffects(v)}
     else if(k==='end'){C.endReq=true}
-    else console.warn('[cinematic] unknown step '+k);
+    else if(!cineExt(T,k,v,instant))return false;   // Phase 5 steps (cine_vocabulary.json)
     if(S.cine!==C)return true;
     T.cur=null;T.t=0;T.started=false}}
 // camera: a shot frames a room point (JSON x, floor y, height h above the floor) at zoom, placed at frame_y of the view
@@ -1120,34 +1147,1846 @@ function cineMove(T,v,instant){const a=cineActor(v.actor),o=cineObj(a);if(!o)ret
 function cineCue(C,d){const cues=C.J.cues;if(!cues||!d.node||d.tree!=='dlg_'+C.J.dialogue)return null;
   const a=d.li===1?cues[d.node]:null,b=cues[d.node+'#'+d.li];return a&&b?[...a,...b]:(a||b||null)}
 function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C.cam){C.cam.t=C.cam.d;cineCamApply()}}
-function stepCine(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
-  updMotion(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;
+// A failed step never strands the player: any exception aborts the cinematic, which restores control, camera and actors.
+function stepCine(dt){try{stepCineInner(dt)}catch(e){const C=S.cine;cineDiag('cinematic_error',{cinematic:C&&C.id,error:String(e&&e.message||e)});console.warn(e);if(S.cine)endCine('abort')}}
+function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
+  updMotion(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;cfxTick(dt);C.clock+=dt;
+  if(!dlg.length&&!C.cue){C.busy+=dt;if(C.busy>(J.max_s||CINE_WATCHDOG)){cineDiag('watchdog',{cinematic:C.id,after_s:Math.round(C.busy)});endCine('abort');return}}
   C.lb=Math.max(0,Math.min(1,C.lb+(C.lbOn?dt:-dt)*3));
   if(C.cam&&C.cam.t<C.cam.d){C.cam.t=Math.min(C.cam.d,C.cam.t+dt);cineCamApply()}
+  if(C.follow)cineFollow();if(C.shake)cineShakeTick(dt);
   if(J.skippable!==false&&!C.skipping){C.skipHold=keys.inv?C.skipHold+dt:0;if(C.skipHold>=CINE_SKIP_HOLD||C.skipReq)cineSkip()}
-  if(dlg.length&&dlg[0]!==C.line){C.line=dlg[0];const cue=cineCue(C,dlg[0]);C.cue=cue?cineTimeline(cue):null}
+  if(dlg.length&&dlg[0]!==C.line){C.line=dlg[0];const cue=cineCue(C,dlg[0]);C.cue=cue?cineTimeline(cue):null;if(!cue)cineSpeakerShot(C,dlg[0])}
   if(C.cue){if(cineRun(C.cue,dt,C.skipping)){C.cue=null}else{C.block=true;return}if(S.cine!==C)return}
   C.block=false;
   if(C.endReq){if(C.owned&&dlg.length)dlg=[];cineRun(cineTimeline(J.outro),0,true);endCine('complete');return}
-  if(C.phase==='intro'){if(!cineRun(C.T,dt,C.skipping)||S.cine!==C)return;
-    if(C.owned&&J.dialogue){C.phase='dialogue';if(J.start_node)enterNode('dlg_'+J.dialogue,J.start_node);else talkTree('dlg_'+J.dialogue)}
+  if(C.phase==='intro'){if(C.talk&&dlg.length){cineDialogueInput(C);if(S.cine!==C)return}
+    if(!cineRun(C.T,dt,C.skipping)||S.cine!==C)return;
+    if(C.owned&&J.dialogue&&J.auto_dialogue!==false){C.phase='dialogue';if(J.start_node)enterNode('dlg_'+J.dialogue,J.start_node);else talkTree('dlg_'+J.dialogue)}
     else{C.phase='outro';C.T=cineTimeline(J.outro)}return}
   if(C.phase==='dialogue'){
-    if(dlg.length){if(C.skipping&&!dlg[0].ch){dlgNext();dlgEnded()}else dlgInput();return}
+    if(dlg.length){cineDialogueInput(C);return}
     if(!C.owned){endCine('complete');return}
     C.phase='outro';C.T=cineTimeline(J.outro)}
   if(C.phase==='outro'&&cineRun(C.T,dt,C.skipping))endCine('complete')}
 // how: 'complete' (also after a skip) or 'abort'. Restores camera, controls, actors and HUD in every case.
-function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;
+function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;cineRelease(C,how);
   for(const id in C.npc0){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)Object.assign(n,C.npc0[id])}
   if(C.heroMoved||how==='abort'){const r=how!=='abort'&&C.J.release,q=r?{x:jx(r.x),z:jz(r.y),y:0,face:r.face==='left'?-1:r.face==='right'?1:C.p0.face}:C.p0;
     p.x=q.x;p.z=q.z;p.y=q.y||0;p.face=q.face}
   p.vx=p.vz=p.vy=0;p.on=true;p.kin=false;p.pose=null;p.hidden=false;keys={};
-  if(how==='abort'){if(C.owned){dlg=[];S.heroSeat=null}return}
+  if(how==='abort'){if(C.owned){dlg=[];S.heroSeat=null}if(C.preview)S.preview=null;return}
   if(rk===C.room)snapCam();
-  runEffects(J_end(C));
+  if(C.preview){S.preview.suppressed.push(...J_end(C),...(C.after||[]));S.preview.done=true;const P=S.preview;S.preview=null;P.marks=C.marks;P.clock=C.clock;cinePreviewDone(P);return}   // preview: the outcome is listed, never applied
+  if(C.J.once)S.seen['cine:'+C.id]=1;
+  runEffects(J_end(C));if(C.after)runEffects(C.after);evHook('cinematic_end',{cinematic:C.id});
   if(S.finishAfter&&!dlg.length&&!S.cine)finish()}
 const J_end=C=>(C.skipping&&C.J.skip_end)||C.J.end||[];   // skip_end: what a skip does instead (e.g. the opening reel skips to the prologue)
+// ---------- cinematic director + event runtime (Infrastructure Phase 5; design/rules/cinematics.md "Event scripting and timelines") ----------
+// One finite vocabulary (engine/shared/cine_vocabulary.json, also read by tools/cinefx.py and the Studio) for cinematic
+// steps, script steps, effects, conditions and event triggers. Timelines, staging markers, templates and macro steps
+// (path, enter, leave, camera_marker, "to" markers) are compiled into these steps by tools/cinefx.py at build time, so the
+// game, the Studio preview and the validator read the same data. Ownership: everything a cinematic changes for
+// presentation (camera, poses, hidden actors, props, lights, ambient, fog, perception cues, attachments, temporary
+// appearance/expression, semantic actions it owns, paired actions) is recorded in C.own / PRES and restored by
+// cineRelease() on completion, skip, abort, error or watchdog. Only an explicit persist:true or a persistent effect commits.
+const CVOC=/*@include-begin engine/shared/cine_vocabulary.json*/
+{
+ "format": "shadows2d.cine_vocabulary/1",
+ "_doc": "The finite, validated vocabulary of cinematic steps, script steps, effects, conditions and event triggers (design/rules/cinematics.md, 'Event scripting and timelines'). One source for the engine (inlined by tools/build_prototype.py), the validator (tools/cinefx.py) and the Studio Cinematic Director. support: engine = implemented and tested; no_backend = accepted and logged, nothing audible/visible yet (the engine has no audio bus). persistent = changes saved gameplay state: skipped in preview/scrub, applied exactly once in play. blocking: never | tween (waits only with wait:true or inside a lane) | always (the next step waits for it).",
+ "param_types": [
+  "number",
+  "integer",
+  "string",
+  "bool",
+  "id",
+  "actor",
+  "marker",
+  "cond",
+  "steps",
+  "lanes",
+  "effects",
+  "dir",
+  "point",
+  "points",
+  "any"
+ ],
+ "steps": {
+  "wait": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Timed beat (seconds)."
+  },
+  "hold": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Same as wait; in a dialogue cue it is a silent beat."
+  },
+  "sequence": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "steps",
+     "req": true
+    }
+   },
+   "doc": "Run steps one after another."
+  },
+  "parallel": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "lanes",
+     "req": true
+    }
+   },
+   "doc": "Run lanes (lists of steps) together; done when every lane is done."
+  },
+  "branch": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "if": {
+     "type": "cond",
+     "req": true
+    },
+    "then": {
+     "type": "steps"
+    },
+    "else": {
+     "type": "steps"
+    }
+   },
+   "doc": "Evaluate a condition once and run one branch."
+  },
+  "wait_until": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "if": {
+     "type": "cond",
+     "req": true
+    },
+    "max": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Wait for a condition, never longer than max seconds."
+  },
+  "marker": {
+   "category": "flow",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Named timeline marker (preview jumps here; no runtime effect)."
+  },
+  "end": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool"
+    }
+   },
+   "doc": "End the cinematic here (in a cue: the conversation continues)."
+  },
+  "dialogue": {
+   "category": "dialogue",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "node": {
+     "type": "id"
+    },
+    "tree": {
+     "type": "id"
+    },
+    "until": {
+     "type": "id"
+    }
+   },
+   "doc": "Start the cinematic's dialogue (or tree) at node (none: the dialogue's own entry rules); wait until the player has advanced to node 'until' (it is not entered: a later dialogue step starts there) or the conversation ends. Lines advance only on player input."
+  },
+  "shot": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame a room point. Cut by default; move = seconds."
+  },
+  "focus": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame an actor (h: height above the feet, default 30)."
+  },
+  "focus_between": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame the midpoint of two or more actors."
+  },
+  "camera_marker": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "marker": {
+     "type": "marker",
+     "req": true
+    },
+    "move": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Frame a named camera marker of the cinematic (markers{} with zoom/frame_y).",
+   "compiled": true
+  },
+  "follow": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    },
+    "zoom": {
+     "type": "number"
+    },
+    "frame_y": {
+     "type": "number"
+    }
+   },
+   "doc": "Keep framing an actor until the next camera step."
+  },
+  "shake": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "amp": {
+     "type": "number",
+     "req": true
+    },
+    "t": {
+     "type": "number",
+     "req": true
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Screen shake (logical px, seconds). Presentation only."
+  },
+  "restore_camera": {
+   "category": "camera",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "move": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Hand the camera back to the gameplay camera (cut, or move seconds)."
+  },
+  "walk": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "speed": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Hero walks an authored straight path (no collision)."
+  },
+  "move": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Tween an actor to a point or staging marker."
+  },
+  "place": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Place an actor instantly."
+  },
+  "path": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "points": {
+     "type": "points",
+     "req": true
+    },
+    "speed": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "pose": {
+     "type": "id"
+    }
+   },
+   "doc": "Move an actor along authored points at speed (JSON px/s, default 80). Legs are measured from the actor's actual position at run time (tween; use walk for the hero's walk cycle)."
+  },
+  "enter": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "from": {
+     "type": "point",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Reveal an actor at 'from' and move it to the destination.",
+   "compiled": true
+  },
+  "leave": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "to": {
+     "type": "marker"
+    },
+    "t": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Move an actor out and hide it (restored when the cinematic ends).",
+   "compiled": true
+  },
+  "pose": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "pose": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Cinematic pose (poses{}); null = gameplay sprite."
+  },
+  "face": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "dir": {
+     "type": "dir"
+    },
+    "target": {
+     "type": "actor"
+    }
+   },
+   "doc": "Face left/right, or toward another actor (target)."
+  },
+  "action": {
+   "category": "actor",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "actor": {
+     "type": "actor"
+    },
+    "action": {
+     "type": "id",
+     "req": true
+    },
+    "wait": {
+     "type": "bool"
+    },
+    "hold": {
+     "type": "bool"
+    },
+    "target": {
+     "type": "actor"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Semantic action through the character framework (content/actions); owner = the cinematic or script. wait: until it completes or reaches its held last frame (the hold stays until stop_action or the end), never longer than max s (default 10)."
+  },
+  "stop_action": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Stop the actor's semantic action / hold."
+  },
+  "paired": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "anim": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Paired action (content/paired_actions); roles map to cinematic actors."
+  },
+  "end_paired": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool"
+    }
+   },
+   "doc": "End the running paired action and restore its participants."
+  },
+  "hide": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Hide an actor (restored at the end)."
+  },
+  "show": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    }
+   },
+   "doc": "Show a hidden actor."
+  },
+  "appearance": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "costume": {
+     "type": "id"
+    },
+    "persist": {
+     "type": "bool"
+    }
+   },
+   "doc": "Change costume (identity unchanged). Restored at the end unless persist: true (then it is the saved appearance effect)."
+  },
+  "expression": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "character": {
+     "type": "id",
+     "req": true
+    },
+    "expression": {
+     "type": "any",
+     "req": true
+    },
+    "persist": {
+     "type": "bool"
+    }
+   },
+   "doc": "Default portrait expression for a character. Restored at the end unless persist: true."
+  },
+  "attach": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "attachment": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Attach an object (content/attachments). Detached at the end."
+  },
+  "detach": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "attachment": {
+     "type": "id"
+    }
+   },
+   "doc": "Detach one (or every) object."
+  },
+  "light": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "on": {
+     "type": "bool"
+    }
+   },
+   "doc": "Switch a room light source on/off for the cinematic (temporary)."
+  },
+  "ambient": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Override the room's ambient light colour '#rrggbb' (null = room value; temporary)."
+  },
+  "fog": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "alpha": {
+     "type": "number",
+     "req": true
+    }
+   },
+   "doc": "Multiply the room fog's opacity (temporary)."
+  },
+  "prop": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "visible": {
+     "type": "bool"
+    },
+    "anim": {
+     "type": "string"
+    }
+   },
+   "doc": "Show/hide a room prop or switch its animation (temporary)."
+  },
+  "prop_frame": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "index": {
+     "type": "integer",
+     "req": true
+    },
+    "includes_hero": {
+     "type": "bool"
+    }
+   },
+   "doc": "Show a prop's staged frame."
+  },
+  "perception": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "cue": {
+     "type": "id",
+     "req": true
+    },
+    "intensity": {
+     "type": "number"
+    },
+    "duration": {
+     "type": "number"
+    }
+   },
+   "doc": "Perception cue (content/rules/perception.presentation.json); presentation only, released at the end."
+  },
+  "intrusion": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Perception intrusion (eyes, silhouettes, whispers text): presentation only, released at the end."
+  },
+  "fade": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "to": {
+     "type": "number",
+     "req": true
+    },
+    "duration": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Screen fade (0 = clear, 1 = solid)."
+  },
+  "letterbox": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Letterbox bars on/off."
+  },
+  "portraits": {
+   "category": "dialogue",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Dialogue portraits on/off."
+  },
+  "transition": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "params": {
+    "room": {
+     "type": "id",
+     "req": true
+    },
+    "spawn": {
+     "type": "id",
+     "req": true
+    },
+    "fade": {
+     "type": "number"
+    },
+    "then": {
+     "type": "effects"
+    },
+    "fade_in": {
+     "type": "number"
+    },
+    "settle": {
+     "type": "number"
+    }
+   },
+   "doc": "End the cinematic and move to another room of the level: fade out (fade s), go, fade in (fade_in s, default fade), wait settle s, then effects. Runs after the cinematic's end effects."
+  },
+  "music": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "any",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Music cue (null stops). Logged: the engine has no audio bus yet."
+  },
+  "ambience": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "any",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Ambience loop (null stops). Logged only."
+  },
+  "sfx": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "volume": {
+     "type": "number"
+    }
+   },
+   "doc": "One-shot sound. Logged only."
+  },
+  "volume": {
+   "category": "audio",
+   "runner": [
+    "cinematic",
+    "script"
+   ],
+   "blocking": "never",
+   "support": "no_backend",
+   "params": {
+    "channel": {
+     "type": "string",
+     "req": true
+    },
+    "value": {
+     "type": "number",
+     "req": true
+    },
+    "fade": {
+     "type": "number"
+    }
+   },
+   "doc": "Channel volume. Logged only."
+  },
+  "effects": {
+   "category": "gameplay",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "effects",
+     "req": true
+    }
+   },
+   "doc": "Ordinary effects. Persistent ones are skipped in preview."
+  },
+  "walk_to": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: hero walks (with collision)."
+  },
+  "move_to": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    }
+   },
+   "doc": "Script: kinematic hero move."
+  },
+  "go": {
+   "category": "environment",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "room": {
+     "type": "id",
+     "req": true
+    },
+    "spawn": {
+     "type": "id",
+     "req": true
+    },
+    "h": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: room change."
+  },
+  "say": {
+   "category": "dialogue",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script: run a dialogue and wait until it closes."
+  },
+  "bark": {
+   "category": "dialogue",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "speaker": {
+     "type": "id",
+     "req": true
+    },
+    "text": {
+     "type": "string",
+     "req": true
+    }
+   },
+   "doc": "Script: bark and wait."
+  },
+  "paired_action": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    },
+    "actors": {
+     "type": "any",
+     "req": true
+    },
+    "anim": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Script: paired action."
+  },
+  "camera_reveal": {
+   "category": "camera",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number",
+     "req": true
+    },
+    "y": {
+     "type": "number",
+     "req": true
+    },
+    "rise_s": {
+     "type": "number"
+    },
+    "hold_s": {
+     "type": "number"
+    },
+    "return_s": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: camera reveal and return."
+  },
+  "prop_move": {
+   "category": "environment",
+   "runner": [
+    "script"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script: move a prop."
+  },
+  "hide_hero": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "bool",
+     "req": true
+    }
+   },
+   "doc": "Script: hide the hero while a composite shows them."
+  },
+  "hide_below": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any"
+    }
+   },
+   "doc": "Script: mask the hero below a prop rim."
+  },
+  "coast_stop": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "brake": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "doc": "Script: board rolls to a halt."
+  },
+  "play": {
+   "category": "flow",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "cinematic": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Script/event: play a cinematic and continue when it ends (completed or aborted)."
+  },
+  "event": {
+   "category": "flow",
+   "runner": [
+    "script",
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "id",
+     "req": true
+    }
+   },
+   "doc": "Fire another event (its conditions and repeat rules apply)."
+  },
+  "sync": {
+   "category": "flow",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "compiled": true,
+   "params": {
+    "_": {
+     "type": "any"
+    }
+   },
+   "doc": "Timeline synchronization point: every track finishes what it started before the sync, then clips after it start (offsets measured from the sync). Emits no step."
+  }
+ },
+ "effects": {
+  "set_flag": {
+   "persistent": true
+  },
+  "clear_flag": {
+   "persistent": true
+  },
+  "give_item": {
+   "persistent": true
+  },
+  "take_item": {
+   "persistent": true
+  },
+  "add_marks": {
+   "persistent": true
+  },
+  "transfer_marks": {
+   "persistent": true
+  },
+  "sanity": {
+   "persistent": true
+  },
+  "checkpoint": {
+   "persistent": true
+  },
+  "start_encounter": {
+   "persistent": true
+  },
+  "end_level": {
+   "persistent": true
+  },
+  "objective": {
+   "persistent": true
+  },
+  "unlock_exit": {
+   "persistent": true,
+   "support": "no_backend"
+  },
+  "appearance": {
+   "persistent": true
+  },
+  "expression": {
+   "persistent": true
+  },
+  "event": {
+   "persistent": true
+  },
+  "cancel_event": {
+   "persistent": false
+  },
+  "script": {
+   "persistent": false
+  },
+  "cinematic": {
+   "persistent": false
+  },
+  "start_dialogue": {
+   "persistent": false
+  },
+  "bark": {
+   "persistent": false
+  },
+  "anim": {
+   "persistent": false
+  },
+  "npc_anim": {
+   "persistent": false
+  },
+  "board": {
+   "persistent": false
+  },
+  "todo": {
+   "persistent": false
+  },
+  "perception": {
+   "persistent": false
+  },
+  "perception_clear": {
+   "persistent": false
+  },
+  "intrusion": {
+   "persistent": false
+  },
+  "fade": {
+   "persistent": false
+  },
+  "background_speed": {
+   "persistent": false
+  },
+  "closeup": {
+   "persistent": false
+  },
+  "hero_place": {
+   "persistent": false
+  },
+  "phone": {
+   "persistent": false
+  },
+  "prop_anim": {
+   "persistent": false
+  },
+  "sparks": {
+   "persistent": false
+  },
+  "prefetch_appearance": {
+   "persistent": false
+  },
+  "action": {
+   "persistent": false
+  },
+  "stop_action": {
+   "persistent": false
+  },
+  "attach": {
+   "persistent": false
+  },
+  "detach": {
+   "persistent": false
+  },
+  "paired_action": {
+   "persistent": false
+  },
+  "end_paired_action": {
+   "persistent": false
+  }
+ },
+ "conditions": [
+  "flag",
+  "not_flag",
+  "has_item",
+  "not_item",
+  "inventory_empty",
+  "marks_gte",
+  "marks_lt",
+  "sanity_lte",
+  "in_party",
+  "all",
+  "any",
+  "not"
+ ],
+ "triggers": {
+  "level_start": {
+   "keys": [],
+   "doc": "The level begins (new game, hand-over or load)."
+  },
+  "room_enter": {
+   "keys": [
+    "room"
+   ],
+   "doc": "The hero enters a room."
+  },
+  "area": {
+   "keys": [
+    "room",
+    "area"
+   ],
+   "doc": "The hero walks into an area {x, y, w, h} of a room (edge-triggered)."
+  },
+  "npc": {
+   "keys": [
+    "npc"
+   ],
+   "doc": "The player talks to an NPC. consume: true replaces its dialogue/cinematic."
+  },
+  "dialogue_node": {
+   "keys": [
+    "dialogue",
+    "node"
+   ],
+   "doc": "A dialogue node is entered."
+  },
+  "dialogue_choice": {
+   "keys": [],
+   "doc": "Put {\"event\": id} in the choice's effects (choices already carry effects)."
+  },
+  "flag": {
+   "keys": [
+    "flag"
+   ],
+   "doc": "A flag is set (or cleared with clear: true): quest progression."
+  },
+  "objective": {
+   "keys": [],
+   "doc": "The objective text changes."
+  },
+  "item": {
+   "keys": [
+    "item"
+   ],
+   "doc": "An item is acquired."
+  },
+  "encounter_clear": {
+   "keys": [
+    "room"
+   ],
+   "doc": "An encounter is cleared."
+  },
+  "utility": {
+   "keys": [
+    "utility"
+   ],
+   "doc": "An exploration ability (utility) is used successfully."
+  },
+  "interact": {
+   "keys": [],
+   "doc": "Put {\"event\": id} in an interact trigger's effects."
+  },
+  "cinematic_end": {
+   "keys": [
+    "cinematic"
+   ],
+   "doc": "A cinematic completes (or is skipped); never on abort."
+  },
+  "event_end": {
+   "keys": [
+    "event"
+   ],
+   "doc": "Another event completes."
+  },
+  "manual": {
+   "keys": [],
+   "doc": "Only an {\"event\": id} effect or step fires it."
+  }
+ },
+ "track_kinds": {
+  "actor": {
+   "categories": [
+    "actor"
+   ],
+   "doc": "One actor's clips (moves, poses, actions, appearance, attachments)."
+  },
+  "paired": {
+   "categories": [
+    "actor"
+   ],
+   "steps": [
+    "paired",
+    "end_paired"
+   ],
+   "doc": "Paired actions."
+  },
+  "camera": {
+   "categories": [
+    "camera"
+   ],
+   "doc": "Shots, focus, follow, shake. One camera track per cinematic."
+  },
+  "dialogue": {
+   "categories": [
+    "dialogue"
+   ],
+   "doc": "Dialogue clips are sync points: the timeline waits for the player."
+  },
+  "portraits": {
+   "categories": [
+    "dialogue",
+    "actor"
+   ],
+   "steps": [
+    "portraits",
+    "expression"
+   ],
+   "doc": "Portrait visibility and default expressions."
+  },
+  "props": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "prop",
+    "prop_frame",
+    "attach",
+    "detach"
+   ],
+   "doc": "Props."
+  },
+  "lighting": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "light",
+    "ambient",
+    "fog"
+   ],
+   "doc": "Lights, ambient, fog."
+  },
+  "environment": {
+   "categories": [
+    "environment"
+   ],
+   "doc": "Perception, intrusions, fades, letterbox."
+  },
+  "audio": {
+   "categories": [
+    "audio"
+   ],
+   "doc": "Music, ambience, sound effects (logged until the engine has audio)."
+  },
+  "transitions": {
+   "categories": [
+    "environment"
+   ],
+   "steps": [
+    "fade",
+    "transition"
+   ],
+   "doc": "Fades and room transitions."
+  },
+  "gameplay": {
+   "categories": [
+    "gameplay",
+    "flow"
+   ],
+   "doc": "Effects and event calls."
+  }
+ }
+}
+
+/*@include-end engine/shared/cine_vocabulary.json*/;
+const EVENTS={};   // shadows2d.event/1 masters, normalised by tools/cinefx.py (on: [[trigger, params], ...], level)
+const CINE_WATCHDOG=180;   // s of non-dialogue time before a stuck cinematic is aborted (J.max_s overrides)
+const CDIAG=[];   // runtime diagnostics (Studio, tests): {code, ...}
+function cineDiag(code,o){const d={code,...(o||{}),t:+t.toFixed(3)};CDIAG.push(d);if(CDIAG.length>200)CDIAG.shift();if(S&&S.preview)S.preview.diag.push(d);try{console.info('[cinematic] '+code+' '+JSON.stringify(o||{}))}catch(e){}}
+let PRES={lights:{},ambient:null,fog:1};   // temporary presentation overrides (lighting, ambient, fog); reset by cineRelease and enter()
+const presReset=()=>{PRES={lights:{},ambient:null,fog:1}};
+// audio: the prototype has no audio bus yet. Commands are validated, logged and kept for a future mixer (never silently "played").
+function audioCmd(k,v){(S.audio||(S.audio=[])).push({k,v,t:+t.toFixed(3)});if(S.audio.length>50)S.audio.shift();if(!audioCmd.warned){audioCmd.warned=1;cineDiag('audio_no_backend',{step:k})}}
+// cinematic actor key -> engine ref ('hero' | npc id); a raw 'hero' or room npc id is accepted too
+function cineRef(k){const a=cineActor(k);return a?a.ref:k}
+function cineExt(T,k,v,instant){const C=S.cine;
+  if(k==='sequence'||k==='branch'){if(!T.started){T.started=true;T.sub=cineTimeline(k==='sequence'?v:(cond(v.if)?v.then:v.else));return cineRun(T.sub,0,instant)}return cineRun(T.sub,T.dt,instant)}
+  if(k==='parallel'){const d=T.started?T.dt:0;if(!T.started){T.started=true;T.lanes=(v||[]).map(l=>({T:cineTimeline(l),done:false}))}
+    let all=true;for(const L of T.lanes){if(L.done)continue;L.done=cineRun(L.T,d,instant);if(S.cine!==C)return true;all=all&&L.done}return all}
+  if(k==='wait_until'){if(cond(v.if)||instant)return true;if(T.t<(v.max??10))return false;cineDiag('wait_until_timeout',{cinematic:C.id,max:v.max});return true}
+  if(k==='marker'){C.marks[v]=+C.clock.toFixed(4);return true}
+  if(k==='dialogue'){if(!T.started){T.started=true;const tree='dlg_'+(v.tree||C.J.dialogue),tr=TREES[tree];
+      if(!tr||(v.node&&!tr.nodes[v.node])){cineDiag('dialogue_missing',{cinematic:C.id,tree,node:v.node});return true}
+      dlg=[];C.talk={tree,until:v.until||null,reached:false};C.line=null;if(v.node)enterNode(tree,v.node);else talkTree(tree);return false}
+    if(C.talk&&(C.talk.reached||!dlg.length)){if(C.talk.reached)dlg=[];C.talk=null;return true}return false}
+  if(k==='focus'||k==='focus_between'){const ks=k==='focus'?[v.actor]:(v.actors||[]),os=ks.map(x=>cineObj(cineActor(x))).filter(Boolean);
+    if(!os.length){cineDiag('camera_target_missing',{cinematic:C.id,actors:ks});return true}
+    if(!T.started){T.started=true;C.follow=null;cineShotW(cinePointOf(os,v.h),v,instant)}return !(v.wait&&!instant&&C.cam.t<C.cam.d)}
+  if(k==='follow'){const o=cineObj(cineActor(v.actor));if(!o){cineDiag('camera_target_missing',{cinematic:C.id,actors:[v.actor]});return true}C.follow={actor:v.actor,h:v.h,zoom:v.zoom,frame_y:v.frame_y};cineFollow();return true}
+  if(k==='shake'){if(!T.started){T.started=true;if(!C.cam)C.cam=cineCamNow();C.shake={amp:v.amp,d:instant?0:v.t,t:0}}return !(v.wait&&!instant&&C.shake&&C.shake.t<C.shake.d)}
+  if(k==='restore_camera'){C.follow=null;C.shake=null;if(!T.started){T.started=true;const mv=instant?0:(v&&v.move)||0;
+      if(!mv){C.cam=null;camShot=null;snapCam();return true}const vp=camViewport(),cfg=room.camCfg,z=cfg?cfg.zoom:1,cs=camShot;camShot=null;
+      const to={x:camTarget()+vp.vw/z/2,y:camTargetY()+vp.vh/z/2,z,fy:.5};camShot=cs;C.cam={from:C.cam?cineCamAt(C.cam):cineCamNow().to,to,t:0,d:mv,ease:'smooth',restore:true}}
+    if(C.cam&&C.cam.t<C.cam.d&&!instant&&v&&v.wait)return false;if(C.cam&&C.cam.restore&&(C.cam.t>=C.cam.d||instant)){C.cam=null;camShot=null;snapCam()}return true}
+  if(k==='action'){const r=cineRef(v.actor||'hero');if(!T.started){T.started=true;T.ok=cfxAct(r,v.action,v,'cine');if(!T.ok)cineDiag('action_failed',{cinematic:C.id,actor:v.actor,action:v.action})}
+    const ho=cfxActor(r),held=ho&&ho.o.ctl&&ho.o.ctl.cur&&ho.o.ctl.cur.holding;   // a held animation has played once it is holding: the pose stays until stop_action or the end
+    if(v.wait&&T.ok&&cfxBusy(r)&&!held){if(!instant&&T.t<(v.max??10))return false;if(!instant)cineDiag('action_wait_timeout',{cinematic:C.id,actor:v.actor,action:v.action});cfxStop(r)}return true}   // a held animation never completes: max bounds the wait
+  if(k==='stop_action'){cfxStop(cineRef(v.actor));return true}
+  if(k==='path'){const o=cineObj(cineActor(v.actor));if(!o){cineDiag('actor_missing',{cinematic:C.id,actor:v.actor});return true}
+    if(!T.started){T.started=true;T.leg=0;T.sub=null}const pts=v.points||[],sp=v.speed||80;
+    while(T.leg<pts.length){if(!T.sub){const[x,y]=pts[T.leg],d=Math.hypot(jx(x)-o.x,jz(y)-o.z)/K;T.sub={t:0,started:false,posed:false};T.subv={actor:v.actor,x,y,t:d/sp,ease:'linear',face:jx(x)<o.x-1?'left':jx(x)>o.x+1?'right':undefined,pose:T.leg===0?v.pose:undefined}}
+      else T.sub.t+=T.dt;if(!cineMove(T.sub,T.subv,instant))return false;T.sub=null;T.leg++}
+    if(v.face)cineFace(v.actor,v.face);return true}
+  if(k==='paired'){if(!T.started){T.started=true;const A={};for(const role in v.actors||{})A[role]=cineRef(v.actors[role]);cfxPair({...v,actors:A});C.own.pair=true;if(!S.pair||S.pair.id!==v.id)cineDiag('paired_failed',{cinematic:C.id,id:v.id})}
+    if(v.wait&&S.pair&&S.pair.id===v.id){if(!instant)return false}return true}
+  if(k==='end_paired'){if(S.pair)cfxEndPair('cinematic');return true}
+  if(k==='hide'||k==='show'){const r=cineRef(v.actor),h=k==='hide';if(r==='hero'){p.hidden=h;C.own.heroHid=true}else{const n=(room.npcs||[]).find(q=>q.id===r);if(!n){cineDiag('actor_missing',{cinematic:C.id,actor:v.actor});return true}
+      if(!(r in C.own.hid))C.own.hid[r]=!!n.cineHid;n.cineHid=h}return true}
+  if(k==='appearance'){const a=cfxActor(cineRef(v.actor));if(!a){cineDiag('actor_missing',{cinematic:C.id,actor:v.actor});return true}
+    if(v.restore){if(a.ch in C.own.appearance){const o=C.own.appearance[a.ch];S.appearance=S.appearance||{};if(o==null)delete S.appearance[a.ch];else S.appearance[a.ch]=o}return true}
+    if(!v.persist&&!(a.ch in C.own.appearance))C.own.appearance[a.ch]=(S.appearance||{})[a.ch]??null;
+    if(v.costume&&(!COSTUMES[v.costume]||COSTUMES[v.costume].character!==a.ch)){cineDiag('appearance_invalid',{cinematic:C.id,costume:v.costume,character:a.ch});return true}
+    cfxEffect('appearance',{character:a.ch,costume:v.costume||null});return true}
+  if(k==='expression'&&v.restore){if(v.character in C.own.expr){const o=C.own.expr[v.character];S.expr=S.expr||{};if(o==null)delete S.expr[v.character];else S.expr[v.character]=o}return true}
+  if(k==='expression'){if(!v.persist&&!(v.character in C.own.expr))C.own.expr[v.character]=(S.expr||{})[v.character]??null;cfxEffect('expression',v);return true}
+  if(k==='attach'||k==='detach'){const r=cineRef(v.actor);if(k==='attach')C.own.attach.push([r,v.attachment]);cfxEffect(k,{...v,actor:r});return true}
+  if(k==='light'){if(v.on==null)delete PRES.lights[v.id];else PRES.lights[v.id]=!!v.on;return true}
+  if(k==='ambient'){PRES.ambient=v?hexRgb(v):null;return true}
+  if(k==='fog'){PRES.fog=Math.max(0,+v.alpha);return true}
+  if(k==='prop'){const P=(room.props||[]).find(q=>q.id===v.id);if(!P){cineDiag('prop_missing',{cinematic:C.id,prop:v.id});return true}
+    if(v.restore){const o=C.own.props[v.id];if(o){P.hid=o.hid;P.animName=o.animName;P.animT=o.animT}return true}
+    if(!(v.id in C.own.props))C.own.props[v.id]={hid:!!P.hid,animName:P.animName,animT:P.animT};if(v.visible!=null)P.hid=!v.visible;if(v.anim!==undefined){P.animName=v.anim;P.animT=t}return true}
+  if(k==='perception'){pcCue({...v,scope:'cinematic'});return true}
+  if(k==='intrusion'){pcIntrusion({...v,scope:'cinematic'});return true}
+  if(k==='fade'){if(!T.started){T.started=true;pcFade(instant?{...v,duration:0}:v)}return !(v.wait&&!instant&&PC.fade&&PC.fade.t<PC.fade.dur)}
+  if(k==='transition'){const f=v.fade??.5,fi=v.fade_in??f,sc=[{fade:{to:1,duration:f}},{wait:f},{go:{room:v.room,spawn:v.spawn}},{fade:{to:0,duration:fi}}];if(v.settle)sc.push({wait:v.settle});
+    C.after=[{script:sc},...(v.then||[])];C.endReq=true;return true}
+  if(k==='music'||k==='ambience'||k==='sfx'||k==='volume'){audioCmd(k,v);return true}
+  if(k==='event'){evQueue(v);return true}
+  cineDiag('unknown_step',{cinematic:C.id,step:k});return true}
+// missing cinematic art is a diagnostic (the actor keeps its gameplay sprite), never a silent swap
+function cinePoseCheck(C,id){const P=(C.J.poses||{})[id];if(!P){cineDiag('pose_missing',{cinematic:C.id,pose:id});return}
+  const set=SPR[P.atlas]||NSH[P.atlas];if(set&&Object.keys(set).length&&(P.frames||[]).some(f=>!set[f]))cineDiag('pose_frames_missing',{cinematic:C.id,pose:id,atlas:P.atlas});else if(!set)cineDiag('pose_atlas_not_loaded',{cinematic:C.id,pose:id,atlas:P.atlas})}
+// camera helpers: a world point (engine px) framed like a shot
+function cinePointOf(os,h){let x=0,y=0;for(const o of os){x+=o.x;y+=FT+o.z-(o.y||0)}return{x:x/os.length,y:y/os.length-(h??30)*K}}
+function cineCamNow(){const cfg=room.camCfg,vp=camViewport(),z0=V.zoom||(cfg?cfg.zoom:1),c={x:camX+vp.vw/z0/2,y:camY+vp.vh/z0/2,z:z0,fy:.5};return{from:c,to:c,t:0,d:0,ease:'smooth'}}
+function cineShotW(w,v,instant){const C=S.cine,cfg=room.camCfg,vp=camViewport(),z0=V.zoom||(cfg?cfg.zoom:1);
+  const now=C.cam?cineCamAt(C.cam):{x:camX+vp.vw/z0/2,y:camY+vp.vh/z0/2,z:z0,fy:.5};
+  C.cam={from:now,to:{x:w.x,y:w.y,z:v.zoom||(cfg?cfg.zoom:1),fy:v.frame_y??.5},t:0,d:instant||!v.move?0:v.move,ease:v.ease||'smooth'};cineCamApply()}
+function cineFollow(){const C=S.cine,F=C.follow,o=cineObj(cineActor(F.actor));if(!o){C.follow=null;return}
+  const w=cinePointOf([o],F.h),cfg=room.camCfg,z=F.zoom||(C.cam?C.cam.to.z:(cfg?cfg.zoom:1));C.cam={from:{x:w.x,y:w.y,z,fy:F.frame_y??.5},to:{x:w.x,y:w.y,z,fy:F.frame_y??.5},t:0,d:0,ease:'smooth'};cineCamApply()}
+// deterministic shake (no randomness: preview, scrub and replay agree); presentation only, decays to zero
+function cineShakeTick(dt){const C=S.cine,q=C.shake;q.t+=dt;if(q.t>=q.d||!camShot){C.shake=null;if(C.cam)cineCamApply();return}
+  const a=q.amp*(1-q.t/q.d);cineCamApply();camShot.x+=Math.sin(q.t*71.3)*a;camShot.y+=Math.sin(q.t*53.7+1.3)*a;camX=camShot.x;camY=camShot.y}
+// camera on the active speaker (J.speaker_shots {speaker character|name: shot/focus step}); lines with a cue stage themselves
+function cineSpeakerShot(C,d){const M=C.J.speaker_shots;if(!M||!d)return;const key=d.pc&&M[d.pc]?d.pc:d.who;if(!M[key]||key===C.spk)return;C.spk=key;
+  const st=M[key],T=cineTimeline([st]);cineRun(T,0,C.skipping)}
+// dialogue input while a cinematic owns it: player input; skip fast-forwards to the next unresolved choice; preview autoplay picks scripted choices
+function cineDialogueInput(C){if(C.block||!dlg.length)return;const auto=C.preview&&C.preview.auto;
+  if((C.skipping||auto)&&!dlg[0].ch){dlgNext();dlgEnded();return}
+  if(auto&&dlg[0].ch){const want=(C.preview.choices||[]).shift();let i=typeof want==='number'?want:dlg[0].ch.findIndex(c=>c[0]===want);if(!(i>=0&&i<dlg[0].ch.length))i=0;
+    const pr=pressed;pressed={pick:i};dlgInput();pressed=pr;return}
+  dlgInput()}
+// restore everything the cinematic owned (completion, skip, abort, error, watchdog)
+function cineRelease(C,how){
+  for(const k in C.actors){const r=C.actors[k].ref,a=cfxActor(r);if(a&&a.o.act&&a.o.act.owner==='cine')cfxStop(r)}
+  cfxReleaseOwner('cine');if(C.own.pair&&S.pair)cfxEndPair('cinematic_'+how);
+  for(const id in C.own.hid){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)n.cineHid=C.own.hid[id]}
+  for(const id in C.own.props){const P=(ROOMS[C.room].props||[]).find(q=>q.id===id),o=C.own.props[id];if(P){P.hid=o.hid;P.animName=o.animName;P.animT=o.animT}}
+  for(const ch in C.own.appearance){const v=C.own.appearance[ch];S.appearance=S.appearance||{};if(v==null)delete S.appearance[ch];else S.appearance[ch]=v}
+  for(const ch in C.own.expr){const v=C.own.expr[ch];S.expr=S.expr||{};if(v==null)delete S.expr[ch];else S.expr[ch]=v}
+  for(const[r,id]of C.own.attach){const a=cfxActor(r);if(a&&S.attach&&S.attach[a.key])S.attach[a.key]=S.attach[a.key].filter(x=>x!==id)}
+  presReset();if(typeof PC!=='undefined'&&PC)pcClear({scope:'cinematic'});C.talk=null;C.follow=null;C.shake=null}
+// a save taken while a cinematic runs stores the committed appearance, never the temporary one
+function cineSaveView(o){const C=S&&S.cine;if(!C||!C.own)return o;const A={...(o.appearance||{})},E={...(o.expressions||{})};
+  for(const ch in C.own.appearance){const v=C.own.appearance[ch];if(v==null)delete A[ch];else A[ch]=v}
+  for(const ch in C.own.expr){const v=C.own.expr[ch];if(v==null)delete E[ch];else E[ch]=v}
+  const r={...o};delete r.appearance;delete r.expressions;if(Object.keys(A).length)r.appearance=A;if(Object.keys(E).length)r.expressions=E;return r}
+// ---- authoring preview (Studio Cinematic Director, tests). Preview never applies persistent effects or the outcome,
+// never fires events and never records once-only state. Seek = restart + fixed-step deterministic simulation with
+// dialogue autoplay (scripted choices, else the first) until a marker or time; presentation-only work is fast-forwarded.
+let CPREV=null;   // last finished preview {suppressed, marks, clock, diag}
+function cinePreviewDone(P){CPREV=P}
+function cinePreview(id,o){o=o||{};if(S.cine)endCine('abort');if(S.run){scriptCleanup();S.cineQ=null}CPREV=null;startCine(id,{preview:{auto:!!o.auto,choices:(o.choices||[]).slice()}});return !!(S.cine&&S.cine.id===id)}   // preview owns the stage: a running script is dropped (never saved anyway)
+function cineSeek(id,target,o){o=o||{};if(!cinePreview(id,{auto:true,choices:o.choices}))return{ok:false};const C=S.cine,dt=1/60;let n=0;
+  const reached=()=>!S.cine||(typeof target==='string'?target in S.cine.marks:S.cine.clock>=target);
+  while(!reached()&&n++<60*600)step(dt);
+  if(C&&S.cine===C&&!o.keepAuto)C.preview.auto=false;
+  return{ok:true,clock:S.cine?S.cine.clock:(CPREV&&CPREV.clock),marks:S.cine?{...S.cine.marks}:(CPREV&&CPREV.marks),ended:!S.cine,frames:n}}
+// ---- events (shadows2d.event/1): named, conditioned, repeat-ruled sequences started by trigger sources. Steps run on the
+// script runner (one script at a time: input locked, never saved, so a reload always returns control). Queued while a
+// script, cinematic, conversation or menu is busy. Once-only completion is saved in S.seen["ev:<id>"] (the existing
+// carried/saved map). on_complete runs exactly once when the steps finish; on_cancel when an event is cancelled.
+function evQueue(id){if(!EVENTS[id]){cineDiag('event_unknown',{event:id});return}const Q=S.evQ||(S.evQ=[]);if(!Q.includes(id))Q.push(id)}
+function evMatch(tr,data){const P=tr[1]||{};for(const k in P){if(k==='area'||k==='clear')continue;if(P[k]!==data[k])return false}return!!P.clear===!!data.clear}
+function evHook(type,data){if(!S||S.preview)return;data=data||{};const lv=levelIdOf(LEVEL);
+  for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;for(const tr of ev.on||[])if(tr[0]===type&&evMatch(tr,data)){evQueue(id);break}}}
+function evReady(id){const ev=EVENTS[id];if(!ev)return false;if(ev.level&&ev.level!==levelIdOf(LEVEL))return false;
+  const n=S.seen['ev:'+id]||0;if(ev.once!==false&&n)return false;const R=ev.repeat||{};if(R.max&&n>=R.max)return false;
+  if(R.cooldown_s&&S.evT&&S.evT[id]!=null&&t-S.evT[id]<R.cooldown_s)return false;if(S.run&&S.run.ev===id)return false;return cond(ev.if)}
+function evTick(){const Q=S.evQ;if(!Q||!Q.length||S.run||S.cine||dlg.length||S.invOpen||S.utilityModal)return;
+  while(Q.length){const id=Q.shift();if(evReady(id)){evStart(id);return}}}
+function evStart(id){const ev=EVENTS[id];(S.evT||(S.evT={}))[id]=t;if(ev.checkpoint==='before')runEffects([{checkpoint:true}]);
+  S.run={q:[...(ev.steps||[]),{__ev_done:id}],cur:null,t:0,ax:0,az:0,ev:id};p.vx=p.vz=0}
+function evDone(id,how){const ev=EVENTS[id];if(!ev)return;
+  if(how==='complete'){S.seen['ev:'+id]=(S.seen['ev:'+id]||0)+1;runEffects(ev.on_complete);if(ev.checkpoint==='after')runEffects([{checkpoint:true}]);evHook('event_end',{event:id})}
+  else runEffects(ev.on_cancel)}
+function evCancel(id,why){const Q=S.run;if(!Q||!Q.ev||(id&&id!==true&&Q.ev!==id))return false;const eid=Q.ev;scriptCleanup();cineDiag('event_cancelled',{event:eid,why});evDone(eid,'cancel');return true}
+// npc trigger: a matching ready event with consume:true replaces the NPC's own dialogue/cinematic
+function evNpc(n){if(S.preview)return false;let took=false;const lv=levelIdOf(LEVEL);
+  for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;const tr=(ev.on||[]).find(x=>x[0]==='npc'&&evMatch(x,{npc:n.id}));if(!tr)continue;
+    if(ev.consume&&!took&&!S.run&&evReady(id)){took=true;S.talkNpc=null;evStart(id)}else if(!ev.consume)evQueue(id)}return took}
+// area trigger: edge-triggered like room triggers (inside state is per room visit, never saved)
+function evAreas(){const lv=levelIdOf(LEVEL),I=S.evIn||(S.evIn={});
+  for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;(ev.on||[]).forEach((tr,i)=>{if(tr[0]!=='area'||tr[1].room!==rk)return;const key=id+'#'+i,ins=inArea(tr[1].area);if(ins&&!I[key])evQueue(id);I[key]=ins})}}
 // cinematic pose frames: {atlas, frames, fps, once, anchor:[x,y] frame px (default the atlas feet anchor), density
 // (art px per world px; 1 = gameplay scale), offset:[dx, up] JSON px, mirror (frame art faces left), booth (drawn through the booth seating)}.
 function cinePoseFrame(a){const C=S.cine,P=a&&a.pose&&C&&C.J.poses&&C.J.poses[a.pose];if(!P)return null;
@@ -1175,7 +3014,7 @@ function updPropMoves(dt){if(!room)return;for(const P of room.props||[]){const m
   P.alpha=m.fade!=null&&u>m.fade?Math.max(0,1-(u-m.fade)/(1-m.fade)):1;if(u>=1){P.mv=null;if(m.hide)P.hid=true}}}
 // barks: Evan's float over his head, the narrator's sit in a hint strip, NPCs get their own bubbles
 let bq=[],bcur=null;
-const npcsHere=()=>(room.npcs||[]).filter(n=>!n.cond||cond(n.cond));
+const npcsHere=()=>(room.npcs||[]).filter(n=>(!n.cond||cond(n.cond))&&!n.cineHid);   // cineHid: hidden by a cinematic (restored when it ends)
 function queueBark(who,s){bq.push({who,s});if(bq.length>3)bq.shift()}
 function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.length){const b=bq.shift();bcur={...b,t:1.3+b.s.length*.042}}
   for(const n of npcsHere()){if(n.bub){n.bub.t-=dt;if(n.bub.t<=0)n.bub=null}
@@ -1187,7 +3026,7 @@ function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id)
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear)}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room})}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -1270,7 +3109,7 @@ function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=1/60;
     if(exitLocked(ex)){lockedBark(ex);if(edge>0)p.x=Math.min(p.x,jx(a.x-3));else if(edge<0)p.x=Math.max(p.x,jx(a.x+a.w+3));continue}
     takeExit(ex);return}}
 // a trigger with "on":"interact" fires only when E is pressed inside its area (shows an E prompt); others fire on entry
-function updTriggers(){S.atInspect=null;if(S.run)return;for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
+function updTriggers(){S.atInspect=null;if(S.run)return;evAreas();for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
     if(tr.on==='interact'){if(ins&&cond(tr.if))S.atInspect=tr;tr.inside=ins;continue}
     if(tr.grounded&&!p.on)continue;   // wait (stay "outside") until landed
     if(ins&&!tr.inside&&cond(tr.if)&&!(tr.once===false&&tr.cdT>t)){tr.fired=true;if(tr.once===false)tr.cdT=t+4;runEffects(tr.effects,tr)}tr.inside=ins}}
@@ -1517,7 +3356,7 @@ function roomLight(r,R){const c=r.lighting;if(!c||typeof c!=='object')return nul
     const tb=P&&P.top?propBase(P,R):null; // tabletop prop: offset from where its base sits on the furniture
     return{id:s.id,prop:s.prop||null,x:tb?tb.x+(o.x||0)*K:jx(jxp),z:tb?0:jz(jyp),h:tb?FT-(tb.y-(o.h||0)*K):(o.h||0)*K,r:s.radius*K,col:hexRgb(s.color||'#ffffff'),i:s.intensity??1,
       fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0,flicker:s.flicker||null}})}}
-const lightOn=L=>cond(L.on_if);
+const lightOn=L=>{const o=PRES.lights[L.id];return o!=null?o:cond(L.on_if)};   // PRES: a cinematic's temporary light switch
 // Cosmetic, deterministic irregular flicker. No randomness, flags, collision or simulation changes.
 function lightFlicker(L,time=t){const f=L.flicker;if(!f)return 1;const q=time*(f.speed??5)+(f.seed??0);
   const wave=(Math.sin(q)+.5*Math.sin(q*2.31)+.25*Math.sin(q*5.13))/1.75;
@@ -1528,7 +3367,7 @@ function lightRect(){let x0=V.vx,y0=V.vy,x1=V.vx+V.vw,y1=V.vy+V.vh;
   return[x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0)]}
 function applyLighting(){const Lc=room.lightCfg,w=Math.ceil(V.vw/LSCALE),h=Math.ceil(V.vh/LSCALE);
   if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h}
-  lctx.globalCompositeOperation='source-over';lctx.fillStyle='rgb('+Lc.ambient.map(v=>Math.round(v*255))+')';lctx.fillRect(0,0,w,h);
+  lctx.globalCompositeOperation='source-over';lctx.fillStyle='rgb('+(PRES.ambient||Lc.ambient).map(v=>Math.round(v*255))+')';lctx.fillRect(0,0,w,h);
   lctx.globalCompositeOperation='lighter';const on=Lc.sources.filter(lightOn);
   for(const L of on){const s=w2s(L.x,sy(L.z,L.h)),rr=L.r*V.zoom/LSCALE;if(rr<=0)continue;
     lctx.save();lctx.translate((s.x-V.vx)/LSCALE,(s.y-V.vy)/LSCALE);lctx.scale(1,L.aspect);
@@ -1657,10 +3496,10 @@ function drawFog(depth){const F=room.fog;if(!F||!ENVOK())return;
   const left=(V.vx-V.ox)/V.zoom,top=(V.vy-V.oy)/V.zoom,vw=V.vw/V.zoom,vh=V.vh/V.zoom;
   for(const L of F.layers){if(L.depth!==depth||(L.cond&&!cond(L.cond)))continue;const f=HF(L.sprite);if(!f)continue;
     const ox=L.x0+L.vx*t+left*(1-L.par),y=Math.round(L.yb-f.h+Math.sin(t*2*Math.PI/L.bobT)*L.bob);
-    let x=Math.round(left+pmod(ox-left,f.w)-f.w);ctx.save();if(L.alpha!==1)ctx.globalAlpha=L.alpha;
+    let x=Math.round(left+pmod(ox-left,f.w)-f.w);ctx.save();{const a=L.alpha*PRES.fog;if(a!==1)ctx.globalAlpha=a}
     for(;x<left+vw;x+=f.w){if(L.ry){for(let yy=y-Math.ceil((y-top)/f.h)*f.h;yy<top+vh;yy+=f.h)hBlit(ctx,L.sprite,x,yy)}else hBlit(ctx,L.sprite,x,y)}
     ctx.restore()}
-  if(F.veil&&F.veil.depth===depth){ctx.save();ctx.globalAlpha=F.veil.a;ctx.fillStyle=F.veil.col;ctx.fillRect(left,top,vw,vh);ctx.restore()}}
+  if(F.veil&&F.veil.depth===depth){ctx.save();ctx.globalAlpha=F.veil.a*PRES.fog;ctx.fillStyle=F.veil.col;ctx.fillRect(left,top,vw,vh);ctx.restore()}}
 
 // ---------- perception (rules: design/rules/animated-backgrounds-and-perception.md §B) ----------
 // Presentation only: never changes Sanity, Breakdown, input, physics, colliders, objectives or saves. Sources:
@@ -1916,7 +3755,7 @@ function addItem(id,name,desc,reward){
     else S.inv.push({id,name,desc,rewards:[reward]});
   }else if(!item)S.inv.push({id,name,desc});
   else S.inv=S.inv.map(i=>i===item?{...i,name,desc}:i);
-  toast={t:2.2,s:'Got: '+name+'  ('+kp('I',G(9))+' for menu)'};
+  toast={t:2.2,s:'Got: '+name+'  ('+kp('I',G(9))+' for menu)'};evHook('item',{item:id});
 }
 function transferHospitalVials(){
   if(S.roster!=='main'||S.flags.l6_vials_transferred||!S.flags.l6_stairs)return 0;
@@ -1963,11 +3802,13 @@ function reset(carry){
   if(LEVEL==='utiltest'){S.flags.awakening_evan=1;S.flags.awakening_alex=1}
   syncStoryGrants();
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
-  pcReset();MOT={rk:null};enter(sr);snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+  pcReset();MOT={rk:null};S.evQ=[];enter(sr);evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();
+  if(S.run&&S.run.ev&&(EVENTS[S.run.ev].interrupt||[]).includes('room_change')&&!(S.run.cur&&S.run.cur.go))evCancel(null,'room_change');
+  S.evIn={};evHook('room_enter',{room:k});if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -2004,7 +3845,9 @@ function go(o){
 const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
 let ENTERING=null;   // the dialogue node whose effects are running (closeup binds to it)
-function enterNode(id,n){const tr=TREES[id],nd=tr.nodes[n];ENTERING=[id,n];try{if(nd.do)nd.do()}finally{ENTERING=null}
+function enterNode(id,n){const CT=S.cine&&S.cine.talk;if(CT&&CT.until===n&&CT.tree===id){CT.reached=true;return}   // cinematic dialogue step: stop before 'until' (its effects run when a later step enters it)
+  evHook('dialogue_node',{dialogue:id.replace(/^dlg_/,''),node:n});
+  const tr=TREES[id],nd=tr.nodes[n];ENTERING=[id,n];try{if(nd.do)nd.do()}finally{ENTERING=null}
   const lines=(nd.s||[]).map((l,i)=>({...(Array.isArray(l)?{who:l[0],s:fmt(l[1]),pc:l[2],pe:l[3]}:{who:tr.who,s:fmt(l)}),tree:id,node:n,li:i+1}));
   if(!lines.length)lines.push({who:'',s:'...'});const last=lines[lines.length-1];
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
@@ -2022,6 +3865,7 @@ function use(){if(S.lockAction)return;S.talkNpc=null;
   if(S.atDoor?.label&&inArea(S.atDoor.area,6)){interactDoor(S.atDoor);return}
   for(const n of npcsHere()){if(n.id===room.observer?.npc||!nearNpc(n))continue;if(!n.sit)n.face=p.x>n.x?1:-1;
     if(npcRefuses(n)){say([[n.name,'Stay out of my head. We have nothing to discuss.']]);return}S.talkNpc=n;
+    if(evNpc(n))return;   // events with on: npc (consume: true replaces the NPC's own dialogue)
     if(n.cinematic&&CINE[n.cinematic]&&startCine(n.cinematic))return;
     if(n.tree)talkTree(n.tree);else if(n.barks){n.bub={s:n.barks[n.talks%n.barks.length],t:2.8};n.talks++}else{dlg.push({who:n.name,s:n.lines[n.talks%n.lines.length]});n.talks++}return}
   if(examineUtilityProp())return;
@@ -2394,7 +4238,7 @@ function useSketchSite(P){const S_=P.sketch,need=S_.requires||(S_.construct==='p
 function useUtility(uid,target){if(!(CHARS[HERO].utilities||[]).includes(uid))return{ok:false,reason:'not_owned'};
   if(S.utilityModal||S.run||S.invOpen||p.hp<=0||CH().ko)return{ok:false,reason:'busy'};
   if(isWarlock(HERO)&&(powersBlocked()||!artOpen(HERO)))return{ok:false,reason:'powers_locked'};
-  const h=UTIL_HANDLERS[uid];if(!h)return{ok:false,reason:'no_handler'};return{ok:!!h(target)}}
+  const h=UTIL_HANDLERS[uid];if(!h)return{ok:false,reason:'no_handler'};const ok=!!h(target);if(ok)evHook('utility',{utility:uid});return{ok}}
 // Utility outcomes use namespaced save flags; transient UI and flights are never serialized.
 const utilityKey=(kind,id)=>'utility:'+levelIdOf(LEVEL)+':'+rk+':'+id+':'+kind;
 const utilityFlag=(kind,n)=>!!S.flags[utilityKey(kind,n.id)];
@@ -2660,7 +4504,7 @@ function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap
 const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...cfxSaved(),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...cineSaveView(cfxSaved()),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -3079,6 +4923,7 @@ function step(dt){
   if(pressed.inv&&!S.run){menuOpen();pressed={};return}
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
+  evTick();
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);

@@ -69,6 +69,18 @@ def mark_painted_assets(level):
                 layer["image"] = "@asset:" + layer["image"]
 
 
+def _cine_transform(name):
+    """Authoring cinematics (timelines, templates, staging, markers, macro steps) and events are compiled by tools/cinefx.py,
+    the same code the validator and the Studio use. Legacy cinematics pass through unchanged."""
+    def f(value):
+        import cinefx
+        return cinefx.runtime_cinematics(value) if name == "CINE" else cinefx.runtime_events(value)
+    return f
+
+
+TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS")}
+
+
 INCLUDE_RE = re.compile(r"/\*@include ([\w./-]+)\*/")
 
 
@@ -94,6 +106,8 @@ def inject(code):
         k = m.end()
         end = match_bracket(code, k)
         value = master_value(kind, rel, *opt)
+        if name in TRANSFORMS:
+            value = TRANSFORMS[name](value)
         if isinstance(value, dict) and value.get("format") == "shadows2d.level/1":
             mark_painted_assets(value)
         if name in DATA_ONLY:
