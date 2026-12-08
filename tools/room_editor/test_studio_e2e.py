@@ -74,7 +74,7 @@ def main():
                 if SHOT:
                     page.screenshot(path=f"{SHOT}_{name}.png")
 
-            page.goto(f"http://127.0.0.1:{port}/?level=test_enemy_ai")
+            page.goto(f"http://127.0.0.1:{port}/?level=test_enemy_ai&hotreload=0")   # on only in section 11
             page.wait_for_function("document.getElementById('status').textContent.startsWith('Loaded')", timeout=60000)
 
             # ---------- 1. renderer parity ----------
@@ -315,6 +315,30 @@ def main():
                 page.click("#save"); page.wait_for_function("!document.getElementById('status').textContent.startsWith('Loaded')", timeout=60000)
             changed = [str(p.relative_to(tmp)) for p in levels if p.read_bytes() != before[p] and p.name != "level4_sneaking_out.level.json"]
             check("opening and saving every other level without edits leaves it byte-identical", not changed, changed)
+            # ---------- 11. hot reload (files changed outside the studio) ----------
+            open_level("level3_arkham_park")
+            E("hotReload = true; watchSeen = null")
+            lp = tmp / "content/levels/level3_arkham_park/level3_arkham_park.level.json"
+            page.select_option("#room", "tim_apartment"); page.wait_for_timeout(150)
+            E("select(['props', 0])")
+            page.wait_for_timeout(2300)                       # first poll records the baseline
+            d = json.loads(lp.read_text()); r = next(x for x in d["rooms"] if x["id"] == "tim_apartment")
+            r["props"][0]["pos"]["x"] = r["props"][0]["pos"]["x"] + 1
+            lp.write_text(json.dumps(d, indent=2) + "\n")
+            page.wait_for_function("document.getElementById('status').textContent.startsWith('Reloaded')", timeout=8000)
+            check("hot reload: an external edit reloads the open level, keeping room and selection",
+                  E("$('room').value") == "tim_apartment" and E("JSON.stringify(selection)") == '["props",0]' and room()["props"][0]["pos"]["x"] == r["props"][0]["pos"]["x"],
+                  (E("$('room').value"), E("JSON.stringify(selection)")))
+            E("edit(() => { currentRoom().props[0].pos.y += 1 })")
+            r["props"][0]["pos"]["x"] += 1; lp.write_text(json.dumps(d, indent=2) + "\n")
+            page.wait_for_function("document.getElementById('status').textContent.includes('changed on disk while you have unsaved edits')", timeout=8000)
+            check("hot reload: with unsaved edits the studio warns and keeps them", E("dirty()") and room()["props"][0]["pos"]["x"] == r["props"][0]["pos"]["x"] - 1)
+            E("restore(past, future)")
+            dl = next((tmp / "content/levels/level3_arkham_park/dialogue").glob("*.json"))
+            dl.write_text(dl.read_text() + "\n")
+            page.wait_for_function("document.getElementById('status').textContent.startsWith('Preview reloaded')", timeout=10000)
+            check("hot reload: dialogue changes reload the preview", "dialogue" in E("document.getElementById('status').textContent"))
+            page.wait_for_timeout(300)
             check("no page errors", not errors, errors[:3])
             br.close()
     finally:

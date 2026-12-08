@@ -257,6 +257,26 @@ def level_extras(p):
     return dlg, cin
 
 
+def watch_groups(level_rel):
+    """Cheap change signatures (path, mtime, size) for hot reload: the open level, its scene data (dialogue,
+    cinematics), runtime atlases and metadata, the engine code and the prefab library."""
+    lp = level_path(level_rel)
+    groups = {'level': [lp], 'scene': [q for q in lp.parent.rglob('*.json') if q != lp],
+              'art': list((ROOT / 'art/atlases/prototype').glob('*')), 'engine': [ROOT / 'engine/prototype/index.code.html'],
+              'prefabs': list((ROOT / 'content/prefabs').glob('*.json'))}
+    out = {}
+    for k, files in groups.items():
+        h = hashlib.sha1()
+        for q in sorted(files):
+            try:
+                st = q.stat()
+                h.update(f'{q.name}|{st.st_mtime_ns}|{st.st_size}\n'.encode())
+            except OSError:
+                pass
+        out[k] = h.hexdigest()[:16]
+    return out, digest(lp.read_bytes())
+
+
 def dialogue_summary(dlg):
     out = []
     for d in dlg:
@@ -543,6 +563,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({'document': doc, 'revision': digest(raw), 'ownership': ownership_for(rel),
                                   'dialogues': dialogue_summary(dlg), 'cinematics': [{'id': c.get('id'), 'room': c.get('room')} for c in cin],
                                   'flags': sorted(flag_ids)})
+            if path == '/api/changes':        # hot reload poll (tools/room_editor/README.md, "Hot reload")
+                groups, rev = watch_groups(q['path'])
+                return self.send({'groups': groups, 'revision': rev})
             if path == '/api/assets':
                 import assets as A
                 return self.send(A.catalog())

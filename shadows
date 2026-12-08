@@ -1,0 +1,3 @@
+#!/bin/sh
+# Shadows 2D development CLI: ./shadows <command>  (see tools/shadows.py)
+exec python3 "$(dirname "$0")/tools/shadows.py" "$@"

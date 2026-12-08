@@ -1,0 +1,35 @@
+{
+ "format": "shadows2d.art_package/1",
+ "id": "example_courier",
+ "title": "EXAMPLE: courier walk cycle and street props (synthetic placeholder art for the pipeline tests)",
+ "received": "2026-12-08",
+ "author": "ChatGPT",
+ "approval": {"status": "approved", "by": "author", "date": "2026-12-08", "notes": "Explicit approval statement. Never inferred from the files being present."},
+ "handoff": "design/handoffs/examples/example_tim_apartment_dressing.handoff.json",
+ "files": [
+  {"path": "courier_walk_board.png", "kind": "animation_board", "key": "courier_walk", "matte": "alpha",
+   "notes": "Four poses, left to right: stand, step A, stride, step B. Transparent background, feet on one line."},
+  {"path": "courier_props_board.png", "kind": "prop_board", "key": "courier_props", "matte": "alpha",
+   "notes": "Crate, barrel, lamp post, left to right."}
+ ],
+ "expected": {"animations": {"example_courier": ["idle", "walk"]}},
+ "targets": {
+  "casts": [{
+   "id": "example_courier", "atlas": "art/atlases/prototype/example_courier_atlas.webp", "meta_id": "example_courier",
+   "cell": [112, 112], "anchor": [56, 108], "density": 4, "cols": 4,
+   "characters": {"example_courier": {
+    "height": 70, "anchor": "base_feet",
+    "frames": [{"name": "stand", "source": "courier_walk"}, {"name": "step_a", "source": "courier_walk"},
+               {"name": "stride", "source": "courier_walk"}, {"name": "step_b", "source": "courier_walk"}],
+    "anims": {"idle": ["stand"], "walk": ["step_a", "stride", "step_b", "stride"]},
+    "fps": {"idle": 1, "walk": 8}}}
+  }],
+  "kits": [{
+   "id": "example_courier_kit", "atlas": "art/atlases/prototype/example_courier_kit_atlas.webp",
+   "json": "art/atlases/prototype/example_courier_kit.json", "im": 90, "density": 3,
+   "pieces": [{"id": "exc_crate", "source": "courier_props", "width": 40, "role": "prop"},
+              {"id": "exc_barrel", "source": "courier_props", "width": 34, "role": "prop"},
+              {"id": "exc_lamp", "source": "courier_props", "height": 90, "role": "prop"}]
+  }]
+ }
+}

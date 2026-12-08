@@ -1043,6 +1043,27 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                                                   "to the group origin. Placed copies are tagged _prefab {id, instance}.",
                                         "prefabs": pf})
 
+    # ---- handoffs and open engineering work (design/handoffs/, design/infrastructure/studio_tracker.json)
+    import handoff as HO
+    hs = []
+    for f in files:
+        if f.startswith("design/handoffs/") and f.endswith(".handoff.json"):
+            d = jload(f)
+            comp = f.replace(".handoff.json", ".completion.json")
+            errs, _ = HO.validate_handoff(d, offline=True)
+            hs.append({"task_id": d.get("task_id"), "type": d.get("type"), "title": d.get("title"), "assignee": d.get("assignee"),
+                       "status": "completed" if comp in files else "open", "file": f, "completion": comp if comp in files else None,
+                       "example": "/examples/" in f, "valid": not errs, "scope": d.get("scope"),
+                       "open_decisions": [x.get("id") for x in d.get("open_decisions") or [] if isinstance(x, dict)]})
+    tk = jload("design/infrastructure/studio_tracker.json") if "design/infrastructure/studio_tracker.json" in files else {}
+    T["registry/handoffs.json"] = dumps({"format": "shadows2d.ai_handoffs/1",
+                                         "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in "
+                                                   "design/infrastructure/handoffs.md. Validity here is structural; "
+                                                   "`shadows handoff validate` also checks input hashes.",
+                                         "handoffs": hs,
+                                         "open_engineering": [{"id": i["id"], "phase": i.get("phase"), "status": i["status"], "what": i.get("what")}
+                                                              for i in (tk or {}).get("items", []) if i.get("status") != "done"]})
+
     # ---- previews (incremental)
     man_path = out / "manifest.json"
     old = json.loads(man_path.read_text(encoding="utf-8")) if man_path.is_file() else {}
@@ -1179,6 +1200,8 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                ["animation frame counts", "`registry/animations.json`"],
                ["docs that disagree with the code", "`DRIFT.md`"],
                ["reusable object groups (prefabs)", "`registry/prefabs.json`, files in `content/prefabs/`"],
+               ["open tasks handed to an AI, and their acceptance tests", "`registry/handoffs.json`, files in `design/handoffs/`"],
+               ["deliver art", "an art package (`shadows2d.art_package/1`, design/infrastructure/art_packages.md)"],
                ["propose a change to one room", "a room context zip exported from the room editor; reply with a "
                 "`shadows2d.room_patch/1` (`tools/room_patch.py`, protocol section 8)"]]), "",
            "## Counts", "",
