@@ -3,8 +3,8 @@
 Author-approved item/equipment/merchant baseline, December 6, 2026. The enemy loot document is the proposed initial tuning baseline, not final-cut approval of any enemy or boss. This handoff is an implementation brief, not a request to redesign the game.
 
 ## Read first
-1. [Book One item and equipment design](book-one-items-equipment.md) — authoritative approved catalog: 30 signature upgrades, 20 body, 15 hands, 15 feet, 25 accessories (105 equipment total), 26 valuables, consumables, merchant classes and pricing.
-2. [Enemy loot design](book-one-enemy-loot.md) — 18 family profiles, conditional boss rewards, drop semantics, economy and anti-farming rules.
+1. [Book One item and equipment design](book-one-items-equipment.md) — authoritative approved catalog: 30 signature upgrades, 20 body, 15 hands, 15 feet, 25 accessories (105 equipment total), 52 valuables, consumables, merchant classes and pricing.
+2. [Enemy loot design](book-one-enemy-loot.md) — original family profiles plus December 7 expanded wildlife, elemental, undead and eldritch profiles, conditional boss rewards, drop semantics, economy and anti-farming rules.
 3. [Menu](menu.md), [Stats](stats.md), [Combat](combat.md), [Book One combat integration](book-one-combat-integration.md), [Content format](content-format.md), [Mechanics v4](spec/shadows2d_mechanics_v4.md), and [Asset loading](asset-loading.md).
 4. [Campaign roadmap](../book_one_campaign_roadmap.md), [Boss tracker](../book_one_boss_tracker.md), and actual content, schema, registry, engine and tests on main. Inspect existing code rather than assuming design docs describe runtime behavior.
 
@@ -12,7 +12,7 @@ The approved item design supersedes the old provisional three-slot layout and ol
 
 ## Implementation order
 ### 1. Item schema, registry, data, migration
-- Establish stable IDs, names, item kind, prices, level requirements, eligibility, icon keys, descriptions, and typed effects. Implement all 105 gear and 26 valuable records exactly from approved catalog, and all defined consumables. Keep existing key items, collectibles and test fixtures working.
+- Establish stable IDs, names, item kind, prices, level requirements, eligibility, icon keys, descriptions, and typed effects. Implement all 105 gear and 52 valuable records from the current approved catalog, and all defined consumables. Apply the December 7 gear revisions (no dedicated Sketch or temporal equipment bonuses in Book One; Imperial parchment board decorations), resistance tinctures and Alex's raw/cooked-meat restrictions. New bonus values, sale prices and loot probabilities are provisional. No illumination consumables. Keep existing key items, collectibles and test fixtures working.
 - Preserve current full/half ichor IDs (resolve legacy ichor_half alias if used), existing item grants/takes, conditions, merchant transactions and old save compatibility. No duplicated items through aliases.
 - Display Dollars/$ throughout menus, shops, HUD, rewards and appropriate dialogue. Existing numeric prices/balances unchanged. Legacy fields such as marks, price_marks, add_marks and marks conditions may be compatibility aliases; don't blindly rename every field and break content. If changing stored schema, migration must be idempotent.
 - Stack counts for stackable items, quantity-aware add/take/use/sell. Gear instances or count accounting must prevent one owned item being equipped by multiple characters simultaneously. Preserve existing route isolation and character persistence; do not move supplies/cash between separated parties without authored rules. Resolve ambiguous inventory ownership explicitly, not by introducing free item transfers.
