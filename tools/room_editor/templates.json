@@ -1,0 +1,213 @@
+{
+ "format": "shadows2d.editor_room_templates/1",
+ "_notes": "Room templates for the editor's New room dialog (tools/room_editor). Editor data, not game content: a new room is validated by tools/validate.py on save like any other edit. Field shapes follow existing rooms (content-format.md). {W}, {H}, {TOP}, {BOTTOM}, {ZOOM}, {ID} are filled in by the dialog.",
+ "templates": [
+  {
+   "id": "kit_interior",
+   "title": "Kit interior (fixed camera, wainscot wall + wood floor from level4_kit)",
+   "defaults": {
+    "w": 320,
+    "h": 360,
+    "top": 190,
+    "bottom": 240,
+    "zoom": 2,
+    "camera": "fixed"
+   },
+   "room": {
+    "style": {
+     "d": "kit",
+     "grid": [
+      0,
+      0
+     ]
+    },
+    "size": {
+     "w": "{W}",
+     "h": "{H}"
+    },
+    "floor": {
+     "top": "{TOP}",
+     "bottom": "{BOTTOM}",
+     "tile": "dfloor_wood_a"
+    },
+    "camera": {
+     "mode": "fixed",
+     "zoom": "{ZOOM}",
+     "bounds": {
+      "x": 0,
+      "y": "{CAMY}",
+      "w": "{W}",
+      "h": "{CAMH}"
+     },
+     "outside_fill": "#07060c"
+    },
+    "lighting": {
+     "ambient": "#d8d4cc",
+     "sources": []
+    },
+    "spawns": {
+     "arrival": {
+      "x": "{SPAWNX}",
+      "y": "{SPAWNY}"
+     }
+    },
+    "background": [
+     {
+      "sprite": "hwall_wainscot",
+      "atlas": "level4_kit_atlas",
+      "pos": {
+       "x": 0,
+       "y": 190
+      },
+      "repeat_x": true
+     },
+     {
+      "sprite": "dfloor_wood_a",
+      "atlas": "level4_kit_atlas",
+      "floor": true
+     }
+    ],
+    "props": [],
+    "npcs": [],
+    "exits": [],
+    "triggers": [],
+    "colliders": []
+   }
+  },
+  {
+   "id": "street_follow",
+   "title": "Haven street (follow camera, facade recipe backdrop)",
+   "defaults": {
+    "w": 1280,
+    "h": 360,
+    "top": 190,
+    "bottom": 340,
+    "zoom": 1,
+    "camera": "follow"
+   },
+   "room": {
+    "size": {
+     "w": "{W}",
+     "h": "{H}"
+    },
+    "floor": {
+     "top": "{TOP}",
+     "bottom": "{BOTTOM}",
+     "tile": "haven_floor_01"
+    },
+    "camera": "follow",
+    "lighting": "Daylight.",
+    "spawns": {
+     "arrival": {
+      "x": "{SPAWNX}",
+      "y": "{SPAWNY}"
+     }
+    },
+    "background": [
+     {
+      "sprite": "haven_sky_01",
+      "layer": -6,
+      "parallax": 0.25,
+      "repeat_x": false
+     },
+     {
+      "sprite": "haven_facade_03",
+      "layer": -2,
+      "parallax": 1,
+      "repeat_x": false
+     }
+    ],
+    "props": [],
+    "npcs": [],
+    "exits": [],
+    "triggers": []
+   }
+  },
+  {
+   "id": "painted_plate",
+   "title": "Painted plate room (choose a plate in the asset browser after creating)",
+   "defaults": {
+    "w": 480,
+    "h": 360,
+    "top": 190,
+    "bottom": 260,
+    "zoom": 2,
+    "camera": "fixed"
+   },
+   "room": {
+    "style": {
+     "d": "kit",
+     "grid": [
+      0,
+      0
+     ]
+    },
+    "size": {
+     "w": "{W}",
+     "h": "{H}"
+    },
+    "floor": {
+     "top": "{TOP}",
+     "bottom": "{BOTTOM}"
+    },
+    "camera": {
+     "mode": "fixed",
+     "zoom": "{ZOOM}",
+     "bounds": {
+      "x": 0,
+      "y": "{CAMY}",
+      "w": "{W}",
+      "h": "{CAMH}"
+     },
+     "outside_fill": "#07060c"
+    },
+    "spawns": {
+     "arrival": {
+      "x": "{SPAWNX}",
+      "y": "{SPAWNY}"
+     }
+    },
+    "background": [],
+    "props": [],
+    "npcs": [],
+    "exits": [],
+    "triggers": [],
+    "colliders": []
+   }
+  },
+  {
+   "id": "blank",
+   "title": "Blank (legacy camera, code-drawn street backdrop)",
+   "defaults": {
+    "w": 960,
+    "h": 360,
+    "top": 190,
+    "bottom": 340,
+    "zoom": 1,
+    "camera": "follow"
+   },
+   "room": {
+    "size": {
+     "w": "{W}",
+     "h": "{H}"
+    },
+    "floor": {
+     "top": "{TOP}",
+     "bottom": "{BOTTOM}"
+    },
+    "camera": "follow",
+    "spawns": {
+     "arrival": {
+      "x": "{SPAWNX}",
+      "y": "{SPAWNY}"
+     }
+    },
+    "background": [],
+    "props": [],
+    "npcs": [],
+    "exits": [],
+    "triggers": []
+   }
+  }
+ ]
+}

@@ -6,6 +6,10 @@
 | `validate.py` | Checks ids, required fields, references, TODOs, v4 schemas and rules (`--status` lists LOCKED/DRAFT/OPEN) |
 | `schemas.py` | JSON Schemas for the repo-owned v4 formats (used by validate/build_registry) |
 | `build_registry.py` | Writes `build/registry.json` and `build/schemas/*.schema.json` for the gpt-pack (`build_registry()` is reused by `build_ai_context.py`) |
+| `generated_guard.py` | Ownership guard for the layout generators: never overwrite hand-edited rooms/files/flags (`content/generated_ledger.json`; `status`, `adopt`) |
+| `room_graph.py` | Room connectivity derived from a level (exits, scripted moves, cinematics): broken exits, missing spawns, unreachable rooms |
+| `room_patch.py` | Structured room patches (`shadows2d.room_patch/1`) for ChatGPT round trips: `check` / `apply` with conflict detection |
+| `room_editor/` | The room editor / studio (`server.py`): see `room_editor/README.md` |
 | `build_ai_context.py` | Writes `ai_context/` for ChatGPT/Claude retrieval: `INDEX.md`, registries (characters, assets, animations, levels, dialogue, engine capabilities, art status), character and scene packs, incremental WebP previews, `DRIFT.md`. Settings: `ai_context_config.json` (regions beyond Haven). See `ai_context/ASSISTANT_PROTOCOL.md` |
 | `extract_prototype.py` | Splits a built prototype page into engine code and level/dialogue JSON (also unpacks images from older single-file builds) |
 | `build_prototype.py` | Rebuilds the playable page from `index.code.html` and the masters; artwork stays external (`--dist DIR`: self-contained folder, `--report`: asset groups and sizes) |

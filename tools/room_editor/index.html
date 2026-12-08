@@ -1,24 +1,47 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shadows Room Editor</title><link rel="stylesheet" href="/style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shadows 2D Studio · Room Editor</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header><strong>SHADOWS · ROOM EDITOR</strong><select id="level" aria-label="Level"></select><select id="room" aria-label="Room"></select>
- <button id="save" title="Ctrl+S">Save JSON</button><button id="export">Export</button><button id="reload">Reload disk</button><span id="dirty"></span></header>
+<header><strong>SHADOWS · STUDIO</strong><select id="level" aria-label="Level"></select><select id="room" aria-label="Room"></select>
+ <button id="save" title="Ctrl+S">Save JSON</button><button id="export">Export</button><button id="reload">Reload disk</button><span id="owner" class="owner"></span><span id="dirty"></span></header>
 <nav>
  <button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Shift+Z / Ctrl+Y">Redo</button><span class="sep"></span>
- <label class="menu">Add <select id="add" aria-label="Add object"><option value="">…</option><option value="trigger">Trigger</option><option value="collider">Collider</option><option value="spawn">Spawn point</option><option value="footprint">Footprint (selected prop)</option></select></label>
- <button id="duplicate" title="Ctrl+D">Duplicate</button><button id="delete" title="Delete">Delete</button><span class="sep"></span>
+ <label class="menu">Add <select id="add" aria-label="Add object"><option value="">…</option><option value="trigger">Trigger</option><option value="collider">Collider</option><option value="spawn">Spawn point</option><option value="exit">Exit</option><option value="light">Light</option><option value="footprint">Footprint (selected prop)</option></select></label>
+ <button id="duplicate" title="Ctrl+D">Duplicate</button><button id="delete" title="Delete">Delete</button><button id="copy" title="Ctrl+C">Copy</button><button id="paste" title="Ctrl+V">Paste</button><span class="sep"></span>
  <button id="back" title="Page Down">Send back</button><button id="forward" title="Page Up">Bring forward</button>
- <button id="scaleDown" title="[">Scale −</button><button id="scaleUp" title="]">Scale +</button><span class="sep"></span>
- <button id="play">Playtest</button><label><input id="guides" type="checkbox" checked> Guides</label><label>Snap <input id="snap" type="number" min="0" step="1" value="1"></label>
+ <button id="scaleDown" title="[">Scale −</button><button id="scaleUp" title="]">Scale +</button><button id="mirror" title="M: NPC facing / spawn facing">Mirror</button><span class="sep"></span>
+ <button id="play">Playtest</button><label><input id="guides" type="checkbox" checked> Guides</label><label>Snap <input id="snap" type="number" min="0" step="1" value="1"></label><label title="Snap to other objects' x / depth and show alignment guides"><input id="objSnap" type="checkbox" checked> Align guides</label>
  <button id="zoomOut">− Camera</button><button id="zoomIn">+ Camera</button>
+</nav>
+<nav id="arrange" aria-label="Arrange">
+ <span class="hint">Arrange</span>
+ <button data-align="left" title="Align left (x)">⇤ Left</button><button data-align="centerx" title="Align centres (x)">↔ Centre</button><button data-align="right" title="Align right (x)">⇥ Right</button>
+ <button data-align="back" title="Align depth to the furthest back">⇡ Back</button><button data-align="middley" title="Align depth to the middle">↕ Middle</button><button data-align="front" title="Align depth to the nearest">⇣ Front</button>
+ <button data-distribute="x" title="Even spacing in x">Distribute x</button><button data-distribute="y" title="Even spacing in depth">Distribute depth</button><span class="sep"></span>
+ <span class="hint">View</span>
+ <label><input type="checkbox" data-show="labels" checked> Labels</label><label><input type="checkbox" data-show="floor" checked> Walkable floor</label><label><input type="checkbox" data-show="collision"> Collision</label><label><input type="checkbox" data-show="reach"> Interaction reach</label><label><input type="checkbox" data-show="camera"> Camera frame</label><label><input type="checkbox" data-show="safe"> Safe areas</label>
+ <label title="Preview conditional objects with these story flags set (state only, never saved)">Flags <input id="flags" list="flagList" placeholder="flag, flag…" size="18"></label><datalist id="flagList"></datalist>
 </nav>
 <div id="layers" aria-label="Layers"></div>
 <main>
  <section id="stage"><iframe id="game" title="Live game renderer" src="/preview"></iframe>
-  <p>Click a sprite, an anchor (+) or inside a rectangle to select; drag to move. Drag the yellow handles to resize. Alt+click picks the next object under the cursor. Arrows nudge (Shift = 10). <code>[</code> <code>]</code> or Alt+wheel scale. Page Up/Down change draw order. See the README for all shortcuts.</p>
+  <p>Click to select, Shift+click to add or remove, drag on empty space to box-select. Drag to move (the whole selection moves together). Drag the yellow handles to resize. Alt+click picks the next object under the cursor. Arrows nudge (Shift = 10). <code>[</code> <code>]</code> or Alt+wheel scale. Ctrl+C / Ctrl+V copy between rooms and levels. See the README for all shortcuts.</p>
   <pre id="status">Loading game…</pre></section>
- <aside><label>Selection<select id="objects"></select></label><div id="quick"></div>
-  <div id="order"></div>
-  <label>Selected source JSON<textarea id="inspector" spellcheck="false"></textarea></label><button id="apply">Apply inspector</button>
-  <p>Fields the editor doesn't show are kept as they are. Scale is visual only: adjust footprints and colliders separately. “Room settings” edits floor, camera, backgrounds and hero_scale.</p>
-  <details><summary>Branch workflow</summary><p>Launch from your checked-out branch. Save writes only its JSON. Review git diff, rebuild, test, commit, then merge. This editor never commits, pushes or merges.</p></details></aside>
-</main><script src="/editor.js"></script></body></html>
+ <aside>
+  <div id="tabs" role="tablist"></div>
+  <div id="panels">
+   <section class="panel" data-panel="inspect">
+    <label>Selection<select id="objects"></select></label><div id="multi"></div><div id="quick"></div>
+    <div id="order"></div>
+    <label>Selected source JSON<textarea id="inspector" spellcheck="false"></textarea></label><button id="apply">Apply inspector</button>
+    <p>Fields the editor doesn't show are kept as they are. Scale is visual only: adjust footprints and colliders separately. “Room settings” edits floor, camera, backgrounds and hero_scale.</p>
+    <details><summary>Branch workflow</summary><p>Launch from your checked-out branch. Save writes only its JSON. Review git diff, rebuild, test, commit, then merge. This editor never commits, pushes or merges.</p></details>
+   </section>
+  </div>
+ </aside>
+</main>
+<script src="/editor.js"></script>
+<script src="/modules/assets.js"></script>
+<script src="/modules/reference.js"></script>
+<script src="/modules/prefabs.js"></script>
+<script src="/modules/rooms.js"></script>
+<script src="/modules/ai.js"></script>
+</body></html>

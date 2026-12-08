@@ -4,7 +4,8 @@
 # header (summary, goal, player, end). Alex's bedroom is owned by tools/layout_alex_bedroom.py and is never touched here.
 # The level JSON stays the master the build reads; this script is the convenient way to re-tune geometry.
 # Colliders are authored separately from art (JSON px; independent of sprites and camera zoom).
-import json, sys
+import json
+import os, sys
 
 K = 220 / 150
 J = lambda e: round(e / K, 2)            # engine px -> JSON px (x, sizes, heights)
@@ -290,7 +291,12 @@ def main():
     L["notes"] = ("Design: design/levels/level4_handoff/ (supersedes design/levels/level4_sneaking_out.md where they differ) and design/levels/level4_bedroom/. "
                   "Dialogue: design/dialogues/level4_sneaking_out_dialogue.md -> dialogue/. Art: interior_kit_atlas (bedroom) + level4_kit_atlas (art/requests/level4_extraction.json). "
                   "Layout: tools/layout_alex_bedroom.py (bedroom) and tools/layout_level4.py (everything else). No repair, scoring, tricks or powers.")
-    open(path, "w").write(json.dumps(L, indent=1, ensure_ascii=False) + "\n")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+    owned = {"header"} | {"room:" + r["id"] for r in ROOMS} | {"room:night_alley"}
+    G = Guard(__file__)
+    G.write(path, L, indent=1, owns=lambda k: k in owned)
+    G.finish()
 
 
 if __name__ == "__main__":

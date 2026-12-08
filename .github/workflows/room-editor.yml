@@ -1,0 +1,54 @@
+name: Room editor / studio checks
+# Unit tests (no browser) for the editor server, room patches, the room graph and the generator ownership guard, then the
+# headless-Chromium end-to-end suites (renderer parity, multi-select, asset browser, prefabs, rooms, AI patches).
+# Read-only: nothing is committed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/room_editor/**'
+      - 'tools/room_patch.py'
+      - 'tools/room_graph.py'
+      - 'tools/generated_guard.py'
+      - 'tools/layout_*.py'
+      - 'tools/steamworks_staging.py'
+      - 'content/levels/**'
+      - 'content/prefabs/**'
+      - 'content/generated_ledger.json'
+      - 'engine/prototype/index.code.html'
+      - '.github/workflows/room-editor.yml'
+  pull_request:
+    paths:
+      - 'tools/room_editor/**'
+      - 'tools/room_patch.py'
+      - 'tools/room_graph.py'
+      - 'tools/generated_guard.py'
+      - 'tools/layout_*.py'
+      - 'content/levels/**'
+      - 'content/prefabs/**'
+      - 'content/generated_ledger.json'
+      - 'engine/prototype/index.code.html'
+      - '.github/workflows/room-editor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pillow playwright jsonschema
+      - name: Unit tests (server, patches, graph, ownership guard, catalog)
+        run: python -m unittest discover -s tools/room_editor -p 'test_*server.py'
+      - name: Room graph of every level (errors fail)
+        run: for d in content/levels/*/; do n=$(basename "$d"); case "$n" in _*) continue;; esac; python tools/room_graph.py "$n" > /dev/null || exit 1; done
+      - name: Editor end-to-end (original + studio)
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          python tools/room_editor/test_editor_e2e.py
+          python tools/room_editor/test_studio_e2e.py

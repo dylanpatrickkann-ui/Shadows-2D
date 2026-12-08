@@ -1,0 +1,69 @@
+{
+ "format": "shadows2d.prefab/1",
+ "id": "cafe_table_parasol",
+ "title": "Café table with parasol",
+ "category": "street",
+ "description": "Two-seat street café table under a parasol.",
+ "tags": [
+  "street",
+  "market",
+  "seating"
+ ],
+ "size": {
+  "w": 44,
+  "h": 29
+ },
+ "objects": {
+  "props": [
+   {
+    "id": "mkt_cafe_umbrella",
+    "sprite": "hv_parasol",
+    "pos": {
+     "x": 22,
+     "y": 0
+    },
+    "label": "cafe umbrella",
+    "solid": true,
+    "atlas": "haven_street_kit_atlas"
+   },
+   {
+    "id": "mkt_cafe_table_east",
+    "sprite": "hv_cafe_table",
+    "pos": {
+     "x": 22,
+     "y": 22
+    },
+    "label": "cafe table",
+    "solid": true,
+    "atlas": "haven_street_kit_atlas"
+   },
+   {
+    "id": "mkt_cafe_chair_2w",
+    "sprite": "hv_cafe_chair",
+    "pos": {
+     "x": 0,
+     "y": 29
+    },
+    "label": "cafe chair",
+    "solid": true,
+    "atlas": "haven_street_kit_atlas"
+   },
+   {
+    "id": "mkt_cafe_chair_2e",
+    "sprite": "hv_cafe_chair",
+    "pos": {
+     "x": 44,
+     "y": 29
+    },
+    "label": "cafe chair",
+    "solid": true,
+    "atlas": "haven_street_kit_atlas"
+   }
+  ]
+ },
+ "source": {
+  "level": "level1_errand",
+  "room": "market_row"
+ },
+ "_notes": "Room editor prefab. Positions are relative to the group origin (0,0 = smallest x and depth of the group). Placed copies are tagged _prefab {id, instance}."
+}

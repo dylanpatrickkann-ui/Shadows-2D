@@ -186,11 +186,14 @@ level = {"format": "shadows2d.level/1", "id": "opening", "title": "Opening", "or
 
 if __name__ == '__main__':
     (OUT / 'dialogue').mkdir(parents=True, exist_ok=True); (OUT / 'cinematics').mkdir(exist_ok=True)
-    for f in list((OUT / 'dialogue').glob('*.json')) + list((OUT / 'cinematics').glob('*.json')):
-        f.unlink()
-    (OUT / 'opening.level.json').write_text(json.dumps(level, indent=1, ensure_ascii=False) + '\n')
+    import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+    G = Guard(__file__)
+    G.prune(list((OUT / 'dialogue').glob('*.json')) + list((OUT / 'cinematics').glob('*.json')))
+    G.write(OUT / 'opening.level.json', level, indent=1)
     for d in DLG:
-        (OUT / 'dialogue' / f"{d['id']}.dialogue.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+        G.write(OUT / 'dialogue' / f"{d['id']}.dialogue.json", d, indent=1)
     for c in CINES:
-        (OUT / 'cinematics' / f"{c['id']}.cinematic.json").write_text(json.dumps(c, indent=1, ensure_ascii=False) + '\n')
+        G.write(OUT / 'cinematics' / f"{c['id']}.cinematic.json", c, indent=1)
+    G.finish()
     print(f"opening: {len(ROOMS)} rooms, {len(DLG)} dialogues, {len(CINES)} cinematics")

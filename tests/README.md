@@ -7,6 +7,8 @@
 | `python tests/regression/harness.py capture <index.html> <out.json>` | Records a new baseline from any build (e.g. a git checkout of an older `index.html`). |
 | `python tests/validator/test_v4_rules.py` | Breaks v4 data on purpose and checks `validate.py --strict` rejects it. |
 | `python tests/render_room/test_render_room.py` | Room PNG renderer without a browser: whole-room size and scale, hero at arrival, seated diner, explicit missing-art reports, runs with browser/network/subprocesses blocked. Python + Pillow + numpy only. |
+| `python tools/room_editor/test_studio_e2e.py` / `test_editor_e2e.py` | Room editor in headless Chromium: renderer parity (all rooms), multi-select, asset browser, scale reference, prefabs, rooms and graph, AI context export and patch import, no-op saves |
+| `python -m unittest discover -s tools/room_editor -p 'test_*server.py'` | Editor server, room patches, room graph, generator ownership guard, prefab saves, asset catalog |
 | `python tests/ai_context/test_build_ai_context.py` | AI context generator: byte-identical reruns, nothing rewritten when unchanged, tracked files untouched, packs exist and are indexed, hashes and dimensions, approval only from records, engine vocabulary documented, `--check`, incremental WebP previews. Python + Pillow. |
 | `python tests/fog/test_fog.py` | Fog generator and room fog (atlas reproducible from its request, engine wiring, presets, front/back/drift in the Pillow port, camera frame, animation); generator: seeded output, thickness/opacity/shape/tiling, sprite merge (fog unchanged away from sprites, fade, haze, embed), CLI bank/merge/preview. Python + Pillow + numpy only. |
 

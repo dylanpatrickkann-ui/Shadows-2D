@@ -1,0 +1,72 @@
+{
+ "format": "shadows2d.prefab/1",
+ "id": "market_produce_stall",
+ "title": "Produce stall",
+ "category": "market",
+ "description": "Haven market produce stall: shell, counter, goods display and sign.",
+ "tags": [
+  "market",
+  "stall"
+ ],
+ "size": {
+  "w": 0,
+  "h": 67
+ },
+ "objects": {
+  "props": [
+   {
+    "id": "mkt_produce_shell",
+    "sprite": "hv_produce_stall_shell",
+    "atlas": "haven_street_kit_atlas",
+    "pos": {
+     "x": 0,
+     "y": 55
+    },
+    "solid": true,
+    "label": "produce kiosk"
+   },
+   {
+    "id": "mkt_produce_counter",
+    "sprite": "hv_produce_counter_front",
+    "atlas": "haven_street_kit_atlas",
+    "pos": {
+     "x": 0,
+     "y": 67
+    },
+    "solid": false,
+    "label": "produce kiosk"
+   },
+   {
+    "id": "mkt_produce_goods",
+    "sprite": "hv_produce_merchandise_display",
+    "atlas": "haven_street_kit_atlas",
+    "on_top": {
+     "of": "mkt_produce_counter",
+     "x": 0,
+     "inset": 1
+    },
+    "pos": {
+     "x": -300,
+     "y": 40
+    },
+    "solid": false
+   },
+   {
+    "id": "mkt_sign_grocer",
+    "sprite": "hv_sunbeam_grocer_sign",
+    "atlas": "haven_street_kit_atlas",
+    "layer": "wall",
+    "pos": {
+     "x": 0,
+     "y": 0
+    },
+    "solid": false
+   }
+  ]
+ },
+ "source": {
+  "level": "level1_errand",
+  "room": "market_row"
+ },
+ "_notes": "Room editor prefab. Positions are relative to the group origin (0,0 = smallest x and depth of the group). Placed copies are tagged _prefab {id, instance}."
+}

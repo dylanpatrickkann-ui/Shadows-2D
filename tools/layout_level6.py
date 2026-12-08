@@ -483,18 +483,23 @@ level6.update(title="Level 6: Infiltration",
               notes="Hospital route through the stairwell with Rose’s disguise and records props. Dialogue and stealth timing are provisional.")
 
 
+G = None   # tools/generated_guard.Guard, created in main()
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    G.write(path, obj, indent=1)
 
 
 def main():
     # hospital_awakening is owned by tools/layout_hospital_escape.py since 2026-12-01 (the hospital escape); its stub here is no longer written.
+    global G
+    from generated_guard import Guard  # ownership: never overwrite hand edits (tools/generated_guard.py)
+    G = Guard(__file__)
     for lvl, dlgs in ((interlude, INT_DLG), (level6, L6_DLG)):
         d = ROOT / 'content/levels' / lvl['id']
         (d / 'dialogue').mkdir(parents=True, exist_ok=True)
-        for old in (d / 'dialogue').glob('*.dialogue.json'):
-            old.unlink()
+        G.prune((d / 'dialogue').glob('*.dialogue.json'))
         write(d / f"{lvl['id']}.level.json", lvl)
         for x in dlgs:
             write(d / 'dialogue' / f"{x['id']}.dialogue.json", x)
@@ -509,7 +514,8 @@ def main():
     fp = ROOT / 'content/flags.json'
     fl = json.loads(fp.read_text(encoding="utf-8"))
     fl['flags'] = [f for f in fl['flags'] if not f['id'].startswith(('int_', 'l6_'))] + [{"id": i, "set_in": s, "meaning": m} for i, s, m in FLAGS]
-    fp.write_text(json.dumps(fl, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    G.write(fp, fl, indent=2, owns=lambda k: k.startswith(('flag:int_', 'flag:l6_')))
+    G.finish()
     print(f"interlude_01_blue_rose: {len(interlude['rooms'])} rooms, {len(INT_DLG)} dialogue; level6_infiltration: {len(level6['rooms'])} rooms, "
           f"{len(L6_DLG)} dialogues; {len(NPCS) + 1} NPC records, {len(FLAGS)} flags, item {STAFF_PASS}")
 
