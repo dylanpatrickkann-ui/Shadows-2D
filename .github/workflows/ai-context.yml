@@ -1,0 +1,83 @@
+name: Maintain AI context
+# Regenerates ai_context/ (tools/build_ai_context.py): registries, character/scene packs, INDEX.md and the WebP previews
+# whose inputs changed (sha256 fingerprints in ai_context/manifest.json, so unchanged previews are never re-rendered).
+#
+# No recursion:
+#  - ai_context/** is not in the trigger paths, so the bot commit touches nothing that starts this workflow;
+#  - commits pushed with GITHUB_TOKEN never start workflows (GitHub rule), and the job also skips runs started by
+#    github-actions[bot] and commits whose message contains [ai-context];
+#  - one run per branch at a time (concurrency); a newer push replaces a waiting run.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'art/**'
+      - 'design/**'
+      - 'engine/prototype/index.code.html'
+      - 'tools/**'
+      - 'TRACKER.csv'
+      - 'manifest.json'
+      - 'START_HERE.md'
+      - '.github/workflows/ai-context.yml'
+  pull_request:
+    paths:
+      - 'tools/build_ai_context.py'
+      - 'tools/ai_context_config.json'
+      - 'tools/build_registry.py'
+      - 'tests/ai_context/**'
+      - '.github/workflows/ai-context.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild every preview'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: ai-context-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow numpy jsonschema
+      - run: python tests/ai_context/test_build_ai_context.py
+      - name: Generated text is current (warning only)
+        run: python tools/build_ai_context.py --check || echo "::warning::ai_context/ text is stale; it is regenerated on main"
+
+  update:
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.actor != 'github-actions[bot]' &&
+      !contains(github.event.head_commit.message, '[ai-context]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow numpy jsonschema
+      - name: Validate content (the gpt-pack validator)
+        run: python tools/validate.py
+      - name: Regenerate ai_context (incremental)
+        run: python tools/build_ai_context.py --jobs 2 ${{ inputs.force && '--force' || '' }}
+      - name: Commit changes to ai_context/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai_context
+          if git diff --cached --quiet; then echo "ai_context unchanged"; exit 0; fi
+          git commit -m "Update AI context [ai-context] [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

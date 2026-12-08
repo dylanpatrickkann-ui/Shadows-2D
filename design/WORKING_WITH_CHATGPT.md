@@ -2,6 +2,8 @@
 
 ChatGPT authors; Claude integrates. ChatGPT always works from the latest gpt-pack
 (`build/gpt-pack/`: schemas, `registry.json`, guides, examples). Re-upload it whenever it changes.
+When ChatGPT reads the repository on GitHub, it starts at `ai_context/INDEX.md` and follows
+`ai_context/ASSISTANT_PROTOCOL.md` (index first, one character or scene pack, previews before full-resolution art).
 
 ## Room planning workflow
 

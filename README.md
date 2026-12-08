@@ -25,6 +25,7 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 | `tools/` | Scripts | Claude |
 | `tests/` | Regression + acceptance tests for the prototype, validator tests | Claude |
 | `build/` | Generated: registry.json, gpt-pack, engine bundle | Nobody (generated) |
+| `ai_context/` | Generated, committed: AI retrieval index, packs and previews (start at `ai_context/INDEX.md`) | Nobody (generated; `ASSISTANT_PROTOCOL.md` by hand) |
 | `engine/` | Game / prototype code | Claude |
 | `inbox/` | New ChatGPT output waiting to be filed | You drop files here |
 | `TRACKER.csv` | Status of every piece of content | Everyone |
@@ -42,6 +43,7 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 python tools/new.py <character|npc|enemy|item|ability|tree|utility|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
 python tools/validate.py            # consistency check (add --strict, --todos)
 python tools/build_registry.py      # regenerate build/registry.json + build/schemas/
+python tools/build_ai_context.py    # refresh ai_context/ (index, packs, previews; CI does this on main)
 python tests/regression/harness.py run   # rebuild prototype, regression + acceptance + asset-loading tests
 python -m http.server 8000                # then play http://localhost:8000/engine/prototype/index.html
 ```

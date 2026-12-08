@@ -1,0 +1,519 @@
+{
+ "format": "shadows2d.ai_art_status/1",
+ "_notes": "Five independent tracks per runtime animation atlas. Never read approval from file existence. Character-level lifecycle records: art/character_art_registry.json (requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded).",
+ "packages": {
+  "alex": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "alex_hospital_illustrated": {
+   "approval": {"approval": "integrated", "records": ["alex_hospital_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "alex_scenes": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "alex_study_illustrated": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "alex_tank_top": {
+   "approval": {"approval": "integrated", "records": ["alex_illustrated_v2_tank_top"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "arkham_tim": {
+   "approval": {"approval": "integrated", "records": ["tim_arkham_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level3_arkham_park"]}
+  },
+  "chuck": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "chuck_diner": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "darcy": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "drone_illustrated": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "emera": {
+   "approval": {"approval": "integrated", "records": ["emera_base"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "evan": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "evan_2x": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "2x", "density": 2, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "evan_alex_hospital": {
+   "approval": {"approval": "integrated", "records": ["evan_alex_hospital_support_v2"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "evan_attacks": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "evan_diner": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "haven_constructs": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#haven_constructs.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand"]}
+  },
+  "haven_dock_cast": {
+   "approval": {"approval": "design_approved", "records": ["haven_dockworkers"], "statuses": ["design_approved"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "haven_mech_soldier_cast": {
+   "approval": {"approval": "library", "records": ["haven_mech_soldier_v1"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": []}
+  },
+  "haven_military_cast": {
+   "approval": {"approval": "library", "records": ["haven_officer_v1", "haven_enlisted_guard_v1", "haven_red_eyed_guard_v1", "haven_warlock_coat_v1"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": []}
+  },
+  "haven_residents_a": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#haven_residents_a.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand"]}
+  },
+  "haven_residents_b": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#haven_residents_b.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "level2_breakfast"]}
+  },
+  "haven_vendors": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#haven_vendors.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand"]}
+  },
+  "hospital_escape_cast": {
+   "approval": {"approval": "mixed", "statuses": ["approved_source", "integrated"], "evidence": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast.chars[].status"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "level5_cast": {
+   "approval": {
+    "approval": "mixed",
+    "records": ["evan_street_study_poses", "alex_street_study_poses", "alex_companion", "sadem_base", "xeras_base", "interview_doctor", "attending_doctor", "receptionist", "nurse", "orderly", "lab_tech", "participant_01", "participant_02", "participant_03", "participant_04", "participant_05", "participant_06", "participant_07", "participant_08", "participant_09", "participant_10", "participant_11", "commuter_a", "commuter_b", "commuter_c", "commuter_d"],
+    "statuses": ["archived", "integrated", "provisional_alpha", "superseded"],
+    "evidence": "art/character_art_registry.json"
+   },
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "medical_staff_cast": {
+   "approval": {"approval": "integrated", "records": ["receptionist_illustrated_v1", "nurse_illustrated_v1", "lab_tech_illustrated_v1", "orderly_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level5_the_study", "level6_infiltration"]}
+  },
+  "npc": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "prologue_guests_kitchen": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#prologue_guests_kitchen.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["prologue_party"]}
+  },
+  "prologue_guests_living": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#prologue_guests_living.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["prologue_party"]}
+  },
+  "prologue_guests_walkway": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#prologue_guests_walkway.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["prologue_party"]}
+  },
+  "rooftop_cine": {
+   "approval": {"approval": "not_recorded"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "rose": {
+   "approval": {"approval": "design_approved", "records": ["rose_base_hatless", "rose_stealth", "rose_lockpick", "rose_interlude", "rose_investigation"], "statuses": ["design_approved"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "handoff_pending"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "rose_hospital": {
+   "approval": {"approval": "integrated", "records": ["rose_hospital"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "handoff_pending"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "sadem_illustrated": {
+   "approval": {"approval": "integrated", "records": ["sadem_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "skyrail_cast": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#skyrail_cast.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "test_skyrail"]}
+  },
+  "skyrail_pairs": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#skyrail_pairs.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "test_skyrail"]}
+  },
+  "steamworks_cast": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#steamworks_cast.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand"]}
+  },
+  "steamworks_pairs": {
+   "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#steamworks_pairs.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand"]}
+  },
+  "study_group_cast": {
+   "approval": {"approval": "integrated", "records": ["participant_01_study_v2", "participant_02_study_v2", "participant_06_study_v2", "participant_10_study_v2"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level5_the_study"]}
+  },
+  "study_hero_scene_cast": {
+   "approval": {"approval": "integrated", "records": ["evan_scene_b_study_v2", "alex_scene_b_study_v2"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level5_the_study"]}
+  },
+  "study_physician_cast": {
+   "approval": {"approval": "integrated", "records": ["interview_doctor_study_v2", "attending_doctor_study_v2"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level5_the_study"]}
+  },
+  "xeras_illustrated": {
+   "approval": {"approval": "integrated", "records": ["xeras_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  }
+ },
+ "lifecycle_records": [
+  {"id": "alex_companion", "character": "alex", "outfit": "pre-Awakening street", "status": "integrated", "frame_status": null, "runtime_status": "level5_the_study companion NPC; legacy alex_companion__* cells remain in level5_cast_atlas but are no longer drawn", "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {
+   "id": "alex_hospital_illustrated_v1",
+   "character": "alex",
+   "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
+   "status": "integrated",
+   "frame_status": null,
+   "runtime_status": "hospital_awakening subject room: replaces the cast actor alex_hospital (sleep, curl, idle, walk); loot0-3 carried over from the legacy cast cells",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/alex_hospital_atlas.png"
+  },
+  {"id": "alex_illustrated_haven_v1", "character": "alex", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/alex/atlas.png"},
+  {
+   "id": "alex_illustrated_v2_hoodie",
+   "character": "alex",
+   "outfit": "worn charcoal hoodie, approved beanie, jeans and sneakers (default street outfit)",
+   "status": "integrated",
+   "frame_status": "verified: alpha on light/dark grounds, scale against the standing reference, anchors, cell bounds, previews",
+   "runtime_status": "integrated: prologue_party, level4_sneaking_out (after the dressing beat), test levels; Level 5 companion and study NPC",
+   "visual_debt": 4,
+   "atlas": null
+  },
+  {
+   "id": "alex_illustrated_v2_tank_top",
+   "character": "alex",
+   "outfit": "tank top (separate approved outfit); bedroom action boards draw a dark short-sleeved tee",
+   "status": "integrated",
+   "frame_status": null,
+   "runtime_status": "level4_sneaking_out bedroom (player.appearance until l4_hoodie_collected): stereo diagnosis, Sword bodyspray interruption, dressing",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/alex_tank_top_atlas.png"
+  },
+  {"id": "alex_portraits_v2", "character": "alex", "outfit": "hoodie (default) and tank top (outfit variants)", "status": "integrated", "frame_status": null, "runtime_status": "12 hoodie ids keep the existing expression names (hurt explicit-only); 12 tank_top_* ids are shown only while Alex wears the tank top", "visual_debt": 0, "atlas": "art/atlases/prototype/portraits_atlas.png"},
+  {"id": "alex_scene_b_study_v2", "character": "alex", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
+  {"id": "alex_street_study_poses", "character": "alex", "outfit": "pre-Awakening street", "status": "provisional_alpha", "frame_status": null, "runtime_status": null, "visual_debt": 4, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "attending_doctor", "character": "attending_doctor", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "attending_doctor_study_v2", "character": "attending_doctor", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp"},
+  {
+   "id": "chuck_brewer_approved_base",
+   "character": "chuck",
+   "outfit": "rolled-sleeve beige shirt, tie, shoulder holster and dark trousers",
+   "status": "design_approved",
+   "frame_status": "Six diner poses normalized; remaining movement, combat and portrait rows deferred.",
+   "runtime_status": "Seated diner subset uses the additive chuck_diner package; original chuck.png retained for other uses.",
+   "visual_debt": 2,
+   "atlas": null
+  },
+  {"id": "chuck_diner_seated", "character": "chuck", "outfit": "rolled-sleeve beige shirt, tie, shoulder holster and dark trousers", "status": "integrated", "frame_status": "Visually inspected at gameplay scale beside Evan in headless Edge; author review pending.", "runtime_status": "Superseded by chuck_illustrated_haven_v1.", "visual_debt": 2, "atlas": "art/atlases/prototype/chuck_diner_atlas.png"},
+  {"id": "chuck_illustrated_haven_v1", "character": "chuck", "outfit": "rolled-sleeve ivory shirt, dark tie, brown shoulder holster, dark trousers and brown shoes", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": null},
+  {"id": "commuter_a", "character": "commuter_a", "outfit": "street", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "commuter_b", "character": "commuter_b", "outfit": "street", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "commuter_c", "character": "commuter_c", "outfit": "street", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "commuter_d", "character": "commuter_d", "outfit": "street", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "diner_patron_outside_illustrated_haven_v1", "character": "diner_patron_outside", "outfit": "Haven street civilian", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/diner_patron_outside/atlas.png"},
+  {"id": "district_jon_illustrated_haven_v1", "character": "district_jon", "outfit": "Haven street civilian", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/district_jon/atlas.png"},
+  {"id": "district_mira_illustrated_haven_v1", "character": "district_mira", "outfit": "Haven street civilian", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/district_mira/atlas.png"},
+  {"id": "district_sana_illustrated_haven_v1", "character": "district_sana", "outfit": "Haven street civilian", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/district_sana/atlas.png"},
+  {
+   "id": "emera_base",
+   "character": "emera",
+   "outfit": "base work outfit (teal utility jacket, goggles, tool belt, backpack)",
+   "status": "integrated",
+   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+   "runtime_status": "Playable hero of emera_drone_bay (Emera roster).",
+   "visual_debt": 0,
+   "atlas": "art/atlases/prototype/emera_atlas.png"
+  },
+  {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
+  {
+   "id": "evan_alex_hospital_escape",
+   "character": "evan",
+   "outfit": "hospital clothes (grey tee and sweatpants, barefoot)",
+   "status": "integrated",
+   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+   "runtime_status": "hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite). 2026-12-03: the corridor/stairwell paired hero sprite now comes from the approved six-pose support sheet (record evan_alex_hospital_support_v2); the subject-room Alex NPC from alex_hospital_illustrated_v1.",
+   "visual_debt": 0,
+   "atlas": null
+  },
+  {"id": "evan_alex_hospital_support_v2", "character": "evan+alex", "outfit": "hospital clothes", "status": "integrated", "frame_status": null, "runtime_status": "hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps", "visual_debt": 1, "atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png"},
+  {"id": "evan_brewer_master", "character": "evan", "outfit": "street and hospital", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": null},
+  {"id": "evan_illustrated_haven_v1", "character": "evan", "outfit": "pre-Awakening street", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/evan/atlas.png"},
+  {"id": "evan_scene_b_study_v2", "character": "evan", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
+  {"id": "evan_street_study_poses", "character": "evan", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 6, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "haven_dockworkers", "character": "generic_dockworkers", "outfit": "Haven lower-district dock crews (10 design families)", "status": "design_approved", "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending", "runtime_status": "integrated as ambient background actors in Interlude I", "visual_debt": 3, "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png"},
+  {"id": "haven_enlisted_guard_v1", "character": "haven_enlisted_guard", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
+  {"id": "haven_mech_soldier_v1", "character": "haven_mech_soldier", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp"},
+  {"id": "haven_officer_v1", "character": "haven_officer", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
+  {"id": "haven_red_eyed_guard_v1", "character": "haven_red_eyed_guard", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
+  {"id": "haven_warlock_coat_v1", "character": "haven_warlock_coat", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
+  {"id": "interview_doctor", "character": "interview_doctor", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "interview_doctor_study_v2", "character": "interview_doctor", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp"},
+  {"id": "lab_tech", "character": "lab_tech", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "lab_tech_illustrated_v1", "character": "lab_tech", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp"},
+  {"id": "nurse", "character": "nurse", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "nurse_illustrated_v1", "character": "nurse", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp"},
+  {"id": "orderly", "character": "orderly", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "orderly_illustrated_v1", "character": "orderly", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp"},
+  {"id": "participant_01", "character": "participant_01", "outfit": "street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_01_study_v2", "character": "participant_01", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_group_cast_atlas.webp"},
+  {"id": "participant_02", "character": "participant_02", "outfit": "street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_02_study_v2", "character": "participant_02", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_group_cast_atlas.webp"},
+  {"id": "participant_03", "character": "participant_03", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_04", "character": "participant_04", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_05", "character": "participant_05", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_06", "character": "participant_06", "outfit": "street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_06_study_v2", "character": "participant_06", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_group_cast_atlas.webp"},
+  {"id": "participant_07", "character": "participant_07", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_08", "character": "participant_08", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_09", "character": "participant_09", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_10", "character": "participant_10", "outfit": "street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "participant_10_study_v2", "character": "participant_10", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/study_group_cast_atlas.webp"},
+  {"id": "participant_11", "character": "participant_11", "outfit": "street", "status": "archived", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "receptionist", "character": "receptionist", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "receptionist_illustrated_v1", "character": "receptionist", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/medical_staff_cast_atlas.webp"},
+  {
+   "id": "rose_base_hatless",
+   "character": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "visual_debt": 4,
+   "atlas": "art/atlases/prototype/rose_atlas.png"
+  },
+  {
+   "id": "rose_escape",
+   "character": "rose",
+   "outfit": "hospital staff disguise (lab coat) - escape gestures",
+   "status": "integrated",
+   "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
+   "runtime_status": "hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged.",
+   "visual_debt": 0,
+   "atlas": null
+  },
+  {"id": "rose_hospital", "character": "rose", "outfit": "hospital staff disguise", "status": "integrated", "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.", "runtime_status": "Rose only, from Level 6 hospital reception through the stair landing.", "visual_debt": 4, "atlas": "art/atlases/prototype/rose_hospital_atlas.png"},
+  {
+   "id": "rose_interlude",
+   "character": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/rose_atlas.png"
+  },
+  {
+   "id": "rose_investigation",
+   "character": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "visual_debt": 1,
+   "atlas": "art/atlases/prototype/rose_atlas.png"
+  },
+  {
+   "id": "rose_lockpick",
+   "character": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/rose_atlas.png"
+  },
+  {"id": "rose_portraits", "character": "rose", "outfit": "hatless base", "status": "design_approved", "frame_status": "cropped 2026-11-29; author review pending", "runtime_status": "library only (the prototype has no portrait UI)", "visual_debt": 0, "atlas": null},
+  {
+   "id": "rose_stealth",
+   "character": "rose",
+   "outfit": "hatless base (red coat, gold trim)",
+   "status": "design_approved",
+   "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
+   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/rose_atlas.png"
+  },
+  {"id": "sadem_base", "character": "sadem", "outfit": "lab coat", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {
+   "id": "sadem_illustrated_v1",
+   "character": "sadem",
+   "outfit": "white lab coat, white shirt, red tie, black trousers, glasses",
+   "status": "integrated",
+   "frame_status": "verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews",
+   "runtime_status": "level5_the_study group_testing: replaces the cast actor sadem (same actor ids, dialogue, story flags and positions); player-facing label unchanged",
+   "visual_debt": 2,
+   "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
+  },
+  {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
+  {"id": "xeras_base", "character": "xeras", "outfit": "uniform", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {
+   "id": "xeras_illustrated_v1",
+   "character": "xeras",
+   "outfit": "uniform as approved",
+   "status": "integrated",
+   "frame_status": "verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews",
+   "runtime_status": "level5_the_study group_testing: replaces the cast actor xeras (same actor ids, dialogue, story flags and positions); player-facing label unchanged",
+   "visual_debt": 5,
+   "atlas": "art/atlases/prototype/xeras_illustrated_atlas.png"
+  }
+ ],
+ "scene_animation_debt": [
+  {"scene": "level5_the_study", "missing": "Evan phone answer/hang-up (call staged with standing idle)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Alex lethargic idle; board-under-arm carry frames now exist (alex_atlas carry_walk/carry_idle) but Level 5 does not use them yet", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Evan seated across the interview desk; wristband reveal; clipboard signing", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Interview doctor clipboard: 'note' animation used for her notes (approved frames)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Receptionist gesture/escort walk; staff escort walks (fade + room change instead; no NPC pathing in the engine)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Evan seated in the lounge armchair (sit-and-wait is narrated)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Alex returning with board in hand (narration)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Evan on the examination table; Alex swapping places; pulse check (vitals beat narrated over standing poses)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "(resolved 2026-12-03) Alex snicker and vial inspect/drink/after now play from the approved ichor sample sheet", "fallback": "alex_study_illustrated snicker / vial_* anims"},
+  {"scene": "level5_the_study", "missing": "Sadem walking from the woman to Evan (two placements under the intrusion darkness)", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "level5_the_study", "missing": "Xeras: only the authority idle row is extracted", "fallback": "narrator stage direction / existing pose"}
+ ]
+}

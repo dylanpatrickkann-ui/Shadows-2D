@@ -5,7 +5,8 @@
 | `new.py` | Creates a new character/npc/enemy/item/ability/tree/utility/level/dialogue/scene/artreq from its template |
 | `validate.py` | Checks ids, required fields, references, TODOs, v4 schemas and rules (`--status` lists LOCKED/DRAFT/OPEN) |
 | `schemas.py` | JSON Schemas for the repo-owned v4 formats (used by validate/build_registry) |
-| `build_registry.py` | Writes `build/registry.json` and `build/schemas/*.schema.json` for the gpt-pack |
+| `build_registry.py` | Writes `build/registry.json` and `build/schemas/*.schema.json` for the gpt-pack (`build_registry()` is reused by `build_ai_context.py`) |
+| `build_ai_context.py` | Writes `ai_context/` for ChatGPT/Claude retrieval: `INDEX.md`, registries (characters, assets, animations, levels, dialogue, engine capabilities, art status), character and scene packs, incremental WebP previews, `DRIFT.md`. Settings: `ai_context_config.json` (regions beyond Haven). See `ai_context/ASSISTANT_PROTOCOL.md` |
 | `extract_prototype.py` | Splits a built prototype page into engine code and level/dialogue JSON (also unpacks images from older single-file builds) |
 | `build_prototype.py` | Rebuilds the playable page from `index.code.html` and the masters; artwork stays external (`--dist DIR`: self-contained folder, `--report`: asset groups and sizes) |
 | `proto_serve.py` | Local HTTP server for the page + repo artwork, used by the harness and the screenshot/preview tools |
