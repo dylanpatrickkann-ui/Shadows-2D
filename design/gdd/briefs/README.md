@@ -11,4 +11,6 @@ registered id. When the author approves a brief, register the id with `tools/new
 | [skyway_bar.md](skyway_bar.md) | 1.14 | Ready to build; needs Sophetia portraits and seated poses |
 | [fangs_point.md](fangs_point.md) | 1.15–1.21 | Needs bestiary S01/S04, regenerated Guardian art, Sophetia package |
 
-Next to brief: Act II Part 1 in [play order](../act2_three_routes.md#3-part-1-sequence-fixed).
+Next to brief: the units listed by `python tools/production_report.py` under "Next to brief" (Act II Part 1 first,
+then the hubs). Start from [the template](../production/brief_template.md) and record the brief in the
+[production register](../production/units.csv).

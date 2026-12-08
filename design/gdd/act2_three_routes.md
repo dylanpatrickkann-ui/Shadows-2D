@@ -1,5 +1,11 @@
 # Act II rebuilt for three leads
 
+> **Partly superseded 2026-12-07.** Part 1 (the fixed sequence up to Sophetia meeting Tulio and Gretta) stands. Part 2's
+> two-gates-per-lead structure is replaced by five boss-capped hubs per lead in
+> [mardenne_five_hub_structure.md](mardenne_five_hub_structure.md) and [mardenne_hub_outline.md](mardenne_hub_outline.md)
+> (Gareth moves to Sophetia's S4, the Warhawk to Fort Grossir in S3, the Roadwarden to Alex's A5). Production
+> tracking: [production/units.csv](production/units.csv).
+
 **Status: v0.2 (2026-12-06). The author decided every question this document raised on 2026-12-06 (G8, G9, G10, G11, G4, D9, D10, D11, D12, D13, D16); the changes below are [A] except where marked [P].** Act II is the largest act and the one most affected by later decisions. The
 2026-11-28 roadmap planned it for eight playable characters (Rose, Gretta and Veraken playable at points; Father Emilio
 as a gate). Since then the author decided that **Evan, Alex and Sophetia are the only playable leads** (2026-12-02) and

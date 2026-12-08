@@ -23,6 +23,9 @@ Companion files in this folder:
 - [gate_act5_outline.md](gate_act5_outline.md): author-approved nineteen Act V sequences, Precursor City, final military warlock confrontations, Alex and Yarth bosses, Gate opening and Haven epilogue (current Act V working design).
 - [decisions.md](decisions.md): every open decision with a recommended default, ordered by what it blocks.
 - [briefs/](briefs/): level briefs in the roadmap's brief format, starting with the unbuilt Act I levels.
+- [production/](production/README.md): the production register (`units.csv`, every unit of Book One in play order with
+  its brief, level id, status and blockers), the brief template and `python tools/production_report.py`. Start here to
+  pick the next unit to build.
 
 ---
 
@@ -241,9 +244,12 @@ The milestones in `design/adaptation/production_roadmap.md` (M0–M8) stand. Thi
    [act2_three_routes.md](act2_three_routes.md).
 
 Recommended next production steps, in order:
-1. Author answers [decisions.md](decisions.md) §A (Act I blockers).
+1. ~~Author answers [decisions.md](decisions.md) §A (Act I blockers).~~ Done 2026-12-06.
 2. Sync `content/campaigns/book_one.campaign.json` with the built level chain (it lists three of eleven levels).
-3. Apply the grant schedule (§6) to `content/characters/*.char.json` once G1 is approved.
-4. Build the maintenance room (brief ready), then the Skyway Bar, then Fang's Point (needs bestiary S01 sprite renderer
+3. ~~Apply the grant schedule (§6) to `content/characters/*.char.json` once G1 is approved.~~ Done 2026-12-06 (telepathy
+   flags and the pull compass still need engine support).
+4. Track every unit through the [production register](production/README.md): brief, register, build, test. Run
+   `python tools/production_report.py` after each change to it.
+5. Build the maintenance room (brief ready), then the Skyway Bar, then Fang's Point (needs bestiary S01 sprite renderer
    and S04 allegiance first).
-5. In parallel, M2 systems against test rooms: E4/E3 (time stop is built; precog ghosts are not), E7 ally actions, E1b.
+6. In parallel, M2 systems against test rooms: E4/E3 (time stop is built; precog ghosts are not), E7 ally actions, E1b.

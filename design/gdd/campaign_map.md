@@ -1,5 +1,12 @@
 # Book One campaign map
 
+> **Partly superseded 2026-12-07.** Act I and Act II Part 1 (units 1.0–2.17) are current. Act II Part 2 (2.18–2.33) and
+> the Act III–V tables predate the approved [five hubs per lead](mardenne_hub_outline.md) and the
+> [Kantsville](kantsville_act3_outline.md), [Pursuit](pursuit_act4_outline.md) and [Gate](gate_act5_outline.md)
+> outlines, which win where they differ. The whole book in play order, with build status, is now the
+> [production register](production/units.csv); [production/README.md](production/README.md) maps each old row here to
+> its new unit.
+
 **Status: [P] v0.1 (2026-12-06).** Every scene unit of Book One in play order. Ids in `code` exist in the repo;
 *italic* names are working labels (register real ids with `tools/new.py` only when the author approves a brief).
 Scene detail, canon digests and keep-lines: `design/adaptation/chapters/act*.md` (linked per act). Decisions referenced
