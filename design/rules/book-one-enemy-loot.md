@@ -26,6 +26,24 @@ Each listed chance is independent, grants one unit unless quantity specified. Ca
 | Wildlife | 3–10 | Animal Hide 65%; Animal Fang 25% (only where anatomically appropriate) |
 | Magickal monster (not Mist) | 6–16 | Monster Claw 60%; Monster Carapace 35%; Enchanted Crystal 10% (anatomy override) |
 
+## December 7 expanded loot families
+
+Approved additional valuable types are listed in the item catalog. The following placement and probabilities are provisional alternatives to the older generic wildlife/monster rows, not additive universal rolls. Choose profiles and anatomical overrides per actual encounter; no loot for friendly creatures or phantoms, and no forced combat for Alex's kindred encounters. Each listed roll grants one unless authored otherwise. Raw Meat is a consumable (Alex only); never include in Sell All Valuables. Hunting yields and sale pricing remain open.
+
+| Archetype | Suggested drops |
+|---|---|
+| Ordinary wildlife | Animal Hide 65%; Animal Bone 30%; Animal Fang 25% if appropriate; Antler 20% or Feather 50% if appropriate; edible quarry may yield Raw Meat |
+| Venomous creature | Venom Sac 25%; ordinary anatomical drops as appropriate |
+| Magickal beast | Monster Claw 60%; Monster Carapace 35%; Monster Eye 20%; Magickal Beast Heart 8%; Enchanted Crystal 10% |
+| Drake or antlered magickal beast | Drake Scale 30% or Enchanted Antler 15%, respectively; override for named quest antlers and nonlethal encounters |
+| Lesser elemental | Elemental Ash 70%; Elemental Essence 20% |
+| Greater elemental | Elemental Ash 80%; Elemental Essence 50%; Elemental Heart 10% |
+| Corporeal undead | Bone Fragments 70%; Soul Residue 15% |
+| Spirit or wraith | Ectoplasm 65%; Soul Residue 30%; Necromantic Crystal 5% |
+| Elite undead | Soul Residue 60%; Necromantic Crystal 25%; anatomical remains as appropriate |
+
+Antique Coin, Silverware, Ornamental Weapon, Religious Figurine, Enchanted Jewelry and Rare Manuscript belong to authored ruin caches, bandit/smuggler stock and exploration rewards. No routine looting of friendly civilian or religious NPCs. Ornamental weapons and enchanted jewelry in this category are sell-only, not equippable.
+
 ## Eldritch and Precursor
 | Archetype | Suggested encounter levels | Independent drops |
 |---|---|---|
@@ -34,6 +52,8 @@ Each listed chance is independent, grants one unit unless quantity specified. Ca
 | Elite horror | 14–20 | Unreal Flesh 100%; Eldritch Fang 70%; Crystallized Ichor 35%; Impossible Fragment 15% |
 | Precursor sentinel | 15–20 | Ancient Alloy 70%; Precursor Circuitry 45%; Ancient Data Crystal 15%; Precursor Relic 5% |
 | Heavy Precursor guardian | 17–20 | Ancient Alloy 100% (1–2); Precursor Circuitry 70%; Ancient Data Crystal 35%; Precursor Relic 15%; Intact Precursor Core 5% |
+
+December 7 additions: greater or elite horrors may drop Unblinking Eye, Unreal Bone, Pulsating Mass, Impossible Geometry or Whispering Crystal where appropriate. Provisional encounter-specific bonus roll: 10% for a greater horror, 25% for an elite; choose one eligible item uniformly, exclude Impossible Geometry and Whispering Crystal from lesser/ordinary encounters. Do not award physical remains for a phantom. Recalculate expected values once final pools are assigned.
 
 Horrors and constructs do not drop ordinary cash. Crystallized Ichor is a valuable, not consumable. Never change enemy allegiance to make a loot table accessible. No drops from friendly NPCs or non-hostile encounters.
 
