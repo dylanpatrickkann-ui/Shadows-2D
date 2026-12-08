@@ -79,7 +79,7 @@ the approved notes; the wording is new.
 | Act | Leads | How the player moves between them |
 |---|---|---|
 | I · Haven and the Project | Alex → Evan → Alex → Evan; Rose and Emera in authored segments; **Sophetia's first control at Fang's Point** | Fixed order, chapter by chapter. |
-| II · Three routes | Evan, Alex, Sophetia | **Part 1** fixed order; **Part 2** player-chosen order behind a shared barrier ([act2_three_routes.md](act2_three_routes.md)). |
+| II · Three routes | Evan, Alex, Sophetia | **Part 1** fixed order; **Hubs** in five tiers: all three leads finish hub N before hub N+1, player-chosen order within a tier [A 2026-12-07, H1] ([mardenne_hub_outline.md](mardenne_hub_outline.md)). |
 | III · Kantsville | All three, converging | Fixed order with in-scene handoffs (E16) at the Honeyed Ham. |
 | IV · The pursuit | Evan (main), Alex (one solo stretch) | Fixed. |
 | V · The Gate | Alex (skate, Mays), Evan (descent, Rainoc, Alex, Yarth) | Fixed, ending on Evan. |

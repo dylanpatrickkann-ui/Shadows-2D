@@ -68,6 +68,13 @@ Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks 
 | — | Chuck's height | **6 ft 11 in** (scale change is art work) |
 | — | Dealer's name on screen | **Ted** on screen; keep the `tim` id |
 
+### Act II hubs (2026-12-07, accepted on the campaign whiteboard)
+| # | Question | Decision | What it changes |
+|---|---|---|---|
+| H1 | How the fifteen hubs interleave across the three routes | **In tiers:** all three leads finish hub N before any lead enters hub N+1; within a tier the player picks the order | Replaces Part 2's single shared barrier with five barriers (one per tier). Level bands and gate scaling work per tier. Engine: per-tier barrier and lead switching (E16-style handoff) |
+| H2 | Rainoc's blindfold trial (old B-T, unit 2.25) | **Folded into E1's sparring** (E1.q1) | No separate trial unit; the precog drill mastery it tested becomes part of the E1 boss |
+| H3 | Which first-hub quests are mandatory (E1, A1, S1) | **Only the boss quest** (E1.q1 Rainoc sparring, A1.q1 Gathering supplies → bandits, S1.q1 Scavengers); the rest are optional | Register roles set; story beats in optional quests must not be required later |
+
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 

@@ -31,7 +31,7 @@ several units can share one level (the Fang's Point units 1.16–1.21 will, and 
 | `unit_id`, `act`, `group` | As above. |
 | `lead` | Who the player controls (`—` for cinematics; Emera/Rose/Gretta for vignettes). |
 | `kind` | level · hub · quest · boss · cinematic · vignette · dialogue · interlude · group scene · cut (a `/` joins two). |
-| `role` | mandatory · optional · tbd (the outline has not said; the first hubs' non-boss quests are tbd). |
+| `role` | mandatory · optional · tbd (the source has not said). |
 | `boss` | `regional` for a hub's capping boss, `optional` for an optional boss, otherwise the boss reference (B01–B07…). |
 | `design` | A approved · P proposal · C canon, as tagged in the source document. |
 | `design_doc`, `brief` | Where the unit is defined; its level brief once one exists. |
@@ -67,7 +67,7 @@ outlines decide):
 | 2.20–2.22 forest patrol, Rainoc's camp, training | E1 First Camp; sparring is E1.q1 |
 | 2.23 Remereux's tower (optional) | Not placed in the hub outline yet |
 | 2.24 camp evening, the chain gift | E2.q4 A Piece of Home |
-| 2.25 blindfold trial (B-T) | Open: folded into E1's sparring, moved or kept (hub outline, integration questions) |
+| 2.25 blindfold trial (B-T) | Folded into E1.q1, Rainoc's sparring [A H2] |
 | 2.26 the deer, the scout | E4 opening cinematic and E4.q1 The Night Watch |
 | 2.27 second town inn, Rose's pistol | A2 Calais (the Refuge cinematic) |
 | 2.30 villages, the pull | A5 Mireval |
@@ -87,7 +87,8 @@ outlines decide):
 
 ## Open questions this register does not settle
 
-- **Act II play order.** Part 1 is fixed; how the fifteen hubs interleave across the three routes is open
-  ([mardenne_five_hub_structure.md](../mardenne_five_hub_structure.md), planning questions). Hubs are listed by route.
-- **Role of first-hub quests** (E1, A1, S1): the outline does not say which besides the boss quest are mandatory.
-- **Shared Couronne geography** between routes, and the blindfold trial's fate (hub outline, integration questions).
+- **Shared Couronne geography** between routes (hub outline, integration questions).
+
+Decided 2026-12-07 ([decisions.md](../decisions.md) H1–H3): hubs play in five tiers (all three leads finish hub N
+before hub N+1, any order within a tier; the register still lists hubs route by route); the blindfold trial is folded
+into E1's sparring; in the first hubs only the boss quest is mandatory.
