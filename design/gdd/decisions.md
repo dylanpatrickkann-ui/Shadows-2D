@@ -82,3 +82,11 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 8. **D22:** roof vision layer in `prologue_party` (Evan sketched-hallucination pool, perception cue at the inhale).
 9. **Ted:** player-facing "Tim" → "Ted" in Level 3 (NPC name, speaker labels, "Tim's apartment"); ids unchanged.
 10. **Chuck 6 ft 11 in:** rescale Chuck's sprites relative to Evan (5 ft 11 in) in every scene he appears in.
+
+## Bestiary checkpoint (2026-12-08)
+
+- Mechanical soldier (`haven_mech_soldier`): B-D02 roster approval retained; combat deferred to Book Two. Preserve existing art and approved noncombat appearances; no Book One combat requirement.
+- Approved behavior review: 155 original catalog entries across 20 families; see [behavior checkpoint](../bestiary/BEHAVIOR_REVIEW_2026-12-08.md). Five original families remain (23 entries).
+- Devour works on undead, including spectral undead. Approved family rules and reanimation interaction documented in checkpoint.
+- Add Flayed Hound (vaguely dog-like exposed-muscle manifestation); roster now 179. Detailed attacks and Alex affinity remain proposals.
+- Whisperer dialogue targets current protagonist (Evan: paint the world better; Alex: Failure. Waste. Addict.). Atmospheric Watchers explicitly approved. Expanded voice pools/selection logic pending.
