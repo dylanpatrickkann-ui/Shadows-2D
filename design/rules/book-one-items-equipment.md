@@ -68,6 +68,7 @@ Retain the earlier dedicated Sketch modifiers for future Book Two equipment desi
 - Half ichor vial: 25 Sanity, $12. Full vial: 50 Sanity, $20. Refined ichor: 75 Sanity. Ichor stabilizer: increased natural Sanity regen for 30s (magnitude open).
 - Lesser/greater Mana draught: 25%/50% max Mana. Clarity elixir: -25% Mana expenditure for 30s.
 - Coffee: stamina regen or reduced dash recovery (choose once movement mechanics finalized; no new stamina system implied). Energy drink: +15% movement speed, duration open. Snack: 10% max HP. Prepared meal: +15% max HP for 5 minutes of active gameplay.
+- Raw Meat: hunting consumable, not Sell All Valuables stock. Author direction December 7: introduce Alex's involuntary raw-meat craving and disgust at cooked meat at Alainne (A Hunter's Instinct). After that beat, Alex cannot eat cooked meat or meat-based meals; ordinary non-meat foods remain usable. Evan and Sophetia cannot consume raw meat. Proposed initial Raw Meat healing: 15% max HP for Alex only. No cooking or survival system required; exact hunting quantities, sale price and timing remain open. No darkness/illumination consumables: Sophetia can produce light and the boys have unnatural darksight; darkness is atmospheric.
 - Antidote removes poison; burn salve removes burning; coagulant removes bleeding; purification draught removes conventional magical debuffs, not Breakdown.
 - Strength elixir: +20% physical damage; warding elixir: -20% incoming damage; arcane elixir: +20% magical damage; swiftness elixir: +20% move speed. Each lasts 30s.
 - Resistance tinctures (author-approved category and naming, 2026-12-07): Elemental Resistance Tincture reduces incoming conventional elemental damage; Antitoxin Tincture provides resistance to poisoning without curing an existing poison; Ironheart Tincture reduces incoming knockback and the duration of movement-impairing statuses. Proposed initial playtest values: 30s each; elemental damage -25%, chance of new Poisoned application -50% relative, knockback and movement-impairing duration -30%. Values, stacking/caps, status application hook and exact prices remain provisional. No immunity to Chain/Bound, Breakdown, or eldritch conditions. Use the shared consumable cooldown and status lifecycle; available to all three leads, primarily from Imperial alchemists. Distinct effects can coexist; identical effects do not stack.
@@ -185,10 +186,10 @@ Approved art direction: five generic inventory-only sprites (sneakers, skate sho
 
 Approved art direction: nine reusable inventory-only sprites (ring, necklace, wristband, bracelet, gemstone, magitek device, talisman, fang necklace, wristwatch). Individual mappings are implementation suggestions. No character art changes. This completes 105 approved Book One equipment definitions in design; runtime implementation and art generation remain pending.
 
-## Miscellaneous loot and valuables — approved December 6, 2026
-26 stackable items, no weight limit, level requirement or character restriction. No direct combat function; sell to appropriate merchants at listed standard sale prices. Provide Sell All Valuables (never sell gear, consumables or quest items through that action). No full crafting system in Book One. Enemies drop thematically appropriate materials rather than universal cash; bandits may carry cash and stolen jewelry.
+## Miscellaneous loot and valuables — approved December 6, expanded December 7, 2026
+52 stackable items, no weight limit, level requirement or character restriction. No direct combat function; sell to appropriate merchants at listed standard sale prices. Provide Sell All Valuables (never sell gear, consumables or quest items through that action). No full crafting system in Book One. Enemies drop thematically appropriate materials rather than universal cash; bandits may carry cash and stolen jewelry.
 
-| Origin | Item | Sale price ($) | Generic icon type |
+| Origin | Item | Standard local-currency sale price (provisional for new items) | Generic icon type |
 |---|---|---:|---|
 | Haven | Scrap Metal | 2 | scrap metal |
 | Haven | Electronic Components | 5 | circuitry |
@@ -216,8 +217,38 @@ Approved art direction: nine reusable inventory-only sprites (ring, necklace, wr
 | Precursor | Ancient Data Crystal | 100 | crystal |
 | Precursor | Precursor Relic | 150 | ancient relic |
 | Precursor | Intact Precursor Core | 250 | mechanical core |
+| Empire wildlife | Animal Bone | 3 | bone |
+| Empire wildlife | Antler | 8 | antler |
+| Empire wildlife | Feather | 3 | feather |
+| Empire wildlife | Venom Sac | 12 | sac |
+| Empire wildlife | Magickal Beast Heart | 35 | organ |
+| Empire wildlife | Drake Scale | 40 | carapace |
+| Empire wildlife | Enchanted Antler | 50 | antler |
+| Empire wildlife | Monster Eye | 20 | eye |
+| Empire elemental | Elemental Ash | 6 | ash |
+| Empire elemental | Elemental Essence | 20 | crystal |
+| Empire elemental | Elemental Heart | 65 | crystal |
+| Empire undead | Bone Fragments | 4 | bone |
+| Empire undead | Ectoplasm | 15 | residue |
+| Empire undead | Soul Residue | 30 | residue |
+| Empire undead | Necromantic Crystal | 65 | crystal |
+| Empire treasure | Antique Coin | 10 | coin |
+| Empire treasure | Silverware | 25 | silverware |
+| Empire treasure | Ornamental Weapon | 45 | weapon |
+| Empire treasure | Religious Figurine | 30 | figurine |
+| Empire treasure | Enchanted Jewelry | 85 | jewelry |
+| Empire treasure | Rare Manuscript | 100 | book |
+| Eldritch | Unblinking Eye | 45 | eye |
+| Eldritch | Unreal Bone | 40 | bone |
+| Eldritch | Pulsating Mass | 45 | organ |
+| Eldritch | Impossible Geometry | 125 | ancient relic |
+| Eldritch | Whispering Crystal | 90 | crystal |
 
-Crystallized Ichor is not consumable. Eldritch valuables become more frequent as the Mist spreads; Precursor valuables concentrate late in Book One. Approved art direction: approximately 12 reusable icons (scrap metal, circuitry, wiring, power cell, mechanical core, hide, fang, claw, carapace, jewelry, crystal, ancient relic), with palette variants for origin when useful. Ichor remains red. Individual icon assignments above are suggested mappings. Prices are initial playtest targets. No runtime items, merchant selling, drops or artwork implemented by this commit.
+December 7 expansion: all 26 new valuable types approved; new prices, icon mappings, and drop probabilities are provisional playtest targets. Use appropriate local currency (Haven dollars, Imperial crowns; exchange and cross-region valuation not decided). Reuse icon families where recognizable; new icon families are candidates, not per-item art requirements. Wildlife drops are anatomical, elemental drops are affinity-independent item definitions (optional palette variants), and mundane treasures come from authored caches or appropriate opponents. Ordinary antlers and locket-like treasures are distinct from protected quest objects. Raw Meat is a consumable, not a valuable. No automatic drops from friendly creatures, summoned adds, or hallucinations.
+
+Eldritch flavor: Unblinking Eye continues watching after separation; Unreal Bone changes apparent dimensions with viewing angle; Pulsating Mass refuses to die; Impossible Geometry has contradictory shape; Whispering Crystal emits distant conversation-like sounds. No new combat effects.
+
+Crystallized Ichor is not consumable. Eldritch valuables become more frequent as the Mist spreads; Precursor valuables concentrate late in Book One. Original approved art direction: approximately 12 reusable icons (scrap metal, circuitry, wiring, power cell, mechanical core, hide, fang, claw, carapace, jewelry, crystal, ancient relic), with palette variants for origin when useful. Ichor remains red. Individual icon assignments above are suggested mappings. Prices are initial playtest targets. No runtime items, merchant selling, drops or artwork implemented by this commit.
 
 ## Merchants, pricing and resale — approved December 6, 2026
 Merchant inventories are fixed, profession-appropriate, region- and story-dependent, not dynamically scaled by player level. Common consumables have unlimited stock; rare consumables and equipment may have limited stock. Purchased equipment does not automatically replenish. Show stats, level requirements and character compatibility before purchase.
