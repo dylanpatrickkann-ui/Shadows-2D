@@ -1,8 +1,8 @@
 {
   "format": "city_of_shadows_bestiary_planning/1",
   "status": "approved design roster; planning only, not engine schema",
-  "design_id_note": "Proposed identifiers only; map against current registry. See BESTIARY.md for required cross-cutting behavior and lore.",
-  "entry_count": 178,
+  "design_id_note": "Proposed identifiers only; map against current registry. See BESTIARY.md for required cross-cutting behavior and lore. Detailed behavior approval checkpoint: BEHAVIOR_REVIEW_2026-12-08.md. Mechanical soldier GDD addendum deferred to Book Two, not counted in this roster.",
+  "entry_count": 179,
   "entries": [
     {
       "design_id": "inspection_drone",
@@ -1510,7 +1510,7 @@
       "family": "Beyond lesser manifestations",
       "role": "Sanity / ranged support",
       "appearance": "Floating cluster of independently moving eyes in shadow.",
-      "behavior_notes": "Tracks characters, deals Sanity damage and creates perceptual distortion; vulnerable close up; may be atmospheric only.",
+      "behavior_notes": "Tracks characters, deals Sanity damage and creates perceptual distortion; vulnerable close up; may be atmospheric only. Atmospheric variant is noncombat, tracks the player with its eyes, may vanish when approached, and has no combat UI; it may appear even in safe rooms, subject to narrative gating. Hostile observation pressure breaks with line of sight.",
       "asset_notes": "Float, eye tracking, psychic tell, pulse, disperse.",
       "existing_engine_id": null
     },
@@ -1530,7 +1530,7 @@
       "family": "Beyond lesser manifestations",
       "role": "Mental pressure",
       "appearance": "Indistinct elongated humanoid.",
-      "behavior_notes": "Slow movement, voices and gradual Sanity pressure, short-range shadow manifestation.",
+      "behavior_notes": "Slow movement, voices and gradual Sanity pressure, short-range shadow manifestation. Whispers specifically target the current playable character: Evan hears 'You could paint the world better'; Alex hears 'Failure. Waste. Addict.' Character-specific dialogue is required; expanded line pools and selection logic are proposals in the behavior review.",
       "asset_notes": "Idle, drift, whisper, shadow cast, disperse.",
       "existing_engine_id": null
     },
@@ -1552,6 +1552,16 @@
       "appearance": "Appendage emerging from wall/floor/surface.",
       "behavior_notes": "Sweep, grab, extend, retract; reusable in unstable environments.",
       "asset_notes": "Emergence, tell, extend, sweep, retract, defeat.",
+      "existing_engine_id": null
+    },
+    {
+      "design_id": "flayed_hound",
+      "name": "Flayed Hound",
+      "family": "Beyond lesser manifestations",
+      "role": "Pursuit predator (proposed)",
+      "appearance": "Vaguely dog-like being of exposed muscle (owner-approved).",
+      "behavior_notes": "Detailed proposal, pending approval: explosive quadrupedal pursuit, lunge/bite/tackle, grab, circling and unnatural limb folding; visible muscular contraction before pounce. Alex affinity proposed, not yet established. See behavior review.",
+      "asset_notes": "Proposed idle twitch, walk, sprint, crouch, pounce, bite, grab, stagger and disperse; not production-approved.",
       "existing_engine_id": null
     },
     {
