@@ -32,8 +32,8 @@
  "open_engineering": [
   {"id": "mirroring", "phase": 2, "status": "partial", "what": "NPC and spawn facing; props unsupported (no engine field)"},
   {"id": "prefab_update_propagation", "phase": 2, "status": "deferred", "what": "Re-apply an edited prefab template to its placed instances"},
-  {"id": "cinematic_timeline_editor", "phase": 3, "status": "planned", "what": null},
-  {"id": "animation_gesture_library", "phase": 3, "status": "planned", "what": "Builds on the asset browser's animation previews"},
+  {"id": "cinematic_timeline_editor", "phase": 3, "status": "planned", "what": "Foundation ready (phase 4): action/appearance/expression/attach/paired interfaces documented in design/rules/character-appearance.md §12; the editor itself is not built."},
+  {"id": "animation_gesture_library", "phase": 3, "status": "partial", "what": "Semantic action library (content/actions) resolved per character/costume; Studio Animation Workbench previews them. A gesture authoring UI is still planned."},
   {"id": "dialogue_graph_editor", "phase": 3, "status": "planned", "what": null},
   {"id": "quest_flag_editor", "phase": 3, "status": "planned", "what": "Flags field and narrativeRefs are a starting point"},
   {"id": "encounter_designer", "phase": 3, "status": "planned", "what": null},
@@ -44,6 +44,10 @@
   {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
   {"id": "art_ingestion_review", "phase": 3, "status": "partial", "what": "Art packages are staged, QC-reviewed and approved from the CLI (tools/art_ingest.py, tools/art_qc.py); a Studio review panel over build/art_staging is still planned."},
   {"id": "preexisting_test_failures", "phase": 3, "status": "partial", "what": "Validator fixture fixed (art symlinked into the temp copy); render_room failures traced to non-atomic atlas writes (fixed). Remaining failures are content or approved-design changes that need the author: see phase3_report.md"},
-  {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"}
+  {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"},
+  {"id": "animation_controller", "phase": 4, "status": "partial", "what": "Priority state machine with one-shot completion, owner-released holds, watchdog and interruption on room change/reload, used for semantic, paired and cinematic actions"},
+  {"id": "attachments", "phase": 4, "status": "partial", "what": "Attachment system (anchors per frame/animation/costume, hide/override, mirroring, front/behind) with 6 attachments"},
+  {"id": "character_content_migration", "phase": 4, "status": "partial", "what": "20 costumes (Alex 5, Evan 5 + 4 combined, Rose 3, Chuck 2, Emera 1) bound to existing art and legacy ids; levels unchanged (compatibility adapters)"},
+  {"id": "costume_prefetch_per_level", "phase": 4, "status": "deferred", "what": "Automatic costume prefetch from availability.levels"}
  ]
 }

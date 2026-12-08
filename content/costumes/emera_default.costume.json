@@ -1,0 +1,38 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "emera_default",
+ "character": "emera",
+ "name": "Emera — work clothes (default)",
+ "default": true,
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "emera"
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "emera",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "use_item": "interact",
+  "kneel": "crouch_work",
+  "recoil": "hurt"
+ },
+ "availability": {
+  "levels": [
+   "emera_drone_bay"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/emera_sheet.json",
+  "atlas_meta": [
+   "emera"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

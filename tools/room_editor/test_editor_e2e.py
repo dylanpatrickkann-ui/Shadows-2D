@@ -32,6 +32,7 @@ def stage():
         shutil.copytree(ROOT / d, tmp / d, ignore=shutil.ignore_patterns("__pycache__"))
     (tmp / "engine/prototype").mkdir(parents=True)
     shutil.copy(ROOT / "engine/prototype/index.code.html", tmp / "engine/prototype/index.code.html")
+    shutil.copytree(ROOT / "engine/shared", tmp / "engine/shared")   # modules the build inlines (/*@include ...*/)
     for d in ("art", "design", "build"):
         if (ROOT / d).exists():
             (tmp / d).symlink_to(ROOT / d, target_is_directory=True)

@@ -1,0 +1,43 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_diner",
+ "character": "evan",
+ "name": "Evan — diner booth (seated)",
+ "role": "scene",
+ "sheet": {
+  "kind": "npc",
+  "atlas": "evan_diner"
+ },
+ "legacy": {
+  "hero_seating": "evan_diner"
+ },
+ "poses": [
+  "seated"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "evan",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "sit": "idle"
+ },
+ "availability": {
+  "levels": [
+   "level2_breakfast",
+   "level1_errand"
+  ],
+  "narrative": "Sunday breakfast with Chuck."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/evan_diner_preview.json",
+  "atlas_meta": [
+   "evan_diner"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "Drawn through the room's hero_seating (booth anchor, table foreground); same street clothes as evan_default."
+}

@@ -1,0 +1,38 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "chuck_default",
+ "character": "chuck",
+ "name": "Chuck — illustrated (default)",
+ "default": true,
+ "role": "npc",
+ "sheet": {
+  "kind": "npc",
+  "atlas": "chuck"
+ },
+ "legacy": {
+  "actors": [
+   "chuck"
+  ]
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "actions": {
+  "talk": "talk",
+  "inspect": "investigate"
+ },
+ "availability": {
+  "levels": [
+   "level1_errand",
+   "level2_breakfast"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/chuck_illustrated_candidate.json",
+  "atlas_meta": [
+   "chuck"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

@@ -52,6 +52,11 @@ TYPES = {  # suffix -> (type name, required fields)
     "presentation": ("presentation", ["id", "format", "profiles", "cues"]),
     "cinematic": ("cinematic", ["id", "format", "room", "actors"]),
     "prefab": ("prefab", ["id", "format", "title", "objects"]),   # content/prefabs/ (room editor prefabs)
+    # character & animation framework (design/rules/character-appearance.md; cross-file rules in tools/charfx.py)
+    "costume": ("costume", ["id", "format", "character", "role", "sheet"]),
+    "action": ("semantic_action", ["id", "format", "kind"]),
+    "paired": ("paired_action", ["id", "format", "mode", "participants"]),
+    "attachment": ("attachment", ["id", "format", "anchor"]),
 }
 SYSTEM_SPEAKERS = {"narrator"}
 SPECIAL_NODES = {"@end"}
@@ -633,6 +638,17 @@ def motion_perception_checks(docs):
     return errors, warnings
 
 
+def charfx_checks():
+    """Costumes, semantic actions, paired actions, attachments (tools/charfx.py check)."""
+    try:
+        import charfx
+    except ImportError as e:   # pragma: no cover
+        return [f"tools/charfx.py: {e}"], []
+    if not (C / "costumes").exists():
+        return [], []
+    return charfx.check()
+
+
 def kit_checks(docs):
     """Interior kit rooms: sprites must exist in their atlas, on_top parents and state sprites must resolve."""
     errors = []
@@ -803,6 +819,9 @@ def main():
     ce += hero_seating_checks(docs)
     ce += infiltration_checks(docs, flags)
     ce += kit_checks(docs)
+    fe, fw = charfx_checks()
+    ce += fe
+    cw += fw
     ce += ai_checks(docs)
     ke, kw = cinematic_checks(docs)
     ce += ke

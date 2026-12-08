@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 C = ROOT / "content"
 SUFFIX = {"char": "characters", "npc": "npcs", "enemy": "enemies", "item": "items",
           "ability": "abilities", "level": "levels", "dialogue": "dialogues", "artreq": "art_requests",
-          "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns", "ai": "ai_modules"}
+          "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns", "ai": "ai_modules",
+          # character framework (design/rules/character-appearance.md): ids scenes may use to direct characters
+          "costume": "costumes", "action": "semantic_actions", "paired": "paired_actions", "attachment": "attachments"}
 
 
 def build_registry():
@@ -51,6 +53,14 @@ def build_registry():
             entry["owners"] = data.get("owners")
         elif kind == "campaign":
             entry.update({k: data.get(k) for k in ("level_cap", "levels")})
+        elif kind == "costume":
+            entry.update({"character": data.get("character"), "role": data.get("role"), "default": bool(data.get("default")),
+                          "actions": sorted((data.get("actions") or {}).keys()), "held_objects": data.get("held_objects") or []})
+        elif kind == "action":
+            entry.update({k: data.get(k) for k in ("kind", "priority", "params", "paired") if data.get(k)})
+        elif kind == "paired":
+            entry.update({"mode": data.get("mode"), "roles": {r: v.get("character") for r, v in (data.get("participants") or {}).items()},
+                          "animations": sorted(((data.get("combined") or {}).get("animations") or {}).keys())})
         reg[SUFFIX[kind]].append(entry)
     for p in sorted(C.rglob("*.scene.txt")):
         if not p.name.startswith("_"):

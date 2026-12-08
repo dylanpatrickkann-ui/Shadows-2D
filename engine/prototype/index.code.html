@@ -333,6 +333,116 @@ const AIMOD={};   // enemy AI behaviour modules, master content/ai/*.ai.json (de
 const RULES={};
 const CAMPAIGN={};
 const PERC={};   // perception presentation profiles + cue library (content/rules/perception.presentation.json)
+// ---------- character & animation framework (design/rules/character-appearance.md) ----------
+// Masters: content/costumes, content/actions (SACTIONS), content/paired_actions, content/attachments (injected). Runtime:
+// engine/shared/charfx.js, inlined at the marker below by tools/build_prototype.py. Appearance never touches gameplay
+// identity (CHARS, S.chars, HERO, inventories, progression). Compatibility: level "player.appearance" outfits, room
+// hero_sprite / hero_scene / hero_outfit and NPC actor ids keep their legacy drawing paths; a costume only takes over
+// when content asks for one (effects "appearance", "action", "paired_action", "attach", "expression").
+/*@include engine/shared/charfx.js*/
+const COSTUMES={};const SACTIONS={};const PAIRED={};const ATTACH={};
+const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
+CFX.onDiagnostic=d=>{try{console.info('[charfx] '+d.code+' '+JSON.stringify(d))}catch(e){}};
+// costume <- legacy field value (hero_sprite, hero_scene, hero_outfit, hero_seating, outfit)
+function cfxLegacy(field,v){if(!v)return null;for(const id in COSTUMES){const L=COSTUMES[id].legacy;if(L&&L[field]===v)return id}return null}
+// The hero's costume this frame: an explicit appearance wins, then the legacy room/level rules, then the default costume.
+function heroCostume(){const ov=S&&S.appearance&&S.appearance[HERO];if(ov&&COSTUMES[ov])return ov;
+  const leg=(room&&(cfxLegacy('hero_sprite',room.heroSprite)||cfxLegacy('hero_outfit',room.heroOutfit)))||null;if(leg&&COSTUMES[leg].character===HERO)return leg;
+  const o=heroLook().outfit;return CharFX.resolveCostume(CFX,HERO,{outfit:o})}
+// Runtime frame set of a costume: {SS (frames by name), ax, ay, key, kind}; requests lazy art; null until decoded.
+function cfxSheet(cid){const c=COSTUMES[cid],s=c&&c.sheet;if(!s)return null;const lz=(c.legacy||{}).lazy_sheet,L=lz&&LAZY_SHEETS[lz];
+  if(L)ensureSheet(lz);for(const m of s.merge||[])if(LAZY_SHEETS[m])ensureSheet(m);
+  if(s.kind==='hero'){const k=L&&L.into==='SPR'&&!L.merge?lz:s.atlas,SS=SPR[k];return SS&&SS.idle0?{SS,ax:AX,ay:AY,key:k,kind:'hero'}:null}
+  if(s.kind==='cast'&&LAZY_CASTS[s.atlas])ensureCast(s.atlas);
+  const k=L&&L.replaces?L.replaces:s.kind==='cast'?s.actor:s.atlas,SS=NSH[k],m=META[k];
+  return SS&&m&&Object.keys(SS).length?{SS,ax:m.ax,ay:m.ay,key:k,kind:s.kind}:null}
+function cfxPrefetch(ids){for(const id of [].concat(ids||[]))if(COSTUMES[id])cfxSheet(id)}
+// Explicit hero appearance: the costume's hero sheet once decoded; until then the previous sheet stays (no placeholder flash).
+function cfxHeroSheetKey(){const id=S&&S.appearance&&S.appearance[HERO];if(!id||!COSTUMES[id])return null;
+  if(COSTUMES[id].sheet.kind!=='hero'){CharFX.diag(CFX,{code:'costume_not_playable',severity:'warn',costume:id,character:HERO});return null}
+  const r=cfxSheet(id);if(r)return r.key;return p.sheetKey&&SPR[p.sheetKey]?.idle0?p.sheetKey:null}
+// NPC appearance: a character's explicit costume replaces the actor's sheet (npc / cast kinds), keeping the actor's id.
+function cfxNpcSheet(n){if(!S||!S.appearance)return null;const ch=n.actor&&CharFX.identityOf(CFX,n.actor),id=ch&&S.appearance[ch];
+  if(!id||!COSTUMES[id]||COSTUMES[id].sheet.kind==='hero')return null;const r=cfxSheet(id);return r&&r.key!==n.sheet?r.key:null}
+function cfxActor(ref){if(!ref||ref==='hero'||ref===HERO)return{hero:true,o:p,ch:HERO,key:'hero'};const n=(room.npcs||[]).find(q=>q.id===ref);
+  return n?{hero:false,o:n,ch:CharFX.identityOf(CFX,n.actor)||n.actor,key:n.id}:null}
+function cfxCostumeOf(a){return a.hero?heroCostume():(S.appearance&&S.appearance[a.ch])||CharFX.resolveCostume(CFX,a.ch,{actor:a.o.actor})}
+// Semantic action: resolve through character -> costume -> animation library; play on the actor's controller.
+function cfxAct(ref,action,v,owner){const a=cfxActor(ref);if(!a)return false;const cid=cfxCostumeOf(a);if(!cid)return false;
+  const r=CharFX.resolveAction(CFX,a.ch,cid,action,v||{});if(!r.ok)return false;const sh=cfxSheet(r.sourceCostume);if(!sh)return false;
+  const o=a.o,C=o.ctl||(o.ctl=CharFX.controller({on:(type,e)=>{if((type==='complete'||type==='end'||type==='interrupted')&&o.act&&o.act.state===e.state){cfxActEnd(o,a.key)}}}));
+  const res=C.request({state:action,anim:r.anim,priority:r.priority,once:r.once,hold:r.hold,interruptible:r.interruptible,owner:owner||null,duration:r.duration,data:{lock:a.hero&&r.lock}});
+  if(!res.accepted)return false;
+  o.act={state:action,costume:r.sourceCostume,anim:r.anim,sheet:sh,lock:a.hero&&r.lock,prop:r.prop,owner:owner||null,fx:r.fx};
+  if(r.facing&&r.facing!=='target')o.face=r.facing==='left'?-1:1;
+  if(r.facing==='target'&&r.target){const tg=cfxActor(r.target);if(tg)o.face=tg.o.x<o.x?-1:1}
+  if(r.expression)(S.expr||(S.expr={}))[a.ch]=r.expression;
+  if(r.prop&&ATTACH[r.prop]){const L=(S.attach||(S.attach={}))[a.key]||(S.attach[a.key]=[]);if(!L.includes(r.prop)){L.push(r.prop);o.act.tempProp=r.prop}}
+  if(a.hero){p.vx=p.vz=0;p.pose=null}return true}
+function cfxActEnd(o,key){const A=o.act;o.act=null;if(A&&A.tempProp&&S.attach&&S.attach[key])S.attach[key]=S.attach[key].filter(x=>x!==A.tempProp)}
+function cfxStop(ref,owner){const a=cfxActor(ref);if(a&&a.o.ctl){if(owner)a.o.ctl.release(owner);else a.o.ctl.interrupt('stop')}}
+function cfxBusy(ref){const a=cfxActor(ref);return !!(a&&a.o.act)}
+// Scene interruption / room change / reload: every action, hold, temporary prop and paired action ends; nobody stays locked.
+function cfxInterruptAll(reason){if(S&&S.pair)cfxEndPair(reason);if(p&&p.ctl)p.ctl.reset(reason);if(p&&p.act)cfxActEnd(p,'hero');
+  for(const k in ROOMS||{})for(const n of ROOMS[k].npcs||[]){if(n.ctl)n.ctl.reset(reason);if(n.act)cfxActEnd(n,n.id)}}
+function cfxReleaseOwner(owner){if(p&&p.ctl)p.ctl.release(owner);for(const n of room&&room.npcs||[])if(n.ctl)n.ctl.release(owner)}
+function cfxTick(dt){if(p&&p.ctl)p.ctl.update(dt);for(const n of room.npcs||[])if(n.ctl&&n.act)n.ctl.update(dt);if(S.pair)cfxPairTick(dt)}
+// Draw an actor's current semantic-action frame (unified metadata: variable timing, holds, mirror rules, attachments).
+function cfxDrawAct(o,key,X,Y,face){const A=o.act,f=A&&o.ctl&&o.ctl.frame();if(!f)return false;const im=A.sheet.SS[f.name];if(!im)return false;
+  const fl=face>0||A.anim.mirror==='never'?0:1;if(A.anim.shadow!==false){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,16,4,0,0,7);ctx.fill()}
+  cfxDrawAttachments(key,A.costume,A.anim,f.index,X,Y,face,'behind');
+  ctx.save();paintedActorLight(X,Y-30);ctx.drawImage(im[fl],Math.round(X-A.sheet.ax),Math.round(Y-A.sheet.ay));ctx.restore();
+  cfxDrawAttachments(key,A.costume,A.anim,f.index,X,Y,face,'front');return true}
+// Held objects at their anchors (logical px from the feet, right-facing); a missing anchor is a diagnostic, never a guess.
+function cfxDrawAttachments(key,cid,anim,idx,X,Y,face,layer){const L=S.attach&&S.attach[key];if(!L||!L.length||!cid)return;
+  for(const id of L){const q=CharFX.attachmentPose(CFX,{attachment:id,costume:cid,anim,frame:idx,face});if(!q.ok||q.hidden||!q.sprite||q.draw!==layer)continue;
+    const f=HF(q.sprite.frame);if(!f)continue;const s=q.scale||1,w=f.w*s,h=f.h*s;ctx.save();ctx.translate(Math.round(X+q.x),Math.round(Y+q.y));if(q.flip)ctx.scale(-1,1);if(q.rotate)ctx.rotate(q.rotate*Math.PI/180);
+    hBlitS(ctx,q.sprite.frame,-w/2,-h/2,s);ctx.restore()}}
+// Attachments on the legacy hero path: the frame name gives the animation and index.
+function cfxHeroAttachments(n,X,Y,face,layer){if(!S.attach||!S.attach.hero||!S.attach.hero.length)return;const m=/^(.*?[a-z_])(\d+)$/.exec(n),id=m?m[1].replace(/_$/,''):n,i=m?+m[2]:0,cid=heroCostume();
+  const r=cid&&CharFX.resolveAnimation(CFX,cid,id,{strict:true});cfxDrawAttachments('hero',cid,r&&r.ok?r.anim:null,i,X,Y,face,layer)}
+// ---- synchronized multi-character actions (paired). Combined sprites replace every represented participant (drawn once).
+function cfxPair(v){if(S.pair)cfxEndPair('replaced');const plan=CharFX.pairedPlan(CFX,v.id,v.actors||{},v.anim||null);if(!plan.ok)return false;
+  const P=PAIRED[v.id],anchorRole=(plan.combined&&plan.combined.anchor_role)||Object.keys(P.participants)[0],acts={};
+  for(const q of plan.participants){const a=cfxActor(q.actor);if(!a)return false;acts[q.role]=a}
+  const anchor=acts[anchorRole],sh=plan.combined&&cfxSheet(plan.combined.costume);if(plan.combined&&!sh)return false;
+  const wk=plan.combined&&(P.combined.animations||{}).walk,wr=wk&&CharFX.resolveAnimation(CFX,plan.combined.costume,wk,{strict:true});
+  S.pair={id:v.id,plan,acts,anchorRole,sheet:sh,t:0,owner:'pair:'+v.id,saved:{},walk:wr&&wr.ok?wr.anim:null};
+  for(const q of plan.participants){const a=acts[q.role];S.pair.saved[q.role]={x:a.o.x,z:a.o.z,face:a.o.face};
+    if(q.hidden&&q.role!==anchorRole)a.o.pairHidden=true;
+    if(!q.hidden){const r=CharFX.controller();a.o.ctl=a.o.ctl||r;a.o.ctl.request({state:'pair',anim:q.anim,priority:CharFX.PRIORITY.cinematic,once:!plan.loop,hold:!plan.loop,owner:S.pair.owner,data:{lock:a.hero}});
+      a.o.act={state:'pair',costume:q.costume,anim:q.anim,sheet:cfxSheet(q.costume),lock:a.hero,owner:S.pair.owner}}}
+  if(anchor.hero){p.vx=p.vz=0;p.pose=null}cfxPairTick(0);return true}
+function cfxPairTick(dt){const P=S.pair;P.t+=dt;const A=P.acts[P.anchorRole].o,pos=CharFX.pairedPositions(P.plan,{x:A.x,z:A.z,face:A.face});
+  for(const q of P.plan.participants){if(q.role===P.anchorRole)continue;const o=P.acts[q.role].o;o.x=pos[q.role].x;o.z=pos[q.role].z;if(!q.hidden)o.face=pos[q.role].face}
+  if(P.plan.duration!=null&&P.t>=P.plan.duration)cfxEndPair('complete')}
+function cfxEndPair(reason){const P=S.pair;if(!P)return;S.pair=null;const A=P.acts[P.anchorRole].o,pos=CharFX.pairedPositions(P.plan,{x:A.x,z:A.z,face:A.face},'restore');
+  for(const q of P.plan.participants){const a=P.acts[q.role],o=a.o;o.pairHidden=false;if(o.ctl)o.ctl.release(P.owner);if(o.act&&o.act.owner===P.owner)cfxActEnd(o,a.key);
+    if(q.role!==P.anchorRole){if(reason==='interrupt'&&P.saved[q.role])Object.assign(o,P.saved[q.role]);else if(pos[q.role]){o.x=pos[q.role].x;o.z=pos[q.role].z;o.face=pos[q.role].face}}}
+  if(P.acts[P.anchorRole].hero){p.kin=false}}
+function cfxDrawPair(X,Y,face){const P=S.pair,c=P&&P.plan.combined;if(!c||!P.sheet)return false;const A=P.acts[P.anchorRole].o,mv=P.walk&&Math.hypot(A.vx||0,A.vz||0)>20;
+  const f=CharFX.frameAt(mv?P.walk:c.anim,P.t*1000,!mv&&!P.plan.loop);const im=f&&P.sheet.SS[f.name];if(!im)return false;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,24,5,0,0,7);ctx.fill();ctx.save();paintedActorLight(X,Y-30);ctx.drawImage(im[face>0||c.anim.mirror==='never'?0:1],Math.round(X-P.sheet.ax),Math.round(Y-P.sheet.ay));ctx.restore();return true}
+const cfxPairAnchorIs=o=>!!(S.pair&&S.pair.plan.combined&&S.pair.acts[S.pair.anchorRole].o===o);
+// Portraits: costume-aware (outfit prefixes, fallback policies, scene expression overrides); legacy rules otherwise.
+function cfxPortraitCostume(c){const ov=S&&S.appearance&&S.appearance[c];if(ov&&COSTUMES[ov])return ov;return c===HERO&&CFX.byChar[c]?heroCostume():null}
+// Saved appearance: explicit costumes and expressions (only when set, so older saves and baselines are unchanged).
+// Actions, holds, attachments and paired actions are scene state and are never saved (a reload restores control).
+function cfxSaved(){const o={};if(S&&S.appearance&&Object.keys(S.appearance).length)o.appearance={...S.appearance};if(S&&S.expr&&Object.keys(S.expr).length)o.expressions={...S.expr};return o}
+function cfxRestore(sv){S.appearance={};S.expr={};for(const ch in sv.appearance||{}){const id=sv.appearance[ch];if(COSTUMES[id]&&COSTUMES[id].character===ch)S.appearance[ch]=id}
+  for(const ch in sv.expressions||{})if(typeof sv.expressions[ch]==='string')S.expr[ch]=sv.expressions[ch];for(const ch in S.appearance)cfxPrefetch(S.appearance[ch])}
+// effects (content-format.md "Character framework effects")
+function cfxEffect(k,v){
+  if(k==='appearance'){const ch=v.character||(v.actor&&cfxActor(v.actor)?.ch)||HERO;S.appearance=S.appearance||{};if(v.costume&&COSTUMES[v.costume]&&COSTUMES[v.costume].character===ch){S.appearance[ch]=v.costume;cfxPrefetch(v.costume)}else if(!v.costume)delete S.appearance[ch];else CharFX.resolveCostume(CFX,ch,{costume:v.costume});return true}
+  if(k==='prefetch_appearance'){cfxPrefetch(v);return true}
+  if(k==='expression'){S.expr=S.expr||{};if(v.expression)S.expr[v.character]=v.expression;else delete S.expr[v.character];return true}
+  if(k==='action'){cfxAct(v.actor||'hero',v.action,v,v.owner||null);return true}
+  if(k==='stop_action'){cfxStop(v.actor||v||'hero');return true}
+  if(k==='attach'){const a=cfxActor(v.actor||'hero');if(a&&ATTACH[v.attachment]){const L=(S.attach||(S.attach={}))[a.key]||(S.attach[a.key]=[]);if(!L.includes(v.attachment))L.push(v.attachment)}return true}
+  if(k==='detach'){const a=cfxActor(v.actor||'hero');if(a&&S.attach&&S.attach[a.key])S.attach[a.key]=v.attachment?S.attach[a.key].filter(x=>x!==v.attachment):[];return true}
+  if(k==='paired_action'){cfxPair(v);return true}
+  if(k==='end_paired_action'){cfxEndPair('complete');return true}
+  return false}
 // ---------- stats (formulas: design/rules/stats.md; values: content/characters, growth: content/rules) ----------
 const ATTR={strength:'str',agility:'agi',vigor:'vig',dexterity:'dex',resilience:'res'};
 // stat(L) = base + grade_growth*(L-1) + investment; fractional internally (display rounding TBD)
@@ -1503,7 +1613,7 @@ function buildLevel(L,opt){const rooms={};
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:!!n.booth_prop||code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.actor=n.character||null;o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.heroSeating=r.hero_seating||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);R.fog=roomFog(r);
     rooms[r.id]=R}
@@ -2591,7 +2701,8 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
   else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
-  else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
+  else if(k==='cinematic')startCine(v);
+  else if(cfxEffect(k,v)){}   // character framework effects: appearance, action, attach, expression, paired_action ... (charfx)   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
   else if(k==='hero_place'){p.x=jx(v.x);p.z=jz(v.y);p.y=0;p.vx=p.vz=p.vy=0;if(v.face)p.face=v.face==='left'?-1:1;if('pose' in v)p.pose=v.pose?{n:v.pose,t:0}:null}   // instant staging inside a conversation (scripts wait for dialogue)
   else if(k==='phone'){S.phone=v?{...v,t0:t}:null}   // runtime phone UI over a close-up plate (haven_phone_ui; text is never baked)
@@ -2634,7 +2745,7 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
 // Player input is ignored while a script runs; it is never saved, so a reload always returns control.
 function updScript(dt){const Q=S.run;Q.t+=dt;
   while(S.run===Q){
-    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;cfxReleaseOwner('script');break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
     const st=Q.cur,[k,v]=Object.entries(st)[0];
     if(k==='camera_reveal'){if(!scriptCameraReveal(Q,v))break}
     else if(k==='wait'){if(Q.t<v)break}
@@ -2651,6 +2762,8 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
     else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
     else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
     else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
+    else if(k==='action'){const r=v.actor||'hero';if(!Q.started){Q.started=true;Q.ok=cfxAct(r,v.action,v,'script')}if(v.wait&&Q.ok&&cfxBusy(r))break}   // semantic action (charfx); wait: until it completes
+    else if(k==='paired_action'){if(!Q.started){Q.started=true;cfxPair(v)}if(v.wait&&S.pair&&S.pair.id===v.id)break}
     else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
     else runEffects([st]);
     Q.cur=null;Q.t=0;Q.started=false}}
@@ -3572,7 +3685,7 @@ function reset(carry){
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
   STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
-  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen};cfxRestore(carry)}
   S.roster=LV.roster||'main';S.rosters=JSON.parse(JSON.stringify((carry&&carry.rosters)||{}));
   if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
     const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
@@ -3586,7 +3699,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -4279,7 +4392,7 @@ function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap
 const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...cfxSaved(),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -4307,6 +4420,7 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
   reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
+  cfxRestore(sv);
   let cp=sv.cp;
   if(LEVEL==='study'&&cp&&ROOMS[cp.room]?.painting&&cp.layout!=='painted'){
     // Old Study checkpoints used the kit layout. Resume at the aligned room entrance with the saved flags.
@@ -4690,7 +4804,7 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
-  updMotion(dt);updPerception(dt);updPropMoves(dt);
+  updMotion(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);
   if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;dlgInput();pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
@@ -4698,6 +4812,7 @@ function step(dt){
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
+  if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
   if(pressed.use)use();
@@ -4961,7 +5076,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
   ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
-function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
+function heroSpriteKey(){const ck=cfxHeroSheetKey();if(ck)return ck;return p.sheetKey=heroSpriteKeyLegacy()}   // explicit costume (charfx) first
+function heroSpriteKeyLegacy(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
   {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&!room.painting.lighting&&room.lightCfg;
@@ -5002,7 +5118,9 @@ const noMirror=(sheet,n)=>((META[sheet]||{}).no_mirror||[]).includes(n)||(HERO==
 function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=frameCount(SS,P.n),A=META[sheet]||{},B=META.alex_scenes||{};
   const fp=(A.fps||{})[P.n]||(B.fps||{})[P.n]||7,hold=P.once||(A.hold_last||[]).includes(P.n)||(B.hold_last||[]).includes(P.n),i=Math.floor(P.t*fp);
   return P.n+(hold?Math.min(i,c-1):i%c)}
-function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
+function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)return;
+  if(cfxPairAnchorIs(p)&&cfxDrawPair(p.x,sy(p.z,p.y),p.face))return;if(p.act&&cfxDrawAct(p,'hero',p.x,sy(p.z,p.y),p.face))return;   // paired / semantic actions (charfx)
+  const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
   const SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {let HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];
    if(p.pose&&!fr&&META[HERO+'_scene_b']?.anims?.[p.pose.n]){HK=HERO+'_scene_b';HS=META[HK];fr=HS.anims[p.pose.n]}   // second scene cast (Study cinematics 2026-12-05: interview, lounge, vitals)   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
@@ -5037,7 +5155,9 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;if(p.tp)ctx.globalAlpha=.15;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
-  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder')ctx.filter='grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
+  cfxHeroAttachments(n,FX,FY,p.face,'behind');
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder')ctx.filter='grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();cfxHeroAttachments(n,FX,FY,p.face,'front');if(p.hideBelow)ctx.restore();ctx.globalAlpha=1;
+  if(!SS[n]&&!(HERO==='evan'&&EVX[n])&&!lie){const cid=heroCostume();if(cid)CharFX.diag(CFX,{code:'missing_animation',severity:'warn',costume:cid,character:HERO,anim:n.replace(/\d+$/,''),frame:n})}}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
@@ -5045,7 +5165,8 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
   const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(A.restart_on_change?n.modeT:(n.animT||0)))*fps+(A.restart_on_change&&!once?(n.x*.013)%fr.length:0));
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
-function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
+function drawNpc(n){const ov=cfxNpcSheet(n);if(!ov)return drawNpcScaled(n);const sv=n.sheet;n.sheet=ov;try{return drawNpcScaled(n)}finally{n.sheet=sv}}   // charfx appearance
+function drawNpcScaled(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
   ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
   try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
 // Full seated poses share one booth anchor. Only the table crosses in front of Chuck;
@@ -5066,6 +5187,7 @@ function drawChuckInBooth(n,talking,pose){
   return true;
 }
 function drawNpcUnscaled(n){
+  if(n.pairHidden)return;if(cfxPairAnchorIs(n)&&cfxDrawPair(n.x,sy(n.z,n.y||0),n.face))return;if(n.act&&cfxDrawAct(n,n.id,n.x,sy(n.z,n.y||0),n.face))return;   // charfx
   const ca=cineFor(n.id),cf=ca&&ca.pose&&cinePoseFrame(ca);
   if(n.boothProp&&drawChuckInBooth(n,!!(dlg.length&&dlg[0].who===n.name),cf&&cf.P.booth?cf.img:null))return;
   if(cf&&drawCineActor(ca,n.x,sy(n.z,n.y||0),n.face))return;
@@ -5382,6 +5504,7 @@ let PORTNAME=null;
 function portraitFor(d){if(!d||(S.cine&&!S.cine.portraits)||!PORT.chars)return null;let c=d.pc;
   if(c===undefined){if(d.who&&d.who===heroName())c=HERO;else{if(!PORTNAME){PORTNAME={};const seen={};for(const id in CHARS){const n=CHARS[id].name;if(!n)continue;seen[n]=(seen[n]||0)+1;PORTNAME[n]=id}for(const n in seen)if(seen[n]>1)delete PORTNAME[n]}c=PORTNAME[d.who]}}   // engine-authored lines: unambiguous names only
   const set=c&&PORT.chars[c];if(!set)return null;
+  {const cid=cfxPortraitCostume(c);if(cid){const r=CharFX.resolvePortrait(CFX,c,cid,d.pe||(S.expr&&S.expr[c])||null);return r?r.entry:null}}   // costume-aware (charfx)
   {const o=c===HERO&&heroLook().outfit;if(o){const v=set[o+'_'+(d.pe||'neutral')];if(v)return v}}   // outfit portraits (e.g. Alex tank_top_*) while that outfit is worn
   if(d.pe&&set[d.pe])return set[d.pe];
   return set.neutral&&!set.neutral.explicit?set.neutral:null}
@@ -5482,7 +5605,7 @@ let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;p
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
-  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)

@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.paired_action/1",
+ "id": "evan_alex_corridor_scene",
+ "name": "Evan and Alex — corridor scene poses",
+ "mode": "combined",
+ "participants": {
+  "supporter": {
+   "character": "evan",
+   "costume": "evan_default"
+  },
+  "supported": {
+   "character": "alex",
+   "costume": "alex_hospital_gown"
+  }
+ },
+ "combined": {
+  "costume": "evan_alex_hospital_scene_pair",
+  "animations": {
+   "idle": "pair_stand",
+   "point": "pair_point",
+   "look": "pair_look",
+   "reach": "pair_reach",
+   "sense": "pair_sense",
+   "shoulder": "pair_shoulder",
+   "guide": "pair_guide",
+   "alert": "pair_alert"
+  },
+  "represents": [
+   "supporter",
+   "supported"
+  ],
+  "anchor_role": "supporter"
+ },
+ "restore": {
+  "supported": {
+   "offset": [
+    -26,
+    4
+   ],
+   "face": "same"
+  }
+ },
+ "loop": false,
+ "availability": {
+  "levels": [
+   "hospital_awakening"
+  ]
+ }
+}

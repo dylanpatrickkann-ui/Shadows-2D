@@ -1,0 +1,56 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "rose_field",
+ "character": "rose",
+ "name": "Rose — field outfit (default)",
+ "default": true,
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "rose"
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "crouched",
+  "phone"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "rose",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "gesture": "gesture",
+  "inspect": "examine",
+  "examine_object": "read",
+  "pick_up": "retrieve",
+  "use_item": "interact",
+  "recoil": "reaction"
+ },
+ "availability": {
+  "levels": [
+   "level6_infiltration",
+   "interlude_01_blue_rose"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/rose_sheet.json",
+  "atlas_meta": [
+   "rose"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

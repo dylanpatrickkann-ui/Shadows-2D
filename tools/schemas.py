@@ -337,6 +337,58 @@ ROOM_HERO_SEATING = obj(["character", "dialogue", "start_node", "booth", "atlas"
     "character": ID, "dialogue": ID, "start_node": ID, "booth": ID, "atlas": ID,
 }, extra=False)
 
+# Character & animation framework (design/rules/character-appearance.md; resolution rules in tools/charfx.py).
+_ANIM_FRAME = {"anyOf": [{"type": "string"}, obj(["f"], {"f": {"type": "string"}, "ms": NUM, "anchors": {"type": "object"},
+                                                         "events": {"type": "array"}})]}
+_ANIM = {"anyOf": [{"type": "array", "items": _ANIM_FRAME}, obj([], {
+    "frames": {"type": "array", "items": _ANIM_FRAME}, "fps": NUM, "durations": {"type": "array", "items": NUM},
+    "hold_frames": {"type": "object"}, "loop": {"type": "boolean"}, "once": {"type": "boolean"}, "hold_last": {"type": "boolean"},
+    "speed": NUM, "mirror": {"enum": ["auto", "never"]}, "interruptible": {"type": "boolean"},
+    "priority": {"anyOf": [NUM, {"enum": ["idle", "locomotion", "interaction", "emote", "combat", "cast", "reaction", "cinematic", "incapacitated", "death"]}]},
+    "on_complete": {"type": "string"}, "markers": {"type": "object"}, "anchors": {"type": "object"},
+    "attachments": obj([], {"hide": {"type": "array", "items": {"type": "string"}}, "override": {"type": "object"}}),
+    "switch_to": ID, "switch_frame": {"type": "integer"}, "gameplay_timing": {"type": "string"}})]}
+COSTUME = obj(["id", "format", "character", "role", "sheet"], {
+    "id": ID, "format": {"const": "shadows2d.costume/1"}, "character": ID, "name": {"type": "string"}, "default": {"type": "boolean"},
+    "role": {"enum": ["playable", "npc", "scene", "combined"]}, "represents": IDS,
+    "sheet": obj(["kind", "atlas"], {"kind": {"enum": ["hero", "npc", "cast"]}, "atlas": ID, "actor": ID, "merge": IDS}),
+    "legacy": obj([], {"outfit": ID, "actors": IDS, "lazy_sheet": ID, "hero_sprite": ID, "hero_scene": ID, "hero_outfit": ID, "hero_seating": ID}),
+    "dimensions": obj([], {"height": NUM, "width": NUM}),
+    "anchors": {"type": "object", "additionalProperties": {"type": "array", "items": NUM, "minItems": 2, "maxItems": 2}},
+    "held_objects": IDS, "poses": {"type": "array", "items": {"type": "string"}},
+    "animations": {"type": "object", "additionalProperties": _ANIM},
+    "inherits": {"type": "array", "items": obj(["from", "animations"], {"from": ID, "animations": {"type": "array", "items": {"type": "string"}},
+                                                                       "reason": {"type": "string"}, "scale_verified": {"type": "string"}})},
+    "substitute": {"type": "object", "additionalProperties": {"type": "string"}},
+    "fallback": obj([], {"missing_animation": {"enum": ["idle", "hold", "none", "error"]}}),
+    "portraits": obj([], {"set": ID, "prefix": {"type": "string"}, "map": {"type": "object"},
+                          "fallback": {"enum": ["character_default", "costume_neutral", "none"]}}),
+    "actions": {"type": "object", "additionalProperties": {"anyOf": [{"type": "string"}, obj(["anim"], {"anim": {"type": "string"}, "prop": ID, "fx": {"type": "string"}, "expression": {"type": "string"}})]}},
+    "action_fx": {"type": "object"}, "deprecated": {"type": "object"},
+    "availability": obj([], {"levels": IDS, "flags": {"type": "object"}, "narrative": {"type": "string"}}),
+    "art": {"type": "object"},
+})
+ACTION = obj(["id", "format", "kind"], {
+    "id": ID, "format": {"const": "shadows2d.action/1"}, "name": {"type": "string"}, "kind": {"enum": ["one_shot", "loop", "hold"]},
+    "priority": {"anyOf": [NUM, {"type": "string"}]}, "candidates": {"type": "array", "items": {"type": "string"}},
+    "interruptible": {"type": "boolean"}, "lock_control": {"type": "boolean"}, "duration": NUM, "on_complete": {"type": "string"},
+    "fallback": {"enum": ["skip", "idle", "hold"]}, "params": {"type": "array", "items": {"type": "string"}},
+    "participants": {"type": "integer"}, "paired": ID, "expression": {"type": "string"}, "description": {"type": "string"},
+})
+PAIRED = obj(["id", "format", "mode", "participants"], {
+    "id": ID, "format": {"const": "shadows2d.paired_action/1"}, "name": {"type": "string"}, "mode": {"enum": ["combined", "tracks"]},
+    "participants": {"type": "object", "minProperties": 2, "additionalProperties": obj(["character"], {"character": ID, "costume": ID})},
+    "combined": obj(["costume"], {"costume": ID, "animations": {"type": "object"}, "represents": IDS, "anchor_role": ID}),
+    "tracks": {"type": "object"}, "restore": {"type": "object"}, "contacts": {"type": "object"}, "props": {"type": "array"},
+    "loop": {"type": "boolean"}, "interruptible": {"type": "boolean"}, "duration": NUM, "availability": {"type": "object"},
+})
+ATTACHMENT = obj(["id", "format", "anchor"], {
+    "id": ID, "format": {"const": "shadows2d.attachment/1"}, "name": {"type": "string"}, "owner": ID, "anchor": {"type": "string"},
+    "mode": {"enum": ["overlay", "baked"]}, "any_costume": {"type": "boolean"},
+    "sprite": {"anyOf": [{"type": "null"}, obj(["kit", "frame"], {"kit": {"type": "string"}, "frame": {"type": "string"}})]},
+    "offset": {"type": "array", "items": NUM}, "rotate": NUM, "scale": NUM, "draw": {"enum": ["front", "behind"]},
+})
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
     "prop_repair": ("shadows2d.prop_repair/1", PROP_REPAIR),
     "prop_arcane": ("shadows2d.prop_arcane/1", PROP_ARCANE),
@@ -372,7 +424,11 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "placeholder": ("shadows2d.placeholder/1", PLACEHOLDER),
     "room_fog": ("shadows2d.room_fog/1", ROOM_FOG),  # fragment, checked per room by validate.py  # fragment, per background entry (test art)
     "level_perception": ("shadows2d.level_perception/1", LEVEL_PERCEPTION),  # fragment, level root
-    "intrusion": ("shadows2d.intrusion/1", INTRUSION),  # fragment, the "intrusion" effect
+    "intrusion": ("shadows2d.intrusion/1", INTRUSION),
+    "costume": ("shadows2d.costume/1", COSTUME),  # content/costumes/ (design/rules/character-appearance.md)
+    "action": ("shadows2d.action/1", ACTION),  # content/actions/ semantic actions
+    "paired": ("shadows2d.paired_action/1", PAIRED),  # content/paired_actions/
+    "attachment": ("shadows2d.attachment/1", ATTACHMENT),  # content/attachments/  # fragment, the "intrusion" effect
 }
 
 

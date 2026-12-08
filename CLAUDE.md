@@ -28,6 +28,11 @@ Read `README.md` for the layout and the four rules. Short version:
   it is added to `tests/regression/expected_changes.json` with a reason.
 - The prologue's room master and dialogue, including the rooftop scene, live in
   `content/levels/prologue_party/`. The prototype build injects both through `tools/proto_map.py`.
+- Character appearance, animation and actions (`design/rules/character-appearance.md`): costumes in `content/costumes/`,
+  semantic actions in `content/actions/`, paired actions in `content/paired_actions/`, attachments in
+  `content/attachments/`. Runtime `engine/shared/charfx.js` (inlined at `/*@include ...*/` by the build; edit that file,
+  not the built page); `tools/charfx.py` mirrors its rules (validation, `./shadows characters report`). Appearance never
+  changes gameplay identity; never inherit an animation from another costume unless it is listed and visually verified.
 - Cinematics live in `content/levels/<level>/cinematics/*.cinematic.json` and dialogue portraits in
   `art/sheets/<character>/portraits/` (packed by `python tools/build_portrait_atlas.py`); see `design/rules/cinematics.md`.
 - If a newer `index.html` arrives (e.g. a build artifact), run

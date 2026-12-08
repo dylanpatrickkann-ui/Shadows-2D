@@ -1,0 +1,54 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "rose_hospital",
+ "character": "rose",
+ "name": "Rose — hospital staff disguise",
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "rose_hospital"
+ },
+ "legacy": {
+  "hero_outfit": "rose_hospital"
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "crouched"
+ ],
+ "fallback": {
+  "missing_animation": "idle",
+  "_notes": "Never borrows the field outfit (talk/hurt/land exist only there)."
+ },
+ "portraits": {
+  "set": "rose",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "pick_up": "retrieve",
+  "use_item": "staff_pass",
+  "examine_object": "read_manifest"
+ },
+ "availability": {
+  "levels": [
+   "level6_infiltration"
+  ],
+  "narrative": "Disguised as staff inside the research hospital."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/rose_hospital_sheet.json",
+  "atlas_meta": [
+   "rose_hospital"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

@@ -166,7 +166,8 @@ def engine_facts():
         j = code.find(end, i + 1) if i >= 0 else -1
         return code[i:j] if i >= 0 and j > i else ""
     conds = sorted(set(re.findall(r"case'(\w+)'", body("function cond(c)", "function runEffects"))))
-    effects = sorted(set(re.findall(r"k==='(\w+)'", body("function runEffects", "// ---------- skateboard"))))
+    effects = sorted(set(re.findall(r"k==='(\w+)'", body("function runEffects", "// ---------- skateboard")))
+                     | set(re.findall(r"k==='(\w+)'", body("function cfxEffect(k,v)", "return false}"))))   # character framework effects
     steps = sorted(set(re.findall(r"k==='(\w+)'", body("function updScript", "\nfunction ")))
                    - set(effects))
     charmap = dict(re.findall(r"(\w+):'(\w+)'", body("const CHARMAP=", "};")))
@@ -1055,6 +1056,15 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                        "status": "completed" if comp in files else "open", "file": f, "completion": comp if comp in files else None,
                        "example": "/examples/" in f, "valid": not errs, "scope": d.get("scope"),
                        "open_decisions": [x.get("id") for x in d.get("open_decisions") or [] if isinstance(x, dict)]})
+    # character & animation framework coverage (tools/charfx.py; design/rules/character-appearance.md): which costumes,
+    # animations, portraits, actions and anchors exist, what content needs, and the art still to generate (art_needed)
+    try:
+        import charfx
+        cov = charfx.coverage()
+        cov["art_needed"] = charfx.art_needed(cov)
+        T["registry/character_coverage.json"] = dumps(json.loads(json.dumps(cov, default=sorted)))
+    except Exception as e:   # never block the context build on a report
+        T["registry/character_coverage.json"] = dumps({"format": "shadows2d.character_coverage/1", "error": str(e)})
     tk = jload("design/infrastructure/studio_tracker.json") if "design/infrastructure/studio_tracker.json" in files else {}
     T["registry/handoffs.json"] = dumps({"format": "shadows2d.ai_handoffs/1",
                                          "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in "
@@ -1198,6 +1208,8 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                ["what is approved / sliced / packed / integrated", "`registry/art_status.json`"],
                ["exact file paths, sizes, sha256", "`registry/assets_runtime.json`, `registry/assets_source.json`"],
                ["animation frame counts", "`registry/animations.json`"],
+               ["costumes, animations, portraits, actions per character; art still needed (no sheet download)",
+                "`registry/character_coverage.json` (`art_needed`, `issues`); rules in design/rules/character-appearance.md"],
                ["docs that disagree with the code", "`DRIFT.md`"],
                ["reusable object groups (prefabs)", "`registry/prefabs.json`, files in `content/prefabs/`"],
                ["open tasks handed to an AI, and their acceptance tests", "`registry/handoffs.json`, files in `design/handoffs/`"],

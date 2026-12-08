@@ -1,0 +1,82 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_default",
+ "character": "evan",
+ "name": "Evan — street clothes (default)",
+ "default": true,
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "evan",
+  "merge": [
+   "evan_attacks"
+  ]
+ },
+ "legacy": {
+  "actors": [
+   "evan"
+  ]
+ },
+ "dimensions": {
+  "height": 68,
+  "_notes": "character-art-lifecycle.md §3: Evan ~68 engine px."
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "held_objects": [
+  "evan_sketchpad"
+ ],
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "casting",
+  "seated_drawing"
+ ],
+ "substitute": {
+  "interact": "investigate"
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "evan",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "cast": "cast",
+  "inspect": "investigate",
+  "examine_object": "investigate",
+  "recoil": "hurt",
+  "use_item": "investigate"
+ },
+ "action_fx": {
+  "cast": "pencil_sketch"
+ },
+ "availability": {
+  "levels": [
+   "level1_errand",
+   "level2_breakfast",
+   "level3_arkham_park",
+   "prologue_party",
+   "hospital_awakening"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/evan_master.json",
+  "atlas_meta": [
+   "evan",
+   "evan_attacks"
+  ],
+  "source": "art/source/Evan Brewer Character Sprite Sheet.webp",
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "Evan's hurt frames are the new attack set (evan_attacks hurt0-1); 'interact' has no frame of its own and plays the approved investigate pose."
+}

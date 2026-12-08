@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "alex_hoodie",
+ "character": "alex",
+ "name": "Alex — charcoal hoodie (default)",
+ "default": true,
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "alex",
+  "merge": [
+   "alex_scenes"
+  ]
+ },
+ "legacy": {
+  "outfit": "hoodie",
+  "actors": [
+   "alex_companion"
+  ],
+  "_notes": "alex_companion (Level 5) plays the hero hoodie frames."
+ },
+ "dimensions": {
+  "height": 66,
+  "_notes": "character-art-lifecycle.md §3: Alex ~66 engine px."
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "held_objects": [
+  "alex_skateboard"
+ ],
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "skating",
+  "carrying_board",
+  "kneeling",
+  "climbing"
+ ],
+ "substitute": {
+  "hurt": "stagger"
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "alex",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "gesture": "gesture",
+  "kneel": "kneel",
+  "pick_up": "pickup",
+  "recoil": "stagger",
+  "cast": "cast",
+  "use_item": "interact",
+  "stand_up": "getup",
+  "injured_idle": "instability"
+ },
+ "action_fx": {
+  "cast": "shadow_manifestation"
+ },
+ "availability": {
+  "levels": [
+   "prologue_party",
+   "level4_sneaking_out",
+   "level5_the_study",
+   "opening",
+   "test_camera_bedroom"
+  ],
+  "narrative": "Default street look."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/alex_illustrated.json",
+  "atlas_meta": [
+   "alex",
+   "alex_scenes"
+  ],
+  "source": "art/source/Alex Conant Pixel Sprite Sheet.webp",
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "Skateboard: baked into push/ride/ollie/carry frames (the board is part of the illustration, not an overlay)."
+}

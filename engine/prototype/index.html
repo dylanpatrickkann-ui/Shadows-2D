@@ -333,6 +333,482 @@ const AIMOD={"boss_rules":{"id":"boss_rules","format":"shadows2d.ai/1","status":
 const RULES={"format":"shadows2d.rules/1","id":"mechanics","name":"Core mechanics (spec v4)","spec":"shadows2d_mechanics_v4","party":{"status":"locked","active_controlled":1,"switch_outside_combat_only":true,"assists_switch_control":false,"xp_award":"full_to_each_available","availability":"current_story_party"},"combat_state":{"status":"draft","linger_s":2.0,"open_values":["linger_s"]},"hp_regen":{"status":"locked","in_combat":false,"out_of_combat":true,"fraction_of_max_per_s":0.05,"delay_s":1.0,"open_values":["fraction_of_max_per_s","delay_s"]},"progression":{"status":"locked","growth_grades":{"S":1.6,"A":1.3,"B":1.0,"C":0.7,"D":0.4},"choices_per_level":1,"choices":{"body":{"vigor":3},"mind":{"resilience":3},"art":"learn_or_improve"},"xp_curve":{"kind":"linear","base":100,"per_level":50},"default_enemy_xp":0,"bank_choices":false,"open_values":["xp_curve","default_enemy_xp","bank_choices"]},"respec":{"status":"draft","requires_safe_location":true,"keeps":["level","automatic_growth","story_grants","quest_progress"],"refunds":["body","mind","art"],"cost_marks":0,"open_values":["cost_marks"]},"loadout":{"status":"locked","active_slots":6,"toggles_use_slots":false,"edit_out_of_combat_only":true,"open_values":["toggles_use_slots","edit_out_of_combat_only"]},"equipment":{"status":"draft","slots":[{"id":"weapon","name":"Weapon"},{"id":"body","name":"Body"},{"id":"charm","name":"Charm"}],"edit_out_of_combat_only":true,"open_values":["slots","edit_out_of_combat_only"]},"basic_combo":{"status":"draft","wind_s":0.07,"active_s":0.09,"recovery_s":0.2,"hits":[{"multiplier":1.0,"reach":54,"knockback":140},{"multiplier":1.0,"reach":54,"knockback":140},{"multiplier":1.5,"reach":60,"knockback":320,"stagger_s":0.9}],"finisher_reach_by_character":{"alex":64}},"sanity":{"status":"draft","max":100,"regen_out_of_combat_per_s":1.0,"regen_in_combat_per_s":0.3,"states":[{"id":"lucid","min":70,"eldritch_bonus":0},{"id":"strained","min":40,"eldritch_bonus":0.05},{"id":"fraying","min":15,"eldritch_bonus":0.15},{"id":"breaking","min":0.0001,"eldritch_bonus":0.25,"misfires":true},{"id":"breakdown","min":0,"eldritch_bonus":0}],"casting_gated":false,"signature_cost":75,"breakdown":{"duration_s":6,"recover_to":15,"disables_toggles":true,"retrigger_lockout_s":6},"open_values":["regen_out_of_combat_per_s","regen_in_combat_per_s","signature_cost","breakdown"]},"units":{"status":"locked","tile_px":32},"spell_attack":{"status":"open","base_attack":1,"resilience":2,"open_values":["base_attack","resilience"]},"arts":{"status":"draft","depth_scale":0.6,"hit_height":40,"basic_dash_cancel":true,"open_values":["depth_scale","hit_height"]},"control":{"status":"draft","boss_resist":{"displace":1.0,"root":0.5,"slow":0.5,"time":0},"large_resist":{"displace":1.0,"root":0.5,"slow":0},"open_values":["boss_resist","large_resist"]},"teleport":{"status":"draft","max_bypass_height_px":70,"open_values":["max_bypass_height_px"]},"time_freeze":{"status":"draft","pauses_caster_cooldowns":true,"pauses_caster_regen":true,"defers_enemy_reactions":true},"stagger":{"status":"locked","model":"per_hit","poise":false}};
 const CAMPAIGN={"format":"shadows2d.campaign/1","id":"book_one","name":"Book One","status":"locked","order":1,"level_cap":20,"design_ceiling":50,"save_version":1,"levels":["prologue_party","level1_errand","level3_arkham_park"]};
 const PERC={"format":"shadows2d.perception/1","id":"perception","status":"draft","smoothing_s":0.6,"channels":["vignette","tint","desaturate","haze","distortion","whispers_gain","muffle","intrusion_alpha"],"profiles":{"lucid":{"channels":{}},"strained":{"channels":{"vignette":0.2,"haze":0.08,"intrusion_alpha":0.35},"tint_color":"#5a4a8a","events":{"kind":"silhouette","every_s":[14,24],"min_hold_s":3,"life_s":2.2,"alpha":0.5}},"fraying":{"channels":{"vignette":0.45,"tint":0.25,"desaturate":0.15,"haze":0.12,"whispers_gain":0.4,"intrusion_alpha":0.6},"tint_color":"#5a4a8a","events":{"kind":"silhouette","every_s":[9,16],"min_hold_s":2,"life_s":2.6,"alpha":0.6}},"breaking":{"channels":{"vignette":0.65,"tint":0.35,"desaturate":0.3,"haze":0.15,"distortion":0.25,"whispers_gain":0.7,"muffle":0.2,"intrusion_alpha":0.8},"tint_color":"#4a3a7a","events":{"kind":"tendril","every_s":[7,12],"min_hold_s":1.5,"life_s":3,"alpha":0.7}},"breakdown":{"channels":{"vignette":0.8,"tint":0.4,"desaturate":0.45,"haze":0.2,"distortion":0.35,"whispers_gain":0.9,"muffle":0.5,"intrusion_alpha":0.9},"tint_color":"#3a2a6a"}},"cues":{"debug_preview":{"channels":{"vignette":0.7,"tint":0.4,"desaturate":0.3,"haze":0.3,"distortion":0.3,"whispers_gain":0.6,"muffle":0.4},"tint_color":"#4a3a7a","attack_s":1.0,"release_s":1.0,"scope":"scene","intrusions":[{"kind":"tendril","edge":"left","at":0.6},{"kind":"silhouette","edge":"right","at":0.4,"alpha":0.6}]},"study_thinning":{"channels":{"haze":0.45,"vignette":0.2,"tint":0.2,"muffle":0.35},"tint_color":"#9fb7c8","attack_s":4,"release_s":2,"priority":1},"study_vista":{"channels":{"haze":0.3},"attack_s":1.2,"hold_s":2.2,"release_s":1.5,"priority":2,"intrusions":[{"kind":"vista","alpha":0.6,"attack_s":1.2,"release_s":1.5}]},"study_weakness":{"channels":{"vignette":0.55,"muffle":0.7,"desaturate":0.25,"haze":0.35},"attack_s":2.5,"release_s":2,"priority":3},"study_intrusion":{"channels":{"vignette":0.75,"tint":0.35,"desaturate":0.35,"distortion":0.15,"whispers_gain":0.8},"tint_color":"#3a2a5a","attack_s":2.5,"release_s":1.5,"priority":4,"intrusions":[{"kind":"tendril","edge":"left","at":0.7},{"kind":"tendril","edge":"right","at":0.35}]}}};   // perception presentation profiles + cue library (content/rules/perception.presentation.json)
+// ---------- character & animation framework (design/rules/character-appearance.md) ----------
+// Masters: content/costumes, content/actions (SACTIONS), content/paired_actions, content/attachments (injected). Runtime:
+// engine/shared/charfx.js, inlined at the marker below by tools/build_prototype.py. Appearance never touches gameplay
+// identity (CHARS, S.chars, HERO, inventories, progression). Compatibility: level "player.appearance" outfits, room
+// hero_sprite / hero_scene / hero_outfit and NPC actor ids keep their legacy drawing paths; a costume only takes over
+// when content asks for one (effects "appearance", "action", "paired_action", "attach", "expression").
+/*@include-begin engine/shared/charfx.js*/
+/* Shadows 2D character & animation framework (shadows2d.charfx/1). design/rules/character-appearance.md
+ *
+ * One pure module (no DOM, no engine globals) used by three hosts:
+ *   - the engine: tools/build_prototype.py inlines this file into engine/prototype/index.html at the
+ *     "@include engine/shared/charfx.js" marker of index.code.html;
+ *   - Shadows 2D Studio: the Animation Workbench loads it from /shared/charfx.js;
+ *   - tests: node require()s it (tests/charfx/charfx_node.cjs).
+ * tools/charfx.py mirrors the resolution rules for validation and coverage reports; tests/charfx/vectors.json is the
+ * conformance suite both implementations must pass.
+ *
+ * Concepts: a CHARACTER (gameplay identity: stats, abilities, progression, CHARS) is separate from a COSTUME (one
+ * appearance of that character: runtime sheet, animations, portraits, anchors, held objects). Switching costume never
+ * touches gameplay data. Animations resolve inside the costume, through explicit substitutions or explicit
+ * inheritance only; a missing animation produces a diagnostic and the costume's own fallback policy, never another
+ * costume's art by accident.
+ */
+const CharFX = (() => {
+  'use strict';
+  const VERSION = 'shadows2d.charfx/1';
+  // Animation priorities (higher wins). Locomotion < interaction < emote < combat/cast < reaction < cinematic < incapacitated < death.
+  const PRIORITY = { idle: 0, locomotion: 0, interaction: 10, emote: 15, combat: 20, cast: 20, reaction: 30, cinematic: 40, incapacitated: 50, death: 60 };
+  const DEFAULT_FPS = { hero: 7, npc: 4, cast: 4 };   // the engine's legacy defaults per sheet kind (drawHeroUnscaled / npcSheetFrame)
+  const FALLBACKS = ['idle', 'hold', 'none', 'error'];
+
+  // ---------------------------------------------------------------- unified animation metadata
+  // Canonical record: {id, frames:[{f, ms, anchors?, events?}], loop, hold_last, speed, mirror, interruptible, priority,
+  //   on_complete, markers:{name: frameIndex}, total_ms, logical_scale, source}
+  function normalizeAnim(id, raw, ctx) {
+    ctx = ctx || {};
+    const fps = raw.fps || ctx.fps || DEFAULT_FPS[ctx.kind || 'hero'];
+    const base = 1000 / fps, dur = raw.durations || null, holds = raw.hold_frames || {};
+    const frames = (raw.frames || []).map((fr, i) => {
+      const o = typeof fr === 'string' ? { f: fr } : { ...fr };
+      if (o.ms == null) o.ms = dur && dur[i] != null ? dur[i] : base;
+      if (holds[i] != null) o.ms += holds[i];
+      return o;
+    });
+    const hold = raw.hold_last != null ? !!raw.hold_last : !!ctx.hold_last;
+    const loop = raw.loop != null ? !!raw.loop : !(hold || raw.once);
+    const total = frames.reduce((a, f) => a + f.ms, 0);
+    return {
+      id, frames, loop, hold_last: hold, speed: raw.speed || 1,
+      mirror: raw.mirror || (ctx.no_mirror ? 'never' : 'auto'),
+      interruptible: raw.interruptible != null ? !!raw.interruptible : true,
+      priority: typeof raw.priority === 'number' ? raw.priority : PRIORITY[raw.priority] ?? 0,
+      on_complete: raw.on_complete || (hold ? 'hold' : loop ? 'loop' : 'restore'),
+      markers: raw.markers || {}, anchors: raw.anchors || {}, attachments: raw.attachments || null,
+      gameplay_timing: raw.gameplay_timing || null,   // documentation only: combat timing lives in abilities/rules, never here
+      total_ms: total, logical_scale: 1 / (ctx.res || 1), source: raw.source || ctx.source || 'authored',
+      shadow: raw.shadow != null ? !!raw.shadow : !ctx.no_shadow,
+    };
+  }
+
+  // Animations of a legacy atlas meta (atlas_meta.json entry, or a cast actor inside "chars"): explicit "anims" +
+  // "fps" + "hold_last" + "no_mirror" + "no_shadow"; hero-format sheets without "anims" derive them from frame names.
+  function sheetAnims(meta, actor, kind) {
+    const out = {}, A = actor ? (meta.chars || {})[actor] || {} : meta;
+    const fps = A.fps || {}, hold = A.hold_last || [], nm = A.no_mirror, ns = A.no_shadow || [], res = meta.res || 1;
+    const mk = (id, frames, derived) => normalizeAnim(id, { frames, fps: fps[id] }, {
+      kind: kind || (actor ? 'cast' : 'hero'), hold_last: hold.includes(id), res,
+      no_mirror: nm === true || (Array.isArray(nm) && nm.includes(id)), no_shadow: ns.includes(id),
+      source: derived ? 'legacy:names' : 'legacy:anims' });
+    if (!actor && (kind || 'hero') === 'hero') {   // hero sheets: <name><n> frame runs are animations (idle0..6, walk0..7)
+      const groups = {};
+      for (const n of meta.names || []) { const m = /^([a-z].*?[a-z_])(\d+)$/.exec(n); const id = m ? m[1].replace(/_$/, '') : n; (groups[id] ||= []).push(n); }
+      for (const id in groups) out[id] = mk(id, groups[id].sort((a, b) => +(a.match(/\d+$/) || [0])[0] - +(b.match(/\d+$/) || [0])[0]), true);
+    }
+    for (const id in A.anims || {}) out[id] = mk(id, A.anims[id], false);
+    return out;
+  }
+
+  // ---------------------------------------------------------------- library
+  // data: {META, COSTUMES, ACTIONS, PAIRED, ATTACH, PORT, CHARS}
+  function library(data) {
+    const L = { version: VERSION, META: data.META || {}, COSTUMES: data.COSTUMES || {}, ACTIONS: data.ACTIONS || {},
+      PAIRED: data.PAIRED || {}, ATTACH: data.ATTACH || {}, PORT: data.PORT || {}, CHARS: data.CHARS || {},
+      byChar: {}, actors: {}, sheets: {}, diagnostics: [], seen: new Set(), onDiagnostic: null };
+    for (const id in L.COSTUMES) {
+      const c = L.COSTUMES[id]; (L.byChar[c.character] ||= []).push(id);
+      for (const a of (c.legacy || {}).actors || []) L.actors[a] = { character: c.character, costume: id };
+    }
+    return L;
+  }
+  function diag(L, d) {
+    const key = [d.code, d.costume, d.anim, d.action, d.character, d.attachment, d.paired].join('|');
+    if (L.seen.has(key)) return d; L.seen.add(key); L.diagnostics.push(d); if (L.onDiagnostic) try { L.onDiagnostic(d); } catch (e) { /* host */ }
+    return d;
+  }
+
+  // The runtime sheet of a costume: canonical animations (sheet anims merged in order, then authored overrides) and
+  // the logical geometry. sheet: {kind: hero|npc|cast, atlas: <META key>, actor?: <cast actor>, merge?: [META keys]}
+  function sheetOf(L, costumeId) {
+    if (L.sheets[costumeId]) return L.sheets[costumeId];
+    const c = L.COSTUMES[costumeId]; if (!c) return null;
+    const s = c.sheet || {}, kind = s.kind || 'hero', meta = s.actor ? L.META[s.atlas] : L.META[s.atlas];
+    const r = { costume: costumeId, kind, atlas: s.atlas, actor: s.actor || null, anims: {}, frames: new Set(), present: !!meta, res: 1, cell: null, anchor: null };
+    if (meta) {
+      const res = meta.res || 1; r.res = res;
+      // the engine's loadAtlas converts a dense meta to logical units in place (acell/acw keep the atlas cell)
+      if (meta.acell) { r.cell = [meta.cw || meta.cell, meta.cell]; r.anchor = [meta.ax, meta.ay]; }
+      else { r.cell = [(meta.cw || meta.cell) / res, meta.cell / res]; r.anchor = [meta.ax / res, meta.ay / res]; }
+      for (const n of meta.names || []) r.frames.add(n);
+      Object.assign(r.anims, sheetAnims(meta, s.actor, kind));
+      for (const m of s.merge || []) { const mm = L.META[m]; if (!mm) continue; for (const n of mm.names || []) r.frames.add(n); Object.assign(r.anims, sheetAnims(mm, null, 'hero')); }
+    }
+    for (const id in c.animations || {}) {
+      const a = c.animations[id], base = r.anims[id];
+      const raw = Array.isArray(a) ? { frames: a } : { ...a, frames: a.frames || (base ? base.frames.map(f => f.f) : []) };
+      if (base && !a.fps && !a.durations && !a.frames) raw.durations = base.frames.map(f => f.ms);
+      // an override of a legacy animation keeps its legacy playback (hold_last, mirror, shadow, timing) unless it says otherwise
+      r.anims[id] = normalizeAnim(id, raw, { kind, res: r.res, source: 'costume', hold_last: base ? base.hold_last : false,
+        no_mirror: base ? base.mirror === 'never' : false, no_shadow: base ? base.shadow === false : false });
+    }
+    const dims = c.dimensions || {};
+    r.height = dims.height || null; r.width = dims.width || null;
+    return (L.sheets[costumeId] = r);
+  }
+
+  // ---------------------------------------------------------------- identity and appearance
+  const identityOf = (L, actorId) => (L.actors[actorId] && L.actors[actorId].character) || (L.CHARS[actorId] || L.byChar[actorId] ? actorId : null);
+  function defaultCostume(L, character) {
+    const ids = L.byChar[character] || []; return ids.find(id => L.COSTUMES[id].default) || ids[0] || null;
+  }
+  // state: {costume?, outfit? (legacy level appearance rule), actor? (legacy NPC id)}. Returns a costume id or null.
+  function resolveCostume(L, character, state) {
+    state = state || {};
+    const own = id => id && L.COSTUMES[id] && L.COSTUMES[id].character === character;
+    if (state.costume) { if (own(state.costume)) return state.costume; diag(L, { code: 'unknown_costume', severity: 'error', character, costume: state.costume }); }
+    if (state.outfit) { const id = (L.byChar[character] || []).find(k => (L.COSTUMES[k].legacy || {}).outfit === state.outfit); if (id) return id; }
+    if (state.actor && L.actors[state.actor] && L.actors[state.actor].character === character) return L.actors[state.actor].costume;
+    return defaultCostume(L, character);
+  }
+  // Full appearance: the sheet, animation, portrait, facing and effects for one actor this frame.
+  function resolveAppearance(L, character, state) {
+    state = state || {};
+    const costume = resolveCostume(L, character, state), sh = costume && sheetOf(L, costume);
+    const anim = costume ? resolveAnimation(L, costume, state.animation || 'idle') : null;
+    return {
+      character, costume, sheet: sh ? { kind: sh.kind, atlas: sh.atlas, actor: sh.actor, present: sh.present } : null,
+      animation: anim, facing: state.facing || 1,
+      portrait: costume ? resolvePortrait(L, character, costume, state.expression) : null,
+      effects: [...(state.effects || [])], manifestation: state.manifestation || null,
+      condition: state.condition || null, equipment: state.equipment || [],
+    };
+  }
+
+  // ---------------------------------------------------------------- animation resolution
+  // opts.strict: no fallback (actions use it to try candidates). Returns
+  // {ok, anim, costume, via: own|substitute|inherit|fallback, hold?, diagnostics}
+  function resolveAnimation(L, costumeId, animId, opts) {
+    opts = opts || {};
+    const c = L.COSTUMES[costumeId]; const out = { ok: false, anim: null, costume: costumeId, via: null, requested: animId, diagnostics: [] };
+    if (!c) { out.diagnostics.push(diag(L, { code: 'unknown_costume', severity: 'error', costume: costumeId, anim: animId })); return out; }
+    const own = sheetOf(L, costumeId);
+    const found = (sh, id) => sh && sh.anims[id] && sh.anims[id].frames.length && sh.anims[id].frames.every(f => sh.frames.has(f.f) || !sh.present) ? sh.anims[id] : null;
+    let a = found(own, animId);
+    if (a) return Object.assign(out, { ok: true, anim: a, via: 'own' });
+    const sub = (c.substitute || {})[animId];
+    if (sub && sub !== animId && (a = found(own, sub))) return Object.assign(out, { ok: true, anim: a, via: 'substitute', substitute: sub });
+    for (const inh of c.inherits || []) {
+      if (!(inh.animations || []).includes(animId)) continue;
+      const p = L.COSTUMES[inh.from];
+      if (!p || p.character !== c.character) { out.diagnostics.push(diag(L, { code: 'invalid_inheritance', severity: 'error', costume: costumeId, anim: animId, from: inh.from })); continue; }
+      if ((a = found(sheetOf(L, inh.from), animId))) return Object.assign(out, { ok: true, anim: a, costume: inh.from, via: 'inherit', from: inh.from });
+    }
+    out.diagnostics.push(diag(L, { code: 'missing_animation', severity: 'warn', costume: costumeId, character: c.character, anim: animId }));
+    if (opts.strict) return out;
+    const policy = (c.fallback || {}).missing_animation || 'idle';
+    if (policy === 'idle' && animId !== 'idle' && (a = found(own, 'idle'))) return Object.assign(out, { ok: true, anim: a, via: 'fallback', fallback: 'idle' });
+    if (policy === 'hold') return Object.assign(out, { ok: true, anim: null, via: 'fallback', fallback: 'hold', hold: true });
+    if (policy === 'error') out.diagnostics.push(diag(L, { code: 'missing_animation_fatal', severity: 'error', costume: costumeId, anim: animId }));
+    return out;
+  }
+  // Animation ids a costume can play (own + substitutes + explicit inheritance), for reports and the workbench.
+  function costumeAnimations(L, costumeId) {
+    const c = L.COSTUMES[costumeId], own = sheetOf(L, costumeId), out = {};
+    if (!c || !own) return out;
+    for (const id in own.anims) out[id] = { via: 'own', costume: costumeId };
+    for (const k in c.substitute || {}) if (!out[k] && own.anims[c.substitute[k]]) out[k] = { via: 'substitute', costume: costumeId, substitute: c.substitute[k] };
+    for (const inh of c.inherits || []) for (const id of inh.animations || []) { const p = inh.from && sheetOf(L, inh.from); if (!out[id] && p && p.anims[id] && L.COSTUMES[inh.from].character === c.character) out[id] = { via: 'inherit', costume: inh.from }; }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- semantic actions
+  // costume.actions[action] (string anim id or {anim, prop, fx, expression}) wins; else the action's "candidates" in order.
+  function resolveAction(L, character, costumeId, actionId, params) {
+    params = params || {};
+    const A = L.ACTIONS[actionId], c = L.COSTUMES[costumeId];
+    const out = { ok: false, action: actionId, character, costume: costumeId, anim: null, via: null, diagnostics: [] };
+    if (!A) { out.diagnostics.push(diag(L, { code: 'unknown_action', severity: 'error', action: actionId, character })); return out; }
+    if (!c) { out.diagnostics.push(diag(L, { code: 'unknown_costume', severity: 'error', costume: costumeId, action: actionId })); return out; }
+    const map = (c.actions || {})[actionId], spec = typeof map === 'string' ? { anim: map } : map || null;
+    const tries = spec ? [spec.anim] : (A.candidates || [actionId]);
+    for (const id of tries) {
+      const r = resolveAnimation(L, costumeId, id, { strict: true });
+      if (r.ok) {
+        const kind = params.kind || A.kind || 'one_shot';
+        return Object.assign(out, {
+          ok: true, anim: r.anim, animId: id, via: spec ? 'costume' : 'candidate', source: r.via, sourceCostume: r.costume, kind,
+          once: kind !== 'loop', hold: kind === 'hold' || (params.complete === 'hold'),
+          priority: PRIORITY[A.priority] ?? (typeof A.priority === 'number' ? A.priority : PRIORITY.interaction),
+          interruptible: A.interruptible !== false, lock: params.lock ?? A.lock_control ?? kind !== 'loop',
+          prop: params.prop || (spec && spec.prop) || null, fx: (spec && spec.fx) || ((c.action_fx || {})[actionId]) || null,
+          expression: params.expression || (spec && spec.expression) || A.expression || null,
+          facing: params.facing || null, target: params.target || null,
+          duration: params.duration != null ? params.duration : A.duration ?? null,
+          complete: params.complete || A.on_complete || (kind === 'hold' ? 'hold' : 'restore'),
+          participants: A.participants || null,
+        });
+      }
+    }
+    out.diagnostics.push(diag(L, { code: 'unresolved_action', severity: 'warn', action: actionId, character, costume: costumeId, tried: tries }));
+    out.fallback = A.fallback || 'skip';
+    return out;
+  }
+
+  // ---------------------------------------------------------------- portraits
+  // costume.portraits: {set (default: character), prefix, map:{expression: key}, fallback: character_default | costume_neutral | none}
+  // Explicit-use-only entries (".explicit") appear only when that expression is requested. Same rules as the legacy
+  // engine (outfit prefix first, then the character's expression, then a non-explicit neutral).
+  function resolvePortrait(L, character, costumeId, expression, opts) {
+    opts = opts || {};
+    const c = costumeId && L.COSTUMES[costumeId], P = (c && c.portraits) || {}, set = ((L.PORT || {}).chars || {})[P.set || character];
+    if (!set) return null;
+    const e = opts.override || expression || null, fb = P.fallback || 'character_default';
+    const pick = (k, named) => { const v = k && set[k]; return v && (named || !v.explicit) ? { key: k, entry: v } : null; };
+    let r = e && P.map && pick(P.map[e], true); if (r) return r;
+    if (P.prefix) { r = pick(P.prefix + (e || 'neutral'), true); if (r) return r; }
+    if (fb === 'none') return null;
+    if (fb === 'costume_neutral') return P.prefix ? pick(P.prefix + 'neutral', false) : pick('neutral', false);
+    r = e && pick(e, true); if (r) return r;
+    return pick('neutral', false);
+  }
+
+  // ---------------------------------------------------------------- attachments
+  // Anchor points are logical px relative to the feet anchor, for a right-facing frame (+x forward, -y up).
+  // Lookup: frame anchors -> animation anchors -> costume anchors. Animations may hide (["*"] or ids) or override.
+  function attachmentPose(L, q) {
+    const A = L.ATTACH[q.attachment], c = L.COSTUMES[q.costume];
+    const out = { ok: false, attachment: q.attachment, hidden: false, diagnostics: [] };
+    if (!A || !c) { out.diagnostics.push(diag(L, { code: A ? 'unknown_costume' : 'unknown_attachment', severity: 'error', attachment: q.attachment, costume: q.costume })); return out; }
+    if (!A.any_costume && !(c.held_objects || []).includes(q.attachment)) {
+      out.diagnostics.push(diag(L, { code: 'incompatible_attachment', severity: 'warn', attachment: q.attachment, costume: q.costume })); return out; }
+    const anim = q.anim || null, fr = anim && anim.frames[q.frame | 0] || null, cfg = (anim && anim.attachments) || {};
+    if ((cfg.hide || []).includes('*') || (cfg.hide || []).includes(q.attachment)) return Object.assign(out, { ok: true, hidden: true });
+    const ov = (cfg.override || {})[q.attachment] || {}, name = ov.anchor || q.anchor || A.anchor;
+    const pt = (fr && fr.anchors && fr.anchors[name]) || (anim && anim.anchors && anim.anchors[name]) || (c.anchors || {})[name];
+    if (!pt) { out.diagnostics.push(diag(L, { code: 'missing_anchor', severity: 'warn', attachment: q.attachment, costume: q.costume, anim: anim && anim.id, anchor: name })); return out; }
+    const off = ov.offset || A.offset || [0, 0], f = (q.face || 1) > 0 ? 1 : -1, rot = (ov.rotate ?? A.rotate ?? 0) * f;
+    return Object.assign(out, { ok: true, anchor: name, x: (pt[0] + off[0]) * f, y: pt[1] + off[1], flip: f < 0, rotate: rot,
+      draw: ov.draw || A.draw || 'front', sprite: A.sprite, scale: A.scale || 1 });
+  }
+
+  // ---------------------------------------------------------------- controller (small state machine)
+  // One per actor. Base state = gameplay animation chosen by the host. Requests carry a priority; lower priorities
+  // never interrupt higher ones; non-interruptible states only yield to "force". One-shots complete and restore;
+  // holds wait for release by their owner; every timed state has a watchdog so nothing can lock an actor.
+  function controller(opts) {
+    opts = opts || {};
+    const C = {
+      cur: null, t: 0, events: [], watchdog: opts.watchdog ?? 6, maxHold: opts.maxHold ?? 600, terminal: false,
+      request(req) {
+        const p = req.priority ?? (req.anim && req.anim.priority) ?? 0;
+        if (C.terminal && !req.force) return { accepted: false, reason: 'terminal' };
+        if (C.cur && !req.force) {
+          if (C.cur.priority > p) return { accepted: false, reason: 'priority' };
+          if (!C.cur.interruptible) return { accepted: false, reason: 'not_interruptible' };
+        }
+        if (C.cur) C.emit('interrupted', { by: req.state, reason: 'replaced' });
+        const total = req.anim ? req.anim.total_ms / 1000 / (req.anim.speed || 1) : 0;
+        C.cur = { state: req.state || 'action', anim: req.anim || null, priority: p, once: req.once ?? !(req.anim && req.anim.loop),
+          hold: !!req.hold, interruptible: req.interruptible ?? true, owner: req.owner || null, t: 0, fired: {},
+          max: req.maxDuration ?? (req.hold ? C.maxHold : req.duration != null ? req.duration + C.watchdog : total + C.watchdog),
+          duration: req.duration ?? null, data: req.data || null, holding: false };
+        if (req.state === 'death') C.terminal = true;
+        C.emit('start', { state: C.cur.state });
+        return { accepted: true };
+      },
+      update(dt) {
+        const s = C.cur; if (!s) return;
+        s.t += dt * ((s.anim && s.anim.speed) || 1);
+        const a = s.anim, ms = s.t * 1000;
+        if (a && a.markers) for (const m in a.markers) { const at = frameStart(a, a.markers[m]); if (!s.fired[m] && ms >= at) { s.fired[m] = 1; C.emit('marker', { name: m, state: s.state }); } }
+        const len = s.duration != null ? s.duration : a ? a.total_ms / 1000 : 0;
+        if (s.once && s.t >= len) {
+          if (s.hold) { if (!s.holding) { s.holding = true; C.emit('holding', { state: s.state }); } }
+          else return C.finish('complete');
+        }
+        if (s.t > s.max) { C.emit('watchdog', { state: s.state, t: s.t }); return C.finish('watchdog'); }
+      },
+      frame() { const s = C.cur; if (!s || !s.anim) return null; return frameAt(s.anim, s.t * 1000, s.once); },
+      finish(reason) { const s = C.cur; if (!s) return; C.cur = null; C.emit(reason === 'complete' ? 'complete' : 'end', { state: s.state, reason, owner: s.owner, data: s.data }); },
+      release(owner) { if (C.cur && (!owner || C.cur.owner === owner)) C.finish('released'); },
+      interrupt(reason) { if (C.cur) { C.emit('interrupted', { state: C.cur.state, reason }); C.cur = null; } },
+      reset(reason) { C.interrupt(reason || 'reset'); C.terminal = false; },
+      locked() { return !!C.cur && C.cur.data && C.cur.data.lock; },
+      emit(type, e) { C.events.push({ type, ...e }); if (C.events.length > 64) C.events.shift(); if (opts.on) try { opts.on(type, e); } catch (err) { /* host */ } },
+    };
+    return C;
+  }
+  function frameStart(a, idx) { let t = 0; for (let i = 0; i < Math.min(idx, a.frames.length); i++) t += a.frames[i].ms; return t; }
+  // Frame at time ms: loops wrap, one-shots stop on the last frame.
+  function frameAt(a, ms, once) {
+    if (!a || !a.frames.length) return null;
+    const total = a.total_ms || 1; let t = once || !a.loop ? Math.min(ms, total - 1e-6) : ((ms % total) + total) % total, i = 0;
+    while (i < a.frames.length - 1 && t >= a.frames[i].ms) { t -= a.frames[i].ms; i++; }
+    return { index: i, name: a.frames[i].f, frame: a.frames[i] };
+  }
+
+  // ---------------------------------------------------------------- synchronized multi-character actions
+  // paired: {participants:{role:{character, costume?}}, mode: combined|tracks, combined:{costume, animations:{id: anim},
+  //   represents:[roles], anchor_role}, tracks:{role:{action|anim, offset:[dx,dz], face: same|opposite, draw}},
+  //   restore:{role:{offset:[dx,dz], face}}}
+  // bindings: {role: actor key}. Returns a plan the host executes; the host never draws a represented participant.
+  function pairedPlan(L, pairedId, bindings, animId) {
+    const P = L.PAIRED[pairedId], out = { ok: false, id: pairedId, participants: [], combined: null, diagnostics: [] };
+    if (!P) { out.diagnostics.push(diag(L, { code: 'unknown_paired_action', severity: 'error', paired: pairedId })); return out; }
+    bindings = bindings || {};
+    for (const role in P.participants) if (!bindings[role]) { out.diagnostics.push(diag(L, { code: 'unbound_role', severity: 'error', paired: pairedId, role })); return out; }
+    const represented = new Set(P.mode === 'combined' ? (P.combined.represents || Object.keys(P.participants)) : []);
+    for (const role in P.participants) {
+      const R = P.participants[role], tr = (P.tracks || {})[role] || {};
+      const costume = R.costume || defaultCostume(L, R.character);
+      let anim = null;
+      if (!represented.has(role)) {
+        const r = tr.action ? resolveAction(L, R.character, costume, tr.action) : resolveAnimation(L, costume, (tr.animations || {})[animId] || tr.anim || animId || 'idle', { strict: true });
+        if (!r.ok) { out.diagnostics.push(...r.diagnostics); out.diagnostics.push(diag(L, { code: 'paired_track_missing', severity: 'warn', paired: pairedId, role, anim: tr.anim || animId })); return out; }
+        anim = r.anim;
+      }
+      out.participants.push({ role, actor: bindings[role], character: R.character, costume, hidden: represented.has(role), anim,
+        offset: tr.offset || [0, 0], face: tr.face || 'same', draw: tr.draw ?? 0, restore: (P.restore || {})[role] || null });
+    }
+    if (P.mode === 'combined') {
+      const C = P.combined, id = (C.animations || {})[animId || 'idle'] || animId || 'idle', r = resolveAnimation(L, C.costume, id, { strict: true });
+      if (!r.ok) { out.diagnostics.push(...r.diagnostics); return out; }
+      out.combined = { costume: C.costume, sheet: sheetOf(L, C.costume), anim: r.anim, animId: id, anchor_role: C.anchor_role || Object.keys(P.participants)[0], represents: [...represented] };
+    }
+    out.ok = true; out.loop = P.loop !== false; out.interruptible = P.interruptible !== false; out.duration = P.duration ?? null;
+    return out;
+  }
+  // World positions of each participant from the anchor role's position (x, z, face); used both while the action
+  // plays (tracks) and on restore (independent actors come back at their restore offsets, facing kept).
+  function pairedPositions(plan, anchor, which) {
+    const res = {}, f = anchor.face > 0 ? 1 : -1;
+    for (const q of plan.participants) {
+      const o = which === 'restore' ? (q.restore && q.restore.offset) || q.offset : q.offset;
+      const face = (which === 'restore' && q.restore && q.restore.face) || q.face;
+      res[q.role] = { x: anchor.x + o[0] * f, z: anchor.z + (o[1] || 0), face: face === 'opposite' ? -f : f };
+    }
+    return res;
+  }
+
+  // ---------------------------------------------------------------- coverage (used by the workbench; tools/charfx.py writes the reports)
+  function costumeCoverage(L, costumeId, required) {
+    const have = costumeAnimations(L, costumeId), missing = [], present = [];
+    for (const id of required || []) (have[id] ? present : missing).push(id);
+    return { costume: costumeId, animations: have, required: required || [], present, missing };
+  }
+
+  return { VERSION, PRIORITY, DEFAULT_FPS, FALLBACKS, diag, normalizeAnim, sheetAnims, library, sheetOf, identityOf, defaultCostume,
+    resolveCostume, resolveAppearance, resolveAnimation, costumeAnimations, resolveAction, resolvePortrait, attachmentPose,
+    controller, frameAt, frameStart, pairedPlan, pairedPositions, costumeCoverage };
+})();
+if (typeof module === 'object' && module && module.exports) module.exports = CharFX;
+
+/*@include-end engine/shared/charfx.js*/
+const COSTUMES={"alex_hoodie":{"format":"shadows2d.costume/1","id":"alex_hoodie","character":"alex","name":"Alex — charcoal hoodie (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"alex","merge":["alex_scenes"]},"legacy":{"outfit":"hoodie","actors":["alex_companion"]},"dimensions":{"height":66},"anchors":{"feet":[0,0]},"held_objects":["alex_skateboard"],"poses":["standing","walking","running","airborne","skating","carrying_board","kneeling","climbing"],"substitute":{"hurt":"stagger"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","kneel":"kneel","pick_up":"pickup","recoil":"stagger","cast":"cast","use_item":"interact","stand_up":"getup","injured_idle":"instability"},"action_fx":{"cast":"shadow_manifestation"},"availability":{"levels":["prologue_party","level4_sneaking_out","level5_the_study","opening","test_camera_bedroom"],"narrative":"Default street look."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex","alex_scenes"],"source":"art/source/Alex Conant Pixel Sprite Sheet.webp","lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_hospital_gown":{"format":"shadows2d.costume/1","id":"alex_hospital_gown","character":"alex","name":"Alex — hospital clothing","role":"npc","sheet":{"kind":"npc","atlas":"alex_hospital_illustrated"},"legacy":{"actors":["alex_hospital"],"lazy_sheet":"alex_hospital_illustrated"},"anchors":{"feet":[0,0]},"poses":["lying","curled","seated","standing","walking"],"substitute":{"talk":"idle"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"none"},"actions":{"sit":"sit","stand_up":"rise","use_item":"loot"},"availability":{"levels":["hospital_awakening"],"narrative":"Captivity / hospital awakening."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_hospital_illustrated","hospital_escape_cast.alex_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_study_seated":{"format":"shadows2d.costume/1","id":"alex_study_seated","character":"alex","name":"Alex — hoodie, Study seated poses","role":"scene","sheet":{"kind":"npc","atlas":"alex_study_illustrated"},"legacy":{"actors":["alex_study"],"lazy_sheet":"alex_study_illustrated"},"anchors":{"feet":[0,0]},"poses":["standing","seated","slumped","floor"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"sit":"seat","drink":"vial_drink","inspect":"vial_inspect","laugh":"snicker","collapse":"slump"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_study_illustrated","level5_cast.alex_study"],"visual_debt":"Level 5 Alex seated/collapse accepted for Alpha (character-art-lifecycle.md §8).","lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_tank_top":{"format":"shadows2d.costume/1","id":"alex_tank_top","character":"alex","name":"Alex — tank top (bedroom, Level 4)","role":"playable","sheet":{"kind":"hero","atlas":"alex_tank_top"},"legacy":{"outfit":"tank_top","lazy_sheet":"alex_tank_top"},"dimensions":{"height":66},"anchors":{"feet":[0,0]},"held_objects":["alex_skateboard"],"poses":["standing","walking","running","airborne","skating","kneeling"],"fallback":{"missing_animation":"idle"},"animations":{"dress":{"switch_to":"alex_hoodie","switch_frame":5}},"portraits":{"set":"alex","prefix":"tank_top_","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","kneel":"kneel","cast":"cast","use_item":"interact","recoil":"hurt"},"action_fx":{"cast":"shadow_manifestation"},"availability":{"levels":["level4_sneaking_out"],"narrative":"Alex's bedroom at night until he pulls on the hoodie (l4_hoodie_collected)."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_tank_top"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_vitals":{"format":"shadows2d.costume/1","id":"alex_vitals","character":"alex","name":"Alex — Study vitals check (seated)","role":"scene","sheet":{"kind":"cast","atlas":"study_hero_scene_cast","actor":"alex_scene_b"},"legacy":{"actors":["alex_scene_b"]},"poses":["seated"],"fallback":{"missing_animation":"idle"},"substitute":{"idle":"neutral","sit":"vitals_seat"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"sit":"vitals_seat","look_away":"look_away"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated 2026-12-05","atlas_meta":["study_hero_scene_cast.alex_scene_b"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"chuck_default":{"format":"shadows2d.costume/1","id":"chuck_default","character":"chuck","name":"Chuck — illustrated (default)","default":true,"role":"npc","sheet":{"kind":"npc","atlas":"chuck"},"legacy":{"actors":["chuck"]},"fallback":{"missing_animation":"idle"},"actions":{"talk":"talk","inspect":"investigate"},"availability":{"levels":["level1_errand","level2_breakfast"]},"art":{"status":"integrated","request":"art/requests/chuck_illustrated_candidate.json","atlas_meta":["chuck"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"chuck_diner":{"format":"shadows2d.costume/1","id":"chuck_diner","character":"chuck","name":"Chuck — diner booth (seated)","role":"scene","sheet":{"kind":"npc","atlas":"chuck_diner"},"poses":["seated"],"fallback":{"missing_animation":"idle"},"actions":{"talk":"talk","sit":"idle"},"availability":{"levels":["level2_breakfast","level1_errand"]},"art":{"status":"integrated","request":"art/requests/chuck_diner_sheet.json","atlas_meta":["chuck_diner"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"emera_default":{"format":"shadows2d.costume/1","id":"emera_default","character":"emera","name":"Emera — work clothes (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"emera"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"emera","fallback":"character_default"},"actions":{"talk":"talk","use_item":"interact","kneel":"crouch_work","recoil":"hurt"},"availability":{"levels":["emera_drone_bay"]},"art":{"status":"integrated","request":"art/requests/emera_sheet.json","atlas_meta":["emera"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_hospital_pair":{"format":"shadows2d.costume/1","id":"evan_alex_hospital_pair","character":"evan","name":"Evan supporting Alex (combined sprite)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"hero","atlas":"evan_alex_hospital"},"legacy":{"hero_sprite":"evan_alex_hospital"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","request":"art/requests/evan_alex_hospital_sheet.json","atlas_meta":["evan_alex_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_hospital_scene_pair":{"format":"shadows2d.costume/1","id":"evan_alex_hospital_scene_pair","character":"evan","name":"Evan and Alex — corridor scene poses (combined)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"evan_alex_pair_scene"},"legacy":{"hero_scene":"evan_alex_pair_scene"},"substitute":{"idle":"pair_stand"},"fallback":{"missing_animation":"hold"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","atlas_meta":["hospital_escape_cast.evan_alex_pair_scene"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_train_pair":{"format":"shadows2d.costume/1","id":"evan_alex_train_pair","character":"evan","name":"Evan and Alex — Skyrail bench (combined)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"cast","atlas":"skyrail_pairs","actor":"pair_evan_alex_train"},"legacy":{"actors":["pair_evan_alex_train"]},"fallback":{"missing_animation":"hold"},"availability":{"levels":["test_skyrail"]},"art":{"status":"integrated 2026-12-04","atlas_meta":["skyrail_pairs.pair_evan_alex_train"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_chuck_train_pair":{"format":"shadows2d.costume/1","id":"evan_chuck_train_pair","character":"evan","name":"Evan and Chuck — Skyrail bench (combined)","role":"combined","represents":["evan","chuck"],"sheet":{"kind":"cast","atlas":"skyrail_pairs","actor":"pair_evan_chuck_train"},"legacy":{"actors":["pair_evan_chuck_train"]},"fallback":{"missing_animation":"hold"},"availability":{"levels":["level1_errand"]},"art":{"status":"integrated 2026-12-04","atlas_meta":["skyrail_pairs.pair_evan_chuck_train"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_default":{"format":"shadows2d.costume/1","id":"evan_default","character":"evan","name":"Evan — street clothes (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"evan","merge":["evan_attacks"]},"legacy":{"actors":["evan"]},"dimensions":{"height":68},"anchors":{"feet":[0,0]},"held_objects":["evan_sketchpad"],"poses":["standing","walking","running","airborne","casting","seated_drawing"],"substitute":{"interact":"investigate"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"talk":"talk","cast":"cast","inspect":"investigate","examine_object":"investigate","recoil":"hurt","use_item":"investigate"},"action_fx":{"cast":"pencil_sketch"},"availability":{"levels":["level1_errand","level2_breakfast","level3_arkham_park","prologue_party","hospital_awakening"]},"art":{"status":"integrated","request":"art/requests/evan_master.json","atlas_meta":["evan","evan_attacks"],"source":"art/source/Evan Brewer Character Sprite Sheet.webp","lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_diner":{"format":"shadows2d.costume/1","id":"evan_diner","character":"evan","name":"Evan — diner booth (seated)","role":"scene","sheet":{"kind":"npc","atlas":"evan_diner"},"legacy":{"hero_seating":"evan_diner"},"poses":["seated"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"idle"},"availability":{"levels":["level2_breakfast","level1_errand"],"narrative":"Sunday breakfast with Chuck."},"art":{"status":"integrated","request":"art/requests/evan_diner_preview.json","atlas_meta":["evan_diner"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_hospital":{"format":"shadows2d.costume/1","id":"evan_hospital","character":"evan","name":"Evan — hospital subject room","role":"scene","sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"evan_hospital_scene"},"legacy":{"hero_scene":"evan_hospital_scene","hero_outfit":"hospital_placeholder"},"poses":["lying","seated","standing"],"substitute":{"idle":"groggy"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"injured_idle":"groggy","sit":"wake_sit","use_item":"loot"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","atlas_meta":["hospital_escape_cast.evan_hospital_scene"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_study":{"format":"shadows2d.costume/1","id":"evan_study","character":"evan","name":"Evan — Study participant (seated)","role":"scene","sheet":{"kind":"cast","atlas":"level5_cast","actor":"evan_scene"},"legacy":{"hero_scene":"evan_scene"},"poses":["seated","falling","floor"],"substitute":{"idle":"study_seat"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"study_seat","drink":"study_drink","collapse":"study_fall","injured_idle":"study_weak"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated","atlas_meta":["level5_cast.evan_scene"],"visual_debt":"Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8).","lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_vitals":{"format":"shadows2d.costume/1","id":"evan_vitals","character":"evan","name":"Evan — Study interview / lounge / vitals (seated)","role":"scene","sheet":{"kind":"cast","atlas":"study_hero_scene_cast","actor":"evan_scene_b"},"legacy":{"hero_scene":"evan_scene_b","actors":["evan_scene_b"]},"poses":["seated"],"substitute":{"idle":"interview_seat"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"interview_seat","talk":"interview_talk"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated 2026-12-05","atlas_meta":["study_hero_scene_cast.evan_scene_b"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_escape_encounter":{"format":"shadows2d.costume/1","id":"rose_escape_encounter","character":"rose","name":"Rose — hospital escape encounter","role":"npc","sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"rose_escape"},"legacy":{"actors":["rose_escape"]},"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","use_item":"tool"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"approved_source","atlas_meta":["hospital_escape_cast.rose_escape"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_field":{"format":"shadows2d.costume/1","id":"rose_field","character":"rose","name":"Rose — field outfit (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"rose"},"anchors":{"feet":[0,0]},"poses":["standing","walking","running","airborne","crouched","phone"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","inspect":"examine","examine_object":"read","pick_up":"retrieve","use_item":"interact","recoil":"reaction"},"availability":{"levels":["level6_infiltration","interlude_01_blue_rose"]},"art":{"status":"integrated","request":"art/requests/rose_sheet.json","atlas_meta":["rose"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_hospital":{"format":"shadows2d.costume/1","id":"rose_hospital","character":"rose","name":"Rose — hospital staff disguise","role":"playable","sheet":{"kind":"hero","atlas":"rose_hospital"},"legacy":{"hero_outfit":"rose_hospital"},"anchors":{"feet":[0,0]},"poses":["standing","walking","running","airborne","crouched"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"pick_up":"retrieve","use_item":"staff_pass","examine_object":"read_manifest"},"availability":{"levels":["level6_infiltration"],"narrative":"Disguised as staff inside the research hospital."},"art":{"status":"integrated","request":"art/requests/rose_hospital_sheet.json","atlas_meta":["rose_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}}};const SACTIONS={"cast":{"format":"shadows2d.action/1","id":"cast","name":"Cast","kind":"one_shot","priority":"cast","candidates":["cast"],"description":"Visual only: ability timing stays in the ability masters and combat rules."},"collapse":{"format":"shadows2d.action/1","id":"collapse","name":"Collapse","kind":"hold","priority":"incapacitated","candidates":["collapse","slump"],"interruptible":false},"drink":{"format":"shadows2d.action/1","id":"drink","name":"Drink","kind":"one_shot","priority":"interaction","candidates":["drink","vial_drink"],"params":["prop"]},"embrace":{"format":"shadows2d.action/1","id":"embrace","name":"Embrace","kind":"hold","priority":"interaction","participants":2,"candidates":[]},"examine_object":{"format":"shadows2d.action/1","id":"examine_object","name":"Examine an object","kind":"one_shot","priority":"interaction","candidates":["examine_object","examine","read"],"params":["target","prop"]},"gesture":{"format":"shadows2d.action/1","id":"gesture","name":"Gesture","kind":"one_shot","priority":"emote","candidates":["gesture"]},"injured_idle":{"format":"shadows2d.action/1","id":"injured_idle","name":"Injured idle","kind":"loop","priority":"emote","candidates":["injured_idle","instability","groggy"]},"inspect":{"format":"shadows2d.action/1","id":"inspect","name":"Inspect","kind":"one_shot","priority":"interaction","candidates":["inspect","investigate","examine"]},"kneel":{"format":"shadows2d.action/1","id":"kneel","name":"Kneel","kind":"hold","priority":"interaction","candidates":["kneel","crouch_work","crouch_idle"]},"laugh":{"format":"shadows2d.action/1","id":"laugh","name":"Laugh","kind":"one_shot","priority":"emote","candidates":["laugh","snicker"]},"look_away":{"format":"shadows2d.action/1","id":"look_away","name":"Look away","kind":"hold","priority":"emote","candidates":["look_away"]},"open_door":{"format":"shadows2d.action/1","id":"open_door","name":"Open a door","kind":"one_shot","priority":"interaction","candidates":["open_door"],"params":["target"]},"pick_up":{"format":"shadows2d.action/1","id":"pick_up","name":"Pick up","kind":"one_shot","priority":"interaction","candidates":["pick_up","pickup","retrieve"],"params":["prop"]},"recoil":{"format":"shadows2d.action/1","id":"recoil","name":"Recoil","kind":"one_shot","priority":"reaction","candidates":["recoil","reaction","stagger","hurt"]},"sit":{"format":"shadows2d.action/1","id":"sit","name":"Sit","kind":"hold","priority":"interaction","candidates":["sit","seat","seated_idle","seated"],"description":"Sit on the seat at the actor's position."},"smoke":{"format":"shadows2d.action/1","id":"smoke","name":"Smoke","kind":"loop","priority":"emote","candidates":["smoke"],"params":["prop"]},"stand_up":{"format":"shadows2d.action/1","id":"stand_up","name":"Stand up","kind":"one_shot","priority":"interaction","candidates":["stand_up","getup","rise"]},"support_ally":{"format":"shadows2d.action/1","id":"support_ally","name":"Support an ally","kind":"loop","priority":"interaction","participants":2,"paired":"evan_supports_alex","candidates":[]},"talk":{"format":"shadows2d.action/1","id":"talk","name":"Talk","kind":"loop","priority":"emote","candidates":["talk"],"interruptible":true},"use_item":{"format":"shadows2d.action/1","id":"use_item","name":"Use item","kind":"one_shot","priority":"interaction","candidates":["use_item","interact"],"params":["prop","target"]}};const PAIRED={"evan_alex_corridor_scene":{"format":"shadows2d.paired_action/1","id":"evan_alex_corridor_scene","name":"Evan and Alex — corridor scene poses","mode":"combined","participants":{"supporter":{"character":"evan","costume":"evan_default"},"supported":{"character":"alex","costume":"alex_hospital_gown"}},"combined":{"costume":"evan_alex_hospital_scene_pair","animations":{"idle":"pair_stand","point":"pair_point","look":"pair_look","reach":"pair_reach","sense":"pair_sense","shoulder":"pair_shoulder","guide":"pair_guide","alert":"pair_alert"},"represents":["supporter","supported"],"anchor_role":"supporter"},"restore":{"supported":{"offset":[-26,4],"face":"same"}},"loop":false,"availability":{"levels":["hospital_awakening"]}},"evan_alex_train_ride":{"format":"shadows2d.paired_action/1","id":"evan_alex_train_ride","name":"Evan and Alex share a Skyrail bench","mode":"combined","participants":{"evan":{"character":"evan"},"alex":{"character":"alex"}},"combined":{"costume":"evan_alex_train_pair","animations":{"idle":"idle","reclines":"alex_reclines","jokes":"alex_jokes","shows_phone":"alex_shows_phone","explains":"alex_explains","quiet":"quiet_ride","relaxed":"relaxed_pair"},"represents":["evan","alex"],"anchor_role":"evan"},"restore":{"alex":{"offset":[30,0],"face":"opposite"}},"loop":true,"availability":{"levels":["test_skyrail"]}},"evan_chuck_train_ride":{"format":"shadows2d.paired_action/1","id":"evan_chuck_train_ride","name":"Evan and Chuck share a Skyrail bench","mode":"combined","participants":{"evan":{"character":"evan"},"chuck":{"character":"chuck"}},"combined":{"costume":"evan_chuck_train_pair","animations":{"idle":"idle","hangover":"quiet_hangover","chuck_explains":"chuck_explains","headache":"evan_headache","responds":"evan_responds","withdraws":"evan_withdraws","silence":"shared_silence"},"represents":["evan","chuck"],"anchor_role":"evan"},"restore":{"chuck":{"offset":[30,0],"face":"opposite"}},"loop":true,"availability":{"levels":["level1_errand"]}},"evan_supports_alex":{"format":"shadows2d.paired_action/1","id":"evan_supports_alex","name":"Evan supports an incapacitated Alex","mode":"combined","participants":{"supporter":{"character":"evan","costume":"evan_default"},"supported":{"character":"alex","costume":"alex_hospital_gown"}},"combined":{"costume":"evan_alex_hospital_pair","animations":{"idle":"idle","walk":"walk"},"represents":["supporter","supported"],"anchor_role":"supporter"},"restore":{"supporter":{"offset":[0,0],"face":"same"},"supported":{"offset":[-26,4],"face":"same"}},"loop":true,"interruptible":true,"availability":{"levels":["hospital_awakening"]}},"sit_together":{"format":"shadows2d.paired_action/1","id":"sit_together","name":"Two characters sit side by side","mode":"tracks","participants":{"left":{"character":"evan","costume":"evan_vitals"},"right":{"character":"alex","costume":"alex_vitals"}},"tracks":{"left":{"action":"sit","offset":[0,0],"face":"same","draw":0},"right":{"action":"sit","offset":[34,0],"face":"opposite","draw":1}},"restore":{"right":{"offset":[34,0],"face":"opposite"}},"loop":true,"availability":{"levels":["level5_the_study"]}}};const ATTACH={"alex_skateboard":{"format":"shadows2d.attachment/1","id":"alex_skateboard","name":"Alex's skateboard","owner":"alex","anchor":"hand_r","mode":"baked","sprite":null},"evan_sketchpad":{"format":"shadows2d.attachment/1","id":"evan_sketchpad","name":"Evan's sketchpad","owner":"evan","anchor":"hand_l","sprite":{"kit":"haven_items_kit","frame":"hvi_evan_sketchpad_closed"},"draw":"front"},"haven_phone_held":{"format":"shadows2d.attachment/1","id":"haven_phone_held","name":"Phone (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_haven_phone_angled"},"draw":"front","scale":0.5},"ichor_vial_held":{"format":"shadows2d.attachment/1","id":"ichor_vial_held","name":"Ichor vial (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_ichor_vial_cork_full"},"draw":"front","scale":0.5},"messenger_bag":{"format":"shadows2d.attachment/1","id":"messenger_bag","name":"Messenger bag","anchor":"back","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_messenger_bag"},"draw":"behind","scale":0.5},"water_bottle_held":{"format":"shadows2d.attachment/1","id":"water_bottle_held","name":"Water bottle (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_water_bottle"},"draw":"front","scale":0.5}};
+const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
+CFX.onDiagnostic=d=>{try{console.info('[charfx] '+d.code+' '+JSON.stringify(d))}catch(e){}};
+// costume <- legacy field value (hero_sprite, hero_scene, hero_outfit, hero_seating, outfit)
+function cfxLegacy(field,v){if(!v)return null;for(const id in COSTUMES){const L=COSTUMES[id].legacy;if(L&&L[field]===v)return id}return null}
+// The hero's costume this frame: an explicit appearance wins, then the legacy room/level rules, then the default costume.
+function heroCostume(){const ov=S&&S.appearance&&S.appearance[HERO];if(ov&&COSTUMES[ov])return ov;
+  const leg=(room&&(cfxLegacy('hero_sprite',room.heroSprite)||cfxLegacy('hero_outfit',room.heroOutfit)))||null;if(leg&&COSTUMES[leg].character===HERO)return leg;
+  const o=heroLook().outfit;return CharFX.resolveCostume(CFX,HERO,{outfit:o})}
+// Runtime frame set of a costume: {SS (frames by name), ax, ay, key, kind}; requests lazy art; null until decoded.
+function cfxSheet(cid){const c=COSTUMES[cid],s=c&&c.sheet;if(!s)return null;const lz=(c.legacy||{}).lazy_sheet,L=lz&&LAZY_SHEETS[lz];
+  if(L)ensureSheet(lz);for(const m of s.merge||[])if(LAZY_SHEETS[m])ensureSheet(m);
+  if(s.kind==='hero'){const k=L&&L.into==='SPR'&&!L.merge?lz:s.atlas,SS=SPR[k];return SS&&SS.idle0?{SS,ax:AX,ay:AY,key:k,kind:'hero'}:null}
+  if(s.kind==='cast'&&LAZY_CASTS[s.atlas])ensureCast(s.atlas);
+  const k=L&&L.replaces?L.replaces:s.kind==='cast'?s.actor:s.atlas,SS=NSH[k],m=META[k];
+  return SS&&m&&Object.keys(SS).length?{SS,ax:m.ax,ay:m.ay,key:k,kind:s.kind}:null}
+function cfxPrefetch(ids){for(const id of [].concat(ids||[]))if(COSTUMES[id])cfxSheet(id)}
+// Explicit hero appearance: the costume's hero sheet once decoded; until then the previous sheet stays (no placeholder flash).
+function cfxHeroSheetKey(){const id=S&&S.appearance&&S.appearance[HERO];if(!id||!COSTUMES[id])return null;
+  if(COSTUMES[id].sheet.kind!=='hero'){CharFX.diag(CFX,{code:'costume_not_playable',severity:'warn',costume:id,character:HERO});return null}
+  const r=cfxSheet(id);if(r)return r.key;return p.sheetKey&&SPR[p.sheetKey]?.idle0?p.sheetKey:null}
+// NPC appearance: a character's explicit costume replaces the actor's sheet (npc / cast kinds), keeping the actor's id.
+function cfxNpcSheet(n){if(!S||!S.appearance)return null;const ch=n.actor&&CharFX.identityOf(CFX,n.actor),id=ch&&S.appearance[ch];
+  if(!id||!COSTUMES[id]||COSTUMES[id].sheet.kind==='hero')return null;const r=cfxSheet(id);return r&&r.key!==n.sheet?r.key:null}
+function cfxActor(ref){if(!ref||ref==='hero'||ref===HERO)return{hero:true,o:p,ch:HERO,key:'hero'};const n=(room.npcs||[]).find(q=>q.id===ref);
+  return n?{hero:false,o:n,ch:CharFX.identityOf(CFX,n.actor)||n.actor,key:n.id}:null}
+function cfxCostumeOf(a){return a.hero?heroCostume():(S.appearance&&S.appearance[a.ch])||CharFX.resolveCostume(CFX,a.ch,{actor:a.o.actor})}
+// Semantic action: resolve through character -> costume -> animation library; play on the actor's controller.
+function cfxAct(ref,action,v,owner){const a=cfxActor(ref);if(!a)return false;const cid=cfxCostumeOf(a);if(!cid)return false;
+  const r=CharFX.resolveAction(CFX,a.ch,cid,action,v||{});if(!r.ok)return false;const sh=cfxSheet(r.sourceCostume);if(!sh)return false;
+  const o=a.o,C=o.ctl||(o.ctl=CharFX.controller({on:(type,e)=>{if((type==='complete'||type==='end'||type==='interrupted')&&o.act&&o.act.state===e.state){cfxActEnd(o,a.key)}}}));
+  const res=C.request({state:action,anim:r.anim,priority:r.priority,once:r.once,hold:r.hold,interruptible:r.interruptible,owner:owner||null,duration:r.duration,data:{lock:a.hero&&r.lock}});
+  if(!res.accepted)return false;
+  o.act={state:action,costume:r.sourceCostume,anim:r.anim,sheet:sh,lock:a.hero&&r.lock,prop:r.prop,owner:owner||null,fx:r.fx};
+  if(r.facing&&r.facing!=='target')o.face=r.facing==='left'?-1:1;
+  if(r.facing==='target'&&r.target){const tg=cfxActor(r.target);if(tg)o.face=tg.o.x<o.x?-1:1}
+  if(r.expression)(S.expr||(S.expr={}))[a.ch]=r.expression;
+  if(r.prop&&ATTACH[r.prop]){const L=(S.attach||(S.attach={}))[a.key]||(S.attach[a.key]=[]);if(!L.includes(r.prop)){L.push(r.prop);o.act.tempProp=r.prop}}
+  if(a.hero){p.vx=p.vz=0;p.pose=null}return true}
+function cfxActEnd(o,key){const A=o.act;o.act=null;if(A&&A.tempProp&&S.attach&&S.attach[key])S.attach[key]=S.attach[key].filter(x=>x!==A.tempProp)}
+function cfxStop(ref,owner){const a=cfxActor(ref);if(a&&a.o.ctl){if(owner)a.o.ctl.release(owner);else a.o.ctl.interrupt('stop')}}
+function cfxBusy(ref){const a=cfxActor(ref);return !!(a&&a.o.act)}
+// Scene interruption / room change / reload: every action, hold, temporary prop and paired action ends; nobody stays locked.
+function cfxInterruptAll(reason){if(S&&S.pair)cfxEndPair(reason);if(p&&p.ctl)p.ctl.reset(reason);if(p&&p.act)cfxActEnd(p,'hero');
+  for(const k in ROOMS||{})for(const n of ROOMS[k].npcs||[]){if(n.ctl)n.ctl.reset(reason);if(n.act)cfxActEnd(n,n.id)}}
+function cfxReleaseOwner(owner){if(p&&p.ctl)p.ctl.release(owner);for(const n of room&&room.npcs||[])if(n.ctl)n.ctl.release(owner)}
+function cfxTick(dt){if(p&&p.ctl)p.ctl.update(dt);for(const n of room.npcs||[])if(n.ctl&&n.act)n.ctl.update(dt);if(S.pair)cfxPairTick(dt)}
+// Draw an actor's current semantic-action frame (unified metadata: variable timing, holds, mirror rules, attachments).
+function cfxDrawAct(o,key,X,Y,face){const A=o.act,f=A&&o.ctl&&o.ctl.frame();if(!f)return false;const im=A.sheet.SS[f.name];if(!im)return false;
+  const fl=face>0||A.anim.mirror==='never'?0:1;if(A.anim.shadow!==false){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,16,4,0,0,7);ctx.fill()}
+  cfxDrawAttachments(key,A.costume,A.anim,f.index,X,Y,face,'behind');
+  ctx.save();paintedActorLight(X,Y-30);ctx.drawImage(im[fl],Math.round(X-A.sheet.ax),Math.round(Y-A.sheet.ay));ctx.restore();
+  cfxDrawAttachments(key,A.costume,A.anim,f.index,X,Y,face,'front');return true}
+// Held objects at their anchors (logical px from the feet, right-facing); a missing anchor is a diagnostic, never a guess.
+function cfxDrawAttachments(key,cid,anim,idx,X,Y,face,layer){const L=S.attach&&S.attach[key];if(!L||!L.length||!cid)return;
+  for(const id of L){const q=CharFX.attachmentPose(CFX,{attachment:id,costume:cid,anim,frame:idx,face});if(!q.ok||q.hidden||!q.sprite||q.draw!==layer)continue;
+    const f=HF(q.sprite.frame);if(!f)continue;const s=q.scale||1,w=f.w*s,h=f.h*s;ctx.save();ctx.translate(Math.round(X+q.x),Math.round(Y+q.y));if(q.flip)ctx.scale(-1,1);if(q.rotate)ctx.rotate(q.rotate*Math.PI/180);
+    hBlitS(ctx,q.sprite.frame,-w/2,-h/2,s);ctx.restore()}}
+// Attachments on the legacy hero path: the frame name gives the animation and index.
+function cfxHeroAttachments(n,X,Y,face,layer){if(!S.attach||!S.attach.hero||!S.attach.hero.length)return;const m=/^(.*?[a-z_])(\d+)$/.exec(n),id=m?m[1].replace(/_$/,''):n,i=m?+m[2]:0,cid=heroCostume();
+  const r=cid&&CharFX.resolveAnimation(CFX,cid,id,{strict:true});cfxDrawAttachments('hero',cid,r&&r.ok?r.anim:null,i,X,Y,face,layer)}
+// ---- synchronized multi-character actions (paired). Combined sprites replace every represented participant (drawn once).
+function cfxPair(v){if(S.pair)cfxEndPair('replaced');const plan=CharFX.pairedPlan(CFX,v.id,v.actors||{},v.anim||null);if(!plan.ok)return false;
+  const P=PAIRED[v.id],anchorRole=(plan.combined&&plan.combined.anchor_role)||Object.keys(P.participants)[0],acts={};
+  for(const q of plan.participants){const a=cfxActor(q.actor);if(!a)return false;acts[q.role]=a}
+  const anchor=acts[anchorRole],sh=plan.combined&&cfxSheet(plan.combined.costume);if(plan.combined&&!sh)return false;
+  const wk=plan.combined&&(P.combined.animations||{}).walk,wr=wk&&CharFX.resolveAnimation(CFX,plan.combined.costume,wk,{strict:true});
+  S.pair={id:v.id,plan,acts,anchorRole,sheet:sh,t:0,owner:'pair:'+v.id,saved:{},walk:wr&&wr.ok?wr.anim:null};
+  for(const q of plan.participants){const a=acts[q.role];S.pair.saved[q.role]={x:a.o.x,z:a.o.z,face:a.o.face};
+    if(q.hidden&&q.role!==anchorRole)a.o.pairHidden=true;
+    if(!q.hidden){const r=CharFX.controller();a.o.ctl=a.o.ctl||r;a.o.ctl.request({state:'pair',anim:q.anim,priority:CharFX.PRIORITY.cinematic,once:!plan.loop,hold:!plan.loop,owner:S.pair.owner,data:{lock:a.hero}});
+      a.o.act={state:'pair',costume:q.costume,anim:q.anim,sheet:cfxSheet(q.costume),lock:a.hero,owner:S.pair.owner}}}
+  if(anchor.hero){p.vx=p.vz=0;p.pose=null}cfxPairTick(0);return true}
+function cfxPairTick(dt){const P=S.pair;P.t+=dt;const A=P.acts[P.anchorRole].o,pos=CharFX.pairedPositions(P.plan,{x:A.x,z:A.z,face:A.face});
+  for(const q of P.plan.participants){if(q.role===P.anchorRole)continue;const o=P.acts[q.role].o;o.x=pos[q.role].x;o.z=pos[q.role].z;if(!q.hidden)o.face=pos[q.role].face}
+  if(P.plan.duration!=null&&P.t>=P.plan.duration)cfxEndPair('complete')}
+function cfxEndPair(reason){const P=S.pair;if(!P)return;S.pair=null;const A=P.acts[P.anchorRole].o,pos=CharFX.pairedPositions(P.plan,{x:A.x,z:A.z,face:A.face},'restore');
+  for(const q of P.plan.participants){const a=P.acts[q.role],o=a.o;o.pairHidden=false;if(o.ctl)o.ctl.release(P.owner);if(o.act&&o.act.owner===P.owner)cfxActEnd(o,a.key);
+    if(q.role!==P.anchorRole){if(reason==='interrupt'&&P.saved[q.role])Object.assign(o,P.saved[q.role]);else if(pos[q.role]){o.x=pos[q.role].x;o.z=pos[q.role].z;o.face=pos[q.role].face}}}
+  if(P.acts[P.anchorRole].hero){p.kin=false}}
+function cfxDrawPair(X,Y,face){const P=S.pair,c=P&&P.plan.combined;if(!c||!P.sheet)return false;const A=P.acts[P.anchorRole].o,mv=P.walk&&Math.hypot(A.vx||0,A.vz||0)>20;
+  const f=CharFX.frameAt(mv?P.walk:c.anim,P.t*1000,!mv&&!P.plan.loop);const im=f&&P.sheet.SS[f.name];if(!im)return false;
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,24,5,0,0,7);ctx.fill();ctx.save();paintedActorLight(X,Y-30);ctx.drawImage(im[face>0||c.anim.mirror==='never'?0:1],Math.round(X-P.sheet.ax),Math.round(Y-P.sheet.ay));ctx.restore();return true}
+const cfxPairAnchorIs=o=>!!(S.pair&&S.pair.plan.combined&&S.pair.acts[S.pair.anchorRole].o===o);
+// Portraits: costume-aware (outfit prefixes, fallback policies, scene expression overrides); legacy rules otherwise.
+function cfxPortraitCostume(c){const ov=S&&S.appearance&&S.appearance[c];if(ov&&COSTUMES[ov])return ov;return c===HERO&&CFX.byChar[c]?heroCostume():null}
+// Saved appearance: explicit costumes and expressions (only when set, so older saves and baselines are unchanged).
+// Actions, holds, attachments and paired actions are scene state and are never saved (a reload restores control).
+function cfxSaved(){const o={};if(S&&S.appearance&&Object.keys(S.appearance).length)o.appearance={...S.appearance};if(S&&S.expr&&Object.keys(S.expr).length)o.expressions={...S.expr};return o}
+function cfxRestore(sv){S.appearance={};S.expr={};for(const ch in sv.appearance||{}){const id=sv.appearance[ch];if(COSTUMES[id]&&COSTUMES[id].character===ch)S.appearance[ch]=id}
+  for(const ch in sv.expressions||{})if(typeof sv.expressions[ch]==='string')S.expr[ch]=sv.expressions[ch];for(const ch in S.appearance)cfxPrefetch(S.appearance[ch])}
+// effects (content-format.md "Character framework effects")
+function cfxEffect(k,v){
+  if(k==='appearance'){const ch=v.character||(v.actor&&cfxActor(v.actor)?.ch)||HERO;S.appearance=S.appearance||{};if(v.costume&&COSTUMES[v.costume]&&COSTUMES[v.costume].character===ch){S.appearance[ch]=v.costume;cfxPrefetch(v.costume)}else if(!v.costume)delete S.appearance[ch];else CharFX.resolveCostume(CFX,ch,{costume:v.costume});return true}
+  if(k==='prefetch_appearance'){cfxPrefetch(v);return true}
+  if(k==='expression'){S.expr=S.expr||{};if(v.expression)S.expr[v.character]=v.expression;else delete S.expr[v.character];return true}
+  if(k==='action'){cfxAct(v.actor||'hero',v.action,v,v.owner||null);return true}
+  if(k==='stop_action'){cfxStop(v.actor||v||'hero');return true}
+  if(k==='attach'){const a=cfxActor(v.actor||'hero');if(a&&ATTACH[v.attachment]){const L=(S.attach||(S.attach={}))[a.key]||(S.attach[a.key]=[]);if(!L.includes(v.attachment))L.push(v.attachment)}return true}
+  if(k==='detach'){const a=cfxActor(v.actor||'hero');if(a&&S.attach&&S.attach[a.key])S.attach[a.key]=v.attachment?S.attach[a.key].filter(x=>x!==v.attachment):[];return true}
+  if(k==='paired_action'){cfxPair(v);return true}
+  if(k==='end_paired_action'){cfxEndPair('complete');return true}
+  return false}
 // ---------- stats (formulas: design/rules/stats.md; values: content/characters, growth: content/rules) ----------
 const ATTR={strength:'str',agility:'agi',vigor:'vig',dexterity:'dex',resilience:'res'};
 // stat(L) = base + grade_growth*(L-1) + investment; fractional internally (display rounding TBD)
@@ -424,7 +900,7 @@ function buildLevel(L,opt){const rooms={};
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:!!n.booth_prop||code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
         idleAnim:n.idle_anim,dance:!!n.dance,shade:!!n.shade,ambientSmoke:!!n.ambient_smoke,lines:n.idle_lines||n.barks||['...']}));
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
-      {const o=R.npcs[R.npcs.length-1];o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
+      {const o=R.npcs[R.npcs.length-1];o.actor=n.character||null;o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
     R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.heroSeating=r.hero_seating||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);R.fog=roomFog(r);
     rooms[r.id]=R}
@@ -493,7 +969,8 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='end_level'){S.finishAfter=1;if(typeof v==='string')S.nextLevel=v}
   else if(k==='todo'){if(/complete level|finish level/i.test(v))S.finishAfter=1;else console.info('[todo]',v)}
   else if(k==='script'){S.run={q:v.map(x=>x),cur:null,t:0,ax:0,az:0}}
-  else if(k==='cinematic')startCine(v);   // design/rules/cinematics.md      // scripted beat: control off until the last step
+  else if(k==='cinematic')startCine(v);
+  else if(cfxEffect(k,v)){}   // character framework effects: appearance, action, attach, expression, paired_action ... (charfx)   // design/rules/cinematics.md      // scripted beat: control off until the last step
   else if(k==='npc_anim'){const n=(room.npcs||[]).find(q=>q.id===v.id);if(n){n.anim=v.anim;n.animT=t}}
   else if(k==='hero_place'){p.x=jx(v.x);p.z=jz(v.y);p.y=0;p.vx=p.vz=p.vy=0;if(v.face)p.face=v.face==='left'?-1:1;if('pose' in v)p.pose=v.pose?{n:v.pose,t:0}:null}   // instant staging inside a conversation (scripts wait for dialogue)
   else if(k==='phone'){S.phone=v?{...v,t0:t}:null}   // runtime phone UI over a close-up plate (haven_phone_ui; text is never baked)
@@ -536,7 +1013,7 @@ function skateHit(c,b){const v=Math.abs(p.vx),sg=Math.sign(p.vx)||p.face;p.vx=0;
 // Player input is ignored while a script runs; it is never saved, so a reload always returns control.
 function updScript(dt){const Q=S.run;Q.t+=dt;
   while(S.run===Q){
-    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
+    if(!Q.cur){if(!Q.q.length){S.run=null;camShot=null;if(p.pose&&p.pose.hold)p.pose=null;p.kin=false;p.hidden=false;cfxReleaseOwner('script');break}Q.cur=Q.q.shift();Q.t=0;Q.started=false}
     const st=Q.cur,[k,v]=Object.entries(st)[0];
     if(k==='camera_reveal'){if(!scriptCameraReveal(Q,v))break}
     else if(k==='wait'){if(Q.t<v)break}
@@ -553,6 +1030,8 @@ function updScript(dt){const Q=S.run;Q.t+=dt;
     else if(k==='hide_below'){if(!v)p.hideBelow=null;else{const P=room.props.find(q=>q.id===v.prop);p.hideBelow=P?{z:P.zf,h:v.h*K}:null}}
     else if(k==='coast_stop'){Q.ax=Q.az=0;const br=(v.brake||0)*K*dt;if(br){const sp_=Math.hypot(p.vx,p.vz),f=sp_>br?(sp_-br)/sp_:0;p.vx*=f;p.vz*=f}if(Math.hypot(p.vx,p.vz)>6&&Q.t<(v.max||5))break;p.vx=p.vz=0}
     else if(k==='say'){if(!Q.started){Q.started=true;talkTree('dlg_'+v);break}if(dlg.length)break}
+    else if(k==='action'){const r=v.actor||'hero';if(!Q.started){Q.started=true;Q.ok=cfxAct(r,v.action,v,'script')}if(v.wait&&Q.ok&&cfxBusy(r))break}   // semantic action (charfx); wait: until it completes
+    else if(k==='paired_action'){if(!Q.started){Q.started=true;cfxPair(v)}if(v.wait&&S.pair&&S.pair.id===v.id)break}
     else if(k==='bark'){if(!Q.started){Q.started=true;queueBark(v.speaker,v.text);break}if(bcur||bq.length)break}
     else runEffects([st]);
     Q.cur=null;Q.t=0;Q.started=false}}
@@ -1474,7 +1953,7 @@ function reset(carry){
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
   STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
-  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen}}
+  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen};cfxRestore(carry)}
   S.roster=LV.roster||'main';S.rosters=JSON.parse(JSON.stringify((carry&&carry.rosters)||{}));
   if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
     const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
@@ -1488,7 +1967,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -2181,7 +2660,7 @@ function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap
 const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...cfxSaved(),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -2209,6 +2688,7 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
   reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
+  cfxRestore(sv);
   let cp=sv.cp;
   if(LEVEL==='study'&&cp&&ROOMS[cp.room]?.painting&&cp.layout!=='painted'){
     // Old Study checkpoints used the kit layout. Resume at the aligned room entrance with the saved flags.
@@ -2592,7 +3072,7 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
-  updMotion(dt);updPerception(dt);updPropMoves(dt);
+  updMotion(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);
   if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;dlgInput();pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
@@ -2600,6 +3080,7 @@ function step(dt){
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
+  if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);
   const L=+!!keys.left,R=+!!keys.right,U=+!!keys.up,Dn=+!!keys.down;
   if(pressed.use)use();
@@ -2863,7 +3344,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
   ctx.fillStyle='#2a1c14';ctx.fillRect(q.x-3,FT,3,D);ctx.fillRect(q.x+q.w,FT,3,D)}}
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
-function heroSpriteKey(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
+function heroSpriteKey(){const ck=cfxHeroSheetKey();if(ck)return ck;return p.sheetKey=heroSpriteKeyLegacy()}   // explicit costume (charfx) first
+function heroSpriteKeyLegacy(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
   {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&!room.painting.lighting&&room.lightCfg;
@@ -2904,7 +3386,9 @@ const noMirror=(sheet,n)=>((META[sheet]||{}).no_mirror||[]).includes(n)||(HERO==
 function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=frameCount(SS,P.n),A=META[sheet]||{},B=META.alex_scenes||{};
   const fp=(A.fps||{})[P.n]||(B.fps||{})[P.n]||7,hold=P.once||(A.hold_last||[]).includes(P.n)||(B.hold_last||[]).includes(P.n),i=Math.floor(P.t*fp);
   return P.n+(hold?Math.min(i,c-1):i%c)}
-function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
+function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)return;
+  if(cfxPairAnchorIs(p)&&cfxDrawPair(p.x,sy(p.z,p.y),p.face))return;if(p.act&&cfxDrawAct(p,'hero',p.x,sy(p.z,p.y),p.face))return;   // paired / semantic actions (charfx)
+  const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
   const SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {let HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];
    if(p.pose&&!fr&&META[HERO+'_scene_b']?.anims?.[p.pose.n]){HK=HERO+'_scene_b';HS=META[HK];fr=HS.anims[p.pose.n]}   // second scene cast (Study cinematics 2026-12-05: interview, lounge, vitals)   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
@@ -2939,7 +3423,9 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero)return;const sheet=
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;if(p.tp)ctx.globalAlpha=.15;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
-  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder')ctx.filter='grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1}
+  cfxHeroAttachments(n,FX,FY,p.face,'behind');
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder')ctx.filter='grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();cfxHeroAttachments(n,FX,FY,p.face,'front');if(p.hideBelow)ctx.restore();ctx.globalAlpha=1;
+  if(!SS[n]&&!(HERO==='evan'&&EVX[n])&&!lie){const cid=heroCostume();if(cid)CharFX.diag(CFX,{code:'missing_animation',severity:'warn',costume:cid,character:HERO,anim:n.replace(/\d+$/,''),frame:n})}}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}
   if(talking&&A.anims[mode+'_talk'])mode=mode+'_talk';else if(talking&&mode==='idle')mode='talk';if(n.walking&&A.anims[n.walkAnim||'walk'])mode=n.walkAnim||'walk';
@@ -2947,7 +3433,8 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
   const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(A.restart_on_change?n.modeT:(n.animT||0)))*fps+(A.restart_on_change&&!once?(n.x*.013)%fr.length:0));
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
-function drawNpc(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
+function drawNpc(n){const ov=cfxNpcSheet(n);if(!ov)return drawNpcScaled(n);const sv=n.sheet;n.sheet=ov;try{return drawNpcScaled(n)}finally{n.sheet=sv}}   // charfx appearance
+function drawNpcScaled(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
   ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
   try{return drawNpcUnscaled(n)}finally{ctx.restore()}}
 // Full seated poses share one booth anchor. Only the table crosses in front of Chuck;
@@ -2968,6 +3455,7 @@ function drawChuckInBooth(n,talking,pose){
   return true;
 }
 function drawNpcUnscaled(n){
+  if(n.pairHidden)return;if(cfxPairAnchorIs(n)&&cfxDrawPair(n.x,sy(n.z,n.y||0),n.face))return;if(n.act&&cfxDrawAct(n,n.id,n.x,sy(n.z,n.y||0),n.face))return;   // charfx
   const ca=cineFor(n.id),cf=ca&&ca.pose&&cinePoseFrame(ca);
   if(n.boothProp&&drawChuckInBooth(n,!!(dlg.length&&dlg[0].who===n.name),cf&&cf.P.booth?cf.img:null))return;
   if(cf&&drawCineActor(ca,n.x,sy(n.z,n.y||0),n.face))return;
@@ -3284,6 +3772,7 @@ let PORTNAME=null;
 function portraitFor(d){if(!d||(S.cine&&!S.cine.portraits)||!PORT.chars)return null;let c=d.pc;
   if(c===undefined){if(d.who&&d.who===heroName())c=HERO;else{if(!PORTNAME){PORTNAME={};const seen={};for(const id in CHARS){const n=CHARS[id].name;if(!n)continue;seen[n]=(seen[n]||0)+1;PORTNAME[n]=id}for(const n in seen)if(seen[n]>1)delete PORTNAME[n]}c=PORTNAME[d.who]}}   // engine-authored lines: unambiguous names only
   const set=c&&PORT.chars[c];if(!set)return null;
+  {const cid=cfxPortraitCostume(c);if(cid){const r=CharFX.resolvePortrait(CFX,c,cid,d.pe||(S.expr&&S.expr[c])||null);return r?r.entry:null}}   // costume-aware (charfx)
   {const o=c===HERO&&heroLook().outfit;if(o){const v=set[o+'_'+(d.pe||'neutral')];if(v)return v}}   // outfit portraits (e.g. Alex tank_top_*) while that outfit is worn
   if(d.pe&&set[d.pe])return set[d.pe];
   return set.neutral&&!set.neutral.explicit?set.neutral:null}
@@ -3384,7 +3873,7 @@ let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;p
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
-  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO};
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)

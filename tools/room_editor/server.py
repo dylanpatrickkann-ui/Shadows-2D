@@ -36,6 +36,67 @@ PREFAB_FORMAT = 'shadows2d.prefab/1'
 WRITE_LOCK = threading.Lock()   # one write at a time (the server is threaded so thumbnails never block a save)
 
 
+
+# ---------------------------------------------------------------- Animation Workbench data (read-only)
+_CFX_CACHE = {}
+
+
+def _cfx_sig():
+    files = [ROOT / 'art/atlases/prototype/atlas_meta.json', ROOT / 'art/atlases/prototype/portraits.json', ROOT / 'engine/shared/charfx.js']
+    for sub in ('costumes', 'actions', 'paired_actions', 'attachments', 'levels'):
+        files += sorted((ROOT / 'content' / sub).rglob('*.json'))
+    return tuple((str(f), f.stat().st_mtime_ns) for f in files if f.exists())
+
+
+def charfx_library():
+    """Everything the workbench needs to run the engine's resolver (engine/shared/charfx.js) on the real masters:
+    costumes, semantic/paired actions, attachments, the atlas metas they use (+ image URLs), portraits, item-kit frames."""
+    sig = _cfx_sig()
+    if _CFX_CACHE.get('lib', (None,))[0] == sig:
+        return _CFX_CACHE['lib'][1]
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import charfx
+    L = charfx.Library()
+    meta = {}
+    for c in L.COSTUMES.values():
+        s = c.get('sheet') or {}
+        for k in [s.get('atlas')] + list(s.get('merge') or []):
+            if k in L.META:
+                meta[k] = L.META[k]
+    kits = {}
+    for a in L.ATTACH.values():
+        sp = a.get('sprite') or {}
+        kp = ROOT / 'art/atlases/prototype' / f"{sp.get('kit')}.json"
+        if sp and kp.exists():
+            K = json.loads(kp.read_text(encoding='utf-8'))
+            f = (K.get('frames') or {}).get(sp.get('frame'))
+            if f:   # shadows2d.kit_atlas/1: x, y in atlas px; w, h logical px; res = atlas px per logical px
+                kits[sp['frame']] = {**f, 'src': '/repo/art/atlases/prototype/' + K['atlas'] if K.get('atlas') else None}
+    urls = {k: '/repo/art/atlases/prototype/' + m['src'] for k, m in meta.items() if m.get('src')}
+    for k, m in meta.items():
+        il = m.get('illustrated')
+        if il and il.get('src'):
+            urls[k + '#illustrated'] = '/repo/art/atlases/prototype/' + il['src']
+    port = L.PORT or {}
+    out = {'format': 'shadows2d.charfx_workbench/1', 'META': meta, 'COSTUMES': L.COSTUMES, 'ACTIONS': L.ACTIONS, 'PAIRED': L.PAIRED,
+           'ATTACH': L.ATTACH, 'PORT': port, 'urls': urls, 'portrait_url': '/repo/art/atlases/prototype/' + port.get('src', 'portraits_atlas.png'),
+           'kit_frames': kits}
+    _CFX_CACHE['lib'] = (sig, out)
+    return out
+
+
+def charfx_coverage():
+    sig = _cfx_sig()
+    if _CFX_CACHE.get('cov', (None,))[0] == sig:
+        return _CFX_CACHE['cov'][1]
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import charfx
+    rep = charfx.coverage()
+    rep['art_needed'] = charfx.art_needed(rep)
+    rep = json.loads(json.dumps(rep, default=sorted))
+    _CFX_CACHE['cov'] = (sig, rep)
+    return rep
+
 class Conflict(Exception):
     """The file on disk is not the revision the edit was based on."""
 
@@ -584,6 +645,12 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(A.thumb_portrait(q['char'], q['expr'], q.get('s', 96)), mime='image/webp')
                 if path == '/api/thumb_plate':
                     return self.send(A.thumb_plate(q['path'], q.get('s', 160)), mime='image/webp')
+            if path == '/shared/charfx.js':   # the engine's own character runtime (Animation Workbench)
+                return self.send((ROOT / 'engine/shared/charfx.js').read_bytes(), mime='text/javascript')
+            if path == '/api/charfx/library':
+                return self.send(charfx_library())
+            if path == '/api/charfx/coverage':
+                return self.send(charfx_coverage())
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):

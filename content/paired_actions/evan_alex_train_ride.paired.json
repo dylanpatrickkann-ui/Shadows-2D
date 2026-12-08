@@ -1,0 +1,46 @@
+{
+ "format": "shadows2d.paired_action/1",
+ "id": "evan_alex_train_ride",
+ "name": "Evan and Alex share a Skyrail bench",
+ "mode": "combined",
+ "participants": {
+  "evan": {
+   "character": "evan"
+  },
+  "alex": {
+   "character": "alex"
+  }
+ },
+ "combined": {
+  "costume": "evan_alex_train_pair",
+  "animations": {
+   "idle": "idle",
+   "reclines": "alex_reclines",
+   "jokes": "alex_jokes",
+   "shows_phone": "alex_shows_phone",
+   "explains": "alex_explains",
+   "quiet": "quiet_ride",
+   "relaxed": "relaxed_pair"
+  },
+  "represents": [
+   "evan",
+   "alex"
+  ],
+  "anchor_role": "evan"
+ },
+ "restore": {
+  "alex": {
+   "offset": [
+    30,
+    0
+   ],
+   "face": "opposite"
+  }
+ },
+ "loop": true,
+ "availability": {
+  "levels": [
+   "test_skyrail"
+  ]
+ }
+}

@@ -157,7 +157,12 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
-`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`
+`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
+`appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
+`end_paired_action`
+
+- Character framework effects (`appearance` ... `end_paired_action`) and the script steps `action` / `paired_action`:
+  see "Character framework (2026-12-08)" below and `design/rules/character-appearance.md`.
 
 - `unlock_exit` is part of the v1 format but the prototype does not run it yet (no handler in `runEffects`); gate exits
   with `locked_if` instead.
@@ -288,3 +293,19 @@ Full format and authoring example: `design/rules/cinematics.md`.
   actions without approved art are carried over into the new atlas at the same logical anchor (see the build report).
 - Actor eye glow (`intrusion` kind `eye_glow` on an NPC): without an explicit `dy`, the glow sits on the actor atlas's `eye`
   point (`[dx, height, two_eyed]`, logical px from the feet, facing right). Xeras has one visible eye (`two_eyed` 0).
+
+## Character framework (2026-12-08; all optional, absent = old behaviour)
+Rules, formats and the effect reference: `design/rules/character-appearance.md`. Masters: `content/costumes/*.costume.json`,
+`content/actions/*.action.json` (semantic actions), `content/paired_actions/*.paired.json`,
+`content/attachments/*.attachment.json`. Validation: `tools/charfx.py check` (run by `validate.py`).
+- `{"appearance": {"character", "costume"}}` (`costume: null` clears) — the character keeps its gameplay identity; saved.
+- `{"prefetch_appearance": "<costume>" | [...]}` — decode a costume's art before a scripted change (no placeholder flash).
+- `{"expression": {"character", "expression"}}` (`null` clears) — default portrait expression until cleared; saved.
+- `{"action": {"actor": "hero" | <npc id>, "action", "facing", "target", "prop", "duration", "expression", "complete"}}`
+  and `{"stop_action": {"actor"}}`. Script step `{"action": {..., "wait": true}}` waits until it completes.
+- `{"attach": {"actor", "attachment"}}`, `{"detach": {"actor", "attachment"?}}` — held objects at costume anchors.
+- `{"paired_action": {"id", "actors": {<role>: "hero" | <npc id>}, "anim"}}`, `{"end_paired_action": true}`; script step
+  `{"paired_action": {..., "wait": true}}`.
+- Legacy fields keep working and map to costumes: level `player.appearance` outfits, room `hero_sprite`, `hero_scene`,
+  `hero_outfit`, `hero_seating`, NPC `character` actor ids (`legacy` block of each costume).
+

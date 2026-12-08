@@ -1,0 +1,46 @@
+{
+ "format": "shadows2d.paired_action/1",
+ "id": "evan_chuck_train_ride",
+ "name": "Evan and Chuck share a Skyrail bench",
+ "mode": "combined",
+ "participants": {
+  "evan": {
+   "character": "evan"
+  },
+  "chuck": {
+   "character": "chuck"
+  }
+ },
+ "combined": {
+  "costume": "evan_chuck_train_pair",
+  "animations": {
+   "idle": "idle",
+   "hangover": "quiet_hangover",
+   "chuck_explains": "chuck_explains",
+   "headache": "evan_headache",
+   "responds": "evan_responds",
+   "withdraws": "evan_withdraws",
+   "silence": "shared_silence"
+  },
+  "represents": [
+   "evan",
+   "chuck"
+  ],
+  "anchor_role": "evan"
+ },
+ "restore": {
+  "chuck": {
+   "offset": [
+    30,
+    0
+   ],
+   "face": "opposite"
+  }
+ },
+ "loop": true,
+ "availability": {
+  "levels": [
+   "level1_errand"
+  ]
+ }
+}

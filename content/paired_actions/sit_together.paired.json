@@ -1,0 +1,52 @@
+{
+ "format": "shadows2d.paired_action/1",
+ "id": "sit_together",
+ "name": "Two characters sit side by side",
+ "mode": "tracks",
+ "participants": {
+  "left": {
+   "character": "evan",
+   "costume": "evan_vitals"
+  },
+  "right": {
+   "character": "alex",
+   "costume": "alex_vitals"
+  }
+ },
+ "tracks": {
+  "left": {
+   "action": "sit",
+   "offset": [
+    0,
+    0
+   ],
+   "face": "same",
+   "draw": 0
+  },
+  "right": {
+   "action": "sit",
+   "offset": [
+    34,
+    0
+   ],
+   "face": "opposite",
+   "draw": 1
+  }
+ },
+ "restore": {
+  "right": {
+   "offset": [
+    34,
+    0
+   ],
+   "face": "opposite"
+  }
+ },
+ "loop": true,
+ "availability": {
+  "levels": [
+   "level5_the_study"
+  ]
+ },
+ "_notes": "Character-specific tracks on one clock: each participant plays its own costume's 'sit'."
+}

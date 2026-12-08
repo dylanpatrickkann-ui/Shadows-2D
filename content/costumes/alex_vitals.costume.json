@@ -1,0 +1,48 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "alex_vitals",
+ "character": "alex",
+ "name": "Alex — Study vitals check (seated)",
+ "role": "scene",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "study_hero_scene_cast",
+  "actor": "alex_scene_b"
+ },
+ "legacy": {
+  "actors": [
+   "alex_scene_b"
+  ]
+ },
+ "poses": [
+  "seated"
+ ],
+ "fallback": {
+  "missing_animation": "idle",
+  "_notes": "Seated cast: idle is the 'neutral' seated pose (substitute)."
+ },
+ "substitute": {
+  "idle": "neutral",
+  "sit": "vitals_seat"
+ },
+ "portraits": {
+  "set": "alex",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "sit": "vitals_seat",
+  "look_away": "look_away"
+ },
+ "availability": {
+  "levels": [
+   "level5_the_study"
+  ]
+ },
+ "art": {
+  "status": "integrated 2026-12-05",
+  "atlas_meta": [
+   "study_hero_scene_cast.alex_scene_b"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

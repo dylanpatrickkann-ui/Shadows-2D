@@ -51,7 +51,8 @@ them; every one takes `--json`. Details: `design/infrastructure/production_pipel
 ./shadows handoff validate FILE     # AI handoff / completion manifests (design/infrastructure/handoffs.md)
 ./shadows review                    # consolidated development report (build/reports/dev_report.md)
 ./shadows audit storage             # read-only storage audit;  ./shadows clean  lists reproducible artifacts (dry run)
-./shadows studio                    # room editor
+./shadows studio                    # room editor (Animation Workbench tab: costumes, animations, portraits, paired actions)
+./shadows characters report         # costume / animation / portrait coverage and art still needed (build/reports/character_coverage.md)
 ```
 The standalone scripts still work:
 ```

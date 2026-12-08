@@ -1,0 +1,60 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "alex_study_seated",
+ "character": "alex",
+ "name": "Alex — hoodie, Study seated poses",
+ "role": "scene",
+ "sheet": {
+  "kind": "npc",
+  "atlas": "alex_study_illustrated"
+ },
+ "legacy": {
+  "actors": [
+   "alex_study"
+  ],
+  "lazy_sheet": "alex_study_illustrated"
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "poses": [
+  "standing",
+  "seated",
+  "slumped",
+  "floor"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "alex",
+  "fallback": "character_default",
+  "_notes": "Same hoodie as alex_hoodie: the default portraits match."
+ },
+ "actions": {
+  "sit": "seat",
+  "drink": "vial_drink",
+  "inspect": "vial_inspect",
+  "laugh": "snicker",
+  "collapse": "slump"
+ },
+ "availability": {
+  "levels": [
+   "level5_the_study"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/alex_illustrated.json",
+  "atlas_meta": [
+   "alex_study_illustrated",
+   "level5_cast.alex_study"
+  ],
+  "visual_debt": "Level 5 Alex seated/collapse accepted for Alpha (character-art-lifecycle.md §8).",
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "Same clothing as alex_hoodie, but a different sheet kind and logical cell (160 px): no inheritance in either direction."
+}

@@ -1,0 +1,36 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "chuck_diner",
+ "character": "chuck",
+ "name": "Chuck — diner booth (seated)",
+ "role": "scene",
+ "sheet": {
+  "kind": "npc",
+  "atlas": "chuck_diner"
+ },
+ "poses": [
+  "seated"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "actions": {
+  "talk": "talk",
+  "sit": "idle"
+ },
+ "availability": {
+  "levels": [
+   "level2_breakfast",
+   "level1_errand"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/chuck_diner_sheet.json",
+  "atlas_meta": [
+   "chuck_diner"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "Cinematic diner_booth_plate still needs plate_slide (art_needed in the cinematic)."
+}

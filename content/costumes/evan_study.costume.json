@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_study",
+ "character": "evan",
+ "name": "Evan — Study participant (seated)",
+ "role": "scene",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "level5_cast",
+  "actor": "evan_scene"
+ },
+ "legacy": {
+  "hero_scene": "evan_scene"
+ },
+ "poses": [
+  "seated",
+  "falling",
+  "floor"
+ ],
+ "substitute": {
+  "idle": "study_seat"
+ },
+ "fallback": {
+  "missing_animation": "hold"
+ },
+ "portraits": {
+  "set": "evan",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "sit": "study_seat",
+  "drink": "study_drink",
+  "collapse": "study_fall",
+  "injured_idle": "study_weak"
+ },
+ "availability": {
+  "levels": [
+   "level5_the_study"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "atlas_meta": [
+   "level5_cast.evan_scene"
+  ],
+  "visual_debt": "Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8).",
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

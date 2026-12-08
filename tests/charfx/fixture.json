@@ -1,0 +1,454 @@
+{
+ "_notes": "Synthetic character data for the framework conformance suite (tests/charfx/vectors.json). Not game content. 'tchar' wears a default costume, a captivity costume (no inheritance: must never borrow default art) and a formal costume (explicit, verified inheritance of one animation). 'tcast_missing' and 'tdance' are deliberately missing animations.",
+ "META": {
+  "hero_a": {
+   "src": "none.png",
+   "cell": 448,
+   "ax": 224,
+   "ay": 432,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "talk0",
+    "cast0",
+    "cast1",
+    "cast2",
+    "jab1_0",
+    "jab1_1"
+   ],
+   "fps": {
+    "walk": 8
+   }
+  },
+  "hero_a_captive": {
+   "src": "none.png",
+   "cell": 448,
+   "ax": 224,
+   "ay": 432,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "sit0"
+   ],
+   "hold_last": [
+    "sit"
+   ]
+  },
+  "hero_a_formal": {
+   "src": "none.png",
+   "cell": 448,
+   "ax": 224,
+   "ay": 432,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "talk0"
+   ]
+  },
+  "npc_big": {
+   "src": "none.png",
+   "cell": 640,
+   "ax": 320,
+   "ay": 600,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "a",
+    "b",
+    "c"
+   ],
+   "anims": {
+    "idle": [
+     "a"
+    ],
+    "cast": [
+     "b",
+     "c"
+    ]
+   },
+   "fps": {
+    "cast": 2
+   }
+  },
+  "pair_sheet": {
+   "src": "none.png",
+   "cell": 448,
+   "ax": 224,
+   "ay": 432,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "p_idle0",
+    "p_walk0",
+    "p_walk1"
+   ],
+   "anims": {
+    "idle": [
+     "p_idle0"
+    ],
+    "walk": [
+     "p_walk0",
+     "p_walk1"
+    ]
+   },
+   "fps": {
+    "idle": 1,
+    "walk": 6
+   }
+  },
+  "cast_sheet": {
+   "src": "none.png",
+   "cell": 448,
+   "ax": 224,
+   "ay": 432,
+   "res": 4,
+   "cols": 8,
+   "names": [
+    "o0",
+    "o1",
+    "s0"
+   ],
+   "chars": {
+    "other_actor": {
+     "anims": {
+      "idle": [
+       "o0",
+       "o1"
+      ],
+      "sit": [
+       "s0"
+      ]
+     },
+     "fps": {
+      "idle": 2
+     },
+     "hold_last": [
+      "sit"
+     ]
+    }
+   }
+  }
+ },
+ "COSTUMES": {
+  "tchar_default": {
+   "id": "tchar_default",
+   "character": "tchar",
+   "default": true,
+   "role": "playable",
+   "sheet": {
+    "kind": "hero",
+    "atlas": "hero_a"
+   },
+   "legacy": {
+    "outfit": "street",
+    "actors": [
+     "tchar_npc"
+    ]
+   },
+   "anchors": {
+    "feet": [
+     0,
+     0
+    ],
+    "hand_r": [
+     10,
+     -40
+    ]
+   },
+   "held_objects": [
+    "tprop"
+   ],
+   "animations": {
+    "cast": {
+     "frames": [
+      {
+       "f": "cast0",
+       "anchors": {
+        "hand_r": [
+         12,
+         -42
+        ]
+       }
+      },
+      "cast1",
+      "cast2"
+     ],
+     "durations": [
+      100,
+      200,
+      300
+     ],
+     "markers": {
+      "release": 2
+     },
+     "priority": "cast"
+    },
+    "walk": {
+     "attachments": {
+      "hide": [
+       "*"
+      ]
+     }
+    }
+   },
+   "actions": {
+    "tcast": "cast"
+   },
+   "portraits": {
+    "fallback": "character_default"
+   }
+  },
+  "tchar_captive": {
+   "id": "tchar_captive",
+   "character": "tchar",
+   "role": "playable",
+   "sheet": {
+    "kind": "hero",
+    "atlas": "hero_a_captive"
+   },
+   "legacy": {
+    "outfit": "captive"
+   },
+   "substitute": {
+    "talk": "idle"
+   },
+   "fallback": {
+    "missing_animation": "idle"
+   },
+   "portraits": {
+    "fallback": "none"
+   },
+   "animations": {
+    "sit": {
+     "markers": {
+      "down": 0
+     }
+    }
+   }
+  },
+  "tchar_formal": {
+   "id": "tchar_formal",
+   "character": "tchar",
+   "role": "playable",
+   "sheet": {
+    "kind": "hero",
+    "atlas": "hero_a_formal"
+   },
+   "inherits": [
+    {
+     "from": "tchar_default",
+     "animations": [
+      "cast"
+     ],
+     "reason": "test: same silhouette at the shoulders"
+    }
+   ],
+   "fallback": {
+    "missing_animation": "hold"
+   },
+   "held_objects": [
+    "tprop"
+   ],
+   "portraits": {
+    "prefix": "formal_",
+    "fallback": "character_default"
+   }
+  },
+  "tchar_big": {
+   "id": "tchar_big",
+   "character": "tchar",
+   "role": "scene",
+   "sheet": {
+    "kind": "npc",
+    "atlas": "npc_big"
+   },
+   "fallback": {
+    "missing_animation": "none"
+   }
+  },
+  "other_default": {
+   "id": "other_default",
+   "character": "other",
+   "default": true,
+   "role": "npc",
+   "sheet": {
+    "kind": "cast",
+    "atlas": "cast_sheet",
+    "actor": "other_actor"
+   },
+   "legacy": {
+    "actors": [
+     "other_actor"
+    ]
+   }
+  },
+  "tchar_other_pair": {
+   "id": "tchar_other_pair",
+   "character": "tchar",
+   "role": "combined",
+   "represents": [
+    "tchar",
+    "other"
+   ],
+   "sheet": {
+    "kind": "hero",
+    "atlas": "pair_sheet"
+   }
+  }
+ },
+ "ACTIONS": {
+  "tsit": {
+   "id": "tsit",
+   "kind": "hold",
+   "priority": "interaction",
+   "candidates": [
+    "sit",
+    "seat"
+   ]
+  },
+  "tcast": {
+   "id": "tcast",
+   "kind": "one_shot",
+   "priority": "cast",
+   "candidates": [
+    "cast"
+   ]
+  },
+  "tdance": {
+   "id": "tdance",
+   "kind": "loop",
+   "priority": "emote",
+   "candidates": [
+    "dance"
+   ]
+  }
+ },
+ "PAIRED": {
+  "tsupport": {
+   "id": "tsupport",
+   "mode": "combined",
+   "participants": {
+    "supporter": {
+     "character": "tchar",
+     "costume": "tchar_default"
+    },
+    "supported": {
+     "character": "other"
+    }
+   },
+   "combined": {
+    "costume": "tchar_other_pair",
+    "animations": {
+     "idle": "idle",
+     "walk": "walk"
+    },
+    "represents": [
+     "supporter",
+     "supported"
+    ],
+    "anchor_role": "supporter"
+   },
+   "restore": {
+    "supported": {
+     "offset": [
+      -20,
+      4
+     ],
+     "face": "same"
+    }
+   }
+  },
+  "tsit_together": {
+   "id": "tsit_together",
+   "mode": "tracks",
+   "participants": {
+    "a": {
+     "character": "tchar",
+     "costume": "tchar_captive"
+    },
+    "b": {
+     "character": "other"
+    }
+   },
+   "tracks": {
+    "a": {
+     "action": "tsit",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    "b": {
+     "action": "tsit",
+     "offset": [
+      30,
+      0
+     ],
+     "face": "opposite",
+     "draw": 1
+    }
+   },
+   "restore": {
+    "b": {
+     "offset": [
+      30,
+      0
+     ],
+     "face": "opposite"
+    }
+   }
+  }
+ },
+ "ATTACH": {
+  "tprop": {
+   "id": "tprop",
+   "anchor": "hand_r",
+   "offset": [
+    1,
+    2
+   ],
+   "sprite": {
+    "kit": "test",
+    "frame": "x"
+   }
+  }
+ },
+ "PORT": {
+  "chars": {
+   "tchar": {
+    "neutral": {
+     "i": 0
+    },
+    "happy": {
+     "i": 1
+    },
+    "hurt": {
+     "i": 2,
+     "explicit": true
+    },
+    "formal_neutral": {
+     "i": 3
+    },
+    "formal_happy": {
+     "i": 4
+    }
+   }
+  }
+ },
+ "CHARS": {
+  "tchar": {
+   "id": "tchar"
+  }
+ }
+}

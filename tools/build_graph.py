@@ -169,9 +169,9 @@ def targets(root=None):
                     ["build/registry.json", "build/schemas/"], cmd=[sys.executable, "tools/build_registry.py"],
                     note="ids ChatGPT may use + JSON schemas (gpt-pack)"))
     T.append(Target("validate", "check", ["content/**", "content/*", "art/atlases/prototype/*.json", "art/*.json", "design/rules/content-format.md"],
-                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py"], [],
+                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
-    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "content/**", "content/*", "art/atlases/prototype/*.json",
+    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "content/**", "content/*", "art/atlases/prototype/*.json",
                                           "@engine_assets"],
                     ["tools/build_prototype.py", "tools/proto_map.py", "tools/extract_prototype.py"],
                     ["engine/prototype/index.html", "build/prototype_assets.json"], cmd=[sys.executable, "tools/build_prototype.py", "--report"],
@@ -183,6 +183,11 @@ def targets(root=None):
                     ["tools/build_ai_context.py", "tools/build_registry.py", "tools/build_prototype.py", "tools/validate.py", "tools/schemas.py"],
                     ["ai_context/"], cmd=[sys.executable, "tools/build_ai_context.py"], after=art_targets + ["prototype", "registry"],
                     note="AI context index, packs and previews (its previews are incremental too)"))
+    T.append(Target("character_coverage", "report", ["content/costumes/*", "content/actions/*", "content/paired_actions/*", "content/attachments/*",
+                                                     "content/levels/**", "art/atlases/prototype/atlas_meta.json", "art/atlases/prototype/portraits.json"],
+                    ["tools/charfx.py"], ["build/reports/character_coverage.json", "build/reports/character_coverage.md"],
+                    cmd=[sys.executable, "tools/charfx.py", "report"], after=["validate"],
+                    note="costume / animation / portrait / action coverage and art needed (design/rules/character-appearance.md)"))
     return T
 
 

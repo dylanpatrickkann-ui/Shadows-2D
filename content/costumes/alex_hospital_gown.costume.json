@@ -1,0 +1,62 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "alex_hospital_gown",
+ "character": "alex",
+ "name": "Alex — hospital clothing",
+ "role": "npc",
+ "sheet": {
+  "kind": "npc",
+  "atlas": "alex_hospital_illustrated"
+ },
+ "legacy": {
+  "actors": [
+   "alex_hospital"
+  ],
+  "lazy_sheet": "alex_hospital_illustrated",
+  "_notes": "Replaces the hospital_escape_cast actor alex_hospital when hospital_awakening starts (LAZY_SHEETS)."
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "poses": [
+  "lying",
+  "curled",
+  "seated",
+  "standing",
+  "walking"
+ ],
+ "substitute": {
+  "talk": "idle"
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "alex",
+  "fallback": "none",
+  "_notes": "No hospital-clothes portraits exist; the hoodie face is not shown in hospital scenes."
+ },
+ "actions": {
+  "sit": "sit",
+  "stand_up": "rise",
+  "use_item": "loot"
+ },
+ "availability": {
+  "levels": [
+   "hospital_awakening"
+  ],
+  "narrative": "Captivity / hospital awakening."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/alex_illustrated.json",
+  "atlas_meta": [
+   "alex_hospital_illustrated",
+   "hospital_escape_cast.alex_hospital"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

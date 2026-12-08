@@ -1,0 +1,52 @@
+{
+ "format": "shadows2d.paired_action/1",
+ "id": "evan_supports_alex",
+ "name": "Evan supports an incapacitated Alex",
+ "mode": "combined",
+ "participants": {
+  "supporter": {
+   "character": "evan",
+   "costume": "evan_default"
+  },
+  "supported": {
+   "character": "alex",
+   "costume": "alex_hospital_gown"
+  }
+ },
+ "combined": {
+  "costume": "evan_alex_hospital_pair",
+  "animations": {
+   "idle": "idle",
+   "walk": "walk"
+  },
+  "represents": [
+   "supporter",
+   "supported"
+  ],
+  "anchor_role": "supporter"
+ },
+ "restore": {
+  "supporter": {
+   "offset": [
+    0,
+    0
+   ],
+   "face": "same"
+  },
+  "supported": {
+   "offset": [
+    -26,
+    4
+   ],
+   "face": "same"
+  }
+ },
+ "loop": true,
+ "interruptible": true,
+ "availability": {
+  "levels": [
+   "hospital_awakening"
+  ]
+ },
+ "_notes": "The hospital corridor/stairwell rooms already draw this through room hero_sprite (legacy, unchanged). The paired action plays the same art anywhere and restores two independent actors."
+}

@@ -170,6 +170,9 @@ def main():
     code = code.replace("/*@asset_base*/''", "/*@asset_base*/'../../'")
     report.append(f"## Images ({len(images)})\n" + "\n".join(f"- `{f}` {n:,} bytes" for f, n in images) + "\n")
 
+    # shared modules inlined by tools/build_prototype.py fold back into their /*@include path*/ markers
+    code = re.sub(r"/\*@include-begin ([\w./-]+)\*/\n[\s\S]*?\n/\*@include-end \1\*/", lambda m: f"/*@include {m.group(1)}*/", code)
+
     # ---- 2. engine copies
     ENGINE.mkdir(parents=True, exist_ok=True)
     if src.resolve() != (ENGINE / "index.html").resolve():

@@ -1,0 +1,47 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_vitals",
+ "character": "evan",
+ "name": "Evan — Study interview / lounge / vitals (seated)",
+ "role": "scene",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "study_hero_scene_cast",
+  "actor": "evan_scene_b"
+ },
+ "legacy": {
+  "hero_scene": "evan_scene_b",
+  "actors": [
+   "evan_scene_b"
+  ]
+ },
+ "poses": [
+  "seated"
+ ],
+ "substitute": {
+  "idle": "interview_seat"
+ },
+ "fallback": {
+  "missing_animation": "hold"
+ },
+ "portraits": {
+  "set": "evan",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "sit": "interview_seat",
+  "talk": "interview_talk"
+ },
+ "availability": {
+  "levels": [
+   "level5_the_study"
+  ]
+ },
+ "art": {
+  "status": "integrated 2026-12-05",
+  "atlas_meta": [
+   "study_hero_scene_cast.evan_scene_b"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

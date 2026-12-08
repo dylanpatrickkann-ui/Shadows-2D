@@ -1,0 +1,76 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "alex_tank_top",
+ "character": "alex",
+ "name": "Alex — tank top (bedroom, Level 4)",
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "alex_tank_top"
+ },
+ "legacy": {
+  "outfit": "tank_top",
+  "lazy_sheet": "alex_tank_top"
+ },
+ "dimensions": {
+  "height": 66
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "held_objects": [
+  "alex_skateboard"
+ ],
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "skating",
+  "kneeling"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "animations": {
+  "dress": {
+   "switch_to": "alex_hoodie",
+   "switch_frame": 5,
+   "_notes": "atlas_meta alex_tank_top.switch: frame 5 shows the hoodie on; the hoodie costume takes over when the action ends."
+  }
+ },
+ "portraits": {
+  "set": "alex",
+  "prefix": "tank_top_",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "gesture": "gesture",
+  "kneel": "kneel",
+  "cast": "cast",
+  "use_item": "interact",
+  "recoil": "hurt"
+ },
+ "action_fx": {
+  "cast": "shadow_manifestation"
+ },
+ "availability": {
+  "levels": [
+   "level4_sneaking_out"
+  ],
+  "narrative": "Alex's bedroom at night until he pulls on the hoodie (l4_hoodie_collected)."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/alex_illustrated.json",
+  "atlas_meta": [
+   "alex_tank_top"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "_notes": "No inheritance from the hoodie costume: the scene actions (window, ladder, pickup ...) are drawn in the hoodie and would switch his clothes mid-scene."
+}

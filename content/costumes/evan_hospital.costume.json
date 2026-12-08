@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_hospital",
+ "character": "evan",
+ "name": "Evan — hospital subject room",
+ "role": "scene",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "hospital_escape_cast",
+  "actor": "evan_hospital_scene"
+ },
+ "legacy": {
+  "hero_scene": "evan_hospital_scene",
+  "hero_outfit": "hospital_placeholder"
+ },
+ "poses": [
+  "lying",
+  "seated",
+  "standing"
+ ],
+ "substitute": {
+  "idle": "groggy"
+ },
+ "fallback": {
+  "missing_animation": "hold",
+  "_notes": "Gameplay walking in the subject room still uses the evan_default sheet with the hospital_placeholder palette (legacy); see coverage report."
+ },
+ "portraits": {
+  "set": "evan",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "injured_idle": "groggy",
+  "sit": "wake_sit",
+  "use_item": "loot"
+ },
+ "availability": {
+  "levels": [
+   "hospital_awakening"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "atlas_meta": [
+   "hospital_escape_cast.evan_hospital_scene"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

@@ -69,6 +69,21 @@ def mark_painted_assets(level):
                 layer["image"] = "@asset:" + layer["image"]
 
 
+INCLUDE_RE = re.compile(r"/\*@include ([\w./-]+)\*/")
+
+
+def expand_includes(code):
+    """Inline shared modules (e.g. engine/shared/charfx.js) at their /*@include path*/ markers. The begin/end comments
+    let extract_prototype.py fold them back into the marker."""
+    def one(m):
+        rel = m.group(1)
+        body = (ROOT / rel).read_text(encoding="utf-8")
+        if "</script" in body:
+            raise SystemExit(f"{rel}: contains </script>, cannot be inlined")
+        return f"/*@include-begin {rel}*/\n{body}\n/*@include-end {rel}*/"
+    return INCLUDE_RE.sub(one, code)
+
+
 def inject(code):
     done = []
     for name, (kind, rel, *opt) in MAP.items():
@@ -85,7 +100,7 @@ def inject(code):
             value = strip_comments(value)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]
         done.append(name)
-    return code, done
+    return expand_includes(code), done
 
 
 def image_size(p):

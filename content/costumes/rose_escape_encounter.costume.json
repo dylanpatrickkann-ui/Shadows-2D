@@ -1,0 +1,41 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "rose_escape_encounter",
+ "character": "rose",
+ "name": "Rose — hospital escape encounter",
+ "role": "npc",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "hospital_escape_cast",
+  "actor": "rose_escape"
+ },
+ "legacy": {
+  "actors": [
+   "rose_escape"
+  ]
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "rose",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "gesture": "gesture",
+  "use_item": "tool"
+ },
+ "availability": {
+  "levels": [
+   "hospital_awakening"
+  ]
+ },
+ "art": {
+  "status": "approved_source",
+  "atlas_meta": [
+   "hospital_escape_cast.rose_escape"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}
