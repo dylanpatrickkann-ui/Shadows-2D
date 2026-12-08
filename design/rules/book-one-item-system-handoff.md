@@ -10,6 +10,9 @@ Author-approved item/equipment/merchant baseline, December 6, 2026. The enemy lo
 
 The approved item design supersedes the old provisional three-slot layout and old displayed Marks currency. Do not extend the Book One playable roster or cap: Evan, Alex and Sophetia; levels 1–20. Other character equipment catalogs are later-book scope. Do not create additional story encounters, rewrite narrative dialogue, or change combat balancing merely to implement this system.
 
+## Quest system dependency (December 8)
+The author approved the quest framework and temporary key-item cleanup. See [Book One quest system and key-item roster](book-one-quest-items.md) for the audited roster, quest ownership, guaranteed acquisition, turn-ins, completion cleanup, preserved collectibles and conditional entries. Include its quest state and cleanup contracts in the implementation; do not create conditional records before their quest briefs bind them. Artwork remains deferred.
+
 ## Implementation order
 ### 1. Item schema, registry, data, migration
 - Establish stable IDs, names, item kind, prices, level requirements, eligibility, icon keys, descriptions, and typed effects. Implement all 105 gear and 52 valuable records from the current approved catalog, and all defined consumables. Apply the December 7 gear revisions (no dedicated Sketch or temporal equipment bonuses in Book One; Imperial parchment board decorations), resistance tinctures and Alex's raw/cooked-meat restrictions. New bonus values, sale prices and loot probabilities are provisional. No illumination consumables. Keep existing key items, collectibles and test fixtures working.
