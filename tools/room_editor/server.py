@@ -401,6 +401,57 @@ def cine_save(cid, document, revision):
     return {'revision': rev, 'findings': res['findings']}
 
 
+# ---------------------------------------------------------------- Dialogue editor + flag index (Phase 6A; design/rules/narrative.md)
+# Every reading of dialogue data goes through tools/dialoguefx.py (the validator and the text form) and the flag index
+# through tools/flagindex.py; the preview runs in the engine page (bridge.js dlg*). Saves are atomic and revision-checked.
+def _narr():
+    import narrcore, dialoguefx, flagindex
+    return narrcore, dialoguefx, flagindex
+
+
+def dlg_uses(ctx, did):
+    """Where a dialogue is started from: NPCs, room intros, utilities, effects (for picking a preview room)."""
+    out = []
+    for lv, d in ctx.levels.items():
+        for r in d.get('rooms', []):
+            for n in r.get('npcs', []):
+                for key in ('dialogue',):
+                    if n.get(key) == did:
+                        out.append({'level': lv, 'room': r.get('id'), 'npc': n.get('id'), 'via': 'npc'})
+                for key in ('telepathy', 'charm'):
+                    if isinstance(n.get(key), dict) and n[key].get('dialogue') == did:
+                        out.append({'level': lv, 'room': r.get('id'), 'npc': n.get('id'), 'via': key})
+            if r.get('intro_dialogue') == did:
+                out.append({'level': lv, 'room': r.get('id'), 'via': 'intro'})
+            if did in json.dumps(r.get('triggers', [])):
+                out.append({'level': lv, 'room': r.get('id'), 'via': 'trigger'})
+    return out
+
+
+def dlg_list():
+    Nc, D, _ = _narr()
+    ctx = Nc.Ctx()
+    rows = [{'id': k, 'title': d.get('title', k), 'level': ctx.dialogue_level.get(k), 'path': ctx.rel(ctx.dialogue_paths[k]),
+             'nodes': len(d.get('nodes', {}))} for k, d in sorted(ctx.dialogues.items())]
+    portraits = D._portraits() or {}
+    return {'dialogues': rows, 'templates': {k: {'title': v['title'], 'doc': v.get('doc')} for k, v in D.templates().items()},
+            'levels': {k: ctx.rel(p) for k, p in ctx.level_paths.items()},
+            'speakers': sorted(ctx.speakers()), 'characters': sorted(ctx.characters), 'items': sorted(ctx.items),
+            'flags': sorted(ctx.flag_decl), 'portraits': {k: sorted(v) for k, v in portraits.items()},
+            'cinematics': sorted(ctx.cinematics), 'events': sorted(ctx.events), 'quests': sorted(ctx.quests),
+            'effects': sorted(set(Nc.vocab()['effects']) | {'quest'}), 'conditions': sorted(set(Nc.vocab()['conditions']) | {'quest', 'objective'})}
+
+
+def dlg_get(did):
+    Nc, D, _ = _narr()
+    ctx = Nc.Ctx()
+    r = D.load(did, ctx)
+    doc = r['document']
+    return {**r, 'level_path': ctx.rel(ctx.level_paths[r['level']]) if r['level'] in ctx.level_paths else None,
+            'findings': D.validate(doc, ctx, r['path']), 'layout': {**D.layout(doc), **(doc.get(D.LAYOUT_KEY) or {})},
+            'auto_layout': D.layout(doc), 'text': D.to_text(D.semantic(doc)), 'uses': dlg_uses(ctx, did)}
+
+
 # ---------------------------------------------------------------- level context (ownership, dialogue, graph)
 def ownership_for(rel):
     try:
@@ -756,6 +807,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(charfx_library())
             if path == '/api/charfx/coverage':
                 return self.send(charfx_coverage())
+            if path == '/api/dlg/list':
+                return self.send(dlg_list())
+            if path == '/api/dlg/get':
+                return self.send(dlg_get(q['id']))
+            if path == '/api/dlg/find':
+                return self.send({'hits': _narr()[1].find(q.get('q', ''))})
+            if path == '/api/flags/search':
+                return self.send({'flags': _narr()[2].Index().search(q.get('q', ''))})
+            if path == '/api/flags/show':
+                return self.send(_narr()[2].Index().flag(q['id']))
+            if path == '/api/flags/findings':
+                return self.send({'findings': _narr()[2].Index().findings()})
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
@@ -824,6 +887,39 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/cine/context':
                 data = _cinefx().context_package(req['id'], annotated=req.get('annotated'))
                 return self.send(data, mime='application/zip', extra={'Content-Disposition': f'attachment; filename="{req["id"]}__cinematic_context.zip"'})
+            if route == '/api/dlg/validate':
+                Nc, D, _ = _narr()
+                ctx = Nc.Ctx()
+                doc = req['document']
+                return self.send({'findings': D.validate(doc, ctx, req.get('id')), 'auto_layout': D.layout(doc), 'text': D.to_text(D.semantic(doc))})
+            if route == '/api/dlg/parse':   # structured text -> document (key order of the open document kept)
+                Nc, D, _ = _narr()
+                try:
+                    doc = D.from_text(req['text'], req.get('base'))
+                except ValueError as e:
+                    return self.send({'error': str(e)}, 400)
+                if req.get('base') and D.LAYOUT_KEY in req['base']:
+                    doc[D.LAYOUT_KEY] = req['base'][D.LAYOUT_KEY]
+                return self.send({'document': doc, 'findings': D.validate(doc, Nc.Ctx(), req.get('id'))})
+            if route == '/api/dlg/save':
+                Nc, D, _ = _narr()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(D.save(req['id'], req['document'], req['revision']))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/dlg/new':
+                Nc, D, _ = _narr()
+                with WRITE_LOCK:
+                    D.create(req['level'], req['id'], req.get('template') or 'linear', {k: req[k] for k in ('speaker', 'hero', 'title') if req.get(k)})
+                return self.send(dlg_get(req['id']))
+            if route == '/api/flags/rename':
+                Nc, D, F = _narr()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(F.rename(req['old'], req['new'], apply=bool(req.get('apply')), revisions=req.get('revisions')))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
             if route == '/api/prefab':
                 with WRITE_LOCK:
                     return self.send(save_prefab(req['prefab'], req.get('revision')))

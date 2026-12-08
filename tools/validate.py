@@ -837,6 +837,21 @@ def main():
             (ke if f["severity"] == "error" else kw).append(line)
     ce += ke
     cw += kw
+    # narrative (Phase 6A; design/rules/narrative.md): dialogue graph rules beyond the reference check (loops with no
+    # exit, unknown effect/condition keys, unresolved cinematic/event/dialogue/quest references) and the flag index
+    try:
+        import narrcore
+        import dialoguefx
+        import flagindex
+        nctx = narrcore.Ctx()
+        for f in dialoguefx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        for f in flagindex.Index(nctx).findings():
+            if f["severity"] == "error":
+                ce.append(f"flags: {f['where']}: [{f['code']}] {f['msg']}")
+    except Exception as e:   # pragma: no cover
+        errors.append(f"tools/dialoguefx.py / flagindex.py: {e}")
     me, mw = motion_perception_checks(docs)
     errors += ce + me
     warnings += cw + mw

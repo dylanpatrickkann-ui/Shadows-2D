@@ -1,0 +1,36 @@
+{
+ "format": "shadows2d.narrative_vectors/1",
+ "_notes": "Conformance vectors for the narrative condition semantics. tools/narrcore.py (Python mirror) and the engine's own cond() (extracted from engine/prototype/index.code.html by tests/narrative/narrative_node.cjs) must agree on every vector. Quest vectors are added with the quest runtime (tests/questfx).",
+ "states": {
+  "empty": {"flags": [], "inventory": [], "marks": 0, "party": ["evan"], "hero": "evan", "sanity": {"evan": 100}},
+  "mid": {"flags": ["a", "b"], "inventory": ["arkham_sealed_parcel"], "marks": 8, "party": ["evan", "alex"], "hero": "evan", "sanity": {"evan": 40}},
+  "rose": {"flags": ["a"], "inventory": [], "marks": 3, "party": ["rose"], "hero": "rose", "sanity": {}}
+ },
+ "vectors": [
+  {"state": "empty", "cond": null, "expect": true},
+  {"state": "empty", "cond": {"flag": "a"}, "expect": false},
+  {"state": "mid", "cond": {"flag": "a"}, "expect": true},
+  {"state": "mid", "cond": {"not_flag": "a"}, "expect": false},
+  {"state": "mid", "cond": {"not_flag": "zzz"}, "expect": true},
+  {"state": "mid", "cond": {"has_item": "arkham_sealed_parcel"}, "expect": true},
+  {"state": "mid", "cond": {"not_item": "arkham_sealed_parcel"}, "expect": false},
+  {"state": "empty", "cond": {"inventory_empty": true}, "expect": true},
+  {"state": "mid", "cond": {"inventory_empty": true}, "expect": false},
+  {"state": "mid", "cond": {"inventory_empty": false}, "expect": true},
+  {"state": "mid", "cond": {"marks_gte": 8}, "expect": true},
+  {"state": "mid", "cond": {"marks_gte": 9}, "expect": false},
+  {"state": "mid", "cond": {"marks_lt": 8}, "expect": false},
+  {"state": "mid", "cond": {"in_party": "alex"}, "expect": true},
+  {"state": "empty", "cond": {"in_party": "alex"}, "expect": false},
+  {"state": "mid", "cond": {"sanity_lte": 40}, "expect": true},
+  {"state": "mid", "cond": {"sanity_lte": 39}, "expect": false},
+  {"state": "rose", "cond": {"sanity_lte": 100}, "expect": false},
+  {"state": "mid", "cond": {"all": [{"flag": "a"}, {"flag": "b"}, {"has_item": "arkham_sealed_parcel"}]}, "expect": true},
+  {"state": "mid", "cond": {"all": [{"flag": "a"}, {"flag": "c"}]}, "expect": false},
+  {"state": "mid", "cond": {"any": [{"flag": "c"}, {"marks_gte": 5}]}, "expect": true},
+  {"state": "mid", "cond": {"any": []}, "expect": false},
+  {"state": "mid", "cond": {"all": []}, "expect": true},
+  {"state": "mid", "cond": {"not": {"any": [{"flag": "c"}, {"flag": "d"}]}}, "expect": true},
+  {"state": "mid", "cond": {"unknown_key": 1}, "expect": true}
+ ]
+}

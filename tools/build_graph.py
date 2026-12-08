@@ -169,7 +169,8 @@ def targets(root=None):
                     ["build/registry.json", "build/schemas/"], cmd=[sys.executable, "tools/build_registry.py"],
                     note="ids ChatGPT may use + JSON schemas (gpt-pack)"))
     T.append(Target("validate", "check", ["content/**", "content/*", "art/atlases/prototype/*.json", "art/*.json", "design/rules/content-format.md"],
-                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json"], [],
+                    ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json",
+                     "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
     T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",
                                           "@engine_assets"],
@@ -180,7 +181,8 @@ def targets(root=None):
                                               "manifest.json", "START_HERE.md", "design/rules/content-format.md", "design/rules/cinematics.md",
                                               "design/infrastructure/*", "design/handoffs/*", "tools/ai_context_config.json",
                                               "tools/roomrender/**", "tools/render_room.py"],
-                    ["tools/build_ai_context.py", "tools/build_registry.py", "tools/build_prototype.py", "tools/validate.py", "tools/schemas.py"],
+                    ["tools/build_ai_context.py", "tools/build_registry.py", "tools/build_prototype.py", "tools/validate.py", "tools/schemas.py",
+                     "tools/narrative_context.py", "tools/narrcore.py", "tools/flagindex.py"],
                     ["ai_context/"], cmd=[sys.executable, "tools/build_ai_context.py"], after=art_targets + ["prototype", "registry"],
                     note="AI context index, packs and previews (its previews are incremental too)"))
     T.append(Target("character_coverage", "report", ["content/costumes/*", "content/actions/*", "content/paired_actions/*", "content/attachments/*",
@@ -196,6 +198,12 @@ def targets(root=None):
                     ["build/reports/cinematic_coverage.json", "build/reports/cinematic_coverage.md"],
                     cmd=[sys.executable, "tools/cinefx.py", "report"], after=["validate"],
                     note="cinematic / event findings: missing actors, art, portraits, targets, waits, ownership, preloads (design/rules/cinematics.md)"))
+    # narrative (Phase 6): dialogue findings and the flag / reference index (design/rules/narrative.md)
+    T.append(Target("narrative_reports", "report", ["content/**", "content/*", "engine/prototype/index.code.html", "art/atlases/prototype/portraits.json"],
+                    ["tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/dialogue_templates.json", "engine/shared/cine_vocabulary.json"],
+                    ["build/reports/dialogue_report.json", "build/reports/dialogue_report.md", "build/reports/flag_index.json", "build/reports/flag_index.md"],
+                    cmd=[sys.executable, "-c", "import subprocess,sys;sys.exit(subprocess.call([sys.executable,'tools/dialoguefx.py','report']) or subprocess.call([sys.executable,'tools/flagindex.py','report']))"],
+                    after=["validate"], note="dialogue findings + flag and reference index (tools/dialoguefx.py, tools/flagindex.py)"))
     return T
 
 

@@ -136,6 +136,19 @@ context" downloads the package ChatGPT needs; "Import patch" previews a `shadows
 one undo step (a stale revision is rejected). Steps-format cinematics open as JSON and can be converted to a timeline.
 Test: `python tools/room_editor/test_director_e2e.py`.
 
+## Dialogue editor (Dialogue tab)
+
+Edits `content/**/dialogue/*.dialogue.json` (the existing format) as a graph or as structured text; rules, the text
+syntax and the preview sandbox are in `design/rules/narrative.md`. Pick a dialogue (filter by level) or create one from a
+template. Click a node to inspect it; drag a node to move it (saved as editor-only `_layout`); drag from a node's port
+(●) to another node to link it (Shift: as a choice). Inspector: speaker, portrait expression, lines (`@speaker (expr): text`
+for another speaker), effects, `next`, choices with conditions and effects, entry rules. Ctrl+Z / Ctrl+Shift+Z undo / redo,
+Ctrl+S saves (validated by `tools/dialoguefx.py`, revision-checked, atomic; errors refuse the save). **Preview** stages the
+dialogue's level and room and runs the engine's own dialogue runtime on a throw-away copy of the configured state (hero,
+party, flags, inventory, marks, Sanity, abilities, quest states); every entry rule and choice shows why it passes or fails;
+nothing is saved and the room reloads on stop. **Flags and references** searches the derived flag index and previews /
+applies safe renames (`tools/flagindex.py`).
+
 ## Undo, saving, playtest
 
 - **Undo / redo**: Ctrl+Z, Ctrl+Shift+Z (or Ctrl+Y). One drag (also a group drag), one arrange command, one paste, one

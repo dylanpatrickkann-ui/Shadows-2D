@@ -229,6 +229,14 @@ def main():
                 target.mkdir(parents=True, exist_ok=True)
                 for did, dl in data.items():
                     dl = {"id": did, **{k: v for k, v in dl.items() if k != "id"}}
+                    prev = target / f"{did}.dialogue.json"
+                    if prev.is_file() and "_layout" not in dl:   # keep the editor-only node layout (never in the page)
+                        try:
+                            lay = json.loads(prev.read_text(encoding="utf-8")).get("_layout")
+                        except ValueError:
+                            lay = None
+                        if lay:
+                            dl["_layout"] = lay
                     (target / f"{did}.dialogue.json").write_text(json.dumps(dl, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                     placed.append(f"{name}[{did}] -> {rel}/{did}.dialogue.json")
         for js in jsfiles:

@@ -954,8 +954,15 @@ function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
     case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
     case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
+// Studio dialogue preview (S.preview.sandbox, Phase 6A; design/rules/narrative.md): the conversation runs on a private copy
+// of the state that the bridge restores afterwards. State effects apply to that copy so later branches see them; effects
+// that would start something outside the conversation are listed, never run. Saves are refused while any preview runs.
+const SANDBOX_APPLY=new Set(['set_flag','clear_flag','give_item','take_item','add_marks','transfer_marks','sanity','objective','quest','expression']);
+const SANDBOX_LIST=new Set(['script','cinematic','event','cancel_event','start_encounter','end_level','checkpoint']);
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
-  if(S.preview&&CVOC.effects[k]&&CVOC.effects[k].persistent){S.preview.suppressed.push(ef);continue}   // Studio preview / scrub: never mutate saved gameplay state
+  if(S.preview&&S.preview.sandbox&&(SANDBOX_LIST.has(k)||(CVOC.effects[k]&&CVOC.effects[k].persistent&&!SANDBOX_APPLY.has(k)))){S.preview.suppressed.push(ef);continue}
+  if(S.preview&&S.preview.sandbox&&SANDBOX_APPLY.has(k))S.preview.applied.push(ef);
+  else if(S.preview&&CVOC.effects[k]&&CVOC.effects[k].persistent){S.preview.suppressed.push(ef);continue}   // Studio preview / scrub: never mutate saved gameplay state
   if(k==='set_flag'){S.flags[v]=1;syncStoryGrants();evHook('flag',{flag:v})}else if(k==='clear_flag'){delete S.flags[v];evHook('flag',{flag:v,clear:true})}
   else if(k==='event')evQueue(v);else if(k==='cancel_event')evCancel(v,'effect');
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
@@ -4525,7 +4532,7 @@ function migrateArts(id,c){const ok=a=>!!ABILITIES[a];c.story=(c.story||[]).filt
   for(const a of [...c.learned])if(ABILITIES[a].acquisition==='grant'){c.learned=c.learned.filter(x=>x!==a);const i=(c.choices||[]).findIndex(x=>x.kind==='art'&&x.ability===a);
     if(i>=0){c.choices.splice(i,1);c.pending=(c.pending||0)+1}if(!c.story.includes(a))c.story.push(a)}
   c.mods=c.mods.filter(m=>c.story.includes(m)||c.learned.includes(m))}
-function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
+function saveGame(){if(S.preview)return false;try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
