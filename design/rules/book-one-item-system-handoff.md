@@ -15,6 +15,9 @@ The approved item design supersedes the old provisional three-slot layout and ol
 ## Quest system dependency (December 8)
 The author approved the quest framework and temporary key-item cleanup. See [Book One quest system and key-item roster](book-one-quest-items.md) for the audited roster, quest ownership, guaranteed acquisition, turn-ins, completion cleanup, preserved collectibles and conditional entries. Include its quest state and cleanup contracts in the implementation; do not create conditional records before their quest briefs bind them. Artwork remains deferred.
 
+## Discovery rewards (December 8)
+The author approved the [exploration framework](book-one-exploration-rewards.md). The [discovery placement roster](book-one-discovery-placement.md) supplies provisional item bundles, shortcut/lore effects, activation conditions and guardrails for all fifteen hubs and later acts. Reuse the item registry and quest reward transactions; do not implement placeholder room IDs or duplicate existing quest/boss payouts. Start with a built Haven cache/shortcut/lore point and carry the same primitives into hub production. No new item definitions are needed solely for discoveries.
+
 ## Implementation order
 ### 1. Item schema, registry, data, migration
 - Establish stable IDs, names, item kind, prices, level requirements, eligibility, icon keys, descriptions, and typed effects. Implement all 105 gear and 52 valuable records from the current approved catalog, and all defined consumables. Apply the December 7 gear revisions (no dedicated Sketch or temporal equipment bonuses in Book One; Imperial parchment board decorations), resistance tinctures and Alex's raw/cooked-meat restrictions. New bonus values, sale prices and loot probabilities are provisional. No illumination consumables. Keep existing key items, collectibles and test fixtures working.
