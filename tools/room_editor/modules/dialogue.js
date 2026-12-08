@@ -332,6 +332,16 @@
   };
 
   // ---------------------------------------------------------------- mount
+  // structured patch import (shadows2d.narrative_patch/1, tools/narrative_context.py): revision-checked against the file,
+  // validated, previewed (changed paths + findings), applied as ONE undoable edit; Save writes it.
+  W.importPatch = async (patch, apply) => {
+    try {
+      const r = await S.post('/api/narrative/patch', { patch, current: cur.doc });
+      if (el.patchOut) el.patchOut.textContent = `${r.ok ? 'valid' : 'NOT valid'} · changes: ${r.changed.join(', ') || 'none'}\n` + r.findings.filter(f => f.severity !== 'info').map(f => `${f.severity} [${f.code}] ${f.msg}`).join('\n');
+      if (apply && r.ok) edit(() => { cur.doc = r.document; }, 'applied patch', false);
+      return r;
+    } catch (e) { if (el.patchOut) el.patchOut.textContent = e.message; return { error: e.message }; }
+  };
   S.register({ id: 'dialogue', title: 'Dialogue', async mount(panel) {
     el.panel = panel;
     el.pick = $('select'); el.pick.onchange = () => el.pick.value && open(el.pick.value);
@@ -372,6 +382,11 @@
         $('div', { className: 'row' }, btn('▶ Preview', () => W.preview()), btn('■ Stop', W.stopPreview)), el.prev),
       $('details', {}, $('summary', { textContent: 'Search all dialogues' }), el.globalQ, el.globalOut),
       $('details', {}, $('summary', { textContent: 'Flags and references' }), el.flagQ, el.flagOut),
+      $('details', {}, $('summary', { textContent: 'Import patch (from ChatGPT)' }), (el.patchIn = $('textarea', { rows: 4, style: 'width:100%;font:11px monospace', placeholder: 'shadows2d.narrative_patch/1' })),
+        $('div', { className: 'row' }, btn('Preview', () => { try { W.importPatch(JSON.parse(el.patchIn.value), false); } catch (e) { el.patchOut.textContent = 'JSON: ' + e.message; } }),
+          btn('Apply (undoable)', () => { try { W.importPatch(JSON.parse(el.patchIn.value), true); } catch (e) { el.patchOut.textContent = 'JSON: ' + e.message; } }),
+          btn('Export AI context', async () => { const p = await S.post('/api/narrative/context', { kind: 'dialogue', id: cur.id }); S.download(new Blob([JSON.stringify(p, null, 1)], { type: 'application/json' }), `${cur.id}__context.json`); })),
+        (el.patchOut = $('pre', { className: 'diff' }))),
       el.status, $('datalist', { id: 'dlgFlagList' }));
     try { await refreshList(); } catch (e) { panel.append($('div', { className: 'warn', textContent: 'Dialogue data failed: ' + e.message })); return; }
     panel.querySelector('#dlgFlagList').replaceChildren(...meta.flags.map(f => $('option', { value: f })));

@@ -159,6 +159,16 @@ game. **Encounters** adds encounters, waves and spawns of registered enemy types
 the preview like props; Save JSON writes them), authors utility interactions on the selected prop / NPC / exit, and draws
 the exploration overlay (◆ mandatory, ● item reward, ○ optional). Rules: `design/rules/narrative.md`.
 
+## Campaign and Playtest (Campaign and Playtest tabs)
+
+**Campaign** shows the derived campaign model (`tools/campaignfx.py`): implemented levels in play order with their party,
+hand-overs, quests and bosses (open them in the stage), the production register's units by act / route / hub when the
+register exists, status indicators, story power grants, open author decisions (never resolved here), continuity findings
+and a bounded progression search. It writes nothing. **Playtest** starts the open level from a configured state
+(character, party, room / spawn, inventory, equipment, marks, HP, Sanity, flags, quest states, abilities, an encounter),
+with optional invulnerability, unlimited resources, overlays and event / condition logs. Saves are refused while it runs
+and the room reloads on stop; configurations are saved in `design/playtest/`.
+
 ## Undo, saving, playtest
 
 - **Undo / redo**: Ctrl+Z, Ctrl+Shift+Z (or Ctrl+Y). One drag (also a group drag), one arrange command, one paste, one

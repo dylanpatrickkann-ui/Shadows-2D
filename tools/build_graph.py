@@ -182,7 +182,7 @@ def targets(root=None):
                                               "design/infrastructure/*", "design/handoffs/*", "tools/ai_context_config.json",
                                               "tools/roomrender/**", "tools/render_room.py"],
                     ["tools/build_ai_context.py", "tools/build_registry.py", "tools/build_prototype.py", "tools/validate.py", "tools/schemas.py",
-                     "tools/narrative_context.py", "tools/narrcore.py", "tools/flagindex.py", "tools/questfx.py"],
+                     "tools/narrative_context.py", "tools/narrcore.py", "tools/flagindex.py", "tools/questfx.py", "tools/campaignfx.py"],
                     ["ai_context/"], cmd=[sys.executable, "tools/build_ai_context.py"], after=art_targets + ["prototype", "registry"],
                     note="AI context index, packs and previews (its previews are incremental too)"))
     T.append(Target("character_coverage", "report", ["content/costumes/*", "content/actions/*", "content/paired_actions/*", "content/attachments/*",
@@ -206,6 +206,13 @@ def targets(root=None):
                      "build/reports/quest_report.json", "build/reports/quest_report.md"],
                     cmd=[sys.executable, "-c", "import subprocess,sys;sys.exit(subprocess.call([sys.executable,'tools/dialoguefx.py','report']) or subprocess.call([sys.executable,'tools/flagindex.py','report']) or subprocess.call([sys.executable,'tools/questfx.py','report']))"],
                     after=["validate"], note="dialogue findings + flag and reference index (tools/dialoguefx.py, tools/flagindex.py)"))
+    # campaign (Phase 6C): model, production status, continuity and the bounded progression search (minutes: manual)
+    T.append(Target("campaign_report", "report", ["content/**", "content/*", "design/gdd/production/*", "design/adaptation/continuity_rules.json", "TRACKER.csv",
+                                                  "tests/regression/*.js"],
+                    ["tools/campaignfx.py", "tools/questfx.py", "tools/narrcore.py", "tools/worldfx.py"],
+                    ["build/reports/campaign_report.md", "build/reports/campaign_model.json", "build/reports/campaign_continuity.json", "build/reports/campaign_progression.json"],
+                    cmd=[sys.executable, "tools/campaignfx.py", "report"], after=["validate"], auto=False,
+                    note="campaign model, continuity and progression search (tools/campaignfx.py; ~2 min: run ./shadows campaign report)"))
     return T
 
 

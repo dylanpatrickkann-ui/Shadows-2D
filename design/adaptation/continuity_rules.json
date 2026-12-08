@@ -1,0 +1,105 @@
+{
+ "format": "shadows2d.continuity_rules/1",
+ "_notes": "Machine-checkable continuity constraints, each taken from an approved or canon source (tag C or A; P rules are listed but only ever produce info). Checked by tools/campaignfx.py continuity; every finding is a warning for author review: nothing is rewritten automatically. Add a rule only when a document states it.",
+ "rules": [
+  {
+   "id": "book_one_playable_leads",
+   "tag": "A",
+   "source": "design/gdd/decisions.md D1 (2026-12-06)",
+   "kind": "party_members",
+   "campaign": "book_one",
+   "allowed": [
+    "evan",
+    "alex",
+    "sophetia"
+   ],
+   "vignette_allowed": [
+    "rose",
+    "emera",
+    "gretta"
+   ],
+   "note": "Supporting-cast vignettes are a named type (G2): short light-control scenes with no combat and no XP."
+  },
+  {
+   "id": "vignettes_no_combat",
+   "tag": "A",
+   "source": "design/gdd/decisions.md G2",
+   "kind": "vignette_no_combat",
+   "characters": [
+    "rose",
+    "emera",
+    "gretta"
+   ]
+  },
+  {
+   "id": "gretta_after_act_one",
+   "tag": "A",
+   "source": "design/gdd/decisions.md D5 (Valeport cut; Gretta introduced in Act II)",
+   "kind": "character_not_before",
+   "character": "gretta",
+   "act": 2
+  },
+  {
+   "id": "no_precursor_term",
+   "tag": "A",
+   "source": "design/gdd/decisions.md D24",
+   "kind": "forbidden_text",
+   "campaign": "book_one",
+   "pattern": "\\bPrecursors?\\b",
+   "where": "player_text"
+  },
+  {
+   "id": "pomni_park_name",
+   "tag": "A",
+   "source": "design/gdd/decisions.md D3",
+   "kind": "forbidden_text",
+   "levels": [
+    "level3_arkham_park"
+   ],
+   "pattern": "\\bArkham Park\\b",
+   "where": "player_text",
+   "note": "Level id unchanged; player-facing text renames to Pomni Park (follow-up work 2)."
+  },
+  {
+   "id": "dealer_named_ted",
+   "tag": "A",
+   "source": "design/gdd/decisions.md (Dealer's name on screen: Ted)",
+   "kind": "forbidden_text",
+   "levels": [
+    "level3_arkham_park"
+   ],
+   "pattern": "\\bTim\\b",
+   "where": "player_text",
+   "note": "Keep the tim id; on-screen name is Ted (follow-up work 9)."
+  },
+  {
+   "id": "haven_dollars",
+   "tag": "A",
+   "source": "design/gdd/decisions.md D2",
+   "kind": "forbidden_text",
+   "regions": [
+    "haven"
+   ],
+   "pattern": "\\b[Mm]arks?\\b",
+   "where": "player_text",
+   "note": "Haven uses dollars; the engine has one wallet today (follow-up work 1)."
+  },
+  {
+   "id": "story_powers_at_their_scene",
+   "tag": "A",
+   "source": "design/gdd/README.md §6 (G1) and content/characters/*.char.json story_grants",
+   "kind": "power_gates"
+  },
+  {
+   "id": "later_book_utilities_dormant",
+   "tag": "A",
+   "source": "design/rules/book-one-environmental-interactions.md",
+   "kind": "book_one_utilities",
+   "allowed_owners": [
+    "evan",
+    "alex",
+    "sophetia"
+   ]
+  }
+ ]
+}

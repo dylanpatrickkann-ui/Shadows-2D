@@ -3978,6 +3978,7 @@ function use(){if(S.lockAction)return;S.talkNpc=null;
 function pop(x,z,y,txt,col){pops.push({x,z,y,txt,col,t:.9})}
 function sparks(x,z,y,n,col){for(let i=0;i<n;i++)fx.push({x,z,y,vx:(Math.random()-.5)*260,vz:(Math.random()-.5)*80,vy:Math.random()*220+40,t:.35+Math.random()*.4,col:col||(Math.random()<.5?'#ffe08a':'#ffffff')})}
 function hurtPlayer(e,mult,kind='melee',src){
+  if(S.debug&&S.debug.invuln)return;   // Studio playtest option (never set in normal play; never saved)
   if(p.inv>0||(p.dash&&p.dash.inv>0)||(p.tp&&p.tp.inv>0))return;
   if(artIncoming(e,mult,kind,src))return;   // decoys, parry, reflection, accuracy (Arts primitives)
   if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
@@ -4613,13 +4614,15 @@ function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>
     sv.goal=aboard?'Ride to the Steamworks with Dad.':'Meet Dad at his booth.'
   }
   for(const id in sv.chars||{})migrateArts(id,sv.chars[id]);
+  const ichorId=i=>i&&i.id==='ichor'?{...i,id:/half/i.test(i.name||'')?'ichor_half_vial':'ichor_vial'}:i;   // prologue vials used an unregistered id before 2026-12-08
+  sv.inv=(sv.inv||[]).map(ichorId);for(const r of Object.values(sv.rosters||{}))if(r&&r.inv)r.inv=r.inv.map(ichorId);
   sv.party=(sv.party||[]).filter(id=>CHARS[id]);return sv}
 function migrateArts(id,c){const ok=a=>!!ABILITIES[a];c.story=(c.story||[]).filter(ok);c.learned=(c.learned||[]).filter(ok);c.mods=(c.mods||[]).filter(ok);
   c.loadout=c.loadout.map(a=>a&&ok(a)&&ABILITIES[a].kind==='active'?a:null);for(const k in c.toggles||{})if(!ok(k))delete c.toggles[k];
   for(const a of [...c.learned])if(ABILITIES[a].acquisition==='grant'){c.learned=c.learned.filter(x=>x!==a);const i=(c.choices||[]).findIndex(x=>x.kind==='art'&&x.ability===a);
     if(i>=0){c.choices.splice(i,1);c.pending=(c.pending||0)+1}if(!c.story.includes(a))c.story.push(a)}
   c.mods=c.mods.filter(m=>c.story.includes(m)||c.learned.includes(m))}
-function saveGame(){if(S.preview)return false;try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
+function saveGame(){if(S.preview||S.debug)return false;try{localStorage.setItem(SAVE_KEY,JSON.stringify(serialize()));return true}catch(e){return false}}
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
@@ -5004,6 +5007,7 @@ function dlgInput(){const d=dlg[0];
 function dlgNext(){const d=dlg.shift();if(d&&d.next)enterNode(d.next[0],d.next[1])}
 function dlgEnded(){if(dlg.length)return;S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter&&!S.cine)finish()}
 function step(dt){
+  if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // quest runtime: auto starts, latched objective conditions (5 Hz, also during dialogue)
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(S.cine){stepCine(dt);pressed={};return}
   if(pressed.utility&&!S.invOpen&&!S.run){contextUtility();pressed.utility=false;if(S.utilityModal){pressed={};return}}
@@ -5018,7 +5022,6 @@ function step(dt){
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   evTick();
-  if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // auto starts, latched objective conditions
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);

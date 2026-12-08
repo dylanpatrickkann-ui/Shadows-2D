@@ -281,5 +281,19 @@
   "complete_quest": "another quest's state",
   "condition": "any condition"
  },
- "quest_unsupported": {"protect": "no NPC health / follower mechanic in the engine", "escort": "no follower mechanic in the engine"}
+ "quest_unsupported": {"protect": "no NPC health / follower mechanic in the engine", "escort": "no follower mechanic in the engine"},
+ "campaign_overview": "campaign book_one: prologue_party, level1_errand, level3_arkham_park (cap 20)\nlevels: emera_drone_bay[emera]→·; hospital_awakening[evan]→·; interlude_01_blue_rose[rose]→level6_infiltration; level1_errand[evan]→·; level2_breakfast[evan]→level3_arkham_park; level3_arkham_park[evan]→·; level4_sneaking_out[alex]→·; level5_the_study[evan]→interlude_01_blue_rose; level6_infiltration[rose]→hospital_awakening; opening[alex]→·; prologue_party[alex]→·\nproduction register: not present on this branch (PR #16)\nopen decisions: hub_interleaving (How the fifteen Act II hubs interleave across the three rout); first_hub_mandatory_quests (Which first-hub quests (E1, A1, S1) are mandatory); blindfold_trial (What happens to the blindfold trial (G9 made it Evan's Part ); rose_lockpick_book_one (Rose's lockpick doors in level6_infiltration on a Book One r)\nstory grants: alex:awakening_alex→shadow_strike/shadow_claw@engine/prototype/index.code.html; alex:power_devour_alex→devour@unset; alex:power_chronokinesis_alex→alex_chronokinesis/alex_shadow_step@unset; alex:power_time_stop_alex→time_stop@unset; evan:awakening_evan→shadow_strike@engine/prototype/index.code.html,test_level5_systems; evan:power_precognition_evan→shadow_blade/precognition@unset; evan:power_sketch_evan→evan_sketch_creation/evan_sketch_platform@unset; sophetia:join→sophetia_light_bolt/sophetia_sun_ring/sophetia_onyx_ring/sophetia_wardcraft/sophetia_arcane_lore@unset",
+ "campaign_levels": {
+  "emera_drone_bay": {"party": ["emera"], "next": [], "quests": []},
+  "hospital_awakening": {"party": ["evan"], "next": [], "quests": []},
+  "interlude_01_blue_rose": {"party": ["rose"], "next": ["level6_infiltration"], "quests": []},
+  "level1_errand": {"party": ["evan"], "next": [], "quests": []},
+  "level2_breakfast": {"party": ["evan"], "next": ["level3_arkham_park"], "quests": []},
+  "level3_arkham_park": {"party": ["evan"], "next": [], "quests": ["arkham_forgotten_towers_quest", "arkham_last_mile", "arkham_technical_difficulties"]},
+  "level4_sneaking_out": {"party": ["alex"], "next": [], "quests": []},
+  "level5_the_study": {"party": ["evan"], "next": ["interlude_01_blue_rose"], "quests": []},
+  "level6_infiltration": {"party": ["rose"], "next": ["hospital_awakening"], "quests": []},
+  "opening": {"party": ["alex"], "next": [], "quests": []},
+  "prologue_party": {"party": ["alex"], "next": [], "quests": []}
+ }
 }

@@ -1,0 +1,51 @@
+{
+ "format": "shadows2d.open_decisions/1",
+ "_notes": "Author decisions the campaign tools must not resolve. tools/campaignfx.py reports them as blockers on the units they affect. Close one by setting status to decided with the decision and its source; never by editing tools.",
+ "decisions": [
+  {
+   "id": "hub_interleaving",
+   "status": "open",
+   "question": "How the fifteen Act II hubs interleave across the three routes",
+   "affects": {
+    "act": 2,
+    "group_prefix": "Act II hubs"
+   },
+   "source": "PR #16 description; campaign whiteboard"
+  },
+  {
+   "id": "first_hub_mandatory_quests",
+   "status": "open",
+   "question": "Which first-hub quests (E1, A1, S1) are mandatory",
+   "affects": {
+    "units_prefix": [
+     "E1.",
+     "A1.",
+     "S1."
+    ]
+   },
+   "source": "PR #16 description"
+  },
+  {
+   "id": "blindfold_trial",
+   "status": "open",
+   "question": "What happens to the blindfold trial (G9 made it Evan's Part 2 gate; the register folds it into E1.q1)",
+   "affects": {
+    "units": [
+     "E1.q1"
+    ]
+   },
+   "source": "design/gdd/decisions.md G9; PR #16 design/gdd/production/README.md"
+  },
+  {
+   "id": "rose_lockpick_book_one",
+   "status": "open",
+   "question": "Rose's lockpick doors in level6_infiltration on a Book One route (Book Two utility)",
+   "affects": {
+    "levels": [
+     "level6_infiltration"
+    ]
+   },
+   "source": "design/rules/book-one-environmental-interactions.md; design/infrastructure/phase6_audit.md"
+  }
+ ]
+}

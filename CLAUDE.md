@@ -47,6 +47,10 @@ Read `README.md` for the layout and the four rules. Short version:
   one flag declaration; never add a second narrative state store. Quests (Phase 6B): `content/quests/*.quest.json`,
   runtime `engine/shared/questfx.js` (state only in `quest:<id>:...` flags), mirror `tools/questfx.py` (`./shadows quest`),
   encounters / interactions / templates `tools/worldfx.py` (`./shadows world`); Studio tabs "Quests" and "Encounters".
+  Campaign (Phase 6C): `./shadows campaign check|progress|simulate` (`tools/campaignfx.py`: derived model, continuity,
+  bounded progression search; never resolves `design/gdd/production/open_decisions.json`), Studio tabs "Campaign" and
+  "Playtest". Start an AI task with `./shadows task context --type <t> --id <id>`; narrative replies are
+  `shadows2d.narrative_patch/1` (`./shadows narrative patch`).
 - If a newer `index.html` arrives (e.g. a build artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
