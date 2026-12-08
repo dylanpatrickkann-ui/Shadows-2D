@@ -452,6 +452,40 @@ def dlg_get(did):
             'auto_layout': D.layout(doc), 'text': D.to_text(D.semantic(doc)), 'uses': dlg_uses(ctx, did)}
 
 
+# ---------------------------------------------------------------- Quests, encounters, interactions (Phase 6B; design/rules/narrative.md)
+def _world():
+    import narrcore, questfx, worldfx, dialoguefx
+    return narrcore, questfx, worldfx, dialoguefx
+
+
+def quest_list():
+    Nc, Q, W, _ = _world()
+    ctx = Nc.Ctx()
+    return {'quests': [{'id': k, 'title': q.get('title'), 'status': q.get('status', 'implemented'), 'design': q.get('design'), 'lead': q.get('lead'),
+                        'level': (q.get('scope') or {}).get('level'), 'path': ctx.rel(ctx.quest_paths[k])} for k, q in sorted(ctx.quests.items())],
+            'types': Q.TYPES, 'unsupported': Q.UNSUPPORTED, 'triggers': Q.TRIGGERS, 'reward_effects': sorted(Q.REWARD_EFFECTS), 'categories': Q.CATEGORIES,
+            'catalog': W.catalog(ctx), 'characters': sorted(ctx.characters), 'items': {k: v.get('kind') for k, v in ctx.items.items()},
+            'npcs': sorted(ctx.npc_ids()), 'dialogues': sorted(ctx.dialogues), 'cinematics': sorted(ctx.cinematics), 'events': sorted(ctx.events),
+            'levels': {k: ctx.rel(p) for k, p in ctx.level_paths.items()}, 'flags': sorted(ctx.flag_decl)}
+
+
+def quest_view(Q, Nc, ctx, doc, path=None):
+    return {'findings': Q.validate(doc, ctx, path), 'graph': Q.graph(doc), 'mermaid': Q.mermaid(doc)}
+
+
+def quest_journal(doc, cfg):
+    Nc, Q, _, _ = _world()
+    ctx = Nc.Ctx()
+    quests = {k: v for k, v in ctx.quests.items() if v.get('status', 'implemented') == 'implemented'}
+    quests[doc['id']] = doc
+    st = Nc.State.from_config({k: v for k, v in (cfg or {}).items() if k != 'quests'}, ctx)
+    H = Q.Host(st, ctx, quests=quests, level=(doc.get('scope') or {}).get('level'))
+    for q, s in ((cfg or {}).get('quests') or {}).items():
+        Q.force_state(st, q, s, H)
+    Q.tick(H)
+    return {'journal': Q.journal(H), 'state': Q.state(doc['id'], H), 'objectives': Q.objectives(doc['id'], H), 'events': H.events}
+
+
 # ---------------------------------------------------------------- level context (ownership, dialogue, graph)
 def ownership_for(rel):
     try:
@@ -819,6 +853,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(_narr()[2].Index().flag(q['id']))
             if path == '/api/flags/findings':
                 return self.send({'findings': _narr()[2].Index().findings()})
+            if path == '/api/quest/list':
+                return self.send(quest_list())
+            if path == '/api/quest/get':
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                r = Q.load(q['id'], ctx)
+                return self.send({**r, **quest_view(Q, Nc, ctx, r['document'], r['path'])})
+            if path == '/api/world/catalog':
+                Nc, Q, W, _ = _world()
+                return self.send(W.catalog())
+            if path == '/shared/questfx.js':
+                return self.send((ROOT / 'engine/shared/questfx.js').read_bytes(), mime='text/javascript')
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
@@ -920,6 +966,36 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send(F.rename(req['old'], req['new'], apply=bool(req.get('apply')), revisions=req.get('revisions')))
                     except D.Conflict as e:
                         raise Conflict(str(e))
+            if route == '/api/quest/validate':
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                ctx.quests[req['document'].get('id')] = req['document']
+                return self.send(quest_view(Q, Nc, ctx, req['document'], req.get('path')))
+            if route == '/api/quest/save':
+                Nc, Q, W, D = _world()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(Q.save(req['id'], req['document'], req['revision']))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/quest/new':
+                Nc, Q, W, _ = _world()
+                with WRITE_LOCK:
+                    doc = req.get('document') or W.instantiate(req['template'], req['id'], req.get('params') or {}, kind='quest')
+                    return self.send(Q.create(doc))
+            if route == '/api/quest/instantiate':   # preview a template instance (nothing written)
+                Nc, Q, W, _ = _world()
+                return self.send({'document': W.instantiate(req['template'], req['id'], req.get('params') or {}, kind=req.get('kind'))})
+            if route == '/api/quest/journal':
+                return self.send(quest_journal(req['document'], req.get('state') or {}))
+            if route == '/api/world/check':   # a level draft: encounter + interaction findings and exploration points
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                p = level_path(req['path'])
+                lid = req['document']['id']
+                ctx.levels[lid] = req['document']
+                ctx.level_paths[lid] = p
+                return self.send({'findings': W.check_level(lid, ctx), 'points': W.exploration_points(lid, ctx, req.get('room'))})
             if route == '/api/prefab':
                 with WRITE_LOCK:
                     return self.send(save_prefab(req['prefab'], req.get('revision')))

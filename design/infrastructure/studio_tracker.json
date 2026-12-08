@@ -246,19 +246,49 @@
   },
   {
    "id": "quest_flag_editor",
-   "phase": 3,
-   "status": "planned",
-   "what": "Flags field and narrativeRefs are a starting point"
+   "phase": 6,
+   "status": "done",
+   "what": "Quest framework (shadows2d.quest/1, state in namespaced flags, engine runtime engine/shared/questfx.js + Python mirror) and Studio Quests tab (graph, objectives, journal preview, templates, revision-checked saves)",
+   "track": "narrative",
+   "where": [
+    "engine/shared/questfx.js",
+    "tools/questfx.py",
+    "tools/room_editor/modules/quests.js"
+   ],
+   "tests": [
+    "tests/questfx/test_questfx.py",
+    "tests/questfx/questfx_node.cjs",
+    "tools/room_editor/test_quest_e2e.py"
+   ]
   },
   {
    "id": "encounter_designer",
-   "phase": 3,
-   "status": "planned"
+   "phase": 6,
+   "status": "done",
+   "track": "narrative",
+   "what": "Studio Encounters tab: encounters/waves/spawns from registered enemy types in the live room preview; findings; no stats or rewards proposed",
+   "where": [
+    "tools/worldfx.py",
+    "tools/room_editor/modules/world.js"
+   ],
+   "tests": [
+    "tools/room_editor/test_quest_e2e.py"
+   ]
   },
   {
    "id": "ability_interactions",
-   "phase": 3,
-   "status": "planned"
+   "phase": 6,
+   "status": "done",
+   "track": "narrative",
+   "what": "Interaction authoring for the existing utility blocks with owners and Book One roster findings; exploration overlay",
+   "where": [
+    "tools/worldfx.py",
+    "tools/room_editor/modules/world.js",
+    "tools/room_editor/bridge.js drawExplore"
+   ],
+   "tests": [
+    "tools/room_editor/test_quest_e2e.py"
+   ]
   },
   {
    "id": "sanity_environment_effects",
@@ -827,6 +857,52 @@
     "tools/narrative_context.py",
     "tools/build_ai_context.py"
    ]
+  },
+  {
+   "id": "quest_runtime",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Quest lifecycle: stages, parallel/sequential/alternative/optional objectives, latched conditions, event triggers, turn-in, idempotent completion (rewards once), quest-item cleanup/evidence/transfer, designed failure only, repeatable runs, lead gating; saves/checkpoints carry it as flags",
+   "where": [
+    "engine/shared/questfx.js",
+    "engine/prototype/index.code.html (cond, runEffects, evHook, evNpc, step)"
+   ],
+   "tests": [
+    "tests/questfx/vectors.json (30 checks, engine + mirror)",
+    "tools/room_editor/test_quest_e2e.py"
+   ]
+  },
+  {
+   "id": "quest_templates",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "13 quest + 3 encounter templates, parameterized, no text/rewards/flags of their own; escort unavailable (no mechanic)",
+   "where": [
+    "tools/world_templates.json",
+    "tools/worldfx.py"
+   ],
+   "tests": [
+    "tests/questfx/test_questfx.py",
+    "tools/room_editor/test_quest_e2e.py"
+   ]
+  },
+  {
+   "id": "objective_protect_escort",
+   "phase": 6,
+   "track": "narrative",
+   "status": "deferred",
+   "what": "Protect / escort objective types",
+   "deferred_because": "The engine has no follower or NPC-health mechanic; not exposed until one is implemented and tested."
+  },
+  {
+   "id": "discovery_tracking",
+   "phase": 6,
+   "track": "narrative",
+   "status": "partial",
+   "what": "Exploration points derived per room (mandatory/optional/reward, requirements) and drawn as an overlay",
+   "deferred_because": "Discovery rewards and placements are [P] (book-one-discovery-placement.md); no discovery counter or reward values added."
   }
  ]
 }

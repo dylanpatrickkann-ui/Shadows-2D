@@ -144,8 +144,11 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
 
 ## Conditions (single key)
-`flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`,
-`any`, `not`
+`flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `quest`,
+`objective`, `all`, `any`, `not`
+
+- `quest`: `{"id", "state"}` (state or list of states: unavailable, available, active, ready, completed, failed, archived;
+  default completed). `objective`: `{"quest", "id", "done"}`. Quests: `design/rules/narrative.md`.
 
 - The condition and effect lists are checked against the engine (`cond`, `runEffects`, `updScript` in
 `engine/prototype/index.code.html`) by `python tools/build_ai_context.py`; mismatches appear in `ai_context/DRIFT.md`.
@@ -159,7 +162,10 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
 `transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
-`end_paired_action`, `event`, `cancel_event`
+`end_paired_action`, `event`, `cancel_event`, `quest`
+
+- `quest` (2026-12-08, Phase 6B): `{"start"|"complete"|"fail"|"archive"|"reset": quest id}` or `{"quest", "objective"}`;
+  idempotent, rewards once per run, quest items cleaned up on completion. Format and rules: `design/rules/narrative.md` "Quests".
 
 - `event` / `cancel_event` (2026-12-08): queue an event (`shadows2d.event/1`) / cancel the running one. Events, timelines,
   flow steps (`sequence`, `parallel`, `branch`, `wait_until`, `marker`, `play`) and the audio interface (`music`, `ambience`,

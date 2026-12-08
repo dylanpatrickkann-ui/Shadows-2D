@@ -1,0 +1,1053 @@
+{
+ "format": "shadows2d.quest_vectors/1",
+ "_notes": "Quest runtime conformance: engine/shared/questfx.js (tests/questfx/questfx_node.cjs, with the engine's own cond()) and tools/questfx.py (tests/questfx/test_questfx.py) must produce the same checks. Ops: tick, effect, hook, set/clear flag, give/take item, party, snapshot/restore (save + checkpoint reload), force, check.",
+ "quests": {
+  "q_seq": {
+   "format": "shadows2d.quest/1",
+   "id": "q_seq",
+   "title": "Sequential",
+   "lead": "evan",
+   "start": {
+    "when": {
+     "flag": "seq_offer"
+    }
+   },
+   "stages": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "a",
+       "type": "discover",
+       "target": {
+        "flag": "f_a"
+       }
+      },
+      {
+       "id": "b",
+       "type": "condition",
+       "complete_if": {
+        "flag": "f_b"
+       },
+       "requires": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "c",
+       "type": "acquire",
+       "target": {
+        "item": "key_c"
+       }
+      }
+     ]
+    }
+   ],
+   "items": [
+    "key_c"
+   ],
+   "rewards": [
+    {
+     "add_marks": 5
+    },
+    {
+     "give_item": "prize"
+    }
+   ]
+  },
+  "q_par": {
+   "format": "shadows2d.quest/1",
+   "id": "q_par",
+   "title": "Parallel",
+   "lead": "evan",
+   "objectives": [
+    {
+     "id": "x",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_x"
+     }
+    },
+    {
+     "id": "y",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_y"
+     }
+    },
+    {
+     "id": "opt",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_opt"
+     },
+     "optional": true
+    }
+   ],
+   "turn_in": {
+    "npc": "giver"
+   },
+   "rewards": [
+    {
+     "add_marks": 3
+    }
+   ],
+   "on_complete": [
+    {
+     "set_flag": "par_outcome"
+    }
+   ]
+  },
+  "q_alt": {
+   "format": "shadows2d.quest/1",
+   "id": "q_alt",
+   "title": "Alternatives",
+   "lead": "evan",
+   "objectives": [
+    {
+     "id": "talk_way",
+     "type": "talk",
+     "target": {
+      "npc": "guard"
+     },
+     "group": "get_in"
+    },
+    {
+     "id": "sneak_way",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_sneak"
+     },
+     "group": "get_in"
+    },
+    {
+     "id": "enter",
+     "type": "reach",
+     "target": {
+      "room": "vault"
+     },
+     "requires": [
+      "talk_way"
+     ]
+    }
+   ],
+   "rewards": [
+    {
+     "add_marks": 1
+    }
+   ]
+  },
+  "q_alt2": {
+   "format": "shadows2d.quest/1",
+   "id": "q_alt2",
+   "title": "Alternatives (any)",
+   "lead": "evan",
+   "objectives": [
+    {
+     "id": "talk_way",
+     "type": "talk",
+     "target": {
+      "npc": "guard"
+     },
+     "group": "get_in"
+    },
+    {
+     "id": "sneak_way",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_sneak"
+     },
+     "group": "get_in"
+    }
+   ]
+  },
+  "q_fail": {
+   "format": "shadows2d.quest/1",
+   "id": "q_fail",
+   "title": "Failable",
+   "lead": "alex",
+   "can_fail": true,
+   "fail_if": {
+    "flag": "f_doom"
+   },
+   "objectives": [
+    {
+     "id": "z",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_z"
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": "letter",
+     "evidence": true
+    },
+    {
+     "id": "shared",
+     "transfer_to": "q_next"
+    }
+   ],
+   "on_fail": [
+    {
+     "set_flag": "fail_outcome"
+    }
+   ]
+  },
+  "q_next": {
+   "format": "shadows2d.quest/1",
+   "id": "q_next",
+   "title": "Successor",
+   "lead": "alex",
+   "objectives": [
+    {
+     "id": "w",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_w"
+     }
+    }
+   ]
+  },
+  "q_rep": {
+   "format": "shadows2d.quest/1",
+   "id": "q_rep",
+   "title": "Repeatable",
+   "lead": "evan",
+   "repeatable": {
+    "max": 2
+   },
+   "objectives": [
+    {
+     "id": "r",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_r"
+     }
+    }
+   ],
+   "rewards": [
+    {
+     "add_marks": 2
+    }
+   ]
+  },
+  "q_hidden": {
+   "format": "shadows2d.quest/1",
+   "id": "q_hidden",
+   "title": "Hidden",
+   "category": "hidden",
+   "available_if": {
+    "flag": "f_h"
+   },
+   "objectives": [
+    {
+     "id": "h",
+     "type": "condition",
+     "complete_if": {
+      "flag": "f_hh"
+     }
+    }
+   ]
+  }
+ },
+ "scenarios": [
+  {
+   "name": "sequential stages; item before acceptance; reward exactly once; quest item cleaned up",
+   "quests": [
+    "q_seq"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ],
+    "inv": [
+     "key_c"
+    ]
+   },
+   "ops": [
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "available"
+      }
+     }
+    ],
+    [
+     "set",
+     "f_b"
+    ],
+    [
+     "set",
+     "seq_offer"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "active"
+      },
+      "objectives": {
+       "q_seq": []
+      }
+     }
+    ],
+    [
+     "set",
+     "f_a"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "completed"
+      },
+      "objectives": {
+       "q_seq": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      "marks": 5,
+      "inv": [
+       "prize"
+      ]
+     }
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_seq"
+     }
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_seq",
+      "force": true
+     }
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "marks": 5,
+      "inv": [
+       "prize"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "later stage objective waits for its stage (out of order) and then latches",
+   "quests": [
+    "q_seq"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_seq"
+     }
+    ],
+    [
+     "give",
+     "key_c"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "objectives": {
+       "q_seq": []
+      }
+     }
+    ],
+    [
+     "take",
+     "key_c"
+    ],
+    [
+     "set",
+     "f_a"
+    ],
+    [
+     "set",
+     "f_b"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "active"
+      },
+      "objectives": {
+       "q_seq": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    ],
+    [
+     "give",
+     "key_c"
+    ],
+    [
+     "hook",
+     "item",
+     {
+      "item": "key_c"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "completed"
+      },
+      "inv": [
+       "prize"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "parallel objectives, optional ignored, turn-in waits for the explicit completion",
+   "quests": [
+    "q_par"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_par"
+     }
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_par"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "active"
+      },
+      "marks": 0
+     }
+    ],
+    [
+     "set",
+     "f_y"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "set",
+     "f_x"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "ready"
+      },
+      "objectives": {
+       "q_par": [
+        "x",
+        "y"
+       ]
+      }
+     }
+    ],
+    [
+     "snapshot"
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_par"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "completed"
+      },
+      "marks": 3,
+      "flags_has": [
+       "par_outcome"
+      ]
+     }
+    ],
+    [
+     "restore"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "ready"
+      },
+      "marks": 0
+     }
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_par"
+     }
+    ],
+    [
+     "effect",
+     {
+      "complete": "q_par"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "completed"
+      },
+      "marks": 3
+     }
+    ],
+    [
+     "effect",
+     {
+      "archive": "q_par"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_par": "archived"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "name": "alternatives: one solution completes the group, the other closes; requirement on a chosen alternative",
+   "quests": [
+    "q_alt",
+    "q_alt2"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_alt2"
+     }
+    ],
+    [
+     "set",
+     "f_sneak"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_alt2": "completed"
+      },
+      "objectives": {
+       "q_alt2": [
+        "sneak_way"
+       ]
+      }
+     }
+    ],
+    [
+     "hook",
+     "npc",
+     {
+      "npc": "guard"
+     }
+    ],
+    [
+     "check",
+     {
+      "objectives": {
+       "q_alt2": [
+        "sneak_way"
+       ]
+      }
+     }
+    ],
+    [
+     "clear",
+     "f_sneak"
+    ],
+    [
+     "effect",
+     {
+      "start": "q_alt"
+     }
+    ],
+    [
+     "hook",
+     "room_enter",
+     {
+      "room": "vault"
+     }
+    ],
+    [
+     "check",
+     {
+      "objectives": {
+       "q_alt": []
+      }
+     }
+    ],
+    [
+     "hook",
+     "npc",
+     {
+      "npc": "guard"
+     }
+    ],
+    [
+     "hook",
+     "room_enter",
+     {
+      "room": "vault"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_alt": "completed"
+      },
+      "objectives": {
+       "q_alt": [
+        "talk_way",
+        "enter"
+       ]
+      },
+      "marks": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "character switch: another lead's quest does not progress until its lead is in the party",
+   "quests": [
+    "q_fail",
+    "q_next"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_fail"
+     }
+    ],
+    [
+     "set",
+     "f_z"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_fail": "active"
+      }
+     }
+    ],
+    [
+     "party",
+     [
+      "alex"
+     ]
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_fail": "completed"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "name": "designed failure: cleanup keeps transferred items, archives evidence",
+   "quests": [
+    "q_fail",
+    "q_next"
+   ],
+   "state": {
+    "party": [
+     "alex"
+    ],
+    "inv": [
+     "letter",
+     "shared"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_fail"
+     }
+    ],
+    [
+     "effect",
+     {
+      "start": "q_next"
+     }
+    ],
+    [
+     "set",
+     "f_doom"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_fail": "failed",
+       "q_next": "active"
+      },
+      "inv": [
+       "shared"
+      ],
+      "flags_has": [
+       "fail_outcome",
+       "quest:q_fail:ev:letter"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "repeatable: rewards once per run, capped runs",
+   "quests": [
+    "q_rep"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "effect",
+     {
+      "start": "q_rep"
+     }
+    ],
+    [
+     "set",
+     "f_r"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_rep": "completed"
+      },
+      "marks": 2
+     }
+    ],
+    [
+     "effect",
+     {
+      "reset": "q_rep"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_rep": "available"
+      }
+     }
+    ],
+    [
+     "effect",
+     {
+      "start": "q_rep"
+     }
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_rep": "completed"
+      },
+      "marks": 4
+     }
+    ],
+    [
+     "effect",
+     {
+      "reset": "q_rep"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_rep": "completed"
+      },
+      "marks": 4
+     }
+    ]
+   ]
+  },
+  {
+   "name": "availability, hidden quests and conditions",
+   "quests": [
+    "q_hidden",
+    "q_par"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "check",
+     {
+      "state": {
+       "q_hidden": "unavailable"
+      },
+      "journal": [
+       "q_par"
+      ],
+      "cond": [
+       [
+        {
+         "quest": {
+          "id": "q_par",
+          "state": "available"
+         }
+        },
+        true
+       ],
+       [
+        {
+         "quest": {
+          "id": "q_par"
+         }
+        },
+        false
+       ]
+      ]
+     }
+    ],
+    [
+     "set",
+     "f_h"
+    ],
+    [
+     "effect",
+     {
+      "start": "q_hidden"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_hidden": "active"
+      },
+      "journal": [
+       "q_hidden",
+       "q_par"
+      ]
+     }
+    ],
+    [
+     "effect",
+     {
+      "fail": "q_hidden"
+     }
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_hidden": "active"
+      }
+     }
+    ],
+    [
+     "effect",
+     {
+      "start": "q_par"
+     }
+    ],
+    [
+     "set",
+     "f_x"
+    ],
+    [
+     "tick"
+    ],
+    [
+     "check",
+     {
+      "cond": [
+       [
+        {
+         "objective": {
+          "quest": "q_par",
+          "id": "x"
+         }
+        },
+        true
+       ],
+       [
+        {
+         "objective": {
+          "quest": "q_par",
+          "id": "y",
+          "done": false
+         }
+        },
+        true
+       ],
+       [
+        {
+         "quest": {
+          "id": "q_par",
+          "state": [
+           "active",
+           "ready"
+          ]
+         }
+        },
+        true
+       ]
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "force states (preview / playtest only)",
+   "quests": [
+    "q_seq",
+    "q_par"
+   ],
+   "state": {
+    "party": [
+     "evan"
+    ]
+   },
+   "ops": [
+    [
+     "force",
+     "q_seq",
+     "completed"
+    ],
+    [
+     "force",
+     "q_par",
+     "ready"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "completed",
+       "q_par": "ready"
+      },
+      "marks": 0
+     }
+    ],
+    [
+     "force",
+     "q_seq",
+     "available"
+    ],
+    [
+     "check",
+     {
+      "state": {
+       "q_seq": "available"
+      }
+     }
+    ]
+   ]
+  }
+ ]
+}

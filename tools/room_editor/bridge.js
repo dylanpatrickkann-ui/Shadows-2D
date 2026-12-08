@@ -203,6 +203,7 @@ window.roomEditor = {
     if(this.box){const B=this.box;c.fillStyle='rgba(120,200,255,.12)';c.strokeStyle='#8fd3ff';c.setLineDash([4,3]);c.fillRect(Math.min(B.x0,B.x1),Math.min(B.y0,B.y1),Math.abs(B.x1-B.x0),Math.abs(B.y1-B.y0));c.strokeRect(Math.min(B.x0,B.x1),Math.min(B.y0,B.y1),Math.abs(B.x1-B.x0),Math.abs(B.y1-B.y0));c.setLineDash([]);}
     this.drawRef(c);
     this.drawStage(c);
+    this.drawExplore(c);
     c.restore();
   },
   // Annotated capture for the AI context export: ids on every object, guides on, no hover.
@@ -239,6 +240,15 @@ window.roomEditor = {
     // draw order: actors sorted by depth (the engine draws farther depth first)
     const npcs=room.npcs||[],ord=[{k:'hero',z:p.z,x:p.x},...npcs.filter(n=>(G.actors||[]).includes(n.id)).map(n=>({k:n.id,z:n.z,x:n.x}))].sort((a,b)=>a.z-b.z);
     ord.forEach((o,i)=>{const s=w2s(o.x,FT+o.z);c.fillStyle='#ffd174';c.fillText('#'+(i+1)+' '+o.k,s.x-14,s.y+16);});
+    c.restore();},
+  // ---- Exploration overlay (modules/world.js; Phase 6B): interaction points, what they need, mandatory vs optional.
+  explore:null,   // {points:[{room,kind,id,pos,needs,sets,gives,mandatory,reward,if}], sel}
+  drawExplore(c){const X=this.explore;if(!X)return;c.save();c.font='11px monospace';
+    for(const q of X.points||[]){if(q.room!==this.roomId||!q.pos)continue;const s=this.screen(q.pos.x,q.pos.y);
+      c.fillStyle=q.mandatory?'#ff6b6b':q.reward?'#ffd174':'#8be2da';c.strokeStyle='#0d1219';c.lineWidth=2;
+      c.beginPath();if(q.mandatory){c.moveTo(s.x,s.y-9);c.lineTo(s.x+8,s.y);c.lineTo(s.x,s.y+9);c.lineTo(s.x-8,s.y);c.closePath();}else c.arc(s.x,s.y,7,0,7);c.stroke();c.fill();
+      const label=`${q.kind}${q.needs&&q.needs.length?' ['+q.needs.join('/')+']':''}${q.if?' (if)':''}${q.gives&&q.gives.length?' → '+q.gives.join(','):''}`;
+      c.strokeText(label,s.x+10,s.y-6);c.fillText(label,s.x+10,s.y-6);}
     c.restore();},
   // ---- Dialogue editor (modules/dialogue.js; Phase 6A; design/rules/narrative.md). The ENGINE's own dialogue runtime
   // (regDialogue, talkTree, enterNode, dlgInput), conditions (cond) and effects (runEffects, sandbox mode) run the draft.

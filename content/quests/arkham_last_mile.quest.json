@@ -1,0 +1,105 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "arkham_last_mile",
+ "title": "Last Mile",
+ "status": "implemented",
+ "design": "P",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "level3_arkham_park"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": false,
+ "start": {
+  "when": {
+   "flag": "arkham_delivery_started"
+  }
+ },
+ "givers": [
+  {
+   "npc": "arkham_kit",
+   "dialogue": "arkham_kit_dialogue"
+  }
+ ],
+ "stages": [
+  {
+   "id": "deliver",
+   "title": "Deliver Kit's parcel",
+   "objectives": [
+    {
+     "id": "carry_parcel",
+     "type": "acquire",
+     "title": "Take Kit's sealed parcel",
+     "target": {
+      "item": "arkham_sealed_parcel"
+     },
+     "complete_if": {
+      "any": [
+       {
+        "has_item": "arkham_sealed_parcel"
+       },
+       {
+        "flag": "arkham_delivery_delivered"
+       }
+      ]
+     }
+    },
+    {
+     "id": "deliver_parcel",
+     "type": "deliver",
+     "title": "Deliver the parcel to Mrs. Venn",
+     "target": {
+      "item": "arkham_sealed_parcel",
+      "npc": "arkham_venn"
+     },
+     "requires": [
+      "carry_parcel"
+     ],
+     "complete_if": {
+      "flag": "arkham_delivery_delivered"
+     }
+    }
+   ]
+  },
+  {
+   "id": "collect",
+   "title": "Tell Kit",
+   "objectives": [
+    {
+     "id": "tell_kit",
+     "type": "talk",
+     "title": "Tell Kit the parcel arrived",
+     "target": {
+      "npc": "arkham_kit"
+     },
+     "complete_if": {
+      "flag": "arkham_delivery_complete"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "arkham_sealed_parcel"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Kit gave me a sealed parcel for Mrs. Venn.",
+  "completed": "Delivered Kit's parcel to Mrs. Venn."
+ },
+ "refs": {
+  "dialogues": [
+   "arkham_kit_dialogue",
+   "arkham_venn_dialogue"
+  ],
+  "rooms": [
+   {
+    "level": "level3_arkham_park",
+    "room": "boulevard"
+   }
+  ]
+ },
+ "notes": "Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). Reward on the existing dialogue: 6 Marks, once. The parcel is a quest item (book-one-quest-items.md): cleaned up on completion if still carried."
+}

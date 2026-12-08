@@ -78,7 +78,12 @@ def _cine_transform(name):
     return f
 
 
-TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS")}
+def _quests(value):
+    """Only implemented quests reach the game; planning records stay design data (design/rules/narrative.md)."""
+    return {k: v for k, v in value.items() if v.get("status", "implemented") == "implemented"}
+
+
+TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS"), "QUESTS": _quests}
 
 
 INCLUDE_RE = re.compile(r"/\*@include ([\w./-]+)\*/")

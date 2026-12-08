@@ -44,7 +44,9 @@ Read `README.md` for the layout and the four rules. Short version:
 - Narrative framework (Phase 6; `design/rules/narrative.md`): Studio tab "Dialogue" (graph + text editing of the existing
   dialogue format, engine-runtime preview on a throw-away state), `./shadows dialogue ...` (`tools/dialoguefx.py`) and
   `./shadows flags ...` (`tools/flagindex.py`: derived flag/reference index, safe renames). `content/flags.json` stays the
-  one flag declaration; never add a second narrative state store.
+  one flag declaration; never add a second narrative state store. Quests (Phase 6B): `content/quests/*.quest.json`,
+  runtime `engine/shared/questfx.js` (state only in `quest:<id>:...` flags), mirror `tools/questfx.py` (`./shadows quest`),
+  encounters / interactions / templates `tools/worldfx.py` (`./shadows world`); Studio tabs "Quests" and "Encounters".
 - If a newer `index.html` arrives (e.g. a build artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).

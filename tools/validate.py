@@ -54,7 +54,8 @@ TYPES = {  # suffix -> (type name, required fields)
     "event": ("event", ["id", "format", "on"]),   # Phase 5 (tools/cinefx.py)
     "cine_template": ("cine_template", ["id", "format", "params", "body"]),
     "staging": ("staging", ["id", "format", "roles"]),
-    "prefab": ("prefab", ["id", "format", "title", "objects"]),   # content/prefabs/ (room editor prefabs)
+    "prefab": ("prefab", ["id", "format", "title", "objects"]),
+    "quest": ("quest", ["id", "format", "title"]),   # Phase 6B (tools/questfx.py; design/rules/narrative.md)   # content/prefabs/ (room editor prefabs)
     # character & animation framework (design/rules/character-appearance.md; cross-file rules in tools/charfx.py)
     "costume": ("costume", ["id", "format", "character", "role", "sheet"]),
     "action": ("semantic_action", ["id", "format", "kind"]),
@@ -847,11 +848,19 @@ def main():
         for f in dialoguefx.check_all(nctx):
             if f["severity"] == "error":
                 ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        import questfx
+        for f in questfx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        import worldfx
+        for f in worldfx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
         for f in flagindex.Index(nctx).findings():
             if f["severity"] == "error":
                 ce.append(f"flags: {f['where']}: [{f['code']}] {f['msg']}")
     except Exception as e:   # pragma: no cover
-        errors.append(f"tools/dialoguefx.py / flagindex.py: {e}")
+        errors.append(f"tools/dialoguefx.py / questfx.py / flagindex.py: {e}")
     me, mw = motion_perception_checks(docs)
     errors += ce + me
     warnings += cw + mw
