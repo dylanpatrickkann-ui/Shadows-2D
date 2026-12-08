@@ -6,7 +6,8 @@ Approved by the author in the December 2026 item-design discussion. Book One equ
 - A permanent, unsellable, non-discardable personal weapon/focus is displayed above its upgrade slot; it does not occupy an ordinary equipment slot.
 - Six configurable slots: one signature upgrade, Body, Hands, Feet, Accessory 1, Accessory 2. No helmet slot.
 - Exactly one signature upgrade equipped at a time. Collected upgrades remain available; swapping outside combat never destroys a previous upgrade.
-- Evan: sketchpad / drawing materials. Alex: skateboard / stickers. Sophetia: Sun Ring / runes.
+- Evan: sketchpad / drawing materials. Alex: skateboard / stickers and glued Imperial parchment prints. Sophetia: Sun Ring / runes.
+- Author revision 2026-12-07: Book One equipment must benefit currently story-available Arts or general attributes; reserve dedicated Sketch and temporal Art equipment effects for Book Two, even though the powers debut late in Book One. Do not alter story grants. Optional Arts are not granted by equipment. All replacement bonus numbers below are proposed initial playtest targets.
 - Upgrades never grant unlearned Arts or bypass story power unlocks. Obtain through merchants, quests, exploration, and optional bosses.
 - Book Two extends this pattern to other characters, including Tulio's sword and Rose's gun; their upgrade catalogs are out of scope for Book One.
 - Equipment eligibility is per item and per character, not merely class/slot. Gretta cannot equip hoodies; Alex cannot equip gauntlets. Other specific compatibility lists remain open.
@@ -16,29 +17,31 @@ Approved by the author in the December 2026 item-design discussion. Book One equ
 | Level | Name | Bonus |
 |---|---|---|
 | 1 | Ordinary Pencil Set | None |
-| 3 | Drafting Pencils | Dexterity +3; sketch casting time -10% |
-| 5 | Artist's Charcoal | Base Attack +4; sketch damage +10% |
-| 7 | Professional Graphite Set | Resilience +4; sketch Sanity cost -10% |
-| 9 | Architectural Drawing Set | Sketch Ward and Sketch Snare duration +25% |
+| 3 | Drafting Pencils | Dexterity +3; shadow Art casting time -10% |
+| 5 | Artist's Charcoal | Base Attack +4; shadow Art damage +10% |
+| 7 | Professional Graphite Set | Resilience +4; shadow Art Sanity cost -10% |
+| 9 | Architectural Drawing Set | Vigor +4; incoming damage -10% while Precognition is active |
 | 11 | Silverpoint Drawing Set | Base Attack +8; projectile damage +15% |
 | 13 | Enchanted Charcoal | Strength +6; heavy shadow Art damage +15% |
-| 15 | Master Illustrator's Set | Resilience +6; sketch Art cooldowns -15% |
-| 17 | Precursor Graphite | Sketch damage and construct durability +25%; sketch Sanity cost +10% |
-| 20 | Impossible Pigment | Base Attack +12; sketch damage +25% while Lucid |
+| 15 | Master Illustrator's Set | Resilience +6; shadow Art cooldowns -15% |
+| 17 | Precursor Graphite | Shadow Art damage +25%; shadow Art Sanity cost +10% |
+| 20 | Impossible Pigment | Base Attack +12; shadow Art damage +25% while Lucid |
 
-## Alex — stickers
+## Alex — stickers and Imperial parchment prints
+
+The first two designs are Haven stickers. Most subsequent decorations are Imperial parchment woodcuts, emblems or prints Alex glues onto the board. Reuse the generic decoration icon with a parchment variant if needed. The revised names below are proposed working names; keep stable item IDs if already registered. Obtain designs through appropriate merchants, exploration, quests or Alex's own handiwork rather than assuming Imperial skate shops exist.
 | Level | Name | Bonus |
 |---|---|---|
 | 1 | Scuffed Brand Sticker | None |
 | 3 | No Brakes | Agility +3; move speed +3% |
-| 5 | Eat the Rich | Strength +3; basic attack damage +10% |
-| 7 | Bad Influence | Dexterity +4; dash distance +10% |
-| 9 | Bite Back | Devour healing +25% relative to normal amount |
-| 11 | Out of Time | Temporal Art cooldowns -15% |
-| 13 | Stay Feral | Strength +5; Agility +5; natural Sanity regen -10% |
-| 15 | World's Okayest Disaster | Max HP +15%; health-restoring consumable effectiveness +15% |
-| 17 | Hungry Like the Wolf | Shadow Art damage +15%; additional 10% bonus below 40 Sanity |
-| 20 | The World Is a Lie | Eldritch damage +20%; shadow Art cooldowns -15%; shadow Sanity cost +20% |
+| 5 | The Jester's Crown | Strength +3; basic attack damage +10% |
+| 7 | The Highwayman's Mark | Dexterity +4; dash distance +10% |
+| 9 | The Wolf's Jaw | Devour healing +25% relative to normal amount |
+| 11 | The Unbound Road | Agility +4; dash cooldown -15% |
+| 13 | The Wild Hunt | Strength +5; Agility +5; natural Sanity regen -10% |
+| 15 | The Merry Fool | Max HP +15%; health-restoring consumable effectiveness +15% |
+| 17 | The Hungry Wolf | Shadow Art damage +15%; additional 10% bonus below 40 Sanity |
+| 20 | The World Unmade | Eldritch damage +20%; shadow Art cooldowns -15%; shadow Sanity cost +20% |
 
 ## Sophetia — runes
 | Level | Name | Bonus |
@@ -53,6 +56,10 @@ Approved by the author in the December 2026 item-design discussion. Book One equ
 | 15 | Rune of the Zenith | Resilience +7; natural Mana regen +20% |
 | 17 | Rune of the Eclipse | Apocrypha Art damage +25%; their Mana cost +10% |
 | 20 | Rune of the First Light | Spell damage +20%; offensive spell cooldowns -15%; natural Mana regen -15% |
+
+## Book Two reserve (not Book One stock)
+
+Retain the earlier dedicated Sketch modifiers for future Book Two equipment design: Sketch casting speed, damage, Sanity cost, Ward/Snare duration, cooldowns and construct durability. Retain the former Out of Time temporal cooldown bonus and Broken Watch temporal cooldown bonus as Book Two candidates. Modern Haven sticker slogans (Eat the Rich, Bad Influence, Bite Back, Out of Time, Stay Feral, World's Okayest Disaster, Hungry Like the Wolf, The World Is a Lie) remain candidates for Haven stock in future books; do not add duplicate Book One gear records. The Book One replacements above are design-only and require validation against combat modifier hooks and acquisition timing.
 
 ## Related approved consumable and currency decisions
 - Currency displayed as Dollars ($), replacing Marks without changing existing numeric prices. Preserve old level/save compatibility during migration.
@@ -82,7 +89,7 @@ The existing gear schema handles attribute, attack and armor bonuses and per-cha
 | 8 | Traveler's Coat | Evan | Armor +9; Resilience +3 | coat |
 | 12 | Warded Coat | Evan | Armor +12; Resilience +5 | coat |
 | 16 | Guardian's Coat | Evan | Armor +18; Vigor +6; movement speed -3% | coat |
-| 20 | Architect's Mantle | Evan | Armor +16; Resilience +8; sketch Art Sanity cost -10% | enchanted mantle |
+| 20 | Architect's Mantle | Evan | Armor +16; Resilience +8; shadow Art Sanity cost -10% | enchanted mantle |
 | 3 | Skater Hoodie | Alex | Armor +3; Agility +3 | hoodie |
 | 5 | Street Jacket | Alex | Armor +5; Dexterity +3 | athletic jacket |
 | 8 | Runner's Hoodie | Alex | Armor +6; dash cooldown -10% | hoodie |
@@ -107,9 +114,9 @@ Approved art direction: seven reusable inventory-only icon types (ordinary shirt
 | 5 | Reinforced Gloves | Evan, Alex | Armor +3; Strength +3 | reinforced gloves |
 | 10 | Enchanted Gloves | Evan, Alex, Sophetia | Armor +4; Resilience +4 | ceremonial mage gloves |
 | 3 | Training Wraps | Evan | Strength +3 | hand wraps |
-| 7 | Artist's Gloves | Evan | Dexterity +4; sketch casting time -10% | fingerless gloves |
+| 7 | Artist's Gloves | Evan | Dexterity +4; shadow Art casting time -10% | fingerless gloves |
 | 13 | Warded Bracers | Evan | Armor +6; Resilience +5 | bracers |
-| 19 | Architect's Gloves | Evan | Strength +6; Resilience +6; sketch construct durability +20% | reinforced gloves |
+| 19 | Architect's Gloves | Evan | Strength +6; Resilience +6; incoming damage -10% while Lucid | reinforced gloves |
 | 3 | Skater Gloves | Alex | Agility +3 | fingerless gloves |
 | 7 | Brawler's Wraps | Alex | Strength +4; basic attack damage +10% | hand wraps |
 | 13 | Reaper's Gloves | Alex | Agility +6; attack speed +5% | fingerless gloves |
@@ -166,10 +173,10 @@ Approved art direction: five generic inventory-only sprites (sneakers, skate sho
 | 11 | Eldritch Ring | Evan, Alex | eldritch damage +15%; Sanity cost +10% | ring |
 | 14 | Cognitive Regulator | Evan, Alex | external Sanity loss -20% | magitek device |
 | 18 | Fragment of the Beyond | Evan, Alex | damage dealt +20% below 40 Sanity; natural Sanity regen -20% | gemstone |
-| 8 | Artist's Pendant | Evan | sketch Art damage +10%; construct duration +15% | necklace |
+| 8 | Artist's Pendant | Evan | shadow Art damage +10%; shadow Art Sanity cost -5% | necklace |
 | 16 | Guardian's Sigil | Evan | Vigor +5; Resilience +5; incoming damage -10% while Lucid | talisman |
 | 8 | Wolf Fang Necklace | Alex | Devour healing +30% relative to normal amount | fang necklace |
-| 16 | Broken Watch | Alex | temporal Art cooldowns -20% | wristwatch |
+| 16 | Wayfarer's Charm | Alex | dash cooldown -15%; movement speed +5% | talisman |
 | 3 | Apprentice's Amulet | Sophetia | max Mana +15 | talisman |
 | 7 | Sapphire Ring | Sophetia | natural Mana regen +20% | ring |
 | 12 | Prism Pendant | Sophetia | offensive light spell damage +15% | gemstone |
