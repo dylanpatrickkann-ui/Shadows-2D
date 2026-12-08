@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""shadows: the Shadows 2D development command line (one entry point for the existing tools).
+
+    python tools/shadows.py <command> [options]        (or ./shadows / shadows.bat in the repo root)
+
+    doctor                    dependency and repository health checks
+    status                    build state, pending art, handoffs, open engineering tasks
+    build [--full|--explain|--dry-run|--list|--deps T] [targets]   incremental build (tools/build_graph.py)
+    test [--full] [--only NAME]                                    automated tests (records build/reports/test_report.json)
+    validate [--strict|--todos]                                    content and schema validation (tools/validate.py)
+    art import PACKAGE [--approve]     validate + stage an art package (zip or folder), then promote after review
+    art propose MANIFEST               crop proposals + annotated overlays for a board manifest
+    art approve PACKAGE_ID --yes       promote a staged package into the canonical runtime assets
+    art audit                          missing, outdated, unintegrated and duplicate art
+    art review [ATLAS…] [--anim]       visual quality-control report with contact sheets (tools/art_qc.py)
+    room render LEVEL ROOM [-o PNG]    whole-room render (tools/render_room.py)
+    room graph LEVEL                   room connectivity and broken exits (tools/room_graph.py)
+    room patch check|apply PATCH       structured room patches (tools/room_patch.py)
+    context [--check|--no-previews]    AI context generation (tools/build_ai_context.py)
+    handoff new|validate|complete|list structured AI handoff / completion manifests (tools/handoff.py)
+    review                             consolidated development report (build/reports/dev_report.md)
+    audit storage                      repository storage audit (no changes)
+    clean [--dry-run|--apply]          remove reproducible generated artifacts (dry run by default)
+    studio [--port N]                  launch the room editor / studio
+
+Every command accepts --json (machine-readable output on stdout) and prints its run time. Commands that change files
+support --dry-run. The standalone scripts keep working unchanged; this is a thin, documented front end.
+"""
+import argparse
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+sys.path.insert(0, str(TOOLS))
+PY = sys.executable
+JSON = False
+
+
+def out(obj, text=None):
+    if JSON:
+        print(json.dumps(obj, indent=1, default=str))
+    elif text is not None:
+        print(text)
+
+
+def run(cmd, check=False, quiet=False, **kw):
+    t = time.time()
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=quiet, text=True, **kw)
+    if check and r.returncode:
+        raise SystemExit(f"command failed ({r.returncode}): {' '.join(map(str, cmd))}" + (("\n" + (r.stdout or "") + (r.stderr or ""))[-2000:] if quiet else ""))
+    return r, round(time.time() - t, 2)
+
+
+# ---------------------------------------------------------------- doctor
+def cmd_doctor(a):
+    checks = []
+
+    def add(name, ok, detail, level="error"):
+        checks.append({"check": name, "ok": bool(ok), "level": "ok" if ok else level, "detail": detail})
+    add("python >= 3.10", sys.version_info >= (3, 10), platform.python_version())
+    for mod, need in (("PIL", "error"), ("numpy", "error"), ("scipy", "warning"), ("jsonschema", "warning"), ("playwright", "warning")):
+        try:
+            m = __import__(mod)
+            add(f"module {mod}", True, getattr(m, "__version__", "installed"))
+        except ImportError:
+            add(f"module {mod}", False, "missing: pip install " + {"PIL": "pillow"}.get(mod, mod), need)
+    try:
+        from PIL import features
+        add("Pillow WebP support", features.check("webp"), "webp")
+    except ImportError:
+        pass
+    chrome = os.environ.get("CHROME_EXECUTABLE") or shutil.which("google-chrome") or shutil.which("chromium")
+    add("Chrome/Chromium (browser tests)", bool(chrome), chrome or "not found (regression + editor e2e tests need it)", "warning")
+    add("git", bool(shutil.which("git")), shutil.which("git") or "missing")
+    add("node (JS syntax checks)", bool(shutil.which("node")), shutil.which("node") or "missing", "warning")
+    free = shutil.disk_usage(ROOT).free / 1e9
+    add("disk space", free > 5, f"{free:.1f} GB free", "warning")
+    r, _ = run(["git", "status", "--porcelain"], quiet=True)
+    dirty = [l for l in (r.stdout or "").splitlines() if l.strip()]
+    add("working tree", True, f"{len(dirty)} changed file(s)" if dirty else "clean")
+    for f in ("content/generated_ledger.json", "ai_context/INDEX.md", "engine/prototype/index.code.html", "art/atlases/prototype/atlas_meta.json"):
+        add(f"present: {f}", (ROOT / f).is_file(), f)
+    r, dt = run([PY, "tools/validate.py"], quiet=True)
+    add("content validation", r.returncode == 0, (r.stdout or "").strip().splitlines()[-1] if r.stdout else r.stderr[-300:])
+    r, _ = run([PY, "tools/build_ai_context.py", "--check"], quiet=True)
+    add("AI context up to date", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[0] if (r.stdout or r.stderr) else "", "warning")
+    import generated_guard as G
+    led = G.load_ledger()["units"]
+    edited = [f"{f}#{k}" for f in sorted({k.split('#')[0] for k in led}) for k, v in G.ownership(f).items() if v["state"] == "edited"]
+    add("generated units edited by hand", not edited, f"{len(edited)} (adopt or port: tools/generated_guard.py)" if edited else "none", "warning")
+    bad = [c for c in checks if not c["ok"] and c["level"] == "error"]
+    out({"checks": checks, "ok": not bad}, "\n".join(f"{'OK  ' if c['ok'] else ('FAIL' if c['level'] == 'error' else 'WARN')}  {c['check']}: {c['detail']}" for c in checks)
+        + f"\n\n{'healthy' if not bad else f'{len(bad)} problem(s)'}")
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- build
+def cmd_build(a):
+    from build_graph import Graph
+    g = Graph(log=(lambda *x: None) if JSON else print)
+    if a.list:
+        rows = g.list()
+        out(rows, "\n".join(f"{r['state']:12} {'auto ' if r['auto'] else 'manual'} {r['target']:38} {r['note']}" for r in rows)); return 0
+    if a.deps:
+        d = g.deps(a.deps)
+        out(d, json.dumps(d, indent=1)); return 0
+    rep = g.build(only=a.targets or None, full=a.full, dry_run=a.dry_run, explain=a.explain, downstream=a.downstream, include_art=not a.no_art)
+    if not JSON:
+        for r in rep["targets"]:
+            extra = f" ({r['seconds']}s)" if "seconds" in r else ""
+            print(f"{r['action']:5} {r['target']:38} {r['state']:9} {r['reason']}{extra}")
+            if a.explain:
+                print(f"        inputs {r['inputs']} files · tools {', '.join(r['tools'])} · after {', '.join(r['after']) or '—'}\n        → {', '.join(r['outputs']) or '(check only)'}")
+        if rep["manual_stale"]:
+            print("\nmanual art builders with changed inputs (review, then run): " + ", ".join(rep["manual_stale"]))
+        print(f"\n{'dry run: ' if a.dry_run else ''}{len(rep['built'])} target(s) built, {len(rep['failed'])} failed in {rep['seconds']}s")
+    else:
+        out(rep)
+    return 1 if rep["failed"] else 0
+
+
+# ---------------------------------------------------------------- test
+SUITES = [  # name, command, quick?
+    ("validate", [PY, "tools/validate.py"], True),
+    ("validator rules", [PY, "tests/validator/test_v4_rules.py"], True),
+    ("painted camera bounds", [PY, "tests/validator/test_camera_painted_bounds.py"], True),
+    ("ai context", [PY, "tests/ai_context/test_build_ai_context.py"], True),
+    ("editor server", [PY, "-m", "unittest", "discover", "-s", "tools/room_editor", "-p", "test_*server.py"], True),
+    ("pipeline (build graph, art, QC, handoffs, audit)", [PY, "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_*.py"], True),
+    ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
+    ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
+    ("fog", [PY, "tests/fog/test_fog.py"], False),
+    ("editor e2e", [PY, "tools/room_editor/test_editor_e2e.py"], False),
+    ("studio e2e", [PY, "tools/room_editor/test_studio_e2e.py"], False),
+    ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
+]
+
+
+def cmd_test(a):
+    rows = []
+    for name, cmd, quick in SUITES:
+        if a.only and a.only.lower() not in name.lower():
+            continue
+        if not a.full and not quick and not a.only:
+            continue
+        if not JSON:
+            print(f"… {name}", flush=True)
+        r, dt = run(cmd, quiet=True)
+        tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-6:]
+        fails = [l for l in ((r.stdout or "") + (r.stderr or "")).splitlines() if l.startswith(("FAIL", "  FAIL", "ERROR"))][:12]
+        rows.append({"suite": name, "ok": r.returncode == 0, "exit": r.returncode, "seconds": dt, "failures": fails, "tail": tail})
+        if not JSON:
+            print(f"{'PASS' if r.returncode == 0 else 'FAIL'}  {name} ({dt}s)" + ("".join("\n      " + f for f in fails[:6]) if r.returncode else ""))
+    rep = {"format": "shadows2d.test_report/1", "full": a.full, "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "git": run(["git", "rev-parse", "--short", "HEAD"], quiet=True)[0].stdout.strip(), "suites": rows}
+    (ROOT / "build/reports").mkdir(parents=True, exist_ok=True)
+    (ROOT / "build/reports/test_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    bad = [r for r in rows if not r["ok"]]
+    out(rep, f"\n{len(rows) - len(bad)}/{len(rows)} suites passed (report: build/reports/test_report.json)")
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- passthroughs
+def passthrough(cmd):
+    r, dt = run(cmd)
+    if not JSON:
+        print(f"({dt}s)")
+    return r.returncode
+
+
+def cmd_validate(a):
+    return passthrough([PY, "tools/validate.py"] + (["--strict"] if a.strict else []) + (["--todos"] if a.todos else []))
+
+
+def cmd_context(a):
+    return passthrough([PY, "tools/build_ai_context.py"] + (["--check"] if a.check else []) + (["--no-previews"] if a.no_previews else [])
+                       + (["--force"] if a.force else []))
+
+
+def cmd_room(a):
+    if a.action == "render":
+        return passthrough([PY, "tools/render_room.py", a.args[0], a.args[1]] + a.args[2:])
+    if a.action == "graph":
+        return passthrough([PY, "tools/room_graph.py"] + a.args)
+    if a.action == "patch":
+        return passthrough([PY, "tools/room_patch.py"] + a.args)
+    raise SystemExit("room render|graph|patch")
+
+
+def cmd_studio(a):
+    print(f"Studio: http://127.0.0.1:{a.port}  (Ctrl+C stops it)")
+    return passthrough([PY, "tools/room_editor/server.py", "--port", str(a.port)])
+
+
+def cmd_art(a):
+    import art_ingest as AI
+    if a.action == "import":
+        rep = AI.import_package(a.args[0], approve=a.approve, dry_run=a.dry_run, force=a.force, log=(lambda *x: None) if JSON else print)
+        out(rep, AI.summary(rep)); return 0 if rep["ok"] else 1
+    if a.action == "approve":
+        if not a.yes:
+            raise SystemExit("approval replaces canonical runtime assets: add --yes after reviewing build/art_staging/<id>/REPORT.md")
+        rep = AI.approve(a.args[0], log=(lambda *x: None) if JSON else print)
+        out(rep, AI.summary(rep)); return 0 if rep["ok"] else 1
+    if a.action == "propose":
+        return passthrough([PY, "tools/build_board_atlas.py", "propose", a.args[0]])
+    if a.action == "audit":
+        rep = AI.audit()
+        out(rep, AI.audit_text(rep)); return 0
+    if a.action == "review":
+        import art_qc as QC
+        rep = QC.review(a.args or None, anim=a.anim, log=lambda *x: None)   # the summary is printed once, below
+        out(rep, QC.summary(rep)); return 1 if rep["errors"] else 0
+    raise SystemExit("art import|approve|propose|audit|review")
+
+
+def cmd_handoff(a):
+    import handoff as H
+    return H.cli(a.action, a.args, json_out=JSON)
+
+
+def cmd_review(a):
+    import dev_report as D
+    rep = D.build_report(run_tests=a.tests)
+    out(rep, D.text(rep)); return 0
+
+
+def cmd_audit(a):
+    import repo_audit as R
+    rep = R.audit()
+    out(rep, R.text(rep)); return 0
+
+
+def cmd_clean(a):
+    import repo_audit as R
+    rep = R.clean(apply=a.apply)
+    out(rep, R.clean_text(rep)); return 0
+
+
+def cmd_status(a):
+    import dev_report as D
+    rep = D.build_report(run_tests=False, quick=True)
+    out(rep, D.status_text(rep)); return 0
+
+
+def main(argv=None):
+    global JSON
+    ap = argparse.ArgumentParser(prog="shadows", description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 epilog=__doc__.split("\n", 2)[2])
+    ap.add_argument("--json", action="store_true", help="machine-readable output")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("doctor", help="dependency and repository health checks")
+    sub.add_parser("status", help="build state, pending art, handoffs, open tasks")
+    b = sub.add_parser("build", help="incremental build")
+    b.add_argument("targets", nargs="*"); b.add_argument("--full", action="store_true"); b.add_argument("--explain", action="store_true")
+    b.add_argument("--dry-run", action="store_true"); b.add_argument("--list", action="store_true"); b.add_argument("--deps")
+    b.add_argument("--downstream", action="store_true", help="with targets: also everything that depends on them")
+    b.add_argument("--no-art", action="store_true", help="skip art targets (board atlases, portraits)")
+    t = sub.add_parser("test", help="automated tests"); t.add_argument("--full", action="store_true"); t.add_argument("--only")
+    v = sub.add_parser("validate", help="content validation"); v.add_argument("--strict", action="store_true"); v.add_argument("--todos", action="store_true")
+    ar = sub.add_parser("art", help="art ingestion, audit and QC")
+    ar.add_argument("action", choices=["import", "approve", "propose", "audit", "review"]); ar.add_argument("args", nargs="*")
+    ar.add_argument("--approve", action="store_true"); ar.add_argument("--yes", action="store_true"); ar.add_argument("--dry-run", action="store_true")
+    ar.add_argument("--force", action="store_true"); ar.add_argument("--anim", action="store_true")
+    r = sub.add_parser("room", help="render, graph, patch"); r.add_argument("action", choices=["render", "graph", "patch"]); r.add_argument("args", nargs=argparse.REMAINDER)
+    c = sub.add_parser("context", help="AI context"); c.add_argument("--check", action="store_true"); c.add_argument("--no-previews", action="store_true"); c.add_argument("--force", action="store_true")
+    h = sub.add_parser("handoff", help="AI handoff/completion manifests"); h.add_argument("action", choices=["new", "validate", "complete", "list"]); h.add_argument("args", nargs="*")
+    rv = sub.add_parser("review", help="consolidated development report"); rv.add_argument("--tests", action="store_true", help="also run the quick test suites")
+    au = sub.add_parser("audit", help="repository audits"); au.add_argument("what", choices=["storage"])
+    cl = sub.add_parser("clean", help="remove reproducible generated artifacts"); g = cl.add_mutually_exclusive_group()
+    g.add_argument("--dry-run", action="store_true", default=True); g.add_argument("--apply", action="store_true")
+    s = sub.add_parser("studio", help="launch the room editor"); s.add_argument("--port", type=int, default=8765)
+    a = ap.parse_args(argv)
+    JSON = a.json
+    t0 = time.time()
+    fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
+          "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
+          "studio": cmd_studio}[a.cmd]
+    try:
+        code = fn(a)
+    except KeyboardInterrupt:
+        code = 130
+    print(f"[shadows {a.cmd}: {time.time() - t0:.1f}s]", file=sys.stderr)   # stderr: JSON on stdout stays clean
+    return code or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

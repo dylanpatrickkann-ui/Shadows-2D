@@ -91,4 +91,5 @@
     panel.append(f, h, el.list, ih, el.inst);
   } });
   S.on('tab', id => { if (id === 'prefabs') refresh(); });
+  S.on('prefabs', () => refresh());          // hot reload: prefab library changed on disk
 })();

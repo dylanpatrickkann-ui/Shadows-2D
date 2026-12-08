@@ -118,21 +118,29 @@ def main():
         base = Path(td) / "repo"
         for sub in ("tools", "content"):
             shutil.copytree(ROOT / sub, base / sub)
-        # validate.py also reads atlas metadata (frame keys) and art registries: copy the JSON, not the images
+        # validate.py also reads atlas metadata (frame keys), art registries and checks that painted room images exist:
+        # copy the JSON it reads, and symlink the art (read-only here, never mutated) instead of copying ~1 GB of images
         for f in list((ROOT / "art").glob("*.json")) + list((ROOT / "art" / "atlases").rglob("*.json")):
             (base / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, base / f.relative_to(ROOT))
+        for d in (ROOT / "art").iterdir():
+            if d.is_dir() and d.name != "atlases":
+                (base / "art" / d.name).symlink_to(d, target_is_directory=True)
+        for f in (ROOT / "art" / "atlases").rglob("*"):
+            if f.is_file() and f.suffix != ".json":
+                (base / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
+                (base / f.relative_to(ROOT)).symlink_to(f)
         code, out = run(base)
         sys.path.insert(0, str(ROOT / "tools"))
         from ai_checks import engine_vocab_mismatches
         mm = engine_vocab_mismatches((ROOT / "engine/prototype/index.code.html").read_text(encoding="utf-8"))
         print(("PASS" if not mm else "FAIL") + "  enemy AI vocabularies match the engine (tools/ai_checks.py)" + "".join("\n    " + x for x in mm))
         fails += bool(mm)
-        print(("PASS" if code == 0 else "FAIL") + "  untouched content validates")
+        print(("PASS" if code == 0 else "FAIL") + "  untouched content validates" + ("" if code == 0 else "\n" + "\n".join(l for l in out.splitlines() if "ERROR" in l)))
         fails += code != 0
         for name, rel, fn, expect in CASES:
             case = Path(td) / name.replace(" ", "_").replace("'", "")
-            shutil.copytree(base, case)
+            shutil.copytree(base, case, symlinks=True)
             edit(case / rel, fn)
             code, out = run(case)
             ok = code != 0 and expect in out

@@ -558,6 +558,42 @@ window.addEventListener('keydown', e => {
     edit(() => moveGroup(ps, delta[0] * n, delta[1] * n), 'nudge');
   }
 });
+// ---------- hot reload: poll for changes made outside the studio (generators, art builds, another editor) ----------
+// The open level reloads in place when it has no unsaved edits (room and selection kept); with unsaved edits the studio
+// only warns. Dialogue, cinematics, atlases and engine code reload the preview; nothing is ever written by polling.
+let watchSeen = null, watchWarned = null, hotReload = new URLSearchParams(location.search).get('hotreload') !== '0';   // ?hotreload=0 turns it off
+async function reloadKeep(why) {
+  const room = $('room').value, sel = selection, m = multi;
+  const data = await api('/api/level?path=' + encodeURIComponent(path));
+  doc = data.document; revision = data.revision; saved = JSON.stringify(doc); past = []; future = []; lastEdit = null;
+  meta = { ownership: data.ownership || {}, dialogues: data.dialogues || [], cinematics: data.cinematics || [], flags: data.flags || [] };
+  roomList(); $('room').value = doc.rooms.some(r => r.id === room) ? room : doc.rooms[0].id;
+  const valid = q => { try { return get(currentRoom(), q) !== undefined; } catch (e) { return false; } };
+  selection = sel.length && valid(sel) ? sel : []; multi = m.filter(valid);
+  bridge().load(doc, $('room').value); syncBridge(); options(); flags(); ownerBadge(); Studio.emit('level');
+  note('Reloaded ' + path + ' (' + why + ')');
+}
+function reloadPreview(why) {
+  const room = $('room').value, f = $('game');
+  f.onload = async () => { while (!bridge()) await new Promise(r => setTimeout(r, 100)); bridge().load(doc, room); syncBridge(); render(); note('Preview reloaded (' + why + ')'); f.onload = null; };
+  f.src = '/preview?t=' + Date.now();
+}
+async function watchChanges() {
+  if (!hotReload || !doc || !path || busy || document.visibilityState !== 'visible') return;
+  let d; try { d = await api('/api/changes?path=' + encodeURIComponent(path)); } catch (e) { return; }
+  const prev = watchSeen; watchSeen = { path, ...d.groups };
+  if (!prev || prev.path !== path) return;
+  if (d.revision !== revision) {
+    if (!dirty()) await reloadKeep('changed on disk');
+    else if (watchWarned !== d.revision) { watchWarned = d.revision; note(path + ' changed on disk while you have unsaved edits. Export them, then Reload to see the new file (saving now would be refused as a conflict).'); }
+  }
+  const scene = prev.scene !== d.groups.scene, art = prev.art !== d.groups.art, eng = prev.engine !== d.groups.engine;
+  if (scene && d.revision === revision) { try { const f = await api('/api/level?path=' + encodeURIComponent(path)); meta.dialogues = f.dialogues || []; meta.cinematics = f.cinematics || []; Studio.emit('level'); } catch (e) { /* advisory */ } }
+  if (scene || art || eng) reloadPreview([scene && 'dialogue/cinematics', art && 'atlases', eng && 'engine code'].filter(Boolean).join(', ') + ' changed');
+  if (prev.prefabs !== d.groups.prefabs) Studio.emit('prefabs');
+}
+setInterval(watchChanges, 2000);
+
 window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
 // ---------- module host (window.Studio): panels for the asset browser, prefabs, rooms, AI tools, and future editors ----------

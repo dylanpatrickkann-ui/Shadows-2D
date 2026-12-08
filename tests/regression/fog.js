@@ -54,10 +54,13 @@
   ok('drifting bank moves between frames', diffShare(m0, m1, 680, 200, 950, 420, 2) > .05, diffShare(m0, m1, 680, 200, 950, 420, 2));
   setFog({ layers: [{ sprite: 'fog_bank_mid_01', depth: 'front', y: 300, speed: 0 }] });
   ok('still bank is identical at t=0 and t=1', diffShare(shot(0), shot(1), 680, 200, 950, 420, 2) === 0, null);
-  { // shift check: the t=1 frame of a 20 px/s bank equals the t=0 frame moved by 20*K world px (to whole pixels)
+  { // shift check: the t=1 frame of a 20 px/s bank equals the t=0 frame moved by 20*K world px (to whole pixels).
+    // Compared after subtracting the fog-free frame: the room behind the fog does not move, and since the outskirts
+    // became a detailed painted plate its unmoving detail biased the raw match toward smaller shifts (28 vs 29).
+    setFog({ layers: [] }); const bg = shot(0);
     setFog({ layers: [{ sprite: 'fog_bank_mid_01', depth: 'front', y: 300, speed: 20 }] });
     const a = shot(0), b = shot(1), dx = Math.round(20 * K); let best = 1e9, bestS = 0;
-    for (let s = dx - 2; s <= dx + 2; s++) { let e = 0; for (let y = 300; y < 400; y += 5) for (let x = 690; x < 900; x += 2) { const i = at(a, x, y), j = at(b, x + s, y); e += Math.abs(a[i] - b[j]) + Math.abs(a[i + 2] - b[j + 2]); } if (e < best) { best = e; bestS = s; } }
+    for (let s = dx - 2; s <= dx + 2; s++) { let e = 0; for (let y = 300; y < 400; y += 5) for (let x = 690; x < 900; x += 2) { const i = at(a, x, y), j = at(b, x + s, y); e += Math.abs((a[i] - bg[i]) - (b[j] - bg[j])) + Math.abs((a[i + 2] - bg[i + 2]) - (b[j + 2] - bg[j + 2])); } if (e < best) { best = e; bestS = s; } }
     ok('drift speed: 20 px/s moves the bank 20*K px in 1 s', bestS === dx, { bestS, dx }); }
 
   // 5. repeat across the view: a single 640 px frame covers the full 960 px screen without gaps

@@ -1,0 +1,86 @@
+{
+ "format": "shadows2d.handoff/1",
+ "task_id": "example_tim_apartment_dressing",
+ "type": "room_patch",
+ "title": "EXAMPLE: dress Tim's apartment with more clutter near the couch",
+ "summary": "Illustrative handoff for ChatGPT. The author exports the room context from the studio (AI tab) and attaches the zip; ChatGPT replies with one shadows2d.room_patch/1.",
+ "created": "2026-12-08",
+ "requested_by": "author",
+ "assignee": "chatgpt",
+ "scope": {
+  "characters": [
+   "tim"
+  ],
+  "levels": [
+   "level3_arkham_park"
+  ],
+  "rooms": [
+   "tim_apartment"
+  ],
+  "scenes": [],
+  "assets": []
+ },
+ "source_revision": {
+  "git": "37808463581f2e94fd998c102e442fca0879f2cd",
+  "branch": "main"
+ },
+ "inputs": [
+  {
+   "path": "content/levels/level3_arkham_park/level3_arkham_park.level.json",
+   "sha256": "80e3e8fa284be8a6a58a8a7172e4727bd77ffb2209a5789fe10ba68f83b6dc5e",
+   "role": "level master (the room is in the context zip; do not fetch the repo)",
+   "approval": "n/a"
+  }
+ ],
+ "approval": {
+  "art": "n/a",
+  "narrative": "A",
+  "notes": "Layout change only; no dialogue."
+ },
+ "expected": {
+  "content": [
+   "2-4 additional litter/clutter props from haven_weathered_kit or haven_items_kit near the couch",
+   "no new collisions on the walking path"
+  ]
+ },
+ "requirements": [
+  "Reply with one shadows2d.room_patch/1 using base.room_sha256 from context.json.",
+  "Give expect on every set.",
+  "Use only kit frame ids from ai_context/registry/environments.json."
+ ],
+ "constraints": [
+  "Do not move Tim, exits, triggers or spawns.",
+  "Never set combat numbers."
+ ],
+ "dependencies": [],
+ "acceptance_tests": [
+  {
+   "id": "patch_check",
+   "command": "python tools/shadows.py room patch check <patch.json>",
+   "expect": "OK, no conflict"
+  },
+  {
+   "id": "validate",
+   "command": "python tools/shadows.py validate",
+   "expect": "OK"
+  },
+  {
+   "id": "graph",
+   "command": "python tools/shadows.py room graph level3_arkham_park",
+   "expect": "no errors"
+  }
+ ],
+ "deliverables": [
+  {
+   "kind": "room_patch",
+   "description": "one shadows2d.room_patch/1 JSON"
+  }
+ ],
+ "open_decisions": [],
+ "context": {
+  "read_first": [
+   "ai_context/ASSISTANT_PROTOCOL.md",
+   "ai_context/scenes/level3_arkham_park.md"
+  ]
+ }
+}

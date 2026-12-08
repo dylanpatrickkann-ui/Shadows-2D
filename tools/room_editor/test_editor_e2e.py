@@ -60,7 +60,7 @@ def main():
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("dialog", lambda d: d.accept())
-            page.goto(f"http://127.0.0.1:{port}/?level=test_enemy_ai")
+            page.goto(f"http://127.0.0.1:{port}/?level=test_enemy_ai&hotreload=0")   # hot reload is covered by test_studio_e2e.py
             page.wait_for_function("document.getElementById('status').textContent.startsWith('Loaded')", timeout=60000)
             game = page.frame_locator("#game")
             frame = page.frames[1]

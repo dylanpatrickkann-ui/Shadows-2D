@@ -39,6 +39,21 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 6. **Sync** — `python tools/build_registry.py`, rebuild the gpt-pack, re-upload it to ChatGPT.
 
 ## Commands
+One entry point: `./shadows <command>` (Windows: `shadows.bat`, or `python tools/shadows.py`). `./shadows --help` lists
+them; every one takes `--json`. Details: `design/infrastructure/production_pipeline.md`.
+```
+./shadows doctor                    # dependencies and repository health
+./shadows status                    # build state, validation, missing art, QC, tests, open tasks
+./shadows build                     # incremental: rebuilds only what changed (--full, --explain, --dry-run, --list)
+./shadows test [--full]             # quick suites (validation, pipeline, editor, AI context); --full adds browser + regression
+./shadows art import PKG.zip        # stage an art package for review; --approve --yes promotes it (design/infrastructure/art_packages.md)
+./shadows art review                # visual QC report with contact sheets (build/qc/)
+./shadows handoff validate FILE     # AI handoff / completion manifests (design/infrastructure/handoffs.md)
+./shadows review                    # consolidated development report (build/reports/dev_report.md)
+./shadows audit storage             # read-only storage audit;  ./shadows clean  lists reproducible artifacts (dry run)
+./shadows studio                    # room editor
+```
+The standalone scripts still work:
 ```
 python tools/new.py <character|npc|enemy|item|ability|tree|utility|level|dialogue|scene|artreq> <id> [--name ..] [--level ..]
 python tools/validate.py            # consistency check (add --strict, --todos)

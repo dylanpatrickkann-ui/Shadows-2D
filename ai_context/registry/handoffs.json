@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.ai_handoffs/1",
+ "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in design/infrastructure/handoffs.md. Validity here is structural; `shadows handoff validate` also checks input hashes.",
+ "handoffs": [
+  {
+   "task_id": "example_tim_apartment_dressing",
+   "type": "room_patch",
+   "title": "EXAMPLE: dress Tim's apartment with more clutter near the couch",
+   "assignee": "chatgpt",
+   "status": "completed",
+   "file": "design/handoffs/examples/example_tim_apartment_dressing.handoff.json",
+   "completion": "design/handoffs/examples/example_tim_apartment_dressing.completion.json",
+   "example": true,
+   "valid": true,
+   "scope": {"characters": ["tim"], "levels": ["level3_arkham_park"], "rooms": ["tim_apartment"], "scenes": [], "assets": []},
+   "open_decisions": []
+  },
+  {
+   "task_id": "rose_hd_integration",
+   "type": "art_integration",
+   "title": "Integrate the approved Rose HD art (pilot, interlude, hospital disguise, escape gestures, portraits)",
+   "assignee": "claude",
+   "status": "open",
+   "file": "design/handoffs/rose_hd_integration.handoff.json",
+   "completion": null,
+   "example": false,
+   "valid": true,
+   "scope": {"characters": ["rose", "rose_escape"], "levels": ["interlude_01_blue_rose", "level6_infiltration", "hospital_awakening"], "rooms": [], "scenes": [], "assets": ["rose_atlas", "rose_hospital", "hospital_escape_cast", "portraits"]},
+   "open_decisions": ["idle_key_mapping", "combat_rows"]
+  }
+ ],
+ "open_engineering": [
+  {"id": "mirroring", "phase": 2, "status": "partial", "what": "NPC and spawn facing; props unsupported (no engine field)"},
+  {"id": "prefab_update_propagation", "phase": 2, "status": "deferred", "what": "Re-apply an edited prefab template to its placed instances"},
+  {"id": "cinematic_timeline_editor", "phase": 3, "status": "planned", "what": null},
+  {"id": "animation_gesture_library", "phase": 3, "status": "planned", "what": "Builds on the asset browser's animation previews"},
+  {"id": "dialogue_graph_editor", "phase": 3, "status": "planned", "what": null},
+  {"id": "quest_flag_editor", "phase": 3, "status": "planned", "what": "Flags field and narrativeRefs are a starting point"},
+  {"id": "encounter_designer", "phase": 3, "status": "planned", "what": null},
+  {"id": "ability_interactions", "phase": 3, "status": "planned", "what": null},
+  {"id": "sanity_environment_effects", "phase": 3, "status": "planned", "what": null},
+  {"id": "playtest_state_config", "phase": 3, "status": "planned", "what": "Flags preview is the minimal version"},
+  {"id": "campaign_editor", "phase": 3, "status": "planned", "what": null},
+  {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
+  {"id": "art_ingestion_review", "phase": 3, "status": "partial", "what": "Art packages are staged, QC-reviewed and approved from the CLI (tools/art_ingest.py, tools/art_qc.py); a Studio review panel over build/art_staging is still planned."},
+  {"id": "preexisting_test_failures", "phase": 3, "status": "partial", "what": "Validator fixture fixed (art symlinked into the temp copy); render_room failures traced to non-atomic atlas writes (fixed). Remaining failures are content or approved-design changes that need the author: see phase3_report.md"},
+  {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"}
+ ]
+}

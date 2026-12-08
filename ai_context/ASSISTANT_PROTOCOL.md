@@ -125,6 +125,19 @@ Reply with **one `shadows2d.room_patch/1` JSON** (spec: `tools/room_patch.py`):
   until they are ported or the room is adopted (`tools/generated_guard.py`).
 - Never set combat numbers. Never add conditions or effects that are not listed in `registry/engine_capabilities.json`.
 
+## 9. Handoffs and art packages
+
+- A task handed to you comes with `design/handoffs/<task_id>.handoff.json` (`shadows2d.handoff/1`;
+  `registry/handoffs.json` lists them). Work from the listed inputs only (their sha256 names the exact version), read
+  `context.read_first`, and keep approvals as stated: add questions to `open_decisions` instead of deciding them.
+- Answer with `<task_id>.completion.json` (`shadows2d.completion/1`): changes, outputs with sha256, a result for every
+  acceptance test, limitations, deferred work and the decisions left to the author. Format:
+  `design/infrastructure/handoffs.md`.
+- Deliver art as an art package: a zip with `art_package.json` (`shadows2d.art_package/1`) beside the images, stating
+  each file's kind and approval. The author stages it with `shadows art import`, reviews the overlays and QC, and
+  promotes it with `shadows art approve`. Approval is never inferred from a file being present. Format:
+  `design/infrastructure/art_packages.md`.
+
 ## Commands (Claude, or anyone with a checkout)
 
 ```
@@ -137,6 +150,10 @@ python tests/ai_context/test_build_ai_context.py  # generator tests
 python tools/room_patch.py check <patch.json>     # dry-run a room patch against the level on disk (apply: validated save)
 python tools/room_graph.py <level id>             # room connectivity and broken exits, derived from the level
 python tools/generated_guard.py status            # which rooms/files the layout generators own; adopt hand-edited ones
+./shadows status                                  # build state, validation, missing art, QC, tests, open tasks
+./shadows build                                   # incremental build of atlases, prototype, registry, AI context
+./shadows handoff validate <file>                 # check a handoff or completion manifest
+./shadows art import <package.zip>                # stage an art package for review (never promotes by itself)
 ```
 
 The GitHub Actions workflow `.github/workflows/ai-context.yml` runs the generator after changes on `main` and commits

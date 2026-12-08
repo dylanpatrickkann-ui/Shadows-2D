@@ -2,6 +2,13 @@
 
 | Script | Does |
 |---|---|
+| `shadows.py` | The unified CLI (`./shadows`, `shadows.bat`): doctor, status, build, test, validate, art, room, context, handoff, review, audit, clean, studio; `--json` everywhere (`design/infrastructure/production_pipeline.md`) |
+| `build_graph.py` | Incremental build graph: targets, inputs, tools, outputs; fingerprints by content hash; fresh/stale/missing/drifted; `build/.build/state.json` |
+| `art_ingest.py` | Art packages (`shadows2d.art_package/1`): validate, stage, 14-step processing in `build/art_staging/<id>/`, explicit approval (`design/infrastructure/art_packages.md`) |
+| `art_qc.py` | Visual QC of atlases, kits and portraits: structural errors vs heuristic warnings, annotated contact sheets, animated previews (`build/qc/`) |
+| `handoff.py` | AI handoff/completion manifests (`shadows2d.handoff/1`, `shadows2d.completion/1`): new, validate, complete, list (`design/infrastructure/handoffs.md`) |
+| `dev_report.py` | Consolidated development report (`build/reports/dev_report.{md,json}`) |
+| `repo_audit.py` | Read-only storage audit and the dry-run-by-default `clean` (untracked reproducible artifacts only) |
 | `new.py` | Creates a new character/npc/enemy/item/ability/tree/utility/level/dialogue/scene/artreq from its template |
 | `validate.py` | Checks ids, required fields, references, TODOs, v4 schemas and rules (`--status` lists LOCKED/DRAFT/OPEN) |
 | `schemas.py` | JSON Schemas for the repo-owned v4 formats (used by validate/build_registry) |

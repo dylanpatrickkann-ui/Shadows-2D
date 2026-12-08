@@ -1,7 +1,12 @@
 # Tests
 
+`./shadows test` runs the quick suites below (validation, validator rules, painted camera bounds, AI context, editor
+server, pipeline, room graph); `./shadows test --full` adds the room renderer, fog, the editor and studio e2e and the
+engine regression harness, and writes `build/reports/test_report.json`.
+
 | Command | Checks |
 |---|---|
+| `python -m unittest discover -s tests/pipeline -p 'test_*.py'` | Production pipeline: build graph (incremental = full, one change rebuilds only its dependents, tool changes invalidate, drift reported, dry run writes nothing, a committed cast rebuilds byte-identical), art packages (all 14 steps, originals byte-identical, metadata, unchanged re-import reused, candidates and conflicts never promoted, invalid packages rejected), QC never writes art, handoff/completion validation, CLI (`--json`, timings, standalone scripts), storage audit and `clean` (dry run changes nothing; only untracked reproducible paths). |
 | `python tests/regression/harness.py run` | Rebuilds the prototype, replays `probe.js` (stats, damage table, Level 1 walkthrough, encounter lock, knockout, hand-over, Level 2 scene, prologue, input soak) and compares it with `baseline.json`; then runs the spec v4 acceptance checks (`v4_acceptance.js`). Fails on any page error. |
 | (in `run`) `book_one_combat.js` | Book One reviewed combat (handoff rev 2): roster 71/69, grants, Art-choice costs, save migration, hit geometry and caps, every reviewed Art, Time Stop freeze at 30/60/120 FPS (0/21/42/63 s). Writes playtest notes and art fallbacks to `build/book_one_combat_report.json`. |
 | `python tests/regression/harness.py capture <index.html> <out.json>` | Records a new baseline from any build (e.g. a git checkout of an older `index.html`). |
