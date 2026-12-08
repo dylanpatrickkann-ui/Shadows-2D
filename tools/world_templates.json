@@ -1,0 +1,883 @@
+{
+ "format": "shadows2d.world_templates/1",
+ "_notes": "Parameterized quest and encounter templates (tools/worldfx.py instantiate; Studio Quests / Encounters tabs). No dialogue, no rewards, no stats, no fixed narrative flags: every id, flag and target is a parameter; text is TODO. Templates whose mechanic the engine lacks are listed with available: false.",
+ "templates": {
+  "fetch_return": {
+   "kind": "quest",
+   "title": "Fetch and return",
+   "params": {
+    "lead": {
+     "doc": "lead character id",
+     "required": true
+    },
+    "giver": {
+     "doc": "NPC who asks and receives",
+     "required": true
+    },
+    "item": {
+     "doc": "registered item id to bring back",
+     "required": true
+    },
+    "done_flag": {
+     "doc": "declared flag the giver's turn-in dialogue sets",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "givers": [
+     {
+      "npc": "${giver}"
+     }
+    ],
+    "stages": [
+     {
+      "id": "fetch",
+      "objectives": [
+       {
+        "id": "get_item",
+        "type": "acquire",
+        "title": "TODO",
+        "target": {
+         "item": "${item}"
+        }
+       }
+      ]
+     },
+     {
+      "id": "return",
+      "objectives": [
+       {
+        "id": "return_item",
+        "type": "deliver",
+        "title": "TODO",
+        "target": {
+         "npc": "${giver}",
+         "item": "${item}"
+        },
+        "complete_if": {
+         "flag": "${done_flag}"
+        }
+       }
+      ]
+     }
+    ],
+    "items": [
+     "${item}"
+    ]
+   }
+  },
+  "delivery": {
+   "kind": "quest",
+   "title": "Delivery",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "giver": {
+     "doc": "NPC who gives the item",
+     "required": true
+    },
+    "recipient": {
+     "doc": "NPC who receives it",
+     "required": true
+    },
+    "item": {
+     "doc": "quest item id",
+     "required": true
+    },
+    "delivered_flag": {
+     "doc": "flag the recipient's dialogue sets",
+     "required": true
+    },
+    "paid_flag": {
+     "doc": "flag the giver's turn-in sets",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "givers": [
+     {
+      "npc": "${giver}"
+     }
+    ],
+    "stages": [
+     {
+      "id": "deliver",
+      "objectives": [
+       {
+        "id": "carry",
+        "type": "acquire",
+        "title": "TODO",
+        "target": {
+         "item": "${item}"
+        }
+       },
+       {
+        "id": "deliver",
+        "type": "deliver",
+        "title": "TODO",
+        "target": {
+         "npc": "${recipient}",
+         "item": "${item}"
+        },
+        "requires": [
+         "carry"
+        ],
+        "complete_if": {
+         "flag": "${delivered_flag}"
+        }
+       }
+      ]
+     },
+     {
+      "id": "report",
+      "objectives": [
+       {
+        "id": "report",
+        "type": "talk",
+        "title": "TODO",
+        "target": {
+         "npc": "${giver}"
+        },
+        "complete_if": {
+         "flag": "${paid_flag}"
+        }
+       }
+      ]
+     }
+    ],
+    "items": [
+     "${item}"
+    ]
+   }
+  },
+  "investigation": {
+   "kind": "quest",
+   "title": "Investigation",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "clue_a": {
+     "doc": "discovery flag of the first clue",
+     "required": true
+    },
+    "clue_b": {
+     "doc": "discovery flag of the second clue",
+     "required": true
+    },
+    "witness": {
+     "doc": "NPC to question",
+     "required": true
+    },
+    "solved_flag": {
+     "doc": "flag set when the lead draws the conclusion",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "gather",
+      "objectives": [
+       {
+        "id": "clue_a",
+        "type": "discover",
+        "title": "TODO",
+        "target": {
+         "flag": "${clue_a}"
+        }
+       },
+       {
+        "id": "clue_b",
+        "type": "discover",
+        "title": "TODO",
+        "target": {
+         "flag": "${clue_b}"
+        }
+       },
+       {
+        "id": "question",
+        "type": "talk",
+        "title": "TODO",
+        "target": {
+         "npc": "${witness}"
+        },
+        "optional": true
+       }
+      ]
+     },
+     {
+      "id": "conclude",
+      "objectives": [
+       {
+        "id": "conclude",
+        "type": "condition",
+        "title": "TODO",
+        "complete_if": {
+         "flag": "${solved_flag}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "rescue": {
+   "kind": "quest",
+   "title": "Rescue",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "room where the person is held",
+     "required": true
+    },
+    "person": {
+     "doc": "NPC to free",
+     "required": true
+    },
+    "freed_flag": {
+     "doc": "flag set when freed",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "find",
+      "objectives": [
+       {
+        "id": "reach",
+        "type": "reach",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}"
+        }
+       }
+      ]
+     },
+     {
+      "id": "free",
+      "objectives": [
+       {
+        "id": "free",
+        "type": "talk",
+        "title": "TODO",
+        "target": {
+         "npc": "${person}"
+        },
+        "complete_if": {
+         "flag": "${freed_flag}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "escort": {
+   "kind": "quest",
+   "title": "Escort",
+   "available": false,
+   "why": "the engine has no follower / NPC escort mechanic (questfx UNSUPPORTED: escort, protect)",
+   "params": {},
+   "body": {}
+  },
+  "defense": {
+   "kind": "quest",
+   "title": "Defense (survive an encounter)",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "room",
+     "required": true
+    },
+    "encounter": {
+     "doc": "encounter id in that room",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "hold",
+      "objectives": [
+       {
+        "id": "survive",
+        "type": "survive",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}",
+         "encounter": "${encounter}"
+        }
+       }
+      ]
+     }
+    ],
+    "refs": {
+     "encounters": [
+      {
+       "level": "${level}",
+       "room": "${room}",
+       "id": "${encounter}"
+      }
+     ]
+    }
+   }
+  },
+  "ambush": {
+   "kind": "quest",
+   "title": "Ambush",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "room",
+     "required": true
+    },
+    "encounter": {
+     "doc": "encounter id (started by a trigger)",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "ambush",
+      "objectives": [
+       {
+        "id": "arrive",
+        "type": "reach",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}"
+        }
+       },
+       {
+        "id": "defeat",
+        "type": "clear_encounter",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}",
+         "encounter": "${encounter}"
+        },
+        "requires": [
+         "arrive"
+        ]
+       }
+      ]
+     }
+    ],
+    "refs": {
+     "encounters": [
+      {
+       "level": "${level}",
+       "room": "${room}",
+       "id": "${encounter}"
+      }
+     ]
+    }
+   }
+  },
+  "exploration": {
+   "kind": "quest",
+   "title": "Exploration",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "room to reach",
+     "required": true
+    },
+    "found_flag": {
+     "doc": "discovery flag",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "explore",
+      "objectives": [
+       {
+        "id": "reach",
+        "type": "reach",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}"
+        }
+       },
+       {
+        "id": "find",
+        "type": "discover",
+        "title": "TODO",
+        "target": {
+         "flag": "${found_flag}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "hidden_discovery": {
+   "kind": "quest",
+   "title": "Hidden discovery",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "found_flag": {
+     "doc": "discovery flag (also starts it)",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "hidden",
+    "start": {
+     "when": {
+      "flag": "${found_flag}"
+     }
+    },
+    "stages": [
+     {
+      "id": "found",
+      "objectives": [
+       {
+        "id": "found",
+        "type": "discover",
+        "title": "TODO",
+        "target": {
+         "flag": "${found_flag}"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "utility_challenge": {
+   "kind": "quest",
+   "title": "Character-specific utility challenge",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "utility": {
+     "doc": "utility id the lead owns (telekinesis, telepathy, arcane)",
+     "required": true
+    },
+    "alt_flag": {
+     "doc": "flag of the alternative (non-utility) solution",
+     "default": null
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "solve",
+      "objectives": [
+       {
+        "id": "use_utility",
+        "type": "use_utility",
+        "title": "TODO",
+        "target": {
+         "utility": "${utility}"
+        },
+        "group": "solution"
+       },
+       {
+        "id": "alternative",
+        "type": "condition",
+        "title": "TODO",
+        "complete_if": {
+         "flag": "${alt_flag}"
+        },
+        "group": "solution"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "multi_stage_conversation": {
+   "kind": "quest",
+   "title": "Multi-stage conversation",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "dialogue": {
+     "doc": "dialogue id",
+     "required": true
+    },
+    "node_a": {
+     "doc": "first milestone node",
+     "required": true
+    },
+    "node_b": {
+     "doc": "final node",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "stages": [
+     {
+      "id": "talk",
+      "objectives": [
+       {
+        "id": "part_one",
+        "type": "complete_dialogue",
+        "title": "TODO",
+        "target": {
+         "dialogue": "${dialogue}",
+         "node": "${node_a}"
+        }
+       },
+       {
+        "id": "part_two",
+        "type": "complete_dialogue",
+        "title": "TODO",
+        "target": {
+         "dialogue": "${dialogue}",
+         "node": "${node_b}"
+        },
+        "requires": [
+         "part_one"
+        ]
+       }
+      ]
+     }
+    ],
+    "refs": {
+     "dialogues": [
+      "${dialogue}"
+     ]
+    }
+   }
+  },
+  "optional_combat": {
+   "kind": "quest",
+   "title": "Optional combat encounter",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "room",
+     "required": true
+    },
+    "encounter": {
+     "doc": "encounter id",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "bounty",
+    "mandatory": false,
+    "stages": [
+     {
+      "id": "fight",
+      "objectives": [
+       {
+        "id": "defeat",
+        "type": "defeat",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}",
+         "encounter": "${encounter}"
+        }
+       }
+      ]
+     }
+    ],
+    "refs": {
+     "encounters": [
+      {
+       "level": "${level}",
+       "room": "${room}",
+       "id": "${encounter}"
+      }
+     ]
+    }
+   }
+  },
+  "boss_intro_conclusion": {
+   "kind": "quest",
+   "title": "Boss introduction and conclusion",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "room": {
+     "doc": "arena room",
+     "required": true
+    },
+    "encounter": {
+     "doc": "boss encounter id",
+     "required": true
+    },
+    "intro": {
+     "doc": "introduction cinematic id",
+     "required": true
+    },
+    "outro": {
+     "doc": "conclusion cinematic id",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "main",
+    "mandatory": true,
+    "stages": [
+     {
+      "id": "intro",
+      "objectives": [
+       {
+        "id": "intro",
+        "type": "complete_cinematic",
+        "title": "TODO",
+        "target": {
+         "cinematic": "${intro}"
+        }
+       }
+      ]
+     },
+     {
+      "id": "fight",
+      "objectives": [
+       {
+        "id": "boss",
+        "type": "defeat",
+        "title": "TODO",
+        "target": {
+         "level": "${level}",
+         "room": "${room}",
+         "encounter": "${encounter}"
+        }
+       }
+      ]
+     },
+     {
+      "id": "outro",
+      "objectives": [
+       {
+        "id": "outro",
+        "type": "complete_cinematic",
+        "title": "TODO",
+        "target": {
+         "cinematic": "${outro}"
+        }
+       }
+      ]
+     }
+    ],
+    "refs": {
+     "cinematics": [
+      "${intro}",
+      "${outro}"
+     ],
+     "encounters": [
+      {
+       "level": "${level}",
+       "room": "${room}",
+       "id": "${encounter}"
+      }
+     ]
+    }
+   }
+  },
+  "encounter_single_wave": {
+   "kind": "encounter",
+   "title": "Encounter: one wave",
+   "params": {
+    "enemy": {
+     "doc": "registered enemy type",
+     "required": true
+    },
+    "x": {
+     "doc": "spawn x (JSON px)",
+     "required": true,
+     "default": 400
+    },
+    "y": {
+     "doc": "spawn y (JSON px)",
+     "required": true,
+     "default": 260
+    }
+   },
+   "body": {
+    "lock_room": true,
+    "waves": [
+     {
+      "spawns": [
+       {
+        "enemy_type": "${enemy}",
+        "pos": {
+         "x": "${x}",
+         "y": "${y}"
+        }
+       }
+      ]
+     }
+    ],
+    "on_clear": []
+   }
+  },
+  "encounter_reinforcements": {
+   "kind": "encounter",
+   "title": "Encounter: wave + reinforcements",
+   "params": {
+    "enemy": {
+     "doc": "first wave enemy type",
+     "required": true
+    },
+    "reinforcement": {
+     "doc": "reinforcement enemy type",
+     "required": true
+    },
+    "alive_lte": {
+     "doc": "reinforce when this many or fewer remain",
+     "required": true,
+     "default": 1
+    }
+   },
+   "body": {
+    "lock_room": true,
+    "waves": [
+     {
+      "spawns": [
+       {
+        "enemy_type": "${enemy}",
+        "pos": {
+         "x": 400,
+         "y": 250
+        }
+       },
+       {
+        "enemy_type": "${enemy}",
+        "pos": {
+         "x": 520,
+         "y": 300
+        }
+       }
+      ]
+     },
+     {
+      "when": {
+       "alive_lte": "${alive_lte}"
+      },
+      "stagger": 0.8,
+      "spawns": [
+       {
+        "enemy_type": "${reinforcement}",
+        "pos": {
+         "x": 640,
+         "y": 270
+        },
+        "enter_from": "right"
+       }
+      ]
+     }
+    ],
+    "on_clear": []
+   }
+  },
+  "encounter_boss": {
+   "kind": "encounter",
+   "title": "Encounter: boss with an intro reaction",
+   "params": {
+    "enemy": {
+     "doc": "boss enemy type",
+     "required": true
+    },
+    "name": {
+     "doc": "boss bar name (TODO if unknown)",
+     "required": true,
+     "default": "TODO"
+    }
+   },
+   "body": {
+    "lock_room": true,
+    "waves": [
+     {
+      "spawns": [
+       {
+        "enemy_type": "${enemy}",
+        "pos": {
+         "x": 600,
+         "y": 270
+        },
+        "boss": {
+         "name": "${name}"
+        }
+       }
+      ]
+     }
+    ],
+    "reactions": [],
+    "on_clear": [
+     {
+      "checkpoint": true
+     }
+    ]
+   }
+  }
+ }
+}

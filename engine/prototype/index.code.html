@@ -340,6 +340,9 @@ const PERC={};   // perception presentation profiles + cue library (content/rule
 // hero_sprite / hero_scene / hero_outfit and NPC actor ids keep their legacy drawing paths; a costume only takes over
 // when content asks for one (effects "appearance", "action", "paired_action", "attach", "expression").
 /*@include engine/shared/charfx.js*/
+// Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
+/*@include engine/shared/questfx.js*/
+const QUESTS={};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
 const COSTUMES={};const SACTIONS={};const PAIRED={};const ATTACH={};
 const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
 CFX.onDiagnostic=d=>{try{console.info('[charfx] '+d.code+' '+JSON.stringify(d))}catch(e){}};
@@ -2685,7 +2688,7 @@ for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
     case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
-    case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
+    case'quest':case'objective':return QuestFX.cond(k,v,questHost());case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 // Studio dialogue preview (S.preview.sandbox, Phase 6A; design/rules/narrative.md): the conversation runs on a private copy
 // of the state that the bridge restores afterwards. State effects apply to that copy so later branches see them; effects
 // that would start something outside the conversation are listed, never run. Saves are refused while any preview runs.
@@ -2697,6 +2700,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(S.preview&&CVOC.effects[k]&&CVOC.effects[k].persistent){S.preview.suppressed.push(ef);continue}   // Studio preview / scrub: never mutate saved gameplay state
   if(k==='set_flag'){S.flags[v]=1;syncStoryGrants();evHook('flag',{flag:v})}else if(k==='clear_flag'){delete S.flags[v];evHook('flag',{flag:v,clear:true})}
   else if(k==='event')evQueue(v);else if(k==='cancel_event')evCancel(v,'effect');
+  else if(k==='quest')QuestFX.effect(v,questHost());
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='transfer_marks')S.marks+=v;
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
@@ -3050,7 +3054,14 @@ function cineSeek(id,target,o){o=o||{};if(!cinePreview(id,{auto:true,choices:o.c
 // carried/saved map). on_complete runs exactly once when the steps finish; on_cancel when an event is cancelled.
 function evQueue(id){if(!EVENTS[id]){cineDiag('event_unknown',{event:id});return}const Q=S.evQ||(S.evQ=[]);if(!Q.includes(id))Q.push(id)}
 function evMatch(tr,data){const P=tr[1]||{};for(const k in P){if(k==='area'||k==='clear')continue;if(P[k]!==data[k])return false}return!!P.clear===!!data.clear}
+// the engine host of the quest runtime (engine/shared/questfx.js): flags, conditions, effects and inventory are the game's own
+let QH=null;
+function questHost(){return QH||(QH={get quests(){return QUESTS},get flags(){return S.flags},get party(){return S.party},get level(){return levelIdOf(LEVEL)},
+  cond:c=>cond(c),runEffects:l=>runEffects(l),hasItem:id=>S.inv.some(i=>i.id===id),takeItem:id=>{S.inv=S.inv.filter(i=>i.id!==id)},
+  set:f=>{S.flags[f]=1;evHook('flag',{flag:f})},clear:f=>{delete S.flags[f]},
+  notify:(k,d)=>{if(k==='quest'){evHook('quest',d);const q=QUESTS[d.quest];if(q&&!S.preview&&q.category!=='hidden'&&q.notify!==false)toast={t:2.6,s:(d.state==='active'?'New quest: ':d.state==='completed'?'Quest complete: ':'Quest failed: ')+(q.title||d.quest)}}}})}
 function evHook(type,data){if(!S||S.preview)return;data=data||{};const lv=levelIdOf(LEVEL);
+  if(type!=='quest')QuestFX.hook(type,data,questHost());
   for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;for(const tr of ev.on||[])if(tr[0]===type&&evMatch(tr,data)){evQueue(id);break}}}
 function evReady(id){const ev=EVENTS[id];if(!ev)return false;if(ev.level&&ev.level!==levelIdOf(LEVEL))return false;
   const n=S.seen['ev:'+id]||0;if(ev.once!==false&&n)return false;const R=ev.repeat||{};if(R.max&&n>=R.max)return false;
@@ -3064,7 +3075,7 @@ function evDone(id,how){const ev=EVENTS[id];if(!ev)return;
   else runEffects(ev.on_cancel)}
 function evCancel(id,why){const Q=S.run;if(!Q||!Q.ev||(id&&id!==true&&Q.ev!==id))return false;const eid=Q.ev;scriptCleanup();cineDiag('event_cancelled',{event:eid,why});evDone(eid,'cancel');return true}
 // npc trigger: a matching ready event with consume:true replaces the NPC's own dialogue/cinematic
-function evNpc(n){if(S.preview)return false;let took=false;const lv=levelIdOf(LEVEL);
+function evNpc(n){if(S.preview)return false;let took=false;const lv=levelIdOf(LEVEL);QuestFX.hook('npc',{npc:n.id},questHost());
   for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;const tr=(ev.on||[]).find(x=>x[0]==='npc'&&evMatch(x,{npc:n.id}));if(!tr)continue;
     if(ev.consume&&!took&&!S.run&&evReady(id)){took=true;S.talkNpc=null;evStart(id)}else if(!ev.consume)evQueue(id)}return took}
 // area trigger: edge-triggered like room triggers (inside state is per room visit, never saved)
@@ -3109,7 +3120,7 @@ function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id)
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room})}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -5007,6 +5018,7 @@ function step(dt){
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   evTick();
+  if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // auto starts, latched objective conditions
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);

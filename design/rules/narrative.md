@@ -103,3 +103,100 @@ The Python mirror (`tools/narrcore.py`: `cond`, `explain`, effect application fo
 simulator) and the engine's own `cond()` must agree on `tests/narrative/vectors.json`;
 `tests/narrative/narrative_node.cjs` extracts `cond` from `engine/prototype/index.code.html` and runs the vectors in node.
 Unknown condition keys pass in both (the validator reports them).
+
+## Quests (Phase 6B)
+
+Approved framework: `book-one-quest-items.md` [A rules]. Masters: `content/quests/<id>.quest.json`
+(`shadows2d.quest/1`, schema in `tools/schemas.py`). Runtime: `engine/shared/questfx.js` (inlined by the build, served to
+the Studio, required by node tests); Python mirror `tools/questfx.py` (validation, CLI, journal preview, progression
+simulator) held to the same results by `tests/questfx/vectors.json`.
+
+```json
+{"format": "shadows2d.quest/1", "id": "…", "title": "…", "status": "implemented" | "planning", "design": "A" | "C" | "P",
+ "lead": "evan", "scope": {"campaign": "book_one", "level": "…", "hub": "E1", "unit": "E1.q2"},
+ "category": "main" | "side" | "hidden" | "companion" | "bounty", "mandatory": false, "notify": true,
+ "available_if": COND, "start": {"when": COND}, "givers": [{"npc", "dialogue"}],
+ "stages": [{"id", "title", "objectives": [OBJECTIVE, …]}, …],
+ "turn_in": {"npc", "dialogue"} | null, "complete_if": COND, "can_fail": false, "fail_if": COND,
+ "items": ["item_id" | {"id", "evidence": true, "transfer_to": "quest_id"}],
+ "rewards": [EFFECT], "on_start": [EFFECT], "on_complete": [EFFECT], "on_fail": [EFFECT],
+ "repeatable": false | {"max": n}, "journal": {"summary", "completed", "failed"},
+ "refs": {"dialogues", "events", "cinematics", "encounters": [{"level", "room", "id"}], "rooms": [{"level", "room"}]}}
+OBJECTIVE = {"id", "type", "title", "target": {…}, "complete_if": COND, "on": [trigger, params], "requires": [ids],
+             "optional": false, "group": "alternatives", "by_effect": false, "on_complete": [EFFECT], "on_skip": [EFFECT]}
+```
+
+**State is flags only.** `quest:<id>:active`, `quest:<id>:obj:<objective>`, `:done`, `:failed`, `:paid`, `:archived`,
+`:ev:<item>`, `:run:<n>` live in `S.flags`, so the existing save, checkpoint, roster and hand-over code carries them; a
+checkpoint reload rolls quest state back together with inventory and marks. Derived states: unavailable, available,
+active, ready (to turn in), completed, failed, archived.
+
+**Lifecycle.** A quest starts on `start.when` (polled) or a `{"quest": {"start": id}}` effect. Stages are sequential;
+objectives inside a stage are parallel; `requires` orders objectives; objectives sharing a `group` are alternative
+solutions (one completes the group; the others close and run their `on_skip`). Optional objectives never block. An
+objective completes when its `complete_if` holds (latched: losing the item later does not undo it), when its trigger
+fires (`on`, or the one its type derives from its target: `room_enter`, `npc`, `dialogue_node`, `flag`, `item`,
+`encounter_clear`, `utility`, `cinematic_end`, `event_end`), or by a `{"quest": {"quest", "objective"}}` effect. Objectives
+of later stages wait for their stage, then complete at once if already satisfied (out-of-order progress; items picked up
+before acceptance). Without a `turn_in`, the quest completes when every stage is satisfied (and `complete_if`, if any);
+with one it becomes **ready** and completes on `{"quest": {"complete": id}}`.
+
+**Completion is one idempotent transaction:** `done` set; quest items removed (`evidence` items leave a journal record;
+`transfer_to` keeps an item while its successor quest is open); rewards run once per run (`paid`); `on_complete`; the run
+recorded. Repeating the turn-in dialogue, replaying a cinematic, re-ticking or reloading cannot pay twice. Failure exists
+only with `can_fail: true` (`fail_if` or `{"quest": {"fail": id}}`) and cleans up the same way. Repeatable quests return to
+available with `{"quest": {"reset": id}}` (`max` runs).
+
+**Leads.** A quest with `lead` progresses only while that lead is in the story party (`S.party`): switching route pauses
+it, nothing leaks across routes.
+
+**Rewards** are authored effects only (`give_item`, `add_marks`, `transfer_marks`, `set_flag`, `objective`, `quest`,
+`bark`); the editor proposes no values. Personal items, collectibles and normal loot are not quest `items`.
+
+**Planning records** (`status: "planning"`) hold design data for unbuilt units; they may reference ids that do not exist
+yet (warnings), are never injected into the game (`tools/build_prototype.py`), and no content may start or complete one.
+
+**Objective types** (`./shadows quest types`): talk, reach, inspect, discover, acquire, deliver, use_utility, defeat,
+clear_encounter, survive, activate, repair (Book Two utility), complete_dialogue, complete_cinematic, complete_quest,
+condition. **Unsupported objective types:** protect and escort (the engine has no follower or NPC-health mechanic); the
+validator refuses them and the escort template is marked unavailable.
+
+**Engine hooks.** `evHook` forwards every trigger to the quest runtime; `evNpc` forwards NPC talks; the step loop polls
+at 5 Hz; `encounter_clear` now also reports the encounter id. A quest state change fires the event trigger
+`["quest", {"quest", "state"}]`. Toasts ("New quest", "Quest complete") show unless `notify: false` or `hidden`.
+
+**Studio "Quests" tab** (`modules/quests.js`): open / create from a template, edit metadata, stages and objectives
+(type, target, complete_if, trigger, requires, group, optional), conditions, items, rewards, journal text and references
+(open the dialogue, cinematic or room in its editor); a dependency graph; validation; undo / redo; revision-checked
+saves; a journal preview for a configured state; a badge that separates implemented quests from planning records.
+
+**Representative content:** the three integrated Level 3 side quests (Technical Difficulties, Last Mile, The Forgotten
+Towers) are described as quest masters over their existing flags. Their dialogues still pay; the masters grant no reward
+and show no toast, so play is unchanged. They are tagged [P] (provisional game content) and need the author's approval.
+
+## Encounters, interactions and exploration (Phase 6B)
+
+`./shadows world check|catalog|explore|template` (`tools/worldfx.py`); Studio tab "Encounters" (`modules/world.js`).
+
+- **Encounter designer:** add encounters, waves (`when`, `manual`, `stagger`) and spawns of **registered** enemy types
+  (`content/enemies`, with bestiary names from `design/bestiary/enemy_catalog.json`) to the open room; spawns are room
+  objects, drawn and dragged in the live preview. Lock, auto start, reactions, on-clear and reset effects, anchors. Saved
+  with the level. Findings: unknown enemy types, duplicate spawn ids, spawns off the room or floor, bad wave conditions,
+  unused manual waves, encounters nothing starts; per-spawn `stats` are flagged as balancing values (never authored by
+  ChatGPT). The editor proposes no stats, damage, health or reward.
+- **Interactions:** the engine's existing utility blocks (`telekinesis`, `strength`, `repair`, `arcane`, `steal`, `sketch`
+  on props; `telepathy`, `charm`, `steal` on NPCs; `lockpick` on exits) authored on the selection, with their owners from
+  `content/utilities`. Findings: no character in the level's party can use it; a Book Two utility on a Book One route
+  (`book-one-environmental-interactions.md`): reported for an author decision (today: Rose's two lockpick doors in
+  `level6_infiltration`); missing stable ids. No new powers.
+- **Exploration overlay:** every interaction point of the room drawn in the preview: ◆ mandatory (its flag gates an exit),
+  ● gives an item, ○ optional; with who can use it, its condition and what it sets. No reward values are invented.
+
+## Templates (Phase 6B)
+
+`tools/world_templates.json`: quest templates fetch-and-return, delivery, investigation, rescue, defense, ambush,
+exploration, hidden discovery, utility challenge (with an optional non-utility alternative), multi-stage conversation,
+optional combat, boss introduction and conclusion; escort is listed unavailable. Encounter templates: one wave,
+wave + reinforcements, boss with an intro reaction. Every id, flag and target is a parameter; text is TODO; rewards are
+empty; instances are planning records until their references exist. Objective ids stay unique and `requires` follow any
+rename; an optional parameter left empty drops the objective that needed it.

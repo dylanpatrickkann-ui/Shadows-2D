@@ -1,0 +1,62 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "arkham_forgotten_towers_quest",
+ "title": "The Forgotten Towers",
+ "status": "implemented",
+ "design": "P",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "level3_arkham_park"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": false,
+ "start": {
+  "when": {
+   "flag": "arkham_skyline_sketched"
+  }
+ },
+ "stages": [
+  {
+   "id": "share",
+   "title": "Share the sketch",
+   "objectives": [
+    {
+     "id": "sketch_skyline",
+     "type": "discover",
+     "title": "Sketch the skyline from the viewpoint",
+     "target": {
+      "flag": "arkham_skyline_sketched"
+     }
+    },
+    {
+     "id": "show_venn",
+     "type": "talk",
+     "title": "Show the sketch to Mrs. Venn",
+     "target": {
+      "npc": "arkham_venn"
+     },
+     "requires": [
+      "sketch_skyline"
+     ],
+     "complete_if": {
+      "flag": "arkham_sketch_shared"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "I sketched the crownlike towers. Someone in the district might remember them.",
+  "completed": "Showed my sketch of the towers to Mrs. Venn."
+ },
+ "refs": {
+  "dialogues": [
+   "l3_sketch_view",
+   "arkham_venn_dialogue"
+  ]
+ },
+ "notes": "Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). The Forgotten Towers sketch item is a collectible reward, not a quest item (book-one-quest-items.md), so it is not in items."
+}

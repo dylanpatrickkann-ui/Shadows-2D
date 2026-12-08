@@ -149,6 +149,16 @@ party, flags, inventory, marks, Sanity, abilities, quest states); every entry ru
 nothing is saved and the room reloads on stop. **Flags and references** searches the derived flag index and previews /
 applies safe renames (`tools/flagindex.py`).
 
+## Quests and Encounters (Quests and Encounters tabs)
+
+**Quests** edits `content/quests/*.quest.json`: metadata, stages, objectives (type, target, completion condition or
+trigger, requires, alternative group, optional), items, rewards (authored effects; run once), journal text and references
+that open the dialogue, cinematic or room. The graph shows stages, requirements (yellow) and alternatives (dashed). A
+journal preview evaluates a configured state with `tools/questfx.py`. Planning records carry a badge and never reach the
+game. **Encounters** adds encounters, waves and spawns of registered enemy types to the open room (spawns are dragged in
+the preview like props; Save JSON writes them), authors utility interactions on the selected prop / NPC / exit, and draws
+the exploration overlay (◆ mandatory, ● item reward, ○ optional). Rules: `design/rules/narrative.md`.
+
 ## Undo, saving, playtest
 
 - **Undo / redo**: Ctrl+Z, Ctrl+Shift+Z (or Ctrl+Y). One drag (also a group drag), one arrange command, one paste, one

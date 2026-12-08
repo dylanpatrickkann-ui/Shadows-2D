@@ -706,6 +706,252 @@ const CharFX = (() => {
 if (typeof module === 'object' && module && module.exports) module.exports = CharFX;
 
 /*@include-end engine/shared/charfx.js*/
+// Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
+/*@include-begin engine/shared/questfx.js*/
+/* Shadows 2D quest runtime (shadows2d.quest/1). design/rules/narrative.md "Quests"
+ *
+ * One pure module (no DOM, no engine globals) used by three hosts:
+ *   - the engine: tools/build_prototype.py inlines it at the "@include engine/shared/questfx.js" marker; quest masters are
+ *     injected as QUESTS (planning records are never injected);
+ *   - Shadows 2D Studio: served at /shared/questfx.js;
+ *   - tests: node require()s it (tests/questfx/questfx_node.cjs).
+ * tools/questfx.py mirrors it for validation, the CLI and the progression simulator; tests/questfx/vectors.json is the
+ * conformance suite both implementations must pass.
+ *
+ * State lives ONLY in the host's story flags (the engine's S.flags, saved by the existing save and checkpoint code):
+ *   quest:<id>:active            started (accepted)
+ *   quest:<id>:obj:<objective>   objective complete (latched)
+ *   quest:<id>:done              completed           quest:<id>:failed    failed (only where designed)
+ *   quest:<id>:paid              rewards granted for the current run (exactly once)
+ *   quest:<id>:archived          archived in the journal
+ *   quest:<id>:ev:<item>         readable evidence archived when its key item was cleaned up
+ *   quest:<id>:run:<n>           completed runs (repeatable quests)
+ * Derived states: unavailable | available | active | ready (to turn in) | completed | failed | archived.
+ *
+ * Host interface H: {quests, flags, cond(c), runEffects(list), hasItem(id), takeItem(id), party: [ids], level: id,
+ *   set(flag), clear(flag), notify(kind, data)?}. set/clear default to writing H.flags.
+ */
+const QuestFX = (() => {
+  'use strict';
+  const VERSION = 'shadows2d.quest/1';
+  const K = (q, k) => 'quest:' + q + ':' + k;
+  const STATES = ['unavailable', 'available', 'active', 'ready', 'completed', 'failed', 'archived'];
+  // objective types and the trigger each derives when it names a target (only mechanics the engine already has)
+  const TYPES = {
+    talk: { on: t => t.npc ? ['npc', { npc: t.npc }] : t.dialogue ? ['dialogue_node', Object.assign({ dialogue: t.dialogue }, t.node ? { node: t.node } : {})] : null },
+    reach: { on: t => t.room ? ['room_enter', Object.assign({ room: t.room }, t.level ? { level: t.level } : {})] : null },
+    inspect: {}, discover: { cond: t => t.flag ? { flag: t.flag } : null },
+    acquire: { cond: t => t.item ? { has_item: t.item } : null },
+    deliver: {}, activate: {}, repair: {},
+    use_utility: { on: t => t.utility ? ['utility', { utility: t.utility }] : null },
+    defeat: { on: t => t.room ? ['encounter_clear', Object.assign({ room: t.room }, t.encounter ? { encounter: t.encounter } : {})] : null },
+    clear_encounter: { on: t => t.room ? ['encounter_clear', Object.assign({ room: t.room }, t.encounter ? { encounter: t.encounter } : {})] : null },
+    survive: { on: t => t.room ? ['encounter_clear', Object.assign({ room: t.room }, t.encounter ? { encounter: t.encounter } : {})] : null },
+    complete_dialogue: { on: t => t.dialogue ? ['dialogue_node', Object.assign({ dialogue: t.dialogue }, t.node ? { node: t.node } : {})] : null },
+    complete_cinematic: { on: t => t.cinematic ? ['cinematic_end', { cinematic: t.cinematic }] : null },
+    complete_quest: { cond: t => t.quest ? { quest: { id: t.quest, state: 'completed' } } : null },
+    condition: {},
+  };
+
+  const host = H => { if (!H.set) H.set = f => { H.flags[f] = 1; }; if (!H.clear) H.clear = f => { delete H.flags[f]; }; return H; };
+  const Q = (H, id) => (H.quests || {})[id];
+  const on = (H, f) => !!H.flags[f];
+  const stagesOf = q => q.stages && q.stages.length ? q.stages : [{ id: 'main', objectives: q.objectives || [] }];
+  const allObjectives = q => stagesOf(q).flatMap((s, si) => (s.objectives || []).map(o => Object.assign({ stage: s.id, si }, o)));
+  const leadOk = (q, H) => !q.lead || !H.party || H.party.includes(q.lead);
+  const objDone = (H, q, oid) => on(H, K(q.id, 'obj:' + oid));
+  const triggerOf = o => o.on || (TYPES[o.type] && TYPES[o.type].on && o.target ? TYPES[o.type].on(o.target) : null);
+  const condOf = o => o.complete_if || (TYPES[o.type] && TYPES[o.type].cond && o.target ? TYPES[o.type].cond(o.target) : null);
+
+  // a stage is satisfied when every required objective outside a group is done and every group has a done member
+  function stageSatisfied(H, q, s) {
+    const objs = s.objectives || [], groups = {};
+    for (const o of objs) {
+      if (o.group) { (groups[o.group] = groups[o.group] || []).push(o); continue; }
+      if (!o.optional && !objDone(H, q, o.id)) return false;
+    }
+    for (const g in groups) if (!groups[g].some(o => objDone(H, q, o.id))) return false;
+    return true;
+  }
+  function currentStage(H, q) { const S = stagesOf(q); for (let i = 0; i < S.length; i++) if (!stageSatisfied(H, q, S[i])) return i; return S.length; }
+  function requiredDone(H, q) { return currentStage(H, q) >= stagesOf(q).length; }
+  // an objective can progress when its quest is active, its stage is current or earlier and its requirements are done
+  function objectiveOpen(H, q, o) {
+    if (objDone(H, q, o.id)) return false;
+    if (o.si > currentStage(H, q)) return false;
+    for (const r of o.requires || []) if (!objDone(H, q, r)) return false;
+    if (o.group) { const st = stagesOf(q)[o.si]; if ((st.objectives || []).some(x => x.group === o.group && x.id !== o.id && objDone(H, q, x.id))) return false; }   // an alternative already chosen
+    return true;
+  }
+
+  function state(id, H) {
+    host(H); const q = Q(H, id); if (!q) return 'unavailable';
+    if (on(H, K(id, 'archived'))) return 'archived';
+    if (on(H, K(id, 'done'))) return 'completed';
+    if (on(H, K(id, 'failed'))) return 'failed';
+    if (on(H, K(id, 'active'))) return requiredDone(H, q) && q.turn_in ? 'ready' : 'active';
+    if (q.available_if && !H.cond(q.available_if)) return 'unavailable';
+    return 'available';
+  }
+
+  function notify(H, kind, data) { if (H.notify) try { H.notify(kind, data); } catch (e) { /* presentation only */ } }
+
+  function start(id, H) {
+    host(H); const q = Q(H, id); const s = state(id, H);
+    if (!q || s !== 'available') return false;
+    H.set(K(id, 'active')); notify(H, 'quest', { quest: id, state: 'active' });
+    runEffects(H, q.on_start);
+    progress(H, q);
+    return true;
+  }
+  function completeObjective(id, oid, H, force) {
+    host(H); const q = Q(H, id); if (!q || state(id, H) !== 'active' && state(id, H) !== 'ready') return false;
+    const o = allObjectives(q).find(x => x.id === oid); if (!o || objDone(H, q, oid)) return false;
+    if (!force && !objectiveOpen(H, q, o)) return false;
+    H.set(K(id, 'obj:' + oid)); notify(H, 'objective', { quest: id, objective: oid });
+    runEffects(H, o.on_complete);
+    if (o.group) for (const x of allObjectives(q)) if (x.group === o.group && x.id !== oid && x.on_skip) runEffects(H, x.on_skip);
+    return true;
+  }
+  function cleanup(H, q, how) {
+    for (const it of q.items || []) {
+      const iid = typeof it === 'string' ? it : it.id, to = typeof it === 'object' && it.transfer_to;
+      if (to && Q(H, to) && !['completed', 'failed', 'archived'].includes(state(to, H))) continue;   // ownership moves to the successor
+      if (typeof it === 'object' && it.evidence && H.hasItem(iid)) H.set(K(q.id, 'ev:' + iid));
+      if (H.hasItem(iid)) H.takeItem(iid);
+    }
+  }
+  // the completion transaction: idempotent; rewards exactly once per run; quest items cleaned up with it
+  function complete(id, H, force) {
+    host(H); const q = Q(H, id); if (!q) return false;
+    const s = state(id, H);
+    if (s !== 'active' && s !== 'ready') return false;
+    if (!force && !requiredDone(H, q)) return false;
+    H.set(K(id, 'done'));
+    cleanup(H, q, 'complete');
+    if (!on(H, K(id, 'paid'))) { H.set(K(id, 'paid')); runEffects(H, q.rewards); }
+    let n = 1; while (on(H, K(id, 'run:' + n))) n++; H.set(K(id, 'run:' + n));
+    runEffects(H, q.on_complete);
+    notify(H, 'quest', { quest: id, state: 'completed' });
+    return true;
+  }
+  function fail(id, H) {
+    host(H); const q = Q(H, id); const s = state(id, H);
+    if (!q || !q.can_fail || (s !== 'active' && s !== 'ready')) return false;   // failure only where designed
+    H.set(K(id, 'failed')); cleanup(H, q, 'fail'); runEffects(H, q.on_fail); notify(H, 'quest', { quest: id, state: 'failed' });
+    return true;
+  }
+  function archive(id, H) { host(H); const s = state(id, H); if (s !== 'completed' && s !== 'failed') return false; H.set(K(id, 'archived')); return true; }
+  // repeatable quests: a finished run returns to available (completed runs and rewards stay recorded per run)
+  function reset(id, H) {
+    host(H); const q = Q(H, id); if (!q || !q.repeatable) return false;
+    const s = state(id, H); if (s !== 'completed' && s !== 'archived') return false;
+    let runs = 0; while (on(H, K(id, 'run:' + (runs + 1)))) runs++;
+    if (q.repeatable.max && runs >= q.repeatable.max) return false;
+    for (const f of Object.keys(H.flags)) if (f.startsWith(K(id, '')) && !/:run:\d+$/.test(f) && !/:ev:/.test(f)) H.clear(f);
+    return true;
+  }
+  function runEffects(H, list) { if (list && list.length && H.runEffects) H.runEffects(list); }
+
+  // poll: auto starts, latched objective conditions, failure, completion without a turn-in
+  function progress(H, q) {
+    if (!leadOk(q, H)) return;
+    const s = state(q.id, H);
+    if (s !== 'active' && s !== 'ready') return;
+    if (q.fail_if && H.cond(q.fail_if)) { fail(q.id, H); return; }
+    let changed = true, guard = 0;
+    while (changed && guard++ < 32) {
+      changed = false;
+      for (const o of allObjectives(q)) {
+        const c = condOf(o);
+        if (c && objectiveOpen(H, q, o) && H.cond(c)) { completeObjective(q.id, o.id, H); changed = true; }
+      }
+    }
+    if (!q.turn_in && requiredDone(H, q) && (!q.complete_if || H.cond(q.complete_if))) complete(q.id, H);
+  }
+  function tick(H) {
+    host(H);
+    for (const id in H.quests || {}) {
+      const q = H.quests[id];
+      if (q.start && q.start.when && leadOk(q, H) && state(id, H) === 'available' && H.cond(q.start.when)) start(id, H);
+      progress(H, q);
+    }
+  }
+  // event-style triggers (the engine's evHook types) complete objectives that name them
+  function match(tr, data) { const P = tr[1] || {}; for (const k in P) if (P[k] !== data[k]) return false; return true; }
+  let depth = 0;
+  function hook(type, data, H) {
+    if (depth > 6) return; depth++;
+    try { hook1(type, data, H); } finally { depth--; }
+  }
+  function hook1(type, data, H) {
+    host(H); data = Object.assign({ level: H.level }, data || {});
+    for (const id in H.quests || {}) {
+      const q = H.quests[id]; if (!leadOk(q, H)) continue;
+      const s = state(id, H); if (s !== 'active' && s !== 'ready') continue;
+      for (const o of allObjectives(q)) { const tr = triggerOf(o); if (tr && tr[0] === type && match(tr, data) && objectiveOpen(H, q, o)) completeObjective(id, o.id, H); }
+      progress(H, q);
+    }
+  }
+
+  // effect {"quest": {...}}: start | objective (+ quest) | complete | fail | archive | reset
+  function effect(v, H) {
+    host(H); if (!v || typeof v !== 'object') return false;
+    if (v.start) return start(v.start, H);
+    if (v.objective) return completeObjective(v.quest, v.objective, H, !!v.force);
+    if (v.complete) return complete(v.complete, H, !!v.force);
+    if (v.fail) return fail(v.fail, H);
+    if (v.archive) return archive(v.archive, H);
+    if (v.reset) return reset(v.reset, H);
+    return false;
+  }
+  // conditions {"quest": {"id", "state": s | [s...]}} and {"objective": {"quest", "id", "done": true}}
+  function cond(k, v, H) {
+    host(H);
+    if (k === 'quest') { const s = state(v.id, H), want = v.state == null ? 'completed' : v.state; return Array.isArray(want) ? want.includes(s) : s === want; }
+    if (k === 'objective') { const q = Q(H, v.quest); const d = !!q && objDone(H, q, v.id); return v.done === false ? !d : d; }
+    return true;
+  }
+  function explain(k, v, H) {
+    host(H);
+    if (k === 'quest') return `quest ${v.id} is ${state(v.id, H)} (needs ${Array.isArray(v.state) ? v.state.join(' or ') : v.state == null ? 'completed' : v.state})`;
+    const q = Q(H, v.quest); return `objective ${v.quest}/${v.id} is ${q && objDone(H, q, v.id) ? 'done' : 'not done'}`;
+  }
+  // put a quest into a state (Studio preview and playtest configuration only; never used by gameplay)
+  function force(id, st, H) {
+    host(H); const q = Q(H, id); if (!q) return false;
+    for (const f of Object.keys(H.flags)) if (f.startsWith(K(id, ''))) H.clear(f);
+    if (st === 'available' || st === 'unavailable') return true;
+    H.set(K(id, 'active'));
+    if (st === 'ready' || st === 'completed' || st === 'archived' || st === 'failed') { for (const o of allObjectives(q)) if (!o.optional && (!o.group || !allObjectives(q).some(x => x.group === o.group && x.id < o.id))) H.set(K(id, 'obj:' + o.id)); }
+    if (st === 'completed' || st === 'archived') { H.set(K(id, 'done')); H.set(K(id, 'paid')); H.set(K(id, 'run:1')); }
+    if (st === 'archived') H.set(K(id, 'archived'));
+    if (st === 'failed') H.set(K(id, 'failed'));
+    return true;
+  }
+  function objectives(id, H) {
+    host(H); const q = Q(H, id); if (!q) return [];
+    return allObjectives(q).map(o => ({ id: o.id, stage: o.stage, title: o.title || o.id, type: o.type, optional: !!o.optional, group: o.group || null,
+      done: objDone(H, q, o.id), open: objectiveOpen(H, q, o) }));
+  }
+  // journal rows (hidden quests stay hidden until active)
+  function summary(H) {
+    host(H); const out = [];
+    for (const id in H.quests || {}) {
+      const q = H.quests[id], s = state(id, H);
+      if (q.category === 'hidden' && (s === 'available' || s === 'unavailable')) continue;
+      out.push({ id, title: q.title || id, state: s, lead: q.lead || null, category: q.category || 'side', objectives: objectives(id, H),
+        evidence: (q.items || []).filter(i => typeof i === 'object' && i.evidence && on(H, K(id, 'ev:' + i.id))).map(i => i.id) });
+    }
+    return out;
+  }
+  return { VERSION, STATES, TYPES: Object.keys(TYPES), key: K, state, start, completeObjective, complete, fail, archive, reset, tick, hook, effect, cond, explain, force,
+    objectives, summary, stages: stagesOf, allObjectives, triggerOf, condOf };
+})();
+if (typeof module !== 'undefined') module.exports = QuestFX;
+
+/*@include-end engine/shared/questfx.js*/
+const QUESTS={"arkham_forgotten_towers_quest":{"format":"shadows2d.quest/1","id":"arkham_forgotten_towers_quest","title":"The Forgotten Towers","status":"implemented","design":"P","lead":"evan","scope":{"campaign":"book_one","level":"level3_arkham_park"},"category":"side","mandatory":false,"notify":false,"start":{"when":{"flag":"arkham_skyline_sketched"}},"stages":[{"id":"share","title":"Share the sketch","objectives":[{"id":"sketch_skyline","type":"discover","title":"Sketch the skyline from the viewpoint","target":{"flag":"arkham_skyline_sketched"}},{"id":"show_venn","type":"talk","title":"Show the sketch to Mrs. Venn","target":{"npc":"arkham_venn"},"requires":["sketch_skyline"],"complete_if":{"flag":"arkham_sketch_shared"}}]}],"rewards":[],"journal":{"summary":"I sketched the crownlike towers. Someone in the district might remember them.","completed":"Showed my sketch of the towers to Mrs. Venn."},"refs":{"dialogues":["l3_sketch_view","arkham_venn_dialogue"]},"notes":"Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). The Forgotten Towers sketch item is a collectible reward, not a quest item (book-one-quest-items.md), so it is not in items."},"arkham_last_mile":{"format":"shadows2d.quest/1","id":"arkham_last_mile","title":"Last Mile","status":"implemented","design":"P","lead":"evan","scope":{"campaign":"book_one","level":"level3_arkham_park"},"category":"side","mandatory":false,"notify":false,"start":{"when":{"flag":"arkham_delivery_started"}},"givers":[{"npc":"arkham_kit","dialogue":"arkham_kit_dialogue"}],"stages":[{"id":"deliver","title":"Deliver Kit's parcel","objectives":[{"id":"carry_parcel","type":"acquire","title":"Take Kit's sealed parcel","target":{"item":"arkham_sealed_parcel"},"complete_if":{"any":[{"has_item":"arkham_sealed_parcel"},{"flag":"arkham_delivery_delivered"}]}},{"id":"deliver_parcel","type":"deliver","title":"Deliver the parcel to Mrs. Venn","target":{"item":"arkham_sealed_parcel","npc":"arkham_venn"},"requires":["carry_parcel"],"complete_if":{"flag":"arkham_delivery_delivered"}}]},{"id":"collect","title":"Tell Kit","objectives":[{"id":"tell_kit","type":"talk","title":"Tell Kit the parcel arrived","target":{"npc":"arkham_kit"},"complete_if":{"flag":"arkham_delivery_complete"}}]}],"items":["arkham_sealed_parcel"],"rewards":[],"journal":{"summary":"Kit gave me a sealed parcel for Mrs. Venn.","completed":"Delivered Kit's parcel to Mrs. Venn."},"refs":{"dialogues":["arkham_kit_dialogue","arkham_venn_dialogue"],"rooms":[{"level":"level3_arkham_park","room":"boulevard"}]},"notes":"Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). Reward on the existing dialogue: 6 Marks, once. The parcel is a quest item (book-one-quest-items.md): cleaned up on completion if still carried."},"arkham_technical_difficulties":{"format":"shadows2d.quest/1","id":"arkham_technical_difficulties","title":"Technical Difficulties","status":"implemented","design":"P","lead":"evan","scope":{"campaign":"book_one","level":"level3_arkham_park"},"category":"side","mandatory":false,"notify":false,"start":{"when":{"flag":"arkham_diagnostic_started"}},"givers":[{"npc":"arkham_nessa","dialogue":"arkham_nessa_dialogue"}],"stages":[{"id":"diagnose","title":"Read the diagnostic unit","objectives":[{"id":"read_terminal","type":"inspect","title":"Read the diagnostic terminal on the boulevard","complete_if":{"flag":"arkham_diagnostic_read"}},{"id":"report_reading","type":"talk","title":"Report the reading to Nessa","target":{"npc":"arkham_nessa"},"requires":["read_terminal"],"complete_if":{"flag":"arkham_diagnostic_complete"}}]}],"rewards":[],"journal":{"summary":"Nessa asked me to check what the municipal diagnostic unit down the boulevard says.","completed":"Reported the diagnostic reading to Nessa."},"refs":{"dialogues":["arkham_nessa_dialogue"],"rooms":[{"level":"level3_arkham_park","room":"boulevard"}]},"notes":"Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). Reward on the existing dialogue: 8 Marks, once."}};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
 const COSTUMES={"alex_hoodie":{"format":"shadows2d.costume/1","id":"alex_hoodie","character":"alex","name":"Alex — charcoal hoodie (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"alex","merge":["alex_scenes"]},"legacy":{"outfit":"hoodie","actors":["alex_companion"]},"dimensions":{"height":66},"anchors":{"feet":[0,0]},"held_objects":["alex_skateboard"],"poses":["standing","walking","running","airborne","skating","carrying_board","kneeling","climbing"],"substitute":{"hurt":"stagger"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","kneel":"kneel","pick_up":"pickup","recoil":"stagger","cast":"cast","use_item":"interact","stand_up":"getup","injured_idle":"instability"},"action_fx":{"cast":"shadow_manifestation"},"availability":{"levels":["prologue_party","level4_sneaking_out","level5_the_study","opening","test_camera_bedroom"],"narrative":"Default street look."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex","alex_scenes"],"source":"art/source/Alex Conant Pixel Sprite Sheet.webp","lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_hospital_gown":{"format":"shadows2d.costume/1","id":"alex_hospital_gown","character":"alex","name":"Alex — hospital clothing","role":"npc","sheet":{"kind":"npc","atlas":"alex_hospital_illustrated"},"legacy":{"actors":["alex_hospital"],"lazy_sheet":"alex_hospital_illustrated"},"anchors":{"feet":[0,0]},"poses":["lying","curled","seated","standing","walking"],"substitute":{"talk":"idle"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"none"},"actions":{"sit":"sit","stand_up":"rise","use_item":"loot"},"availability":{"levels":["hospital_awakening"],"narrative":"Captivity / hospital awakening."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_hospital_illustrated","hospital_escape_cast.alex_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_study_seated":{"format":"shadows2d.costume/1","id":"alex_study_seated","character":"alex","name":"Alex — hoodie, Study seated poses","role":"scene","sheet":{"kind":"npc","atlas":"alex_study_illustrated"},"legacy":{"actors":["alex_study"],"lazy_sheet":"alex_study_illustrated"},"anchors":{"feet":[0,0]},"poses":["standing","seated","slumped","floor"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"sit":"seat","drink":"vial_drink","inspect":"vial_inspect","laugh":"snicker","collapse":"slump"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_study_illustrated","level5_cast.alex_study"],"visual_debt":"Level 5 Alex seated/collapse accepted for Alpha (character-art-lifecycle.md §8).","lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_tank_top":{"format":"shadows2d.costume/1","id":"alex_tank_top","character":"alex","name":"Alex — tank top (bedroom, Level 4)","role":"playable","sheet":{"kind":"hero","atlas":"alex_tank_top"},"legacy":{"outfit":"tank_top","lazy_sheet":"alex_tank_top"},"dimensions":{"height":66},"anchors":{"feet":[0,0]},"held_objects":["alex_skateboard"],"poses":["standing","walking","running","airborne","skating","kneeling"],"fallback":{"missing_animation":"idle"},"animations":{"dress":{"switch_to":"alex_hoodie","switch_frame":5}},"portraits":{"set":"alex","prefix":"tank_top_","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","kneel":"kneel","cast":"cast","use_item":"interact","recoil":"hurt"},"action_fx":{"cast":"shadow_manifestation"},"availability":{"levels":["level4_sneaking_out"],"narrative":"Alex's bedroom at night until he pulls on the hoodie (l4_hoodie_collected)."},"art":{"status":"integrated","request":"art/requests/alex_illustrated.json","atlas_meta":["alex_tank_top"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"alex_vitals":{"format":"shadows2d.costume/1","id":"alex_vitals","character":"alex","name":"Alex — Study vitals check (seated)","role":"scene","sheet":{"kind":"cast","atlas":"study_hero_scene_cast","actor":"alex_scene_b"},"legacy":{"actors":["alex_scene_b"]},"poses":["seated"],"fallback":{"missing_animation":"idle"},"substitute":{"idle":"neutral","sit":"vitals_seat"},"portraits":{"set":"alex","fallback":"character_default"},"actions":{"sit":"vitals_seat","look_away":"look_away"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated 2026-12-05","atlas_meta":["study_hero_scene_cast.alex_scene_b"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"chuck_default":{"format":"shadows2d.costume/1","id":"chuck_default","character":"chuck","name":"Chuck — illustrated (default)","default":true,"role":"npc","sheet":{"kind":"npc","atlas":"chuck"},"legacy":{"actors":["chuck"]},"fallback":{"missing_animation":"idle"},"actions":{"talk":"talk","inspect":"investigate"},"availability":{"levels":["level1_errand","level2_breakfast"]},"art":{"status":"integrated","request":"art/requests/chuck_illustrated_candidate.json","atlas_meta":["chuck"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"chuck_diner":{"format":"shadows2d.costume/1","id":"chuck_diner","character":"chuck","name":"Chuck — diner booth (seated)","role":"scene","sheet":{"kind":"npc","atlas":"chuck_diner"},"poses":["seated"],"fallback":{"missing_animation":"idle"},"actions":{"talk":"talk","sit":"idle"},"availability":{"levels":["level2_breakfast","level1_errand"]},"art":{"status":"integrated","request":"art/requests/chuck_diner_sheet.json","atlas_meta":["chuck_diner"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"emera_default":{"format":"shadows2d.costume/1","id":"emera_default","character":"emera","name":"Emera — work clothes (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"emera"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"emera","fallback":"character_default"},"actions":{"talk":"talk","use_item":"interact","kneel":"crouch_work","recoil":"hurt"},"availability":{"levels":["emera_drone_bay"]},"art":{"status":"integrated","request":"art/requests/emera_sheet.json","atlas_meta":["emera"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_hospital_pair":{"format":"shadows2d.costume/1","id":"evan_alex_hospital_pair","character":"evan","name":"Evan supporting Alex (combined sprite)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"hero","atlas":"evan_alex_hospital"},"legacy":{"hero_sprite":"evan_alex_hospital"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","request":"art/requests/evan_alex_hospital_sheet.json","atlas_meta":["evan_alex_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_hospital_scene_pair":{"format":"shadows2d.costume/1","id":"evan_alex_hospital_scene_pair","character":"evan","name":"Evan and Alex — corridor scene poses (combined)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"evan_alex_pair_scene"},"legacy":{"hero_scene":"evan_alex_pair_scene"},"substitute":{"idle":"pair_stand"},"fallback":{"missing_animation":"hold"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","atlas_meta":["hospital_escape_cast.evan_alex_pair_scene"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_alex_train_pair":{"format":"shadows2d.costume/1","id":"evan_alex_train_pair","character":"evan","name":"Evan and Alex — Skyrail bench (combined)","role":"combined","represents":["evan","alex"],"sheet":{"kind":"cast","atlas":"skyrail_pairs","actor":"pair_evan_alex_train"},"legacy":{"actors":["pair_evan_alex_train"]},"fallback":{"missing_animation":"hold"},"availability":{"levels":["test_skyrail"]},"art":{"status":"integrated 2026-12-04","atlas_meta":["skyrail_pairs.pair_evan_alex_train"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_chuck_train_pair":{"format":"shadows2d.costume/1","id":"evan_chuck_train_pair","character":"evan","name":"Evan and Chuck — Skyrail bench (combined)","role":"combined","represents":["evan","chuck"],"sheet":{"kind":"cast","atlas":"skyrail_pairs","actor":"pair_evan_chuck_train"},"legacy":{"actors":["pair_evan_chuck_train"]},"fallback":{"missing_animation":"hold"},"availability":{"levels":["level1_errand"]},"art":{"status":"integrated 2026-12-04","atlas_meta":["skyrail_pairs.pair_evan_chuck_train"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_default":{"format":"shadows2d.costume/1","id":"evan_default","character":"evan","name":"Evan — street clothes (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"evan","merge":["evan_attacks"]},"legacy":{"actors":["evan"]},"dimensions":{"height":68},"anchors":{"feet":[0,0]},"held_objects":["evan_sketchpad"],"poses":["standing","walking","running","airborne","casting","seated_drawing"],"substitute":{"interact":"investigate"},"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"talk":"talk","cast":"cast","inspect":"investigate","examine_object":"investigate","recoil":"hurt","use_item":"investigate"},"action_fx":{"cast":"pencil_sketch"},"availability":{"levels":["level1_errand","level2_breakfast","level3_arkham_park","prologue_party","hospital_awakening"]},"art":{"status":"integrated","request":"art/requests/evan_master.json","atlas_meta":["evan","evan_attacks"],"source":"art/source/Evan Brewer Character Sprite Sheet.webp","lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_diner":{"format":"shadows2d.costume/1","id":"evan_diner","character":"evan","name":"Evan — diner booth (seated)","role":"scene","sheet":{"kind":"npc","atlas":"evan_diner"},"legacy":{"hero_seating":"evan_diner"},"poses":["seated"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"idle"},"availability":{"levels":["level2_breakfast","level1_errand"],"narrative":"Sunday breakfast with Chuck."},"art":{"status":"integrated","request":"art/requests/evan_diner_preview.json","atlas_meta":["evan_diner"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_hospital":{"format":"shadows2d.costume/1","id":"evan_hospital","character":"evan","name":"Evan — hospital subject room","role":"scene","sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"evan_hospital_scene"},"legacy":{"hero_scene":"evan_hospital_scene","hero_outfit":"hospital_placeholder"},"poses":["lying","seated","standing"],"substitute":{"idle":"groggy"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"injured_idle":"groggy","sit":"wake_sit","use_item":"loot"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"integrated","atlas_meta":["hospital_escape_cast.evan_hospital_scene"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_study":{"format":"shadows2d.costume/1","id":"evan_study","character":"evan","name":"Evan — Study participant (seated)","role":"scene","sheet":{"kind":"cast","atlas":"level5_cast","actor":"evan_scene"},"legacy":{"hero_scene":"evan_scene"},"poses":["seated","falling","floor"],"substitute":{"idle":"study_seat"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"study_seat","drink":"study_drink","collapse":"study_fall","injured_idle":"study_weak"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated","atlas_meta":["level5_cast.evan_scene"],"visual_debt":"Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8).","lifecycle":"design/rules/character-art-lifecycle.md"}},"evan_vitals":{"format":"shadows2d.costume/1","id":"evan_vitals","character":"evan","name":"Evan — Study interview / lounge / vitals (seated)","role":"scene","sheet":{"kind":"cast","atlas":"study_hero_scene_cast","actor":"evan_scene_b"},"legacy":{"hero_scene":"evan_scene_b","actors":["evan_scene_b"]},"poses":["seated"],"substitute":{"idle":"interview_seat"},"fallback":{"missing_animation":"hold"},"portraits":{"set":"evan","fallback":"character_default"},"actions":{"sit":"interview_seat","talk":"interview_talk"},"availability":{"levels":["level5_the_study"]},"art":{"status":"integrated 2026-12-05","atlas_meta":["study_hero_scene_cast.evan_scene_b"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_escape_encounter":{"format":"shadows2d.costume/1","id":"rose_escape_encounter","character":"rose","name":"Rose — hospital escape encounter","role":"npc","sheet":{"kind":"cast","atlas":"hospital_escape_cast","actor":"rose_escape"},"legacy":{"actors":["rose_escape"]},"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","use_item":"tool"},"availability":{"levels":["hospital_awakening"]},"art":{"status":"approved_source","atlas_meta":["hospital_escape_cast.rose_escape"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_field":{"format":"shadows2d.costume/1","id":"rose_field","character":"rose","name":"Rose — field outfit (default)","default":true,"role":"playable","sheet":{"kind":"hero","atlas":"rose"},"anchors":{"feet":[0,0]},"poses":["standing","walking","running","airborne","crouched","phone"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"talk":"talk","gesture":"gesture","inspect":"examine","examine_object":"read","pick_up":"retrieve","use_item":"interact","recoil":"reaction"},"availability":{"levels":["level6_infiltration","interlude_01_blue_rose"]},"art":{"status":"integrated","request":"art/requests/rose_sheet.json","atlas_meta":["rose"],"lifecycle":"design/rules/character-art-lifecycle.md"}},"rose_hospital":{"format":"shadows2d.costume/1","id":"rose_hospital","character":"rose","name":"Rose — hospital staff disguise","role":"playable","sheet":{"kind":"hero","atlas":"rose_hospital"},"legacy":{"hero_outfit":"rose_hospital"},"anchors":{"feet":[0,0]},"poses":["standing","walking","running","airborne","crouched"],"fallback":{"missing_animation":"idle"},"portraits":{"set":"rose","fallback":"character_default"},"actions":{"pick_up":"retrieve","use_item":"staff_pass","examine_object":"read_manifest"},"availability":{"levels":["level6_infiltration"],"narrative":"Disguised as staff inside the research hospital."},"art":{"status":"integrated","request":"art/requests/rose_hospital_sheet.json","atlas_meta":["rose_hospital"],"lifecycle":"design/rules/character-art-lifecycle.md"}}};const SACTIONS={"cast":{"format":"shadows2d.action/1","id":"cast","name":"Cast","kind":"one_shot","priority":"cast","candidates":["cast"],"description":"Visual only: ability timing stays in the ability masters and combat rules."},"collapse":{"format":"shadows2d.action/1","id":"collapse","name":"Collapse","kind":"hold","priority":"incapacitated","candidates":["collapse","slump"],"interruptible":false},"drink":{"format":"shadows2d.action/1","id":"drink","name":"Drink","kind":"one_shot","priority":"interaction","candidates":["drink","vial_drink"],"params":["prop"]},"embrace":{"format":"shadows2d.action/1","id":"embrace","name":"Embrace","kind":"hold","priority":"interaction","participants":2,"candidates":[]},"examine_object":{"format":"shadows2d.action/1","id":"examine_object","name":"Examine an object","kind":"one_shot","priority":"interaction","candidates":["examine_object","examine","read"],"params":["target","prop"]},"gesture":{"format":"shadows2d.action/1","id":"gesture","name":"Gesture","kind":"one_shot","priority":"emote","candidates":["gesture"]},"injured_idle":{"format":"shadows2d.action/1","id":"injured_idle","name":"Injured idle","kind":"loop","priority":"emote","candidates":["injured_idle","instability","groggy"]},"inspect":{"format":"shadows2d.action/1","id":"inspect","name":"Inspect","kind":"one_shot","priority":"interaction","candidates":["inspect","investigate","examine"]},"kneel":{"format":"shadows2d.action/1","id":"kneel","name":"Kneel","kind":"hold","priority":"interaction","candidates":["kneel","crouch_work","crouch_idle"]},"laugh":{"format":"shadows2d.action/1","id":"laugh","name":"Laugh","kind":"one_shot","priority":"emote","candidates":["laugh","snicker"]},"look_away":{"format":"shadows2d.action/1","id":"look_away","name":"Look away","kind":"hold","priority":"emote","candidates":["look_away"]},"open_door":{"format":"shadows2d.action/1","id":"open_door","name":"Open a door","kind":"one_shot","priority":"interaction","candidates":["open_door"],"params":["target"]},"pick_up":{"format":"shadows2d.action/1","id":"pick_up","name":"Pick up","kind":"one_shot","priority":"interaction","candidates":["pick_up","pickup","retrieve"],"params":["prop"]},"recoil":{"format":"shadows2d.action/1","id":"recoil","name":"Recoil","kind":"one_shot","priority":"reaction","candidates":["recoil","reaction","stagger","hurt"]},"sit":{"format":"shadows2d.action/1","id":"sit","name":"Sit","kind":"hold","priority":"interaction","candidates":["sit","seat","seated_idle","seated"],"description":"Sit on the seat at the actor's position."},"smoke":{"format":"shadows2d.action/1","id":"smoke","name":"Smoke","kind":"loop","priority":"emote","candidates":["smoke"],"params":["prop"]},"stand_up":{"format":"shadows2d.action/1","id":"stand_up","name":"Stand up","kind":"one_shot","priority":"interaction","candidates":["stand_up","getup","rise"]},"support_ally":{"format":"shadows2d.action/1","id":"support_ally","name":"Support an ally","kind":"loop","priority":"interaction","participants":2,"paired":"evan_supports_alex","candidates":[]},"talk":{"format":"shadows2d.action/1","id":"talk","name":"Talk","kind":"loop","priority":"emote","candidates":["talk"],"interruptible":true},"use_item":{"format":"shadows2d.action/1","id":"use_item","name":"Use item","kind":"one_shot","priority":"interaction","candidates":["use_item","interact"],"params":["prop","target"]}};const PAIRED={"evan_alex_corridor_scene":{"format":"shadows2d.paired_action/1","id":"evan_alex_corridor_scene","name":"Evan and Alex — corridor scene poses","mode":"combined","participants":{"supporter":{"character":"evan","costume":"evan_default"},"supported":{"character":"alex","costume":"alex_hospital_gown"}},"combined":{"costume":"evan_alex_hospital_scene_pair","animations":{"idle":"pair_stand","point":"pair_point","look":"pair_look","reach":"pair_reach","sense":"pair_sense","shoulder":"pair_shoulder","guide":"pair_guide","alert":"pair_alert"},"represents":["supporter","supported"],"anchor_role":"supporter"},"restore":{"supported":{"offset":[-26,4],"face":"same"}},"loop":false,"availability":{"levels":["hospital_awakening"]}},"evan_alex_train_ride":{"format":"shadows2d.paired_action/1","id":"evan_alex_train_ride","name":"Evan and Alex share a Skyrail bench","mode":"combined","participants":{"evan":{"character":"evan"},"alex":{"character":"alex"}},"combined":{"costume":"evan_alex_train_pair","animations":{"idle":"idle","reclines":"alex_reclines","jokes":"alex_jokes","shows_phone":"alex_shows_phone","explains":"alex_explains","quiet":"quiet_ride","relaxed":"relaxed_pair"},"represents":["evan","alex"],"anchor_role":"evan"},"restore":{"alex":{"offset":[30,0],"face":"opposite"}},"loop":true,"availability":{"levels":["test_skyrail"]}},"evan_chuck_train_ride":{"format":"shadows2d.paired_action/1","id":"evan_chuck_train_ride","name":"Evan and Chuck share a Skyrail bench","mode":"combined","participants":{"evan":{"character":"evan"},"chuck":{"character":"chuck"}},"combined":{"costume":"evan_chuck_train_pair","animations":{"idle":"idle","hangover":"quiet_hangover","chuck_explains":"chuck_explains","headache":"evan_headache","responds":"evan_responds","withdraws":"evan_withdraws","silence":"shared_silence"},"represents":["evan","chuck"],"anchor_role":"evan"},"restore":{"chuck":{"offset":[30,0],"face":"opposite"}},"loop":true,"availability":{"levels":["level1_errand"]}},"evan_supports_alex":{"format":"shadows2d.paired_action/1","id":"evan_supports_alex","name":"Evan supports an incapacitated Alex","mode":"combined","participants":{"supporter":{"character":"evan","costume":"evan_default"},"supported":{"character":"alex","costume":"alex_hospital_gown"}},"combined":{"costume":"evan_alex_hospital_pair","animations":{"idle":"idle","walk":"walk"},"represents":["supporter","supported"],"anchor_role":"supporter"},"restore":{"supporter":{"offset":[0,0],"face":"same"},"supported":{"offset":[-26,4],"face":"same"}},"loop":true,"interruptible":true,"availability":{"levels":["hospital_awakening"]}},"sit_together":{"format":"shadows2d.paired_action/1","id":"sit_together","name":"Two characters sit side by side","mode":"tracks","participants":{"left":{"character":"evan","costume":"evan_vitals"},"right":{"character":"alex","costume":"alex_vitals"}},"tracks":{"left":{"action":"sit","offset":[0,0],"face":"same","draw":0},"right":{"action":"sit","offset":[34,0],"face":"opposite","draw":1}},"restore":{"right":{"offset":[34,0],"face":"opposite"}},"loop":true,"availability":{"levels":["level5_the_study"]}}};const ATTACH={"alex_skateboard":{"format":"shadows2d.attachment/1","id":"alex_skateboard","name":"Alex's skateboard","owner":"alex","anchor":"hand_r","mode":"baked","sprite":null},"evan_sketchpad":{"format":"shadows2d.attachment/1","id":"evan_sketchpad","name":"Evan's sketchpad","owner":"evan","anchor":"hand_l","sprite":{"kit":"haven_items_kit","frame":"hvi_evan_sketchpad_closed"},"draw":"front"},"haven_phone_held":{"format":"shadows2d.attachment/1","id":"haven_phone_held","name":"Phone (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_haven_phone_angled"},"draw":"front","scale":0.5},"ichor_vial_held":{"format":"shadows2d.attachment/1","id":"ichor_vial_held","name":"Ichor vial (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_ichor_vial_cork_full"},"draw":"front","scale":0.5},"messenger_bag":{"format":"shadows2d.attachment/1","id":"messenger_bag","name":"Messenger bag","anchor":"back","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_messenger_bag"},"draw":"behind","scale":0.5},"water_bottle_held":{"format":"shadows2d.attachment/1","id":"water_bottle_held","name":"Water bottle (held)","anchor":"hand_r","any_costume":true,"sprite":{"kit":"haven_items_kit","frame":"hvi_water_bottle"},"draw":"front","scale":0.5}};
 const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
 CFX.onDiagnostic=d=>{try{console.info('[charfx] '+d.code+' '+JSON.stringify(d))}catch(e){}};
@@ -953,7 +1199,7 @@ for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
     case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
-    case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
+    case'quest':case'objective':return QuestFX.cond(k,v,questHost());case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 // Studio dialogue preview (S.preview.sandbox, Phase 6A; design/rules/narrative.md): the conversation runs on a private copy
 // of the state that the bridge restores afterwards. State effects apply to that copy so later branches see them; effects
 // that would start something outside the conversation are listed, never run. Saves are refused while any preview runs.
@@ -965,6 +1211,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(S.preview&&CVOC.effects[k]&&CVOC.effects[k].persistent){S.preview.suppressed.push(ef);continue}   // Studio preview / scrub: never mutate saved gameplay state
   if(k==='set_flag'){S.flags[v]=1;syncStoryGrants();evHook('flag',{flag:v})}else if(k==='clear_flag'){delete S.flags[v];evHook('flag',{flag:v,clear:true})}
   else if(k==='event')evQueue(v);else if(k==='cancel_event')evCancel(v,'effect');
+  else if(k==='quest')QuestFX.effect(v,questHost());
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='transfer_marks')S.marks+=v;
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
@@ -2658,6 +2905,10 @@ const CVOC=/*@include-begin engine/shared/cine_vocabulary.json*/
   },
   "end_paired_action": {
    "persistent": false
+  },
+  "quest": {
+   "persistent": true,
+   "doc": "Quest lifecycle (design/rules/narrative.md): {start|complete|fail|archive|reset: quest id} or {quest, objective}. Idempotent; rewards once."
   }
  },
  "conditions": [
@@ -2672,7 +2923,9 @@ const CVOC=/*@include-begin engine/shared/cine_vocabulary.json*/
   "in_party",
   "all",
   "any",
-  "not"
+  "not",
+  "quest",
+  "objective"
  ],
  "triggers": {
   "level_start": {
@@ -2756,6 +3009,13 @@ const CVOC=/*@include-begin engine/shared/cine_vocabulary.json*/
   "manual": {
    "keys": [],
    "doc": "Only an {\"event\": id} effect or step fires it."
+  },
+  "quest": {
+   "keys": [
+    "quest",
+    "state"
+   ],
+   "doc": "A quest changes state (active, completed, failed)."
   }
  },
  "track_kinds": {
@@ -2974,7 +3234,14 @@ function cineSeek(id,target,o){o=o||{};if(!cinePreview(id,{auto:true,choices:o.c
 // carried/saved map). on_complete runs exactly once when the steps finish; on_cancel when an event is cancelled.
 function evQueue(id){if(!EVENTS[id]){cineDiag('event_unknown',{event:id});return}const Q=S.evQ||(S.evQ=[]);if(!Q.includes(id))Q.push(id)}
 function evMatch(tr,data){const P=tr[1]||{};for(const k in P){if(k==='area'||k==='clear')continue;if(P[k]!==data[k])return false}return!!P.clear===!!data.clear}
+// the engine host of the quest runtime (engine/shared/questfx.js): flags, conditions, effects and inventory are the game's own
+let QH=null;
+function questHost(){return QH||(QH={get quests(){return QUESTS},get flags(){return S.flags},get party(){return S.party},get level(){return levelIdOf(LEVEL)},
+  cond:c=>cond(c),runEffects:l=>runEffects(l),hasItem:id=>S.inv.some(i=>i.id===id),takeItem:id=>{S.inv=S.inv.filter(i=>i.id!==id)},
+  set:f=>{S.flags[f]=1;evHook('flag',{flag:f})},clear:f=>{delete S.flags[f]},
+  notify:(k,d)=>{if(k==='quest'){evHook('quest',d);const q=QUESTS[d.quest];if(q&&!S.preview&&q.category!=='hidden'&&q.notify!==false)toast={t:2.6,s:(d.state==='active'?'New quest: ':d.state==='completed'?'Quest complete: ':'Quest failed: ')+(q.title||d.quest)}}}})}
 function evHook(type,data){if(!S||S.preview)return;data=data||{};const lv=levelIdOf(LEVEL);
+  if(type!=='quest')QuestFX.hook(type,data,questHost());
   for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;for(const tr of ev.on||[])if(tr[0]===type&&evMatch(tr,data)){evQueue(id);break}}}
 function evReady(id){const ev=EVENTS[id];if(!ev)return false;if(ev.level&&ev.level!==levelIdOf(LEVEL))return false;
   const n=S.seen['ev:'+id]||0;if(ev.once!==false&&n)return false;const R=ev.repeat||{};if(R.max&&n>=R.max)return false;
@@ -2988,7 +3255,7 @@ function evDone(id,how){const ev=EVENTS[id];if(!ev)return;
   else runEffects(ev.on_cancel)}
 function evCancel(id,why){const Q=S.run;if(!Q||!Q.ev||(id&&id!==true&&Q.ev!==id))return false;const eid=Q.ev;scriptCleanup();cineDiag('event_cancelled',{event:eid,why});evDone(eid,'cancel');return true}
 // npc trigger: a matching ready event with consume:true replaces the NPC's own dialogue/cinematic
-function evNpc(n){if(S.preview)return false;let took=false;const lv=levelIdOf(LEVEL);
+function evNpc(n){if(S.preview)return false;let took=false;const lv=levelIdOf(LEVEL);QuestFX.hook('npc',{npc:n.id},questHost());
   for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;const tr=(ev.on||[]).find(x=>x[0]==='npc'&&evMatch(x,{npc:n.id}));if(!tr)continue;
     if(ev.consume&&!took&&!S.run&&evReady(id)){took=true;S.talkNpc=null;evStart(id)}else if(!ev.consume)evQueue(id)}return took}
 // area trigger: edge-triggered like room triggers (inside state is per room visit, never saved)
@@ -3033,7 +3300,7 @@ function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id)
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room})}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -4931,6 +5198,7 @@ function step(dt){
   if(!S.inCombat&&!S.finishAfter&&choicePrompt()){pressed={};return}
   if(!S.run&&S.cineQ&&!S.cine&&!dlg.length){const q=S.cineQ;S.cineQ=null;startCine(q)}
   evTick();
+  if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // auto starts, latched objective conditions
   if(S.run){if(S.freeze)thawFreeze('script');pressed={};updScript(dt);if(p.kin){updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}if(p.pose)p.pose.t+=dt;return}if(dlg.length)return}
   if(p.act&&p.act.lock){pressed={};p.vx=p.vz=0;updBarks(dt);{const k=Math.min(1,dt*6);camX+=(camTarget()-camX)*k;camY+=(camTargetY()-camY)*k}return}   // a locking semantic action (charfx) owns control until it completes
   updBarks(dt);

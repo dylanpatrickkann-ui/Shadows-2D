@@ -3,14 +3,14 @@
  "_notes": "Derived from content/ (flags.json stays the declaration). Keys: m meaning, g exclusive group, s set by, x cleared by, c checked by, l event triggers; paths are relative to content/ (levels/ prefix dropped). Rules: design/rules/narrative.md.",
  "flags": {
   "afternoon_with_chuck_committed": {"m": "Evan agreed to spend the afternoon with Chuck", "s": ["level2_breakfast/dialogue/diner_sunday_breakfast.dialogue.json"], "engine": true},
-  "arkham_delivery_complete": {"m": "Kit paid 6 Marks for the delivery (once)", "s": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"]},
-  "arkham_delivery_delivered": {"m": "Mrs. Venn received the parcel", "s": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json", "level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"]},
-  "arkham_delivery_started": {"m": "Kit handed Evan the sealed parcel", "s": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json", "level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"]},
-  "arkham_diagnostic_complete": {"m": "Reported to Nessa and paid 8 Marks (once)", "s": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json"]},
-  "arkham_diagnostic_read": {"m": "Evan read the terminal (31°C, synchronization failure)", "s": ["level3_arkham_park/dialogue/arkham_diagnostic_terminal.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json", "level3_arkham_park/level3_arkham_park.level.json"]},
-  "arkham_diagnostic_started": {"m": "Nessa asked Evan to read the diagnostic terminal", "s": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json", "level3_arkham_park/level3_arkham_park.level.json"]},
-  "arkham_sketch_shared": {"m": "Showed the sketch to Mrs. Venn; got The Forgotten Towers (once)", "s": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"]},
-  "arkham_skyline_sketched": {"m": "Evan sketched the skyline at the viewpoint", "s": ["level3_arkham_park/dialogue/l3_sketch_view.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"]},
+  "arkham_delivery_complete": {"m": "Kit paid 6 Marks for the delivery (once)", "s": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json", "quests/arkham_last_mile.quest.json"]},
+  "arkham_delivery_delivered": {"m": "Mrs. Venn received the parcel", "s": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json", "level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json", "quests/arkham_last_mile.quest.json"]},
+  "arkham_delivery_started": {"m": "Kit handed Evan the sealed parcel", "s": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json", "level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json", "quests/arkham_last_mile.quest.json"]},
+  "arkham_diagnostic_complete": {"m": "Reported to Nessa and paid 8 Marks (once)", "s": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json", "quests/arkham_technical_difficulties.quest.json"]},
+  "arkham_diagnostic_read": {"m": "Evan read the terminal (31°C, synchronization failure)", "s": ["level3_arkham_park/dialogue/arkham_diagnostic_terminal.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json", "level3_arkham_park/level3_arkham_park.level.json", "quests/arkham_technical_difficulties.quest.json"]},
+  "arkham_diagnostic_started": {"m": "Nessa asked Evan to read the diagnostic terminal", "s": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_nessa_dialogue.dialogue.json", "level3_arkham_park/level3_arkham_park.level.json", "quests/arkham_technical_difficulties.quest.json"]},
+  "arkham_sketch_shared": {"m": "Showed the sketch to Mrs. Venn; got The Forgotten Towers (once)", "s": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json", "quests/arkham_forgotten_towers_quest.quest.json"]},
+  "arkham_skyline_sketched": {"m": "Evan sketched the skyline at the viewpoint", "s": ["level3_arkham_park/dialogue/l3_sketch_view.dialogue.json"], "c": ["level3_arkham_park/dialogue/arkham_venn_dialogue.dialogue.json", "quests/arkham_forgotten_towers_quest.quest.json"]},
   "awakening_alex": {"m": "Alex's warlock powers have awakened: Art level-up choice becomes available", "s": ["engine/prototype/index.code.html"], "c": ["characters/alex.char.json"], "engine": true},
   "awakening_evan": {"m": "Evan's warlock powers have awakened: Art level-up choice becomes available", "s": ["engine/prototype/index.code.html", "test_level5_systems/test_level5_systems.level.json"], "c": ["characters/evan.char.json", "test_level5_systems/test_level5_systems.level.json"], "engine": true},
   "bay_call_ignored": {"m": "Emera ignored Evan's call (voicemail heard later, on the lift)", "s": ["emera_drone_bay/emera_drone_bay.level.json"]},
@@ -257,5 +257,29 @@
   "prologue_ted": {"level": "prologue_party", "nodes": 4, "entry_flags": [], "sets": ["prologue_ted_paid"]},
   "utility_practice": {"level": "test_utilities", "nodes": 1, "entry_flags": [], "sets": []},
   "utility_thoughts": {"level": "test_utilities", "nodes": 1, "entry_flags": [], "sets": []}
- }
+ },
+ "quests": {
+  "arkham_forgotten_towers_quest": {"t": "The Forgotten Towers", "status": "implemented", "d": "P", "lead": "evan", "cat": "side", "level": "level3_arkham_park", "mandatory": false, "obj": ["sketch_skyline:discover", "show_venn:talk"], "items": []},
+  "arkham_last_mile": {"t": "Last Mile", "status": "implemented", "d": "P", "lead": "evan", "cat": "side", "level": "level3_arkham_park", "mandatory": false, "obj": ["carry_parcel:acquire", "deliver_parcel:deliver", "tell_kit:talk"], "items": ["arkham_sealed_parcel"]},
+  "arkham_technical_difficulties": {"t": "Technical Difficulties", "status": "implemented", "d": "P", "lead": "evan", "cat": "side", "level": "level3_arkham_park", "mandatory": false, "obj": ["read_terminal:inspect", "report_reading:talk"], "items": []}
+ },
+ "quest_objective_types": {
+  "talk": "NPC conversation (evNpc) / dialogue node (evHook dialogue_node)",
+  "reach": "room entry (evHook room_enter)",
+  "inspect": "interact trigger / note setting a flag",
+  "discover": "discovery flag",
+  "acquire": "inventory (has_item)",
+  "deliver": "dialogue take_item + flag or quest effect",
+  "use_utility": "exploration utility success (evHook utility)",
+  "defeat": "encounter clear (evHook encounter_clear)",
+  "clear_encounter": "encounter clear (evHook encounter_clear)",
+  "survive": "encounter clear (waves with when: elapsed_gte)",
+  "activate": "interact trigger / utility state flag",
+  "repair": "repair utility state (utility:...:repaired) - Book Two utility",
+  "complete_dialogue": "dialogue node reached (evHook dialogue_node)",
+  "complete_cinematic": "cinematic end (evHook cinematic_end)",
+  "complete_quest": "another quest's state",
+  "condition": "any condition"
+ },
+ "quest_unsupported": {"protect": "no NPC health / follower mechanic in the engine", "escort": "no follower mechanic in the engine"}
 }

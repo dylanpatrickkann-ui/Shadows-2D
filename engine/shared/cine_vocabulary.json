@@ -1458,6 +1458,10 @@
   },
   "end_paired_action": {
    "persistent": false
+  },
+  "quest": {
+   "persistent": true,
+   "doc": "Quest lifecycle (design/rules/narrative.md): {start|complete|fail|archive|reset: quest id} or {quest, objective}. Idempotent; rewards once."
   }
  },
  "conditions": [
@@ -1472,7 +1476,9 @@
   "in_party",
   "all",
   "any",
-  "not"
+  "not",
+  "quest",
+  "objective"
  ],
  "triggers": {
   "level_start": {
@@ -1556,6 +1562,13 @@
   "manual": {
    "keys": [],
    "doc": "Only an {\"event\": id} effect or step fires it."
+  },
+  "quest": {
+   "keys": [
+    "quest",
+    "state"
+   ],
+   "doc": "A quest changes state (active, completed, failed)."
   }
  },
  "track_kinds": {
