@@ -70,6 +70,7 @@ Retain the earlier dedicated Sketch modifiers for future Book Two equipment desi
 - Coffee: stamina regen or reduced dash recovery (choose once movement mechanics finalized; no new stamina system implied). Energy drink: +15% movement speed, duration open. Snack: 10% max HP. Prepared meal: +15% max HP for 5 minutes of active gameplay.
 - Antidote removes poison; burn salve removes burning; coagulant removes bleeding; purification draught removes conventional magical debuffs, not Breakdown.
 - Strength elixir: +20% physical damage; warding elixir: -20% incoming damage; arcane elixir: +20% magical damage; swiftness elixir: +20% move speed. Each lasts 30s.
+- Resistance tinctures (author-approved category and naming, 2026-12-07): Elemental Resistance Tincture reduces incoming conventional elemental damage; Antitoxin Tincture provides resistance to poisoning without curing an existing poison; Ironheart Tincture reduces incoming knockback and the duration of movement-impairing statuses. Proposed initial playtest values: 30s each; elemental damage -25%, chance of new Poisoned application -50% relative, knockback and movement-impairing duration -30%. Values, stacking/caps, status application hook and exact prices remain provisional. No immunity to Chain/Bound, Breakdown, or eldritch conditions. Use the shared consumable cooldown and status lifecycle; available to all three leads, primarily from Imperial alchemists. Distinct effects can coexist; identical effects do not stack.
 - Grenades restricted to fragmentation, smoke, and Aether. Fragmentation deals physical area damage, smoke disrupts enemy targeting; magical area damage is the proposed Aether effect, not yet approved in detail.
 - Alcohol for Alex: temporary increased Sanity regeneration and suppression of some instability symptoms, impaired combat effectiveness, followed by temporary reduced Sanity regeneration. Exact values and penalties open.
 - Haven pharmaceutical/technological and Imperial herbal/alchemical counterparts may fulfill similar roles. Haven starter scope: bandages, medical kits, full/half ichor, coffee, energy drinks, snacks, meals, alcohol.
@@ -263,6 +264,7 @@ Levels 1–5: $15–60; 6–10: $60–150; 11–15: $150–350; 16–20: $350–
 | Ordinary status remedies | 10 |
 | Purification draught | 25 |
 | Combat enhancement elixirs | 30 |
+| Resistance tinctures (provisional price; local currency per region) | 30 |
 | Fragmentation grenade | 20 |
 | Smoke grenade | 15 |
 | Aether grenade | 35 |
