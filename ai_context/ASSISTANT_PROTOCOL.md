@@ -138,6 +138,18 @@ Reply with **one `shadows2d.room_patch/1` JSON** (spec: `tools/room_patch.py`):
   promotes it with `shadows art approve`. Approval is never inferred from a file being present. Format:
   `design/infrastructure/art_packages.md`.
 
+## 10. Narrative tasks: briefings, packages and patches (Phase 6)
+
+- Start a task with `./shadows task context --type <dialogue|quest|encounter|room_layout|cinematic|campaign|…> --id <id>`
+  (deterministic; about 5% of the bytes of reading the documents and masters by hand). It names the authoritative files,
+  rule excerpts, schemas, commands, tests, deliverables, open decisions and files you must not modify.
+- Without a checkout, ask for `./shadows narrative context <kind> <id>` (a JSON package) or read
+  `registry/narrative.json` (flags with who sets / reads them, dialogues, quests, the campaign overview).
+- Reply to a dialogue or quest task with a `shadows2d.narrative_patch/1`: `{"format", "target": {"kind", "id",
+  "revision"}, "ops": [{"op": "set|add|remove", "path": "/json/pointer", "value"}]}` (dialogues may send `"text"` in the
+  text form instead). A patch written against another revision is rejected; export a fresh package.
+- Never resolve the open decisions listed in a briefing; never set combat numbers, rewards or economy values.
+
 ## Commands (Claude, or anyone with a checkout)
 
 ```

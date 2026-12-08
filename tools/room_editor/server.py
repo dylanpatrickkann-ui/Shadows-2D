@@ -297,7 +297,7 @@ def preview():
     loop = 'else{AM.blockT=0;step(dt);draw();drawAssetBadge()}'
     if code.count(loop) != 1:
         raise ValueError('Engine loop changed; update the editor preview before continuing.')
-    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing)step(dt);draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
+    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing){step(dt);if(window.roomEditor)window.roomEditor.playtestTick()}draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
     code = code.replace('</head>', '<style>.wrap{max-width:none;padding:8px}.wrap>h1,.wrap>.sub,.keys,.pad,.note{display:none}</style></head>')
     return code
 
@@ -484,6 +484,39 @@ def quest_journal(doc, cfg):
         Q.force_state(st, q, s, H)
     Q.tick(H)
     return {'journal': Q.journal(H), 'state': Q.state(doc['id'], H), 'objectives': Q.objectives(doc['id'], H), 'events': H.events}
+
+
+# ---------------------------------------------------------------- Campaign editor, playtest configurations, AI packages (Phase 6C)
+PLAYTEST_DIR = ROOT / 'design' / 'playtest'   # named test configurations: developer data, never content, never injected
+PLAYTEST_KEYS = {'name', 'notes', 'level', 'room', 'spawn', 'hero', 'party', 'flags', 'clear_flags', 'inventory', 'equip', 'marks', 'hp', 'sanity', 'quests',
+                 'abilities', 'encounter', 'invulnerable', 'unlimited_resources', 'overlays', 'event_log', 'condition_log'}
+
+
+def playtest_list():
+    PLAYTEST_DIR.mkdir(parents=True, exist_ok=True)
+    out = []
+    for p in sorted(PLAYTEST_DIR.glob('*.playtest.json')):
+        raw = p.read_bytes()
+        out.append({'name': p.name.split('.')[0], 'revision': digest(raw), 'config': json.loads(raw)})
+    return out
+
+
+def playtest_save(cfg, revision=None):
+    name = cfg.get('name') or ''
+    if not re.fullmatch(r'[a-z][a-z0-9_]*', name):
+        raise ValueError('playtest names are snake_case')
+    bad = set(cfg) - PLAYTEST_KEYS
+    if bad:
+        raise ValueError('unknown playtest keys: ' + ', '.join(sorted(bad)))
+    PLAYTEST_DIR.mkdir(parents=True, exist_ok=True)
+    p = PLAYTEST_DIR / f'{name}.playtest.json'
+    if p.exists() and revision is not None and digest(p.read_bytes()) != revision:
+        raise Conflict('This playtest configuration changed on disk. Reload it first.')
+    if p.exists() and revision is None:
+        raise Conflict(f'{name} exists: load it to overwrite it')
+    data = (json.dumps({'format': 'shadows2d.playtest/1', **cfg}, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+    atomic_write(p, data)
+    return {'name': name, 'revision': digest(data), 'path': str(p.relative_to(ROOT))}
 
 
 # ---------------------------------------------------------------- level context (ownership, dialogue, graph)
@@ -865,6 +898,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(W.catalog())
             if path == '/shared/questfx.js':
                 return self.send((ROOT / 'engine/shared/questfx.js').read_bytes(), mime='text/javascript')
+            if path == '/api/campaign/model':
+                import campaignfx as CF, narrcore as Nc
+                ctx = Nc.Ctx()
+                m = CF.model(ctx)
+                return self.send({'model': m, 'graph': CF.graph(m), 'overview': CF.overview(m), 'progress': CF.progress(m),
+                                  'findings': CF.check_model(m, ctx) + CF.continuity(ctx, m), 'indicators': CF.INDICATORS,
+                                  'levels': {k: str(p.relative_to(ROOT)) for k, p in ctx.level_paths.items()}})
+            if path == '/api/playtest/list':
+                return self.send({'configs': playtest_list()})
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
@@ -996,6 +1038,22 @@ class Handler(BaseHTTPRequestHandler):
                 ctx.levels[lid] = req['document']
                 ctx.level_paths[lid] = p
                 return self.send({'findings': W.check_level(lid, ctx), 'points': W.exploration_points(lid, ctx, req.get('room'))})
+            if route == '/api/campaign/simulate':
+                import campaignfx as CF, narrcore as Nc
+                res = CF.simulate(Nc.Ctx(), req.get('levels'), int(req.get('max_states') or 6000), bool(req.get('chain')))
+                return self.send({'results': res, 'findings': CF.progression_findings(res)})
+            if route == '/api/playtest/save':
+                with WRITE_LOCK:
+                    return self.send(playtest_save(req['config'], req.get('revision')))
+            if route == '/api/narrative/context':
+                import narrative_context as NC
+                return self.send(NC.package(req['kind'], req['id']))
+            if route == '/api/narrative/patch':   # check only: the Studio applies the result as one undoable edit, then saves
+                import narrative_context as NC, dialoguefx as D
+                try:
+                    return self.send(NC.check_patch(req['patch'], None, req.get('current')))
+                except D.Conflict as e:
+                    raise Conflict(str(e))
             if route == '/api/prefab':
                 with WRITE_LOCK:
                     return self.send(save_prefab(req['prefab'], req.get('revision')))

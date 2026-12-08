@@ -200,3 +200,62 @@ optional combat, boss introduction and conclusion; escort is listed unavailable.
 wave + reinforcements, boss with an intro reaction. Every id, flag and target is a parameter; text is TODO; rewards are
 empty; instances are planning records until their references exist. Objective ids stay unique and `requires` follow any
 rename; an optional parameter left empty drops the objective that needed it.
+
+## Campaign (Phase 6C)
+
+`./shadows campaign check|progress|simulate|graph|report|overview` (`tools/campaignfx.py`); Studio tabs "Campaign" and
+"Playtest" (`modules/campaign.js`).
+
+**Model.** Derived on every run, never stored: campaigns (`content/campaigns/*.campaign.json`, locked), levels with
+their party, roster, appearance rules, quests, bosses and their own hand-overs (`end_level` targets), the story power
+grants (`story_grants` and the levels that set each grant flag), the production register
+`design/gdd/production/units.csv` (books / acts / routes / hubs / quests / bosses; PR #16) when it exists, and the open
+decisions in `design/gdd/production/open_decisions.json`. The roadmap and approved adaptation documents stay the
+authority for order; the tools never resolve an open decision (hub interleaving, first-hub mandatory quests, the
+blindfold trial, Rose's lockpick doors) and never turn a planning record into playable content.
+
+**Production status** uses the register's status mapped to planned · briefed · implemented · playable · tested ·
+approved · blocked · deferred, corrected by implementation evidence: a unit cannot be implemented without its level in
+`content/levels`, nor tested without a regression probe that exercises the level; a level that exists lifts a stale
+"planned" row. A unit with blockers is blocked. Units touched by an open decision carry it.
+
+**Continuity** (`design/adaptation/continuity_rules.json`): only constraints stated by a [C] or [A] source, each with its
+source: Book One playable leads (D1) and vignette characters (G2), vignettes without combat, Gretta not before Act II (D5),
+no "Precursor" in player text (D24), Pomni Park (D3), Ted on screen (dealer), dollars in Haven (D2), story powers at their
+scene (abilities needed before any earlier level sets their grant flag), Book Two utilities dormant in Book One. Plus
+mechanical checks: dialogue rewards that record nothing or record a flag no condition reads, events that do not exist,
+quest items given again, cinematic actors. Every finding is a warning for the author; nothing is rewritten.
+
+**Progression testing** (deterministic, bounded): a breadth-first search per level over an abstraction of the engine's
+state (room, flags, inventory, marks, party). Actions: exits and door / stairs interactions (`locked_if`), triggers
+(`if`, `once`), NPC conversations (every choice path, conditions by the engine's semantics), NPC cinematics (their
+dialogue and end effects), intro dialogues, utility interactions, encounter wins (`on_clear`), scripts' state steps and
+`go`; quest hooks and ticks after every action. Flags that no condition reads are left out of the search key, and
+"seen this line" flags local to one dialogue are merged only when they hide no state change, so equivalent states merge.
+Verdicts: **proven reachable** (shortest path listed), **proven impossible** (exhaustive within the abstraction),
+**heuristic** (search truncated) and **manual playtest** items (minigames, combat outcomes, staging, timing). Also
+reported: softlocks (reachable states from which the end can no longer be reached, with an example path), mandatory
+quests that cannot complete or can be skipped, rewards that repeat, quest ticks that are not idempotent (a reload would
+differ), exits that never open. `--chain` carries the shortest end state into the next level (representative route
+transitions). Subjective quality and combat balance are out of scope.
+
+**Advanced playtest** (Studio "Playtest"): starting character, party, room and spawn, inventory, equipped items, marks,
+HP, Sanity, flags, quest states, learned abilities, an encounter to start, debug invulnerability, unlimited Sanity / mana,
+collision and reach overlays, event and condition logs. The session is marked `S.debug`: `saveGame()` refuses, nothing is
+serialized, the engine's `cond` / `evHook` are wrapped only while it runs and restored on stop, which reloads the room.
+Named configurations are saved in `design/playtest/<name>.playtest.json` (developer data; never content, never injected).
+
+## AI context, patches and the task router (Phase 6C)
+
+- `./shadows narrative context <dialogue|quest|encounter|hub|campaign> <id>` writes a task package to `build/ai_packages/`:
+  source revision and file hashes, the masters, ids, schemas, the condition / effect vocabulary, only the flags the task
+  touches (who sets and reads them), related rooms and cinematics, approved constraints, open decisions, findings, missing
+  requirements and a patch template. `./shadows narrative handoff <kind> <id>` writes a `shadows2d.handoff/1` for it.
+- `shadows2d.narrative_patch/1`: `{"target": {"kind": "dialogue"|"quest", "id", "revision"}, "ops": [{"op":
+  "set"|"add"|"remove", "path", "value"}]}`, or `"text"` (dialogue text form) or `"document"`. Rejected when the master's
+  revision changed; validated by the same checks as a save; previewed (changed paths, findings) and applied in the Studio
+  as one undoable edit ("Import patch" in the Dialogue and Quests tabs) or with `./shadows narrative patch <file> --apply`.
+  Rooms keep `shadows2d.room_patch/1`.
+- `./shadows task context --type <type> --id <id> [--json]` (`tools/task_router.py`, table `tools/task_routes.json`):
+  a deterministic briefing (no LLM, API, vector database or service). `./shadows task measure` compares its size with the
+  manual workflow (documents + masters an assistant would otherwise read): about 5% for the representative tasks.

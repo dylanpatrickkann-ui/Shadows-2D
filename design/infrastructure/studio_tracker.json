@@ -298,14 +298,33 @@
   },
   {
    "id": "playtest_state_config",
-   "phase": 3,
-   "status": "planned",
-   "what": "Flags preview is the minimal version"
+   "phase": 6,
+   "status": "done",
+   "what": "Studio Playtest tab: configured start state (character, party, room/spawn, inventory, equipment, resources, Sanity, flags, quests, abilities, encounter), invulnerability, resource top-up, overlays, event and condition logs; S.debug isolation; named configurations in design/playtest/",
+   "track": "narrative",
+   "where": [
+    "tools/room_editor/modules/campaign.js",
+    "tools/room_editor/bridge.js playtest*",
+    "engine saveGame/hurtPlayer guards"
+   ],
+   "tests": [
+    "tools/room_editor/test_campaign_e2e.py"
+   ]
   },
   {
    "id": "campaign_editor",
-   "phase": 3,
-   "status": "planned"
+   "phase": 6,
+   "status": "done",
+   "track": "narrative",
+   "what": "Studio Campaign tab over the derived campaign model (campaign files, hand-overs, register when present, quests, story grants, open decisions), status indicators from register + evidence, findings, progression search",
+   "where": [
+    "tools/campaignfx.py",
+    "tools/room_editor/modules/campaign.js"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py",
+    "tools/room_editor/test_campaign_e2e.py"
+   ]
   },
   {
    "id": "development_dashboard",
@@ -455,7 +474,8 @@
     "tests/validator/test_v4_rules.py",
     "tools/build_board_atlas.py"
    ],
-   "tests": []
+   "tests": [],
+   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting."
   },
   {
    "id": "studio_art_review_panel",
@@ -903,6 +923,76 @@
    "status": "partial",
    "what": "Exploration points derived per room (mandatory/optional/reward, requirements) and drawn as an overlay",
    "deferred_because": "Discovery rewards and placements are [P] (book-one-discovery-placement.md); no discovery counter or reward values added."
+  },
+  {
+   "id": "campaign_model",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Derived campaign model: books/acts/routes/hubs/levels/quests/bosses, party and roster changes, appearance, hand-overs, story grants, open decisions; register read when present (PR #16 not merged)",
+   "where": [
+    "tools/campaignfx.py",
+    "design/gdd/production/open_decisions.json"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py"
+   ]
+  },
+  {
+   "id": "continuity_validation",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Continuity rules from [C]/[A] sources only (design/adaptation/continuity_rules.json) + mechanical checks; all findings warnings for author review",
+   "where": [
+    "tools/campaignfx.py continuity"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py"
+   ]
+  },
+  {
+   "id": "progression_testing",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Bounded deterministic progression search: proven reachable / impossible / heuristic / manual items; softlocks, uncompletable or skippable mandatory quests, reward repeats, tick idempotence, never-opening exits, route transitions",
+   "where": [
+    "tools/campaignfx.py Sim"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py (fixtures with deliberate softlocks)",
+    "./shadows test --full (all levels)"
+   ]
+  },
+  {
+   "id": "ai_narrative_packages",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Task context packages (dialogue, quest, encounter, hub, campaign), shadows2d.narrative_patch/1 (revision-checked, validated, Studio import as one undo step), handoff manifests",
+   "where": [
+    "tools/narrative_context.py",
+    "Studio Dialogue/Quests Import patch"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py",
+    "tools/room_editor/test_campaign_e2e.py"
+   ]
+  },
+  {
+   "id": "ai_task_router",
+   "phase": 6,
+   "track": "narrative",
+   "status": "done",
+   "what": "Deterministic task router (./shadows task context): ~5% of the manual context bytes for representative tasks",
+   "where": [
+    "tools/task_router.py",
+    "tools/task_routes.json"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py"
+   ]
   }
  ]
 }

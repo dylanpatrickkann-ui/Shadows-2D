@@ -77,6 +77,25 @@ REF_KEYS = {
 }
 
 
+def cast_actors():
+    """NPC `character` ids the engine draws from atlas sheets: NPC sheets with named animations (NSH) and cast-atlas
+    actors (`chars`), as content-format.md documents. They are valid people without a content/npcs record."""
+    p = ROOT / "art" / "atlases" / "prototype" / "atlas_meta.json"
+    try:
+        meta = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for k, v in meta.items():
+        if not isinstance(v, dict):
+            continue
+        if v.get("anims"):
+            out.add(k)
+        ch = v.get("chars")
+        out |= set(ch) if isinstance(ch, (dict, list)) else set()
+    return out
+
+
 def load_flags():
     p = C / "flags.json"
     if not p.exists():
@@ -807,7 +826,7 @@ def main():
     known = {"flag": flags, "item": by_type["item"], "enemy": by_type["enemy"],
              "dialogue": by_type["dialogue"], "speaker": speakers, "ability": by_type["ability"],
              "character": by_type["character"], "level": by_type["level"],
-             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS, "cinematic": by_type["cinematic"]}
+             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS | cast_actors(), "cinematic": by_type["cinematic"]}
 
     errors += v4_checks(docs, by_type, flags)
     errors += utility_checks(docs, by_type["dialogue"])
