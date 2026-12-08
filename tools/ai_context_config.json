@@ -1,0 +1,36 @@
+{
+  "format": "shadows2d.ai_context_config/1",
+  "_notes": "Hand-edited settings for tools/build_ai_context.py. Add a region when the game leaves Haven: list its level ids and, optionally, the kit/atlas name prefixes that belong to it. Levels and kits that match no region are grouped under 'unassigned' (nothing is skipped). Docs: ai_context/ASSISTANT_PROTOCOL.md.",
+  "repository": "dylanpatrickkann-ui/Shadows-2D",
+  "branch": "main",
+  "regions": {
+    "elysium_opening": {"levels": ["opening"], "kit_prefixes": ["opening_"]},
+    "haven": {
+      "levels": ["prologue_party", "level1_errand", "level2_breakfast", "level3_arkham_park", "level4_sneaking_out",
+                 "interlude_01_blue_rose", "test_utilities", "test_camera_bedroom", "test_skyrail"],
+      "kit_prefixes": ["haven_", "skyrail_", "steamworks_", "arkham_", "alex_bedroom", "interior_", "level4_", "diner_", "fog_"]
+    },
+    "new_innsmouth": {
+      "levels": ["level5_the_study", "level6_infiltration", "hospital_awakening", "emera_drone_bay", "test_level5_systems",
+                 "test_enemy_ai"],
+      "kit_prefixes": ["level5_", "level6_", "hospital_", "machine_room", "study_", "medical_"]
+    }
+  },
+  "acknowledged_drift": {"unlock_exit": "v1 format effect, documented as not run by the prototype (content-format.md)"},
+  "extra_environments": ["diner_breakfast", "haven_props"],
+  "skip_levels": ["_template_level"],
+  "test_level_prefix": "test_",
+  "previews": {
+    "room_max_width": 960,
+    "room_quality": 72,
+    "scene_tile_width": 320,
+    "environment_max_width": 1024,
+    "environment_quality": 70,
+    "character_tile": [168, 200],
+    "character_quality": 78,
+    "character_max_frames_per_package": 12,
+    "character_max_tiles": 48,
+    "portrait_tile": 96,
+    "render_timeout_s": 240
+  }
+}

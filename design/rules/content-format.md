@@ -144,7 +144,11 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
 
 ## Conditions (single key)
-`flag`, `not_flag`, `has_item`, `not_item`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`, `any`, `not`
+`flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`,
+`any`, `not`
+
+- The condition and effect lists are checked against the engine (`cond`, `runEffects`, `updScript` in
+`engine/prototype/index.code.html`) by `python tools/build_ai_context.py`; mismatches appear in `ai_context/DRIFT.md`.
 
 - `in_party`: the character is in the level's story party (`player.party`), not merely the one being controlled.
 - `sanity_lte`: the controlled character is a warlock with Sanity ≤ value (false for everyone else).
@@ -152,7 +156,14 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
-`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`
+`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
+`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`
+
+- `unlock_exit` is part of the v1 format but the prototype does not run it yet (no handler in `runEffects`); gate exits
+  with `locked_if` instead.
+- `prop_anim`: `{"id", "anim"}` switches a prop's named animation (props with `anims`), like `npc_anim` for NPCs.
+- `cinematic`, `sparks` and `transfer_marks`: see "Cinematics and dialogue portraits", "Hospital escape" and the
+  inventory notes above.
 
 - `script`: an ordered list of steps; player input is off until the last step, then always returned (scripts are never
   saved, so a reload cannot leave input locked). Steps: any effect above (instant), `{"wait": s}`, `{"walk_to": {x, y}}`,

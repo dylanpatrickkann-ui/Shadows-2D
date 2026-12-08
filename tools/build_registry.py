@@ -23,7 +23,8 @@ SUFFIX = {"char": "characters", "npc": "npcs", "enemy": "enemies", "item": "item
           "tree": "trees", "utility": "utilities", "class": "classes", "campaign": "campaigns", "ai": "ai_modules"}
 
 
-def main():
+def build_registry():
+    """The registry as a dict (also used by tools/build_ai_context.py)."""
     reg = {k: [] for k in SUFFIX.values()}
     reg["scenes"] = []
     for p in sorted(C.rglob("*.json")):
@@ -63,12 +64,16 @@ def main():
     reg["speakers"] = sorted({"narrator"} | {e["speaker"] for e in reg["characters"] + reg["npcs"]}
                              | {a for e in reg["npcs"] for a in e.get("aliases", [])})
 
-    atl = ROOT / "art" / "atlases"
-    reg["atlases"] = sorted(p.stem for p in atl.glob("*.png"))
+    atl = ROOT / "art" / "atlases"   # runtime atlases live in art/atlases/<engine>/ (prototype/), PNG or WebP
+    reg["atlases"] = sorted({p.stem for p in atl.rglob("*") if p.suffix.lower() in (".png", ".webp")})
 
     reg["status_note"] = ("Ability/tree entries marked draft/candidate/partial are design candidates, not finalized "
                           "content. ChatGPT may reference these ids but must not set their numbers.")
-    reg = {"generated": date.today().isoformat(), **reg}
+    return reg
+
+
+def main():
+    reg = {"generated": date.today().isoformat(), **build_registry()}
     sdir = ROOT / "build" / "schemas"
     sdir.mkdir(parents=True, exist_ok=True)
     for suffix in SCHEMAS:

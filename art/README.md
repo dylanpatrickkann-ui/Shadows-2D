@@ -53,9 +53,14 @@ Record: `design/levels/xeras_sadem_handoff/README.md`.
 6. Environment boards: ≥6 px empty space between props; neon glow on a separate layer.
 
 ## Engine sizes
-- Character cell 112×112 (feet x56 y108) in the old atlases; new sheets 128 px cells, feet y120.
-- On screen: Evan ~68 px, Alex ~66 px, NPCs ~62–64 px. Haven env/kit atlases are native size (scale 1).
-- Illustrated heroes (Evan, Alex, Chuck): 448 px cells at density 4 (`res: 4`) = the same 112 logical cell, feet at (56,108).
+Checked against `art/atlases/prototype/atlas_meta.json` on 2026-12-08. The generated, always-current list (every atlas,
+cell, density, anchor and frame count) is `ai_context/registry/animations.json` (`python tools/build_ai_context.py`).
+- Legacy pixel sheets: 112×112 cells at density 1, feet (56,108): `npc`, `rose`, `rose_hospital`, `emera`. Legacy casts:
+  160 px cells, feet (80,150): `level5_cast`, `haven_dock_cast`, `hospital_escape_cast`. No 128 px sheets are in use.
+- Illustrated heroes and NPCs (Evan, Alex, Chuck, Darcy, Xeras, Sadem, most Haven casts): 448 px cells at density 4
+  (`res: 4`) = the same 112 logical cell, feet at (56,108) logical; wide poses use 640 px cells (160 logical).
+- 2026-12-05 illustrated casts (Tim, medical staff, Study, Haven military): 672 px cells at density 6 (112 logical).
+- On screen: Evan ~68 px, Alex ~66 px, Rose ~67 px, NPCs ~62–64 px. Haven env/kit atlases are native size (scale 1).
 
 Rose / Blue Rose (2026-11-29): originals in `art/source/rose_blue_rose/<category>/` + `PROVENANCE.json`. Rose hero atlas:
 `requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png` (multi-board, `border` matte, per-board scale; frame report and

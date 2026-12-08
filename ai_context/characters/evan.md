@@ -1,0 +1,66 @@
+# Evan (`evan`) — character context
+
+Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
+
+Levels: hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_level5_systems, test_skyrail, test_utilities · spoken lines: 89 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+
+Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
+
+Canonical art reference (full resolution; fetch only for detailed art direction): `art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png` sha256 `d29489fae609e935…` approved 2026-12-03
+
+## Runtime art packages (separate status tracks)
+
+| package | atlas | px | cell | frames | anims (frames) | status |
+|---|---|---|---|---|---|---|
+| `evan` | `art/atlases/prototype/evan_atlas.png` | 3584×3136 | 448×448 @x4 (logical 112.0) | 53 | cast:6, create:1, draw:1, help:1, idle:7, investigate:1, jump:4, land:2, run:8, sketch:8, talk:6, walk:8 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
+| `evan_2x` | `art/atlases/prototype/evan_2x_atlas.png` | 3584×896 | 224×224 @x2 (logical 112.0) | 53 | cast:6, create:1, draw:1, help:1, idle:7, investigate:1, jump:4, land:2, run:8, sketch:8, talk:6, walk:8 | approval **not_recorded** · resolution 2x (x2) · slicing sliced · packing packed · engine loaded (shared) |
+| `evan_alex_hospital` | `art/atlases/prototype/evan_alex_hospital_atlas.png` | 3584×448 | 448×448 @x4 (logical 112.0) | 7 | idle:1, walk:6 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
+| `evan_attacks` | `art/atlases/prototype/evan_attacks.png` | 3136×896 | 448×448 @x4 (logical 112.0) | 14 | cross:4, hurt:2, jab1_:4, jab2_:4 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
+| `evan_diner` | `art/atlases/prototype/evan_diner_atlas.png` | 2560×640 | 640×640 @x4 (logical 160.0) | 4 | idle:4 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
+| `hospital_escape_cast` → `evan_alex_pair_scene` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 9 | pair_alert:1, pair_guide:1, pair_look:2, pair_point:1, pair_reach:1, pair_sense:1, pair_shoulder:1, pair_stand:1 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
+| `hospital_escape_cast` → `evan_hospital_scene` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 22 | door_check:1, face:1, groggy:2, iv_hold:2, loot:4, pair_floor:2, pair_hold:2, pair_rise:2, pair_sit:2, reach:1, sleep:1, wake_sit:2 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
+| `level5_cast` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 0 |  | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
+| `level5_cast` → `evan_scene` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 24 | study_drink:4, study_fall:6, study_floor:2, study_hold:4, study_seat:4, study_weak:4 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
+| `skyrail_pairs` → `pair_evan_alex_train` | `art/atlases/prototype/skyrail_pairs_atlas.webp` | 3840×256 | 320×256 @x4 (logical 64.0) | 7 | alex_explains:1, alex_jokes:1, alex_reclines:1, alex_shows_phone:1, idle:1, quiet_ride:1, relaxed_pair:1 | approval **other** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `skyrail_pairs` → `pair_evan_chuck_train` | `art/atlases/prototype/skyrail_pairs_atlas.webp` | 3840×256 | 320×256 @x4 (logical 64.0) | 7 | chuck_explains:1, evan_headache:1, evan_responds:1, evan_withdraws:1, idle:1, quiet_hangover:1, shared_silence:1 | approval **other** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `study_hero_scene_cast` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `study_hero_scene_cast` → `evan_scene_b` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 18 | amused:1, cuff:1, interview_seat:1, interview_talk:1, lounge_doorway:1, lounge_impatient:1, lounge_phone:1, lounge_recline:1, lounge_relieved:1, lounge_seat:1, offer_arm:1, vitals_listen:1, vitals_seat:1, vitals_talk:1, waiver_accept:1, waiver_sign:1, withdrawn:1, wrist_reveal:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+
+
+## Art lifecycle records (`art/character_art_registry.json`)
+
+| record | outfit / package | status | frame / runtime | visual debt |
+|---|---|---|---|---|
+| evan_alex_hospital_escape | hospital clothes (grey tee and sweatpants, barefoot) / Legacy hospital extraction and unchanged Alex and Rose NPC source | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite). 2026-12-03: the corridor/stairwell paired hero sprite now comes from the approved six-pose support sheet (record evan_alex_hospital_support_v2); the subject-room Alex NPC from alex_hospital_illustrated_v1. | 0 |
+| evan_alex_hospital_support_v2 | hospital clothes / paired hero sprite: Evan supports a hazy, weak Alex (one composite actor, one transform) | integrated | — / hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps | 1 |
+| evan_brewer_master | street and hospital / Street, combat, diner, rooftop, Study, hospital story and playable pair, and dialogue portraits | integrated | — / — | 0 |
+| evan_illustrated_haven_v1 | pre-Awakening street / illustrated idle and walk | frame_approved | — / — | 1 |
+| evan_scene_b_study_v2 |  / Study cinematic key poses | integrated | — / — | 2 |
+| evan_street_study_poses | pre-Awakening street / level5 study scene poses (seat, hold, drink, weak, fall, floor) | superseded | — / — | 6 |
+
+
+Open visual debt (active records, first items):
+
+- evan_illustrated_haven_v1: Complete remaining hero animation families before production activation.
+- evan_alex_hospital_support_v2: The six-pose cycle starts on a feet-together standing pose, so the walk has a brief settle each loop.
+- evan_scene_b_study_v2: lounge_doorway imported but not staged (no doorway beat in the narrated wait).
+- evan_scene_b_study_v2: Vitals: the plate's exam table is higher than the seated frame, so Evan sits at the table's front edge (seat-height mismatch).
+
+
+## Portraits (12) — `art/atlases/prototype/portraits_atlas.png`
+
+`neutral`, `talk`, `concerned`, `determined`, `surprised`, `confused`, `happy`, `amused`, `frustrated`, `hurt`*, `angry`, `in_thought`
+
+(* explicit: used only when a line asks for it)
+
+
+## Dialogue
+
+`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`
+
+
+## Retrieval
+
+- Numbers (stats, abilities): the master file above; rules in `design/rules/stats.md`. Never set them here.
+- Frame names: `ai_context/registry/animations.json` → the package key; full list in `art/atlases/prototype/atlas_meta.json`.
+- Source boards and approvals: `ai_context/registry/assets_source.json` (filter by path).
