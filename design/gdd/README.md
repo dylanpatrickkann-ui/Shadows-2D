@@ -20,6 +20,7 @@ Companion files in this folder:
 - [mardenne_hub_outline.md](mardenne_hub_outline.md): author-approved fifteen regional hubs and 76 quests, plus recurring character throughlines (current Act II working design).
 - [kantsville_act3_outline.md](kantsville_act3_outline.md): author-approved nineteen Act III sequences, shared town states, siege infestation, bosses, story gates and cinematic direction (current Act III working design).
 - [pursuit_act4_outline.md](pursuit_act4_outline.md): author-approved fourteen Act IV sequences, Mouselles, Old Elysium, cooperative traversal and bunker entrance (current Act IV working design).
+- [gate_act5_outline.md](gate_act5_outline.md): author-approved nineteen Act V sequences, Precursor City, final military warlock confrontations, Alex and Yarth bosses, Gate opening and Haven epilogue (current Act V working design).
 - [decisions.md](decisions.md): every open decision with a recommended default, ordered by what it blocks.
 - [briefs/](briefs/): level briefs in the roadmap's brief format, starting with the unbuilt Act I levels.
 
