@@ -149,10 +149,12 @@ During the final run one integration conflict surfaced and was fixed: campaign e
 PR #16 ("no units, the tab says the register is missing"). With the register integrated it now checks that units are
 listed as planning rows, never as content or level nodes (the no-register branch is kept).
 
-GitHub Actions on PR #23 (head `9addfb8`): `rebuild`, `test` and `studio` succeeded (`update` runs on `main` only). The
-Studio job ran every Phase 6 suite for the first time in CI: editor 32/32, studio 59/59, director 39/39, workbench 18/18,
-dialogue 30/30, quest 31/31, campaign 21/21, narrative / quest / campaign unit suites OK, integration 72/72
-([run 48363394902](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/48363394902)).
+GitHub Actions on PR #23: `rebuild`, `test` and `studio` succeeded on head `d4d63bd` (`update` runs on `main` only),
+and the Studio job passed again on a rerun. It ran every Phase 6 suite in CI for the first time: editor 32/32, studio
+59/59, director 39/39, workbench 18/18, dialogue 31/31, quest 31/31, campaign 21/21, the narrative / quest / campaign
+unit suites, integration 72/72 ([run 48367812496](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/48367812496)).
+Two earlier CI runs on this PR each failed one dialogue check; both were genuine Studio races (section 3), fixed with
+deterministic regression checks.
 
 ## 9. AI task router: context sizes after integration
 
