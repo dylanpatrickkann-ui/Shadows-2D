@@ -91,3 +91,19 @@ outlines decide):
   ([mardenne_five_hub_structure.md](../mardenne_five_hub_structure.md), planning questions). Hubs are listed by route.
 - **Role of first-hub quests** (E1, A1, S1): the outline does not say which besides the boss quest are mandatory.
 - **Shared Couronne geography** between routes, and the blindfold trial's fate (hub outline, integration questions).
+
+These are recorded once, as blockers, in [open_decisions.json](open_decisions.json) (`hub_interleaving`,
+`first_hub_mandatory_quests`, `blindfold_trial`); `./shadows campaign check` reports them on the units they affect and
+never resolves them. **Proposal awaiting the author (2026-12-07, PR #16 commit `041380d`, not integrated):** H1 hubs in
+five tiers (all three leads finish hub N before hub N+1, any order within a tier); H2 blindfold trial folded into E1.q1;
+H3 only the boss quest mandatory in E1, A1 and S1. No approval record was found on `main` or on the campaign whiteboard
+(last changed 2026-12-06), so the register keeps `tbd` roles and the trial open. If the author confirms, apply that
+commit's `units.csv` roles and tier notes, add H1–H3 to `decisions.md` and set the three decisions to `decided`.
+
+## Boss encounters
+
+The register's `boss` column says where a boss is; the approved encounter designs are in
+[book_one_boss_planning.md](../../book_one_boss_planning.md) (nine approved for the working draft on 2026-12-09) and the
+roster in [book_one_boss_tracker.md](../../book_one_boss_tracker.md). Rows with an approved design point to its section
+in their notes. Planning rows never become playable: the campaign model shows them as `planned` until a level id, a
+build and probes exist, and the build injects only implemented levels and non-planning quests.
