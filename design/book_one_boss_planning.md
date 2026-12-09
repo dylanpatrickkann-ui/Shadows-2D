@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.13 — December 9, 2026. Nineteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.14 — December 9, 2026. Twenty encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -550,8 +550,31 @@ Preserve manuscript dialogue and order, including Rainoc's offer to let Emera an
 
 **Art/engineering:** reuse Rainoc's training sword animations where suitable, physical knives/swords, Telekinesis and Evan's available Sketch assets. Additional faster attacks, second-sword poses and crow cinematic may need art review. Recursive Precognition is a reusable system for later encounters, with encounter-specific authored limits. Exact arena, attack timings, stats, defense count and checkpoints remain open.
 
+## 20. K14 — Honeyed Ham Horror
+
+**Status:** Approved, December 9, 2026. **Act:** III, Kantsville siege, Honeyed Ham tavern. **Playable lead:** Alex, with authored handoff to Evan. **Reference:** [Kantsville adaptation, section 19.1](adaptation/chapters/act3_kantsville.md).
+
+Man-sized infant-faced arachnid. Claustrophobic civilian-protection encounter among tavern furniture and frightened patrons. Recognizes Alex as kindred; targets civilians and Gretta rather than deliberately preying on Alex. One phase.
+
+### Moves
+
+- **Skittering Lunge:** rapidly approaches a civilian and lunges with front limbs; clear target indicators and body-language tells.
+- **Acid Spit:** launches corrosive fluid toward a target, creating a temporary floor hazard.
+- **Grasping Limbs:** attempts to seize a civilian; damage, stagger or Telekinesis can interrupt the attempt.
+- **Frantic Thrashing:** lashes out with several limbs when cornered, knocking nearby characters and furniture aside.
+
+### Environment and protection
+
+Provide throwable tables, chairs, bottles and barrels. Alex can use Telekinesis to throw furniture, interrupt attacks or drag the creature away from civilians. Gretta periodically attacks with her axe; its resistance to the creature's acid follows the manuscript. Alex's newly unlocked Time Stop can help protect others. Keep civilian positions and threats readable; no arbitrary offscreen escort failures. No optional Art required.
+
+### Approved resolution
+
+At 25% creature health, trigger the authored ending sequence. Alex momentarily loses control of the situation; camera shifts toward tavern entrance. Switch control to Evan and prompt the player to launch the story-available Sketch Spear, killing the creature. Preserve Alex's recognition ("Evan!"), the reunion and kiss, and ensuing manuscript dialogue. Use the source sequence for staging and dialogue rather than inventing an alternative ending. No separate Evan boss health bar.
+
+**Art:** distinctive infant-faced creature artwork, reusing the Many-Limbed Horror animation framework where practical; reuse furniture, acid effects, civilian sprites, Gretta's attacks and Sketch Spear. Exact arena, protection fail/retry conditions, cinematic handoff safeguards, timings, balance and checkpoints remain open. Protecting strangers is an intentional contrast to Alex's first Devour encounter in Alainne.
+
 ## Progress and next encounter
 
-Nineteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: K14 Honeyed Ham horror, followed by Act V encounters (Rainoc, Case, Mays, Alex, Yarth). All other encounters retain their current tracker status; no additional approvals are implied.
+Twenty of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G07 Rainoc rematch, followed by G08 Case, G12 Mays, G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
