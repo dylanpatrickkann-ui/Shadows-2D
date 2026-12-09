@@ -124,6 +124,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | E2 | Author approved Ostet detailed design and five quest flows | [A] design direction; technical details remain open |
 | 2026-12-09 | A2 | Author approved Calais; Alex is forced to kill the Witch Hunter in self-defense; select predator from existing bestiary; show treatment through cutscenes and conversations | [A] design direction; technical details remain open |
 | 2026-12-09 | S2 | Author approved Ardenne; small mage guild, widespread local disdain for magick, and scholarly frustration at Church censorship/destruction of Elysian magickal knowledge | [A] design direction; technical details remain open |
+| 2026-12-09 | E3 | Author approved Hope's Crossing detailed regional design and five quest flows | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -654,7 +655,7 @@ Acceptance: S1 required map/supplies state honored; main-only route sees rescued
 
 ## 15. E3 — Third Camp near Hope's Crossing: No Way Back (detailed proposal, 2026-12-09)
 
-**Status [P]** for new layout, connective dialogue, encounter staging and detailed objectives. Existing five quests, roles, revised Somewhere Quiet outcome and Sir Goff contract remain [A]. Sources: [hub outline](mardenne_hub_outline.md) E3, route-wide companion requirements and E3 personal quest adaptation notes; production E3/E3.q1–q5; [boss planning](../book_one_boss_planning.md) §9; [discovery roster](../rules/book-one-discovery-placement.md) disc_013–016. Author review only, not runtime content.
+**Status [A 2026-12-09]:** author approved the Hope's Crossing design pass in chat ("Approved"). Layout, quest flows, companion development and proposed encounter staging are approved design direction. Existing five quests, roles, revised Somewhere Quiet outcome and Sir Goff contract remain [A]. Exact Goff fate, drone escort implementation, phantom depletion behavior, dialogue, room counts, balance and asset coverage remain open for individual production briefs. Sources: [hub outline](mardenne_hub_outline.md) E3, route-wide companion requirements and E3 personal quest adaptation notes; production E3/E3.q1–q5; [boss planning](../book_one_boss_planning.md) §9; [discovery roster](../rules/book-one-discovery-placement.md) disc_013–016. Approved design direction, not runtime content.
 
 ### 15.1 Identity and entry
 
