@@ -1,0 +1,149 @@
+# Book One — Approved boss encounter plans
+
+Status: v0.1 — December 9, 2026. Six encounter designs approved for the working draft, not final-cut approval or production authorization.
+
+This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
+
+## Working rules
+
+- Develop the existing roster one encounter at a time. Do not add new bosses to fill gaps.
+- Reuse ordinary enemy sprites, behavior, animation sets and spell effects whenever appropriate; do not commission special assets just because an encounter is a boss.
+- Preserve hit-based stagger, normal counterplay and story-available abilities. No optional Art or build-specific prerequisite.
+- No numerical combat stats in this document. The author-approved Tulio survival/health endpoints are encounter rules, not general combat balancing.
+- Only the designated lead is playable; supporting characters act through authored scenes or assistance.
+- Approval means approval of the working encounter concept. Art, integration, balance, final-cut and playtest status remain separate. Proposed details not settled by the author are explicitly marked open.
+
+## 1. B01 — Dock Guardian
+
+**Status:** Approved. **Act:** I, Haven. **Area:** Fang's Point, road to the Blue Rose. **Resolution:** defeat, then Xeras cutscene and party split.
+
+A civilian industrial security machine, not a military construct. Threat comes from size, strength and heavy machinery. One phase, three attacks and one vulnerability mechanic.
+
+### Moves
+
+- **Hydraulic Sweep:** draws one heavy arm backward and sweeps horizontally. Readable windup and moderate recovery; retreat or change depth.
+- **Piston Slam:** raises both arms and slams downward, producing a localized shockwave. Slow recovery creates an opening.
+- **Interception Charge:** lowers its body, commits to a direction and charges toward the player's position. Collision with a solid environmental object causes stagger.
+
+### Exposed power assembly
+
+Stagger exposes the internal power assembly and increases damage taken during the opening. The machine remains damageable when armored. Telekinesis and thrown cargo can induce stagger, but are not required. Normal attack and recovery cycles provide a viable route.
+
+No gunfire, firearms, defensive shove, reinforcements, extra phases or complicated combinations. Civilian-machine status and removal of ranged weapons override the older suppression-fire proposal.
+
+**Art:** audit existing Guardian combat/breakdown assets at native resolution; reuse industrial debris and effect assets. Do not commission the removed attacks. Exact new frame counts, timings, arena and stats are open.
+
+## 2. B02 — Tulio
+
+**Status:** Approved. **Act:** II, pre-E1. **Area:** Couronne. **Playable lead:** Evan.
+
+Single-phase survival duel against an experienced, theatrical gentleman pirate. Tulio is quick, elegant and confident; Precognition makes his attacks manageable.
+
+### Moves
+
+- **Rapier Thrust:** quick, precise forward stab with short recovery.
+- **Lunging Thrust:** draws back and advances rapidly over a considerable distance; sidestep the predicted trajectory.
+- **Wind Blade:** rapier releases a traveling crescent of concentrated air; dodging is preferable to blocking.
+- **Sweeping Flourish:** broad spinning wind-enhanced slash, followed by an opening.
+- **Parry and Riposte:** recognizable guard stance; attacking into it provokes a deflection and immediate counter. Wait out the stance.
+- **Wind-Assisted Retreat:** rapid disengagement via a burst of air, a movement technique rather than an attack.
+
+Tulio may be damaged and staggered normally. Occasional theatrical remarks progress from confidence toward impressed frustration.
+
+### Exact victory condition
+
+Trigger the Mist creature's descent when Evan **survives for four minutes (240 seconds) OR reduces Tulio to 50% health**, whichever happens first. Tulio is not killed. The creature calls Evan kindred and the group escapes. No additional boss fight with that creature. Ordinary player failure/retry remains distinct from this successful survival resolution.
+
+**Art:** reuse Tulio's ordinary character, sword and wind assets where possible; audit missing boss-specific animations. Timer presentation, checkpoint placement and crew/support staging remain open; no separate required protection threshold was approved.
+
+## 3. E1 / P01 — Rainoc: Training Duel
+
+**Status:** Approved. **Act:** II, Evan hub 1, first camp near Couronne. **Playable lead:** Evan. **Resolution:** nonlethal sparring.
+
+Rainoc is deliberately holding back and teaching Evan rather than trying to hurt him. He uses his own physical sword; he cannot conjure a sword. No shadow attacks or conjured weapons in this encounter.
+
+### Moves
+
+- **Basic Sword Slash:** deliberate horizontal and diagonal cuts with slightly exaggerated windups.
+- **Sword Thrust:** straightforward forward thrust with greater reach; teaches depth movement.
+- **Delayed Strike:** raises the sword, then delays the swing to punish premature dodges.
+- **Telekinetic Pebble Throw:** casually lifts and launches a pebble. Negligible damage, but a successful hit immediately staggers Evan. Rainoc can follow with a restrained sword attack. He may throw a pebble during an ordinary sword windup.
+- **Precognitive Counter:** occasional anticipatory sidestep and light counterattack, encouraging varied approaches.
+
+One phase, generous openings, deliberately telegraphed attacks, instructional dialogue. Reserve recursive/competing Precognition revisions for Kantsville; no such mechanic here. No summons or environmental hazard escalation.
+
+Rainoc dismisses his weapon and congratulates Evan at the nonlethal completion threshold. Exact threshold remains open. Blindfold exercise may be a separate training drill within the quest; exact placement and endpoint are not settled, and it is not a second mandatory boss.
+
+**Art:** reuse Rainoc's physical sword animations and common telekinesis effects; pebble projectile and hit/stagger effects. Sample instructional barks from discussion are illustrative, not locked manuscript dialogue.
+
+## 4. A1 / B10 — Bandit Group: Devour Awakening
+
+**Status:** Approved. **Act:** II, Alex hub 1, Alainne. **Playable lead:** Alex; injured Rose is not a playable combatant.
+
+An ordinary seven-enemy group encounter with an authored ability-awakening scene, not a bespoke multi-phase boss.
+
+### Composition (existing bestiary archetypes)
+
+- Three Bandits (`bandit`): crude melee, overextension, hesitation and retreat.
+- Two Highwaymen (`highwayman`): quick strikes, evasion and disengagement.
+- One Poacher (`poacher`): hunting bow, ranged pressure, retreats when approached.
+- One Brigand (`brigand`): heavier attacks, blocking and deliberate counters; group leader, optionally modestly stronger stats.
+
+The final composition reflects the manuscript-adaptation discussion: seven opponents, one archer, and the leader as the first Devour victim. After the opening, six ordinary enemies remain for combat (three Bandits, two Highwaymen, one Poacher). No unique enemy moves, sprites, phases or morale system. Use existing hesitation/retreat behaviors.
+
+### Opening — Devour BEFORE free combat
+
+Adapt the original manuscript encounter and dialogue, including Yarth's warning, Alex sensing seven minds, shielding Rose, trying to negotiate, the bandits' threat of selling them, the leader's blow and humiliating mockery, and the red star flaring. Preserve Alex's fear, shame and protective instinct; Yarth does not coach the awakening.
+
+The Brigand is the initial scripted victim. Unlock Devour and provide its tutorial during the opening sequence, with a guaranteed valid target and safe recovery regardless of legal incoming health/build. The playable fight begins after that initial Devour, against the six remaining opponents. Alex can use Devour throughout. No mid-fight scripted knockdown or delayed awakening.
+
+### Aftermath and dialogue
+
+Defeat of the remaining enemies triggers the manuscript aftermath: horror, intrusive memories of the consumed people, identity crisis and Rose grounding him. Preserve the original wording as closely as practical; do not replace it with invented generic combat dialogue. Adapt the slaughter into playable combat without changing its emotional arc.
+
+Dialogue adaptation notes from the discussion include the leader's mockery, Alex asking "What am I?" and Rose's line about why they wanted to make more of him. Verify and transcribe the full original exchange against the manuscript before producing dialogue JSON; this planning document is not a finished transcript.
+
+**Art/engineering:** ordinary enemy assets only. Reuse Devour and character reaction assets where suitable. Encounter composition, scripted opening/tutorial, and aftermath are the primary work. Numerical stat modifier, tutorial input, checkpoint and reward details are open. No ordinary celebratory loot presentation.
+
+## 5. S1 — Couronne Horror (oversized Maw)
+
+**Status:** Approved, particularly asset reuse. **Act:** II, Sophetia hub 1, refugee camp / ruined Couronne. **Quest:** Scavengers. **Playable lead:** Sophetia.
+
+An oversized variant of the existing Maw (`maw`): a mobile mass of black flesh, shadow and teeth. Distinct silhouette from the later Kantsville spider and serpent horrors.
+
+### Moves
+
+- **Expanding Bite:** contracts, then expands into a large mouth covering the area in front.
+- **Submerge:** sinks into the ground, moves as a visible shadow, and emerges beneath or near Sophetia.
+- **Tendril Sweep:** elongated appendages sweep the nearby area.
+- **Shadow Expulsion:** contracts violently before a short-range shadow burst; retreat or use Warding.
+
+### Vulnerability and resolution
+
+Concentrated white Light disrupts its physical manifestation and is particularly effective; ordinary attacks still damage it. One phase, four readable attacks, no adds or elaborate puzzles. No Sanity meter for Sophetia. On defeat, the creature collapses and recedes from physical reality; its ultimate fate is uncertain. Recover the supplies and resolve required quest/aftermath gates per hub outline.
+
+**Art:** reuse and scale existing Maw artwork and behavior; reuse shadow and tendril effects. Only add animations if an approved move cannot be delivered with existing assets. Audit native-resolution readability before choosing any additional art.
+
+## 6. E2 — Imperial Battlemage
+
+**Status:** Approved. **Act:** II, Evan hub 2, near Ostet. **Quest:** Orders are Orders. **Playable lead:** Evan.
+
+Professionally trained conventional Imperial mage. Uses elemental magick, spacing and battlefield control, rather than eldritch powers. Tests Precognition after Rainoc's training.
+
+### Moves
+
+- **Firebolt:** quick aimed projectile with glowing staff tell; standard ranged attack.
+- **Lightning Strike:** delayed strike at Evan's position, predicted impact location allows repositioning.
+- **Wall of Flame:** temporary line of fire restricts movement and provides space.
+- **Elemental Barrier:** temporary damage-absorbing ward; break it with sustained attacks or wait for expiration.
+- **Gust:** short-range wind burst knocking Evan back with low damage.
+
+Maintains medium range, alternates offense and defensive measures. Clear casting tells. One phase; no teleportation, summons or elaborate elemental weakness system. Resolve relay disruption and defeat after the required story prerequisites, then follow the regional gate.
+
+**Art:** reuse existing Imperial mage sprites, conventional elemental spell effects and casting animations. Distinction through authored ability selection, casting behavior and balance, not a required new boss sheet. Uniform variant is optional, not commissioned.
+
+## Progress and next encounter
+
+Six of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A2 Witch Hunter (Calais), then S2 Beyond entity (Ardenne), followed by hub 3. All other encounters retain their current tracker status; no additional approvals are implied.
+
+Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
