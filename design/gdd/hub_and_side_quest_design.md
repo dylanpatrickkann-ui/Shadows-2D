@@ -129,6 +129,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | A3 | Author clarified shared feelings of not fitting in; after Rose is healed, Alex spares the defeated Inquisitor to draw Church pursuit away from the hedge mage village so its residents can remain | [A] mandatory narrative resolution |
 | 2026-12-09 | S3 | Author approved Fort Grossir detailed regional design and five quest flows | [A] design direction; technical details remain open |
 | 2026-12-09 | E4 | Author approved Fourth Camp detailed regional design and five quest flows | [A] design direction; technical details remain open |
+| 2026-12-09 | A4 | Author approved Bellereve detailed regional design, five quest flows and nightmare finale | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -993,7 +994,7 @@ Acceptance: faithful deer opening; q2 antlers guaranteed and boss turn-in unlock
 
 ## 19. A4 — Bellereve: Not Like Last Time (detailed proposal, 2026-12-09)
 
-**Status [P]** for new regional layout, connective objectives, puzzle and dream implementation, and illustrative dialogue. Existing five quests, roles, five-stage dream and Mercenary Captain contract remain [A]. Sources: [hub outline](mardenne_hub_outline.md) A4 and Hub 4 integration; [Ch14 adaptation index](../adaptation/chapters/act2_empire.md) §14.1; production A4/A4.q1–q5; [boss planning](../book_one_boss_planning.md) §13; [discovery roster](../rules/book-one-discovery-placement.md) disc_037–040; latest author-approved A3 healing and nonlethal departure in §16. Author review only; no runtime content.
+**Status [A 2026-12-09]:** author approved Bellereve's detailed hub design in chat ("Approved"). Regional layout, five quest flows, companion development and proposed nightmare staging are approved design direction. Existing quest roles, five-stage dream and Mercenary Captain contract remain [A]. Rose's healing remains locked from A3; the proposed residual-fatigue transport rationale and exact reconciliation with the manuscript's fever beat remain for cinematic review, alongside puzzle implementation, dialogue transcription, encounter tuning and asset coverage. Sources: [hub outline](mardenne_hub_outline.md) A4 and Hub 4 integration; [Ch14 adaptation index](../adaptation/chapters/act2_empire.md) §14.1; production A4/A4.q1–q5; [boss planning](../book_one_boss_planning.md) §13; [discovery roster](../rules/book-one-discovery-placement.md) disc_037–040; latest author-approved A3 healing and nonlethal departure in §16. Approved design direction; no runtime content.
 
 ### 19.1 Identity and entry
 
