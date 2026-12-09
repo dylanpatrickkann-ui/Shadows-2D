@@ -1,6 +1,7 @@
 name: Room editor / studio checks
 # Unit tests (no browser) for the editor server, room patches, the room graph and the generator ownership guard, then the
-# headless-Chromium end-to-end suites (renderer parity, multi-select, asset browser, prefabs, rooms, AI patches).
+# headless-Chromium end-to-end suites (renderer parity, multi-select, asset browser, prefabs, rooms, AI patches), then the
+# Phase 6 narrative / quest / campaign suites, the cross-system integration tests and their Studio end-to-end suites.
 # Read-only: nothing is committed.
 on:
   push:
@@ -21,6 +22,25 @@ on:
       - 'content/cinematic_templates/**'
       - 'content/staging/**'
       - 'tests/cinefx/**'
+      - 'content/quests/**'
+      - 'content/flags.json'
+      - 'tools/narrcore.py'
+      - 'tools/dialoguefx.py'
+      - 'tools/flagindex.py'
+      - 'tools/questfx.py'
+      - 'tools/worldfx.py'
+      - 'tools/campaignfx.py'
+      - 'tools/narrative_context.py'
+      - 'tools/task_router.py'
+      - 'tools/task_routes.json'
+      - 'tools/dialogue_templates.json'
+      - 'tools/world_templates.json'
+      - 'design/gdd/production/**'
+      - 'design/adaptation/continuity_rules.json'
+      - 'tests/narrative/**'
+      - 'tests/questfx/**'
+      - 'tests/campaign/**'
+      - 'tests/integration/**'
       - '.github/workflows/room-editor.yml'
   pull_request:
     paths:
@@ -38,6 +58,25 @@ on:
       - 'content/cinematic_templates/**'
       - 'content/staging/**'
       - 'tests/cinefx/**'
+      - 'content/quests/**'
+      - 'content/flags.json'
+      - 'tools/narrcore.py'
+      - 'tools/dialoguefx.py'
+      - 'tools/flagindex.py'
+      - 'tools/questfx.py'
+      - 'tools/worldfx.py'
+      - 'tools/campaignfx.py'
+      - 'tools/narrative_context.py'
+      - 'tools/task_router.py'
+      - 'tools/task_routes.json'
+      - 'tools/dialogue_templates.json'
+      - 'tools/world_templates.json'
+      - 'design/gdd/production/**'
+      - 'design/adaptation/continuity_rules.json'
+      - 'tests/narrative/**'
+      - 'tests/questfx/**'
+      - 'tests/campaign/**'
+      - 'tests/integration/**'
       - '.github/workflows/room-editor.yml'
   workflow_dispatch:
 permissions:
@@ -68,3 +107,17 @@ jobs:
         run: |
           python tests/cinefx/test_cinefx.py
           python tools/room_editor/test_director_e2e.py
+      - name: Narrative, quest and campaign frameworks (Phase 6; conformance runs the engine runtime in node)
+        run: |
+          python tests/narrative/test_narrative.py
+          python tests/questfx/test_questfx.py
+          python tests/campaign/test_campaign.py
+          python tests/integration/test_phase6_integration.py
+      - name: Workbench, Dialogue, Quest and Campaign end-to-end
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          python tools/room_editor/test_workbench_e2e.py
+          python tools/room_editor/test_dialogue_e2e.py
+          python tools/room_editor/test_quest_e2e.py
+          python tools/room_editor/test_campaign_e2e.py

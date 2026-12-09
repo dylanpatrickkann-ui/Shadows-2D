@@ -159,6 +159,7 @@ SUITES = [  # name, command, quick?
     ("quest and encounter editor e2e", [PY, "tools/room_editor/test_quest_e2e.py"], False),
     ("campaign editor and playtest e2e", [PY, "tools/room_editor/test_campaign_e2e.py"], False),
     ("campaign progression search (all levels)", [PY, "tools/campaignfx.py", "simulate"], False),
+    ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
