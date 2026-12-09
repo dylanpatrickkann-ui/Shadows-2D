@@ -1,12 +1,12 @@
 {
  "format": "shadows2d.infrastructure_tracker/1",
- "_notes": "Status of each Shadows 2D Studio / infrastructure improvement. status: done | partial | deferred | planned. Update with each change; tests name the automated checks that cover an item. Phase 2 = room editor upgrade (report: design/infrastructure/studio_phase2_report.md). Production pipeline items (track 'pipeline'; report: design/infrastructure/phase3_report.md). Phase 4 = character and animation framework (track 'characters'; report: design/infrastructure/phase4_report.md). Phase 5 = cinematic director and event scripting (track 'cinematics'; report: design/infrastructure/phase5_report.md). Phase 6 = narrative, quest and campaign framework (track 'narrative'; audit design/infrastructure/phase6_audit.md; reports phase6a_report.md, phase6b_report.md, phase6c_report.md).",
- "updated": "2026-12-08",
+ "_notes": "Status of each Shadows 2D Studio / infrastructure improvement. status (Phase 6D): verified = automated tests include an end-to-end suite (Studio e2e, engine regression or tests/integration) that passed in the latest phase run; tested = covered by unit suites that passed; integrated = on the integrated branch, no automated test; implemented = on a branch, not yet integrated; partial = some of the brief missing (see deferred_because); deferred = deliberately postponed; blocked = waits for an author decision (blocked_by); planned = not started. verified, tested, integrated and implemented count as complete work. Update with each change; tests name the automated checks that cover an item. Phase 2 = room editor upgrade (report: design/infrastructure/studio_phase2_report.md). Production pipeline items (track 'pipeline'; report: design/infrastructure/phase3_report.md). Phase 4 = character and animation framework (track 'characters'; report: design/infrastructure/phase4_report.md). Phase 5 = cinematic director and event scripting (track 'cinematics'; report: design/infrastructure/phase5_report.md). Phase 6 = narrative, quest and campaign framework (track 'narrative'; audit design/infrastructure/phase6_audit.md; reports phase6a_report.md, phase6b_report.md, phase6c_report.md). Phase 6D = integration and stabilization (report: design/infrastructure/phase6d_report.md).",
+ "updated": "2026-12-09",
  "items": [
   {
    "id": "ai_context_pipeline",
    "phase": 1,
-   "status": "done",
+   "status": "tested",
    "what": "ai_context/ index, registries, packs, previews, CI",
    "where": [
     "tools/build_ai_context.py",
@@ -19,7 +19,7 @@
   {
    "id": "renderer_parity",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Editor rebuilds levels with the game's LEVELS buildLevel options; levels without LEVEL_BY_ID (test_skyrail) open via the engine's LEVELS table",
    "where": [
     "tools/room_editor/server.py (preview hooks)",
@@ -33,7 +33,7 @@
   {
    "id": "parity_backgrounds_parallax_camera_lighting_fog_depth_anchors",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Covered by identical engine build + structural/pixel parity (same engine code draws both)",
    "tests": [
     "test_studio_e2e.py"
@@ -42,7 +42,7 @@
   {
    "id": "conditional_object_preview",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "Flags field previews conditional objects (state only)",
    "where": [
     "tools/room_editor/index.html#flags"
@@ -51,7 +51,7 @@
   {
    "id": "asset_browser",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Searchable catalog (kit frames, characters, cast actors, costume/animation sets, plates, portraits, effects), category/status filters, thumbnails, animation previews, lifecycle badges, drag/drop placement, replace, inspect",
    "where": [
     "tools/room_editor/assets.py",
@@ -65,7 +65,7 @@
   {
    "id": "multi_selection",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Shift/Ctrl+click, box selection, Ctrl+A, group move (one undo step), group duplicate/delete, group nudge, numeric group move/scale",
    "tests": [
     "test_studio_e2e.py"
@@ -74,7 +74,7 @@
   {
    "id": "clipboard",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Copy/paste between rooms and levels with unique ids and remapped internal references; narrative references confirmed",
    "tests": [
     "test_studio_e2e.py"
@@ -83,13 +83,13 @@
   {
    "id": "align_distribute_snapping",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "Align x/depth, distribute, grid snap, object alignment guides"
   },
   {
    "id": "layer_visibility_locking",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "Per-type hide and lock"
   },
   {
@@ -102,13 +102,13 @@
   {
    "id": "selection_outlines_overlays",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "Corner-bracket outlines; camera frame/bounds, safe areas, walkable floor, collision boxes, interaction reach (engine constants)"
   },
   {
    "id": "scale_reference",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Real character frame at room hero_scale and camera zoom, draggable, measured in level units and px, never saved",
    "tests": [
     "test_studio_e2e.py"
@@ -117,7 +117,7 @@
   {
    "id": "prefabs",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "content/prefabs/*.prefab.json (validated type), save selection, place with fresh ids/remapped refs, _prefab instance tags, instance list/detach, global refs confirmed; 4 starter prefabs",
    "tests": [
     "test_studio_e2e.py",
@@ -134,7 +134,7 @@
   {
    "id": "room_creation_templates",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "New room from templates (id, size, floor band, camera, background, spawns), linked exits both ways, room duplication",
    "where": [
     "tools/room_editor/templates.json",
@@ -144,13 +144,13 @@
   {
    "id": "exit_linking",
    "phase": 2,
-   "status": "done",
-   "what": "Add \u25b8 Exit; destination room/spawn, kind and locked_if requirement in the inspector"
+   "status": "integrated",
+   "what": "Add ▸ Exit; destination room/spawn, kind and locked_if requirement in the inspector"
   },
   {
    "id": "connectivity_graph",
    "phase": 2,
-   "status": "done",
+   "status": "tested",
    "what": "Derived graph (exits, scripted go, cinematics, legacy grid rooms) with broken exits, missing spawns, unreachable rooms",
    "where": [
     "tools/room_graph.py"
@@ -162,7 +162,7 @@
   {
    "id": "room_context_export",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "Zip: clean render, annotated view, room.json, context.json (hashes, git, ownership, exits, references, assets, validation), README, patch template",
    "tests": [
     "test_studio_e2e.py"
@@ -171,7 +171,7 @@
   {
    "id": "room_patch_import",
    "phase": 2,
-   "status": "done",
+   "status": "verified",
    "what": "shadows2d.room_patch/1: check/preview/apply as one undo step; conflicting revisions rejected; expect-based rebase; CLI",
    "where": [
     "tools/room_patch.py"
@@ -184,7 +184,7 @@
   {
    "id": "source_ownership",
    "phase": 2,
-   "status": "done",
+   "status": "tested",
    "what": "content/generated_ledger.json + tools/generated_guard.py wired into every layout generator; hand edits never overwritten; editor ownership badge and adopt",
    "tests": [
     "test_studio_server.py GuardTests"
@@ -194,13 +194,13 @@
   {
    "id": "editor_module_host",
    "phase": 2,
-   "status": "done",
+   "status": "integrated",
    "what": "window.Studio module registry (tabs, events, shared helpers); server serves modules/*.js"
   },
   {
    "id": "cinematic_timeline_editor",
    "phase": 5,
-   "status": "done",
+   "status": "verified",
    "what": "Studio \"Director\" tab: timeline tracks, clips (add / drag / resize / copy / paste / delete), zoom, markers, play / pause / stop / restart / frame step, deterministic scrubbing, inspector, dialogue-node inspector, undo/redo, validated atomic save, patches, context export; previews through the engine runtime",
    "track": "cinematics",
    "where": [
@@ -230,7 +230,7 @@
   {
    "id": "dialogue_graph_editor",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "track": "narrative",
    "what": "Studio Dialogue tab: graph + structured text editing of shadows2d.dialogue/1 (no migration), templates, search, auto layout, undo/redo, validated revision-checked saves; engine-runtime preview with condition explanations",
    "where": [
@@ -247,7 +247,7 @@
   {
    "id": "quest_flag_editor",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "what": "Quest framework (shadows2d.quest/1, state in namespaced flags, engine runtime engine/shared/questfx.js + Python mirror) and Studio Quests tab (graph, objectives, journal preview, templates, revision-checked saves)",
    "track": "narrative",
    "where": [
@@ -264,7 +264,7 @@
   {
    "id": "encounter_designer",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "track": "narrative",
    "what": "Studio Encounters tab: encounters/waves/spawns from registered enemy types in the live room preview; findings; no stats or rewards proposed",
    "where": [
@@ -278,7 +278,7 @@
   {
    "id": "ability_interactions",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "track": "narrative",
    "what": "Interaction authoring for the existing utility blocks with owners and Book One roster findings; exploration overlay",
    "where": [
@@ -299,7 +299,7 @@
   {
    "id": "playtest_state_config",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "what": "Studio Playtest tab: configured start state (character, party, room/spawn, inventory, equipment, resources, Sanity, flags, quests, abilities, encounter), invulnerability, resource top-up, overlays, event and condition logs; S.debug isolation; named configurations in design/playtest/",
    "track": "narrative",
    "where": [
@@ -314,7 +314,7 @@
   {
    "id": "campaign_editor",
    "phase": 6,
-   "status": "done",
+   "status": "verified",
    "track": "narrative",
    "what": "Studio Campaign tab over the derived campaign model (campaign files, hand-overs, register when present, quests, story grants, open decisions), status indicators from register + evidence, findings, progression search",
    "where": [
@@ -356,7 +356,7 @@
    "id": "unified_cli",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "One CLI for doctor, status, build, test, validate, art, room, context, handoff, review, audit, clean, studio; --json, dry runs, timings; standalone scripts unchanged",
    "where": [
     "tools/shadows.py",
@@ -371,7 +371,7 @@
    "id": "incremental_build",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "Build graph with content-hash fingerprints of inputs, tools and config; fresh/stale/missing/drifted; --full, --explain, --deps, --downstream; per-target timings; deterministic board atlases (sorted sources, atomic writes)",
    "where": [
     "tools/build_graph.py",
@@ -385,7 +385,7 @@
    "id": "art_package_ingestion",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "shadows2d.art_package/1: validation, original preservation, hashes, duplicates, frame proposals, overlays, extraction, packing, metadata, registry records, previews, animation/id conflicts, reports; explicit approval with conflict and rebase checks",
    "where": [
     "tools/art_ingest.py",
@@ -400,7 +400,7 @@
    "id": "visual_qc",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "Structural errors vs heuristic warnings, annotated contact sheets, optional animated previews, cached; never alters art",
    "where": [
     "tools/art_qc.py"
@@ -413,7 +413,7 @@
    "id": "ai_handoff_manifests",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "shadows2d.handoff/1 and shadows2d.completion/1 with validation, examples, ChatGPT instructions, ai_context registry/handoffs.json",
    "where": [
     "tools/handoff.py",
@@ -428,7 +428,7 @@
    "id": "studio_hot_reload",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "verified",
    "what": "Studio polls /api/changes: reloads the open level in place (room and selection kept) or warns with unsaved edits; dialogue, cinematics, atlases and engine changes reload the preview; prefab library refresh",
    "where": [
     "tools/room_editor/server.py",
@@ -442,7 +442,7 @@
    "id": "storage_audit_cleanup",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "Read-only storage audit (categories, largest, duplicates, regeneration sources, archive candidates); clean is a dry run by default and only lists untracked reproducible artifacts",
    "where": [
     "tools/repo_audit.py"
@@ -455,7 +455,7 @@
    "id": "development_report",
    "phase": 3,
    "track": "pipeline",
-   "status": "done",
+   "status": "tested",
    "what": "Consolidated report: build freshness, validation, missing and pending art, QC, stale outputs, recent content changes, repository size, tests, open tasks, handoffs",
    "where": [
     "tools/dev_report.py"
@@ -490,7 +490,7 @@
    "id": "appearance_resolver",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "verified",
    "what": "Identity separate from appearance: costumes (content/costumes), resolveCostume/resolveAppearance, explicit appearance effect (saved, carried across levels), legacy outfit/hero_sprite/hero_outfit/actor ids mapped through compatibility adapters",
    "where": [
     "engine/shared/charfx.js",
@@ -506,7 +506,7 @@
    "id": "costume_inheritance",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "tested",
    "what": "shadows2d.costume/1 with explicit, validated inheritance, substitutions and fallback policies (idle/hold/none/error); incompatible cross-costume fallbacks impossible",
    "where": [
     "tools/charfx.py check",
@@ -521,7 +521,7 @@
    "id": "unified_animation_metadata",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "tested",
    "what": "Canonical animation record (variable timing, holds, markers, priorities, interruptibility, mirror rules, per-frame anchors, logical scale) built from legacy atlas_meta without changing a frame or fps",
    "tests": [
     "tests/charfx/test_charfx.py Content.test_legacy_timing_preserved"
@@ -539,7 +539,7 @@
    "id": "semantic_actions",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "verified",
    "what": "20 semantic actions resolved through character -> costume -> animation; action effect and script step (wait)",
    "where": [
     "content/actions/"
@@ -552,7 +552,7 @@
    "id": "paired_actions",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "verified",
    "what": "Combined-sprite and synchronized-track paired actions with roles, offsets, restore, interruption; combined sprites never duplicate participants",
    "where": [
     "content/paired_actions/"
@@ -574,7 +574,7 @@
    "id": "portrait_expression_resolution",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "verified",
    "what": "Costume-aware portraits (prefix, map, fallback policy), expression effect; legacy outfit portrait rule reproduced exactly",
    "tests": [
     "tests/regression/charfx.js",
@@ -585,7 +585,7 @@
    "id": "animation_workbench",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "verified",
    "what": "Studio Animation tab running the engine's charfx.js on real masters: playback, stepping, timing, anchors, onion skin, mirroring, ground/background, scale comparison, measured height, attachments, paired preview, coverage warnings, provenance",
    "where": [
     "tools/room_editor/modules/animation.js",
@@ -599,7 +599,7 @@
    "id": "character_coverage_reports",
    "phase": 4,
    "track": "characters",
-   "status": "done",
+   "status": "tested",
    "what": "build/reports/character_coverage.{json,md} and ai_context/registry/character_coverage.json: engine/content vs speculative requirements, art_needed, memory per level",
    "where": [
     "tools/charfx.py",
@@ -629,7 +629,7 @@
    "id": "diner_seating_ci",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "'Check playable diner seating' failed since 2026-12-04: not a regression. The workflow did not install scipy (imported by tools/cut_library_pieces.py) and compared the regenerated atlas by PNG bytes (identical pixels re-encode differently across Pillow/zlib). Fixed: scipy installed; tools/check_art_unchanged.py compares decoded pixels. Diner probes (Chuck booth 90/90) pass; the workflow's regression step still meets the 2 pre-existing Level 3 probe failures (author decision, phase 3 report).",
    "where": [
     ".github/workflows/test-diner-seating.yml",
@@ -643,7 +643,7 @@
    "id": "cine_vocabulary",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "One finite vocabulary of steps, effects (persistent flag), conditions, triggers and track kinds shared by engine (inlined), validator, compiler and Studio",
    "where": [
     "engine/shared/cine_vocabulary.json"
@@ -656,7 +656,7 @@
    "id": "event_runtime",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "shadows2d.event/1: named events with triggers (level_start, room_enter, area, npc with consume, dialogue_node, flag, objective, item, encounter_clear, utility, cinematic_end, event_end, manual), conditions, once/repeat/cooldown, sequential/parallel/branch/wait steps, play-and-continue, on_complete exactly once, on_cancel, checkpoint before/after, interrupt on room change; queued while busy; completion saved in S.seen",
    "where": [
     "engine/prototype/index.code.html (ev*, scriptStep)",
@@ -670,7 +670,7 @@
    "id": "cinematic_action_library",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "Actor (action, stop, paired, path, enter/leave, hide/show, face target, appearance, expression, attach/detach), camera (focus, focus_between, follow, shake, restore, markers), environment (light, ambient, fog, prop, perception, intrusion, fade, transition), flow and dialogue steps on the existing runner",
    "where": [
     "engine/prototype/index.code.html (cineExt)"
@@ -691,7 +691,7 @@
    "id": "timeline_format",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "Tracks and clips (timed, after/marker dependencies, durations, holds until a dialogue clip, reverts, conditional clips), dialogue sync points, sync barriers, timeline markers; compiled to engine steps by tools/cinefx.py at build time; legacy cinematics unchanged",
    "where": [
     "tools/cinefx.py compile_timeline"
@@ -704,7 +704,7 @@
    "id": "cinematic_state_ownership",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "Everything a cinematic changes for presentation restored on completion, skip, abort, error and watchdog; mid-cinematic saves store the committed state; once-only cinematics",
    "where": [
     "engine/prototype/index.code.html (cineRelease, cineSaveView, PRES)"
@@ -717,7 +717,7 @@
    "id": "dialogue_sync",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "dialogue step (node/entry rules, until), speaking holds until the player advances, speaker_shots, cues per line, choice-driven branches, continue after dialogue",
    "tests": [
     "tests/regression/cinefx.js",
@@ -728,7 +728,7 @@
    "id": "visual_staging",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "Staging markers (absolute / relative), draggable in the live room; movement paths, camera framing per shot, facing, draw order overlay; 9 staging arrangements; scale reference and collision/floor guides from the room editor",
    "where": [
     "content/staging/",
@@ -742,7 +742,7 @@
    "id": "cinematic_templates",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "14 parameterised templates; never embed flags, outcomes or text (validator)",
    "where": [
     "content/cinematic_templates/"
@@ -755,7 +755,7 @@
    "id": "cinematic_preview_scrub_skip",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "verified",
    "what": "Authoring preview without persistent effects or outcomes; deterministic seek to markers/time; frame stepping; player skip policy unchanged",
    "tests": [
     "tests/regression/cinefx.js",
@@ -766,7 +766,7 @@
    "id": "ai_cinematic_protocol",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "Context packages (zip) and shadows2d.cinematic_patch/1 with revision conflicts and expect rebase; handoff type 'cinematic' pins masters; completions' patches are checked",
    "where": [
     "tools/cinefx.py context|patch|handoff",
@@ -780,7 +780,7 @@
    "id": "cinematic_coverage",
    "phase": 5,
    "track": "cinematics",
-   "status": "done",
+   "status": "tested",
    "what": "build/reports/cinematic_coverage.{json,md}, ai_context/registry/cinematics.json, validate.py, ./shadows cinematics, build target cinematic_coverage; errors vs heuristic warnings",
    "tests": [
     "tests/cinefx/test_cinefx.py Findings"
@@ -806,7 +806,7 @@
    "id": "dialogue_preview_sandbox",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "verified",
    "what": "Dialogue preview runs the engine's own dialogue/cond/runEffects on a throw-away state (S.preview.sandbox); saves refused; world effects listed, not run; conditions explained per leaf",
    "where": [
     "engine/prototype/index.code.html runEffects/saveGame",
@@ -820,7 +820,7 @@
    "id": "dialogue_text_mode",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "tested",
    "what": "Lossless structured text form (all 107 dialogues round-trip byte for byte); scene.txt converter",
    "where": [
     "tools/dialoguefx.py"
@@ -833,7 +833,7 @@
    "id": "flag_reference_index",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "verified",
    "what": "Derived global flag index (declare/set/clear/check/listen/engine, dependency classes, levels), findings (undeclared, never set, contradictions, unreachable, duplicates, scope), safe rename preview/apply",
    "where": [
     "tools/flagindex.py",
@@ -848,7 +848,7 @@
    "id": "narrative_conformance",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "tested",
    "what": "Python mirror of cond() held to the engine's own cond() by shared vectors run in node",
    "where": [
     "tools/narrcore.py",
@@ -871,7 +871,7 @@
    "id": "narrative_ai_registry",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "integrated",
    "what": "ai_context/registry/narrative.json: compact flag index + dialogue summaries",
    "where": [
     "tools/narrative_context.py",
@@ -882,7 +882,7 @@
    "id": "quest_runtime",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "verified",
    "what": "Quest lifecycle: stages, parallel/sequential/alternative/optional objectives, latched conditions, event triggers, turn-in, idempotent completion (rewards once), quest-item cleanup/evidence/transfer, designed failure only, repeatable runs, lead gating; saves/checkpoints carry it as flags",
    "where": [
     "engine/shared/questfx.js",
@@ -897,7 +897,7 @@
    "id": "quest_templates",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "verified",
    "what": "13 quest + 3 encounter templates, parameterized, no text/rewards/flags of their own; escort unavailable (no mechanic)",
    "where": [
     "tools/world_templates.json",
@@ -928,7 +928,7 @@
    "id": "campaign_model",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "tested",
    "what": "Derived campaign model: books/acts/routes/hubs/levels/quests/bosses, party and roster changes, appearance, hand-overs, story grants, open decisions; register read when present (PR #16 not merged)",
    "where": [
     "tools/campaignfx.py",
@@ -942,7 +942,7 @@
    "id": "continuity_validation",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "tested",
    "what": "Continuity rules from [C]/[A] sources only (design/adaptation/continuity_rules.json) + mechanical checks; all findings warnings for author review",
    "where": [
     "tools/campaignfx.py continuity"
@@ -955,7 +955,7 @@
    "id": "progression_testing",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "tested",
    "what": "Bounded deterministic progression search: proven reachable / impossible / heuristic / manual items; softlocks, uncompletable or skippable mandatory quests, reward repeats, tick idempotence, never-opening exits, route transitions",
    "where": [
     "tools/campaignfx.py Sim"
@@ -969,7 +969,7 @@
    "id": "ai_narrative_packages",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
+   "status": "verified",
    "what": "Task context packages (dialogue, quest, encounter, hub, campaign), shadows2d.narrative_patch/1 (revision-checked, validated, Studio import as one undo step), handoff manifests",
    "where": [
     "tools/narrative_context.py",
@@ -984,8 +984,8 @@
    "id": "ai_task_router",
    "phase": 6,
    "track": "narrative",
-   "status": "done",
-   "what": "Deterministic task router (./shadows task context): ~5% of the manual context bytes for representative tasks",
+   "status": "tested",
+   "what": "Deterministic task router (./shadows task context): 12 task types incl. exploration; every briefing carries open decisions and approved constraints; 4.4-18% of the manual reading, all < 10 KB (Phase 6D)",
    "where": [
     "tools/task_router.py",
     "tools/task_routes.json"
@@ -993,6 +993,160 @@
    "tests": [
     "tests/campaign/test_campaign.py"
    ]
+  },
+  {
+   "id": "phase6_integration",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "verified",
+   "what": "Phases 6A-6C integrated on current main in dependency order (no conflicts, no duplicate systems or state stores); PR #16 register integrated without the unapproved H1-H3 commit",
+   "where": [
+    "design/infrastructure/phase6d_report.md"
+   ],
+   "tests": [
+    "./shadows test --full"
+   ]
+  },
+  {
+   "id": "studio_hot_reload_race",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "verified",
+   "what": "Hot-reload poll pinned to the level it asked about (spurious preview reload dropped the Director staging overlay: the Phase 6B CI failure); Studio.previewReloading + 'preview' event",
+   "where": [
+    "tools/room_editor/editor.js",
+    "tools/room_editor/modules/cinematics.js"
+   ],
+   "tests": [
+    "tools/room_editor/test_director_e2e.py"
+   ]
+  },
+  {
+   "id": "cross_system_integration_tests",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "verified",
+   "what": "Deterministic cross-system tests A-F (dialogue quest, alternative routes, encounter->event->quest->cinematic->unlock, persistence/reload/checkpoint/switch, campaign, Studio round trip + incremental build)",
+   "where": [
+    "tests/integration/"
+   ],
+   "tests": [
+    "tests/integration/test_phase6_integration.py"
+   ]
+  },
+  {
+   "id": "production_register",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "verified",
+   "what": "Book One production register (PR #16) in the campaign model: 182 units, planning rows never playable, approved boss designs linked, open decisions attached as blockers",
+   "where": [
+    "design/gdd/production/units.csv",
+    "tools/production_report.py",
+    "design/gdd/production/open_decisions.json"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py",
+    "tests/integration/test_phase6_integration.py"
+   ]
+  },
+  {
+   "id": "phase6_ci_coverage",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "integrated",
+   "what": "Studio workflow runs the narrative/quest/campaign suites, the integration tests and the Workbench/Dialogue/Quest/Campaign e2e suites (verified once GitHub Actions passes on the integration PR)",
+   "where": [
+    ".github/workflows/room-editor.yml"
+   ],
+   "tests": []
+  },
+  {
+   "id": "renderer_fog_tooling_fixes",
+   "phase": "6D",
+   "track": "pipeline",
+   "status": "tested",
+   "what": "Room renderer mirrors casts loaded with loadSharedAtlas; fog.load_sprite anchor in native pixels for res>1 atlases",
+   "where": [
+    "tools/roomrender/engine.py",
+    "tools/fog.py"
+   ],
+   "tests": [
+    "tests/render_room/test_render_room.py",
+    "tests/fog/test_fog.py"
+   ]
+  },
+  {
+   "id": "authoring_guide",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "integrated",
+   "what": "Authoring guide (rooms, NPCs, dialogue, expressions, quests, encounters, utilities, cinematics, progression, validation, tests, AI packages) with a noncanonical end-to-end example",
+   "where": [
+    "design/AUTHORING_GUIDE.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "first_hub_register_roles",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "blocked",
+   "what": "Act II hub interleaving, first-hub mandatory quests, blindfold trial: register keeps tbd roles; proposal H1-H3 in PR #16 commit 041380d",
+   "blocked_by": [
+    "hub_interleaving",
+    "first_hub_mandatory_quests",
+    "blindfold_trial"
+   ],
+   "where": [
+    "design/gdd/production/open_decisions.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "level6_lockpick_route",
+   "phase": "6D",
+   "track": "narrative",
+   "status": "blocked",
+   "what": "Level 6 staff_corridor / records_corridor lockpick exits on a Book One route (Book Two utility) vs the author-confirmed Level 6 lockpick tutorial",
+   "blocked_by": [
+    "rose_lockpick_book_one"
+   ],
+   "where": [
+    "content/levels/level6_infiltration/level6_infiltration.level.json"
+   ],
+   "tests": [
+    "./shadows campaign check"
+   ]
+  },
+  {
+   "id": "level3_painted_rooms_approval",
+   "phase": "6D",
+   "track": "pipeline",
+   "status": "blocked",
+   "what": "Level 3 probes: tim_apartment / flyer_lane painted plates without a Haven recipe, tim_apartment lighting; tests kept failing until approval is recorded",
+   "blocked_by": [
+    "author approval record for the painted plates and lighting"
+   ],
+   "where": [
+    "tests/regression/level3.js",
+    "tests/regression/lighting.js"
+   ],
+   "tests": [
+    "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "telepathy_story_gates",
+   "phase": "6D",
+   "track": "characters",
+   "status": "planned",
+   "what": "Per-character telepathy grants (Alex at Fang's Point, Evan on Tulio's ship; GDD §6 G1): engine still gates telepathy on Awakening for both; not reachable in shipped levels yet",
+   "where": [
+    "engine/prototype/index.code.html (useUtility/artOpen)",
+    "content/characters/{evan,alex}.char.json"
+   ],
+   "tests": []
   }
  ]
 }

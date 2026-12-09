@@ -1087,7 +1087,7 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                                                    "`shadows handoff validate` also checks input hashes.",
                                          "handoffs": hs,
                                          "open_engineering": [{"id": i["id"], "phase": i.get("phase"), "status": i["status"], "what": i.get("what")}
-                                                              for i in (tk or {}).get("items", []) if i.get("status") != "done"]})
+                                                              for i in (tk or {}).get("items", []) if i.get("status") not in ("done", "implemented", "integrated", "tested", "verified")]})
 
     # ---- previews (incremental)
     man_path = out / "manifest.json"

@@ -71,6 +71,19 @@ Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks 
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 
+**Author-decision register (Phase 6D, 2026-12-09).** Blockers the tools report and never resolve
+(`design/gdd/production/open_decisions.json`; engineering side in `design/infrastructure/phase6d_report.md`).
+
+| # | Question | Where it bites | Options on file |
+|---|---|---|---|
+| A1 | How the fifteen Act II hubs interleave across the three routes | Register order, barriers, level bands | Proposal H1 (PR #16 commit `041380d`): five tiers, all leads finish hub N before N+1, free order within a tier. Not approved on record |
+| A2 | Which first-hub quests (E1, A1, S1) are mandatory | Register roles `tbd`; gating of later story beats | Proposal H3: only the boss quest (E1.q1, A1.q1, S1.q1) |
+| A3 | The blindfold trial (G9 made it Evan's Part 2 gate) | E1.q1 scope; hub outline integration question | Proposal H2: fold into E1's sparring. Alternatives in the outline: move or keep separate |
+| A4 | Rose's lockpick on Level 6 (`staff_corridor`, `records_corridor` exits) | `level6_infiltration.md` (author-confirmed 2026-11-29: Lockpick tutorial in her first level) conflicts with `book-one-environmental-interactions.md` (approved 2026-12-06: Rose's Lockpick is Book Two onward, report conflicts) | Keep as an approved Level 6 exception · replace with authored scene / key / ordinary route · move Level 6 to Book Two |
+| A5 | Approval of Level 3 painted plates `tim_apartment`, `flyer_lane` and `tim_apartment`'s lighting | Two engine regression probes stay failing until recorded | Approve (record in the level docs; the probes are then updated) · revert to Haven recipes / unlit |
+| A6 | The three Level 3 side quests (`arkham_last_mile`, `arkham_technical_difficulties`, `arkham_forgotten_towers_quest`) are tagged [P] | Quest masters' design tag | Confirm as [A] · keep [P] |
+| A7 | Discovery rewards, counters and placements; local reputation groups | Deferred engine/Studio features | Proposals in `design/rules/book-one-discovery-placement.md`, `design/rules/book-one-dialogue-consequences.md` |
+
 ## Follow-up work the decisions create
 1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.
 2. **D3 Pomni Park:** player-facing strings in `content/levels/level3_arkham_park/` (id unchanged).
