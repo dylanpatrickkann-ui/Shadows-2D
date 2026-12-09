@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.5 — December 9, 2026. Eleven encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.6 — December 9, 2026. Twelve encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -242,8 +242,28 @@ Grounded components are easier to target. Stagger exposes vulnerable internal ma
 
 **Art:** existing Warhawk design, Tick assets, mechanical effects, explosive projectiles and shared construct vulnerability mechanics. Audit flight, landing, takeoff, cannon, claw and Tick-release animations. Recurring elite Warhawks later in the series are a suitable approved design direction; exact placements, flight durations, deployment quantities, arena, numerical balance and checkpoints remain open.
 
+## 12. E4 — Thunderstag
+
+**Status:** Approved, December 9, 2026. **Act:** II, Evan hub 4. **Quest:** The Burden of Strength. **Playable lead:** Evan.
+
+Large native magickal beast whose antlers generate electricity. Territorial animal, not a creature of the Beyond. Encounter feels like a hunt rather than a duel.
+
+### Moves
+
+- **Antler Sweep:** lowers its head and sweeps its antlers sideways; electrical arcs extend the effective reach.
+- **Charging Gore:** paws the ground before a committed forward charge; limited turning once underway.
+- **Lightning Discharge:** raises head, accumulates charge between antlers, then releases a powerful surrounding electrical burst.
+- **Lightning Strike:** delayed lightning at Evan's position; Precognition reveals the intended impact location.
+- **Electrified Trail:** certain charges leave temporary electrified ground patches that dissipate quickly.
+
+### Exhaustion and progression
+
+After powerful electrical abilities, periodic exhaustion creates openings: antlers cease glowing, head lowers, breathing becomes visibly labored. Not invulnerable outside these windows. Single phase with increasing aggression as health decreases, no new attacks or transformations. Readable body language and electrical tells. Recover antlers for Case as a quest objective, unlocking The Night Watch rather than immediate departure; preserve subsequent story prerequisites.
+
+**Art:** dedicated Thunderstag artwork where needed; reuse lightning effects, quadrupedal behavior and terrain hazard systems. Reuse the archetype later as an ordinary high-level wilderness enemy; exact placements, timings, arena, balance and checkpoints remain open.
+
 ## Progress and next encounter
 
-Eleven of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E4 Thunderstag, followed by A4 Mercenary Captain and S4 Gareth. All other encounters retain their current tracker status; no additional approvals are implied.
+Twelve of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A4 Mercenary Captain, followed by S4 Gareth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
