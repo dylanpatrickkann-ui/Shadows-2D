@@ -62,7 +62,20 @@ def main():
             check("12. the campaign graph follows the campaign file's level order", [e["to"] for e in d["graph"]["edges"] if e["kind"] == "order"] == [f"level:{l}" for l in camp["levels"]])
             check("12. level hand-overs come from the levels' own end_level effects", {"from": "level:level2_breakfast", "to": "level:level3_arkham_park", "kind": "handover"} in d["graph"]["edges"])
             check("12. quests hang off their level", {"from": "level:level3_arkham_park", "to": "quest:arkham_last_mile", "kind": "contains"} in d["graph"]["edges"])
-            check("13. without the register, no planning unit is shown as content (and the tab says why)", not d["model"]["units"] and "PR #16" in E("document.querySelector('[data-panel=campaign]').textContent"))
+            # 13. planning records stay distinguishable. With the production register on the branch (integrated in Phase
+            # 6D), its units are listed as planning rows with their indicator; a unit is never a level of the graph and is
+            # shown as built only with a real level id. (Without the register the tab lists no units and says why.)
+            units, levels = d["model"]["units"], set(d["model"]["levels"])
+            tab = E("document.querySelector('[data-panel=campaign]').textContent")
+            if units:
+                later = {u["indicator"] for u in units if str(u["act"]) in ("2", "3", "4", "5")}
+                built = [u["unit_id"] for u in units if u["indicator"] in ("implemented", "playable", "tested") and u.get("level_id") not in levels]
+                level_nodes = {n["id"] for n in d["graph"]["nodes"] if str(n.get("id", "")).startswith("level:")}
+                check("13. register units are listed as planning records, never as content",
+                      later <= {"planned", "briefed", "blocked", "deferred"} and not built and "E1.q1" in tab and " · planned" in tab
+                      and not any(f"level:{u['unit_id']}" in level_nodes for u in units), {"later": sorted(later), "built": built[:5]})
+            else:
+                check("13. without the register, no planning unit is shown as content (and the tab says why)", "PR #16" in tab)
             check("open decisions are listed, none resolved", {x["id"] for x in d["model"]["decisions"]} >= {"hub_interleaving", "first_hub_mandatory_quests", "blindfold_trial"} and all(x["status"] == "open" for x in d["model"]["decisions"]))
             check("continuity findings include the approved renames still open in Level 3", any(f.get("rule") == "pomni_park_name" for f in d["findings"]))
             r = A("return await Studio.campaign.simulate(['level2_breakfast', 'emera_drone_bay'], 3000)")

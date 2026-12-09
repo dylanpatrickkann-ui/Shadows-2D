@@ -469,13 +469,18 @@
    "phase": 3,
    "track": "pipeline",
    "status": "partial",
-   "what": "Validator fixture fixed (art symlinked into the temp copy); render_room failures traced to non-atomic atlas writes (fixed). Remaining failures are content or approved-design changes that need the author: see phase3_report.md",
+   "what": "Pre-existing failures reconciled in Phase 6D: validator fixture and strict validation (6C); room renderer (shared-atlas casts mirrored; boulevard size from the approved crown reveal) and fog (res-aware sprite anchors; hero-mask sampling) fixed; tower lobby lighting asserted as approved. Remaining: two Level 3 probes (tim_apartment / flyer_lane painted plates, tim_apartment lighting) wait for author approval (decisions.md A5)",
    "where": [
     "tests/validator/test_v4_rules.py",
     "tools/build_board_atlas.py"
    ],
-   "tests": [],
-   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting."
+   "tests": [
+    "tests/fog/test_fog.py",
+    "tests/regression/harness.py",
+    "tests/render_room/test_render_room.py"
+   ],
+   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting.",
+   "deferred_because": "Author approval record needed for the Level 3 painted plates and lighting (A5); the probes are kept failing until then."
   },
   {
    "id": "studio_art_review_panel",
