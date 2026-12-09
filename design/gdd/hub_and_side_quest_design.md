@@ -651,3 +651,95 @@ Arrival and required refugee/companion beat → guild briefing opens main invest
 Reuse Calais/Alainne Imperial architecture, S1 refugee NPCs/props, existing undead, glyph FX, rural roads, existing Stalker and white Light FX. Candidate gaps after audit: modest guild interior with compact archive and shared laboratory instruments, refugee quarter state variants, controlled experiment props/effects, catacomb ward nodes and doors, watercourse/contamination visual state, hedge mage and local authority NPCs, abandoned research site, Stalker stretch and manifestation distinction effect if not already supported. No new Stalker sheet by default; reuse existing bestiary creature for watercourse and potential undead encounter.
 
 Acceptance: S1 required map/supplies state honored; main-only route sees rescued refugees, the guild's limited scale, local prejudice and the loss of Elysian research, and receives pursuit evidence; S1 optional reactions conditional and nonblocking; experimental anomaly is deliberate, readable and replayable without lore spoiler; catacomb glyphs use existing semantics, no required optional boss or new power; illness evidence clears mage without forced combat against civilians; no implied shared knowledge of Calais; Stalker is genuine Beyond entity with approved one-phase kit and reliable true-image cue; ordinary attacks sufficient, no Sanity mechanic; protected quest items and unique discovery rewards not duplicated; no optional quest cutoff until confirmation, safe retry and guaranteed main-route budget. Exact missing investigator fate, experiment, ward design, creature IDs, optional catacomb boss, evidence and numerical tuning remain open. No runtime changes, asset audit or tests performed.
+
+## 15. E3 — Third Camp near Hope's Crossing: No Way Back (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layout, connective dialogue, encounter staging and detailed objectives. Existing five quests, roles, revised Somewhere Quiet outcome and Sir Goff contract remain [A]. Sources: [hub outline](mardenne_hub_outline.md) E3, route-wide companion requirements and E3 personal quest adaptation notes; production E3/E3.q1–q5; [boss planning](../book_one_boss_planning.md) §9; [discovery roster](../rules/book-one-discovery-placement.md) disc_013–016. Author review only, not runtime content.
+
+### 15.1 Identity and entry
+
+Complicity, manipulation and human cost of war. Progress Rainoc's mentorship from competence (E1) through responsibility (E2) to shame (E3). Evan's increasing confidence and capability do not make him indifferent to civilians. He questions the operation and experiences real moral discomfort; Rainoc exploits his shame at prior helplessness and fear for Emera and Veraken, persuading him to double down. Do not portray the manipulation as an objectively correct moral argument or move Evan's eventual desertion or child scout scene into E3.
+
+Military camp is comparatively orderly and provisioned. Nearby Hope's Crossing, roads and improvised shelters are crowded by refugees, with shortages, rising prices and rumors of Elysian machines and warlocks. Show prices and shortages through authored dialogue and limited appropriate stock where existing economy supports it; no compulsory hardship surcharge or dynamic economy system. Maintain Evan's independent route state, existing TK, Telepathy and Precognition grants; no combat Sketch, playable companion utility or new power. He remains genuinely affectionate toward Emera and Veraken and increasingly conscious of Alex's absence.
+
+### 15.2 Layout and population [P]
+
+Working labels only; reuse camp, rural Imperial town and road kits. Exact room IDs and geography TBD.
+
+```text
+                   Third Camp / home base
+                 /           |            \
+      Hope's Crossing    Woodland valley    Mountain approach
+             |           /       |    \           |
+       Refugee road   Recon   Shelter  Glen    Confirmed assault
+             |        route                         |
+       Abandoned wagon                          Sir Goff / pass
+```
+
+| Area | Function |
+|---|---|
+| Camp | Rainoc, Case's drone station, Mays's research station, living quarters, rest/checkpoint and provisions under existing rules. |
+| Hope's Crossing | Ordinary shops with limited comforts, refugees, rumors, directions to glen. |
+| Refugee road | Families seeking safety, overloaded wagons, path to abandoned wagon. |
+| Woodland valley | Terrain-interrupted comms, drone escort segments, safe vantage and observation. |
+| Roadside shelter | Abandoned interior, phantom encounter and environmental investigation. |
+| Peaceful glen | Native elementals and quiet nighttime outing; no enemies, hidden threat or reward chest. |
+| Mountain approach / pass | Imperial defensive positions, authored combat progression, final knight arena and revelation of civilian consequences. |
+
+Final assault is isolated behind a commitment warning; visiting ordinary woods, roads or the approach cannot accidentally close region. Nighttime glen scene is authored and does not lock optional exploration.
+
+### 15.3 Character and worldbuilding beats [P]
+
+Rainoc praises Evan's progress and invokes his fear of being useless. Case discusses civilian movements as intelligence, without gratuitous cruelty; his tinkering and ordinary mannerisms evoke Alex. Mays treats refugees' psychological symptoms as valuable evidence. Evan notices the human cost in required arrival and finale beats even if optional quests are skipped.
+
+Veraken is increasingly comfortable with Evan; include a short scene of Evan teaching him to draw or talking about school and a future in Haven. Veraken does not need to admire military life to admire Evan. Emera is exhausted by camping, homesick and perceptive about Evan's attachment to Alex. Preserve her agency and genuine affection, not jealousy or antagonism. The mandatory Somewhere Quiet outing makes Evan's romantic longing apparent without an explicit mutual confession or premature reunion.
+
+Illustrative new camp dialogue, not manuscript quotation:
+> Veraken: Do they really have schools where you just learn how to draw?
+> Evan: Yeah. Well, there's a little more to it than that.
+> Veraken: Sounds better than learning how to fight.
+> Evan: Yeah. It is.
+
+Ordinary art, shared food, humor and thoughts about Alex should remain visible in mandatory progression. No new relationship meter or optional gate to these themes.
+
+### 15.4 Quest roster
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| E3.q1 | No Way Back / Rainoc | Mandatory regional finale | Rainoc after q4 |
+| E3.q2 | Eyes in the Sky / Case | Optional | Case at equipment station |
+| E3.q3 | Residual Effects / Mays | Optional | Mays at research station |
+| E3.q4 | Somewhere Quiet | Mandatory personal prerequisite | Emera at living quarters |
+| E3.q5 | The Things We Carry | Optional | Refugee family by road |
+
+**E3.q4 — Somewhere Quiet.** Emera expresses exhaustion and homesickness → Evan visits Hope's Crossing for blankets, clean clothes and small comforts → hears about a nearby glen of peaceful native elementals → invites Emera there at night → they enjoy its beauty → Evan makes a half-hearted romantic advance → Emera gently declines, saying that part of their relationship is over and recognizing that he is already with someone else → Evan is confused → share evening peacefully. This is the approved changed adaptation of Ch13 Panorama pp.103–104, not the original frustrated separation. Do not import the original argument, make Emera resent Alex, force Evan to confess or treat her as a romance reward. No attack, hidden corruption, boss, optional trust choice, collectible or forced combat. Provide guaranteed authored acquisition of comfort items without player wealth gate; no new economy loophole. Ordinary native elemental ambience, quiet music and restrained camera. Completion after conversation unlocks q1. disc_016 is the character moment itself, not extra loot.
+
+**E3.q2 — Eyes in the Sky.** Case assigns escort of reconnaissance drone through valley where terrain disrupts communications → accompany it between authored signal/vantage points → protect it from hostile creatures → view surveillance feeds of Imperial soldiers, refugee caravans and settlements → reach safe return/report. Proposed implementation: drone travels short scripted segments and pauses at fixed checkpoints rather than requiring elaborate dynamic navigation. At pauses, allow ordinary combat and protected progress; safe checkpoint retry if disabled, no permanent quest failure or optional mandatory power. Exact drone behavior/HP, waypoint count and supported escort mechanics TBD; if engine lacks moving escort, use authored stationary protection encounters at successive signal stations. Case reads the observations tactically, while Evan notices families and wagons. Do not reveal exact future enemy locations or cross-route events. disc_013 provides map/valley route and observed refugee-movement lore, not omniscient intelligence. Reward compatible XP/resources under economy, no permanent drone companion.
+
+**E3.q3 — Residual Effects.** Mays asks Evan to investigate abandoned shelter associated with psychological symptoms after Mist exposure → examine damaged furnishings, travelers' messages and evidence of disturbed perception → encounter subjective distortions and phantom entities → drive them off and return observations. Preserve established E1 phantom contract: Sanity-only attacks where designated, no automatic conversion into HP damage, no new Sanity failure rule without existing system verification. Proposed staging: familiar space seems subtly different upon return, fragmentary messages and unsettling whispers; distinguish authored audiovisual effects from physical map changes, readable encounter tells and safe retry. No premise that all refugees become violent or that mental illness is equivalent to monstrosity. Mays is delighted by findings and Evan's sensitivity, Evan disturbed. No premature revelation of military Mist responsibility, Gate or Beyond truth. disc_015 concealed compartment yields Artist's Pendant ×1 (draft, level eligibility applies); no phantom loot rolls or duplicate reward. Exact messages, phantom behavior and depletion handling TBD; use approved existing horror/reveal mechanics and resolve open E1 Sanity contract consistently before implementation.
+
+**E3.q5 — The Things We Carry.** Refugee family explains that they fled an attack and abandoned wagon → Evan volunteers → follows road to wagon → avoids or defeats nearby hostile creatures using existing encounters → retrieves protected family possessions such as toys, letters and keepsakes → returns them. Focus on what matters to people, not inventory resale. Keep belongings protected, non-sellable, nonconsumable and guaranteed obtainable; no forced payment to family or player theft branch. Optional disc_014 is separate abandoned supply cache (Healing draught ×1, Silver Trinket ×1), not taking the family's belongings. Family gratitude and ordinary dialogue contrast with military discussion of refugee movements as logistics. Choose recurring civilian details or faces without requiring previous optional quests. No added boss or escort challenge. Exact family possessions and encounter selection TBD.
+
+**E3.q1 — No Way Back.** Unlock after q4 completes. Rainoc frames seizure of mountain pass as necessary disruption of reinforcements and supplies; downplays civilian evacuation function. Explicit point-of-no-return warning before commitment → fight through ordinary Imperial defenders → confront Sir Goff, professional knight in enchanted armor → defeat him and secure pass → reveal that hundreds of refugees are now trapped → Evan challenges Rainoc → required aftermath of manipulation before departure. Proposed visual aftermath: from safe overlook/secured road, show civilian wagon queues and people unable to proceed; scale with grouped silhouettes/props, not hundreds of simulated agents. Do not portray Goff as gratuitously cruel or make refugee harm a player-chosen reward. Exact Goff fate remains open; no mandatory execution assumption. Preserve Evan's objections and Rainoc's invocation of shame and protection of Emera/Veraken; Evan doubles down on becoming a better soldier, not immediate desertion. Illustrative new dialogue only:
+> Evan: You said we were stopping reinforcements. Those are families down there.
+> Rainoc: And what happens to your family if you let the Empire dictate where we can go?
+> Evan: That doesn't make this right.
+> Rainoc: Then become good enough that you never have to stand helpless and watch someone you love die again.
+
+Do not present Rainoc's argument as resolving the moral contradiction. No player choice reverses the required pass seizure or canonical aftermath. No child scout scene in this hub.
+
+Approved Sir Goff kit: one phase; Heavy Sword Slash, Advancing Combination, Enchanted Charge, Magickal Ground Slam, Armored Guard. Armor reduces damage and weakens temporarily when staggered; flanking more efficient, normal attacks remain viable. Precognition assists anticipation and movement; no compulsory armor-breaking puzzle, optional Art, new phases, summons or reinforcements. Reuse shared sword and armor FX where practical, distinctive Goff artwork as needed. Exact stats, arena, fate and timings TBD. Core progression, appropriate XP and gear/supplies per existing budget, not celebratory refugee-harm rewards.
+
+### 15.5 Progression and exit
+
+Arrival and refugee/camp contrast → mandatory companion beats and q4 opens, optional exploration available → q4 village errands and nighttime glen scene → Rainoc unlocks q1 → finish any remaining optional quests → explicit assault commitment → Imperial defenders and Sir Goff → reveal trapped refugees and required confrontation with Rainoc → E4. Preserve q4 prerequisite and regional closure only after required aftermath; optional quests cannot be accidentally cut off. Main-only route is funded and sees essential relationship and moral beats. No optional quest, boss or random loot required. Cross-route interleaving remains unresolved.
+
+### 15.6 Art, production and acceptance
+
+Reuse previous military camp, village, forest, refugee and Imperial combat assets. Candidate gaps after audit: crowded roadside/evacuation props, abandoned wagon and protected keepsakes, blanket/clothing bundle, drone escort/observation presentation, abandoned shelter and phantom overlays, peaceful glen nighttime plate and native elemental ambience, Evan/Emera quiet outing poses, mountain pass and guard positions, Sir Goff distinctive armor and enchanted FX. No actual art generation or audit.
+
+Acceptance: q1 cannot open before q4 conversation; q4 affordability guaranteed and no hostility in glen; mandatory path preserves gentle rejection and implicit Alex recognition; drawing remains ordinary, no new power; q2 retryable and does not strand required content; q3 preserves Sanity-only phantom rules and readable encounter/retry contract; q5 family belongings protected separately from optional treasure; q1 approved armor mechanics with no optional power gate; visible civilian consequence and mandatory Rainoc manipulation, no early scout/desertion or new Goff fate; optional completion and reward claims persist; no cross-route state leakage. Exact drone implementation, phantom depletion behavior, Goff fate, dialogue, room counts and balance remain for individual production briefs. No runtime changes or tests.
+
+### 15.7 Next production pass (workflow note)
+
+After the 15 detailed regional designs are approved, convert each hub and each quest into individual production briefs against the existing unit IDs and brief template. Specify entry/exit flags, room-by-room layout (bounds, depth lanes, exits and interactables), NPC placement and state, complete dialogue/cinematic scripts with manuscript fidelity checks, encounter compositions and behavior, puzzle and retry rules, actual catalog reward quantities and merchant stock, art/audio coverage and missing requests, accessibility and acceptance tests. Reuse shared systems and asset kits rather than inventing mechanics per quest. Review dependencies and unresolved cross-route interleaving before committing campaign order; Claude integrates registry/content, tuning, validation and generated context. These are next-phase deliverables, not represented as finished by the current regional planning pass.
