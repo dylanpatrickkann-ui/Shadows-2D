@@ -86,7 +86,10 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 ## Bestiary checkpoint (2026-12-08)
 
 - Mechanical soldier (`haven_mech_soldier`): B-D02 roster approval retained; combat deferred to Book Two. Preserve existing art and approved noncombat appearances; no Book One combat requirement.
-- Approved behavior review: 155 original catalog entries across 20 families; see [behavior checkpoint](../bestiary/BEHAVIOR_REVIEW_2026-12-08.md). Five original families remain (23 entries).
+- Completed behavior review: all 25 families, 180 catalog entries (178 original plus Flayed Hound and Emissary); see [behavior specification](../bestiary/BEHAVIOR_REVIEW_2026-12-08.md).
 - Devour works on undead, including spectral undead. Approved family rules and reanimation interaction documented in checkpoint.
-- Add Flayed Hound (vaguely dog-like exposed-muscle manifestation); roster now 179. Detailed attacks and Alex affinity remain proposals.
+- Add Flayed Hound (vaguely dog-like exposed-muscle manifestation); roster addition approved. Detailed attacks and Alex affinity remain proposals.
 - Whisperer dialogue targets current protagonist (Evan: paint the world better; Alex: Failure. Waste. Addict.). Atmospheric Watchers explicitly approved. Expanded voice pools/selection logic pending.
+- Emissary: rare Star Spawn-inspired Lovecraftian miniboss; detailed appearance and attacks pending approval.
+- Alex's wolves: summoning consumes Sanity; wolf death deals Sanity damage. Numeric costs and dismissal/resummoning semantics TBD. Existing mapping D04 confirms Book Two debut, Elite wolves post-LaCoeur.
+- All environmental hazard behavior reviewed and approved. No new placement or engine changes implied.
