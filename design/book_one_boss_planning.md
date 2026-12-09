@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.12 — December 9, 2026. Eighteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.13 — December 9, 2026. Nineteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -524,8 +524,34 @@ Preserve manuscript sequence and dialogue. In the initial crisis, Evan's Precogn
 
 **Art:** dedicated serpent creature artwork; reuse corrosive effects, grasping limbs, shadow/Sketch effects and protection mechanics elsewhere. Serpent archetype may recur as a powerful Beyond enemy later in the series. Exact arena, tutorial inputs, HP floor or trigger handling if the threshold is reached early, prop/acid placement, numerical balance, reward and checkpoints remain open. Ensure no legal build can softlock the mandatory tutorials.
 
+## 19. B03 / K12 — Rainoc: A Gallery of Mirrors
+
+**Status:** Approved, December 9, 2026. **Act:** III, Kantsville siege. **Playable lead:** Evan. **Reference:** [Kantsville adaptation, section 18.3](adaptation/chapters/act3_kantsville.md). **Resolution:** scripted defeat and Yarth intervention, not a conventional victory.
+
+Rainoc confronts his former pupil after Evan's betrayal of the ritual. Familiar training attacks return with much greater speed, precision and aggression. Rainoc uses his physical swords, not conjured blades.
+
+### Moves
+
+- **Sword Combination:** fast physical sword strikes with shorter windups and variable timing.
+- **Telekinetic Knife:** launches physical knives, dealing substantial damage and stagger; deliberate callback to training pebbles.
+- **Precognitive Counter:** anticipates committed attacks, evades and retaliates; repeated approaches are dangerous.
+- **Revised Prediction:** changes an intended attack in response to Evan's predicted reaction, visibly revising the precognitive image.
+- **Telekinetic Assault:** throws environmental objects, potentially interrupting Sketch creation.
+
+### A Gallery of Mirrors
+
+Both combatants anticipate the other's intended actions. Rainoc initially revises a prediction once, then can revise it multiple times as the encounter progresses. Telegraph revisions readably; do not make counterplay impossible. Evan can use story-available Sketch barriers and barbed whips, and land hits, but cannot achieve a conventional victory.
+
+Present objective as **survive Rainoc**. Approved endpoint: survive three minutes (180 seconds) OR successfully defend against a predetermined number of major attack sequences. Exact exchange count, what constitutes successful defense, timing, UI, and transition safeguards remain open. Ordinary player death triggers retry rather than automatically advancing the story. No HP depletion victory or alternative narrative outcome.
+
+### Scripted ending
+
+Preserve manuscript dialogue and order, including Rainoc's offer to let Emera and Veraken leave, the barbed wall and whip confrontation, and his cruel remark: "We'd all have been better off if you'd sliced your wrist just a bit deeper." Rainoc draws his second physical sword; Evan loses the confrontation in an authored sequence. Yarth's shadow crows intervene, and Yarth appears on the rooftop, directing Evan toward Alex at the Honeyed Ham. Preserve source dialogue and reveal gates; do not replace the cinematic with an ordinary boss death or imply Evan defeated Rainoc.
+
+**Art/engineering:** reuse Rainoc's training sword animations where suitable, physical knives/swords, Telekinesis and Evan's available Sketch assets. Additional faster attacks, second-sword poses and crow cinematic may need art review. Recursive Precognition is a reusable system for later encounters, with encounter-specific authored limits. Exact arena, attack timings, stats, defense count and checkpoints remain open.
+
 ## Progress and next encounter
 
-Eighteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: K12 Rainoc, followed by K14 Honeyed Ham horror. All other encounters retain their current tracker status; no additional approvals are implied.
+Nineteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: K14 Honeyed Ham horror, followed by Act V encounters (Rainoc, Case, Mays, Alex, Yarth). All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
