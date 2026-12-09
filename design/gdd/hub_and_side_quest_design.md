@@ -118,11 +118,12 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | Date | Unit / topic | Decision | Status |
 |---|---|---|---|
 | 2026-12-09 | Workspace | Created design sheets and first-pass layout candidates | [P] layout candidates pending review |
+| 2026-12-09 | E1 | Author approved detailed First Camp proposal, including q2–q5 optional and blindfold drill within training | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
 
-**Status [P]** for all new layouts, connective dialogue, objectives and progression details below. **[A]** existing quest premises and Rainoc boss contract remain unchanged. Sources: hub outline E1 and route-wide requirements; production units E1/E1.q1–q5; [boss planning](../book_one_boss_planning.md) §3; [discovery roster](../rules/book-one-discovery-placement.md). This is an author-review pass, not approved level briefs.
+**Status [A 2026-12-09]:** author approved the E1 design pass in chat ("Approved. Next"). Layout, quest flows, companion beats, q2–q5 optional recommendation and blindfold exercise within Rainoc's training are approved design direction. Exact numerical tuning, q4 endpoint details, q5 failure/retry contract, departure UI and cross-route interleaving remain open as identified below. **[A]** existing quest premises and Rainoc boss contract remain unchanged. Sources: hub outline E1 and route-wide requirements; production units E1/E1.q1–q5; [boss planning](../book_one_boss_planning.md) §3; [discovery roster](../rules/book-one-discovery-placement.md). This is an author-review pass, not approved level briefs.
 
 ### 9.1 Identity and entry
 
@@ -211,7 +212,7 @@ Audit existing assets before requesting new work. Reuse forest and ruined-city k
 
 ### 9.7 Author decisions / acceptance tests
 
-- Decide q2–q5 mandatory/optional and exact blindfold placement (existing open decisions). Choose exact q4 endpoint and q5 Sanity failure/retry handling. Resolve region-close UI and campaign interleaving separately.
+- Author approved q2–q5 optional and folding the blindfold exercise into E1.q1 as training, not a second boss. Reconcile E1's portion of the first-hub mandatory decision and the blindfold decision into production records; A1/S1 remain separately open. Choose exact q4 endpoint and q5 Sanity failure/retry handling. Resolve region-close UI and campaign interleaving separately.
 - Verify all five quests are reachable under their approved entry states, repeatable only until completion, and deliver their unique rewards once. No loss of protected drone/ashes through death, respawn or inventory interaction.
 - Verify arrival and mandatory exit path establish Veraken's growing trust, Evan's longing for Alex, and Rainoc's mentorship even with every optional quest skipped.
 - Verify Rainoc duel remains nonlethal with approved move set; no premature ability grants, reveal, or scripted ally utility requirements.
@@ -220,4 +221,88 @@ Audit existing assets before requesting new work. Reuse forest and ruined-city k
 - Verify q5 affects Sanity only, has a readable and retryable resolution, and does not disclose perpetrators. Until design of failure behavior is approved, mark implementation blocked rather than inventing a mechanic.
 - Test touch/controller navigation, readable depth lanes, checkpoint return, completed-quest persistence, safe retry and final departure warning when implemented.
 
-Once approved, split into E1 and E1.q1–q5 production briefs with registered unit IDs; Claude integrates and validates. No runtime changes in this pass.
+Approved; split into E1 and E1.q1–q5 production briefs when ready with registered unit IDs; Claude integrates and validates. No runtime changes in this pass.
+
+## 10. A1 — Alainne: A Stranger in a Strange Land (detailed proposal, 2026-12-09)
+
+**Status [P]** for new room layout, discovery placement, connective dialogue, and quest flows; existing premises and bandit encounter are [A]. Sources: hub outline A1 and route-wide companion requirements; production register A1/A1.q1–q6; [boss planning](../book_one_boss_planning.md) §4; [discovery roster](../rules/book-one-discovery-placement.md) disc_025–028; [economy rules](../rules/book-one-economy-progression.md); [environmental interactions](../rules/book-one-environmental-interactions.md). This is for author review, not runtime content.
+
+### 10.1 Identity and entry
+
+Survival, culture shock and the beginning of transformation. Contrast Evan's sense of belonging at First Camp with Alex being an Elysian city kid in unfamiliar Imperial countryside. He tries to act like a confident hostage taker while relying on Rose to explain almost everything. The village is ordinary and relatively peaceful, not universally hostile: people work, gossip, shop, play and tend livestock. Open hostility to conspicuous magick is local and contextual, not a global reputation system.
+
+Alex senses Evan's general direction, not an exact quest-marker location. Rose is injured and remains a nonplayable companion; she has not yet received the pistol back (Calais Refuge cinematic). Preserve captivity and her agency rather than retroactively making them equal partners. Alex has TK, Telepathy, skate movement and Shadow Step as already unlocked; Devour is NOT available until A1.q1's scripted bandit awakening; no Time Stop, summoned wolves or playable Rose Lockpick. Temporary ordinary wolf allies are distinct from later summoned pack entities and use only approved behavior.
+
+### 10.2 Regional layout [P]
+
+Working labels, not room IDs or precise geography. Combine areas where useful.
+
+```text
+                Inn (common room / private room)
+                              |
+                       Village square
+                     /        |       \
+                 Farm     Outskirts    Smithy / market
+                              |
+                       Woodland fork
+                     /        |        \
+               Hunting      Ore cart    Cave
+               grounds      path        / kindred
+
+       Outskirts -- confirmed departure road -- bandit ambush -- Calais
+```
+
+- Inn is the major rest/checkpoint and companion base; common room has ordinary food, drink, gossip and travelers. Rose remains in private room during excursions, unless a specific scripted beat requires her.
+- Square supports woman seeking locket, traveler, merchant and village life. Smithy is a fixed merchant/job contact if supported; exact stock TBD. Farm has equipment moving stations and understandable worker sightlines.
+- Woodland fork leads to wildlife, ore cart and cave. Nearby ordinary wolf allies are not guaranteed combat summons.
+- Departure road is the authored bandit story route, distinct from optional woodland paths. Rose travels with Alex here. Confirm departure and warn of inaccessible content before committing; optional quests need not be completed first. See proposed gate below.
+
+### 10.3 Population and mandatory companion beats [P]
+
+Rose explains Imperial currency, inn customs, food and appropriate public conduct. She is visibly injured, annoyed at captivity and perceptive about Alex's fear. Alex asks about food and lodging prices, awkwardly checks whether she needs anything, and mentions Evan more often than he realizes. Show Alex's recurring drinking problem without forced alcohol purchase, new mechanics or making every exchange about drinking. Mandatory intro and departure dialogue carry the growing relationship and Alex's concern for Evan even if optional quests are skipped. The inn can show him looking for a drink or nursing a bottle in a short authored beat; maintain existing alcohol rules. No early romantic confession; Rose can already recognize that Evan matters a great deal. Preserve Calais's later full Refuge scene.
+
+Sample new connective dialogue (not manuscript quotation):
+> Alex: Yo, how much is that in real money?  
+> Rose: That is real money.  
+> Alex: Yeah, no, I know. But, like, how much?
+
+Optional ordinary interaction: Alex sees a farmer repairing equipment and remarks that Evan would have figured it out already, or remembers Evan sketching while he skated. Rose can ask about him; Alex deflects. At the roadside view disc_028, Rose gives practical local advice. No romance meter, new quest or automatic forgiveness.
+
+### 10.4 Quest roster
+
+| ID | Approved premise | Register role | Proposed discovery |
+|---|---|---|---|
+| A1.q1 | Gathering supplies; bandit encounter and Devour awakening | Mandatory regional boss | Rose / inn, main objective |
+| A1.q2 | A Hunter's Instinct; Yarth, wildlife and ordinary wolf allies | TBD | Yarth on entering woods |
+| A1.q3 | Missing locket; thief returns it if allowed to flee | TBD | Woman in square |
+| A1.q4 | More Ore; recover lost shipment after beast attack | TBD | Blacksmith |
+| A1.q5 | A “Hard Day's Work”; farm labor and discreet TK | TBD | Farmer |
+| A1.q6 | Something in the Dark; docile kindred creature and cache | TBD | Yarth near cave branch |
+
+Recommend q2–q6 optional (pending author approval), with no optional quest necessary to finance required travel. Keep the existing names.
+
+**A1.q1 — Gathering supplies.** Rose explains they need money for food and the next lodging. Track the agreed provisions/travel objective without counting the same gold or goods twice. Multiple routes: jobs, ordinary hunting and trade where available, recoverable valuables; no required hunting grind. Economy doc permits a provisional 30-crown travel/provisions target if a purchase target is used, subject to actual balance. Use guaranteed fixed bandit cache/provisions on the departure route to cover any main-only shortfall (proposal); do not gate entry to that encounter on money earned from optional quests. Before departure, make clear any balance needed and the availability of the guaranteed mandatory-route provision resolution without spoiling the ambush. Show warnings before region closure. If user prefers a hard predeparture purchase requirement, provide a guaranteed main-quest funding route, not mandatory side quests by implication.
+
+Bandit ambush: preserve approved manuscript opening, seven minds, protection of Rose, failed negotiation, threat, humiliation, red star, and scripted first Devour on Brigand leader BEFORE free combat. Then three Bandits, two Highwaymen and one Poacher remain. Yarth warns but does not coach the awakening. No extra phase or unique boss AI; guarantee valid first target and safe scripted recovery. Preserve aftermath and intrusive memories with Rose grounding him. Do not present this like triumphant loot farming; if the fixed travel cache is used, separate practical recovery from emotional aftermath, e.g. Rose identifies abandoned supplies during a later brief transition. No final script until checked against manuscript. No pistol return here. Continue to Calais without undoing the aftermath. Checkpoint before encounter, quest/grant once across retries and saves.
+
+**A1.q2 — A Hunter's Instinct.** Yarth suggests hunting; Alex admits he has never hunted. Preserve approved line “Just trust-feel, little wolf.” Follow readable tracks or disturbed foliage to a wildlife clearing; use existing combat/hunting interactions rather than a new tracking system. Return to merchant or review acquired meat/pelts for quest completion. Wolves may be temporary natural allies via approved mechanics, not required kills or summons. Respect actual Raw Meat eligibility and consumption rules; if before the dietary story gate, do not grant early ability to consume it. Selling/ordinary hunting loot subject to merchant eligibility; no guaranteed income from RNG. disc_027 is normal hunting loot, not an extra reward. Reward purpose: survival resources and teaching predatory perception; no new powers.
+
+**A1.q3 — Missing locket.** Woman reports stolen locket and offers reward. Ask travelers or innkeeper, notice a mundane clue (a traveler with a matching description or observed concealment), identify suspect in square/inn area. Optional Telepathy can provide an alternative clue but follows existing one-time minigame and failed-conversation behavior; ordinary evidence must still allow resolution, even if the suspect refuses conversation after failure (use another NPC or a separately authored confrontation interaction subject to approved utility rules). On confrontation, thief agrees to return locket if allowed to leave. Preserve this bargain; no required fighting or invented punishment choice. Return protected locket to woman and collect fixed compensation. Use a story-state departure rather than a real-time irreversible timer; exact time limit mechanics, if any, not approved. This is separate from Remereux's golden locket incident on Evan's route.
+
+**A1.q4 — More Ore.** Blacksmith explains shipment missing → follow mine road → locate overturned ore cart and slain driver → confront minor magickal beast → recover protected shipment → return for payment. Mine itself need not be an additional dungeon. Reuse bestiary and standard combat; exact beast TBD, no added boss. Recoverable ore is quest cargo, not generic inventory subject to loss or sale. Optional hunter pack disc_026 yields Animal Hide ×2, Bandages ×2 per draft roster, separate from cargo. The smith reacts to driver's death; avoid presenting it solely as comedy.
+
+**A1.q5 — A “Hard Day's Work”.** Farmer assigns equipment moving work. Alex is physically unimpressive and dislikes lifting. Proposed lightweight timing/visibility puzzle: a few authored movable props between barn and marked storage spots; workers turn away during ordinary routines. TK can move tagged props when unobserved. Allow ordinary manual interaction as slower fallback; this is not an unrestricted physics system. If spotted, workers object and reset the current task or demand Alex finish normally (proposal); no forced mob combat, permanent lockout or global notoriety. Exact tasks and detection support TBD; if unavailable, use scripted windows rather than invent a stealth simulation. Fixed payment once. Comic relief: Alex insists the work was exhausting despite barely touching anything.
+
+**A1.q6 — Something in the Dark.** Yarth senses a presence → explore a short cave with abandoned belongings and signs of prior visitors → encounter an initially frightening minor supernatural creature → observe its stillness and approach without attacking → it recognizes Alex as kindred and retreats → recover abandoned cache. Preserve approved line “You needn't be afraid of everything that frightens them, little wolf.” No required kill, premature outer-god truth or explicit species assignment. Recommend nonhostile encounter state and readable prompts; if attacked, creature withdraws or the encounter resets (proposal), not extra loot or XP for harming it. Exact creature design, responsiveness and reset contract TBD. disc_025 is the sole draft end cache (No Brakes ×1, Gold Trinket ×1, subject to eligibility/balance); no duplicate boss reward. Emphasize that Yarth appears genuinely useful, and Alex feels oddly safe around something ordinary people fear.
+
+### 10.5 Progression and exit
+
+Arrival/inn and required Rose dialogue → gathering objective opens → free village/woods exploration and optional jobs → confirm departure with warning → travel with Rose → scripted Devour awakening and mandatory bandit fight → faithful emotional aftermath → resolve any outstanding provisions via guaranteed main-route supplies/cache → Calais Refuge opening. Do not permit return to Alainne after the story finale unless explicitly approved. Optional quests remain completable before departure, even if player already meets travel goal. No forced alcohol or optional power to proceed. Exact cash target, cache narrative placement, expiration UI and interleaving remain open.
+
+### 10.6 Art and dependencies
+
+Reuse village, inn, forest, farm, common bandit and magickal beast kits where present; audit before requesting art. Candidate gaps: ordinary village street and market props, inn common/private room, smithy and ore cart, farmhouse equipment/worker props, huntable wildlife, cave and docile creature, protected supply container. Character animation candidates: Alex awkwardly moving equipment, discreet TK, Rose injured resting, inn banter, Yarth voice/perception presentation, approved Devour awakening and aftermath. No new monster roster, art files, stats, shop inventory, scripts or engine implementation in this pass.
+
+Acceptance: mandatory route works with zero optional completions and no favorable random loot; money cannot softlock departure; Telepathy failure still permits locket resolution; spotted TK has safe retry/manual fallback; ordinary wolves never masquerade as summoned pack; no early Devour, Time Stop, pistol return or playable Rose; docile creature need not be harmed; companion and alcohol/longing beats remain on mandatory path; no repeated claims, duplicate discovery rewards or cross-route inventory/knowledge. Validate actual hunting and Raw Meat gate, visibility puzzle support, checkpoint and main-only funding before implementation.
+
+Author decisions requested: optional status of q2–q6; proposed departure-first ambush / guaranteed supply shortfall resolution versus hard predeparture purchase target; exact animal/beast/creature identity and worker reaction implementation can be handled in later briefs. No approval of S1 or campaign interleaving implied.
