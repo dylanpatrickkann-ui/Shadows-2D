@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.10 — December 9, 2026. Sixteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.11 — December 9, 2026. Seventeen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -476,8 +476,34 @@ Upon defeating the Captain, the ward collapses and the acolyte flees. Alex may s
 
 **Art:** reuse Imperial infantry, Chainer, shield, sword, conventional enchantment and Chain effects. No dedicated boss artwork, transformations or reinforcements. Exact arena geometry, props, timings, stats, dialogue, checkpoints and ally-cue implementation remain open.
 
+## 17. S5 — Hollow Choir
+
+**Status:** Approved, December 9, 2026. **Act:** II, Sophetia hub 5, near Captain Monte's encampment. **Quest:** An Echo of Couronne. **Playable lead:** Sophetia.
+
+A genuine Beyond entity resembling a supernatural phenomenon rather than an individual organism: floating pale human faces and disembodied limbs suspended in shifting darkness. Overlapping voices alternate between independent speech and unison. No obvious central consciousness or recognizable anatomy.
+
+### Moves
+
+- **Discordant Cry:** several faces open their mouths simultaneously and release a visible wave of distorted air and shadow; evade or use Warding.
+- **Grasping Hands:** arms emerge from the ground and attempt to seize and briefly immobilize Sophetia. Shadows and emerging fingertips telegraph locations.
+- **Choral Barrage:** individual faces release shadow projectiles in succession, with irregular but readable timing.
+- **Displaced Manifestation:** separates into smaller congregations of faces and limbs, only one containing the actual physical manifestation; a consistent visual cue identifies the real target.
+- **Spatial Distortion:** temporarily stretches and bends the appearance of surrounding scenery; actual collision boundaries and controls remain unchanged.
+
+### Revelation through Light
+
+White Light temporarily forces the scattered faces and limbs into a coherent physical manifestation, exposing a central mass of shadow particularly vulnerable to damage. Ordinary attacks still damage the genuine manifestation; Light provides an advantage, not a mandatory optional Art. One phase alternating between coherent and dispersed states. No control reversal, new Sanity meter for Sophetia, or deceptive collision geometry. Provide visual as well as audio indicators.
+
+Defeat the entity and study the fracture, then preserve the mandatory Twenty Thousand map-table scene and departure for Kantsville.
+
+### Audio and dialogue
+
+Overlapping whispers and independent facial movement convey the horror. Sample fragments for further review: "We were here." / "There was a door." / "Open. Closed. Open. Closed." / "Where does the flesh end?" Sophetia cannot determine whether these are the entity's thoughts or echoes of people exposed to the Beyond. Exact final dialogue remains open.
+
+**Art:** modular floating faces, grasping arms, shadow masses and reusable distortion effects rather than a conventional full-body animation sheet. Components may recur in ordinary Beyond encounters, environmental anomalies and hallucinations later in the series. Exact cues, timings, arena, stats, reward and checkpoints remain open.
+
 ## Progress and next encounter
 
-Sixteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S5 Hollow Choir, followed by Act III convergence encounters. All other encounters retain their current tracker status; no additional approvals are implied.
+Seventeen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: B07 / K10 four-armed serpentine abomination, followed by K12 Rainoc and K14 Honeyed Ham horror. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
