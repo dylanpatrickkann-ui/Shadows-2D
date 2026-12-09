@@ -65,7 +65,7 @@ Evan is introduced to the military warlocks and receives his first training from
 4. **Ruins of Couronne.** Return to the Mist-twisted city. Most Beyond entities have departed, but looters and criminals pick through the remains.
 5. **The Conjuration Site.** Find the abandoned temple where the warlocks summoned the Mist. Evan takes Sanity damage and begins hearing voices. On attempting to leave, several phantom Beyond entities confront him; they do not inflict physical damage, but drain Sanity until driven off.
 
-Regional boss: Rainoc (sparring). Exact trial mechanics, level, rewards, and point of departure TBD.
+Regional boss: Rainoc (sparring). [A 2026-12-09] E1.q1 mandatory, q2–q5 optional. Fold the blindfold exercise into E1.q1 as training, not a separate boss. Exact trial mechanics, level, rewards, and point of departure TBD. See [detailed hub design](hub_and_side_quest_design.md) §9.
 
 ### E2 — Second Camp (near Ostet) [A 2026-12-07]
 Evan has Precognition. Rainoc increasingly trusts him and offers ways to use his powers in service to Elysium. Nationalism alone does not persuade Evan; Rainoc's appeal to protecting Emera and Veraken does. The military camp is the hub, with Ostet, woodland and dungeons accessible nearby.
@@ -124,7 +124,7 @@ First inn after taking Rose hostage and heading to the Empire. Alex is completel
 
 6. **Something in the Dark — Yarth (author approved).** Yarth senses something interesting inside a nearby cave. A minor supernatural creature has made its home there, but becomes strangely docile in Alex's presence. Yarth encourages Alex to approach rather than attack it. The creature recognizes Alex as kindred and eventually retreats, allowing him to recover valuables left behind by previous adventurers. Yarth: “You needn't be afraid of everything that frightens them, little wolf.” Gameplay: optional dungeon exploration, supernatural encounter and environmental storytelling. Narrative purpose: introduce Alex's affinity with creatures ordinary humans fear, while Yarth appears to be helping him survive. Creature identity, cave layout and exact reward remain TBD; no mandatory kill or premature lore revelation.
 
-Regional boss: bandit encounter (Devour story grant); exact trigger relative to the supply target and departure TBD.
+Regional boss: bandit encounter (Devour story grant). [A 2026-12-09] A1.q1 mandatory, q2–q6 optional; confirm departure before ambush, with guaranteed mandatory-route provisions covering any shortfall. Exact cost, cache placement and departure UI TBD. See [detailed hub design](hub_and_side_quest_design.md) §10.
 ### A2 — Calais [A 2026-12-07]
 Open with a full faithful cinematic of Ch12 Refuge (see scene notes below). Horrified by Devour, Alex drinks himself into oblivion, gives Rose the pistol, and falls asleep. Devour and Shadow Step are already available; Rose is an injured ally, not a playable lead. Yarth encourages Alex to use what frightens him.
 
@@ -191,11 +191,11 @@ After Couronne and the Mist, Sophetia and her allies defend a refugee encampment
 
 1. **Scavengers — mandatory.** Return to ruined Couronne for supplies. Looters and bandits are picking through it. At the end, Sophetia encounters a remaining Mist entity as a boss.
 2. **Illness of the Mind and Soul.** A Chainer acolyte who lost his mentor ministers to survivors with bodily and mental injuries. His master's Chain was dropped in Couronne. He believes recovering and using it can greatly reduce the suffering of the mad.
-3. **The Leylines.** The ritual took place on a leyline; future Mist conjurations may use such locations. The Church tracks them. Retrieve the map from the ruined local Witch Hunter's annex; boss encounter with an insane Witch Hunter.
+3. **The Leylines — mandatory prerequisite (approved 2026-12-09).** The ritual took place on a leyline; future Mist conjurations may use such locations. The Church tracks them. Retrieve the map from the ruined local Witch Hunter's annex; boss encounter with an insane Witch Hunter.
 4. **Forearmed.** Recover weapons from the ruined barracks' armory. Several refugee men want to arm themselves to protect their families.
 5. **The Corpse Taker.** An opportunistic necromancer is reanimating the city's dead from the ruined old cathedral. Defeat the undead and kill the necromancer.
 
-Regional mandatory boss: remaining Mist entity in Scavengers. Additional boss in The Leylines; necromancer encounter in The Corpse Taker. Their progression/optional flags beyond the author's explicit mandatory designation are not yet finalized.
+Regional mandatory boss: remaining Mist entity in Scavengers. Additional boss in The Leylines; necromancer encounter in The Corpse Taker. [A 2026-12-09] S1.q1 and S1.q3 mandatory; complete The Leylines before committing to the Scavengers finale, then return to camp and depart. S1.q2, q4 and q5 optional. See [detailed hub design](hub_and_side_quest_design.md) §11.
 
 ### S2 — Ardenne [A 2026-12-07]
 A functioning, comparatively prosperous Imperial town. Sophetia has brought the refugees to relative safety and can now investigate Rainoc proactively. Use market streets, mage's guild, refugee quarter, outskirts and catacombs to show both the virtues and prejudices of Imperial society. Five quests approved for the working draft:
@@ -258,7 +258,7 @@ Regional boss: Hollow Choir. Mandatory A Different Invitation and An Echo of Cou
 
 ## Integration questions — do not silently resolve
 - Author confirmed Alainne is the name to use for Alex's first inn settlement, superseding the older Avinci label for that location. Calais is the outlined second hub. Preserve older manuscript citations as historical source wording, not active game naming.
-- Couronne/Tulio remains a pre-camp narrative anchor unless explicitly revised; new E1 is the first military camp, not the Couronne escape itself. Rainoc's mandatory sparring is now in E1; whether the older blindfold trial is folded into it, moved or retained separately awaits decision.
+- Couronne/Tulio remains a pre-camp narrative anchor unless explicitly revised; new E1 is the first military camp, not the Couronne escape itself. Rainoc's mandatory sparring is now in E1; [A 2026-12-09] the blindfold trial is folded into E1.q1 as a training drill, not a separate boss.
 - Earlier route design discarded Father Emilio and the Witch Hunters. The Leylines explicitly introduces a local Witch Hunter annex and insane Witch Hunter. Record this new encounter as authored; Calais additionally establishes a Witch Hunter boss and later Church pursuit; these new author decisions explicitly restore limited Witch Hunter encounters, not Emilio's discarded plot. Do not remove the new quest or resurrect the old antagonist by implication.
 - Sophetia's first mandatory gate is now a remaining Mist entity. Ardenne now ends with a Beyond entity. Fort Grossir now hosts the Warhawk in S3. Fort Grossir replaces the name Fort Arres throughout the game design; they are the same fortress. Gareth is assigned to Valcroix (S4), superseding his earlier caravan gate. Preserve Monte's separate camp.
 - Alainne now has two Yarth assignments: A Hunter's Instinct and the author-approved Something in the Dark. Six quests total; the general quest distribution is satisfied.
@@ -303,7 +303,7 @@ Rose asks why he uses ichor, then clarifies why he started. Alex initially jokes
 - Five quests per lead (15 total) in Hub 2. Hub 3 is now separately fully outlined above, including the E3 personal quest. E2 has two mandatory quests in sequence, with one regional boss gate; A2 and S2 each have one mandatory regional finale. Optional bosses never block the next hub. Mandatory boss completion closes its region per five-hub proposal; give warning before irreversible commitment [P].
 - Three playable leads only, independent route state; existing ability grants, faction targeting, level cap and rest/checkpoint conventions remain. No optional Art required for mandatory fights. No cross-route quest knowledge/inventory sharing.
 - Reuse rural Imperial civilian, cottage, forest, undead, elemental and bandit asset families where appropriate. Distinguish warlock, native magickal creature, Mist mutation and Beyond entity. Boss mechanics, rewards, exact room maps, quest flags, scripts and numerical stats remain unassigned.
-- The new Witch Hunter encounters and later Church pursuit are explicit authored game-adaptation exceptions to older removal language. Do not reinstate Father Emilio; the Roadwarden checkpoint is now in Mireval, Monte's camp is S5, Warhawk is assigned to Fort Grossir and Gareth to Valcroix; the older blindfold trial and campaign ordering still require reconciliation with the five-hub plan. These Hub 2 briefs supersede conflicting unapproved older hub suggestions, not unrelated story anchors.
+- The new Witch Hunter encounters and later Church pursuit are explicit authored game-adaptation exceptions to older removal language. Do not reinstate Father Emilio; the Roadwarden checkpoint is now in Mireval, Monte's camp is S5, Warhawk is assigned to Fort Grossir and Gareth to Valcroix; the blindfold trial is now resolved in E1.q1 [A 2026-12-09]; campaign ordering still requires reconciliation with the five-hub plan. These Hub 2 briefs supersede conflicting unapproved older hub suggestions, not unrelated story anchors.
 - This is a working design approval, not an implementation or final-cut claim. All [P] embellishments await detailed design approval. No engine content has been generated.
 
 ## Hub 3 integration and production notes [A/P 2026-12-07]
