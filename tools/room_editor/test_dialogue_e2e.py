@@ -128,6 +128,17 @@ def main():
             E("Studio.dialogue.setField('aside', n => { n.lines = ['TODO changed']; })")
             r = A("return await Studio.dialogue.save()")
             check("2. revision conflict: a file changed on disk is never overwritten", "error" in r and "changed on disk" in r["error"] and "edited elsewhere" in p.read_text(), r)
+            # Phase 6D regression: a validation still in flight when another dialogue opens must not overwrite the new
+            # dialogue's text box with the previous document's text (it then got parsed into the wrong dialogue)
+            E("""(() => { const f = window.__realFetch = window.fetch;
+              window.fetch = (u, o) => String(u).startsWith('/api/dlg/validate') ? new Promise(r => setTimeout(r, 1500)).then(() => f(u, o)) : f(u, o); })()""")
+            E("Studio.dialogue.setField('aside', n => { n.lines = ['TODO stale validation'] })")
+            page.wait_for_timeout(300)   # the scheduled validation is now in flight (delayed)
+            A("await Studio.dialogue.open('arkham_kit_dialogue')")
+            page.wait_for_timeout(2500)  # the stale answer arrives
+            box = E("document.querySelector('[data-panel=dialogue] textarea[rows=\\\"16\\\"]').value")
+            check("a stale validation never overwrites the newly opened dialogue's text", box == E("Studio.dialogue.cur.text") and "TODO stale validation" not in box, box[:200])
+            E("window.fetch = window.__realFetch")
             # text mode: author a long conversation as text
             A("await Studio.dialogue.open('l3_sketch_view')")
             txt = E("Studio.dialogue.cur.text") + "\n== extra == evan\nevan: TODO a\n@narrator: *TODO b*\n> TODO pick -> @end [if flag:arkham_skyline_sketched]\n  ! set_flag:arkham_skyline_sketched\n"

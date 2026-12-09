@@ -1017,12 +1017,15 @@
    "phase": "6D",
    "track": "narrative",
    "status": "verified",
-   "what": "Hot-reload poll pinned to the level it asked about (spurious preview reload dropped the Director staging overlay: the Phase 6B CI failure); Studio.previewReloading + 'preview' event",
+   "what": "Hot-reload poll pinned to the level it asked about (spurious preview reload dropped the Director staging overlay: the Phase 6B CI failure); Studio.previewReloading + 'preview' event; stale async answers dropped in the Dialogue (validation overwrote the newly opened dialogue's text), Quests (validation graph) and Director (compiled schedule) editors",
    "where": [
     "tools/room_editor/editor.js",
-    "tools/room_editor/modules/cinematics.js"
+    "tools/room_editor/modules/cinematics.js",
+    "tools/room_editor/modules/dialogue.js",
+    "tools/room_editor/modules/quests.js"
    ],
    "tests": [
+    "tools/room_editor/test_dialogue_e2e.py",
     "tools/room_editor/test_director_e2e.py"
    ]
   },

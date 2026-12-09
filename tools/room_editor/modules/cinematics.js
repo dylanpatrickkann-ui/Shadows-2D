@@ -41,7 +41,8 @@
   function scheduleCompile() { clearTimeout(compileT); compileT = setTimeout(compile, 150); }
   async function compile() {
     if (!cur) return null;
-    const r = await S.post('/api/cine/compile', { id: cur.id, document: cur.doc });
+    const c0 = cur, r = await S.post('/api/cine/compile', { id: cur.id, document: cur.doc });
+    if (cur !== c0) return r;   // another cinematic opened while compiling: never stage the old schedule on the new one
     Object.assign(cur, { compiled: r.compiled, schedule: r.schedule || {}, markers: r.markers || {}, segments: r.segments || [], findings: r.findings || [] });
     findings(); stage(); draw(); return r;
   }

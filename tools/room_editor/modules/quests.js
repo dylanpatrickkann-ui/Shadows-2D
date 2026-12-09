@@ -32,7 +32,8 @@
   W.redo = () => { if (!future.length) return; past.push(JSON.stringify(cur.doc)); cur.doc = JSON.parse(future.pop()); after(); };
   async function validate() {
     if (!cur) return null;
-    const r = await S.post('/api/quest/validate', { document: cur.doc, path: cur.path });
+    const c0 = cur, r = await S.post('/api/quest/validate', { document: cur.doc, path: cur.path });
+    if (cur !== c0) return r;   // another quest opened while this answer was in flight: it belongs to the old one
     Object.assign(cur, { findings: r.findings, graph: r.graph, mermaid: r.mermaid }); findings(); drawGraph(); return r;
   }
 

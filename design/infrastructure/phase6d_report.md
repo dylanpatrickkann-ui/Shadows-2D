@@ -47,7 +47,12 @@ decisions, AI context), plus this report.
   overlaps; `Studio.previewReloading` and a `preview` event mark legitimate reloads and the Director reattaches staging on
   them. A deterministic reproducer (slowed `/api/changes` during a level switch) is now a Director e2e check: it fails on
   the old code (1 spurious reload) and passes on the fix (0).
-- All Studio suites pass: editor 32/32, studio 59/59, workbench 18/18, director 39/39, dialogue 30/30, quest 31/31,
+- **Second race, found by CI on this PR:** a Dialogue validation scheduled or in flight when another dialogue opened
+  wrote the previous document's text form into the new dialogue's text box (and "Apply text" then parsed it into the
+  wrong dialogue): dialogue e2e "text mode parses…" failed once in CI. Validations now answer only for the document and
+  request they were sent for; the Quests validation and Director compile got the same guard. A deterministic check
+  (slowed `/api/dlg/validate` across an open) fails on the old code and passes now; the suite passed 4 of 4 runs after.
+- All Studio suites pass: editor 32/32, studio 59/59, workbench 18/18, director 39/39, dialogue 31/31, quest 31/31,
   campaign 21/21. CI never ran the Phase 6 suites: the Studio workflow now runs the narrative, quest and campaign
   suites, the integration tests and the Workbench/Dialogue/Quest/Campaign e2e suites, and is triggered by their sources.
 
@@ -128,7 +133,7 @@ real run on 2026-12-09.
 | Character framework, cinematic framework | pass / pass |
 | Dialogue framework (narrative), quest framework, campaign + router | pass / pass / 18/18 |
 | Room graph (all levels), room rendering, fog | pass / 8/8 / 23/23 |
-| Studio e2e: editor, studio, workbench, director, dialogue, quest, campaign | 32/32, 59/59, 18/18, 39/39, 30/30, 31/31, 21/21 |
+| Studio e2e: editor, studio, workbench, director, dialogue, quest, campaign | 32/32, 59/59, 18/18, 39/39, 31/31, 31/31, 21/21 |
 | Campaign progression search (all levels) | pass (every non-test level proven reachable) |
 | Cross-system integration (A–F) | 72/72 |
 | Engine regression harness | 94 baseline values, 0 unexpected differences; asset loading 20/20; every probe group passes except Level 3 68/69 and room lighting 22/23 (**known failures, author decision A5**) |
