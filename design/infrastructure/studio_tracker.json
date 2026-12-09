@@ -1059,12 +1059,15 @@
    "id": "phase6_ci_coverage",
    "phase": "6D",
    "track": "narrative",
-   "status": "integrated",
-   "what": "Studio workflow runs the narrative/quest/campaign suites, the integration tests and the Workbench/Dialogue/Quest/Campaign e2e suites (verified once GitHub Actions passes on the integration PR)",
+   "status": "verified",
+   "what": "Studio workflow runs the narrative/quest/campaign suites, the integration tests and the Workbench/Dialogue/Quest/Campaign e2e suites (passed on PR #23, run 48363394902)",
    "where": [
     ".github/workflows/room-editor.yml"
    ],
-   "tests": []
+   "tests": [
+    ".github/workflows/room-editor.yml",
+    "tests/integration/test_phase6_integration.py"
+   ]
   },
   {
    "id": "renderer_fog_tooling_fixes",
