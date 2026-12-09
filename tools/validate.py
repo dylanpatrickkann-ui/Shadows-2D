@@ -54,7 +54,8 @@ TYPES = {  # suffix -> (type name, required fields)
     "event": ("event", ["id", "format", "on"]),   # Phase 5 (tools/cinefx.py)
     "cine_template": ("cine_template", ["id", "format", "params", "body"]),
     "staging": ("staging", ["id", "format", "roles"]),
-    "prefab": ("prefab", ["id", "format", "title", "objects"]),   # content/prefabs/ (room editor prefabs)
+    "prefab": ("prefab", ["id", "format", "title", "objects"]),
+    "quest": ("quest", ["id", "format", "title"]),   # Phase 6B (tools/questfx.py; design/rules/narrative.md)   # content/prefabs/ (room editor prefabs)
     # character & animation framework (design/rules/character-appearance.md; cross-file rules in tools/charfx.py)
     "costume": ("costume", ["id", "format", "character", "role", "sheet"]),
     "action": ("semantic_action", ["id", "format", "kind"]),
@@ -74,6 +75,25 @@ REF_KEYS = {
     "art_requires_flag": "flag", "story_flag": "flag", "modifies": "ability",
     "cinematic": "cinematic",
 }
+
+
+def cast_actors():
+    """NPC `character` ids the engine draws from atlas sheets: NPC sheets with named animations (NSH) and cast-atlas
+    actors (`chars`), as content-format.md documents. They are valid people without a content/npcs record."""
+    p = ROOT / "art" / "atlases" / "prototype" / "atlas_meta.json"
+    try:
+        meta = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for k, v in meta.items():
+        if not isinstance(v, dict):
+            continue
+        if v.get("anims"):
+            out.add(k)
+        ch = v.get("chars")
+        out |= set(ch) if isinstance(ch, (dict, list)) else set()
+    return out
 
 
 def load_flags():
@@ -806,7 +826,7 @@ def main():
     known = {"flag": flags, "item": by_type["item"], "enemy": by_type["enemy"],
              "dialogue": by_type["dialogue"], "speaker": speakers, "ability": by_type["ability"],
              "character": by_type["character"], "level": by_type["level"],
-             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS, "cinematic": by_type["cinematic"]}
+             "person": by_type["character"] | by_type["npc"] | SYSTEM_SPEAKERS | cast_actors(), "cinematic": by_type["cinematic"]}
 
     errors += v4_checks(docs, by_type, flags)
     errors += utility_checks(docs, by_type["dialogue"])
@@ -837,6 +857,29 @@ def main():
             (ke if f["severity"] == "error" else kw).append(line)
     ce += ke
     cw += kw
+    # narrative (Phase 6A; design/rules/narrative.md): dialogue graph rules beyond the reference check (loops with no
+    # exit, unknown effect/condition keys, unresolved cinematic/event/dialogue/quest references) and the flag index
+    try:
+        import narrcore
+        import dialoguefx
+        import flagindex
+        nctx = narrcore.Ctx()
+        for f in dialoguefx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        import questfx
+        for f in questfx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        import worldfx
+        for f in worldfx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        for f in flagindex.Index(nctx).findings():
+            if f["severity"] == "error":
+                ce.append(f"flags: {f['where']}: [{f['code']}] {f['msg']}")
+    except Exception as e:   # pragma: no cover
+        errors.append(f"tools/dialoguefx.py / questfx.py / flagindex.py: {e}")
     me, mw = motion_perception_checks(docs)
     errors += ce + me
     warnings += cw + mw

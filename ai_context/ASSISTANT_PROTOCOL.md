@@ -10,7 +10,47 @@ Base URLs (branch `main`):
   (JSON with base64 `content` and a blob `sha`. Files up to 1 MB come back inline; the generator warns if a text file
   nears that limit. Sizes are listed at the end of `INDEX.md`.)
 
-## 1. Read the index first
+## 0. Start every task from the task router (Phase 6D)
+
+Before searching or listing anything, get the briefing for the task. It is deterministic, 4–9 KB, and names the
+authoritative files, rule excerpts, schemas, reusable capabilities, commands, acceptance tests, dependencies, approved
+constraints, the open author decisions (marked `THIS LEVEL` when they touch the task's level) and the files you must
+not modify. Read further only what the briefing names. Fall back to `ai_context/INDEX.md` (section 1) for anything
+the briefing does not cover; never walk the tree.
+
+| Routine task | Briefing (`--type` / `--id`) | Reply with |
+|---|---|---|
+| Write or change a dialogue | `dialogue` / `<dialogue id>` | `shadows2d.narrative_patch/1` |
+| Author or change a quest | `quest` / `<quest id>` | `shadows2d.narrative_patch/1` |
+| Author an encounter | `encounter` / `<level>/<room>` | `shadows2d.room_patch/1` |
+| Utility or exploration interaction | `exploration` / `<level>/<room>` | `shadows2d.room_patch/1` |
+| Lay out or change a room | `room_layout` / `<level>/<room>` | `shadows2d.room_patch/1` |
+| Stage a cinematic | `cinematic` / `<cinematic id>` | `shadows2d.cinematic_patch/1` |
+| Character artwork request | `character_art` / `<character id>` | art package (section 9) |
+| Integrate approved art | `art_integration` / `<atlas or package id>` | art package / completion manifest |
+| Campaign progression | `campaign` / `all` | notes + register rows; never resolve decisions |
+| Investigate a bug | `bug` / `<level id or area>` | findings + fix + test |
+| Engine mechanic | `engine_mechanic` / `<name>` | code change + regression probe |
+| Infrastructure | `infrastructure` / `<tool>` | code change + tests |
+
+**ChatGPT (no checkout).** Ask the author to run and paste, or attach, `./shadows task context --type <t> --id <id>`
+(text) and, for narrative work, `./shadows narrative context <kind> <id>` (JSON package with a revision). Without
+either, read `ai_context/INDEX.md`, then only the pack it names. Reply with exactly one patch of the type in the table.
+
+**Claude (checkout).**
+
+```
+./shadows task context --type <t> --id <id>      # first, always (add --json for the structured form)
+./shadows narrative context <kind> <id>          # dialogue / quest / encounter package with the revision to patch
+./shadows narrative patch <file> [--apply]       # check, then apply a narrative patch (stale revisions rejected)
+python tools/room_patch.py check <patch.json>    # same for a room patch
+python tools/validate.py                         # must print OK after any content change
+./shadows build                                  # incremental; unchanged trees rebuild nothing (~0.2 s)
+./shadows test                                   # quick suites; --full adds browser, regression and integration
+./shadows task measure                           # briefing sizes vs reading the documents by hand
+```
+
+## 1. Read the index first (when no briefing covers the task)
 
 Fetch `ai_context/INDEX.md`. It contains the counts, every character and level with a link to its pack, and the
 "What to fetch" table. Do not list folders or walk the repository tree while the index exists. One request to the
@@ -137,6 +177,18 @@ Reply with **one `shadows2d.room_patch/1` JSON** (spec: `tools/room_patch.py`):
   each file's kind and approval. The author stages it with `shadows art import`, reviews the overlays and QC, and
   promotes it with `shadows art approve`. Approval is never inferred from a file being present. Format:
   `design/infrastructure/art_packages.md`.
+
+## 10. Narrative tasks: briefings, packages and patches (Phase 6)
+
+- Start a task with `./shadows task context --type <dialogue|quest|encounter|exploration|room_layout|cinematic|campaign|…> --id <id>`
+  (section 0). It names the authoritative files, rule excerpts, schemas, commands, tests, deliverables, open decisions
+  and files you must not modify.
+- Without a checkout, ask for `./shadows narrative context <kind> <id>` (a JSON package) or read
+  `registry/narrative.json` (flags with who sets / reads them, dialogues, quests, the campaign overview).
+- Reply to a dialogue or quest task with a `shadows2d.narrative_patch/1`: `{"format", "target": {"kind", "id",
+  "revision"}, "ops": [{"op": "set|add|remove", "path": "/json/pointer", "value"}]}` (dialogues may send `"text"` in the
+  text form instead). A patch written against another revision is rejected; export a fresh package.
+- Never resolve the open decisions listed in a briefing; never set combat numbers, rewards or economy values.
 
 ## Commands (Claude, or anyone with a checkout)
 

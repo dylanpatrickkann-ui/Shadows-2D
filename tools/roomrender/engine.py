@@ -155,6 +155,21 @@ class Engine:
             for ch, spec in A['chars'].items():
                 self.META[ch] = dict(spec, cell=A['cell'], ax=A['ax'], ay=A['ay'])
                 out['NSH:' + ch] = {'file': f, 'meta': A}
+        # Same cast format loaded with loadSharedAtlas(A, base, illustrated) (level5_cast, hospital_escape_cast): the
+        # engine cuts the frames named in A.illustrated.names from the second atlas and everything else from the base.
+        # Ambient actors (commuters, staff, ...) use base frames only; actors with illustrated frames (Evan's scene
+        # actors) are not mirrored here, as before, rather than drawn from the wrong sheet.
+        for k, f in re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,SS=loadSharedAtlas\(A,'@asset:([^']+)','@asset:[^']+'\);for\(const c in A\.chars\)", c):
+            if k not in M:
+                continue
+            A = M[k]
+            illustrated = set((A.get('illustrated') or {}).get('names') or [])
+            for ch, spec in A['chars'].items():
+                frames = {fr for seq in (spec.get('anims') or {}).values() for fr in seq}
+                if frames & illustrated:
+                    continue
+                self.META[ch] = dict(spec, cell=A['cell'], ax=A['ax'], ay=A['ay'])
+                out['NSH:' + ch] = {'file': f, 'meta': A}
         for name in ('EVX', 'CHK'):
             m = re.search(r'const ' + name + r"=loadAtlas\(META\.(\w+),'@asset:([^']+)'\)", c)
             if m:                                  # atlas_meta entry (EVX: evan_attacks)

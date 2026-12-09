@@ -33,16 +33,15 @@
   {"id": "mirroring", "phase": 2, "status": "partial", "what": "NPC and spawn facing; props unsupported (no engine field)"},
   {"id": "prefab_update_propagation", "phase": 2, "status": "deferred", "what": "Re-apply an edited prefab template to its placed instances"},
   {"id": "animation_gesture_library", "phase": 3, "status": "partial", "what": "Semantic action library (content/actions) resolved per character/costume; Studio Animation Workbench previews them. A gesture authoring UI is still planned. Phase 5: the Director lists the actions each actor resolves and opens them in the Workbench."},
-  {"id": "dialogue_graph_editor", "phase": 3, "status": "planned", "what": null},
-  {"id": "quest_flag_editor", "phase": 3, "status": "planned", "what": "Flags field and narrativeRefs are a starting point"},
-  {"id": "encounter_designer", "phase": 3, "status": "planned", "what": null},
-  {"id": "ability_interactions", "phase": 3, "status": "planned", "what": null},
   {"id": "sanity_environment_effects", "phase": 3, "status": "partial", "what": "Cinematic controls for perception cues, intrusions (eyes, silhouettes, whispers), fog, ambient, lights, fades and sanity branches (phase 5). A sanity environment editor is still planned."},
-  {"id": "playtest_state_config", "phase": 3, "status": "planned", "what": "Flags preview is the minimal version"},
-  {"id": "campaign_editor", "phase": 3, "status": "planned", "what": null},
   {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
   {"id": "art_ingestion_review", "phase": 3, "status": "partial", "what": "Art packages are staged, QC-reviewed and approved from the CLI (tools/art_ingest.py, tools/art_qc.py); a Studio review panel over build/art_staging is still planned."},
-  {"id": "preexisting_test_failures", "phase": 3, "status": "partial", "what": "Validator fixture fixed (art symlinked into the temp copy); render_room failures traced to non-atomic atlas writes (fixed). Remaining failures are content or approved-design changes that need the author: see phase3_report.md"},
+  {
+   "id": "preexisting_test_failures",
+   "phase": 3,
+   "status": "partial",
+   "what": "Pre-existing failures reconciled in Phase 6D: validator fixture and strict validation (6C); room renderer (shared-atlas casts mirrored; boulevard size from the approved crown reveal) and fog (res-aware sprite anchors; hero-mask sampling) fixed; tower lobby lighting asserted as approved. Remaining: two Level 3 probes (tim_apartment / flyer_lane painted plates, tim_apartment lighting) wait for author approval (decisions.md A5)"
+  },
   {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"},
   {"id": "animation_controller", "phase": 4, "status": "partial", "what": "Priority state machine with one-shot completion, owner-released holds, watchdog and interruption on room change/reload, used for semantic, paired and cinematic actions"},
   {"id": "attachments", "phase": 4, "status": "partial", "what": "Attachment system (anchors per frame/animation/costume, hide/override, mirroring, front/behind) with 6 attachments"},
@@ -50,6 +49,13 @@
   {"id": "costume_prefetch_per_level", "phase": 4, "status": "deferred", "what": "Automatic costume prefetch from availability.levels"},
   {"id": "audio_actions", "phase": 5, "status": "partial", "what": "music / ambience / sfx / volume validated and logged (S.audio, audio_no_backend diagnostic, validator warning)"},
   {"id": "representative_scene_migration", "phase": 5, "status": "partial", "what": "Migrated: prologue rooftop (timeline + staging marker + sync), Steamworks Skyrail (multi-track timeline), Steamworks station (template instance). Every other cinematic runs unchanged."},
-  {"id": "cinematic_asset_loading", "phase": 5, "status": "partial", "what": "Per-cinematic pose/costume atlases and decoded memory in the coverage report; asset_requires_preload warnings for mid-scene costume changes; no downsampling"}
+  {"id": "cinematic_asset_loading", "phase": 5, "status": "partial", "what": "Per-cinematic pose/costume atlases and decoded memory in the coverage report; asset_requires_preload warnings for mid-scene costume changes; no downsampling"},
+  {"id": "local_reputation", "phase": 6, "status": "deferred", "what": "Local reputation groups and derived reactions"},
+  {"id": "objective_protect_escort", "phase": 6, "status": "deferred", "what": "Protect / escort objective types"},
+  {"id": "discovery_tracking", "phase": 6, "status": "partial", "what": "Exploration points derived per room (mandatory/optional/reward, requirements) and drawn as an overlay"},
+  {"id": "first_hub_register_roles", "phase": "6D", "status": "blocked", "what": "Act II hub interleaving, first-hub mandatory quests, blindfold trial: register keeps tbd roles; proposal H1-H3 in PR #16 commit 041380d"},
+  {"id": "level6_lockpick_route", "phase": "6D", "status": "blocked", "what": "Level 6 staff_corridor / records_corridor lockpick exits on a Book One route (Book Two utility) vs the author-confirmed Level 6 lockpick tutorial"},
+  {"id": "level3_painted_rooms_approval", "phase": "6D", "status": "blocked", "what": "Level 3 probes: tim_apartment / flyer_lane painted plates without a Haven recipe, tim_apartment lighting; tests kept failing until approval is recorded"},
+  {"id": "telepathy_story_gates", "phase": "6D", "status": "planned", "what": "Per-character telepathy grants (Alex at Fang's Point, Evan on Tulio's ship; GDD §6 G1): engine still gates telepathy on Awakening for both; not reachable in shipped levels yet"}
  ]
 }

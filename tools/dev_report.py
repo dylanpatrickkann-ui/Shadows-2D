@@ -73,7 +73,7 @@ def build_report(run_tests=False, quick=False):
                   "failed": [s["suite"] for s in tr.get("suites", []) if not s["ok"]],
                   "passed": [s["suite"] for s in tr.get("suites", []) if s["ok"]]} if tr else {"note": "no test run recorded: shadows test"}
     tk = jload("design/infrastructure/studio_tracker.json") or {}
-    R["open_tasks"] = [{"id": i["id"], "status": i["status"], "phase": i.get("phase")} for i in tk.get("items", []) if i.get("status") != "done"]
+    R["open_tasks"] = [{"id": i["id"], "status": i["status"], "phase": i.get("phase")} for i in tk.get("items", []) if i.get("status") not in ("done", "implemented", "integrated", "tested", "verified")]
     R["handoffs"] = hs
     R["seconds"] = round(time.time() - t0, 2)
     (ROOT / "build/reports").mkdir(parents=True, exist_ok=True)

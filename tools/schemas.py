@@ -413,7 +413,38 @@ ATTACHMENT = obj(["id", "format", "anchor"], {
     "offset": {"type": "array", "items": NUM}, "rotate": NUM, "scale": NUM, "draw": {"enum": ["front", "behind"]},
 })
 
+
+# Phase 6B: quests (design/rules/narrative.md "Quests"); cross-file rules live in tools/questfx.py
+_COND = {"type": "object", "minProperties": 1, "maxProperties": 1}
+_EFFECTS = {"type": "array", "items": {"type": "object", "minProperties": 1, "maxProperties": 1}}
+QUEST_OBJECTIVE = {
+    "type": "object", "required": ["id", "type"],
+    "properties": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "type": {"type": "string"}, "title": {"type": "string"},
+                   "target": {"type": "object"}, "complete_if": _COND, "on": {"type": "array", "minItems": 1, "maxItems": 2},
+                   "requires": {"type": "array", "items": {"type": "string"}}, "optional": {"type": "boolean"}, "group": {"type": "string"},
+                   "by_effect": {"type": "boolean"}, "on_complete": _EFFECTS, "on_skip": _EFFECTS},
+}
+QUEST = {
+    "type": "object", "required": ["format", "id", "title"],
+    "properties": {
+        "format": {"const": "shadows2d.quest/1"}, "id": {"type": "string"}, "title": {"type": "string"},
+        "status": {"enum": ["implemented", "planning"]}, "design": {"enum": ["A", "C", "P"]}, "lead": {"type": "string"},
+        "scope": {"type": "object", "properties": {"campaign": {"type": "string"}, "level": {"type": "string"}, "hub": {"type": ["string", "null"]}, "unit": {"type": "string"}}},
+        "category": {"enum": ["main", "side", "hidden", "companion", "bounty"]}, "mandatory": {"type": "boolean"}, "notify": {"type": "boolean"},
+        "available_if": _COND, "start": {"type": "object", "properties": {"when": _COND}}, "givers": {"type": "array", "items": {"type": "object"}},
+        "stages": {"type": "array", "items": {"type": "object", "required": ["id", "objectives"], "properties": {"id": {"type": "string"}, "title": {"type": "string"},
+                                                                                                         "objectives": {"type": "array", "items": QUEST_OBJECTIVE}}}},
+        "objectives": {"type": "array", "items": QUEST_OBJECTIVE},
+        "turn_in": {"type": ["object", "null"]}, "complete_if": _COND, "fail_if": _COND, "can_fail": {"type": "boolean"},
+        "items": {"type": "array", "items": {"anyOf": [{"type": "string"}, {"type": "object", "required": ["id"]}]}},
+        "rewards": _EFFECTS, "on_start": _EFFECTS, "on_complete": _EFFECTS, "on_fail": _EFFECTS,
+        "repeatable": {"anyOf": [{"type": "boolean"}, {"type": "object", "properties": {"max": {"type": "integer", "minimum": 1}}}]},
+        "journal": {"type": "object"}, "refs": {"type": "object"}, "notes": {"type": "string"},
+    },
+}
+
 SCHEMAS = {  # file suffix -> (schema id, schema)
+    "quest": ("shadows2d.quest/1", QUEST),  # content/quests/*.quest.json
     "prop_repair": ("shadows2d.prop_repair/1", PROP_REPAIR),
     "prop_arcane": ("shadows2d.prop_arcane/1", PROP_ARCANE),
     "prop_steal": ("shadows2d.prop_steal/1", STEAL_TARGET),

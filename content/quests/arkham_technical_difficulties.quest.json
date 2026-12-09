@@ -1,0 +1,73 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "arkham_technical_difficulties",
+ "title": "Technical Difficulties",
+ "status": "implemented",
+ "design": "P",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "level3_arkham_park"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": false,
+ "start": {
+  "when": {
+   "flag": "arkham_diagnostic_started"
+  }
+ },
+ "givers": [
+  {
+   "npc": "arkham_nessa",
+   "dialogue": "arkham_nessa_dialogue"
+  }
+ ],
+ "stages": [
+  {
+   "id": "diagnose",
+   "title": "Read the diagnostic unit",
+   "objectives": [
+    {
+     "id": "read_terminal",
+     "type": "inspect",
+     "title": "Read the diagnostic terminal on the boulevard",
+     "complete_if": {
+      "flag": "arkham_diagnostic_read"
+     }
+    },
+    {
+     "id": "report_reading",
+     "type": "talk",
+     "title": "Report the reading to Nessa",
+     "target": {
+      "npc": "arkham_nessa"
+     },
+     "requires": [
+      "read_terminal"
+     ],
+     "complete_if": {
+      "flag": "arkham_diagnostic_complete"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Nessa asked me to check what the municipal diagnostic unit down the boulevard says.",
+  "completed": "Reported the diagnostic reading to Nessa."
+ },
+ "refs": {
+  "dialogues": [
+   "arkham_nessa_dialogue"
+  ],
+  "rooms": [
+   {
+    "level": "level3_arkham_park",
+    "room": "boulevard"
+   }
+  ]
+ },
+ "notes": "Describes the integrated Level 3 optional quest (content/levels/level3_arkham_park/handoff_npc_quests_v2_README.md) as quest data. Behaviour is unchanged: the existing dialogues still set the flags and pay the rewards, so this master grants no reward of its own (rewards: []) and shows no toasts (notify: false). Reward on the existing dialogue: 8 Marks, once."
+}

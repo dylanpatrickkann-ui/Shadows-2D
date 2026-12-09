@@ -1,0 +1,357 @@
+{
+ "format": "shadows2d.task_routes/1",
+ "_notes": "Routing table of tools/task_router.py (./shadows task context). Per task type: the authoritative files, the rule sections to read (file#heading: only that section is excerpted), schemas, reusable capabilities, examples, CLI commands, required tests, deliverables and files that must not be modified. Paths may hold {id}, {level}, {room}. Keep entries short: the router exists to keep briefings small.",
+ "common": {
+  "rules": [
+   "CLAUDE.md#Workflow"
+  ],
+  "never_modify": [
+   "build/**",
+   "ai_context/** (generated; except ASSISTANT_PROTOCOL.md)",
+   "engine/prototype/index.html (generated)",
+   "content/generated_ledger.json (use tools/generated_guard.py)",
+   "inbox/**, art/source/** (raw ChatGPT output)"
+  ],
+  "project_rules": [
+   "One master file per thing; ids snake_case and unique; files <id>.<type>.json.",
+   "ChatGPT never sets combat numbers, rewards or economy values.",
+   "Tag beats [C]/[A]/[P]; never promote [P] without the author.",
+   "After content changes: python tools/validate.py must print OK."
+  ]
+ },
+ "types": {
+  "dialogue": {
+   "title": "Write or change a dialogue",
+   "files": [
+    "{dialogue_path}"
+   ],
+   "rules": [
+    "design/rules/narrative.md#Dialogue (Phase 6A)",
+    "design/rules/content-format.md#Dialogue"
+   ],
+   "schemas": [
+    "shadows2d.dialogue/1"
+   ],
+   "capabilities": [
+    "text mode (./shadows dialogue text/import)",
+    "templates (tools/dialogue_templates.json)",
+    "Studio Dialogue tab preview"
+   ],
+   "examples": [
+    "content/levels/level3_arkham_park/dialogue/arkham_kit_dialogue.dialogue.json"
+   ],
+   "commands": [
+    "./shadows dialogue text {id}",
+    "./shadows dialogue check {id}",
+    "./shadows dialogue preview {id} --state cfg.json",
+    "./shadows narrative context dialogue {id}"
+   ],
+   "tests": [
+    "python tools/validate.py",
+    "python tests/narrative/test_narrative.py"
+   ],
+   "deliverables": [
+    "shadows2d.narrative_patch/1 (ops or text mode)"
+   ]
+  },
+  "quest": {
+   "title": "Author or change a quest",
+   "files": [
+    "{quest_path}"
+   ],
+   "rules": [
+    "design/rules/narrative.md#Quests (Phase 6B)",
+    "design/rules/book-one-quest-items.md#Approved quest framework"
+   ],
+   "schemas": [
+    "shadows2d.quest/1 (tools/schemas.py)"
+   ],
+   "capabilities": [
+    "quest templates (./shadows world template quest …)",
+    "objective types (./shadows quest types)",
+    "Studio Quests tab journal preview"
+   ],
+   "examples": [
+    "content/quests/arkham_last_mile.quest.json"
+   ],
+   "commands": [
+    "./shadows quest check {id}",
+    "./shadows quest graph {id} --mermaid",
+    "./shadows narrative context quest {id}",
+    "./shadows campaign simulate {level}"
+   ],
+   "tests": [
+    "python tools/validate.py",
+    "python tests/questfx/test_questfx.py"
+   ],
+   "deliverables": [
+    "shadows2d.narrative_patch/1 or a new quest master (status planning until its references exist)"
+   ]
+  },
+  "encounter": {
+   "title": "Author an encounter",
+   "files": [
+    "{level_path}"
+   ],
+   "rules": [
+    "design/rules/enemy-ai.md#Encounters (level JSON)",
+    "design/rules/narrative.md#Encounters, interactions and exploration (Phase 6B)"
+   ],
+   "schemas": [
+    "level encounters (design/rules/enemy-ai.md)"
+   ],
+   "capabilities": [
+    "Studio Encounters tab",
+    "encounter templates (./shadows world template encounter …)",
+    "./shadows world catalog"
+   ],
+   "examples": [
+    "content/levels/test_enemy_ai/test_enemy_ai.level.json"
+   ],
+   "commands": [
+    "./shadows world check {level}",
+    "./shadows narrative context encounter {level}/{room}"
+   ],
+   "tests": [
+    "python tools/validate.py",
+    "python tests/regression/harness.py run (if engine changes)"
+   ],
+   "deliverables": [
+    "shadows2d.room_patch/1"
+   ],
+   "never_modify": [
+    "content/enemies/*.enemy.json stats (author / engineer only)"
+   ]
+  },
+  "exploration": {
+   "title": "Author an exploration or utility interaction",
+   "files": [
+    "{level_path}"
+   ],
+   "rules": [
+    "design/rules/book-one-environmental-interactions.md#Scope and existing utilities",
+    "design/rules/book-one-environmental-interactions.md#Character-specific extensions",
+    "design/rules/narrative.md#Encounters, interactions and exploration (Phase 6B)"
+   ],
+   "schemas": [
+    "room props / interactions (design/rules/content-format.md)",
+    "content/utilities/*.utility.json (owners, handler status)"
+   ],
+   "capabilities": [
+    "Studio Encounters tab: utility interactions with owners, exploration overlay",
+    "interaction catalog (./shadows world catalog)",
+    "quest objective types use_utility / inspect / discover / activate (./shadows quest types)"
+   ],
+   "examples": [
+    "content/levels/test_utilities/test_utilities.level.json"
+   ],
+   "commands": [
+    "./shadows world check {level}",
+    "./shadows narrative context encounter {level}/{room}",
+    "./shadows campaign check"
+   ],
+   "tests": [
+    "python tools/validate.py",
+    "python tests/regression/harness.py run (utilities probes; if engine changes)"
+   ],
+   "deliverables": [
+    "shadows2d.room_patch/1"
+   ],
+   "never_modify": [
+    "content/utilities/*.utility.json tuning (author / engineer only)",
+    "Book Two utilities (Repair, Strength, Charm, Steal, Lockpick) must not be required on Book One routes"
+   ]
+  },
+  "room_layout": {
+   "title": "Lay out or change a room",
+   "files": [
+    "{level_path}"
+   ],
+   "rules": [
+    "design/rules/content-format.md#Coordinates",
+    "design/rules/camera-and-interior-scale.md"
+   ],
+   "schemas": [
+    "shadows2d.level/1",
+    "shadows2d.room_patch/1"
+   ],
+   "capabilities": [
+    "Studio room editor, prefabs, room context export"
+   ],
+   "examples": [
+    "content/prefabs/"
+   ],
+   "commands": [
+    "./shadows room render {level} {room}",
+    "./shadows room graph {level}",
+    "./shadows room patch check <patch>"
+   ],
+   "tests": [
+    "python tools/validate.py"
+   ],
+   "deliverables": [
+    "shadows2d.room_patch/1"
+   ]
+  },
+  "cinematic": {
+   "title": "Stage a cinematic",
+   "files": [
+    "{cinematic_path}"
+   ],
+   "rules": [
+    "design/rules/cinematics.md#Event scripting and timelines (Infrastructure Phase 5, 2026-12-08)"
+   ],
+   "schemas": [
+    "shadows2d.cinematic/1"
+   ],
+   "capabilities": [
+    "templates content/cinematic_templates/",
+    "staging content/staging/",
+    "Studio Director"
+   ],
+   "commands": [
+    "./shadows cinematics check",
+    "./shadows cinematics context {id}"
+   ],
+   "tests": [
+    "python tests/cinefx/test_cinefx.py"
+   ],
+   "deliverables": [
+    "shadows2d.cinematic_patch/1"
+   ]
+  },
+  "character_art": {
+   "title": "Character artwork request",
+   "files": [
+    "ai_context/characters/{id}.md",
+    "ai_context/registry/character_coverage.json"
+   ],
+   "rules": [
+    "art/README.md",
+    "design/rules/character-appearance.md"
+   ],
+   "commands": [
+    "./shadows characters report"
+   ],
+   "tests": [
+    "./shadows art review"
+   ],
+   "deliverables": [
+    "an art package (shadows2d.art_package/1)"
+   ]
+  },
+  "art_integration": {
+   "title": "Integrate approved art",
+   "files": [
+    "design/infrastructure/art_packages.md"
+   ],
+   "rules": [
+    "design/infrastructure/art_packages.md",
+    "CLAUDE.md#Conventions"
+   ],
+   "commands": [
+    "./shadows art import <zip>",
+    "./shadows art approve <id> --yes"
+   ],
+   "tests": [
+    "./shadows art review",
+    "python tests/regression/harness.py run"
+   ],
+   "deliverables": [
+    "promoted runtime atlases + updated registries"
+   ],
+   "never_modify": [
+    "art/source/** (raw)"
+   ]
+  },
+  "campaign": {
+   "title": "Campaign progression work",
+   "files": [
+    "content/campaigns/book_one.campaign.json",
+    "design/gdd/production/open_decisions.json"
+   ],
+   "rules": [
+    "design/rules/narrative.md#Campaign (Phase 6C)",
+    "design/gdd/README.md#6. Story power schedule"
+   ],
+   "commands": [
+    "./shadows campaign check",
+    "./shadows campaign progress",
+    "./shadows campaign simulate --chain"
+   ],
+   "tests": [
+    "python tests/campaign/test_campaign.py"
+   ],
+   "deliverables": [
+    "a decision request or a register update (never resolve open decisions)"
+   ]
+  },
+  "bug": {
+   "title": "Investigate a bug",
+   "files": [
+    "engine/prototype/index.code.html",
+    "ai_context/DRIFT.md"
+   ],
+   "rules": [
+    "CLAUDE.md#Engine"
+   ],
+   "commands": [
+    "./shadows status",
+    "python tests/regression/harness.py run"
+   ],
+   "tests": [
+    "python tests/regression/harness.py run"
+   ],
+   "deliverables": [
+    "a fix with a regression probe"
+   ],
+   "never_modify": [
+    "tests/regression/baseline.json (add expected_changes.json entries with a reason)"
+   ]
+  },
+  "engine_mechanic": {
+   "title": "New engine mechanic",
+   "files": [
+    "engine/prototype/index.code.html",
+    "engine/shared/cine_vocabulary.json"
+   ],
+   "rules": [
+    "CLAUDE.md#Engine",
+    "design/rules/content-format.md#Effects (single key)"
+   ],
+   "commands": [
+    "python tools/build_prototype.py",
+    "python tests/regression/harness.py run"
+   ],
+   "tests": [
+    "python tests/regression/harness.py run",
+    "./shadows test --full"
+   ],
+   "deliverables": [
+    "engine change + vocabulary + docs + probe"
+   ]
+  },
+  "infrastructure": {
+   "title": "Infrastructure maintenance",
+   "files": [
+    "design/infrastructure/studio_tracker.json",
+    "tools/shadows.py",
+    "tools/build_graph.py"
+   ],
+   "rules": [
+    "design/infrastructure/production_pipeline.md"
+   ],
+   "commands": [
+    "./shadows doctor",
+    "./shadows build --explain",
+    "./shadows test"
+   ],
+   "tests": [
+    "./shadows test"
+   ],
+   "deliverables": [
+    "tool change + tracker entry + report"
+   ]
+  }
+ }
+}

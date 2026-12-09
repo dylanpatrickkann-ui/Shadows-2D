@@ -24,6 +24,13 @@
     studio [--port N]                  launch the room editor / studio (Animation Workbench tab included)
     characters report|check|resolve    costume / animation / portrait / action coverage and art needed (tools/charfx.py)
     cinematics check|report|compile|context|patch   cinematic / event validation, coverage, compile, AI context, patches (tools/cinefx.py)
+    dialogue check|report|text|import|scene|new|preview|find   dialogue validation, text form, templates, headless preview (tools/dialoguefx.py)
+    flags check|show|search|rename|report       global flag and reference index; safe renames (tools/flagindex.py)
+    quest check|report|graph|journal|types      quest validation, graphs, journal preview, objective types (tools/questfx.py)
+    world check|catalog|explore|template        encounters, interactions, exploration points, quest/encounter templates (tools/worldfx.py)
+    campaign check|progress|simulate|graph|report|overview   campaign model, production status, continuity, progression tests (tools/campaignfx.py)
+    task context --type T --id ID [--json] | types | measure   deterministic AI task briefing (tools/task_router.py)
+    narrative context KIND ID | patch FILE [--apply] | handoff KIND ID   AI context packages, structured patches (tools/narrative_context.py)
 
 Every command accepts --json (machine-readable output on stdout) and prints its run time. Commands that change files
 support --dry-run. The standalone scripts keep working unchanged; this is a thin, documented front end.
@@ -137,7 +144,10 @@ SUITES = [  # name, command, quick?
     ("editor server", [PY, "-m", "unittest", "discover", "-s", "tools/room_editor", "-p", "test_*server.py"], True),
     ("pipeline (build graph, art, QC, handoffs, audit)", [PY, "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_*.py"], True),
     ("character framework", [PY, "tests/charfx/test_charfx.py"], True),
-    ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
+    ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),
+    ("narrative (dialogue, flags, conformance)", [PY, "tests/narrative/test_narrative.py"], True),
+    ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
+    ("campaign, progression, AI router", [PY, "tests/campaign/test_campaign.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
@@ -145,6 +155,11 @@ SUITES = [  # name, command, quick?
     ("studio e2e", [PY, "tools/room_editor/test_studio_e2e.py"], False),
     ("animation workbench e2e", [PY, "tools/room_editor/test_workbench_e2e.py"], False),
     ("cinematic director e2e", [PY, "tools/room_editor/test_director_e2e.py"], False),
+    ("dialogue editor e2e", [PY, "tools/room_editor/test_dialogue_e2e.py"], False),
+    ("quest and encounter editor e2e", [PY, "tools/room_editor/test_quest_e2e.py"], False),
+    ("campaign editor and playtest e2e", [PY, "tools/room_editor/test_campaign_e2e.py"], False),
+    ("campaign progression search (all levels)", [PY, "tools/campaignfx.py", "simulate"], False),
+    ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
@@ -206,6 +221,34 @@ def cmd_characters(a):
 
 def cmd_cinematics(a):
     return passthrough([PY, "tools/cinefx.py", a.action] + a.args)
+
+
+def cmd_dialogue(a):
+    return passthrough([PY, "tools/dialoguefx.py", a.action] + a.args + (["--json"] if JSON and a.action == "check" else []))
+
+
+def cmd_flags(a):
+    return passthrough([PY, "tools/flagindex.py", a.action] + a.args + (["--json"] if JSON and a.action == "check" else []))
+
+
+def cmd_quest(a):
+    return passthrough([PY, "tools/questfx.py", a.action] + a.args + (["--json"] if JSON and a.action == "check" else []))
+
+
+def cmd_world(a):
+    return passthrough([PY, "tools/worldfx.py", a.action] + a.args + (["--json"] if JSON and a.action == "check" else []))
+
+
+def cmd_campaign(a):
+    return passthrough([PY, "tools/campaignfx.py", a.action] + a.args + (["--json"] if JSON and a.action in ("check", "simulate", "progress", "graph") else []))
+
+
+def cmd_task(a):
+    return passthrough([PY, "tools/task_router.py", a.action] + a.args + (["--json"] if JSON else []))
+
+
+def cmd_narrative(a):
+    return passthrough([PY, "tools/narrative_context.py", a.action] + a.args)
 
 
 def cmd_studio(a):
@@ -295,12 +338,26 @@ def main(argv=None):
     ch.add_argument("action", choices=["report", "check", "resolve"]); ch.add_argument("args", nargs="*")
     cn = sub.add_parser("cinematics", help="cinematic director: validation, coverage, compile, context package, patches")
     cn.add_argument("action", choices=["check", "report", "compile", "context", "patch", "handoff"]); cn.add_argument("args", nargs="*")
+    dl = sub.add_parser("dialogue", help="dialogue validation, text form, templates, preview (tools/dialoguefx.py)")
+    dl.add_argument("action", choices=["check", "report", "text", "import", "scene", "new", "preview", "find"]); dl.add_argument("args", nargs=argparse.REMAINDER)
+    fl = sub.add_parser("flags", help="global flag and reference index, safe renames (tools/flagindex.py)")
+    fl.add_argument("action", choices=["check", "show", "search", "rename", "report"]); fl.add_argument("args", nargs=argparse.REMAINDER)
+    qp = sub.add_parser("quest", help="quest validation, graph, journal, objective types (tools/questfx.py)")
+    qp.add_argument("action", choices=["check", "report", "graph", "journal", "types"]); qp.add_argument("args", nargs=argparse.REMAINDER)
+    wp = sub.add_parser("world", help="encounters, interactions, exploration, templates (tools/worldfx.py)")
+    wp.add_argument("action", choices=["check", "catalog", "explore", "template"]); wp.add_argument("args", nargs=argparse.REMAINDER)
+    cp = sub.add_parser("campaign", help="campaign model, status, continuity, progression tests (tools/campaignfx.py)")
+    cp.add_argument("action", choices=["check", "progress", "simulate", "graph", "report", "overview"]); cp.add_argument("args", nargs=argparse.REMAINDER)
+    tk = sub.add_parser("task", help="deterministic AI task briefing (tools/task_router.py)")
+    tk.add_argument("action", choices=["context", "types", "measure"]); tk.add_argument("args", nargs=argparse.REMAINDER)
+    nr = sub.add_parser("narrative", help="AI context packages, structured patches, handoffs (tools/narrative_context.py)")
+    nr.add_argument("action", choices=["context", "patch", "handoff", "registry"]); nr.add_argument("args", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
     JSON = a.json
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:

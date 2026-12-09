@@ -297,7 +297,7 @@ def preview():
     loop = 'else{AM.blockT=0;step(dt);draw();drawAssetBadge()}'
     if code.count(loop) != 1:
         raise ValueError('Engine loop changed; update the editor preview before continuing.')
-    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing)step(dt);draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
+    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing){step(dt);if(window.roomEditor)window.roomEditor.playtestTick()}draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
     code = code.replace('</head>', '<style>.wrap{max-width:none;padding:8px}.wrap>h1,.wrap>.sub,.keys,.pad,.note{display:none}</style></head>')
     return code
 
@@ -399,6 +399,124 @@ def cine_save(cid, document, revision):
     except X.PatchConflict as e:
         raise Conflict(str(e))
     return {'revision': rev, 'findings': res['findings']}
+
+
+# ---------------------------------------------------------------- Dialogue editor + flag index (Phase 6A; design/rules/narrative.md)
+# Every reading of dialogue data goes through tools/dialoguefx.py (the validator and the text form) and the flag index
+# through tools/flagindex.py; the preview runs in the engine page (bridge.js dlg*). Saves are atomic and revision-checked.
+def _narr():
+    import narrcore, dialoguefx, flagindex
+    return narrcore, dialoguefx, flagindex
+
+
+def dlg_uses(ctx, did):
+    """Where a dialogue is started from: NPCs, room intros, utilities, effects (for picking a preview room)."""
+    out = []
+    for lv, d in ctx.levels.items():
+        for r in d.get('rooms', []):
+            for n in r.get('npcs', []):
+                for key in ('dialogue',):
+                    if n.get(key) == did:
+                        out.append({'level': lv, 'room': r.get('id'), 'npc': n.get('id'), 'via': 'npc'})
+                for key in ('telepathy', 'charm'):
+                    if isinstance(n.get(key), dict) and n[key].get('dialogue') == did:
+                        out.append({'level': lv, 'room': r.get('id'), 'npc': n.get('id'), 'via': key})
+            if r.get('intro_dialogue') == did:
+                out.append({'level': lv, 'room': r.get('id'), 'via': 'intro'})
+            if did in json.dumps(r.get('triggers', [])):
+                out.append({'level': lv, 'room': r.get('id'), 'via': 'trigger'})
+    return out
+
+
+def dlg_list():
+    Nc, D, _ = _narr()
+    ctx = Nc.Ctx()
+    rows = [{'id': k, 'title': d.get('title', k), 'level': ctx.dialogue_level.get(k), 'path': ctx.rel(ctx.dialogue_paths[k]),
+             'nodes': len(d.get('nodes', {}))} for k, d in sorted(ctx.dialogues.items())]
+    portraits = D._portraits() or {}
+    return {'dialogues': rows, 'templates': {k: {'title': v['title'], 'doc': v.get('doc')} for k, v in D.templates().items()},
+            'levels': {k: ctx.rel(p) for k, p in ctx.level_paths.items()},
+            'speakers': sorted(ctx.speakers()), 'characters': sorted(ctx.characters), 'items': sorted(ctx.items),
+            'flags': sorted(ctx.flag_decl), 'portraits': {k: sorted(v) for k, v in portraits.items()},
+            'cinematics': sorted(ctx.cinematics), 'events': sorted(ctx.events), 'quests': sorted(ctx.quests),
+            'effects': sorted(set(Nc.vocab()['effects']) | {'quest'}), 'conditions': sorted(set(Nc.vocab()['conditions']) | {'quest', 'objective'})}
+
+
+def dlg_get(did):
+    Nc, D, _ = _narr()
+    ctx = Nc.Ctx()
+    r = D.load(did, ctx)
+    doc = r['document']
+    return {**r, 'level_path': ctx.rel(ctx.level_paths[r['level']]) if r['level'] in ctx.level_paths else None,
+            'findings': D.validate(doc, ctx, r['path']), 'layout': {**D.layout(doc), **(doc.get(D.LAYOUT_KEY) or {})},
+            'auto_layout': D.layout(doc), 'text': D.to_text(D.semantic(doc)), 'uses': dlg_uses(ctx, did)}
+
+
+# ---------------------------------------------------------------- Quests, encounters, interactions (Phase 6B; design/rules/narrative.md)
+def _world():
+    import narrcore, questfx, worldfx, dialoguefx
+    return narrcore, questfx, worldfx, dialoguefx
+
+
+def quest_list():
+    Nc, Q, W, _ = _world()
+    ctx = Nc.Ctx()
+    return {'quests': [{'id': k, 'title': q.get('title'), 'status': q.get('status', 'implemented'), 'design': q.get('design'), 'lead': q.get('lead'),
+                        'level': (q.get('scope') or {}).get('level'), 'path': ctx.rel(ctx.quest_paths[k])} for k, q in sorted(ctx.quests.items())],
+            'types': Q.TYPES, 'unsupported': Q.UNSUPPORTED, 'triggers': Q.TRIGGERS, 'reward_effects': sorted(Q.REWARD_EFFECTS), 'categories': Q.CATEGORIES,
+            'catalog': W.catalog(ctx), 'characters': sorted(ctx.characters), 'items': {k: v.get('kind') for k, v in ctx.items.items()},
+            'npcs': sorted(ctx.npc_ids()), 'dialogues': sorted(ctx.dialogues), 'cinematics': sorted(ctx.cinematics), 'events': sorted(ctx.events),
+            'levels': {k: ctx.rel(p) for k, p in ctx.level_paths.items()}, 'flags': sorted(ctx.flag_decl)}
+
+
+def quest_view(Q, Nc, ctx, doc, path=None):
+    return {'findings': Q.validate(doc, ctx, path), 'graph': Q.graph(doc), 'mermaid': Q.mermaid(doc)}
+
+
+def quest_journal(doc, cfg):
+    Nc, Q, _, _ = _world()
+    ctx = Nc.Ctx()
+    quests = {k: v for k, v in ctx.quests.items() if v.get('status', 'implemented') == 'implemented'}
+    quests[doc['id']] = doc
+    st = Nc.State.from_config({k: v for k, v in (cfg or {}).items() if k != 'quests'}, ctx)
+    H = Q.Host(st, ctx, quests=quests, level=(doc.get('scope') or {}).get('level'))
+    for q, s in ((cfg or {}).get('quests') or {}).items():
+        Q.force_state(st, q, s, H)
+    Q.tick(H)
+    return {'journal': Q.journal(H), 'state': Q.state(doc['id'], H), 'objectives': Q.objectives(doc['id'], H), 'events': H.events}
+
+
+# ---------------------------------------------------------------- Campaign editor, playtest configurations, AI packages (Phase 6C)
+PLAYTEST_DIR = ROOT / 'design' / 'playtest'   # named test configurations: developer data, never content, never injected
+PLAYTEST_KEYS = {'name', 'notes', 'level', 'room', 'spawn', 'hero', 'party', 'flags', 'clear_flags', 'inventory', 'equip', 'marks', 'hp', 'sanity', 'quests',
+                 'abilities', 'encounter', 'invulnerable', 'unlimited_resources', 'overlays', 'event_log', 'condition_log'}
+
+
+def playtest_list():
+    PLAYTEST_DIR.mkdir(parents=True, exist_ok=True)
+    out = []
+    for p in sorted(PLAYTEST_DIR.glob('*.playtest.json')):
+        raw = p.read_bytes()
+        out.append({'name': p.name.split('.')[0], 'revision': digest(raw), 'config': json.loads(raw)})
+    return out
+
+
+def playtest_save(cfg, revision=None):
+    name = cfg.get('name') or ''
+    if not re.fullmatch(r'[a-z][a-z0-9_]*', name):
+        raise ValueError('playtest names are snake_case')
+    bad = set(cfg) - PLAYTEST_KEYS
+    if bad:
+        raise ValueError('unknown playtest keys: ' + ', '.join(sorted(bad)))
+    PLAYTEST_DIR.mkdir(parents=True, exist_ok=True)
+    p = PLAYTEST_DIR / f'{name}.playtest.json'
+    if p.exists() and revision is not None and digest(p.read_bytes()) != revision:
+        raise Conflict('This playtest configuration changed on disk. Reload it first.')
+    if p.exists() and revision is None:
+        raise Conflict(f'{name} exists: load it to overwrite it')
+    data = (json.dumps({'format': 'shadows2d.playtest/1', **cfg}, indent=1, ensure_ascii=False) + '\n').encode('utf-8')
+    atomic_write(p, data)
+    return {'name': name, 'revision': digest(data), 'path': str(p.relative_to(ROOT))}
 
 
 # ---------------------------------------------------------------- level context (ownership, dialogue, graph)
@@ -756,6 +874,39 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(charfx_library())
             if path == '/api/charfx/coverage':
                 return self.send(charfx_coverage())
+            if path == '/api/dlg/list':
+                return self.send(dlg_list())
+            if path == '/api/dlg/get':
+                return self.send(dlg_get(q['id']))
+            if path == '/api/dlg/find':
+                return self.send({'hits': _narr()[1].find(q.get('q', ''))})
+            if path == '/api/flags/search':
+                return self.send({'flags': _narr()[2].Index().search(q.get('q', ''))})
+            if path == '/api/flags/show':
+                return self.send(_narr()[2].Index().flag(q['id']))
+            if path == '/api/flags/findings':
+                return self.send({'findings': _narr()[2].Index().findings()})
+            if path == '/api/quest/list':
+                return self.send(quest_list())
+            if path == '/api/quest/get':
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                r = Q.load(q['id'], ctx)
+                return self.send({**r, **quest_view(Q, Nc, ctx, r['document'], r['path'])})
+            if path == '/api/world/catalog':
+                Nc, Q, W, _ = _world()
+                return self.send(W.catalog())
+            if path == '/shared/questfx.js':
+                return self.send((ROOT / 'engine/shared/questfx.js').read_bytes(), mime='text/javascript')
+            if path == '/api/campaign/model':
+                import campaignfx as CF, narrcore as Nc
+                ctx = Nc.Ctx()
+                m = CF.model(ctx)
+                return self.send({'model': m, 'graph': CF.graph(m), 'overview': CF.overview(m), 'progress': CF.progress(m),
+                                  'findings': CF.check_model(m, ctx) + CF.continuity(ctx, m), 'indicators': CF.INDICATORS,
+                                  'levels': {k: str(p.relative_to(ROOT)) for k, p in ctx.level_paths.items()}})
+            if path == '/api/playtest/list':
+                return self.send({'configs': playtest_list()})
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
@@ -824,6 +975,85 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/cine/context':
                 data = _cinefx().context_package(req['id'], annotated=req.get('annotated'))
                 return self.send(data, mime='application/zip', extra={'Content-Disposition': f'attachment; filename="{req["id"]}__cinematic_context.zip"'})
+            if route == '/api/dlg/validate':
+                Nc, D, _ = _narr()
+                ctx = Nc.Ctx()
+                doc = req['document']
+                return self.send({'findings': D.validate(doc, ctx, req.get('id')), 'auto_layout': D.layout(doc), 'text': D.to_text(D.semantic(doc))})
+            if route == '/api/dlg/parse':   # structured text -> document (key order of the open document kept)
+                Nc, D, _ = _narr()
+                try:
+                    doc = D.from_text(req['text'], req.get('base'))
+                except ValueError as e:
+                    return self.send({'error': str(e)}, 400)
+                if req.get('base') and D.LAYOUT_KEY in req['base']:
+                    doc[D.LAYOUT_KEY] = req['base'][D.LAYOUT_KEY]
+                return self.send({'document': doc, 'findings': D.validate(doc, Nc.Ctx(), req.get('id'))})
+            if route == '/api/dlg/save':
+                Nc, D, _ = _narr()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(D.save(req['id'], req['document'], req['revision']))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/dlg/new':
+                Nc, D, _ = _narr()
+                with WRITE_LOCK:
+                    D.create(req['level'], req['id'], req.get('template') or 'linear', {k: req[k] for k in ('speaker', 'hero', 'title') if req.get(k)})
+                return self.send(dlg_get(req['id']))
+            if route == '/api/flags/rename':
+                Nc, D, F = _narr()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(F.rename(req['old'], req['new'], apply=bool(req.get('apply')), revisions=req.get('revisions')))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/quest/validate':
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                ctx.quests[req['document'].get('id')] = req['document']
+                return self.send(quest_view(Q, Nc, ctx, req['document'], req.get('path')))
+            if route == '/api/quest/save':
+                Nc, Q, W, D = _world()
+                with WRITE_LOCK:
+                    try:
+                        return self.send(Q.save(req['id'], req['document'], req['revision']))
+                    except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/quest/new':
+                Nc, Q, W, _ = _world()
+                with WRITE_LOCK:
+                    doc = req.get('document') or W.instantiate(req['template'], req['id'], req.get('params') or {}, kind='quest')
+                    return self.send(Q.create(doc))
+            if route == '/api/quest/instantiate':   # preview a template instance (nothing written)
+                Nc, Q, W, _ = _world()
+                return self.send({'document': W.instantiate(req['template'], req['id'], req.get('params') or {}, kind=req.get('kind'))})
+            if route == '/api/quest/journal':
+                return self.send(quest_journal(req['document'], req.get('state') or {}))
+            if route == '/api/world/check':   # a level draft: encounter + interaction findings and exploration points
+                Nc, Q, W, _ = _world()
+                ctx = Nc.Ctx()
+                p = level_path(req['path'])
+                lid = req['document']['id']
+                ctx.levels[lid] = req['document']
+                ctx.level_paths[lid] = p
+                return self.send({'findings': W.check_level(lid, ctx), 'points': W.exploration_points(lid, ctx, req.get('room'))})
+            if route == '/api/campaign/simulate':
+                import campaignfx as CF, narrcore as Nc
+                res = CF.simulate(Nc.Ctx(), req.get('levels'), int(req.get('max_states') or 6000), bool(req.get('chain')))
+                return self.send({'results': res, 'findings': CF.progression_findings(res)})
+            if route == '/api/playtest/save':
+                with WRITE_LOCK:
+                    return self.send(playtest_save(req['config'], req.get('revision')))
+            if route == '/api/narrative/context':
+                import narrative_context as NC
+                return self.send(NC.package(req['kind'], req['id']))
+            if route == '/api/narrative/patch':   # check only: the Studio applies the result as one undoable edit, then saves
+                import narrative_context as NC, dialoguefx as D
+                try:
+                    return self.send(NC.check_patch(req['patch'], None, req.get('current')))
+                except D.Conflict as e:
+                    raise Conflict(str(e))
             if route == '/api/prefab':
                 with WRITE_LOCK:
                     return self.send(save_prefab(req['prefab'], req.get('revision')))

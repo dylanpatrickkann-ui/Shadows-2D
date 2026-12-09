@@ -144,8 +144,11 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
 
 ## Conditions (single key)
-`flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `all`,
-`any`, `not`
+`flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `quest`,
+`objective`, `all`, `any`, `not`
+
+- `quest`: `{"id", "state"}` (state or list of states: unavailable, available, active, ready, completed, failed, archived;
+  default completed). `objective`: `{"quest", "id", "done"}`. Quests: `design/rules/narrative.md`.
 
 - The condition and effect lists are checked against the engine (`cond`, `runEffects`, `updScript` in
 `engine/prototype/index.code.html`) by `python tools/build_ai_context.py`; mismatches appear in `ai_context/DRIFT.md`.
@@ -159,7 +162,10 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
 `transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
-`end_paired_action`, `event`, `cancel_event`
+`end_paired_action`, `event`, `cancel_event`, `quest`
+
+- `quest` (2026-12-08, Phase 6B): `{"start"|"complete"|"fail"|"archive"|"reset": quest id}` or `{"quest", "objective"}`;
+  idempotent, rewards once per run, quest items cleaned up on completion. Format and rules: `design/rules/narrative.md` "Quests".
 
 - `event` / `cancel_event` (2026-12-08): queue an event (`shadows2d.event/1`) / cancel the running one. Events, timelines,
   flow steps (`sequence`, `parallel`, `branch`, `wait_until`, `marker`, `play`) and the audio interface (`music`, `ambience`,
@@ -205,7 +211,9 @@ Level, dialogue and artreq formats are unchanged by mechanics v4 (still `/1`).
 - `narrator` lines are stage directions written `*like this*`.
 - Action choices (things the hero does) are written `*like this*`; spoken choices are shown once as the hero's
   line, so the destination node must not repeat them.
-- Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON by a script.
+- Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON with
+  `./shadows dialogue scene <file>` (or written directly in the Studio's text mode). Dialogue editor, text mode,
+  validation, preview and the flag index: `design/rules/narrative.md`. `_layout` (editor node positions) is ignored by the game.
 
 ## State
 No variables. Multi-value state = mutually exclusive flags `<name>_<value>`, declared as a group in
