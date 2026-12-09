@@ -121,6 +121,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | E1 | Author approved detailed First Camp proposal, including q2–q5 optional and blindfold drill within training | [A] design direction; technical details remain open |
 | 2026-12-09 | A1 | Author approved Alainne design, q2–q6 optional and guaranteed mandatory-route provision resolution | [A] design direction; technical details remain open |
 | 2026-12-09 | S1 | Author approved Refugee Camp proposals, including mandatory Leylines before Scavengers finale and optional q2/q4/q5 | [A] design direction; technical details remain open |
+| 2026-12-09 | E2 | Author approved Ostet detailed design and five quest flows | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -404,7 +405,7 @@ Acceptance: main route viable without optional content or random drops; guarante
 
 ## 12. E2 — Second Camp near Ostet: A Piece of Home (detailed proposal, 2026-12-09)
 
-**Status [P]** for new layouts, dialogue staging, quest implementation details and encounters not already approved. Existing five quests, their roles, narrative outcomes, mandatory nighttime scene and regional boss contract remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E2, faithful cinematic adaptation notes for Ch13 pp.104–105, Hub 2 integration; production units E2/E2.q1–q5; [boss planning](../book_one_boss_planning.md) §6; [discovery roster](../rules/book-one-discovery-placement.md) disc_009–012. No runtime files.
+**Status [A 2026-12-09]:** author approved Ostet's detailed design in chat ("Approved. Next"), including layouts, quest flows, infiltration concept and cinematic staging. Exact optional boss kits, specimen list, hazard implementation, balance and asset coverage remain open. Existing five quests, roles, narrative outcomes, mandatory nighttime scene and regional boss contract remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E2, faithful cinematic adaptation notes for Ch13 pp.104–105, Hub 2 integration; production units E2/E2.q1–q5; [boss planning](../book_one_boss_planning.md) §6; [discovery roster](../rules/book-one-discovery-placement.md) disc_009–012. No runtime files.
 
 ### 12.1 Identity and entry
 
@@ -475,3 +476,92 @@ Reuse First Camp kit, civilian village/shops, forest, existing undead/elementals
 
 Acceptance: q1 cannot unlock before full q4 nighttime scene; q4 cannot be blocked by currency, failure to sneak or optional rewards; chain gift and cinematic preserve canon; no new Chain or Sketch power; optional quests accessible until confirmed departure; tower kit/relay state persists and tower return shortcut safe; grove preserves correct faction targeting; optional cache rewards not duplicated; q1 stealth and ordinary combat paths both reach approved mandatory boss; no boss bypass; all mandatory relationship beats remain on minimal route; no premature reveal or new allegiance system. Exact optional boss designs, hazard mechanics, sample list, reward amounts, and relay UI require later review/briefs. No numerical tuning, implementation or tests performed.
 
+
+## 13. A2 — Calais: Learning to Be the Wolf (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layouts, encounter staging, investigation puzzles and connective dialogue. Existing quest premises/roles, Ch12 Refuge cinematic and approved Witch Hunter boss contract remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) A2 and Ch12 Refuge adaptation notes (pp.90–93); production A2/A2.q1–q5; [boss planning](../book_one_boss_planning.md) §7; [discovery roster](../rules/book-one-discovery-placement.md) disc_029–032; existing exploration and economy rules. Author review only.
+
+### 13.1 Identity, entry and mandatory cinematic
+
+Fear, dependency and temptation. Calais is larger and more prosperous than Alainne, and Alex is still very much a city kid out of place. He is horrified by his first Devour, but Yarth teaches him to reinterpret it as a useful gift. Rose's health worsens, establishing an immediate human reason to seek help. Contrast ordinary village life and lighthearted work with predatory assignments.
+
+Open with the full faithful Refuge inn exchange, not a summary or abbreviated tutorial. Follow the hub outline's Ch12 pp.90–93 notes and verify complete dialogue against manuscript before scripting. Preserve stolen bandit memories, whiskey, skateboard, Yarth as crow and “Spicy water,” Alex's forced humor, Rose's fear for him, the pistol handoff, crying, cigarette, discussion of why he uses ichor and Rose's brother, Alex's despair and private hope that saving Evan could make Evan love him back, then ichor and sleep. Keep internal thoughts private; no premature confession. The pistol handoff restores Rose's existing authorized ally actions, not playable control. The following separate Yarth/cat interlude remains subject to existing reveal decision. No compulsory alcohol purchase, new addiction meter or changed resource effects.
+
+Alex has already unlocked Shadow Step and Devour. Respect existing TK, Telepathy, skate movement and dietary gates. Devour memories are past experiences, not precognition, omniscient tracking or a new resource system. No Time Stop, summoned wolf pack or playable Rose Lockpick. Rose remains injured and is normally at the inn during optional excursions unless an authored scene needs her.
+
+### 13.2 Regional layout [P]
+
+Working labels only; exact room count, coordinates and IDs TBD. Reuse Alainne's village kit with larger market, better inn and changed architecture/props.
+
+```text
+                     Calais inn (home base)
+                              |
+                         Market street
+                      /        |          \
+            Shepherd fields  Woodland     Hedge mage cottage
+                              junction           |
+                           /    |    \      Elemental grounds
+                       Bandit Predator Smuggler
+                        cache  woods    hideout
+
+       Cottage return after confirmed Bitter Medicine finale:
+       Witch Hunter confrontation -> treatment -> urgent departure
+```
+
+| Area | Function |
+|---|---|
+| Inn private room / common room | Opening cinematic, Rose, checkpoint/rest, ordinary supplies, optional conversations. |
+| Market street | Merchant shipment contact, local gossip, directions to hedge mage; mundane activity and shop access. |
+| Shepherd's fields | Fenced enclosure, wandering sheep, small field paths. |
+| Woodland junction | Clear branches and short return routes, stolen-memory landmark hints when relevant. |
+| Bandit cache | Familiar landmarks from memories, surviving bandits, protected one-time cache. |
+| Predator woods | Tracks, old prey, stalking silhouettes, offspring encounter and final beast. |
+| Smuggler hideout | Approach, ledge detour, ordinary guards, leader arena, return latch. |
+| Hedge mage cottage | Treatment request, practical local magick, finale confrontation; safe initial visit. |
+| Elemental grounds | Ingredient collection for Rose's treatment; final return is story-gated. |
+
+Map note: smuggler hideout is reached from woodland junction, not through cottage or elemental grounds. Reserve witch hunter encounter for explicit finale commitment; cottage remains accessible at initial stage.
+
+### 13.3 Mandatory and ambient character development [P]
+
+Rose retains agency after pistol handoff. Show her pain, practical knowledge, concern for Tulio, and frustration with Alex's drinking without making her his caretaker. Alex checks on her between excursions, brings ordinary necessities and increasingly considers her welfare for its own sake. Mandatory dialogue before finale shows deterioration and motivates treatment even if optional content is skipped. Rose can bluntly recognize Alex's feelings for Evan early; use a short new exchange after the faithful opening, not an insertion into manuscript dialogue. Alex deflects awkwardly, not a full confession.
+
+Illustrative new exchange, not manuscript quotation:
+> Rose: You talk about that boy quite a lot.
+> Alex: Yeah, well, he's my best friend.
+> Rose: I didn't say he wasn't.
+> Alex: Yo, why are you looking at me like that?
+
+Yarth's support shifts from survival advice toward predatory thinking. His apparent usefulness must be credible, and his relationship with Alex can remain humorous as well as sinister. Optional barks at inn, fields and return from excursions develop ordinary friendship, but the faithful opening and required treatment quest establish the essential arc.
+
+### 13.4 Quest roster
+
+| ID | Title / source | Approved role | Discovery |
+|---|---|---|---|
+| A2.q1 | Bitter Medicine / Rose | Mandatory regional finale | Rose's worsening injury, cottage directions |
+| A2.q2 | Patchwork the Past / Yarth | Optional | Yarth prompts Alex to examine stolen memories |
+| A2.q3 | Counting Sheep / village | Optional | Shepherd in fields/market |
+| A2.q4 | Sharpening Claws / Yarth | Optional | Yarth senses predator in woods |
+| A2.q5 | No Questions Asked / village | Optional, boss within quest | Merchant at market |
+
+**A2.q2 — Patchwork the Past.** Yarth encourages Alex to make use of the fragments that disturb him → short stolen-memory impressions of landmarks (distinct from Evan's pencil-like future previews) → follow recognizable features to bandit camp → confront survivors who were not at the roadside ambush → recover hidden cache. Proposed memory presentation: brief distorted overlays of a split tree, worn stone marker and familiar camp entrance, plus ordinary readable landmarks; no need to Devour a new target for required clues, no exact mind-reading map or future sight. Preserve memories as emotionally uncomfortable, not just treasure radar. One-time disc_029 cache: The Highwayman's Mark ×1 and Uncut Gemstone ×1 subject to level eligibility; not a second end reward. Ordinary bandit combat, no new boss. Optional lore line that Alex recognizes a place he has never personally visited.
+
+**A2.q3 — Counting Sheep.** Shepherd hires Alex to return several wandering sheep. No supernatural reveal, enemies or surprise boss. Proposed lightweight herding interactions: approach from behind, use ordinary movement to guide sheep to enclosure; one has wandered near a hedge or side path. Sheep react with ordinary avoidance/bleating, not complex animal AI; if necessary use authored waypoints or simple interaction and return loops. Powers confer no meaningful advantage; no damaging or telekinetically throwing livestock, no requirement to use combat or optional Art. Reset/retry if sheep stray; never permanently lose quest target. Alex complains, grows increasingly exasperated, and earns modest fixed payment once. Example bark: “Yo, I've fought actual monsters. Why is this thing harder?” Exact sheep count and engine behavior TBD.
+
+**A2.q4 — Sharpening Claws.** Yarth suggests hunting a native magickal predator → Alex enters its territory and examines tracks and old prey (disc_032 lore) → glimpses beast in distance or briefly sees it retreat → realizes it is hunting him → uses Devour on an offspring as authored → confronts adult beast. Preserve approved unsettling turn; this is Yarth deliberately teaching predation, not ordinary heroic monster hunting. Make optional quest clearly distinct from main path, no need to complete it to help Rose. Proposed staged stalking via silhouettes, sound cues and authored appearances; no expensive free-roaming hunter AI required. Exact species, offspring encounter presentation, Devour target eligibility, adult attack set and resolution TBD; reuse native predator family where appropriate. Do not invent a new summoning or Devour power, extra offspring loot or new moral meter. Reward ordinary authored loot/XP per balance, no duplicate discovery reward. Alex may be disturbed or try to rationalize what he did; Yarth reframes fear as hunger.
+
+**A2.q5 — No Questions Asked.** Merchant hires Alex to retrieve shipment from smugglers who double-crossed him → approach hideout → bypass or fight ordinary guards → Shadow Step through explicitly authored safe gaps → confront upgraded Brigand leader using thrown fire potions → retrieve protected shipment → return for payment. Clues reveal both parties intended to cheat the other; avoid turning merchant into innocent victim. Yarth offers cryptic observations about space and distance, without premature lore or new power grant. Proposed optional ledge detour uses disc_030 (Silver Trinket ×2, Healing draught ×1); shortcut latch disc_031 after exploration must not bypass leader. Maintain safe alternate normal approach where needed and valid landing preview; do not allow arbitrary wall crossing or locked-door bypass. Leader uses ordinary Brigand behavior with telegraphed thrown fire potion variant; exact behavior/arena TBD, no mandatory new phase. Payment fixed once, cargo protected from loss/sale; no additional moral alignment system.
+
+**A2.q1 — Bitter Medicine.** Rose's injuries worsen → Alex seeks local help → visit hedge mage cottage outside town → mage agrees to treat Rose for elemental ingredients, not cash → hunt appropriate local elementals and recover protected ingredient bundle → return to cottage after explicit finale confirmation → discover Witch Hunter accosting/arresting mage → mandatory boss → secure treatment for Rose → mage decides sadly to leave her community → Alex and Rose depart before Church reinforcements. First visit and ingredient collection may be available early; optional quests remain accessible until explicit final return confirmation. Warn of irreversible story commitment without spoiling confrontation. Exact treatment effect, scene logistics (bring Rose to cottage after fight or mage treats her at inn), ingredient count and enemy family TBD; ensure treatment can be obtained without optional wealth or RNG. Do not fully cure Rose or eliminate later Geralt Manor flare-up. No mandatory extra escort fight or reinforcements.
+
+Approved Witch Hunter: aggressive conventional enchanted sword fighter, one phase. Moves: advancing Sword Combination, glowing Enchanted Slash, Throwing Knife interrupt, Pursuing Lunge with committed trajectory, readable Parry and Counterattack. Shadow Step useful for avoiding committed lunge and flank; ordinary evasive/spacing counterplay works. No Chain suppression, wards or summons; reserve Inquisitor's Chain zone for A3. Exact hunter fate unresolved; do not assume kill or Devour mandatory. This confrontation establishes later Church pursuit, not Father Emilio's discarded plot. Preserve mage's sadness at leaving and Alex's motive to help Rose, not abstract anti-Church heroism. Reward mandatory progression, treatment and compatible core XP/resources, not celebratory loot.
+
+### 13.5 Progression
+
+Faithful Refuge cinematic → free exploration and required Rose check-in → Bitter Medicine opens (initial cottage visit, ingredients) with optional q2–q5 available in any reasonable order → confirm final cottage return after ingredients → Witch Hunter confrontation → treatment and departure aftermath → A3 Abandoned Geralt Manor. No optional boss, purchase or alcohol needed. Do not gate initial opening on quest discovery; do not force optional order. Main-only route receives adequate supplies through existing economy. Distinct route inventory and knowledge; campaign interleaving unresolved.
+
+### 13.6 Art and dependencies
+
+Audit existing Alainne village, inn, woodland, bandit, elementals, Brigand and FX assets before new requests. Candidate gaps: nicer inn bedroom/window/bed, full Refuge cinematic props/poses (skateboard, whiskey bottle/glasses, crow, pistol handoff, Alex crying/asleep, Rose comforting/smoking, red-eyed toothed shadow tendrils), shepherd and sheep, cottage exterior/interior and hedge mage, predator and offspring, smuggler fire potion projectile, Witch Hunter distinctive sprite (approved boss does not register new runtime enemy ID), stolen-memory overlay treatment. No actual asset generation, registration or coverage audit.
+
+Acceptance: opening preserves complete approved manuscript beat sequence; Rose's pistol and ally-state granted once; Devour and Shadow Step available but Time Stop and summoned wolves absent; memory trail distinct from Precognition; sheep quest entirely mundane and retryable; optional predation quest does not gate treatment; no unapproved extra Devour unlock; shipment/ingredients protected, rewards claimed once, shortcuts safe; final cottage return explicitly commits only after ingredient collection; mandatory Witch Hunter uses approved non-Chain moves, no mandatory killing/Devour assumption; treatment and Church pursuit preserved, Rose remains injured for later story; no cross-route state leak, optional quests remain accessible until commitment. Exact predator species, offspring staging, sheep mechanics, hunter fate, treatment logistics, economy and actual engine support remain to be resolved in briefs. No runtime change or tests performed.
