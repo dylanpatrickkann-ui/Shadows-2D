@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.9 — December 9, 2026. Fifteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.10 — December 9, 2026. Sixteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -449,8 +449,35 @@ Game-original adaptation dialogue, not manuscript quotations. Stage directions a
 
 *He walks away.*
 
+## 16. A5 / B-R — Roadwarden
+
+**Status:** Approved, December 9, 2026. **Act:** II, Alex hub 5, Mireval. **Quest:** The Long Way Home. **Playable lead:** Alex.
+
+Imperial checkpoint defended by a shielded Roadwarden Captain and Chainer Acolyte. Combines familiar archetypes to test Alex's mobility, physical attacks, Telekinesis and Shadow Step. Preserve the established checkpoint premise and Rose's carriage staging from the route outline.
+
+### Roadwarden Captain
+
+- **Shield Bash:** shield strike inflicting substantial stagger and creating a follow-up opening.
+- **Sword Combination:** two disciplined sword strikes and a heavier finishing blow.
+- **Shielded Advance:** advances behind raised shield, reduces frontal damage and attempts to force Alex into the ward.
+- **Enchanted Strike:** powerful conventionally enhanced sword attack, with recognizable windup.
+
+### Chainer Acolyte
+
+- **Chain Ward:** localized suppression zone around the Captain; Alex's warlock abilities fail within its radius.
+- **Chain Lash:** ranged Chain attack intended to stagger Alex near the ward boundary.
+- **Protective Blessing:** temporary reinforcement of the Captain's defenses; interrupting the invocation prevents it.
+
+### Counterplay and resolution
+
+The Captain protects the acolyte, who supports the Captain. Include accessible throwable objects outside the ward; ordinary physical projectiles launched telekinetically from beyond its radius cross normally. Alex can skate, dash, fight physically and Shadow Step outside the ward. Rose can provide authored supporting gunfire on appropriate cues to interrupt the acolyte; her assistance must not be required for victory. Preserve the established Chain ward rules.
+
+Upon defeating the Captain, the ward collapses and the acolyte flees. Alex may spare the fallen Captain or Devour him, triggering a brief memory flash and a disapproving reaction from Rose. No fundamental story branch. Preserve the mandatory partnership and checkpoint progression, and subsequent travel toward Kantsville. No early access to Time Stop or passenger Shadow Step during combat.
+
+**Art:** reuse Imperial infantry, Chainer, shield, sword, conventional enchantment and Chain effects. No dedicated boss artwork, transformations or reinforcements. Exact arena geometry, props, timings, stats, dialogue, checkpoints and ally-cue implementation remain open.
+
 ## Progress and next encounter
 
-Fifteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A5 Roadwarden, followed by S5 Hollow Choir. All other encounters retain their current tracker status; no additional approvals are implied.
+Sixteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S5 Hollow Choir, followed by Act III convergence encounters. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
