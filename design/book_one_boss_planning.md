@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.16 — December 9, 2026. Twenty-two encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.17 — December 9, 2026. Twenty-three encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -624,8 +624,34 @@ Case is a competent but comparatively unexceptional direct combatant; this phase
 
 **Art:** Case character artwork, existing Haven constructs and reusable magick/Telekinesis effects. No new mechanical enemies, specialized control devices or additional suicide drones. Exact construct roster, balancing, arena, timing, checkpoints and staging of the finishing blow remain open. This is an approved revision to the encounter design, not a claim that the older Gate outline has already been reconciled.
 
+## 23. G12 — Mays: No Time
+
+**Status:** Approved, December 9, 2026, including author requirement to visibly communicate the Gate shifting its attention toward Alex throughout the fight. **Act:** V, Gate dais. **Playable lead:** Alex. **Reference:** [Gate outline, G12](gdd/gate_act5_outline.md).
+
+Short, deliberately one-sided confrontation, not a prolonged equal-power boss. Mays is an experienced ritualist and researcher; Alex overwhelms her in direct combat. Preserve source conversation about Evan frequently talking about Alex, Mays disparaging Evan, and Alex's response.
+
+### Moves
+
+- **Shadow Barbs:** launches sharp shadow manifestations toward Alex.
+- **Shadow Tendrils:** elongated shadow appendages attempt to restrain him.
+- **Shadow Barrier:** defensive manifestation while preparing another attack.
+
+One phase, relatively low health and difficulty compared with previous bosses. No summons, unique combat systems or elaborate arena mechanics.
+
+### Gate attention — approved presentation requirement
+
+The Gate visibly/perceptibly shifts its attention from Mays to Alex over the course of the encounter. Communicate increasing recognition of Alex, rather than merely ordinary environmental escalation. This is audiovisual storytelling, not a new combat mechanic or early opening of the last seal.
+
+Proposed presentation (specific effects awaiting review): initial pulses and trembling chains associated with Mays's magick; shadows progressively orient toward Alex, whispers grow clearer and ambient audio muffles; during the final Time Stop the Gate may continue pulsing while everything else freezes, implying awareness beyond ordinary time (confirm fidelity before implementation); darkness converges during Devour, with a brief silence followed by clear whispers. Preserve the manuscript's reveal boundaries. Do not imply the player opens the final seal or gains a new ability.
+
+### Resolution
+
+Alex overwhelms Mays and uses Time Stop in an authored finishing sequence. Fatally wounds her, realizes he needs her knowledge, and deliberately uses Devour. Preserve original dialogue, including the "No time" exchange, research and seal-related memory glimpses. Contrast deliberate consumption with uncontrolled first Devour at Alainne. No new lore revelations beyond the source. This is the final Alex-controlled encounter; switch to Evan afterward.
+
+**Art:** Mays character artwork, reusable shadow projectiles/tendrils/barriers, Time Stop and Devour effects, Gate shadows/chains/audio cues. Specific attention effects, timing, threshold, balance and checkpoints remain open. Do not add special combat phases.
+
 ## Progress and next encounter
 
-Twenty-two of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G12 Mays, followed by G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
+Twenty-three of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G14 Alex, followed by G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
