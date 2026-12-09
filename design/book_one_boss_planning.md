@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.8 — December 9, 2026. Fourteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.9 — December 9, 2026. Fifteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -300,8 +300,157 @@ Gareth prefers range and summon pressure, defending or repositioning when Sophet
 
 **Art:** distinctive Gareth character artwork; reuse warlock animations, shadow effects, Telekinesis and existing lesser Beyond creature assets. Behavior may underpin future conjurer-warlock enemies; exact placements not approved. Exact arena, timings, stats, summon limits, rewards and checkpoints remain open.
 
+## 15. E5 — Drake Knight
+
+**Status:** Approved, December 9, 2026, including game-original dialogue below. **Act:** II, Evan hub 5, near Veyrac. **Quest:** The Last Line of Defense. **Playable lead:** Evan.
+
+Veteran Imperial knight and magickally enhanced drake intercepting the camp's approach. Two phases: mounted combat followed by an easier dismounted duel. Tests mastery of Precognition. Evan is subdued after the scout incident and Mays's invitation; victory without execution demonstrates independence from Rainoc.
+
+### Phase one — mounted combat
+
+- **Mounted Charge:** knight lowers lance as drake charges forward, combining weapon reach and mount strength.
+- **Drake Bite:** quick forward lunging bite.
+- **Tail Sweep:** broad sweep punishing prolonged positioning behind the mount.
+- **Flame Breath:** sustained cone of fire following a readable inhalation.
+- **Aerial Dive:** brief flight followed by a dive at Evan's position; Precognition reveals impact area, landing provides a substantial recovery opening.
+
+Sufficient damage forces a dismount; exact trigger remains open. Do not prescribe the drake's ultimate fate.
+
+### Phase two — dismounted combat
+
+- **Lance Thrust:** long-reaching physical thrust.
+- **Sweeping Strike:** horizontal lance sweep.
+- **Enchanted Thrust:** visible magick accumulation around lance before powerful forward strike.
+- **Defensive Stance:** braces to reduce frontal damage; flanking is effective.
+
+Second phase is easier than first; losing the mount is a genuine disadvantage. Evan defeats but refuses to execute the knight. Rainoc is disappointed; Evan no longer seeks his approval. Preserve An Invitation before the decision, then The Guy Who Saved Me and departure prerequisites.
+
+**Art:** reuse standard drake, Imperial knight, lance and enchanted-weapon assets where possible. Additional mounted poses and dismount transition may be needed. Mounted Imperial knights may recur as elite enemies later in the series; exact placements, drake fate, arena, timings, stats and checkpoints remain open.
+
+### Approved encounter dialogue
+
+Game-original adaptation dialogue, not manuscript quotations. Stage directions are illustrative for cinematic implementation. Evan's weapon must be story-available; no early Sketch weapon unlock.
+
+#### Before the encounter
+
+*The Drake Knight emerges from the woods, his mount growling. Evan steps into the road.*
+
+**Knight:** Stand aside, boy. Imperial business.
+
+**Evan:** You can't go any further.
+
+**Knight:** And by whose authority?
+
+**Evan:** Nobody's. Just… please. Turn around.
+
+*The knight lowers his lance.*
+
+**Knight:** Ah. You're one of them.
+
+**Evan:** Yeah.
+
+**Knight:** Then may the gods forgive me.
+
+**Evan:** Yeah. You too.
+
+#### During mounted combat
+
+**Knight:** You cannot hide behind your witchcraft forever!
+
+**Evan:** Wasn't planning on it.
+
+---
+
+**Knight:** You fight well for a child.
+
+**Evan:** I'm twenty, asshole.
+
+---
+
+*Evan narrowly evades an aerial dive.*
+
+**Evan:** Fucking thing can fly. Of course it can fly.
+
+---
+
+**Knight:** How many of our people have you murdered?
+
+*Evan doesn't respond.*
+
+#### Upon dismounting
+
+*The knight crashes to the ground. He struggles to his feet, retrieving his lance.*
+
+**Evan:** Stay down.
+
+**Knight:** I have sworn an oath.
+
+**Evan:** I don't care.
+
+**Knight:** Then you understand nothing of honor.
+
+**Evan:** Probably not.
+
+*Evan raises his weapon.*
+
+**Evan:** But I really don't wanna kill you.
+
+#### Upon victory
+
+*The knight kneels, wounded and disarmed. Evan stands over him.*
+
+**Knight:** Well? Finish it.
+
+*Evan stares at him.*
+
+**Knight:** I will not beg.
+
+**Evan:** I'm not asking you to.
+
+*Evan lowers his weapon.*
+
+**Knight:** What are you doing?
+
+**Evan:** Going home.
+
+**Knight:** You would leave an enemy alive?
+
+**Evan:** You're a person, man. Just… go.
+
+*Evan turns and walks away.*
+
+#### Returning to Rainoc
+
+**Rainoc:** The hunting party?
+
+**Evan:** Taken care of.
+
+**Rainoc:** And the knight?
+
+**Evan:** He's alive.
+
+**Rainoc:** Evan.
+
+**Evan:** What?
+
+**Rainoc:** He may return with reinforcements. You understand that, don't you?
+
+**Evan:** Yeah.
+
+**Rainoc:** Then why?
+
+**Evan:** Because I didn't have to kill him.
+
+**Rainoc:** I thought we'd moved past this.
+
+*Evan looks at Rainoc for a moment.*
+
+**Evan:** So did I.
+
+*He walks away.*
+
 ## Progress and next encounter
 
-Fourteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E5 Drake Knight, followed by A5 Roadwarden and S5 Hollow Choir. All other encounters retain their current tracker status; no additional approvals are implied.
+Fifteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A5 Roadwarden, followed by S5 Hollow Choir. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
