@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.7 — December 9, 2026. Thirteen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.8 — December 9, 2026. Fourteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -282,8 +282,26 @@ Two Swordsmen, one Spearman and one Archer, using existing infantry assets and b
 
 **Art:** reuse professional soldier sprites, existing infantry attacks, enchanted weapon effects and reusable command behavior. No dedicated boss art required; clothing variant optional. Validate exact runtime enemy IDs and asset availability before production. Exact arena, stats, timings, fate and checkpoint remain open.
 
+## 14. S4 / B09 — Gareth
+
+**Status:** Approved, December 9, 2026. **Act:** II, Sophetia hub 4, Valcroix. **Quest:** The War We Inherited. **Playable lead:** Sophetia.
+
+Experienced Haven warlock and survivor of the Fall of Elysium, bitter rather than cartoonishly villainous. Preserve The War We Won flashback before the confrontation and the sober aftermath. One phase, no transformations.
+
+### Moves
+
+- **Shadow Bolts:** succession of condensed shadow projectiles aimed at Sophetia.
+- **Shadow Tendril:** extends a tendril to strike and pull Sophetia toward him.
+- **Telekinetic Assault:** lifts nearby physical objects and throws them at Sophetia. Arena needs throwable props.
+- **Shadow Barrier:** brief defensive shadow wall, particularly susceptible to concentrated white Light.
+- **Conjuration:** summons lesser Beyond creatures, primarily Crawlers and Skitterers, to occupy Sophetia while attacking from range. Can replace fallen summons, subject to finite encounter limits; exact limit and cadence open.
+
+Gareth prefers range and summon pressure, defending or repositioning when Sophetia closes. White Light disrupts shadow manifestations but has no special effect against ordinary physical projectiles launched by Telekinesis. Maintain the distinction between magick and its physical consequences. Defeat and recover evidence of Rainoc's movements; Gareth's ultimate fate remains undecided. No triumphant victory framing.
+
+**Art:** distinctive Gareth character artwork; reuse warlock animations, shadow effects, Telekinesis and existing lesser Beyond creature assets. Behavior may underpin future conjurer-warlock enemies; exact placements not approved. Exact arena, timings, stats, summon limits, rewards and checkpoints remain open.
+
 ## Progress and next encounter
 
-Thirteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S4 Gareth, followed by hub 5. All other encounters retain their current tracker status; no additional approvals are implied.
+Fourteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E5 Drake Knight, followed by A5 Roadwarden and S5 Hollow Choir. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
