@@ -914,3 +914,78 @@ Arrival and required garrison introduction → command briefing and optional que
 Reuse stone fortification, Imperial soldiers and mages, ordinary barracks and infirmary props, existing Haven machines/drones/Ticks/Warhawk and elemental ward FX. Candidate gaps after audit: fort courtyard, command map table and reports, maintenance tunnels and isolated storerooms, watchpost ruin, ward mechanisms, damaged fort variants, wounded soldiers, siege background activity, Warhawk flight/landing/takeoff/cannon/claw/Tick-release and exposed machinery effects. Do not commission new Warhawk design by default.
 
 Acceptance: mandatory route works without optional defense repairs, rescue, intelligence or salvage; q2 technological horror has no Sanity mechanic; q3 puzzles use supported semantics and safe retries, no boss bypass; q4 survivors return as characters via retryable escort, not consumable inventory; q5 optional insights do not gate Rainoc pursuit or reveal Evan's status; q1 assault is explicit commitment with bounded encounters, approved recurring airborne/grounded Warhawk states, ranged damage viable and limited Tick adds; post-siege evidence guaranteed, no duplicate Warhawk or Fort Arres; rewards unique and compatible with economy; no new abilities or cross-route knowledge. Exact terror machine roster, defense encounter staging, ward support effect, escort mechanics, report content, dialogue, asset coverage and numerical tuning remain for briefs. No runtime changes, asset audit or tests.
+
+## 18. E4 — Fourth Camp: The Burden of Strength (detailed proposal, 2026-12-09)
+
+**Status [P]** for new regional layout, interaction staging, encounter structure and connective dialogue. Existing five quest roles, Thunderstag boss, deer opening and Night Watch ending remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E4 and Hub 4 faithful adaptation notes (Ch14 Desire and Duty, printed pp.109–114); production E4/E4.q1–q5; [boss planning](../book_one_boss_planning.md) §12; [discovery roster](../rules/book-one-discovery-placement.md) disc_017–020; D12 scout cinematic constraint. Author review only; no runtime content.
+
+### 18.1 Identity and required opening
+
+Usefulness, identity and moral injury. Evan fears becoming a burden again and clings to his soldier persona because Rainoc's approval gives him a purpose. He recognizes the war's horrors but doubles down, even while Emera and Veraken see him changing. The artistic and compassionate parts of his identity remain present; he struggles to recognize their worth. This is not his desertion or final rejection of Rainoc; the scout encounter breaks the comfort of Rainoc's praise and leads into the next ritual invitation.
+
+Open with the faithful Ch14 deer cinematic on the group's journey: Evan thinks about art, Haven and Veraken's future; reacts to perceived fear/movement with trained decisiveness and throws a shadow spear; Rainoc kills the wounded deer and praises his reflexes; Emera and Veraken recoil. Rainoc assigns first watch. Preserve the actual manuscript exchange during scripting, not reconstructed quotation; avoid lingering gore. Cinematic spear does not imply an early combat Sketch grant or new ability. Do not duplicate deer or scout events elsewhere.
+
+Evan alone playable. Existing TK, Telepathy, Precognition and story-approved combat kit only; no Sketch weapon or traversal unlock ahead of schedule, no new summoning or companion utility. No new substance-use system. Maintain separation from Alex and other route information.
+
+### 18.2 Layout and population [P]
+
+Working labels only; nearby Imperial settlement name TBD. Reuse camp and rural Imperial town kits, woodland paths and abbey/crypt modules. No final room IDs or geography.
+
+```text
+                           Fourth Camp
+                       /        |          \
+             Imperial town   Woodland     Abbey road
+                /      \      hunt            |
+          Artisan guild Portrait site    Ruined abbey
+                               |            pinnacle
+                         (town site)
+                     Woodland hunt -> Thunderstag
+
+        At camp: required Night Watch after hunt turn-in
+```
+
+| Area | Function |
+|---|---|
+| Camp | Rainoc, Case's radio/workbench, Mays's research station, living quarters, rest/supplies under existing rules. |
+| Imperial settlement | Artisans, civilian conversations, guild access and portrait commission. |
+| Artisan guild | Individual works of art, samples of special charcoal, conversation and possible infiltration routes. |
+| Portrait site | Quiet ordinary location in town; mother and young recruit. |
+| Woodland hunting ground | Native magickal beast territory, readable electrical effects, Thunderstag arena. |
+| Abbey approach / ruins | Undead encounters, side crypt, necromancer and ascent to transceiver installation. |
+| Watch position | Authored nighttime cinematic and required aftermath; not an open combat area. |
+
+The Thunderstag hunt is mandatory but its completion must not close the region. Optional quests, turn-ins and shortcuts remain accessible until explicit Night Watch commitment. No timed watch obligation that cuts off optional activities.
+
+### 18.3 Character and emotional beats [P]
+
+Rainoc sees Evan's shaken confidence after the deer and offers the hunt as proof of useful strength. Case's tinkering and enthusiasm for ordinary Haven entertainment remind Evan of Alex, independently of his role in military operations. Mays increasingly treats Evan's artistic abilities as tools for summoning. Emera is concerned rather than antagonistic. Veraken misses Evan as the person who first showed him kindness; he is not responsible for managing Evan's guilt. Show an ordinary drawing or thought of Alex in the mandatory path; maintain his relationship with Veraken and concern for Chuck. Optional art quests reinforce that Evan has value as a person and artist apart from soldiering. No relationship meter, new romance quest or premature reunion.
+
+### 18.4 Quest roster
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| E4.q1 | The Night Watch | Mandatory narrative finale | Veraken / assigned watch after q2 turn-in |
+| E4.q2 | The Burden of Strength / Rainoc | Mandatory regional boss prerequisite | Rainoc after opening |
+| E4.q3 | An Artist's Touch / Mays | Optional | Mays's research station |
+| E4.q4 | TV on the Radio / Case | Optional, boss within quest | Case's workbench |
+| E4.q5 | A Face to Remember | Optional | Older woman in Imperial settlement |
+
+**E4.q2 — The Burden of Strength.** Rainoc responds to Evan's doubts by assigning a hunt → Case explains need for Thunderstag antlers to amplify radio → track a territorial native magickal beast through woodland → fight Thunderstag → recover protected antlers → return to camp/Case and Rainoc → unlock The Night Watch. Contrast the harmless deer with a genuinely dangerous animal; success is real competence, not proof Rainoc's worldview is right. No random objective drop, additional boss or premature regional closure. Approved Thunderstag one phase: Antler Sweep with electrical reach, Charging Gore with committed direction, Lightning Discharge surrounding burst, delayed Lightning Strike with Precognition warning, temporary Electrified Trail. Strong discharges periodically exhaust the animal (dim antlers, lowered head, labored breathing), giving openings; not invulnerable outside windows. Aggression increases without transformation or new moves. Normal attacks, evasion and existing powers viable without optional gear. Native creature, not Beyond entity. Antlers protected and turn-in once; core XP/reward per economy. Exact stats, terrain patches, exhaustion cadence and artwork coverage TBD.
+
+**E4.q3 — An Artist's Touch.** Mays asks Evan to obtain special charcoal samples from Imperial artisan guild for summoning research → visit guild and examine art → obtain sample by conversation, stealth or combat as approved → return sample → receive upgraded charcoal equipment. Proposed conversation route uses Evan's genuine artistic knowledge, asking about techniques and discussing individual works; readable observation clues, not real-world art trivia or optional-stat requirement. Stealth route uses existing supported exploration and ordinary nonlethal access where appropriate; combat route requires authored hostile opposition, not indiscriminate attacks on artisans or civilians. Exact opponents, access routes and sample ownership/permission TBD; preserve the approved three approaches without inventing notoriety/alignment system. Distinguish protected quest sample from equipment reward. disc_017 Enchanted Charcoal ×1 (draft mapping, level 13 eligibility) is planned upgrade; grant once, no duplicate sample/loot and no premature Sketch weapons or summoning unlock. Let Evan admire beautiful work, then remember Mays wants it for military research. Art as self-expression versus art as instrument of war.
+
+**E4.q4 — TV on the Radio.** Case discreetly requests installation of remote transceiver, ostensibly requiring sufficient distance from camp without exceeding range → reach ruined abbey → clear ordinary undead and ascend → defeat Chainer turned necromancer (kill required by approved outline; optional boss within quest) → install protected transceiver atop pinnacle → return to Case → reveal he wanted to watch the finale of Air Force on a jury-rigged television → optional brief watch-along. Reuse approved undead/necromancer archetypes, conventional magick and existing traversal; exact necromancer kit and former Chainer history TBD, do not imply novel Chain/necromancy compatibility or reveal. disc_018 abbey side crypt Silverware ×1, Soul Residue ×1, Regeneration draught ×1 (draft) separate from boss payout; disc_019 return latch after ascent, cannot bypass boss or install. Case is enthusiastic and grateful; Evan is understandably annoyed but ordinary entertainment and tinkering evoke Alex. Suggested new dialogue, not manuscript quotation: Evan asks whether he fought a necromancer so Case could watch television; Case corrects him that it is the season finale. Keep show fictional, melodramatic, short and optional; exact footage and dialogue TBD. Do not require TV footage for quest resolution or grant a new communications system.
+
+**E4.q5 — A Face to Remember.** Older woman cannot afford portrait of son leaving for Imperial army → notices Evan's supplies and asks for help → acquire ordinary materials with guaranteed access (no optional charcoal gear or unaffordable purchase required) → choose a suitable quiet portrait spot → Evan draws the recruit while talking with him → deliver portrait to mother → optional accept or decline modest fixed payment. Recruit approximately Evan's age, anxious about leaving mother and hoping military service gives him purpose. Neither knows they could encounter each other as enemies. Do not invent later combat reunion/death, identify him as scout or lock quest behind artistic minigame. Proposed simple spot choice and observation interaction leading to authored portrait/cinematic; no drawing-skill evaluation, supernatural twist or combat. disc_020 character moment is the reward discovery, not extra payment; no duplicate reward, choice changes payment only. Connect Evan to Chuck and his own desire for purpose, show genuine human usefulness independent of magick. Portrait is a protected deliverable, not saleable loot.
+
+**E4.q1 — The Night Watch.** Unlock only after Thunderstag defeat and antler turn-in. Warn of regional closure before commitment and preserve optional access until then. Required quiet conversation with Veraken: he objects to Evan acting like Rainoc rather than himself; Evan tries to justify usefulness; the child values the person who was kind to him, not stronger soldiering. Proceed to watch, reflect on Chuck, Haven and Alex, notice a shape and perform approved precog confirmation. Preserve D12: subsequent shooting and discovery of young boy scout are cinematic, not a player-triggered shot at a child; no optional targeting, graphic close-up, branch, combat reward or second boss. Rainoc, Case and Mays justify Evan's actions. Rainoc's praise no longer comforts Evan. Mays returns gun, invites him to next ritual and offers vial of ichor to forget; Evan accepts. End on taking vial, then transition E5 (Ch15 Invitation stage), not ritual, new ability or premature desertion. Exact dialogue must be verified/transcribed from Ch14 pp.111–114 during cinematic production; do not reconstruct as source quotation. Preserve the approved consequence irrespective of optional activity or player loadout. No new intoxication mechanic, forced consumable cost or use of inventory ichor to gate scene.
+
+### 18.5 Progression and exit
+
+Faithful deer cinematic -> camp and required companion beats -> optional q3/q4/q5 available with mandatory q2 -> Thunderstag hunt and antler turn-in -> finish chosen optional quests -> explicit Night Watch commitment -> Veraken conversation -> watch/precog confirmation -> fixed cinematic scout discovery and aftermath -> Mays's invitation/ichor -> E5. No boss victory alone closes hub. No required optional art, TV quest, money, random loot or extra fight. Preserve all narrative outcomes on minimal route. No cross-route knowledge or inventory sharing; campaign interleaving remains open.
+
+### 18.6 Assets and acceptance
+
+Reuse camp, woodland, village, undead and crypt modules; audit existing Evan, Emera, Veraken, Rainoc, Case and Mays animation coverage. Candidate gaps: deer cinematic poses/animal, Thunderstag artwork and electrical tells, artisan gallery and individual works, charcoal sample/equipment, recruit and mother, portrait prop and drawing poses, ruined abbey/pinnacle, necromancer, portable/installed transceiver, improvised TV and fictional Air Force scene, nighttime watch plate and fixed scout cinematic/aftermath poses. No graphic injury art required. No actual art, code or audit performed.
+
+Acceptance: faithful deer opening; q2 antlers guaranteed and boss turn-in unlocks q1 without closing optional quests; native Thunderstag uses approved one-phase electrical/exhaustion contract; q3 approved routes viable with ordinary story kit and no premature Sketch, reward one time; q4 necromancer required within optional quest and install/return completes, joke reveal preserved; q5 noncombat ordinary art and optional payment no extra reward; q1 commitment explicit, Veraken scene and scout cinematic fixed after precog confirmation, no interactive shot at child, mandatory aftermath ends with ichor acceptance and next ritual invitation, no premature desertion or ritual; main-only route preserves artistic identity, longing and moral injury. Exact settlement name, encounter designs, guild access alternatives, portrait dialogue, TV staging, scout source transcription, balance and assets remain for production briefs. No runtime changes or tests.
