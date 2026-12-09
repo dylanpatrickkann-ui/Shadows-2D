@@ -744,3 +744,88 @@ Acceptance: q1 cannot open before q4 conversation; q4 affordability guaranteed a
 ### 15.7 Next production pass (workflow note)
 
 After the 15 detailed regional designs are approved, convert each hub and each quest into individual production briefs against the existing unit IDs and brief template. Specify entry/exit flags, room-by-room layout (bounds, depth lanes, exits and interactables), NPC placement and state, complete dialogue/cinematic scripts with manuscript fidelity checks, encounter compositions and behavior, puzzle and retry rules, actual catalog reward quantities and merchant stock, art/audio coverage and missing requests, accessibility and acceptance tests. Reuse shared systems and asset kits rather than inventing mechanics per quest. Review dependencies and unresolved cross-route interleaving before committing campaign order; Claude integrates registry/content, tuning, validation and generated context. These are next-phase deliverables, not represented as finished by the current regional planning pass.
+
+## 16. A3 — Abandoned Geralt Manor: Sanctuary (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layout, staging, interaction details and dialogue. Existing five quests, roles and Chainer Inquisitor encounter remain [A]. Sources: [hub outline](mardenne_hub_outline.md) A3 and route-wide companion requirements; production units A3/A3.q1–q5; [boss planning](../book_one_boss_planning.md) §10; [discovery roster](../rules/book-one-discovery-placement.md) disc_033–036. Author review only; no runtime content.
+
+### 16.1 Identity and entry
+
+Persecution, acceptance and what it means to be a monster. Rose's injuries flare up despite Calais treatment, forcing Alex to stop traveling and shelter in the decaying abandoned manor. The hidden hedge mage community provides acceptance grounded in human relationships rather than Yarth's predatory encouragement. Distinguish legitimate grievances about Church persecution from justification for Alex's later actions. Alex's longing for Evan, genuine friendship with Rose and increasingly strange affinity with Beyond entities coexist.
+
+Alex alone playable; Rose remains injured supporting ally with pistol restored in Calais. Existing TK, Telepathy, Shadow Step, Devour and skateboard abilities only; no Time Stop before K04, no summoned wolf pack, no playable Rose Lockpick. Treat Rose's care through cutscenes/conversations, no medical or addiction management minigame. No early Gate or outer god explanation.
+
+### 16.2 Layout [P]
+
+Working room labels, not IDs or measured dimensions. Reuse existing Imperial architecture/forest and interior props.
+
+```text
+                       Manor entrance hall
+                   /             |           \
+            Living quarters   Grounds      Sealed wing
+             /          \        |          (memories)
+         Kitchen     Storage  Woodland junction
+                              /       |       \
+                       Temporal   Apprentice  Hidden hedge
+                        anomaly     trail      mage community
+                                                   |
+                                            Sanctuary finale
+```
+
+| Area | Function |
+|---|---|
+| Entrance hall | Circulation; recognizable landmark between house wings. |
+| Living quarters / kitchen | Mandatory Rose scenes, checkpoint/rest under existing rules, fireplace, bedding and optional repair state. |
+| Storage and grounds | Salvageable furniture, firewood, gardener's shed disc_036. |
+| Sealed manor wing | Former occupants' belongings, apparitions, curious minor Beyond entity and one optional cache. |
+| Woodland junction | Branches to temporal anomaly, apprentice trail and hidden mage settlement. |
+| Temporal anomaly | Authored repeated motion and timing traversal, adapted creature encounter. |
+| Apprentice trail | Ingredient-gathering area, evidence of missing apprentice, native creature territory. |
+| Hidden community | Healer, scattered shelter/cottages, persecuted hedge mages; distinct from haunted wing, not accessed through mandatory paranormal puzzle. |
+| Sanctuary finale | Church discovery and Inquisitor encounter, protected aftermath/exit. |
+
+The community should be reached early in mandatory story progression, enabling its optional assignment without forcing finale. No secret entrance puzzle or ability choice can block treatment. Initial discovery and first treatment dialogue are separate from confirmed final return/confrontation; exact trigger staging remains to be approved.
+
+### 16.3 Character and worldbuilding beats [P]
+
+Mandatory arrival establishes Rose's pain and Alex's willingness to stop and care for her even though he desperately wants to reach Evan. Show small everyday activities, shared food, conversation and mutual teasing independently of optional Home Improvement. Alex's practical ingenuity is a genuine asset; avoid making every success Yarth's doing. Rose retains agency, gives advice and expresses preferences without becoming his therapist or a romantic alternative to Evan. She can catch him comparing the manor to a place Evan might enjoy, or imagining what Evan would draw. No confession or reunion.
+
+Illustrative new dialogue, not manuscript quotation:
+> Rose: It needs a little work.
+> Alex: Yo, it's got four walls. Mostly.
+> Rose: Three and a half.
+> Alex: See? You're looking at it all negative.
+
+The hidden mages' initial suspicion is reasonable in light of their danger. A healer offers care without payment. The apprentice's admiration of Alex's abilities and adults' cautious welcome provide a genuinely human source of acceptance. Mages have different opinions of warlocks; avoid uniform admiration or implying all forbidden research is harmless. Alex's first experiences of acceptance are fragile but meaningful; do not manufacture a betrayal by the community. Yarth encourages Alex to question fear, identity, space and time, with no explicit revelations beyond approved story gates.
+
+### 16.4 Quest roster
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| A3.q1 | Sanctuary / Rose | Mandatory regional finale | Rose's injury flare-up, discovery of hidden community |
+| A3.q2 | House of Memories / Yarth | Optional | Unusual apparitions in sealed wing |
+| A3.q3 | A Matter of Seconds / Yarth | Optional | Temporal disturbance in woodland |
+| A3.q4 | The Witch's Apprentice / community | Optional | Missing apprentice report after initial community discovery |
+| A3.q5 | Home Improvement / Rose | Optional | Manor living quarters |
+
+**A3.q5 — Home Improvement.** Rose and Alex decide to make a room habitable → gather firewood on grounds → salvage suitable bedding/furniture from abandoned storage → clear debris and arrange room using ordinary interaction and tagged TK props → light hearth and finish. Proposed a few short interactions and prop-state swaps (cold hearth to lit, cluttered to cleared, bare sleeping area to bedding), not a new crafting/building simulation. Ordinary fallback for necessary interactions if needed; no dynamic physics dependency. Alex complains but takes genuine pride in the result; Rose notices. disc_035 is persistent improved room state, not rest buff, XP farm or duplicate reward. disc_036 abandoned gardener shed supplies (Healing draught ×2, Antidote ×1, draft) separate from community resources; no stealing from persecuted mages. Mandatory path has baseline habitable shelter even without quest, no treatment or rest gated by optional work.
+
+**A3.q2 — House of Memories.** Yarth notices something in the abandoned wing → investigate sealed rooms via authored ordinary access → witness apparitions reenacting fragments of former residents' lives → examine physical belongings and compare the impressions → encounter a minor Beyond entity feeding on emotional residue → entity shows curiosity toward Alex → reach old belongings/cache. This is place-linked supernatural environmental storytelling, not stolen Devour memories or precognition. Proposed fragments: family at dinner, an argument in hallway, a quiet bedroom scene; exact family history, reason manor abandoned and chronology remain TBD, do not assert tragic murder or Church involvement without approval. Use silhouettes, looping gestures and short audio rather than elaborate NPC simulation. Entity need not be hostile or killed; choose an appropriate existing bestiary entry if available, identity TBD. Yarth questions distinctions between place, memory and person without explicit cosmology. disc_033 Antique Coin ×2 and Silverware ×1 (draft) from abandoned belongings, one claim; no reward for killing curious entity. Do not force combat or an optional Art. Exact encounter reaction/reset and access props TBD.
+
+**A3.q3 — A Matter of Seconds.** Yarth directs Alex to woodland temporal disturbance → observe leaves reverse, repeated sounds, discontinuous creature motion → traverse a few authored timing hazards → hunt a native magickal creature adapted to anomaly → resolve and inspect optional recess. Suggested banter: Alex notices something moving backward; Yarth asks “Backward relative to what?” Proposed timing puzzle: repeated visible motion and predictable traversal windows; conventional waiting/movement and available Shadow Step where authored, no Time Stop or new chronokinesis unlock. Avoid actual global rewind, timer inversion or inaccessible camera effects. Use local looping animation, sound and hazard state only; safe retry if hit. Select suitable existing bestiary creature where possible, exact species and adaptation behavior TBD; no new boss registration. disc_034 The Wolf's Jaw ×1 (draft, level 9 eligibility) is the sole proposed recess reward; no extra copy from combat. Exact anomaly origin remains unassigned; do not treat it as proof Alex created it. Foreshadow later power without granting it.
+
+**A3.q4 — The Witch's Apprentice.** Community reports young apprentice missing while gathering ingredients → follow ordinary clues and abandoned basket/ingredients into woods → locate apprentice in territory of hostile native creature → defeat or otherwise resolve the creature as authored → rescue and return apprentice via short safe return or cutscene. Proposed no complex escort AI or extra boss. The apprentice's greater fear is discovery by Church; they admire Alex's shadow abilities and ask him about them. Alex is bewildered that someone sees him as interesting or capable rather than frightening. Suggested exchange, not canon dialogue: apprentice asks whether he can really do that with shadows; Alex asks whether they're not freaked out; apprentice says it was amazing. Do not grant teaching system, apprentice warlock awakening, new follower or forced Devour. Grounded acceptance independent of Yarth, not a justification of later harm. Exact creature, apprentice identity/age/dialogue and return implementation TBD; reuse native bestiary where suitable. Optional reward appropriate aid/XP if budgeted, no charge to healer or family.
+
+**A3.q1 — Sanctuary.** Rose's flare-up makes travel impossible → Alex discovers hidden hedge mage community in woods → initial suspicion and dialogue → healer agrees to help without payment → show treatment and recovery through authored cutscenes/conversations; Rose remains injured until sufficiently stable to travel → Church patrol investigating disappearances/suspicious activity closes in → after confirmed finale commitment, Chainer Inquisitor discovers community → Alex intervenes → approved regional boss → immediate threat resolved → manor no longer safe → necessary recovery/departure aftermath → Bellereve. Do not require optional quests, cash, medical mechanic or random supplies; do not imply the healer's help depends on apprentice rescue. Exact time progression and scene location TBD; allow optional exploration after first visit until confirmed confrontation. The community's ultimate fate is open: do not depict all killed or scattered; Inquisitor's fate also open, unlike explicitly lethal Calais Witch Hunter. No extra mandatory patrol boss or evacuation escort.
+
+Approved Chainer Inquisitor: one phase; Mace Strike, Chain Lash (stagger), Chain Binding (brief immobilization), Chain Ward (temporary stationary suppression zone), Consecrated Strike (enhanced mace blow, recovery). He attempts to fight from within wards. Chain suppression disables warlock abilities only within ward radius; ordinary movement and physical attacks remain usable. Ward cannot cover entire arena. Alex can lure him out, attack physically, or cast from outside ward. Shadow Step from outside follows approved targeting/landing and suppression constraints; no unapproved ward bypass. **Mandatory arena contract:** accessible throwable physical props outside ward radius. Ordinary physical projectile launched by Telekinesis outside ward crosses boundary and hits normally; ward blocks shadow magick, not physical momentum. Preserve this manuscript-established interaction for later Chainer fights, not an exploit. Do not make props/optional Art sole viable strategy; verify a normal legal build and safe retries even when props depleted. Proposed arena readable ward edge, unobstructed exterior space and multiple prop positions; exact props, replenish rules, collision and tuning TBD. No mandatory Devour, no new Chain spell grant. Foreshadow LaCoeur captivity, maintain difference from non-Chain Calais hunter. Core XP/progression and compatible resources under existing economy.
+
+### 16.5 Progression and exit
+
+Arrival and mandatory domestic/Rose scene → Sanctuary initial discovery and healer agreement → optional q2/q3/q5 available, q4 opens after community introduction → treatment/recovery dialogue and flexible exploration → explicit point-of-no-return warning before Church confrontation → Inquisitor → aftermath and Rose stable enough to travel → A4 Bellereve. Do not prematurely trigger finale by revisiting healer or helping apprentice. Main-only route sees acceptance, Rose's care and Alex's longing for Evan. Home Improvement and other optional states persist until regional closure; no free crafting/rest buff, optional farming or cross-route state sharing. Campaign interleaving remains unresolved.
+
+### 16.6 Art, production and acceptance
+
+Audit existing village/interior/woodland/undead/Beyond/Chainer assets before requesting work. Candidate gaps: manor exterior and entrance hall, habitable and ruined room prop variants, fireplace, furniture/bedding, old family objects, apparition silhouettes, local temporal looping effects, native adapted predator if existing assets insufficient, hidden hedge mage settlement and healer/apprentice NPCs, Chain ward boundary/physical prop feedback, Rose treatment and domestic interaction poses. Reuse existing Inquisitor/mace/Chain effects and native creatures where appropriate. No actual asset creation, registry, audit or runtime code.
+
+Acceptance: flare-up and care mandatory, no optional wealth or rescue gate; q4 unlocked by early community introduction; optional room state visible/persistent without new rest buff; q2 noncombat resolution and distinct memory presentation; q3 timing works without Time Stop; q4 acceptance independent of Yarth and no complex escort required; q1 ward edge readable and partial arena, physical TK projectile crosses ward from outside, legal physical/positioning path viable without optional Art or replenishment; no assumed Inquisitor/community fate, no mandatory Devour; treatment through cutscenes/conversations; final departure only after required aftermath and Rose stable; no new power, hidden lore reveal or duplicate disc_033–036 rewards. Exact family history, anomaly creature, apprentice details, ward implementation, Inquisitor/community fate, treatment staging and balance remain for later briefs. No engine changes or tests.
