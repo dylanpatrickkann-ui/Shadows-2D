@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.15 — December 9, 2026. Twenty-one encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.16 — December 9, 2026. Twenty-two encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -599,8 +599,33 @@ Upon defeat, transition to the canonical finishing sequence: Evan draws his pist
 
 **Art:** reuse Kantsville Rainoc animations, swords, knives, Telekinesis and recursive Precognition; audit final sleeveless black outfit and knife bandoliers, dual-sword attacks, bullet redirection and ally interaction animations. Numerical balance, exact phase trigger, cue timing, arena and checkpoints remain open.
 
+## 22. G08 — Case: Without His Toys
+
+**Status:** Approved, December 9, 2026, with author-directed substitution of existing Haven constructs for Precursor defensive machinery. **Act:** V, upper district of the Precursor city. **Playable lead:** Sophetia, with authored Gretta support. **Reference:** [Gate outline, G08](gdd/gate_act5_outline.md), with the machinery substitution below superseding its older proposal.
+
+Case relies on Technopathy and a finite contingent of existing Haven constructs brought by the expedition, rather than a newly designed family of Precursor combat machines. Two phases: dismantle his contingent, then confront the exposed warlock.
+
+### Phase one — Construct defenses
+
+- **Construct Fire:** existing Haven ranged constructs provide covering fire while Case remains protected.
+- **Coordinated Assault:** Case synchronizes construct attacks using Technopathy, making them more dangerous than their ordinary counterparts. Provide readable attack tells.
+- **Defensive Formation:** heavier constructs interpose themselves between Case and Sophetia, obstructing her approach.
+- **Telekinetic Debris:** Case throws loose mechanical components and surrounding rubble.
+
+Sophetia and Gretta progressively destroy the constructs, removing Case's offensive and defensive options. Gretta periodically creates openings through authored axe attacks. When the contingent is destroyed, transition to phase two. No specialized control mechanisms, compulsory puzzle, or newly commissioned mechanical enemy family. Do not add suicide drones: Case exhausted his supply at the bridge. Exact selection of existing Haven constructs, quantities, placement and phase safeguards remain open.
+
+### Phase two — Without His Toys
+
+- **Shadow Bolt:** basic ranged shadow projectile.
+- **Telekinetic Throw:** launches physical debris at Sophetia.
+- **Shadow Barrier:** temporary defensive manifestation, particularly susceptible to white Light.
+
+Case is a competent but comparatively unexceptional direct combatant; this phase should be substantially easier than confronting his machines. Defeat triggers Gretta's canonical killing blow with her axe. Preserve her subsequent observation about Case being less dangerous without his toys, the source dialogue and outcome, and the sequence before Mays senses the deaths of Rainoc and Case.
+
+**Art:** Case character artwork, existing Haven constructs and reusable magick/Telekinesis effects. No new mechanical enemies, specialized control devices or additional suicide drones. Exact construct roster, balancing, arena, timing, checkpoints and staging of the finishing blow remain open. This is an approved revision to the encounter design, not a claim that the older Gate outline has already been reconciled.
+
 ## Progress and next encounter
 
-Twenty-one of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G08 Case, followed by G12 Mays, G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
+Twenty-two of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G12 Mays, followed by G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
