@@ -36,7 +36,12 @@
   {"id": "sanity_environment_effects", "phase": 3, "status": "partial", "what": "Cinematic controls for perception cues, intrusions (eyes, silhouettes, whispers), fog, ambient, lights, fades and sanity branches (phase 5). A sanity environment editor is still planned."},
   {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
   {"id": "art_ingestion_review", "phase": 3, "status": "partial", "what": "Art packages are staged, QC-reviewed and approved from the CLI (tools/art_ingest.py, tools/art_qc.py); a Studio review panel over build/art_staging is still planned."},
-  {"id": "preexisting_test_failures", "phase": 3, "status": "partial", "what": "Validator fixture fixed (art symlinked into the temp copy); render_room failures traced to non-atomic atlas writes (fixed). Remaining failures are content or approved-design changes that need the author: see phase3_report.md"},
+  {
+   "id": "preexisting_test_failures",
+   "phase": 3,
+   "status": "partial",
+   "what": "Pre-existing failures reconciled in Phase 6D: validator fixture and strict validation (6C); room renderer (shared-atlas casts mirrored; boulevard size from the approved crown reveal) and fog (res-aware sprite anchors; hero-mask sampling) fixed; tower lobby lighting asserted as approved. Remaining: two Level 3 probes (tim_apartment / flyer_lane painted plates, tim_apartment lighting) wait for author approval (decisions.md A5)"
+  },
   {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"},
   {"id": "animation_controller", "phase": 4, "status": "partial", "what": "Priority state machine with one-shot completion, owner-released holds, watchdog and interruption on room change/reload, used for semantic, paired and cinematic actions"},
   {"id": "attachments", "phase": 4, "status": "partial", "what": "Attachment system (anchors per frame/animation/costume, hide/override, mirroring, front/behind) with 6 attachments"},
