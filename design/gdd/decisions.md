@@ -68,6 +68,15 @@ Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks 
 | — | Chuck's height | **6 ft 11 in** (scale change is art work) |
 | — | Dealer's name on screen | **Ted** on screen; keep the `tim` id |
 
+## Decided 2026-12-09 — first-tier hubs
+
+Author approvals in [hub and side quest design](hub_and_side_quest_design.md) §§9–11 supersede the earlier H2/H3 proposals.
+
+| # | Decision | Scope |
+|---|---|---|
+| A2 | E1.q1, A1.q1, S1.q1 and S1.q3 mandatory; other first-tier quests optional | The Leylines precedes the Scavengers regional finale; A1 has guaranteed mandatory-route provision shortfall resolution |
+| A3 | Blindfold exercise folded into E1.q1 training | Rainoc's sparring remains the regional boss; no separate mandatory boss, exact drill mechanics TBD |
+
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 
@@ -77,8 +86,6 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 | # | Question | Where it bites | Options on file |
 |---|---|---|---|
 | A1 | How the fifteen Act II hubs interleave across the three routes | Register order, barriers, level bands | Proposal H1 (PR #16 commit `041380d`): five tiers, all leads finish hub N before N+1, free order within a tier. Not approved on record |
-| A2 | Which first-hub quests (E1, A1, S1) are mandatory | Register roles `tbd`; gating of later story beats | Proposal H3: only the boss quest (E1.q1, A1.q1, S1.q1) |
-| A3 | The blindfold trial (G9 made it Evan's Part 2 gate) | E1.q1 scope; hub outline integration question | Proposal H2: fold into E1's sparring. Alternatives in the outline: move or keep separate |
 | A4 | Rose's lockpick on Level 6 (`staff_corridor`, `records_corridor` exits) | `level6_infiltration.md` (author-confirmed 2026-11-29: Lockpick tutorial in her first level) conflicts with `book-one-environmental-interactions.md` (approved 2026-12-06: Rose's Lockpick is Book Two onward, report conflicts) | Keep as an approved Level 6 exception · replace with authored scene / key / ordinary route · move Level 6 to Book Two |
 | A5 | Approval of Level 3 painted plates `tim_apartment`, `flyer_lane` and `tim_apartment`'s lighting | Two engine regression probes stay failing until recorded | Approve (record in the level docs; the probes are then updated) · revert to Haven recipes / unlit |
 | A6 | The three Level 3 side quests (`arkham_last_mile`, `arkham_technical_difficulties`, `arkham_forgotten_towers_quest`) are tagged [P] | Quest masters' design tag | Confirm as [A] · keep [P] |
