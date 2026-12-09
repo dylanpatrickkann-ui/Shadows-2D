@@ -1,6 +1,6 @@
 # City of Shadows — Approved Series Bestiary
 
-**Design baseline:** 6 December 2026. **Behavior review checkpoint:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass.
+**Design baseline:** 6 December 2026. **Completed behavior review:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass.
 
 ## 1. Canon and cross-cutting rules
 
@@ -34,6 +34,8 @@ The Beyond frees things from the constraints of reality; avoid framing it as mer
 Warlocks have metaphysical kinship with the Beyond; this does not make all horrors automatically friendly. Heralds have stronger relationships with manifested entities. Being Awakened does not make an NPC inherently hostile. Lost, Distorted and Unbound humans should be treated as tragic and potentially nonhostile people where appropriate. The rejected human-host archetype is excluded from the roster. Do not reintroduce it.
 
 Alex's eldritch pack shares an antlered, semi-humanoid lycanthrope base (roughly wolf-sized Cleric Beast-like silhouette for ordinary wolves). They recognize Alex as their own, obey him, and display playful, affectionate and investigative canine behaviors. Other Heralds cannot normally command them unless Alex allows it or is incapacitated; in the latter case the pack may panic, protect him, and seek temporary guidance. Their hostility to other party members follows narrative context and Alex's wishes. Elite wolves appear only after LaCoeur captivity. Pups are scouts/companions rather than routine enemies.
+
+**Pack Sanity economy (8 December):** Summoning wolves consumes Alex's Sanity; wolf deaths deal Sanity damage to Alex. Exact costs, death penalties, dismissal/reset and resummoning semantics remain to be decided. Pack debut is Book Two per existing catalog mapping D04; Elite wolves only after LaCoeur captivity.
 
 ### Herald manifestations and series pacing
 Use the foundational Beyond roster rather than eight unrelated bestiaries. Alex (Wolf): predators, teeth, eyes, shadow and pack. Evan (Knight): pencil-sketch creations and protective manifestations; retain his established drawn aesthetic. Karvus (Prince): regal and ornamental manifestations. Aaron (Bard): infectious symbols and living narratives. Agnes (Priestess): ritual/devotional imagery. Rip (Executioner): exposed anatomy and matter transformed to flesh. Ruka (Seer): exceptionally precise coordination of conjured horrors. Helena (Scholar): shoggoths and mutable biological forms, especially her individualized pet shoggoth. These are directions for presentation, not a list of newly approved independent enemies. Book One favors recognizable monstrous shapes; later books progressively blur the distinctions among enemy, perception and environment. Do not introduce later revelations prematurely.
@@ -1756,6 +1758,16 @@ Every entry below is an approved design archetype or supporting asset unless exp
 
 **Art / animation:** Fracture loop, spawn, open vulnerability, close, collapse.
 
+#### Emissary
+
+**Planning ID:** `beyond_emissary`. **Role:** Rare miniboss.
+
+**Appearance:** Thoroughly Lovecraftian entity inspired by Star Spawn of Cthulhu. Owner-approved roster concept; cephalopod head, wings and clawed humanoid body proposed.
+
+**Behavior (proposal):** Psychic presence, claw/tentacle strikes, winged ascent, projection, spatial passage, lesser summons and distortion. Detailed attacks, phases, noncombat interactions and placement pending. Rare encounter, not routine enemy.
+
+**Art / animation:** Dedicated miniboss sheet; detailed design pending.
+
 ### Alex's eldritch wolves
 
 #### Common wolf (Beyond)
@@ -1894,7 +1906,7 @@ Every entry below is an approved design archetype or supporting asset unless exp
 ## 4. Suggested phased backlog (planning, not new canon)
 
 1. **Haven vertical slice:** audit and reuse the existing inspection drone, swarm, gunner, street thug and dock/foreman boss assets. Prioritize civilian and domestic security variants only when the actual levels require them. Tech runner variants are low-art-cost reuse.
-2. **Book One story requirements:** deer (hit/collapse/dead pose), common wolf, crow, horse, basic wilderness animals; Imperial infantry/bandits where needed; Spider and Tick when encountered; Beyond Crawler, Watcher, Maw, Tendril, Stalker, Many-Limbed Horror and shoggoth when required by story. Prioritize the Kantsville horror and Alex's first pack manifestations according to the level plan.
+2. **Book One story requirements:** deer (hit/collapse/dead pose), common wolf, crow, horse, basic wilderness animals; Imperial infantry/bandits where needed; Spider and Tick when encountered; Beyond Crawler, Watcher, Maw, Tendril, Stalker, Many-Limbed Horror and shoggoth when required by story. Prioritize the Kantsville horror. Alex's personal pack first emerges in Book Two per mapping D04; do not add Book One pack combat.
 3. **Expanded enemy library:** conventional mages, witches, necromancers, undead, demons/spirits, other magickal beasts and additional constructs in the order actual chapters need them. Build shared behavior modules before producing many variant sheets.
 4. **Later-book progression:** manufactured warlock variants and mass Awakening aftermath as appropriate; stronger Beyond manifestations, Herald-specific variants, elite wolves after LaCoeur, and finally the full Book Five frontline army in a separate design pass. Do not assume all catalog entries must appear on screen.
 
@@ -1904,3 +1916,7 @@ Every entry below is an approved design archetype or supporting asset unless exp
 - Warden's exact relationship to domestic security, Wraith's approved optical concealment subject to engine support, Harvester's possible reactivation, Binder effectiveness against Beyond beings, and Kelpie's realm classification are intentionally open. Optional effects and qualitative balancing in entries require engine decisions, not silent canon additions.
 - Duplicate common names are intentional: domestic Watcher vs. Beyond Watcher; construct Wraith vs. spectral Wraith; construct Spider vs. natural giant spider and Beyond Many-Limbed Horror; ordinary wolves vs. Alex's manifested pack; street Brawler vs. warlock Brawler. Use scoped design IDs and map to existing runtime names.
 - Generic elite archetypes and large creatures may become bosses, but named boss phases, encounter scripts, individual character design and plot details remain out of scope. No item drops, economy or item effects are finalized here.
+
+## 6. Completed review
+
+All 25 families and 180 roster entries are covered in [the behavior review](BEHAVIOR_REVIEW_2026-12-08.md). Flayed Hound and Emissary are approved roster additions with detailed behaviors pending. The mechanical soldier is a separate Book Two addendum. No implementation or numeric balance is implied.
