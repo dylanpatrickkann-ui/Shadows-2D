@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.2 — December 9, 2026. Eight encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.3 — December 9, 2026. Nine encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -179,8 +179,26 @@ An enhanced variant of the existing Beyond Stalker (`beyond_stalker`), a tall em
 
 **Art:** reuse Stalker art, disappearance/reappearance animations, shadow projectile effects and sprite duplication for false images. Distended Strike may require an additional animation or shared stretch effect; audit before commissioning. Exact timings, distinction cue, balance, arena and checkpoint remain open.
 
+## 9. E3 / B14 — Sir Goff
+
+**Status:** Approved for the working draft, December 9, 2026. **Act:** II, Evan hub 3, Hope's Crossing. **Quest:** No Way Back. **Playable lead:** Evan.
+
+Imperial knight defending a mountain pass in enchanted armor. Deliberate, disciplined, durable and professional, rather than cruel or recklessly aggressive. Tests overcoming defenses rather than reacting to Tulio's speed.
+
+### Moves
+
+- **Heavy Sword Slash:** powerful horizontal strike, considerable reach and deliberate windup.
+- **Advancing Combination:** two consecutive advancing sword strikes, followed by recovery.
+- **Enchanted Charge:** armor glows before a forward rush using enhanced strength and weight to knock Evan down.
+- **Magickal Ground Slam:** strikes ground with sword, releasing a localized magickal pulse.
+- **Armored Guard:** defensive posture reduces frontal damage; sustained attacks can stagger him, while flanking is more efficient.
+
+**Enchanted armor:** substantial damage reduction, temporarily weakened when staggered. Normal attacks still damage him; no invulnerability or compulsory armor-breaking puzzle. One phase, no summons or reinforcements. Defeat and seize the pass; preserve the revelation that the operation cut off refugees' escape and the subsequent story prerequisites. Exact fate, stats, timings, armor reduction, arena and checkpoint remain open.
+
+**Art:** distinctive character artwork; reuse shared sword animations and armor-enchantment effects where possible. Moveset may later underpin an elite Imperial knight archetype; specific placements not yet approved.
+
 ## Progress and next encounter
 
-Eight of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E3 Sir Goff, followed by A3 Chainer Inquisitor and S3 Warhawk. All other encounters retain their current tracker status; no additional approvals are implied.
+Nine of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A3 Chainer Inquisitor, followed by S3 Warhawk. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
