@@ -4,6 +4,8 @@ Status: v0.18, December 7, 2026 — fifteen-hub and Acts III–V reconciliation;
 
 Current Act II authority: [Mardenne hub outline](gdd/mardenne_hub_outline.md) (December 7, 2026; all 15 hubs and 76 quests approved as working designs: 25 Evan, 26 Alex, 25 Sophetia). This tracker supersedes the older six-gate boss roster where it conflicts. [Campaign roadmap](book_one_campaign_roadmap.md), [campaign map](gdd/campaign_map.md), [three-route design](gdd/act2_three_routes.md), adaptation chapters, loot and production trackers still require reconciliation; do not interpret their old placements as additional encounters.
 
+**December 9 detailed approvals:** [Book One — Approved boss encounter plans](book_one_boss_planning.md) records the first six approved encounter designs (B01, B02, E1, A1, S1, E2). Use that companion document for their current movesets, art-reuse decisions and encounter endpoints; it supersedes conflicting earlier detail below (notably Guardian gunfire, Tulio's endpoint, Rainoc's training powers, A1's Devour timing, and S1's identity). Roster and campaign placements remain unchanged.
+
 ## Design note — Brainstorming, not final-cut approval
 
 This roster and the expanded campaign are a brainstorming exercise. Bosses, additional areas, game-original characters, quests, encounters, and extensions of the novel's story are being explored as possible adaptation content, not promised features of the finished game. Any of them may be revised, merged, moved, shortened, made optional, replaced, or cut entirely.
