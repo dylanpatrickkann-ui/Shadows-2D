@@ -103,7 +103,7 @@ commit's `units.csv` roles and tier notes, add H1–H3 to `decisions.md` and set
 ## Boss encounters
 
 The register's `boss` column says where a boss is; the approved encounter designs are in
-[book_one_boss_planning.md](../../book_one_boss_planning.md) (nine approved for the working draft on 2026-12-09) and the
+[book_one_boss_planning.md](../../book_one_boss_planning.md) (all 25 Book One boss designs approved on 2026-12-09) and the
 roster in [book_one_boss_tracker.md](../../book_one_boss_tracker.md). Rows with an approved design point to its section
 in their notes. Planning rows never become playable: the campaign model shows them as `planned` until a level id, a
 build and probes exist, and the build injects only implemented levels and non-planning quests.
