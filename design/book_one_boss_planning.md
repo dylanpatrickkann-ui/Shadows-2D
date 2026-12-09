@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.4 — December 9, 2026. Ten encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.5 — December 9, 2026. Eleven encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -217,8 +217,33 @@ The Inquisitor attempts to fight from within his wards. Alex can fight physicall
 
 Defeat the threat to the community and preserve Rose's recovery and departure requirements. Foreshadows Alex's later captivity in LaCoeur. Reuse the existing Inquisitor archetype, mace and Chain effects; future ordinary Inquisitor encounters may reuse these systems. Exact fate, timings, balance and checkpoint remain open.
 
+## 11. S3 / B12 — Warhawk
+
+**Status:** Approved, December 9, 2026. **Act:** II, Sophetia hub 3, Fort Grossir. **Quest:** Death from Above. **Playable lead:** Sophetia.
+
+Dedicated Haven military construct designed for warfare, including engagements with large Imperial magickal creatures. Alternates between airborne and grounded combat states; these recur throughout the encounter rather than being irreversible health-threshold phases.
+
+### Airborne moves
+
+- **Aethertech Cannon:** hovers and visibly charges before firing a powerful energy blast at Sophetia's position.
+- **Bombardment:** fires several explosive projectiles into the arena; readable impact warnings encourage repositioning.
+- **Tick Deployment:** releases explosive Tick constructs using their existing enemy assets and behavior. Deployment quantities and cadence remain open; avoid farmable or unbounded adds.
+
+### Grounded moves
+
+- **Claw Sweep:** broad horizontal swing of a mechanical claw.
+- **Crushing Strike:** raises a claw and slams it down, creating a localized impact.
+- **Cannon Discharge:** fires cannon with more limited aim than in flight.
+- **Emergency Takeoff:** returns to the air with a brief downdraft pushing nearby characters away.
+
+### Vulnerability and encounter behavior
+
+Grounded components are easier to target. Stagger exposes vulnerable internal machinery, reusing the Guardian's mechanical vulnerability pattern; no mandatory invulnerability outside that window. Sophetia can damage the airborne Warhawk with ranged magick. Fight should feel like confronting an advanced military vehicle rather than a human opponent. Preserve fort-defense sequence and subsequent pursuit progression.
+
+**Art:** existing Warhawk design, Tick assets, mechanical effects, explosive projectiles and shared construct vulnerability mechanics. Audit flight, landing, takeoff, cannon, claw and Tick-release animations. Recurring elite Warhawks later in the series are a suitable approved design direction; exact placements, flight durations, deployment quantities, arena, numerical balance and checkpoints remain open.
+
 ## Progress and next encounter
 
-Ten of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S3 Warhawk, followed by hub 4. All other encounters retain their current tracker status; no additional approvals are implied.
+Eleven of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E4 Thunderstag, followed by A4 Mercenary Captain and S4 Gareth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
