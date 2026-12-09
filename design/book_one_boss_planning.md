@@ -1,8 +1,8 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.18 — December 9, 2026. Twenty-four encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v1.0 — December 9, 2026. All 25 working mandatory major encounter designs approved; mandatory boss design review complete. Final-cut approval and production authorization remain separate.
 
-This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
+This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for all 25 reviewed encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
 ## Working rules
 
@@ -686,8 +686,45 @@ Retain the established seal-weakening pressure, sword-to-spear redraw, Sophetia'
 
 **Art:** prioritize existing Alex playable and dedicated Gate boss assets for the original attacks (including Whispers, Barbed Wave, Dark Hours, Broken Moment and Time Stop); audit actual availability before commissioning replacements. Reuse Sketch, shadow, Time Stop, Sanity and seal effects. Exact art gaps, balance, checkpoint/retry and scripted completion integration remain open. Approval is working design, not a claim of implementation.
 
-## Progress and next encounter
+## 25. B06 / G16 — Yarth: A Man of His Word
 
-Twenty-four of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G16 Yarth (final mandatory encounter). All other encounters retain their current tracker status; no additional approvals are implied.
+**Status:** Approved, December 9, 2026. **Act:** V, Gate dais. **Playable lead:** Evan, supported by authored companion actions. **Reference:** [Gate outline, G16](gdd/gate_act5_outline.md) and [Gate adaptation](adaptation/chapters/act5_gate.md). Final mandatory boss; intended hardest mechanical encounter in Book One. Alex remains the emotional climax.
 
-Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
+Veraken's Chain flare severely damages Yarth's physical manifestation before combat. Four arms, curved blades, seven goat-like scarlet eyes and flesh regenerating like candle wax. Despite catastrophic injury, Yarth remains exceptionally dangerous, in control of his powers, theatrical and amused. Defeating his manifestation does not kill Yarth.
+
+### Moves
+
+- **Four-Armed Onslaught:** rapid overlapping curved-blade combinations, attacking from multiple directions without needing to reposition.
+- **Murder of Crows:** disperses into black feathers and manifests elsewhere; feathers visibly indicate the destination.
+- **Feather Barrage:** successive volleys of sharpened black feathers.
+- **Impossible Geometry:** waves of visual distortion across the arena, inflicting health and Sanity damage in readable areas; actual collision geometry remains stable.
+- **The Seven Eyes:** gaze produces a rapidly expanding eldritch-pressure field that inflicts substantial Sanity damage.
+- **Time Stop:** Yarth intends to kill Evan's companions in stopped time. Precognition reveals the impending plan; Evan must interrupt Yarth before it occurs. No free movement during stopped time, no mandatory optional Art.
+
+### Signature mechanic — Regeneration
+
+Yarth continuously regenerates. Ordinary attrition is ineffective against the strength of this recovery, rather than Yarth being arbitrarily invulnerable between openings. The Chain destabilizes his manifestation, enabling lasting damage during readable regeneration and ally-created openings. Flesh flows back into place like molten wax; severed tissue dissolves into feathers and darkness. Exact recovery rates, vulnerability windows and safeguards remain open.
+
+### Phase one — The Crow of Murders
+
+Four arms intact after the initial Chain injury. Emphasize overlapping blade attacks and openings created by companions. Preserve Yarth's conversational amusement even while severely injured.
+
+### Phase two — The Broken Vessel
+
+Evan creates an opening for Tulio's wind blade to sever two arms, preserving source ordering. Reduced close-range threat, greater reliance on displacement, eldritch attacks and Time Stop. His damaged manifestation becomes progressively less human in appearance. Preserve the authored exposure of the chest and heart.
+
+### Phase three — Time Is an Ocean
+
+Yarth increasingly threatens Evan's companions. Precognition reveals lethal intended futures; Evan prevents them by interrupting the attacks before they occur. Preserve the canonical punch interrupting Yarth's plan to use Time Stop against Rose and Tulio, followed by the heart-skewer finisher. The final test of Precognition emphasizes protecting others, contrasting Rainoc's domination and Alex's restraint.
+
+### Resolution
+
+Defeat the physical manifestation, not the outer god. Preserve Tulio's question, Evan's belief that it is over, and Yarth laughing and speaking despite the wound: "Nonsense! ... Things are a long, long way from finished ... Right, son?!" Remove the boss health bar without a conventional celebratory victory theme. Alex opens the Gate in the subsequent fixed cinematic regardless of successful combat; no alternate victory that averts the ending.
+
+**Art and systems:** audit existing Yarth design/art against the approved Evan detail benchmark; four- and two-armed damaged states, regeneration, blades, feathers, gaze, distortion, Chain, ally attacks and heart finisher. Reuse existing Time Stop, Precognition, Sanity and companion-protection systems where possible. Exact phase thresholds, timings, regeneration rates, interrupt windows, encounter retry rules, arena and numerical balance remain open. The approved design does not assert implementation or asset readiness.
+
+## Progress — mandatory boss design complete
+
+All 25 of the 25 working mandatory major encounter resolutions have detailed author approvals in this document. The mandatory boss design review is complete as of December 9, 2026. This count is not a shipping quota. Optional encounters retain their existing tracker status; no additional boss designs or approvals are implied.
+
+Before production: reconcile older tracker, bestiary and outline descriptions against these approved refinements; review pending balance fields, actual asset availability, scripted completion, checkpoint behavior and accessible legal-build paths. Final-cut and production authorization are separate from design approval. Do not register planning labels as runtime enemy IDs.
