@@ -142,8 +142,26 @@ Maintains medium range, alternates offense and defensive measures. Clear casting
 
 **Art:** reuse existing Imperial mage sprites, conventional elemental spell effects and casting animations. Distinction through authored ability selection, casting behavior and balance, not a required new boss sheet. Uniform variant is optional, not commissioned.
 
+## 7. A2 — Witch Hunter
+
+**Status:** Approved, December 9, 2026. **Act:** II, Alex hub 2, Calais. **Quest:** Bitter Medicine. **Playable lead:** Alex.
+
+A professionally trained, aggressive Church combatant specializing in fighting magick users through physical combat and enchanted weaponry. Alex encounters him accosting a hedge mage while seeking treatment for Rose. Distinguish him from the later Chainer Inquisitor: no Chain suppression.
+
+### Moves
+
+- **Sword Combination:** two quick advancing sword strikes followed by a heavier downward cut.
+- **Enchanted Slash:** visible glow on sword before a powerful magick-enhanced strike with increased reach.
+- **Throwing Knife:** quick ranged projectile intended to interrupt casting and discourage excessive distance.
+- **Pursuing Lunge:** rapid forward thrust to close distance; committed trajectory gives Alex a Shadow Step counterplay opportunity.
+- **Parry and Counterattack:** readable defensive stance; attacking into it provokes a swift counterstrike.
+
+One phase. Aggressive pursuit, close-range pressure and interruption; efficient and brutal rather than theatrical like Tulio. No reinforcements, sustained wards, special gimmick or additional phases. Reserve localized Chain suppression for the A3 Inquisitor. Defeat the hunter, secure help for Rose and preserve the hub's departure before Church reinforcements arrive. Exact hunter fate, dialogue, arena, balance and checkpoint rules remain open.
+
+**Art:** reuse shared human sword attacks, knife projectile and conventional weapon enchantment effects. A distinctive Witch Hunter sprite may be needed; no unique combat system. Witch Hunter was not a standalone entry in the bestiary at review; this boss approval does not register a new runtime enemy ID.
+
 ## Progress and next encounter
 
-Six of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A2 Witch Hunter (Calais), then S2 Beyond entity (Ardenne), followed by hub 3. All other encounters retain their current tracker status; no additional approvals are implied.
+Seven of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S2 Beyond entity (Ardenne), followed by hub 3. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
