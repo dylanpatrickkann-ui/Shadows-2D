@@ -1083,3 +1083,95 @@ Arrival and mandatory companion beats -> q1 plus optional q3/q4/q5 -> captain de
 Audit existing Imperial village, inn/tavern, professional infantry, ruin, Haven apartment/bedroom/bar/school/skatepark, Alex and Rose assets before requesting new ones. Candidate gaps: mill mechanism and repaired state, replacement components, carriage and horses, mercenary camp variants, dice props and social poses, finite folded ruin connections and visual cues, dream versions of domestic and school rooms, unfinished projects/assignments, distorted apparitions and Crimson Sun transitions. No new full captain sheet by default; no actual art, runtime changes or asset audit.
 
 Acceptance: A3 healing and Inquisitor survival not undone; q1 protected horse recovery, five total enemies at start, no spawned reinforcements and ordinary legal build; q2 unlock only after return, no premature regional closure; q3 finite readable spatial puzzle using available abilities, safe reset, no passenger transport; q4 independent engineering talent and unique reward; q5 bounded optional honest/cheat social scene, no forced drink/stake or farming; all five dream stages and increasing existing ability access, real family affection not rewritten as abuse, no boss/loot/permanent loss, faithful temptation and pull preserved; current kit restored on waking, formal partnership not duplicated; no required optional quest, extra power or cross-route knowledge. Exact Rose fever/transport continuity, dialogue/source transcription, dream room scripting, dice and repair puzzles, mercenary fate and balance remain for individual briefs. No tests or runtime changes.
+
+## 20. S4 — Valcroix: The War We Won (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layout, encounter staging, interaction details and illustrative dialogue. Existing five quests, roles, four-stage historical flashback, Gareth's survivor background and boss contract remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) S4 and Hub 4 integration; production S4/S4.q1–q5; [boss planning](../book_one_boss_planning.md) §14; [discovery roster](../rules/book-one-discovery-placement.md) disc_057–060. Historical anchors from the existing outline's character/world bible and Ch19/Ch26 references; actual manuscript dialogue and exact historical details require verification in production. Author review only; no runtime content.
+
+### 20.1 Identity and entry
+
+Guilt, institutional certainty and responsibility. Prosperous provincial town serving as Imperial staging ground and medical center, not continuously besieged like Grossir. Memorials, veterans and recruits celebrate the previous war. Sophetia is celebrated as a Bright Order hero but feels responsible for the consequences of the Imperial invasion fifteen years earlier and for the apparent failure of her covert efforts with Rose and Durran to expose Project Seven and avert another war. Her younger certainty parallels Evan's current soldier identity; this is a player-facing parallel, not shared character knowledge. Do not establish Sophetia's awareness of Evan's recruitment, location, scout incident or association with Rainoc. She does not know the true cause of the Fall. No Gate opening, full Beyond truth or early Act V revelation.
+
+Sophetia alone playable in present and historical sequence. Tulio and Gretta provide authored support. Use story-available Arcane, Light and Warding; no unapproved healing spell, Mercury scrying before its grant, playable companion utility or Sanity meter. Historical temporary kit is isolated from current progression.
+
+### 20.2 Layout [P]
+
+Working labels, not room IDs or final coordinates. Reuse Imperial market town, military and infirmary kits.
+
+```text
+                       Valcroix market
+                    /       |         \
+             Memorial    Command     Medical center
+                 |       records          |
+          Historical     Residential    Patient ward
+           flashback      streets
+                            |
+                       Countryside
+                       /         \
+               Courier road     Imperial outpost
+                /waystation      Gareth finale
+```
+
+| Area | Function |
+|---|---|
+| Market | Ordinary trade, recruiting and veteran conversations. |
+| Memorial | Mandatory opening cinematic and historical recollection; optional inscription lore disc_057. |
+| Command/records | Reports, authorized requisition records and pursuit briefing. |
+| Medical center | Wounded Imperial soldiers, captured Elysian serviceman, physician. |
+| Residential streets | Families affected by supply shortages and requisition, witnesses. |
+| Countryside | Courier trail, separate abandoned waystation cache, outskirts concealed mage cache disc_060. |
+| Imperial outpost / countryside | Confirmed final investigation, Gareth arena and protected evidence. |
+
+Historical rooms are isolated instances, not revisitable present-day locations or a source of loot. Optional activities remain accessible until explicit finale commitment; no automatic closure after flashback.
+
+### 20.3 Character and worldbuilding beats [P]
+
+Required opening A Hero of the Empire: elderly veteran recognizes Sophetia at victory memorial, recounts her service and thanks her; she responds politely, Tulio notices discomfort. Brief impressions of burning Elysian buildings and Imperial dragons transition to present-day recruits. Show ordinary gratitude without treating all veterans as malicious or all Imperial people as ignorant. Do not reveal true cause of Fall.
+
+Tulio's own losses and honor, and Gretta's trauma and commitment to protecting people, encourage responsibility rather than absolution. Both remain supportive individuals with their own perspective, not therapists. Sophetia worries about Rose, Durran, Evan and Emera; Tulio's concern for Rose remains visible. Maintain separate search for Evan and pursuit of Rainoc, no current allegiance/location disclosure.
+
+Proposed short present-day reflection (not manuscript dialogue): Tulio asks whether she wants to leave the monument; Sophetia says she would rather remember what happened than hear what people celebrate. No forced claim she opposed the entire earlier campaign at the time. Present remorse coexists with her former conviction and formidable skill.
+
+### 20.4 Quest roster
+
+| ID | Title | Approved role | Proposed discovery |
+|---|---|---|---|
+| S4.q1 | The War We Won | Mandatory historical flashback | Memorial |
+| S4.q2 | The War We Inherited | Mandatory regional finale | Command reports after q1 |
+| S4.q3 | The Enemy in the Next Bed | Optional | Physician |
+| S4.q4 | In the Name of the Empress | Optional | Families / requisition office |
+| S4.q5 | Letters Never Sent | Optional | Missing courier report |
+
+**S4.q1 — The War We Won.** Visit memorial and trigger genuine historical recollection (unlike Alex's distorted nightmare). Four approved stages, with proposed bounded playable staging:
+
+1. The righteous cause: younger Sophetia marches with Imperial troops; comrades articulate fears of forbidden magick and heresy. Ordinary walk/conversation sequence establishes her greater certainty, not a retroactive justification of the war.
+2. Kingsport: witness Imperial dragons burning the Elysian city, an established historical anchor. Show the consequences through distant smoke, damaged buildings, displaced civilians and abandoned ordinary possessions; no playable attack on civilians, new canonical atrocities or invented culpability for specific deaths. Exact street/shot staging TBD.
+3. The last bastion: play younger Sophetia during the assault on the final Elysian defensive position before Ludendorf. Demonstrate formidable concentrated white Light and temporary historical encounter kit. Use bounded combat against appropriate military defenders/constructs selected from existing bestiary; no boss or new historical fact about exact defending force until reviewed. Proposed stronger historical effects and authored encounter configuration, not new permanent spells or progression grants. Her effectiveness is real; avoid framing the campaign itself as an uncomplicated triumph.
+4. Victory: soldiers celebrate, Sophetia walks through aftermath and notices evidence of ordinary lives affected by war. Return to present memorial. Do not depict the Innsmouth Gate opening or expose Elysium's responsibility for Mist/Fall. No new revelation about the cause of Elysium's defeat.
+
+disc_057 present-day memorial inscriptions provide official memory of war, not authoritative hidden truth. Historical inventory, rewards, stats and equipment remain isolated; no flashback farming, loot or permanent kit changes. Safe checkpoint/retry and ordinary current kit restored on return. Actual historical dialogue, encounter composition, young Sophetia appearance and kit configuration TBD. Complete flashback before q2 finale.
+
+**S4.q3 — The Enemy in the Next Bed.** Physician requests assistance with wounded soldiers affected by magick → inspect symptoms/equipment and assist through existing support/Arcane/Warding interactions where appropriate → encounter captured Elysian serviceman → hear differing staff/patient reactions to treating him → help physician provide care → speak with conscious captive. Proposed support objectives: identify disruptive residue, stabilize a ward or retrieve protected medical supplies at physician's direction; exact medical-magick mechanism TBD, no new Bright Order healing spell or real-world diagnosis simulation. No mandatory player expense, optional moral meter or withholding treatment branch. The captive worries about Haven, his family and course of war; his youth and vulnerability remind Sophetia of Evan and Alex, especially her treatment of Evan as a means to an end. Do not identify him as a specific known character or warlock without approval. He does not disclose Evan's allegiance or location, or provide essential pursuit evidence. Exact identity, injury, captivity/future outcome and dialogue TBD. Meaningful care, not instant cure or legal release; no boss. Appropriate one-time quest reward if budgeted.
+
+**S4.q4 — In the Name of the Empress.** Families report deprivation from legitimate military requisition → examine authorized records and interview residents/officer → distinguish legal requisition from its harmful consequences → use Sophetia's Bright Order authority and evidence to seek a remedy. Officer sincerely believes victory justifies the sacrifices; not automatically corrupt or stealing for personal gain. Proposed evidence/dialogue outcomes: persuade officer to revise allotments, arrange protected emergency relief through available civic/military stores, or elevate documented hardship to his superior for corrective action; exact authority and permitted outcomes TBD, not a new law/court or reputation system. All resolutions should address human need without making military logistics magically costless or blocking main progression. No mandatory combat or player-funded aid. Officer's reasoning recalls Sophetia's former certainty and, for player only, Evan's soldier persona. disc_059 is lore from existing authorized evidence, not duplicate XP/loot. Evidence protected and resolution state visible in dialogue or supply props.
+
+**S4.q5 — Letters Never Sent.** Missing courier between town and Imperial positions → follow abandoned belongings and ordinary clues to dangerous native magickal creature's territory → resolve encounter using existing suitable creature → retrieve protected correspondence → help distribute letters to recipients → Sophetia attempts to write to Rose, cannot finish, folds letter away. Letters convey reassurance, homesickness and a possible farewell; no forced revelation that a particular sender or courier is dead. Exact courier fate, creature, recipients and texts TBD. No privacy-invading collectible mechanic: inspect only information necessary for quest and use authored dialogue/letters where appropriate. disc_058 separate abandoned waystation cache Rare Manuscript ×1, Regeneration draught ×1 (draft); not courier property or letters. No duplicate boss reward or extra quest boss. Reflect Sophetia's uncertainty about Rose, Durran, Evan and Emera without new factual knowledge of their current whereabouts. Tulio can participate in closing conversation, exact staging TBD.
+
+**S4.q2 — The War We Inherited.** Mandatory historical flashback completed → learn Haven warlock Gareth is disrupting Imperial movements/attacking positions → Sophetia follows reports in hope of learning Rainoc's route → explicit regional finale commitment → confrontation at countryside outpost → Gareth recognizes Sophetia, blames her for destruction of his homeland → she acknowledges her role and attempts to reason with him without justifying his present attacks → approved boss → recover protected evidence of Rainoc's movements → sober aftermath and S5 Captain Monte's Encampment. No optional quest required. Gareth is an Elysian survivor [A], understandable hatred does not excuse current violence; no invented details of his personal losses or childhood beyond approval. Suggested new dialogue, not manuscript quote:
+> Gareth: You're going to lecture me about innocent lives? Wearing that?
+> Sophetia: I know what we did.
+> Gareth: Then you know why we're here.
+
+Approved Gareth B09 one phase, no transformation: Shadow Bolts (succession), Shadow Tendril (strike/pull), Telekinetic Assault (physical objects), Shadow Barrier (vulnerable to concentrated white Light), Conjuration (lesser Beyond Crawlers and Skitterers, replace fallen within finite cap/cadence). Prefers ranged/summon pressure; defensively repositions. Arena requires accessible throwable props; White Light disrupts shadow manifestations, not ordinary physical projectiles thrown via TK. Reuse established distinction from A3 ward interaction. No unbounded adds, farming or required optional spell; standard legal build viable. Exact arena, cap, timings, stats and art coverage TBD. Gareth's fate after defeat remains unspecified; do not assume kill, spare, redemption, Devour or confession. Recover pursuit evidence regardless of optional quests and preserve a sober rather than triumphal narrative resolution. Evidence must not identify Evan's allegiance/location or expose Gate truth. No second Gareth caravan fight.
+
+**Independent discovery disc_060.** Optional outskirts abandoned mage cache accessed by existing Arcane identification of concealed storage ward. Prism Pendant ×1 (draft, level 12 eligibility). Small detour, no new dungeon or power, not stealing from patients/families; one claim.
+
+### 20.5 Progression and exit
+
+Arrival / A Hero of the Empire -> memorial and The War We Won (mandatory), optional q3–q5 flexible before or after flashback -> q2 available after recollection -> explicit finale warning -> Gareth confrontation and boss -> protected pursuit evidence and required sober aftermath -> S5 Captain Monte's Encampment. Main-only route experiences the historical and present moral consequences without optional research, payments, new power or random drop requirements. Optional access persists until commitment; no automatic closure on memory completion. No cross-route knowledge transfer; interleaving remains unresolved.
+
+### 20.6 Art, production and acceptance
+
+Audit existing Imperial town, memorial, medical center, soldier, Elysian/construct and warlock assets. Candidate gaps: victory monument/recruitment props, historical Sophetia variant and young-era Bright Order costume, burning Kingsport and Ludendorf bastion historical backgrounds, dragon silhouettes, damaged Elysian domestic objects, wounded captive and physician, requisition records and letter props, distinct Gareth sprites and shadow barrier/conjuration coverage. Use existing Crawlers/Skitterers and TK effects. No graphic civilian injury assets or new dragon boss required. No actual asset generation, audit or runtime code.
+
+Acceptance: opening recognizes Sophetia as former hero and preserves discomfort; genuine four-stage historical recollection mandatory before Gareth, kit restored and no historical loot/new permanent grants; historical anchors honored and no early Fall truth or invented additional atrocity treated as canon; q3 medical care through physician support without unapproved healing, captive does not reveal Evan; q4 legitimate requisition investigated with meaningful evidence/dialogue outcomes; q5 protected correspondence and separate cache, no assumed courier fate; disc_057–060 one-time and no duplicate rewards; q2 Gareth survivor characterization, approved one-phase kit/finite summons, physical TK distinction and standard build viability, required sober aftermath and evidence with no assumed Gareth fate; main-only route reaches Monte without optional gates or cross-route knowledge. Exact historical scripts, costume and kit, medical/support interactions, requisition resolutions, courier fate, Gareth fate, encounter tuning and asset coverage remain for production. No runtime changes or tests.
