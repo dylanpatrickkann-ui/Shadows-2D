@@ -127,6 +127,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | E3 | Author approved Hope's Crossing detailed regional design and five quest flows | [A] design direction; technical details remain open |
 | 2026-12-09 | A3 | Author approved Geralt Manor; hedge mages share Alex's experience of unusual gifts, mostly self-taught and less orthodox than college wizards, viewing magick as self-discovery | [A] design direction; technical details remain open |
 | 2026-12-09 | A3 | Author clarified shared feelings of not fitting in; after Rose is healed, Alex spares the defeated Inquisitor to draw Church pursuit away from the hedge mage village so its residents can remain | [A] mandatory narrative resolution |
+| 2026-12-09 | S3 | Author approved Fort Grossir detailed regional design and five quest flows | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -834,7 +835,7 @@ Acceptance: flare-up and care mandatory, no optional wealth or rescue gate; q4 u
 
 ## 17. S3 — Fort Grossir: Death from Above (detailed proposal, 2026-12-09)
 
-**Status [P]** for new layout, defensive staging, objectives, dialogue and implementation choices. Existing five quests, roles, Warhawk contract and Fort Grossir naming remain [A]. Sources: [hub outline](mardenne_hub_outline.md) S3 and Hub 3 integration; production units S3/S3.q1–q5; [boss planning](../book_one_boss_planning.md) §11; [discovery roster](../rules/book-one-discovery-placement.md) disc_053–056. Author review only; no runtime content.
+**Status [A 2026-12-09]:** author approved Fort Grossir's detailed hub design in chat ("Approved"). Layout, five quest flows, defensive staging, character development and optional preparation concept are approved design direction. Existing quest roles, Warhawk contract and Fort Grossir naming remain [A]. Exact terror machine roster, defensive encounters, ward puzzles and support effects, escort implementation, dialogue, asset coverage and balance remain open for individual production briefs. Sources: [hub outline](mardenne_hub_outline.md) S3 and Hub 3 integration; production units S3/S3.q1–q5; [boss planning](../book_one_boss_planning.md) §11; [discovery roster](../rules/book-one-discovery-placement.md) disc_053–056. Approved design direction; no runtime content.
 
 ### 17.1 Identity and entry
 
