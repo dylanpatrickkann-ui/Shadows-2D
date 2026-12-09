@@ -1,6 +1,6 @@
 # City of Shadows — Approved Series Bestiary
 
-**Design baseline:** 6 December 2026. **Completed behavior review:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass.
+**Design baseline:** 6 December 2026. **Completed behavior review:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass; see the [Book One boss addendum](BOSS_ADDENDUM.md) for the current encounter roster and review queue.
 
 ## 1. Canon and cross-cutting rules
 
