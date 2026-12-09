@@ -5,6 +5,9 @@ ChatGPT authors; Claude integrates. ChatGPT always works from the latest gpt-pac
 When ChatGPT reads the repository on GitHub, it starts at `ai_context/INDEX.md` and follows
 `ai_context/ASSISTANT_PROTOCOL.md` (index first, one character or scene pack, previews before full-resolution art).
 
+For every routine authoring job (rooms, NPCs, dialogue, quests, encounters, utilities, cinematics, progression, validation,
+tests, AI packages) follow [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md); an AI task starts with `./shadows task context`.
+
 ## Room planning workflow
 
 Follow this order for each room, including rooms that reuse an existing kit.

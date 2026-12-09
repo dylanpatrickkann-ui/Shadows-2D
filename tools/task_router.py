@@ -66,11 +66,15 @@ def _vars(kind, oid, ctx):
     if kind == "quest" and oid in ctx.quests:
         v["quest_path"] = ctx.rel(ctx.quest_paths[oid])
         v["level"] = ((ctx.quests[oid].get("scope") or {}).get("level")) or ""
-    if kind in ("encounter", "room_layout") and oid:
+    if kind in ("encounter", "room_layout", "exploration") and oid:
         lid, _, rid = oid.partition("/")
         v["level"], v["room"] = lid, rid
     if kind == "cinematic" and oid in ctx.cinematics:
         v["cinematic_path"] = ctx.rel(ctx.cinematic_paths[oid])
+    if kind == "bug" and oid in ctx.level_paths:
+        v["level"] = oid
+    if kind == "cinematic" and oid in ctx.cinematics:
+        v["level"] = ctx.rel(ctx.cinematic_paths[oid]).split("/")[2] if ctx.rel(ctx.cinematic_paths[oid]).startswith("content/levels/") else ""
     if v.get("level") in ctx.level_paths:
         v["level_path"] = ctx.rel(ctx.level_paths[v["level"]])
     return v
@@ -81,8 +85,8 @@ def specifics(kind, oid, ctx):
     import narrative_context as NC
     out = {}
     try:
-        if kind in ("dialogue", "quest", "campaign") or (kind in ("encounter", "hub") and oid):
-            pkg = NC.package("encounter" if kind == "room_layout" else kind, oid or "all", ctx)
+        if kind in ("dialogue", "quest", "campaign", "hub") or (kind in ("encounter", "room_layout", "exploration") and oid and "/" in oid):
+            pkg = NC.package("encounter" if kind in ("room_layout", "exploration") else kind, oid or "all", ctx)
             out["dependencies"] = {"flags": {f: {"set_by": len(x["set_by"]), "checked_by": len(x["checked_by"]), "declared": x["declared"]} for f, x in pkg["flags"].items()},
                                    "rooms": pkg["rooms"], "cinematics": pkg["cinematics"], "characters": pkg["ids"]["characters"]}
             out["findings"] = [f"{f['severity']} [{f['code']}] {f['msg']}" for f in pkg["findings"]][:12]
@@ -91,6 +95,23 @@ def specifics(kind, oid, ctx):
             out["constraints"] = [f"[{r['tag']}] {r['id']} ({r['source']})" for r in pkg["constraints"]][:10]
     except Exception as e:   # unknown id etc.: the generic briefing still helps
         out["note"] = f"no id-specific context: {e}"
+    # Every briefing names the open author decisions and the approved continuity constraints (a handful of lines), so no
+    # task type loses them to save context; decisions that affect this task's own level are marked.
+    if "open_decisions" not in out or "constraints" not in out:
+        try:
+            level = _vars(kind, oid, ctx).get("level") or None
+            rules, dec = NC._constraints(ctx, level)
+            def mark(d):
+                lv = (d.get("affects") or {}).get("levels") or []
+                return ("THIS LEVEL: " if level and level in lv else "") + f"{d['id']}: {d['question']}"
+            out.setdefault("open_decisions", sorted((mark(d) for d in dec), key=lambda x: not x.startswith("THIS LEVEL")))
+            out.setdefault("constraints", [f"[{r['tag']}] {r['id']} ({r['source']})" for r in rules][:10])
+            if level and "dependencies" not in out:
+                quests = sorted(q for q, d in ctx.quests.items() if (d.get("scope") or {}).get("level") == level)
+                cines = sorted(c for c, p in ctx.cinematic_paths.items() if f"/levels/{level}/" in str(p))
+                out["dependencies"] = {"level": level, "quests": quests, "cinematics": cines}
+        except Exception as e:
+            out.setdefault("note", f"no decision context: {e}")
     return out
 
 
@@ -137,7 +158,9 @@ def text(b):
         out.append("## Dependencies")
         if d.get("flags"):
             out.append("- flags: " + ", ".join(f"{f}{'' if x['declared'] else ' (undeclared)'} (set {x['set_by']}, read {x['checked_by']})" for f, x in d["flags"].items()))
-        for k in ("rooms", "cinematics", "characters"):
+        if d.get("level"):
+            out.append(f"- level: {d['level']}")
+        for k in ("rooms", "quests", "cinematics", "characters"):
             if d.get(k):
                 out.append(f"- {k}: " + ", ".join(json.dumps(x) if isinstance(x, dict) else str(x) for x in d[k]))
         out.append("")
@@ -162,8 +185,19 @@ MANUAL = {   # what an assistant reads without the router for each representativ
     "quest": ["CLAUDE.md", "README.md", "design/rules/content-format.md", "design/rules/narrative.md", "design/rules/book-one-quest-items.md", "content/flags.json", "{quest_path}", "{level_path}"],
     "encounter": ["CLAUDE.md", "README.md", "design/rules/enemy-ai.md", "design/rules/content-format.md", "design/bestiary/enemy_catalog.json", "{level_path}"],
     "campaign": ["CLAUDE.md", "README.md", "design/gdd/README.md", "design/gdd/campaign_map.md", "design/gdd/decisions.md", "design/book_one_campaign_roadmap.md", "content/campaigns/book_one.campaign.json"],
+    "room_layout": ["CLAUDE.md", "README.md", "design/rules/content-format.md", "design/rules/render-scale.md", "tools/room_editor/README.md", "{level_path}"],
+    "exploration": ["CLAUDE.md", "README.md", "design/rules/content-format.md", "design/rules/narrative.md", "design/rules/book-one-environmental-interactions.md", "design/rules/utilities-alpha.md", "{level_path}"],
+    "cinematic": ["CLAUDE.md", "README.md", "design/rules/cinematics.md", "design/rules/character-appearance.md", "engine/shared/cine_vocabulary.json", "{cinematic_path}"],
+    "character_art": ["CLAUDE.md", "README.md", "art/README.md", "design/rules/character-appearance.md", "design/rules/content-format.md"],
+    "art_integration": ["CLAUDE.md", "README.md", "art/README.md", "design/infrastructure/art_packages.md", "design/rules/asset-loading.md"],
+    "bug": ["CLAUDE.md", "README.md", "design/rules/content-format.md", "design/rules/asset-loading.md", "{level_path}"],
+    "engine_mechanic": ["CLAUDE.md", "README.md", "design/rules/content-format.md", "design/rules/render-scale.md", "design/rules/asset-loading.md", "design/rules/narrative.md"],
+    "infrastructure": ["CLAUDE.md", "README.md", "design/infrastructure/production_pipeline.md", "design/infrastructure/handoffs.md"],
 }
-SAMPLES = [("dialogue", "arkham_kit_dialogue"), ("quest", "arkham_last_mile"), ("encounter", "test_enemy_ai/ai_yard"), ("campaign", "all")]
+SAMPLES = [("dialogue", "arkham_kit_dialogue"), ("quest", "arkham_last_mile"), ("encounter", "test_enemy_ai/ai_yard"), ("campaign", "all"),
+           ("room_layout", "level3_arkham_park/boulevard"), ("exploration", "test_utilities/utility_yard"), ("cinematic", "prologue_rooftop_sit"),
+           ("character_art", "evan"), ("art_integration", "haven_cast"), ("bug", "level6_infiltration"), ("engine_mechanic", "follower"),
+           ("infrastructure", "build_graph")]
 
 
 def measure(ctx=None):

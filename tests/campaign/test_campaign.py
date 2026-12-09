@@ -261,8 +261,20 @@ class Router(unittest.TestCase):
     def test_router_is_deterministic_and_small(self):
         a, b = TR.text(TR.briefing("dialogue", "arkham_kit_dialogue", CTX)), TR.text(TR.briefing("dialogue", "arkham_kit_dialogue", CTX))
         self.assertEqual(a, b)
-        for row in TR.measure(CTX):
-            self.assertLess(row["ratio"], 0.15, row)
+        rows = TR.measure(CTX)
+        self.assertGreaterEqual(len(rows), 12, "every task type is measured")
+        for row in rows:
+            self.assertLess(row["briefing_bytes"], 10_000, row)          # every briefing stays compact
+            if row["manual_bytes"] > 50_000:                              # where the manual reading is substantial
+                self.assertLess(row["ratio"], 0.15, row)
+
+    def test_no_briefing_drops_decisions_or_constraints(self):
+        for kind, oid in TR.SAMPLES + [(k, None) for k in TR.routes()["types"]]:
+            b = TR.briefing(kind, oid, CTX)
+            self.assertTrue(b.get("open_decisions"), (kind, oid))
+            self.assertTrue(b.get("constraints"), (kind, oid))
+        b = TR.briefing("bug", "level6_infiltration", CTX)
+        self.assertTrue(b["open_decisions"][0].startswith("THIS LEVEL: rose_lockpick_book_one"), b["open_decisions"])
 
 
 if __name__ == "__main__":

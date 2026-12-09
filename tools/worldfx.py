@@ -345,6 +345,11 @@ def main(argv=None):
         print(json.dumps(exploration_points(a.args[0], ctx, a.args[1] if len(a.args) > 1 else None), indent=1))
         return 0
     if a.cmd == "template":
+        if len(a.args) < 2 or not a.id:
+            names = list(json.loads((ROOT / "tools/world_templates.json").read_text(encoding="utf-8"))["templates"])
+            print("usage: shadows world template quest|encounter <template> --id <new id> [--param key=value ...]")
+            print("templates: " + ", ".join(names))
+            return 2
         params = {}
         for p in a.param:
             k, v = p.split("=", 1)
@@ -352,7 +357,12 @@ def main(argv=None):
                 params[k] = json.loads(v)
             except ValueError:
                 params[k] = v
-        print(json.dumps(instantiate(a.args[1], a.id, params, ctx, a.args[0]), indent=1, ensure_ascii=False))
+        try:
+            doc = instantiate(a.args[1], a.id, params, ctx, a.args[0])
+        except (KeyError, ValueError) as e:
+            print("error: " + str(e).strip("'\""), file=sys.stderr)
+            return 2
+        print(json.dumps(doc, indent=1, ensure_ascii=False))
         return 0
 
 
