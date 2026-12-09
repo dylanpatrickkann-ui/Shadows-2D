@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.11 — December 9, 2026. Seventeen encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.12 — December 9, 2026. Eighteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -502,8 +502,30 @@ Overlapping whispers and independent facial movement convey the horror. Sample f
 
 **Art:** modular floating faces, grasping arms, shadow masses and reusable distortion effects rather than a conventional full-body animation sheet. Components may recur in ordinary Beyond encounters, environmental anomalies and hallucinations later in the series. Exact cues, timings, arena, stats, reward and checkpoints remain open.
 
+## 18. B07 / K10 — Four-Armed Serpentine Abomination (The Arm Snake)
+
+**Status:** Approved, December 9, 2026. **Act:** III, Kantsville siege. **Playable lead:** Evan. **Reference:** [Kantsville adaptation, section 18.1](adaptation/chapters/act3_kantsville.md), [Act III outline](gdd/kantsville_act3_outline.md).
+
+Four-armed milky serpent recognizes Evan as kindred, but wants to consume Veraken. Its attacks against Evan are principally attempts to remove him as an obstacle, not intentional predation. Protection encounter; Veraken stays in a visible, authored position, without ordinary escort AI or offscreen deaths.
+
+### Moves
+
+- **Four-Armed Sweep:** sweeps two arms across a wide area to knock Evan aside and reach Veraken.
+- **Grasping Lunge:** rapidly extends toward Veraken with outstretched hands; Evan must intercept.
+- **Overhead Smash:** raises upper arms and slams them down; extended Precognition reveals the impact.
+- **Corrosive Discharge:** wounded areas release acidic pus, creating localized hazards.
+- **Desperate Advance:** pushes toward Veraken despite injury; hunger overrides self-preservation.
+
+### Tutorial and scripted progression
+
+Preserve manuscript sequence and dialogue. In the initial crisis, Evan's Precognition extends to four or five seconds. Combat Sketch unlocks in this encounter, not earlier. Teach Sketch Sword, severing an arm; the resulting acidic pus burns Evan and destroys all his stored ichor in an irreversible scripted inventory event, not a deliberate sacrifice or withdrawal timer. Teach Sketch Shield to protect Veraken, then redraw sword into Sketch Spear and impale the serpent. The creature continues advancing.
+
+**Approved ending trigger:** serpent reaches 25% health AND the required tutorial beats have occurred. Begin authored cinematic: creature knocks Evan aside; Veraken raises his silver chain, golden light hurts the serpent and sickens Evan; Emera's rifle shot kills the creature. Preserve the original exchange, including "Why didn't you just shoot the damn thing?" Emera brings supplies but no replacement ichor. Veraken's first Chain manifestation is an authored supporting-character action, not a playable class unlock. No kill credit or alternative ending that bypasses the Chain and Emera.
+
+**Art:** dedicated serpent creature artwork; reuse corrosive effects, grasping limbs, shadow/Sketch effects and protection mechanics elsewhere. Serpent archetype may recur as a powerful Beyond enemy later in the series. Exact arena, tutorial inputs, HP floor or trigger handling if the threshold is reached early, prop/acid placement, numerical balance, reward and checkpoints remain open. Ensure no legal build can softlock the mandatory tutorials.
+
 ## Progress and next encounter
 
-Seventeen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: B07 / K10 four-armed serpentine abomination, followed by K12 Rainoc and K14 Honeyed Ham horror. All other encounters retain their current tracker status; no additional approvals are implied.
+Eighteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: K12 Rainoc, followed by K14 Honeyed Ham horror. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
