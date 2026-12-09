@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.17 — December 9, 2026. Twenty-three encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.18 — December 9, 2026. Twenty-four encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -650,8 +650,44 @@ Alex overwhelms Mays and uses Time Stop in an authored finishing sequence. Fatal
 
 **Art:** Mays character artwork, reusable shadow projectiles/tendrils/barriers, Time Stop and Devour effects, Gate shadows/chains/audio cues. Specific attention effects, timing, threshold, balance and checkpoints remain open. Do not add special combat phases.
 
+## 24. B05 / G14 — Alex: The Dumbass I Love
+
+**Status:** Approved, December 9, 2026. **Act:** V, Gate dais. **Playable lead:** Evan. **Reference:** [Gate outline, G14](gdd/gate_act5_outline.md); prior Alex boss moveset discussion (Generating Boss Assets), recovered and reviewed in the December 9 planning conversation. Use the original three-phase moveset below rather than the superseded generic three-stage attack proposal.
+
+The player confronts the same Alex they have controlled throughout the campaign. He wants to open the Gate and restrain Evan, not kill him. Preserve the manuscript's dialogue, hesitation, desperation, declaration of love and fixed mercy resolution. Use the authored narrative boss profile rather than the player's optional Alex build.
+
+### Phase one — Familiar Alex (approximately 100% to 66.7% HP)
+
+- **Shadow Claw:** familiar close-range shadow attack.
+- **Shadow Eruption:** offensive eruption of shadow.
+- **Shadow Step:** rapid spatial displacement for repositioning and evasion.
+- **Whispers:** Alex doubles over and clutches his head; red, wolf-like runes manifest around him and travel toward Evan. Hits inflict Sanity damage.
+
+### Phase two — Escalation (approximately 66.7% to 33.3% HP)
+
+Retain phase-one abilities and add:
+
+- **Barbed Wave:** repeated waves of shadowy teeth radiate outward from Alex across the arena.
+- **Dark Hours:** long wave of shadow rotates around Alex like a clock hand; Evan moves around Alex to avoid it.
+- **Enhanced Whispers:** Whispers generates twice the phase-one rune count.
+
+### Phase three — Temporal Instability (approximately 33.3% HP to encounter resolution)
+
+Retain prior abilities and add:
+
+- **Broken Moment:** when Evan lands a combo of three or more hits, Alex teleports away, reappears behind Evan and attempts a Shadow Claw counterattack.
+- **Time Stop:** Alex stops time for one second and can move and attack during that interval. Evan's Precognition allows him to anticipate and counter Alex. Preserve the established desaturation/freeze and visible precognitive ghosts; Evan cannot move freely in stopped time. Pre-position or pre-commit a response to resolve as time resumes. No optional Art requirement.
+
+**Approved health progression:** each phase occupies approximately one third of Alex's maximum health. Transition near two-thirds and one-third remaining health. Exact integer rounding, transition safeguards, attack cadence and cooldowns remain implementation/balance decisions. Do not treat zero health as a lethal outcome.
+
+### Seal pressure and narrative resolution
+
+Retain the established seal-weakening pressure, sword-to-spear redraw, Sophetia's flash cue, and Evan tackling Alex. Integrate these authored beats with the three health-based phases rather than adding a fourth combat phase. Exact seal progression and cue placement remain open. Preserve the pre-fight confrontation, Alex's reluctance to harm his friends, original dialogue and admission of love, then Evan holding his sword inches from Alex's face and saying "This isn't the dumbass I love." Give the moment room to breathe before Yarth interrupts. Fixed mercy resolution; no execution choice, wolf-pack summons, or alternate ending.
+
+**Art:** prioritize existing Alex playable and dedicated Gate boss assets for the original attacks (including Whispers, Barbed Wave, Dark Hours, Broken Moment and Time Stop); audit actual availability before commissioning replacements. Reuse Sketch, shadow, Time Stop, Sanity and seal effects. Exact art gaps, balance, checkpoint/retry and scripted completion integration remain open. Approval is working design, not a claim of implementation.
+
 ## Progress and next encounter
 
-Twenty-three of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G14 Alex, followed by G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
+Twenty-four of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G16 Yarth (final mandatory encounter). All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
