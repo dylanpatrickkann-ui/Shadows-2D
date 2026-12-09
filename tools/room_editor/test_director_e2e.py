@@ -177,9 +177,21 @@ def main():
             check("undo reverts the whole patch", E("Studio.cinematics.cur.doc.timeline.tracks[1].clips[1].step.shot.zoom") == 3)
 
             # ---- staging: drag a marker in the room; dialogue inspector; Workbench hand-off; new cinematic; conversion
+            # Phase 6D regression: a hot-reload poll still in flight when the Director switches level must not be read as a
+            # change of the new level (it reloaded the preview and dropped the staging overlay: the Phase 6B CI failure).
+            # Let the earlier on-disk edit's legitimate reload settle, then slow /api/changes down as a loaded server would.
+            page.wait_for_timeout(4500)
+            page.wait_for_function("!Studio.previewReloading", timeout=60000)
+            E("""(() => { const f = window.__realFetch = window.fetch; window.__reloads = 0; window.__inflight = 0;
+              document.getElementById('game').addEventListener('load', () => window.__reloads++);
+              window.fetch = (u, o) => String(u).startsWith('/api/changes') ? (window.__inflight++, new Promise(r => setTimeout(r, 1500)).then(() => f(u, o)).finally(() => window.__inflight--)) : f(u, o); })()""")
+            page.wait_for_function("window.__inflight > 0", timeout=10000)
             A("await Studio.cinematics.open('prologue_rooftop_sit')")
             page.wait_for_function("Studio.cinematics.cur && Studio.cinematics.cur.id === 'prologue_rooftop_sit' && Studio.doc.id === 'prologue_party'", timeout=60000)
-            page.wait_for_function("Studio.bridge() && Studio.bridge().stage && Studio.bridge().stage.markers.alex_seat", timeout=30000)
+            page.wait_for_timeout(5000)
+            check("hot reload: a poll in flight during a level switch does not reload the preview (staging kept)", E("window.__reloads") == 0, E("window.__reloads"))
+            E("window.fetch = window.__realFetch")
+            page.wait_for_function("!Studio.previewReloading && Studio.bridge() && Studio.bridge().stage && Studio.bridge().stage.markers.alex_seat", timeout=30000)
             page.locator("#game").scroll_into_view_if_needed(); page.wait_for_timeout(200)
             gb = page.locator("#game").bounding_box()
             s = E("(() => { const b = Studio.bridge(), m = b.stage.markers.alex_seat, s = b.screen(m.x, m.y - (m.h || 0)), c = b.peek('cv').getBoundingClientRect(); return {x: s.x * c.width / b.peek('LW()') + c.left, y: s.y * c.height / b.peek('LH()') + c.top}; })()")

@@ -423,7 +423,10 @@
     try { await refreshList(); } catch (e) { panel.append($('div', { className: 'warn', textContent: 'Director data failed: ' + e.message })); return; }
     window.addEventListener('resize', draw);
     // the preview iframe reloads on engine/content changes (hot reload): re-attach the staging overlay to the new bridge
-    setInterval(() => { const b = S.bridge && S.bridge(); if (cur && view.staging && el.panel.classList.contains('on') && b && !b.stage && b.source) stage(); }, 500);
+    // ('preview' fires when the reload has finished; the 500 ms check stays as the fallback)
+    const reattach = () => { const b = S.bridge && S.bridge(); if (cur && view.staging && el.panel.classList.contains('on') && b && !b.stage && b.source) stage(); };
+    S.on('preview', reattach);
+    setInterval(reattach, 500);
     W.ready = true;
   } });
   Object.assign(W, { open, compile, select: id => { sel = id; inspect(); stage(); draw(); }, timelineTime, dirty });

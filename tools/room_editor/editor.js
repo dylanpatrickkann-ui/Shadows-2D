@@ -577,12 +577,22 @@ async function reloadKeep(why) {
 function reloadPreview(why) {
   const f = $('game');
   // read the room when the preview is ready: the level may have changed while it reloaded (e.g. the Cinematic Director opened another level)
-  f.onload = async () => { while (!bridge()) await new Promise(r => setTimeout(r, 100)); const room = doc.rooms.some(r => r.id === $('room').value) ? $('room').value : doc.rooms[0].id; bridge().load(doc, room); syncBridge(); render(); note('Preview reloaded (' + why + ')'); f.onload = null; };
+  // Studio.previewReloading is true from the request until the new preview has its level: overlays attached to the old
+  // bridge (e.g. the Director's staging) are gone until then.
+  f.onload = async () => { while (!bridge()) await new Promise(r => setTimeout(r, 100)); const room = doc.rooms.some(r => r.id === $('room').value) ? $('room').value : doc.rooms[0].id; bridge().load(doc, room); syncBridge(); render(); note('Preview reloaded (' + why + ')'); f.onload = null; Studio.previewReloading = false; Studio.emit('preview'); };
+  Studio.previewReloading = true;
   f.src = '/preview?t=' + Date.now();
 }
+let watchInFlight = false;
 async function watchChanges() {
-  if (!hotReload || !doc || !path || busy || document.visibilityState !== 'visible') return;
-  let d; try { d = await api('/api/changes?path=' + encodeURIComponent(path)); } catch (e) { return; }
+  if (!hotReload || !doc || !path || busy || watchInFlight || document.visibilityState !== 'visible') return;
+  // The poll belongs to the level it asked about. If the studio switched level (e.g. the Cinematic Director opened
+  // another level's cinematic) while the request was in flight, its answer describes the old level: comparing it with
+  // the new level's signatures would report a false change, reload the preview and drop the Director's staging overlay.
+  const asked = path;
+  let d; watchInFlight = true;
+  try { d = await api('/api/changes?path=' + encodeURIComponent(asked)); } catch (e) { return; } finally { watchInFlight = false; }
+  if (path !== asked || busy) return;
   const prev = watchSeen; watchSeen = { path, ...d.groups };
   if (!prev || prev.path !== path) return;
   if (d.revision !== revision) {
