@@ -72,7 +72,10 @@ class RenderRoomTests(unittest.TestCase):
 
     def test_larger_room_gives_larger_image(self):
         img, _ = self.render('level3_arkham_park', 'boulevard', 'blvd.png')
-        self.assertEqual(img.shape[:2], (544, 2112))
+        # 1440 level units x K = 2112 px wide. Since the approved crown tower reveal (design/levels/arkham_crown_reveal.md,
+        # approved source art/source/2026-12-02_arkham_crown_tower_v1.png) the boulevard's camera bounds hold the tall
+        # tower plate: y -1760.68, h 2117.05 level units -> ceil(2117.05 x K) = 3105 px tall (was 544 before the reveal).
+        self.assertEqual(img.shape[:2], (3105, 2112))
 
     def test_camera_room_uses_bounds_and_zoom(self):
         img, r = self.render('level2_breakfast', 'diner', 'diner.png')

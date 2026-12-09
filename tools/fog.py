@@ -259,7 +259,13 @@ def load_sprite(src, engine=None):
         ax = meta.get('ax', A['meta'].get('ax', E.META['alex']['ax']))
         ay = meta.get('ay', A['meta'].get('ay', E.META['alex']['ay']))
         pic = E.frame(key, name)
-        return from_pm(pic.px.astype(np.float64)), (ax, ay)
+        # The cell comes at the atlas's native resolution (res 4 for the illustrated Evan: 448 px for 112 logical px)
+        # while ax/ay are logical: give the anchor in the image's own pixels and record res, so merge() draws the
+        # character at game scale with its feet on `at` (a logical anchor on a native image put the feet a quarter in).
+        res = getattr(pic, 'res', 1) or 1
+        im = from_pm(pic.px.astype(np.float64))
+        im.info['res'] = res
+        return im, (ax * res, ay * res)
     f = E.HENV['frames'].get(src)
     if not f:
         raise ValueError('sprite %r is not a .png path, an environment frame or ATLAS:frame' % src)
@@ -322,9 +328,9 @@ def merge(fog, sprites, engine=None):
         if not 0 <= embed <= 1:
             raise ValueError('embed must be in [0, 1]')
         im, (ax, ay) = load_sprite(s['src'], engine)
-        scale = s.get('scale', 1) or 1
+        scale = (s.get('scale', 1) or 1) / im.info.get('res', 1)   # atlas cells at res > 1 are drawn at logical size
         if scale != 1:
-            im = im.resize((max(1, int(round(im.width * scale))), max(1, int(round(im.height * scale)))), Image.NEAREST)
+            im = im.resize((max(1, int(round(im.width * scale))), max(1, int(round(im.height * scale)))), Image.NEAREST if scale >= 1 else Image.LANCZOS)
             ax, ay = ax * scale, ay * scale
         if s.get('flip'):
             im = im.transpose(Image.FLIP_LEFT_RIGHT)

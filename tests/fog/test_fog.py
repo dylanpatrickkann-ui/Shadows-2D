@@ -134,9 +134,14 @@ class MergeTests(unittest.TestCase):
         self.assertTrue(np.allclose(hazed[a][:, :3] / hazed[a][:, 3:4], c, atol=1e-6))
 
     def test_character_frames_anchor_at_feet(self):
+        # the cell at the atlas's native resolution, with the feet anchor in the same pixels: (56, 108) of a 112 px
+        # logical cell, i.e. (224, 432) of the res-4 illustrated Evan cell (448 px); res recorded for merge()
+        from roomrender.engine import Engine
+        res = Engine().atlases['SPR:evan']['meta'].get('res', 1)
         im, (ax, ay) = fog.load_sprite('SPR:evan:idle0')
-        self.assertEqual((ax, ay), (56, 108))
-        self.assertEqual(im.size, (112, 112))
+        self.assertEqual(im.info.get('res', 1), res)
+        self.assertEqual(im.size, (112 * res, 112 * res))
+        self.assertEqual((ax, ay), (56 * res, 108 * res))
 
     def test_unknown_sprite_is_an_error(self):
         for src in ('no_such_frame_01', 'SPR:evan:nope', 'NOPE:x', 'missing.png'):
@@ -222,9 +227,15 @@ class FogAtlasAndRoomFogTests(unittest.TestCase):
     def test_room_fog_front_back_and_drift(self):
         base, r = self.render()
         hx, hy = int(r.p.x), int(r.sy(r.p.z, 0))
-        hero = (slice(hy - 55, hy - 8), slice(hx - 6, hx + 6))
+        # the hero's own drawn pixels (render with and without the hero), not a fixed box: the illustrated Evan has gaps
+        # (between the legs, around the arms) where a box would sample the background, and back fog rightly shows there
+        bare, _ = self.render(hero=False)
+        near = np.zeros(base.shape[:2], bool)
+        near[hy - 80:hy - 8, hx - 40:hx + 40] = True   # above the feet: the shadow below lies on the floor, where back fog belongs
+        hero = near & (np.abs(base - bare).max(axis=2) > 24)
+        self.assertGreater(hero.sum(), 200, 'hero not found in the render')
         floor = (slice(hy - 30, hy), slice(hx + 40, hx + 140))
-        changed = lambda a, b, box: (np.abs(a[box] - b[box]).max(axis=2) > 6).mean()  # noqa: E731
+        changed = lambda a, b, box: (np.abs(a[box] - b[box]).max(axis=-1) > 6).mean()  # noqa: E731
         back, _ = self.render({'layers': [{'sprite': 'fog_bank_near_01', 'depth': 'back', 'y': 340}]})
         front, _ = self.render({'layers': [{'sprite': 'fog_bank_near_01', 'depth': 'front', 'y': 340}]})
         self.assertGreater(changed(base, back, floor), .8)
