@@ -566,3 +566,85 @@ Faithful Refuge cinematic → free exploration and required Rose check-in → Bi
 Audit existing Alainne village, inn, woodland, bandit, elementals, Brigand and FX assets before new requests. Candidate gaps: nicer inn bedroom/window/bed, full Refuge cinematic props/poses (skateboard, whiskey bottle/glasses, crow, pistol handoff, Alex crying/asleep, Rose comforting/smoking, red-eyed toothed shadow tendrils), shepherd and sheep, cottage exterior/interior and hedge mage, predator and offspring, smuggler fire potion projectile, Witch Hunter distinctive sprite (approved boss does not register new runtime enemy ID), stolen-memory overlay treatment. No actual asset generation, registration or coverage audit.
 
 Acceptance: opening preserves complete approved manuscript beat sequence; Rose's pistol and ally-state granted once; Devour and Shadow Step available but Time Stop and summoned wolves absent; memory trail distinct from Precognition; sheep quest entirely mundane and retryable; optional predation quest does not gate treatment; no unapproved extra Devour unlock; shipment/ingredients protected, rewards claimed once, shortcuts safe; final cottage return explicitly commits only after ingredient collection; mandatory Witch Hunter uses approved non-Chain moves and dies because Alex is forced to defend himself; no mandatory Devour; treatment shown through cutscenes/conversations and Church pursuit preserved, Rose remains injured for later story; no cross-route state leak, optional quests remain accessible until commitment. Exact existing bestiary predator ID, offspring staging, sheep mechanics, defensive-kill staging, treatment scene location/dialogue, economy and actual engine support remain to be resolved in briefs. No runtime change or tests performed.
+
+## 14. S2 — Ardenne: A Mage's Duty (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layouts, investigation objectives, puzzle staging and connective dialogue. Existing five quest premises and roles and the approved enhanced Stalker boss contract remain [A]. Sources: [hub outline](mardenne_hub_outline.md) S2 and Hub 2 integration; production S2/S2.q1–q5; [boss planning](../book_one_boss_planning.md) §8; [discovery roster](../rules/book-one-discovery-placement.md) disc_049–052; existing environmental interaction, economy and exploration rules. Author review only; not runtime content.
+
+### 14.1 Identity and entry
+
+Responsibility, institutional authority and the limits of understanding. The refugees have reached relative safety; Sophetia is free to pursue Rainoc proactively. Ardenne is a functioning, relatively prosperous Imperial town, showing academic institutions, trade, civic assistance, ordinary family life and prejudices. Sophetia knows its conventions and carries authority that Alex lacks. Avoid depicting Imperial society as uniformly cruel or enlightened. The Church's beliefs and behavior vary by individual and institution.
+
+Enter with S1.q1 and S1.q3 complete: protected refugee supplies delivered and leyline map recovered. Revisit a few recurring refugee NPCs without requiring S1 optional completions; optional S1 flags affect reactions, not whether civilians exist or mandatory S2 content is reachable. Sophetia alone is playable; Tulio and Gretta support via authored dialogue/actions. Respect available Light, Warding and Arcane gates; no Sanity meter, premature Mercury scrying, directional Light arrow or playable companion utilities.
+
+### 14.2 Layout and population [P]
+
+Working labels, not room IDs or scaled geography. Mage guild serves as proposed practical home base with checkpoint/rest under existing rules. Reuse rural Imperial town and refugee props with appropriate state changes.
+
+```text
+                       Ardenne market square
+                   /             |             \
+           Refugee quarter    Mage guild       Outskirts
+                |                 |             /     \
+          Supply/medical    Investigation    Hedge mage  Catacombs
+              station         trail          /watercourse
+                                 |
+                        Warlock experiment site
+                                 |
+                           Enhanced Stalker
+```
+
+| Area | Function |
+|---|---|
+| Market square | Townspeople, ordinary trade, disputes, quest directions. |
+| Guild | Briefing, archives, instruments, scholars, experimental puzzles and ordinary merchant/support access if approved. |
+| Refugee quarter | Safe but crowded shelters, ongoing aid, returning NPCs and family inquiries. |
+| Supply/medical station | Protected supplies and distribution; no payments demanded from injured refugees. |
+| Outskirts and watercourse | Hedge mage's home, illness clues, upstream trail and contaminated source. |
+| Catacombs | Entrance, old ward network, undead encounters, optional glyph recess and return shortcut. |
+| Investigation trail | Missing investigator's traces, residue, landmarks, evidence of warlock movement. |
+| Experiment site | Abandoned research remnants, unsettling spatial details, approved Stalker arena and protected pursuit evidence. |
+
+Final investigation branch is separate from optional locations; warn before irreversible commitment. Exact visit chronology and possible relationship to Evan's altered grove remain unresolved; no cross-route knowledge or inventory flags.
+
+### 14.3 Character and worldbuilding beats [P]
+
+Mandatory arrival establishes refugees' relative safety through one or two returning faces and visible ordinary life. A refugee recognizes Sophetia or thanks the group; preserve dignity, not a demand for praise. Tulio is relieved that civilians are safer but remains anxious about Rose. Gretta offers practical observations and helps survivors as appropriate, not clerical pronouncements. The guild requests Sophetia's aid because of her experience and role; scholars are competent people whose frameworks are incomplete, not buffoons.
+
+Illustrative new dialogue, not manuscript quotation:
+> Guild scholar: We've measured it three times. It cannot be doing that.
+> Sophetia: And yet it is.
+
+Sophetia can use institutional authority to investigate and protect a hedge mage, contrasting Alex's Calais experience. This parallel is for the player, not shared character knowledge. Do not imply universal legal immunity, introduce a reputation meter, or make Sophetia aware of Alex's encounter. Show practical compassionate work alongside her increasingly urgent pursuit.
+
+### 14.4 Quest roster
+
+| ID | Title | Approved role | Proposed discovery |
+|---|---|---|---|
+| S2.q1 | The Trail of Ash | Mandatory regional finale | Guild briefing |
+| S2.q2 | Those We Saved | Optional | Refugee quarter |
+| S2.q3 | Academic Disagreement | Optional | Guild laboratory |
+| S2.q4 | Light Beneath the Earth | Optional | Guild/ward keeper |
+| S2.q5 | A Mage's Duty | Optional | Local illness and accusation |
+
+**S2.q2 — Those We Saved.** Revisit the refugees from S1 → speak with families and medical/supply workers → identify unmet needs → arrange and deliver protected aid through dialogue, guild/civic stores or available donations → return to the quarter. Proposed small objectives: organize food/blankets, obtain compatible medical supplies and pass a message or inquiry about separated relatives. Do not promise a reunion or cure for everyone; show one tangible improvement and ongoing uncertainty. A resident may resent the pressure on town resources while another volunteers help; avoid a caricature or universal prejudice. Use S1 completion-specific barks (Chain aid, armed volunteers or cathedral relief) only where earned, with sensible baseline for main-only route. No required player money or new healing utility; aid is not random loot and cannot be sold. Reward social/world consequence, modest compatible resources/XP where budgeted, no refugee fee. Exact aid objectives and NPC identities TBD.
+
+**S2.q3 — Academic Disagreement.** Guild researchers hold incompatible theories of Mist-altered matter → Sophetia helps run several controlled tests → ordinary results establish expected elemental interactions → one repeatable result violates the model → scholars disagree about interpretation → Sophetia reflects on limits of existing knowledge. Proposed lightweight experiment stations use existing Arcane/inspection/glyph vocabulary or authored interaction sequence: identify reagent/residue, select a known elemental relation from readable notes, activate the experiment, inspect result. First controls must be understandable without prior real-world science knowledge. The anomalous outcome is authored, not a wrong player answer or an unsolvable puzzle; replay is allowed. No actual Beyond explanation, invented elemental law treated as established canon, new research minigame engine, new spell grant or retcon. Keep guild scholars thoughtful even when frustrated. disc_051 is lore through the existing experimental result; no duplicate loot. Reward knowledge and appropriate ordinary quest XP if budgeted. Exact reactions/experimental demonstration TBD in worldbuilding and scene brief.
+
+**S2.q4 — Light Beneath the Earth.** Ancient catacomb wards are failing → enter tomb corridors → encounter ordinary undead → inspect damaged ward nodes → restore them through existing glyph/Arcane semantics (Bind, Flow, Ward, Reveal as applicable) → resolve central ward and exit. Proposed room rhythm: entrance clue, side passage and undead, ward junction, deeper crypt, central restoration; optional recess puzzle disc_049 (Rune of Economy ×1, Enchanted Crystal ×1, level eligibility applies), and disc_050 restored return mechanism/shortcut. Preserve normal alternate access and retryable puzzles, no irreversible wrong glyph choice. Optional revenant/wraith miniboss candidate remains [P], select existing undead archetype if a boss adds useful pacing; otherwise ordinary encounter guarding final ward suffices. Do not register a new enemy, extra boss payout or new Light mechanics. Keep catacombs distinct from Couronne necromancer site (failed old infrastructure rather than deliberate desecration). Exact ward count, puzzle implementation, enemy selection and optional boss decision TBD.
+
+**S2.q5 — A Mage's Duty.** Townspeople have fallen ill and accuse a local hedge mage of forbidden magick → Sophetia uses professional standing to prevent premature punishment while investigating → interview mage and affected residents, examine common water source → follow upstream clues (tracks, altered water, abandoned belongings) → discover a native magickal creature contaminating the water → defeat it → recover protected evidence and report to authorities → mage cleared. Illness investigation is about ordinary magickal ecology, not a secret Beyond conspiracy or deliberate poisoning by mage. Proposed proof bundle uses witness observations, Arcane inspection where supported, and creature evidence; ordinary readable clues ensure completion. No medical diagnosis minigame, forced bribe, new court system or guaranteed instant recovery of everyone. Select suitable existing native creature rather than design new species unless later approved. Exact contamination mechanism and adjudication dialogue TBD. disc_052 optional side path (Healing draught ×1, Antidote ×1) remains distinct from evidence. This is a thematic contrast to Bitter Medicine: Sophetia can act through legitimate channels whereas Alex was forced into lethal self-defense. Do not make institutions universally fair; her status changes how she is heard. Reward compatible resources/XP and visible change in local NPC reactions.
+
+**S2.q1 — The Trail of Ash.** Local mage guild reports unusual disturbances and a missing investigator → review leyline map and known reports (S1 prerequisite already guaranteed) → follow trail into countryside → discover investigator's traces/abandoned equipment and evidence of recent warlock activity → locate abandoned warlock experiment site → confront genuine Beyond entity → recover protected evidence pointing toward Rainoc's movements → report/advance to Fort Grossir. Proposed sequence: an initial briefing and accessible clue area, then explicit commitment before final site; optional quests remain available until warning accepted. No new compulsory companion escort or optional Art. Investigator's fate remains unassigned; do not assume death, rescue or identity. Exact evidence medium and next location linkage TBD; reveal only recent warlock activity and useful direction, not Gate/outer god truth or a definite link to Evan's grove. The scene can feel alien through impossible spatial geometry, shadows and silence rather than adding new simulation systems.
+
+Approved boss: enhanced existing Beyond Stalker (`beyond_stalker`), tall emaciated humanoid with unnaturally articulated limbs. One phase with Distended Strike (impossible arm reach), Shadow Displacement (readable emergence distortion), Ambush Strike (overhead after displacement), Fractured Manifestation (several displaced images, one real with consistent readable distinction), Shadow Bolt. Concentrated white Light disrupts displacement and briefly forces manifestation; ordinary attacks and available Warding/evasion suffice. No optional spell required, no Sanity meter, no elaborate perception system or added phases. Preserve unsettling stillness alternating with sudden action. Use existing Stalker art/FX and sprite duplicates where feasible; exact distinction cue, arena, timings and checkpoint TBD. Defeat resolves immediate threat, evidence remains guaranteed and protected. Do not assume destruction of entity beyond its physical manifestation. Core progression and appropriate XP/resources per approved economy.
+
+### 14.5 Progression and exit
+
+Arrival and required refugee/companion beat → guild briefing opens main investigation and optional quests → free town/region exploration; q2–q5 in flexible order → follow investigation trail when ready → explicit warning before final experiment site → enhanced Stalker confrontation → recover evidence → necessary report/transition to S3 Fort Grossir. Mandatory path establishes both safety of refugees and pursuit direction without optional completion. No required merchant spending or random drops. Cross-route interleaving remains open. Optional choices and one-time rewards persist; use current checkpoint/respawn contracts.
+
+### 14.6 Asset audit and acceptance
+
+Reuse Calais/Alainne Imperial architecture, S1 refugee NPCs/props, existing undead, glyph FX, rural roads, existing Stalker and white Light FX. Candidate gaps after audit: guild interior with library and laboratory instruments, refugee quarter state variants, controlled experiment props/effects, catacomb ward nodes and doors, watercourse/contamination visual state, hedge mage and local authority NPCs, abandoned research site, Stalker stretch and manifestation distinction effect if not already supported. No new Stalker sheet by default; reuse existing bestiary creature for watercourse and potential undead encounter.
+
+Acceptance: S1 required map/supplies state honored; main-only route sees rescued refugees and receives pursuit evidence; S1 optional reactions conditional and nonblocking; experimental anomaly is deliberate, readable and replayable without lore spoiler; catacomb glyphs use existing semantics, no required optional boss or new power; illness evidence clears mage without forced combat against civilians; no implied shared knowledge of Calais; Stalker is genuine Beyond entity with approved one-phase kit and reliable true-image cue; ordinary attacks sufficient, no Sanity mechanic; protected quest items and unique discovery rewards not duplicated; no optional quest cutoff until confirmation, safe retry and guaranteed main-route budget. Exact missing investigator fate, experiment, ward design, creature IDs, optional catacomb boss, evidence and numerical tuning remain open. No runtime changes, asset audit or tests performed.
