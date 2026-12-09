@@ -990,3 +990,95 @@ Faithful deer cinematic -> camp and required companion beats -> optional q3/q4/q
 Reuse camp, woodland, village, undead and crypt modules; audit existing Evan, Emera, Veraken, Rainoc, Case and Mays animation coverage. Candidate gaps: deer cinematic poses/animal, Thunderstag artwork and electrical tells, artisan gallery and individual works, charcoal sample/equipment, recruit and mother, portrait prop and drawing poses, ruined abbey/pinnacle, necromancer, portable/installed transceiver, improvised TV and fictional Air Force scene, nighttime watch plate and fixed scout cinematic/aftermath poses. No graphic injury art required. No actual art, code or audit performed.
 
 Acceptance: faithful deer opening; q2 antlers guaranteed and boss turn-in unlocks q1 without closing optional quests; native Thunderstag uses approved one-phase electrical/exhaustion contract; q3 approved routes viable with ordinary story kit and no premature Sketch, reward one time; q4 necromancer required within optional quest and install/return completes, joke reveal preserved; q5 noncombat ordinary art and optional payment no extra reward; q1 commitment explicit, Veraken scene and scout cinematic fixed after precog confirmation, no interactive shot at child, mandatory aftermath ends with ichor acceptance and next ritual invitation, no premature desertion or ritual; main-only route preserves artistic identity, longing and moral injury. Exact settlement name, encounter designs, guild access alternatives, portrait dialogue, TV staging, scout source transcription, balance and assets remain for production briefs. No runtime changes or tests.
+
+## 19. A4 — Bellereve: Not Like Last Time (detailed proposal, 2026-12-09)
+
+**Status [P]** for new regional layout, connective objectives, puzzle and dream implementation, and illustrative dialogue. Existing five quests, roles, five-stage dream and Mercenary Captain contract remain [A]. Sources: [hub outline](mardenne_hub_outline.md) A4 and Hub 4 integration; [Ch14 adaptation index](../adaptation/chapters/act2_empire.md) §14.1; production A4/A4.q1–q5; [boss planning](../book_one_boss_planning.md) §13; [discovery roster](../rules/book-one-discovery-placement.md) disc_037–040; latest author-approved A3 healing and nonlethal departure in §16. Author review only; no runtime content.
+
+### 19.1 Identity and entry
+
+The weight of being human, self-worth, human potential and temptation. Bellereve is a comparatively prosperous market village on the road toward Kantsville, contrasting with the secluded manor and hedge mage community. Alex has genuine talents, social charm and meaningful human connections, yet cannot accept his worth. Yarth exploits the fear that Evan needs him and that he is wasting time helping Rose. Alex refuses to abandon her. Spare Parts parallels E4 A Face to Remember; both leads can be useful without becoming weapons.
+
+Continuity: the hedge healer healed Rose before Sanctuary's finale [A]; Alex spared the Inquisitor to redirect pursuit away from the community. Do not undo either outcome. [P] Rose can travel again, but residual fatigue and the distance justify carriage transport and rest rather than an unapproved recurrence of her original wound. Older A4 outline and Ch14 adaptation index retain language about injury/fever; exact reconciliation of that source beat with the newer healing decision remains for author/cinematic review. Preserve Rose's agency and Alex's practical care; do not silently reinjure her. No new Church boss or forced return to the village.
+
+Alex alone playable with existing TK, Telepathy, Shadow Step, Devour, skateboard and story-available combat kit. No Time Stop before K04, passenger teleportation, summoned wolf pack or playable Rose utility. No substance-use management system. Ordinary current abilities restored after dream; no unapproved powers.
+
+### 19.2 Layout [P]
+
+Working labels, not room IDs or scaled geography. Reuse Imperial village, inn, rural roads and forest/ruin kits.
+
+```text
+                         Bellereve market
+                      /        |          \
+                Inn/tavern   Mill/workshop   Carriage yard
+                     |             |               |
+                Dream finale   Spatial ruins    Mercenary trail
+                 (after q1)    (outskirts)         |
+                                                Hideout
+                                                Captain
+```
+
+| Area | Function |
+|---|---|
+| Market | Carriage directions, local commerce and conversation. |
+| Inn/tavern | Rose's rest, mandatory ordinary companionship, optional dice and final dream commitment. |
+| Mill/workshop | Engineering puzzle, replacement components, millwright. |
+| Outskirts / spatial ruins | Optional impossible interior, authored room connections and return shortcut. |
+| Carriage yard | Transport agreement and horse recovery turn-in. |
+| Mercenary hideout | Existing infantry, captain arena, protected horse recovery and separate optional cache. |
+| Nightmare Haven | Isolated five-stage authored sequence using existing Haven layouts and uncanny variants; no real world travel or item farming. |
+
+No automatic dream trigger upon incidental rest; after carriage secured, explicitly commit to finale at inn. All optional activities and turn-ins remain open until then.
+
+### 19.3 Character and worldbuilding beats [P]
+
+Mandatory arrival includes ordinary affection, banter and Rose's observation that Alex is capable of caring for people. Alex remembers the hedge mages' acceptance and knows what it felt like to belong; this does not cure his self-loathing. Alex speaks about Evan with genuine affection and worry, not solely guilt or Yarth manipulation. Rose recognizes his attachment without becoming a romantic rival. Yarth's impatience contrasts with the kindness of the community and Rose. His argument uses Alex's real abilities and fear of being a waste to offer a destructive solution. Preserve complexity: Alex is not incompetent or incapable of responsibility, and Yarth's reassurance is partially true but his proposed liberation is dangerous.
+
+Illustrative dialogue, not manuscript quotation:
+> Alex: Yo, what am I supposed to do? Just leave her here?
+> Yarth: And who is tending Evan-friend?
+> Alex: ...Shut up.
+
+Show practical talent and humor on main-only route as well as optional repair/dice scenes. No explicit mutual confession or premature reunion.
+
+### 19.4 Quest roster
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| A4.q1 | The Road Ahead / Rose | Mandatory regional boss prerequisite | Carriage owner |
+| A4.q2 | Not Like Last Time / Yarth | Mandatory narrative finale | Inn after q1 |
+| A4.q3 | The Shortest Distance / Yarth | Optional | Ruins on outskirts |
+| A4.q4 | Spare Parts | Optional | Millwright |
+| A4.q5 | One More Round | Optional | Tavern regulars |
+
+**A4.q1 — The Road Ahead.** Agree on carriage transport with owner → recover stolen horses from mercenary hideout → defeat captain and resolve supporting soldiers → guarantee protected horse recovery → return horses and secure carriage → unlock q2. Exact travel logistics and horse state TBD; avoid dynamic animal escort or horse inventory, use authored safe return and cutscene. No fee or optional wealth gate, no forced Devour. Yarth pressures Alex to prioritize Evan, Alex refuses to abandon Rose. Approved captain one phase: Enchanted Sword Strike with glow tell, Advancing Combination (three attacks), Defensive Counter, Rally (surviving soldiers' aggression/frequency), Coordinated Assault (melee/ranged coordination). Two Swordsmen, one Spearman, one Archer present at start, no spawning. Removing subordinates reduces coordination options; prioritizing captain also viable. Exact command implementation, arena, fate, stats and enemy IDs TBD. Reuse professional infantry and enchantment FX, no dedicated sheet by default. disc_040 separate side cache Regeneration draught ×1, Burn salve ×1, Gold Trinket ×1 (draft). No duplicate boss reward or horse loot. Boss victory alone never closes region.
+
+**A4.q3 — The Shortest Distance.** Ancient ruin has impossible interior dimensions → inspect repeated landmarks and overlapping corridors → find authored room connections using existing Shadow Step, telepathy and observation → reach end chamber → unlock folded return route. [P] Implement finite room graph with conditional doorway destinations and consistent visual cues, not arbitrary coordinate warping or infinite maze. Proposed learning order: recognizable landmark reappears where impossible, a safe demonstration of changed connection, then small route puzzle combining available traversal and observation. Telepathic clue optional or available with readable fallback if needed; no required optional Art. Reset to known junction on failure; no permanent softlock. Minor Beyond entity optional, may be nonhostile; identity and presence TBD. Environment central, no additional boss or forced kill. Yarth suggests that distance may not need to exist, foreshadowing future passenger transport without granting it. disc_037 The Unbound Road ×1 and Enchanted Crystal ×1 (draft, level 11 eligibility), one dungeon payoff; disc_038 folded passage return shortcut; no arbitrary global teleport. Exact node graph, Shadow Step targeting/landing and reset behavior TBD.
+
+**A4.q4 — Spare Parts.** Millwright cannot repair a complex magickal mill mechanism → Alex recognizes familiar mechanical/elemental principles from Haven repairs → examine mechanism and identify defective component → obtain replacement components through ordinary local access → perform modest repair puzzle → mill works → millwright pays and compliments Alex, suggesting a trade → Rose recognizes his talent. [P] Use a few readable inspection clues and a short fit/connection/order interaction with reset and visible feedback; no real-world electronics quiz, new engineering system, player crafting economy, optional power or mandatory spending. Exact component, mechanism, reward amount and puzzle TBD; ordinary materials guaranteed. Alex's competence is real and independent of warlock power. disc_039 is character recognition, no second payment. Suggested exchange, not source dialogue: millwright asks whether he has considered doing this professionally; Alex dismisses himself, then struggles to answer a sincere compliment. Rose's admiration is friendly and grounded. Contrast E4 portrait quest and dream's wasted-potential theme.
+
+**A4.q5 — One More Round.** Local tavern regulars invite Alex to play Imperial dice → learn brief rules → play honestly or attempt telepathic cheating → other players' uncertainty frustrates cheating → Rose joins conversation and proves more skilled → ordinary humorous resolution. [P] A short bounded authored dice interaction, no real-money play, mandatory stake, repeatable profit loop, consequential narrative branch or addiction mechanic. Exact dice rules and any token/currency stake TBD; free participation fallback, no forced drinking. Telepathy produces uncertain thoughts, not guaranteed outcome information or new power. Yarth absent/impatient, ordinary human enjoyment does not further his aims. No supernatural twist, combat or boss; no requirement for q2. Optional scene can show Alex's social ease and Rose's enjoyment of his company. No automatic bonus item or repeatable gambling economy.
+
+**A4.q2 — Not Like Last Time.** Mandatory post-boss dream/narrative finale. After transport secured and explicit commitment, Alex sleeps at inn. Five approved stages follow; these are game-original nightmare additions, not literal memories or proof that Crystal, Darcy or Evan mistreated him. Dream shifts through finite authored rooms with readable progression; no new permanent powers, item consumption, loot, conventional boss, or inability to restore real-world kit.
+
+| Stage | Narrative / environment | Proposed playable staging |
+|---|---|---|
+| 1. Alex's bedroom | Skateboard, clothes, unfinished electronics; Darcy asks him to help Crystal; he promises, but doorway returns to room. | Ordinary movement/interact, temporary dream-only ability restrictions, repeat limited and readable. Familiar room props become subtly wrong. |
+| 2. Crystal's bar | Crystal cleans and closes alone; Alex tries to help, room resets; Darcy increasingly exhausted; arguments become exaggerated echoes of Alex's self-criticism. | Simple ordinary helping actions and authored reset, progress after a bounded sequence rather than endless punishment. Keep actual family affection distinct from distortions. |
+| 3. Wasted potential | School teachers comment on talent and failure to apply himself; hallways stretch, doors reconnect, unfinished work accumulates. | Restore Telepathy in dream; distorted thought fragments and impossible room connections. Readable clues/fallback, no grading or actual school performance gate. |
+| 4. Evan | Initially happy skatepark memory of sitting and joking together turns into separation; Evan vanishes and distance stretches as Alex follows. | Skateboard and Shadow Step return; authored path never actually catches Evan, progress guaranteed by reaching scripted threshold. No actual reunion or claim Evan rejected him. |
+| 5. Crimson Sun | Haven dissolves; voices counter his self-loathing; Yarth offers escape. | Restore full currently unlocked warlock kit in dream. Local visual responses to existing abilities and authored transition, no unlocked future spell or new ability. Relief and liberation are seductive, not objective moral victory. |
+
+Dream progression uses checkpoints and finite stages; no permanently lost equipment, stats, Sanity punishment or real inventory changes. Avoid forced repeated failure loops or presenting invented accusations as true. Make increasingly uncanny versions of existing Haven bedroom, bar, school and skatepark; do not commission entirely new environment sets until audit. Exact interactions, line scripts and reset cues TBD.
+
+Transition into faithful Ch14 temptation anchor (adaptation index §14.1): preserve whispers denying worthlessness, Yarth's denial of deception, Alex's admission he enjoyed power and fear he is a monster, Yarth's reframing of monstrosity as protection of friends and invitation to give in, soothing crimson star and strengthened northwest psychic pull toward Evan. Actual source dialogue must be transcribed/verified from manuscript later; proposed dream dialogue not substitute. Fixed outcome, not a real accept/reject branch. Tracking pull is established narrative direction; exact compass implementation subject to existing approved tracking system review, not a new general locator power. Restore all ordinary current abilities on waking. No Time Stop, future passenger traversal or ritual prematurely. Preserve Rose's subsequent trust, agreement to help him find Evan and condition that he hear Sophetia out without attacking her; formal partnership belongs in its approved later sequence (Mireval). Exact carriage/temptation transition and older fever continuity TBD; do not duplicate partnership.
+
+### 19.5 Progression and exit
+
+Arrival and mandatory companion beats -> q1 plus optional q3/q4/q5 -> captain defeat and horse return -> carriage secured -> finish any chosen optional quests -> explicit inn/dream commitment -> five-stage dream -> faithful temptation and strengthened pull -> waking/travel transition -> A5 Mireval. Mandatory route retains constructive/human identity and Rose friendship. Optional quests never gate carriage or dream. No dream boss, loot or permanent loss. Avoid arbitrary time pressure or required gambling. Campaign interleaving remains unresolved.
+
+### 19.6 Assets and acceptance
+
+Audit existing Imperial village, inn/tavern, professional infantry, ruin, Haven apartment/bedroom/bar/school/skatepark, Alex and Rose assets before requesting new ones. Candidate gaps: mill mechanism and repaired state, replacement components, carriage and horses, mercenary camp variants, dice props and social poses, finite folded ruin connections and visual cues, dream versions of domestic and school rooms, unfinished projects/assignments, distorted apparitions and Crimson Sun transitions. No new full captain sheet by default; no actual art, runtime changes or asset audit.
+
+Acceptance: A3 healing and Inquisitor survival not undone; q1 protected horse recovery, five total enemies at start, no spawned reinforcements and ordinary legal build; q2 unlock only after return, no premature regional closure; q3 finite readable spatial puzzle using available abilities, safe reset, no passenger transport; q4 independent engineering talent and unique reward; q5 bounded optional honest/cheat social scene, no forced drink/stake or farming; all five dream stages and increasing existing ability access, real family affection not rewritten as abuse, no boss/loot/permanent loss, faithful temptation and pull preserved; current kit restored on waking, formal partnership not duplicated; no required optional quest, extra power or cross-route knowledge. Exact Rose fever/transport continuity, dialogue/source transcription, dream room scripting, dice and repair puzzles, mercenary fate and balance remain for individual briefs. No tests or runtime changes.
