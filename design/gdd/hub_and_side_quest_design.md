@@ -120,6 +120,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | Workspace | Created design sheets and first-pass layout candidates | [P] layout candidates pending review |
 | 2026-12-09 | E1 | Author approved detailed First Camp proposal, including q2–q5 optional and blindfold drill within training | [A] design direction; technical details remain open |
 | 2026-12-09 | A1 | Author approved Alainne design, q2–q6 optional and guaranteed mandatory-route provision resolution | [A] design direction; technical details remain open |
+| 2026-12-09 | S1 | Author approved Refugee Camp proposals, including mandatory Leylines before Scavengers finale and optional q2/q4/q5 | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -186,10 +187,10 @@ Mandatory arrival/downtime before the final duel: Evan notices Veraken hasn't ea
 | ID | Approved premise | Role in register | Proposed discovery |
 |---|---|---|---|
 | E1.q1 | Rainoc quest; nonlethal sparring | Mandatory, regional boss | Arrival briefing, training ground |
-| E1.q2 | Case quest; retrieve downed drone from bandits | TBD | Case at workbench |
-| E1.q3 | Mays quest; hunt elemental spirits for ashes | TBD | Mays at specimen station |
-| E1.q4 | Ruins of Couronne; looters and criminals | TBD | Evan's own desire to see the city; route cue |
-| E1.q5 | The Conjuration Site; temple and Sanity-draining phantoms | TBD | Discover abandoned temple from ruin streets |
+| E1.q2 | Case quest; retrieve downed drone from bandits | Optional | Case at workbench |
+| E1.q3 | Mays quest; hunt elemental spirits for ashes | Optional | Mays at specimen station |
+| E1.q4 | Ruins of Couronne; looters and criminals | Optional | Evan's own desire to see the city; route cue |
+| E1.q5 | The Conjuration Site; temple and Sanity-draining phantoms | Optional | Discover abandoned temple from ruin streets |
 
 Propose q2–q5 optional, as in unresolved H3; author must explicitly decide. Working titles for q2–q3 are not replacements for register names.
 
@@ -274,11 +275,11 @@ Optional ordinary interaction: Alex sees a farmer repairing equipment and remark
 | ID | Approved premise | Register role | Proposed discovery |
 |---|---|---|---|
 | A1.q1 | Gathering supplies; bandit encounter and Devour awakening | Mandatory regional boss | Rose / inn, main objective |
-| A1.q2 | A Hunter's Instinct; Yarth, wildlife and ordinary wolf allies | TBD | Yarth on entering woods |
-| A1.q3 | Missing locket; thief returns it if allowed to flee | TBD | Woman in square |
-| A1.q4 | More Ore; recover lost shipment after beast attack | TBD | Blacksmith |
-| A1.q5 | A “Hard Day's Work”; farm labor and discreet TK | TBD | Farmer |
-| A1.q6 | Something in the Dark; docile kindred creature and cache | TBD | Yarth near cave branch |
+| A1.q2 | A Hunter's Instinct; Yarth, wildlife and ordinary wolf allies | Optional | Yarth on entering woods |
+| A1.q3 | Missing locket; thief returns it if allowed to flee | Optional | Woman in square |
+| A1.q4 | More Ore; recover lost shipment after beast attack | Optional | Blacksmith |
+| A1.q5 | A “Hard Day's Work”; farm labor and discreet TK | Optional | Farmer |
+| A1.q6 | Something in the Dark; docile kindred creature and cache | Optional | Yarth near cave branch |
 
 Author approved q2–q6 optional, with no optional quest necessary to finance required travel. Keep the existing names.
 
@@ -310,7 +311,7 @@ Author approved q2–q6 optional and the departure-first ambush / guaranteed sup
 
 ## 11. S1 — Refugee Camp: The Cost of War (detailed proposal, 2026-12-09)
 
-**Status [P]** for new layouts, connective dialogue, quest sequencing and encounter details; existing premises and regional boss contract are [A]. Sources: hub outline S1; production units S1/S1.q1–q5; [boss planning](../book_one_boss_planning.md) §5; [discovery roster](../rules/book-one-discovery-placement.md) disc_045–048; [decisions](decisions.md) D1/D10/D25; [environmental interactions](../rules/book-one-environmental-interactions.md). Author review only.
+**Status [A 2026-12-09]:** author approved the Refugee Camp proposals in chat ("Great. Proposals approved"), including layout, quest flow, mandatory Leylines before Scavengers finale, and optional q2/q4/q5. Exact implementation, encounter tuning and departure UI remain open. Existing premises and regional boss contract are [A]. Sources: hub outline S1; production units S1/S1.q1–q5; [boss planning](../book_one_boss_planning.md) §5; [discovery roster](../rules/book-one-discovery-placement.md) disc_045–048; [decisions](decisions.md) D1/D10/D25; [environmental interactions](../rules/book-one-environmental-interactions.md). Author review only.
 
 ### 11.1 Identity and entry
 
@@ -373,12 +374,12 @@ Show differing attitudes toward the Church and the warlocks, rather than exposit
 | ID | Approved premise | Register role | Proposed discovery |
 |---|---|---|---|
 | S1.q1 | Scavengers; supplies, Couronne Horror | Mandatory regional boss | Camp briefing |
-| S1.q2 | Illness of the Mind and Soul; recover mentor's Chain | TBD | Chainer acolyte in medical area |
-| S1.q3 | The Leylines; map from annex, insane Witch Hunter boss | TBD | Discussion of future Mist rituals / Church archives |
-| S1.q4 | Forearmed; recover barracks weapons | TBD | Refugee volunteers |
-| S1.q5 | The Corpse Taker; necromancer reanimates dead | TBD | Refugee reports or discovery near cathedral |
+| S1.q2 | Illness of the Mind and Soul; recover mentor's Chain | Optional | Chainer acolyte in medical area |
+| S1.q3 | The Leylines; map from annex, insane Witch Hunter boss | Mandatory prerequisite | Discussion of future Mist rituals / Church archives |
+| S1.q4 | Forearmed; recover barracks weapons | Optional | Refugee volunteers |
+| S1.q5 | The Corpse Taker; necromancer reanimates dead | Optional | Refugee reports or discovery near cathedral |
 
-Recommend q2, q4 and q5 optional. Recommend q3 mandatory as a story investigation prerequisite (a deliberate alternative to unresolved H3, which proposes only q1 mandatory): the leyline map is unusually important to Sophetia's explicit pursuit objective. This would give S1 two mandatory objectives, with only Scavengers as the regional closing encounter. Alternatively q3 can remain optional if the mandatory path gives Sophetia sufficient non-map evidence to reach Ardenne without making the map reward meaningless. Author must approve this gate; do not change register or close the first-hub mandatory decision until then.
+[A] q2, q4 and q5 optional; q3 mandatory as a story investigation prerequisite before q1's regional finale. This supersedes H3 for Sophetia. Only Scavengers is the regional closing encounter.
 
 **S1.q1 — Scavengers.** Camp needs supplies. Enter Couronne, inspect abandoned storerooms and recover protected food/medical bundles, fighting ordinary looters as necessary. Make clear these are abandoned supplies intended for refugees, not rewards for stealing from survivors. Optional side room disc_045 (Bandages ×2, Lesser Mana draught ×1) is separate from the protected cargo. Proposed pacing: early exploration can discover the supply district, but approaching the final depot with the confirmed finale objective triggers the Couronne Horror. Present warning before irreversible commitment (and any approved q3 prerequisite). Avoid trapping the player in finale merely by exploring the city. Approved boss: oversized existing Maw, one phase, expanding bite, visible submerge shadow, tendril sweep and shadow expulsion. Concentrated white Light is especially effective; ordinary attacks still work, Warding or repositioning for counterplay. No new summons, Sanity meter or forced ally control. On defeat, physical manifestation recedes; ultimate fate uncertain. Recover guaranteed camp provisions; return for scripted distribution and departure to Ardenne. Reward core XP and appropriate compatible resources per balance; no refugee payments or loot RNG required. Preserve safe retry/checkpoint.
 
@@ -392,11 +393,11 @@ Recommend q2, q4 and q5 optional. Recommend q3 mandatory as a story investigatio
 
 ### 11.5 Progression and departure [P]
 
-Arrival and required survivor/companion conversation → supply objective opens → free access to Couronne branches and side quests → if approved, recover leyline map before committing to finale → explicit point-of-no-return warning → final supply depot and Couronne Horror → mandatory return to camp, distribution and travel to Ardenne. If q3 is optional instead, ensure mandatory pursuit clue is provided without an invented new quest. Do not lock any optional quest on early entry to the ruin network. Only after the final encounter and required camp aftermath should the regional transition close S1. No additional escort boss or mandatory travel fight.
+Arrival and required survivor/companion conversation → supply objective opens → free access to Couronne branches and side quests → recover leyline map before committing to finale → explicit point-of-no-return warning → final supply depot and Couronne Horror → mandatory return to camp, distribution and travel to Ardenne. Do not lock any optional quest on early entry to the ruin network. Only after the final encounter and required camp aftermath should the regional transition close S1. No additional escort boss or mandatory travel fight.
 
 ### 11.6 Shared art and dependencies
 
 Audit existing assets first. Reuse Couronne city/ruin rooms, forest roads, tents, supply crates, bandits, undead, Witch Hunter and Maw art where suitable. Potential gaps: refugee camp background/tent modules, medical beds and wounded/sitting civilian poses, Chainer acolyte, Chain prop, annex archives/ward, ruined barracks armory, cathedral and crypt, necromancer art if missing, civilian weapons bundle. Couronne Horror explicitly reuses/scales existing Maw rather than new creature sheet. Different state overlays and NPC populations convey the perspective change; no cross-route inventory, time or knowledge transfer. No asset files, new enemies, stats or runtime content created.
 
-Acceptance: main route viable without optional content or random drops; guarantee protected supply/weapon/Chain/map retrieval and one-time turn-ins; no premature scrying, playable companion utility or new Sanity system; boss is approved non-elaborate Maw resolution; optional quests and exploration do not accidentally trigger departure; camp state updates persist; survivors' dignity and Sophetia's pursuit are visible on mandatory path; disc_045–048 not duplicated. Verify q3 role, Witch Hunter resolution, necromancer behavior and actual engine support before briefing. Reconcile all three first-hub mandatory roles and blindfold decision into production records after S1 approval; campaign interleaving remains separate.
+Acceptance: main route viable without optional content or random drops; guarantee protected supply/weapon/Chain/map retrieval and one-time turn-ins; no premature scrying, playable companion utility or new Sanity system; boss is approved non-elaborate Maw resolution; optional quests and exploration do not accidentally trigger departure; camp state updates persist; survivors' dignity and Sophetia's pursuit are visible on mandatory path; disc_045–048 not duplicated. Verify mandatory q3 gate, Witch Hunter resolution, necromancer behavior and actual engine support before briefing. Synchronize all three first-hub mandatory roles and blindfold decision into production records; campaign interleaving remains separate.
 
