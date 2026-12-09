@@ -128,6 +128,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | A3 | Author approved Geralt Manor; hedge mages share Alex's experience of unusual gifts, mostly self-taught and less orthodox than college wizards, viewing magick as self-discovery | [A] design direction; technical details remain open |
 | 2026-12-09 | A3 | Author clarified shared feelings of not fitting in; after Rose is healed, Alex spares the defeated Inquisitor to draw Church pursuit away from the hedge mage village so its residents can remain | [A] mandatory narrative resolution |
 | 2026-12-09 | S3 | Author approved Fort Grossir detailed regional design and five quest flows | [A] design direction; technical details remain open |
+| 2026-12-09 | E4 | Author approved Fourth Camp detailed regional design and five quest flows | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -917,7 +918,7 @@ Acceptance: mandatory route works without optional defense repairs, rescue, inte
 
 ## 18. E4 — Fourth Camp: The Burden of Strength (detailed proposal, 2026-12-09)
 
-**Status [P]** for new regional layout, interaction staging, encounter structure and connective dialogue. Existing five quest roles, Thunderstag boss, deer opening and Night Watch ending remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E4 and Hub 4 faithful adaptation notes (Ch14 Desire and Duty, printed pp.109–114); production E4/E4.q1–q5; [boss planning](../book_one_boss_planning.md) §12; [discovery roster](../rules/book-one-discovery-placement.md) disc_017–020; D12 scout cinematic constraint. Author review only; no runtime content.
+**Status [A 2026-12-09]:** author approved Fourth Camp's detailed hub design in chat ("Approved"). Regional layout, five quest flows, character development and proposed staging are approved design direction. Existing five quest roles, Thunderstag boss, deer opening and Night Watch ending remain [A/C]. Exact settlement name, encounter mechanics, guild access routes, cinematic dialogue/transcription, TV staging, numerical balance and asset coverage remain open for individual production briefs. Sources: [hub outline](mardenne_hub_outline.md) E4 and Hub 4 faithful adaptation notes (Ch14 Desire and Duty, printed pp.109–114); production E4/E4.q1–q5; [boss planning](../book_one_boss_planning.md) §12; [discovery roster](../rules/book-one-discovery-placement.md) disc_017–020; D12 scout cinematic constraint. Approved design direction; no runtime content.
 
 ### 18.1 Identity and required opening
 
