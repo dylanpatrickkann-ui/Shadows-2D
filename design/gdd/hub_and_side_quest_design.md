@@ -831,3 +831,85 @@ Arrival and mandatory domestic/Rose scene → Sanctuary initial discovery and he
 Audit existing village/interior/woodland/undead/Beyond/Chainer assets before requesting work. Candidate gaps: manor exterior and entrance hall, habitable and ruined room prop variants, fireplace, furniture/bedding, old family objects, apparition silhouettes, local temporal looping effects, native adapted predator if existing assets insufficient, hidden hedge mage settlement and healer/apprentice NPCs, Chain ward boundary/physical prop feedback, Rose treatment and domestic interaction poses. Reuse existing Inquisitor/mace/Chain effects and native creatures where appropriate. No actual asset creation, registry, audit or runtime code.
 
 Acceptance: flare-up and care mandatory, no optional wealth or rescue gate; q4 unlocked by early community introduction; optional room state visible/persistent without new rest buff; q2 noncombat resolution and distinct memory presentation; q3 timing works without Time Stop; q4 acceptance independent of Yarth and no complex escort required; mandatory Sanctuary dialogue establishes the self-taught hedge mages' shared experiences with Alex and less orthodox approach without conflating their gifts with warlockhood; q1 ward edge readable and partial arena, physical TK projectile crosses ward from outside, legal physical/positioning path viable without optional Art or replenishment; Inquisitor survives through fixed nonlethal resolution with no Devour consumption or lethal finisher; Alex deliberately redirects pursuit and the village remains inhabited; Rose healed through cutscenes/conversations before confrontation; final departure only after required aftermath; no new power, hidden lore reveal or duplicate disc_033–036 rewards. Exact family history, anomaly creature, apprentice details, ward implementation, nonlethal defeat and pursuit-diversion staging, treatment staging and balance remain for later briefs. No engine changes or tests.
+
+## 17. S3 — Fort Grossir: Death from Above (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layout, defensive staging, objectives, dialogue and implementation choices. Existing five quests, roles, Warhawk contract and Fort Grossir naming remain [A]. Sources: [hub outline](mardenne_hub_outline.md) S3 and Hub 3 integration; production units S3/S3.q1–q5; [boss planning](../book_one_boss_planning.md) §11; [discovery roster](../rules/book-one-discovery-placement.md) disc_053–056. Author review only; no runtime content.
+
+### 17.1 Identity and entry
+
+Duty, sacrifice and brutality of technological warfare. Fort Grossir is an active, functioning Imperial military strongpoint under escalating attack by Haven terror machines. Sophetia arrives seeking to pursue Rainoc, but aiding the fort's defense takes precedence. Show competent Imperial defenders struggling against a doctrine of disruption, attrition and terror, not simple technological superiority or an incompetent medieval army. Haven seeks to destabilize and exhaust the Empire, not seize and occupy territory. Convey through fictional reports, character experience and consequences rather than a new strategic simulation. Fort Grossir replaces Fort Arres (same location); no duplicate fortress, Warhawk or Captain Monte's camp. Gareth remains S4.
+
+Enter after Ardenne's mandatory pursuit evidence. Sophetia alone playable, Tulio and Gretta supporting in authored scenes. Preserve currently available Arcane, Light and Warding gates; no premature Mercury scrying, new Sanity system, companion utility or required optional Art. No information reveals Evan's current allegiance/location or connection to Rainoc; keep pursuit and concern for Evan separate. No early Beyond explanation.
+
+### 17.2 Layout and population [P]
+
+Working labels only, no final coordinates, room IDs or scaled map. Reuse Imperial stonework, barracks, tower and road kits where possible. Main defense sequence revisits ordinary fort rooms with authored siege variants.
+
+```text
+                      Central courtyard
+                   /           |            \
+             Barracks       Command       Defensive towers
+             Infirmary      quarters            |
+                  |            |           Ward chambers
+             Maintenance    Outer gate          |
+              tunnels          |           Siege arena
+                  |         Watchpost         (finale)
+             Storerooms
+```
+
+| Area | Function |
+|---|---|
+| Central courtyard | Main hub, checkpoint/rest under existing rules, garrison activity and supply access. |
+| Command quarters | Briefings, reports, captured equipment and optional intelligence review. |
+| Barracks / infirmary | Soldiers, veterans, recruits, wounded and rescued survivors. |
+| Maintenance tunnels / storerooms | Isolated interior horror encounters, recovered salvage. |
+| Defensive towers / ward chambers | Resident mages, optional restoration puzzles and shortcut. |
+| Outer gate and countryside | Short patrol-rescue route and damaged watchpost. |
+| Siege arena / defensive positions | Mandatory authored assault and Warhawk encounter; no access to finale without confirmation. |
+
+Pre-siege state: visible sentries, drills, repairs and wounded. Siege state: smoke, damaged props, soldiers repositioned and authored urgent dialogue; post-siege state reflects immediate threat resolved. Avoid real-time siege clock, random destruction or settlement management; no optional quest cutoff until explicit commitment.
+
+### 17.3 Character and worldbuilding beats [P]
+
+Mandatory arrival establishes a strained but professional garrison. Young soldiers are frightened, veterans remember Elysian constructs and commanders face incomplete intelligence. Some Imperial personnel distrust magick or Elysium, others respect Sophetia and resident mages; no uniform attitudes. Resident mages are capable and their wards demonstrably useful, contrasting Ardenne's small scholarly guild. A few ordinary scenes show soldiers protecting civilians and caring for one another, as well as prejudice or anger born of war.
+
+Tulio wants to find Rose but understands duty and can support defense through authored scenes. Gretta contributes practical judgment and support, not Chainer abilities or a new playable role. Sophetia's duty delays pursuit rather than altering its goal. Keep her concern for Evan separate; no recovered report or companion dialogue discloses Evan's involvement with warlocks.
+
+Illustrative new dialogue only:
+> Imperial officer: They've not even tried to take the fort.
+> Sophetia: Then perhaps taking it was never their intention.
+
+Show tactical confusion and fear through consequences: communications failure, wounded soldiers, isolated survivors and exhausted defenders. No real-world operational detail or systemic war simulation required.
+
+### 17.4 Quest roster
+
+| ID | Title | Approved role | Proposed discovery |
+|---|---|---|---|
+| S3.q1 | Death from Above | Mandatory regional finale | Command briefing / escalating attack |
+| S3.q2 | An Unseen Enemy | Optional | Missing soldiers reported near storerooms |
+| S3.q3 | A Fortress of Light | Optional | Resident ward mage |
+| S3.q4 | The Price of Courage | Optional | Patrol missing at outer watchpost |
+| S3.q5 | Intelligence and Intent | Optional | Command reports and captured equipment |
+
+**S3.q2 — An Unseen Enemy.** Soldiers have disappeared in isolated storerooms and maintenance passages → inspect recent traces and speak with witnesses → enter increasingly quiet service tunnels → discover small Haven terror machines infiltrating the fort → defeat hostile machines in authored ambush encounters → report and clear the immediate interior threat. Technological horror, distinct from Beyond phantoms: intermittent lights, metallic sounds, discarded equipment, machines briefly visible and disappearing into dark recesses. Select existing small terror-machine archetypes from bestiary, not invented species or a new stealth/hunting AI; no eldritch Sanity damage or revelation. Do not assume missing soldiers' exact fates without approval. disc_053 cleared isolated maintenance recess: Military Processor ×1 and Magitek Components ×1 (draft); unique recovered salvage, no duplicate end reward or repair system. Optional resolution can reduce ambient fear or change soldier barks, but the mandatory siege remains winnable without it.
+
+**S3.q3 — A Fortress of Light.** Resident mages request help with damaged defense wards → visit a small number of tower/ward chambers → inspect and restore interconnected mechanisms using existing Arcane/glyph semantics → verify function through visible light/ward effects → report. Proposed use of Bind, Flow, Ward and Reveal according to actual supported rules; no invented spell or complex power-grid simulation. Provide readable clues, reset/retry and accessible routes. Optional branch disc_054 Rune of Reflection ×1 (draft, level 9 eligibility); disc_055 internal tower connector shortcut, not a bypass of the Warhawk. If completed, siege can show restored ward visuals protecting soldiers or absorbing an authored attack; any gameplay advantage must be minor, budgeted and reviewed, not an obligatory buff or mandatory reduction in difficulty. Baseline defenses remain adequate on main-only route. Demonstrate effective Imperial magick against constructs without implying all machinery vulnerable to Light or universal anti-tech suppression. Exact puzzle nodes and siege support TBD.
+
+**S3.q4 — The Price of Courage.** Missing reconnaissance patrol → leave fort through outer gate → follow abandoned equipment/traces → locate wounded survivors sheltering in damaged watchpost → resolve nearby hostile construct encounters → protect survivors on return. Proposed bounded escort: move through short authored segments, survivors pause at safe positions while Sophetia clears threats; use simple follower behavior if supported or scripted scene transitions, no large dynamic convoy or elaborate AI. Retry from safe checkpoint on failure; no permanent loss of quest NPCs or main progression. Keep survivors characters, not inventory objects; show a frightened young recruit and an experienced soldier with differing attitudes to Elysium and the previous war. On return they receive treatment in infirmary through cutscene/dialogue, not medical minigame. disc_056 separate abandoned field supplies: Greater Mana draught ×1 and Healing draught ×1 (draft), not taken from wounded survivors' necessities. Exact patrol roster, dialogue, attacker IDs and escort implementation TBD.
+
+**S3.q5 — Intelligence and Intent.** Command staff request Sophetia's perspective → review several reports of apparently unrelated incidents and inspect captured Haven equipment → identify connections between disrupted communications, frightened civilians, resource diversion and exhausted defenders → conclude Haven's aim is destabilization rather than occupation → note a clue consistent with Rainoc's movements, but impending assault prevents immediate pursuit. Proposed light investigation using readable report excerpts and object interactions, not a complex intelligence system or real-time strategy mechanic. Captured equipment can show how elemental magick and technology coexist without granting new knowledge/abilities or explaining warlock origins. No unearned cross-route knowledge or identifying Evan. Optional research deepens understanding; guaranteed mandatory briefing/evidence after siege provides all necessary next-hub directions. Exact report text, devices, clue and logic challenge TBD. No duplicate salvage with q2 or invented quest reward.
+
+**S3.q1 — Death from Above.** Required command briefing establishes immediate defense obligation and imminent assault; allow optional activities before explicit commitment → confirm defense mission → authored assault by smaller constructs, aerial drones and terror machines → move among a small number of defensive positions to assist soldiers and protect critical infrastructure → Warhawk arrives → boss defeat → immediate siege resolved → required aftermath and Rainoc pursuit direction → S4 Valcroix. Proposed combat sequence: courtyard/gate defense, short tower or ward-position defense and final arena. Exact encounter count, enemy IDs, infrastructure, assistance and transitions TBD. Use existing enemies, ordinary combat and authored defensive objectives, no mandatory optional preparation, new siege RTS, real-time resource management or unwinnable state if side quests skipped. Optional q3 wards and q4 survivor state may produce visible variations without changing mandatory progression. Tulio/Gretta support through authored actions, no companion micromanagement. No assumption of every defender surviving or permanent conquest; the fort withstands the immediate attack, Haven is not an occupying force.
+
+Approved Warhawk (B12): dedicated Haven military construct designed for warfare including engagements with large Imperial magickal creatures. Alternates recurring airborne and grounded states, not irreversible HP-threshold phases. Airborne: Aethertech Cannon (visible charge), Bombardment (readable impact warnings), Tick Deployment (existing explosive Tick constructs, bounded count/cadence, no farming). Grounded: Claw Sweep, Crushing Strike, Cannon Discharge, Emergency Takeoff (brief downdraft). Grounded components easier to target; stagger exposes internal machinery using Guardian vulnerability pattern. No invulnerability outside exposed windows; ranged magick damages airborne target. No optional spell or preparation required. Maintain readable 2.5D depth targeting and visual tells, safe checkpoint/retry, ordinary legal build viability. Use existing Warhawk and Tick art; exact flight/ground durations, arena, add cap, damage, exposure and timings remain open. No second Warhawk elsewhere in Book One. Core progression and appropriate rewards per economy, no duplicate boss payout.
+
+### 17.5 Progression and exit
+
+Arrival and required garrison introduction → command briefing and optional quests open → flexible q2–q5 and regional exploration → explicit assault commitment → defensive encounters → Warhawk → required aftermath and Rainoc lead → Valcroix. No optional quest prerequisite, supplies RNG, mandatory merchant purchase or automatic timed siege. Optional quest state may alter dialogue and visual defense condition, never required evidence. Main-only route sees soldiers' experiences, effective Imperial magick and Haven's disruptive approach. Distinct route inventories/knowledge; interleaving unresolved.
+
+### 17.6 Asset audit and acceptance
+
+Reuse stone fortification, Imperial soldiers and mages, ordinary barracks and infirmary props, existing Haven machines/drones/Ticks/Warhawk and elemental ward FX. Candidate gaps after audit: fort courtyard, command map table and reports, maintenance tunnels and isolated storerooms, watchpost ruin, ward mechanisms, damaged fort variants, wounded soldiers, siege background activity, Warhawk flight/landing/takeoff/cannon/claw/Tick-release and exposed machinery effects. Do not commission new Warhawk design by default.
+
+Acceptance: mandatory route works without optional defense repairs, rescue, intelligence or salvage; q2 technological horror has no Sanity mechanic; q3 puzzles use supported semantics and safe retries, no boss bypass; q4 survivors return as characters via retryable escort, not consumable inventory; q5 optional insights do not gate Rainoc pursuit or reveal Evan's status; q1 assault is explicit commitment with bounded encounters, approved recurring airborne/grounded Warhawk states, ranged damage viable and limited Tick adds; post-siege evidence guaranteed, no duplicate Warhawk or Fort Arres; rewards unique and compatible with economy; no new abilities or cross-route knowledge. Exact terror machine roster, defense encounter staging, ward support effect, escort mechanics, report content, dialogue, asset coverage and numerical tuning remain for briefs. No runtime changes, asset audit or tests.
