@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.3 — December 9, 2026. Nine encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.4 — December 9, 2026. Ten encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -197,8 +197,28 @@ Imperial knight defending a mountain pass in enchanted armor. Deliberate, discip
 
 **Art:** distinctive character artwork; reuse shared sword animations and armor-enchantment effects where possible. Moveset may later underpin an elite Imperial knight archetype; specific placements not yet approved.
 
+## 10. A3 — Chainer Inquisitor
+
+**Status:** Approved, December 9, 2026. **Act:** II, Alex hub 3, abandoned Geralt Manor. **Quest:** Sanctuary. **Playable lead:** Alex.
+
+Anti-warlock specialist, distinct from the A2 Witch Hunter through direct Chain suppression. One phase. Physical combat remains viable; temporary wards never cover the entire arena.
+
+### Moves
+
+- **Mace Strike:** heavy physical attack with moderate reach.
+- **Chain Lash:** luminous chain lashes toward Alex, dealing damage and considerable stagger.
+- **Chain Binding:** brief immobilization with a recognizable longer windup and an opportunity to evade.
+- **Chain Ward:** stationary, temporary zone suppresses warlock abilities inside its radius. Ordinary movement and physical attacks remain available.
+- **Consecrated Strike:** channels the Chain through the mace before a powerful downward strike; particularly damaging to warlocks, with a recovery opening.
+
+### Arena and ward counterplay — author clarification
+
+The Inquisitor attempts to fight from within his wards. Alex can fight physically, lure him outside, or use Telekinesis and Shadow Step from outside the ward radius. **The arena must contain accessible throwable objects outside the ward.** A Chain ward can block shadow magick, but does not stop an ordinary physical object launched telekinetically from beyond its radius. The projectile crosses the boundary and strikes normally; do not treat it as a shadow projectile or let the ward cancel its physical momentum. This is an intentional, manuscript-established way warlocks circumvent Chainer wards, not an exploit. Preserve the distinction for later ward encounters as well. Exact props, placement, replenishment and telekinesis interaction details are open. Do not require an optional Art or make environmental ammunition the only viable strategy.
+
+Defeat the threat to the community and preserve Rose's recovery and departure requirements. Foreshadows Alex's later captivity in LaCoeur. Reuse the existing Inquisitor archetype, mace and Chain effects; future ordinary Inquisitor encounters may reuse these systems. Exact fate, timings, balance and checkpoint remain open.
+
 ## Progress and next encounter
 
-Nine of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A3 Chainer Inquisitor, followed by S3 Warhawk. All other encounters retain their current tracker status; no additional approvals are implied.
+Ten of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S3 Warhawk, followed by hub 4. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
