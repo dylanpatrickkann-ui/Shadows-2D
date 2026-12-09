@@ -157,7 +157,7 @@ A professionally trained, aggressive Church combatant specializing in fighting m
 - **Pursuing Lunge:** rapid forward thrust to close distance; committed trajectory gives Alex a Shadow Step counterplay opportunity.
 - **Parry and Counterattack:** readable defensive stance; attacking into it provokes a swift counterstrike.
 
-One phase. Aggressive pursuit, close-range pressure and interruption; efficient and brutal rather than theatrical like Tulio. No reinforcements, sustained wards, special gimmick or additional phases. Reserve localized Chain suppression for the A3 Inquisitor. Defeat the hunter, secure help for Rose and preserve the hub's departure before Church reinforcements arrive. Exact hunter fate, dialogue, arena, balance and checkpoint rules remain open.
+One phase. Aggressive pursuit, close-range pressure and interruption; efficient and brutal rather than theatrical like Tulio. No reinforcements, sustained wards, special gimmick or additional phases. Reserve localized Chain suppression for the A3 Inquisitor. [A 2026-12-09] Alex is forced to kill the Witch Hunter in self-defense; the lethal resolution is mandatory, not an execution or spare/kill choice, and Devour is not required. Secure help for Rose, depict treatment through cutscenes and conversations, and depart before Church reinforcements arrive. Exact defensive-kill staging, dialogue, arena, balance and checkpoint rules remain open.
 
 **Art:** reuse shared human sword attacks, knife projectile and conventional weapon enchantment effects. A distinctive Witch Hunter sprite may be needed; no unique combat system. Witch Hunter was not a standalone entry in the bestiary at review; this boss approval does not register a new runtime enemy ID.
 
