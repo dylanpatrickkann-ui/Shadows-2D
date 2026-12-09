@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.1 — December 9, 2026. Six encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.2 — December 9, 2026. Eight encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -8,6 +8,7 @@ This is the detailed encounter-design companion to [the boss tracker](book_one_b
 
 - Develop the existing roster one encounter at a time. Do not add new bosses to fill gaps.
 - Reuse ordinary enemy sprites, behavior, animation sets and spell effects whenever appropriate; do not commission special assets just because an encounter is a boss.
+- Author preference: introduce suitable enemy archetypes as bosses, then reuse them as ordinary enemies or elites in later areas to demonstrate player progression and increase asset value. Creature, construct and generic humanoid variants are strong candidates; unique named characters retain authored narrative encounters. Later placements, frequency, power profiles and exact reused move subsets remain proposals until approved. Preserve faction, story and ability gates.
 - Preserve hit-based stagger, normal counterplay and story-available abilities. No optional Art or build-specific prerequisite.
 - No numerical combat stats in this document. The author-approved Tulio survival/health endpoints are encounter rules, not general combat balancing.
 - Only the designated lead is playable; supporting characters act through authored scenes or assistance.
@@ -160,8 +161,26 @@ One phase. Aggressive pursuit, close-range pressure and interruption; efficient 
 
 **Art:** reuse shared human sword attacks, knife projectile and conventional weapon enchantment effects. A distinctive Witch Hunter sprite may be needed; no unique combat system. Witch Hunter was not a standalone entry in the bestiary at review; this boss approval does not register a new runtime enemy ID.
 
+## 8. S2 — Ardenne Beyond Entity (enhanced Stalker)
+
+**Status:** Approved, December 9, 2026. **Act:** II, Sophetia hub 2, Ardenne outskirts. **Quest:** The Trail of Ash. **Playable lead:** Sophetia.
+
+An enhanced variant of the existing Beyond Stalker (`beyond_stalker`), a tall emaciated humanoid with unnaturally articulated limbs. Genuine Beyond entity, not a Mist-mutated elemental. Found at an abandoned warlock experimentation site. Distinguish from the predatory Maw through deliberate, seemingly intelligent behavior, sudden motion and spatial displacement.
+
+### Moves
+
+- **Distended Strike:** extends an arm to impossible length for a sweeping melee strike with surprising reach.
+- **Shadow Displacement:** disappears into shadow and reappears elsewhere; a brief visual distortion telegraphs its emergence.
+- **Ambush Strike:** powerful overhead attack following displacement; evade or defend with Warding.
+- **Fractured Manifestation:** several displaced images briefly appear; only one is physically present, identified by a consistent, readable visual distinction.
+- **Shadow Bolt:** launches a condensed-shadow projectile for ranged pressure.
+
+**White Light vulnerability:** disrupts displacement, briefly forcing physical manifestation. Do not require an optional spell to defeat it. One phase, unsettling periods of stillness alternating with sudden violent movement. No additional Sanity meter for Sophetia. Reserve more elaborate perception manipulation for Hollow Choir. Defeat and recover evidence of Rainoc's movements per hub outline.
+
+**Art:** reuse Stalker art, disappearance/reappearance animations, shadow projectile effects and sprite duplication for false images. Distended Strike may require an additional animation or shared stretch effect; audit before commissioning. Exact timings, distinction cue, balance, arena and checkpoint remain open.
+
 ## Progress and next encounter
 
-Seven of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S2 Beyond entity (Ardenne), followed by hub 3. All other encounters retain their current tracker status; no additional approvals are implied.
+Eight of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: E3 Sir Goff, followed by A3 Chainer Inquisitor and S3 Warhawk. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
