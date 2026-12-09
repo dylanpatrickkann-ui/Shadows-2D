@@ -34,12 +34,14 @@
   // A validation answers for the document and request it was sent for: if another dialogue was opened, or a newer
   // validation started, while it was in flight, its findings and text form are stale and must not reach the editor
   // (they overwrote the text box with the previous dialogue's text, which "Apply text" then parsed into this one).
-  let valGen = 0;
+  // Answers apply in request order: one older than the last applied answer is dropped, a newer one still applies.
+  let valGen = 0, valApplied = 0;
   async function validate(keepText) {
     if (!cur) return null;
     const c0 = cur, gen = ++valGen;
     const r = await S.post('/api/dlg/validate', { id: cur.id, document: cur.doc });
-    if (cur !== c0 || gen !== valGen) return r;
+    if (cur !== c0 || gen < valApplied) return r;
+    valApplied = gen;
     cur.findings = r.findings || []; cur.auto = r.auto_layout || cur.auto;
     if (!keepText && el.text && document.activeElement !== el.text) el.text.value = r.text;
     findings(); draw(); return r;
@@ -63,7 +65,7 @@
   async function open(id) {
     if (dirty() && !confirm('Discard unsaved dialogue changes?')) { el.pick.value = cur.id; return; }
     if (pstate) await W.stopPreview();
-    clearTimeout(valT); valGen++;   // a validation scheduled or in flight for the previous document is dropped
+    clearTimeout(valT); valApplied = ++valGen;   // a validation scheduled or in flight for the previous document is dropped
     const d = await S.api('/api/dlg/get?id=' + encodeURIComponent(id));
     cur = { id, ...d, doc: d.document, saved: JSON.stringify(d.document), auto: d.auto_layout, findings: d.findings };
     past = []; future = []; sel = null; view = { x: 0, y: 0, z: 0.8 };
