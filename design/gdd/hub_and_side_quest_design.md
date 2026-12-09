@@ -119,6 +119,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 |---|---|---|---|
 | 2026-12-09 | Workspace | Created design sheets and first-pass layout candidates | [P] layout candidates pending review |
 | 2026-12-09 | E1 | Author approved detailed First Camp proposal, including q2–q5 optional and blindfold drill within training | [A] design direction; technical details remain open |
+| 2026-12-09 | A1 | Author approved Alainne design, q2–q6 optional and guaranteed mandatory-route provision resolution | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -225,7 +226,7 @@ Approved; split into E1 and E1.q1–q5 production briefs when ready with registe
 
 ## 10. A1 — Alainne: A Stranger in a Strange Land (detailed proposal, 2026-12-09)
 
-**Status [P]** for new room layout, discovery placement, connective dialogue, and quest flows; existing premises and bandit encounter are [A]. Sources: hub outline A1 and route-wide companion requirements; production register A1/A1.q1–q6; [boss planning](../book_one_boss_planning.md) §4; [discovery roster](../rules/book-one-discovery-placement.md) disc_025–028; [economy rules](../rules/book-one-economy-progression.md); [environmental interactions](../rules/book-one-environmental-interactions.md). This is for author review, not runtime content.
+**Status [A 2026-12-09]:** author approved this Alainne design pass in chat ("Approved. Next"), including five optional quests and the guaranteed mandatory-route provision resolution. Exact costs, creature identity, worker detection/retry implementation, departure UI and interleaving remain open. Existing premises and bandit encounter are [A]. Sources: hub outline A1 and route-wide companion requirements; production register A1/A1.q1–q6; [boss planning](../book_one_boss_planning.md) §4; [discovery roster](../rules/book-one-discovery-placement.md) disc_025–028; [economy rules](../rules/book-one-economy-progression.md); [environmental interactions](../rules/book-one-environmental-interactions.md). This is for author review, not runtime content.
 
 ### 10.1 Identity and entry
 
@@ -279,7 +280,7 @@ Optional ordinary interaction: Alex sees a farmer repairing equipment and remark
 | A1.q5 | A “Hard Day's Work”; farm labor and discreet TK | TBD | Farmer |
 | A1.q6 | Something in the Dark; docile kindred creature and cache | TBD | Yarth near cave branch |
 
-Recommend q2–q6 optional (pending author approval), with no optional quest necessary to finance required travel. Keep the existing names.
+Author approved q2–q6 optional, with no optional quest necessary to finance required travel. Keep the existing names.
 
 **A1.q1 — Gathering supplies.** Rose explains they need money for food and the next lodging. Track the agreed provisions/travel objective without counting the same gold or goods twice. Multiple routes: jobs, ordinary hunting and trade where available, recoverable valuables; no required hunting grind. Economy doc permits a provisional 30-crown travel/provisions target if a purchase target is used, subject to actual balance. Use guaranteed fixed bandit cache/provisions on the departure route to cover any main-only shortfall (proposal); do not gate entry to that encounter on money earned from optional quests. Before departure, make clear any balance needed and the availability of the guaranteed mandatory-route provision resolution without spoiling the ambush. Show warnings before region closure. If user prefers a hard predeparture purchase requirement, provide a guaranteed main-quest funding route, not mandatory side quests by implication.
 
@@ -305,4 +306,97 @@ Reuse village, inn, forest, farm, common bandit and magickal beast kits where pr
 
 Acceptance: mandatory route works with zero optional completions and no favorable random loot; money cannot softlock departure; Telepathy failure still permits locket resolution; spotted TK has safe retry/manual fallback; ordinary wolves never masquerade as summoned pack; no early Devour, Time Stop, pistol return or playable Rose; docile creature need not be harmed; companion and alcohol/longing beats remain on mandatory path; no repeated claims, duplicate discovery rewards or cross-route inventory/knowledge. Validate actual hunting and Raw Meat gate, visibility puzzle support, checkpoint and main-only funding before implementation.
 
-Author decisions requested: optional status of q2–q6; proposed departure-first ambush / guaranteed supply shortfall resolution versus hard predeparture purchase target; exact animal/beast/creature identity and worker reaction implementation can be handled in later briefs. No approval of S1 or campaign interleaving implied.
+Author approved q2–q6 optional and the departure-first ambush / guaranteed supply shortfall resolution. Exact animal/beast/creature identity, cash target and worker reaction implementation can be handled in later briefs. No approval of S1 or campaign interleaving implied.
+
+## 11. S1 — Refugee Camp: The Cost of War (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layouts, connective dialogue, quest sequencing and encounter details; existing premises and regional boss contract are [A]. Sources: hub outline S1; production units S1/S1.q1–q5; [boss planning](../book_one_boss_planning.md) §5; [discovery roster](../rules/book-one-discovery-placement.md) disc_045–048; [decisions](decisions.md) D1/D10/D25; [environmental interactions](../rules/book-one-environmental-interactions.md). Author review only.
+
+### 11.1 Identity and entry
+
+Duty, compassion and the consequences of the Mist. Evan sees the devastated city without knowing who caused its destruction; Sophetia sees the community she is trying to protect. The makeshift refugee camp is crowded and vulnerable, but people cooperate. Do not present refugees as a faceless quest resource, the Church as uniformly malicious, or Sophetia as flawless. Her duty to protect civilians conflicts with urgency to find Rainoc before another Mist ritual.
+
+Enter after the approved Couronne escape and meeting Tulio and Gretta. Sophetia alone is playable; Tulio and Gretta assist in authored scenes. Gretta is an Outrider, not a Chainer; her ancestral axe harms unnatural entities. No playable companion utility or premature Mercury scrying/directional light arrow. Use available Light, Warding and Arcane only per actual story gates; no general-purpose healing spell assumed, no Sanity meter for Sophetia.
+
+### 11.2 Layout [P]
+
+Working labels, not room IDs or precise geography. Reuse Couronne room geography and art where practical; exact visit chronology remains open.
+
+```text
+                     Refugee camp / central clearing
+                    /             |                \
+         Medical tents       Supply station       Shelters
+         and chapel          and perimeter
+                                  |
+                          Road to Couronne
+                                  |
+                      Ruined streets / supply district
+                        /          |           \
+                Witch Hunter     Barracks      Cathedral
+                annex/archive    / armory      / crypt
+
+          Camp -- confirmed Scavengers finale -- camp aftermath -- Ardenne
+```
+
+| Area | Function |
+|---|---|
+| Central camp | Arrival, Tulio and Gretta, rest/checkpoint, required planning and departure dialogue. |
+| Medical tents / improvised chapel | Wounded, distressed survivors, acolyte and his lost Chain request. |
+| Supply station / perimeter | Stores, guarded supplies, volunteer guards, route cues; no forced cash expenses. |
+| Shelters | Named or recurring refugee roles, families, requests, changing ambient reactions. |
+| Couronne road | Short approach and return; avoid repeated compulsory combat in transit. |
+| Ruined streets / supply district | Shared ruin kit, looters and bandits, abandoned supplies; distinct optional routes and finale room. |
+| Witch Hunter annex | Broken wards, Church records, insane Witch Hunter encounter, protected leyline map. |
+| Barracks / armory | Recover protected weapons; side latch shortcut per disc_048. |
+| Cathedral / crypt | Reanimated dead, necromancer, optional Arcane recess per disc_046. |
+
+Use a few conditional props and NPC placements to show the camp improving, not a new settlement simulation. Do not require all optional improvements to safely depart.
+
+### 11.3 Population and required narrative beats [P]
+
+- Sophetia: speaks with survivors, makes practical decisions, balances immediate duty against pursuit. The mandatory path should establish her care and resolve even if optional quests are skipped.
+- Tulio: organizes supplies or watches the perimeter in authored scenes; his concern for Rose remains unresolved. Do not give him knowledge of Alex's route or let him take over.
+- Gretta: assists injured people or guards the approach, offers practical observations about the Chain and unnatural creatures, without claiming clerical authority.
+- Chainer acolyte: grieving his mentor while still helping others; treats frightened people as human beings.
+- Refugee volunteers and families: one or two recurring faces can reappear in Ardenne's Those We Saved; no additional named cast or quest IDs required.
+- A supply organizer gives the practical main objective; do not invent compulsory purchases or fees from refugees.
+
+Sample connective dialogue (new, not manuscript quotation):
+> Sophetia: We need to get these people somewhere safe. Then we can follow him.  
+> Tulio: And if he reaches another town first?  
+> Sophetia: I know. Believe me, I know.
+
+Show differing attitudes toward the Church and the warlocks, rather than exposition speeches. Small actions such as a refugee offering part of their own ration to another, or volunteers clearing a bed for the injured, establish solidarity.
+
+### 11.4 Quest roster
+
+| ID | Approved premise | Register role | Proposed discovery |
+|---|---|---|---|
+| S1.q1 | Scavengers; supplies, Couronne Horror | Mandatory regional boss | Camp briefing |
+| S1.q2 | Illness of the Mind and Soul; recover mentor's Chain | TBD | Chainer acolyte in medical area |
+| S1.q3 | The Leylines; map from annex, insane Witch Hunter boss | TBD | Discussion of future Mist rituals / Church archives |
+| S1.q4 | Forearmed; recover barracks weapons | TBD | Refugee volunteers |
+| S1.q5 | The Corpse Taker; necromancer reanimates dead | TBD | Refugee reports or discovery near cathedral |
+
+Recommend q2, q4 and q5 optional. Recommend q3 mandatory as a story investigation prerequisite (a deliberate alternative to unresolved H3, which proposes only q1 mandatory): the leyline map is unusually important to Sophetia's explicit pursuit objective. This would give S1 two mandatory objectives, with only Scavengers as the regional closing encounter. Alternatively q3 can remain optional if the mandatory path gives Sophetia sufficient non-map evidence to reach Ardenne without making the map reward meaningless. Author must approve this gate; do not change register or close the first-hub mandatory decision until then.
+
+**S1.q1 — Scavengers.** Camp needs supplies. Enter Couronne, inspect abandoned storerooms and recover protected food/medical bundles, fighting ordinary looters as necessary. Make clear these are abandoned supplies intended for refugees, not rewards for stealing from survivors. Optional side room disc_045 (Bandages ×2, Lesser Mana draught ×1) is separate from the protected cargo. Proposed pacing: early exploration can discover the supply district, but approaching the final depot with the confirmed finale objective triggers the Couronne Horror. Present warning before irreversible commitment (and any approved q3 prerequisite). Avoid trapping the player in finale merely by exploring the city. Approved boss: oversized existing Maw, one phase, expanding bite, visible submerge shadow, tendril sweep and shadow expulsion. Concentrated white Light is especially effective; ordinary attacks still work, Warding or repositioning for counterplay. No new summons, Sanity meter or forced ally control. On defeat, physical manifestation recedes; ultimate fate uncertain. Recover guaranteed camp provisions; return for scripted distribution and departure to Ardenne. Reward core XP and appropriate compatible resources per balance; no refugee payments or loot RNG required. Preserve safe retry/checkpoint.
+
+**S1.q2 — Illness of the Mind and Soul.** A grieving Chainer acolyte tends people with physical injuries and severe mental distress. His master's Chain was lost in Couronne. Search a marked street or damaged shelter using normal examination, witness clues and optional Arcane where supported. Retrieve the protected Chain from a brief encounter or accessible debris; no extra boss. Return it; acolyte uses it in a short authored scene, and some survivors become calmer. Do not imply the Chain cures all injuries or madness, make it Sophetia's equipment, or give her playable Chain powers. No new healing mechanic. Gratitude, improved camp state and compatible XP/supplies if justified; no payment taken from sufferers. Exact retrieval location and visual presentation TBD.
+
+**S1.q3 — The Leylines.** Sophetia recognizes that the ritual took place on a leyline and Church records may help her anticipate another. Locate ruined Witch Hunter annex → inspect damaged ward and records (disc_047 lore, optional inspection) → confront an insane Witch Hunter blocking access to archive → recover protected map → review with companions at camp. Proposed boss behavior: use existing Witch Hunter archetype, erratic aggression, clear conventional tells, no bespoke phase or added Chain mechanic unless its approved existing kit supports it. Treat madness as a tragic consequence, not proof that all Witch Hunters are evil. Exact encounter resolution and combat kit TBD; do not assume a scripted killing if not approved. Preserve Church tracking of leylines without disclosing the Gate or exact next ritual location. Map suggests possible route and investigation direction, not certainty. If mandatory, do not gate map access on an optional Art or obscure clue; Arcane can shorten route or add lore but required access must be reliable. No Father Emilio restoration. Reward information, appropriate quest XP; no duplicated map loot.
+
+**S1.q4 — Forearmed.** Refugee men want to defend families. Enter ruined barracks, find access to armory, overcome existing hostile encounters or obstacle as appropriate, recover protected weapon shipment. Unlock side latch from inside for short return route disc_048; no required key softlock. Return to volunteers; camp perimeter visibly better equipped in a few NPC/prop swaps, Gretta or Tulio can offer ordinary advice in authored dialogue. Avoid implying that arming them alone makes the camp invulnerable. No playable militia system. Reward character/world consequence and compatible resources if appropriate; not a paid weapons sale.
+
+**S1.q5 — The Corpse Taker.** Reports of walking dead lead to old cathedral → explore nave and crypt, encounter reanimated dead → confront opportunistic necromancer → defeat and kill him as authored, ending his operation. Distinguish conventional necromancy from genuine Beyond manifestation. Use existing undead and necromancer assets/behaviors where available; exact encounter kit and whether residual undead must be defeated TBD. Proposed encounter rhythm: a readable spellcaster encounter with a small number of ordinary undead if supported, not a bespoke multi-phase boss. Sophetia responds to desecration with restrained outrage. No claim that killing caster instantly releases every soul; show the threat resolved and families able to mourn. Optional Arcane alcove disc_046 yields Rune of Focus ×1 and Bone Fragments ×2 subject to eligibility; no duplicate boss gear drop. Return/report to camp or resolve via authored exit.
+
+### 11.5 Progression and departure [P]
+
+Arrival and required survivor/companion conversation → supply objective opens → free access to Couronne branches and side quests → if approved, recover leyline map before committing to finale → explicit point-of-no-return warning → final supply depot and Couronne Horror → mandatory return to camp, distribution and travel to Ardenne. If q3 is optional instead, ensure mandatory pursuit clue is provided without an invented new quest. Do not lock any optional quest on early entry to the ruin network. Only after the final encounter and required camp aftermath should the regional transition close S1. No additional escort boss or mandatory travel fight.
+
+### 11.6 Shared art and dependencies
+
+Audit existing assets first. Reuse Couronne city/ruin rooms, forest roads, tents, supply crates, bandits, undead, Witch Hunter and Maw art where suitable. Potential gaps: refugee camp background/tent modules, medical beds and wounded/sitting civilian poses, Chainer acolyte, Chain prop, annex archives/ward, ruined barracks armory, cathedral and crypt, necromancer art if missing, civilian weapons bundle. Couronne Horror explicitly reuses/scales existing Maw rather than new creature sheet. Different state overlays and NPC populations convey the perspective change; no cross-route inventory, time or knowledge transfer. No asset files, new enemies, stats or runtime content created.
+
+Acceptance: main route viable without optional content or random drops; guarantee protected supply/weapon/Chain/map retrieval and one-time turn-ins; no premature scrying, playable companion utility or new Sanity system; boss is approved non-elaborate Maw resolution; optional quests and exploration do not accidentally trigger departure; camp state updates persist; survivors' dignity and Sophetia's pursuit are visible on mandatory path; disc_045–048 not duplicated. Verify q3 role, Witch Hunter resolution, necromancer behavior and actual engine support before briefing. Reconcile all three first-hub mandatory roles and blindfold decision into production records after S1 approval; campaign interleaving remains separate.
+
