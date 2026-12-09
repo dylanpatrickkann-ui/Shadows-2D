@@ -401,3 +401,77 @@ Audit existing assets first. Reuse Couronne city/ruin rooms, forest roads, tents
 
 Acceptance: main route viable without optional content or random drops; guarantee protected supply/weapon/Chain/map retrieval and one-time turn-ins; no premature scrying, playable companion utility or new Sanity system; boss is approved non-elaborate Maw resolution; optional quests and exploration do not accidentally trigger departure; camp state updates persist; survivors' dignity and Sophetia's pursuit are visible on mandatory path; disc_045–048 not duplicated. Verify mandatory q3 gate, Witch Hunter resolution, necromancer behavior and actual engine support before briefing. Synchronize all three first-hub mandatory roles and blindfold decision into production records; campaign interleaving remains separate.
 
+
+## 12. E2 — Second Camp near Ostet: A Piece of Home (detailed proposal, 2026-12-09)
+
+**Status [P]** for new layouts, dialogue staging, quest implementation details and encounters not already approved. Existing five quests, their roles, narrative outcomes, mandatory nighttime scene and regional boss contract remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E2, faithful cinematic adaptation notes for Ch13 pp.104–105, Hub 2 integration; production units E2/E2.q1–q5; [boss planning](../book_one_boss_planning.md) §6; [discovery roster](../rules/book-one-discovery-placement.md) disc_009–012. No runtime files.
+
+### 12.1 Identity and entry
+
+Compassion, growing confidence and manipulation. Evan has Precognition already; this region tests its practical use. Rainoc increasingly trusts him, but appeals to his desire to protect Emera and Veraken rather than nationalism alone. Case's tinkering reminds Evan of Alex. Show the ordinary human lives of Ostet's residents in contrast to military abstractions. The nearby settlement is functioning, not a second ruined Couronne.
+
+Evan, Emera and Veraken arrive at relocated military camp. Evan alone is playable. Preserve existing powers and story grants; ordinary drawing is allowed, not early combat Sketch. No premature confession that military warlocks summoned the Mist, no early Gate explanation, no invented allegiance or relationship system.
+
+### 12.2 Layout and population [P]
+
+Working room labels, no engine IDs or exact geography. Reuse First Camp tents and equipment with rearranged layout; avoid rebuilding every hub from scratch.
+
+```text
+       Second Camp (clearing, workstations, living quarters)
+          |             |             |             |
+        Ostet        Woodland       Quiet crest    Mission route
+     /       \          fork       (night scene)    (locked)
+ clothing   bakery    /  |  \                            |
+ shop              tower grove cave                Imperial relay
+```
+
+Ostet's village approach can connect to the woodland fork for a convenient return loop if production map supports it. The Imperial relay is its own mission branch, never reached through the optional cave. The crest is accessible for ordinary observation, but required nighttime scene plays only in its authored state.
+
+| Area | Use |
+|---|---|
+| Camp clearing/workstations | Rainoc training and briefing; Case relay hardware; Mays specimens; supply area and checkpoint according to existing rules. |
+| Living quarters | Shared meals, Emera and Veraken, Evan's sketches and private reflection. |
+| Ostet street | Residents, bakery, clothing shop, local gossip and cave rumor; normal civilian activity, no blanket hostility. |
+| Quiet crest | Dead tree, nighttime watch, required cinematic; no combat arena. |
+| Woodland fork | Clearly differentiated paths to optional dungeons/grove, short return routes. |
+| Wizard tower | Ruined entry, undead rooms, precarious stair/landing, upper chamber and roof relay installation. |
+| Altered grove | Native plants and creatures visibly affected by Mist; specimen inspection points and limited encounters. |
+| Cave | Entrance, exploration, beast arena and one end cache. |
+| Imperial relay | Approach, patrol lanes, relay mechanism and battlemage arena; confirm mission commitment before irreversible gate. |
+
+### 12.3 Required and ambient character beats [P]
+
+Rainoc observes Evan's protective relationship with Veraken, particularly after A Piece of Home, and reframes the relay mission as keeping the people Evan cares about safe. Preserve genuine mentorship and the manipulative subtext, not an overt villain monologue. Illustrative connective dialogue, not manuscript quotation: Rainoc asks how long Evan thinks he can keep the boy safe if Imperial mages are tracking their camp; Evan asks what he needs to do. This is Rainoc's argument, not established objective truth.
+
+Case works on a transmitter, jokes about damaged equipment or complains about military hardware; Evan thinks of Alex or mentions something Alex used to do. Emera has her own observations and practical concerns, not merely an obstacle to Evan/Alex. Veraken is wary of being a burden, tired of MREs and uncomfortable among Elysians; optional barks before/after new clothes reflect changing trust. Mandatory progression includes Evan's concern for Alex, a drawing or recalled image, and meaningful interaction with Emera and Veraken even if all optional content skipped. No romantic resolution or new quest for these throughlines.
+
+### 12.4 Quest roster and playable flows
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| E2.q1 | Orders are Orders / Rainoc | Mandatory regional finale | Rainoc after q4 nighttime scene |
+| E2.q2 | Dead Signal / Case | Optional boss quest | Case's equipment station |
+| E2.q3 | Touch of the Mist / Mays | Optional | Mays's research station |
+| E2.q4 | A Piece of Home | Mandatory prerequisite | Veraken at camp |
+| E2.q5 | Haunter of the Dark | Optional boss quest | Ostet resident/rumor |
+
+**E2.q4 — A Piece of Home.** Establish Veraken's dirty clothes and dissatisfaction with unfamiliar food without portraying him as ungrateful. Evan notices and goes into Ostet discreetly; visits clothing shop and bakery, obtains clean/new clothes and a treat; returns and gives them to Veraken unconditionally. Proposed light exploration of village; no mandatory stealth minigame, theft, combat or spending threshold. Use guaranteed authored purchase funds/protected acquisition rather than an affordability check; do not create a second economy reward. The next mandatory beat is the faithful Ch13 nighttime scene, with Evan alone at a dead tree on a crest, Veraken approaching with knife, questioning why Evan saved him and called him his son, lowering knife as Evan explains his kindness, offering Emera's stolen silver chain, Evan closing Veraken's fingers around it and letting him keep it, inviting him to keep watch, and the quiet exchange about Couronne and Haven. Follow the existing hub outline's scene notes and verify full dialogue against manuscript during cinematic authoring. Do not replace with a summary or use invented lines as canon; no dialogue choice changes trust, chain gift or outcome. No early Chain grant, no Remereux golden locket confusion. q4 completes only after the nighttime scene, enabling q1. Required art candidates: new Veraken clothes, bakery package, knife poses, silver chain closeup/hand gesture, quiet watch tableau.
+
+**E2.q2 — Dead Signal.** Case explains need for Elysian communications relay → gives protected relay kit → Evan approaches abandoned wizard tower → explores lower chambers with ordinary undead → ascends crumbling stairs with readable hazards → confronts wizard's spirit → installs relay on roof → returns/reports to Case. Proposed dungeon rhythm: entry and orientation, undead exploration, stair/landing with optional cache, upper-chamber boss, roof interaction and latch shortcut. Precognition can preview an impending collapse or attack as a pencil-like overlay; conventional visible tells and ordinary route remain sufficient. No retrocognition, mandatory Art choice or early Sketch object creation. Proposed spirit behavior: reuse approved spectral spellcaster/undead kit where available, ranged casting and readable movement or manifestation windows; exact enemy ID, moves and resolution not fixed. No additional boss phase or unique mechanic without approval. Defeating spirit and installing relay are both necessary to finish this optional quest; safe return and protected kit persistence. disc_009 Healing draught ×1 and Copper Ring ×1 (draft); disc_010 permanent latch shortcut; neither duplicates quest payout. Case's repair/technical banter evokes Alex. Keep Elysian relay installed here distinct from Imperial relay disrupted in q1.
+
+**E2.q3 — Touch of the Mist.** Mays directs Evan to altered grove → compare several visible research traces/affected native species → obtain protected research evidence through inspection or necessary combat with hostile native mutations → report findings. Proposed objective mix: examine abnormal vegetation, observe a visibly changed elemental or animal, recover an authored sample/evidence bundle. Exact specimens, enemy selection, counts and effects TBD; do not add quest items merely to pad objectives. Native creatures altered by the Mist are not automatically true Beyond entities; existing faction/target rules determine hostility. Some can be observed without combat where authored; no mandatory attack on docile kindred. Mays asks about extent and function of changes while Evan asks about suffering, a small contrast rather than explicit confession. Avoid framing the Beyond as ordinary poison or universally corrupting force; visual changes express altered constraints and unnatural manifestation. disc_012 lore discovery only, no new bonus samples or extra boss. Reward appropriate XP/supplies subject to balance.
+
+**E2.q5 — Haunter of the Dark.** Ostet gossip describes treasure in a nearby cave and missing adventurers → follow path → examine abandoned equipment and signs of predator → navigate short cave with ordinary environmental hazards/encounters as appropriate → confront dangerous magickal beast in final chamber → recover one treasure cache. Proposed beast candidate is a large native cave-dwelling predator, not necessarily a Beyond entity; select an existing bestiary archetype after review rather than register an invented monster. Emphasize readable territorial tells and use of depth positioning/Precognition; exact beast identity, attack set and arena TBD. Use draft disc_011 Artist's Charcoal ×1 and Enchanted Crystal ×1 as sole end treasure bundle subject to level eligibility, not a second boss gear drop. No early Sketch unlock or mandatory completion. Villager may react to resolution, but no invented rescue of missing adventurers or guaranteed survival.
+
+**E2.q1 — Orders are Orders.** Unlock only after q4 nighttime scene. Rainoc uses protective argument, gives objective to disrupt magickal relay that connects local mages to their superiors. Explain departure warning before committing. Approach via wooded route → observe patrols → avoid or fight ordinary defenders as permitted → interact with relay to disrupt it → battlemage catches Evan regardless of route → mandatory boss → resolve relay state and report/advance to E3. Proposed infiltration: readable patrol routes, timing windows, cover and optional Precognition forecasts if existing engine supports them. Do not require stealth engine or unique Art; ordinary safe combat path remains viable. No instant victory through perfect stealth, no random patrol preventing required progression. Approved battlemage moves: Firebolt, Lightning Strike, Wall of Flame, Elemental Barrier, Gust. One phase, medium-range spacing/control, conventional elemental mage, no teleportation, summons or bespoke weakness system. Precognition useful for warning impact zones and repositioning; normal telegraphs still readable. Exact defeat aftermath and objective interaction order within the confrontation TBD, preserve required disruption and boss resolution, no new choice about allegiance or mandatory kill beyond approved contract. Reward core progression, compatible resources and XP per economy; no optional boss needed. Preserve Evan's belief he is protecting his people even as player sees he is acting as military operative.
+
+### 12.5 Progression and closure
+
+Arrival → camp/companion introductions → q4 opens plus optional exploration → q4 clothing/bakery, return and nighttime cinematic → q1 unlocks → player may finish remaining optional quests → explicit departure confirmation → relay infiltration and battlemage → next camp. q2/q3/q5 can be done in flexible order before departure; q4 does not close them. Preserve no optional boss gates and guaranteed main-only resources. Optional quests/unique rewards persist across rest, return and retries; follow existing area respawn rules. Interleaving with A2/S2 remains unresolved.
+
+### 12.6 Asset audit and acceptance
+
+Reuse First Camp kit, civilian village/shops, forest, existing undead/elementals, existing Imperial mage and elemental spell effects. Potential missing art: Ostet bakery/clothing interior or stall, new Veraken outfit and bakery treat, crest/dead tree nighttime plate, silver chain and knife interaction, relay hardware in portable and installed states (Elysian vs Imperial design distinction), ruined tower stair and roof, altered grove props, cave arena and optional beast/spirit if current assets insufficient. No actual art generation or coverage verification in this pass.
+
+Acceptance: q1 cannot unlock before full q4 nighttime scene; q4 cannot be blocked by currency, failure to sneak or optional rewards; chain gift and cinematic preserve canon; no new Chain or Sketch power; optional quests accessible until confirmed departure; tower kit/relay state persists and tower return shortcut safe; grove preserves correct faction targeting; optional cache rewards not duplicated; q1 stealth and ordinary combat paths both reach approved mandatory boss; no boss bypass; all mandatory relationship beats remain on minimal route; no premature reveal or new allegiance system. Exact optional boss designs, hazard mechanics, sample list, reward amounts, and relay UI require later review/briefs. No numerical tuning, implementation or tests performed.
+
