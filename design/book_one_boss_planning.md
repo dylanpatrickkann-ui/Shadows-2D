@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.6 — December 9, 2026. Twelve encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.7 — December 9, 2026. Thirteen encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -262,8 +262,28 @@ After powerful electrical abilities, periodic exhaustion creates openings: antle
 
 **Art:** dedicated Thunderstag artwork where needed; reuse lightning effects, quadrupedal behavior and terrain hazard systems. Reuse the archetype later as an ordinary high-level wilderness enemy; exact placements, timings, arena, balance and checkpoints remain open.
 
+## 13. A4 — Mercenary Captain
+
+**Status:** Approved, December 9, 2026. **Act:** II, Alex hub 4, Bellereve. **Quest:** The Road Ahead. **Playable lead:** Alex.
+
+Professional mercenaries have stolen the horses Alex needs to transport Rose. Encounter emphasizes coordinated group combat, contrasting with the inexperienced and frightened Alex of Alainne. One phase.
+
+### Moves
+
+- **Enchanted Sword Strike:** heavy sword attack with conventional magick enhancement and a visible weapon-glow tell.
+- **Advancing Combination:** three consecutive sword attacks closing distance.
+- **Defensive Counter:** blocks incoming attacks before responding with a heavy counterstrike.
+- **Rally:** order temporarily increases surviving soldiers' aggression and attack frequency.
+- **Coordinated Assault:** orders melee soldiers to advance while ranged soldiers provide covering fire.
+
+### Supporting enemies and progression
+
+Two Swordsmen, one Spearman and one Archer, using existing infantry assets and behavior, all present at the start. No spawning reinforcements. Removing subordinates eliminates coordination options; prioritizing the Captain is also viable. Exact command implementation and numerical balance remain open. Recover horses and secure transport for Rose; preserve subsequent Not Like Last Time dream/temptation and other mandatory story prerequisites.
+
+**Art:** reuse professional soldier sprites, existing infantry attacks, enchanted weapon effects and reusable command behavior. No dedicated boss art required; clothing variant optional. Validate exact runtime enemy IDs and asset availability before production. Exact arena, stats, timings, fate and checkpoint remain open.
+
 ## Progress and next encounter
 
-Twelve of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: A4 Mercenary Captain, followed by S4 Gareth. All other encounters retain their current tracker status; no additional approvals are implied.
+Thirteen of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: S4 Gareth, followed by hub 5. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
