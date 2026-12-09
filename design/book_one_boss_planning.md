@@ -1,6 +1,6 @@
 # Book One — Approved boss encounter plans
 
-Status: v0.14 — December 9, 2026. Twenty encounter designs approved for the working draft, not final-cut approval or production authorization.
+Status: v0.15 — December 9, 2026. Twenty-one encounter designs approved for the working draft, not final-cut approval or production authorization.
 
 This is the detailed encounter-design companion to [the boss tracker](book_one_boss_tracker.md). The tracker remains the master roster, placement and narrative-gate reference; the approved refinements below supersede conflicting older moveset and encounter-resolution proposals for these six encounters. See [the bestiary](bestiary/BESTIARY.md) and [combat rules](rules/combat.md) for shared behavior and implementation constraints.
 
@@ -573,8 +573,34 @@ At 25% creature health, trigger the authored ending sequence. Alex momentarily l
 
 **Art:** distinctive infant-faced creature artwork, reusing the Many-Limbed Horror animation framework where practical; reuse furniture, acid effects, civilian sprites, Gretta's attacks and Sketch Spear. Exact arena, protection fail/retry conditions, cinematic handoff safeguards, timings, balance and checkpoints remain open. Protecting strangers is an intentional contrast to Alex's first Devour encounter in Alainne.
 
+## 21. B04 / G07 — Rainoc: The Rematch
+
+**Status:** Approved, December 9, 2026. **Act:** V, Precursor city. **Playable lead:** Evan, with authored Rose and Tulio support. **Reference:** [Gate outline, G07](gdd/gate_act5_outline.md). Two phases; culmination of the training and Kantsville duels.
+
+### Moves
+
+- **Dual-Sword Combination:** both physical swords, alternating rapid slashes and delayed attacks; more aggressive than Kantsville.
+- **Telekinetic Knife Barrage:** multiple knives launched from bandoliers with varied trajectories and timing.
+- **Precognitive Counter:** anticipates predictable attacks and retaliates; vary approaches and exploit ally openings.
+- **Revised Prediction:** recursive Precognition returns from Kantsville, with readable revised attack images.
+- **Telekinetic Assault:** throws surrounding Precursor rubble, interrupting attacks and threatening companions.
+
+### Cooperative unpredictability
+
+Rose's gunfire and Tulio's wind blades periodically create openings. Rainoc's superior foresight is strained by their combined actions. Preserve the opening knife and Evan's Precognition dodge. The defining interactive sequence is an authored Precognition cue to use the Sketch Sword to redirect Rose's bullet into Rainoc's chest. No optional Art or build requirement; provide a reliable retry/opportunity if the player misses the cue. Exact input, ally cadence and phase threshold remain open.
+
+### Phase two — desperation
+
+After the chest wound, Rainoc becomes more aggressive, attacks faster and recovers more quickly, but increasingly abandons disciplined defensive counters in favor of offense. Preserve authored beats: breaks Tulio's rapier, threatens Rose, Evan pulls her clear with a shadow vine. Preserve the manuscript's ideological confrontation about war, responsibility and Kantsville.
+
+### Resolution
+
+Upon defeat, transition to the canonical finishing sequence: Evan draws his pistol with shadow magick and shoots Rainoc twice. Preserve Rainoc's dying foresight concerning Evan's friend, original dialogue and aftermath. No alternative kill/mercy ending proposed. The encounter's narrative payoff is cooperation and Evan's moral independence, not merely superior individual power.
+
+**Art:** reuse Kantsville Rainoc animations, swords, knives, Telekinesis and recursive Precognition; audit final sleeveless black outfit and knife bandoliers, dual-sword attacks, bullet redirection and ally interaction animations. Numerical balance, exact phase trigger, cue timing, arena and checkpoints remain open.
+
 ## Progress and next encounter
 
-Twenty of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G07 Rainoc rematch, followed by G08 Case, G12 Mays, G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
+Twenty-one of the 25 working mandatory major encounter resolutions have detailed approvals in this document. This count is not a shipping target. Next in hub-by-hub review order: G08 Case, followed by G12 Mays, G14 Alex and G16 Yarth. All other encounters retain their current tracker status; no additional approvals are implied.
 
 Before production: review all pending balance fields, asset availability, scripted completion and accessible legal-build paths; obtain final-cut approval as appropriate. Do not register planning labels as runtime enemy IDs.
