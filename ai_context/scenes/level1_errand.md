@@ -22,11 +22,11 @@ Preview: `ai_context/previews/scenes/level1_errand.webp` (all rooms); per room `
 | `service_yard` | Service yard | 640×389 | municipal_maintenance_worker, maintenance_construct, cargo_porter_construct | market_crossing | 10/2 |  | `art/source/level1_errand/service_yard.png` |
 | `diner_district` | Diner district | 640×389 | resident_denim_woman, resident_bomber_glasses, resident_rust_headphones, resident_locs, street_sweeper, flying_courier | market_crossing, diner | 6/1 |  | `art/source/level1_errand/diner_district.png` |
 | `diner` | The diner | 800×360 | chuck, resident_navy_hoodie, diner_server, resident_rust_headphones, resident_teal_jacket, commuter_a, commuter_b, commuter_c, commuter_b, commuter_d, commuter_ | diner_district | 54/1 |  |  |
-| `steamworks_train` | Skyrail to the Steamworks | 285.0×360 | passenger_newspaper, passenger_phone, pair_evan_chuck_train, passenger_book, passenger_window, passenger_headphones, passenger_worker, transit_conductor |  | 1/1 | cinematic |  |
+| `steamworks_train` | Skyrail to the Steamworks | 285×360 | passenger_newspaper, passenger_phone, pair_evan_chuck_train, passenger_book, passenger_window, passenger_headphones, passenger_worker, transit_conductor |  | 1/1 | cinematic |  |
 | `steamworks_station` | Steamworks station | 640×389 | pair_stw_walk, resident_headphones, resident_umbrella, resident_student, stw_overseer_a |  | 1/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/01_station.png` |
 | `steamworks_entrance` | Steamworks entrance | 640×389 | pair_stw_walk, stw_overseer_b, stw_technician_a |  | 2/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/02_entrance.png` |
-| `steamworks_hallway` | Observation hallway | 900.0×329 | pair_stw_walk, stw_technician_b, stw_overseer_a |  | 10/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/03_observation_hallway.png` |
-| `steamworks_balcony` | Observation balcony | 680.0×369 | pair_stw_talk_a, pair_stw_rear |  | 10/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/04_balcony.png` |
+| `steamworks_hallway` | Observation hallway | 900×329 | pair_stw_walk, stw_technician_b, stw_overseer_a |  | 10/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/03_observation_hallway.png` |
+| `steamworks_balcony` | Observation balcony | 680×369 | pair_stw_talk_a, pair_stw_rear |  | 10/1 | cinematic | `art/source/haven_steamworks_2026-12-04/backgrounds/04_balcony.png` |
 
 
 ## Runtime art loaded for this level (21.42 MB on disk, plus shared boot art)
