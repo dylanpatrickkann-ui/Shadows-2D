@@ -235,6 +235,8 @@ Regional boss: Gareth in The War We Inherited. Proposed integration order: arriv
 #### S4 — The War We Won: approved historical sequence
 [C] The character/world bible and Ch19/Ch26 establish that Sophetia was present when Imperial dragons torched Kingsport and that she tore through the final bastion before Ludendorf. [A] Use these anchors for the following historical playable sequence. Do not invent additional canonical military atrocities, dates or explanations for the Fall. Exact combat opponents and staging await production briefs.
 
+[A 2026-12-09] Author approved the detailed Valcroix design and clarified that architecture has changed little between Old Elysium and New Haven. Reuse existing general Haven architectural sprite sets for historical building assemblies, street and interior layouts, and compatible environmental props. Kingsport and the Ludendorf bastion need location-specific arrangements and only confirmed missing historical/damage/scene-specific assets, not a separate general architectural kit. Audit before commissioning new artwork. See [detailed hub design](hub_and_side_quest_design.md) §20.
+
 | Stage | Beat |
 |---|---|
 | 1. The righteous cause | Younger Sophetia marches with Imperial forces. Comrades justify the campaign through fears of heresy and forbidden magick. She is much more certain of her cause than in the present. |
