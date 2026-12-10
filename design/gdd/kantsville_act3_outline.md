@@ -100,9 +100,9 @@ Story gates: Alex passenger Shadow Step at K01, Time Stop K04; Sophetia mercury 
 - K01–K19 are approved narrative units and gameplay directions; exact dialogue transcription, sprite/room lists, IDs, unlock flag migration, balance, older campaign map/boss tracker and engine implementation are separate production passes.
 
 
-## Detailed sequence and handoff contract [P 2026-12-10]
+## Detailed sequence and handoff contract [A 2026-12-10]
 
-This is the next design pass after the fifteen regional hub drafts. Existing K01–K19 roles/order, story outcomes, faction rules and boss specifications remain approved. New room connectivity, optional-content handling, checkpoints, state and cinematic staging below are proposals for review, not runtime implementation or final level briefs. S5's detailed proposal awaits separate author approval. Sources: registered production units K01–K19; Act III adaptation index §§15.2–19.4; hub detail §§21–23 and Hub 5 convergence contract; boss planning §§18–20; discovery roster disc_065–069. Latest boss contracts take precedence over older exploratory mechanics.
+This is the next design pass after the fifteen regional hub drafts. Existing K01–K19 roles/order, story outcomes, faction rules and boss specifications remain approved. Author approved the detailed Kantsville sequence in chat on 2026-12-10 ("Okay perfect"). Room connectivity, optional-content handling, checkpoints, state and cinematic staging below are approved design direction, not runtime implementation or final level briefs. Exact geometry, mechanics, optional-content details and listed dependencies remain open for production. S5's detailed proposal awaits separate author approval. Sources: registered production units K01–K19; Act III adaptation index §§15.2–19.4; hub detail §§21–23 and Hub 5 convergence contract; boss planning §§18–20; discovery roster disc_065–069. Latest boss contracts take precedence over older exploratory mechanics.
 
 ### Shared town and phase state
 
