@@ -132,6 +132,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | A4 | Author approved Bellereve detailed regional design, five quest flows and nightmare finale | [A] design direction; technical details remain open |
 | 2026-12-09 | S4 | Author approved Valcroix; Old Elysium and New Haven architecture are substantially unchanged, so reuse existing general Haven sprite sets for historical buildings and layouts | [A] design direction and architectural reuse priority |
 | 2026-12-09 | E5 | Author approved Veyrac detailed regional design, five quest flows, Drake Knight mercy and final companion sequence | [A] design direction; technical details remain open |
+| 2026-12-09 | A5 | Author approved Mireval detailed regional design, five quest flows, partnership, Roadwarden restraint choice and Little Wolf transition | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -1269,7 +1270,7 @@ Acceptance: E4 consequences and q1 Gate reveal intact; no early Fall truth or ne
 
 ## 22. A5 — Mireval: The Illusion of Recovery (detailed proposal, 2026-12-09)
 
-**Status [P]** for regional layout, interaction staging, race/show implementation and connective details. Existing five quests, roles, partnership exchange, Roadwarden contract and Little Wolf departure remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) A5 and Hub 5 convergence contract; [Act II adaptation index](../adaptation/chapters/act2_empire.md) §14.1; [Act III adaptation index](../adaptation/chapters/act3_kantsville.md) §§15.2 and 16.1; [older checkpoint premise](act2_three_routes.md) §5.3 (relocated here); production A5/A5.q1–q5; [boss planning](../book_one_boss_planning.md) §16; [discovery roster](../rules/book-one-discovery-placement.md) disc_041–044. Author review only; no runtime content.
+**Status [A 2026-12-09]:** author approved Mireval's detailed regional design in chat ("Approved"). Regional layout, five quest flows, companion development, restraint choice and departure staging are approved design direction. Existing five quests, roles, partnership exchange, Roadwarden contract and Little Wolf departure remain [A/C]. Exact race and performance mechanics, kindred identities, stolen-memory content, encounter tuning, manuscript transcription, Rose's later fever continuity and asset coverage remain open for individual production briefs. Sources: [hub outline](mardenne_hub_outline.md) A5 and Hub 5 convergence contract; [Act II adaptation index](../adaptation/chapters/act2_empire.md) §14.1; [Act III adaptation index](../adaptation/chapters/act3_kantsville.md) §§15.2 and 16.1; [older checkpoint premise](act2_three_routes.md) §5.3 (relocated here); production A5/A5.q1–q5; [boss planning](../book_one_boss_planning.md) §16; [discovery roster](../rules/book-one-discovery-placement.md) disc_041–044. Approved design direction; no runtime content.
 
 ### 22.1 Identity and entry
 
