@@ -131,6 +131,7 @@ For each hub, work through room graph, NPC population, side-quest sequence, enco
 | 2026-12-09 | E4 | Author approved Fourth Camp detailed regional design and five quest flows | [A] design direction; technical details remain open |
 | 2026-12-09 | A4 | Author approved Bellereve detailed regional design, five quest flows and nightmare finale | [A] design direction; technical details remain open |
 | 2026-12-09 | S4 | Author approved Valcroix; Old Elysium and New Haven architecture are substantially unchanged, so reuse existing general Haven sprite sets for historical buildings and layouts | [A] design direction and architectural reuse priority |
+| 2026-12-09 | E5 | Author approved Veyrac detailed regional design, five quest flows, Drake Knight mercy and final companion sequence | [A] design direction; technical details remain open |
 
 
 ## 9. E1 — First Camp: The Warlocks (detailed proposal, 2026-12-09)
@@ -1179,7 +1180,7 @@ Acceptance: opening recognizes Sophetia as former hero and preserves discomfort;
 
 ## 21. E5 — Fifth Camp near Veyrac: Rediscovering the Self (detailed proposal, 2026-12-09)
 
-**Status [P]** for new regional layout, interaction staging, encounter objectives and connective details. Existing five quest premises and roles, three mandatory sequences, Drake Knight contract and approved encounter dialogue, and Ch15/16 adaptation anchors remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E5 and Hub 5 convergence contract; [Act III adaptation index](../adaptation/chapters/act3_kantsville.md) §§15.1 and 16.2; production E5/E5.q1–q5; [boss planning](../book_one_boss_planning.md) §15; [discovery roster](../rules/book-one-discovery-placement.md) disc_021–024. Author review only; not runtime content.
+**Status [A 2026-12-09]:** author approved Veyrac's detailed regional design in chat ("Approved"). Layout, five quest flows, character development, Drake Knight mercy and final companion sequence are approved design direction. Existing five quest premises and roles, three mandatory sequences, Drake Knight contract and approved encounter dialogue, and Ch15/16 adaptation anchors remain [A/C]. Exact manuscript transcription, drake fate, supply theft staging, repair interactions, encounter tuning and asset coverage remain open for individual production briefs. Sources: [hub outline](mardenne_hub_outline.md) E5 and Hub 5 convergence contract; [Act III adaptation index](../adaptation/chapters/act3_kantsville.md) §§15.1 and 16.2; production E5/E5.q1–q5; [boss planning](../book_one_boss_planning.md) §15; [discovery roster](../rules/book-one-discovery-placement.md) disc_021–024. Approved design direction; not runtime content.
 
 ### 21.1 Identity and entry
 
