@@ -1,0 +1,68 @@
+{
+ "format": "shadows2d.known_failures/1",
+ "_notes": "Test failures that exist on unmodified main (verified on commit 1d588e7 in a clean worktree before Phase 7), so a task can tell them from regressions it caused. Each names the suite, the check, the cause as far as it is known and whether it waits on an author decision. Remove an entry when its cause is fixed; never add one without reproducing it on main. `match`: substrings of the failing line, used by ./shadows test to label pre-existing failures.",
+ "verified_on": "1d588e7",
+ "failures": [
+  {
+   "id": "l3_haven_recipes",
+   "suite": "regression",
+   "subsystem": "rooms_props",
+   "check": "Level 3 probe: every room composes from a Haven recipe with a grade",
+   "detail": "outskirts, boulevard, tower_lobby, tim_apartment and flyer_lane report no recipe or grade",
+   "cause": "Level 3 rooms not yet converted to Haven recipes (open item A5 in the decision register)",
+   "author_decision": "A5",
+   "match": [
+    "every room composes from a Haven recipe with a grade"
+   ]
+  },
+  {
+   "id": "l3_lighting_pass",
+   "suite": "regression",
+   "subsystem": "rendering",
+   "check": "Level 3 probe: existing rooms: no lighting pass",
+   "detail": "tim_apartment",
+   "cause": "same as l3_haven_recipes",
+   "author_decision": "A5",
+   "match": [
+    "existing rooms: no lighting pass"
+   ]
+  },
+  {
+   "id": "campaign_register_blindfold",
+   "suite": "campaign",
+   "subsystem": "campaign_progression",
+   "check": "tests/campaign: test_register_status_from_evidence",
+   "detail": "blindfold_trial",
+   "cause": "register status of blindfold_trial disagrees with its evidence; waits on the author decision listed for it",
+   "author_decision": "E (decision register)",
+   "match": [
+    "test_register_status_from_evidence"
+   ]
+  },
+  {
+   "id": "phase6_decisions",
+   "suite": "phase6",
+   "subsystem": "campaign_progression",
+   "check": "tests/integration/test_phase6_integration.py: 2 E decision checks",
+   "detail": "blindfold_trial",
+   "cause": "same as campaign_register_blindfold",
+   "author_decision": "E (decision register)",
+   "match": [
+    "E. unresolved author decisions stay open blockers",
+    "E. the decisions are attached to the units they affect"
+   ]
+  },
+  {
+   "id": "campaign_e2e_open_decisions",
+   "suite": "studio_e2e",
+   "subsystem": "studio_bridge",
+   "check": "campaign e2e: open decisions are listed",
+   "detail": "",
+   "cause": "same register state as campaign_register_blindfold",
+   "author_decision": "E (decision register)",
+   "match": [
+    "open decisions are listed, none resolved"
+   ]
+  }
+ ]
+}

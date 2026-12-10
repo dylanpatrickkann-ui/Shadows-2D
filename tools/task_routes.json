@@ -352,6 +352,29 @@
    "deliverables": [
     "tool change + tracker entry + report"
    ]
+  },
+  "engine_change": {
+   "title": "Change an engine subsystem",
+   "files": [
+    "engine/prototype/index.code.html",
+    "tools/subsystems.json"
+   ],
+   "rules": [
+    "CLAUDE.md#Engine"
+   ],
+   "commands": [
+    "./shadows symbols subsystem {id}",
+    "./shadows impact <changed file>",
+    "python tools/build_prototype.py",
+    "./shadows test --changed"
+   ],
+   "tests": [
+    "./shadows test --subsystem {id}",
+    "python tests/regression/harness.py run"
+   ],
+   "deliverables": [
+    "engine change + probe or node test + rule doc update; extraction: interface documented, baselines unchanged"
+   ]
   }
  }
 }

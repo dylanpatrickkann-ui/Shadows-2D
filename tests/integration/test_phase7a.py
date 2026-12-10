@@ -25,8 +25,10 @@ def check(name, ok, got=None):
 
 def engine():
     import harness
-    res = harness.run_probes(ROOT / "engine/prototype/index.html", [str(ROOT / "tests/integration/phase7a_scenarios.js")])
-    r = next(iter(res["probes"].values()))
+    res = harness.run_probes(ROOT / "engine/prototype/index.html", [str(ROOT / "tests/fixtures/fixtures.js"), str(ROOT / "tests/integration/phase7a_scenarios.js")])
+    fx = res["probes"][str(ROOT / "tests/fixtures/fixtures.js")]
+    check("7A fixture library loads (tests/fixtures/fixtures.js)", isinstance(fx, dict) and fx.get("ok"), fx)
+    r = res["probes"][str(ROOT / "tests/integration/phase7a_scenarios.js")]
     if "_error" in r:
         check("7A scenario probe ran", False, r["_error"])
         return

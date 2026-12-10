@@ -136,6 +136,29 @@ scales; identical at the engine's 1:1 paths and in the regression suite), so it 
 `design/infrastructure/perf_baseline.json`) and the Studio (`/api/perf`) show them. Atlas audit: `./shadows profile atlases`
 (`tools/atlas_audit.py`, read-only recommendations).
 
+## Phase 7C: the manager core is a shared module (2026-12-10)
+
+The manager's core moved unchanged into `engine/shared/assetfx.js` (`AssetFX.create(hooks)`, inlined by the build at
+`/*@include engine/shared/assetfx.js*/`). `AM` is still one object with the same API; the engine builds it with
+
+    const AM = AssetFX.create({base: ASSET_BASE, info: ASSET_INFO, trim, extraDecoded, cachedOwner, party});
+    Object.assign(AM, {needCache, roomNeeds, enterLevel, enterRoom, lateFrame, lateSheet, category, pinAll});
+
+**In the module (no engine globals):** entries and scopes (`key`, `url`, `entry`, `img`, `slice`), the fetch queue
+(`request`, `done`, `pump`, `start`; needs first, `maxActive` at once, decode before ready), `release`, holds
+(`hold`, `unhold`, `held`), the profiler (`P`, `log`, `profile`, `mark`, `profileRows`), memory (`decoded`,
+`noteDecoded`, `budget`, `evict`, `releaseCached`), missing-asset reports (`report`), readiness (`ready`,
+`sharedReady`, `blocking`, `progress`), `policy` and `summary`.
+**Hooks:** `base` (URL prefix), `info` (path → [bytes, w, h]), `makeImage()`, `now()`, `extraDecoded()` (the frame-trim
+LRU), `cachedOwner(key)` (character owning a cached sheet), `party()`, `trim` (policy default), `log(msg)`.
+**In the engine (reads game data):** `roomNeeds` (walks room data, casts, sheets, cinematics), `enterLevel`,
+`enterRoom` (needs, prefetch ring, eviction), `lateFrame` / `lateSheet` (late-load safety nets), `category` (asset
+kinds from the registrations), `pinAll` (tools and the regression harness).
+
+Behaviour was verified unchanged: regression 94 values / 0 unexpected differences, asset loading 20/20, Phase 7B 36/36,
+plus `tests/phase7/assetfx_node.cjs` (18 checks with fake images: concurrency, need-first ordering, hits, holds,
+budget eviction, party-aware cached eviction, error reports, profiler rows, policy).
+
 ## Adding artwork
 
 - **A new atlas** follows the existing patterns. Use `loadAtlas` for a cast or character sheet, `LAZY_CASTS` for a

@@ -6,7 +6,7 @@
     doctor                    dependency and repository health checks
     status                    build state, pending art, handoffs, open engineering tasks
     build [--full|--explain|--dry-run|--list|--deps T] [targets]   incremental build (tools/build_graph.py)
-    test [--full] [--only NAME]                                    automated tests (records build/reports/test_report.json)
+    test [--full] [--only NAME] | --changed [--base R] | --impact F.. | --subsystem S [--explain]   automated / targeted tests
     validate [--strict|--todos]                                    content and schema validation (tools/validate.py)
     art import PACKAGE [--approve]     validate + stage an art package (zip or folder), then promote after review
     art propose MANIFEST               crop proposals + annotated overlays for a board manifest
@@ -30,6 +30,9 @@
     world check|catalog|explore|template        encounters, interactions, exploration points, quest/encounter templates (tools/worldfx.py)
     campaign check|progress|simulate|graph|report|overview   campaign model, production status, continuity, progression tests (tools/campaignfx.py)
     profile assets|level ID|campaign|compare A B|atlases|trim|check|structure   performance profiler, atlas audit, budgets (Phase 7B)
+    symbols build|find|callers|dependencies|subsystem|show|map NAME   engine symbol index (Phase 7C, tools/symbols.py)
+    impact [--base REV | --files F..] [--detail]   change-impact report (Phase 7C, tools/change_impact.py)
+    diag show|list|repro FILE [--inject JS]       runtime diagnostic packages (Phase 7C, tools/diag.py)
     task context --type T --id ID [--json] | types | measure   deterministic AI task briefing (tools/task_router.py)
     narrative context KIND ID | patch FILE [--apply] | handoff KIND ID   AI context packages, structured patches (tools/narrative_context.py)
 
@@ -151,6 +154,8 @@ SUITES = [  # name, command, quick?
     ("campaign, progression, AI router", [PY, "tests/campaign/test_campaign.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
     ("phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)", ["node", "tests/phase7/shared_modules_node.cjs"], True),
     ("phase 7B units (budgets, atlas audit, trim bounds, profiler aggregation)", [PY, "tests/perf/test_phase7b.py", "--quick"], True),
+    ("asset manager core (AssetFX extraction; node)", ["node", "tests/phase7/assetfx_node.cjs"], True),
+    ("phase 7C engineering (symbols, test impact, change impact, packs, router, fixtures)", [PY, "tests/integration/test_phase7c.py", "--quick"], True),
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
@@ -165,12 +170,44 @@ SUITES = [  # name, command, quick?
     ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
     ("Phase 7A runtime integration (abilities, journal, followers, escort, wallets, encounters)", [PY, "tests/integration/test_phase7a.py"], False),
     ("Phase 7B performance (trim identity, asset lifetime policy, budgets, audit)", [PY, "tests/perf/test_phase7b.py"], False),
+    ("Phase 7C engineering + diagnostics replay + fixtures in engine", [PY, "tests/integration/test_phase7c.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
 
 def cmd_test(a):
+    if a.changed or a.impact or a.subsystem:   # Phase 7C targeted testing (tools/test_impact.py)
+        import test_impact as TI
+        if a.subsystem:
+            sel = TI.for_subsystem(a.subsystem)
+        elif a.impact:
+            sel = TI.impact(a.impact)
+        else:
+            files, base = TI.changed_files(a.base)
+            sel = TI.impact(files, base)
+        if not JSON:
+            print(TI.text(sel), flush=True)
+        if a.explain:
+            if JSON:
+                out(sel, "")
+            return 0
+        rows = []
+        known = _known_failures()
+        for t in sel["tests"]:
+            r, dt = run(TI.CMD[t["id"]], quiet=True)
+            fails = [l for l in ((r.stdout or "") + (r.stderr or "")).splitlines() if l.startswith(("FAIL", "  FAIL", "ERROR"))][:12]
+            fails, only_known = _label(fails, known)
+            rows.append({"suite": t["id"], "ok": r.returncode == 0, "exit": r.returncode, "seconds": dt, "failures": fails, "why": t["why"], "known_only": only_known and r.returncode != 0})
+            if not JSON:
+                print(f"{'PASS' if r.returncode == 0 else ('FAIL (pre-existing only)' if only_known else 'FAIL')}  {t['id']} ({dt}s)" + ("".join("\n      " + f for f in fails[:6]) if r.returncode else ""), flush=True)
+        bad = [r for r in rows if not r["ok"]]
+        new = [r for r in bad if not r["known_only"]]
+        out({"selection": sel, "results": rows}, f"\n{len(rows) - len(bad)}/{len(rows)} targeted test command(s) passed" + (" (conservative selection)" if sel["conservative"] else "")
+            + (f"; {len(bad) - len(new)} failed only on pre-existing failures (design/infrastructure/known_failures.json)" if len(bad) > len(new) else "")
+            + "; ./shadows test --full stays the pre-merge gate")
+        return 1 if bad else 0
     rows = []
+    known = _known_failures()
     for name, cmd, quick in SUITES:
         if a.only and a.only.lower() not in name.lower():
             continue
@@ -181,16 +218,41 @@ def cmd_test(a):
         r, dt = run(cmd, quiet=True)
         tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-6:]
         fails = [l for l in ((r.stdout or "") + (r.stderr or "")).splitlines() if l.startswith(("FAIL", "  FAIL", "ERROR"))][:12]
-        rows.append({"suite": name, "ok": r.returncode == 0, "exit": r.returncode, "seconds": dt, "failures": fails, "tail": tail})
+        fails, only_known = _label(fails, known)
+        rows.append({"suite": name, "ok": r.returncode == 0, "exit": r.returncode, "seconds": dt, "failures": fails, "tail": tail, "known_only": only_known and r.returncode != 0})
         if not JSON:
-            print(f"{'PASS' if r.returncode == 0 else 'FAIL'}  {name} ({dt}s)" + ("".join("\n      " + f for f in fails[:6]) if r.returncode else ""))
+            print(f"{'PASS' if r.returncode == 0 else ('FAIL (pre-existing only)' if only_known else 'FAIL')}  {name} ({dt}s)" + ("".join("\n      " + f for f in fails[:6]) if r.returncode else ""))
     rep = {"format": "shadows2d.test_report/1", "full": a.full, "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "git": run(["git", "rev-parse", "--short", "HEAD"], quiet=True)[0].stdout.strip(), "suites": rows}
     (ROOT / "build/reports").mkdir(parents=True, exist_ok=True)
     (ROOT / "build/reports/test_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     bad = [r for r in rows if not r["ok"]]
-    out(rep, f"\n{len(rows) - len(bad)}/{len(rows)} suites passed (report: build/reports/test_report.json)")
+    kn = sum(1 for r in bad if r.get("known_only"))
+    out(rep, f"\n{len(rows) - len(bad)}/{len(rows)} suites passed" + (f"; {kn} failed only on pre-existing failures" if kn else "") + " (report: build/reports/test_report.json)")
     return 1 if bad else 0
+
+
+def _known_failures():
+    p = ROOT / "design/infrastructure/known_failures.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("failures", [])
+    except (OSError, ValueError):
+        return []
+
+
+def _label(fails, known):
+    """Mark failure lines that match a pre-existing failure on main; (labelled lines, every failure line is known)."""
+    out, all_known = [], True
+    for l in fails:
+        k = next((k for k in known if any(m in l for m in k.get("match", []))), None)
+        if k:
+            out.append(f"{l}  [pre-existing on main: {k['id']}]")
+        elif l.strip() in ("FAILED", "FAIL") or l.strip().startswith("FAILED (failures="):
+            out.append(l)
+        else:
+            out.append(l)
+            all_known = False
+    return out, bool(fails) and all_known and any("[pre-existing" in l for l in out)
 
 
 # ---------------------------------------------------------------- passthroughs
@@ -257,6 +319,22 @@ def cmd_profile(a):
     if a.action == "trim":
         return passthrough([PY, "tools/atlas_trim.py"] + a.args)
     return passthrough([PY, "tools/perf_profile.py", a.action] + a.args + (["--json"] if JSON else []))
+
+
+def cmd_impact(a):
+    """Phase 7C change-impact report (tools/change_impact.py)."""
+    args = (["--base", a.base] if a.base else []) + (["--files", *a.files] if a.files else []) + (["--detail"] if a.detail else [])
+    return passthrough([PY, "tools/change_impact.py"] + args + (["--json"] if JSON else []))
+
+
+def cmd_symbols(a):
+    """Phase 7C engine symbol index (tools/symbols.py)."""
+    return passthrough([PY, "tools/symbols.py", a.action] + a.args + (["--json"] if JSON else []))
+
+
+def cmd_diag(a):
+    """Phase 7C diagnostic packages (tools/diag.py)."""
+    return passthrough([PY, "tools/diag.py", a.action] + a.args + (["--json"] if JSON else []))
 
 
 def cmd_task(a):
@@ -337,6 +415,9 @@ def main(argv=None):
     b.add_argument("--downstream", action="store_true", help="with targets: also everything that depends on them")
     b.add_argument("--no-art", action="store_true", help="skip art targets (board atlases, portraits)")
     t = sub.add_parser("test", help="automated tests"); t.add_argument("--full", action="store_true"); t.add_argument("--only")
+    t.add_argument("--changed", action="store_true", help="targeted: tests affected by the branch / working-tree diff"); t.add_argument("--base")
+    t.add_argument("--impact", nargs="+", help="targeted: tests affected by these files"); t.add_argument("--subsystem", help="targeted: a subsystem's tests")
+    t.add_argument("--explain", action="store_true", help="with --changed/--impact/--subsystem: show the selection and why, run nothing")
     v = sub.add_parser("validate", help="content validation"); v.add_argument("--strict", action="store_true"); v.add_argument("--todos", action="store_true")
     ar = sub.add_parser("art", help="art ingestion, audit and QC")
     ar.add_argument("action", choices=["import", "approve", "propose", "audit", "review"]); ar.add_argument("args", nargs="*")
@@ -366,6 +447,12 @@ def main(argv=None):
     cp.add_argument("action", choices=["check", "progress", "simulate", "graph", "report", "overview"]); cp.add_argument("args", nargs=argparse.REMAINDER)
     pf = sub.add_parser("profile", help="asset / runtime profiler, atlas audit, frame-trim bounds, budgets (tools/perf_profile.py)")
     pf.add_argument("action", choices=["assets", "level", "campaign", "compare", "baseline", "atlases", "trim", "check", "structure"]); pf.add_argument("args", nargs=argparse.REMAINDER)
+    ip = sub.add_parser("impact", help="change-impact report for the diff or proposed files (tools/change_impact.py)")
+    ip.add_argument("--base"); ip.add_argument("--files", nargs="+"); ip.add_argument("--detail", action="store_true")
+    sy_ = sub.add_parser("symbols", help="engine symbol index (tools/symbols.py)")
+    sy_.add_argument("action", choices=["build", "find", "callers", "dependencies", "subsystem", "show", "map"]); sy_.add_argument("args", nargs=argparse.REMAINDER)
+    dg = sub.add_parser("diag", help="runtime diagnostic packages: show, list, repro (tools/diag.py)")
+    dg.add_argument("action", choices=["show", "list", "repro"]); dg.add_argument("args", nargs=argparse.REMAINDER)
     tk = sub.add_parser("task", help="deterministic AI task briefing (tools/task_router.py)")
     tk.add_argument("action", choices=["context", "types", "measure"]); tk.add_argument("args", nargs=argparse.REMAINDER)
     nr = sub.add_parser("narrative", help="AI context packages, structured patches, handoffs (tools/narrative_context.py)")
@@ -375,7 +462,7 @@ def main(argv=None):
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "profile": cmd_profile, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "profile": cmd_profile, "impact": cmd_impact, "symbols": cmd_symbols, "diag": cmd_diag, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:

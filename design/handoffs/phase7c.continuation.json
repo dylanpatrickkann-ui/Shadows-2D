@@ -1,0 +1,111 @@
+{
+ "format": "shadows2d.continuation/1",
+ "task_id": "phase7c",
+ "title": "Phase 7C: engineering efficiency",
+ "status": "complete",
+ "source_revision": {
+  "base": "911e08a",
+  "branch": "phase7c-engineering"
+ },
+ "stages_completed": [
+  "symbol_index",
+  "subsystem_map",
+  "context_packs",
+  "test_impact",
+  "change_impact",
+  "diagnostic_packages",
+  "fixture_library",
+  "assetfx_extraction",
+  "router_engine_context",
+  "known_failures",
+  "docs",
+  "tracker"
+ ],
+ "changed_files": [
+  "tools/symbols.py",
+  "tools/subsystems.json",
+  "tools/context_packs.py",
+  "tools/test_impact.py",
+  "tools/change_impact.py",
+  "tools/diag.py",
+  "tools/shadows.py",
+  "tools/task_router.py",
+  "tools/task_routes.json",
+  "tools/build_ai_context.py",
+  "tools/build_prototype.py",
+  "tools/build_graph.py",
+  "engine/shared/assetfx.js",
+  "engine/shared/diagfx.js",
+  "engine/prototype/index.code.html",
+  "tools/room_editor/server.py",
+  "tools/room_editor/bridge.js",
+  "tools/room_editor/modules/campaign.js",
+  "tests/fixtures/",
+  "tests/integration/test_phase7c.py",
+  "tests/phase7/assetfx_node.cjs",
+  "tests/integration/phase7a_scenarios.js",
+  "tests/integration/test_phase7a.py",
+  "design/rules/diagnostics.md",
+  "design/rules/asset-loading.md",
+  "design/infrastructure/known_failures.json",
+  "ai_context/ASSISTANT_PROTOCOL.md",
+  "CLAUDE.md"
+ ],
+ "design_decisions": [
+  "Symbols: structural token scan, never regex over lines; heuristic and dynamic edges reported apart from confirmed ones",
+  "Test selection is advisory and conservative: unmapped files and shared interfaces fall back to the broad suites; ./shadows test --full stays the pre-merge gate",
+  "Extract only the asset manager core (lowest risk, already isolated, measurable baselines); engine glue that reads game data stays in the engine",
+  "Diagnostic packages hold game state and engine errors only; replay is exact from the last anchor, random rolls are not seeded outside the harness"
+ ],
+ "blockers": [],
+ "tests_run": [
+  {
+   "command": "python tests/integration/test_phase7c.py",
+   "result": "58/58 before the final additions; quick 44/44"
+  },
+  {
+   "command": "python tests/regression/harness.py run",
+   "result": "0 unexpected differences; asset loading 20/20; 2 pre-existing Level 3 failures"
+  },
+  {
+   "command": "python tests/perf/test_phase7b.py",
+   "result": "36/36"
+  },
+  {
+   "command": "python tests/integration/test_phase7a.py",
+   "result": "96/96"
+  },
+  {
+   "command": "python tests/integration/test_phase6_integration.py",
+   "result": "70/72 (2 pre-existing decision-register failures)"
+  }
+ ],
+ "failing_tests": [
+  {
+   "test": "see design/infrastructure/known_failures.json",
+   "why": "pre-existing on main (A5 Level 3 recipes; blindfold_trial decision register)"
+  }
+ ],
+ "unverified_assumptions": [
+  "Pack and briefing sizes are bytes; token counts are not measured",
+  "Test selection rules are hand-maintained in tools/test_impact.py and tools/subsystems.json"
+ ],
+ "next_step": "Phase 7 complete. Next engineering candidates (not started): extract the diagnostics glue or menu journal tab into shared modules with the same baseline procedure; map levels to subsystems so bug briefings by level id can name code ranges.",
+ "source_locations": [
+  "engine/shared/assetfx.js: AssetFX.create",
+  "engine/prototype/index.code.html: const AM=AssetFX.create / Object.assign(AM, …), DIAG, exportDiagnostic"
+ ],
+ "commands": [
+  "./shadows symbols find <name>",
+  "./shadows test --changed",
+  "./shadows impact <file>",
+  "./shadows diag repro <file>",
+  "./shadows task context --type engine_change --id <subsystem>",
+  "python tools/context_packs.py sizes",
+  "python tools/task_router.py measure --type engine"
+ ],
+ "acceptance": [
+  "14-22 of the Phase 7 brief: design/infrastructure/phase7c_report.md"
+ ],
+ "open_decisions": []
+}

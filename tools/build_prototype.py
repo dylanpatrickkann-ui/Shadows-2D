@@ -136,7 +136,17 @@ def inject(code):
             value = {k: {kk: vv for kk, vv in d.items() if kk != "_layout"} for k, d in value.items()}   # editor-only node positions (Studio Dialogue tab)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]
         done.append(name)
-    return expand_includes(code), done
+    code = expand_includes(code)
+    # Phase 7C: a deterministic build fingerprint for diagnostics (sha of the engine sources, not of a git revision)
+    m = re.search(r"const\s+BUILD_INFO\s*=\s*", code)
+    if m:
+        import hashlib
+        src = [ROOT / "engine/prototype/index.code.html"] + sorted((ROOT / "engine/shared").glob("*"))
+        sha = hashlib.sha256(b"".join(p.read_bytes() for p in src if p.is_file())).hexdigest()[:16]
+        end = match_bracket(code, m.end())
+        code = code[:m.end()] + json.dumps({"code_sha": sha, "format": "shadows2d.build_info/1"}, separators=(",", ":")) + code[end:]
+        done.append("BUILD_INFO")
+    return code, done
 
 
 def image_size(p):

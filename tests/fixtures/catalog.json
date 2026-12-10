@@ -1,0 +1,23 @@
+{
+ "format": "shadows2d.fixture_catalog/1",
+ "_notes": "Reusable noncanonical test fixtures (Phase 7C). Builders run inside the engine (tests/fixtures/fixtures.js installs window.S2D_FIX); states are Studio playtest configurations (tests/fixtures/states/*.fixture.json, read-only in Studio's playtest list). Every id starts with zz_ / zz_it_ or uses a test_ level; nothing is written to content/ or to a save. The task router lists the fixtures of the subsystems a task touches.",
+ "builders": [
+  {"id": "hub", "call": "S2D_FIX.hub(opts)", "subsystems": ["encounters", "followers", "quests", "inventory_currency", "rooms_props"],
+   "what": "two-room hub level zz_it_hub (yard <-> tavern) from the test_utilities master: follower markers, a follower NPC zz_it_rose, a telepathy target zz_it_reader, one encounter per persistence mode, crowns as local currency", "used_by": ["tests/integration/phase7a_scenarios.js"]},
+  {"id": "encounter", "call": "S2D_FIX.encounter(id, mode, extra)", "subsystems": ["encounters"], "what": "an encounter in a given persistence mode (once / repeatable / resettable / permanent / legacy)", "used_by": ["tests/integration/phase7a_scenarios.js"]},
+  {"id": "npc", "call": "S2D_FIX.npc(id, extra) / S2D_FIX.reader(id)", "subsystems": ["followers", "utilities", "rooms_props"], "what": "an NPC cloned from the test_utilities reader, inert (npc) or with its telepathy / charm / steal targets (reader)", "used_by": ["tests/integration/phase7a_scenarios.js"]},
+  {"id": "quest", "call": "S2D_FIX.quest(def)", "subsystems": ["quests"], "what": "registers a quest for the scenario only (format and status defaults filled)", "used_by": []},
+  {"id": "cine", "call": "S2D_FIX.cine(id, def)", "subsystems": ["cinematics"], "what": "registers a cinematic for the scenario only", "used_by": []},
+  {"id": "fresh", "call": "S2D_FIX.fresh(level, hero)", "subsystems": ["core_loop", "saves_checkpoints"], "what": "clean start on a level: no save, input, combat or dialogue", "used_by": ["tests/integration/phase7a_scenarios.js"]},
+  {"id": "killAll", "call": "S2D_FIX.killAll()", "subsystems": ["encounters", "combat"], "what": "finishes the running encounter through the engine's own clear path", "used_by": ["tests/integration/phase7a_scenarios.js"]},
+  {"id": "state", "call": "S2D_FIX.state(cfg)", "subsystems": ["utilities", "inventory_currency", "encounters", "campaign_progression"], "what": "applies a state fixture's flags / wallet / utilities / encounter_state to the live page (debug overrides never save)", "used_by": ["tests/integration/test_phase7c.py"]},
+  {"id": "cleanup", "call": "S2D_FIX.cleanup(level)", "subsystems": [], "what": "removes every registration and returns to a real level without a save", "used_by": ["tests/integration/phase7a_scenarios.js"]}
+ ],
+ "states": [
+  {"id": "telepathy_locked_both", "file": "tests/fixtures/states/telepathy_locked_both.fixture.json", "subsystems": ["utilities", "campaign_progression"], "what": "both leads awakened, no telepathy grants"},
+  {"id": "telepathy_alex_only", "file": "tests/fixtures/states/telepathy_alex_only.fixture.json", "subsystems": ["utilities", "campaign_progression"], "what": "Alex's telepathy flag only (character-specific gate)"},
+  {"id": "utilities_forced", "file": "tests/fixtures/states/utilities_forced.fixture.json", "subsystems": ["utilities", "studio_bridge"], "what": "debug override forces Evan's telepathy; session refuses to save"},
+  {"id": "two_wallets", "file": "tests/fixtures/states/two_wallets.fixture.json", "subsystems": ["inventory_currency", "menu_ui"], "what": "arbitrary test balances in both wallets (not prices)"},
+  {"id": "encounter_forced_cleared", "file": "tests/fixtures/states/encounter_forced_cleared.fixture.json", "subsystems": ["encounters", "quests"], "what": "yard encounter forced to cleared without flags"}
+ ]
+}

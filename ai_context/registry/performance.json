@@ -1,0 +1,333 @@
+{
+ "format": "shadows2d.ai_performance/1",
+ "_notes": "Measured profile summaries (tools/perf_profile.py; estimated decoded = the asset manager's count, not GPU memory) and the development budgets (warnings). Re-measure with ./shadows profile campaign.",
+ "baseline": {
+  "format": "shadows2d.perf_baseline/1",
+  "profiles": {
+   "baseline_7b": {
+    "when": "2026-12-10T10:25:40",
+    "environment": {"browser": "158.0.8127.107", "chrome": "/usr/bin/google-chrome", "headless": true, "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39", "cpus": 2, "python": "3.13.18", "render_scale": 1, "gpu": "none (headless; software rasterisation)", "method": "engine loop() driven at synthetic 60 Hz faster than real time; network and decode are real; see tools/perf_profile.py"},
+    "config": {
+     "levels": [
+      ["party", "alex"],
+      ["errand", "evan"],
+      ["arkham", "evan"],
+      ["sneak", "alex"],
+      ["study", "evan"],
+      ["interlude", "rose"],
+      ["infil", "rose"],
+      ["awakening", "evan"],
+      ["bay", "emera"]
+     ],
+     "chain": true,
+     "frames_per_room": 60
+    },
+    "summary": {
+     "cold": {
+      "frames": 10023,
+      "frame_ms": {"p50": 0.2, "p95": 10.8, "p99": 12.1, "max": 233, "mean": 1.892},
+      "update_ms_p95": 0.1,
+      "render_ms_p95": 10.8,
+      "long_frames_16ms": 21,
+      "long_frames_33ms": 11,
+      "stall_frames": 0,
+      "by_state": {
+       "explore": {"frames": 1656, "update_p95": 0.2, "render_p95": 5.4},
+       "cinematic": {"frames": 7155, "update_p95": 0.1, "render_p95": 11.0},
+       "script": {"frames": 1084, "update_p95": 0.2, "render_p95": 8.5},
+       "dialogue": {"frames": 128, "update_p95": 0.1, "render_p95": 6.4}
+      },
+      "room_transition_ms": {"p50": 0.0, "p95": 0.0, "max": 34, "count": 46, "ready_on_entry": 44},
+      "level_transition_ms": {"party": 640, "errand": 639, "arkham": 374, "sneak": 0, "study": 1093, "interlude": 0, "infil": 385, "awakening": 0, "bay": 0},
+      "boot_settle_ms": 1119,
+      "page_load_s": 1.153,
+      "peak_est_decoded_mb": 970.9,
+      "end_est_decoded_mb": 907.1,
+      "fetch": {"requests": 102, "mb": 147.9, "from_cache": 0, "duplicate_fetch_files": 13},
+      "am": {"requested": 103, "fetched": 103, "hits": 111, "misses": 103, "dedup": 24, "reloads": 16, "released": 50, "protected": 245, "errors": 0},
+      "asset_load_ms_p95": 539.0,
+      "asset_decode_ms_p95": 816.2,
+      "js_heap_mb": 11.4,
+      "browser_rss_mb": 2784.7,
+      "recovery": {"level": "party", "decoded_before": 810868696, "decoded_after": 907128640, "released": 50},
+      "levels": [
+       {"level": "party", "gate_ms": 640, "est_decoded_after_start_mb": 526.6, "est_decoded_end_mb": 556.4, "released": 6},
+       {"level": "errand", "gate_ms": 639, "est_decoded_after_start_mb": 621.3, "est_decoded_end_mb": 614.6, "released": 22},
+       {"level": "arkham", "gate_ms": 374, "est_decoded_after_start_mb": 693.0, "est_decoded_end_mb": 697.0, "released": 3},
+       {"level": "sneak", "gate_ms": 0, "est_decoded_after_start_mb": 615.0, "est_decoded_end_mb": 686.4, "released": 6},
+       {"level": "study", "gate_ms": 1093, "est_decoded_after_start_mb": 959.4, "est_decoded_end_mb": 983.5, "released": 6},
+       {"level": "interlude", "gate_ms": 0, "est_decoded_after_start_mb": 783.2, "est_decoded_end_mb": 784.3, "released": 6},
+       {"level": "infil", "gate_ms": 385, "est_decoded_after_start_mb": 849.4, "est_decoded_end_mb": 849.5, "released": 0},
+       {"level": "awakening", "gate_ms": 0, "est_decoded_after_start_mb": 784.4, "est_decoded_end_mb": 810.9, "released": 1},
+       {"level": "bay", "gate_ms": 0, "est_decoded_after_start_mb": 810.9, "est_decoded_end_mb": 810.9, "released": 0}
+      ],
+      "page_errors": 0
+     },
+     "warm": {
+      "frames": 10021,
+      "frame_ms": {"p50": 0.2, "p95": 11.3, "p99": 13.38, "max": 238.8, "mean": 1.992},
+      "update_ms_p95": 0.1,
+      "render_ms_p95": 11.3,
+      "long_frames_16ms": 24,
+      "long_frames_33ms": 15,
+      "stall_frames": 0,
+      "by_state": {
+       "explore": {"frames": 1656, "update_p95": 0.2, "render_p95": 5.4},
+       "cinematic": {"frames": 7154, "update_p95": 0.1, "render_p95": 11.5},
+       "script": {"frames": 1083, "update_p95": 0.2, "render_p95": 8.8},
+       "dialogue": {"frames": 128, "update_p95": 0.1, "render_p95": 5.9}
+      },
+      "room_transition_ms": {"p50": 0.0, "p95": 0.0, "max": 68, "count": 46, "ready_on_entry": 44},
+      "level_transition_ms": {"party": 328, "errand": 694, "arkham": 374, "sneak": 0, "study": 934, "interlude": 0, "infil": 331, "awakening": 0, "bay": 0},
+      "boot_settle_ms": 1373,
+      "page_load_s": 0.692,
+      "peak_est_decoded_mb": 970.9,
+      "end_est_decoded_mb": 907.1,
+      "fetch": {"requests": 100, "mb": 0.0, "from_cache": 100, "duplicate_fetch_files": 12},
+      "am": {"requested": 103, "fetched": 103, "hits": 111, "misses": 103, "dedup": 24, "reloads": 16, "released": 50, "protected": 245, "errors": 0},
+      "asset_load_ms_p95": 366.6,
+      "asset_decode_ms_p95": 733.5,
+      "js_heap_mb": 11.4,
+      "browser_rss_mb": 2744.6,
+      "recovery": {"level": "party", "decoded_before": 810868696, "decoded_after": 907128640, "released": 50},
+      "levels": [
+       {"level": "party", "gate_ms": 328, "est_decoded_after_start_mb": 468.8, "est_decoded_end_mb": 556.4, "released": 6},
+       {"level": "errand", "gate_ms": 694, "est_decoded_after_start_mb": 621.3, "est_decoded_end_mb": 614.6, "released": 22},
+       {"level": "arkham", "gate_ms": 374, "est_decoded_after_start_mb": 693.0, "est_decoded_end_mb": 697.0, "released": 3},
+       {"level": "sneak", "gate_ms": 0, "est_decoded_after_start_mb": 615.0, "est_decoded_end_mb": 686.4, "released": 6},
+       {"level": "study", "gate_ms": 934, "est_decoded_after_start_mb": 959.4, "est_decoded_end_mb": 983.5, "released": 6},
+       {"level": "interlude", "gate_ms": 0, "est_decoded_after_start_mb": 783.2, "est_decoded_end_mb": 784.3, "released": 6},
+       {"level": "infil", "gate_ms": 331, "est_decoded_after_start_mb": 849.4, "est_decoded_end_mb": 849.5, "released": 0},
+       {"level": "awakening", "gate_ms": 0, "est_decoded_after_start_mb": 784.4, "est_decoded_end_mb": 810.9, "released": 1},
+       {"level": "bay", "gate_ms": 0, "est_decoded_after_start_mb": 810.9, "est_decoded_end_mb": 810.9, "released": 0}
+      ],
+      "page_errors": 0
+     }
+    },
+    "largest_assets": [
+     {"id": "art/atlases/prototype/alex_tank_top_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 5376, "encoded_bytes": 4249344, "peak_est_decoded_bytes": 71450624, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/medical_staff_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 4032, "encoded_bytes": 1970038, "peak_est_decoded_bytes": 65028096, "loads": 2, "owner_count": 20},
+     {"id": "art/atlases/prototype/alex_atlas.png", "scope": "shared", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3332290, "peak_est_decoded_bytes": 55394304, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/alex_scenes_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3614413, "peak_est_decoded_bytes": 57802752, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/hospital_escape_cast_evan_illustrated.png", "scope": "shared", "category": "atlas", "w": 5120, "h": 3200, "encoded_bytes": 2106930, "peak_est_decoded_bytes": 55705600, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/haven_residents_b_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 2173172, "peak_est_decoded_bytes": 40140800, "loads": 2, "owner_count": 9},
+     {"id": "art/atlases/prototype/study_group_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 1332558, "peak_est_decoded_bytes": 43352064, "loads": 1, "owner_count": 9},
+     {"id": "art/atlases/prototype/study_hero_scene_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 1610134, "peak_est_decoded_bytes": 43352064, "loads": 1, "owner_count": 9},
+     {"id": "art/atlases/prototype/evan_atlas.png", "scope": "shared", "category": "atlas", "w": 3584, "h": 3136, "encoded_bytes": 2411171, "peak_est_decoded_bytes": 42549248, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/haven_residents_a_atlas.webp", "scope": "level", "category": "cast", "w": 3840, "h": 2688, "encoded_bytes": 2021438, "peak_est_decoded_bytes": 38993920, "loads": 2, "owner_count": 9},
+     {"id": "art/atlases/prototype/level5_cast_evan_illustrated.png", "scope": "shared", "category": "atlas", "w": 5120, "h": 1920, "encoded_bytes": 1066411, "peak_est_decoded_bytes": 39321600, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/sadem_illustrated_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 2688, "encoded_bytes": 2021742, "peak_est_decoded_bytes": 35323904, "loads": 1, "owner_count": 1}
+    ]
+   },
+   "trim_on": {
+    "when": "2026-12-10T10:47:39",
+    "environment": {"browser": "158.0.8127.107", "chrome": "/usr/bin/google-chrome", "headless": true, "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39", "cpus": 2, "python": "3.13.18", "render_scale": 1, "gpu": "none (headless; software rasterisation)", "method": "engine loop() driven at synthetic 60 Hz faster than real time; network and decode are real; see tools/perf_profile.py"},
+    "config": {
+     "levels": [
+      ["party", "alex"],
+      ["errand", "evan"],
+      ["arkham", "evan"],
+      ["sneak", "alex"],
+      ["study", "evan"],
+      ["interlude", "rose"],
+      ["infil", "rose"],
+      ["awakening", "evan"],
+      ["bay", "emera"]
+     ],
+     "chain": true,
+     "frames_per_room": 60,
+     "init": "window.S2D_TRIM=1;"
+    },
+    "summary": {
+     "cold": {
+      "frames": 10023,
+      "frame_ms": {"p50": 0.2, "p95": 11.1, "p99": 13.0, "max": 253.7, "mean": 1.97},
+      "update_ms_p95": 0.1,
+      "render_ms_p95": 11.0,
+      "long_frames_16ms": 34,
+      "long_frames_33ms": 9,
+      "stall_frames": 0,
+      "by_state": {
+       "explore": {"frames": 1656, "update_p95": 0.2, "render_p95": 5.8},
+       "cinematic": {"frames": 7155, "update_p95": 0.1, "render_p95": 11.3},
+       "script": {"frames": 1084, "update_p95": 0.2, "render_p95": 9.085},
+       "dialogue": {"frames": 128, "update_p95": 0.1, "render_p95": 6.265}
+      },
+      "room_transition_ms": {"p50": 0.0, "p95": 0.0, "max": 71, "count": 46, "ready_on_entry": 45},
+      "level_transition_ms": {"party": 539, "errand": 960, "arkham": 391, "sneak": 191, "study": 824, "interlude": 210, "infil": 276, "awakening": 277, "bay": 0},
+      "boot_settle_ms": 407,
+      "page_load_s": 1.463,
+      "peak_est_decoded_mb": 289.5,
+      "end_est_decoded_mb": 208.2,
+      "fetch": {"requests": 102, "mb": 148.0, "from_cache": 0, "duplicate_fetch_files": 13},
+      "am": {"requested": 106, "fetched": 106, "hits": 219, "misses": 106, "dedup": 46, "reloads": 19, "released": 61, "protected": 0, "errors": 0},
+      "asset_load_ms_p95": 649.8,
+      "asset_decode_ms_p95": 530.8,
+      "js_heap_mb": 11.2,
+      "browser_rss_mb": 2215.3,
+      "recovery": {"level": "party", "decoded_before": 168121516, "decoded_after": 208249172, "released": 61},
+      "levels": [
+       {"level": "party", "gate_ms": 539, "est_decoded_after_start_mb": 126.0, "est_decoded_end_mb": 142.3, "released": 10},
+       {"level": "errand", "gate_ms": 960, "est_decoded_after_start_mb": 166.2, "est_decoded_end_mb": 141.2, "released": 23},
+       {"level": "arkham", "gate_ms": 391, "est_decoded_after_start_mb": 201.8, "est_decoded_end_mb": 208.7, "released": 0},
+       {"level": "sneak", "gate_ms": 191, "est_decoded_after_start_mb": 146.6, "est_decoded_end_mb": 172.7, "released": 7},
+       {"level": "study", "gate_ms": 824, "est_decoded_after_start_mb": 213.8, "est_decoded_end_mb": 225.4, "released": 1},
+       {"level": "interlude", "gate_ms": 210, "est_decoded_after_start_mb": 169.4, "est_decoded_end_mb": 169.6, "released": 15},
+       {"level": "infil", "gate_ms": 276, "est_decoded_after_start_mb": 178.5, "est_decoded_end_mb": 178.5, "released": 1},
+       {"level": "awakening", "gate_ms": 277, "est_decoded_after_start_mb": 177.3, "est_decoded_end_mb": 177.3, "released": 1},
+       {"level": "bay", "gate_ms": 0, "est_decoded_after_start_mb": 168.1, "est_decoded_end_mb": 168.1, "released": 3}
+      ],
+      "page_errors": 0
+     }
+    },
+    "largest_assets": [
+     {"id": "art/rooms/arkham_park/crown_tower.webp", "scope": "level", "category": "kit", "w": 2112, "h": 3105, "encoded_bytes": 1065808, "peak_est_decoded_bytes": 26231040, "loads": 1, "owner_count": 2},
+     {"id": "art/atlases/prototype/skyrail_kit_atlas.webp", "scope": "level", "category": "kit", "w": 4050, "h": 1500, "encoded_bytes": 4732286, "peak_est_decoded_bytes": 24300000, "loads": 1, "owner_count": 2},
+     {"id": "art/atlases/prototype/steamworks_kit_atlas.webp", "scope": "level", "category": "kit", "w": 4071, "h": 1193, "encoded_bytes": 5023344, "peak_est_decoded_bytes": 19426812, "loads": 1, "owner_count": 3},
+     {"id": "art/atlases/prototype/skyrail_plates_atlas.webp", "scope": "level", "category": "plate", "w": 2995, "h": 1517, "encoded_bytes": 3600574, "peak_est_decoded_bytes": 18173660, "loads": 1, "owner_count": 2},
+     {"id": "art/atlases/prototype/haven_weathered_kit_atlas.webp", "scope": "level", "category": "kit", "w": 3693, "h": 1219, "encoded_bytes": 3463098, "peak_est_decoded_bytes": 18007068, "loads": 1, "owner_count": 3},
+     {"id": "art/atlases/prototype/haven_street_kit_atlas.webp", "scope": "level", "category": "kit", "w": 4059, "h": 1006, "encoded_bytes": 3613930, "peak_est_decoded_bytes": 16333416, "loads": 2, "owner_count": 1},
+     {"id": "art/atlases/prototype/alex_tank_top_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 5376, "encoded_bytes": 4249344, "peak_est_decoded_bytes": 14387584, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/alex_atlas.png", "scope": "shared", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3332290, "peak_est_decoded_bytes": 12333312, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/fog_atlas.png", "scope": "shared", "category": "kit", "w": 1280, "h": 2384, "encoded_bytes": 1832939, "peak_est_decoded_bytes": 12206080, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/alex_scenes_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3614413, "peak_est_decoded_bytes": 11651968, "loads": 2, "owner_count": 2},
+     {"id": "art/atlases/prototype/haven_residents_a_atlas.webp", "scope": "level", "category": "cast", "w": 3840, "h": 2688, "encoded_bytes": 2021438, "peak_est_decoded_bytes": 9920192, "loads": 2, "owner_count": 9},
+     {"id": "art/atlases/prototype/medical_staff_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 4032, "encoded_bytes": 1970038, "peak_est_decoded_bytes": 10398816, "loads": 2, "owner_count": 20}
+    ]
+   },
+   "after_7b": {
+    "when": "2026-12-10T10:55:15",
+    "environment": {"browser": "158.0.8127.107", "chrome": "/usr/bin/google-chrome", "headless": true, "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39", "cpus": 2, "python": "3.13.18", "render_scale": 1, "gpu": "none (headless; software rasterisation)", "method": "engine loop() driven at synthetic 60 Hz faster than real time; network and decode are real; see tools/perf_profile.py"},
+    "config": {
+     "levels": [
+      ["party", "alex"],
+      ["errand", "evan"],
+      ["arkham", "evan"],
+      ["sneak", "alex"],
+      ["study", "evan"],
+      ["interlude", "rose"],
+      ["infil", "rose"],
+      ["awakening", "evan"],
+      ["bay", "emera"]
+     ],
+     "chain": true,
+     "frames_per_room": 60,
+     "init": ""
+    },
+    "summary": {
+     "cold": {
+      "frames": 10023,
+      "frame_ms": {"p50": 0.2, "p95": 11.4, "p99": 13.3, "max": 254.6, "mean": 2.042},
+      "update_ms_p95": 0.1,
+      "render_ms_p95": 11.3,
+      "long_frames_16ms": 34,
+      "long_frames_33ms": 14,
+      "stall_frames": 0,
+      "by_state": {
+       "explore": {"frames": 1656, "update_p95": 0.2, "render_p95": 5.6},
+       "cinematic": {"frames": 7155, "update_p95": 0.1, "render_p95": 11.5},
+       "script": {"frames": 1084, "update_p95": 0.2, "render_p95": 9.9},
+       "dialogue": {"frames": 128, "update_p95": 0.1, "render_p95": 7.53}
+      },
+      "room_transition_ms": {"p50": 0.0, "p95": 0.0, "max": 68, "count": 46, "ready_on_entry": 44},
+      "level_transition_ms": {"party": 417, "errand": 1121, "arkham": 375, "sneak": 812, "study": 1113, "interlude": 205, "infil": 315, "awakening": 315, "bay": 0},
+      "boot_settle_ms": 922,
+      "page_load_s": 0.52,
+      "peak_est_decoded_mb": 744.9,
+      "end_est_decoded_mb": 619.4,
+      "fetch": {"requests": 110, "mb": 163.3, "from_cache": 0, "duplicate_fetch_files": 20},
+      "am": {"requested": 110, "fetched": 110, "hits": 218, "misses": 110, "dedup": 46, "reloads": 23, "released": 66, "protected": 0, "errors": 0},
+      "asset_load_ms_p95": 908.8,
+      "asset_decode_ms_p95": 826.2,
+      "js_heap_mb": 11.6,
+      "browser_rss_mb": 2487.0,
+      "recovery": {"level": "party", "decoded_before": 465362904, "decoded_after": 619425600, "released": 66},
+      "levels": [
+       {"level": "party", "gate_ms": 417, "est_decoded_after_start_mb": 267.5, "est_decoded_end_mb": 355.1, "released": 11},
+       {"level": "errand", "gate_ms": 1121, "est_decoded_after_start_mb": 466.7, "est_decoded_end_mb": 460.0, "released": 23},
+       {"level": "arkham", "gate_ms": 375, "est_decoded_after_start_mb": 538.5, "est_decoded_end_mb": 542.4, "released": 3},
+       {"level": "sneak", "gate_ms": 812, "est_decoded_after_start_mb": 618.5, "est_decoded_end_mb": 618.5, "released": 6},
+       {"level": "study", "gate_ms": 1113, "est_decoded_after_start_mb": 733.3, "est_decoded_end_mb": 757.5, "released": 9},
+       {"level": "interlude", "gate_ms": 205, "est_decoded_after_start_mb": 475.8, "est_decoded_end_mb": 476.9, "released": 9},
+       {"level": "infil", "gate_ms": 315, "est_decoded_after_start_mb": 530.3, "est_decoded_end_mb": 530.4, "released": 1},
+       {"level": "awakening", "gate_ms": 315, "est_decoded_after_start_mb": 548.9, "est_decoded_end_mb": 549.1, "released": 1},
+       {"level": "bay", "gate_ms": 0, "est_decoded_after_start_mb": 465.4, "est_decoded_end_mb": 465.4, "released": 3}
+      ],
+      "page_errors": 0
+     },
+     "warm": {
+      "frames": 10021,
+      "frame_ms": {"p50": 0.2, "p95": 11.4, "p99": 13.08, "max": 258.7, "mean": 2.017},
+      "update_ms_p95": 0.1,
+      "render_ms_p95": 11.3,
+      "long_frames_16ms": 35,
+      "long_frames_33ms": 14,
+      "stall_frames": 0,
+      "by_state": {
+       "explore": {"frames": 1656, "update_p95": 0.2, "render_p95": 6.0},
+       "cinematic": {"frames": 7154, "update_p95": 0.1, "render_p95": 11.5},
+       "script": {"frames": 1083, "update_p95": 0.2, "render_p95": 9.29},
+       "dialogue": {"frames": 128, "update_p95": 0.1, "render_p95": 6.765}
+      },
+      "room_transition_ms": {"p50": 0.0, "p95": 0.0, "max": 57, "count": 46, "ready_on_entry": 44},
+      "level_transition_ms": {"party": 511, "errand": 1149, "arkham": 334, "sneak": 571, "study": 1062, "interlude": 154, "infil": 323, "awakening": 309, "bay": 0},
+      "boot_settle_ms": 1089,
+      "page_load_s": 0.687,
+      "peak_est_decoded_mb": 744.9,
+      "end_est_decoded_mb": 619.4,
+      "fetch": {"requests": 108, "mb": 0.0, "from_cache": 108, "duplicate_fetch_files": 19},
+      "am": {"requested": 110, "fetched": 110, "hits": 218, "misses": 110, "dedup": 46, "reloads": 23, "released": 66, "protected": 0, "errors": 0},
+      "asset_load_ms_p95": 804.6,
+      "asset_decode_ms_p95": 869.9,
+      "js_heap_mb": 11.6,
+      "browser_rss_mb": 2570.1,
+      "recovery": {"level": "party", "decoded_before": 465362904, "decoded_after": 619425600, "released": 66},
+      "levels": [
+       {"level": "party", "gate_ms": 511, "est_decoded_after_start_mb": 331.6, "est_decoded_end_mb": 355.1, "released": 11},
+       {"level": "errand", "gate_ms": 1149, "est_decoded_after_start_mb": 466.7, "est_decoded_end_mb": 460.0, "released": 23},
+       {"level": "arkham", "gate_ms": 334, "est_decoded_after_start_mb": 538.5, "est_decoded_end_mb": 542.4, "released": 3},
+       {"level": "sneak", "gate_ms": 571, "est_decoded_after_start_mb": 618.5, "est_decoded_end_mb": 618.5, "released": 6},
+       {"level": "study", "gate_ms": 1062, "est_decoded_after_start_mb": 733.3, "est_decoded_end_mb": 757.5, "released": 9},
+       {"level": "interlude", "gate_ms": 154, "est_decoded_after_start_mb": 475.8, "est_decoded_end_mb": 476.9, "released": 9},
+       {"level": "infil", "gate_ms": 323, "est_decoded_after_start_mb": 530.3, "est_decoded_end_mb": 530.4, "released": 1},
+       {"level": "awakening", "gate_ms": 309, "est_decoded_after_start_mb": 548.9, "est_decoded_end_mb": 549.1, "released": 1},
+       {"level": "bay", "gate_ms": 0, "est_decoded_after_start_mb": 465.4, "est_decoded_end_mb": 465.4, "released": 3}
+      ],
+      "page_errors": 0
+     }
+    },
+    "largest_assets": [
+     {"id": "art/atlases/prototype/alex_tank_top_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 5376, "encoded_bytes": 4249344, "peak_est_decoded_bytes": 71450624, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/medical_staff_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 4032, "encoded_bytes": 1970038, "peak_est_decoded_bytes": 65028096, "loads": 2, "owner_count": 20},
+     {"id": "art/atlases/prototype/alex_atlas.png", "scope": "shared", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3332290, "peak_est_decoded_bytes": 55394304, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/alex_scenes_atlas.png", "scope": "cached", "category": "atlas", "w": 3584, "h": 4032, "encoded_bytes": 3614413, "peak_est_decoded_bytes": 57802752, "loads": 3, "owner_count": 3},
+     {"id": "art/atlases/prototype/hospital_escape_cast_evan_illustrated.png", "scope": "level", "category": "atlas", "w": 5120, "h": 3200, "encoded_bytes": 2106930, "peak_est_decoded_bytes": 55705600, "loads": 1, "owner_count": 4},
+     {"id": "art/atlases/prototype/haven_residents_b_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 2173172, "peak_est_decoded_bytes": 40140800, "loads": 2, "owner_count": 9},
+     {"id": "art/atlases/prototype/study_group_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 1332558, "peak_est_decoded_bytes": 43352064, "loads": 1, "owner_count": 9},
+     {"id": "art/atlases/prototype/study_hero_scene_cast_atlas.webp", "scope": "level", "category": "cast", "w": 4032, "h": 2688, "encoded_bytes": 1610134, "peak_est_decoded_bytes": 43352064, "loads": 1, "owner_count": 9},
+     {"id": "art/atlases/prototype/evan_atlas.png", "scope": "shared", "category": "atlas", "w": 3584, "h": 3136, "encoded_bytes": 2411171, "peak_est_decoded_bytes": 42549248, "loads": 1, "owner_count": 1},
+     {"id": "art/atlases/prototype/haven_residents_a_atlas.webp", "scope": "level", "category": "cast", "w": 3840, "h": 2688, "encoded_bytes": 2021438, "peak_est_decoded_bytes": 38993920, "loads": 2, "owner_count": 9},
+     {"id": "art/atlases/prototype/level5_cast_evan_illustrated.png", "scope": "level", "category": "atlas", "w": 5120, "h": 1920, "encoded_bytes": 1066411, "peak_est_decoded_bytes": 39321600, "loads": 2, "owner_count": 29},
+     {"id": "art/atlases/prototype/haven_vendors_atlas.webp", "scope": "level", "category": "cast", "w": 3840, "h": 2688, "encoded_bytes": 2591056, "peak_est_decoded_bytes": 37847040, "loads": 2, "owner_count": 9}
+    ]
+   }
+  }
+ },
+ "budgets": {
+  "format": "shadows2d.perf_budgets/1",
+  "_notes": "Development budgets (Phase 7B). Set from the measured baselines in design/infrastructure/phase7b_report.md with headroom; tools/perf_checks.py reports WARNINGS only. Units: MB = 1e6 bytes of the asset manager's ESTIMATED decoded texture memory (not a GPU measurement); ms = real time in headless Chrome on the measurement machine. Revisit after Act II content lands.",
+  "measured_on": "2026-12-10, headless Chrome 158, 2 CPUs, no GPU, render scale 1 (tools/perf_profile.py campaign --frames 60)",
+  "peak_est_decoded_mb": 820,
+  "level_est_decoded_mb": {"study": 800},
+  "campaign_fetch_mb": 180,
+  "boot_settle_ms": 2500,
+  "room_transition_p95_ms": 100,
+  "long_frames_33ms_per_10k": 25,
+  "stall_frames": 0,
+  "duplicate_fetch_files": 25,
+  "texture_max_side_px": 4096,
+  "shared_atlas_max_mb": 30,
+  "shared_atlas_exempt": ["evan", "alex"],
+  "_exempt_notes": "The two Book One heroes' default sheets are drawn in nearly every level; they stay shared by design."
+ }
+}

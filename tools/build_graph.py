@@ -172,7 +172,8 @@ def targets(root=None):
                     ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json",
                      "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/questfx.py", "tools/worldfx.py", "tools/world_templates.json", "tools/runtimefx.py"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
-    T.append(Target("atlas_trim", "check", ["art/atlases/prototype/*.png", "art/atlases/prototype/*.webp", "art/atlases/prototype/atlas_meta.json"],
+    # derived from atlas pixels: an art-kind target, so art-free builds (include_art=False) skip it like the atlases
+    T.append(Target("atlas_trim", "art", ["art/atlases/prototype/*.png", "art/atlases/prototype/*.webp", "art/atlases/prototype/atlas_meta.json"],
                     ["tools/atlas_trim.py"], ["art/atlases/prototype/atlas_trim.json"], cmd=[sys.executable, "tools/atlas_trim.py"],
                     after=art_targets, note="Phase 7B per-frame alpha bounds for the opt-in frame trim (generated)"))
     T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",

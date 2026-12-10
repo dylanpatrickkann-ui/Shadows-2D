@@ -59,6 +59,11 @@ Read `README.md` for the layout and the four rules. Short version:
   "Playtest". Narrative replies are `shadows2d.narrative_patch/1` (`./shadows narrative patch`). Cross-system tests:
   `tests/integration/test_phase6_integration.py` (engine scenarios, campaign, Studio round trip; noncanonical `zz_it_`
   fixtures only). Authoring guide: `design/AUTHORING_GUIDE.md`; status: `design/infrastructure/studio_tracker.json`.
+- Engineering efficiency (Phase 7C): engine subsystem packs `ai_context/engine/<id>.md` (map `tools/subsystems.json`,
+  generator `tools/context_packs.py`), symbol index `./shadows symbols ...` (`tools/symbols.py`), targeted tests
+  `./shadows test --changed|--impact <file>|--subsystem <id>`, change impact `./shadows impact`, diagnostic packages
+  (`design/rules/diagnostics.md`; `./shadows diag`), fixtures `tests/fixtures/` (catalog + Studio state fixtures),
+  pre-existing failures `design/infrastructure/known_failures.json`. The asset manager core is `engine/shared/assetfx.js`.
 - If a newer `index.html` arrives (e.g. a build artifact), run
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).

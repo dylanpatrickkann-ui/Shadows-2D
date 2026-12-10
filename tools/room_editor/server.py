@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse, unquote
@@ -294,10 +295,12 @@ def preview():
               + json.dumps(interaction_constants(code)) + ';\n')
     code = code.replace(anchor, consts + (UI / 'bridge.js').read_text() + '\n' + anchor)
     # Freeze the simulation in edit mode; normal simulation is used for playtesting.
-    loop = 'else{AM.blockT=0;step(dt);draw();drawAssetBadge()}'
+    # (Phase 7C: the diagnostic recorder only records frames that are simulated, so edit mode leaves no input history)
+    loop = 'else{AM.blockT=0;DIAG.frame(dt,keys,pressed);const a_=performance.now();step(dt);draw();drawAssetBadge();DIAG.perf(performance.now()-a_)}'
     if code.count(loop) != 1:
         raise ValueError('Engine loop changed; update the editor preview before continuing.')
-    code = code.replace(loop, 'else{AM.blockT=0;if(!window.roomEditor||window.roomEditor.playing){step(dt);if(window.roomEditor)window.roomEditor.playtestTick()}draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay()}')
+    code = code.replace(loop, 'else{AM.blockT=0;const a_=performance.now();if(!window.roomEditor||window.roomEditor.playing){DIAG.frame(dt,keys,pressed);step(dt);if(window.roomEditor)window.roomEditor.playtestTick()}'
+                              'draw();drawAssetBadge();if(window.roomEditor)window.roomEditor.overlay();DIAG.perf(performance.now()-a_)}')
     code = code.replace('</head>', '<style>.wrap{max-width:none;padding:8px}.wrap>h1,.wrap>.sub,.keys,.pad,.note{display:none}</style></head>')
     return code
 
@@ -493,13 +496,33 @@ PLAYTEST_KEYS = {'name', 'notes', 'level', 'room', 'spawn', 'hero', 'party', 'fl
                  'utilities', 'encounter_state', 'wallet'}   # Phase 7A overrides: never saved, never content
 
 
+FIXTURE_DIR = ROOT / 'tests' / 'fixtures'   # Phase 7C: shared noncanonical fixtures (catalog.json, states/*.fixture.json)
+
+
+def fixture_states():
+    """Read-only state fixtures, listed in the playtest panel as 'fixture: <name>' (saving one makes a local copy)."""
+    out = []
+    for p in sorted((FIXTURE_DIR / 'states').glob('*.fixture.json')):
+        raw = p.read_bytes()
+        cfg = json.loads(raw)
+        cfg = {k: v for k, v in cfg.items() if k in PLAYTEST_KEYS}
+        out.append({'name': 'fixture: ' + p.name.split('.')[0], 'revision': digest(raw), 'config': cfg, 'fixture': True, 'readonly': True,
+                    'file': str(p.relative_to(ROOT))})
+    return out
+
+
+def fixture_catalog():
+    p = FIXTURE_DIR / 'catalog.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else {'builders': [], 'states': []}
+
+
 def playtest_list():
     PLAYTEST_DIR.mkdir(parents=True, exist_ok=True)
     out = []
     for p in sorted(PLAYTEST_DIR.glob('*.playtest.json')):
         raw = p.read_bytes()
         out.append({'name': p.name.split('.')[0], 'revision': digest(raw), 'config': json.loads(raw)})
-    return out
+    return out + fixture_states()
 
 
 def playtest_save(cfg, revision=None):
@@ -916,6 +939,8 @@ class Handler(BaseHTTPRequestHandler):
                                   'levels': {k: str(p.relative_to(ROOT)) for k, p in ctx.level_paths.items()}})
             if path == '/api/playtest/list':
                 return self.send({'configs': playtest_list()})
+            if path == '/api/fixtures':           # Phase 7C: the shared fixture catalog (tests/fixtures/catalog.json)
+                return self.send({'catalog': fixture_catalog(), 'states': fixture_states()})
             if path == '/preview':
                 return self.send(preview(), mime='text/html; charset=utf-8')
             if path.startswith('/repo/'):
@@ -1054,6 +1079,15 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/playtest/save':
                 with WRITE_LOCK:
                     return self.send(playtest_save(req['config'], req.get('revision')))
+            if route == '/api/diagnostic':      # Phase 7C: save a diagnostic package (build/diagnostics/, developer data)
+                pkg = req.get('package') or {}
+                if pkg.get('format') != 'shadows2d.diagnostic/1':
+                    raise ValueError('not a shadows2d.diagnostic/1 package')
+                d = ROOT / 'build' / 'diagnostics'
+                d.mkdir(parents=True, exist_ok=True)
+                name = re.sub(r'[^a-z0-9_]+', '_', f"{pkg.get('level')}_{pkg.get('room')}_{int(time.time())}".lower()) + '.diag.json'
+                (d / name).write_text(json.dumps(pkg), encoding='utf-8')
+                return self.send({'saved': f'build/diagnostics/{name}', 'bytes': (d / name).stat().st_size})
             if route == '/api/narrative/context':
                 import narrative_context as NC
                 return self.send(NC.package(req['kind'], req['id']))

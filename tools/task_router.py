@@ -115,6 +115,87 @@ def specifics(kind, oid, ctx):
     return out
 
 
+ENGINE_KINDS = ("engine_change", "engine_mechanic", "bug", "infrastructure")
+
+
+def _resolve_subsystems(oid):
+    """An engine task id -> subsystems: a subsystem id, a symbol name, a repo file, or a diagnostic package."""
+    import symbols as Y
+    S = Y.subsystems()["subsystems"]
+    if not oid:
+        return [], None
+    if oid in S:
+        return [oid], f"subsystem {oid}"
+    if oid.startswith("build/diagnostics/") or oid.endswith(".diag.json"):
+        return [], "diagnostic package"
+    if (ROOT / oid).is_file():
+        import test_impact as TI
+        return TI.impact([oid])["subsystems"], f"file {oid}"
+    try:
+        idx = Y.load()
+        subs = sorted({d["subsystem"] for d in Y.find(idx, oid) if d.get("subsystem")})
+        if subs:
+            return subs, f"symbol {oid}"
+        # a word inside subsystem ids/titles ("follower" -> followers)
+        w = oid.lower().rstrip("s")
+        subs = [k for k, v in S.items() if w and (w in k or w in v.get("title", "").lower())]
+        return subs[:3], ("name match" if subs else None)
+    except Exception:
+        return [], None
+
+
+def engine_specifics(kind, oid):
+    """Phase 7C: subsystem packs, code line ranges, targeted tests, fixtures, known failures, continuations and
+    diagnostics for engineering tasks (compact; the pack carries the detail)."""
+    if kind not in ENGINE_KINDS:
+        return {}
+    import symbols as Y
+    import test_impact as TI
+    out = {}
+    subs, how = _resolve_subsystems(oid)
+    if subs:
+        out["subsystems"] = subs
+        out["resolved_by"] = how
+        out["packs"] = [f"ai_context/engine/{s}.md" for s in subs]
+        try:
+            idx = Y.load()
+            ranges = {}
+            for d in idx["definitions"]:
+                if d.get("subsystem") in subs and d["kind"] in ("function", "method", "module", "object"):
+                    ranges.setdefault(d["file"], []).append(d["line"])
+            import context_packs as CP
+            out["code_ranges"] = [f"{f}:" + ",".join(f"{a}" if a == b else f"{a}-{b}" for a, b in CP._spans(v)[:6]) + (" …" if len(CP._spans(v)) > 6 else "")
+                                  for f, v in sorted(ranges.items(), key=lambda kv: -len(kv[1]))][:6]
+        except Exception as e:
+            out["note"] = f"no symbol index: {e}"
+        tests = {}
+        for sid in subs:
+            for t in TI.for_subsystem(sid)["tests"]:
+                tests.setdefault(t["command"], None)
+        out["targeted_tests"] = list(tests)[:8]
+    try:
+        cat = json.loads((ROOT / "tests/fixtures/catalog.json").read_text())
+        fx = [f"{x['id']} ({x.get('call') or x.get('file')})" for x in cat.get("builders", []) + cat.get("states", []) if not subs or set(x.get("subsystems", [])) & set(subs)]
+        if fx:
+            out["fixtures"] = fx[:8]
+    except Exception:
+        pass
+    try:
+        kf = json.loads((ROOT / "design/infrastructure/known_failures.json").read_text()).get("failures", [])
+        out["known_failures"] = [f"{k['suite']}: {k['check']} ({k['cause'][:80]})" for k in kf if not subs or k.get("subsystem") in subs or kind == "bug"][:6]
+    except Exception:
+        pass
+    try:
+        import handoff
+        out["continuations"] = [f"{c['task_id']} [{c['status']}] next: {(c.get('next_step') or '')[:120]} ({c['path']})" for c in handoff.continuations() if c.get("status") not in ("done", "complete", "completed")][:4]
+    except Exception:
+        pass
+    d = sorted((ROOT / "build/diagnostics").glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:3] if (ROOT / "build/diagnostics").is_dir() else []
+    if d or kind == "bug":
+        out["diagnostics"] = [f"./shadows diag show {x.relative_to(ROOT)}" for x in d] or ["no local packages: export one in game (Ctrl+Shift+D) or Studio, then ./shadows diag show <file>"]
+    return out
+
+
 def briefing(kind, oid=None, ctx=None):
     ctx = ctx or N.Ctx()
     R = routes()
@@ -137,6 +218,12 @@ def briefing(kind, oid=None, ctx=None):
          "commands": [_fill(c, v) for c in T.get("commands", [])], "tests": [_fill(t, v) for t in T.get("tests", [])],
          "deliverables": T.get("deliverables", []), "never_modify": C.get("never_modify", []) + T.get("never_modify", []),
          **specifics(kind, oid, ctx)}
+    eng = engine_specifics(kind, oid)
+    if eng:
+        b["engine"] = eng
+        if eng.get("code_ranges"):   # name the subsystem's lines instead of the whole 500 KB engine page
+            b["authoritative_files"] = [f for f in b["authoritative_files"] if f != "engine/prototype/index.code.html"] + \
+                ["engine/prototype/index.code.html (only the ranges under Engine context)"]
     return b
 
 
@@ -163,6 +250,19 @@ def text(b):
         for k in ("rooms", "quests", "cinematics", "characters"):
             if d.get(k):
                 out.append(f"- {k}: " + ", ".join(json.dumps(x) if isinstance(x, dict) else str(x) for x in d[k]))
+        out.append("")
+    e = b.get("engine") or {}
+    if e:
+        out.append("## Engine context (Phase 7C)")
+        if e.get("subsystems"):
+            out.append(f"- subsystems: {', '.join(e['subsystems'])} (resolved by {e.get('resolved_by')})")
+            out.append("- read first: " + ", ".join(f"`{x}`" for x in e.get("packs", [])))
+        for r in e.get("code_ranges", []):
+            out.append(f"- code: `{r}`")
+        for k, title in (("targeted_tests", "tests"), ("fixtures", "fixtures"), ("known_failures", "pre-existing failure"), ("continuations", "continuation"), ("diagnostics", "diagnostics")):
+            for x in e.get(k, []):
+                out.append(f"- {title}: {x}")
+        out.append("- change impact: `./shadows impact <file>`; symbols: `./shadows symbols find|callers|dependencies <name>`")
         out.append("")
     block("Current findings", b.get("findings"))
     block("Missing requirements", b.get("missing"))
@@ -216,6 +316,42 @@ def measure(ctx=None):
     return rows
 
 
+ENGINE_SAMPLES = [("engine_mechanic", "follower"), ("engine_change", "followers"), ("engine_change", "asset_management"), ("bug", "level6_infiltration"),
+                  ("bug", "asset_management"), ("infrastructure", "build_graph")]
+
+
+def measure_engine(ctx=None):
+    """Phase 7C: what an engineering briefing tells the assistant to read: the briefing, the packs it names and the
+    source it names (whole files, or only the listed line ranges). Bytes; tokens are not measured (~bytes/4)."""
+    ctx = ctx or N.Ctx()
+    rows = []
+    for kind, oid in ENGINE_SAMPLES:
+        b = briefing(kind, oid, ctx)
+        t = text(b)
+        e = b.get("engine") or {}
+        ranged = {r.split(":")[0] for r in e.get("code_ranges", [])}
+        src = 0
+        for f in b["authoritative_files"]:
+            f0 = f.split(" ")[0]
+            if f0 in ranged:
+                continue
+            p = ROOT / f0
+            if p.is_file():
+                src += p.stat().st_size
+        for r in e.get("code_ranges", []):
+            f, _, spans = r.partition(":")
+            L = (ROOT / f).read_text(encoding="utf-8", errors="replace").splitlines()
+            for sp in spans.replace(" …", "").split(","):
+                a, _, z = sp.partition("-")
+                for ln in range(int(a), int(z or a) + 1):
+                    if 0 < ln <= len(L):
+                        src += len(L[ln - 1].encode()) + 1
+        packs = sum((ROOT / x).stat().st_size for x in e.get("packs", []) if (ROOT / x).is_file())
+        rows.append({"type": kind, "id": oid, "briefing_bytes": len(t.encode()), "pack_bytes": packs, "named_source_bytes": src,
+                     "total_bytes": len(t.encode()) + packs + src, "subsystems": e.get("subsystems", []), "tests": len(e.get("targeted_tests", []))})
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["context", "types", "measure"])
@@ -226,6 +362,14 @@ def main(argv=None):
     if a.cmd == "types":
         for k, t in routes()["types"].items():
             print(f"{k:16} {t['title']}")
+        return 0
+    if a.cmd == "measure" and a.type == "engine":
+        rows = measure_engine()
+        if a.json:
+            print(json.dumps(rows, indent=1))
+        else:
+            for r in rows:
+                print(f"{r['type']:16} {r['id']:22} briefing {r['briefing_bytes']:6,} B + packs {r['pack_bytes']:6,} B + named source {r['named_source_bytes']:8,} B = {r['total_bytes']:8,} B")
         return 0
     if a.cmd == "measure":
         rows = measure()

@@ -1095,6 +1095,12 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                                                          "not GPU memory) and the development budgets (warnings). Re-measure with ./shadows profile campaign.",
                                                "baseline": jload("design/infrastructure/perf_baseline.json") if "design/infrastructure/perf_baseline.json" in files else None,
                                                "budgets": jload("design/infrastructure/perf_budgets.json") if "design/infrastructure/perf_budgets.json" in files else None})
+    # ---- Phase 7C: engine subsystem packs (tools/context_packs.py: subsystem map + symbol index + tests + known failures)
+    try:
+        import context_packs
+        T.update(context_packs.build_all())
+    except Exception as e:   # never block the context build on a report
+        T["engine/INDEX.md"] = f"# Engine subsystem packs\n\nNot generated: {e}\n"
     T["registry/continuations.json"] = dumps({"format": "shadows2d.ai_continuations/1",
                                              "continuations": [{"task_id": (jload(f) or {}).get("task_id"), "status": (jload(f) or {}).get("status"), "file": f,
                                                                 "next_step": (jload(f) or {}).get("next_step")} for f in sorted(files)
@@ -1225,6 +1231,7 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
            "[`ASSISTANT_PROTOCOL.md`](ASSISTANT_PROTOCOL.md). Project rules: `CLAUDE.md`, `README.md`.", "",
            "## What to fetch", "",
            table(["need", "file"], [
+               ["one engine subsystem (code locations, entry points, interfaces, tests, known failures)", "`engine/<subsystem>.md` (list: `engine/INDEX.md`)"],
                ["one character (art, statuses, levels, portraits)", "`characters/<id>.md` + `previews/characters/<id>.webp`"],
                ["one level / scene (rooms, assets, dialogue, cast)", "`scenes/<level_id>.md` + `previews/scenes/<level_id>.webp`"],
                ["a room at game scale (lightweight)", "`previews/rooms/<level_id>__<room_id>.webp`"],
@@ -1289,7 +1296,7 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
         if not p.is_file() or p.read_text(encoding="utf-8") != v:
             p.write_text(v, encoding="utf-8")
             written += 1
-    for sub in ("characters", "scenes", "registry"):
+    for sub in ("characters", "scenes", "registry", "engine"):
         for p in sorted((out / sub).glob("*")) if (out / sub).is_dir() else []:
             if p.relative_to(out).as_posix() not in keep_text:
                 p.unlink()

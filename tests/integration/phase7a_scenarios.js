@@ -11,45 +11,19 @@
   const DT = 1 / 60;
   const tick = (n = 1) => { for (let i = 0; i < n; i++) { if (running) step(DT); } };
   const J = JSON.stringify;
-  const fixtures = [];
-  const keep = (bag, id, v) => { bag[id] = v; fixtures.push([bag, id]); return id; };
+  // shared fixture library (tests/fixtures/fixtures.js, loaded first by test_phase7a.py; catalog tests/fixtures/catalog.json)
+  const X = window.S2D_FIX;
+  if (!X) return { checks: [{ name: 'fixture library loaded', ok: false, got: 'window.S2D_FIX missing' }], ms: 0 };
+  const keep = X.keep;
   const H = () => questHost();
-  const qs = id => QuestFX.state(id, H());
-  const done = id => QuestFX.objectives(id, H()).filter(o => o.done).map(o => o.id);
-  const count = id => Object.values(ROOMS).reduce((n, R) => n + (R.npcs || []).filter(x => x.id === id).length, 0);
-  const where = id => Object.keys(ROOMS).filter(k => (ROOMS[k].npcs || []).some(x => x.id === id));
-  const F = id => (S.followers || []).find(f => f.id === id);
-  const PX = (x, z) => { p.x = x; p.z = z; p.y = 0; p.vx = p.vz = 0; };
-  const PJ = x => PX(jx(x), p.z);   // JSON x (room coordinates); exits: yard 620-655, tavern 0-35
+  const qs = X.quests.state, done = X.quests.done, count = X.npcCount, where = X.npcRooms, F = X.follower;
+  const PX = X.place, PJ = X.placeJ;   // PJ: JSON x (room coordinates); exits: yard 620-655, tavern 0-35
   const t0 = performance.now();
 
   // ---------------------------------------------------------------- fixture hub level (from the test_utilities master)
-  const L = JSON.parse(J(LUT));
-  const reader = L.rooms[0].npcs.find(n => n.id === 'practice_reader');
-  const enc0 = L.rooms[0].encounters[0];
-  const yard = L.rooms[0];
-  yard.id = 'zz_yard'; yard.name = 'Fixture yard'; yard.triggers = [];
-  yard.spawns = { start: { x: 120, y: 280 }, from_tavern: { x: 590, y: 280 } };
-  yard.markers = { door: { x: 520, y: 280 }, post: { x: 150, y: 300 } };
-  yard.npcs = [Object.assign(JSON.parse(J(reader)), { id: 'zz_it_rose', name: 'Rose (fixture)', pos: { x: 160, y: 270 }, telepathy: null, charm: null, steal: null, dialogue: null }),
-               Object.assign(JSON.parse(J(reader)), { id: 'zz_it_reader' })];
-  const encOf = (id, mode, extra) => Object.assign(JSON.parse(J(enc0)), { id, persistence: mode }, extra || {});
-  yard.encounters = [encOf('zz_once', 'once', { rewards: [{ add_money: { crowns: 10 } }] }), encOf('zz_rep', 'repeatable', { rewards: [{ add_money: { crowns: 3 } }] }),
-                     encOf('zz_reset', 'resettable', { reset_on: ['level_start'] }), encOf('zz_perm', 'permanent'), encOf('zz_legacy', undefined)];
-  yard.exits = [{ id: 'to_tavern', area: { x: 620, y: 190, w: 35, h: 150 }, to_room: 'zz_tavern', to_spawn: 'from_yard', kind: 'edge' }];
-  const tav = JSON.parse(J(yard));
-  Object.assign(tav, { id: 'zz_tavern', name: 'Fixture tavern', npcs: [], props: [], markers: { bar: { x: 320, y: 290 } },
-    spawns: { from_yard: { x: 70, y: 280 } }, encounters: [encOf('zz_protect', 'once')],
-    exits: [{ id: 'to_yard', area: { x: 0, y: 190, w: 35, h: 150 }, to_room: 'zz_yard', to_spawn: 'from_tavern', kind: 'edge' }] });
-  L.rooms = [yard, tav];
-  L.id = 'zz_it_hub';
-  keep(LEVELS, 'zz_it_hub', { rooms: buildLevel(L, { style: { zz_yard: { grid: [0, 0] }, zz_tavern: { grid: [1, 0] } } }), start: 'zz_yard', spawn: 'start',
-    party: ['alex', 'evan'], currency: 'crowns', goalText: 'Fixture', title: 'Fixture hub' });
-  keep(LEVEL_BY_ID, 'zz_it_hub', 'zz_it_hub');
-  const exitTo = room_ => room.exits.find(e => e.to_room === room_);
-  const fresh = (hero = 'alex') => { localStorage.removeItem(SAVE_KEY); HERO = hero; begin('zz_it_hub'); keys = {}; pressed = {}; hitstop = 0; dlg = []; S.combatT = 0; S.inCombat = false; };
-  const killAll = () => { const en = S.enc; if (!en) return false; for (const e of en.mobs) { e.dead = true; e.deadT = 2; } updEncounter(); return !S.enc; };
-  const encState = (id, r = 'zz_yard') => EncounterFX.state(ROOMS[r].encounters.find(e => e.id === id), r, encHost());
+  X.hub();
+  const exitTo = X.exitTo, killAll = X.killAll, encState = X.encState;
+  const fresh = (hero = 'alex') => X.fresh('zz_it_hub', hero);
 
   // ================================================================ 1. character-specific ability progression
   fresh('alex');
@@ -299,8 +273,7 @@
   ok('7. the save adds wallet / followers only (no second progression store)', Object.keys(serialize()).every(k => ['save_version', 'campaign', 'level', 'hero', 'party', 'chars', 'flags', 'wallet', 'earned', 'inv', 'seen', 'cp', 'goal', 'followers', 'appearance', 'expressions', 'rosters'].includes(k)), Object.keys(serialize()));
 
   // ---------------------------------------------------------------- clean up (leave the page on a real level first)
-  localStorage.removeItem(SAVE_KEY); HERO = 'evan'; begin('utiltest'); localStorage.removeItem(SAVE_KEY);
-  for (const [bag, id] of fixtures) delete bag[id];
+  X.cleanup('utiltest');
   ok('performance: scenarios ran', true);
   return { checks, ms: Math.round(performance.now() - t0) };
 })()

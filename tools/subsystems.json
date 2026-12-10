@@ -1,0 +1,751 @@
+{
+ "format": "shadows2d.subsystems/1",
+ "_notes": "Phase 7C engine subsystem map (hand-maintained). symbols: regexes over definition names (engine + shared modules); files: files the subsystem owns outright; docs: rule files (#heading excerpts); tests: suites and probes that exercise it (tools/test_impact.py adds symbol-level test references from the symbol index); quick: the fast suite names (./shadows test --only) relevant to it. Used by tools/symbols.py, tools/context_packs.py, tools/test_impact.py, tools/change_impact.py and the task router.",
+ "broad_tests": [
+  "python tests/regression/harness.py run",
+  "python tests/integration/test_phase6_integration.py",
+  "python tests/integration/test_phase7a.py"
+ ],
+ "subsystems": {
+  "combat": {
+   "title": "Combat, Arts and enemies",
+   "symbols": [
+    "art.*",
+    "upd(Attack|Cast|Combat|Enemy|Resources|Regen|Assists|Freeze|ArtHero|ArtWorld)",
+    "startAttack|startDash|startFreeze|thawFreeze|startBreakdown",
+    "dmgCalc|effHit|effAbility|hurtPlayer|killEnemy|staggerEnemy|reactEnemy|enemyStats|initEnemy|nearestEnemy|strike.*|spellAtk|beamHit|barrier.*|breakBarrier|decoyFor|eldritchBonus|consumeBuff|grantBuff|buffFor|heroBuffs|heroAspd|heroMspd|heroBasic|passives|precogToggle|toggleArt|useArt|costScale|castScale|chainerCdr|resistOf|frozenImmune|dispelOne|fireShot|fireWeapon|reloadWeapon|makeWeapon|updWeapon|knockedOut|assist|allyMods|fieldMods|charStat|refreshStat",
+    "ai[A-Z].*|updAI.*|drawAI.*",
+    "AI_[A-Z]+(\\..*)?|xpNeed|vsMult|resOf|toggleList|powersOn|UTIL_HANDLERS.*"
+   ],
+   "files": [
+    "content/abilities",
+    "content/enemies",
+    "content/ai",
+    "content/trees",
+    "content/classes"
+   ],
+   "docs": [
+    "design/rules/stats.md",
+    "design/rules/enemy-ai.md",
+    "design/rules/combat-art-inventory.md"
+   ],
+   "content": [
+    "content/abilities/*.ability.json",
+    "content/enemies/*.enemy.json",
+    "content/ai/*.ai.json",
+    "content/trees/*.tree.json"
+   ],
+   "constraints": [
+    "ChatGPT never sets combat numbers (design/rules/stats.md)",
+    "Never promote a DRAFT/placeholder to locked without the user"
+   ],
+   "tests": [
+    "tests/regression/v4_acceptance.js",
+    "tests/regression/book_one_combat.js",
+    "tests/regression/enemy_ai.js"
+   ],
+   "quick": [
+    "validator rules"
+   ],
+   "extension": "New Arts: content/abilities + trees (data); new delivery: ART_DELIVERY; enemy behaviour: content/ai modules (aiDo/aiCond vocabulary).",
+   "limitations": [
+    "Provisional procedural Art effects until VFX sheets exist (ART_MISSING)"
+   ]
+  },
+  "movement_collision": {
+   "title": "Movement, collision and camera",
+   "symbols": [
+    "solids|ov|topUnder|groundAt|blocker|crateCan|solidAt|groundPoint|zr|inArea|near|nearNpc|sy|s2w|skate.*|tpLanding|cam.*|snapCam|roomCam|setCanvasLogical|setRenderScale|LW|RW|RW2|TILE|go|takeExit|exitLocked|updExits|respawn"
+   ],
+   "docs": [
+    "design/rules/render-scale.md",
+    "design/rules/content-format.md#Coordinates",
+    "design/rules/content-format.md#Room camera (optional)"
+   ],
+   "content": [
+    "content/levels/*/*.level.json (rooms: blocks, exits, spawns, markers, camera)"
+   ],
+   "constraints": [
+    "Never use cv.width/cv.height as logical sizes: LW()/LH() (render-scale.md)"
+   ],
+   "tests": [
+    "tests/regression/camera.js",
+    "tests/regression/render_scale.js",
+    "tests/regression/probe.js"
+   ],
+   "quick": [
+    "room graph (all levels)",
+    "painted camera bounds"
+   ],
+   "extension": "Room data (blocks, exits, markers); camera config per room.",
+   "limitations": [
+    "No pathfinding (followers steer and rejoin)"
+   ]
+  },
+  "characters_appearances": {
+   "title": "Characters, appearances and the party",
+   "symbols": [
+    "cfx.*|heroCostume|heroSpriteKey.*|heroLook|heroName|switchChar|available|newChar|learn|knows|owns|syncStoryGrants|artOpen|artOptions|inMyTrees|attrsAt|recomputeInv|applyChoice|respec|grantXP|isWarlock|CH|clsOf|utilityUnlocked|treeOf",
+    "CharFX\\..*"
+   ],
+   "files": [
+    "engine/shared/charfx.js",
+    "tools/charfx.py"
+   ],
+   "docs": [
+    "design/rules/character-appearance.md",
+    "design/gdd/README.md#6. Story power schedule"
+   ],
+   "content": [
+    "content/characters/*.char.json",
+    "content/costumes/*",
+    "content/actions/*",
+    "content/paired_actions/*",
+    "content/attachments/*"
+   ],
+   "constraints": [
+    "[A] story_powers_at_their_scene (GDD §6 G1)",
+    "[A] book_one_playable_leads (D1)",
+    "Appearance never changes gameplay identity"
+   ],
+   "tests": [
+    "tests/charfx/test_charfx.py",
+    "tests/regression/charfx.js",
+    "tests/integration/test_phase7a.py"
+   ],
+   "quick": [
+    "character framework",
+    "phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)"
+   ],
+   "extension": "story_grants / utility_grants in character masters; costumes and semantic actions are data.",
+   "limitations": [
+    "Pull compass (power_pull_alex) not applied"
+   ]
+  },
+  "animation": {
+   "title": "Sprite atlases, frames and animation",
+   "symbols": [
+    "loadAtlas|loadSharedAtlas|mirrorPair|frameCount|ensureSheet|ensureCast|regCast|castsFor|sheetsFor|levelSheet|npcSheetFrame|propAnimFrame|alexPose|artPose|lineGesture|tintedFrame|noMirror|fullOf|FW_"
+   ],
+   "files": [
+    "art/atlases/prototype/atlas_meta.json",
+    "art/atlases/prototype/atlas_trim.json",
+    "tools/atlas_trim.py",
+    "tools/atlas_audit.py"
+   ],
+   "docs": [
+    "art/README.md",
+    "design/rules/asset-loading.md#Phase 7B: profiling, ownership and lifetime (2026-12-10)"
+   ],
+   "content": [
+    "art/atlases/prototype/atlas_meta.json"
+   ],
+   "constraints": [
+    "Art fidelity: maximum resolution; never downsample (CLAUDE.md)",
+    "Frame trim is opt-in (decision A10)"
+   ],
+   "tests": [
+    "tests/perf/trim_identity.js",
+    "tests/regression/render_scale.js",
+    "tests/render_room/test_render_room.py"
+   ],
+   "quick": [
+    "phase 7B units (budgets, atlas audit, trim bounds, profiler aggregation)"
+   ],
+   "extension": "New atlas: loadAtlas / LAZY_CASTS / LEVEL_SHEETS (asset-loading.md 'Adding artwork').",
+   "limitations": [
+    "tools/roomrender parses loadAtlas call forms by regex: keep call shapes or update it"
+   ]
+  },
+  "dialogue": {
+   "title": "Dialogue runtime",
+   "symbols": [
+    "talkTree|dlgInput|dlgNext|dlgEnded|enterNode|regDialogue|drawDialogue|say|sayText|fmt|sub|portraitFor|bubble|queueBark|updBarks|heroBark|choicePrompt|addCharmChoice|dlgUiScale"
+   ],
+   "files": [
+    "tools/dialoguefx.py",
+    "tools/narrcore.py"
+   ],
+   "docs": [
+    "design/rules/narrative.md",
+    "design/rules/content-format.md#Dialogue"
+   ],
+   "content": [
+    "content/levels/*/dialogue/*.dialogue.json"
+   ],
+   "constraints": [
+    "content/flags.json is the one flag declaration",
+    "Tag beats [C]/[A]/[P]"
+   ],
+   "tests": [
+    "tests/narrative/test_narrative.py",
+    "tests/integration/test_phase6_integration.py"
+   ],
+   "quick": [
+    "narrative (dialogue, flags, conformance)"
+   ],
+   "extension": "Dialogue data + narrative patches (./shadows narrative patch).",
+   "limitations": []
+  },
+  "events": {
+   "title": "Events, scripts and triggers",
+   "symbols": [
+    "ev[A-Z].*|evHook|script.*|updScript|updTriggers|runEffects|cond|evAreas"
+   ],
+   "files": [
+    "engine/shared/cine_vocabulary.json"
+   ],
+   "docs": [
+    "design/rules/cinematics.md#Event scripting and timelines",
+    "design/rules/content-format.md#Effects (single key)",
+    "design/rules/content-format.md#Conditions (single key)"
+   ],
+   "content": [
+    "content/levels/*/events/*.event.json"
+   ],
+   "constraints": [
+    "Never put persistent effects in staging (outcomes go in end / on_complete)"
+   ],
+   "tests": [
+    "tests/regression/cinefx.js",
+    "tests/cinefx/test_cinefx.py",
+    "tests/questfx/questfx_node.cjs"
+   ],
+   "quick": [
+    "cinematic director",
+    "quests and world authoring"
+   ],
+   "extension": "Vocabulary: engine/shared/cine_vocabulary.json + runEffects / cond cases.",
+   "limitations": [
+    "Audio is logged only (no audio bus)"
+   ]
+  },
+  "cinematics": {
+   "title": "Cinematic director",
+   "symbols": [
+    "cine.*|startCine|endCine|stepCine.*|drawCine.*|C_heroFace|scriptCameraReveal"
+   ],
+   "files": [
+    "tools/cinefx.py",
+    "content/cinematic_templates",
+    "content/staging"
+   ],
+   "docs": [
+    "design/rules/cinematics.md"
+   ],
+   "content": [
+    "content/levels/*/cinematics/*.cinematic.json"
+   ],
+   "constraints": [
+    "Cinematics are presentation: persistent outcomes only in end / on_complete"
+   ],
+   "tests": [
+    "tests/regression/cinematic.js",
+    "tests/regression/cinefx.js",
+    "tests/cinefx/test_cinefx.py"
+   ],
+   "quick": [
+    "cinematic director"
+   ],
+   "extension": "Timelines / templates / staging compiled by tools/cinefx.py.",
+   "limitations": []
+  },
+  "quests": {
+   "title": "Quests and the journal",
+   "symbols": [
+    "questHost|jr.*|drawQuestTracker",
+    "QuestFX\\..*"
+   ],
+   "files": [
+    "engine/shared/questfx.js",
+    "tools/questfx.py",
+    "content/quests"
+   ],
+   "docs": [
+    "design/rules/narrative.md#Quests (Phase 6B)",
+    "design/rules/quest-journal.md",
+    "design/rules/book-one-quest-items.md"
+   ],
+   "content": [
+    "content/quests/*.quest.json"
+   ],
+   "constraints": [
+    "State only in quest:<id>:* flags; no second store",
+    "Planning records are never injected",
+    "Rewards are authored, never defaulted"
+   ],
+   "tests": [
+    "tests/questfx/test_questfx.py",
+    "tests/questfx/questfx_node.cjs",
+    "tests/integration/test_phase6_integration.py",
+    "tests/integration/test_phase7a.py"
+   ],
+   "quick": [
+    "quests and world authoring",
+    "phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)"
+   ],
+   "extension": "Objective TYPES in questfx.js and tools/questfx.py (conformance vectors).",
+   "limitations": []
+  },
+  "inventory_currency": {
+   "title": "Inventory, equipment and currency",
+   "symbols": [
+    "addItem|useItem|itemEffects|itemPrice.*|hasItem|eq[A-Z].*|equipItem|unequip|canEquip|gearOf|afterGear|statPreview|transferHospitalVials",
+    "WalletFX\\..*"
+   ],
+   "files": [
+    "engine/shared/walletfx.js",
+    "tools/runtimefx.py",
+    "content/items"
+   ],
+   "docs": [
+    "design/rules/currency.md",
+    "design/rules/book-one-items-equipment.md",
+    "design/rules/book-one-economy-progression.md"
+   ],
+   "content": [
+    "content/items/*.item.json",
+    "content/rules/mechanics.rules.json (currencies)"
+   ],
+   "constraints": [
+    "[A] haven_dollars (D2): two wallets, no exchange rate",
+    "ChatGPT never sets rewards or economy values"
+   ],
+   "tests": [
+    "tests/phase7/shared_modules_node.cjs",
+    "tests/integration/test_phase7a.py"
+   ],
+   "quick": [
+    "phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)"
+   ],
+   "extension": "add_money / take_money / money_gte; item prices; merchant.currency.",
+   "limitations": [
+    "No shop screen; merchants are dialogue-driven"
+   ]
+  },
+  "encounters": {
+   "title": "Encounters and their persistence",
+   "symbols": [
+    "startEncounter|updEncounter|updEncounterAI|enc[A-Z].*|encHost|hostileHere",
+    "EncounterFX\\..*"
+   ],
+   "files": [
+    "engine/shared/encounterfx.js",
+    "tools/worldfx.py"
+   ],
+   "docs": [
+    "design/rules/encounter-persistence.md",
+    "design/rules/enemy-ai.md"
+   ],
+   "content": [
+    "content/levels/*/*.level.json (rooms[].encounters)"
+   ],
+   "constraints": [
+    "No competing encounter-state database (enc:* flags)"
+   ],
+   "tests": [
+    "tests/regression/enemy_ai.js",
+    "tests/phase7/shared_modules_node.cjs",
+    "tests/integration/test_phase7a.py"
+   ],
+   "quick": [
+    "quests and world authoring",
+    "phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)"
+   ],
+   "extension": "persistence / rewards / reset_on fields; encounter effect and condition.",
+   "limitations": [
+    "Shipped encounters are legacy (no persistence field yet)"
+   ]
+  },
+  "followers": {
+   "title": "Followers, escort and protect",
+   "symbols": [
+    "fol[A-Z].*|updFollowers",
+    "FollowFX\\..*"
+   ],
+   "files": [
+    "engine/shared/followfx.js"
+   ],
+   "docs": [
+    "design/rules/followers.md"
+   ],
+   "content": [
+    "content/levels/*/*.level.json (rooms[].markers)"
+   ],
+   "constraints": [
+    "Followers are not party members; no invented combat stats"
+   ],
+   "tests": [
+    "tests/phase7/shared_modules_node.cjs",
+    "tests/integration/test_phase7a.py"
+   ],
+   "quick": [
+    "phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)"
+   ],
+   "extension": "follower effect commands; QuestFX escort / protect.",
+   "limitations": [
+    "No pathfinding by design"
+   ]
+  },
+  "utilities": {
+   "title": "Exploration utilities",
+   "symbols": [
+    "useUtility|utilityUnlocked|contextUtility|start(Telepathy|Telekinesis|Charm|Steal|Repair|Arcane|Strength|Lockpick)|resolveTelepathy|finishCharm|updateUtility.*|drawUtility.*|utility[A-Z].*|closestUtilityProp|examineUtilityProp|syncUtilityProps|useSketchSite|nearestAuthoredProp|canPick|updateLockpick|.*Puzzle|puzzle.*|glyphMark|circuitConnected|rotatedCircuitMask|npcRefuses|powersBlocked|blockedTip"
+   ],
+   "files": [
+    "content/utilities"
+   ],
+   "docs": [
+    "design/rules/utilities-alpha.md",
+    "design/rules/book-one-environmental-interactions.md"
+   ],
+   "content": [
+    "content/utilities/*.utility.json"
+   ],
+   "constraints": [
+    "[A] later_book_utilities_dormant",
+    "[A] story_powers_at_their_scene"
+   ],
+   "tests": [
+    "tests/regression/utilities.js",
+    "tests/regression/utilities_batch2.js",
+    "tests/regression/utilities_node.cjs"
+   ],
+   "quick": [
+    "validate"
+   ],
+   "extension": "UTIL_HANDLERS table (dynamic dispatch); utility_grants per character.",
+   "limitations": [
+    "Rose's lockpick conflict on Level 6 (A4)"
+   ]
+  },
+  "campaign_progression": {
+   "title": "Campaign progression and continuity",
+   "symbols": [
+    "begin|finish|levelIdOf|grantXP"
+   ],
+   "files": [
+    "tools/campaignfx.py",
+    "content/campaigns",
+    "design/gdd/production/units.csv"
+   ],
+   "docs": [
+    "design/gdd/README.md",
+    "design/gdd/campaign_map.md",
+    "design/gdd/decisions.md"
+   ],
+   "content": [
+    "content/campaigns/*.campaign.json",
+    "design/gdd/production/units.csv"
+   ],
+   "constraints": [
+    "Never resolve design/gdd/production/open_decisions.json"
+   ],
+   "tests": [
+    "tests/campaign/test_campaign.py"
+   ],
+   "quick": [
+    "campaign, progression, AI router"
+   ],
+   "extension": "Continuity rules: design/adaptation/continuity_rules.json.",
+   "limitations": [
+    "Progression search approximates minigames, combat and timing"
+   ]
+  },
+  "saves_checkpoints": {
+   "title": "Saves, checkpoints and hand-overs",
+   "symbols": [
+    "serialize|migrate|migrateArts|saveGame|loadGame|readSave|reset|cineSaveView|cfxSaved|cfxRestore"
+   ],
+   "files": [
+    "content/campaigns/book_one.campaign.json"
+   ],
+   "docs": [
+    "design/rules/content-format.md#State"
+   ],
+   "content": [
+    "content/campaigns/book_one.campaign.json (save_version)"
+   ],
+   "constraints": [
+    "Preserve save compatibility: bump save_version with a MIGRATIONS entry",
+    "Revision checking and atomic saves"
+   ],
+   "tests": [
+    "tests/integration/test_phase6_integration.py",
+    "tests/integration/test_phase7a.py",
+    "tests/regression/probe.js"
+   ],
+   "quick": [],
+   "extension": "MIGRATIONS[n] in the engine; S.* state is saved only through serialize().",
+   "limitations": []
+  },
+  "asset_management": {
+   "title": "Asset manager and profiling",
+   "symbols": [
+    "AM|AM\\..*|AssetFX\\..*|drawLoading|drawAssetBadge|ASSET_BASE|ASSET_INFO|TRIM|TRIM_FULL"
+   ],
+   "files": [
+    "engine/shared/assetfx.js",
+    "tools/perf_profile.py",
+    "tools/perf_checks.py",
+    "tools/proto_serve.py",
+    "design/infrastructure/perf_budgets.json"
+   ],
+   "docs": [
+    "design/rules/asset-loading.md"
+   ],
+   "content": [],
+   "constraints": [
+    "Instrument AM; never a second loader",
+    "Estimated decoded memory is not GPU memory"
+   ],
+   "tests": [
+    "tests/phase7/assetfx_node.cjs",
+    "tests/regression/asset_loading.js",
+    "tests/perf/test_phase7b.py",
+    "tests/perf/am_policy.js"
+   ],
+   "quick": [
+    "asset manager core (AssetFX extraction; node)",
+    "phase 7B units (budgets, atlas audit, trim bounds, profiler aggregation)"
+   ],
+   "extension": "Core: engine/shared/assetfx.js (AssetFX.create(hooks)); engine glue (roomNeeds, enterLevel/Room, lateFrame/lateSheet, category, pinAll) via Object.assign in index.code.html. AM.policy; AM.hold/unhold owners; LEVEL_SHEETS.",
+   "limitations": [
+    "Budgets are relative to one headless machine"
+   ]
+  },
+  "rendering": {
+   "title": "Room rendering, lighting and fog",
+   "symbols": [
+    "draw(?!Quest|Menu|Dialogue|UI|Loading|AssetBadge|Cine|Utility|AI).*|h[A-Z].*|paint.*|kitBg|roomShell|roomLight|roomFog|roomPainting|roomMotion|applyLighting|light.*|propLights|skyFor|phImg|phStatic|phRgb|hexRgb|layerDim|nightView|updMotion|motion.*|updateAmbientProps|presReset"
+   ],
+   "files": [
+    "tools/render_room.py",
+    "tools/fog.py"
+   ],
+   "docs": [
+    "design/rules/render-scale.md",
+    "design/rules/content-format.md#Room lighting (optional)",
+    "design/rules/content-format.md#Room fog (optional)"
+   ],
+   "content": [
+    "content/levels/*/*.level.json (background, lighting, fog, painted)"
+   ],
+   "constraints": [
+    "Art fidelity: no downscaling; painted plates at native density"
+   ],
+   "tests": [
+    "tests/regression/lighting.js",
+    "tests/regression/fog.js",
+    "tests/render_room/test_render_room.py",
+    "tests/fog/test_fog.py"
+   ],
+   "quick": [
+    "painted camera bounds"
+   ],
+   "extension": "Haven recipes / kits / painted plates (data).",
+   "limitations": [
+    "Level 3 painted plates await approval (A5)"
+   ]
+  },
+  "sanity_perception": {
+   "title": "Sanity and perception",
+   "symbols": [
+    "san.*|sanity.*|pc[A-Z].*|perception.*|drawPerception|drawSanityFx|updPerception|updResources"
+   ],
+   "files": [
+    "content/rules/perception.presentation.json"
+   ],
+   "docs": [
+    "design/rules/animated-backgrounds-and-perception.md"
+   ],
+   "content": [
+    "content/rules/perception.presentation.json"
+   ],
+   "constraints": [
+    "Perception is presentation only (never changes gameplay)"
+   ],
+   "tests": [
+    "tests/regression/level5_systems.js"
+   ],
+   "quick": [],
+   "extension": "Perception cues and profiles (data).",
+   "limitations": []
+  },
+  "menu_ui": {
+   "title": "Menu, HUD and input",
+   "symbols": [
+    "menu.*|m[A-Z][a-z].*|drawMenu.*|drawUI|drawStatDiff|abilityLine|abilityDetail|hudChips|pad.*|kp|ui|press|flushUi|drawPhone|drawCloseup"
+   ],
+   "docs": [
+    "design/rules/menu.md"
+   ],
+   "content": [],
+   "constraints": [
+    "Keyboard, gamepad and touch conventions (menu.md)"
+   ],
+   "tests": [
+    "tests/regression/menu.js",
+    "tests/regression/gamepad.js"
+   ],
+   "quick": [],
+   "extension": "menuTab({...}) registry.",
+   "limitations": []
+  },
+  "studio_bridge": {
+   "title": "Studio bridge and editor",
+   "symbols": [],
+   "files": [
+    "tools/room_editor/bridge.js",
+    "tools/room_editor/editor.js",
+    "tools/room_editor/server.py",
+    "tools/room_editor/assets.py"
+   ],
+   "docs": [
+    "tools/room_editor/README.md",
+    "design/AUTHORING_GUIDE.md"
+   ],
+   "content": [
+    "design/playtest/*.playtest.json"
+   ],
+   "constraints": [
+    "S.debug sessions never save; Studio writes masters only through validated patches"
+   ],
+   "tests": [
+    "tools/room_editor/test_studio_server.py",
+    "tools/room_editor/test_server.py",
+    "tools/room_editor/test_studio_e2e.py",
+    "tools/room_editor/test_editor_e2e.py"
+   ],
+   "quick": [
+    "editor server"
+   ],
+   "extension": "Studio modules (tools/room_editor/modules/*.js) and bridge methods.",
+   "limitations": []
+  },
+  "diagnostics": {
+   "title": "Runtime diagnostics",
+   "symbols": [
+    "DiagFX\\..*|diag.*|exportDiagnostic|cineDiag"
+   ],
+   "files": [
+    "engine/shared/diagfx.js",
+    "tools/diag.py"
+   ],
+   "docs": [
+    "design/rules/diagnostics.md"
+   ],
+   "content": [],
+   "constraints": [
+    "Bounded logs; no personal data or secrets"
+   ],
+   "tests": [
+    "tests/integration/test_phase7c.py"
+   ],
+   "quick": [],
+   "extension": "DiagFX.note(kind, data) from any subsystem.",
+   "limitations": []
+  },
+  "build_pipeline": {
+   "title": "Build, validation and AI context tooling",
+   "symbols": [],
+   "files": [
+    "tools/build_prototype.py",
+    "tools/proto_map.py",
+    "tools/build_graph.py",
+    "tools/validate.py",
+    "tools/schemas.py",
+    "tools/build_ai_context.py",
+    "tools/shadows.py",
+    "tools/task_router.py",
+    "tools/task_routes.json",
+    "tools/symbols.py",
+    "tools/subsystems.json",
+    "tools/test_impact.py",
+    "tools/change_impact.py",
+    "tools/context_packs.py",
+    "tools/handoff.py",
+    "tools/generated_guard.py"
+   ],
+   "docs": [
+    "design/infrastructure/production_pipeline.md",
+    "design/infrastructure/handoffs.md"
+   ],
+   "content": [],
+   "constraints": [
+    "Deterministic builds; build/ is generated; generated-file ownership protections"
+   ],
+   "tests": [
+    "tests/pipeline/test_build_graph.py",
+    "tests/pipeline/test_cli_and_storage.py",
+    "tests/ai_context/test_build_ai_context.py",
+    "tests/campaign/test_campaign.py",
+    "tests/integration/test_phase7c.py"
+   ],
+   "quick": [
+    "pipeline (build graph, art, QC, handoffs, audit)",
+    "ai context",
+    "validate",
+    "campaign, progression, AI router"
+   ],
+   "extension": "Build graph targets; task routes.",
+   "limitations": []
+  },
+  "rooms_props": {
+   "title": "Rooms, props, interactions and observers",
+   "symbols": [
+    "buildLevel|buildInteraction|addProp|enter|npcsHere|npc|propMove|updPropMoves|sightCrossesBlock|observerSees|updateObserver|lockedBark|interactDoor|use|vents|things|nb|propSprite|propBase|pushStrength|propInReach|updDrone|moveDroneCharge|drawDrone.*|seesThrough|losClear|segDist|shapeDist|sparks|pop|audioCmd|J_end|ENVOK|ENVIMG|HF|w2s|pmod|setSceneSpeed|cueDef|dget|dset|applyChanges|derive|baseOf"
+   ],
+   "files": [
+    "tools/room_patch.py",
+    "tools/room_graph.py",
+    "content/prefabs",
+    "content/props.json"
+   ],
+   "docs": [
+    "design/rules/content-format.md#Authored scene placement",
+    "tools/room_editor/README.md"
+   ],
+   "content": [
+    "content/levels/*/*.level.json (rooms: props, npcs, interactions, triggers)",
+    "content/prefabs/*"
+   ],
+   "constraints": [
+    "Layout generators write through tools/generated_guard.py"
+   ],
+   "tests": [
+    "tests/regression/probe.js",
+    "tests/regression/level3.js",
+    "tests/regression/level6.js"
+   ],
+   "quick": [
+    "room graph (all levels)"
+   ],
+   "extension": "Room patches (tools/room_patch.py) and prefabs.",
+   "limitations": []
+  },
+  "core_loop": {
+   "title": "Main loop and frame step",
+   "symbols": [
+    "step|loop|endUpd|rnd|ok|whole|rsLabel|fill|full"
+   ],
+   "files": [],
+   "docs": [
+    "CLAUDE.md#Engine"
+   ],
+   "content": [],
+   "constraints": [
+    "After any engine change: python tests/regression/harness.py run must print OK"
+   ],
+   "tests": [
+    "tests/regression/probe.js",
+    "tests/regression/v4_acceptance.js"
+   ],
+   "quick": [],
+   "extension": "Per-frame updates are called from step(dt).",
+   "limitations": [
+    "Single-file engine; shared modules in engine/shared/"
+   ]
+  }
+ }
+}

@@ -29,8 +29,9 @@ the briefing does not cover; never walk the tree.
 | Character artwork request | `character_art` / `<character id>` | art package (section 9) |
 | Integrate approved art | `art_integration` / `<atlas or package id>` | art package / completion manifest |
 | Campaign progression | `campaign` / `all` | notes + register rows; never resolve decisions |
-| Investigate a bug | `bug` / `<level id or area>` | findings + fix + test |
+| Investigate a bug | `bug` / `<level id, subsystem, file or symbol>` | findings + fix + test |
 | Engine mechanic | `engine_mechanic` / `<name>` | code change + regression probe |
+| Change an engine subsystem | `engine_change` / `<subsystem>` (list: `ai_context/engine/INDEX.md`) | code change + targeted tests |
 | Infrastructure | `infrastructure` / `<tool>` | code change + tests |
 
 **ChatGPT (no checkout).** Ask the author to run and paste, or attach, `./shadows task context --type <t> --id <id>`
@@ -49,6 +50,19 @@ python tools/validate.py                         # must print OK after any conte
 ./shadows test                                   # quick suites; --full adds browser, regression and integration
 ./shadows task measure                           # briefing sizes vs reading the documents by hand
 ```
+
+**Engineering tasks (Phase 7C).** An engine briefing resolved to a subsystem names its pack
+(`ai_context/engine/<subsystem>.md`: code ranges, entry points, interfaces, rules, tests, pre-existing failures) and
+the engine line ranges to open; read those instead of `engine/prototype/index.code.html`. Then:
+
+```
+./shadows symbols find|callers|dependencies <name>   # where a symbol is, who calls it (confirmed vs heuristic)
+./shadows impact <file …>                            # change impact: subsystems, tests, decisions, packs to refresh
+./shadows test --changed | --impact <file> | --subsystem <id> [--explain]   # targeted tests (conservative fallback)
+./shadows diag show|repro <file.diag.json>           # a bug report's diagnostic package; replay it headless
+./shadows handoff continue <task_id>                 # continuation manifest when a session must stop mid-stage
+```
+Failures listed in `design/infrastructure/known_failures.json` exist on `main`; do not chase them as regressions.
 
 ## 1. Read the index first (when no briefing covers the task)
 

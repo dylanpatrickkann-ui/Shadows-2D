@@ -86,6 +86,8 @@
   let cfgs = [], cur = null, pel = {}, poll = 0;
   const list = s => (s || '').split(/[,\s]+/).filter(Boolean);
   const jparse = s => { s = (s || '').trim(); return s ? JSON.parse(s) : undefined; };
+  // debug overrides that have no field of their own (Phase 7A): forced utilities, wallet, encounter states, cleared flags
+  const OVR = ['utilities', 'wallet', 'encounter_state', 'clear_flags'];
   function form() {
     const c = { name: pel.name.value || undefined, room: pel.room.value || undefined, spawn: pel.spawn.value || undefined, hero: pel.hero.value || undefined, party: list(pel.party.value),
       flags: list(pel.flags.value), inventory: list(pel.inv.value), invulnerable: pel.inv_.checked, unlimited_resources: pel.res.checked, event_log: pel.ev.checked, condition_log: pel.cl.checked,
@@ -94,11 +96,12 @@
     if (pel.san.value !== '' && c.hero) c.sanity = { [c.hero]: +pel.san.value };
     for (const [k, i] of [['quests', pel.quests], ['abilities', pel.abil], ['equip', pel.equip]]) { const v = jparse(i.value); if (v) c[k] = v; }
     if (pel.enc.value) c.encounter = pel.enc.value;
+    const ov = jparse(pel.ovr.value); if (ov) for (const k of OVR) if (ov[k] !== undefined) c[k] = ov[k];   // Phase 7A overrides
     for (const k of Object.keys(c)) if (c[k] === undefined || (Array.isArray(c[k]) && !c[k].length)) delete c[k];
     return c;
   }
   function fill(c) {
-    c = c || {}; pel.name.value = c.name || ''; pel.room.value = c.room || ''; pel.spawn.value = c.spawn || ''; pel.hero.value = c.hero || ''; pel.party.value = (c.party || []).join(', ');
+    c = c || {}; const ov = {}; for (const k of OVR) if (c[k] !== undefined) ov[k] = c[k]; pel.ovr.value = Object.keys(ov).length ? JSON.stringify(ov) : ''; pel.name.value = c.name || ''; pel.room.value = c.room || ''; pel.spawn.value = c.spawn || ''; pel.hero.value = c.hero || ''; pel.party.value = (c.party || []).join(', ');
     pel.flags.value = (c.flags || []).join(', '); pel.inv.value = (c.inventory || []).map(i => typeof i === 'string' ? i : i.id).join(', '); pel.marks.value = c.marks ?? ''; pel.hp.value = c.hp ?? '';
     pel.san.value = c.sanity && c.hero ? c.sanity[c.hero] : ''; pel.quests.value = c.quests ? JSON.stringify(c.quests) : ''; pel.abil.value = c.abilities ? JSON.stringify(c.abilities) : '';
     pel.equip.value = c.equip ? JSON.stringify(c.equip) : ''; pel.enc.value = c.encounter || ''; pel.inv_.checked = !!c.invulnerable; pel.res.checked = !!c.unlimited_resources;
@@ -110,9 +113,11 @@
   };
   P.stop = () => { clearInterval(poll); const r = S.bridge().playtestStop(); document.getElementById('play').textContent = 'Playtest'; show(); return r; };
   P.state = () => S.bridge().playtestState();
+  // Phase 7C: export a diagnostic package of the live preview into build/diagnostics/ (./shadows diag show|repro)
+  P.diagnostic = async note => { const pkg = S.bridge().exportDiagnostic(note || 'Studio playtest'); if (!pkg) return null; const r = await S.post('/api/diagnostic', { package: pkg }); if (pel.out) pel.out.textContent = 'diagnostic saved: ' + r.saved + ' (' + Math.round(r.bytes / 1024) + ' KB)'; return r; };
   P.save = async () => { const c = { ...form(), level: S.doc && S.doc.id }; try { const r = await S.post('/api/playtest/save', { config: c, revision: cur && cur.name === c.name ? cur.revision : undefined }); await refresh(); return r; } catch (e) { pel.out.textContent = e.message; return { error: e.message }; } };
   P.load = name => { cur = cfgs.find(x => x.name === name); fill(cur && cur.config); return cur; };
-  async function refresh() { cfgs = (await S.api('/api/playtest/list')).configs; opt(pel.pick, [['', `saved configurations (${cfgs.length})`], ...cfgs.map(x => [x.name, x.name + (x.config.level ? ' · ' + x.config.level : '')])], cur && cur.name); }
+  async function refresh() { cfgs = (await S.api('/api/playtest/list')).configs; opt(pel.pick, [['', `saved configurations and fixtures (${cfgs.length})`], ...cfgs.map(x => [x.name, x.name + (x.config.level ? ' · ' + x.config.level : '') + (x.readonly ? ' (read-only fixture)' : '')])], cur && cur.name); }
   function show() {
     let s; try { s = P.state(); } catch (e) { return; }
     pel.out.textContent = !s.running ? 'not running' : [`${s.name || '(unsaved)'} · ${s.hero} [${s.party.join(', ')}] in ${s.room} · hp ${s.hp}${s.invuln ? ' (invulnerable)' : ''} · marks ${s.marks}`,
@@ -123,7 +128,7 @@
     const i = (ph, w) => $('input', { placeholder: ph, style: `width:${w || '100%'}` });
     Object.assign(pel, { name: i('name (snake_case)', '160px'), room: i('room', '100px'), spawn: i('spawn', '90px'), hero: i('hero', '80px'), party: i('party ids', '140px'), flags: i('flags set'), inv: i('inventory item ids'),
       marks: i('marks', '70px'), hp: i('hp', '60px'), san: i('Sanity', '70px'), quests: i('quest states {"id":"active"}'), abil: i('abilities {"evan":["…"]}'), equip: i('equipped {"evan":{"weapon":"…"}}'),
-      enc: i('start encounter id', '160px'), out: $('pre', { className: 'diff' }), pick: $('select') });
+      enc: i('start encounter id', '160px'), ovr: i('overrides {"utilities":["evan:telepathy"],"wallet":{…},"encounter_state":{…},"clear_flags":[…]}'), out: $('pre', { className: 'diff' }), pick: $('select') });
     const cb = t => { const c = $('input', { type: 'checkbox' }); return [c, $('label', { className: 'hint' }, c, ' ' + t)]; };
     let l; [pel.inv_, l] = cb('debug invulnerability'); const L1 = l; [pel.res, l] = cb('unlimited Sanity / mana'); const L2 = l; [pel.ev, l] = cb('event log'); const L3 = l; pel.ev.checked = true;
     [pel.cl, l] = cb('condition log'); const L4 = l; [pel.col, l] = cb('collision overlay'); const L5 = l; [pel.reach, l] = cb('interaction reach overlay'); const L6 = l;
@@ -131,8 +136,8 @@
     panel.append($('h3', { textContent: 'Advanced playtest' }),
       $('p', { className: 'hint', textContent: 'Start the open level from a configured state. Debug state is never saved (saves are refused during the session) and never written to content; configurations are saved in design/playtest/.' }),
       $('div', { className: 'row' }, pel.pick, pel.name, btn('Save configuration', P.save)),
-      $('div', { className: 'row' }, pel.room, pel.spawn, pel.hero, pel.party), pel.flags, pel.inv, $('div', { className: 'row' }, pel.marks, pel.hp, pel.san, pel.enc), pel.quests, pel.abil, pel.equip,
-      $('div', { className: 'row' }, L1, L2, L3, L4, L5, L6), $('div', { className: 'row' }, btn('▶ Start playtest', () => P.start()), btn('■ Stop', P.stop)), pel.out);
+      $('div', { className: 'row' }, pel.room, pel.spawn, pel.hero, pel.party), pel.flags, pel.inv, $('div', { className: 'row' }, pel.marks, pel.hp, pel.san, pel.enc), pel.quests, pel.abil, pel.equip, pel.ovr,
+      $('div', { className: 'row' }, L1, L2, L3, L4, L5, L6), $('div', { className: 'row' }, btn('▶ Start playtest', () => P.start()), btn('■ Stop', P.stop), btn('⇩ Export diagnostic', () => P.diagnostic())), pel.out);
     try { await refresh(); } catch (e) { pel.out.textContent = 'playtest list failed: ' + e.message; }
     P.ready = true;
   } });

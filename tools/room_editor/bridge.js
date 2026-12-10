@@ -264,6 +264,8 @@ window.roomEditor = {
   playtestState(){const D=S.debug;return{running:!!D,name:D&&D.name,hero:HERO,party:[...S.party],room:rk,flags:Object.keys(S.flags).sort(),inventory:S.inv.map(i=>i.id),marks:S.marks,hp:Math.round(p.hp),
     wallet:S.wallet?{...S.wallet}:null,followers:(S.followers||[]).map(f=>({id:f.id,state:f.state,room:f.room})),encounters:typeof EncounterFX!=='undefined'?EncounterFX.list(ROOMS,encHost()):[],
     quests:typeof QuestFX!=='undefined'?QuestFX.summary(questHost()).map(q=>({id:q.id,state:q.state})):[],events:D?D.events.slice(-40):[],conds:D?D.conds.slice(-40):[],invuln:!!(D&&D.invuln)};},
+  // Phase 7C: a diagnostic package of the live preview (design/rules/diagnostics.md); the panel posts it to /api/diagnostic
+  exportDiagnostic(note){return typeof exportDiagnostic==='function'?exportDiagnostic(note||'Studio'):null},
   playtestStop(quiet){const P=this.pt;if(P){cond=P.origCond;evHook=P.origHook;}this.pt=null;if(S)delete S.debug;if(!quiet){this.playing=false;this.load(this.source,this.roomId,false);}return{running:false};},
   // ---- Exploration overlay (modules/world.js; Phase 6B): interaction points, what they need, mandatory vs optional.
   explore:null,   // {points:[{room,kind,id,pos,needs,sets,gives,mandatory,reward,if}], sel}
