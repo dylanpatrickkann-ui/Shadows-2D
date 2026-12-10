@@ -1,389 +1,512 @@
 {
- "format": "shadows2d.cinematic/1",
- "id": "steamworks_balcony",
- "title": "The balcony",
- "room": "steamworks_balcony",
- "portraits": false,
- "_notes": "Sheet A: enthusiastic discussion; sheet B: the vulnerable exchange (tighter framing, restrained motion). Then the rear-facing pair at the railing and a slow pullback revealing the factory. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
- "actors": {
-  "pair": {
-   "ref": "npc",
-   "npc": "evan_chuck"
-  },
-  "rear": {
-   "ref": "npc",
-   "npc": "evan_chuck_rear"
-  }
- },
- "poses": {
-  "chuck_gestures": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__chuck_gestures"
-   ]
-  },
-  "evan_listens": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__evan_listens"
-   ]
-  },
-  "chuck_explains": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__chuck_explains"
-   ]
-  },
-  "evan_responds": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__evan_responds"
-   ]
-  },
-  "hand_on_shoulder": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__hand_on_shoulder"
-   ]
-  },
-  "outward_gaze": {
-   "atlas": "pair_stw_talk_a",
-   "frames": [
-    "pair_stw_talk_a__outward_gaze"
-   ]
-  },
-  "contemplation": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__contemplation"
-   ]
-  },
-  "vulnerability": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__vulnerability"
-   ]
-  },
-  "concern": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__concern"
-   ]
-  },
-  "reassurance": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__reassurance"
-   ]
-  },
-  "strained_smile": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__strained_smile"
-   ]
-  },
-  "shared_silence": {
-   "atlas": "pair_stw_talk_b",
-   "frames": [
-    "pair_stw_talk_b__shared_silence"
-   ]
-  },
-  "rear0": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear0"
-   ]
-  },
-  "rear1": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear1"
-   ]
-  },
-  "rear2": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear2"
-   ]
-  },
-  "rear3": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear3"
-   ]
-  },
-  "rear4": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear4"
-   ]
-  },
-  "rear5": {
-   "atlas": "pair_stw_rear",
-   "frames": [
-    "pair_stw_rear__rear5"
-   ]
-  }
- },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "shot": {
-    "x": 337.32,
-    "y": 331.82,
-    "h": 70,
-    "zoom": 2
-   }
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "chuck_gestures"
-   }
-  },
-  {
-   "hold": 2.6
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "evan_listens"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "chuck_explains"
-   }
-  },
-  {
-   "hold": 2.8
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "evan_responds"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "hand_on_shoulder"
-   }
-  },
-  {
-   "hold": 2.6
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "outward_gaze"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "shot": {
-    "x": 337.32,
-    "y": 331.82,
-    "h": 60,
-    "zoom": 3,
-    "move": 2.5,
-    "ease": "smooth",
-    "wait": true
-   }
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "contemplation"
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "vulnerability"
-   }
-  },
-  {
-   "hold": 2.6
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "concern"
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "reassurance"
-   }
-  },
-  {
-   "hold": 2.8
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "strained_smile"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "shared_silence"
-   }
-  },
-  {
-   "hold": 2.6
-  },
-  {
-   "effects": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.6
-     }
+  "format": "shadows2d.cinematic/1",
+  "id": "steamworks_balcony",
+  "title": "The balcony",
+  "room": "steamworks_balcony",
+  "portraits": false,
+  "_notes": "Sheet A: enthusiastic discussion; sheet B: the vulnerable exchange (tighter framing, restrained motion). Then the rear-facing pair at the railing and a slow pullback revealing the factory. Chapter One manuscript dialogue staged with player-advanced cues; existing transition/end effects retained.",
+  "actors": {
+    "pair": {
+      "ref": "npc",
+      "npc": "evan_chuck"
+    },
+    "rear": {
+      "ref": "npc",
+      "npc": "evan_chuck_rear"
     }
-   ]
   },
-  {
-   "hold": 0.7
-  },
-  {
-   "effects": [
-    {
-     "set_flag": "stw_balcony_rear"
+  "poses": {
+    "chuck_gestures": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__chuck_gestures"
+      ]
+    },
+    "evan_listens": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__evan_listens"
+      ]
+    },
+    "chuck_explains": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__chuck_explains"
+      ]
+    },
+    "evan_responds": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__evan_responds"
+      ]
+    },
+    "hand_on_shoulder": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__hand_on_shoulder"
+      ]
+    },
+    "outward_gaze": {
+      "atlas": "pair_stw_talk_a",
+      "frames": [
+        "pair_stw_talk_a__outward_gaze"
+      ]
+    },
+    "contemplation": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__contemplation"
+      ]
+    },
+    "vulnerability": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__vulnerability"
+      ]
+    },
+    "concern": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__concern"
+      ]
+    },
+    "reassurance": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__reassurance"
+      ]
+    },
+    "strained_smile": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__strained_smile"
+      ]
+    },
+    "shared_silence": {
+      "atlas": "pair_stw_talk_b",
+      "frames": [
+        "pair_stw_talk_b__shared_silence"
+      ]
+    },
+    "rear0": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear0"
+      ]
+    },
+    "rear1": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear1"
+      ]
+    },
+    "rear2": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear2"
+      ]
+    },
+    "rear3": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear3"
+      ]
+    },
+    "rear4": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear4"
+      ]
+    },
+    "rear5": {
+      "atlas": "pair_stw_rear",
+      "frames": [
+        "pair_stw_rear__rear5"
+      ]
     }
-   ]
   },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear0"
-   }
-  },
-  {
-   "shot": {
-    "x": 337.32,
-    "y": 278.15,
-    "h": 70,
-    "zoom": 2
-   }
-  },
-  {
-   "effects": [
+  "intro": [
     {
-     "fade": {
-      "to": 0,
-      "duration": 1.0
-     }
-    }
-   ]
-  },
-  {
-   "hold": 1.6
-  },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear1"
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear2"
-   }
-  },
-  {
-   "hold": 2.2
-  },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear3"
-   }
-  },
-  {
-   "hold": 2.4
-  },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear5"
-   }
-  },
-  {
-   "hold": 1.2
-  },
-  {
-   "shot": {
-    "x": 340.0,
-    "y": 243.66,
-    "h": 300,
-    "zoom": 1,
-    "move": 9.0,
-    "ease": "smooth",
-    "wait": true
-   }
-  },
-  {
-   "pose": {
-    "actor": "rear",
-    "pose": "rear4"
-   }
-  },
-  {
-   "hold": 3.0
-  }
- ],
- "outro": [
-  {
-   "effects": [
+      "letterbox": true
+    },
     {
-     "fade": {
-      "to": 1,
-      "duration": 1.6
-     }
+      "shot": {
+        "x": 337.32,
+        "y": 331.82,
+        "h": 70,
+        "zoom": 2
+      }
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "chuck_gestures"
+      }
+    },
+    {
+      "hold": 2.6
     }
-   ]
-  },
-  {
-   "hold": 1.7
+  ],
+  "outro": [
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "shared_silence"
+      }
+    },
+    {
+      "hold": 2.6
+    },
+    {
+      "effects": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "hold": 0.7
+    },
+    {
+      "effects": [
+        {
+          "set_flag": "stw_balcony_rear"
+        }
+      ]
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear0"
+      }
+    },
+    {
+      "shot": {
+        "x": 337.32,
+        "y": 278.15,
+        "h": 70,
+        "zoom": 2
+      }
+    },
+    {
+      "effects": [
+        {
+          "fade": {
+            "to": 0,
+            "duration": 1
+          }
+        }
+      ]
+    },
+    {
+      "hold": 1.6
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear1"
+      }
+    },
+    {
+      "hold": 2.4
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear2"
+      }
+    },
+    {
+      "hold": 2.2
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear3"
+      }
+    },
+    {
+      "hold": 2.4
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear5"
+      }
+    },
+    {
+      "hold": 1.2
+    },
+    {
+      "shot": {
+        "x": 340,
+        "y": 243.66,
+        "h": 300,
+        "zoom": 1,
+        "move": 9,
+        "ease": "smooth",
+        "wait": true
+      }
+    },
+    {
+      "pose": {
+        "actor": "rear",
+        "pose": "rear4"
+      }
+    },
+    {
+      "hold": 3
+    },
+    {
+      "effects": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "hold": 1.7
+    }
+  ],
+  "end": [
+    {
+      "set_flag": "stw_balcony_seen"
+    },
+    {
+      "clear_flag": "stw_balcony_rear"
+    },
+    {
+      "end_level": "level3_arkham_park"
+    }
+  ],
+  "dialogue": "steamworks_balcony_talk",
+  "cues": {
+    "what_think": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_gestures"
+        }
+      }
+    ],
+    "big": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "hiring": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "physically": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "okay": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_listens"
+        }
+      }
+    ],
+    "fine": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "oh_no": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "outward_gaze"
+        }
+      }
+    ],
+    "emera_text": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "contemplation"
+        }
+      },
+      {
+        "shot": {
+          "x": 337.32,
+          "y": 331.82,
+          "h": 60,
+          "zoom": 3,
+          "move": 2.5,
+          "ease": "smooth",
+          "wait": true
+        }
+      },
+      {
+        "hold": 0.7
+      }
+    ],
+    "late": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "concern"
+        }
+      }
+    ],
+    "not_saying": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "vulnerability"
+        }
+      }
+    ],
+    "look": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "concern"
+        }
+      }
+    ],
+    "admission": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "vulnerability"
+        }
+      }
+    ],
+    "afternoon": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_gestures"
+        }
+      }
+    ],
+    "want": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "get_it_together": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "person": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "concern"
+        }
+      },
+      {
+        "hold": 0.7
+      }
+    ],
+    "anyone": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "vulnerability"
+        }
+      },
+      {
+        "hold": 1.1
+      }
+    ],
+    "dont": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "concern"
+        }
+      },
+      {
+        "hold": 0.9
+      }
+    ],
+    "sorry": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "vulnerability"
+        }
+      }
+    ],
+    "pamphlets": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "contemplation"
+        }
+      }
+    ],
+    "punishment": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "reassurance"
+        }
+      }
+    ],
+    "thought": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "vulnerability"
+        }
+      }
+    ],
+    "love": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "hand_on_shoulder"
+        }
+      },
+      {
+        "hold": 0.7
+      }
+    ],
+    "know": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "strained_smile"
+        }
+      },
+      {
+        "hold": 0.4
+      }
+    ]
   }
- ],
- "end": [
-  {
-   "set_flag": "stw_balcony_seen"
-  },
-  {
-   "clear_flag": "stw_balcony_rear"
-  },
-  {
-   "end_level": "level3_arkham_park"
-  }
- ]
 }

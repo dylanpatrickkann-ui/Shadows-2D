@@ -1,272 +1,387 @@
 {
- "format": "shadows2d.cinematic/1",
- "id": "steamworks_skyrail",
- "title": "Skyrail to the Steamworks",
- "room": "steamworks_train",
- "portraits": false,
- "_notes": "Evan (hungover) and Chuck (engaged) on the Skyrail. Six approved seated key poses. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
- "actors": {
-  "pair": {
-   "ref": "npc",
-   "npc": "evan_chuck_seated"
-  }
- },
- "poses": {
-  "quiet_hangover": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__quiet_hangover"
-   ]
+  "format": "shadows2d.cinematic/1",
+  "id": "steamworks_skyrail",
+  "title": "Skyrail to the Steamworks",
+  "room": "steamworks_train",
+  "portraits": false,
+  "_notes": "Evan (hungover) and Chuck (engaged) on the Skyrail. Six approved seated key poses. Chapter One manuscript dialogue staged with player-advanced cues; existing transition/end effects retained.",
+  "actors": {
+    "pair": {
+      "ref": "npc",
+      "npc": "evan_chuck_seated"
+    }
   },
-  "chuck_explains": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__chuck_explains"
-   ]
+  "poses": {
+    "quiet_hangover": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__quiet_hangover"
+      ]
+    },
+    "chuck_explains": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__chuck_explains"
+      ]
+    },
+    "evan_headache": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__evan_headache"
+      ]
+    },
+    "evan_responds": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__evan_responds"
+      ]
+    },
+    "evan_withdraws": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__evan_withdraws"
+      ]
+    },
+    "shared_silence": {
+      "atlas": "pair_evan_chuck_train",
+      "frames": [
+        "pair_evan_chuck_train__shared_silence"
+      ]
+    }
   },
-  "evan_headache": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__evan_headache"
-   ]
-  },
-  "evan_responds": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__evan_responds"
-   ]
-  },
-  "evan_withdraws": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__evan_withdraws"
-   ]
-  },
-  "shared_silence": {
-   "atlas": "pair_evan_chuck_train",
-   "frames": [
-    "pair_evan_chuck_train__shared_silence"
-   ]
-  }
- },
- "timeline": {
-  "_notes": "Phase 5 migration: the approved fixed-duration sequence as tracks (same shots, poses, holds and timings). Visual sequence only: no player input.",
-  "tracks": [
-   {
-    "id": "env",
-    "kind": "environment",
-    "clips": [
-     {
-      "id": "bars_in",
-      "at": 0,
-      "step": {
-       "letterbox": true
+  "timeline": {
+    "_notes": "Phase 5 timeline: establishing shot and push-in; player-advanced dialogue follows. Arrival effects and pullback play in outro.",
+    "tracks": [
+      {
+        "id": "env",
+        "kind": "environment",
+        "clips": [
+          {
+            "id": "bars_in",
+            "at": 0,
+            "step": {
+              "letterbox": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "camera",
+        "kind": "camera",
+        "clips": [
+          {
+            "id": "wide",
+            "at": 0,
+            "dur": 2.4,
+            "step": {
+              "shot": {
+                "x": 142,
+                "y": 190,
+                "h": 40,
+                "zoom": 2
+              }
+            }
+          },
+          {
+            "id": "push_in",
+            "at": 2.4,
+            "dur": 2.2,
+            "step": {
+              "shot": {
+                "x": 95,
+                "y": 191,
+                "h": 26,
+                "zoom": 3,
+                "move": 2.2,
+                "ease": "smooth",
+                "wait": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair",
+        "kind": "actor",
+        "clips": [
+          {
+            "id": "p_quiet",
+            "at": 0,
+            "dur": 4.6,
+            "step": {
+              "pose": {
+                "actor": "pair",
+                "pose": "quiet_hangover"
+              }
+            }
+          }
+        ]
       }
-     }
-    ]
-   },
-   {
-    "id": "camera",
-    "kind": "camera",
-    "clips": [
-     {
-      "id": "wide",
-      "at": 0,
-      "dur": 2.4,
-      "step": {
-       "shot": {
-        "x": 142,
-        "y": 190,
-        "h": 40,
-        "zoom": 2
-       }
+    ],
+    "markers": {
+      "push_in": 2.4
+    }
+  },
+  "outro": [
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "shared_silence"
       }
-     },
-     {
-      "id": "push_in",
-      "at": 2.4,
-      "dur": 2.2,
-      "step": {
-       "shot": {
-        "x": 95,
-        "y": 191,
-        "h": 26,
-        "zoom": 3,
-        "move": 2.2,
-        "ease": "smooth",
-        "wait": true
-       }
-      }
-     },
-     {
-      "id": "pull_out",
-      "at": 16.8,
-      "dur": 2.0,
-      "step": {
-       "shot": {
+    },
+    {
+      "hold": 1.6
+    },
+    {
+      "shot": {
         "x": 142,
         "y": 190,
         "h": 40,
         "zoom": 2,
-        "move": 2.0,
+        "move": 2,
         "wait": true
-       }
       }
-     }
-    ]
-   },
-   {
-    "id": "pair",
-    "kind": "actor",
-    "clips": [
-     {
-      "id": "p_quiet",
-      "at": 0,
-      "dur": 5.8,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "quiet_hangover"
-       }
-      }
-     },
-     {
-      "id": "p_explains",
-      "at": 5.8,
-      "dur": 2.6,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "chuck_explains"
-       }
-      }
-     },
-     {
-      "id": "p_headache",
-      "at": 8.4,
-      "dur": 2.2,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "evan_headache"
-       }
-      }
-     },
-     {
-      "id": "p_responds",
-      "at": 10.6,
-      "dur": 2.4,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "evan_responds"
-       }
-      }
-     },
-     {
-      "id": "p_withdraws",
-      "at": 13.0,
-      "dur": 2.2,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "evan_withdraws"
-       }
-      }
-     },
-     {
-      "id": "p_silence",
-      "at": 15.2,
-      "dur": 8.0,
-      "step": {
-       "pose": {
-        "actor": "pair",
-        "pose": "shared_silence"
-       }
-      }
-     }
-    ]
-   },
-   {
-    "id": "world",
-    "kind": "gameplay",
-    "clips": [
-     {
-      "id": "train_slows",
-      "at": 18.8,
-      "dur": 3.0,
-      "step": {
-       "effects": [
+    },
+    {
+      "effects": [
         {
-         "background_speed": {
-          "target": 0,
-          "duration": 3.0
-         }
+          "background_speed": {
+            "target": 0,
+            "duration": 3
+          }
         }
-       ]
-      }
-     },
-     {
-      "id": "door_opens",
-      "at": 21.8,
-      "step": {
-       "effects": [
+      ]
+    },
+    {
+      "hold": 3
+    },
+    {
+      "effects": [
         {
-         "prop_anim": {
-          "id": "carriage_door",
-          "anim": "open"
-         }
+          "prop_anim": {
+            "id": "carriage_door",
+            "anim": "open"
+          }
         }
-       ]
-      }
-     },
-     {
-      "id": "tail",
-      "at": 21.8,
-      "step": {
-       "hold": 1.4
-      }
-     }
-    ]
-   }
-  ],
-  "markers": {
-   "push_in": 2.4,
-   "arrival": 18.8
-  }
- },
- "outro": [],
- "end": [
-  {
-   "set_flag": "stw_skyrail_seen"
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.9
-     }
+      ]
     },
     {
-     "wait": 0.9
-    },
-    {
-     "go": {
-      "room": "steamworks_station",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 1.0
-     }
-    },
-    {
-     "wait": 0.25
+      "hold": 1.4
     }
-   ]
+  ],
+  "end": [
+    {
+      "set_flag": "stw_skyrail_seen"
+    },
+    {
+      "script": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 0.9
+          }
+        },
+        {
+          "wait": 0.9
+        },
+        {
+          "go": {
+            "room": "steamworks_station",
+            "spawn": "start"
+          }
+        },
+        {
+          "fade": {
+            "to": 0,
+            "duration": 1
+          }
+        },
+        {
+          "wait": 0.25
+        }
+      ]
+    }
+  ],
+  "dialogue": "steamworks_skyrail_talk",
+  "cues": {
+    "partner": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "just_us": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "ortega_question": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "ortega": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "ortega_followup": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "daughter": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "good": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_withdraws"
+        }
+      }
+    ],
+    "emera_thought": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_withdraws"
+        }
+      }
+    ],
+    "lovely": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_headache"
+        }
+      },
+      {
+        "hold": 0.6
+      }
+    ],
+    "why": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "future": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "support": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_withdraws"
+        }
+      }
+    ],
+    "pride": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "a_future": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "wanted": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "again": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "something": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "hpd": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_responds"
+        }
+      }
+    ],
+    "wrong": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "apology": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_withdraws"
+        }
+      }
+    ],
+    "hangover": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "chuck_explains"
+        }
+      }
+    ],
+    "not_me": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "evan_withdraws"
+        }
+      }
+    ]
   }
- ]
 }

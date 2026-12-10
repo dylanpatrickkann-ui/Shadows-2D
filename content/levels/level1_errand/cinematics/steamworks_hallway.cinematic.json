@@ -1,113 +1,124 @@
 {
- "format": "shadows2d.cinematic/1",
- "id": "steamworks_hallway",
- "title": "Observation hallway",
- "room": "steamworks_hallway",
- "portraits": false,
- "_notes": "Lateral tracking shot across the ultrawide hallway (source 3:1 kept whole; the camera crops it). Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
- "actors": {
-  "pair": {
-   "ref": "npc",
-   "npc": "evan_chuck"
-  }
- },
- "poses": {
-  "walk": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk0",
-    "pair_stw_walk__walk1",
-    "pair_stw_walk__walk2",
-    "pair_stw_walk__walk3",
-    "pair_stw_walk__walk4",
-    "pair_stw_walk__walk5"
-   ],
-   "fps": 5
-  },
-  "stand": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk0"
-   ]
-  }
- },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "walk"
-   }
-  },
-  {
-   "shot": {
-    "x": 232.04,
-    "y": 294.19,
-    "h": 110,
-    "zoom": 1
-   }
-  },
-  {
-   "shot": {
-    "x": 662.98,
-    "y": 294.19,
-    "h": 110,
-    "zoom": 1,
-    "move": 13.0
-   }
-  },
-  {
-   "move": {
-    "actor": "pair",
-    "x": 646.41,
-    "y": 294.19,
-    "t": 13.0
-   }
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "stand"
-   }
-  },
-  {
-   "hold": 1.2
-  }
- ],
- "outro": [],
- "end": [
-  {
-   "set_flag": "stw_hallway_seen"
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 1.2
-     }
-    },
-    {
-     "wait": 1.2
-    },
-    {
-     "go": {
-      "room": "steamworks_balcony",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 1.0
-     }
-    },
-    {
-     "wait": 0.25
+  "format": "shadows2d.cinematic/1",
+  "id": "steamworks_hallway",
+  "title": "Observation hallway",
+  "room": "steamworks_hallway",
+  "portraits": false,
+  "_notes": "Lateral tracking shot across the ultrawide hallway (source 3:1 kept whole; the camera crops it). Chapter One manuscript dialogue staged with player-advanced cues; existing transition/end effects retained.",
+  "actors": {
+    "pair": {
+      "ref": "npc",
+      "npc": "evan_chuck"
     }
-   ]
+  },
+  "poses": {
+    "walk": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk0",
+        "pair_stw_walk__walk1",
+        "pair_stw_walk__walk2",
+        "pair_stw_walk__walk3",
+        "pair_stw_walk__walk4",
+        "pair_stw_walk__walk5"
+      ],
+      "fps": 5
+    },
+    "stand": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk0"
+      ]
+    }
+  },
+  "intro": [
+    {
+      "letterbox": true
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "walk"
+      }
+    },
+    {
+      "shot": {
+        "x": 232.04,
+        "y": 294.19,
+        "h": 110,
+        "zoom": 1
+      }
+    },
+    {
+      "shot": {
+        "x": 662.98,
+        "y": 294.19,
+        "h": 110,
+        "zoom": 1,
+        "move": 13
+      }
+    },
+    {
+      "move": {
+        "actor": "pair",
+        "x": 646.41,
+        "y": 294.19,
+        "t": 13
+      }
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "stand"
+      }
+    },
+    {
+      "hold": 1.2
+    }
+  ],
+  "outro": [],
+  "end": [
+    {
+      "set_flag": "stw_hallway_seen"
+    },
+    {
+      "script": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 1.2
+          }
+        },
+        {
+          "wait": 1.2
+        },
+        {
+          "go": {
+            "room": "steamworks_balcony",
+            "spawn": "start"
+          }
+        },
+        {
+          "fade": {
+            "to": 0,
+            "duration": 1
+          }
+        },
+        {
+          "wait": 0.25
+        }
+      ]
+    }
+  ],
+  "dialogue": "steamworks_hallway_talk",
+  "cues": {
+    "engineers": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      }
+    ]
   }
- ]
 }

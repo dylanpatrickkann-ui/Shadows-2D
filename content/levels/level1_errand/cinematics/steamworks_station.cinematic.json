@@ -1,84 +1,103 @@
 {
- "format": "shadows2d.cinematic/1",
- "id": "steamworks_station",
- "title": "Steamworks station",
- "room": "steamworks_station",
- "portraits": false,
- "_notes": "Wide establishing shot: reliefs and flag; the pair crosses from the platform to the turnstiles. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
- "actors": {
-  "pair": {
-   "ref": "npc",
-   "npc": "evan_chuck"
-  }
- },
- "poses": {
-  "walk": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk0",
-    "pair_stw_walk__walk1",
-    "pair_stw_walk__walk2",
-    "pair_stw_walk__walk3",
-    "pair_stw_walk__walk4",
-    "pair_stw_walk__walk5"
-   ],
-   "fps": 5
-  },
-  "stand": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk2"
-   ]
-  }
- },
- "template": "approach_and_hold",
- "params": {
-  "actor": "pair",
-  "walk_pose": "walk",
-  "stand_pose": "stand",
-  "face": "left",
-  "shot_x": 320,
-  "shot_y": 300,
-  "shot_h": 120,
-  "zoom": 1,
-  "to_x": 330,
-  "to_y": 326,
-  "t": 9.0,
-  "hold": 0.8
- },
- "outro": [],
- "end": [
-  {
-   "set_flag": "stw_station_seen"
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.9
-     }
-    },
-    {
-     "wait": 0.9
-    },
-    {
-     "go": {
-      "room": "steamworks_entrance",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 1.0
-     }
-    },
-    {
-     "wait": 0.25
+  "format": "shadows2d.cinematic/1",
+  "id": "steamworks_station",
+  "title": "Steamworks station",
+  "room": "steamworks_station",
+  "portraits": false,
+  "_notes": "Wide establishing shot: reliefs and flag; the pair crosses from the platform to the turnstiles. Chapter One manuscript dialogue staged with player-advanced cues; existing transition/end effects retained.",
+  "actors": {
+    "pair": {
+      "ref": "npc",
+      "npc": "evan_chuck"
     }
-   ]
+  },
+  "poses": {
+    "walk": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk0",
+        "pair_stw_walk__walk1",
+        "pair_stw_walk__walk2",
+        "pair_stw_walk__walk3",
+        "pair_stw_walk__walk4",
+        "pair_stw_walk__walk5"
+      ],
+      "fps": 5
+    },
+    "stand": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk2"
+      ]
+    }
+  },
+  "template": "approach_and_hold",
+  "params": {
+    "actor": "pair",
+    "walk_pose": "walk",
+    "stand_pose": "stand",
+    "face": "left",
+    "shot_x": 320,
+    "shot_y": 300,
+    "shot_h": 120,
+    "zoom": 1,
+    "to_x": 330,
+    "to_y": 326,
+    "t": 9,
+    "hold": 0.8
+  },
+  "outro": [],
+  "end": [
+    {
+      "set_flag": "stw_station_seen"
+    },
+    {
+      "script": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 0.9
+          }
+        },
+        {
+          "wait": 0.9
+        },
+        {
+          "go": {
+            "room": "steamworks_entrance",
+            "spawn": "start"
+          }
+        },
+        {
+          "fade": {
+            "to": 0,
+            "duration": 1
+          }
+        },
+        {
+          "wait": 0.25
+        }
+      ]
+    }
+  ],
+  "_template_note": "Phase 5 migration: the approved intro is the approach_and_hold template with these parameters (identical steps); end effects stay here.",
+  "dialogue": "steamworks_station_talk",
+  "cues": {
+    "flag": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      }
+    ],
+    "plates": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      }
+    ]
   }
- ],
- "_template_note": "Phase 5 migration: the approved intro is the approach_and_hold template with these parameters (identical steps); end effects stay here."
 }

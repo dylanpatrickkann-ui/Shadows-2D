@@ -1,129 +1,163 @@
 {
- "format": "shadows2d.cinematic/1",
- "id": "steamworks_entrance",
- "title": "Steamworks entrance",
- "room": "steamworks_entrance",
- "portraits": false,
- "_notes": "Paired walk to the gate, then a slow push in on the industrial hall. Timed key poses: no authored dialogue exists for this scene yet. Add \"dialogue\" + \"cues\" (design/rules/cinematics.md) to stage the conversation on these poses.",
- "actors": {
-  "pair": {
-   "ref": "npc",
-   "npc": "evan_chuck"
-  }
- },
- "poses": {
-  "walk": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk0",
-    "pair_stw_walk__walk1",
-    "pair_stw_walk__walk2",
-    "pair_stw_walk__walk3",
-    "pair_stw_walk__walk4",
-    "pair_stw_walk__walk5"
-   ],
-   "fps": 5
-  },
-  "stand": {
-   "atlas": "pair_stw_walk",
-   "frames": [
-    "pair_stw_walk__walk2"
-   ]
-  }
- },
- "intro": [
-  {
-   "letterbox": true
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "walk"
-   }
-  },
-  {
-   "shot": {
-    "x": 320,
-    "y": 300,
-    "h": 120,
-    "zoom": 1
-   }
-  },
-  {
-   "move": {
-    "actor": "pair",
-    "x": 390,
-    "y": 330,
-    "t": 5.0
-   }
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "stand"
-   }
-  },
-  {
-   "shot": {
-    "x": 460,
-    "y": 300,
-    "h": 120,
-    "zoom": 2,
-    "move": 3.5,
-    "ease": "smooth",
-    "wait": true
-   }
-  },
-  {
-   "hold": 1.5
-  },
-  {
-   "pose": {
-    "actor": "pair",
-    "pose": "walk"
-   }
-  },
-  {
-   "move": {
-    "actor": "pair",
-    "x": 470,
-    "y": 300,
-    "t": 2.4
-   }
-  }
- ],
- "outro": [],
- "end": [
-  {
-   "set_flag": "stw_entrance_seen"
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.9
-     }
-    },
-    {
-     "wait": 0.9
-    },
-    {
-     "go": {
-      "room": "steamworks_hallway",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 1.0
-     }
-    },
-    {
-     "wait": 0.25
+  "format": "shadows2d.cinematic/1",
+  "id": "steamworks_entrance",
+  "title": "Steamworks entrance",
+  "room": "steamworks_entrance",
+  "portraits": false,
+  "_notes": "Paired walk to the gate, then a slow push in on the industrial hall. Chapter One manuscript dialogue staged with player-advanced cues; existing transition/end effects retained.",
+  "actors": {
+    "pair": {
+      "ref": "npc",
+      "npc": "evan_chuck"
     }
-   ]
+  },
+  "poses": {
+    "walk": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk0",
+        "pair_stw_walk__walk1",
+        "pair_stw_walk__walk2",
+        "pair_stw_walk__walk3",
+        "pair_stw_walk__walk4",
+        "pair_stw_walk__walk5"
+      ],
+      "fps": 5
+    },
+    "stand": {
+      "atlas": "pair_stw_walk",
+      "frames": [
+        "pair_stw_walk__walk2"
+      ]
+    }
+  },
+  "intro": [
+    {
+      "letterbox": true
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "walk"
+      }
+    },
+    {
+      "shot": {
+        "x": 320,
+        "y": 300,
+        "h": 120,
+        "zoom": 1
+      }
+    },
+    {
+      "move": {
+        "actor": "pair",
+        "x": 390,
+        "y": 330,
+        "t": 5
+      }
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "stand"
+      }
+    }
+  ],
+  "outro": [
+    {
+      "hold": 1.4
+    },
+    {
+      "shot": {
+        "x": 460,
+        "y": 300,
+        "h": 120,
+        "zoom": 2,
+        "move": 3.5,
+        "ease": "smooth",
+        "wait": true
+      }
+    },
+    {
+      "hold": 1.5
+    },
+    {
+      "pose": {
+        "actor": "pair",
+        "pose": "walk"
+      }
+    },
+    {
+      "move": {
+        "actor": "pair",
+        "x": 470,
+        "y": 300,
+        "t": 2.4
+      }
+    }
+  ],
+  "end": [
+    {
+      "set_flag": "stw_entrance_seen"
+    },
+    {
+      "script": [
+        {
+          "fade": {
+            "to": 1,
+            "duration": 0.9
+          }
+        },
+        {
+          "wait": 0.9
+        },
+        {
+          "go": {
+            "room": "steamworks_hallway",
+            "spawn": "start"
+          }
+        },
+        {
+          "fade": {
+            "to": 0,
+            "duration": 1
+          }
+        },
+        {
+          "wait": 0.25
+        }
+      ]
+    }
+  ],
+  "dialogue": "steamworks_entrance_talk",
+  "cues": {
+    "rifle": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      }
+    ],
+    "soldier": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      }
+    ],
+    "mom": [
+      {
+        "pose": {
+          "actor": "pair",
+          "pose": "stand"
+        }
+      },
+      {
+        "hold": 0.5
+      }
+    ]
   }
- ]
 }
