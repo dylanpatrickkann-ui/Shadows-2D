@@ -172,11 +172,14 @@ def targets(root=None):
                     ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json",
                      "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/questfx.py", "tools/worldfx.py", "tools/world_templates.json", "tools/runtimefx.py"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
+    T.append(Target("atlas_trim", "check", ["art/atlases/prototype/*.png", "art/atlases/prototype/*.webp", "art/atlases/prototype/atlas_meta.json"],
+                    ["tools/atlas_trim.py"], ["art/atlases/prototype/atlas_trim.json"], cmd=[sys.executable, "tools/atlas_trim.py"],
+                    after=art_targets, note="Phase 7B per-frame alpha bounds for the opt-in frame trim (generated)"))
     T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",
                                           "@engine_assets"],
                     ["tools/build_prototype.py", "tools/proto_map.py", "tools/extract_prototype.py", "tools/cinefx.py"],
                     ["engine/prototype/index.html", "build/prototype_assets.json"], cmd=[sys.executable, "tools/build_prototype.py", "--report"],
-                    after=art_targets + ["validate"], note="playable page (code + injected masters; artwork stays external)"))
+                    after=art_targets + ["validate", "atlas_trim"], note="playable page (code + injected masters; artwork stays external)"))
     T.append(Target("ai_context", "context", ["content/**", "content/*", "art/**", "engine/prototype/index.code.html", "TRACKER.csv",
                                               "manifest.json", "START_HERE.md", "design/rules/content-format.md", "design/rules/cinematics.md",
                                               "design/infrastructure/*", "design/handoffs/*", "tools/ai_context_config.json",

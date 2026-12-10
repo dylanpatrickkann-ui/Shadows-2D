@@ -875,6 +875,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(charfx_library())
             if path == '/api/charfx/coverage':
                 return self.send(charfx_coverage())
+            if path == '/api/perf':           # Phase 7B: committed baseline, budgets and the latest local budget check
+                def _j(rel):
+                    f = ROOT / rel
+                    return json.loads(f.read_text()) if f.is_file() else None
+                bc = _j('build/reports/perf/budget_check.json') or {}
+                base = _j('design/infrastructure/perf_baseline.json') or {}
+                return self.send({'budgets': _j('design/infrastructure/perf_budgets.json'), 'warnings': bc.get('warnings', []),
+                                  'profiles': {k: v.get('summary') for k, v in (base.get('profiles') or {}).items()}})
             if path == '/api/dlg/list':
                 return self.send(dlg_list())
             if path == '/api/dlg/get':

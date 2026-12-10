@@ -1,0 +1,30 @@
+{
+ "format": "shadows2d.continuation/1",
+ "task_id": "phase7b",
+ "title": "Phase 7B: performance and resource management",
+ "status": "complete",
+ "source_revision": {"base": "c35a4b3", "branch": "phase7b-performance"},
+ "stages_completed": ["audit", "asset_profiler", "runtime_profiler", "level_sheets", "holds", "bounded_cache", "policy", "atlas_audit", "frame_trim_opt_in", "budgets", "docs", "tracker"],
+ "changed_files": ["engine/prototype/index.code.html", "tools/perf_profile.py", "tools/perf_checks.py", "tools/atlas_audit.py", "tools/atlas_trim.py",
+  "art/atlases/prototype/atlas_trim.json", "design/infrastructure/perf_budgets.json", "design/infrastructure/perf_baseline.json",
+  "tests/perf/profile_run.js", "tests/perf/am_policy.js", "tests/perf/trim_identity.js", "tests/perf/test_phase7b.py", "design/rules/asset-loading.md"],
+ "design_decisions": [
+  "Instrument AM, never a second loader; estimated decoded is labelled as an estimate, RSS as measured",
+  "Story NPC atlases became level sheets (loaded by the levels whose content names their actors; late-load safety net)",
+  "Cached hero outfits are evicted over budget only when their character is not in the party",
+  "Frame trim is opt-in (A10): not bit-identical at every smoothed fractional scale"
+ ],
+ "blockers": [],
+ "tests_run": [
+  {"command": "python tests/perf/test_phase7b.py", "result": "36/36"},
+  {"command": "python tests/regression/harness.py run", "result": "0 unexpected differences; asset loading 20/20"},
+  {"command": "./shadows profile campaign --frames 60", "result": "peak est. decoded 744.9 MB (was 970.9)"}
+ ],
+ "failing_tests": [{"test": "two Level 3 regression probes", "why": "pre-existing, author decision A5"}],
+ "unverified_assumptions": ["Budgets are relative to one headless 2-CPU machine without a GPU", "Real hardware GPU memory is not measured"],
+ "next_step": "Phase 7C: engine symbol index (tools/symbols.py) from the existing build sources; start from ./shadows task context --type infrastructure --id symbols",
+ "source_locations": ["engine/prototype/index.code.html: AM (profileRows, hold, evict, policy), LEVEL_SHEETS/levelSheet/sheetsFor, drawImage trim mapping, TRIM_FULL"],
+ "commands": ["./shadows profile campaign", "./shadows profile check", "./shadows profile atlases", "python tests/perf/test_phase7b.py"],
+ "acceptance": ["9-13 of the Phase 7 brief: design/infrastructure/phase7b_report.md"],
+ "open_decisions": ["A10"]
+}

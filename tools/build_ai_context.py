@@ -1088,6 +1088,17 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                                          "handoffs": hs,
                                          "open_engineering": [{"id": i["id"], "phase": i.get("phase"), "status": i["status"], "what": i.get("what")}
                                                               for i in (tk or {}).get("items", []) if i.get("status") not in ("done", "implemented", "integrated", "tested", "verified")]})
+    # ---- Phase 7B/7C: performance baseline + budgets (committed summaries) and continuation manifests
+    if "design/infrastructure/perf_baseline.json" in files or "design/infrastructure/perf_budgets.json" in files:
+        T["registry/performance.json"] = dumps({"format": "shadows2d.ai_performance/1",
+                                               "_notes": "Measured profile summaries (tools/perf_profile.py; estimated decoded = the asset manager's count, "
+                                                         "not GPU memory) and the development budgets (warnings). Re-measure with ./shadows profile campaign.",
+                                               "baseline": jload("design/infrastructure/perf_baseline.json") if "design/infrastructure/perf_baseline.json" in files else None,
+                                               "budgets": jload("design/infrastructure/perf_budgets.json") if "design/infrastructure/perf_budgets.json" in files else None})
+    T["registry/continuations.json"] = dumps({"format": "shadows2d.ai_continuations/1",
+                                             "continuations": [{"task_id": (jload(f) or {}).get("task_id"), "status": (jload(f) or {}).get("status"), "file": f,
+                                                                "next_step": (jload(f) or {}).get("next_step")} for f in sorted(files)
+                                                               if f.startswith("design/handoffs/") and f.endswith(".continuation.json")]})
 
     # ---- previews (incremental)
     man_path = out / "manifest.json"

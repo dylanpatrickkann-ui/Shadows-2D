@@ -83,7 +83,22 @@ def _quests(value):
     return {k: v for k, v in value.items() if v.get("status", "implemented") == "implemented"}
 
 
-TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS"), "QUESTS": _quests}
+def _trim(value):
+    """Phase 7B frame trim: keep only entries whose atlas file still has the hash they were computed from."""
+    import hashlib
+    keep, stale = {}, []
+    for k, v in (value.get("atlases") or {}).items():
+        f = ROOT / k
+        if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() == v.get("sha256"):
+            keep[k] = {"c": v["cell"], "f": v["frames"]}
+        else:
+            stale.append(k)
+    if stale:
+        print(f"  warn: atlas_trim.json is stale for {len(stale)} atlas(es) (run python tools/atlas_trim.py); they draw untrimmed")
+    return {"pad": value.get("pad_logical"), "atlases": keep}
+
+
+TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS"), "QUESTS": _quests, "TRIM": _trim}
 
 
 INCLUDE_RE = re.compile(r"/\*@include ([\w./-]+)\*/")

@@ -143,23 +143,24 @@ class Engine:
         for k, f in re.findall(r"if\(META\.(\w+)\)SPR\.\1=loadAtlas\(META\.\1,'@asset:([^']+)'\)", c):
             if k in M:
                 out['SPR:' + k] = {'file': f, 'meta': M[k]}
-        nsh = _need(re.search(r"const NSH=\{(\w+):loadAtlas\(META\.(\w+),'@asset:([^']+)'\)\}", c), 'NSH')
+        nsh = _need(re.search(r"const NSH=\{(\w+):loadAtlas\(META\.(\w+),'@asset:([^']+)'(?:,levelSheet\([^;]*?\),null,'level')?\)\}", c), 'NSH')
         out['NSH:' + nsh.group(1)] = {'file': nsh.group(3), 'meta': M[nsh.group(2)]}
-        for k, f in re.findall(r"if\(META\.(\w+)\)NSH\.\1=loadAtlas\(META\.\1,'@asset:([^']+)'\)", c):
+        for k, f in re.findall(r"if\(META\.(\w+)\)NSH\.\1=loadAtlas\(META\.\1,'@asset:([^']+)'(?:,levelSheet\([^;]*?\),null,'level')?\)", c):
             if k in M:
                 out['NSH:' + k] = {'file': f, 'meta': M[k]}
-        for k, f in re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,SS=loadAtlas\(A,'@asset:([^']+)'\);for\(const c in A\.chars\)", c):
+        for k, f in re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,SS=loadAtlas\(A,'@asset:([^']+)'(?:,levelSheet\([^;]*?\),null,'level')?\);for\(const c in A\.chars\)", c):
             if k not in M:
                 continue
             A = M[k]
             for ch, spec in A['chars'].items():
                 self.META[ch] = dict(spec, cell=A['cell'], ax=A['ax'], ay=A['ay'])
                 out['NSH:' + ch] = {'file': f, 'meta': A}
+        # (Phase 7B level sheets add levelSheet(...) / scope arguments: the regexes accept both forms.)
         # Same cast format loaded with loadSharedAtlas(A, base, illustrated) (level5_cast, hospital_escape_cast): the
         # engine cuts the frames named in A.illustrated.names from the second atlas and everything else from the base.
         # Ambient actors (commuters, staff, ...) use base frames only; actors with illustrated frames (Evan's scene
         # actors) are not mirrored here, as before, rather than drawn from the wrong sheet.
-        for k, f in re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,SS=loadSharedAtlas\(A,'@asset:([^']+)','@asset:[^']+'\);for\(const c in A\.chars\)", c):
+        for k, f in re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,SS=loadSharedAtlas\(A,'@asset:([^']+)','@asset:[^']+'\);for\(const c in A\.chars\)", c) + re.findall(r"if\(META\.(\w+)\)\{const A=META\.\1,src=\['@asset:([^']+)','@asset:[^']+'\];[^\n]*\n\s*const SS=loadSharedAtlas\(A,src\[0\],src\[1\][^;]*?\);for\(const c in A\.chars\)", c):
             if k not in M:
                 continue
             A = M[k]

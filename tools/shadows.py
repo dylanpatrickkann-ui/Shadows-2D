@@ -29,6 +29,7 @@
     quest check|report|graph|journal|types      quest validation, graphs, journal preview, objective types (tools/questfx.py)
     world check|catalog|explore|template        encounters, interactions, exploration points, quest/encounter templates (tools/worldfx.py)
     campaign check|progress|simulate|graph|report|overview   campaign model, production status, continuity, progression tests (tools/campaignfx.py)
+    profile assets|level ID|campaign|compare A B|atlases|trim|check|structure   performance profiler, atlas audit, budgets (Phase 7B)
     task context --type T --id ID [--json] | types | measure   deterministic AI task briefing (tools/task_router.py)
     narrative context KIND ID | patch FILE [--apply] | handoff KIND ID   AI context packages, structured patches (tools/narrative_context.py)
 
@@ -149,6 +150,7 @@ SUITES = [  # name, command, quick?
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
     ("campaign, progression, AI router", [PY, "tests/campaign/test_campaign.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
     ("phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)", ["node", "tests/phase7/shared_modules_node.cjs"], True),
+    ("phase 7B units (budgets, atlas audit, trim bounds, profiler aggregation)", [PY, "tests/perf/test_phase7b.py", "--quick"], True),
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
@@ -162,6 +164,7 @@ SUITES = [  # name, command, quick?
     ("campaign progression search (all levels)", [PY, "tools/campaignfx.py", "simulate"], False),
     ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
     ("Phase 7A runtime integration (abilities, journal, followers, escort, wallets, encounters)", [PY, "tests/integration/test_phase7a.py"], False),
+    ("Phase 7B performance (trim identity, asset lifetime policy, budgets, audit)", [PY, "tests/perf/test_phase7b.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
@@ -243,6 +246,17 @@ def cmd_world(a):
 
 def cmd_campaign(a):
     return passthrough([PY, "tools/campaignfx.py", a.action] + a.args + (["--json"] if JSON and a.action in ("check", "simulate", "progress", "graph") else []))
+
+
+def cmd_profile(a):
+    """Phase 7B: asset / runtime profiler (tools/perf_profile.py), atlas audit, trim bounds, budgets."""
+    if a.action in ("check", "structure"):
+        return passthrough([PY, "tools/perf_checks.py", a.action] + a.args)
+    if a.action == "atlases":
+        return passthrough([PY, "tools/atlas_audit.py"] + a.args + (["--json"] if JSON else []))
+    if a.action == "trim":
+        return passthrough([PY, "tools/atlas_trim.py"] + a.args)
+    return passthrough([PY, "tools/perf_profile.py", a.action] + a.args + (["--json"] if JSON else []))
 
 
 def cmd_task(a):
@@ -350,6 +364,8 @@ def main(argv=None):
     wp.add_argument("action", choices=["check", "catalog", "explore", "template"]); wp.add_argument("args", nargs=argparse.REMAINDER)
     cp = sub.add_parser("campaign", help="campaign model, status, continuity, progression tests (tools/campaignfx.py)")
     cp.add_argument("action", choices=["check", "progress", "simulate", "graph", "report", "overview"]); cp.add_argument("args", nargs=argparse.REMAINDER)
+    pf = sub.add_parser("profile", help="asset / runtime profiler, atlas audit, frame-trim bounds, budgets (tools/perf_profile.py)")
+    pf.add_argument("action", choices=["assets", "level", "campaign", "compare", "baseline", "atlases", "trim", "check", "structure"]); pf.add_argument("args", nargs=argparse.REMAINDER)
     tk = sub.add_parser("task", help="deterministic AI task briefing (tools/task_router.py)")
     tk.add_argument("action", choices=["context", "types", "measure"]); tk.add_argument("args", nargs=argparse.REMAINDER)
     nr = sub.add_parser("narrative", help="AI context packages, structured patches, handoffs (tools/narrative_context.py)")
@@ -359,7 +375,7 @@ def main(argv=None):
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "profile": cmd_profile, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:

@@ -40,6 +40,7 @@ Scopes:
 | Scope | What | Loaded | Released |
 |---|---|---|---|
 | `shared` | Hero and main-character atlases, NPC sheet, portraits, drone, haven_props, the older kits (im 0–11) | At boot, in the background while the menu shows | Never (cached) |
+| `level` (level sheets, Phase 7B) | Story NPC sheets owned by levels (see "Level sheets") | With the levels and rooms that name their actors | With the level |
 | `cached` | Hero outfit and scene sheets (`LAZY_SHEETS`) | On the level or appearance rule that asks for them | Never (main characters) |
 | `level` | Cast sheets (`LAZY_CASTS`), the new kits (im 12+: Haven street, Skyrail, Steamworks), painted plates and composites | When a room needs them, or for the whole level through a cast's `lazy_levels` | On a level change, or least-recently-used when decoded memory passes `AM.budget` (256 MB) |
 
@@ -87,6 +88,53 @@ memory. The decoded source image is dropped after cutting.
   harness, screenshot and preview tools all use it.
 - `tests/regression/asset_loading.js` runs unpinned and checks lazy loading, prefetch, release, budget eviction,
   diagnostics and the full Skyrail + Steamworks chain.
+
+## Phase 7B: profiling, ownership and lifetime (2026-12-10)
+
+**Profiler.** `./shadows profile assets | level <id> | campaign | compare A B | baseline P --out L` (`tools/perf_profile.py`)
+runs the real page unpinned in headless Chrome, cold (HTTP cache disabled) then warm, and writes
+`build/reports/perf/<name>.{json,md}`. Per asset (`AM.profileRows()`): id, source, scope, category, dimensions, encoded
+bytes, estimated decoded bytes, load and decode ms, loads (re-fetches), hits, misses, releases, errors, owners
+(level/room that requested it), holds, need/want, residency and last use. Per frame: update and render CPU ms by state
+(explore, dialogue, cinematic, script, encounter, loading). Transitions: time the loading gate stays closed. Memory:
+**estimated decoded** (the manager's count, never a GPU measurement), JS heap (`performance.memory`) and the measured RSS
+of the whole Chrome process tree (includes GPU/renderer processes; not attributable to textures). Counters are always on
+and cheap; the event log (600 entries) only while `AM.profile(true)`.
+
+**Level sheets.** Story NPC atlases that used to be `shared` (decoded at boot, never released) are `level` scope:
+Darcy, Chuck, Chuck/Evan diner, the Level 5 cast (+ illustrated Evan), the hospital escape cast (+ illustrated Evan),
+the dockworkers, and the illustrated replacements of Alex (study, hospital), Xeras and Sadem (`LEVEL_SHEETS`). A sheet
+loads for every level whose rooms or room cinematics name one of its actors (or seat Chuck in a booth), for any room
+that names one, and is released with the level. Safety net: a frame read before its sheet was requested loads it at once
+and is reported as late (`AM.late`, console warning), like a late kit frame. The regression and profile runs report none.
+
+**Ownership holds.** `AM.hold(owner, keys)` / `AM.unhold(owner)`: held assets are never released (stats.protected). A
+running cinematic holds its room's needs (`cine:<id>`), so hand-offs between rooms cannot unload art under it.
+
+**Bounded cache.** `cached` sheets (hero outfits) stay unless decoded memory passes `AM.budget`; then, after level
+assets, cached sheets whose owner character is not in the story party go least-recently-used first. A party member's
+sheet is never evicted; `ensureSheet` loads a released sheet again. An eviction pass also runs when a finished load
+pushes memory over budget (not only on room entry). Shared assets are never evicted.
+
+**Policy** (`AM.policy`, all run-time configurable): `prefetch_depth` (2 rooms), `evict_cached` (true), `prefetch_cap_mb`
+(null = no cap: speculative prefetch is skipped beyond this estimated decode), `trim_frames` (false, below). Fetch
+concurrency stays `AM.maxActive` (6); decodes are async per image.
+
+**Frame trim (opt-in, author decision A10).** `tools/atlas_trim.py` writes `art/atlases/prototype/atlas_trim.json`
+(generated; each atlas's sha256; stale entries are dropped by the build): per frame, the alpha bounds padded by 2
+logical px and aligned to the atlas density. With `?trim=1` (or `window.S2D_TRIM=1`) loadAtlas cuts only those bounds;
+the frame keeps its full cell size (`fw`, `fh`) and offset (`ox`, `oy`), and a global `drawImage` mapping draws it where
+the full cell would draw. Nearest-neighbour at fractional scales, smoothed upscales and rotations draw the reconstructed
+full cell (bounded LRU of 96). Measured: peak estimated decoded 745 → 290 MB on the campaign run. Not bit-identical for
+every smoothed scale (Chrome's sampling depends on the texture size: up to 20/255 on edge pixels at some fractional
+scales; identical at the engine's 1:1 paths and in the regression suite), so it is off by default
+(`tests/perf/trim_identity.js` proves default draws identical to the pre-7B cut).
+
+**Budgets.** `design/infrastructure/perf_budgets.json` (from the measured baseline, warnings only) and structural checks
+(textures over 4096 px, big shared atlases, duplicate textures, stale trim bounds): `./shadows profile check` /
+`structure`. The development report, the AI context (`registry/performance.json` from the committed
+`design/infrastructure/perf_baseline.json`) and the Studio (`/api/perf`) show them. Atlas audit: `./shadows profile atlases`
+(`tools/atlas_audit.py`, read-only recommendations).
 
 ## Adding artwork
 

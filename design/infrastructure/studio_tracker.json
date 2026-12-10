@@ -1245,6 +1245,101 @@
     "tests/integration/test_phase7a.py",
     "tests/phase7/shared_modules_node.cjs"
    ]
+  },
+  {
+   "id": "asset_profiler",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "Asset profiler: AM per-asset counters (load/decode ms, hits, misses, loads, releases, owners, residency), bounded event log, profileRows; ./shadows profile assets|level|campaign|compare|baseline (cold and warm, CDP fetch accounting, measured browser RSS vs estimated decoded)",
+   "where": [
+    "engine/prototype/index.code.html (AM)",
+    "tools/perf_profile.py",
+    "tests/perf/profile_run.js"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "runtime_profiler",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "Runtime profiler: per-frame update/render CPU by state, percentiles, long frames, loading-gate frames, room/level transition latency, memory recovery, environment recorded",
+   "where": [
+    "tools/perf_profile.py",
+    "tests/perf/profile_run.js"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "asset_lifetime",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "Level sheets (story NPC atlases load/release with their levels; late-load safety net), ownership holds (cinematics), bounded cached tier, eviction after loads; peak estimated decoded 971 -> 745 MB, RSS -10.7%",
+   "where": [
+    "engine/prototype/index.code.html (LEVEL_SHEETS, AM.hold, AM.evict)",
+    "design/rules/asset-loading.md"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "asset_policy",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "AM.policy: prefetch depth, cached eviction, speculative prefetch cap, frame trim",
+   "where": [
+    "engine/prototype/index.code.html (AM.policy)"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "atlas_audit",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "Atlas utilization audit (read-only recommendations) and per-frame trim bounds (generated, hash-checked); opt-in frame trim (A10) with pixel-identity tests",
+   "where": [
+    "tools/atlas_audit.py",
+    "tools/atlas_trim.py",
+    "art/atlases/prototype/atlas_trim.json",
+    "tests/perf/trim_identity.js"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ],
+   "notes": "Frame trim is opt-in pending author decision A10 (measured -61% peak estimated decoded; resampling-level differences at some smoothed fractional scales)."
+  },
+  {
+   "id": "perf_budgets",
+   "phase": "7B",
+   "track": "performance",
+   "status": "verified",
+   "what": "Development budgets from measured baselines (warnings) + structural checks; in dev report, AI context registry/performance.json and Studio /api/perf",
+   "where": [
+    "design/infrastructure/perf_budgets.json",
+    "design/infrastructure/perf_baseline.json",
+    "tools/perf_checks.py",
+    "tools/dev_report.py"
+   ],
+   "tests": [
+    "tests/perf/test_phase7b.py",
+    "tests/regression/harness.py"
+   ]
   }
  ]
 }

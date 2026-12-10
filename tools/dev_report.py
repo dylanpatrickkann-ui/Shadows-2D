@@ -75,6 +75,14 @@ def build_report(run_tests=False, quick=False):
     tk = jload("design/infrastructure/studio_tracker.json") or {}
     R["open_tasks"] = [{"id": i["id"], "status": i["status"], "phase": i.get("phase")} for i in tk.get("items", []) if i.get("status") not in ("done", "implemented", "integrated", "tested", "verified")]
     R["handoffs"] = hs
+    # Phase 7B: performance budgets (warnings) and the latest campaign profile summary
+    bc = jload("build/reports/perf/budget_check.json")
+    cp = jload("build/reports/perf/campaign.json")
+    cs = ((cp or {}).get("summary") or {}).get("cold") or {}
+    R["performance"] = {"budget_warnings": len((bc or {}).get("warnings") or []), "codes": sorted({w["code"] for w in (bc or {}).get("warnings") or []}),
+                        "peak_est_decoded_mb": cs.get("peak_est_decoded_mb"), "frame_p95_ms": (cs.get("frame_ms") or {}).get("p95"),
+                        "profile_when": (cp or {}).get("when")} if (bc or cp) else {"note": "not profiled: shadows profile campaign && shadows profile check"}
+    R["continuations"] = [c for c in __import__("handoff").continuations() if c["status"] != "complete"] if (ROOT / "tools/handoff.py").is_file() else []
     R["seconds"] = round(time.time() - t0, 2)
     (ROOT / "build/reports").mkdir(parents=True, exist_ok=True)
     (ROOT / "build/reports/dev_report.json").write_text(json.dumps(R, indent=1) + "\n", encoding="utf-8")
@@ -97,7 +105,9 @@ def text(R):
          f"{len(R['art_awaiting_integration']['staged_packages'])}; open art handoffs {', '.join(R['art_awaiting_integration']['open_art_handoffs']) or 'none'}",
          "QC: " + (f"{R['qc']['errors']} error(s), {R['qc']['warnings']} warning(s)" if "errors" in R["qc"] else R["qc"]["note"]),
          "Tests: " + (f"{len(R['tests']['passed'])} passed, failed: {', '.join(R['tests']['failed']) or 'none'} ({R['tests']['when']}, {'full' if R['tests']['full'] else 'quick'})" if "passed" in R["tests"] else R["tests"]["note"]),
-         f"Repository: {R['repository']['tracked_mb']} MB tracked ({R['repository']['storage_audit']})", "",
+         f"Repository: {R['repository']['tracked_mb']} MB tracked ({R['repository']['storage_audit']})",
+         "Performance: " + (f"peak est. decoded {R['performance']['peak_est_decoded_mb']} MB, frame p95 {R['performance']['frame_p95_ms']} ms, {R['performance']['budget_warnings']} budget warning(s) {', '.join(R['performance']['codes'])}" if "budget_warnings" in R.get("performance", {}) else R.get("performance", {}).get("note", "not profiled")),
+         "Unfinished continuations: " + (", ".join(f"{c['task_id']} → {c['next_step']}" for c in R.get("continuations") or []) or "none"), "",
          "Open engineering tasks: " + (", ".join(f"{t['id']} ({t['status']})" for t in R["open_tasks"]) or "none"),
          "Handoffs: " + (", ".join(f"{h['task_id']} ({h['status']})" for h in R["handoffs"]) or "none"), "",
          "Recent content changes:"] + [f"- {l}" for l in R["recent_content_changes"][:12]] + ["", f"({R['seconds']}s)"]

@@ -46,6 +46,8 @@ def run_probes(html_path, probes):
         # Probes sample pixels in logical (960x544) coordinates, so they run at render scale 1 unless
         # S2D_RENDER_SCALE=2 is set (used to check that gameplay is identical at 2x). render_scale.js switches itself.
         page.add_init_script(f"window.S2D_RENDER_SCALE={int(os.environ.get('S2D_RENDER_SCALE', '1'))};")
+        if os.environ.get('S2D_INIT_JS'):   # extra init script (e.g. "window.S2D_TRIM=1;" for the Phase 7B trim probe)
+            page.add_init_script(os.environ['S2D_INIT_JS'])
         if os.environ.get('S2D_EVAN_2X'):   # run with the res-2 Evan atlas (render-scale.md)
             page.add_init_script(f"window.S2D_EVAN_2X={int(os.environ['S2D_EVAN_2X'])};")
         page.on("pageerror", lambda e: errors.append(str(e)))

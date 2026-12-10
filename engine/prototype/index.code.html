@@ -71,6 +71,27 @@ let RS=(()=>{const ok=v=>v!=null&&v!==''&&(+v===1||+v===2);let v=null;
   if(!ok(v))v=window.S2D_RENDER_SCALE;
   if(!ok(v))try{v=localStorage.getItem(RS_KEY)}catch(e){}
   return ok(v)?+v:2})();
+// Phase 7B frame trim (design/rules/asset-loading.md "Frame trim"): a frame canvas cut to its alpha bounds carries the full
+// cell size (fw, fh, canvas px) and its offset in the cell (ox, oy). Every drawImage form, on every 2D context, maps the
+// full-cell geometry onto the trimmed canvas, so callers and pixels are unchanged (tests/perf/trim_identity.js).
+// Nearest-neighbour sampling at a non-integer device scale depends on the source canvas size in Chrome, so those draws (camera
+// rooms zoom with smoothing off) use the reconstructed full cell from a small LRU (TRIM_FULL, bounded) and stay bit-exact.
+const TRIM_FULL={map:new Map(),max:96,hits:0,builds:0};
+{const P=CanvasRenderingContext2D.prototype,d0=P.drawImage;
+  const fullOf=im=>{let f=TRIM_FULL.map.get(im);if(f){TRIM_FULL.map.delete(im);TRIM_FULL.map.set(im,f);TRIM_FULL.hits++;return f}
+    f=document.createElement('canvas');f.width=im.fw;f.height=im.fh;if(im.res)f.res=im.res;d0.call(f.getContext('2d'),im,im.ox,im.oy);TRIM_FULL.builds++;
+    TRIM_FULL.map.set(im,f);if(TRIM_FULL.map.size>TRIM_FULL.max)TRIM_FULL.map.delete(TRIM_FULL.map.keys().next().value);return f};
+  const whole=v=>Math.abs(v-Math.round(v))<1e-9;
+  P.drawImage=function(im,...a){if(!im||im.ox===undefined)return d0.call(this,im,...a);const n=a.length,w=im.width,h=im.height;
+    {const m=this.getTransform(),sw=n>4?a[2]:im.fw,sh=n>4?a[3]:im.fh,dw=n>4?a[6]:n>2?a[2]:sw,dh=n>4?a[7]:n>2?a[3]:sh,kx=Math.hypot(m.a,m.b)*Math.abs(dw/sw),ky=Math.hypot(m.c,m.d)*Math.abs(dh/sh);
+      // exact cases on the trimmed canvas: smoothed draws at or below 1 device px per source px; nearest-neighbour at whole
+      // scales. Otherwise (smoothed upscale, nearest-neighbour at a fractional scale, rotation) draw the full cell.
+      if(m.b||m.c||(this.imageSmoothingEnabled?(kx>1+1e-9||ky>1+1e-9):(!whole(kx)||!whole(ky))))return d0.call(this,fullOf(im),...a)}
+    if(n===2)return d0.call(this,im,a[0]+im.ox,a[1]+im.oy);
+    if(n===4){const kx=a[2]/im.fw,ky=a[3]/im.fh;return d0.call(this,im,a[0]+im.ox*kx,a[1]+im.oy*ky,w*kx,h*ky)}
+    const [sx,sy,sw,sh,dx,dy,dw,dh]=a,kx=dw/sw,ky=dh/sh,x0=Math.max(sx,im.ox),y0=Math.max(sy,im.oy),x1=Math.min(sx+sw,im.ox+w),y1=Math.min(sy+sh,im.oy+h);
+    if(x1<=x0||y1<=y0)return;return d0.call(this,im,x0-im.ox,y0-im.oy,x1-x0,y1-y0,dx+(x0-sx)*kx,dy+(y0-sy)*ky,(x1-x0)*kx,(y1-y0)*ky)}}
+const FW_=im=>im&&im.fw!==undefined?im.fw:im.width,FH_=im=>im&&im.fh!==undefined?im.fh:im.height;   // full (untrimmed) frame size
 {const setT=ctx.setTransform.bind(ctx),getT=ctx.getTransform.bind(ctx),drawI=ctx.drawImage.bind(ctx);
   ctx.setTransform=(a,b,c,d,e,f)=>{if(a&&typeof a==='object')({a,b,c,d,e,f}=a);return setT(a*RS,b*RS,c*RS,d*RS,e*RS,f*RS)};
   ctx.resetTransform=()=>ctx.setTransform(1,0,0,1,0,0);
@@ -81,9 +102,9 @@ let RS=(()=>{const ok=v=>v!=null&&v!==''&&(+v===1||+v===2);let v=null;
   // A canvas with .res (frames of a high-resolution atlas, see loadAtlas) is res times denser than logical pixels: the
   // 3-argument form draws it at width/res × height/res. Its 1:1 case is "one atlas pixel per canvas pixel" (2× atlas at
   // render scale 2), also nearest-neighbour.
-  ctx.drawImage=(im,...a)=>{const ir=im&&im.res||1;if(ir!==1&&a.length===2)a=[a[0],a[1],im.width/ir,im.height/ir];
+  ctx.drawImage=(im,...a)=>{const ir=im&&im.res||1;if(ir!==1&&a.length===2)a=[a[0],a[1],FW_(im)/ir,FH_(im)/ir];
     if((RS===1&&ir===1)||!ctx.imageSmoothingEnabled)return drawI(im,...a);
-    const n=a.length,sw=n>4?a[2]:im.width,sh=n>4?a[3]:im.height,dw=n>4?a[6]:n>2?a[2]:sw,dh=n>4?a[7]:n>2?a[3]:sh,m=getT();
+    const n=a.length,sw=n>4?a[2]:FW_(im),sh=n>4?a[3]:FH_(im),dw=n>4?a[6]:n>2?a[2]:sw,dh=n>4?a[7]:n>2?a[3]:sh,m=getT();
     const px=Math.hypot(m.a,m.b)*Math.abs(dw),py=Math.hypot(m.c,m.d)*Math.abs(dh),SW=Math.abs(sw),SH=Math.abs(sh);
     if((Math.abs(px-RS*SW)<.01&&Math.abs(py-RS*SH)<.01)||(ir!==1&&Math.abs(px-SW)<.01&&Math.abs(py-SH)<.01)){
       ctx.imageSmoothingEnabled=false;try{return drawI(im,...a)}finally{ctx.imageSmoothingEnabled=true}}
@@ -108,15 +129,19 @@ const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),
 // (frame ids, characters, painted images, cinematics that play there); rooms reachable within two steps are prefetched.
 const ASSET_BASE=(()=>{let b=null;try{b=new URLSearchParams(location.search).get('assets')}catch(e){}return b??window.S2D_ASSET_BASE??/*@asset_base*/'../../'})();
 const ASSET_INFO={};   // injected by tools/build_prototype.py: path -> [bytes, width, height]
+const TRIM={};   // Phase 7B: art/atlases/prototype/atlas_trim.json (per-frame alpha bounds; stale entries dropped by the build)
 const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set(),want:new Set(),needCache:new Map(),
   pinned:false,budget:256e6,missing:new Map(),late:new Set(),level:null,room:null,blockT:0,
-  stats:{requested:0,fetched:0,bytes:0,released:0,peakDecoded:0,errors:0},
+  stats:{requested:0,fetched:0,bytes:0,released:0,peakDecoded:0,errors:0,hits:0,misses:0,dedup:0,reloads:0,protected:0},
   RANK:{shared:0,cached:1,level:2},
   key(p){return String(p).replace(/^@asset\:/,'')},
   url(p){return ASSET_BASE+this.key(p)},
   entry(p,scope){const k=this.key(p);let e=this.E.get(k);
     if(!e){const I=ASSET_INFO[k];e={k,scope:scope||'shared',state:'idle',kind:null,img:null,bytes:I?I[0]:0,w:I?I[1]:0,h:I?I[2]:0,dec:0,last:0,
-      slicers:[],clears:[],waits:[],by:null};this.E.set(k,e)}
+      slicers:[],clears:[],waits:[],by:null,
+      // Phase 7B profile (cheap counters; the event log only while AM.P.on): load/decode ms, loads (>1 = re-fetch), hits, owners
+      pf:{loads:0,hits:0,misses:0,releases:0,errors:0,loadMs:0,decodeMs:0,firstAt:null,readyAt:null,resident:0,owners:new Set(),first:null,peakDec:0}};
+      this.E.set(k,e)}
     else if(scope&&this.RANK[scope]<this.RANK[e.scope])e.scope=scope;
     return e},
   // A persistent <img> whose pixels the manager loads and releases (kits, painted plates, portraits). Same object always.
@@ -127,31 +152,60 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
   slice(p,scope,fn,clear){const e=this.entry(p,scope);const was=e.kind;e.kind='slice';e.slicers.push(fn);if(clear)e.clears.push(clear);
     // already sliced, or only prefetched into the HTTP cache: fetch again (from cache) and cut
     if(e.state==='ready'&&(was==='slice'||was==='prefetch'))this.request(e,true);else if(e.scope==='shared'||e.scope==='cached')this.request(e);return e},
-  request(e,force){if(typeof e==='string')e=this.entry(e,'level');e.last=performance.now();
-    if(!force&&(e.state==='ready'||e.state==='loading'||e.state==='queued'||e.state==='error'))return this.done(e);
-    e.state='queued';this.stats.requested++;this.queue.push(e);this.pump();return this.done(e)},
+  request(e,force){if(typeof e==='string')e=this.entry(e,'level');e.last=performance.now();const P=e.pf,own=(this.level||'boot')+'/'+(this.room||'-');
+    P.owners.add(own);if(!P.first)P.first=own;if(P.firstAt==null)P.firstAt=e.last;
+    if(!force&&(e.state==='ready'||e.state==='loading'||e.state==='queued'||e.state==='error')){if(e.state==='ready'){P.hits++;this.stats.hits++}else this.stats.dedup++;this.log('hit',e);return this.done(e)}
+    P.misses++;this.stats.misses++;e.state='queued';this.stats.requested++;this.queue.push(e);this.log('queue',e);this.pump();return this.done(e)},
   done(e){return e.state==='ready'||e.state==='error'?Promise.resolve(e):new Promise(r=>e.waits.push(r))},
   pump(){while(this.active<this.maxActive&&this.queue.length){
     // rooms being entered (AM.need) jump the queue; prefetches and boot extras follow
     let i=this.queue.findIndex(q=>this.need.has(q.k));if(i<0)i=0;const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}},
-  start(e){this.active++;e.state='loading';const im=e.kind==='img'?e.img:new Image();const url=this.url(e.k);
-    const fin=ok=>{this.active--;if(ok){e.w=im.naturalWidth;e.h=im.naturalHeight;this.stats.fetched++;this.stats.bytes+=e.bytes;
+  start(e){this.active++;e.state='loading';const im=e.kind==='img'?e.img:new Image();const url=this.url(e.k);const t0=performance.now();let t1=t0;e.pf.loads++;this.log('load',e);
+    const fin=ok=>{this.active--;const t2=performance.now();if(ok){e.w=im.naturalWidth;e.h=im.naturalHeight;this.stats.fetched++;this.stats.bytes+=e.bytes;
         if(e.kind==='slice'){e.dec=0;for(const fn of e.slicers)fn(im,e);im.onload=im.onerror=null;im.removeAttribute('src')}else e.dec=e.kind==='img'?e.w*e.h*4:0;
-        e.state='ready';this.noteDecoded()}
-      else{e.state='error';this.stats.errors++;if(e.kind==='img')im.removeAttribute('src');this.report(e,url)}
+        e.state='ready';e.pf.loadMs+=t1-t0;e.pf.decodeMs+=performance.now()-t1;e.pf.readyAt=performance.now();e.pf.peakDec=Math.max(e.pf.peakDec,e.dec);
+        if(e.pf.loads>1)this.stats.reloads++;this.log('ready',e,{ms:Math.round(performance.now()-t0)});this.noteDecoded()}
+      else{e.state='error';e.pf.errors++;this.stats.errors++;if(e.kind==='img')im.removeAttribute('src');this.log('error',e);this.report(e,url)}
       const w=e.waits;e.waits=[];w.forEach(r=>r(e));this.pump()};
-    im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>fin(true))};im.onerror=()=>fin(false);im.src=url},
-  release(e){if(this.pinned||e.scope!=='level'||e.state!=='ready')return;
+    im.onload=()=>{t1=performance.now();(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>fin(true))};im.onerror=()=>fin(false);im.src=url},
+  release(e){if(this.pinned||e.scope!=='level'||e.state!=='ready')return false;
+    if(this.held(e.k)){this.stats.protected++;this.log('protect',e);return false}   // Phase 7B: never unload what an owner still holds
     if(e.kind==='img')e.img.removeAttribute('src');else for(const c of e.clears)c();
-    e.state='idle';e.dec=0;this.stats.released++},
-  decoded(){let d=0;for(const e of this.E.values())d+=e.dec;return d},
-  noteDecoded(){const d=this.decoded();if(d>this.stats.peakDecoded)this.stats.peakDecoded=d},
+    if(e.pf.readyAt!=null)e.pf.resident+=performance.now()-e.pf.readyAt;e.pf.readyAt=null;e.pf.releases++;this.log('release',e);
+    e.state='idle';e.dec=0;this.stats.released++;return true},
+  // ---- Phase 7B: explicit ownership. hold(owner, keys) protects assets from release until unhold(owner); owners are
+  // 'cine:<id>' (a running cinematic and its hand-off rooms), 'transition' (the room being entered), or tool/Studio ids.
+  holds:new Map(),
+  hold(owner,keys){const s=this.holds.get(owner)||new Set();for(const k of keys||[])s.add(this.key(k));this.holds.set(owner,s);return s.size},
+  unhold(owner){const had=this.holds.delete(owner);if(had)this.evict();return had},
+  held(k){for(const s of this.holds.values())if(s.has(k))return true;return false},
+  // ---- Phase 7B profiler: AM.P.on enables a bounded event log (ring of 600); counters are always kept (cheap)
+  P:{on:false,log:[],max:600,t0:0,marks:[]},
+  log(ev,e,x){const P=this.P;if(!P.on)return;P.log.push({t:Math.round(performance.now()-P.t0),ev,k:e.k,lv:this.level,rm:this.room,...(x||{})});if(P.log.length>P.max)P.log.shift()},
+  profile(on){this.P.on=!!on;this.P.t0=performance.now();this.P.log=[];this.P.marks=[];this.stats.peakDecoded=this.decoded();return this.P.on},
+  mark(name,x){this.P.marks.push({t:Math.round(performance.now()-this.P.t0),name,decoded:this.decoded(),...(x||{})});if(this.P.marks.length>400)this.P.marks.shift()},
+  // category from the path and the registration (atlas / cast / kit / plate / portrait / sheet)
+  category(e){const k=e.k;return /portrait/.test(k)?'portrait':e.kind==='slice'?(Object.values(LAZY_CASTS).some(v=>AM.key(v)===k)?'cast':/sheets?\//.test(k)?'sheet':'atlas'):/background|plate|painted|art\/source/.test(k)?'plate':e.kind==='img'?'kit':'other'},
+  // per-asset rows: estimated decoded bytes (w*h*4 for images, cut canvases for atlases); NOT measured GPU or process memory
+  profileRows(){const now=performance.now(),out=[];for(const e of this.E.values()){const P=e.pf;
+    out.push({id:e.k,source:e.k,scope:e.scope,category:this.category(e),state:e.state,w:e.w,h:e.h,encoded_bytes:e.bytes,est_decoded_bytes:e.dec,
+      est_full_decode_bytes:e.w*e.h*4,load_ms:Math.round(P.loadMs),decode_ms:Math.round(P.decodeMs),loads:P.loads,hits:P.hits,misses:P.misses,releases:P.releases,
+      errors:P.errors,duplicate_loads:Math.max(0,P.loads-1),first_needed_by:P.first,owners:[...P.owners].slice(0,12),owner_count:P.owners.size,
+      held_by:[...this.holds].filter(([o,s])=>s.has(e.k)).map(([o])=>o),in_need:this.need.has(e.k),in_want:this.want.has(e.k),
+      resident_ms:Math.round(P.resident+(P.readyAt!=null?now-P.readyAt:0)),last_used_ms_ago:e.last?Math.round(now-e.last):null,peak_est_decoded_bytes:P.peakDec})}
+    return out},
+  decoded(){let d=0;for(const e of this.E.values())d+=e.dec;if(typeof TRIM_FULL!=='undefined')for(const f of TRIM_FULL.map.values())d+=f.width*f.height*4;return d},   // + the frame-trim full-cell LRU (Phase 7B)
+  noteDecoded(){const d=this.decoded();if(d>this.stats.peakDecoded)this.stats.peakDecoded=d;
+    if(d>this.budget&&!this.pinned&&!this.evictQ){this.evictQ=1;setTimeout(()=>{this.evictQ=0;this.evict()},0)}},   // Phase 7B: a finished load can push memory over budget between room entries
   report(e,url){const where=(this.level||'boot')+(this.room?'/'+this.room:'');if(!this.missing.has(e.k))this.missing.set(e.k,{url,where,scope:e.scope});
     console.error('[assets] missing '+e.k+' (fetched '+url+', needed by '+where+', scope '+e.scope+'). Check the path, run tools/build_prototype.py, and serve the repo root over HTTP (python -m http.server).')},
   // Kit frame drawn although no room asked for it: load it now and say so once (the room's needs missed a reference).
   lateFrame(f,n){const q=KITS_12[f.im-12];if(!q)return;const e=this.E.get(q.a);if(!e||e.state==='ready'||e.state==='loading'||e.state==='queued')return;
     if(!this.late.has(n)){this.late.add(n);console.warn('[assets] frame '+n+' ('+q.a+') drawn in '+this.level+'/'+this.room+' before it was requested; loading it now')}
     this.need.add(e.k);this.request(e)},
+  // a level sheet's frame was read before the sheet was requested: load it now, report once (its level/room needs missed it)
+  lateSheet(q,n){const L=LEVEL_SHEETS[q];if(!L)return;let any=false;for(const k of L.srcs){const e=this.E.get(k);if(!e||e.state==='ready'||e.state==='loading'||e.state==='queued')continue;any=true;this.need.add(k);this.request(e)}
+    if(any&&!this.late.has(q+':'+n)){this.late.add(q+':'+n);console.warn('[assets] sheet '+q+' (frame '+n+') used in '+this.level+'/'+this.room+' before it was requested; loading it now')}},
   ready(keys){for(const k of keys){const e=this.E.get(k);if(e&&e.state!=='ready'&&e.state!=='error')return false}return true},
   sharedReady(){for(const e of this.E.values())if(e.scope==='shared'&&e.state!=='ready'&&e.state!=='error')return false;return true},
   blocking(){return !this.sharedReady()||!this.ready(this.need)},
@@ -161,7 +215,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     const keys=new Set(),rooms=new Set(),seen=new Set(),R=ROOMS[k];
     const walk=v=>{if(v==null)return;const t=typeof v;
       if(t==='string'){const f=HENV.frames[v];if(f&&f.im>=12){const q=KITS_12[f.im-12];if(q)keys.add(q.a)}
-        const c=META[v]?._cast;if(c&&LAZY_CASTS[c])keys.add(regCast(c).k);
+        const c=META[v]?._cast;if(c&&LAZY_CASTS[c])keys.add(regCast(c).k);const ls=META[v]?._lsheet;if(ls&&LEVEL_SHEETS[ls])for(const q of LEVEL_SHEETS[ls].srcs)keys.add(q);
         if(v!==k&&ROOMS[v])rooms.add(v);if(CINE[v])walk(CINE[v]);return}
       if(t!=='object'||seen.has(v))return;seen.add(v);
       if(v instanceof HTMLImageElement){const q=this.byImg.get(v);if(q)keys.add(q);return}
@@ -172,21 +226,34 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
       for(const id in CINE)if(CINE[id].room===k)walk(CINE[id])}
     const out={keys,rooms};this.needCache.set(ck,out);return out},
   enterLevel(level){this.needCache.clear();if(level!==this.level){this.level=level;this.levelSwitch=true}},
-  enterRoom(k){this.room=k;const N=this.roomNeeds(k);this.need=new Set(N.keys);
+  enterRoom(k){this.room=k;const N=this.roomNeeds(k);this.need=new Set(N.keys);if(this.P.on)this.mark('room',{room:k});
     for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
+    for(const q in LEVEL_SHEETS)if(LEVEL_SHEETS[q].__level)for(const x of LEVEL_SHEETS[q].srcs)this.need.add(x);
     for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}
     // prefetch: rooms reachable within two steps (exits, doors, scripted moves, cinematic hand-offs)
     const want=new Set(),seenR=new Set([k]);let ring=[...N.rooms];
-    for(let d=0;d<2&&ring.length;d++){const nx=[];for(const r of ring){if(seenR.has(r))continue;seenR.add(r);const M=this.roomNeeds(r);
+    for(let d=0;d<this.policy.prefetch_depth&&ring.length;d++){const nx=[];for(const r of ring){if(seenR.has(r))continue;seenR.add(r);const M=this.roomNeeds(r);
       for(const q of M.keys)if(!this.need.has(q))want.add(q);nx.push(...M.rooms)}ring=nx}
+    // speculative prefetch cap (policy.prefetch_cap_mb): skip the farthest wants once their estimated decode would exceed it
+    if(this.policy.prefetch_cap_mb!=null){let tot=0;const cap=this.policy.prefetch_cap_mb*1e6;for(const q of [...want]){const e=this.E.get(q);const est=e&&e.state!=='ready'?(e.w*e.h*4||e.bytes*4):0;if(tot+est>cap){want.delete(q);this.stats.prefetch_skipped=(this.stats.prefetch_skipped||0)+1}else tot+=est}}
     this.want=want;for(const q of want){const e=this.E.get(q);if(e&&e.state==='idle')this.request(e)}
     this.evict()},
   // Release level assets: everything outside this level's needs after a level change; least recently used beyond budget.
-  evict(){if(this.pinned)return;const keep=q=>this.need.has(q)||this.want.has(q);
+  evict(){if(this.pinned)return;const keep=q=>this.need.has(q)||this.want.has(q)||this.held(q);
     if(this.levelSwitch){this.levelSwitch=false;for(const e of this.E.values())if(e.scope==='level'&&!keep(e.k))this.release(e)}
     let d=this.decoded();if(d<=this.budget)return;
     const c=[...this.E.values()].filter(e=>e.scope==='level'&&e.state==='ready'&&!keep(e.k)).sort((a,b)=>a.last-b.last);
-    for(const e of c){if(d<=this.budget)break;d-=e.dec;this.release(e)}},
+    for(const e of c){if(d<=this.budget)break;if(this.release(e))d-=e.dec||0;d=this.decoded()}
+    // Phase 7B bounded cache: over budget, "cached" sheets whose character is not in the story party go next (LRU).
+    // Shared assets are never evicted; a cached sheet of a party member is never evicted.
+    if(d<=this.budget||!this.policy.evict_cached)return;
+    const party=new Set((typeof S!=='undefined'&&S&&S.party)||[]),owner=k=>{for(const n in LAZY_SHEETS){const L=LAZY_SHEETS[n];if(AM.key(L.src)===k)return L.owner||null}return null};
+    const cc=[...this.E.values()].filter(e=>e.scope==='cached'&&e.state==='ready'&&!keep(e.k)&&owner(e.k)&&!party.has(owner(e.k))).sort((a,b)=>a.last-b.last);
+    for(const e of cc){if(d<=this.budget)break;if(this.releaseCached(e))d=this.decoded()}},
+  // cached sheets release like level ones (frames dropped; ensureSheet re-requests); never while held
+  releaseCached(e){if(this.pinned||e.scope!=='cached'||e.state!=='ready'||this.held(e.k))return false;e.scope='level';const ok=this.release(e);e.scope='cached';return ok},
+  // Phase 7B loading policy (design/rules/asset-loading.md "Policy"): measured defaults, all configurable at run time
+  policy:{prefetch_depth:2,evict_cached:true,prefetch_cap_mb:null,trim_frames:(()=>{try{return new URLSearchParams(location.search).get('trim')==='1'||window.S2D_TRIM===1}catch(e){return false}})()},   // OFF by default: see asset-loading.md "Frame trim" (author decision A10)
   // Tools and the regression harness: load every asset and never release (deterministic, synchronous room entry).
   pinAll(){this.pinned=true;for(const c in LAZY_CASTS)ensureCast(c);
     for(const k in LAZY_SHEETS){const e=this.entry(LAZY_SHEETS[k].src,'cached');if(e.state==='idle'&&!e.slicers.length){e.kind='prefetch';this.request(e)}}
@@ -212,17 +279,28 @@ function drawAssetBadge(){if(!AM.missing.size)return;ctx.save();ctx.setTransform
 // A frame is [right-facing canvas, left-facing canvas]. The left-facing copy is cut on first use (most frames never face
 // left), from the right-facing canvas with the same mirror transform as before: identical pixels, about half the memory.
 function mirrorPair(c,e){let f=null;const pair=[c];Object.defineProperty(pair,1,{enumerable:true,get(){if(!f){f=document.createElement('canvas');f.width=c.width;f.height=c.height;if(c.res)f.res=c.res;
-  const g=f.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(c,0,0);if(e&&e.state==='ready')e.dec+=c.width*c.height*4}return f}});return pair}
-function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;AM.slice(src,scope,(im,e)=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;const c=document.createElement('canvas');c.width=aw;c.height=ac;if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);if(e)e.dec+=aw*ac*4;out[n]=mirrorPair(c,e)})},()=>{m.names.forEach(n=>{if(!skip?.has(n))delete out[n]})});return out}
+  if(c.ox!==undefined){f.fw=c.fw;f.fh=c.fh;f.ox=c.fw-c.ox-c.width;f.oy=c.oy}   // trimmed frame: the mirror's offset in the mirrored cell
+  const g=f.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(c,c.ox!==undefined?-c.ox:0,c.oy!==undefined?-c.oy:0);if(e&&e.state==='ready')e.dec+=c.width*c.height*4}return f}});return pair}   // trimmed: cancel the drawImage offset mapping
+function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;AM.slice(src,scope,(im,e)=>{const T=AM.policy.trim_frames&&TRIM.atlases&&TRIM.atlases[AM.key(src)],TF=T&&T.c[0]===aw&&T.c[1]===ac?T.f:null;m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;const c=document.createElement('canvas');const b=TF&&TF[n];
+  if(b){c.width=b[2];c.height=b[3];c.fw=aw;c.fh=ac;c.ox=b[0];c.oy=b[1];if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw+b[0],r*ac+b[1],b[2],b[3],0,0,b[2],b[3]);if(e)e.dec+=b[2]*b[3]*4;out[n]=mirrorPair(c,e);return}   // Phase 7B trim
+  c.width=aw;c.height=ac;if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);if(e)e.dec+=aw*ac*4;out[n]=mirrorPair(c,e)})},()=>{m.names.forEach(n=>{if(!skip?.has(n))delete out[n]})});return out}
 // Rectangular cells ("cw": cell width in atlas px, tools/build_board_atlas.py): tall actors keep their full height without
 // paying for a square cell. ax is the cell centre, so mirrored frames stay on their anchor.
 // Shared atlases keep their original cast. Illustrated replacement cells use the same
 // logical anchors and are loaded separately so the other cast can keep its own density.
-function loadSharedAtlas(m,base,illustrated){
-  if(!m.illustrated)return loadAtlas(m,base);
-  const frames=loadAtlas(m,base,{},new Set(m.illustrated.names));
-  return loadAtlas(m.illustrated,illustrated,frames);
+function loadSharedAtlas(m,base,illustrated,scope='shared',out={}){
+  if(!m.illustrated)return loadAtlas(m,base,out,null,scope);
+  const frames=loadAtlas(m,base,out,new Set(m.illustrated.names),scope);
+  return loadAtlas(m.illustrated,illustrated,frames,null,scope);
 }
+// ---- Phase 7B: story NPC sheets owned by levels (design/rules/asset-loading.md "Level sheets"). These were "shared" (decoded
+// at boot, never released: ~150 MB estimated). They are now "level" scope: requested by the rooms that show their actors
+// (roomNeeds) and, level-wide, by every level whose rooms or cinematics name one of their actors (or seat Chuck in a booth),
+// and released with the level. A frame read before its sheet is ready is requested at once and reported as "late".
+const LEVEL_SHEETS={};
+function levelSheet(k,srcs,actors){const L=LEVEL_SHEETS[k]={srcs:srcs.map(x=>AM.key(x)),actors,__level:false};
+  const fr={},P=new Proxy(fr,{get(o,n){if(n in o||typeof n!=='string'||n.startsWith('__')||AM.pinned)return o[n];AM.lateSheet(k,n);return undefined}});
+  for(const a of actors){if(META[a])META[a]._lsheet=k}return P}
 // Evan at twice the resolution (comparison, render-scale.md): ?evan_2x=1|0 or localStorage s2d_evan_2x=1.
 const EVAN_2X=(()=>{let v=null;try{v=new URLSearchParams(location.search).get('evan_2x')}catch(e){}if(v==null&&window.S2D_EVAN_2X!=null)v=window.S2D_EVAN_2X;if(v==null)try{v=localStorage.getItem('s2d_evan_2x')}catch(e){}return !!META.evan_2x&&(v==='1'||v===1||v===true)})();
 const SPR={evan:EVAN_2X?loadAtlas(META.evan_2x,'@asset:art/atlases/prototype/evan_2x_atlas.png'):loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
@@ -240,15 +318,19 @@ if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:
 // cast's hospital and study Alex load when a level that uses them starts (into: hero sheets SPR / NPC sheets NSH; merge:
 // frames join an existing sheet; replaces: the cast actor whose META/NSH entries switch over together once requested).
 const LAZY_SHEETS={
-  alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
-  alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
+  alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR',owner:'alex'},
+  alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex',owner:'alex'},
   alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
   sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
-function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
+function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m)return;
+  if(L.done){const e=AM.E.get(AM.key(L.src));if(e&&e.state==='idle'&&e.slicers.length)AM.request(e);return}   // Phase 7B: a cached sheet the budget released loads again
+  L.done=1;
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
+  // Phase 7B: level-specific illustrated replacements are level sheets (released with their level; reloaded when it returns)
+  if(L.levels){NSH[L.replaces]=loadAtlas(m,L.src,levelSheet(k,[L.src],[]),null,'level');m._lsheet=k;LEVEL_SHEETS[k].actors=[L.replaces];META[L.replaces]=m;return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
@@ -257,24 +339,26 @@ function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
   return o}
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
-const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
+const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png',levelSheet('darcy',['@asset:art/atlases/prototype/darcy_atlas.png'],['darcy']),null,'level')};const DSPR=[];
 // Tim: illustrated cast arkham_tim (LAZY_CASTS, 2026-12-05); the x3 stand-in tim_atlas.png is retired.
-if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png');
-if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png');
-if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png');
+if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png',levelSheet('chuck',['@asset:art/atlases/prototype/chuck_illustrated.png'],['chuck']),null,'level');
+if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png',levelSheet('chuck_diner',['@asset:art/atlases/prototype/chuck_diner_illustrated.png'],['chuck_diner']),null,'level');
+if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png',levelSheet('evan_diner',['@asset:art/atlases/prototype/evan_diner_atlas.png'],['evan_diner']),null,'level');
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
 // are additive scene poses for the controlled hero (script "pose": anim name); the hero atlases stay untouched.
-if(META.level5_cast){const A=META.level5_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/level5_cast_atlas.png','@asset:art/atlases/prototype/level5_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+if(META.level5_cast){const A=META.level5_cast,src=['@asset:art/atlases/prototype/level5_cast_atlas.png','@asset:art/atlases/prototype/level5_cast_evan_illustrated.png'];   // Phase 7B: level sheet (Levels 1, 2, 5, 6 name its actors)
+  const SS=loadSharedAtlas(A,src[0],src[1],'level',levelSheet('level5_cast',A.illustrated?src:[src[0]],[]));for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay,_lsheet:'level5_cast'}}LEVEL_SHEETS.level5_cast.actors=Object.keys(A.chars)}
 // Level 5 companion Alex plays the hero hoodie frames (the cast copy held the legacy pixel cells); same logical anchor.
 if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH.alex_companion=SPR.alex;
   META.alex_companion={...META.level5_cast.chars.alex_companion,anims:{idle:META.alex.anims.idle,walk:META.alex.anims.walk,talk:['talk0','talk0','talk1','talk2','talk2','talk3'],interact:['interact']},
     fps:{idle:5,walk:10,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
-if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png',levelSheet('haven_dock_cast',['@asset:art/atlases/prototype/haven_dock_cast_atlas.png'],[]),null,'level');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay,_lsheet:'haven_dock_cast'}}LEVEL_SHEETS.haven_dock_cast.actors=Object.keys(A.chars)}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
-if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+if(META.hospital_escape_cast){const A=META.hospital_escape_cast,src=['@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png'];
+  const SS=loadSharedAtlas(A,src[0],src[1],'level',levelSheet('hospital_escape_cast',A.illustrated?src:[src[0]],[]));for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay,_lsheet:'hospital_escape_cast'}}LEVEL_SHEETS.hospital_escape_cast.actors=Object.keys(A.chars)}
 // Cast atlases cut by tools/build_board_atlas.py (2026-12-04 handoffs). Each actor gets its NSH/META entry at boot (rooms are
 // built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
 // a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
@@ -309,7 +393,18 @@ for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={}
 // request it through their needs, and the meta's "lazy_levels" loads it for the whole level.
 function regCast(k){if(!CASTSET[k].__reg){CASTSET[k].__reg=1;loadAtlas(META[k],LAZY_CASTS[k],CASTSET[k],null,'level')}return AM.entry(LAZY_CASTS[k],'level')}
 function ensureCast(k){return META[k]?AM.request(regCast(k)):Promise.resolve(null)}
-function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;CASTSET[k].__level=(A.lazy_levels||[]).includes(level);if(CASTSET[k].__level)ensureCast(k)}}
+function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;CASTSET[k].__level=(A.lazy_levels||[]).includes(level);if(CASTSET[k].__level)ensureCast(k)}
+  sheetsFor(level)}
+// level-wide story sheets: every string in the level's rooms and in the cinematics that play there that names a sheet's actor
+function sheetsFor(level){const L=LEVELS[level],hit=new Set();for(const k in LEVEL_SHEETS)LEVEL_SHEETS[k].__level=false;if(!L||!L.rooms)return hit;
+  const seen=new Set(),walk=v=>{if(v==null)return;const t=typeof v;if(t==='string'){const q=META[v]?._lsheet;if(q)hit.add(q);return}
+    if(t!=='object'||seen.has(v)||v instanceof HTMLImageElement||v instanceof HTMLCanvasElement)return;seen.add(v);if(Array.isArray(v)){for(const x of v)walk(x);return}for(const x in v)walk(v[x])};
+  for(const k in L.rooms){const R=L.rooms[k];walk({npcs:R.npcs,heroScene:R.heroScene,heroSprite:R.heroSprite,heroOutfit:R.heroOutfit,things:R.things,triggers:R.triggers,encounters:R.encounters});
+    if((R.npcs||[]).some(n=>n.boothProp)){hit.add('chuck_diner');hit.add('evan_diner')}   // drawChuckInBooth seats Chuck and Evan from these sheets
+    for(const id in CINE)if(CINE[id].room===k)walk(CINE[id])}
+  for(const k in LAZY_SHEETS){const S_=LAZY_SHEETS[k];if(S_.into==='NSH'&&(S_.levels||[]).includes(level)){ensureSheet(k);if(LEVEL_SHEETS[k])hit.add(k)}}
+  for(const q of hit){LEVEL_SHEETS[q].__level=true;for(const k of LEVEL_SHEETS[q].srcs){const e=AM.E.get(k);if(e)AM.request(e)}}
+  return hit}
 // dialogue portraits (tools/build_portrait_atlas.py from art/sheets/<character>/portraits/; design/rules/cinematics.md)
 const PORT={};
 const PORTIM=AM.img('@asset:art/atlases/prototype/portraits_atlas.png');
@@ -2831,7 +2926,7 @@ function scriptCameraReveal(Q,v){
 // node effects therefore run exactly once, and the cinematic's "end" effects run once on completion or skip. Abort
 // (room change, reload, level reset) restores the room and never applies "end". Nothing here is saved.
 const CINE_SKIP_HOLD=.6;
-function startCine(id,o){o=o||{};thawFreeze('cinematic');const J=CINE[id];
+function startCine(id,o){o=o||{};thawFreeze('cinematic');const J=CINE[id];if(J&&!o.preview)AM.hold('cine:'+id,AM.need);   // Phase 7B: the room's art stays while the cinematic runs (hand-offs move rooms)
   if(J&&S.run&&!o.fromScript&&!S.cine&&!S.cineQ){S.cineQ=id;return true}   // requested from a script (e.g. after a 'go'): starts when the script ends (script step "play" yields to it instead)
   if(J&&J.once&&!o.preview&&S.seen['cine:'+id]){cineDiag('once_already_played',{cinematic:id});return false}
   if(!J||S.cine||(S.run&&!o.fromScript)||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
@@ -2920,7 +3015,7 @@ function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;i
     C.phase='outro';C.T=cineTimeline(J.outro)}
   if(C.phase==='outro'&&cineRun(C.T,dt,C.skipping))endCine('complete')}
 // how: 'complete' (also after a skip) or 'abort'. Restores camera, controls, actors and HUD in every case.
-function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;cineRelease(C,how);
+function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;cineRelease(C,how);AM.unhold('cine:'+C.id);
   for(const id in C.npc0){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)Object.assign(n,C.npc0[id])}
   if(C.heroMoved||how==='abort'){const r=how!=='abort'&&C.J.release,q=r?{x:jx(r.x),z:jz(r.y),y:0,face:r.face==='left'?-1:r.face==='right'?1:C.p0.face}:C.p0;
     p.x=q.x;p.z=q.z;p.y=q.y||0;p.face=q.face}
@@ -3094,7 +3189,7 @@ function evAreas(){const lv=levelIdOf(LEVEL),I=S.evIn||(S.evIn={});
 function cinePoseFrame(a){const C=S.cine,P=a&&a.pose&&C&&C.J.poses&&C.J.poses[a.pose];if(!P)return null;
   const fr=P.frames||[],i=P.fps?Math.floor(a.pt*P.fps):0,name=fr[P.once?Math.min(i,fr.length-1):i%fr.length];
   const set=SPR[P.atlas]||NSH[P.atlas],img=set&&set[name];if(!img)return null;const m=META[P.atlas]||{};
-  return{P,img,ax:P.anchor?P.anchor[0]:(m.ax??AX),ay:P.anchor?P.anchor[1]:(m.ay??AY),d:P.density||1,cell:img[0].width/(img[0].res||1)}}
+  return{P,img,ax:P.anchor?P.anchor[0]:(m.ax??AX),ay:P.anchor?P.anchor[1]:(m.ay??AY),d:P.density||1,cell:FW_(img[0])/(img[0].res||1)}}
 function drawCineActor(a,X,Y,face,scale){const F=cinePoseFrame(a);if(!F||F.P.booth)return false;const f=(a.face??face)>0?1:-1,P=F.P,o=P.offset||[0,0],s=(scale||1)*(a.scale||1)/F.d;
   if(P.shadow){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,16*s*F.d,4,0,0,7);ctx.fill()}
   ctx.save();paintedActorLight(X,Y-30);ctx.translate(Math.round(X+o[0]*K*f),Math.round(Y-o[1]*K));if(s!==1)ctx.scale(s,s);
