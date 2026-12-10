@@ -34,9 +34,9 @@ The external catastrophe of Kantsville gives way to the emotional catastrophe: a
 - Exit state: all eight inside the bunker; Yarth remains at entrance; Alex knows Yarth is Ellis and intends to open Gate to save Evan; other companions do not know his plan. Evan has admitted love to Emera, not Alex.
 
 
-## Detailed sequence and cooperative traversal contract [P 2026-12-10]
+## Detailed sequence and cooperative traversal contract [A 2026-12-10]
 
-Expanded design following the approved detailed Kantsville pass. Existing fourteen registered P01–P14 units, character decisions, story gates, fixed outcomes and supporting-cast rules remain [A/C]. New connective room layouts, optional activity handling, encounter staging and checkpoint suggestions below require author review. Sources: Act IV adaptation §§20.1–22.3; production units P01–P14; Act III and regional hub detailed designs; discovery roster disc_070–072. Exact dialogue and blocking require manuscript transcription. No runtime changes or asset audit.
+Expanded design following the approved detailed Kantsville pass. Existing fourteen registered P01–P14 units, character decisions, story gates, fixed outcomes and supporting-cast rules remain [A/C]. Author approved the detailed Act IV design in chat on 2026-12-10 ("Approved"). Connective room layouts, optional activity handling, cooperative encounter staging and checkpoint direction are approved working design; exact implementation remains open for individual production briefs. Sources: Act IV adaptation §§20.1–22.3; production units P01–P14; Act III and regional hub detailed designs; discovery roster disc_070–072. Exact dialogue and blocking require manuscript transcription. No runtime changes or asset audit.
 
 ### Shared route and pacing
 
