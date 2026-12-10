@@ -129,7 +129,7 @@ Character canon, voice and limits: `CHARACTER_BIBLE` (project) and `design/adapt
 
 The game's progression spine. Every story power is a **grant** set by a flag in the scene where canon introduces it.
 This revises the proposed grant schedule in `design/rules/open-questions.md` (2026-12-05), which grants Precognition and
-Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is Ch11). **[A 2026-12-06, decision G1.]** Applied to `content/characters/{evan,alex}.char.json` for Awakening, Precognition and Devour; Shadow Step as a grant and the telepathy/pull flags are not applied yet (see the notes under the table).
+Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is Ch11). **[A 2026-12-06, decision G1.]** Applied to `content/characters/{evan,alex}.char.json` for Awakening, Precognition, Devour, Shadow Step and (2026-12-10) the per-character telepathy flags; the pull flag is not applied yet (see the notes under the table).
 
 | Order | Scene (level) | Flag (new flags marked *) | Grants | Canon |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ Devour at Awakening; that breaks the power gates (Precognition is Ch7, Devour is
 | 14 | The serpent, aftermath | `veraken_chain` (story) | Veraken ally action: Chain ward (E1) | Ch18 |
 | 15 | Ch26 duel | — | Scripted: precog sees through time stop (boss mechanic, not a grant) | Ch26 |
 
-**Applied 2026-12-06:** Awakening, Precognition + Blade, Devour, and Shadow Step (now a grant; Alex's Time tree has 18 optional nodes for 19 level-up choices, one spare, author-approved). **Not yet applied:** per-character telepathy flags and the pull compass need engine support (telepathy is currently gated by Awakening for both boys).
+**Applied 2026-12-06:** Awakening, Precognition + Blade, Devour, and Shadow Step (now a grant; Alex's Time tree has 18 optional nodes for 19 level-up choices, one spare, author-approved). **Applied 2026-12-10 (Phase 7A):** per-character telepathy: `content/characters/{evan,alex}.char.json` `utility_grants` (Telekinesis at Awakening; Alex's Telepathy `power_telepathy_send_alex`, Evan's `power_telepathy_evan`); the engine gates utilities per character (`utilityUnlocked`) and campaign continuity reports telepathy targets placed before the flag. **Not yet applied:** the pull compass (`power_pull_alex`, presentation, E8) and Alex's Skyway Bar sensing (presentation only); no content sets the telepathy flags yet (their scenes are unbuilt).
 
 **Art choices** (level-up picks) open per tree once its root grant exists, so the Sketch tree has 6 levels of play
 before the Gate and the Time tree has 4. That is enough to matter and short enough that the late unlock still reads as

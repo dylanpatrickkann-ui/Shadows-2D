@@ -90,6 +90,8 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 | A5 | Approval of Level 3 painted plates `tim_apartment`, `flyer_lane` and `tim_apartment`'s lighting | Two engine regression probes stay failing until recorded | Approve (record in the level docs; the probes are then updated) · revert to Haven recipes / unlit |
 | A6 | The three Level 3 side quests (`arkham_last_mile`, `arkham_technical_difficulties`, `arkham_forgotten_towers_quest`) are tagged [P] | Quest masters' design tag | Confirm as [A] · keep [P] |
 | A7 | Discovery rewards, counters and placements; local reputation groups | Deferred engine/Studio features | Proposals in `design/rules/book-one-discovery-placement.md`, `design/rules/book-one-dialogue-consequences.md` |
+| A8 | Player-facing "marks" in dialogue after D2 (Phase 7A, 2026-12-10): prologue Ted and the stairwell dealer, Level 3 Ted's prices, Level 5 student lines | The engine and HUD already say dollars (`design/rules/currency.md`); the D2 continuity rule reports the lines | Rename to dollars verbatim · keep "marks" as Haven slang in dialogue only · per-line decision |
+| A9 | First crowns for each lead at the Act II boundary, and shared merchant access after the reunion (Phase 7A) | Wallets are separate per route and never converted (`book-one-economy-progression.md`) | An authored provision scene per lead · a carried allowance in the Act II prelude · decide per lead |
 
 ## Follow-up work the decisions create
 1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.

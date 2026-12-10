@@ -22,7 +22,7 @@
   // 2. tabs: registry order, wrap-around, extensibility
   menuOpen('character');
   const ids = menuTabsShown().map(t => t.id);
-  ok('default tabs in order', ids.join() === 'character,stats,equipment,inventory,powers', ids);
+  ok('default tabs in order', ids.join() === 'character,stats,equipment,inventory,journal,powers', ids);   // Journal: Phase 7A
   tap('left'); ok('← from the first tab wraps to the last', MENU.tab === 'powers', MENU.tab);
   tap('right'); tap('right'); ok('→ moves to the next tab', MENU.tab === 'stats', MENU.tab);
   menuTab({ id: '__probe', label: 'Probe', order: 25, rows: () => [{ header: 1, label: 'H' }, { label: 'a' }, { label: 'b', pick: () => { S.__picked = 1 } }] });

@@ -893,6 +893,30 @@ def check_cond(c, where, p, env, out):
         check_cond(v, where, p + ".not", env, out)
     elif k in ("flag", "not_flag") and v not in env["ctx"].flags:
         out.append(finding("warning", "unknown_flag", where, f"{p}: flag {v!r} is not declared in content/flags.json"))
+    elif k in ("money_gte", "money_lt"):
+        _check_money(v, where, p + "." + k, out)
+
+
+def _currencies():
+    import json as _j
+    try:
+        return set(((_j.loads((ROOT / "content/rules/mechanics.rules.json").read_text()).get("currencies") or {}).get("list") or {}))
+    except (OSError, ValueError):
+        return {"dollars", "crowns"}
+
+
+def _check_money(v, where, p, out):
+    """Phase 7A wallets: {currency: integer} with registered currency ids (or a plain number = the local currency)."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return
+    if not isinstance(v, dict) or not v:
+        out.append(finding("error", "bad_money", where, f"{p}: give {{currency: amount}} (currencies: {', '.join(sorted(_currencies()))})"))
+        return
+    for c, n in v.items():
+        if c not in _currencies():
+            out.append(finding("error", "unknown_currency", where, f"{p}: unknown currency {c!r} (content/rules/mechanics.rules.json currencies)"))
+        if not isinstance(n, int) or isinstance(n, bool):
+            out.append(finding("error", "bad_money", where, f"{p}: amount for {c!r} must be an integer"))
 
 
 def unreachable_branch(c, where, p, env, out):
@@ -922,6 +946,12 @@ def check_effect(k, v, where, p, env, out):
         out.append(finding("error", "unknown_event", where, f"{p}: unknown event {v!r}"))
     if k == "script" and isinstance(v, list):
         check_steps(v, "script", where, p + ".script", {**env, "actors": None, "poses": None}, out)
+    if k in ("add_money", "take_money"):
+        _check_money(v, where, f"{p}.{k}", out)
+    if k == "follower" and not (isinstance(v, dict) and any(v.get(c) for c in ("add", "follow", "wait", "dismiss", "goto", "place"))):
+        out.append(finding("error", "bad_follower", where, f"{p}: follower needs one of add / follow / wait / dismiss / goto / place (design/rules/followers.md)"))
+    if k == "encounter" and not (isinstance(v, dict) and isinstance(v.get("reset") or v.get("clear"), str) and "/" in (v.get("reset") or v.get("clear"))):
+        out.append(finding("error", "bad_encounter_effect", where, f"{p}: encounter needs {{reset|clear: \"room/id\"}}"))
 
 
 def _actor_tools(doc, level_id, room, ctx):

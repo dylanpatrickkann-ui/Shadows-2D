@@ -32,7 +32,7 @@
   S.nextLevel = 'interlude_01_blue_rose'; finish(); tick(1);
   ok('Level 5 ending on black hands over to the interlude, still black (no end screen)', LEVEL === 'interlude' && running && document.getElementById('end').hidden && PC.fade && PC.fade.v > .9, { LEVEL, v: PC.fade && PC.fade.v });
   ok('control passes to Rose with her own party; Evan/Alex character state carried unchanged', HERO === 'rose' && S.party.join() === 'rose' && JSON.stringify(S.chars.evan) === JSON.stringify(boys.evan) && JSON.stringify(S.chars.alex) === JSON.stringify(boys.alex), { HERO, party: S.party });
-  ok('Evan/Alex inventory and marks stashed untouched; Rose starts with her own (empty)', S.inv.length === 0 && S.marks === 0 && JSON.stringify(S.rosters.main.inv) === JSON.stringify(boys.inv) && S.rosters.main.marks === 37, { inv: S.inv, rosters: S.rosters });
+  ok('Evan/Alex inventory and wallet (D2; was marks) stashed untouched; Rose starts with her own (empty)', S.inv.length === 0 && S.marks === 0 && JSON.stringify(S.rosters.main.inv) === JSON.stringify(boys.inv) && S.rosters.main.wallet.dollars === 37, { inv: S.inv, rosters: S.rosters });
   ok('cinematic level: HUD hidden, no attacks/powers/dash/board', LEVELS.interlude.cine && ['attack', 'offense', 'powers', 'dash', 'board'].every(k => S.dis.has(k)));
 
   ok('Blue Rose uses Rose’s original atlas', heroSpriteKey() === 'rose');

@@ -189,9 +189,18 @@ class Handoffs(unittest.TestCase):
     def test_repo_handoffs_and_examples_validate(self):
         for p in sorted((ROOT / "design/handoffs").rglob("*.json")):
             d = json.loads(p.read_text())
-            fn = H.validate_completion if d.get("format") == H.C_FORMAT else H.validate_handoff
-            e, _ = fn(d, root=ROOT)
+            e, _ = H.validate_any(d, root=ROOT)
             self.assertEqual(e, [], f"{p.name}: {e}")
+
+    def test_continuation_manifests(self):
+        good = json.loads((ROOT / "design/handoffs/phase7a.continuation.json").read_text())
+        self.assertEqual(H.validate_continuation(good, root=ROOT)[0], [])
+        bad = dict(good, status="in_progress", next_step="", task_id="Bad Id", changed_files=["/etc/passwd"], tests_run=[{"command": "x"}])
+        e, _ = H.validate_continuation(bad, root=ROOT)
+        for frag in ("snake_case", "next_step", "repository-relative", "tests_run[0]"):
+            self.assertTrue(any(frag in x for x in e), (frag, e))
+        _, w = H.validate_continuation(dict(good, design_decisions=["Let me think about the transcript"]), root=ROOT)
+        self.assertTrue(any("factual" in x for x in w), w)
 
     def test_invalid_handoffs_rejected(self):
         good = json.loads((ROOT / "design/handoffs/examples/example_tim_apartment_dressing.handoff.json").read_text())

@@ -5,6 +5,7 @@
     python tools/shadows.py handoff validate <file.handoff.json | file.completion.json | file.zip> [--offline]
     python tools/shadows.py handoff complete <task_id>        # completion skeleton: commit, output hashes, test results
     python tools/shadows.py handoff list
+    python tools/shadows.py handoff continue <task_id> [--base REV] [--next "..."]   # continuation skeleton (Phase 7C)
 
 Formats (documented in design/infrastructure/handoffs.md, examples in design/handoffs/examples/):
   shadows2d.handoff/1     what to do: task id/type, scope ids, source revision, approved inputs + sha256, artistic and
@@ -12,6 +13,10 @@ Formats (documented in design/infrastructure/handoffs.md, examples in design/han
                           acceptance tests, deliverables, open decisions, and the ai_context files to read first
   shadows2d.completion/1  what was done: changes, outputs + sha256, registries updated, test results per acceptance
                           test, limitations, deferred work, commit, remaining author decisions
+  shadows2d.continuation/1  unfinished (or just finished) engineering work, so a fresh session resumes without
+                          repeating the investigation: task id, revision, completed stages, changed files, design
+                          decisions, blockers, tests run / failing, unverified assumptions, the next concrete step,
+                          source locations, commands, acceptance criteria. Facts only: no transcripts or private reasoning
 Handoffs live in design/handoffs/<task_id>.handoff.json and completions next to them (<task_id>.completion.json); the
 AI context lists them (ai_context/registry/handoffs.json) and the infrastructure tracker links them. Validation never
 writes anything; an invalid manifest is rejected with every problem listed.
@@ -27,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "design/handoffs"
-H_FORMAT, C_FORMAT = "shadows2d.handoff/1", "shadows2d.completion/1"
+H_FORMAT, C_FORMAT, K_FORMAT = "shadows2d.handoff/1", "shadows2d.completion/1", "shadows2d.continuation/1"
 TYPES = {"art_integration", "art_request", "level_layout", "room_patch", "dialogue", "cinematic", "content_data",
          "engine_feature", "tooling", "review"}
 ASSIGNEES = {"chatgpt", "claude", "codex", "author", "any"}
@@ -205,11 +210,97 @@ def approval_evidence(root, sha):
     return False
 
 
+# ------------------------------------------------------------------ continuation manifests (Phase 7C, item 21)
+K_REQUIRED = ("task_id", "title", "status", "source_revision", "stages_completed", "changed_files", "design_decisions", "blockers",
+              "tests_run", "failing_tests", "unverified_assumptions", "next_step", "source_locations", "commands", "acceptance")
+K_STATUS = {"in_progress", "blocked", "complete"}
+K_MAX_BYTES = 12_000   # concise by contract: a continuation is a pointer, not a transcript
+
+
+def validate_continuation(c, offline=False, root=None):
+    root = Path(root or ROOT)
+    errs, warns = [], []
+    if c.get("format") != K_FORMAT:
+        errs.append(f"format must be {K_FORMAT}")
+    for k in K_REQUIRED:
+        if k not in c:
+            errs.append(f"continuation: missing {k!r}")
+    if c.get("task_id") and not SNAKE.match(c["task_id"]):
+        errs.append("task_id must be snake_case")
+    if c.get("status") not in K_STATUS:
+        errs.append(f"status must be one of {sorted(K_STATUS)}")
+    rev = c.get("source_revision") or {}
+    if not re.match(r"^[0-9a-f]{7,40}$", str(rev.get("base", ""))):
+        errs.append("source_revision.base must be a commit hash")
+    if c.get("status") != "complete" and not str(c.get("next_step") or "").strip():
+        errs.append("an unfinished continuation needs next_step (the next concrete action)")
+    for k in ("stages_completed", "changed_files", "design_decisions", "blockers", "tests_run", "failing_tests", "unverified_assumptions", "source_locations", "commands", "acceptance"):
+        if k in c and not isinstance(c[k], list):
+            errs.append(f"{k} must be a list")
+    for i, f in enumerate(c.get("changed_files") or []):
+        if not isinstance(f, str) or f.startswith("/") or ".." in Path(f).parts:
+            errs.append(f"changed_files[{i}]: repository-relative path expected")
+        elif not offline and not (root / f).exists() and "*" not in f and "{" not in f:
+            warns.append(f"changed_files[{i}]: {f} does not exist (deleted or renamed?)")
+    for i, t in enumerate(c.get("tests_run") or []):
+        if not isinstance(t, dict) or not t.get("command") or not t.get("result"):
+            errs.append(f"tests_run[{i}] needs command and result")
+    banned = re.compile(r"(?i)\b(transcript|chain of thought|i think|let me|scratchpad)\b")
+    body = json.dumps(c, ensure_ascii=False)
+    if banned.search(body):
+        warns.append("looks like conversation or reasoning text: keep continuations factual")
+    if len(body.encode("utf-8")) > K_MAX_BYTES:
+        warns.append(f"{len(body.encode('utf-8'))} bytes: keep continuations under {K_MAX_BYTES} (point at files instead of copying them)")
+    return errs, warns
+
+
+def validate_any(d, offline=False, root=None):
+    f = d.get("format")
+    fn = validate_completion if f == C_FORMAT else validate_continuation if f == K_FORMAT else validate_handoff
+    return fn(d, offline=offline, root=root)
+
+
+def continuation(task_id, base=None, next_step="", root=None):
+    """Skeleton from the repository: revision, files changed since `base`, the last test report and its failures."""
+    root = Path(root or ROOT)
+    if not SNAKE.match(task_id):
+        raise SystemExit("task_id must be snake_case")
+    base = base or git("merge-base", "HEAD", "origin/main") or git("rev-parse", "HEAD~1") or "0000000"
+    changed = [x for x in (git("diff", "--name-only", base) or "").splitlines() + (git("ls-files", "--others", "--exclude-standard") or "").splitlines() if x and not x.startswith(("build/", "ai_context/"))]
+    tr = root / "build/reports/test_report.json"
+    rep_ = json.loads(tr.read_text(encoding="utf-8")) if tr.is_file() else {}
+    suites = rep_.get("suites") or rep_.get("results") or []
+    tests = [{"command": " ".join(s.get("cmd") or []) or s.get("name"), "result": "pass" if s.get("ok") else "fail"} for s in suites if isinstance(s, dict)]
+    c = {"format": K_FORMAT, "task_id": task_id, "title": "TODO", "status": "in_progress",
+         "source_revision": {"base": base[:12], "head": (git("rev-parse", "HEAD") or "")[:12], "branch": git("rev-parse", "--abbrev-ref", "HEAD")},
+         "stages_completed": [], "changed_files": sorted(set(changed))[:200], "design_decisions": [], "blockers": [],
+         "tests_run": tests, "failing_tests": [{"test": t["command"], "why": "TODO"} for t in tests if t["result"] == "fail"],
+         "unverified_assumptions": [], "next_step": next_step or "TODO: the next concrete implementation step",
+         "source_locations": [], "commands": ["./shadows task context --type <t> --id <id>", "./shadows test --changed"], "acceptance": [], "open_decisions": []}
+    p = root / "design/handoffs" / f"{task_id}.continuation.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return p
+
+
+def continuations(root=None):
+    root = Path(root or ROOT)
+    out = []
+    for p in sorted((root / "design/handoffs").glob("*.continuation.json")):
+        try:
+            c = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        out.append({"task_id": c.get("task_id"), "status": c.get("status"), "next_step": c.get("next_step"), "path": str(p.relative_to(root)),
+                    "base": (c.get("source_revision") or {}).get("base"), "blockers": c.get("blockers") or [], "failing": len(c.get("failing_tests") or [])})
+    return out
+
+
 def load_any(path):
     p = Path(path)
     if zipfile.is_zipfile(p):
         with zipfile.ZipFile(p) as z:
-            names = [n for n in z.namelist() if n.endswith((".handoff.json", ".completion.json", "handoff.json"))]
+            names = [n for n in z.namelist() if n.endswith((".handoff.json", ".completion.json", ".continuation.json", "handoff.json"))]
             if not names:
                 raise ValueError("zip has no *.handoff.json / *.completion.json")
             for n in names:
@@ -305,8 +396,7 @@ def cli(action, args, json_out=False):
             except (ValueError, OSError) as e:
                 res.append({"file": f, "errors": [f"unreadable: {e}"], "warnings": []}); bad = True; continue
             for name, d in docs:
-                fn = validate_completion if d.get("format") == C_FORMAT else validate_handoff
-                e, w = fn(d, offline=offline)
+                e, w = validate_any(d, offline=offline)
                 res.append({"file": name, "format": d.get("format"), "errors": e, "warnings": w})
                 bad |= bool(e)
         emit(res, "\n".join(f"{'INVALID' if r['errors'] else 'valid  '} {r['file']}" + "".join(f"\n   error: {x}" for x in r["errors"])
@@ -322,7 +412,19 @@ def cli(action, args, json_out=False):
         rows = listing()
         emit(rows, "\n".join(f"{r['status']:9} {r['task_id']:40} {r['type']:16} {'ok ' if r['valid'] else 'BAD'} {r['title']}" for r in rows) or "no handoffs")
         return 0
-    raise SystemExit("handoff new|validate|complete|list")
+    if action == "continue":
+        if not args:
+            raise SystemExit('handoff continue <task_id> [--base REV] [--next "..."]')
+        base = args[args.index("--base") + 1] if "--base" in args else None
+        nxt = args[args.index("--next") + 1] if "--next" in args else ""
+        p = continuation(args[0], base, nxt)
+        emit({"created": str(p)}, f"created {p.relative_to(ROOT)} — fill in stages, decisions, blockers and the next step (facts only)")
+        return 0
+    if action == "continuations":
+        rows = continuations()
+        emit(rows, "\n".join(f"{r['status']:11} {r['task_id']:28} base {r['base']}  next: {r['next_step']}" for r in rows) or "no continuation manifests")
+        return 0
+    raise SystemExit("handoff new|validate|complete|list|continue|continuations")
 
 
 if __name__ == "__main__":

@@ -172,7 +172,7 @@
   reader().tree = 'dlg_zz_it_giver'; talk(); closeAll(); talk(); closeAll(); tick(30);
   ok('D. completing again after the checkpoint reload pays exactly once', qs('zz_it_dialogue') === 'completed' && S.marks === m2 + 7, S.marks - m2);
   ok('D. quest progress lives only in namespaced flags (no second progression store in the save)',
-     Object.keys(serialize()).every(k => ['save_version', 'campaign', 'level', 'hero', 'party', 'chars', 'flags', 'marks', 'earned', 'inv', 'seen', 'cp', 'goal', 'appearance', 'expressions', 'rosters'].includes(k)),
+     Object.keys(serialize()).every(k => ['save_version', 'campaign', 'level', 'hero', 'party', 'chars', 'flags', 'wallet', 'followers', 'earned', 'inv', 'seen', 'cp', 'goal', 'appearance', 'expressions', 'rosters'].includes(k)),
      Object.keys(serialize()));
   localStorage.removeItem(SAVE_KEY);
 

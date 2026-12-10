@@ -489,7 +489,8 @@ def quest_journal(doc, cfg):
 # ---------------------------------------------------------------- Campaign editor, playtest configurations, AI packages (Phase 6C)
 PLAYTEST_DIR = ROOT / 'design' / 'playtest'   # named test configurations: developer data, never content, never injected
 PLAYTEST_KEYS = {'name', 'notes', 'level', 'room', 'spawn', 'hero', 'party', 'flags', 'clear_flags', 'inventory', 'equip', 'marks', 'hp', 'sanity', 'quests',
-                 'abilities', 'encounter', 'invulnerable', 'unlimited_resources', 'overlays', 'event_log', 'condition_log'}
+                 'abilities', 'encounter', 'invulnerable', 'unlimited_resources', 'overlays', 'event_log', 'condition_log',
+                 'utilities', 'encounter_state', 'wallet'}   # Phase 7A overrides: never saved, never content
 
 
 def playtest_list():

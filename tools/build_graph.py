@@ -170,7 +170,7 @@ def targets(root=None):
                     note="ids ChatGPT may use + JSON schemas (gpt-pack)"))
     T.append(Target("validate", "check", ["content/**", "content/*", "art/atlases/prototype/*.json", "art/*.json", "design/rules/content-format.md"],
                     ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json",
-                     "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/questfx.py", "tools/worldfx.py", "tools/world_templates.json"], [],
+                     "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/questfx.py", "tools/worldfx.py", "tools/world_templates.json", "tools/runtimefx.py"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
     T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",
                                           "@engine_assets"],

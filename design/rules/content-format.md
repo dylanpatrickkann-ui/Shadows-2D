@@ -143,9 +143,23 @@ preview cue, `O` clear all, `M` reduce distortion (accessibility, remembered). T
 Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, `delay`; wave keys `when`, `manual`,
 `stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
 
+## Phase 7A additions (2026-12-10; all optional, absent = old behaviour)
+- Encounter `persistence` (`once` | `repeatable` | `resettable` | `permanent`; absent = legacy), `rewards` (effects paid
+  once per save), `reset_on` (`["level_start"]`, resettable only): `design/rules/encounter-persistence.md`.
+- Room `markers` `{name: {"x", "y"}}`: named destinations for followers and escort checkpoints (`design/rules/followers.md`).
+- Level `player.currency` (`dollars` | `crowns`; default dollars) and item `prices` `{currency: n}`
+  (`design/rules/currency.md`). Character `utility_grants` `{utility: flag}`: the story flag that unlocks a utility
+  for that character (`design/gdd/README.md` §6).
+- Quest objectives `escort` / `protect`, `while`, `hidden`, `fail_if` + `retry` + `on_fail`: `design/rules/narrative.md`.
+
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `quest`,
-`objective`, `all`, `any`, `not`
+`objective`, `all`, `any`, `not`, `money_gte`, `money_lt`, `encounter`, `follower`
+
+- Phase 7A (2026-12-10): `money_gte` / `money_lt` `{currency: n}` (or a number = the level's local currency; `marks_gte`
+  / `marks_lt` keep meaning the local currency): `design/rules/currency.md`. `encounter` `{"room", "id", "state"}`
+  (unstarted, active, cleared, repeatable, resettable, completed; default cleared): `design/rules/encounter-persistence.md`.
+  `follower` `{"id", "state", "room", "with_leader"}`: `design/rules/followers.md`.
 
 - `quest`: `{"id", "state"}` (state or list of states: unavailable, available, active, ready, completed, failed, archived;
   default completed). `objective`: `{"quest", "id", "done"}`. Quests: `design/rules/narrative.md`.
@@ -162,7 +176,12 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
 `transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
-`end_paired_action`, `event`, `cancel_event`, `quest`
+`end_paired_action`, `event`, `cancel_event`, `quest`, `add_money`, `take_money`, `encounter`, `follower`
+
+- Phase 7A (2026-12-10): `add_money` `{currency: n}` and `take_money` `{currency: n}` (atomic) for the D2 wallets
+  (`design/rules/currency.md`; `add_marks` / `transfer_marks` keep working on the local currency). `encounter`
+  `{"reset"|"clear": "room/id"}` (`design/rules/encounter-persistence.md`). `follower` `{"add": npc, ...}` and
+  `{"follow"|"wait"|"dismiss"|"goto"|"place": npc, ...}` (`design/rules/followers.md`).
 
 - `quest` (2026-12-08, Phase 6B): `{"start"|"complete"|"fail"|"archive"|"reset": quest id}` or `{"quest", "objective"}`;
   idempotent, rewards once per run, quest items cleaned up on completion. Format and rules: `design/rules/narrative.md` "Quests".

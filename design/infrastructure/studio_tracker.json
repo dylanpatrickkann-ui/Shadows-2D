@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.infrastructure_tracker/1",
  "_notes": "Status of each Shadows 2D Studio / infrastructure improvement. status (Phase 6D): verified = automated tests include an end-to-end suite (Studio e2e, engine regression or tests/integration) that passed in the latest phase run; tested = covered by unit suites that passed; integrated = on the integrated branch, no automated test; implemented = on a branch, not yet integrated; partial = some of the brief missing (see deferred_because); deferred = deliberately postponed; blocked = waits for an author decision (blocked_by); planned = not started. verified, tested, integrated and implemented count as complete work. Update with each change; tests name the automated checks that cover an item. Phase 2 = room editor upgrade (report: design/infrastructure/studio_phase2_report.md). Production pipeline items (track 'pipeline'; report: design/infrastructure/phase3_report.md). Phase 4 = character and animation framework (track 'characters'; report: design/infrastructure/phase4_report.md). Phase 5 = cinematic director and event scripting (track 'cinematics'; report: design/infrastructure/phase5_report.md). Phase 6 = narrative, quest and campaign framework (track 'narrative'; audit design/infrastructure/phase6_audit.md; reports phase6a_report.md, phase6b_report.md, phase6c_report.md). Phase 6D = integration and stabilization (report: design/infrastructure/phase6d_report.md).",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "items": [
   {
    "id": "ai_context_pipeline",
@@ -479,7 +479,7 @@
     "tests/regression/harness.py",
     "tests/render_room/test_render_room.py"
    ],
-   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting.",
+   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting. Phase 7A (2026-12-10): tests/campaign test_register_status_from_evidence fails on main 1d588e7 before any 7A change (E1.q1 no longer carries the blindfold_trial decision after the Kantsville register commit); left for the register owner.",
    "deferred_because": "Author approval record needed for the Level 3 painted plates and lighting (A5); the probes are kept failing until then."
   },
   {
@@ -1149,15 +1149,102 @@
   },
   {
    "id": "telepathy_story_gates",
-   "phase": "6D",
+   "phase": "7A",
    "track": "characters",
-   "status": "planned",
-   "what": "Per-character telepathy grants (Alex at Fang's Point, Evan on Tulio's ship; GDD §6 G1): engine still gates telepathy on Awakening for both; not reachable in shipped levels yet",
+   "status": "verified",
+   "what": "Per-character utility unlocks (GDD §6 G1): utility_grants in content/characters/{evan,alex}.char.json (TK at Awakening; Alex telepathy power_telepathy_send_alex, Evan power_telepathy_evan); engine utilityUnlocked() gates dispatch, the context key, prompts and the Powers tab; Studio override S.debug.utilities; campaign continuity reports telepathy targets before the flag; the simulator mirrors the rule",
    "where": [
-    "engine/prototype/index.code.html (useUtility/artOpen)",
-    "content/characters/{evan,alex}.char.json"
+    "engine/prototype/index.code.html (utilityUnlocked/useUtility)",
+    "content/characters/{evan,alex}.char.json",
+    "tools/campaignfx.py (power_gate_findings, utility_unlocked)",
+    "tools/validate.py"
    ],
-   "tests": []
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ],
+   "notes": "No shipped content sets the two telepathy flags yet (their scenes are unbuilt). Pull compass (power_pull_alex) still presentation-only and unapplied."
+  },
+  {
+   "id": "quest_journal",
+   "phase": "7A",
+   "track": "journal",
+   "status": "verified",
+   "what": "Player-facing quest journal: QuestFX.journal() view (no second store), menu tab with hub grouping, main/optional, lead, stage, objectives, carried items, evidence; tracking + HUD tracker; objective toasts for the tracked quest; archive; no spoilers (undiscovered quests, later stages, hidden objectives, other routes)",
+   "where": [
+    "engine/shared/questfx.js (journal)",
+    "engine/prototype/index.code.html (menuTab journal, drawQuestTracker)",
+    "design/rules/quest-journal.md"
+   ],
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ]
+  },
+  {
+   "id": "followers",
+   "phase": "7A",
+   "track": "world",
+   "status": "verified",
+   "what": "Data-driven followers (engine/shared/followfx.js): follow / wait / goto marker / place / dismiss, permitted room transitions, separation and reunion, conditional availability, rejoin when blocked or far behind, cinematic control, saves/checkpoints/hand-overs; room markers",
+   "where": [
+    "engine/shared/followfx.js",
+    "engine/prototype/index.code.html (folSync, updFollowers)",
+    "design/rules/followers.md"
+   ],
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ]
+  },
+  {
+   "id": "escort_protect_objectives",
+   "phase": "7A",
+   "track": "narrative",
+   "status": "verified",
+   "what": "QuestFX escort (follower_arrive, markers as checkpoints) and protect (encounter clear guarded by follower-with-leader; no NPC health invented); objective while / hidden / fail_if + retry + on_fail; Python mirror and validation; escort template enabled",
+   "where": [
+    "engine/shared/questfx.js",
+    "tools/questfx.py",
+    "tools/world_templates.json"
+   ],
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ]
+  },
+  {
+   "id": "currency_wallets",
+   "phase": "7A",
+   "track": "economy",
+   "status": "verified",
+   "what": "D2 wallets: S.wallet {dollars, crowns}, registry in mechanics.rules.json, add_money / take_money (atomic) / money_gte / money_lt, item prices, merchant currency check, local currency for legacy marks content, per-roster wallets, save migration v1->v2, HUD/menu/toast display",
+   "where": [
+    "engine/shared/walletfx.js",
+    "content/rules/mechanics.rules.json (currencies)",
+    "tools/runtimefx.py",
+    "design/rules/currency.md"
+   ],
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ]
+  },
+  {
+   "id": "encounter_persistence",
+   "phase": "7A",
+   "track": "world",
+   "status": "verified",
+   "what": "Encounter persistence (engine/shared/encounterfx.js): legacy / once / repeatable / resettable / permanent, rewards once, reset_on level_start, reset/clear effects, encounter condition, state in enc:* flags, Studio encounter_state override and playtest listing",
+   "where": [
+    "engine/shared/encounterfx.js",
+    "tools/runtimefx.py",
+    "design/rules/encounter-persistence.md"
+   ],
+   "tests": [
+    "tests/integration/test_phase7a.py",
+    "tests/phase7/shared_modules_node.cjs"
+   ]
   }
  ]
 }

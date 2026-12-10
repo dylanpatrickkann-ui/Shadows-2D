@@ -27,7 +27,7 @@ VOCAB = ROOT / "engine" / "shared" / "cine_vocabulary.json"
 # Effects the dialogue sandbox applies to its private copy of the state (so later branches of the same conversation
 # see them); every other persistent effect is listed as "would run", never applied. Mirrors SANDBOX_APPLY in the
 # engine (runEffects, S.preview.sandbox).
-SANDBOX_APPLY = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "objective", "quest", "expression"}
+SANDBOX_APPLY = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "add_money", "take_money", "sanity", "objective", "quest", "expression"}
 # Non-persistent effects that would start something outside the conversation: listed, not run, in a dialogue preview.
 SANDBOX_LIST_ONLY = {"script", "cinematic", "event", "cancel_event", "start_encounter", "end_level", "checkpoint"}
 
@@ -139,7 +139,10 @@ class Ctx:
 class State:
     flags: dict = field(default_factory=dict)        # flag -> 1 (engine: S.flags)
     inv: list = field(default_factory=list)          # [{id, qty?, rewards?}] (engine: S.inv)
-    marks: int = 0                                   # engine: S.marks (one wallet today; D2 two currencies is engine work)
+    marks: int = 0                                   # engine: S.marks = the LOCAL currency balance (legacy marks; D2 wallets)
+    wallet: dict = field(default_factory=dict)       # engine: S.wallet, the other currencies (Phase 7A; local one lives in marks)
+    local: str = "dollars"                           # engine: S.cur (level currency; registry default)
+    followers: list = field(default_factory=list)    # engine: S.followers records ({id, state, room}); sim only reads them
     earned: int = 0
     party: list = field(default_factory=list)        # engine: S.party (the level's story party)
     hero: str | None = None                          # engine: HERO (the controlled character)
@@ -209,6 +212,19 @@ def cond(c, st: State, ctx: Ctx | None = None) -> bool:
     if k in ("quest", "objective"):
         import questfx
         return questfx.cond(k, v, st, ctx)
+    if k in ("money_gte", "money_lt"):   # Phase 7A wallets (engine/shared/walletfx.js cond)
+        m = {st.local: v} if isinstance(v, (int, float)) else (v or {})
+        bal = lambda c: st.marks if c == st.local else int(st.wallet.get(c, 0))
+        return all(bal(c) >= n for c, n in m.items()) if k == "money_gte" else all(bal(c) < n for c, n in m.items())
+    if k == "follower":   # engine/shared/followfx.js cond; the simulator has no positions: "with_leader" = same room as recorded
+        f = next((x for x in st.followers if x.get("id") == v.get("id")), None)
+        if not f:
+            return v.get("state") == "none"
+        if v.get("state") is not None and f.get("state") not in (v["state"] if isinstance(v["state"], list) else [v["state"]]):
+            return False
+        if v.get("with_leader") is not None and (f.get("state") != "dismissed" and f.get("room") in (None, st.flags.get("~room"))) != bool(v["with_leader"]):
+            return False
+        return True
     return True   # engine: unknown keys pass (the validator reports them)
 
 
@@ -293,6 +309,27 @@ def apply_effects(effects, st: State, ctx: Ctx | None = None, mode: str = "sim",
             st.earned += v
         elif k == "transfer_marks":
             st.marks += v
+        elif k in ("add_money", "take_money"):   # Phase 7A wallets: atomic take, no conversion
+            m = {st.local: v} if isinstance(v, (int, float)) else dict(v or {})
+            bal = lambda c: st.marks if c == st.local else int(st.wallet.get(c, 0))
+            sign = -1 if k == "take_money" else 1
+            if all(bal(c) + sign * n >= 0 or (k == "add_money" and n >= 0) for c, n in m.items()):
+                for c, n in m.items():
+                    if c == st.local:
+                        st.marks += sign * n
+                    else:
+                        st.wallet[c] = bal(c) + sign * n
+        elif k == "follower":   # record state transitions only (no positions in the simulator)
+            fid = next((v.get(c) for c in ("add", "follow", "wait", "dismiss", "goto", "place") if isinstance(v, dict) and v.get(c)), None)
+            if fid:
+                f = next((x for x in st.followers if x["id"] == fid), None)
+                if v.get("add"):
+                    if not f:
+                        st.followers.append({"id": fid, "state": "follow", "room": None})
+                    else:
+                        f["state"] = "follow"
+                elif f:
+                    f["state"] = {"follow": "follow", "wait": "wait", "dismiss": "dismissed", "goto": "goto", "place": "wait"}[next(c for c in ("follow", "wait", "dismiss", "goto", "place") if v.get(c))]
         elif k == "sanity":
             if st.hero in st.warlocks:
                 st.sanity[st.hero] = max(0, min(100, st.sanity.get(st.hero, 100) + (v or 0)))

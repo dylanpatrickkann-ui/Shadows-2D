@@ -1462,6 +1462,22 @@
   "quest": {
    "persistent": true,
    "doc": "Quest lifecycle (design/rules/narrative.md): {start|complete|fail|archive|reset: quest id} or {quest, objective}. Idempotent; rewards once."
+  },
+  "add_money": {
+   "persistent": true,
+   "doc": "Phase 7A wallets (D2): {currency: n} (or a number = the level's local currency). Negative amounts apply only when affordable. design/rules/currency.md"
+  },
+  "take_money": {
+   "persistent": true,
+   "doc": "Phase 7A: {currency: n}; atomic (every currency is charged or nothing changes). design/rules/currency.md"
+  },
+  "encounter": {
+   "persistent": true,
+   "doc": "Phase 7A encounter persistence: {reset: \"room/id\"} (resettable only) | {clear: \"room/id\"} (scripted resolution; rewards once). design/rules/encounter-persistence.md"
+  },
+  "follower": {
+   "persistent": true,
+   "doc": "Phase 7A followers: {add: npc, distance?, speed?, transitions?: true|[rooms], if?} | {follow|wait|dismiss: npc} | {goto|place: npc, room?, marker | x, y}. design/rules/followers.md"
   }
  },
  "conditions": [
@@ -1478,7 +1494,11 @@
   "any",
   "not",
   "quest",
-  "objective"
+  "objective",
+  "money_gte",
+  "money_lt",
+  "encounter",
+  "follower"
  ],
  "triggers": {
   "level_start": {
@@ -1569,6 +1589,21 @@
     "state"
    ],
    "doc": "A quest changes state (active, completed, failed)."
+  },
+  "follower": {
+   "keys": [
+    "npc",
+    "event"
+   ],
+   "doc": "Phase 7A: a follower changes state (add, follow, wait, dismiss, goto, place, separated, reunite)."
+  },
+  "follower_arrive": {
+   "keys": [
+    "npc",
+    "room",
+    "marker"
+   ],
+   "doc": "Phase 7A: a follower arrives in a room with the leader, reaches a goto destination, or enters a named marker while following."
   }
  },
  "track_kinds": {

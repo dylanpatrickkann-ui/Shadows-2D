@@ -250,7 +250,10 @@ window.roomEditor = {
     this.load(this.source,this.roomId,false);
     const sp=cfg.spawn&&room.spawns[cfg.spawn];if(sp){p.x=sp.x;p.z=sp.z;}
     this.dlgApplyState(cfg);if(cfg.hp!=null)p.hp=+cfg.hp;if(cfg.equip)for(const[id,eq]of Object.entries(cfg.equip))if(S.chars[id])S.chars[id].equip={...(S.chars[id].equip||{}),...eq};
-    S.debug={invuln:!!cfg.invulnerable,topup:!!cfg.unlimited_resources,events:[],conds:[],name:cfg.name||null};
+    S.debug={invuln:!!cfg.invulnerable,topup:!!cfg.unlimited_resources,events:[],conds:[],name:cfg.name||null,
+      utilities:Array.isArray(cfg.utilities)?cfg.utilities.slice():null,   // Phase 7A: force utility unlocks ('telepathy' or 'evan:telepathy'); flags untouched
+      encounters:cfg.encounter_state&&typeof cfg.encounter_state==='object'?{...cfg.encounter_state}:null};   // Phase 7A: {enc key: state} inspection overrides
+    if(cfg.wallet&&typeof WalletFX!=='undefined')S.wallet=WalletFX.norm({...S.wallet,...cfg.wallet},RULES);
     const P=this.pt={cfg,origCond:cond,origHook:evHook};
     if(cfg.condition_log){let depth=0;cond=function(c){depth++;try{const r=P.origCond(c);if(depth===1&&S.debug){S.debug.conds.push({t:+t.toFixed(2),c:JSON.stringify(c).slice(0,160),r:!!r});if(S.debug.conds.length>300)S.debug.conds.shift();}return r;}finally{depth--;}};}
     if(cfg.event_log!==false){evHook=function(type,data){if(S.debug){S.debug.events.push({t:+t.toFixed(2),type,data:JSON.stringify(data||{}).slice(0,160)});if(S.debug.events.length>300)S.debug.events.shift();}return P.origHook(type,data);};}
@@ -259,6 +262,7 @@ window.roomEditor = {
     this.playing=true;keys={};pressed={};snapCam();cv.focus();return this.playtestState();},
   playtestTick(){const D=S.debug;if(!D||!D.topup)return;for(const id of S.party){const c=S.chars[id];if(!c)continue;if(isWarlock(id))c.sanity=CHARS[id].max_sanity??SAN.max;if(c.mana!=null)c.mana=CHARS[id].max_mana||c.mana;}},
   playtestState(){const D=S.debug;return{running:!!D,name:D&&D.name,hero:HERO,party:[...S.party],room:rk,flags:Object.keys(S.flags).sort(),inventory:S.inv.map(i=>i.id),marks:S.marks,hp:Math.round(p.hp),
+    wallet:S.wallet?{...S.wallet}:null,followers:(S.followers||[]).map(f=>({id:f.id,state:f.state,room:f.room})),encounters:typeof EncounterFX!=='undefined'?EncounterFX.list(ROOMS,encHost()):[],
     quests:typeof QuestFX!=='undefined'?QuestFX.summary(questHost()).map(q=>({id:q.id,state:q.state})):[],events:D?D.events.slice(-40):[],conds:D?D.conds.slice(-40):[],invuln:!!(D&&D.invuln)};},
   playtestStop(quiet){const P=this.pt;if(P){cond=P.origCond;evHook=P.origHook;}this.pt=null;if(S)delete S.debug;if(!quiet){this.playing=false;this.load(this.source,this.roomId,false);}return{running:false};},
   // ---- Exploration overlay (modules/world.js; Phase 6B): interaction points, what they need, mandatory vs optional.

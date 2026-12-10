@@ -291,11 +291,60 @@
   },
   "escort": {
    "kind": "quest",
-   "title": "Escort",
-   "available": false,
-   "why": "the engine has no follower / NPC escort mechanic (questfx UNSUPPORTED: escort, protect)",
-   "params": {},
-   "body": {}
+   "title": "Escort (follower to a destination, optional protect)",
+   "params": {
+    "lead": {
+     "doc": "lead",
+     "required": true
+    },
+    "level": {
+     "doc": "level id",
+     "required": true
+    },
+    "npc": {
+     "doc": "the follower (an NPC placed in the level)",
+     "required": true
+    },
+    "room": {
+     "doc": "destination room",
+     "required": true
+    }
+   },
+   "body": {
+    "category": "side",
+    "on_start": [
+     {
+      "follower": {
+       "add": "${npc}",
+       "transitions": true
+      }
+     }
+    ],
+    "stages": [
+     {
+      "id": "escort",
+      "objectives": [
+       {
+        "id": "arrive",
+        "type": "escort",
+        "title": "TODO",
+        "target": {
+         "npc": "${npc}",
+         "room": "${room}"
+        }
+       }
+      ]
+     }
+    ],
+    "on_complete": [
+     {
+      "follower": {
+       "wait": "${npc}"
+      }
+     }
+    ]
+   },
+   "doc": "Add target.marker (room markers) for a precise destination; chain escort objectives with requires for intermediate checkpoints; add a protect objective for an ambush (design/rules/followers.md)."
   },
   "defense": {
    "kind": "quest",

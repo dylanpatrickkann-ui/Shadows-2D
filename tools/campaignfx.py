@@ -121,6 +121,8 @@ def model(ctx=None, root=None):
         for g in c.get("story_grants") or []:
             setters = []
             powers.append({"character": cid, "flag": g.get("flag"), "on": g.get("on"), "abilities": g.get("abilities") or [], "set_in": setters})
+        for u, f in sorted((c.get("utility_grants") or {}).items()):   # Phase 7A: per-character utility unlocks
+            powers.append({"character": cid, "flag": f, "on": None, "abilities": [], "utilities": [u], "set_in": []})
     import flagindex as FI
     idx = FI.Index(ctx)
     for p in powers:
@@ -344,9 +346,40 @@ def power_gate_findings(ctx, m, src, sev):
                 if not earlier:
                     F.append(_f(sev, "ability_before_unlock", f"{ctx.rel(ctx.level_paths[lid])}: {r.get('id')}/{P.get('id')}",
                                 f"needs {need} (granted by {g['flag']}), which no earlier level sets ({src})", rule="story_powers_at_their_scene"))
-        for c in (lv.get("player") or {}).get("party") or []:
-            pass
+        # Phase 7A: utility interactions (telepathy targets) the level's party cannot use yet. A level whose party has
+        # no character able to unlock the utility before this point is reported; a mixed party only needs one.
+        party = (lv.get("player") or {}).get("party") or ([lv["player"]["hero"]] if (lv.get("player") or {}).get("hero") else [])
+        for r in lv.get("rooms") or []:
+            for n in r.get("npcs") or []:
+                for u in ("telepathy",):
+                    if not isinstance(n.get(u), dict):
+                        continue
+                    owners = [c for c in party if u in ((ctx.characters.get(c) or {}).get("utilities") or [])]
+                    if not owners:
+                        continue
+                    ready = []
+                    for c in owners:
+                        g = next((p for p in m["powers"] if p["character"] == c and u in (p.get("utilities") or [])), None)
+                        if g is None or any(l in pos and pos[l] <= pos[lid] for l in g["set_in"]):
+                            ready.append(c)
+                    if not ready:
+                        flags = ", ".join(sorted({p["flag"] for p in m["powers"] if p["character"] in owners and u in (p.get("utilities") or [])}))
+                        F.append(_f(sev, "ability_before_unlock", f"{ctx.rel(ctx.level_paths[lid])}: {r.get('id')}/{n.get('id')}",
+                                    f"{u} target for {', '.join(owners)}, but no earlier level sets {flags or 'the unlock flag'} ({src})", rule="story_powers_at_their_scene"))
     return F
+
+
+def utility_unlocked(ctx, st, cid, u):
+    """Engine rule utilityUnlocked() (engine/prototype/index.code.html): utility_grants flag, else the Awakening gate for warlocks."""
+    c = ctx.characters.get(cid) or {}
+    if u not in (c.get("utilities") or []):
+        return False
+    g = (c.get("utility_grants") or {}).get(u)
+    if g:
+        return bool(st.flags.get(g))
+    if c.get("class") == "warlock" and c.get("art_requires_flag"):
+        return bool(st.flags.get(c["art_requires_flag"]))
+    return True
 
 
 def _play_order(ctx, m):
@@ -687,6 +720,8 @@ class Sim:
             elif n.get("dialogue") in self.ctx.dialogues:
                 acts.append((f"talk {n.get('id')}", self._talk(n)))
             for k in ("telepathy", "charm"):
+                if k == "telepathy" and not any(utility_unlocked(self.ctx, st, c, k) for c in (st.party or [])):
+                    continue   # Phase 7A: per-character unlock (nobody in the party can read thoughts yet)
                 if isinstance(n.get(k), dict) and n[k].get("dialogue") in self.ctx.dialogues and not st.flags.get(f"~{k}:{n.get('id')}"):
                     acts.append((f"{k} {n.get('id')}", self._utility_dialogue(n, k)))
                     self.manual.add(f"{k} minigame on {n.get('id')} (modelled as success)")
@@ -982,7 +1017,7 @@ def overview(m):
     else:
         lines.append("production register: not present on this branch (PR #16)")
     lines.append("open decisions: " + "; ".join(f"{d['id']} ({d['question'][:60]})" for d in m["decisions"] if d.get("status") == "open"))
-    lines.append("story grants: " + "; ".join(f"{p['character']}:{p['flag'] or 'join'}→{'/'.join(p['abilities'])}@{','.join(p['set_in']) or 'unset'}" for p in m["powers"]))
+    lines.append("story grants: " + "; ".join(f"{p['character']}:{p['flag'] or 'join'}→{'/'.join(p['abilities'] + p.get('utilities', []))}@{','.join(p['set_in']) or 'unset'}" for p in m["powers"]))
     return "\n".join(lines)
 
 

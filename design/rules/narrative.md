@@ -158,8 +158,12 @@ yet (warnings), are never injected into the game (`tools/build_prototype.py`), a
 
 **Objective types** (`./shadows quest types`): talk, reach, inspect, discover, acquire, deliver, use_utility, defeat,
 clear_encounter, survive, activate, repair (Book Two utility), complete_dialogue, complete_cinematic, complete_quest,
-condition. **Unsupported objective types:** protect and escort (the engine has no follower or NPC-health mechanic); the
-validator refuses them and the escort template is marked unavailable.
+condition, and (Phase 7A, 2026-12-10) **escort** and **protect** through the follower framework
+(`design/rules/followers.md`; protect needs no NPC health: it completes on the clear only while the follower is with
+the leader). Objective fields added in 7A: `while` (guard: a trigger completes the objective only while it holds),
+`hidden` (journal shows it only once done), `fail_if` + `on_fail` + `retry` (objective failure: with retry the
+objective stays open and on_fail runs once per failure; without it the quest fails, which needs `can_fail`). The
+player-facing journal: `design/rules/quest-journal.md`.
 
 **Engine hooks.** `evHook` forwards every trigger to the quest runtime; `evNpc` forwards NPC talks; the step loop polls
 at 5 Hz; `encounter_clear` now also reports the encounter id. A quest state change fires the event trigger

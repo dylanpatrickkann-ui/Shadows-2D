@@ -46,5 +46,13 @@
       "steamworks_train"
     ],
     "reason": "The Errand now includes the Steamworks-bound train; 2026-12-04 Haven Steamworks handoff adds the scripted cutscene rooms station, entrance, observation hallway and balcony (tools/layout_steamworks_cinematic.py)."
+  },
+  "level1.handover.flags": {
+    "new": [
+      "enc:level1_errand:market_crossing:first_drone:cleared",
+      "l1_crossing_clear",
+      "l1_met_chuck"
+    ],
+    "reason": "Phase 7A encounter persistence (design/rules/encounter-persistence.md): every encounter clear is now recorded as an enc:<level>:<room>:<id>:cleared story flag so saves, checkpoints, quests and the Studio can read it. The legacy encounter keeps its old behaviour (it may start again; on_clear unchanged); only the record is new."
   }
 }

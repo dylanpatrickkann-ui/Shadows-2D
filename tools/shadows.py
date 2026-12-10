@@ -17,7 +17,7 @@
     room graph LEVEL                   room connectivity and broken exits (tools/room_graph.py)
     room patch check|apply PATCH       structured room patches (tools/room_patch.py)
     context [--check|--no-previews]    AI context generation (tools/build_ai_context.py)
-    handoff new|validate|complete|list structured AI handoff / completion manifests (tools/handoff.py)
+    handoff new|validate|complete|list|continue|continuations   AI handoff / completion / continuation manifests (tools/handoff.py)
     review                             consolidated development report (build/reports/dev_report.md)
     audit storage                      repository storage audit (no changes)
     clean [--dry-run|--apply]          remove reproducible generated artifacts (dry run by default)
@@ -148,6 +148,7 @@ SUITES = [  # name, command, quick?
     ("narrative (dialogue, flags, conformance)", [PY, "tests/narrative/test_narrative.py"], True),
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
     ("campaign, progression, AI router", [PY, "tests/campaign/test_campaign.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
+    ("phase 7 shared runtime modules (wallets, encounters, followers, quest additions; node)", ["node", "tests/phase7/shared_modules_node.cjs"], True),
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
@@ -160,6 +161,7 @@ SUITES = [  # name, command, quick?
     ("campaign editor and playtest e2e", [PY, "tools/room_editor/test_campaign_e2e.py"], False),
     ("campaign progression search (all levels)", [PY, "tools/campaignfx.py", "simulate"], False),
     ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
+    ("Phase 7A runtime integration (abilities, journal, followers, escort, wallets, encounters)", [PY, "tests/integration/test_phase7a.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
 ]
 
@@ -328,7 +330,7 @@ def main(argv=None):
     ar.add_argument("--force", action="store_true"); ar.add_argument("--anim", action="store_true")
     r = sub.add_parser("room", help="render, graph, patch"); r.add_argument("action", choices=["render", "graph", "patch"]); r.add_argument("args", nargs=argparse.REMAINDER)
     c = sub.add_parser("context", help="AI context"); c.add_argument("--check", action="store_true"); c.add_argument("--no-previews", action="store_true"); c.add_argument("--force", action="store_true")
-    h = sub.add_parser("handoff", help="AI handoff/completion manifests"); h.add_argument("action", choices=["new", "validate", "complete", "list"]); h.add_argument("args", nargs="*")
+    h = sub.add_parser("handoff", help="AI handoff/completion manifests"); h.add_argument("action", choices=["new", "validate", "complete", "list", "continue", "continuations"]); h.add_argument("args", nargs="*")
     rv = sub.add_parser("review", help="consolidated development report"); rv.add_argument("--tests", action="store_true", help="also run the quick test suites")
     au = sub.add_parser("audit", help="repository audits"); au.add_argument("what", choices=["storage"])
     cl = sub.add_parser("clean", help="remove reproducible generated artifacts"); g = cl.add_mutually_exclusive_group()

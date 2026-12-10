@@ -221,6 +221,12 @@ def v4_checks(docs, by_type, flags):
                 elif abil[x][1].get("acquisition") == "art_choice":
                     err.append(f"{rel}: story grant '{x}' is an optional (Art choice) node")
                 granted.setdefault(cid, set()).add(x)
+        # Phase 7A: per-character utility unlock flags (design/gdd/README.md §6, G1)
+        for u, f in (c.get("utility_grants") or {}).items():
+            if u not in (c.get("utilities") or []):
+                err.append(f"{rel}: utility_grants names '{u}', which is not one of this character's utilities")
+            if f not in flags:
+                err.append(f"{rel}: utility grant flag '{f}' is not in content/flags.json")
     for aid, (rel, a) in abil.items():
         if a.get("acquisition") == "grant":
             for o in owners(a):
@@ -875,6 +881,12 @@ def main():
         for f in worldfx.check_all(nctx):
             if f["severity"] == "error":
                 ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+        import runtimefx   # Phase 7A: wallets, encounter persistence, markers, merchants
+        for f in runtimefx.check_all(nctx):
+            if f["severity"] == "error":
+                ce.append(f"{f['where']}: [{f['code']}] {f['msg']}")
+            else:
+                cw.append(f"{f['where']}: [{f['code']}] {f['msg']}")
         for f in flagindex.Index(nctx).findings():
             if f["severity"] == "error":
                 ce.append(f"flags: {f['where']}: [{f['code']}] {f['msg']}")

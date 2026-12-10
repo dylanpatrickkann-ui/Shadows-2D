@@ -1,0 +1,45 @@
+{
+ "format": "shadows2d.continuation/1",
+ "task_id": "phase7a",
+ "title": "Phase 7A: Act II runtime prerequisites",
+ "status": "complete",
+ "source_revision": {"base": "1d588e7", "branch": "phase7a-runtime"},
+ "stages_completed": ["audit", "ability_gates", "quest_journal", "followers", "escort_protect", "wallets", "encounter_persistence", "hub_fixture", "docs", "tracker"],
+ "changed_files": [
+  "engine/shared/walletfx.js", "engine/shared/encounterfx.js", "engine/shared/followfx.js", "engine/shared/questfx.js",
+  "engine/prototype/index.code.html", "engine/shared/cine_vocabulary.json", "content/characters/evan.char.json",
+  "content/characters/alex.char.json", "content/flags.json", "content/rules/mechanics.rules.json",
+  "content/campaigns/book_one.campaign.json", "tools/runtimefx.py", "tools/questfx.py", "tools/narrcore.py",
+  "tools/campaignfx.py", "tools/cinefx.py", "tools/validate.py", "tools/room_editor/bridge.js"
+ ],
+ "design_decisions": [
+  "All new state is in S.flags (quest:, enc:), S.wallet, S.followers and S.seen (UI prefs): no second progression store",
+  "Legacy marks content = the level's local currency; S.marks is an accessor; save_version 2 migrates marks to wallets",
+  "Legacy encounters (no persistence field) behave exactly as before; only the clear is recorded",
+  "Followers are NPC objects moved only by folSync(); no pathfinding; rejoin when stuck or far behind",
+  "protect completes on the encounter clear guarded by follower-with-leader; no NPC health"
+ ],
+ "blockers": [],
+ "tests_run": [
+  {"command": "python tests/integration/test_phase7a.py", "result": "94/94"},
+  {"command": "node tests/phase7/shared_modules_node.cjs", "result": "47/47"},
+  {"command": "python tests/regression/harness.py run", "result": "0 unexpected differences; 2 known A5 probe failures"},
+  {"command": "python tests/integration/test_phase6_integration.py", "result": "70/72 (2 pre-existing on main)"}
+ ],
+ "failing_tests": [
+  {"test": "tests/regression level3 'every room composes from a Haven recipe' / 'no lighting pass'", "why": "pre-existing, waits for author decision A5"},
+  {"test": "tests/campaign test_register_status_from_evidence; tests/integration E decisions x2", "why": "pre-existing on main 1d588e7 (register lost blindfold_trial on E1.q1)"}
+ ],
+ "unverified_assumptions": [
+  "Follower defaults (48 px, hero walk speed, 520 px catch-up, 1.2 s stuck) are engineering defaults, not tuned in a real hub",
+  "Room markers are new optional data; no generator writes them yet"
+ ],
+ "next_step": "Phase 7B: instrument the asset manager (AM) for the profiler; start from ./shadows task context --type infrastructure --id asset_manager",
+ "source_locations": [
+  "engine/prototype/index.code.html: utilityUnlocked, encHost/startEncounter, folSync/updFollowers/folEffect, jrRows/menuTab journal, MIGRATIONS[1]",
+  "engine/shared/questfx.js: TYPES.escort/protect, progress() objective failure, journal()"
+ ],
+ "commands": ["python tools/build_prototype.py", "python tests/integration/test_phase7a.py", "python tools/runtimefx.py check"],
+ "acceptance": ["1-8 of the Phase 7 brief: see design/infrastructure/phase7a_report.md section 7"],
+ "open_decisions": ["A8", "A9"]
+}

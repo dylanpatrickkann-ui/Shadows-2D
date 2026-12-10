@@ -5,6 +5,15 @@
   "spec": "shadows2d_mechanics_v4",
   "_notes": "Numbers the engine reads for the v4 systems. Formulas are in design/rules/stats.md. Every section has a 'status' (locked | draft | open). 'open_values' lists keys whose value is a prototype placeholder for an OPEN question: the build needs a number, the design has not chosen one. Do not treat placeholders as decisions.",
 
+  "currencies": {
+    "status": "locked",
+    "_notes": "Decision D2 (design/gdd/decisions.md, A 2026-12-06): Haven uses dollars, the Empire uses crowns, two separate wallets. No exchange rate, conversion or price is defined here (book-one-economy-progression.md: none is decided). Legacy 'marks' content uses the level's local currency (level 'currency', else the default). Runtime engine/shared/walletfx.js; rules design/rules/currency.md.",
+    "default": "dollars",
+    "list": {
+      "dollars": {"name": "Haven dollars", "singular": "dollar", "plural": "dollars", "region": "haven"},
+      "crowns": {"name": "Imperial crowns", "singular": "crown", "plural": "crowns", "region": "empire"}
+    }
+  },
   "party": {
     "status": "locked",
     "active_controlled": 1,

@@ -114,7 +114,11 @@ class Validation(unittest.TestCase):
                                {"id": "d", "type": "condition", "complete_if": {"flag": "x"}, "requires": ["e"]}, {"id": "e", "type": "condition", "complete_if": {"flag": "x"}, "requires": ["d"]},
                                {"id": "f", "type": "talk", "target": {"npc": "nobody_at_all"}}])
         c = self.codes(q)
-        self.assertTrue({"unsupported_type", "unknown_type", "no_completion", "requirement_cycle", "unknown_npc"} <= c, c)
+        self.assertTrue({"missing_follower", "unknown_type", "no_completion", "requirement_cycle", "unknown_npc"} <= c, c)
+        # Phase 7A: escort / protect are supported through followers; objective failure only where designed
+        q2 = self.q(objectives=[{"id": "a", "type": "escort", "target": {"npc": "nobody_at_all", "room": "x"}, "fail_if": {"flag": "x"}}])
+        self.assertIn("fail_not_designed", self.codes(q2))
+        self.assertNotIn("unsupported_type", self.codes(q2))
 
     def test_failure_only_where_designed(self):
         self.assertIn("fail_not_designed", self.codes(self.q(fail_if={"flag": "x"})))

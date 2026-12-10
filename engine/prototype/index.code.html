@@ -342,6 +342,9 @@ const PERC={};   // perception presentation profiles + cue library (content/rule
 /*@include engine/shared/charfx.js*/
 // Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
 /*@include engine/shared/questfx.js*/
+/*@include engine/shared/walletfx.js*/
+/*@include engine/shared/encounterfx.js*/
+/*@include engine/shared/followfx.js*/
 const QUESTS={};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
 const COSTUMES={};const SACTIONS={};const PAIRED={};const ATTACH={};
 const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
@@ -1609,6 +1612,7 @@ function buildLevel(L,opt){const rooms={};
       R.zr=[jz(fl.top)+(padding??10),jz(fl.bottom)-(padding??6)];
     }
     for(const k in r.spawns)R.spawns[k]={x:jx(r.spawns[k].x),z:jz(r.spawns[k].y)};
+    if(r.markers){R.markers={};for(const k in r.markers)R.markers[k]={x:jx(r.markers[k].x),z:jz(r.markers[k].y)}}   // named destination markers (followers, Phase 7A)
     for(const pr of r.props||[])addProp(R,pr);
     for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
     for(const n of r.npcs||[]){const code=n.sprite||(NSH[n.character]?'sheet':CHARMAP[n.character]||'x7');const dj=n.dialogue&&DLGS[n.dialogue];
@@ -2686,13 +2690,13 @@ const ITEMS={};
 const DLGS={...OPENDLG,...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
-  switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
+  switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;case'money_gte':case'money_lt':return WalletFX.cond(k,v,S,RULES,S.cur);
     case'inventory_empty':return (S.inv.length===0)===v;case'has_item':return S.inv.some(i=>i.id===v);case'not_item':return!S.inv.some(i=>i.id===v);case'in_party':return S.party.includes(v);
-    case'quest':case'objective':return QuestFX.cond(k,v,questHost());case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
+    case'quest':case'objective':return QuestFX.cond(k,v,questHost());case'encounter':return EncounterFX.cond(v,ROOMS,encHost());case'follower':return FollowFX.cond(v,S.followers||[],folLeader());case'all':return v.every(cond);case'any':return v.some(cond);case'not':return!cond(v);case'sanity_lte':return isWarlock(HERO)&&CH().sanity<=v}return true}
 // Studio dialogue preview (S.preview.sandbox, Phase 6A; design/rules/narrative.md): the conversation runs on a private copy
 // of the state that the bridge restores afterwards. State effects apply to that copy so later branches see them; effects
 // that would start something outside the conversation are listed, never run. Saves are refused while any preview runs.
-const SANDBOX_APPLY=new Set(['set_flag','clear_flag','give_item','take_item','add_marks','transfer_marks','sanity','objective','quest','expression']);
+const SANDBOX_APPLY=new Set(['set_flag','clear_flag','give_item','take_item','add_marks','transfer_marks','add_money','take_money','sanity','objective','quest','expression']);
 const SANDBOX_LIST=new Set(['script','cinematic','event','cancel_event','start_encounter','end_level','checkpoint']);
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
   if(S.preview&&S.preview.sandbox&&(SANDBOX_LIST.has(k)||(CVOC.effects[k]&&CVOC.effects[k].persistent&&!SANDBOX_APPLY.has(k)))){S.preview.suppressed.push(ef);continue}
@@ -2702,11 +2706,14 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='event')evQueue(v);else if(k==='cancel_event')evCancel(v,'effect');
   else if(k==='quest')QuestFX.effect(v,questHost());
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
-  else if(k==='transfer_marks')S.marks+=v;
-  else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
+  else if(k==='transfer_marks')S.marks+=v;   // legacy marks = the level's local currency (WalletFX; D2)
+  else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:(v<0?'':'+')+WalletFX.format(S.cur,v,RULES)}}
+  else if(k==='add_money'||k==='take_money'){if(!WalletFX.effect(k,v,S,RULES,S.cur))cineDiag('money_refused',{effect:k,value:v});else if(k==='add_money'){const m=typeof v==='number'?{[S.cur]:v}:v;toast={t:2.2,s:Object.entries(m).map(([c,n])=>(n<0?'':'+')+WalletFX.format(c,n,RULES)).join('  ')}}}
   else if(k==='bark')queueBark(v.speaker,v.text);
   else if(k==='checkpoint'){const q0=S.cine?S.cine.p0:p;S.cp={room:S.cine?S.cine.room:rk,x:q0.x,z:q0.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
+  else if(k==='encounter')EncounterFX.effect(v,ROOMS,encHost());
+  else if(k==='follower')folEffect(v);
   else if(k==='start_dialogue')talkTree('dlg_'+v);
   else if(k==='give_item'){const id=v.id||v,it=ITEMS[id]||{};addItem(id,v.name||it.name||id,v.desc||it.description||'',v.reward)}
   else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
@@ -3059,7 +3066,8 @@ let QH=null;
 function questHost(){return QH||(QH={get quests(){return QUESTS},get flags(){return S.flags},get party(){return S.party},get level(){return levelIdOf(LEVEL)},
   cond:c=>cond(c),runEffects:l=>runEffects(l),hasItem:id=>S.inv.some(i=>i.id===id),takeItem:id=>{S.inv=S.inv.filter(i=>i.id!==id)},
   set:f=>{S.flags[f]=1;evHook('flag',{flag:f})},clear:f=>{delete S.flags[f]},
-  notify:(k,d)=>{if(k==='quest'){evHook('quest',d);const q=QUESTS[d.quest];if(q&&!S.preview&&q.category!=='hidden'&&q.notify!==false)toast={t:2.6,s:(d.state==='active'?'New quest: ':d.state==='completed'?'Quest complete: ':'Quest failed: ')+(q.title||d.quest)}}}})}
+  notify:(k,d)=>{if((k==='objective'||k==='objective_failed')&&!S.preview&&d.quest===(S.seen&&S.seen.questTrack)){const o=(QuestFX.allObjectives(QUESTS[d.quest]||{}).find(x=>x.id===d.objective)||{});if(!o.hidden||k==='objective')toast={t:2.4,s:(k==='objective'?'Objective complete: ':d.retry?'Try again: ':'Objective failed: ')+(o.title||d.objective)}}
+  if(k==='quest'){evHook('quest',d);const q=QUESTS[d.quest];if(q&&!S.preview&&q.category!=='hidden'&&q.notify!==false)toast={t:2.6,s:(d.state==='active'?'New quest: ':d.state==='completed'?'Quest complete: ':'Quest failed: ')+(q.title||d.quest)}}}})}
 function evHook(type,data){if(!S||S.preview)return;data=data||{};const lv=levelIdOf(LEVEL);
   if(type!=='quest')QuestFX.hook(type,data,questHost());
   for(const id in EVENTS){const ev=EVENTS[id];if(ev.level&&ev.level!==lv)continue;for(const tr of ev.on||[])if(tr[0]===type&&evMatch(tr,data)){evQueue(id);break}}}
@@ -3116,11 +3124,59 @@ function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.le
       if(Math.abs(dx)<2){n.dir=-n.dir;n.wT=1.5+Math.random()*2}else{n.x+=Math.sign(dx)*Math.min(Math.abs(dx),36*dt);n.face=Math.sign(dx);n.walking=1}}}}
     if(n.barks&&!n.barked&&Math.abs(p.x-n.x)<110&&Math.abs(p.z-n.z)<90){n.barked=1;n.bub={s:n.barks[0],t:2.8};n.talks=1}}}
 // encounters
+// Phase 7A persistence (engine/shared/encounterfx.js): state in enc:<level>:<room>:<id>:* flags; S.debug.encounters overrides (Studio only)
+let EH=null;function encHost(){return EH||(EH={get flags(){return S.flags},get level(){return levelIdOf(LEVEL)},set:f=>{S.flags[f]=1;evHook('flag',{flag:f})},clear:f=>{delete S.flags[f]},
+  runEffects:l=>runEffects(l),active:(r,id)=>!!(S.enc&&S.enc.room===r&&S.enc.id===id),get debug(){return S.debug&&S.debug.encounters}})}
 function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id);if(!en||en.active)return;
+  if(!EncounterFX.canStart(en,rk,encHost())){cineDiag('encounter_refused',{room:rk,encounter:id,state:EncounterFX.state(en,rk,encHost())});return}
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;EncounterFX.clear(en,en.room,encHost());encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
+// ---------- followers (Phase 7A; engine/shared/followfx.js, design/rules/followers.md) ----------
+// S.followers holds the records (saved, carried by checkpoints); the follower's NPC object lives in ROOMS[f.room].npcs so the
+// existing NPC drawing, talk, animation and cinematic actor code apply unchanged. folSync() is the only code that moves
+// NPC objects between rooms: exactly one instance per follower id, never deleted (dismissed followers stay where they stood).
+function folBlocked(x,z){const[z0,z1]=zr();return x<FW||x>RW()-FW||z<z0||z>z1||!!blocker(x,z,0)}
+const folLeader=()=>({x:p.x,z:p.z,face:p.face,room:rk});
+const folEnv=dt=>({blocked:folBlocked,dt:dt||1/60,cond:c=>cond(c)});
+const folNpc=f=>((ROOMS[f.room]||{}).npcs||[]).find(n=>n.id===f.id&&n.follower);
+function folSync(){for(const f of S.followers||[]){
+    for(const k in ROOMS){const R=ROOMS[k];if(R.npcs&&R.npcs.some(n=>n.id===f.id&&(k!==f.room||!n.follower)))R.npcs=R.npcs.filter(n=>n.id!==f.id||(k===f.room&&n.follower))}
+    const R=ROOMS[f.room];if(!R)continue;R.npcs=R.npcs||[];let n=R.npcs.find(n=>n.id===f.id);
+    if(!n){n=JSON.parse(JSON.stringify(f.tpl));n.follower=true;delete n.wr;delete n.home;R.npcs.push(n)}
+    n.x=f.x;n.z=f.z;n.face=f.face}
+  if(room&&ROOMS[rk])room=ROOMS[rk]}
+function folMarkerAt(R,v){const m=v.marker!=null?((R.markers||{})[v.marker]||(R.spawns||{})[v.marker]):null;
+  if(m)return{x:m.x,z:m.z,marker:v.marker};if(v.x!=null)return{x:jx(v.x),z:v.y!=null?jz(v.y):p.z,marker:null};return null}
+function folEffect(v){S.followers=S.followers||[];const L=S.followers;
+  if(v.add){const id=v.add;let f=L.find(x=>x.id===id);
+    if(!f){let at=null,src=null;for(const k in ROOMS){const n=(ROOMS[k].npcs||[]).find(n=>n.id===id);if(n&&(!src||k===rk)){src=n;at={room:k,x:n.x,z:n.z,face:n.face||1}}}
+      if(!src){cineDiag('follower_missing',{npc:id});return false}
+      const tpl=JSON.parse(JSON.stringify(src));delete tpl.follower;
+      f=FollowFX.make(id,tpl,at,{distance:v.distance!=null?v.distance*K:null,speed:v.speed!=null?v.speed*K:null,transitions:v.transitions,if:v.if||null});L.push(f)}
+    else{if(v.distance!=null)f.dist=v.distance*K;if(v.transitions!=null)f.transitions=v.transitions;FollowFX.command(f,'follow')}
+    folSync();evHook('follower',{npc:id,event:'add'});return true}
+  const cmd=['dismiss','wait','follow','goto','place'].find(c=>v[c]!=null),id=v[cmd],f=L.find(x=>x.id===id);
+  if(!f){cineDiag('follower_missing',{npc:id,command:cmd});return false}
+  if(cmd==='goto'||cmd==='place'){const r=v.room||(cmd==='goto'?f.room:rk),R=ROOMS[r],d=R&&folMarkerAt(R,v);if(!d){cineDiag('follower_bad_destination',v);return false}
+    FollowFX.command(f,cmd,{room:r,x:d.x,z:d.z,marker:d.marker})}
+  else FollowFX.command(f,cmd);
+  folSync();evHook('follower',{npc:id,event:cmd});return true}
+// leader changed room: followers allowed to transit come along; the rest stay (separated) where they were
+function folOnEnter(from,to){const L=S.followers;if(!L||!L.length||S.folInit||from==null||from===to||!ROOMS[from])return;
+  const res=FollowFX.transition(L,from,to,folLeader(),folEnv());folSync();
+  for(const r of res){if(r.moved)evHook('follower_arrive',{npc:r.id,room:to});else evHook('follower',{npc:r.id,event:'separated'})}}
+function updFollowers(dt){const L=S.followers;if(!L||!L.length||S.preview)return;const ld=folLeader(),env=folEnv(dt);
+  for(const f of L){if(f.room!==rk||f.state==='dismissed')continue;let n=folNpc(f);if(!n){folSync();n=folNpc(f);if(!n)continue}
+    if(n.x!==f.x||n.z!==f.z){f.x=n.x;f.z=n.z}   // temporary control (cinematic, script, Studio) moved the NPC object: its result wins
+    if(FollowFX.reunite(f,ld))evHook('follower',{npc:f.id,event:'reunite'});
+    const e=FollowFX.step(f,ld,env);n.x=f.x;n.z=f.z;n.face=f.face;n.walking=e.walking?1:0;
+    if(e.rejoined)S.folRejoins=(S.folRejoins||0)+1;
+    if(e.arrived)evHook('follower_arrive',{npc:f.id,room:rk,...(typeof e.arrived==='string'?{marker:e.arrived}:{})});
+    // escort checkpoints: entering a named marker's radius while following fires follower_arrive {marker} once per visit
+    const ms=room.markers||{};let at=null;for(const m in ms)if(Math.hypot(ms[m].x-f.x,ms[m].z-f.z)<=28*K/1.2){at=m;break}
+    if(at!==f.at){f.at=at;if(at&&f.state==='follow')evHook('follower_arrive',{npc:f.id,room:rk,marker:at})}}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -3874,7 +3930,9 @@ function reset(carry){
     R.props?.forEach((prop,i)=>{if(prop.composite)prop.composite=LEVELS[LEVEL].rooms[id].props[i].composite});
     for(const b of R.blocks||[])if(b.prop?.id){const P=(R.props||[]).find(P=>P.id===b.prop.id);if(P)b.prop=P}
   }
-  S={shutter:false,lever:false,visited:{},done:false,seen:{},marks:0,inv:[],drunk:!!LEVELS[LEVEL].drunk,stT:4,invOpen:false};
+  S={shutter:false,lever:false,visited:{},done:false,seen:{},wallet:WalletFX.empty(RULES),cur:WalletFX.local(LEVELS[LEVEL],RULES),inv:[],drunk:!!LEVELS[LEVEL].drunk,stT:4,invOpen:false};
+  // legacy accessor: S.marks is the LOCAL currency balance (content, probes and the Studio still say marks); D2 wallets in S.wallet
+  Object.defineProperty(S,'marks',{get(){return WalletFX.balance(S,S.cur)},set(v){S.wallet[S.cur]=Math.trunc(+v||0)},enumerable:false,configurable:true});
   const LV=LEVELS[LEVEL],sr=LV.start||'0,0',s0=LV.spawn?ROOMS[sr].spawns[LV.spawn]:ROOMS['0,0'].spawn,cs=carry&&LV.fromSpawn&&ROOMS[sr].spawns[LV.fromSpawn[carry.from]],s=cs||s0;
   S.flags={};S.cp={room:sr,x:s.x,z:s.z};S.enc=null;S.lbT=0;S.earned=0;S.dis=new Set(LV.dis||[]);S.nextLevel=null;bq=[];bcur=null;
   if(!carry&&LV.hero)HERO=LV.hero;
@@ -3886,23 +3944,30 @@ function reset(carry){
   S.combatT=0;S.inCombat=false;S.regenT=0;S.assists=[];S.predicted=[];S.safe=false;
   STAT=charStat(HERO);fx=[];pops=[];hitstop=0;
   p={x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,face:1,anim:0,board:false,land:0,hp:STAT.maxHp,atk:null,dash:null,dashCd:0,inv:0,hurtT:0,kbx:0,kbz:0};
-  if(carry){S.inv=carry.inv;S.marks=carry.marks;S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen};cfxRestore(carry)}
+  if(carry){S.inv=carry.inv;S.wallet=WalletFX.norm(carry.wallet||WalletFX.fromLegacy({marks:carry.marks},RULES).wallet,RULES);S.earned=carry.earned||0;S.flags={...carry.flags};p.hp=Math.min(carry.hp,STAT.maxHp);S.seen={...carry.seen};cfxRestore(carry)}
   S.roster=LV.roster||'main';S.rosters=JSON.parse(JSON.stringify((carry&&carry.rosters)||{}));
-  if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,marks:carry.marks,earned:carry.earned||0,hero:carry.hero||null};
-    const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.marks=r?r.marks:0;S.earned=r?r.earned:0;
+  if(carry&&carry.roster&&carry.roster!==S.roster){S.rosters[carry.roster]={inv:carry.inv,wallet:WalletFX.norm(S.wallet,RULES),earned:carry.earned||0,hero:carry.hero||null};   // route wallets stay separate (economy rules)
+    const r=S.rosters[S.roster];delete S.rosters[S.roster];S.inv=r?r.inv:[];S.wallet=r?WalletFX.norm(WalletFX.fromLegacy(r,RULES).wallet,RULES):WalletFX.empty(RULES);S.earned=r?r.earned:0;
     const ch=S.chars[HERO];p.hp=ch&&ch.hp!=null?Math.min(ch.hp,STAT.maxHp):STAT.maxHp}
   // Authored starting marks apply to new games. Levels may also top up a carried balance.
   if(LV.marks!=null&&(!carry||LV.topUpMarks))S.marks=carry?Math.max(S.marks,LV.marks):LV.marks;
   if(LEVEL==='utiltest'){S.flags.awakening_evan=1;S.flags.awakening_alex=1}
-  syncStoryGrants();
+  // followers (Phase 7A): a loaded save restores them where they stood; a level hand-over brings along only followers
+  // allowed to transit (placed with the leader). Anything else is reported, never silently dropped.
+  S.followers=[];if(carry&&carry.followers)for(const f0 of carry.followers){const f={...f0,stuck:0};
+    if(carry.restore){if(ROOMS[f.room])S.followers.push(f);else cineDiag('follower_lost_room',{npc:f.id,room:f.room})}
+    else if(f.state==='follow'&&f.transitions===true){f.room=sr;f.x=s.x-f.dist;f.z=s.z;S.followers.push(f)}
+    else if(f.state!=='dismissed')cineDiag('follower_left_behind',{npc:f.id,level:carry.from})}
+  S.folInit=true;
+  syncStoryGrants();if(!carry||!carry.restore)EncounterFX.onLevelStart(ROOMS,encHost());   // a level (re)start re-arms reset_on level_start; loading a save never does
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
-  pcReset();MOT={rk:null};S.evQ=[];enter(sr);evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+  pcReset();MOT={rk:null};S.evQ=[];enter(sr);S.folInit=false;folSync();evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
 function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();
   if(S.run&&S.run.ev&&(EVENTS[S.run.ev].interrupt||[]).includes('room_change')&&!(S.run.cur&&S.run.cur.go))evCancel(null,'room_change');
-  S.evIn={};evHook('room_enter',{room:k});if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
+  S.evIn={};evHook('room_enter',{room:k});if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;const fromRoom=rk;rk=k;room=ROOMS[k];AM.enterRoom(k);folOnEnter(fromRoom,k);room=ROOMS[k];syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
   if(!S.seen[k]&&(room.intro||room.introDialogue)){
     S.seen[k]=1;if(room.introDialogue)talkTree('dlg_'+room.introDialogue);else say(room.intro)
@@ -3936,7 +4001,7 @@ function go(o){
   if(o.spawn){p.vy=0;p.on=true;p.lurch=null;snapCam()}
   if(o.say)toast={t:1.6,s:sub(o.say)}
 }
-const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
+const fmt=x=>String(x).replace('{marks}',WalletFX.format(S.cur,S.marks,RULES)).replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
 let ENTERING=null;   // the dialogue node whose effects are running (closeup binds to it)
 function enterNode(id,n){const CT=S.cine&&S.cine.talk;if(CT&&CT.until===n&&CT.tree===id){CT.reached=true;return}   // cinematic dialogue step: stop before 'until' (its effects run when a later step enters it)
@@ -4330,9 +4395,18 @@ function useSketchSite(P){const S_=P.sketch,need=S_.requires||(S_.construct==='p
   if(utilityFlag('sketched',P)){toast={t:1.2,s:'Already drawn.'};return false}
   const a=ABILITIES[need],c=(a.cost&&a.cost.sanity||0)*costScale(a,'sanity');if(c)sanityChange(HERO,-c,'self');
   S.flags[utilityKey('sketched',P.id)]=1;p.pose={n:'sketch',t:0,once:true};sparks(P.cx??p.x,P.zf??p.z,30,14,'#cfcfcf');runEffects(S_.effects||[],P);return true}
+// Phase 7A: utility availability is per character. CHARS[id].utility_grants {utility: flag} names the story flag that unlocks
+// it (design/gdd/README.md §6, G1: Telekinesis at Awakening; Alex's Telepathy at Fang's Point, Evan's on Tulio's ship).
+// Without an entry, a warlock's utility follows the Awakening/Art gate (legacy rule) and everyone else's is innate.
+// State is read from S.flags only, so character switches, hand-overs, saves and checkpoints restore exactly what was
+// earned. S.debug.utilities (Studio playtest; never saved) can force unlocks without touching flags.
+function utilityUnlocked(id,uid){const c=CHARS[id];if(!c||!(c.utilities||[]).includes(uid))return false;
+  const D=S.debug&&S.debug.utilities;if(D&&(D.includes(uid)||D.includes(id+':'+uid)))return true;
+  const g=c.utility_grants&&c.utility_grants[uid];if(g)return !!S.flags[g];
+  return !isWarlock(id)||artOpen(id)}
 function useUtility(uid,target){if(!(CHARS[HERO].utilities||[]).includes(uid))return{ok:false,reason:'not_owned'};
   if(S.utilityModal||S.run||S.invOpen||p.hp<=0||CH().ko)return{ok:false,reason:'busy'};
-  if(isWarlock(HERO)&&(powersBlocked()||!artOpen(HERO)))return{ok:false,reason:'powers_locked'};
+  if(!utilityUnlocked(HERO,uid)||(isWarlock(HERO)&&powersBlocked()))return{ok:false,reason:'powers_locked'};
   const h=UTIL_HANDLERS[uid];if(!h)return{ok:false,reason:'no_handler'};const ok=!!h(target);if(ok)evHook('utility',{utility:uid});return{ok}}
 // Utility outcomes use namespaced save flags; transient UI and flights are never serialized.
 const utilityKey=(kind,id)=>'utility:'+levelIdOf(LEVEL)+':'+rk+':'+id+':'+kind;
@@ -4351,7 +4425,7 @@ function contextUtility(){
   if(S.lockAction||S.run||S.invOpen||p.atk||p.cast||p.dash||p.hurtT>0)return false;
   const n=dlg.length?S.talkNpc:utilityNpc();
   if(isWarlock(HERO)){
-    if(n?.telepathy)return useUtility('telepathy',n).ok;
+    if(n?.telepathy&&utilityUnlocked(HERO,'telepathy'))return useUtility('telepathy',n).ok;
     if(HERO==='evan'&&!dlg.length){const P=nearestAuthoredProp('sketch');if(P)return useSketchSite(P)}
     if(!dlg.length)return useUtility('telekinesis',closestUtilityProp('telekinesis')).ok;
   }
@@ -4446,7 +4520,7 @@ function updateUtilityWorld(dt){
 function drawUtilityWorld(){
   drawAuthoredUtilityPrompts();
   if(!room||S.run||S.invOpen)return;
-  const enabled=isWarlock(HERO)&&artOpen(HERO)&&!powersBlocked(),P=enabled?closestUtilityProp('telekinesis'):null;
+  const enabled=isWarlock(HERO)&&utilityUnlocked(HERO,'telekinesis')&&!powersBlocked(),P=enabled?closestUtilityProp('telekinesis'):null;
   for(const q of [P,...(S.tkFlights||[]).map(f=>f.prop)].filter(Boolean)){
     const active=q!==P;ctx.save();ctx.fillStyle=active?'rgba(0,0,0,.9)':'rgba(130,130,145,.35)';
     for(let i=0;i<14;i++){const ph=t*2+i*2.4,x=q.cx+Math.sin(ph)*22,y=sy(q.zf,(q.elev||0)+12+(i*9+t*25)%42);ctx.beginPath();ctx.arc(x,y,3+Math.sin(ph),0,Math.PI*2);ctx.fill()}
@@ -4596,10 +4670,11 @@ function fireWeapon(w){if(w.rt>0)return false;if(w.cap==null)return true;if(w.ma
 function reloadWeapon(w,agi=0){if(w.cap==null||w.rt>0||w.mag>=w.cap||(w.reserve!==null&&w.reserve<=0))return false;w.rt=w.reload_s*Math.max(.6,1-agi*.004);return true}
 function updWeapon(w,dt){if(w.rt>0){w.rt-=dt;if(w.rt<=0){w.rt=0;const need=w.cap-w.mag,take=w.reserve===null?need:Math.min(need,w.reserve);w.mag+=take;if(w.reserve!==null)w.reserve-=take}}}
 // --- save / load: versioned, campaign-tagged; old saves are migration candidates, never invalidated
-const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */};
+const SAVE_KEY='s2d_save_'+CAMPAIGN.id,MIGRATIONS={/* n: save => save at version n+1 */
+  1:sv=>{const loc=WalletFX.local(LEVELS[LEVEL_BY_ID[sv.level]||sv.level],RULES);WalletFX.fromLegacy(sv,RULES,loc);for(const r of Object.values(sv.rosters||{}))if(r)WalletFX.fromLegacy(r,RULES,loc);return sv}};   // Phase 7A: one marks balance -> D2 wallets (nothing converted)
 const levelIdOf=k=>Object.keys(LEVEL_BY_ID).find(i=>LEVEL_BY_ID[i]===k)||k;
 function serialize(){CH().hp=p.hp;return{save_version:CAMPAIGN.save_version,campaign:CAMPAIGN.id,level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],
-  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},marks:S.marks,earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...cineSaveView(cfxSaved()),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
+  chars:JSON.parse(JSON.stringify(S.chars)),flags:{...S.flags},wallet:WalletFX.norm(S.wallet,RULES),earned:S.earned,inv:S.inv,seen:S.seen,cp:S.cp,goal:S.goal,...(S.followers&&S.followers.length?{followers:FollowFX.save(S.followers)}:{}),...cineSaveView(cfxSaved()),...(S.rosters&&Object.keys(S.rosters).length?{rosters:JSON.parse(JSON.stringify(S.rosters))}:{})}}
 function migrate(sv){if(!sv||typeof sv.save_version!=='number'||sv.save_version>CAMPAIGN.save_version)return null;
   sv=JSON.parse(JSON.stringify(sv));while(sv.save_version<CAMPAIGN.save_version){const f=MIGRATIONS[sv.save_version];if(!f)return null;sv=f(sv);sv.save_version++}
   for(const id in sv.chars||{}){if(!CHARS[id]){delete sv.chars[id];continue}sv.chars[id]={...newChar(id),...sv.chars[id]};
@@ -4627,7 +4702,7 @@ function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
-  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
+  reset({hp,inv:sv.inv||[],wallet:sv.wallet,followers:sv.followers||null,restore:true,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
   cfxRestore(sv);
   let cp=sv.cp;
@@ -4636,7 +4711,7 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
     const spawn=Object.values(ROOMS[cp.room].spawns)[0];
     cp={room:cp.room,x:spawn.x,z:spawn.z,layout:'painted'}
   }
-  if(cp&&ROOMS[cp.room]){S.cp=cp;if(cp.room!==rk)enter(cp.room);p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};snapCam()}
+  if(cp&&ROOMS[cp.room]){S.cp=cp;S.folInit=true;if(cp.room!==rk)enter(cp.room);S.folInit=false;folSync();p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};snapCam()}
   if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));running=true;keys={};pressed={};return true}
 // --- drawing helpers
 function drawCastFx(){const c=p.cast,h=c.hit,a=c.ph==='act'?1:Math.max(0,1-(c.t-c.wind-c.act)/c.rec),X=p.x+p.face*h.reach*.55,Y=sy(p.z,p.y+40);
@@ -5014,7 +5089,7 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
-  updMotion(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);
+  updMotion(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);updFollowers(dt);
   if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;dlgInput();pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
@@ -5567,7 +5642,7 @@ menuTab({id:'character',label:'Character',order:10,badge:id=>S.chars[id].pending
     if(ch.bd>0)chips.push('Breakdown');for(const k in ch.toggles)if(ABILITIES[k])chips.push(ABILITIES[k].name);if(S.inCombat&&id===HERO)chips.push('In combat');
     let cx=x;for(const s of chips){ctx.font='600 13px Barlow, sans-serif';const cw=ctx.measureText(s).width+18;ctx.fillStyle='rgba(110,80,170,.6)';ctx.fillRect(cx,y-15,cw,22);mText(s,cx+9,y,{font:'600 13px Barlow, sans-serif'});cx+=cw+6}
     y+=34;if(ch.pending>0){mWrap(ch.pending+(ch.pending>1?' level-up choices are':' level-up choice is')+' waiting. You will be asked to choose once things are calm.',x,y,w,{col:MC.xp});y+=44}
-    mHead('Marks',x,y,w);y+=26;mText(S.marks+' marks',x,y,{col:MC.xp,font:'600 16px Barlow, sans-serif'})}});
+    mHead('Money',x,y,w);y+=26;for(const L of WalletFX.lines(S,RULES,S.cur)){mText(L.text,x,y,{col:MC.xp,font:'600 16px Barlow, sans-serif'});y+=22}}});
 
 const ATTR_INFO={strength:'Melee attack, armor pierce',agility:'Attack speed, dash cooldown',vigor:'Max HP, a little armor',dexterity:'Dodge, dash invulnerability',resilience:'Depends on the person'};
 menuTab({id:'stats',label:'Stats',order:20,
@@ -5608,6 +5683,9 @@ menuTab({id:'equipment',label:'Equipment',order:30,
             else if(!ok)mText(mName(id)+" can't use this.",D.x,y+8,{font:'italic 14px Barlow, sans-serif',col:MC.faint})}})}}
     return out}});
 
+// item prices: `prices` {currency: n} (D2), legacy `price_marks` = the local currency
+const itemPrice=it=>it&&(it.prices||(it.price_marks?{[S.cur]:it.price_marks}:null));
+const itemPriceText=it=>{const m=itemPrice(it);return m?Object.entries(m).map(([c,n])=>WalletFX.format(c,n,RULES)).join(' / '):''};
 const KIND_ORDER=[['key','Key items'],['consumable','Consumables'],['weapon','Weapons'],['gear','Gear'],['material','Materials']];
 function itemEffects(it){const e=it&&it.effect;if(!e||!it.usable)return null;const l=Object.entries(e).filter(([k,v])=>!(typeof v==='string'&&/^TODO/.test(v))).map(([k,v])=>({[k]:v}));return l.length?l:null}
 function useItem(iid){const it=ITEMS[iid],fx_=itemEffects(it);if(!fx_)return menuSay("Can't use that here.");runEffects(fx_);
@@ -5618,7 +5696,7 @@ menuTab({id:'inventory',label:'Inventory',order:40,
   rows(){const out=[],groups={};for(const i of S.inv){const k=(ITEMS[i.id]&&ITEMS[i.id].kind)||'other';(groups[k]=groups[k]||[]).push(i)}
     for(const[k,lab]of[...KIND_ORDER,['other','Other']]){if(!groups[k])continue;out.push({header:1,label:lab});
       for(const i of groups[k]){const it=ITEMS[i.id],own=eqOwner(i.id),fx_=itemEffects(it);
-        out.push({label:i.name+((i.qty||1)>1?' ×'+i.qty:''),right:own?'on '+mName(own):(it&&it.price_marks?it.price_marks+' m':''),hint:fx_?'E use':'',pick:fx_?()=>useItem(i.id):null,
+        out.push({label:i.name+((i.qty||1)>1?' ×'+i.qty:''),right:own?'on '+mName(own):itemPriceText(it),hint:fx_?'E use':'',pick:fx_?()=>useItem(i.id):null,
           detail:D=>{mText(i.name,D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mText(lab.replace(/s$/,''),D.x,D.y+44,{font:'13px Barlow, sans-serif',col:MC.dim});
             let y=mWrap(i.desc||(it&&it.description)||'',D.x,D.y+72,D.w)+8;if(own){mText('Equipped by '+mName(own)+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:MC.acc});y+=24}
             if(!fx_&&it&&it.kind==='key'){mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});y+=24}
@@ -5647,9 +5725,44 @@ menuTab({id:'powers',label:'Powers',order:50,
     {const tr=all.filter(a=>['passive','utility','basic','foundation'].includes(ABILITIES[a].kind));if(tr.length){out.push({header:1,label:'Passives & utilities'});
       for(const aid of tr){const a=ABILITIES[aid];out.push({label:a.name,right:{passive:'Passive',utility:'Utility',basic:'Basic attack',foundation:'Foundation'}[a.kind],detail:D=>abilityDetail(a,D)})}}}
     const ut=(CHARS[id].utilities||[]).filter(u=>UTILITIES[u]);if(ut.length){out.push({header:1,label:'Talents'});
-      for(const u of ut){const U=UTILITIES[u];out.push({label:U.name,desc:U.intent&&!/^TODO/.test(U.intent)?U.intent:''})}}
+      for(const u of ut){const U=UTILITIES[u],on=utilityUnlocked(id,u);out.push({label:U.name,dim:!on,right:on?'':'not yet',desc:(U.intent&&!/^TODO/.test(U.intent)?U.intent:'')+(on?'':' Not available yet.')})}}
     if(ch.pending>0&&artOpen(id)&&artOptions(id).length)out.push({header:1,label:ch.pending+' level-up choice'+(ch.pending>1?'s':'')+' waiting'});
     return out}});
+
+// ---------- quest journal (Phase 7A; design/rules/quest-journal.md) ----------
+// A view of QuestFX.journal(): quest state only (flags); tracking and "read" marks are UI preferences in S.seen.
+const jrTracked=()=>{const id=S.seen&&S.seen.questTrack;return id&&QUESTS[id]&&['active','ready'].includes(QuestFX.state(id,questHost()))?id:null};
+function jrTrack(id){S.seen.questTrack=jrTracked()===id?null:id;return menuSay(jrTracked()?'Tracking: '+(QUESTS[id].title||id):'Tracking off')}
+function jrRows(){return QuestFX.journal(questHost(),{tracked:jrTracked()})}
+const JR_SEC={active:'Active',completed:'Completed',failed:'Failed',archived:'Archived'};
+function jrDetail(q,D){S.seen['jr:'+q.id]=q.state;let y=D.y+22;
+  mText(q.title,D.x,y,{font:'700 20px Oswald, sans-serif'});y+=10;ctx.fillStyle='rgba(184,149,96,.55)';ctx.fillRect(D.x,y,D.w,1);ctx.fillRect(D.x,y+3,D.w*.4,1);y+=22;   // deco double rule
+  const meta=[q.mandatory?'Main story':'Optional',q.lead?mName(q.lead):null,q.hub?'Hub '+q.hub:null,{ready:'Ready to turn in',completed:'Completed',failed:'Failed',archived:'Archived'}[q.state]||null].filter(Boolean).join('  ·  ');
+  mText(meta,D.x,y,{font:'13px Barlow, sans-serif',col:q.mandatory?MC.acc:MC.dim});y+=10;
+  if(q.text)y=mWrap(q.text,D.x,y+16,D.w,{font:'15px Barlow, sans-serif'})+4;
+  if(q.stage){y+=12;mText(q.stage.toUpperCase(),D.x,y,{font:'700 12px Oswald, sans-serif',col:MC.acc});y+=6}
+  for(const o of q.objectives){if(y>D.y+D.h-40)break;y+=20;mText(o.done?'◆':'◇',D.x,y,{font:'13px Barlow, sans-serif',col:o.done?MC.good:MC.xp});
+    mText(o.title+(o.optional?'  (optional)':''),D.x+18,y,{font:'15px Barlow, sans-serif',col:o.done?MC.faint:MC.txt})}
+  const it=[...q.items.map(i=>(ITEMS[i]&&ITEMS[i].name)||i),...q.evidence.map(i=>((ITEMS[i]&&ITEMS[i].name)||i)+' (record)')];
+  if(it.length&&y<D.y+D.h-30){y+=26;mText('Carrying: '+it.join(', '),D.x,y,{font:'13px Barlow, sans-serif',col:MC.dim})}}
+menuTab({id:'journal',label:'Journal',order:45,
+  badge:()=>jrRows().some(q=>q.section==='active'&&S.seen['jr:'+q.id]!==q.state),
+  empty:()=>'No quests yet.',
+  rows(){const out=[];let key=null;
+    for(const q of jrRows()){const k=q.section+'|'+(q.section==='active'?q.hub||'':'');
+      if(k!==key){key=k;out.push({header:1,label:JR_SEC[q.section]+(q.section==='active'&&q.hub?' · Hub '+q.hub:'')})}
+      const act=q.section==='active',fin=q.state==='completed'||q.state==='failed';
+      out.push({label:(q.tracked?'▸ ':'')+q.title+(act&&S.seen['jr:'+q.id]!==q.state?'  •':''),right:[q.mandatory?'Main':'Optional',q.lead?mName(q.lead):null].filter(Boolean).join(' · '),
+        rightCol:q.mandatory?MC.acc:MC.dim,dim:!act,hint:act?(q.tracked?kp('E untrack',G(0)+' untrack'):kp('E track',G(0)+' track')):fin?kp('J archive',G(2)+' archive'):'',
+        pick:act?()=>jrTrack(q.id):null,alt:fin?()=>{QuestFX.archive(q.id,questHost());menuSay('Archived.')}:null,detail:D=>jrDetail(q,D)})}
+    return out}});
+// HUD: the tracked quest's open objectives under the minimap
+function drawQuestTracker(){const id=jrTracked();if(!id)return;const q=jrRows().find(x=>x.id===id);if(!q)return;
+  const open=q.objectives.filter(o=>!o.done).slice(0,3),x=W-14,w=260;let y=78;ctx.textAlign='right';
+  ctx.fillStyle='rgba(12,9,18,.62)';ctx.fillRect(x-w,y-14,w,22+open.length*18);ctx.fillStyle='rgba(184,149,96,.55)';ctx.fillRect(x-w,y-14,w,1);
+  ctx.font='600 14px Oswald, sans-serif';ctx.fillStyle='#d8c8a8';ctx.fillText(q.title.toUpperCase(),x-8,y+2);
+  ctx.font='13px Barlow, sans-serif';for(const o of open){y+=18;ctx.fillStyle=o.optional?'#a89aa8':'#efe6dc';ctx.fillText(o.title+' ◇',x-8,y+2)}
+  if(q.turn_in){y+=18;ctx.fillStyle='#8fd08a';ctx.fillText('Ready to turn in',x-8,y+2)}ctx.textAlign='left'}
 
 function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars();   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
   if(!cine){ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
@@ -5661,12 +5774,13 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
    let cx_=14;ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='left';const cy_=sv?70:60;
    for(const lab of hudChips()){const w=ctx.measureText(lab).width+16;ctx.fillStyle='rgba(110,80,170,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText(lab,cx_+8,cy_+15);cx_+=w+6}
    if(S.drunk){const w=ctx.measureText('Drunk').width+16;ctx.fillStyle='rgba(180,90,150,.85)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#fff';ctx.fillText('Drunk',cx_+8,cy_+15);cx_+=w+6}
-   {const tx=S.marks+' marks'+(LEVELS[LEVEL].hudMarksSuffix||'');const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
+   {const tx=WalletFX.format(S.cur,S.marks,RULES)+(LEVELS[LEVEL].hudMarksSuffix||'');const w=ctx.measureText(tx).width+16;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(cx_,cy_,w,20);ctx.fillStyle='#d8c8a8';ctx.fillText(tx,cx_+8,cy_+15)}}
   if(banner>0&&!cine){ctx.font='600 20px Oswald, sans-serif';ctx.globalAlpha=Math.min(1,banner);const bw=ctx.measureText(room.name).width+40;ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(W/2-bw/2,16,bw,36);ctx.fillStyle='#efe6dc';ctx.textAlign='center';ctx.fillText(room.name,W/2,41);ctx.globalAlpha=1}
   if(!cine){const ncol=Math.max(...Object.keys(ROOMS).map(k=>(ROOMS[k].grid||k.split(',').map(Number))[0]))+1,mx=W-ncol*26-8,my=14;ctx.fillStyle='rgba(12,9,18,.6)';ctx.fillRect(mx-6,my-4,ncol*26+8,52);
   const gk=k=>ROOMS[k].grid||k.split(',').map(Number),minB=Math.min(...Object.keys(ROOMS).map(k=>gk(k)[1]));
   for(const k in ROOMS){const[a,b]=gk(k);const x=mx+a*26,y=my+(b-minB)*22;ctx.fillStyle=S.visited[k]?(k===rk?'#d0703c':'#6b5a6e'):'rgba(255,255,255,.06)';ctx.fillRect(x,y,22,18);if(k===LEVELS[LEVEL].goal){ctx.fillStyle='#efe6dc';ctx.beginPath();ctx.arc(x+11,y+9,3,0,7);ctx.fill()}}}
   if(!cine)drawBossBar();
+  if(!cine&&!S.invOpen)drawQuestTracker();
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
@@ -5816,17 +5930,17 @@ let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;p
   if(running){if(AM.blocking()){AM.blockT+=dt;if(AM.blockT>.25)drawLoading()}else{AM.blockT=0;step(dt);draw();drawAssetBadge()}}requestAnimationFrame(loop)}
 function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
-  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
+  if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,wallet:WalletFX.norm(S.wallet,RULES),followers:S.followers,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
     if(nx==='awakening')saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
   running=false;const s=Math.round((performance.now()-startTime)/1000);
-  if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. ${WalletFX.format(S.cur,S.marks,RULES)[0].toUpperCase()+WalletFX.format(S.cur,S.marks,RULES).slice(1)}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
   if(LEVELS[LEVEL].end){const end=LEVELS[LEVEL].end;
     document.getElementById('endh').textContent=end.title;
     document.getElementById('endtxt').textContent=end.extra?[end.text,...end.extra.filter(part=>cond(part.if)).map(part=>fmt(part.text))].join(' '):end.text;document.getElementById('end').hidden=false;return}
-  if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. Marks: ${S.marks}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
-  const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Marks earned: ${S.marks}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
+  if(LEVEL==='breakfast'){document.getElementById('endh').textContent='Level 2 complete';document.getElementById('endtxt').textContent=`Evan had breakfast with his dad${S.flags.l1_met_chuck?' after the long walk across Haven':''}. ${WalletFX.format(S.cur,S.marks,RULES)[0].toUpperCase()+WalletFX.format(S.cur,S.marks,RULES).slice(1)}. The next level (Arkham Park) isn't wired yet.`;document.getElementById('end').hidden=false;return}
+  const cleared=['l1_crossing_clear','l1_yard_clear'].filter(f=>S.flags[f]).length;document.getElementById('endh').textContent='Level 1 complete';document.getElementById('endtxt').textContent=`Evan made it to breakfast with his dad in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. ${S.flags.l1_yard_clear?'He even cleared the service yard.':'The service yard drones are still out there.'} Money: ${WalletFX.format(S.cur,S.marks,RULES)}. The next level isn't wired yet.`;document.getElementById('end').hidden=false}
 // ---------- gamepad (design/rules/gamepad.md). Standard-mapping pads through the browser Gamepad API. The pad feeds the
 // same logical actions as the keyboard (press()), so every system reads keys/pressed as before. A button's action is bound
 // when it goes down and kept until it is released, so a context change while it is held never fires a second action.

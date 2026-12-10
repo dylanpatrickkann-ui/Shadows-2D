@@ -48,6 +48,23 @@ numbers. A zip containing handoffs is checked for unsafe paths before reading. V
 `author_decisions`. Every acceptance test of the handoff must be reported. A completion written before its handoff
 changed is flagged.
 
+## Continuation manifests (Phase 7C)
+
+`<task_id>.continuation.json` (`shadows2d.continuation/1`) records unfinished (or just finished) engineering work so a
+fresh session resumes without repeating the investigation. Fields: `task_id`, `title`, `status` (in_progress, blocked,
+complete), `source_revision` `{base, head?, branch}`, `stages_completed`, `changed_files`, `design_decisions`,
+`blockers`, `tests_run` `[{command, result}]`, `failing_tests` `[{test, why}]`, `unverified_assumptions`, `next_step`
+(required unless complete), `source_locations`, `commands`, `acceptance`, `open_decisions`. Facts only: no
+transcripts or private reasoning (validation warns on conversational text and above 12 KB).
+
+```
+./shadows handoff continue phase7b --base 1d588e7 --next "instrument AM.load"   # skeleton from git + the last test report
+./shadows handoff validate design/handoffs/phase7b.continuation.json
+./shadows handoff continuations                                                  # every manifest with its next step
+```
+
+The task router includes the relevant continuation manifests in engineering briefings.
+
 ## Instructions for ChatGPT
 
 1. Read `ai_context/INDEX.md`, `ai_context/ASSISTANT_PROTOCOL.md` and the files in `context.read_first`.
