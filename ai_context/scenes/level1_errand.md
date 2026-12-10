@@ -69,6 +69,11 @@ Cinematic rooms (extra, decoded only while shown): `steamworks_balcony` +10.41 M
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
 | `market_directions` | 4 | 5 | marlowe |  |
+| `steamworks_balcony_talk` | 24 | 30 | chuck, evan, narrator |  |
+| `steamworks_entrance_talk` | 3 | 3 | chuck, evan |  |
+| `steamworks_hallway_talk` | 1 | 1 | chuck |  |
+| `steamworks_skyrail_talk` | 22 | 26 | chuck, evan, narrator |  |
+| `steamworks_station_talk` | 2 | 2 | narrator |  |
 
 
 ## Characters (packs in `ai_context/characters/`)

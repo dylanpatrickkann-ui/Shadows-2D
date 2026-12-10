@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/chuck.npc.json` · bio: `design/characters/chuck.md` · speaker: `chuck`
 
-Levels: level1_errand, level2_breakfast · spoken lines: 29 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: level1_errand, level2_breakfast · spoken lines: 60 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/chuck.webp`
 
@@ -37,7 +37,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`diner_sunday_breakfast`
+`diner_sunday_breakfast`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_hallway_talk`, `steamworks_skyrail_talk`
 
 
 ## Retrieval

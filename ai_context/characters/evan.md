@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
 
-Levels: hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_level5_systems, test_skyrail, test_utilities · spoken lines: 89 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_level5_systems, test_skyrail, test_utilities · spoken lines: 115 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
 
@@ -56,7 +56,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`
+`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_skyrail_talk`
 
 
 ## Retrieval
