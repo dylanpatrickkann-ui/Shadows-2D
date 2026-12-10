@@ -1176,3 +1176,92 @@ Arrival / A Hero of the Empire -> memorial and The War We Won (mandatory), optio
 Audit existing Imperial town, memorial, medical center, soldier, Haven architecture and general environment sprite sets, Elysian/construct and warlock assets. [A] Reuse the existing Haven architectural kit as the default for Old Elysium, including building assemblies, street layouts and interiors. Kingsport and the Ludendorf bastion require location-specific layouts, not a separate general building sprite set. [P] Reuse compatible props and effects; request only confirmed missing scene-specific assets or variants, such as historical Sophetia, period-specific military details, damaged/charred variants, dragon silhouettes, the victory memorial, wounded captive, physician, records and letters, and Gareth. Avoid commissioning replacement architecture simply to distinguish the eras. Painted background or other scene-specific requirements remain subject to audit. Use existing Crawlers/Skitterers and TK effects. No graphic civilian injury assets or new dragon boss required. No actual asset generation, audit or runtime code.
 
 Acceptance: opening recognizes Sophetia as former hero and preserves discomfort; genuine four-stage historical recollection mandatory before Gareth, kit restored and no historical loot/new permanent grants; historical anchors honored, existing Haven architectural assets prioritized for Old Elysium with new asset requests justified by actual gaps, and no early Fall truth or invented additional atrocity treated as canon; q3 medical care through physician support without unapproved healing, captive does not reveal Evan; q4 legitimate requisition investigated with meaningful evidence/dialogue outcomes; q5 protected correspondence and separate cache, no assumed courier fate; disc_057–060 one-time and no duplicate rewards; q2 Gareth survivor characterization, approved one-phase kit/finite summons, physical TK distinction and standard build viability, required sober aftermath and evidence with no assumed Gareth fate; main-only route reaches Monte without optional gates or cross-route knowledge. Exact historical scripts, costume and kit, medical/support interactions, requisition resolutions, courier fate, Gareth fate, encounter tuning and asset coverage remain for production. No runtime changes or tests.
+
+## 21. E5 — Fifth Camp near Veyrac: Rediscovering the Self (detailed proposal, 2026-12-09)
+
+**Status [P]** for new regional layout, interaction staging, encounter objectives and connective details. Existing five quest premises and roles, three mandatory sequences, Drake Knight contract and approved encounter dialogue, and Ch15/16 adaptation anchors remain [A/C]. Sources: [hub outline](mardenne_hub_outline.md) E5 and Hub 5 convergence contract; [Act III adaptation index](../adaptation/chapters/act3_kantsville.md) §§15.1 and 16.2; production E5/E5.q1–q5; [boss planning](../book_one_boss_planning.md) §15; [discovery roster](../rules/book-one-discovery-placement.md) disc_021–024. Author review only; not runtime content.
+
+### 21.1 Identity and entry
+
+Rediscovering the self. Enter after E4's mandatory scout cinematic, Rainoc's empty praise and Mays's invitation/ichor gift. Evan is depressed and sick with guilt, withdrawn from conversation and uncomfortable meeting Emera's and Veraken's eyes. He has ceased finding reassurance in being a good soldier. Rainoc reads this as a soldier's first serious moral injury; Mays sees potential for recruiting him into her ritual work. Evan's artistic identity, affection and compassion have not disappeared. His recognition that he wanted purpose rather than soldiering is the culmination of the five camps. Contrast A5 Alex's illusion of recovery; no knowledge of his current circumstances or premature reunion.
+
+[P] Convey mood through performance, subdued idle/portrait expression, ambient music and authored pacing, not movement penalties, stat debuffs or punishment for depression. Evan alone playable, with currently available combat kit, TK, Telepathy and Precognition. Shadow drawing in the Ch16 scene is noncombat and not an early Sketch weapon/traversal grant. No new ichor/addiction mechanic, playable companion utility or required optional Art.
+
+### 21.2 Layout and population [P]
+
+Working labels only, not room IDs or measured geography. Reuse previous camp, Imperial village, woodland and battlefield assets.
+
+```text
+                         Fifth Camp
+                    /        |         \
+             Mays's tent   Case's     Woodland road
+             Living area   workshop       |
+                   |          |       Drake Knight
+                Veyrac     Battlefield
+                   |        wreckage
+              Village school
+                   |
+            Abandoned building
+
+        Required final companion sequence at camp
+        Departure -> Act III ritual site near Kantsville
+```
+
+| Area | Function |
+|---|---|
+| Camp living area | Mandatory companion beats, rest/checkpoint and existing supplies; Veraken's play, final preparations. |
+| Mays's quarters | Required seated Gate-reveal conversation. |
+| Case's workshop | Optional repair job and required Ch16 advice, kept distinct. |
+| Veyrac / school | Ordinary civilians, teacher, local and refugee children; protected safe area. |
+| Abandoned building | Books, writing materials, furniture retrieval and lore discovery; separated from occupied school. |
+| Battlefield wreckage | Existing damaged Haven machines, explicitly malfunctioning hostile encounters and salvage caches. |
+| Woodland road | Threatening Imperial hunting party, final regional boss and separate roadside field cache. |
+| Final camp scene | Required Emera, Case, shadow drawing and Veraken sequence; no boss. |
+
+Optional activities remain available after Drake Knight defeat until confirmed final companion sequence/departure. No automatic regional closure, timed ritual cutoff or actual sabotage here.
+
+### 21.3 Character beats and reveal gates
+
+Mays supports taking Veraken to Haven in her pitch, but her willingness to sacrifice the Empire reveals the moral gulf between her and Evan. Rainoc attempts to restore confidence by assigning a real defensive task, but Evan increasingly rejects his approval as a measure of worth. Case offers sincere advice in the required Ch16 sequence irrespective of whether his optional repair quest was completed. Emera refuses to encourage endless self-punishment. Veraken's childlike guard play and affection recall the ordinary kindness Evan showed him from their first meeting; the boy is not responsible for curing his guilt. Evan still attends to the boy's needs even while depressed. Preserve Chuck/Haven associations, longing to hold Alex and the skatepark shadow memory. No premature adoption declaration, mutual romantic confession or reunion.
+
+Gate name and Mays's weapon claim are revealed in An Invitation at their established manuscript position. No earlier disclosure of the true Fall, outer gods or wider Gate cosmology. Evan's initial horror is not yet open rebellion. Preserve separation between the decision to leave in q5 and ritual sabotage/actual departure from the warlocks at Kantsville.
+
+### 21.4 Quest roster
+
+| ID | Title / source | Approved role | Proposed discovery |
+|---|---|---|---|
+| E5.q1 | An Invitation / Mays | Mandatory faithful adaptation | Mays after arrival |
+| E5.q2 | The Last Line of Defense / Rainoc | Mandatory regional boss | Rainoc after q1 |
+| E5.q3 | Some Assembly Required / Case | Optional | Case's workshop |
+| E5.q4 | The World Outside | Optional civilian quest | Teacher in Veyrac |
+| E5.q5 | The Guy Who Saved Me | Mandatory faithful narrative finale | Camp after q2 return |
+
+**E5.q1 — An Invitation.** Faithful Ch15 (printed pp.115–121), adaptation index §15.1. Seated two-shot: Mays encounters Evan in his withdrawn state, treats his abilities as too valuable to waste, supports his plans for Veraken, explains limited numbers and temporary conjurations, and reality healing the tear. She wants to drown the Empire in Mist and describes the ancient Gate among Elysium's ruins as a weapon capable of scouring half the kingdom. Preserve the source-indexed exchange: “You'd really…? You'd kill everyone?” / “I'd do it twice if it would protect Haven.” Her sincere patriotism does not excuse the proposed atrocity. Evan is numb and horrified but not openly rebellious. No actual ritual, new power, dialogue branch preventing required reveal or premature disclosure of Fall truth. Exact manuscript dialogue, POV-to-screen adaptation and shot design require transcription and review. Complete q1 before q2.
+
+**E5.q3 — Some Assembly Required.** Case needs replacement components for damaged equipment -> explore nearby battlefield wreckage -> recover protected repair parts -> navigate or defeat explicitly malfunctioning hostile Haven machines -> return to Case -> help with modest repair interaction. Maintain allied Haven targeting contracts: intact allied machines remain allies, no indiscriminate harvesting of friendly constructs or change to global faction hostility. Use clear damaged/malfunction visual tells and existing construct archetypes, not new enemy species or optional combat requirement for later narrative. Proposed simple readable component identification/fitting order using existing interactions, no new crafting system or required player expense. Case's sincere interest in fixing things reminds Evan of Alex; optional repair conversation may complement, but cannot gate or repeat verbatim, the required Ch16 repair metaphor. disc_021 independent wreckage cache Magitek Components ×2 and Military Processor ×1 (draft); disc_022 separate damaged field storage Cognitive Regulator ×1 (draft, level 14 eligibility). Required repair parts separate protected quest objectives, no duplicate reward or farming. Exact salvage locations, hostile machine IDs, repair mechanism and payment TBD.
+
+**E5.q4 — The World Outside.** A teacher keeps a small school operating despite war and refugee influx -> request books, writing materials and furniture from an abandoned building -> retrieve protected supplies via ordinary exploration/available TK for tagged furniture -> return -> Evan draws something for children -> teacher thanks him for giving them an ordinary afternoon. Proposed a few bounded pickup/arrangement interactions, not a logistics, teaching or crafting simulation. Safe school, no combat or supernatural twist there; any outside encounter must not threaten the children as a gameplay objective. One child is approximately the scout's age, Evan is visibly distressed but does not tell the child or teacher why. His contribution matters without absolving him or implying kindness reverses the scout's death. No required money, optional charcoal upgrade or Sketch power; ordinary drawing. disc_023 abandoned classroom alcove lore of interrupted ordinary life, no looting occupied school/refugee possessions or duplicate reward. Exact teacher/children identities, drawing, supplies and room design TBD.
+
+**E5.q2 — The Last Line of Defense.** After Mays's pitch, Rainoc assigns interception of approaching Imperial hunting party threatening camp -> navigate woodland and ordinary patrol encounters -> veteran Drake Knight confronts Evan -> approved two-phase fight -> dismount and defeat knight -> fixed nonlethal resolution -> return to Rainoc and report -> unlock q5. Rainoc hopes success restores Evan's confidence; Evan proves competence while refusing unnecessary execution. Preserve approved dialogue in boss spec §15 rather than replacing it with new lines. Knight initially asks Evan to stand aside, Evan asks him to turn around; after dismount Evan says he does not want to kill him; on victory he refuses the knight's demand to finish it, says “You're a person, man. Just… go.” Rainoc expresses disappointment and concern about reinforcements; Evan replies that he did not have to kill him, ending with “So did I.” in response to Rainoc thinking they had moved past this. These are already approved game-original lines, not manuscript quotes. No player execution, Devour or kill/spare branch. The knight survives and leaves the encounter; do not assign drake's fate or invent later consequences.
+
+Approved phase one mounted: Mounted Charge, Drake Bite, Tail Sweep, Flame Breath, Aerial Dive with readable Precognition impact warning and landing recovery. Sufficient damage forces dismount. Phase two dismounted: Lance Thrust, Sweeping Strike, Enchanted Thrust, Defensive Stance (reduced frontal damage/flanking); easier than mounted phase. Use story-available kit; no early Sketch weapon, mandatory optional Art or extra mount phase. Exact mount transition, drake fate, arena, timings, stats and checkpoint TBD. Use existing knight/drake/lance/enchantment art, audit mounted poses and dismount coverage. Boss defeat triggers living disarmed knight, fixed mercy scene and required Rainoc report. disc_024 separate roadside detour Healing draught ×2 and Coagulant ×1 (draft); no execution reward, duplicate boss payout or random required drop. Main route retains access to optional quests until q5.
+
+**E5.q5 — The Guy Who Saved Me.** Faithful Ch16 guilt-at-camp sequence (adaptation index §16.2), mandatory after q2 return and explicit departure commitment. Preserve source order of essential beats as approved in latest hub outline (supersedes older optional/free-order suggestion in adaptation index):
+- Veraken plays guard with the knife, closest to play; Evan's scout guilt and Rainoc's maxims recur.
+- Emera reminds Evan that punishing himself cannot bring anyone back. Preserve her grounded challenge without making her absolve him.
+- Case offers the repair metaphor while working on equipment, encouraging constructive action rather than endless self-condemnation. This conversation is mandatory regardless of q3.
+- Evan draws a shadow memory of the skatepark: himself sketching, Alex mid-trick with the half-smirk. It dissolves under guilt. Noncombat authored shadow drawing, no new Sketch unlock, no required creative sandbox or drawing skill gate.
+- Veraken presents stolen ichor; Evan pockets it rather than using it. Preserve “You're the guy that saved me on the street. You'll always be that guy.” and the boy's concern about becoming Rainoc. Do not make the child responsible for Evan's recovery.
+- Evan realizes it was purpose he wanted, not soldiering. Senses the thousands at Kantsville as in source; asks Veraken quietly to steal supplies for leaving. Preserve the supply-theft decision and later staging, no optional stealth requirement or morality branch. Exact supply bundle/flags and theft timing per later canonical transition brief; no extra invented theft quest or duplicated consumable grant.
+
+End with decision/preparations and departure toward Act III ritual site, not actual sabotage, failed ritual, reunion or desertion from military group. No extra boss. Source dialogue must be transcribed and verified from manuscript during cinematic scripting; adaptation-index excerpts and proposed connective lines not substitutes. Ichor gift pocketed/unused, no forced inventory expenditure or new drug mechanic. No optional quest can replace any required conversation or change outcome.
+
+### 21.5 Progression and exit
+
+Arrival after scout -> required emotional/companion beat -> An Invitation -> optional q3/q4 flexible and q2 available -> Drake Knight two phases, fixed mercy and Rainoc report -> finish optional quests -> explicit point-of-no-return warning -> The Guy Who Saved Me (all required scenes in order) -> Veraken's supply preparations -> Act III ritual approach near Kantsville. No additional boss, early ritual or premature desertion. All three mandatory quests and their aftermaths must resolve. Minimal route sees Mays's Gate reveal, Evan's mercy and the full rediscovery of purpose. Cross-route interleaving remains unresolved; no forced encounter/reunion or knowledge transfer.
+
+### 21.6 Art, production and acceptance
+
+Reuse previous camp and Imperial village/woodland kits, existing Haven construct and battlefield props, ordinary school furniture/books where available, approved high-detail Evan and companion assets. Candidate gaps after audit: subdued Evan idle/cinematic variants, school interior/refugee children and supply bundles, damaged machine state/repair bench, mounted Drake Knight poses/dismount/flight and flame effects, seated Mays conversation poses, noncombat shadow skatepark drawing and dissolve, Veraken playing guard and ichor gift/companion scene poses. Use existing Haven skatepark reference/assets for recognizable shadow memory, not a new full environment. No actual asset audit, generation, runtime changes or tests.
+
+Acceptance: E4 consequences and q1 Gate reveal intact; no early Fall truth or new power; q2 only after q1, approved two-phase boss and dialogue, knight survives regardless of player build, drake fate unspecified, no regional closure on victory; q3 explicitly malfunctioning hostile machines distinct from allied targeting, unique salvage/repair parts; q4 safe ordinary school, child's age beat without absolution, no forced money/magick; q5 exact mandatory companion sequence, shadow drawing noncombat, ichor gift pocketed, supplies decision and no actual desertion/sabotage until Act III; optional access until confirmed finale, no duplicate discovery rewards or mandatory optional gates; no shared route knowledge or early reunion. Exact manuscript transcription, supply theft staging, encounter and repair details, school assets, mounted combat, numerical tuning and actual asset coverage remain for production. No tests or runtime changes.
