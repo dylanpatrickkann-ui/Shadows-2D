@@ -102,7 +102,7 @@ Story gates: Alex passenger Shadow Step at K01, Time Stop K04; Sophetia mercury 
 
 ## Detailed sequence and handoff contract [A 2026-12-10]
 
-This is the next design pass after the fifteen regional hub drafts. Existing K01–K19 roles/order, story outcomes, faction rules and boss specifications remain approved. Author approved the detailed Kantsville sequence in chat on 2026-12-10 ("Okay perfect"). Room connectivity, optional-content handling, checkpoints, state and cinematic staging below are approved design direction, not runtime implementation or final level briefs. Exact geometry, mechanics, optional-content details and listed dependencies remain open for production. S5's detailed proposal awaits separate author approval. Sources: registered production units K01–K19; Act III adaptation index §§15.2–19.4; hub detail §§21–23 and Hub 5 convergence contract; boss planning §§18–20; discovery roster disc_065–069. Latest boss contracts take precedence over older exploratory mechanics.
+This is the next design pass after the fifteen regional hub drafts. Existing K01–K19 roles/order, story outcomes, faction rules and boss specifications remain approved. Author approved the detailed Kantsville sequence in chat on 2026-12-10 ("Okay perfect"). Room connectivity, optional-content handling, checkpoints, state and cinematic staging below are approved design direction, not runtime implementation or final level briefs. Exact geometry, mechanics, optional-content details and listed dependencies remain open for production. S5's detailed proposal was subsequently approved on 2026-12-10. Sources: registered production units K01–K19; Act III adaptation index §§15.2–19.4; hub detail §§21–23 and Hub 5 convergence contract; boss planning §§18–20; discovery roster disc_065–069. Latest boss contracts take precedence over older exploratory mechanics.
 
 ### Shared town and phase state
 
@@ -149,6 +149,6 @@ Retain approved four smaller intact-town activities: Soldiers' Song (Sophetia), 
 - Resolve A3 Rose healed versus Ch16 later fever explicitly; preserve K04's care and Time Stop anchor, do not assume wound recurrence or undo A3.
 - Reconcile authored medicine-price scene with player economy and existing rewards; do not silently confiscate wealth.
 - Verify actual manuscript dialogue and reader-only Yarth/Ellis reveal permissions (remembrance and Rainoc confrontation interludes); preserve them in correct order without asserting a new identity reveal.
-- Reconcile fifteen-hub interleaving and same-day entry chronology, including S5 approval, before runtime flag migration.
+- Reconcile fifteen-hub interleaving and same-day entry chronology, before runtime flag migration (S5 detailed design approved 2026-12-10).
 - Prepare individual registered K01–K19 briefs, optional-content IDs only after review, actual room graph, enemy counts, UI, checkpoint flags, art/audio coverage and acceptance tests. Prioritize reusable Imperial town kits and modular Mist effects; specific creature/cinematic gaps only after audit. No runtime changes or tests.
 
