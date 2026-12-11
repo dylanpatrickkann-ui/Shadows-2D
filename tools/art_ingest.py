@@ -216,7 +216,7 @@ def board_manifest(M, src_dir_rel, hashes):
         if f["kind"] == "plate":
             continue
         S = {"path": f"{src_dir_rel}/{Path(f['path']).name}", "sha256": hashes[f["path"]], "matte": f.get("matte") or ("alpha" if f["_info"]["mode"] in ("RGBA", "LA", "P") else "backdrop")}
-        for k in ("ramp", "grid", "dark", "steam", "checker", "dil", "row_h"):
+        for k in ("ramp", "grid", "dark", "steam", "checker", "dil", "row_h", "flatten"):
             if k in f:
                 S[k] = f[k]
         sources[file_key(f)] = S
@@ -244,6 +244,8 @@ def propose_rects(board_path, S, n_hint=None):
     import numpy as np
     b.key, b.S = Path(board_path).stem, S
     with Image.open(board_path) as im:
+        if S.get("flatten") and S["matte"] != "alpha" and im.mode in ("RGBA", "LA", "P"):   # same as build_board_atlas.Board
+            im = Image.alpha_composite(Image.new("RGBA", im.size, tuple(S["flatten"])[:3] + (255,)), im.convert("RGBA"))
         b.px = np.asarray(im.convert("RGBA" if S["matte"] == "alpha" else "RGB"))
     b.matte, (b.h, b.w) = S["matte"], b.px.shape[:2]
     if S.get("grid"):
@@ -427,7 +429,7 @@ def import_package(src, approve=False, dry_run=False, force=False, root=None, lo
                          "status": "library", "candidate_sources": [{"path": clean["sources"][s]["path"], "sha256": clean["sources"][s]["sha256"],
                                                                      "handoff_status": ap.get(s)} for s in srcs],
                          "normalized_outputs": {"atlas": C["atlas"], "meta": f"art/atlases/prototype/atlas_meta.json#{C['meta_id']}",
-                                                "manifest": man_rel, "frame_keys": sorted(f"{cid}__{F['name']}" for F in ch.get("frames", []))},
+                                                "manifest": man_rel, "frame_keys": sorted(F["name"] if C.get("flat") else f"{cid}__{F['name']}" for F in ch.get("frames", []))},
                          "approval": f"package approval: {M['approval']['status']}" + (f" ({M['approval'].get('by')}, {M['approval'].get('date')})" if M["approval"].get("by") else ""),
                          "review_notes": "Imported by tools/art_ingest.py. Status 'library' = runtime art available, not placed in a level; "
                                          "integration into levels is a separate step.", "visual_debt": []})
