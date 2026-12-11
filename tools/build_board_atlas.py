@@ -6,6 +6,8 @@
 
 Manifest (shadows2d.board_atlas/1)
   "sources": {key: {"path", "sha256", "matte", "ramp", "grid": [cols, rows]}}   boards are immutable (hash checked)
+      "flatten": [r, g, b]  RGBA board with a contaminated alpha (haze veil): composited over that colour, then keyed
+                            with the RGB matte named in "matte" (backdrop / white_fx)
       matte  "backdrop" RGB board on a baked light checkerboard / near-white (or "dark": true, near-black) backdrop:
                         flat backdrop regions (border-connected and large enclosed holes) removed, soft unmixed rim
          "magenta"  soft key of a flat magenta backing (alpha from the magenta excess, backing unmixed, despill)
@@ -236,6 +238,11 @@ class Board:
         if S.get('sha256') and sha(p) != S['sha256']:
             raise SystemExit(f'{p}: SHA-256 mismatch (sources are immutable)')
         with Image.open(p) as im:
+            if S.get('flatten') and S['matte'] != 'alpha' and im.mode in ('RGBA', 'LA', 'P'):
+                # RGBA board whose stored alpha is contaminated (a baked haze veil): composite it over a flat colour
+                # first, then key that colour like an RGB board ("flatten": [r, g, b], usually white with white_fx)
+                bg = Image.new('RGBA', im.size, tuple(S['flatten'])[:3] + (255,))
+                im = Image.alpha_composite(bg, im.convert('RGBA'))
             self.px = np.asarray(im.convert('RGBA' if S['matte'] == 'alpha' else 'RGB'))
         self.matte = S['matte']
         self.h, self.w = self.px.shape[:2]

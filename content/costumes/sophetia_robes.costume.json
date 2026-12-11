@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "sophetia_robes",
+ "character": "sophetia",
+ "name": "Sophetia — scholar's robes (default)",
+ "default": true,
+ "role": "playable",
+ "sheet": {
+  "kind": "hero",
+  "atlas": "sophetia",
+  "merge": [
+   "sophetia_arts",
+   "sophetia_scenes"
+  ]
+ },
+ "legacy": {
+  "lazy_sheet": "sophetia"
+ },
+ "dimensions": {
+  "height": 65
+ },
+ "anchors": {
+  "feet": [0, 0],
+  "sun_ring_gather": [15, -34],
+  "sun_ring_release": [19, -51],
+  "beam_emitter": [31, -52],
+  "onyx_raise": [22, -51],
+  "onyx_hand": [16, -34],
+  "spear_hands": [32, -51]
+ },
+ "_notes_anchors": "Measured 2026-12-11 from the runtime frames (forward hand tip, light_bolt2/3, beam_sustain2-4, onyx_absorb2-3, spear_volley4; onyx_hand is the book-side hand at rest). Logical px from the feet anchor, right-facing.",
+ "held_objects": [],
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "airborne",
+  "kneeling",
+  "seated",
+  "lying"
+ ],
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "sophetia",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "gesture": "beckon",
+  "cast": "light_bolt",
+  "inspect": "inspect",
+  "examine_object": "book_open",
+  "kneel": "kneel",
+  "pick_up": "ground_reach",
+  "use_item": "reach",
+  "recoil": "hurt",
+  "collapse": "ko",
+  "sit": "seated_idle",
+  "support_ally": "aid_offer_hand"
+ },
+ "availability": {
+  "levels": [
+   "test_utilities"
+  ]
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/sophetia_illustrated_2026_12_10.board_atlas.json",
+  "source": "art/source/sophetia_illustrated_2026_12_10/",
+  "atlas_meta": [
+   "sophetia",
+   "sophetia_arts",
+   "sophetia_scenes"
+  ],
+  "visual_debt": "Palette drifts between boards: the P1 locomotion boards are softer plum/brown, the later ability and scene boards more saturated crimson, jewel_ward is tan. Not regraded (author decision). Logical height 65 provisional.",
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

@@ -246,9 +246,14 @@ const LAZY_SHEETS={
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
-  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
+  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']},
+  // Sophetia (art package sophetia_illustrated_2026_12_10): hero sheet, ability poses merged into it, cinematic gestures
+  // merged on first scripted pose. Fetched only while she is in control (engine/shared/sophetia_vfx.js sophSheets).
+  sophetia:{meta:'sophetia',src:'@asset:art/atlases/prototype/sophetia_atlas.webp',into:'SPR'},
+  sophetia_arts:{meta:'sophetia_arts',src:'@asset:art/atlases/prototype/sophetia_arts_atlas.webp',into:'SPR',merge:'sophetia'},
+  sophetia_scenes:{meta:'sophetia_scenes',src:'@asset:art/atlases/prototype/sophetia_scenes_atlas.webp',into:'SPR',merge:'sophetia'}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
-  if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
+  if(L.into==='SPR'){if(L.merge){if(!SPR[L.merge])ensureSheet(L.merge);loadAtlas(m,L.src,SPR[L.merge],null,'cached');heroSlotAlias(m,SPR[L.merge])}else{SPR[k]=loadAtlas(m,L.src,{},null,'cached');heroSlotAlias(m,SPR[k])}return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
@@ -340,6 +345,7 @@ const PERC={};   // perception presentation profiles + cue library (content/rule
 // hero_sprite / hero_scene / hero_outfit and NPC actor ids keep their legacy drawing paths; a costume only takes over
 // when content asks for one (effects "appearance", "action", "paired_action", "attach", "expression").
 /*@include engine/shared/charfx.js*/
+/*@include engine/shared/sophetia_vfx.js*/
 // Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
 /*@include engine/shared/questfx.js*/
 const QUESTS={};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
@@ -3279,6 +3285,14 @@ for(const[k,src]of[['haven_weathered_kit','@asset:art/atlases/prototype/haven_we
   ['haven_vfx','@asset:art/atlases/prototype/haven_vfx_atlas.webp'],['haven_phone_ui','@asset:art/atlases/prototype/haven_phone_ui_atlas.webp'],
   ['opening_fx','@asset:art/atlases/prototype/opening_fx_atlas.webp'],['opening_backdrops','@asset:art/atlases/prototype/opening_backdrops_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HHW,HARK,HITM,HENG,HVFX,HPUI,HOPF,HOPB])Object.assign(HENV.frames,J.frames||{});
+// Sophetia (art package sophetia_illustrated_2026_12_10, tools/build_board_atlas.py): sophetia_fx (im:25, sun-ring glow,
+// Light Bolt flight/impact, onyx absorb), sophetia_arts_fx (im:26, wards, seal, eclipse, spears, beads, dispel) and
+// sophetia_items_kit (im:27, rings and spellbook). Level scope; requested while she is in control. SBEAM: the modular
+// sun-ring beam pieces (tools/build_sophetia_beam.py).
+const SOFX={};const SOAFX={};const SOITM={};const SBEAM={};
+for(const[k,src]of[['sophetia_fx','@asset:art/atlases/prototype/sophetia_fx_atlas.webp'],['sophetia_arts_fx','@asset:art/atlases/prototype/sophetia_arts_fx_atlas.webp'],
+  ['sophetia_items_kit','@asset:art/atlases/prototype/sophetia_items_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[SOFX,SOAFX,SOITM])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -4136,7 +4150,7 @@ const seesThrough=e=>{const d=ENEMIES[e.k]||{};return !!((d.ai&&d.ai.senses&&d.a
 const MAGICAL=['eldritch','light','spell'];
 // --- world state for Arts (room-scoped; cleared on room change, never saved)
 function artWorld(){return S.art||(S.art={shots:[],zones:[],fields:[],beams:[],decoys:[],prisms:[],barriers:[],fx:[]})}
-function artClearRoom(){const A=artWorld();for(const b of A.barriers){const R=ROOMS[b.room];if(R)R.blocks=R.blocks.filter(x=>x!==b)}S.art=null;thawFreeze('room')}
+function artClearRoom(){sophVfxClear();const A=artWorld();for(const b of A.barriers){const R=ROOMS[b.room];if(R)R.blocks=R.blocks.filter(x=>x!==b)}S.art=null;thawFreeze('room')}
 function artHeroClear(){p.channel=null;p.lunge=null;p.parry=null;p.tp=null;p.shield=null;p.buffs={}}
 // --- hit geometry: box (existing Shadow Strike), line (thrust), arc, radius; depth (z), altitude (y) and per-target caps
 function shapeDist(e,ox,oz,oy,face,h){const hgt=h.height??ART.hit_height;if(Math.abs(e.y-(oy+38))>=hgt)return -1;const dx=e.x-ox,dz=e.z-oz,reach=hReach(h),sh=h.shape||'box';
@@ -4214,12 +4228,12 @@ const ART_DELIVERY={
   field:{fire:c=>{const F=c.a.field,pt=groundPoint(F.range_tiles*TILE(),F.anchor);
       artWorld().fields.push({x:pt.x,z:pt.z,r:F.radius_tiles*TILE(),t:F.duration_s,T:F.duration_s,enemy:F.enemy||null,ally:F.ally||null,visual:!!F.visual,resist:F.resist||'slow',id:c.a.id});
       if(c.a.grants_buff)grantBuff(c.a.grants_buff)}},
-  shield:{fire:c=>{const S_=c.a.shield,amt=STAT.maxHp*S_.fraction_of_max_hp;p.shield={hp:amt,max:amt,t:S_.duration_s,stag:!!S_.absorb_first_stagger,id:c.a.id}}},
-  reflect:{fire:c=>{const R=c.a.reflect;p.reflect={t:R.duration_s,left:R.max,mult:R.damage_mult}}},
+  shield:{fire:c=>{const S_=c.a.shield,amt=STAT.maxHp*S_.fraction_of_max_hp;p.shield={hp:amt,max:amt,t:S_.duration_s,T0:S_.duration_s,stag:!!S_.absorb_first_stagger,id:c.a.id}}},
+  reflect:{fire:c=>{const R=c.a.reflect;p.reflect={t:R.duration_s,T0:R.duration_s,left:R.max,mult:R.damage_mult}}},
   decoy:{fire:c=>{const D=c.a.decoy,A=artWorld(),o=D.offset_px,L=[[-o,0],[o,-26],[-o*.5,30],[o*.5,30],[-o,-26],[o,0]];A.decoys=[];   // recast replaces
       for(let i=0;i<D.count;i++)A.decoys.push({ox:L[i%6][0]*p.face,oz:L[i%6][1],x:p.x+L[i%6][0]*p.face,z:p.z+L[i%6][1],t:D.duration_s,id:c.a.id})}},
   dispel:{can:a=>{if(nearestEnemy(a.dispel.range_tiles*TILE(),true))return true;toast={t:1,s:'No target in range.'};return false},
-    fire:c=>{const e=nearestEnemy(c.a.dispel.range_tiles*TILE(),true);if(!e)return;const ok=dispelOne(e);sparks(e.x,e.z,e.y+20,12,'#e8f0ff');
+    fire:c=>{const e=nearestEnemy(c.a.dispel.range_tiles*TILE(),true);if(!e)return;const ok=dispelOne(e);sparks(e.x,e.z,e.y+20,12,'#e8f0ff');sophVfx('dispel_burst',e.x,e.z,e.y+30,{T:.4});
       pop(e.x,e.z,e.y+44,ok?'Dispelled':'No effect',ok?'#e8f0ff':'#999');const U=c.a.dispel.on_success;if(ok&&U)e.vuln={mult:U.magical_damage_taken,t:U.duration_s}}},
   prism:{fire:c=>{const P=c.a.prism,ctr=groundPoint(P.place_range_tiles*TILE(),'target'),r=P.spread_tiles*TILE(),beads=[];
       for(let i=0;i<P.beads;i++){const ang=i/P.beads*Math.PI*2+Math.PI/2;beads.push({x:ctr.x+Math.cos(ang)*r,z:ctr.z+Math.sin(ang)*r*ART.depth_scale})}
@@ -4228,7 +4242,7 @@ const ART_DELIVERY={
 function beamHit(a,h,o){const R=a.beam.range_tiles*TILE(),w=a.beam.width_px,y=p.y+40;
   let len=R;const n=Math.ceil(R/8);for(let i=1;i<=n;i++){const x=p.x+p.face*i*8,z=p.z+o.dz*i/n;if(x<0||x>RW()||solidAt(x,z,y)){len=i*8-4;break}}
   for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const f=(e.x-p.x)*p.face,lz=p.z+o.dz*Math.max(0,f)/R;if(f>-6&&f<len&&Math.abs(e.z-lz)<w&&Math.abs(e.y-y)<(h.height||50))artDamage(e,h,{mult:o.mult,bonus:o.bonus,dir:p.face,noHitstop:!!o.mult})}
-  artWorld().beams.push({x0:p.x+p.face*14,z0:p.z,x1:p.x+p.face*len,z1:p.z+o.dz*len/R,y,t:.12,w})}
+  const bm={x0:p.x+p.face*14,z0:p.z,x1:p.x+p.face*len,z1:p.z+o.dz*len/R,y,t:.12,w,contact:len<R};artWorld().beams.push(bm);if(p.channel&&p.channel.a===a)p.channel.lastBeam=bm}
 // Shadow Step landing: room-bound, never across tall/flagged solids or locked doors (room edges), onto free floor
 function tpLanding(dist){const L=keys.left?-1:0,Rr=keys.right?1:0,U=keys.up?-1:0,Dn=keys.down?1:0;let dx=Rr+L,dz=(Dn+U)*.7;if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);dx/=m;dz/=m;
   const[z0,z1]=zr(),lim=RULES.teleport.max_bypass_height_px,pts=[];
@@ -4262,9 +4276,9 @@ function updArtWorld(dt){const A=artWorld();
       const tg=cand.sort((a,b)=>Math.hypot(a.x-s.x,a.z-s.z)-Math.hypot(b.x-s.x,b.z-s.z))[0];if(tg){const cur=Math.atan2(s.vz/.7,s.vx),want=Math.atan2((tg.z-s.z)/.7,tg.x-s.x),sp=Math.hypot(s.vx,s.vz/.7);
         let d=want-cur;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const mx=H.turn_deg_s*Math.PI/180*dt,na=cur+Math.max(-mx,Math.min(mx,d));s.vx=Math.cos(na)*sp;s.vz=Math.sin(na)*sp*.7}}
     for(let i=0;i<st&&s.left>0;i++){const ddx=s.vx*dt/st,ddz=s.vz*dt/st;s.x+=ddx;s.z+=ddz;s.left-=Math.hypot(ddx,ddz);
-      if(s.blocked&&solidAt(s.x,s.z,s.y)){s.left=0;sparks(s.x,s.z,s.y,6,s.col||'#b48cff');break}
+      if(s.blocked&&solidAt(s.x,s.z,s.y)){s.left=0;sparks(s.x,s.z,s.y,6,s.col||'#b48cff');sophShotImpact(s);break}
       for(const e of room.enemies||[]){if(e.dead||e.invuln>0||s.hits.has(e))continue;if(Math.abs(e.x-s.x)<s.r+14&&Math.abs(e.z-s.z)<s.r*.7+12&&Math.abs(e.y-s.y)<(s.h.height||44)){
-          s.hits.add(e);artDamage(e,s.h,{bonus:s.bonus,dir:Math.sign(s.vx)||p.face,noHitstop:true,col:s.col});if(s.hits.size>=s.max){s.left=0;break}}}}
+          s.hits.add(e);artDamage(e,s.h,{bonus:s.bonus,dir:Math.sign(s.vx)||p.face,noHitstop:true,col:s.col});sophShotImpact(s);if(s.hits.size>=s.max){s.left=0;break}}}}
     if(s.x<0||s.x>RW())s.left=0}
   A.shots=A.shots.filter(s=>s.left>0);
   for(const z of A.zones){z.t+=dt;if(!z.done&&z.t>=z.delay){z.done=true;sparks(z.x,z.z,4,18,'#cfcfcf');for(const e of room.enemies||[])if(!e.dead&&Math.hypot(e.x-z.x,(e.z-z.z)/ART.depth_scale)<=z.r&&e.y<(z.h.height||120))artDamage(e,z.h,{bonus:z.bonus,dir:Math.sign(e.x-z.x)||1,noHitstop:false})}}
@@ -4301,11 +4315,11 @@ function artIncoming(e,mult,kind,src){if(S.decoyT){strikeDecoy(S.decoyT);return 
       for(const t_ of strikeTargets(p.x,p.z,p.y,p.face,h))artDamage(t_,h,{dir:p.face});}p.inv=Math.max(p.inv,.15);return true}
   if(p.reflect&&kind==='projectile'&&src&&src.reflectable!==false&&p.reflect.left>0){p.reflect.left--;const es=e?enemyStats(e):null;
     artWorld().shots.push({x:src.x,z:src.z,y:src.y,vx:-src.vx,vz:-src.vz,left:600,r:src.r,h:{fixed:es?dmgCalc(es.atk,src.mult,0,es.pierce)*p.reflect.mult:1,damage_type:'light',knockback:60},a:{id:'reflect'},hits:new Set(),max:1,blocked:true,bonus:1,col:'#e8f0ff',t:0,reflected:true});
-    sparks(p.x+p.face*12,p.z,p.y+40,10,'#e8f0ff');return true}
+    sparks(p.x+p.face*12,p.z,p.y+40,10,'#e8f0ff');sophVfx('mirror_reflect',p.x,p.z,p.y+40,{T:.25});return true}
   if(e&&(kind==='melee'||kind==='projectile')){const m=fieldMods(e);if(m.acc&&Math.random()<m.acc){pop(p.x,p.z,p.y+70,'Miss','#9fb0c8');return true}}
   return false}
 function artMitigate(d){const{dr}=allyMods();return dr?Math.max(1,Math.round(d*(1-dr))):d}
-function artAbsorb(d){const s=p.shield;if(!s)return{d,stag:true};const a=Math.min(s.hp,d);s.hp-=a;let stag=true;if(s.stag){s.stag=false;stag=false}if(s.hp<=0){p.shield=null;sparks(p.x,p.z,p.y+40,16,'#fff2b0')}
+function artAbsorb(d){const s=p.shield;if(!s)return{d,stag:true};const a=Math.min(s.hp,d);s.hp-=a;let stag=true;if(s.stag){s.stag=false;stag=false}if(s.id==='sophetia_aegis')sophVfx(s.hp<=0?'aegis_shatter':'aegis_hit',p.x,p.z,p.y+34,{T:s.hp<=0?.45:.2});if(s.hp<=0){p.shield=null;sparks(p.x,p.z,p.y+40,16,'#fff2b0')}
   if(a)pop(p.x,p.z,p.y+86,'('+Math.round(a)+')','#fff2b0');return{d:d-a,stag}}
 // Sophetia: Light Bolt replaces the melee combo while powers are enabled (free, interval-based); weak physical fallback otherwise
 function heroBasic(){if(!powersOn())return null;const ch=CH();for(const id of [...ch.story,...ch.learned]){const a=ABILITIES[id];if(a&&a.kind==='basic')return effAbility(id)}return null}
@@ -4647,37 +4661,38 @@ function drawCastFx(){const c=p.cast,h=c.hit,a=c.ph==='act'?1:Math.max(0,1-(c.t-
 const ART_MISSING=new Set();
 function artAnimKey(a){const w=a&&a.art&&a.art.hero_anim;return w&&typeof w==='object'?w[HERO]:w}
 function artPose(SS){const c=p.cast,a=c?c.a:p.channel?p.channel.a:null,key=artAnimKey(a),tt=c?c.t:p.channel?p.channel.t:0;
+  {const ph=sophArtPose(SS,key);if(ph)return ph}
   if(key&&SS[key+'0'])return key+Math.min(frameCount(SS,key)-1,Math.floor(tt*12));if(key)ART_MISSING.add(HERO+':'+key);
-  if(p.lunge)return 'run'+(Math.floor(t*22)%8);return null}
+  if(p.lunge)return 'run'+(Math.floor(t*22)%frameCount(SS,'run'));return null}
 function drawProvisionalHero(){const X=Math.round(p.x),Y=Math.round(sy(p.z,p.y)),f=p.face,col=HERO==='sophetia'?'#3a3346':'#444';ART_MISSING.add(HERO+':sheet');
   ctx.save();if(p.tp)ctx.globalAlpha=.25;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(X-12,Y);ctx.lineTo(X+12,Y);ctx.lineTo(X+6,Y-46);ctx.lineTo(X-6,Y-46);ctx.closePath();ctx.fill();
   ctx.fillStyle='#d8c8b0';ctx.beginPath();ctx.arc(X,Y-54,8,0,7);ctx.fill();ctx.fillStyle='#c9c2d6';ctx.beginPath();ctx.arc(X-f*2,Y-59,6,Math.PI,0);ctx.fill();
   if(p.cast||p.atk){ctx.fillStyle='#fff2b0';ctx.beginPath();ctx.arc(X+f*16,Y-36,4,0,7);ctx.fill()}
   ctx.font='600 10px Barlow, sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('provisional',X,Y+12);ctx.restore()}
 function drawArtFloor(){const A=S.art;if(!A)return;ctx.save();
-  for(const f of A.fields){const Y=sy(f.z,0),a=Math.min(1,f.t/.4);ctx.globalAlpha=.55*a;
+  for(const f of A.fields){if(sophField(f))continue;const Y=sy(f.z,0),a=Math.min(1,f.t/.4);ctx.globalAlpha=.55*a;
     ctx.fillStyle=f.ally?'rgba(240,220,140,.18)':f.visual?'rgba(10,6,20,.55)':'rgba(120,150,220,.18)';ctx.strokeStyle=f.ally?'#f0dc8c':f.visual?'#3a2a50':'#8fb0ff';
     ctx.beginPath();ctx.ellipse(f.x,Y,f.r,f.r*ART.depth_scale,0,0,7);ctx.fill();ctx.setLineDash(f.ally?[3,5]:[8,6]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([])}
   for(const z of A.zones){const Y=sy(z.z,0),u=Math.min(1,z.t/Math.max(.01,z.delay));ctx.globalAlpha=.6;ctx.strokeStyle='#d8d8d8';ctx.lineWidth=1.5;
     ctx.beginPath();ctx.ellipse(z.x,Y,z.r*u,z.r*u*ART.depth_scale,0,0,7);ctx.stroke();if(!z.done){ctx.globalAlpha=.9;ctx.fillStyle='#bdbdbd';const hy=sy(z.z,180*(1-u));ctx.fillRect(z.x-14,hy-18,28,18);ctx.strokeStyle='#555';ctx.strokeRect(z.x-14,hy-18,28,18)}}
-  for(const P of A.prisms){ctx.globalAlpha=.8;ctx.strokeStyle='rgba(255,246,200,.85)';ctx.lineWidth=2;for(let i=0;i<P.beads.length;i++)for(let j=i+1;j<P.beads.length;j++){const a=P.beads[i],b=P.beads[j];ctx.beginPath();ctx.moveTo(a.x,sy(a.z,24));ctx.lineTo(b.x,sy(b.z,24));ctx.stroke()}
+  for(const P of A.prisms){if(HERO==='sophetia'&&HF('fx_prism_bead_0')){ctx.save();sophPrism(P);ctx.restore();continue}ctx.globalAlpha=.8;ctx.strokeStyle='rgba(255,246,200,.85)';ctx.lineWidth=2;for(let i=0;i<P.beads.length;i++)for(let j=i+1;j<P.beads.length;j++){const a=P.beads[i],b=P.beads[j];ctx.beginPath();ctx.moveTo(a.x,sy(a.z,24));ctx.lineTo(b.x,sy(b.z,24));ctx.stroke()}
     ctx.fillStyle='#fffbe0';for(const b of P.beads){ctx.beginPath();ctx.arc(b.x,sy(b.z,24),4,0,7);ctx.fill()}}
   ctx.restore()}
 function drawArtBarrier(b){const x=b.x,y0=sy(b.z,0),y1=sy(b.z+b.d,0);ctx.save();ctx.globalAlpha=Math.min(1,b.t*2)*.9;ctx.strokeStyle='#3a3a3a';ctx.lineWidth=1;
   for(let i=0;i<10;i++){const yy=y0+(y1-y0)*i/9;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+b.w*.5,yy-b.h);ctx.stroke()}
   ctx.fillStyle='rgba(225,225,220,.45)';ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.lineTo(x+b.w*.5,y1-b.h);ctx.lineTo(x+b.w*.5,y0-b.h);ctx.closePath();ctx.fill();ctx.strokeStyle='#222';ctx.stroke();ctx.restore()}
 function drawArtFront(){const A=S.art;ctx.save();
-  if(A){for(const s of A.shots){const Y=sy(s.z,s.y),col=s.col||(s.id==='shadow_bolt'?(HERO==='alex'?'#7a1020':'#2a1640'):'#fff2b0');ctx.fillStyle=col;ctx.globalAlpha=.9;ctx.beginPath();ctx.ellipse(s.x,Y,s.r+4,s.r*.7,Math.atan2(s.vz,s.vx),0,7);ctx.fill();
+  if(A){for(const s of A.shots){if(sophShot(s))continue;const Y=sy(s.z,s.y),col=s.col||(s.id==='shadow_bolt'?(HERO==='alex'?'#7a1020':'#2a1640'):'#fff2b0');ctx.fillStyle=col;ctx.globalAlpha=.9;ctx.beginPath();ctx.ellipse(s.x,Y,s.r+4,s.r*.7,Math.atan2(s.vz,s.vx),0,7);ctx.fill();
       ctx.globalAlpha=.4;ctx.beginPath();ctx.ellipse(s.x-s.vx*.02,Y-s.vz*.02,s.r+8,s.r,Math.atan2(s.vz,s.vx),0,7);ctx.fill()}
-    for(const b of A.beams){ctx.globalAlpha=Math.min(1,b.t*10);ctx.strokeStyle='#fff6c8';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(b.x0,sy(b.z0,b.y));ctx.lineTo(b.x1,sy(b.z1,b.y));ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke()}
-    for(const d of A.decoys){ctx.globalAlpha=.45+.1*Math.sin(t*9);const sv={x:p.x,z:p.z};p.x=d.x;p.z=d.z;try{drawProvisionalHero()}finally{p.x=sv.x;p.z=sv.z}}}
-  ctx.globalAlpha=1;const X=p.x,Y=sy(p.z,p.y+40);
-  if(p.shield){ctx.strokeStyle=`rgba(255,240,170,${.4+.4*p.shield.hp/p.shield.max})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y,26,46,0,0,7);ctx.stroke()}
-  if(p.reflect){ctx.strokeStyle='rgba(220,235,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X+p.face*20,Y-34);ctx.lineTo(X+p.face*24,Y+30);ctx.stroke()}
+    const sophB=sophBeams();for(const b of A.beams){if(sophB)break;ctx.globalAlpha=Math.min(1,b.t*10);ctx.strokeStyle='#fff6c8';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(b.x0,sy(b.z0,b.y));ctx.lineTo(b.x1,sy(b.z1,b.y));ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke()}
+    for(const d of A.decoys){if(sophDecoy(d))continue;ctx.globalAlpha=.45+.1*Math.sin(t*9);const sv={x:p.x,z:p.z};p.x=d.x;p.z=d.z;try{drawProvisionalHero()}finally{p.x=sv.x;p.z=sv.z}}}
+  ctx.globalAlpha=1;sophEvents();sophFront();const X=p.x,Y=sy(p.z,p.y+40);const sophW=HERO==='sophetia';
+  if(p.shield&&!(sophW&&p.shield.id==='sophetia_aegis'&&HF('fx_aegis_shell_0'))){ctx.strokeStyle=`rgba(255,240,170,${.4+.4*p.shield.hp/p.shield.max})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y,26,46,0,0,7);ctx.stroke()}
+  if(p.reflect&&!(sophW&&HF('fx_mirror_surface_0'))){ctx.strokeStyle='rgba(220,235,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X+p.face*20,Y-34);ctx.lineTo(X+p.face*24,Y+30);ctx.stroke()}
   if(p.parry){ctx.strokeStyle='rgba(200,170,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X+p.face*10,Y,30,p.face>0?-1:2.1,p.face>0?1:4.2);ctx.stroke()}
   if(p.buffs&&p.buffs.ambush){ctx.fillStyle='#ff3040';ctx.beginPath();ctx.arc(X-4,Y-30,2,0,7);ctx.arc(X+4,Y-30,2,0,7);ctx.fill()}
   for(const e of room.enemies||[]){if(e.dead)continue;if(e.root){ctx.strokeStyle='#2e2e2e';ctx.lineWidth=1.5;const yy=sy(e.z,0);for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(e.x+i*5,yy);ctx.lineTo(e.x+i*3,yy-18);ctx.stroke()}}
-    if(e.vuln){ctx.fillStyle='rgba(232,240,255,.8)';ctx.fillText?.('✶',e.x,sy(e.z,e.y)-34)}}
+    if(e.vuln&&!(sophW&&HF('fx_unraveled_vulnerability_0'))){ctx.fillStyle='rgba(232,240,255,.8)';ctx.fillText?.('✶',e.x,sy(e.z,e.y)-34)}}
   if(S.freeze){ctx.globalAlpha=.18;ctx.fillStyle='#8fb0d8';ctx.fillRect(camX-50,0,LW()+100,H);ctx.globalAlpha=.6;ctx.strokeStyle='#cfe0ff';ctx.lineWidth=2;const u=S.freeze.t/S.freeze.T;ctx.beginPath();ctx.arc(p.x,sy(p.z,p.y+40),40+u*600,0,7);ctx.stroke()}
   ctx.restore()}
 // Foresight: projected attack areas, projectile paths and charge destinations for predicted enemies
@@ -4712,7 +4727,7 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*heroAspd();
   if(ph==='done')p.atk=null}
 function startDash(dx,dz){if(S.dis.has('dash')||p.dashCd>0||p.hurtT>0||p.cast||p.channel||p.lunge||p.tp)return;if(p.atk){if(p.atk.ph!=='rec')return;p.atk=null}
   if(!dx&&!dz)dx=p.face;const m=Math.hypot(dx,dz);const T=.16,v=STAT.dashDist/T;
-  p.dash={t:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
+  p.dash={t:T,T0:T,vx:dx/m*v,vz:dz/m*v*.7,inv:STAT.dashInv};p.dashCd=STAT.dashCd;p.board=false;if(dx)p.face=Math.sign(dx)}
 // Only authored cover blocks drone charges. Sweep short steps to avoid tunneling.
 function moveDroneCharge(e,dt){
   const n=Math.max(1,Math.ceil(Math.hypot(e.cvx*dt,e.cvz*dt)/8));
@@ -5092,7 +5107,7 @@ function step(dt){
   if(p.pose){p.pose.t+=dt;const hospital=META.rose_hospital,oneShot=!p.pose.hold&&heroSpriteKey()==='rose_hospital'&&['lockpick_recover','take_vial'].includes(p.pose.n);
     if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
     else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
-  if(!S.freeze)aiPlayerEvents();for(const e of [...(room.enemies||[])])updEnemy(e,dt);if(!S.freeze){updAIWorld(dt);updEncounterAI(dt)}updArtWorld(dt);
+  if(!S.freeze)aiPlayerEvents();for(const e of [...(room.enemies||[])])updEnemy(e,dt);if(!S.freeze){updAIWorld(dt);updEncounterAI(dt)}updArtWorld(dt);sophVfxUpdate(dt);
   updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle(),R=pc&&(pc.predict.radius_tiles!=null?pc.predict.radius_tiles*TILE():pc.predict.radius_px);S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=R):[]}
   for(const n of npcsHere())if(n.ambientSmoke){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
@@ -5331,7 +5346,9 @@ function alexPose(SS,sheet){const P=p.pose;if(!SS[P.n+'0'])return P.n;const c=fr
   return P.n+(hold?Math.min(i,c-1):i%c)}
 function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)return;
   if(cfxPairAnchorIs(p)&&cfxDrawPair(p.x,sy(p.z,p.y),p.face))return;if(p.act&&cfxDrawAct(p,'hero',p.x,sy(p.z,p.y),p.face))return;   // paired / semantic actions (charfx)
+  if(LAZY_SHEETS[HERO])sophSheets();
   const sheet=heroSpriteKey();if(!SPR[sheet]&&!SPR[HERO]&&HERO!=='evan')return drawProvisionalHero();   // no silent Evan body fallback
+  if(LAZY_SHEETS[HERO]&&sheet===HERO&&!SPR[HERO]?.idle0)return drawProvisionalHero();   // lazy hero sheet still decoding
   const SS=SPR[sheet]||SPR.evan;const mv=Math.hypot(p.vx,p.vz)>20,inp=keys.left||keys.right||keys.up||keys.down;
   {let HK=room.heroScene&&META[room.heroScene]?room.heroScene:HERO+'_scene',HS=META[HK],fr=p.pose&&HS&&HS.anims[p.pose.n];
    if(p.pose&&!fr&&META[HERO+'_scene_b']?.anims?.[p.pose.n]){HK=HERO+'_scene_b';HS=META[HK];fr=HS.anims[p.pose.n]}   // second scene cast (Study cinematics 2026-12-05: interview, lounge, vitals)   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
@@ -5347,10 +5364,11 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)retur
   else if(p.board&&room.skate&&p.sk){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0||p.sk.brake)n='ollie5';else if(p.sk.push)n='push'+(Math.floor((p.sk.ph%1)*PC)%PC);else n='ride'+(Math.floor(t*5)%RC)}
   else if(p.board){if(!p.on)n='ollie'+(p.vy>320?1:p.vy>60?2:p.vy>-200?3:4);else if(p.land>0)n='ollie5';else if(mv&&inp)n='push'+(Math.floor(p.anim*.5)%PC);else n='ride'+(Math.floor(t*5)%RC)}
   else if(p.hurtT>0)n=HERO==='alex'?(SS.stagger0?'stagger'+Math.max(0,Math.min(frameCount(SS,'stagger')-1,Math.floor((1-p.hurtT/.32)*frameCount(SS,'stagger')))):'hurt'):(USE_NEW_ATTACK_FRAMES?(p.hurtT>.18?'hurt0':'hurt1'):'land0');   // Alex: approved hit stagger over the 0.32 s hurt
+  else if(p.atk&&(p.atk.basic?sophBasicPose(SS,p.atk):sophPhysicalPose(SS,p.atk)))n=p.atk.basic?sophBasicPose(SS,p.atk):sophPhysicalPose(SS,p.atk);   // sheets holding light_bolt / physical_fallback frames
   else if(p.atk&&HERO==='evan'&&USE_NEW_ATTACK_FRAMES){const a=p.atk,b=['jab1_','jab2_','cross'][a.n];n=b+(a.ph==='wind'?1:a.ph==='act'?2:3)}
   else if(p.atk){const a=p.atk,fin=a.n===2;n=HERO==='alex'?(a.ph==='wind'?(fin?'run2':'talk'):a.ph==='act'?'interact':(fin?'interact':'walk0')):(a.ph==='wind'?(fin?'run2':'cast0'):a.ph==='act'?'cast1':(fin?'cast1':'cast2'))}
   else if(p.cast||p.channel||p.lunge){const ct=p.cast?p.cast.t:1;n=artPose(SS)||(HERO==='evan'?'cast'+Math.min(5,Math.floor(ct*24)):SS.cast0?'cast'+Math.min(frameCount(SS,'cast')-1,Math.floor(ct*24)):'interact')}
-  else if(p.dash)n='run'+(Math.floor(t*22)%8);
+  else if(p.dash)n=sophDashPose(SS)||'run'+(Math.floor(t*22)%frameCount(SS,'run'));
   else if(!p.on)n='jump'+(p.vy>250?1:p.vy>-150?2:3);
   else if(p.land>0)n='land0';
   else if(mv&&S.drunk&&SS.drunk_walk0)n='drunk_walk'+(Math.floor(p.anim*.75)%frameCount(SS,'drunk_walk'));   // prologue drunk walk (6 poses per stride)
@@ -5358,10 +5376,11 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)retur
   else if(mv)n='walk'+(Math.floor(sheet==='evan_alex_hospital'?t*META[sheet].fps.walk:p.anim)%frameCount(SS,'walk'));
   else if(p.pose&&!SS[p.pose.n+'0']&&SS[p.pose.n])n=p.pose.n; // a single named frame (land0, interact...)
   else if(p.pose&&SS[p.pose.n+'0']){let c=0;while(SS[p.pose.n+c])c++;const fp=((META[sheet]||{}).fps||{})[p.pose.n]||7,i=Math.floor(p.pose.t*fp);n=p.pose.n+(p.pose.once?Math.min(i,c-1):i%c)}
-  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):(HERO!=='alex'&&SS.talk0)?'talk'+(Math.floor(t*6)%6):(SS.talk0?'talk'+lineGesture(dlg[0],frameCount(SS,'talk')):'talk');
+  else if(dlg.length&&dlg[0].who===heroName())n=HERO==='evan'?'talk'+(Math.floor(t*6)%6):((META[sheet]||{}).talk_mode==='gesture'&&SS.talk0)?'talk'+lineGesture(dlg[0],frameCount(SS,'talk')):(HERO!=='alex'&&SS.talk0)?'talk'+(Math.floor(t*6)%6):(SS.talk0?'talk'+lineGesture(dlg[0],frameCount(SS,'talk')):'talk');
   else if(look.carry==='board'&&SS.carry_idle0)n='carry_idle'+(Math.floor(t*.5)%frameCount(SS,'carry_idle'));
   else n='idle'+(Math.floor(t*5)%7);
-  const lie=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
+  const koArt=p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk&&SS.ko0;if(koArt)n='ko'+Math.min(frameCount(SS,'ko')-1,Math.floor(p.pose.t*6));   // approved collapse frames
+  const lie=!koArt&&p.pose&&p.pose.n==='collapsed'&&p.on&&!p.atk;if(lie)n='land0';  // placeholder collapse: land frame laid on the floor
   const s=(HERO==='evan'&&EVX[n])||SS[n]||SS.idle0;if(!s)return;/* characters without art fall back to Evan's sheet */const im=s[n.startsWith('turn')&&tfx?(tfx.to>0?1:0):p.face>0||(p.pose&&noMirror(sheet,p.pose.n))?0:1],FX=p.x,FY=sy(p.z,p.y);
   if(p.dash){ctx.globalAlpha=.3;ctx.drawImage(im,FX-AX-p.dash.vx*.03,FY-AY);ctx.drawImage(im,FX-AX-p.dash.vx*.06,FY-AY);ctx.globalAlpha=1}
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;if(p.tp)ctx.globalAlpha=.15;
@@ -5772,6 +5791,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
   for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
   for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n)});
+  if(HERO==='sophetia'&&p.shield)list.push({k:heroKey()-.01,h:p.y,f:sophRear});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');
