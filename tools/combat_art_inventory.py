@@ -17,10 +17,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAN = ROOT / "art/requests/book_one_combat_art.json"
 OUT = ROOT / "art/requests/book_one_combat_art_inventory"
-HERO_ATLASES = {"evan": ["evan", "evan_attacks", "evan_2x"], "alex": ["alex", "alex_scenes"], "sophetia": []}
+HERO_ATLASES = {"evan": ["evan", "evan_attacks", "evan_2x"], "alex": ["alex", "alex_scenes", "alex_combat"], "sophetia": []}
 REUSED = {
     "evan": "jab1_/jab2_/cross (combo), hurt, run (dash), cast, sketch, create, draw, idle/walk/jump/land",
-    "alex": "cast, hurt, stagger, run (dash), idle/walk/jump/land; living-shadow cast frames",
+    "alex": "cast (Temporal Drag), idle/walk/run/jump/land, story stagger; combat art from art/atlases/prototype/alex_combat*.json (2026-12-11)",
     "sophetia": "none (no production atlas; pre-illustrated base board only)",
 }
 
@@ -33,7 +33,7 @@ def atlas_keys():
             continue
         d = json.loads(f.read_text())
         names = d.get("names") or list((d.get("frames") or {}).keys())
-        keys[f.stem] = {re.sub(r"\d+$", "", n) for n in names}
+        keys[f.stem] = {re.sub(r"\d+$", "", n) for n in names} | set(d.get("aliases") or {})   # composed from other frames (tools/build_alex_combat.py)
     return keys
 
 
