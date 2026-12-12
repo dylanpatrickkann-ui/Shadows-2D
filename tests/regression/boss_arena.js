@@ -1,0 +1,37 @@
+// Isolated training arena: run with the existing headless regression harness.
+(() => {
+  const checks=[], ok=(name,v,got)=>checks.push({name,ok:!!v,got:v?undefined:got});
+  const save=localStorage.getItem(SAVE_KEY), origLevel=arenaConfig.level;
+  try {
+    document.getElementById('playBoss').click();
+    ok('title opens character selection', !document.getElementById('boss-select').hidden && document.getElementById('boss-heroes').children.length===arenaRoster().length);
+    arenaConfig.level=10;
+    for(const id of arenaRoster()){
+      arenaLaunch(id);
+      ok(id+': solo and direct to foundry',HERO===id && S.party.length===1 && S.party[0]===id && rk==='ai_foundry' && room.exits.length===0 && !S.enc);
+      ok(id+': configured level, full HP, all owned Arts known', CH().level===Math.min(10,CAMPAIGN.level_cap) && p.hp===STAT.maxHp && Object.values(ABILITIES).filter(a=>a.id&&owns(a,id)).every(a=>knows(id,a.id)));
+      ok(id+': powers available, no default modifiers',artOpen(id)&&!powersBlocked()&&!S.dis.has('offense')&&!CH().mods.length);
+      ok(id+': cannot overwrite campaign',saveGame()===false && localStorage.getItem(SAVE_KEY)===save);
+    }
+    arenaLaunch('alex');
+    ok('Alex can access Devour and time stop',knows('alex','devour')&&knows('alex','time_stop'));
+    const a=room.triggers.find(t=>t.id==='foundry_fight').area;
+    p.x=jx(a.x+a.w/2);p.z=jz(a.y+a.h/2);p.y=0;p.on=true;step(1/60);
+    ok('walking into fight starts existing boss',S.enc?.id==='ai_foreman'&&room.enemies.some(e=>e.k==='test_boss_foreman'));
+    const slots=[...CH().loadout]; CH().sanity=0;CH().cds={time_stop:99};p.hp=1;
+    arenaLaunch('alex',true);
+    ok('retry restores fresh resources and encounter, preserves slots',p.hp===STAT.maxHp&&CH().sanity>0&&!Object.keys(CH().cds).length&&!S.enc&&JSON.stringify(CH().loadout)===JSON.stringify(slots));
+    knockedOut();
+    ok('defeat shows retry',!running&&!document.getElementById('end').hidden&&!document.getElementById('boss-retry').hidden);
+    document.getElementById('boss-retry').click();
+    ok('retry button returns to fight staging',running&&rk==='ai_foundry'&&p.hp===STAT.maxHp);
+    finish();
+    ok('victory returns retry overlay',!running&&document.getElementById('endh').textContent==='Boss defeated');
+    document.getElementById('again').click();
+    ok('return to title hides training controls',!document.getElementById('start').hidden&&document.getElementById('boss-tools').hidden);
+    HERO='evan';begin('aitest');
+    ok('original AI test still starts in yard',rk==='ai_yard'&&S.party.length===1);
+    ok('campaign save unchanged',localStorage.getItem(SAVE_KEY)===save);
+  } finally {arenaConfig.level=origLevel;arenaTitle();}
+  return {checks};
+})()
