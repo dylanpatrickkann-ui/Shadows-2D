@@ -1,0 +1,232 @@
+{
+  "id": "guardian",
+  "name": "Dock Guardian",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "Heavy civilian dock security machine; industrial arms, exposed internal power assembly. Temporary brute until illustrated atlas is integrated.",
+  "lore": "Civilian industrial security construct, hostile in this authored encounter only.",
+  "stats": {
+    "hp": 450,
+    "attack": 17,
+    "armor": 35,
+    "pierce": 0,
+    "move_speed": 1
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "One phase: hydraulic sweep, piston slam and interception charge. Stagger, blocked charge and slam recovery expose its power assembly; ordinary attacks always deal damage.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "boss_rules"
+    ],
+    "center_y": 36,
+    "start": "idle",
+    "engage": "stalk",
+    "fallback": "stalk",
+    "stagger": {
+      "state": "core_exposed",
+      "resist": 0,
+      "cooldown_s": 4,
+      "immune_states": [
+        "core_exposed"
+      ]
+    },
+    "states": {
+      "idle": {
+        "move": {
+          "type": "hold"
+        },
+        "anim": "idle"
+      },
+      "stalk": {
+        "move": {
+          "type": "approach",
+          "range": 48,
+          "speed": 72
+        },
+        "duration": [
+          0.6,
+          1
+        ],
+        "anim": "walk"
+      },
+      "core_exposed": {
+        "move": {
+          "type": "hold"
+        },
+        "duration": 2.2,
+        "anim": "core_exposed",
+        "on_enter": [
+          {
+            "set": {
+              "armor_mult": 0
+            }
+          },
+          {
+            "sparks": {
+              "n": 14,
+              "color": "#ffca78"
+            }
+          }
+        ],
+        "on_exit": [
+          {
+            "set": {
+              "armor_mult": 1
+            }
+          }
+        ],
+        "then": "stalk"
+      }
+    },
+    "attacks": {
+      "hydraulic_sweep": {
+        "range": [
+          0,
+          88
+        ],
+        "weight": 3,
+        "cooldown": 2.3,
+        "tell": {
+          "duration": 0.75,
+          "anim": "sweep_tell"
+        },
+        "active": {
+          "duration": 0.22,
+          "anim": "sweep_active",
+          "hit": {
+            "multiplier": 1,
+            "reach": 92,
+            "depth": 24,
+            "knockback": 200
+          }
+        },
+        "recover": {
+          "duration": 0.85,
+          "anim": "sweep_recover"
+        }
+      },
+      "piston_slam": {
+        "range": [
+          0,
+          110
+        ],
+        "weight": 2,
+        "cooldown": 4.5,
+        "tell": {
+          "duration": 1.05,
+          "anim": "slam_tell"
+        },
+        "active": {
+          "duration": 0.35,
+          "anim": "slam_active",
+          "events": [
+            {
+              "at": 0,
+              "do": [
+                {
+                  "zone": {
+                    "at": "self",
+                    "radius": 82,
+                    "delay": 0.18,
+                    "duration": 0.18,
+                    "multiplier": 1.25,
+                    "jumpable": true,
+                    "ring": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "duration": 0.7,
+          "anim": "slam_recover",
+          "then": "core_exposed"
+        }
+      },
+      "interception_charge": {
+        "range": [
+          115,
+          700
+        ],
+        "weight": 3,
+        "cooldown": 4,
+        "tell": {
+          "duration": 0.95,
+          "anim": "charge_tell"
+        },
+        "active": {
+          "duration": 0.95,
+          "anim": "charge_active",
+          "super_armor": true,
+          "move": {
+            "type": "dash",
+            "speed": 345,
+            "aim": "player",
+            "on_blocked": "core_exposed"
+          },
+          "hit": {
+            "shape": "contact",
+            "multiplier": 1.2,
+            "reach": 40,
+            "depth": 25
+          }
+        },
+        "recover": {
+          "duration": 1,
+          "anim": "charge_recover"
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "p1",
+        "attacks": [
+          "hydraulic_sweep",
+          "piston_slam",
+          "interception_charge"
+        ]
+      }
+    ]
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#53616a",
+    "accent": "#e9ad56",
+    "w": 53,
+    "h": 94,
+    "reach": 52,
+    "exposed_state": "core_exposed"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "idle",
+      "walk",
+      "sweep_tell",
+      "sweep_active",
+      "sweep_recover",
+      "slam_tell",
+      "slam_active",
+      "slam_recover",
+      "charge_tell",
+      "charge_active",
+      "charge_recover",
+      "core_exposed",
+      "hurt",
+      "defeat"
+    ]
+  },
+  "_notes": "Draft engineering values for arena tuning only, not approved campaign balance. No gunfire, summons, HP phase changes or required Arts. Core uses existing armor multiplier. Campaign rewards not set."
+}
