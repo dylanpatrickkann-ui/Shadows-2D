@@ -4578,7 +4578,7 @@ function updateUtilityWorld(dt){
     if(u<1)continue;
     P.hid=true;S.flags[utilityKey('removed',P.id)]=1;
     const e=f.target;if(!e.dead&&Math.hypot(e.x-f.tx,e.z-f.tz)<=UTILITIES.telekinesis.tuning.impact_radius_px*K){
-      e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);else aiHurt(e,f.damage);
+      e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);else{aiHurt(e,f.damage);const dur=e.ai?.stagger?.cargo_s;if(dur>0)aiStagger(e,dur)}
     }runEffects(P.telekinesis.effects);f.done=true;
   }S.tkFlights=(S.tkFlights||[]).filter(f=>!f.done);
 }
@@ -5036,7 +5036,7 @@ function aiSpawn(e,v){const n=v.count??1,cap=v.max_alive??99,en=S.enc&&S.enc.roo
 function aiHurt(e,d){if(!e.ai)return;e.lastHurt=t;e.hits++;if(!e.aggro)aiAggro(e);aiFire(e,'hurt',{damage:d});for(const o of aiAllies(e))if(o.ai&&Math.hypot(o.x-e.x,o.z-e.z)<300)aiFire(o,'ally_hurt')}
 function aiStagger(e,s){const def=e.ai,st=def.stagger,a=e.ph&&def.attacks[e.atkId],P=a&&a[e.ph];
   if(e.staggerImm>0||(st.immune_states||[]).includes(e.st)&&!e.ph||(P&&(P.super_armor||P.stagger_immune))||((st.immune_phases||[]).includes(e.ph))||(def.phases[e.phase]||{}).stagger_immune)return false;
-  const dur=s*(1-(st.resist||0));if(dur<=0)return false;aiGoto(e,st.state);e.t=dur;e.staggerImm=dur+(st.cooldown_s||0);aiFire(e,'staggered');return true}
+  const scaled=s*(1-(st.resist||0));if(scaled<=0)return false;const dur=Math.max(scaled,st.min_s||0);aiGoto(e,st.state);e.t=dur;e.staggerImm=dur+(st.cooldown_s||0);aiFire(e,'staggered');return true}
 function aiOnDeath(e){if(!e.ai||e.deathFired)return;e.deathFired=1;e.dying=1;aiFire(e,'death');e.dying=0;for(const o of aiAllies(e))if(o.ai)aiFire(o,'ally_died',{who:e.k})}
 function aiClamp(e){const[z0,z1]=zr();e.x=Math.max(e.x0??30,Math.min(e.x1??room.w-30,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
 // ----- per-frame update for one AI enemy
