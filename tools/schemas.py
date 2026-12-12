@@ -74,7 +74,7 @@ UTILITY = obj(["id", "name", "owners", "status", "intent"],
                    {"id": ID, "name": {"type": "string"}, "meaning": {"type": "string"}}, extra=False)}})
 
 # Optional authored utility fragments on level props/NPCs. Tuning stays in utility masters.
-PROP_TELEKINESIS = obj([], {"target": ID, "effects": {"type": "array"}}, extra=False)
+PROP_TELEKINESIS = obj([], {"target": ID, "placement": {"type": "boolean"}, "effects": {"type": "array"}}, extra=False)
 PROP_SKETCH = obj(["construct"], {"construct": {"enum": ["platform", "bridge", "steps", "tool", "key", "weight", "part"]},
     "requires": ID, "required": {"type": "boolean"}, "effects": {"type": "array"}}, extra=False)
 PROP_STRENGTH = obj(["mode"], {"mode": {"enum": ["push", "mash"]},

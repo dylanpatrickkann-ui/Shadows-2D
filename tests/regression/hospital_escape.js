@@ -75,8 +75,8 @@
   ok('Rose opens the alarmed exit with a multitool, then the outside still', enterArea('he_bypass') && (settle(), S.flags.he_exit_open) && has(/multitool/) && rk === 'hospital_exit', rk);
   ok('outside is a cinematic still: the hero is hidden (its actors are baked into the composite)', room.hideHero && room.bg[0].sprite === 'he_exit_still');
   settle();
-  ok('outside narration, then the level ends at its development boundary (once)', S.flags.he_escaped && has(/strange moon/) && ends === endBefore + 1 &&
-     !document.getElementById('end').hidden && /maintenance-room/.test(document.getElementById('endtxt').textContent), { ends, said: said.slice(-3) });
+  ok('outside narration, then the level hands over to the maintenance room (once)', S.flags.he_escaped && has(/strange moon/) && ends === endBefore + 1 &&
+     LEVEL === 'maintenance' && HERO === 'evan' && document.getElementById('end').hidden, { ends, LEVEL, said: said.slice(-3) });
   info.hospital_lines = said.length;
 
   // reload mid-level: the Alex checkpoint restores the room state without replaying the wake
@@ -84,7 +84,32 @@
   loadGame(); tick(2); settle();
   ok('reload after waking Alex: same room, Alex standing, no replayed wake', LEVEL === 'awakening' && rk === 'hospital_subject_room' && S.flags.he_alex_up && npcOn('alex_up') && !S.run, { LEVEL, rk, up: S.flags.he_alex_up, run: !!S.run, sv: readSave() && readSave().flags });
 
-  // ---------------------------------------------------------------- 3. mining-drone bay (Emera)
+  // ---------------------------------------------------------------- 3. maintenance room: no combat, two of three parts, save/load
+  clear(); HERO = 'evan'; begin('maintenance'); quiet(); tick(3);
+  ok('maintenance direct start: Evan only, combat disabled, powers locked', LEVEL === 'maintenance' && S.party.join() === 'evan' && S.dis.has('offense') && powersBlocked());
+  ok('phone is gated before practice', !press('mr_phone'));
+  ok('argument, then ordinary drawing', press('mr_help') && (settle(), S.flags.mr_help_done) && has(/besides me/));
+  ok('three drawing stages unlock coaching, not magical Sketch', press('mr_draw') && (settle(), S.flags.mr_stroke_1) && press('mr_draw_2') && (settle(), S.flags.mr_stroke_2) && press('mr_draw_3') && (settle(), S.flags.l_maint_sketch_done && S.flags.mr_coached) && powersBlocked());
+  keys.utility = true; pressed.utility = 1; tick(5);
+  ok('holding U brings up star focus without awakening', S.mrFocus && !S.flags.mr_awakened);
+  keys.utility = false; tick(3); settle();
+  ok('release awakens both boys; offense remains locked', S.flags.mr_awakened && S.flags.awakening_evan && S.flags.awakening_alex && !powersBlocked() && S.dis.has('offense'));
+  function placePart(id) {
+    const P = room.props.find(q=>q.id===id);
+    p.x=P.cx; p.z=P.zf; p.vx=p.vz=0;
+    const result=useUtility('telekinesis',P);tick(120);
+    return result.ok && utilityFlag('placed',P) && !P.hid;
+  }
+  ok('first part moves to a non-damaging anchor', placePart('part_1') && S.flags.mr_part_1 && !(room.enemies||[]).length);
+  loadGame();quiet();tick(3);
+  {const P=room.props.find(q=>q.id==='part_1'),A=room.props.find(q=>q.id==='bin_slot_1');
+    ok('placed part stays in the bin after reload', utilityFlag('placed',P) && Math.abs(P.cx-A.cx)<1 && Math.abs(P.zf-A.zf)<1 && !P.hid);}
+  ok('one part is insufficient', !press('mr_practice_done'));
+  ok('any two parts suffice, third remains optional', placePart('part_3') && S.flags.mr_part_3 && !S.flags.mr_part_2 && press('mr_practice_done') && (settle(), S.flags.mr_cabinet_down));
+  ok('inspect cabinet and phone; full apology and voicemail flag', press('mr_cabinet') && (settle(), S.flags.mr_cabinet_seen) && press('mr_phone') && (settle(), S.flags.l_maint_voicemail_left) && has(/Thanks for loving me/));
+  ok('window and Rose return hand over to Emera, flags retained', press('mr_window') && (settle(), LEVEL==='bay' && HERO==='emera' && S.flags.l_maint_voicemail_left && S.flags.l_maint_sketch_done));
+
+  // ---------------------------------------------------------------- 4. mining-drone bay (Emera)
   said.length = 0; poses.clear(); sparkFx = 0; hiddenFrames = 0;
   clear(); HERO = 'emera'; begin('bay'); quiet(); tick(3);
   ok('bay: Emera playable on her own roster with her own atlas', LEVEL === 'bay' && HERO === 'emera' && S.party.join() === 'emera' && S.roster === 'emera' &&
