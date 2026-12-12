@@ -752,7 +752,13 @@ def utility_checks(docs, dialogues):
                             if "telekinesis" not in entry.get("tags", []):
                                 errors.append(f"{where}: missing telekinesis tag")
                             target = entry[field].get("target")
-                            if target and target not in targets:
+                            if entry[field].get("placement"):
+                                anchors = {p.get("id") for p in room.get("props", []) if p.get("id") != entry.get("id") and p.get("id") and not p.get("solid")}
+                                if not target or target not in anchors:
+                                    errors.append(f"{where}: placement requires a distinct non-solid room prop target")
+                                if entry.get("solid"):
+                                    errors.append(f"{where}: placement source must be non-solid")
+                            elif target and target not in targets:
                                 errors.append(f"{where}: unknown encounter target '{target}'")
                         if field in ("telepathy", "charm") and entry[field]["dialogue"] not in dialogues:
                             errors.append(f"{where}: unknown utility dialogue")

@@ -46,7 +46,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <p class="sub">Haven, the morning after the party. Evan has to get across town to meet his dad for breakfast. Something's wrong at the market crossing.</p>
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
-    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playO">New game (opening)</button><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
+    <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playO">New game (opening)</button><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playMR" style="font-size:14px;min-height:36px;opacity:.85">Test: Maintenance room (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
 <button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playWLD" style="font-size:14px;min-height:36px;opacity:.85">Test: Wilderness kit</button><button id="playIMP" style="font-size:14px;min-height:36px;opacity:.85">Test: Imperial kit</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
@@ -242,7 +242,7 @@ if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:
 const LAZY_SHEETS={
   alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
   alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
-  alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
+  alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening','maintenance']},
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
@@ -2692,6 +2692,8 @@ const OPEN={};
 const OPENDLG={};
 const AWAKE={};
 const AWAKEDLG={};
+const MAINT={};
+const MAINTDLG={};
 const BAY={};
 const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's mining-drone repair, ends at the lift
 const L6={};
@@ -3886,13 +3888,15 @@ LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.
 LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
 for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
+for(const dialogue of Object.values(MAINTDLG))regDialogue(dialogue);
+LEVELS.maintenance={rooms:buildLevel(MAINT),goal:MAINT.player.start_room,start:MAINT.player.start_room,spawn:MAINT.player.start_spawn,goalText:MAINT.goal,title:MAINT.title,dis:MAINT.player.disabled,party:MAINT.player.party,roster:MAINT.player.roster,end:MAINT.end||null};
 LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};
 LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWAKE.player.start_room,
   spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
+const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -4135,7 +4139,7 @@ function chainerCdr(){const R=clsOf(HERO).resilience;return CHARS[HERO].class===
 const sanityShown=()=>isWarlock(HERO)&&(artOpen(HERO)||CH().sanity<(CHARS[HERO].max_sanity??SAN.max)||CH().bd>0);
 function hudChips(){const ch=CH(),out=[];for(const k in ch.toggles)out.push(ABILITIES[k].name);if(ch.bd>0)out.push('Breakdown');return out}
 // --- toggles (separate control from the six Art slots — recommended answer to an OPEN question)
-const powersBlocked=()=>S.dis.has('powers');
+const powersBlocked=()=>S.dis.has('powers')||(LEVEL==='maintenance'&&!S.flags.mr_awakened);
 function blockedTip(){if(!S.seen.disTip){S.seen.disTip=1;toast={t:1.8,s:'No need for that in here.'}}}
 const toggleList=id=>[...S.chars[id].story,...S.chars[id].learned].filter(a=>ABILITIES[a]&&ABILITIES[a].kind==='toggle');
 function toggleArt(aid){if(S.dis.has('offense'))return false;const ch=CH(),a=ABILITIES[aid];if(!a||a.kind!=='toggle'||!knows(HERO,aid))return false;
@@ -4396,7 +4400,7 @@ function utilityPropVisible(P){return !P.hid&&(!P.cond||cond(P.cond))&&!utilityF
 function closestUtilityProp(kind){
   const cfg=UTILITIES[kind==='strength'?'strength_utility':kind]?.tuning;
   const range=(cfg?.range_px||80)*K;
-  return (room.props||[]).filter(P=>utilityPropVisible(P)&&(kind==='strength'?!!P.strength:P.tags.includes('telekinesis')&&!!P.telekinesis)&&
+  return (room.props||[]).filter(P=>utilityPropVisible(P)&&(kind==='strength'?!!P.strength:P.tags.includes('telekinesis')&&!!P.telekinesis&&!utilityFlag('placed',P))&&
     !(S.tkFlights||[]).some(f=>f.prop===P)&&Math.hypot(P.cx-p.x,P.zf-p.z)<=range)
     .sort((a,b)=>Math.hypot(a.cx-p.x,a.zf-p.z)-Math.hypot(b.cx-p.x,b.zf-p.z))[0];
 }
@@ -4417,8 +4421,17 @@ function contextUtility(){
   return false;
 }
 function startTelekinesis(P){
-  if(dlg.length||S.dis.has('offense')||!P||P!==closestUtilityProp('telekinesis'))return false;
-  const cfg=P.telekinesis,enemy=(room.enemies||[]).filter(e=>!e.dead&&(!cfg.target||e.id===cfg.target))
+  if(dlg.length||!P||P!==closestUtilityProp('telekinesis'))return false;
+  const cfg=P.telekinesis;
+  if(cfg.placement){
+    if((S.tkFlights||[]).length||utilityFlag('placed',P))return false;
+    const anchor=(room.props||[]).find(q=>q.id===cfg.target&&q!==P);
+    if(!anchor)return false;
+    S.tkFlights=[{prop:P,x:P.cx,z:P.zf,tx:anchor.cx,tz:anchor.zf,placement:true,elapsed:0}];
+    room.blocks=room.blocks.filter(b=>b.prop!==P);return true;
+  }
+  if(S.dis.has('offense'))return false;
+  const enemy=(room.enemies||[]).filter(e=>!e.dead&&(!cfg.target||e.id===cfg.target))
     .sort((a,b)=>Math.hypot(a.x-P.cx,a.z-P.zf)-Math.hypot(b.x-P.cx,b.z-P.zf))[0];
   if(!enemy)return false;
   // Snapshot the target's current position. A moving target can evade the throw.
@@ -4490,6 +4503,10 @@ function updateUtilityWorld(dt){
     f.elapsed+=dt;const u=Math.min(1,f.elapsed/UTILITIES.telekinesis.tuning.flight_s),P=f.prop;
     P.cx=f.x+(f.tx-f.x)*u;P.zf=f.z+(f.tz-f.z)*u;P.wy=FT+P.zf;P.elev=Math.sin(u*Math.PI)*55;
     if(u<1)continue;
+    if(f.placement){
+      P.elev=0;S.flags[utilityKey('placed',P.id)]=1;
+      runEffects(P.telekinesis.effects);f.done=true;continue;
+    }
     P.hid=true;S.flags[utilityKey('removed',P.id)]=1;
     const e=f.target;if(!e.dead&&Math.hypot(e.x-f.tx,e.z-f.tz)<=UTILITIES.telekinesis.tuning.impact_radius_px*K){
       e.hp-=f.damage;e.flash=.12;pop(e.x,e.z,e.y+26,String(f.damage),'#c9a0ff');if(e.hp<=0)killEnemy(e);else aiHurt(e,f.damage);
@@ -4499,6 +4516,11 @@ function updateUtilityWorld(dt){
 function drawUtilityWorld(){
   drawAuthoredUtilityPrompts();
   if(!room||S.run||S.invOpen)return;
+  if(LEVEL==='maintenance'&&S.mrFocus&&!S.flags.mr_awakened){
+    const x=p.x,y=sy(p.z,70);ctx.save();ctx.shadowColor='#ef2748';ctx.shadowBlur=16;ctx.fillStyle='#ff3355';ctx.beginPath();
+    for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?5:13;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
   const enabled=isWarlock(HERO)&&artOpen(HERO)&&!powersBlocked(),P=enabled?closestUtilityProp('telekinesis'):null;
   for(const q of [P,...(S.tkFlights||[]).map(f=>f.prop)].filter(Boolean)){
     const active=q!==P;ctx.save();ctx.fillStyle=active?'rgba(0,0,0,.9)':'rgba(130,130,145,.35)';
@@ -4521,7 +4543,13 @@ function drawUtilityModal(){
 // Repair / Arcane are untimed, cancelable puzzles. Steal has no invented detection roll.
 function utilityPropPoint(P){const base=P.top&&(room.props||[]).find(q=>q.id===P.top.of);return base?{x:base.cx+P.top.dx,z:base.zf}:{x:P.cx,z:P.zf}}
 function propInReach(P){const at=utilityPropPoint(P);return (room.props||[]).includes(P)&&!P.hid&&(!P.cond||cond(P.cond))&&!utilityFlag('removed',P)&&Math.hypot(at.x-p.x,at.z-p.z)<80*K&&p.y<40}
-function syncUtilityProps(){for(const P of room.props||[])if(utilityFlag('removed',P)){P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P)}}
+function syncUtilityProps(){for(const P of room.props||[]){
+  if(utilityFlag('removed',P)){P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P)}
+  else if(P.telekinesis?.placement&&utilityFlag('placed',P)){
+    const anchor=room.props.find(q=>q.id===P.telekinesis.target);
+    if(anchor){P.cx=anchor.cx;P.zf=anchor.zf;P.wy=FT+P.zf;P.elev=0;room.blocks=room.blocks.filter(b=>b.prop!==P)}
+  }
+}}
 function nearestAuthoredProp(kind){const dist=P=>{const at=utilityPropPoint(P);return Math.hypot(at.x-p.x,at.z-p.z)};return (room.props||[]).filter(P=>P[kind]&&propInReach(P)).sort((a,b)=>dist(a)-dist(b))[0]}
 function utilityTargetInReach(target){return (room.props||[]).includes(target)?propInReach(target):npcsHere().includes(target)&&nearNpc(target)}
 function startSteal(target){
@@ -5063,6 +5091,15 @@ function step(dt){
   if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // quest runtime: auto starts, latched objective conditions (5 Hz, also during dialogue)
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(S.cine){stepCine(dt);pressed={};return}
+  if(LEVEL==='maintenance'&&S.flags.mr_coached&&!S.flags.mr_awakened&&!S.invOpen&&!S.run&&!dlg.length){
+    if(keys.utility){S.mrFocus=true;pressed.utility=false}
+    else if(S.mrFocus){
+      S.mrFocus=false;
+      const effects=['awakening_evan','awakening_alex'].filter(f=>!S.flags[f]).map(f=>({set_flag:f}));
+      runEffects([{script:[{pose:{name:'reach'}},{sparks:{x:64,y:211,h:22,n:8}}, {wait:.4},{say:'mr_first_reach'},...effects,{set_flag:'mr_awakened'},{objective:'Approach a loose part and press U to move it into the bin. Place any two.'},{checkpoint:true}]}]);
+      pressed.utility=false;
+    }
+  }
   if(pressed.utility&&!S.invOpen&&!S.run){contextUtility();pressed.utility=false;if(S.utilityModal){pressed={};return}}
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
@@ -5872,7 +5909,7 @@ function finish(){const nx=S.nextLevel&&LEVEL_BY_ID[S.nextLevel];
   if(nx&&LEVELS[nx]&&LEVELS[LEVEL].freshNext){LEVEL=nx;reset();fade=1;pressed={};if(PC&&PC.fade&&PC.fade.v>=.99){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a reel (the opening) hands over as a fresh start of the next level
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
-    if(nx==='awakening')saveGame();
+    if(['awakening','maintenance','bay'].includes(nx))saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
   running=false;const s=Math.round((performance.now()-startTime)/1000);
   if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
@@ -5947,7 +5984,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();camMous
 document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>press(k,false)))});
 cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(x>=R[0]&&x<=R[0]+R[2]&&y>=R[1]&&y<=R[1]+R[3]){S.cine.skipReq=1;e.preventDefault();return}}}if(S?.utilityModal){const r=cv.getBoundingClientRect();puzzlePointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return}if(!dlg.length){if(S&&S.invOpen){const r=cv.getBoundingClientRect();menuPointer((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)}return}const d=dlg[0];if(d.ch&&d._rows){const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)*H/r.height;const i=d._rows.findIndex(q=>y>=q[0]&&y<=q[1]);if(i>=0){pressed.pick=i;return}if(y<d._rows[0][0]-4)return}pressed.use=1});
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
-document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
+document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playMR').onclick=()=>{HERO='evan';begin('maintenance')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};

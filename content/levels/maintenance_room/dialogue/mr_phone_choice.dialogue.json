@@ -1,0 +1,90 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "mr_phone_choice",
+  "title": "The wall phone",
+  "level": "maintenance_room",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "node": "n0"
+    }
+  ],
+  "nodes": {
+    "n0": {
+      "speaker": "evan",
+      "lines": [
+        "Alex, can you give me a second? I gotta do something. Can I get a little privacy?"
+      ],
+      "next": "@end"
+    },
+    "n1": {
+      "speaker": "alex",
+      "lines": [
+        "Oh, uh… sure."
+      ],
+      "next": "n2"
+    },
+    "n2": {
+      "speaker": "narrator",
+      "lines": [
+        "*Alex claps his hands over his ears.*"
+      ],
+      "next": "n3"
+    },
+    "n3": {
+      "speaker": "alex",
+      "lines": [
+        "I ain't exactly able to leave the room."
+      ],
+      "next": "n4"
+    },
+    "n4": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan looks down at the brass keys.*"
+      ],
+      "choices": [
+        {
+          "text": "Call Dad",
+          "next": "n5"
+        },
+        {
+          "text": "Call Emera",
+          "next": "n5"
+        }
+      ]
+    },
+    "n5": {
+      "speaker": "evan",
+      "lines": [
+        "No. I'm not dragging him into this."
+      ],
+      "next": "n6"
+    },
+    "n6": {
+      "speaker": "narrator",
+      "lines": [
+        "*Evan dials Emera instead.*"
+      ],
+      "next": "n7"
+    }
+  },
+  "notes": "Adapted from Chapter 4, Flight; core dialogue transcribed from the manuscript, tutorial narration provisional."
+}
