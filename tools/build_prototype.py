@@ -83,7 +83,43 @@ def _quests(value):
     return {k: v for k, v in value.items() if v.get("status", "implemented") == "implemented"}
 
 
-TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS"), "QUESTS": _quests}
+def enemy_sheet_assets(enemies):
+    """Normalize and validate optional illustrated enemy atlases before packaging."""
+    meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+    for eid, enemy in enemies.items():
+        sheet = enemy.get("render", {}).get("sheet")
+        if sheet is None:
+            continue
+        where = f"content/enemies/{eid}.enemy.json: render.sheet"
+        if not isinstance(sheet, dict):
+            raise SystemExit(f"{where}: expected object")
+        atlas = meta.get(sheet.get("atlas"))
+        if not atlas:
+            raise SystemExit(f"{where}: unknown atlas {sheet.get('atlas')!r}")
+        asset = sheet.get("asset")
+        if not isinstance(asset, str) or not asset:
+            raise SystemExit(f"{where}: missing asset path")
+        path = asset.removeprefix("@asset:")
+        if not re.fullmatch(r"[\w./-]+", path) or path.startswith("/") or ".." in Path(path).parts:
+            raise SystemExit(f"{where}: expected repo-relative asset path")
+        if not (ROOT / path).is_file():
+            raise SystemExit(f"{where}: missing atlas image {path}")
+        anims = sheet.get("anims")
+        if not isinstance(anims, dict) or not anims.get("idle"):
+            raise SystemExit(f"{where}: idle animation required")
+        names = set(atlas.get("names", []))
+        for pose, frames in anims.items():
+            if not isinstance(frames, list) or not frames or any(not isinstance(f, str) or f not in names for f in frames):
+                raise SystemExit(f"{where}: invalid frame list for {pose!r}")
+        fps = sheet.get("fps", 8)
+        if isinstance(fps, bool) or not isinstance(fps, (int, float)) or not 0 < fps <= 60:
+            raise SystemExit(f"{where}: fps must be in (0, 60]")
+        sheet["asset"] = "@asset:" + path
+    return enemies
+
+
+TRANSFORMS = {"CINE": _cine_transform("CINE"), "EVENTS": _cine_transform("EVENTS"), "QUESTS": _quests,
+              "ENEMIES": enemy_sheet_assets}
 
 
 INCLUDE_RE = re.compile(r"/\*@include ([\w./-]+)\*/")
@@ -204,6 +240,11 @@ def groups(code, info):
             elif (ROOT / v).suffix in (".png", ".webp", ".jpg") and v in info:
                 s.add(v)
         return s
+    enemy_sheets = {}
+    for eid, enemy in enemy_sheet_assets(master_value(*MAP["ENEMIES"])).items():
+        sheet = enemy.get("render", {}).get("sheet")
+        if sheet:
+            enemy_sheets[eid] = sheet["asset"][7:]
     for name, (kind, rel, *_) in MAP.items():
         if kind != "file" or not rel.endswith(".level.json"):
             continue
@@ -212,6 +253,7 @@ def groups(code, info):
         base = set()
         for r in L.get("rooms", []):
             n = needs(r) | set().union(*[needs(c) for c in cines.values() if c.get("room") == r["id"]] or [set()])
+            n |= {enemy_sheets[v] for v in strings(r) if v in enemy_sheets}
             (cine_rooms.__setitem__(r["id"], n) if r.get("hide_hero") else base.update(n))
         for k, A in meta.items():
             if k in casts and lv in (A.get("lazy_levels") or []):
@@ -225,7 +267,7 @@ def groups(code, info):
             L = json.loads((ROOT / rel).read_text(encoding="utf-8"))
             mark_painted_assets(L)
             painted |= {v[7:] for v in strings(L) if v.startswith("@asset:")}
-    scoped = set(casts.values()) | set(kits.values()) | painted
+    scoped = set(casts.values()) | set(kits.values()) | painted | set(enemy_sheets.values())
     out["shared"] = sorted(a for a in info if a not in scoped and a not in lazy_sheets)
     out["cached"] = sorted(lazy_sheets)
     out["level_scoped"] = sorted(a for a in info if a in scoped)
