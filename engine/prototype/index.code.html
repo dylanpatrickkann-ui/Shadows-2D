@@ -5119,13 +5119,20 @@ function aiSheet(S_){
   const meta={...m},frames=loadAtlas(meta,asset,{},null,'level');
   const q={meta,frames,entry:AM.entry(asset,'level')};AI_SHEETS.set(key,q);return q;
 }
+// Frame selection is simulation-clock based. A hit must not hide attack tells or an exposed core.
+function aiSheetFrame(e,R){
+  const S_=R.sheet,anims=S_.anims||{},hurt=!e.dead&&!e.ph&&e.flash>0&&e.st!==R.exposed_state&&anims.hurt?.length;
+  const pose=e.dead?'defeat':hurt?'hurt':e.pose||'idle',names=anims[pose]||anims.idle;
+  if(!Array.isArray(names)||!names.length)return null;
+  const elapsed=Math.max(0,e.dead?e.deadT:e.stT),span=elapsed+Math.max(0,e.t);
+  const idx=hurt?0:e.dead?Math.min(names.length-1,Math.floor(elapsed*(S_.fps||8))):e.ph&&Number.isFinite(span)&&span>0?Math.min(names.length-1,Math.floor(elapsed/span*names.length)):Math.floor(elapsed*(S_.fps||8))%names.length;
+  return names[Math.max(0,idx)];
+}
 function drawAISheet(e,R){
   const S_=R.sheet;if(!S_)return false;const q=aiSheet(S_);if(!q)return false;
-  const pose=e.dead?'defeat':e.pose||'idle',anims=S_.anims||{},names=anims[pose]||anims.idle;
-  if(!Array.isArray(names)||!names.length)return false;
-  const elapsed=e.dead?e.deadT:e.stT,span=elapsed+Math.max(0,e.t);
-  const idx=e.dead?Math.min(names.length-1,Math.floor(elapsed*(S_.fps||8))):e.ph&&Number.isFinite(span)&&span>0?Math.min(names.length-1,Math.floor(elapsed/span*names.length)):Math.floor(elapsed*(S_.fps||8))%names.length;
-  const f=q.frames[names[Math.max(0,idx)]]?.[e.face<0?1:0];if(!f)return false;
+  // Normally roomNeeds preloads the atlas. Summons or scripted late spawns may not appear in room data.
+  if(q.entry.state==='idle'){AM.need.add(q.entry.k);AM.request(q.entry)}
+  const name=aiSheetFrame(e,R),f=q.frames[name]?.[e.face<0?1:0];if(!f)return false;
   const m=q.meta,res=f.res||1,scale=R.scale||1,X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty);
   ctx.save();if(e.dead)ctx.globalAlpha=Math.max(0,1-Math.max(0,e.deadT-1.4)/.8);
   ctx.drawImage(f,X-m.ax*scale,Y-m.ay*scale,f.width/res*scale,f.height/res*scale);ctx.restore();return true;
