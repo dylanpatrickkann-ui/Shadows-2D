@@ -47,7 +47,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
     <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playO">New game (opening)</button><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
-<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playWLD" style="font-size:14px;min-height:36px;opacity:.85">Test: Wilderness kit</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
+<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playWLD" style="font-size:14px;min-height:36px;opacity:.85">Test: Wilderness kit</button><button id="playIMP" style="font-size:14px;min-height:36px;opacity:.85">Test: Imperial kit</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -1559,11 +1559,14 @@ const CHARNAME={diner_server:'Server',white_jacket_guy:'Commuter',phone_girl:'Gi
 const ROOMSTYLE={residential_street:{d:'res',grid:[0,1]},market_row:{d:'mkt',grid:[1,1]},market_crossing:{d:'cross',grid:[2,1]},service_yard:{d:'yard',grid:[2,0]},diner_district:{d:'dist',grid:[3,1]},diner:{d:'diner',grid:[4,1]}};
 // master: content/props.json (injected by tools/build_prototype.py). placeholder label -> prop-board cells [row,col,dx,dy], drawing scale, optional block height / pole / wall offset
 const PROPMAP={"apartment entrance":{"parts":[[3,1]],"s":0.95},"recycling kiosk":{"parts":[[0,1]],"s":0.6},"transit display":{"parts":[[0,3]],"s":0.45,"pole":52},"planter":{"parts":[[0,2]],"s":0.65,"h":30},"produce kiosk":{"parts":[[0,4]],"s":0.6},"automated vending machine":{"parts":[[1,0]],"s":0.5},"food stall":{"parts":[[1,1]],"s":0.7},"delivery crates":{"parts":[[1,2,-22,0],[2,1,22,0]],"s":0.5,"h":38,"w":88},"service door":{"parts":[[3,2]],"s":0.95},"warning beacon":{"parts":[[1,3]],"s":0.6,"beacon":1},"bollard":{"parts":[[1,4]],"s":0.45},"stacked delivery totes":{"parts":[[1,2,-24,0],[2,1,22,0],[1,2,-2,38]],"s":0.5,"w":96},"maintenance panel":{"parts":[[2,0]],"s":0.55,"lift":34},"bench":{"parts":[[0,0]],"s":0.62,"h":22},"street tree planter":{"parts":[[2,2]],"s":0.8,"h":30},"diner window and entrance":{"parts":[[3,3]],"s":0.95},"counter":{"block":"counter","h":46,"parts":[[3,0,-60,46]],"s":0.45},"empty booth":{"parts":[[2,3]],"s":0.6,"h":30},"Chuck booth backdrop":{"parts":[]},"jukebox":{"parts":[],"h":70}};
+// anim_phase: seconds into the loop, or "random" (Imperial EDK 2026-12-12): a stable per-instance offset from the prop's
+// id/position so placed fires and banners never move in step (deterministic: same room, same phases).
+function animPhase(pr){if(pr.anim_phase!=='random')return pr.anim_phase||0;let h=2166136261;for(const c of String(pr.id||'')+'|'+pr.pos.x+'|'+pr.pos.y)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return(h%10007)/1000}
 function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const cx=jx(pr.pos.x),zf=jz(pr.pos.y);
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||null,animName:pr.anim||null,animT:-(pr.anim_phase||0),visualScale:pr.scale??1,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||(pr.anim&&HANIM[pr.anim]?{[pr.anim]:HANIM[pr.anim]}:null),animName:pr.anim||null,animT:-animPhase(pr),visualScale:pr.scale??1,haze:pr.haze||null,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
     composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
@@ -1611,7 +1614,7 @@ function buildLevel(L,opt){const rooms={};
     }
     for(const k in r.spawns)R.spawns[k]={x:jx(r.spawns[k].x),z:jz(r.spawns[k].y)};
     for(const pr of r.props||[])addProp(R,pr);
-    for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null});
+    for(const c of r.colliders||[])R.blocks.push({k:'collider',id:c.id||null,x:jx(c.x),z:jz(c.y),w:jx(c.w),d:jx(c.d),h:jx(c.h),art:c.art||null,cond:c.if||null});
     for(const n of r.npcs||[]){const code=n.sprite||(NSH[n.character]?'sheet':CHARMAP[n.character]||'x7');const dj=n.dialogue&&DLGS[n.dialogue];
       const name=n.name||(dj?(dj.speakers[n.character]||Object.values(dj.speakers)[0]).name:(CHARNAME[n.character]||n.character));
       R.npcs.push(npc(n.id,jx(n.pos.x),jz(n.pos.y),name,{sortOff:jx(n.sort_offset||0),code,face:n.facing==='right'?1:-1,barks:n.barks,tree:dj?'dlg_'+n.dialogue:null,sit:!!n.booth_prop||code==='chuck'||!!n.seated_pose,y:jx(n.elevation||0),seatedPose:n.seated_pose,
@@ -2661,6 +2664,7 @@ const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
 const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
+const LIMP={};   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
 const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
@@ -3288,6 +3292,13 @@ for(const J of[HHW,HARK,HITM,HENG,HVFX,HPUI,HOPF,HOPB])Object.assign(HENV.frames
 const HWTR={};const HWUN={};const HWRK={};const HWCL={};const HWDB={};const HWTL={};const HWWA={};const HWFG={};const HWMG={};const HWGR={};const HWPX={};const HWFX={};
 for(const[k,src]of[['wld_trees_kit','@asset:art/atlases/prototype/wld_trees_kit_atlas.webp'],['wld_undergrowth_kit','@asset:art/atlases/prototype/wld_undergrowth_kit_atlas.webp'],['wld_rocks_kit','@asset:art/atlases/prototype/wld_rocks_kit_atlas.webp'],['wld_cliffs_kit','@asset:art/atlases/prototype/wld_cliffs_kit_atlas.webp'],['wld_debris_kit','@asset:art/atlases/prototype/wld_debris_kit_atlas.webp'],['wld_trail_kit','@asset:art/atlases/prototype/wld_trail_kit_atlas.webp'],['wld_water_kit','@asset:art/atlases/prototype/wld_water_kit_atlas.webp'],['wld_foreground_kit','@asset:art/atlases/prototype/wld_foreground_kit_atlas.webp'],['wld_magick_kit','@asset:art/atlases/prototype/wld_magick_kit_atlas.webp'],['wld_ground_kit','@asset:art/atlases/prototype/wld_ground_kit_atlas.webp'],['wld_parallax_kit','@asset:art/atlases/prototype/wld_parallax_kit_atlas.webp'],['wld_particles_kit','@asset:art/atlases/prototype/wld_particles_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HWTR,HWUN,HWRK,HWCL,HWDB,HWTL,HWWA,HWFG,HWMG,HWGR,HWPX,HWFX])Object.assign(HENV.frames,J.frames||{});
+// Imperial EDK (2026-12-12; design/levels/imperial_edk/INTEGRATION.md): shared Imperial environment library, im 37-52 from
+// the approved package (art/requests/imperial_edk_v1.board_atlas.json). Native density per frame (res); level-scoped.
+// Kit "anims" (six-frame flame/flag loops) form a shared library: a prop naming "anim" without its own "anims" uses them.
+const HIK_TENTS={};const HIK_SHELTERS={};const HIK_FORT={};const HIK_MILITARY={};const HIK_VEHICLES={};const HIK_FURNITURE={};const HIK_MEDICAL={};const HIK_KITCHEN={};const HIK_STORAGE={};const HIK_DOMESTIC={};const HIK_LIGHTING={};const HIK_HERALDRY={};const HIK_RUINS={};const HIK_PARALLAX={};const HIK_FX={};const HIK_ICONS={};
+const HIMPK=[HIK_TENTS,HIK_SHELTERS,HIK_FORT,HIK_MILITARY,HIK_VEHICLES,HIK_FURNITURE,HIK_MEDICAL,HIK_KITCHEN,HIK_STORAGE,HIK_DOMESTIC,HIK_LIGHTING,HIK_HERALDRY,HIK_RUINS,HIK_PARALLAX,HIK_FX,HIK_ICONS];
+for(const[k,src]of[['imp_tents_kit','@asset:art/atlases/prototype/imp_tents_kit_atlas.webp'],['imp_shelters_kit','@asset:art/atlases/prototype/imp_shelters_kit_atlas.webp'],['imp_fort_kit','@asset:art/atlases/prototype/imp_fort_kit_atlas.webp'],['imp_military_kit','@asset:art/atlases/prototype/imp_military_kit_atlas.webp'],['imp_vehicles_kit','@asset:art/atlases/prototype/imp_vehicles_kit_atlas.webp'],['imp_furniture_kit','@asset:art/atlases/prototype/imp_furniture_kit_atlas.webp'],['imp_medical_kit','@asset:art/atlases/prototype/imp_medical_kit_atlas.webp'],['imp_kitchen_kit','@asset:art/atlases/prototype/imp_kitchen_kit_atlas.webp'],['imp_storage_kit','@asset:art/atlases/prototype/imp_storage_kit_atlas.webp'],['imp_domestic_kit','@asset:art/atlases/prototype/imp_domestic_kit_atlas.webp'],['imp_lighting_kit','@asset:art/atlases/prototype/imp_lighting_kit_atlas.webp'],['imp_heraldry_kit','@asset:art/atlases/prototype/imp_heraldry_kit_atlas.webp'],['imp_ruins_kit','@asset:art/atlases/prototype/imp_ruins_kit_atlas.webp'],['imp_parallax_kit','@asset:art/atlases/prototype/imp_parallax_kit_atlas.webp'],['imp_fx_kit','@asset:art/atlases/prototype/imp_fx_kit_atlas.webp'],['imp_icons_kit','@asset:art/atlases/prototype/imp_icons_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+const HANIM={};for(const J of HIMPK){Object.assign(HENV.frames,J.frames||{});Object.assign(HANIM,J.anims||{})}
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -3552,8 +3563,8 @@ function ambReset(){const A=room&&room.ambient;AMB={rk,fx:null};if(!A)return;let
   const spec={...A,emitters:(A.emitters||[]).map(e=>({...e,...(e.area?{area_px:{x:jx(e.area.x),y:FT+jz(e.area.y)-jx(e.area.h),w:jx(e.area.w),h:jx(e.area.h)}}:{}),...(e.if?{cond:()=>cond(e.if)}:{})}))};
   AMB.fx=AmbientFX.create(spec,AMBP.presets||{},A.seed??seed,AMB_Q)}
 function updAmbient(dt){if(!room||!room.ambient)return;if(AMB.rk!==rk)ambReset();if(AMB.fx)AMB.fx.update(dt,ambView())}
-function ambSprite(n,x,y,s,rot,a,flip){const f=HF(n);if(!f)return false;const r=f.res||1,w=f.w*s,h=f.h*s;
-  ctx.save();ctx.translate(x,y);ctx.rotate(rot);if(flip)ctx.scale(-1,1);ctx.globalAlpha=a;ctx.imageSmoothingEnabled=true;
+function ambSprite(n,x,y,s,rot,a,flip,anchor){const f=HF(n);if(!f)return false;const r=f.res||1,w=f.w*s,h=f.h*s;
+  ctx.save();ctx.translate(x,anchor==='bottom'?y-(Array.isArray(f.pivot)?f.pivot[1]*s-h/2:h/2):y);ctx.rotate(rot);if(flip)ctx.scale(-1,1);ctx.globalAlpha=a;ctx.imageSmoothingEnabled=true;
   ctx.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,-w/2,-h/2,w,h);ctx.restore();return true}
 function drawAmbient(){if(!room||!room.ambient||!ENVOK())return;if(AMB.rk!==rk)ambReset();if(AMB.fx)AMB.fx.draw(ctx,ambSprite)}
 function motionReset(){const M=room&&room.motion;MOT={rk,speed:M?M.speed:0,tw:null,travel:0,ph:M?M.layers.map(L=>L.ph0):[],py:M?M.layers.map(()=>0):[]}}
@@ -3805,12 +3816,22 @@ function propSprite(P){if(P.anims&&P.animName){const f=propAnimFrame(P);if(f)ret
 function propBase(P,Rb){const R=Rb||room;if(P.top){const B=R.props.find(q=>q.id===P.top.of),bf=B&&HF(Rb?B.env:propSprite(B)); // at build time (Rb given): base spriteif(!B||!bf)return{x:P.cx,y:sy(P.zf,0)};
     return{x:B.cx+P.top.dx,y:sy(B.zf,0)-bf.h+P.top.inset}}
   return{x:P.cx,y:P.layer==='wall'?P.wy:sy(P.zf,0)}}
-function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;const b=propBase(P);
+function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;let b=propBase(P);
+  // frames with a numeric pivot [x, y] (logical px from the frame top-left: Imperial FX emitters/mounts) put that point on
+  // the prop's base instead of the bottom centre; string pivots (wilderness placement notes) are guidance only.
+  if(Array.isArray(f.pivot))b={x:b.x-f.pivot[0]+f.w/2,y:b.y-f.pivot[1]+f.h};
   if(P.rot||P.alpha!=null&&P.alpha<1){ctx.save();ctx.globalAlpha=P.alpha??1;if(P.blend)ctx.globalCompositeOperation=P.blend;
     if(P.pivotTop){ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),0)}
     else{ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2))}ctx.restore();return}
   if(P.blend){ctx.save();ctx.globalCompositeOperation=P.blend;hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h);ctx.restore();return}
+  if(P.haze){ctx.drawImage(hazedFrame(n,f,P.haze),Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h,f.w,f.h);return}
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h)}
+// prop "haze": {"color", "amount"} (Imperial EDK 2026-12-12): atmospheric depth for distant decor (ENC-17 clusters):
+// the frame tinted toward the air colour, built once per frame + haze at atlas resolution and cached.
+const HAZEC={};
+function hazedFrame(n,f,H){const key=n+'|'+H.color+'|'+H.amount;let c=HAZEC[key];if(c)return c;const r=f.res||1,w=Math.max(1,Math.round(f.w*r)),h=Math.max(1,Math.round(f.h*r));
+  c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(ENVIMG()[f.im||0],f.x,f.y,w,h,0,0,w,h);
+  g.globalCompositeOperation='source-atop';g.globalAlpha=Math.max(0,Math.min(1,H.amount??.35));g.fillStyle=H.color||'#b9c2cc';g.fillRect(0,0,w,h);return HAZEC[key]=c}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
 function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
   ctx.save();ctx.translate(P.cx,P.wy-(P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(P.wy-(P.elev||0)));
@@ -3824,7 +3845,7 @@ function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
     ctx.drawImage(board.image,index%board.columns*w,Math.floor(index/board.columns)*h,w,h,
       P.cx-dw/2,sy(P.zf,P.elev||0)-dh,dw,dh);return
   }
-  const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev)){if(ENVOK())drawKitProp(P);return}
+  const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev||P.anims||P.haze)){if(ENVOK())drawKitProp(P);return}
   if(P.label==='necklace'&&!P.env){const at=utilityPropPoint(P),y=sy(at.z,8);ctx.save();ctx.strokeStyle='#d6b76b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(at.x,y,11,5,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a75b76';ctx.fillRect(at.x-3,y+2,6,6);ctx.restore();return} // practice-room placeholder
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
@@ -3849,6 +3870,7 @@ LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),g
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
+if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
@@ -3863,7 +3885,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest'};
+const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -3938,7 +3960,8 @@ const zr=()=>room.zr||[10,D-6];
 
 // ---------- collision ----------
 const FW=10,FD=6;
-const solids=()=>room.blocks.filter(b=>b.k!=='gate'||!S.shutter);
+// collider "if" (Imperial EDK 2026-12-12): a collider with a condition blocks only while it holds (gate states)
+const solids=()=>room.blocks.filter(b=>(b.k!=='gate'||!S.shutter)&&(!b.cond||cond(b.cond)));
 const ov=(x,z,b)=>x-FW<b.x+b.w&&x+FW>b.x&&z-FD<b.z+b.d&&z+FD>b.z;
 function topUnder(x,z){let g=0;for(const b of solids())if(ov(x,z,b))g=Math.max(g,b.h);return g}
 function groundAt(x,z,ref){let g=0;for(const b of solids())if(!b.passPlayer&&ov(x,z,b)&&ref>=b.h-5)g=Math.max(g,b.h);
@@ -5919,6 +5942,7 @@ function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
+document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);

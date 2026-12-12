@@ -1,0 +1,29 @@
+# Integration guidance
+
+## Registry and reuse
+Inspect the current repository and Wilderness EDK first; older supplied spec is guidance, not proof of current APIs. Use stable `edk02_encXXx_*` IDs or map them to current naming conventions. Avoid duplicate registry entries, texture copies and prop definitions when EDK-01 already includes equivalents. Keep shared Imperial props globally reusable by camp, village, town, tavern, workshop, market, military and medical scenes. The `tags` inventory fields are suggested reuse labels. Don't overwrite existing art or delete raw files without explicit repository policy. No runtime changes or tests were made in this handoff.
+
+## Layering and interactions
+- World origin/positions use existing room coordinate convention: x horizontal, y depth, z height; positions at feet. Ground contact sort, not sprite top. Long buildings may need segmented occluders. Overhead roof/canvas and wall-hanging elements should be on appropriate layers.
+- ENC-02A open tent variants visually correspond to ENC-01A items 1,2,3,5 and ENC-01B items 2,6 (02A reading order: 01A1, 01A2, 01A3, 01B2, 01A5, 01B6). Align by structural landmarks; art is not pixel-identical. Use open doors as actual passages, closed as blocking; separate cutaway geometry or scene transitions as needed. Interior cutaways are single images; foreground masks are not pre-supplied.
+- ENC-08B horizontal beds: map head/hip/foot positions on mattress; preserve head-right pillow orientation, align lying sprite at same scale as standing, choose layer order back mattress → character → foreground blanket/bed edge (derive mask only when needed). Test with actual prone character frames. Stretcher needs carry sockets or ground placement. No prone character frames included. ENC-12 benches and chairs similarly need sitting pelvis/feet anchors, table surfaces need support sockets and optional foreground edge masks. Keep interaction sockets out of solid collision.
+- ENC-09 modular defenses: align matching family wall heights and straight endpoints on a shared ground grid. Build left/right and front/back connection sockets based on actual cutouts, not the assumed dimensions. Test straight chains, inner/outer corners, gate/wall joins, gate closed/open swap, and corner depth sorting. Mirror only when heraldry/lighting allows; art is not a perfectly seamless tile set. Endcap-only sprites were not supplied; derive from existing posts/pillars if suitable or flag as a gap. Gates must not block empty passage when open.
+- ENC-17A/B: use each cluster as an independent midground or far decor composition, non-interactive, no collision. Vary distance, x offset and atmosphere; do not assume seamless horizontal tiling. Use wilderness background behind them. For interactive areas assemble individually from ENC-01–16.
+
+## Items and narrative props
+- ENC-05B: propose bread, porridge, hardtack and smoked fish as food/consumable or merchant-stock candidates; composite food boards/baskets/crates may remain world decor or bundle items. Existing food items should reuse art rather than duplicate definitions. Derive separate icon from clean isolated food only when appropriate; don't register every decorative cluster as a consumable.
+- ENC-06B: proposed beverage identities include cheap ale, mead, wine, clear spirits, stoneware ale jug and fine spirits. Use as Alex's temporary sanity-management item art where design permits; this is a fictional coping mechanic, not lasting recovery. Do not invent effects, prices, potency, intoxication, cooldown or consumption stats; use existing item/sanity system and have designer approve changes. Empty-looking vessels are props unless explicitly given contents. Keep inventory icons separate from tiny world scale.
+- ENC-08C healing items and ENC-03B belongings are inventory candidates; no stats or quest behavior specified. Review any real-world red-cross medical emblems (08C satchel and 17B infirmary) and replace with a clearly fictional medical motif if needed for release. Chain motifs and eagle heraldry reflect the approved artwork; do not infer additional canon from the decoration.
+
+## Suggested validation scenes
+1. Evan's second camp near Ostet: patched small tents, horizontal beds, low supplies, cooking fire, communal shelter, laundry, keepsakes, small shrine; reuse natural terrain from EDK-01. Show scarcity and community; don't make all tents identical.
+2. Sophetia refugee route: covered wagon, treatment cots, supplies, communal kitchen, salvaged shelters and dispersed midground families' camp modules. No Beyond effects in this kit.
+3. Imperial organized garrison: uniform tents, command table, palisade gate, ward fixtures, training equipment and banners. Test open gate traversal and modular seams.
+4. Imperial town/tavern: scaled furniture, countertop food, shelves, lighting, tools, wagons; verify tiny item icons and sitting/lying layering.
+5. Abandoned roadside camp: collapsed shelter, ruined tents, scattered belongings and extinguished hearth. No active flame unless specifically placed.
+
+## Acceptance checks
+- Every supplied board and manifest accounted for, no accidental duplicate drafts; hashes match. Inspect alpha at native size and in atlas on light/dark surfaces.
+- Compare adult character against each object family; avoid source-cell size as world scale. Verify relative scale of cups, barrels, cots, tents and buildings.
+- Check gate and tent variants, modular seams, player routing, collision and y-depth sort. Preview animations at runtime with independently randomized phases and no frame jitter.
+- Report gaps (e.g. true modular endcaps, exact foreground layers, seamless parallax, clipped/rough FX) explicitly. Keep repo modifications scoped and provide changed paths and test results to user. Do not mark levels finished from prop coverage alone.

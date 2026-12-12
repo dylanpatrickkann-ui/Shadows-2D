@@ -22,6 +22,7 @@ const AmbientFX=(()=>{
         o.y=P.kind==='fall'?view.y0-10-R()*30:ya+R()*(yb-ya);
         o.life=o.max=P.life[0]+R()*(P.life[1]-P.life[0]);o.vx=(R()-.5)*2*(P.drift||4);o.vy=(P.fall||0)*(.75+R()*.5);
         o.rot=R()*6.283;o.vr=(R()-.5)*2*(P.spin||0);o.ph=R()*6.283;o.f=P.sprites&&P.sprites.length?P.sprites[Math.floor(R()*P.sprites.length)]:null;
+        if(P.kind==='plume'){o.rot=0;o.vr=0;o.vy=-(P.rise||10)*(.8+R()*.4);o.f=null}   // plume: point emitter, frame sequence over the particle's life
         o.s=(P.size?P.size[0]+R()*(P.size[1]-P.size[0]):1);o.flip=R()<.5;E.live++;S.stats.spawned++}}
     function update(dt,view){S.t+=dt;if(!q)return;
       if(spec&&spec.wind&&spec.wind.gust_every){S.gustT-=dt;if(S.gustT<=0){S.gust=1;S.gustT=spec.wind.gust_every[0]+R()*(spec.wind.gust_every[1]-spec.wind.gust_every[0])}}
@@ -36,17 +37,20 @@ const AmbientFX=(()=>{
           const off=o.x<view.x0-60||o.x>view.x1+60||o.y>view.y1+40;
           if(o.life<=0||off){o.on=false;E.live--;if(off)S.stats.culled++;continue}
           if(o.k==='fall'){o.x+=(o.vx+wind*(P.wind_k??1)+Math.sin(S.t*1.7+o.ph)*(P.sway||6))*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt}
+          else if(o.k==='plume'){const age=1-o.life/o.max;o.x+=(o.vx*age+wind*(P.wind_k??.8)*age)*dt;o.y+=o.vy*dt*(1-.5*age)}
           else if(o.k==='drift'){o.x+=(o.vx+wind*(P.wind_k??.6))*dt;o.y+=(o.vy+Math.sin(S.t*.9+o.ph)*(P.bob||3))*dt;o.rot+=o.vr*dt}
           else if(o.k==='wander'){o.ph+=dt*(.6+.4*Math.sin(o.max+S.t*.3));o.x+=Math.cos(o.ph*1.3+o.max)*(P.speed||8)*dt+wind*.15*dt;o.y+=Math.sin(o.ph)*(P.speed||8)*.6*dt;
             if(o.life<1.2&&o.life>0)o.life=Math.max(o.life,0)}}}
       S.stats.live=em.reduce((n,E)=>n+E.live,0)}
-    // draw(ctx, sprite(f, x, y, size, rot, alpha, flip) -> bool)
+    // draw(ctx, sprite(f, x, y, size, rot, alpha, flip, anchor) -> bool); anchor 'bottom' = (x, y) is the frame's bottom centre
     function draw(ctx,sprite){if(!q)return;const sa=ctx.globalAlpha;
       for(const E of em){const P=E.P;for(const o of E.pool){if(!o.on)continue;
         const fadeIn=Math.min(1,(o.max-o.life)/.6),fadeOut=Math.min(1,o.life/(P.fade_out||1));let a=(P.alpha??1)*fadeIn*fadeOut;
         if(P.pulse)a*=.35+.65*Math.max(0,Math.sin(S.t*P.pulse+o.ph));
         if(a<=.01)continue;
         if(P.glow){const g=glow(P.glow,P.glow_r||6);ctx.globalAlpha=a;ctx.globalCompositeOperation='lighter';ctx.drawImage(g,o.x-g.width/2,o.y-g.height/2);ctx.globalCompositeOperation='source-over'}
+        if(o.k==='plume'&&P.seq){const i=Math.min(P.seq.length-1,Math.floor((1-o.life/o.max)*P.seq.length));
+          if(P.blend)ctx.globalCompositeOperation=P.blend;const ok=sprite(P.seq[i],o.x,o.y,o.s,0,a,o.flip,'bottom');if(P.blend)ctx.globalCompositeOperation='source-over';if(ok)continue}
         if(o.f&&sprite(o.f,o.x,o.y,o.s,o.rot,a,o.flip))continue;
         if(P.dot){ctx.globalAlpha=a;ctx.fillStyle=P.dot;const r=o.s;ctx.fillRect(o.x-r/2,o.y-r/2,r,r)}}}
       ctx.globalAlpha=sa}

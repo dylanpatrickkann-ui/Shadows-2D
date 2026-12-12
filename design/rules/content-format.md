@@ -95,6 +95,16 @@ Kits `wld_*_kit` (im 25–36; record `design/levels/wilderness_edk/INTEGRATION.m
 cosmetic emitters (falling leaves, pollen, seeds, fireflies); rules and preset keys in `design/rules/ambient-effects.md`,
 numbers in `engine/shared/ambient_presets.json`. Never collides, never saved, resets on room entry.
 
+## Imperial EDK library (2026-12-12; all optional, absent = old behaviour)
+Kits `imp_*_kit` (im 37–52; record and placement fields `design/levels/imperial_edk/INTEGRATION.md`, discovery index
+`design/levels/imperial_edk/asset_index.json`). Kit `anchors`/`sockets`/`collision` are logical px guidance; rooms still
+author `solid`/`footprint`/`colliders`. Props: `"anim"` may name a shared kit animation (`imp_fx_*`, no `"anims"` block
+needed; `"sprite"` = its first frame); `"anim_phase": "random"` = stable per-instance phase offset; `"haze": {"color",
+"amount"}` tints distant decor (atmospheric depth). Kit frames with a numeric `pivot` [x, y] are drawn with that point on
+the prop's base (flame emitters, flag mounts). Colliders: `"if": condition` (present only while true; gate states).
+Ambient emitters: kind `plume` presets `imp_smoke`, `imp_steam`, `imp_embers` with a small `area` on the fixture's `fx_*`
+anchor (`design/rules/ambient-effects.md`).
+
 ## Animated background layers (optional; Level 5 systems, 2026-11-29)
 Rules and reasoning: `design/rules/animated-backgrounds-and-perception.md` §A. Schemas `shadows2d.room_background_motion/1`,
 `shadows2d.background_layer_motion/1`, `shadows2d.placeholder/1`. Kit rooms only (`"style": {"d": "kit"}`); absent = unchanged.

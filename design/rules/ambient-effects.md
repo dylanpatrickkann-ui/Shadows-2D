@@ -60,3 +60,11 @@ of a procedural dot), `glow` (CSS colour of a procedural radial glow, additive) 
 - Emitters are not a gameplay signal: no damage, status or detection is inferred from them.
 - Interaction effects for water (splashes, ripples) belong to WREP (`design/levels/wilderness_edk/WREP_PLAN.md`) and
   will be event-driven and pooled the same way.
+
+## Plumes (Imperial EDK, 2026-12-12)
+Kind `plume`: a point emitter (room emitter `area` a few px wide on a fixture's `fx_smoke`/`fx_steam`/`fx_embers` anchor)
+whose particles each play a frame sequence `seq` once over their life (ENC-18C growth frames), rising (`rise`, logical
+px/s) and drifting with the wind as they age, fading in over 0.6 s and out over `fade_out`. Lifetimes overlap, so the
+column is continuous and never visibly resets. Optional `blend` (`lighter` for embers). Drawn bottom-anchored on the
+frame's pivot. Presets: `imp_smoke`, `imp_steam`, `imp_embers` (numbers in `ambient_presets.json`; tune on target
+hardware). Presentation only, like every ambient emitter.
