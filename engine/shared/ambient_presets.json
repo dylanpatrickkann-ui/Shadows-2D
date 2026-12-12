@@ -15,6 +15,9 @@
               "sprites": ["wld_fx_fluff_00", "wld_fx_fluff_01", "wld_fx_fluff_02", "wld_fx_fluff_03", "wld_fx_fluff_04", "wld_fx_fluff_05", "wld_fx_fluff_06",
                           "wld_fx_seed_00", "wld_fx_seed_02"]},
     "fireflies": {"kind": "wander", "cap": 12, "life": [6, 12], "speed": 7, "pulse": 2.4, "alpha": 0.95,
-                  "glow": "rgba(255,226,120,.95)", "glow_r": 5, "dot": "rgba(255,246,190,1)", "size": [1, 1.4]}
+                  "glow": "rgba(255,226,120,.95)", "glow_r": 5, "dot": "rgba(255,246,190,1)", "size": [1, 1.4]},
+    "imp_smoke": {"kind": "plume", "rate": 1.1, "cap": 6, "life": [2.6, 3.6], "rise": 7, "drift": 3, "wind_k": 0.8, "size": [0.85, 1.1], "alpha": 0.5, "fade_out": 1.2, "seq": ["imp_fx_smoke_00", "imp_fx_smoke_01", "imp_fx_smoke_02", "imp_fx_smoke_03", "imp_fx_smoke_04", "imp_fx_smoke_05"], "notes": "Imperial EDK ENC-18C campfire smoke: one-shot growth frames per puff, overlapping lifetimes (no loop reset). Area = the hearth's smoke point."},
+    "imp_steam": {"kind": "plume", "rate": 1.4, "cap": 5, "life": [1.6, 2.3], "rise": 6, "drift": 2, "wind_k": 0.6, "size": [0.8, 1.05], "alpha": 0.45, "fade_out": 0.9, "seq": ["imp_fx_steam_00", "imp_fx_steam_01", "imp_fx_steam_02", "imp_fx_steam_03", "imp_fx_steam_04", "imp_fx_steam_05"], "notes": "Imperial EDK ENC-18C cooking steam over pots and cauldrons."},
+    "imp_embers": {"kind": "plume", "rate": 1.3, "cap": 5, "life": [1.1, 1.7], "rise": 9, "drift": 4, "wind_k": 1, "size": [0.8, 1.1], "alpha": 0.9, "fade_out": 0.6, "blend": "lighter", "seq": ["imp_fx_embers_00", "imp_fx_embers_01", "imp_fx_embers_02", "imp_fx_embers_03", "imp_fx_embers_04", "imp_fx_embers_05"], "notes": "Imperial EDK ENC-18C drifting embers (additive) above large fires and braziers."}
   }
 }

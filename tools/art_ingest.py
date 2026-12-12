@@ -216,7 +216,7 @@ def board_manifest(M, src_dir_rel, hashes):
         if f["kind"] == "plate":
             continue
         S = {"path": f"{src_dir_rel}/{Path(f['path']).name}", "sha256": hashes[f["path"]], "matte": f.get("matte") or ("alpha" if f["_info"]["mode"] in ("RGBA", "LA", "P") else "backdrop")}
-        for k in ("ramp", "grid", "dark", "steam", "checker", "dil", "row_h", "holes", "despill_edge"):
+        for k in ("ramp", "grid", "dark", "steam", "checker", "dil", "row_h", "holes", "despill_edge", "despeckle"):
             if k in f:
                 S[k] = f[k]
         sources[file_key(f)] = S

@@ -1,0 +1,3877 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_imperial",
+ "title": "Test: Imperial kit",
+ "order": "test",
+ "summary": "Imperial EDK v1 (EDK-02) validation: scale against Evan, modular tents and palisade, gate states, furniture anchors, fixture flames with random phases, smoke/steam/ember plumes, far camp clusters, a tavern interior and an abandoned camp.",
+ "goal": "Walk the six Imperial validation rooms.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "imp_scale",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "board",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "imp_scale",
+   "name": "Imperial test: scale validation",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 290
+    },
+    "from_camp": {
+     "x": 1460,
+     "y": 290
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "scale_s_store_barrel_closed",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 122.02,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 115.13,
+      "y": 255.97,
+      "w": 13.78,
+      "h": 6.03
+     },
+     "height": 26.82
+    },
+    {
+     "id": "scale_s_store_crate_closed",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 163.6,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 156.18,
+      "y": 255.51,
+      "w": 14.84,
+      "h": 6.49
+     },
+     "height": 23.18
+    },
+    {
+     "id": "scale_s_furn_round_stool",
+     "sprite": "imp_furn_round_stool",
+     "pos": {
+      "x": 201.03,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 196.8,
+      "y": 258,
+      "w": 8.47,
+      "h": 4
+     },
+     "height": 14.09
+    },
+    {
+     "id": "scale_s_furn_wooden_chair",
+     "sprite": "imp_furn_wooden_chair",
+     "pos": {
+      "x": 234.03,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 228.95,
+      "y": 257.36,
+      "w": 10.17,
+      "h": 4.64
+     },
+     "height": 26.47
+    },
+    {
+     "id": "scale_s_furn_rustic_table",
+     "sprite": "imp_furn_rustic_table",
+     "pos": {
+      "x": 284.42,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 267.46,
+      "y": 254.58,
+      "w": 33.91,
+      "h": 7.42
+     },
+     "height": 24.32
+    },
+    {
+     "id": "scale_s_light_torch_post",
+     "sprite": "imp_light_torch_post",
+     "pos": {
+      "x": 339.12,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 337.76,
+      "y": 258,
+      "w": 2.73,
+      "h": 4
+     },
+     "height": 51.66
+    },
+    {
+     "id": "scale_s_tent_small_wedge",
+     "sprite": "imp_tent_small_wedge",
+     "pos": {
+      "x": 408.61,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 387.41,
+      "y": 243.45,
+      "w": 42.39,
+      "h": 18.55
+     },
+     "height": 52.98
+    },
+    {
+     "id": "scale_s_tent_family_wall",
+     "sprite": "imp_tent_family_wall",
+     "pos": {
+      "x": 529.16,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 486.77,
+      "y": 229.55,
+      "w": 84.78,
+      "h": 32.45
+     },
+     "height": 60
+    },
+    {
+     "id": "scale_s_tent_round_pavilion",
+     "sprite": "imp_tent_round_pavilion",
+     "pos": {
+      "x": 676.47,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 634.09,
+      "y": 224.91,
+      "w": 84.78,
+      "h": 37.09
+     },
+     "height": 60
+    },
+    {
+     "id": "scale_s_vehicle_covered_refugee_wagon",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 796.53,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 759.44,
+      "y": 245.31,
+      "w": 74.18,
+      "h": 16.69
+     },
+     "height": 60
+    },
+    {
+     "id": "scale_s_fort_palisade_straight",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 891.39,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 859.59,
+      "y": 258,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "scale_s_fort_watchtower",
+     "sprite": "imp_fort_watchtower",
+     "pos": {
+      "x": 987.3,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 962.46,
+      "y": 242.13,
+      "w": 49.68,
+      "h": 19.87
+     },
+     "height": 60
+    },
+    {
+     "id": "scale_top_drink_ceramic_cup",
+     "sprite": "imp_drink_ceramic_cup",
+     "pos": {
+      "x": 272.42,
+      "y": 262
+     },
+     "solid": false,
+     "on_top": {
+      "of": "scale_s_furn_rustic_table",
+      "x": -12,
+      "inset": 6
+     },
+     "notes": "tabletop socket test (on_top)"
+    },
+    {
+     "id": "scale_top_drink_wine_bottle",
+     "sprite": "imp_drink_wine_bottle",
+     "pos": {
+      "x": 280.42,
+      "y": 262
+     },
+     "solid": false,
+     "on_top": {
+      "of": "scale_s_furn_rustic_table",
+      "x": -4,
+      "inset": 6
+     },
+     "notes": "tabletop socket test (on_top)"
+    },
+    {
+     "id": "scale_top_food_bread_loaf",
+     "sprite": "imp_food_bread_loaf",
+     "pos": {
+      "x": 290.42,
+      "y": 262
+     },
+     "solid": false,
+     "on_top": {
+      "of": "scale_s_furn_rustic_table",
+      "x": 6,
+      "inset": 6
+     },
+     "notes": "tabletop socket test (on_top)"
+    },
+    {
+     "id": "scale_top_light_chamberstick",
+     "sprite": "imp_light_chamberstick",
+     "pos": {
+      "x": 300.42,
+      "y": 262
+     },
+     "solid": false,
+     "on_top": {
+      "of": "scale_s_furn_rustic_table",
+      "x": 16,
+      "inset": 6
+     },
+     "notes": "tabletop socket test (on_top)"
+    },
+    {
+     "id": "scale_torch_flame",
+     "sprite": "imp_fx_torch_flame_00",
+     "anim": "imp_fx_torch_flame",
+     "anim_phase": "random",
+     "pos": {
+      "x": 339.28,
+      "y": 262.6
+     },
+     "elev": 45.46,
+     "solid": false,
+     "notes": "imp_fx_torch_flame on imp_light_torch_post anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "scale_f_furn_long_bench",
+     "sprite": "imp_furn_long_bench",
+     "pos": {
+      "x": 120,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 98.81,
+      "y": 314,
+      "w": 42.39,
+      "h": 4
+     },
+     "height": 13.98
+    },
+    {
+     "id": "scale_f_furn_slatted_bench",
+     "sprite": "imp_furn_slatted_bench",
+     "pos": {
+      "x": 230,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 211.98,
+      "y": 312.9,
+      "w": 36.03,
+      "h": 5.1
+     },
+     "height": 29.77
+    },
+    {
+     "id": "scale_f_bed_folding_cot",
+     "sprite": "imp_bed_folding_cot",
+     "pos": {
+      "x": 360,
+      "y": 318
+     },
+     "solid": false
+    },
+    {
+     "id": "scale_f_med_imperial_cot",
+     "sprite": "imp_med_imperial_cot",
+     "pos": {
+      "x": 480,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 458.81,
+      "y": 310.58,
+      "w": 42.39,
+      "h": 7.42
+     },
+     "height": 25.11
+    },
+    {
+     "id": "scale_f_med_treatment_table",
+     "sprite": "imp_med_treatment_table",
+     "pos": {
+      "x": 600,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 578.81,
+      "y": 311.05,
+      "w": 42.39,
+      "h": 6.95
+     },
+     "height": 34.32
+    },
+    {
+     "id": "scale_f_med_stretcher",
+     "sprite": "imp_med_stretcher",
+     "pos": {
+      "x": 720,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 696.69,
+      "y": 311.97,
+      "w": 46.63,
+      "h": 6.03
+     },
+     "height": 14.66
+    },
+    {
+     "id": "scale_f_bed_sleeping_mat",
+     "sprite": "imp_bed_sleeping_mat",
+     "pos": {
+      "x": 830,
+      "y": 318
+     },
+     "solid": false
+    },
+    {
+     "id": "scale_fire_ring",
+     "sprite": "imp_hearth_military_fire_ring",
+     "pos": {
+      "x": 1000,
+      "y": 314
+     },
+     "solid": true,
+     "footprint": {
+      "x": 985.16,
+      "y": 301.02,
+      "w": 29.67,
+      "h": 12.98
+     },
+     "height": 26.47
+    },
+    {
+     "id": "scale_fire_flame",
+     "sprite": "imp_fx_campfire_large_00",
+     "anim": "imp_fx_campfire_large",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.02,
+      "y": 314.6
+     },
+     "elev": 12.7,
+     "solid": false,
+     "notes": "imp_fx_campfire_large on imp_hearth_military_fire_ring anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "scale_brazier",
+     "sprite": "imp_light_standing_brazier",
+     "pos": {
+      "x": 1120,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1112.05,
+      "y": 305.05,
+      "w": 15.89,
+      "h": 6.95
+     },
+     "height": 35.45
+    },
+    {
+     "id": "scale_brazier_flame",
+     "sprite": "imp_fx_brazier_flame_00",
+     "anim": "imp_fx_brazier_flame",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1119.87,
+      "y": 312.6
+     },
+     "elev": 30.49,
+     "solid": false,
+     "notes": "imp_fx_brazier_flame on imp_light_standing_brazier anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "scale_cauldron",
+     "sprite": "imp_hearth_cauldron_hearth",
+     "pos": {
+      "x": 1260,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1240.93,
+      "y": 304.09,
+      "w": 38.15,
+      "h": 13.91
+     },
+     "height": 53.65
+    },
+    {
+     "id": "scale_cauldron_fire",
+     "sprite": "imp_fx_campfire_small_00",
+     "anim": "imp_fx_campfire_small",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1260.13,
+      "y": 318.6
+     },
+     "elev": 9.65,
+     "solid": false,
+     "notes": "imp_fx_campfire_small on imp_hearth_cauldron_hearth anchor fx_fire (separate component; light is a room source)"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_ostet_camp",
+     "kind": "edge",
+     "area": {
+      "x": 1490,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_ostet_camp",
+     "to_spawn": "from_scale"
+    }
+   ],
+   "notes": "Scale validation: Evan (68 px) against cup 0.12 m ... watchtower 5 m; 1 m = 38.86 logical px. Seat/bed anchors are checked with the real seated/prone frames in design/levels/imperial_edk/scale_check.jpg.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 6
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 998.02,
+       "y": 292.82,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_embers",
+      "area": {
+       "x": 998.02,
+       "y": 295.48,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 1258.13,
+       "y": 286.88,
+       "w": 4,
+       "h": 2
+      }
+     }
+    ]
+   },
+   "lighting": {
+    "ambient": "#d9d3c8",
+    "sources": [
+     {
+      "id": "l_fire",
+      "prop": "scale_fire_ring",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 12.7
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_brazier",
+      "prop": "scale_brazier",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 30.49
+      },
+      "radius": 50,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_torch",
+      "prop": "scale_s_light_torch_post",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 45.46
+      },
+      "radius": 40,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_cauldron",
+      "prop": "scale_cauldron",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 9.65
+      },
+      "radius": 40,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "imp_ostet_camp",
+   "name": "Imperial test: Evan's second camp near Ostet",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 1700,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_scale": {
+     "x": 40,
+     "y": 300
+    },
+    "from_road": {
+     "x": 1660,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "ostet_camp_tent_a",
+     "sprite": "imp_tent_patched_ridge",
+     "pos": {
+      "x": 170,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 141.39,
+      "y": 194.18,
+      "w": 57.22,
+      "h": 27.82
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_tent_b",
+     "sprite": "imp_tent_emergency_wedge",
+     "pos": {
+      "x": 330,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 310.93,
+      "y": 195.45,
+      "w": 38.15,
+      "h": 18.55
+     },
+     "height": 45.04
+    },
+    {
+     "id": "ostet_camp_tent_c",
+     "sprite": "imp_tent_salvaged_family",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 482.91,
+      "y": 198.18,
+      "w": 74.18,
+      "h": 27.82
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_tent_d",
+     "sprite": "imp_tent_refugee_bell",
+     "pos": {
+      "x": 780,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 742.91,
+      "y": 187.55,
+      "w": 74.18,
+      "h": 32.45
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_tent_e",
+     "sprite": "imp_tent_patched_dome",
+     "pos": {
+      "x": 1040,
+      "y": 230
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1008.21,
+      "y": 202.18,
+      "w": 63.58,
+      "h": 27.82
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_tent_f",
+     "sprite": "imp_tent_small_wedge_open",
+     "pos": {
+      "x": 1230,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1208.81,
+      "y": 197.45,
+      "w": 42.39,
+      "h": 18.55
+     },
+     "height": 52.98
+    },
+    {
+     "id": "ostet_camp_pavilion",
+     "sprite": "imp_tent_asymmetric_communal",
+     "pos": {
+      "x": 1480,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1416.42,
+      "y": 188.91,
+      "w": 127.16,
+      "h": 37.09
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_cook_rig",
+     "sprite": "imp_kitchen_communal_cauldron_rig",
+     "pos": {
+      "x": 640,
+      "y": 282
+     },
+     "solid": true,
+     "footprint": {
+      "x": 608.21,
+      "y": 268.09,
+      "w": 63.58,
+      "h": 13.91
+     },
+     "height": 54.97
+    },
+    {
+     "id": "ostet_camp_stump",
+     "sprite": "imp_dom_chopping_stump",
+     "pos": {
+      "x": 560,
+      "y": 296
+     },
+     "solid": true,
+     "footprint": {
+      "x": 551.52,
+      "y": 289.51,
+      "w": 16.96,
+      "h": 6.49
+     },
+     "height": 27.16
+    },
+    {
+     "id": "ostet_camp_firewood",
+     "sprite": "imp_dom_covered_firewood_rack",
+     "pos": {
+      "x": 450,
+      "y": 260
+     },
+     "solid": true,
+     "footprint": {
+      "x": 430.93,
+      "y": 253.05,
+      "w": 38.15,
+      "h": 6.95
+     },
+     "height": 44.71
+    },
+    {
+     "id": "ostet_camp_bench_a",
+     "sprite": "imp_furn_long_bench",
+     "pos": {
+      "x": 700,
+      "y": 320
+     },
+     "solid": true,
+     "footprint": {
+      "x": 678.81,
+      "y": 316,
+      "w": 42.39,
+      "h": 4
+     },
+     "height": 13.98
+    },
+    {
+     "id": "ostet_camp_pots",
+     "sprite": "imp_cook_iron_cauldron",
+     "pos": {
+      "x": 600,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 594.17,
+      "y": 306.9,
+      "w": 11.66,
+      "h": 5.1
+     },
+     "height": 20.91
+    },
+    {
+     "id": "ostet_camp_bowls",
+     "sprite": "imp_cook_wooden_bowls_spoons",
+     "pos": {
+      "x": 720,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_sack",
+     "sprite": "imp_food_grain_sack_open",
+     "pos": {
+      "x": 760,
+      "y": 286
+     },
+     "solid": true,
+     "footprint": {
+      "x": 754.7,
+      "y": 281.83,
+      "w": 10.6,
+      "h": 4.17
+     },
+     "height": 17.5
+    },
+    {
+     "id": "ostet_camp_veg",
+     "sprite": "imp_food_root_vegetable_basket",
+     "pos": {
+      "x": 790,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_laundry",
+     "sprite": "imp_dom_clothesline_garments",
+     "pos": {
+      "x": 920,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 917.62,
+      "y": 258,
+      "w": 4.77,
+      "h": 4
+     },
+     "height": 56.3
+    },
+    {
+     "id": "ostet_camp_linens",
+     "sprite": "imp_dom_clothesline_linens",
+     "pos": {
+      "x": 1060,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1057.62,
+      "y": 266,
+      "w": 4.77,
+      "h": 4
+     },
+     "height": 56.3
+    },
+    {
+     "id": "ostet_camp_tub",
+     "sprite": "imp_dom_wash_tub",
+     "pos": {
+      "x": 980,
+      "y": 302
+     },
+     "solid": true,
+     "footprint": {
+      "x": 970.99,
+      "y": 295.51,
+      "w": 18.01,
+      "h": 6.49
+     },
+     "height": 27.16
+    },
+    {
+     "id": "ostet_camp_basket",
+     "sprite": "imp_dom_laundry_basket",
+     "pos": {
+      "x": 1010,
+      "y": 312
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_bucket",
+     "sprite": "imp_dom_water_bucket",
+     "pos": {
+      "x": 950,
+      "y": 316
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_bundle",
+     "sprite": "imp_belong_cloth_bundle",
+     "pos": {
+      "x": 210,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_rucksack",
+     "sprite": "imp_belong_travel_rucksack",
+     "pos": {
+      "x": 250,
+      "y": 268
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_blankets",
+     "sprite": "imp_belong_folded_blankets",
+     "pos": {
+      "x": 360,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_doll",
+     "sprite": "imp_belong_rag_doll",
+     "pos": {
+      "x": 388,
+      "y": 256
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_chest",
+     "sprite": "imp_belong_personal_chest",
+     "pos": {
+      "x": 560,
+      "y": 248
+     },
+     "solid": true,
+     "footprint": {
+      "x": 552.05,
+      "y": 243.83,
+      "w": 15.89,
+      "h": 4.17
+     },
+     "height": 14.88
+    },
+    {
+     "id": "ostet_camp_bedroll",
+     "sprite": "imp_bed_military_bedroll",
+     "pos": {
+      "x": 300,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_shrine",
+     "sprite": "imp_shrine_roadside_chain_shrine",
+     "pos": {
+      "x": 1150,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1138.34,
+      "y": 250.9,
+      "w": 23.31,
+      "h": 5.1
+     },
+     "height": 43.38
+    },
+    {
+     "id": "ostet_camp_offering",
+     "sprite": "imp_shrine_offering_bowl",
+     "pos": {
+      "x": 1182,
+      "y": 266
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_kneeler",
+     "sprite": "imp_shrine_prayer_kneeler",
+     "pos": {
+      "x": 1120,
+      "y": 276
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1113.11,
+      "y": 269.97,
+      "w": 13.78,
+      "h": 6.03
+     },
+     "height": 26.82
+    },
+    {
+     "id": "ostet_camp_cot_1",
+     "sprite": "imp_med_refugee_pallet",
+     "pos": {
+      "x": 1360,
+      "y": 290
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1338.81,
+      "y": 282.12,
+      "w": 42.39,
+      "h": 7.88
+     },
+     "height": 20.45
+    },
+    {
+     "id": "ostet_camp_cot_2",
+     "sprite": "imp_med_plain_cot",
+     "pos": {
+      "x": 1460,
+      "y": 304
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1438.81,
+      "y": 297.05,
+      "w": 42.39,
+      "h": 6.95
+     },
+     "height": 20.47
+    },
+    {
+     "id": "ostet_camp_satchel",
+     "sprite": "imp_med_medical_satchel",
+     "pos": {
+      "x": 1405,
+      "y": 312
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_stool",
+     "sprite": "imp_furn_folding_stool",
+     "pos": {
+      "x": 1530,
+      "y": 314
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1524.7,
+      "y": 309.83,
+      "w": 10.6,
+      "h": 4.17
+     },
+     "height": 15.22
+    },
+    {
+     "id": "ostet_camp_screen",
+     "sprite": "imp_canvas_privacy_screen",
+     "pos": {
+      "x": 1580,
+      "y": 280
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1548.21,
+      "y": 276,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 46.7
+    },
+    {
+     "id": "ostet_camp_hearth",
+     "sprite": "imp_hearth_twig_fire_ring",
+     "pos": {
+      "x": 860,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 847.28,
+      "y": 306.87,
+      "w": 25.43,
+      "h": 11.13
+     },
+     "height": 25.11
+    },
+    {
+     "id": "ostet_camp_hearth_flame",
+     "sprite": "imp_fx_campfire_small_00",
+     "anim": "imp_fx_campfire_small",
+     "anim_phase": "random",
+     "pos": {
+      "x": 860.05,
+      "y": 318.6
+     },
+     "elev": 10.51,
+     "solid": false,
+     "notes": "imp_fx_campfire_small on imp_hearth_twig_fire_ring anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "ostet_camp_rig_fire",
+     "sprite": "imp_fx_campfire_small_00",
+     "anim": "imp_fx_campfire_small",
+     "anim_phase": "random",
+     "pos": {
+      "x": 639.93,
+      "y": 282.6
+     },
+     "elev": 11.0,
+     "solid": false,
+     "notes": "imp_fx_campfire_small on imp_kitchen_communal_cauldron_rig anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "ostet_camp_pole",
+     "sprite": "imp_canvas_ridge_support_pole",
+     "pos": {
+      "x": 1290,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_pole_flag",
+     "sprite": "imp_fx_pennant_00",
+     "anim": "imp_fx_pennant",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1290.0,
+      "y": 300.6
+     },
+     "elev": 63.82,
+     "solid": false,
+     "notes": "imp_fx_pennant on imp_canvas_ridge_support_pole anchor fx_flag (separate component; light is a room source)"
+    },
+    {
+     "id": "ostet_camp_wild_0",
+     "sprite": "wld_shrub_rounded_shrub",
+     "pos": {
+      "x": 60,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_wild_1",
+     "sprite": "wld_grass_tussock_grass",
+     "pos": {
+      "x": 420,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_wild_2",
+     "sprite": "wld_under_fern_clump",
+     "pos": {
+      "x": 1600,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "ostet_camp_wild_3",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 40,
+      "y": 205
+     },
+     "solid": true,
+     "footprint": {
+      "x": 36.59,
+      "y": 198.18,
+      "w": 6.82,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_wild_4",
+     "sprite": "wld_tree_mixed_scots_pine",
+     "pos": {
+      "x": 1660,
+      "y": 200
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1655.23,
+      "y": 193.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "ostet_camp_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 380,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "ostet_camp_cluster_1",
+     "sprite": "imp_cluster_domestic_workyard",
+     "pos": {
+      "x": 900,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "ostet_camp_cluster_2",
+     "sprite": "imp_cluster_communal_kitchen",
+     "pos": {
+      "x": 1400,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_scale",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_scale",
+     "to_spawn": "from_camp"
+    },
+    {
+     "id": "to_imp_refugee_road",
+     "kind": "edge",
+     "area": {
+      "x": 1690,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_refugee_road",
+     "to_spawn": "from_camp"
+    }
+   ],
+   "notes": "Displaced civilians building a temporary community: patched tents of varied size, scarcity, communal cooking, laundry, keepsakes, a small chain shrine and an improvised treatment corner.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 8,
+     "gust_every": [
+      10,
+      16
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 858.05,
+       "y": 300.44,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 637.93,
+       "y": 251.76,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "leaves",
+      "rate": 0.6,
+      "cap": 6
+     }
+    ]
+   },
+   "lighting": {
+    "ambient": "#e6dccd",
+    "sources": [
+     {
+      "id": "l_hearth",
+      "prop": "ostet_camp_hearth",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 10.51
+      },
+      "radius": 60,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_rig",
+      "prop": "ostet_camp_cook_rig",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 10
+      },
+      "radius": 50,
+      "color": "#ffb15c",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "imp_refugee_road",
+   "name": "Imperial test: Sophetia's refugee road",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "size": {
+    "w": 1600,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_camp": {
+     "x": 40,
+     "y": 300
+    },
+    "from_garrison": {
+     "x": 1560,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "refugee_road_wagon_a",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 230,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 192.91,
+      "y": 219.31,
+      "w": 74.18,
+      "h": 16.69
+     },
+     "height": 60
+    },
+    {
+     "id": "refugee_road_wagon_b",
+     "sprite": "imp_vehicle_loaded_handcart",
+     "pos": {
+      "x": 390,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 373.04,
+      "y": 240.73,
+      "w": 33.91,
+      "h": 9.27
+     },
+     "height": 43.75
+    },
+    {
+     "id": "refugee_road_lean_to",
+     "sprite": "imp_shelter_furnished_lean_to",
+     "pos": {
+      "x": 610,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 578.21,
+      "y": 207.45,
+      "w": 63.58,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "refugee_road_wagon_home",
+     "sprite": "imp_shelter_salvaged_wagon_home",
+     "pos": {
+      "x": 880,
+      "y": 224
+     },
+     "solid": true,
+     "footprint": {
+      "x": 837.61,
+      "y": 200.82,
+      "w": 84.78,
+      "h": 23.18
+     },
+     "height": 60
+    },
+    {
+     "id": "refugee_road_treat_tent",
+     "sprite": "imp_med_refugee_treatment_tent",
+     "pos": {
+      "x": 1150,
+      "y": 230
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1118.21,
+      "y": 206.82,
+      "w": 63.58,
+      "h": 23.18
+     },
+     "height": 60
+    },
+    {
+     "id": "refugee_road_cot_a",
+     "sprite": "imp_med_treatment_cot",
+     "pos": {
+      "x": 1100,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1078.81,
+      "y": 292.58,
+      "w": 42.39,
+      "h": 7.42
+     },
+     "height": 30.46
+    },
+    {
+     "id": "refugee_road_cot_b",
+     "sprite": "imp_med_stretcher",
+     "pos": {
+      "x": 1230,
+      "y": 316
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1206.69,
+      "y": 309.97,
+      "w": 46.63,
+      "h": 6.03
+     },
+     "height": 14.66
+    },
+    {
+     "id": "refugee_road_workbench",
+     "sprite": "imp_med_healer_workbench",
+     "pos": {
+      "x": 1290,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1273.04,
+      "y": 255.97,
+      "w": 33.91,
+      "h": 6.03
+     },
+     "height": 37.38
+    },
+    {
+     "id": "refugee_road_kitchen",
+     "sprite": "imp_kitchen_tarp_field_kitchen",
+     "pos": {
+      "x": 1440,
+      "y": 238
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1408.21,
+      "y": 224.09,
+      "w": 63.58,
+      "h": 13.91
+     },
+     "height": 60
+    },
+    {
+     "id": "refugee_road_crates",
+     "sprite": "imp_store_crate_open",
+     "pos": {
+      "x": 1500,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1492.58,
+      "y": 293.51,
+      "w": 14.84,
+      "h": 6.49
+     },
+     "height": 23.18
+    },
+    {
+     "id": "refugee_road_hearth",
+     "sprite": "imp_hearth_charred_refugee_hearth",
+     "pos": {
+      "x": 520,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 507.28,
+      "y": 300.87,
+      "w": 25.43,
+      "h": 11.13
+     },
+     "height": 14.54
+    },
+    {
+     "id": "refugee_road_bedding",
+     "sprite": "imp_bed_straw_pallet",
+     "pos": {
+      "x": 700,
+      "y": 318
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_bundle",
+     "sprite": "imp_belong_boots_and_satchel",
+     "pos": {
+      "x": 760,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_barrel",
+     "sprite": "imp_store_barrel_open",
+     "pos": {
+      "x": 320,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 313.11,
+      "y": 293.97,
+      "w": 13.78,
+      "h": 6.03
+     },
+     "height": 26.82
+    },
+    {
+     "id": "refugee_road_sacks",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 360,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 354.7,
+      "y": 308,
+      "w": 10.6,
+      "h": 4
+     },
+     "height": 19.89
+    },
+    {
+     "id": "refugee_road_wheel",
+     "sprite": "imp_vehicle_spare_wheel",
+     "pos": {
+      "x": 180,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_panel",
+     "sprite": "imp_shelter_salvaged_plank_panel",
+     "pos": {
+      "x": 990,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 963.51,
+      "y": 296,
+      "w": 52.98,
+      "h": 4
+     },
+     "height": 53.98
+    },
+    {
+     "id": "refugee_road_aframe",
+     "sprite": "imp_shelter_timber_a_frame",
+     "pos": {
+      "x": 1000,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_aframe_cloth",
+     "sprite": "imp_fx_refugee_fabric_00",
+     "anim": "imp_fx_refugee_fabric",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.0,
+      "y": 216.6
+     },
+     "elev": 72.86,
+     "solid": false,
+     "notes": "imp_fx_refugee_fabric on imp_shelter_timber_a_frame anchor fx_flag (separate component; light is a room source)"
+    },
+    {
+     "id": "refugee_road_cluster_0",
+     "sprite": "imp_cluster_wagon_family",
+     "pos": {
+      "x": 300,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "refugee_road_cluster_1",
+     "sprite": "imp_cluster_settlement_shack",
+     "pos": {
+      "x": 820,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "refugee_road_cluster_2",
+     "sprite": "imp_cluster_market_tent",
+     "pos": {
+      "x": 1350,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "refugee_road_wild_0",
+     "sprite": "wld_rock_b_small_rock_cluster",
+     "pos": {
+      "x": 80,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_wild_1",
+     "sprite": "wld_debris_fallen_mossy_log",
+     "pos": {
+      "x": 640,
+      "y": 336
+     },
+     "solid": false
+    },
+    {
+     "id": "refugee_road_wild_2",
+     "sprite": "wld_grass_tussock_grass",
+     "pos": {
+      "x": 1560,
+      "y": 326
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_ostet_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_ostet_camp",
+     "to_spawn": "from_road"
+    },
+    {
+     "id": "to_imp_garrison",
+     "kind": "edge",
+     "area": {
+      "x": 1590,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_garrison",
+     "to_spawn": "from_road"
+    }
+   ],
+   "notes": "Covered wagons, emergency shelters, treatment station, roadside cooking (cold charred hearth), communal infrastructure; exhaustion and scarcity. No Beyond effects.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 12,
+     "gust_every": [
+      8,
+      14
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "lighting": {
+    "ambient": "#d8d2cc"
+   }
+  },
+  {
+   "id": "imp_garrison",
+   "name": "Imperial test: military encampment",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "size": {
+    "w": 1900,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_road": {
+     "x": 40,
+     "y": 300
+    },
+    "from_tavern": {
+     "x": 1860,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "garrison_pal_0",
+     "sprite": "imp_fort_palisade_corner",
+     "pos": {
+      "x": 80,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 48.21,
+      "y": 186.18,
+      "w": 63.58,
+      "h": 27.82
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_pal_1",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 143.73,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 111.94,
+      "y": 210,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_pal_2",
+     "sprite": "imp_fort_palisade_reinforced_banner",
+     "pos": {
+      "x": 213.39,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 181.6,
+      "y": 210,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_pal_3",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 282.04,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 250.25,
+      "y": 210,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_gate",
+     "sprite": "imp_fort_palisade_gate_closed",
+     "pos": {
+      "x": 363.16,
+      "y": 214
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_imperial_gate_open"
+       },
+       "sprite": "imp_fort_palisade_gate_open"
+      }
+     ],
+     "notes": "state pair (shared canvas); collision is two tower colliders + a door collider present while the gate is closed"
+    },
+    {
+     "id": "garrison_pal2_0",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 438.66,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 406.87,
+      "y": 210,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_pal2_1",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 506.71,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 474.92,
+      "y": 210,
+      "w": 63.58,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_pal2_2",
+     "sprite": "imp_fort_palisade_corner",
+     "pos": {
+      "x": 567.55,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 535.76,
+      "y": 186.18,
+      "w": 63.58,
+      "h": 27.82
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_gate_lever",
+     "sprite": "imp_vehicle_hitching_rail",
+     "pos": {
+      "x": 444.82,
+      "y": 236
+     },
+     "solid": false,
+     "notes": "gate winch stand-in (test): the two interact triggers beside it open and close the gate"
+    },
+    {
+     "id": "garrison_tower",
+     "sprite": "imp_fort_watchtower",
+     "pos": {
+      "x": 1700,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1675.16,
+      "y": 206.13,
+      "w": 49.68,
+      "h": 19.87
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_ward_a",
+     "sprite": "imp_fort_ward_obelisk",
+     "pos": {
+      "x": 1560,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1550.46,
+      "y": 241.65,
+      "w": 19.08,
+      "h": 8.35
+     },
+     "height": 58.95
+    },
+    {
+     "id": "garrison_t1",
+     "sprite": "imp_tent_infantry_wedge",
+     "pos": {
+      "x": 260,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 238.81,
+      "y": 251.45,
+      "w": 42.39,
+      "h": 18.55
+     },
+     "height": 52.98
+    },
+    {
+     "id": "garrison_t2",
+     "sprite": "imp_tent_infantry_wedge",
+     "pos": {
+      "x": 400,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 378.81,
+      "y": 251.45,
+      "w": 42.39,
+      "h": 18.55
+     },
+     "height": 52.98
+    },
+    {
+     "id": "garrison_t3",
+     "sprite": "imp_tent_infantry_wedge",
+     "pos": {
+      "x": 540,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 518.81,
+      "y": 251.45,
+      "w": 42.39,
+      "h": 18.55
+     },
+     "height": 52.98
+    },
+    {
+     "id": "garrison_t4",
+     "sprite": "imp_tent_military_wall",
+     "pos": {
+      "x": 1000,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 957.61,
+      "y": 235.55,
+      "w": 84.78,
+      "h": 32.45
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_t5",
+     "sprite": "imp_tent_officer_round",
+     "pos": {
+      "x": 1250,
+      "y": 272
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1207.61,
+      "y": 234.91,
+      "w": 84.78,
+      "h": 37.09
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_command",
+     "sprite": "imp_mil_campaign_map_table",
+     "pos": {
+      "x": 1140,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1116.69,
+      "y": 307.8,
+      "w": 46.63,
+      "h": 10.2
+     },
+     "height": 41.71
+    },
+    {
+     "id": "garrison_desk",
+     "sprite": "imp_mil_field_writing_desk",
+     "pos": {
+      "x": 1030,
+      "y": 324
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1017.28,
+      "y": 317.97,
+      "w": 25.43,
+      "h": 6.03
+     },
+     "height": 40.11
+    },
+    {
+     "id": "garrison_racks",
+     "sprite": "imp_mil_melee_weapon_rack",
+     "pos": {
+      "x": 700,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 678.81,
+      "y": 294.44,
+      "w": 42.39,
+      "h": 5.56
+     },
+     "height": 56.96
+    },
+    {
+     "id": "garrison_bows",
+     "sprite": "imp_mil_bow_rack",
+     "pos": {
+      "x": 790,
+      "y": 304
+     },
+     "solid": true,
+     "footprint": {
+      "x": 768.81,
+      "y": 298.44,
+      "w": 42.39,
+      "h": 5.56
+     },
+     "height": 56.96
+    },
+    {
+     "id": "garrison_dummy",
+     "sprite": "imp_mil_straw_training_dummy",
+     "pos": {
+      "x": 1420,
+      "y": 320
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1407.28,
+      "y": 313.51,
+      "w": 25.43,
+      "h": 6.49
+     },
+     "height": 52.27
+    },
+    {
+     "id": "garrison_target",
+     "sprite": "imp_mil_archery_target",
+     "pos": {
+      "x": 1520,
+      "y": 326
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1506.22,
+      "y": 318.58,
+      "w": 27.55,
+      "h": 7.42
+     },
+     "height": 47.73
+    },
+    {
+     "id": "garrison_beacon",
+     "sprite": "imp_mil_magickal_signal_beacon",
+     "pos": {
+      "x": 1620,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1608.34,
+      "y": 309.65,
+      "w": 23.31,
+      "h": 8.35
+     },
+     "height": 58.98
+    },
+    {
+     "id": "garrison_standard",
+     "sprite": "imp_banner_command_standard",
+     "pos": {
+      "x": 900,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 895.23,
+      "y": 296,
+      "w": 9.54,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_std2",
+     "sprite": "imp_banner_infantry_standard",
+     "pos": {
+      "x": 620,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 618.64,
+      "y": 296,
+      "w": 2.73,
+      "h": 4
+     },
+     "height": 60
+    },
+    {
+     "id": "garrison_brazier",
+     "sprite": "imp_light_standing_brazier",
+     "pos": {
+      "x": 860,
+      "y": 330
+     },
+     "solid": true,
+     "footprint": {
+      "x": 852.05,
+      "y": 323.05,
+      "w": 15.89,
+      "h": 6.95
+     },
+     "height": 35.45
+    },
+    {
+     "id": "garrison_fire",
+     "sprite": "imp_hearth_military_fire_ring",
+     "pos": {
+      "x": 320,
+      "y": 334
+     },
+     "solid": true,
+     "footprint": {
+      "x": 305.16,
+      "y": 321.02,
+      "w": 29.67,
+      "h": 12.98
+     },
+     "height": 26.47
+    },
+    {
+     "id": "garrison_barrels",
+     "sprite": "imp_store_barrel_on_cradle",
+     "pos": {
+      "x": 160,
+      "y": 320
+     },
+     "solid": true,
+     "footprint": {
+      "x": 149.4,
+      "y": 312.58,
+      "w": 21.2,
+      "h": 7.42
+     },
+     "height": 30.46
+    },
+    {
+     "id": "garrison_crate",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 120,
+      "y": 334
+     },
+     "solid": true,
+     "footprint": {
+      "x": 112.58,
+      "y": 327.51,
+      "w": 14.84,
+      "h": 6.49
+     },
+     "height": 23.18
+    },
+    {
+     "id": "garrison_pylons",
+     "sprite": "imp_fort_paired_ward_pylons",
+     "pos": {
+      "x": 1800,
+      "y": 330
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1768.21,
+      "y": 322.58,
+      "w": 63.58,
+      "h": 7.42
+     },
+     "height": 58.29
+    },
+    {
+     "id": "garrison_brazier_flame",
+     "sprite": "imp_fx_brazier_flame_00",
+     "anim": "imp_fx_brazier_flame",
+     "anim_phase": "random",
+     "pos": {
+      "x": 859.87,
+      "y": 330.6
+     },
+     "elev": 30.49,
+     "solid": false,
+     "notes": "imp_fx_brazier_flame on imp_light_standing_brazier anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "garrison_fire_flame",
+     "sprite": "imp_fx_campfire_large_00",
+     "anim": "imp_fx_campfire_large",
+     "anim_phase": "random",
+     "pos": {
+      "x": 320.02,
+      "y": 334.6
+     },
+     "elev": 12.7,
+     "solid": false,
+     "notes": "imp_fx_campfire_large on imp_hearth_military_fire_ring anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "garrison_cluster_0",
+     "sprite": "imp_cluster_infantry_row",
+     "pos": {
+      "x": 400,
+      "y": 190
+     },
+     "solid": false,
+     "scale": 0.5,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.4
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "garrison_cluster_1",
+     "sprite": "imp_cluster_logistics",
+     "pos": {
+      "x": 1000,
+      "y": 190
+     },
+     "solid": false,
+     "scale": 0.5,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.4
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    },
+    {
+     "id": "garrison_cluster_2",
+     "sprite": "imp_cluster_palisade_watchtower",
+     "pos": {
+      "x": 1550,
+      "y": 190
+     },
+     "solid": false,
+     "scale": 0.5,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.4
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_refugee_road",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_refugee_road",
+     "to_spawn": "from_garrison"
+    },
+    {
+     "id": "to_imp_tavern",
+     "kind": "edge",
+     "area": {
+      "x": 1890,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_tavern",
+     "to_spawn": "from_garrison"
+    }
+   ],
+   "notes": "Organised tents, a modular palisade chained by sockets (corner, straights, banner segment, gate), gate open/closed collision via a flag-conditioned collider (lever toggles it), watchtower, command and training, conventional ward fixtures (Imperial magick, not Beyond).",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "colliders": [
+    {
+     "id": "gate_tower_l",
+     "x": 311.49,
+     "y": 204,
+     "w": 20.67,
+     "d": 10,
+     "h": 80,
+     "art": "garrison_gate"
+    },
+    {
+     "id": "gate_tower_r",
+     "x": 394.16,
+     "y": 204,
+     "w": 20.67,
+     "d": 10,
+     "h": 80,
+     "art": "garrison_gate"
+    },
+    {
+     "id": "gate_doors",
+     "x": 332.16,
+     "y": 204,
+     "w": 62.0,
+     "d": 10,
+     "h": 80,
+     "art": "garrison_gate",
+     "if": {
+      "not_flag": "test_imperial_gate_open"
+     },
+     "notes": "present only while the gate is closed"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "gate_open",
+     "area": {
+      "x": 424.82,
+      "y": 226,
+      "w": 40,
+      "h": 20
+     },
+     "on": "interact",
+     "if": {
+      "not_flag": "test_imperial_gate_open"
+     },
+     "label": "Open the gate",
+     "effects": [
+      {
+       "set_flag": "test_imperial_gate_open"
+      }
+     ]
+    },
+    {
+     "id": "gate_close",
+     "area": {
+      "x": 424.82,
+      "y": 226,
+      "w": 40,
+      "h": 20
+     },
+     "on": "interact",
+     "if": {
+      "flag": "test_imperial_gate_open"
+     },
+     "label": "Close the gate",
+     "effects": [
+      {
+       "clear_flag": "test_imperial_gate_open"
+      }
+     ]
+    }
+   ],
+   "ambient": {
+    "wind": {
+     "x": 10
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 318.02,
+       "y": 312.82,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_embers",
+      "area": {
+       "x": 857.87,
+       "y": 294.55,
+       "w": 4,
+       "h": 2
+      }
+     }
+    ]
+   },
+   "lighting": {
+    "ambient": "#dcd6cc",
+    "sources": [
+     {
+      "id": "l_fire",
+      "prop": "garrison_fire",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 12.7
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_brazier",
+      "prop": "garrison_brazier",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 30.49
+      },
+      "radius": 50,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_ward",
+      "prop": "garrison_ward_a",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 70
+      },
+      "radius": 40,
+      "color": "#9fd8ff",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "glow": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "imp_tavern",
+   "name": "Imperial test: town tavern (shared props outside a camp)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "size": {
+    "w": 820,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "outside_fill": "#0d0c10",
+    "notes": "interior zoom 2: needs density 4 (kits keep up to 6)"
+   },
+   "spawns": {
+    "from_garrison": {
+     "x": 40,
+     "y": 300
+    },
+    "from_abandoned": {
+     "x": 780,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 820,
+      "h": 196
+     },
+     "notes": "placeholder plank wall (EDK-03 brings Imperial architecture)"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "placeholder floorboards"
+    }
+   ],
+   "props": [
+    {
+     "id": "tavern_shelf_a",
+     "sprite": "imp_furn_stocked_shelf",
+     "pos": {
+      "x": 120,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 106.22,
+      "y": 210,
+      "w": 27.55,
+      "h": 4
+     },
+     "height": 46.36
+    },
+    {
+     "id": "tavern_shelf_b",
+     "sprite": "imp_furn_empty_shelf",
+     "pos": {
+      "x": 220,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 206.22,
+      "y": 210,
+      "w": 27.55,
+      "h": 4
+     },
+     "height": 46.36
+    },
+    {
+     "id": "tavern_cabinet",
+     "sprite": "imp_furn_imperial_cabinet",
+     "pos": {
+      "x": 340,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 326.22,
+      "y": 211.36,
+      "w": 27.55,
+      "h": 4.64
+     },
+     "height": 27.16
+    },
+    {
+     "id": "tavern_barrels",
+     "sprite": "imp_store_barrel_on_cradle",
+     "pos": {
+      "x": 450,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 439.4,
+      "y": 212.58,
+      "w": 21.2,
+      "h": 7.42
+     },
+     "height": 30.46
+    },
+    {
+     "id": "tavern_casks",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 500,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 493.11,
+      "y": 215.97,
+      "w": 13.78,
+      "h": 6.03
+     },
+     "height": 26.82
+    },
+    {
+     "id": "tavern_counter",
+     "sprite": "imp_furn_food_prep_table",
+     "pos": {
+      "x": 610,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 593.04,
+      "y": 224.58,
+      "w": 33.91,
+      "h": 7.42
+     },
+     "height": 32.16
+    },
+    {
+     "id": "tavern_t1",
+     "sprite": "imp_furn_round_tavern_table",
+     "pos": {
+      "x": 180,
+      "y": 290
+     },
+     "solid": true,
+     "footprint": {
+      "x": 169.4,
+      "y": 280.73,
+      "w": 21.2,
+      "h": 9.27
+     },
+     "height": 24.89
+    },
+    {
+     "id": "tavern_t2",
+     "sprite": "imp_furn_trestle_table",
+     "pos": {
+      "x": 420,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 394.57,
+      "y": 292.12,
+      "w": 50.87,
+      "h": 7.88
+     },
+     "height": 23.52
+    },
+    {
+     "id": "tavern_t3",
+     "sprite": "imp_furn_tavern_table_dressed",
+     "pos": {
+      "x": 660,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 643.04,
+      "y": 304.58,
+      "w": 33.91,
+      "h": 7.42
+     },
+     "height": 29.54
+    },
+    {
+     "id": "tavern_b1",
+     "sprite": "imp_furn_long_bench",
+     "pos": {
+      "x": 420,
+      "y": 330
+     },
+     "solid": true,
+     "footprint": {
+      "x": 398.81,
+      "y": 326,
+      "w": 42.39,
+      "h": 4
+     },
+     "height": 13.98
+    },
+    {
+     "id": "tavern_b2",
+     "sprite": "imp_furn_short_bench",
+     "pos": {
+      "x": 420,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 407.28,
+      "y": 266,
+      "w": 25.43,
+      "h": 4
+     },
+     "height": 13.98
+    },
+    {
+     "id": "tavern_c1",
+     "sprite": "imp_furn_wooden_chair",
+     "pos": {
+      "x": 140,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 134.91,
+      "y": 295.36,
+      "w": 10.17,
+      "h": 4.64
+     },
+     "height": 26.47
+    },
+    {
+     "id": "tavern_s1",
+     "sprite": "imp_furn_round_stool",
+     "pos": {
+      "x": 220,
+      "y": 304
+     },
+     "solid": true,
+     "footprint": {
+      "x": 215.76,
+      "y": 300,
+      "w": 8.47,
+      "h": 4
+     },
+     "height": 14.09
+    },
+    {
+     "id": "tavern_s2",
+     "sprite": "imp_furn_round_stool",
+     "pos": {
+      "x": 610,
+      "y": 330
+     },
+     "solid": true,
+     "footprint": {
+      "x": 605.76,
+      "y": 326,
+      "w": 8.47,
+      "h": 4
+     },
+     "height": 14.09
+    },
+    {
+     "id": "tavern_lamp",
+     "sprite": "imp_light_pedestal_lantern",
+     "pos": {
+      "x": 760,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 757.42,
+      "y": 236,
+      "w": 5.17,
+      "h": 4
+     },
+     "height": 48.02
+    },
+    {
+     "id": "tavern_brazier",
+     "sprite": "imp_light_standing_brazier",
+     "pos": {
+      "x": 300,
+      "y": 340
+     },
+     "solid": true,
+     "footprint": {
+      "x": 292.05,
+      "y": 333.05,
+      "w": 15.89,
+      "h": 6.95
+     },
+     "height": 35.45
+    },
+    {
+     "id": "tavern_crate",
+     "sprite": "imp_food_apple_crate",
+     "pos": {
+      "x": 540,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 533.11,
+      "y": 231.83,
+      "w": 13.78,
+      "h": 4.17
+     },
+     "height": 13.52
+    },
+    {
+     "id": "tavern_top_0",
+     "sprite": "imp_drink_wooden_tankard",
+     "pos": {
+      "x": 176,
+      "y": 290
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t1",
+      "x": -4,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_1",
+     "sprite": "imp_drink_stoneware_ale_jug",
+     "pos": {
+      "x": 186,
+      "y": 290
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t1",
+      "x": 6,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_2",
+     "sprite": "imp_drink_wine_bottle",
+     "pos": {
+      "x": 400,
+      "y": 300
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t2",
+      "x": -20,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_3",
+     "sprite": "imp_drink_gilded_chalice",
+     "pos": {
+      "x": 408,
+      "y": 300
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t2",
+      "x": -12,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_4",
+     "sprite": "imp_food_bread_loaf",
+     "pos": {
+      "x": 424,
+      "y": 300
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t2",
+      "x": 4,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_5",
+     "sprite": "imp_food_cured_meat_board",
+     "pos": {
+      "x": 440,
+      "y": 300
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t2",
+      "x": 20,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_6",
+     "sprite": "imp_cook_jug_and_cup",
+     "pos": {
+      "x": 590,
+      "y": 232
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_counter",
+      "x": -20,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_7",
+     "sprite": "imp_drink_mead_flask",
+     "pos": {
+      "x": 604,
+      "y": 232
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_counter",
+      "x": -6,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_8",
+     "sprite": "imp_food_porridge_bowl",
+     "pos": {
+      "x": 618,
+      "y": 232
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_counter",
+      "x": 8,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_9",
+     "sprite": "imp_light_chamberstick",
+     "pos": {
+      "x": 632,
+      "y": 232
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_counter",
+      "x": 22,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_top_10",
+     "sprite": "imp_drink_fine_spirits_decanter",
+     "pos": {
+      "x": 644,
+      "y": 312
+     },
+     "solid": false,
+     "on_top": {
+      "of": "tavern_t3",
+      "x": -16,
+      "inset": 5
+     }
+    },
+    {
+     "id": "tavern_candle_flame",
+     "sprite": "imp_fx_candle_flame_00",
+     "anim": "imp_fx_candle_flame",
+     "anim_phase": "random",
+     "pos": {
+      "x": 632,
+      "y": 232
+     },
+     "on_top": {
+      "of": "tavern_counter",
+      "x": 20.5,
+      "inset": 14
+     },
+     "solid": false,
+     "notes": "candle flame component above the chamberstick (fixture anchor fx_fire)"
+    },
+    {
+     "id": "tavern_brazier_flame",
+     "sprite": "imp_fx_brazier_flame_00",
+     "anim": "imp_fx_brazier_flame",
+     "anim_phase": "random",
+     "pos": {
+      "x": 299.87,
+      "y": 340.6
+     },
+     "elev": 30.49,
+     "solid": false,
+     "notes": "imp_fx_brazier_flame on imp_light_standing_brazier anchor fx_fire (separate component; light is a room source)"
+    },
+    {
+     "id": "tavern_wall_lantern",
+     "sprite": "imp_light_wall_lantern",
+     "layer": "wall",
+     "pos": {
+      "x": 290,
+      "y": 150
+     },
+     "solid": false
+    },
+    {
+     "id": "tavern_banner",
+     "sprite": "imp_banner_wall_banner",
+     "layer": "wall",
+     "pos": {
+      "x": 560,
+      "y": 170
+     },
+     "solid": false
+    },
+    {
+     "id": "tavern_shield",
+     "sprite": "imp_banner_heraldic_shield_plaque",
+     "layer": "wall",
+     "pos": {
+      "x": 700,
+      "y": 150
+     },
+     "solid": false
+    },
+    {
+     "id": "tavern_chandelier",
+     "sprite": "imp_light_imperial_chandelier",
+     "pos": {
+      "x": 420,
+      "y": 300
+     },
+     "elev": 70,
+     "solid": false,
+     "notes": "overhead (elev); hanging lights draw above the room"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_garrison",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_garrison",
+     "to_spawn": "from_tavern"
+    },
+    {
+     "id": "to_imp_abandoned",
+     "kind": "edge",
+     "area": {
+      "x": 810,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_abandoned",
+     "to_spawn": "from_tavern"
+    }
+   ],
+   "notes": "Furniture, food, beverages, storage and lighting from the shared Imperial library in a town interior: tabletop items via on_top, wall layer, overhead chandelier. Walls/floor are placeholders until EDK-03.",
+   "lighting": {
+    "ambient": "#8a7f78",
+    "sources": [
+     {
+      "id": "l_lamp",
+      "prop": "tavern_lamp",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 60
+      },
+      "radius": 60,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_brazier",
+      "prop": "tavern_brazier",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 30.49
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_chand",
+      "prop": "tavern_chandelier",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 90
+      },
+      "radius": 110,
+      "color": "#ffb15c",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "imp_abandoned",
+   "name": "Imperial test: abandoned roadside camp",
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     0
+    ]
+   },
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_tavern": {
+     "x": 40,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_c_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 600,
+      "y": 330
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "abandoned_ruin_tent",
+     "sprite": "imp_ruin_ruined_imperial_tent",
+     "pos": {
+      "x": 260,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 217.61,
+      "y": 188.91,
+      "w": 84.78,
+      "h": 37.09
+     },
+     "height": 60
+    },
+    {
+     "id": "abandoned_ruin_civ",
+     "sprite": "imp_ruin_ruined_civilian_tent",
+     "pos": {
+      "x": 560,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 528.21,
+      "y": 198.82,
+      "w": 63.58,
+      "h": 23.18
+     },
+     "height": 60
+    },
+    {
+     "id": "abandoned_cart",
+     "sprite": "imp_ruin_overturned_handcart",
+     "pos": {
+      "x": 780,
+      "y": 286
+     },
+     "solid": true,
+     "footprint": {
+      "x": 760.93,
+      "y": 274.87,
+      "w": 38.15,
+      "h": 11.13
+     },
+     "height": 42.39
+    },
+    {
+     "id": "abandoned_shelter",
+     "sprite": "imp_ruin_collapsed_shelter",
+     "pos": {
+      "x": 1000,
+      "y": 228
+     },
+     "solid": true,
+     "footprint": {
+      "x": 968.21,
+      "y": 209.45,
+      "w": 63.58,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "abandoned_hearth",
+     "sprite": "imp_ruin_extinguished_tripod_hearth",
+     "pos": {
+      "x": 640,
+      "y": 318
+     },
+     "solid": true,
+     "footprint": {
+      "x": 623.04,
+      "y": 305.95,
+      "w": 33.91,
+      "h": 12.05
+     },
+     "height": 48.29
+    },
+    {
+     "id": "abandoned_bedding",
+     "sprite": "imp_ruin_abandoned_bedding_cluster",
+     "pos": {
+      "x": 400,
+      "y": 312
+     },
+     "solid": false
+    },
+    {
+     "id": "abandoned_cache",
+     "sprite": "imp_ruin_spilled_supply_cache",
+     "pos": {
+      "x": 900,
+      "y": 324
+     },
+     "solid": true,
+     "footprint": {
+      "x": 880.93,
+      "y": 312.87,
+      "w": 38.15,
+      "h": 11.13
+     },
+     "height": 30.46
+    },
+    {
+     "id": "abandoned_palisade",
+     "sprite": "imp_ruin_broken_palisade",
+     "pos": {
+      "x": 1180,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1148.21,
+      "y": 231.65,
+      "w": 63.58,
+      "h": 8.35
+     },
+     "height": 60
+    },
+    {
+     "id": "abandoned_canvas",
+     "sprite": "imp_ruin_collapsed_striped_canvas",
+     "pos": {
+      "x": 120,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 88.21,
+      "y": 281.45,
+      "w": 63.58,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "abandoned_table",
+     "sprite": "imp_ruin_broken_table_stool",
+     "pos": {
+      "x": 480,
+      "y": 286
+     },
+     "solid": true,
+     "footprint": {
+      "x": 458.81,
+      "y": 276.73,
+      "w": 42.39,
+      "h": 9.27
+     },
+     "height": 27.84
+    },
+    {
+     "id": "abandoned_armor",
+     "sprite": "imp_ruin_discarded_armor_cluster",
+     "pos": {
+      "x": 1100,
+      "y": 320
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1088.34,
+      "y": 313.97,
+      "w": 23.31,
+      "h": 6.03
+     },
+     "height": 30.8
+    },
+    {
+     "id": "abandoned_pottery",
+     "sprite": "imp_ruin_broken_crate_pottery_cluster",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "abandoned_cold_pit",
+     "sprite": "imp_hearth_ruined_fire_pit",
+     "pos": {
+      "x": 820,
+      "y": 340
+     },
+     "solid": false
+    },
+    {
+     "id": "abandoned_toy",
+     "sprite": "imp_belong_toy_horse",
+     "pos": {
+      "x": 430,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "abandoned_journal",
+     "sprite": "imp_belong_journal_and_pendant",
+     "pos": {
+      "x": 700,
+      "y": 336
+     },
+     "solid": false
+    },
+    {
+     "id": "abandoned_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 700,
+      "y": 192
+     },
+     "solid": false,
+     "scale": 0.62,
+     "haze": {
+      "color": "#a9aeb4",
+      "amount": 0.5
+     },
+     "notes": "ENC-17 cluster: distant decor (scale + haze), no collision, not tiled"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_imp_tavern",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "imp_tavern",
+     "to_spawn": "from_abandoned"
+    }
+   ],
+   "notes": "Ordinary war damage and abandonment: no active flame, no Beyond or Mist effects.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 14,
+     "gust_every": [
+      7,
+      12
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "leaves",
+      "rate": 0.8,
+      "cap": 8
+     }
+    ]
+   },
+   "lighting": {
+    "ambient": "#a9a7b2"
+   }
+  }
+ ],
+ "notes": "Generated by tools/layout_imperial.py. Test content only: no story, items or progression (one local test flag for the gate)."
+}

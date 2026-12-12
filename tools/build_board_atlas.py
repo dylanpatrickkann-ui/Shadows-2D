@@ -239,7 +239,16 @@ def apply_matte(sub, S):
             rgb[..., 2] -= ex
         return rgb, a
     if m == 'alpha':
-        return matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
+        rgb, a = matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
+        if S.get('despeckle'):           # opt-in (Imperial EDK 2026-12-12): faint isolated generator speckles on RGBA FX
+            n_px, a_max = S['despeckle']    # boards: parts of <= n_px pixels whose peak alpha stays below a_max are dropped
+            lab, n = ndi.label(a > 0)
+            if n:
+                size = ndi.sum(np.ones_like(a), lab, range(1, n + 1))
+                peak = ndi.maximum(a, lab, range(1, n + 1))
+                drop = np.nonzero((size <= n_px) & (peak * 255 < a_max))[0] + 1
+                a = a * ~np.isin(lab, drop)
+        return rgb, a
     if m == 'backdrop':
         return matte_backdrop(sub, S.get('dark', False), S.get('flat_std', 3.0), S.get('min_area', 300), S.get('feather', 1.6), S.get('light_min', 222), S.get('holes', False))
     if m == 'white_fx':
@@ -575,6 +584,14 @@ def build_kit(M, K, check, report):
     for P in K['pieces']:
         if P.get('pair'):
             groups.setdefault(P['pair'], []).append(P['id'])
+    if nat:                                   # native density + state pairs: one density per group (the coarsest member's),
+        for g, ids in groups.items():         # so the shared canvas is the same logical size for every state
+            r = min(res_of[i] for i in ids)
+            for i in ids:
+                if res_of[i] > r + 1e-9:
+                    sprites[i] = scale_img(sprites[i], r / res_of[i])
+                    scales[i] *= r / res_of[i]
+                    res_of[i] = r
     for g, ids in groups.items():
         how = next((P.get('align', 'bottom_center') for P in K['pieces'] if P['id'] == ids[0]), 'bottom_center')
         band = next((P.get('stable_band', .3) for P in K['pieces'] if P['id'] == ids[0]), .3)
@@ -613,7 +630,8 @@ def build_kit(M, K, check, report):
         Dp = round(res_of[P['id']], 4) if nat else D
         f = dict(x=x + APAD, y=y + APAD, w=round(s.width / Dp, 2), h=round(s.height / Dp, 2), res=Dp, im=K['im'],
                  role=P.get('role', 'prop'))
-        for k in ('tags', 'blend', 'kind', 'emissive', 'anim', 'occlusion_only', 'place', 'notes', 'pool', 'no_mirror', 'pivot', 'footprint', 'collision'):
+        for k in ('tags', 'blend', 'kind', 'emissive', 'anim', 'occlusion_only', 'place', 'notes', 'pool', 'no_mirror', 'pivot', 'footprint', 'collision',
+                  'family', 'asset', 'anchors', 'sockets', 'layer', 'icon_of'):   # Imperial EDK metadata (opt-in, copied as given)
             if k in P:
                 f[k] = P[k]
         frames[P['id']] = f

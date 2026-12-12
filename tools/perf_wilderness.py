@@ -3,7 +3,7 @@
 scale and viewport): room asset bytes on disk, decoded texture memory of the room's needs, cold load time (room entry to
 art ready), CPU frame time (step + draw, median / p95 over 300 frames), ambient emitter cost, missing and late assets.
 
-    S2D_RENDER_SCALE=2 python tools/perf_wilderness.py [out.json]
+    S2D_RENDER_SCALE=2 python tools/perf_wilderness.py [--imperial] [out.json]
 
 Headless software rendering: absolute ms are not target-hardware numbers; compare rows with each other.
 """
@@ -27,6 +27,18 @@ SCENES = [  # name, js to enter, notes
     ('baseline_skyrail_day', "HERO='evan';begin('skyrailtest')", 'Skyrail test: kit room with res-4 moving parallax layers'),
     ('baseline_l5_train', "HERO='evan';begin('l5test')", 'Level 5 systems test: animated background layers'),
 ]
+IMPERIAL = [  # Imperial EDK validation rooms (--imperial; design/levels/imperial_edk/INTEGRATION.md)
+    ('imp_scale', "HERO='evan';begin('imptest');p.x=jx(1000);p.z=jz(300)", 'Imperial scale room: fires, plumes, 4 lights'),
+    ('imp_ostet_camp', "HERO='evan';begin('imptest');enter('imp_ostet_camp');p.x=jx(800);p.z=jz(300)", 'camp, wilderness backdrop, hazed clusters'),
+    ('imp_garrison', "HERO='evan';begin('imptest');enter('imp_garrison');p.x=jx(700);p.z=jz(300)", 'palisade chain, tents, fires'),
+    ('imp_tavern', "HERO='evan';begin('imptest');enter('imp_tavern');p.x=jx(400);p.z=jz(300)", 'interior zoom 2, lighting'),
+    ('imp_abandoned', "HERO='evan';begin('imptest');enter('imp_abandoned');p.x=jx(600);p.z=jz(300)", 'ruins, no flame'),
+    ('baseline_residential_street', "HERO='evan';begin('errand')", 'Level 1 start (Haven street, recipe facade)'),
+    ('wild_clearing', "HERO='evan';begin('wildtest');p.x=jx(600);p.z=jz(300)", 'Wilderness demo, set A, ambient high'),
+]
+if '--imperial' in sys.argv:
+    sys.argv.remove('--imperial')
+    SCENES = IMPERIAL
 
 MEASURE = """async (js)=>{
   const ev=window.__ev; ev('window.__ambOff=false');
