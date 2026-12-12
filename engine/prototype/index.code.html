@@ -95,7 +95,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
       </div>
       <button id="tests-back">Back to main menu</button>
     </div>
-    <div class="ov" id="boss-select" hidden><h2>Boss training arena</h2><p>Choose a hero. All defined Arts are unlocked; adjust slots and forms in the Powers menu before crossing into combat. Campaign saves are untouched.</p><button id="boss-level">Level 1</button><div id="boss-heroes" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px"></div><button id="boss-back">Back to testing menu</button></div>
+    <div class="ov" id="boss-select" hidden><h2>Boss training arena</h2><p>Choose a hero. All defined Arts are unlocked; adjust slots and forms in the Powers menu before crossing into combat. Campaign saves are untouched.</p><button id="boss-encounter">Boss: The Foreman</button><button id="boss-level">Level 1</button><div id="boss-heroes" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px"></div><button id="boss-back">Back to testing menu</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="boss-retry" hidden>Retry boss</button><button id="boss-change" hidden>Change character</button><button class="go" id="again">Back to start</button></div>
   </div>
   <div id="boss-tools" hidden><p class="note">Training only · I: Powers menu · Restart restores HP, resources, enemies and cooldowns.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button id="boss-reset">Restart fight</button><button id="boss-exit">Change character</button><button data-boss-art="art1">1</button><button data-boss-art="art2">2</button><button data-boss-art="art3">3</button><button data-boss-art="art4">4</button><button data-boss-art="art5">5</button><button data-boss-art="art6">6</button><button data-boss-art="toggle">Q</button></div></div>
@@ -209,7 +209,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
   roomNeeds(k){const ck=LEVEL+'|'+k;if(this.needCache.has(ck))return this.needCache.get(ck);
     const keys=new Set(),rooms=new Set(),seen=new Set(),R=ROOMS[k];
     const walk=v=>{if(v==null)return;const t=typeof v;
-      if(t==='string'){const f=HENV.frames[v];if(f&&f.im>=12){const q=KITS_12[f.im-12];if(q)keys.add(q.a)}
+      if(t==='string'){const sheet=ENEMIES[v]?.render?.sheet;if(sheet){const q=aiSheet(sheet);if(q)keys.add(q.entry.k)}const f=HENV.frames[v];if(f&&f.im>=12){const q=KITS_12[f.im-12];if(q)keys.add(q.a)}
         const c=META[v]?._cast;if(c&&LAZY_CASTS[c])keys.add(regCast(c).k);
         if(v!==k&&ROOMS[v])rooms.add(v);if(CINE[v])walk(CINE[v]);return}
       if(t!=='object'||seen.has(v))return;seen.add(v);
@@ -3930,15 +3930,29 @@ if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 // Standalone, non-campaign combat lab. Reuse the authored Foreman room/AI without modifying the existing AI test.
-const arenaConfig={level:1,build:null};
+const arenaConfig={level:1,build:null,boss:'foreman'};
+const arenaBossName=()=>arenaConfig.boss==='guardian'?'Dock Guardian':'The Foreman';
 const arenaRoster=()=>Object.keys(CHARS).filter(id=>!id.startsWith('_')&&CHARS[id].class&&CHARS[id].stats);
-{
+function buildBossArena(){
   const foundry=JSON.parse(JSON.stringify(LAI.rooms.find(r=>r.id==='ai_foundry')));
   foundry.exits=[];
-  foundry.encounters.find(e=>e.id==='ai_foreman').on_clear=[{set_flag:'test_ai_boss_down'},{end_level:true}];
+  const enc=foundry.encounters.find(e=>e.id==='ai_foreman');
+  enc.on_clear=[{set_flag:'test_ai_boss_down'},{end_level:true}];
+  if(arenaConfig.boss==='guardian'){
+    foundry.name='Dock Guardian combat lab';
+    foundry.props=foundry.props.filter(p=>p.id!=='foundry_breaker');
+    foundry.triggers=foundry.triggers.filter(t=>t.id!=='foundry_breaker_use');
+    // Keep two fixed collision obstacles and one optional throw target.
+    const cargo=foundry.props.find(p=>p.id==='foundry_crates_mid');
+    cargo.tags=[...(cargo.tags||[]),'telekinesis'];cargo.telekinesis={target:'guardian'};
+    for(const p of foundry.props)p.examine='Industrial cargo. Dodge the charge or use the crates as obstacles.';
+    enc.waves=[{spawns:[{id:'guardian',enemy_type:'guardian',pos:{x:1150,y:275},boss:{name:'Dock Guardian'}}]}];
+    enc.anchors={};enc.reset_effects=[];enc.reactions=[{on:'start',do:[{bark:{speaker:'narrator',text:'Dodge the sweep and charge. Jump or move away from the slam. Strike when the power assembly opens.'}}]}];
+  }
   LEVELS.bossarena={rooms:buildLevel({...LAI,rooms:[foundry]}),goal:foundry.id,start:foundry.id,spawn:'from_yard',
-    title:'Boss training arena',goalText:'Set your Arts in the Powers menu, then approach the Foreman.',dis:[],end:{title:'Boss defeated',text:'Training complete. No campaign rewards or progress saved.'}};
+    title:'Boss training arena',goalText:'Set your Arts in the Powers menu, then approach '+arenaBossName()+'.',dis:[],end:{title:'Boss defeated',text:'Training complete. No campaign rewards or progress saved.'}};
 }
+buildBossArena();
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
 LEVELS.opening={cine:OPEN.player?.hud===false,freshNext:true,rooms:buildLevel(OPEN),goal:OPEN.player?.start_room,start:OPEN.player?.start_room,spawn:OPEN.player?.start_spawn,goalText:null,title:OPEN.title,dis:OPEN.player?.disabled,party:OPEN.player?.party,hero:OPEN.player?.hero,end:OPEN.end||null};
 LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
@@ -5094,8 +5108,31 @@ function drawBossBar(){const en=S.enc;if(!en||en.room!==rk)return;const b=(en.mo
   ctx.font='700 15px Oswald, sans-serif';ctx.textAlign='center';ctx.fillStyle='#efe6dc';ctx.fillText((b.boss.name||ENEMIES[b.k].name).toUpperCase(),W/2,y-6);
   ctx.fillStyle='#2a1f30';ctx.fillRect(x,y,w,9);ctx.fillStyle=b.invuln>0?'#a89aa8':'#c0503c';ctx.fillRect(x,y,w*f,9);
   ctx.fillStyle='#efe6dc';for(const P of b.ai.phases){const m=P.when&&P.when.hp_below;if(m)ctx.fillRect(x+w*m-1,y-2,2,13)}}
-// ----- placeholder rendering for AI enemies (look.render in the enemy file); kind "drone" reuses the drone sprite
+// ----- Optional illustrated enemy sheets; existing drone and code figures remain valid fallbacks.
+// render.sheet = {atlas: META key, asset: repo path, anims: {pose:[frame names]}, fps: optional}.
+// Asset must be registered in the build manifest before enabling it; roomNeeds preloads and releases it.
+const AI_SHEETS=new Map();
+function aiSheet(S_){
+  const m=META[S_.atlas],asset=S_.asset;
+  if(!m||!asset||!ASSET_INFO[AM.key(asset)])return null;
+  const key=S_.atlas+'|'+asset;if(AI_SHEETS.has(key))return AI_SHEETS.get(key);
+  const meta={...m},frames=loadAtlas(meta,asset,{},null,'level');
+  const q={meta,frames,entry:AM.entry(asset,'level')};AI_SHEETS.set(key,q);return q;
+}
+function drawAISheet(e,R){
+  const S_=R.sheet;if(!S_)return false;const q=aiSheet(S_);if(!q)return false;
+  const pose=e.dead?'defeat':e.pose||'idle',anims=S_.anims||{},names=anims[pose]||anims.idle;
+  if(!Array.isArray(names)||!names.length)return false;
+  const elapsed=e.dead?e.deadT:e.stT,span=elapsed+Math.max(0,e.t);
+  const idx=e.dead?Math.min(names.length-1,Math.floor(elapsed*(S_.fps||8))):e.ph&&Number.isFinite(span)&&span>0?Math.min(names.length-1,Math.floor(elapsed/span*names.length)):Math.floor(elapsed*(S_.fps||8))%names.length;
+  const f=q.frames[names[Math.max(0,idx)]]?.[e.face<0?1:0];if(!f)return false;
+  const m=q.meta,res=f.res||1,scale=R.scale||1,X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty);
+  ctx.save();if(e.dead)ctx.globalAlpha=Math.max(0,1-Math.max(0,e.deadT-1.4)/.8);
+  ctx.drawImage(f,X-m.ax*scale,Y-m.ay*scale,f.width/res*scale,f.height/res*scale);ctx.restore();return true;
+}
+// Placeholder rendering for enemies without loaded illustrated sheets; kind "drone" reuses the drone sprite.
 function drawAI(e){const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph==='tell',act=e.ph==='active';
+  if(drawAISheet(e,R)){aiDrawExtras(e,R);return}
   if(R.kind==='drone'){const s0=e.state;e.state=tell?'windup':act?'charge':e.st===e.ai.stagger.state?'stall':'hover';const sc=room.enemyScale;if(R.scale)room.enemyScale=(sc??1)*R.scale;try{drawDrone(e)}finally{room.enemyScale=sc;e.state=s0}aiDrawExtras(e,R);return}
   const X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty),h=R.h??62,w=R.w??26,col=R.color||'#5a4a60',acc=R.accent||'#d0703c';ctx.save();
   if(e.dead){ctx.globalAlpha=Math.max(0,1-(e.deadT-.8));ctx.translate(X,Y);ctx.rotate(Math.min(1.4,e.deadT*3)*-e.face);ctx.translate(-X,-Y)}
@@ -5108,9 +5145,11 @@ function drawAI(e){const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph=
     ctx.fillStyle=tell?'#fff':acc;ctx.fillRect(X+sh+lean*1.6+e.face*w*.1-2,Y-h*.86-w*.3,4,3);
     const ax=X+sh+lean+e.face*w*.4,ay=Y-h*.72,reach=act?(R.reach??34):tell?-6:6;ctx.strokeStyle=col;ctx.lineWidth=Math.max(4,w*.22);ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax+e.face*reach,ay+(act?2:10));ctx.stroke();if(act){ctx.fillStyle=acc;ctx.beginPath();ctx.arc(ax+e.face*reach,ay+2,w*.16,0,7);ctx.fill()}}
+  if(!e.dead&&R.exposed_state&&e.st===R.exposed_state&&!e.ph){ctx.fillStyle='#352922';ctx.fillRect(X-w*.24,Y-h*.76,w*.48,h*.28);ctx.fillStyle='#ffce75';ctx.beginPath();ctx.arc(X,Y-h*.62,w*.13,0,Math.PI*2);ctx.fill()}
   if(e.flash>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6;ctx.fillStyle='#fff';ctx.fillRect(X-w/2-2,Y-h-6,w+4,h+6);ctx.globalCompositeOperation='source-over'}
   ctx.restore();ctx.globalAlpha=1;aiDrawExtras(e,R)}
 function aiDrawExtras(e,R){const X=e.x,Y=sy(e.z,R.kind==='drone'||e.fly?e.y:e.y-e.ty),h=R.kind==='drone'?40:(R.h??62);if(e.dead){if(e.say)aiSay(X,Y,h,e.say.s);return}
+  if(R.exposed_state&&e.st===R.exposed_state&&!e.ph){ctx.fillStyle='#ffcf7a';ctx.font='700 13px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('CORE EXPOSED',X,Y-h-12)}
   if(e.ph==='tell'&&(R.tell_mark!==false)){ctx.fillStyle=Math.floor(t*12)%2?'#ffd060':'#ff7040';ctx.font='700 18px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('!',X,Y-h-10)}
   if(e.invuln>0){ctx.strokeStyle='rgba(180,140,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y-h/2,(R.w??26)*.9,h*.6,0,0,7);ctx.stroke()}
   if(!e.boss&&e.hp<e.max&&R.kind!=='drone'){const w=40;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-h-8,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-h-7,w*Math.max(0,e.hp)/e.max,4)}
@@ -6023,17 +6062,17 @@ function arenaUI(show){document.getElementById('boss-tools').hidden=!show;docume
 function hideTitleOverlays(){for(const el of document.querySelectorAll('.ov'))el.hidden=true;for(const b of document.querySelectorAll('.ov .padfocus'))b.classList.remove('padfocus')}
 function showTitleOverlay(id){running=false;keys={};pressed={};arenaUI(false);hideTitleOverlays();document.getElementById(id).hidden=false}
 function testMenu(){showTitleOverlay('test-select')}
-function arenaPicker(){showTitleOverlay('boss-select');document.getElementById('boss-level').textContent='Level '+arenaConfig.level}
+function arenaPicker(){showTitleOverlay('boss-select');document.getElementById('boss-level').textContent='Level '+arenaConfig.level;document.getElementById('boss-encounter').textContent='Boss: '+arenaBossName()}
 function arenaTitle(){showTitleOverlay('start');document.getElementById('cont').hidden=!readSave()}
 function arenaLaunch(id,retry=false){
   if(!arenaRoster().includes(id))return false;
   arenaConfig.build=retry&&LEVEL==='bossarena'&&HERO===id?{hero:id,loadout:[...CH().loadout],mods:[...CH().mods]}:null;
-  HERO=id;begin('bossarena');return true
+  HERO=id;buildBossArena();begin('bossarena');return true
 }
 function arenaResult(won){
   running=false;keys={};pressed={};arenaUI(true);document.getElementById('boss-tools').hidden=true;
   document.getElementById('endh').textContent=won?'Boss defeated':'Training attempt ended';
-  document.getElementById('endtxt').textContent=heroName()+' · Level '+CH().level+' · '+(won?'The Foreman is down.':'Knocked out by the Foreman.')+' No campaign progress saved.';
+  document.getElementById('endtxt').textContent=heroName()+' · Level '+CH().level+' · '+(won?arenaBossName()+' is down.':'Knocked out by '+arenaBossName()+'.')+' No campaign progress saved.';
   document.getElementById('end').hidden=false;
 }
 function begin(lvl){LEVEL=lvl||'errand';hideTitleOverlays();arenaUI(LEVEL==='bossarena');reset();running=true;keys={};pressed={};cv.focus()}
@@ -6047,6 +6086,7 @@ document.getElementById('boss-change').onclick=arenaPicker;
 document.getElementById('boss-exit').onclick=arenaPicker;
 document.getElementById('boss-retry').onclick=()=>arenaLaunch(HERO,true);
 document.getElementById('boss-reset').onclick=()=>arenaLaunch(HERO,true);
+document.getElementById('boss-encounter').onclick=()=>{arenaConfig.boss=arenaConfig.boss==='foreman'?'guardian':'foreman';document.getElementById('boss-encounter').textContent='Boss: '+arenaBossName()};
 document.getElementById('boss-level').onclick=()=>{const levels=[...new Set([1,10,CAMPAIGN.level_cap].filter(l=>l<=CAMPAIGN.level_cap))];arenaConfig.level=levels[(levels.indexOf(arenaConfig.level)+1)%levels.length];document.getElementById('boss-level').textContent='Level '+arenaConfig.level};
 for(const id of arenaRoster()){const b=document.createElement('button');b.textContent=CHARS[id].name;b.onclick=()=>arenaLaunch(id);document.getElementById('boss-heroes').appendChild(b)}
 document.querySelectorAll('[data-boss-art]').forEach(b=>b.onclick=()=>{if(running&&LEVEL==='bossarena'){pressed[b.dataset.bossArt]=1;cv.focus()}});
