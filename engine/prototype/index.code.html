@@ -47,7 +47,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
   <div class="cab">
     <canvas id="g" width="960" height="544" tabindex="0" aria-label="Game screen"></canvas>
     <div class="ov" id="start"><h2>City of Shadows</h2><p id="boot-help">If the chapter buttons stay inactive, open this page in a browser with JavaScript enabled.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="go" id="playO">New game (opening)</button><button class="go" id="playP">Prologue: The Party (Alex)</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button id="play">Level 1: The Errand (Evan)</button><button id="play3">Level 3: Arkham Park</button><button id="play4">Level 4: Alex's bedroom (first pass)</button><button id="play5">Level 5: The Study</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playI1" style="font-size:14px;min-height:36px;opacity:.85">Test: Interlude, The Blue Rose</button><button id="play6" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 6 hospital infiltration (Rose)</button><button id="playHE" style="font-size:14px;min-height:36px;opacity:.85">Test: Hospital escape (Evan)</button><button id="playBay" style="font-size:14px;min-height:36px;opacity:.85">Test: Mining-drone bay (Emera)</button></div><div style="display:flex;gap:10px;justify-content:center"><button id="playCT" style="font-size:14px;min-height:36px;opacity:.85">Test: camera &amp; bedroom scale (Alex)</button>
-<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
+<button id="playSKY" style="font-size:14px;min-height:36px;opacity:.85">Test: Skyrail carriage (day / night)</button><button id="playWLD" style="font-size:14px;min-height:36px;opacity:.85">Test: Wilderness kit</button><button id="playL5T" style="font-size:14px;min-height:36px;opacity:.85">Test: Level 5 scenery &amp; perception (Evan)</button></div><button id="playAI" style="font-size:14px;min-height:36px;opacity:.85">Test: enemy AI &amp; boss (Evan)</button><button id="playUT">Test: utilities</button><button id="cont" hidden>Continue (last checkpoint)</button><button id="rscale" style="font-size:13px;min-height:32px;opacity:.75" title="Canvas resolution; the game area and layout stay the same">Render 2×</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="again">Back to start</button></div>
   </div>
   <div class="keys"><span><kbd>WASD</kbd> / arrows move</span><span><kbd>Space</kbd> jump</span><span><kbd>J</kbd> attack (tap again to combo)</span><span><kbd>Shift</kbd> or double-tap a direction: dash</span><span><kbd>E</kbd> talk, read, use</span><span><kbd>U</kbd> utility</span><span>As Alex: <kbd>B</kbd> skateboard</span><span><kbd>I</kbd> pockets</span><span>Once powers awaken: <kbd>1</kbd>–<kbd>6</kbd> Arts, <kbd>Q</kbd> toggle</span><span><kbd>C</kbd> switch character (out of combat)</span></div>
@@ -168,7 +168,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
       if(v instanceof HTMLCanvasElement)return;
       if(Array.isArray(v)){for(const x of v)walk(x);return}
       for(const x in v)walk(v[x])};
-    if(R){walk(R);const L=LEVELS[LEVEL];if(L?.rooms?.[k]?.painting)walk(L.rooms[k].painting);
+    if(R){walk(R);if(R.ambient)for(const e of R.ambient.emitters||[])walk(AMBP.presets?.[e.preset]);const L=LEVELS[LEVEL];if(L?.rooms?.[k]?.painting)walk(L.rooms[k].painting);
       for(const id in CINE)if(CINE[id].room===k)walk(CINE[id])}
     const out={keys,rooms};this.needCache.set(ck,out);return out},
   enterLevel(level){this.needCache.clear();if(level!==this.level){this.level=level;this.levelSwitch=true}},
@@ -342,6 +342,7 @@ const PERC={};   // perception presentation profiles + cue library (content/rule
 /*@include engine/shared/charfx.js*/
 // Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
 /*@include engine/shared/questfx.js*/
+/*@include engine/shared/ambientfx.js*/
 const QUESTS={};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
 const COSTUMES={};const SACTIONS={};const PAIRED={};const ATTACH={};
 const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
@@ -1618,7 +1619,7 @@ function buildLevel(L,opt){const rooms={};
       if(n.wander){const o=R.npcs[R.npcs.length-1];o.home=o.x;o.wr=jx(n.pos.x+n.wander)-jx(n.pos.x);o.dir=o.face;o.wT=1}
       {const o=R.npcs[R.npcs.length-1];o.actor=n.character||null;o.boothProp=n.booth_prop||null;o.cinematic=n.cinematic||null;o.visualScale=n.scale??1;o.steal=n.steal||null;o.telepathy=n.telepathy||null;o.charm=n.charm||null;o.clipBelow=n.clip_below==null?null:sy(jz(n.clip_below),0);if(n.if)o.cond=n.if;if(n.resting)o.resting=true;if(code==='sheet'){o.sheet=n.character;o.anim=n.anim||'idle';o.anim0=o.anim;o.animStates=n.anim_states||null;o.walkAnim=n.walk_anim||null}}}
     R.props.filter(P=>P.top).forEach((P,i)=>{const B=R.props.find(q=>q.id===P.top.of);if(B)P.zf=B.zf+.001*(i+1)});
-    R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.heroSeating=r.hero_seating||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);R.fog=roomFog(r);
+    R.enemyScale=r.enemy_scale??1;R.heroScale=r.hero_scale??1;R.observer=r.observer||null;R.heroOutfit=r.hero_outfit||null;R.heroSprite=r.hero_sprite||null;R.heroScene=r.hero_scene||null;R.heroSeating=r.hero_seating||null;R.hideHero=!!r.hide_hero;R.bg=r.background||[];R.lightCfg=roomLight(r,R);R.motion=roomMotion(r);R.fog=roomFog(r);R.ambient=r.ambient||null;
     rooms[r.id]=R}
   return rooms}
 // Each line is [display name, text, portrait character, expression]. The portrait character comes from the dialogue's
@@ -2659,6 +2660,8 @@ const L3={};
 const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
 const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
+const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
+const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
 const L4={};
@@ -2893,7 +2896,7 @@ function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C
 // A failed step never strands the player: any exception aborts the cinematic, which restores control, camera and actors.
 function stepCine(dt){try{stepCineInner(dt)}catch(e){const C=S.cine;cineDiag('cinematic_error',{cinematic:C&&C.id,error:String(e&&e.message||e)});console.warn(e);if(S.cine)endCine('abort')}}
 function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
-  updMotion(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;cfxTick(dt);C.clock+=dt;
+  updMotion(dt);updAmbient(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;cfxTick(dt);C.clock+=dt;
   if(!dlg.length&&!C.cue){C.busy+=dt;if(C.busy>(J.max_s||CINE_WATCHDOG)){cineDiag('watchdog',{cinematic:C.id,after_s:Math.round(C.busy)});endCine('abort');return}}
   C.lb=Math.max(0,Math.min(1,C.lb+(C.lbOn?dt:-dt)*3));
   if(C.cam&&C.cam.t<C.cam.d){C.cam.t=Math.min(C.cam.d,C.cam.t+dt);cineCamApply()}
@@ -3279,6 +3282,12 @@ for(const[k,src]of[['haven_weathered_kit','@asset:art/atlases/prototype/haven_we
   ['haven_vfx','@asset:art/atlases/prototype/haven_vfx_atlas.webp'],['haven_phone_ui','@asset:art/atlases/prototype/haven_phone_ui_atlas.webp'],
   ['opening_fx','@asset:art/atlases/prototype/opening_fx_atlas.webp'],['opening_backdrops','@asset:art/atlases/prototype/opening_backdrops_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HHW,HARK,HITM,HENG,HVFX,HPUI,HOPF,HOPB])Object.assign(HENV.frames,J.frames||{});
+// Wilderness EDK (2026-12-12; design/levels/wilderness_edk/INTEGRATION.md): im 25-33 from the approved package
+// (art/requests/wilderness_edk_v1.board_atlas.json), im 34-36 derived (tools/derive_wilderness.py). Frames carry their own
+// native density (res); level-scoped like every kit since im 12.
+const HWTR={};const HWUN={};const HWRK={};const HWCL={};const HWDB={};const HWTL={};const HWWA={};const HWFG={};const HWMG={};const HWGR={};const HWPX={};const HWFX={};
+for(const[k,src]of[['wld_trees_kit','@asset:art/atlases/prototype/wld_trees_kit_atlas.webp'],['wld_undergrowth_kit','@asset:art/atlases/prototype/wld_undergrowth_kit_atlas.webp'],['wld_rocks_kit','@asset:art/atlases/prototype/wld_rocks_kit_atlas.webp'],['wld_cliffs_kit','@asset:art/atlases/prototype/wld_cliffs_kit_atlas.webp'],['wld_debris_kit','@asset:art/atlases/prototype/wld_debris_kit_atlas.webp'],['wld_trail_kit','@asset:art/atlases/prototype/wld_trail_kit_atlas.webp'],['wld_water_kit','@asset:art/atlases/prototype/wld_water_kit_atlas.webp'],['wld_foreground_kit','@asset:art/atlases/prototype/wld_foreground_kit_atlas.webp'],['wld_magick_kit','@asset:art/atlases/prototype/wld_magick_kit_atlas.webp'],['wld_ground_kit','@asset:art/atlases/prototype/wld_ground_kit_atlas.webp'],['wld_parallax_kit','@asset:art/atlases/prototype/wld_parallax_kit_atlas.webp'],['wld_particles_kit','@asset:art/atlases/prototype/wld_particles_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HWTR,HWUN,HWRK,HWCL,HWDB,HWTL,HWWA,HWFG,HWMG,HWGR,HWPX,HWFX])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -3534,6 +3543,19 @@ function phStatic(g,e,R){const P=e.placeholder,w=Math.ceil(R.w);
   const ps=e.pos||{x:0,y:FY0},sz=e.size||{w:R.jw,h:100},x=Math.round(jx(ps.x)),yb=Math.round(FT+jz(ps.y)),ew=Math.round(jx(sz.w)),eh=Math.round(jx(sz.h));
   g.fillStyle=P.color||'#3a3040';g.fillRect(x,yb-eh,ew,eh);if(P.stripe){g.fillStyle=P.stripe;g.fillRect(x,yb-Math.round(eh*.32),ew,Math.max(1,Math.round(jx(P.stripe_h||4))))}}
 let MOT={rk:null};const MSEG={};
+// ---------- ambient emitters (room "ambient"; engine/shared/ambientfx.js, design/rules/ambient-effects.md) ----------
+// One emitter set per room entry (seeded by room id), updated in step() with last frame's visible world rect and drawn
+// after the front fog. Presentation only. Quality: ?ambient=off|low|high or localStorage s2d_ambient (default high).
+let AMB={rk:null,fx:null};const AMB_Q=AmbientFX.quality();
+function ambView(){const a=s2w(V.vx,V.vy),b=s2w(V.vx+V.vw,V.vy+V.vh);return{x0:a.x,y0:a.y,x1:b.x,y1:b.y}}
+function ambReset(){const A=room&&room.ambient;AMB={rk,fx:null};if(!A)return;let seed=7;for(const c of String(rk))seed=(seed*31+c.charCodeAt(0))>>>0;
+  const spec={...A,emitters:(A.emitters||[]).map(e=>({...e,...(e.area?{area_px:{x:jx(e.area.x),y:FT+jz(e.area.y)-jx(e.area.h),w:jx(e.area.w),h:jx(e.area.h)}}:{}),...(e.if?{cond:()=>cond(e.if)}:{})}))};
+  AMB.fx=AmbientFX.create(spec,AMBP.presets||{},A.seed??seed,AMB_Q)}
+function updAmbient(dt){if(!room||!room.ambient)return;if(AMB.rk!==rk)ambReset();if(AMB.fx)AMB.fx.update(dt,ambView())}
+function ambSprite(n,x,y,s,rot,a,flip){const f=HF(n);if(!f)return false;const r=f.res||1,w=f.w*s,h=f.h*s;
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);if(flip)ctx.scale(-1,1);ctx.globalAlpha=a;ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,-w/2,-h/2,w,h);ctx.restore();return true}
+function drawAmbient(){if(!room||!room.ambient||!ENVOK())return;if(AMB.rk!==rk)ambReset();if(AMB.fx)AMB.fx.draw(ctx,ambSprite)}
 function motionReset(){const M=room&&room.motion;MOT={rk,speed:M?M.speed:0,tw:null,travel:0,ph:M?M.layers.map(L=>L.ph0):[],py:M?M.layers.map(()=>0):[]}}
 function layerDim(L){if(L.size)return L.size;const f=L.sprite&&HF(L.sprite);return f?{w:f.w,h:f.h}:null}
 const pmod=(a,n)=>((a%n)+n)%n;
@@ -3826,6 +3848,7 @@ const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_ro
 LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
+if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
@@ -3840,7 +3863,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak'};
+const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -5014,7 +5037,7 @@ function step(dt){
   if(hitstop>0&&!dlg.length){hitstop-=dt;pressed={};return}
   t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;if(p.land>0)p.land-=dt;
   if(S.invOpen){menuStep(dt);return}
-  updMotion(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);
+  updMotion(dt);updAmbient(dt);updPerception(dt);updPropMoves(dt);cfxTick(dt);
   if(dlg.length){if(p.pose&&p.pose.live)p.pose.t+=dt;dlgInput();pressed={};return}
   const picking=updateLockpick(dt,keys.left||keys.right||keys.up||keys.down);
   if(picking)pressed.use=false;
@@ -5774,7 +5797,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
-  list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');
+  list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');if(room.ambient)drawAmbient();
   if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X))drawCastFx();drawArtFront();if(S.predicted.length){drawIntents();drawForesight()}
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
@@ -5895,6 +5918,7 @@ cv.addEventListener('pointerdown',e=>{{const R=S?.cine?.skipRect;if(R){const r=c
 function begin(lvl){LEVEL=lvl||'errand';document.getElementById('start').hidden=true;document.getElementById('end').hidden=true;reset();running=true;keys={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=()=>{document.getElementById('end').hidden=true;document.getElementById('start').hidden=false};
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
+document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);

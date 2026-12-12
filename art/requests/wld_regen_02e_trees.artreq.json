@@ -1,0 +1,46 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_02e_trees",
+  "kind": "environment",
+  "for": [
+    "wld_tree_mixed_green_oak",
+    "wld_tree_mixed_autumn_oak",
+    "wld_tree_mixed_birch_clump",
+    "wld_tree_mixed_golden_birch",
+    "wld_tree_mixed_red_maple",
+    "wld_tree_mixed_dead_oak",
+    "wld_tree_mixed_gnarled_oak",
+    "wld_tree_mixed_spreading_oak",
+    "wld_tree_mixed_young_oak",
+    "wld_tree_mixed_pink_blossom_tree",
+    "wld_tree_mixed_white_blossom_tree",
+    "wld_tree_mixed_golden_tree",
+    "wld_tree_mixed_red_multistem",
+    "wld_tree_mixed_small_round_tree",
+    "wld_tree_mixed_fir",
+    "wld_tree_mixed_dark_spruce",
+    "wld_tree_mixed_scots_pine",
+    "wld_tree_mixed_umbrella_pine",
+    "wld_tree_mixed_narrow_spruce",
+    "wld_tree_mixed_drooping_spruce",
+    "wld_tree_mixed_tall_pine",
+    "wld_tree_mixed_blue_spruce",
+    "wld_tree_mixed_golden_fir"
+  ],
+  "status": "requested",
+  "priority": 4,
+  "deliver": {
+    "images": 12,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "2 trees per image (last image 1), ~2x previous size, flat magenta instead of checkerboard"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_02E.png"
+  ],
+  "prompt": "the 23 tree designs of WLD_02E rows 1-3 except the great oak; saplings/shrubs/stumps/log unchanged. Game heights in brackets (game px); draw at about 3 image px per game px. Layout: 2 trees per image (last image 1), ~2x previous size, flat magenta instead of checkerboard. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}

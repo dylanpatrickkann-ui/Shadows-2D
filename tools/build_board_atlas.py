@@ -145,7 +145,34 @@ def matte_white_fx(px, steam=False, checker=False):
     return np.clip(rgb, 0, 255), a_em
 
 
-def matte_backdrop(px, dark=False, flat_std=3.0, min_area=300, feather=1.6, light_min=222):
+def backdrop_holes(px, bg, lum_min=236, sd_max=9.0):
+    """Opt-in ("holes": true; Wilderness EDK 2026-12-12): small see-through gaps in foliage on a near-white backdrop that
+    the flat-region test misses because they are a few px wide between ink outlines. A gap = a bright (mean >= lum_min),
+    neutral (mean saturation < 6.5: cream petals are warmer) component, flat in itself (own std < sd_max), NOT embedded in other bright paint (its
+    2 px ring is mostly dark/colour), so white petals, blossom and birch bark keep their highlights."""
+    g = px.mean(-1)
+    sat = px.max(-1) - px.min(-1)
+    cand = (g > 228) & (sat < 18) & ~bg
+    lab, n = ndi.label(cand)
+    if not n:
+        return np.zeros_like(bg)
+    idx = range(1, n + 1)
+    area = ndi.sum(np.ones_like(g), lab, idx)
+    mg, sd, ms = ndi.mean(g, lab, idx), ndi.standard_deviation(g, lab, idx), ndi.mean(sat, lab, idx)
+    bright = (g > 228) & ~bg
+    ok = []
+    for i, sl in enumerate(ndi.find_objects(lab)):
+        if not (area[i] >= 4 and mg[i] >= lum_min and sd[i] < sd_max and ms[i] < 6.5):
+            continue
+        y0, x0 = max(0, sl[0].start - 3), max(0, sl[1].start - 3)
+        m = lab[y0:sl[0].stop + 3, x0:sl[1].stop + 3] == i + 1
+        ring = ndi.binary_dilation(m, iterations=2) & ~m
+        if bright[y0:sl[0].stop + 3, x0:sl[1].stop + 3][ring].mean() < .35:
+            ok.append(i + 1)
+    return np.isin(lab, ok)
+
+
+def matte_backdrop(px, dark=False, flat_std=3.0, min_area=300, feather=1.6, light_min=222, holes=False):
     """RGB board on a baked backdrop: a near-white / light-grey checkerboard (most 2026-12-05 boards) or, with dark=True,
     a near-black matte. Background = backdrop-coloured pixels that are locally flat (painted whites carry texture),
     grown from the border AND from enclosed holes large enough to be real gaps (between an arm and the body).
@@ -180,6 +207,8 @@ def matte_backdrop(px, dark=False, flat_std=3.0, min_area=300, feather=1.6, ligh
     else:
         bg = np.zeros(like.shape, bool)
     bg = ndi.binary_opening(bg, iterations=1) | (bg & ndi.binary_erosion(bg, iterations=2))
+    if holes:
+        bg |= backdrop_holes(px, bg)
     dist = ndi.distance_transform_edt(~bg)                      # px from the backdrop, inside the subject
     alpha = np.clip(dist / feather, 0, 1)
     # rim (<= rim px): strand and fringe pixels are a mix of the backdrop and the nearby subject colour; alpha by colour
@@ -202,11 +231,17 @@ def matte_backdrop(px, dark=False, flat_std=3.0, min_area=300, feather=1.6, ligh
 def apply_matte(sub, S):
     m = S['matte']
     if m == 'magenta':
-        return matte_magenta(sub)
+        rgb, a = matte_magenta(sub)
+        if S.get('despill_edge'):        # opt-in: magenta baked into opaque outline pixels of downscaled boards
+            band = (ndi.distance_transform_edt(a > .5) <= S['despill_edge']) & (a > 0)
+            ex = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 6, 0, None) * band
+            rgb[..., 0] -= ex
+            rgb[..., 2] -= ex
+        return rgb, a
     if m == 'alpha':
         return matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
     if m == 'backdrop':
-        return matte_backdrop(sub, S.get('dark', False), S.get('flat_std', 3.0), S.get('min_area', 300), S.get('feather', 1.6), S.get('light_min', 222))
+        return matte_backdrop(sub, S.get('dark', False), S.get('flat_std', 3.0), S.get('min_area', 300), S.get('feather', 1.6), S.get('light_min', 222), S.get('holes', False))
     if m == 'white_fx':
         return matte_white_fx(sub, S.get('steam', False), S.get('checker', False))
     if m == 'none':                      # opaque painted plate (panorama): kept whole
@@ -246,11 +281,11 @@ class Board:
             cls._cache[key] = Board(key, S)
         return cls._cache[key]
 
-    def cut(self, rect, keep='all', erase=()):
+    def cut(self, rect, keep='all', erase=(), matte_opts=None):
         x, y, w, h = rect
         x0, y0, x1, y1 = max(0, x - PAD), max(0, y - PAD), min(self.w, x + w + PAD), min(self.h, y + h + PAD)
         sub = self.px[y0:y1, x0:x1].copy()
-        rgb, alpha = apply_matte(sub, self.S)
+        rgb, alpha = apply_matte(sub, {**self.S, **matte_opts} if matte_opts else self.S)   # per-piece matte overrides
         # nothing outside the reviewed rect (+PAD) belongs to this frame; a neighbour's limb inside PAD is removed by
         # "keep" or an explicit erase box (board coordinates)
         for ex, ey, ew, eh in erase:
@@ -501,10 +536,15 @@ def build_kit(M, K, check, report):
     crops, scales, recs = {}, {}, {}
     for P in K['pieces']:
         S = M['sources'][P['source']]
-        im, box = Board.get(P['source'], S).cut(P['rect'], P.get('keep', 'all'), P.get('erase', ()))
+        im, box = Board.get(P['source'], S).cut(P['rect'], P.get('keep', 'all'), P.get('erase', ()), P.get('matte_opts'))
         if P.get('rotate'):
             im = im.rotate(P['rotate'], expand=True)
         crops[P['id']] = (im, box)
+    # "native_max": N (opt-in, Wilderness EDK 2026-12-12): every piece keeps its own source density (source px per logical
+    # px) up to N. Pieces drawn coarser than N are never upscaled (frame res = their native density); denser pieces are
+    # area-reduced to exactly N, the most any room displays (render scale 2 x zoom). Frame res is per frame, as before.
+    nat = K.get('native_max')
+    res_of = {}
     for P in K['pieces']:                     # explicit sizes first, then pieces that share another piece's scale
         im = crops[P['id']][0]
         if 'height' in P:
@@ -519,9 +559,14 @@ def build_kit(M, K, check, report):
             if ref not in scales:
                 raise SystemExit(f"{K['id']}.{P['id']}: no size (height/width/scale/scale_of)")
             scales[P['id']] = scales[ref]
+    if nat:
+        for P in K['pieces']:
+            ppl = D / scales[P['id']]          # source px per logical px
+            res_of[P['id']] = min(ppl, nat)
+            scales[P['id']] = res_of[P['id']] / ppl
     sprites = {}
     for P in K['pieces']:
-        sim = scale_img(crops[P['id']][0], scales[P['id']])
+        sim = crops[P['id']][0] if nat and abs(scales[P['id']] - 1) < 1e-9 else scale_img(crops[P['id']][0], scales[P['id']])
         if P.get('pair_of'):                   # state pairs share a canvas: same size, aligned bottom-centre
             pass
         sprites[P['id']] = sim
@@ -565,14 +610,17 @@ def build_kit(M, K, check, report):
         s = sprites[P['id']]
         x, y = pos[P['id']]
         atlas.paste(s, (x + APAD, y + APAD))
-        f = dict(x=x + APAD, y=y + APAD, w=round(s.width / D, 2), h=round(s.height / D, 2), res=D, im=K['im'],
+        Dp = round(res_of[P['id']], 4) if nat else D
+        f = dict(x=x + APAD, y=y + APAD, w=round(s.width / Dp, 2), h=round(s.height / Dp, 2), res=Dp, im=K['im'],
                  role=P.get('role', 'prop'))
-        for k in ('tags', 'blend', 'kind', 'emissive', 'anim', 'occlusion_only', 'place', 'notes', 'pool', 'no_mirror'):
+        for k in ('tags', 'blend', 'kind', 'emissive', 'anim', 'occlusion_only', 'place', 'notes', 'pool', 'no_mirror', 'pivot', 'footprint', 'collision'):
             if k in P:
                 f[k] = P[k]
         frames[P['id']] = f
         recs[P['id']] = dict(source=M['sources'][P['source']]['path'], rect=P['rect'], crop_box=crops[P['id']][1],
                              scale=round(scales[P['id']], 5), logical=[f['w'], f['h']])
+        if nat:
+            recs[P['id']]['native_density'] = round(res_of[P['id']] / scales[P['id']], 4)   # source px per logical px
     out = dict(format='shadows2d.kit_atlas/1', id=K['id'], atlas=Path(K['atlas']).name, im=K['im'], density=D,
                _notes=f"GENERATED by tools/build_board_atlas.py from {M['_path']} ({K['id']}). Frame x,y are atlas px; w,h are "
                       f"logical (engine) px; res = atlas px per logical px. " + K.get('notes', ''),

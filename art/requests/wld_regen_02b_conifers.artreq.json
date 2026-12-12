@@ -1,0 +1,29 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_02b_conifers",
+  "kind": "environment",
+  "for": [
+    "wld_tree_conifer_pine",
+    "wld_tree_conifer_spruce",
+    "wld_tree_conifer_blue_fir",
+    "wld_tree_conifer_spreading_evergreen",
+    "wld_tree_conifer_gnarled_pine",
+    "wld_tree_conifer_sapling"
+  ],
+  "status": "requested",
+  "priority": 1,
+  "deliver": {
+    "images": 3,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "2 trees per image, ~950 px tall, shared baseline ~60 px above the bottom"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_02B.png"
+  ],
+  "prompt": "tall pine (330), spruce (320), blue fir (320), spreading evergreen (300), gnarled pine (260), young conifer (200). Game heights in brackets (game px); draw at about 3 image px per game px. Layout: 2 trees per image, ~950 px tall, shared baseline ~60 px above the bottom. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}

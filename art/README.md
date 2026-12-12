@@ -69,3 +69,9 @@ Blue Rose exterior, atmosphere (soft alpha `alpha_soft`) and the burner phone: `
 `sheets/haven_dock/` + `haven_dock_kit_atlas` (im 6). Dockworkers: `tools/cut_cast_sheet.py requests/haven_dockworkers.json` ->
 `haven_dock_cast_atlas`. Rect proposals for illustrated boards: `tools/detect_board_frames.py` (review aid only).
 Record: `design/levels/rose_blue_rose_handoff/INTEGRATION.md`.
+
+Wilderness EDK (2026-12-12): originals in `art/source/wilderness_edk_v1/` (25 boards + `PROVENANCE.json`); package kits
+`requests/wilderness_edk_v1.board_atlas.json` -> `wld_trees/undergrowth/rocks/cliffs/debris/trail/water/foreground/magick_kit`
+(im 25–33, native density per piece capped at 4); derived kits (`python tools/derive_wilderness.py`, generated boards in
+`sheets/wilderness_derived/`) -> `wld_ground_kit` (seamless materials + transition decals), `wld_parallax_kit` (sets A/B/C
++ sky), `wld_particles_kit` (im 34–36). Source-to-runtime map and regeneration list: `design/levels/wilderness_edk/`.

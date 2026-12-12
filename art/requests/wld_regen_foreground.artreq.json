@@ -1,0 +1,35 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_foreground",
+  "kind": "environment",
+  "for": [
+    "wld_fg_left_branch",
+    "wld_fg_branch_arch",
+    "wld_fg_canopy_edge",
+    "wld_fg_right_branch",
+    "wld_fg_hanging_ivy",
+    "wld_fg_looping_vines",
+    "wld_fg_hanging_moss",
+    "wld_fg_conifer_bough",
+    "wld_fg_foreground_fern",
+    "wld_fg_tall_grasses",
+    "wld_fg_flowering_foreground_shrub",
+    "wld_fg_large_trunk"
+  ],
+  "status": "requested",
+  "priority": 6,
+  "deliver": {
+    "images": 7,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "images 1-6: two pieces each, ~500 px tall; image 7: the large foreground trunk alone, ~800 px tall; framing pieces may touch one stated edge"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_11.png"
+  ],
+  "prompt": "left branch (180), branch arch (170), canopy edge (150), right branch (170), hanging ivy (170), looping vines (190), hanging moss (160), conifer bough (170), foreground fern (150), tall grasses (150), flowering foreground shrub (120), large foreground trunk (260). Game heights in brackets (game px); draw at about 3 image px per game px. Layout: images 1-6: two pieces each, ~500 px tall; image 7: the large foreground trunk alone, ~800 px tall; framing pieces may touch one stated edge. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}

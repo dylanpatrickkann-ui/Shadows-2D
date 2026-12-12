@@ -1,0 +1,1113 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_wilderness",
+ "title": "Test: Wilderness kit",
+ "order": "test",
+ "summary": "Wilderness EDK v1 verification: layering, trunk collision and canopy pass-behind, ground transitions, parallax sets A and C, water bank with an explicit collider, foreground, ground fog and ambient emitters.",
+ "goal": "Walk the clearing and the misty ridge.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "wild_clearing",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "board",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "wild_clearing",
+   "name": "Wilderness test: forest clearing (set A, day)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10",
+    "notes": "zoom 1: the trees read at full height; density needed = render scale 2 x zoom 1 = 2 atlas px per logical px"
+   },
+   "spawns": {
+    "start": {
+     "x": 80,
+     "y": 290
+    },
+    "from_mist": {
+     "x": 1360,
+     "y": 290
+    }
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor); no scenery travel"
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true,
+     "notes": "separate sky layer (derived gradient, set A)"
+    },
+    {
+     "sprite": "wld_px_a_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_a_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.5 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_grass",
+     "pos": {
+      "x": 40,
+      "y": 236
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_litter",
+     "pos": {
+      "x": 150,
+      "y": 222
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 318
+     },
+     "notes": "clearing floor"
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 296
+     },
+     "repeat_x": true,
+     "notes": "trail band through the clearing"
+    },
+    {
+     "sprite": "wld_path_straight_path",
+     "pos": {
+      "x": 820,
+      "y": 272
+     },
+     "notes": "side path toward the back (decal; perspective art)"
+    },
+    {
+     "sprite": "wld_decal_patch_moss",
+     "pos": {
+      "x": 980,
+      "y": 238
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 1120,
+      "y": 246
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_gravel",
+     "pos": {
+      "x": 360,
+      "y": 340
+     }
+    },
+    {
+     "sprite": "wld_water_pond_edge",
+     "pos": {
+      "x": 1150,
+      "y": 232
+     },
+     "notes": "static bank art; water collision is the collider \"pond_water\""
+    },
+    {
+     "sprite": "wld_water_lily_pads",
+     "pos": {
+      "x": 1240,
+      "y": 226
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "tree_oak_back",
+     "sprite": "wld_tree_decid_old_oak",
+     "pos": {
+      "x": 120,
+      "y": 200
+     },
+     "solid": true,
+     "footprint": {
+      "x": 114.89,
+      "y": 193.18,
+      "w": 10.23,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_pine_back",
+     "sprite": "wld_tree_mixed_scots_pine",
+     "pos": {
+      "x": 300,
+      "y": 196
+     },
+     "solid": true,
+     "footprint": {
+      "x": 295.23,
+      "y": 189.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_birch_back",
+     "sprite": "wld_tree_decid_birch_cluster",
+     "pos": {
+      "x": 470,
+      "y": 202
+     },
+     "solid": true,
+     "footprint": {
+      "x": 465.23,
+      "y": 195.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_spruce_back",
+     "sprite": "wld_tree_mixed_dark_spruce",
+     "pos": {
+      "x": 700,
+      "y": 197
+     },
+     "solid": true,
+     "footprint": {
+      "x": 695.57,
+      "y": 190.18,
+      "w": 8.86,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_maple_back",
+     "sprite": "wld_tree_mixed_red_maple",
+     "pos": {
+      "x": 960,
+      "y": 199
+     },
+     "solid": true,
+     "footprint": {
+      "x": 955.91,
+      "y": 192.18,
+      "w": 8.18,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_fir_back",
+     "sprite": "wld_tree_mixed_golden_fir",
+     "pos": {
+      "x": 1080,
+      "y": 196
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1075.57,
+      "y": 189.18,
+      "w": 8.86,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_broad_back",
+     "sprite": "wld_tree_decid_broadleaf_tree",
+     "pos": {
+      "x": 1360,
+      "y": 201
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1355.23,
+      "y": 194.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_oak_mid",
+     "sprite": "wld_tree_mixed_spreading_oak",
+     "pos": {
+      "x": 230,
+      "y": 246
+     },
+     "solid": true,
+     "footprint": {
+      "x": 226.59,
+      "y": 239.18,
+      "w": 6.82,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "sapling_mid",
+     "sprite": "wld_sapling_mixed_sapling_b",
+     "pos": {
+      "x": 640,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "tree_autumn_mid",
+     "sprite": "wld_tree_decid_sparse_autumn_tree",
+     "pos": {
+      "x": 1010,
+      "y": 252
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1005.23,
+      "y": 245.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "tree_front",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 520,
+      "y": 334
+     },
+     "solid": true,
+     "footprint": {
+      "x": 516.59,
+      "y": 327.18,
+      "w": 6.82,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "snag_front",
+     "sprite": "wld_tree_weathered_broken_snag",
+     "pos": {
+      "x": 1300,
+      "y": 328
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1297.27,
+      "y": 321.18,
+      "w": 5.45,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "boulder",
+     "sprite": "wld_rock_a_rounded_boulder",
+     "pos": {
+      "x": 760,
+      "y": 316
+     },
+     "solid": true,
+     "footprint": {
+      "x": 741.6,
+      "y": 303.73,
+      "w": 36.8,
+      "h": 12.27
+     },
+     "height": 39.54
+    },
+    {
+     "id": "rocks_small",
+     "sprite": "wld_rock_b_small_rock_cluster",
+     "pos": {
+      "x": 820,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "log_fallen",
+     "sprite": "wld_debris_fallen_mossy_log",
+     "pos": {
+      "x": 380,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 352.0,
+      "y": 252,
+      "w": 56,
+      "h": 10
+     },
+     "height": 30.0
+    },
+    {
+     "id": "stump",
+     "sprite": "wld_debris_cut_stump",
+     "pos": {
+      "x": 900,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 886.4,
+      "y": 241.82,
+      "w": 27.2,
+      "h": 8.18
+     },
+     "height": 27.27
+    },
+    {
+     "id": "brambles",
+     "sprite": "wld_bramble_thorn_pile",
+     "pos": {
+      "x": 1180,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1162.0,
+      "y": 290,
+      "w": 36,
+      "h": 10
+     },
+     "height": 23.18,
+     "notes": "dense bramble: opt-in barrier"
+    },
+    {
+     "id": "fence_a",
+     "sprite": "wld_trail_fence",
+     "pos": {
+      "x": 1110,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1084.0,
+      "y": 264,
+      "w": 52,
+      "h": 4
+     },
+     "height": 34.09
+    },
+    {
+     "id": "fence_end",
+     "sprite": "wld_trail_fence_end",
+     "pos": {
+      "x": 1166,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1156.0,
+      "y": 266,
+      "w": 20,
+      "h": 4
+     },
+     "height": 34.09
+    },
+    {
+     "id": "signpost",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 860,
+      "y": 280
+     },
+     "solid": true,
+     "footprint": {
+      "x": 857.0,
+      "y": 276,
+      "w": 6,
+      "h": 4
+     },
+     "height": 43.64
+    },
+    {
+     "id": "shrub_a",
+     "sprite": "wld_shrub_rounded_shrub",
+     "pos": {
+      "x": 60,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "shrub_b",
+     "sprite": "wld_shrub_red_berries",
+     "pos": {
+      "x": 600,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "shrub_c",
+     "sprite": "wld_shrub_white_flowering_shrub",
+     "pos": {
+      "x": 1250,
+      "y": 252
+     },
+     "solid": false
+    },
+    {
+     "id": "fern_a",
+     "sprite": "wld_under_fern_clump",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "fern_b",
+     "sprite": "wld_grass_lady_fern",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "grass_a",
+     "sprite": "wld_grass_tussock_grass",
+     "pos": {
+      "x": 180,
+      "y": 318
+     },
+     "solid": false
+    },
+    {
+     "id": "grass_b",
+     "sprite": "wld_grass_cattails",
+     "pos": {
+      "x": 1300,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "flowers_a",
+     "sprite": "wld_flower_oxeye_daisy",
+     "pos": {
+      "x": 690,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "flowers_b",
+     "sprite": "wld_flower_bluebell",
+     "pos": {
+      "x": 720,
+      "y": 306
+     },
+     "solid": false
+    },
+    {
+     "id": "flowers_c",
+     "sprite": "wld_flower_foxglove",
+     "pos": {
+      "x": 1040,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "flowers_d",
+     "sprite": "wld_flower_poppy",
+     "pos": {
+      "x": 440,
+      "y": 310
+     },
+     "solid": false
+    },
+    {
+     "id": "mushrooms",
+     "sprite": "wld_fungi_fly_agaric",
+     "pos": {
+      "x": 910,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "leaf_pile",
+     "sprite": "wld_debris_leaf_pile",
+     "pos": {
+      "x": 280,
+      "y": 292
+     },
+     "solid": false
+    },
+    {
+     "id": "twigs",
+     "sprite": "wld_debris_twigs",
+     "pos": {
+      "x": 610,
+      "y": 324
+     },
+     "solid": false
+    },
+    {
+     "id": "fg_ferns",
+     "sprite": "wld_fg_foreground_fern",
+     "pos": {
+      "x": 40,
+      "y": 356
+     },
+     "solid": false,
+     "notes": "foreground (no collision)"
+    },
+    {
+     "id": "fg_grass",
+     "sprite": "wld_fg_tall_grasses",
+     "pos": {
+      "x": 1020,
+      "y": 358
+     },
+     "solid": false,
+     "notes": "foreground (no collision)"
+    },
+    {
+     "id": "fg_branch",
+     "sprite": "wld_fg_left_branch",
+     "pos": {
+      "x": 70,
+      "y": 352
+     },
+     "solid": false,
+     "elev": 262,
+     "notes": "foreground canopy hanging into the top of the frame (no collision)"
+    }
+   ],
+   "colliders": [
+    {
+     "id": "pond_water",
+     "x": 1150,
+     "y": 196,
+     "w": 120,
+     "d": 34,
+     "h": 4,
+     "art": "water_bank",
+     "notes": "explicit water region (blocked); the bank art never defines water collision. WREP replaces this later."
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_mist",
+     "kind": "edge",
+     "area": {
+      "x": 1390,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "wild_mist",
+     "to_spawn": "from_clearing"
+    }
+   ],
+   "ambient": {
+    "wind": {
+     "x": 10,
+     "gust_every": [
+      9,
+      15
+     ],
+     "gust_mul": 2.5
+    },
+    "emitters": [
+     {
+      "preset": "leaves"
+     },
+     {
+      "preset": "pollen",
+      "rate": 4,
+      "cap": 22
+     },
+     {
+      "preset": "seeds"
+     }
+    ],
+    "notes": "mild wind (handoff D). Quality ?ambient=off|low|high"
+   },
+   "notes": "Disposable Wilderness EDK test room (tools/layout_wilderness.py). Arena floor between the trail band and the front row is over 320 px wide; interactables keep 48 px clear."
+  },
+  {
+   "id": "wild_mist",
+   "name": "Wilderness test: misty ridge (set C, dusk)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0b0c12"
+   },
+   "spawns": {
+    "from_clearing": {
+     "x": 40,
+     "y": 290
+    }
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move"
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_c_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_moss",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_rocky",
+     "pos": {
+      "x": 520,
+      "y": 250
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt_small",
+     "pos": {
+      "x": 140,
+      "y": 320
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_litter",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cliff_left",
+     "sprite": "wld_cliff_a_left_cliff_edge",
+     "pos": {
+      "x": 640,
+      "y": 206
+     },
+     "solid": true,
+     "footprint": {
+      "x": 580.0,
+      "y": 190,
+      "w": 120,
+      "h": 16
+     },
+     "height": 60,
+     "notes": "cliff: explicit collider below (the painted top is not walkable)"
+    },
+    {
+     "id": "cliff_straight",
+     "sprite": "wld_cliff_a_straight_cliff",
+     "pos": {
+      "x": 790,
+      "y": 204
+     },
+     "solid": true,
+     "footprint": {
+      "x": 735.0,
+      "y": 188,
+      "w": 110,
+      "h": 16
+     },
+     "height": 60
+    },
+    {
+     "id": "rock_crag",
+     "sprite": "wld_rock_c_crag",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 912.69,
+      "y": 201.73,
+      "w": 54.62,
+      "h": 12.27
+     },
+     "height": 60
+    },
+    {
+     "id": "spruce_a",
+     "sprite": "wld_tree_conifer_spruce",
+     "pos": {
+      "x": 90,
+      "y": 200
+     },
+     "solid": true,
+     "footprint": {
+      "x": 85.23,
+      "y": 193.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "spruce_b",
+     "sprite": "wld_tree_mixed_drooping_spruce",
+     "pos": {
+      "x": 250,
+      "y": 206
+     },
+     "solid": true,
+     "footprint": {
+      "x": 245.23,
+      "y": 199.18,
+      "w": 9.55,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "snag",
+     "sprite": "wld_tree_weathered_hollow_snag",
+     "pos": {
+      "x": 420,
+      "y": 238
+     },
+     "solid": true,
+     "footprint": {
+      "x": 416.93,
+      "y": 231.18,
+      "w": 6.14,
+      "h": 6.82
+     },
+     "height": 60
+    },
+    {
+     "id": "magick_fungi",
+     "sprite": "wld_magick_luminous_fungi",
+     "pos": {
+      "x": 520,
+      "y": 300
+     },
+     "solid": false,
+     "notes": "conventional Imperial magick (WLD_13): not Beyond, no sanity effect"
+    },
+    {
+     "id": "stump_moss",
+     "sprite": "wld_debris_mossy_stump",
+     "pos": {
+      "x": 340,
+      "y": 286
+     },
+     "solid": true,
+     "footprint": {
+      "x": 326.4,
+      "y": 277.82,
+      "w": 27.2,
+      "h": 8.18
+     },
+     "height": 30.0
+    },
+    {
+     "id": "ferns",
+     "sprite": "wld_under_mixed_ferns",
+     "pos": {
+      "x": 180,
+      "y": 270
+     },
+     "solid": false
+    },
+    {
+     "id": "moss_rocks",
+     "sprite": "wld_under_moss_rocks",
+     "pos": {
+      "x": 700,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "fg_moss",
+     "sprite": "wld_fg_hanging_moss",
+     "pos": {
+      "x": 900,
+      "y": 352
+     },
+     "solid": false,
+     "elev": 255,
+     "notes": "foreground (no collision)"
+    }
+   ],
+   "colliders": [
+    {
+     "id": "cliff_wall",
+     "x": 580,
+     "y": 190,
+     "w": 420,
+     "d": 20,
+     "h": 80,
+     "notes": "cliff face: an authored boundary, not the painted slope"
+    }
+   ],
+   "lighting": {
+    "ambient": "#9aa4bf",
+    "sources": [
+     {
+      "id": "fungi_glow",
+      "prop": "magick_fungi",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 20
+      },
+      "radius": 60,
+      "color": "#b49cff",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.4
+     }
+    ],
+    "notes": "ordinary dusk; the fungus glow is conventional magick"
+   },
+   "fog": {
+    "layers": [
+     {
+      "id": "back_bank",
+      "sprite": "fog_bank_mid_02",
+      "depth": "back",
+      "y": 262,
+      "speed": 4,
+      "parallax": 0.85,
+      "alpha": 0.55,
+      "bob": 1.5,
+      "bob_period": 9
+     },
+     {
+      "id": "near_bank",
+      "sprite": "fog_bank_near_02",
+      "depth": "front",
+      "y": 372,
+      "speed": -6,
+      "parallax": 1.2,
+      "alpha": 0.45,
+      "bob": 2,
+      "bob_period": 7
+     }
+    ],
+    "notes": "ordinary ground fog (tools/fog_presets/ground_fog.json, lowered alpha so combat stays readable); never a Beyond incursion"
+   },
+   "exits": [
+    {
+     "id": "to_clearing",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "wild_clearing",
+     "to_spawn": "from_mist"
+    }
+   ],
+   "ambient": {
+    "wind": {
+     "x": 4
+    },
+    "emitters": [
+     {
+      "preset": "fireflies",
+      "area": {
+       "x": 0,
+       "y": 335,
+       "w": 1000,
+       "h": 120
+      }
+     },
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "notes": "Disposable Wilderness EDK test room (tools/layout_wilderness.py)."
+  }
+ ],
+ "notes": "Generated by tools/layout_wilderness.py. Test content only: no flags, items, story or progression."
+}

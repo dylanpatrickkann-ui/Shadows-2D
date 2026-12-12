@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Wilderness EDK v1 and WREP (2026-12-12)
+
+- Status: in_progress (integrated on branch `wilderness-edk-integration`; author review pending).
+- Source: `City_of_Shadows_Wilderness_EDK_v1.zip` (25 approved boards); record `design/levels/wilderness_edk/INTEGRATION.md`.
+- Done: art package promoted, 12 runtime kits (364 frames), demonstration level `test_wilderness`, ambient emitters, measurements.
+- Author decisions: regeneration list (trees, cliffs, foreground, near-woodland strips, water textures); renderer optimisation for per-frame resampled layers; WREP Phase 1 go-ahead (`design/handoffs/wrep_water_phase1.handoff.json`).
+- Done when: author reviews the test level, regenerated art is re-imported, WREP Phase 1 is scheduled or deferred.
+
 ### Series bestiary (2026-12-06)
 
 - Status: ready (filed; implementation not started).

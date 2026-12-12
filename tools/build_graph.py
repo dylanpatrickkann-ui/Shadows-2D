@@ -143,10 +143,18 @@ def targets(root=None):
     root = Path(root or ROOT)
     T = []
     boards = sorted(p.relative_to(root).as_posix() for p in (root / "art/requests").glob("*.board_atlas.json"))
+    # derived boards (not committed; regenerated from approved originals before their manifest is packed)
+    DERIVED = {"art/requests/wilderness_derived.board_atlas.json": "derive:wilderness"}
+    if (root / "art/source/wilderness_edk_v1").is_dir():
+        T.append(Target("derive:wilderness", "art", ["art/source/wilderness_edk_v1/*"], ["tools/derive_wilderness.py", "tools/build_board_atlas.py"],
+                        ["art/sheets/wilderness_derived/", "art/requests/wilderness_derived.board_atlas.json"],
+                        cmd=[sys.executable, "tools/derive_wilderness.py"],
+                        note="Wilderness EDK: seamless ground, transition decals, seam-repaired parallax, sky, particles (tools/derive_wilderness.py)"))
     for b in boards:
         name = "atlas:" + Path(b).name.split(".")[0]
-        T.append(Target(name, "art", [b] + manifest_sources(root, b), ["tools/build_board_atlas.py"], board_outputs(root, b),
+        T.append(Target(name, "art", [b] + ([] if b in DERIVED else manifest_sources(root, b)), ["tools/build_board_atlas.py"], board_outputs(root, b),
                         cmd=[sys.executable, "tools/build_board_atlas.py", "build", b], shared=["art/atlases/prototype/atlas_meta.json"],
+                        after=[DERIVED[b]] if b in DERIVED and (root / "art/source/wilderness_edk_v1").is_dir() else (),
                         note="approved boards -> runtime atlas + meta (tools/build_board_atlas.py)"))
     T.append(Target("portraits", "art", ["art/sheets/*/portraits/*"], ["tools/build_portrait_atlas.py"],
                     ["art/atlases/prototype/portraits_atlas.png", "art/atlases/prototype/portraits.json"],
