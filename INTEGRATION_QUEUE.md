@@ -9,6 +9,21 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Imperial Encampment EDK v1 / EDK-02 (2026-12-12)
+
+- Branch `edk02-imperial-encampment` (on top of `wilderness-edk-integration`, PR #27). Record:
+  `design/levels/imperial_edk/INTEGRATION.md`. 43 boards → 16 kits (372 frames), test level `test_imperial`.
+- Open: author decisions on item mapping (alcohol incl. mead, food, medical, keepsakes), red-cross emblems, sit/lie
+  interaction and light flicker follow-ups; missing modular connectors listed in the record.
+
+### Wilderness EDK v1 and WREP (2026-12-12)
+
+- Status: in_progress (integrated on branch `wilderness-edk-integration`; author review pending).
+- Source: `City_of_Shadows_Wilderness_EDK_v1.zip` (25 approved boards); record `design/levels/wilderness_edk/INTEGRATION.md`.
+- Done: art package promoted, 12 runtime kits (364 frames), demonstration level `test_wilderness`, ambient emitters, measurements.
+- Author decisions: regeneration list (trees, cliffs, foreground, near-woodland strips, water textures); renderer optimisation for per-frame resampled layers; WREP Phase 1 go-ahead (`design/handoffs/wrep_water_phase1.handoff.json`).
+- Done when: author reviews the test level, regenerated art is re-imported, WREP Phase 1 is scheduled or deferred.
+
 ### Series bestiary (2026-12-06)
 
 - Status: ready (filed; implementation not started).

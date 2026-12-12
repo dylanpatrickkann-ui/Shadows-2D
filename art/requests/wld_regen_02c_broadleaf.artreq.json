@@ -1,0 +1,29 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_02c_broadleaf",
+  "kind": "environment",
+  "for": [
+    "wld_tree_broadleaf_willow",
+    "wld_tree_broadleaf_columnar_tree",
+    "wld_tree_broadleaf_red_maple",
+    "wld_tree_broadleaf_airy_tree",
+    "wld_tree_broadleaf_rounded_tree",
+    "wld_tree_broadleaf_multi_trunk_tree"
+  ],
+  "status": "requested",
+  "priority": 2,
+  "deliver": {
+    "images": 3,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "2 trees per image, ~950 px tall"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_02C.png"
+  ],
+  "prompt": "weeping willow (290), columnar tree (300), red maple (290), airy open-crowned tree (280), rounded tree (250), multi-trunk tree (270). Game heights in brackets (game px); draw at about 3 image px per game px. Layout: 2 trees per image, ~950 px tall. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}
