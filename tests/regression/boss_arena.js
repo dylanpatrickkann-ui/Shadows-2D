@@ -3,6 +3,23 @@
   const checks=[], ok=(name,v,got)=>checks.push({name,ok:!!v,got:v?undefined:got});
   const save=localStorage.getItem(SAVE_KEY), origLevel=arenaConfig.level;
   try {
+    arenaTitle();
+    const visibleOverlay=()=>[...document.querySelectorAll('.ov')].filter(el=>!el.hidden).map(el=>el.id).join(',');
+    const testIds=['playAI','playUT','playCT','playL5T','playI1','play6','playHE','playBay','playSKY','playWLD','playIMP','playBoss'];
+    ok('main title excludes all test environments',visibleOverlay()==='start'&&testIds.every(id=>document.getElementById(id).closest('.ov').id==='test-select'));
+    document.getElementById('open-tests').click();
+    ok('testing submenu exclusively visible with all original launchers',visibleOverlay()==='test-select'&&testIds.every(id=>typeof document.getElementById(id).onclick==='function'));
+    document.getElementById('tests-back').click();
+    ok('testing back returns to main',visibleOverlay()==='start');
+    document.getElementById('open-tests').click();
+    document.getElementById('playBoss').click();
+    ok('boss picker is a third layer',visibleOverlay()==='boss-select');
+    document.getElementById('boss-back').click();
+    ok('boss picker back returns to testing',visibleOverlay()==='test-select');
+    document.getElementById('playUT').click();
+    ok('utility test launches and closes all title overlays',LEVEL==='utiltest'&&running&&visibleOverlay()==='');
+    arenaTitle();
+    document.getElementById('open-tests').click();
     document.getElementById('playBoss').click();
     ok('title opens character selection', !document.getElementById('boss-select').hidden && document.getElementById('boss-heroes').children.length===arenaRoster().length);
     arenaConfig.level=10;
