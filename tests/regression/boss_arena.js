@@ -3,6 +3,14 @@
   const checks=[], ok=(name,v,got)=>checks.push({name,ok:!!v,got:v?undefined:got});
   const save=localStorage.getItem(SAVE_KEY), origLevel=arenaConfig.level, origBoss=arenaConfig.boss;
   try {
+    // Pure renderer probe: no production atlas or graphics loading required.
+    const render={exposed_state:'core_exposed',sheet:{fps:8,anims:{idle:['i0','i1'],sweep_tell:['t0','t1'],core_exposed:['c0'],hurt:['h0'],defeat:['d0','d1']}}};
+    const visual={dead:false,pose:'idle',st:'idle',stT:.15,t:1,flash:0,ph:null};
+    ok('illustrated idle loops on simulation clock',aiSheetFrame(visual,render)==='i1');
+    ok('illustrated hurt selects distinct pose',aiSheetFrame({...visual,flash:.1},render)==='h0');
+    ok('hit flash does not hide tell',aiSheetFrame({...visual,ph:'tell',pose:'sweep_tell',stT:.8,t:.2,flash:.1},render)==='t1');
+    ok('hit flash does not hide core',aiSheetFrame({...visual,st:'core_exposed',pose:'core_exposed',flash:.1},render)==='c0');
+    ok('defeat holds last illustrated frame',aiSheetFrame({...visual,dead:true,deadT:1},render)==='d1');
     arenaConfig.boss='foreman';arenaTitle();
     const visibleOverlay=()=>[...document.querySelectorAll('.ov')].filter(el=>!el.hidden).map(el=>el.id).join(',');
     const testIds=['playAI','playUT','playCT','playL5T','playI1','play6','playHE','playBay','playSKY','playWLD','playIMP','playBoss'];
