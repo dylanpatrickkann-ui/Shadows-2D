@@ -1,0 +1,64 @@
+{
+  "format": "shadows2d.combat_presentation/1",
+  "id": "alex_combat_art",
+  "status": "draft",
+  "_notes": "PRESENTATION ONLY (design/rules/combat-vfx.md). How Alex's approved combat art (art/atlases/prototype/alex_combat*.json) is mapped onto the gameplay phases that content/abilities and content/rules/mechanics.rules.json already define. Nothing here changes a hitbox, a timing, a cost, a cooldown or a resource: frame lists are spread over the existing wind / act / rec phases, so the strike frame is the one on screen when the engine applies damage (the first frame of 'act'). Frame numbers are 0-based indices into the 6-frame anim. 'tail' frames play after the action ends only while the player gives no input (any input cancels them at once). All values are draft and tunable.",
+  "outfits": ["alex", "alex_hoodie"],
+  "combo": {
+    "_notes": "Basic combo hits 1-2 and the finisher (hit 3). The finisher art is chosen when hit 3 starts: front_kick when the nearest enemy ahead is beyond the punch reach of hits 1-2 (Alex's longer finisher reach), otherwise hook and uppercut alternate. Same damage, reach and stagger for every finisher (mechanics.rules.json basic_combo.hits[2]).",
+    "hits": [
+      {"anim": "jab",   "wind": [1], "act": [2], "rec": [3, 4], "tail": [5]},
+      {"anim": "cross", "wind": [1], "act": [2], "rec": [3, 4], "tail": [5]}
+    ],
+    "finishers": {
+      "hook":       {"wind": [1, 2], "act": [3], "rec": [3, 4], "tail": [5]},
+      "uppercut":   {"wind": [1, 2], "act": [3], "rec": [3, 4], "tail": [5]},
+      "front_kick": {"wind": [1, 2], "act": [3], "rec": [4],    "tail": [5]}
+    },
+    "chain_skip_guard": true
+  },
+  "states": {
+    "combat_idle":  {"anim": "combat_idle", "fps": 6, "loop": "pingpong"},
+    "combat_entry": {"anim": "combat_entry", "frames": [0, 1, 2, 3, 4, 5], "duration_s": 0.5},
+    "combat_exit":  {"anim": "combat_entry", "frames": [5, 4, 3, 2, 1, 0], "duration_s": 0.5, "_notes": "combat entry played in reverse"},
+    "hit_light":    {"anim": "hit_light", "frames": [1, 2, 3, 4], "_notes": "spread over the engine's hurt time (p.hurtT)"},
+    "hit_heavy":    {"anim": "hit_heavy", "frames": [1, 2, 3, 4], "heavy_fraction_of_max_hp": 0.2, "heavy_multiplier": 1.5},
+    "evade":        {"anims": ["duck_weave", "backward_dodge"], "frames": [1, 2, 3, 4, 5], "duration_s": 0.4, "_notes": "the existing Agility dodge roll (the 'Dodge' pop): alternates the duck-and-weave and the backward lean; no movement added"},
+    "knockdown":    {"anim": "knockdown", "frames": [0, 1, 2, 3, 4, 5], "beat_s": 0.75, "_notes": "the KO beat before the existing knocked-out handling (Alex invulnerable, no input); 0 disables it"},
+    "ground_recovery": {"anim": "ground_recovery", "frames": [0, 1, 2, 3, 4, 5], "duration_s": 1.1, "hold_first_s": 0.35, "_notes": "after the respawn, while the screen fades in; movement input cancels the rest"},
+    "low_sanity_idle": {"anim": "idle_low_sanity", "fps": 5, "loop": "cycle", "bands": ["fraying", "breaking", "breakdown"]},
+    "tail_fps": 12
+  },
+  "abilities": {
+    "_notes": "Keyed by the ability's art.hero_anim (a modifier's own art.hero_anim wins when Alex has it, e.g. shadow_claw -> claw_slash).",
+    "shadow_lash":    {"anim": "shadow_lash", "wind": [1, 2], "act": [3], "rec": [4], "tail": [5], "impact": true},
+    "claw_slash":     {"anim": "claw_slash", "wind": [1, 2], "act": [3], "rec": [4], "tail": [5], "impact": true,
+                       "slash": {"piece": "fx_mod_rising_claws", "at": "contact", "scale": 0.55, "life_s": 0.28}},
+    "bolt_cast":      {"anim": "bolt_cast", "wind": [1, 2], "act": [3], "rec": [4], "tail": [5],
+                       "projectile": {"set": "fx", "anim": "fx_shadow_bolt_alex", "fps": 16, "scale": 0.9, "impact_scale": 0.55, "trail": "fx_mod_dissipating_wisps"}},
+    "tendril_grasp":  {"anim": "cast_clean", "wind": [1, 2], "act": [3], "act_loop": {"anim": "channel_loop", "fps": 12}, "rec": [4], "tail": [5],
+                       "tendril": {"extend_s": 0.08, "retract_s": 0.14, "miss_range_tiles": 6, "thickness": 0.9}},
+    "lunge":          {"anim": "lunge", "wind": [1], "act": [2, 3], "rec": [4], "tail": [5], "impact": true,
+                       "trail": {"piece": "fx_mod_shadow_streak", "every_s": 0.05, "life_s": 0.3, "scale": 0.7}},
+    "frenzy":         {"clips": ["frenzy_a", "frenzy_b", "frenzy_c"], "approach": {"anim": "lunge", "frames": [1, 2]}, "strike": [1, 2, 3], "rec": {"anim": "frenzy_c", "frames": [4]}, "tail": {"anim": "frenzy_c", "frames": [5]},
+                       "slashes": ["fx_mod_horizontal_slashes", "fx_mod_descending_claws", "fx_mod_crescent_sweep"], "slash_scale": [0.5, 0.5, 0.65], "slash_alpha": 0.8},
+    "maw":            {"anim": "cast_clean", "wind": [1, 2], "act": [3], "rec": [4], "tail": [5],
+                       "maw": {"anim": "fx_gnashing_maw", "slam_frame": 4, "pre_frames": [0, 1, 2, 3], "after_s": 0.22, "offset_tiles": 0.1, "reach_fraction": 1.0}},
+    "shadow_step":    {"anim": "shadow_step", "out": [1, 2, 3], "transit_from": 0.6, "in": [4], "tail": [5],
+                       "streak": "fx_mod_shadow_streak", "wisps": "fx_mod_dissipating_wisps"},
+    "time_stop_cast": {"anim": "time_stop_cast", "wind": [3], "act": [3], "rec": [3], "tail": [4, 5], "_notes": "Time Stop has cast_s 0 (content/abilities/time_stop.ability.json): the red-eye activation frame (3) is on screen the instant time stops; frames 1-2 would need a startup the data does not have"},
+    "devour":         {"anim": "devour", "frames": [1, 2, 3, 4, 5], "duration_s": 0.7, "_notes": "on a credited kill with Devour on (heal and Sanity unchanged, applied by the engine at the kill); cosmetic flourish, any input cancels it",
+                       "accent": "fx_mod_gnashing_jaws", "essence": "fx_mod_dissipating_wisps"}
+  },
+  "impact": {"anim": "fx_shadow_impact", "fps": 18, "scale": 0.6, "damage_types": ["eldritch"], "max_per_s": 12},
+  "sanity": {
+    "_notes": "Cosmetic manifestations around Alex by Sanity band (content/rules/mechanics.rules.json sanity.states). Only while his powers are open (art_requires_flag), outside dialogue and cinematics. No gameplay effect.",
+    "bands": {
+      "lucid":     {"interval_s": [0, 0], "max": 0, "on_cast": {"piece": "fx_mod_dissipating_wisps", "scale": 0.45, "alpha": 0.6, "life_s": 0.5}},
+      "strained":  {"interval_s": [3.5, 6.0], "max": 2, "pieces": ["fx_mod_curling_shadows", "fx_mod_dissipating_wisps", "fx_mod_eye_burst"], "scale": [0.35, 0.5], "alpha": 0.55, "life_s": 1.2},
+      "fraying":   {"interval_s": [1.4, 2.8], "max": 3, "pieces": ["fx_mod_tendril_cluster", "fx_mod_eye_burst", "fx_mod_curling_shadows", "fx_mod_dissipating_wisps"], "scale": [0.4, 0.6], "alpha": 0.7, "life_s": 1.6},
+      "breaking":  {"interval_s": [0.7, 1.4], "max": 5, "pieces": ["fx_mod_tendril_cluster", "fx_mod_gnashing_jaws", "fx_mod_eye_burst", "fx_mod_curling_shadows"], "scale": [0.45, 0.7], "alpha": 0.8, "life_s": 2.2, "persistent": "fx_mod_curling_shadows", "stalk": true},
+      "breakdown": {"interval_s": [0.5, 1.0], "max": 6, "pieces": ["fx_mod_tendril_cluster", "fx_mod_gnashing_jaws", "fx_mod_eye_burst", "fx_mod_ground_eruption"], "scale": [0.45, 0.75], "alpha": 0.85, "life_s": 2.4, "persistent": "fx_mod_curling_shadows", "stalk": true}
+    }
+  }
+}

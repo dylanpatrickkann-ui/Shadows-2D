@@ -333,6 +333,13 @@ const AIMOD={};   // enemy AI behaviour modules, master content/ai/*.ai.json (de
 const RULES={};
 const CAMPAIGN={};
 const PERC={};   // perception presentation profiles + cue library (content/rules/perception.presentation.json)
+// Alex's combat art (handoff 2026-12-11; tools/build_alex_combat.py, design/rules/combat-vfx.md): packed body frames, packed effects and
+// the presentation mapping onto the existing combat phases. Engine-managed effects (CVFX) and the Alex mapping (ACOMBAT) are shared modules.
+const ACX={};    // art/atlases/prototype/alex_combat.json
+const ACFX={};   // art/atlases/prototype/alex_combat_fx.json
+const ACP={};    // content/rules/alex_combat.presentation.json
+/*@include engine/shared/combat_vfx.js*/
+/*@include engine/shared/alex_combat.js*/
 // ---------- character & animation framework (design/rules/character-appearance.md) ----------
 // Masters: content/costumes, content/actions (SACTIONS), content/paired_actions, content/attachments (injected). Runtime:
 // engine/shared/charfx.js, inlined at the marker below by tools/build_prototype.py. Appearance never touches gameplay
@@ -3900,7 +3907,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.art||S.freeze)artClearRoom();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();
+function enter(k){if(S.art||S.freeze)artClearRoom();ACOMBAT.roomReset();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();
   if(S.run&&S.run.ev&&(EVENTS[S.run.ev].interrupt||[]).includes('room_change')&&!(S.run.cur&&S.run.cur.go))evCancel(null,'room_change');
   S.evIn={};evHook('room_enter',{room:k});if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
@@ -3981,11 +3988,11 @@ function hurtPlayer(e,mult,kind='melee',src){
   if(S.debug&&S.debug.invuln)return;   // Studio playtest option (never set in normal play; never saved)
   if(p.inv>0||(p.dash&&p.dash.inv>0)||(p.tp&&p.tp.inv>0))return;
   if(artIncoming(e,mult,kind,src))return;   // decoys, parry, reflection, accuracy (Arts primitives)
-  if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;return}
+  if(Math.random()<STAT.dodge){pop(p.x,p.z,p.y+70,'Dodge','#9fd0ff');p.inv=.3;ACOMBAT.onEvade(e);return}
   const es=enemyStats(e),ab=artAbsorb(artMitigate(dmgCalc(es.atk,mult,STAT.armor,es.pierce))),d=ab.d;p.hp-=d;if(d>0)pop(p.x,p.z,p.y+70,'-'+d,'#ff7060');S.regenT=0;
-  if(!ab.stag){p.inv=.8;sparks(p.x,p.z,p.y+40,8);if(p.hp<=0)knockedOut();return}   // Layered Ward: first ordinary hit's stagger absorbed
-  const sr=allyMods().sr;padRumble(.55,160);p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);
-  if(p.hp<=0)knockedOut()}
+  if(!ab.stag){p.inv=.8;sparks(p.x,p.z,p.y+40,8);if(p.hp<=0&&!ACOMBAT.koBeat())knockedOut();return}   // Layered Ward: first ordinary hit's stagger absorbed
+  const sr=allyMods().sr;padRumble(.55,160);p.hurtT=.32*(1-sr);p.inv=.8;p.atk=null;p.cast=null;p.channel=null;p.lunge=null;p.board=false;const dir=Math.sign(p.x-e.x)||-p.face;p.kbx=dir*260*(1-sr);p.kbz=Math.sign(p.z-e.z)*60*(1-sr);hitstop=.06;sparks(p.x,p.z,p.y+40,8);ACOMBAT.onHurt(e,mult,d);
+  if(p.hp<=0&&!ACOMBAT.koBeat())knockedOut()}
 function knockedOut(){artClearRoom();artHeroClear();p.hp=STAT.maxHp;fade=1;room.aiShots=[];room.aiZones=[];
   if(LEVEL!=='errand'&&S.enc&&S.enc.mobs.some(e=>e.ai)){const en=S.enc,R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null;
     if(en.reset_effects)runEffects(en.reset_effects)}
@@ -4097,7 +4104,7 @@ function killEnemy(e){if(e.killCredited)return;e.killCredited=1;e.dead=true;e.de
   for(const k in ch.toggles){const a=effAbility(k),ok=a&&a.on_kill;if(!ok)continue;
     if(ok.heal_fraction_of_max&&(ok.even_at_full_hp||p.hp<STAT.maxHp))p.hp=Math.min(STAT.maxHp,p.hp+STAT.maxHp*ok.heal_fraction_of_max);
     if(ok.sanity_self)sanityChange(HERO,ok.sanity_self*costScale(a,'sanity'),'self');
-    for(const P of passives())if(P.passive.on_devour_buff)grantBuff(P.passive.on_devour_buff,true)}}   // Predatory Instinct: refresh only
+    for(const P of passives())if(P.passive.on_devour_buff)grantBuff(P.passive.on_devour_buff,true)}ACOMBAT.onKill(e)}   // Predatory Instinct: refresh only
 // --- Arts: shared combat primitives (design/rules/combat.md "Arts"; data: content/abilities/*.ability.json, Book One reviewed combat).
 // An ability names a "delivery" (strike, projectile, beam, channel, zone, lunge, pull, parry, teleport, time_stop, barrier, restrain,
 // field, shield, reflect, decoy, dispel, prism); the runner below resolves the character's modifiers and passives, charges the cost
@@ -4157,7 +4164,7 @@ function artDamage(e,h,o={}){if(e.dead||e.invuln>0)return 0;const es=enemyStats(
     d=dmgCalc(atk*(1+band)*vsMult(e),m,es.armor,Math.min(1,(spell?0:STAT.pierce)+(h.armor_ignore||0)))}
   e.hp-=d;e.flash=.12;const dir=o.dir??(Math.sign(e.x-p.x)||p.face);pop(e.x,e.z,e.y+26,String(d),o.col||(h.damage_type==='light'?'#fff2b0':h.damage_type==='physical'?'#dcdcdc':'#c9a0ff'));
   sparks(e.x-dir*6,e.z,e.y,o.sparks??8,o.col||(h.damage_type==='light'?'#fff6c8':'#b48cff'));if(!o.noHitstop)hitstop=o.hitstop??Math.max(hitstop,.05);
-  reactEnemy(e,{kb:dir*(o.kb??h.knockback??0),stagger:h.stagger_s||0,hurt:d});if(e.hp<=0)killEnemy(e);return d}
+  reactEnemy(e,{kb:dir*(o.kb??h.knockback??0),stagger:h.stagger_s||0,hurt:d});ACOMBAT.onHit(e,h);if(e.hp<=0)killEnemy(e);return d}
 function reactEnemy(e,r){if(S.freeze&&!frozenImmune(e)){const q=e.deferred||(e.deferred={kb:0,stagger:0,hurt:0,pull:null});if(r.kb)q.kb=r.kb;q.stagger=Math.max(q.stagger,r.stagger||0);q.hurt+=r.hurt||0;if(r.pull)q.pull=r.pull;return}
   if(r.kb)e.kb=r.kb;if(r.stagger&&!e.dead)staggerEnemy(e,r.stagger);if(r.pull&&!e.dead)e.pull=r.pull;if(r.hurt&&!e.dead&&e.hp>0)aiHurt(e,r.hurt)}
 // --- the runner
@@ -4667,7 +4674,7 @@ function drawArtBarrier(b){const x=b.x,y0=sy(b.z,0),y1=sy(b.z+b.d,0);ctx.save();
   for(let i=0;i<10;i++){const yy=y0+(y1-y0)*i/9;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+b.w*.5,yy-b.h);ctx.stroke()}
   ctx.fillStyle='rgba(225,225,220,.45)';ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.lineTo(x+b.w*.5,y1-b.h);ctx.lineTo(x+b.w*.5,y0-b.h);ctx.closePath();ctx.fill();ctx.strokeStyle='#222';ctx.stroke();ctx.restore()}
 function drawArtFront(){const A=S.art;ctx.save();
-  if(A){for(const s of A.shots){const Y=sy(s.z,s.y),col=s.col||(s.id==='shadow_bolt'?(HERO==='alex'?'#7a1020':'#2a1640'):'#fff2b0');ctx.fillStyle=col;ctx.globalAlpha=.9;ctx.beginPath();ctx.ellipse(s.x,Y,s.r+4,s.r*.7,Math.atan2(s.vz,s.vx),0,7);ctx.fill();
+  if(A){for(const s of A.shots){if(ACOMBAT.drawShot(s))continue;const Y=sy(s.z,s.y),col=s.col||(s.id==='shadow_bolt'?(HERO==='alex'?'#7a1020':'#2a1640'):'#fff2b0');ctx.fillStyle=col;ctx.globalAlpha=.9;ctx.beginPath();ctx.ellipse(s.x,Y,s.r+4,s.r*.7,Math.atan2(s.vz,s.vx),0,7);ctx.fill();
       ctx.globalAlpha=.4;ctx.beginPath();ctx.ellipse(s.x-s.vx*.02,Y-s.vz*.02,s.r+8,s.r,Math.atan2(s.vz,s.vx),0,7);ctx.fill()}
     for(const b of A.beams){ctx.globalAlpha=Math.min(1,b.t*10);ctx.strokeStyle='#fff6c8';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(b.x0,sy(b.z0,b.y));ctx.lineTo(b.x1,sy(b.z1,b.y));ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke()}
     for(const d of A.decoys){ctx.globalAlpha=.45+.1*Math.sin(t*9);const sv={x:p.x,z:p.z};p.x=d.x;p.z=d.z;try{drawProvisionalHero()}finally{p.x=sv.x;p.z=sv.z}}}
@@ -5092,7 +5099,7 @@ function step(dt){
   if(p.pose){p.pose.t+=dt;const hospital=META.rose_hospital,oneShot=!p.pose.hold&&heroSpriteKey()==='rose_hospital'&&['lockpick_recover','take_vial'].includes(p.pose.n);
     if(oneShot&&p.pose.t>=hospital.anims[p.pose.n].length/hospital.fps[p.pose.n])p.pose=null;
     else if(!(p.pose.hold&&S.run)&&(spd>20||!p.on||p.atk||p.cast||(!dlg.length&&p.pose.t>4)))p.pose=null}
-  if(!S.freeze)aiPlayerEvents();for(const e of [...(room.enemies||[])])updEnemy(e,dt);if(!S.freeze){updAIWorld(dt);updEncounterAI(dt)}updArtWorld(dt);
+  if(!S.freeze)aiPlayerEvents();for(const e of [...(room.enemies||[])])updEnemy(e,dt);if(!S.freeze){updAIWorld(dt);updEncounterAI(dt)}updArtWorld(dt);ACOMBAT.update(dt);
   updateUtilityWorld(dt);updCombat(dt);updRegen(dt);updResources(dt);
   {const pc=precogToggle(),R=pc&&(pc.predict.radius_tiles!=null?pc.predict.radius_tiles*TILE():pc.predict.radius_px);S.predicted=pc?(room.enemies||[]).filter(e=>!e.dead&&e.intent&&e.intent.tell_in<=pc.predict.lead_s&&Math.hypot(e.x-p.x,e.z-p.z)<=R):[]}
   for(const n of npcsHere())if(n.ambientSmoke){if(Math.random()<dt*1.6)fx.push({x:n.x+(n.face>0?10:-10),z:n.z,y:44,vx:(Math.random()-.5)*10,vz:0,vy:22,t:1.6,smoke:1,col:''})}
@@ -5337,6 +5344,7 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)retur
    if(p.pose&&!fr&&META[HERO+'_scene_b']?.anims?.[p.pose.n]){HK=HERO+'_scene_b';HS=META[HK];fr=HS.anims[p.pose.n]}   // second scene cast (Study cinematics 2026-12-05: interview, lounge, vitals)   // additive scene poses (cast atlas), e.g. Level 5 study; a room's hero_scene overrides
    if(fr){const fps=(HS.fps||{})[p.pose.n]||4,i=Math.floor(p.pose.t*fps),k=(HS.hold_last||[]).includes(p.pose.n)?Math.min(i,fr.length-1):i%fr.length,f=NSH[HK][fr[k]];
      if(f){if(!(HS.no_shadow||[]).includes(p.pose.n)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,p.y),16,4,0,0,7);ctx.fill()}ctx.save();paintedActorLight(p.x,sy(p.z,p.y)-30);ctx.drawImage(f[p.face>0?0:1],Math.round(p.x-HS.ax),Math.round(sy(p.z,p.y)-HS.ay));ctx.restore();return}}}
+  if(HERO==='alex'&&ACOMBAT.draw(sheet,mv,inp))return;   // approved combat art (engine/shared/alex_combat.js); null = the poses below
   const PC=frameCount(SS,'push'),RC=frameCount(SS,'ride'),look=HERO==='alex'?heroLook():{};
   const bfx=p.boardFx&&p.on&&SS[p.boardFx.n+'0']&&t-p.boardFx.t0<.4&&Math.hypot(p.vx,p.vz)<60?p.boardFx:null;   // board down / up: a short visual transition, physics unchanged
   // scripted face change while standing: the approved right->left turn (6 frames at 8 fps); mirrored for left->right
@@ -5763,7 +5771,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
-  if(room.aiZones&&room.aiZones.length)drawAIZones();drawArtFloor();
+  if(room.aiZones&&room.aiZones.length)drawAIZones();drawArtFloor();CVFX.drawLayer('back');
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P)});
@@ -5775,7 +5783,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
   list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');
-  if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X))drawCastFx();drawArtFront();if(S.predicted.length){drawIntents();drawForesight()}
+  if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X)&&!ACOMBAT.active())drawCastFx();CVFX.drawLayer('front');drawArtFront();if(S.predicted.length){drawIntents();drawForesight()}
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
