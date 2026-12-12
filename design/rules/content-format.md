@@ -87,6 +87,14 @@ fire-escape deck). NPCs: `"if"` (present only while true), `"name"`, and for she
 (`atlas_meta.json` entries with `anims`, e.g. `darcy`) `"anim"` and `"anim_states": [{"if", "anim"}]`; a talking NPC
 plays `<anim>_talk` or `talk` when it exists. Level: `"end": {"title", "text"}` (end screen), `player.goal_room`.
 
+## Wilderness kit and ambient emitters (2026-12-12; all optional, absent = old behaviour)
+Kits `wld_*_kit` (im 25–36; record `design/levels/wilderness_edk/INTEGRATION.md`): frames carry their own density
+(`res`); `collision`/`pivot` in kit JSON are placement guidance only: a prop collides only with `"solid": true` and its
+`footprint` (trees: trunk only). Parallax strips are motion layers with `travel_factor: 0` and
+`camera_factor = 1 − parallax`. Room `"ambient": {"wind", "emitters": [{"preset", "area", "if", ...overrides}], "seed"}`:
+cosmetic emitters (falling leaves, pollen, seeds, fireflies); rules and preset keys in `design/rules/ambient-effects.md`,
+numbers in `engine/shared/ambient_presets.json`. Never collides, never saved, resets on room entry.
+
 ## Animated background layers (optional; Level 5 systems, 2026-11-29)
 Rules and reasoning: `design/rules/animated-backgrounds-and-perception.md` §A. Schemas `shadows2d.room_background_motion/1`,
 `shadows2d.background_layer_motion/1`, `shadows2d.placeholder/1`. Kit rooms only (`"style": {"d": "kit"}`); absent = unchanged.

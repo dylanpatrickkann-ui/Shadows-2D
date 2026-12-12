@@ -1,0 +1,144 @@
+{
+ "format": "shadows2d.handoff/1",
+ "task_id": "wrep_water_phase1",
+ "type": "engine_feature",
+ "title": "WREP Phase 1: masked water regions, scrolling surface, traversal",
+ "summary": "First incremental step of the Water Rendering and Effects Protocol: opt-in room water regions (polygon, preset, traversal) with schema, loader and validator together; cached masked volume with depth tint; world-anchored scrolling surface texture; blocked/wadeable behaviour through the real collision/movement code; audio hook logged. Separate from the Wilderness EDK art integration; nothing here changes existing rooms.",
+ "created": "2026-12-12",
+ "requested_by": "author",
+ "assignee": "claude",
+ "scope": {
+  "characters": [],
+  "levels": [
+   "test_wilderness"
+  ],
+  "rooms": [
+   "wild_clearing"
+  ],
+  "scenes": [],
+  "assets": [
+   "wld_water_kit"
+  ]
+ },
+ "source_revision": {
+  "git": "27c73e57bc8d571f40a8bc7e1722b7ee1dbb11de",
+  "branch": "wilderness-edk-integration"
+ },
+ "inputs": [
+  {
+   "path": "design/levels/wilderness_edk/handoff/WREP.md",
+   "sha256": "748b74652817011f1a8af6298249a9e4de508d56aaf3fda53d2f79bafe4523ed",
+   "role": "approved concept protocol (WREP v1): architecture, data contract, presets, phases",
+   "approval": "design_approved"
+  },
+  {
+   "path": "design/levels/wilderness_edk/WREP_PLAN.md",
+   "sha256": "de1419196b03ddaec42009d8302f8de739763126eda3bfacfa40782b92167a6a",
+   "role": "incremental plan mapped to the live engine (this task = Phase 1)",
+   "approval": "n/a"
+  },
+  {
+   "path": "art/source/wilderness_edk_v1/WLD_09.png",
+   "sha256": "7a1b7f46a07e26f22cf5706d55191b6ad2f768e7b1d6e5537a8f381430c7fa38",
+   "role": "static shoreline/landmark source (banks usable; calm/rapids swatches placeholder only)",
+   "approval": "approved"
+  },
+  {
+   "path": "art/atlases/prototype/wld_water_kit.json",
+   "sha256": "58e29d20e22582d336a4fe2fa0dbf6964207724491f53fe4c5fe3d8fa3dc3dec",
+   "role": "static water landmarks already in the runtime (wld_water_*)",
+   "approval": "n/a"
+  }
+ ],
+ "approval": {
+  "art": "approved",
+  "narrative": "n/a",
+  "notes": "WREP is approved in concept only (handoff/WREP.md). Water surface textures (WREP-01) are not supplied; WLD_09 swatches are placeholders."
+ },
+ "expected": {
+  "content": [
+   "room key water (shadows2d.room_water/1)",
+   "engine/shared/water_presets.json",
+   "a third test_wilderness room with a river and a lake"
+  ]
+ },
+ "requirements": [
+  "Schema, loader, validator and content-format summary land together; level v1 is never extended silently.",
+  "Visual water is independent of gameplay regions; traversal uses the engine's collision and movement code, never texture bounds.",
+  "Surface texture is world-anchored (no camera-relative sliding) and wraps without a seam.",
+  "Static volume cached per region at room entry; one pattern fill per region per frame; culled off screen.",
+  "Presets from WREP's table as data; speeds normalised and converted centrally."
+ ],
+ "constraints": [
+  "Opt-in per room: no existing room changes (regression baseline unchanged).",
+  "No swimming, damage, currents or status effects (default off).",
+  "Beyond-affected water reserved for the BYD kit.",
+  "Reflections, refraction, caustics and foam are later phases."
+ ],
+ "dependencies": [
+  "Wilderness EDK integration (branch wilderness-edk-integration)",
+  "WREP-01 seamless surface textures for final look (placeholder allowed for the prototype)"
+ ],
+ "acceptance_tests": [
+  {
+   "id": "validate",
+   "command": "python tools/validate.py",
+   "expect": "OK"
+  },
+  {
+   "id": "harness",
+   "command": "python tests/regression/harness.py run",
+   "expect": "no new failures; 0 unexpected baseline differences"
+  },
+  {
+   "id": "water_probe",
+   "command": "python tests/regression/harness.py run",
+   "expect": "tests/regression/water.js passes: opt-in, region collision, world-anchored texture, seamless wrap, frame cost recorded"
+  },
+  {
+   "id": "perf",
+   "command": "S2D_RENDER_SCALE=2 python tools/perf_wilderness.py",
+   "expect": "water on/off rows for one large and several small regions reported (measured, not claimed)"
+  }
+ ],
+ "deliverables": [
+  {
+   "path": "engine/prototype/index.code.html",
+   "kind": "engine",
+   "description": "water region renderer + traversal"
+  },
+  {
+   "path": "engine/shared/water_presets.json",
+   "kind": "data",
+   "description": "WREP presets as data"
+  },
+  {
+   "path": "tests/regression/water.js",
+   "kind": "test",
+   "description": "water acceptance probe"
+  },
+  {
+   "path": "design/rules/water.md",
+   "kind": "doc",
+   "description": "rules and format"
+  }
+ ],
+ "open_decisions": [
+  {
+   "id": "wrep_blocked_collision",
+   "question": "Polygon collision as edge boxes in R.blocks or a polygon test in the movement step?",
+   "owner": "claude"
+  },
+  {
+   "id": "wrep_textures",
+   "question": "Commission WREP-01 surface textures before or after the Phase 1 prototype?",
+   "owner": "author"
+  }
+ ],
+ "context": {
+  "read_first": [
+   "ai_context/INDEX.md",
+   "ai_context/ASSISTANT_PROTOCOL.md"
+  ]
+ }
+}

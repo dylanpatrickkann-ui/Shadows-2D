@@ -21,7 +21,7 @@ Example: [`examples/art_package.example.json`](examples/art_package.example.json
 |---|---|
 | `format`, `id` | `shadows2d.art_package/1`; snake_case package id (becomes `art/source/<id>/`) |
 | `approval` | `{status, by, date, notes}`; `status` ∈ approved, design_approved, candidate, reference_only, superseded |
-| `files[]` | `{path, kind, key?, approval?, matte?, grid?, ramp?, notes?}`. `kind` ∈ character_sheet, animation_board, costume, portrait_sheet, environment_board, prop_board, enemy, pair, effects, plate. `matte` ∈ alpha, magenta, backdrop, white_fx (default alpha for RGBA, backdrop otherwise). A per-file `approval` overrides the package's. |
+| `files[]` | `{path, kind, key?, approval?, matte?, grid?, ramp?, holes?, despill_edge?, notes?}`. `kind` ∈ character_sheet, animation_board, costume, portrait_sheet, environment_board, prop_board, enemy, pair, effects, plate. `matte` ∈ alpha, magenta, backdrop, white_fx (default alpha for RGBA, backdrop otherwise). A per-file `approval` overrides the package's. |
 | `expected.animations` | `{character: [anim names]}`: reported as missing if the build doesn't produce them |
 | `targets.casts[]`, `targets.kits[]` | the `shadows2d.board_atlas/1` cast and kit specs (`tools/build_board_atlas.py`). Frames and pieces name a file `key` as `source`; a missing `rect` is filled from the frame proposals in reading order |
 | `handoff` | optional path of the handoff manifest this answers |
@@ -29,6 +29,12 @@ Example: [`examples/art_package.example.json`](examples/art_package.example.json
 Rejected outright (nothing staged, every problem listed): no manifest, invalid JSON, unknown format/kind/approval/matte,
 absolute or `..` paths, symlinks, more than 400 files or 1.5 GB, a file that is not a decodable PNG/WebP/JPEG, an image
 side above 16384 px, duplicate paths or keys, frames naming an unknown file key, animations naming unknown frames.
+
+Matte options (2026-12-12, opt-in): `holes: true` (backdrop matte) keys small see-through gaps in foliage on near-white
+boards; `despill_edge: n` (magenta matte) neutralises magenta baked into opaque outline pixels within n px of the edge.
+Per kit piece: `matte_opts` overrides the source's options (e.g. `{"holes": false}` for white bark or petals), `erase`
+boxes remove separators or neighbours. Per kit: `native_max: N` keeps each piece's native source density up to N
+(never upscaled; frame `res` per piece). Example: `art/requests/wilderness_edk_v1.board_atlas.json`.
 
 ## The 14 steps (`build/art_staging/<id>/`)
 

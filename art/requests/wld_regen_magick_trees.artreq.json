@@ -1,0 +1,27 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_magick_trees",
+  "kind": "environment",
+  "for": [
+    "wld_magick_looping_tree",
+    "wld_magick_warped_conifer",
+    "wld_magick_floating_birch",
+    "wld_magick_luminous_trunk"
+  ],
+  "status": "requested",
+  "priority": 9,
+  "deliver": {
+    "images": 2,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "optional; 2 trees per image ~950 px tall"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_13.png"
+  ],
+  "prompt": "looping tree (300), warped conifer (300), floating birch (300), luminous trunk (320). Game heights in brackets (game px); draw at about 3 image px per game px. Layout: optional; 2 trees per image ~950 px tall. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}

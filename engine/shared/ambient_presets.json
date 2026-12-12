@@ -1,0 +1,20 @@
+{
+  "format": "shadows2d.ambient_presets/1",
+  "id": "ambient",
+  "status": "draft",
+  "_notes": "Ambient emitter presets (design/rules/ambient-effects.md; runtime engine/shared/ambientfx.js). Presentation only: never collides, never saved, reset on room entry. Speeds in logical px/s, sizes in logical px, lives in s, rates per active screen per s, caps per room at quality high (low = half, off = none). Starting values from the Wilderness EDK handoff (section D); tune on target hardware. Ordinary weather only: Beyond effects are a separate future system.",
+  "presets": {
+    "leaves": {"kind": "fall", "rate": 2, "cap": 18, "life": [4, 8], "fall": 22, "drift": 6, "sway": 9, "spin": 2.2, "wind_k": 1,
+               "size": [1, 1], "alpha": 1, "fade_out": 0.8, "gust_burst": 6,
+               "sprites": ["wld_fx_leaf_00", "wld_fx_leaf_01", "wld_fx_leaf_02", "wld_fx_leaf_03", "wld_fx_leaf_04", "wld_fx_leaf_05",
+                           "wld_fx_leaf_06", "wld_fx_leaf_07", "wld_fx_leaf_08", "wld_fx_leaf_09", "wld_fx_leaf_10"]},
+    "pollen": {"kind": "drift", "rate": 5, "cap": 30, "life": [3, 6], "fall": -1.5, "drift": 3, "bob": 2.5, "wind_k": 0.5,
+               "size": [1, 1.6], "alpha": 0.4, "dot": "rgba(255,243,190,1)", "glow": "rgba(255,240,170,.5)", "glow_r": 2.5},
+    "seeds": {"kind": "drift", "rate": 0.8, "cap": 8, "life": [5, 9], "fall": 2, "drift": 5, "bob": 4, "spin": 0.6, "wind_k": 0.9,
+              "size": [1, 1], "alpha": 0.9, "gust_burst": 3,
+              "sprites": ["wld_fx_fluff_00", "wld_fx_fluff_01", "wld_fx_fluff_02", "wld_fx_fluff_03", "wld_fx_fluff_04", "wld_fx_fluff_05", "wld_fx_fluff_06",
+                          "wld_fx_seed_00", "wld_fx_seed_02"]},
+    "fireflies": {"kind": "wander", "cap": 12, "life": [6, 12], "speed": 7, "pulse": 2.4, "alpha": 0.95,
+                  "glow": "rgba(255,226,120,.95)", "glow_r": 5, "dot": "rgba(255,246,190,1)", "size": [1, 1.4]}
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_notes": "Wilderness EDK regeneration request (2026-12-12). Brief: design/levels/wilderness_edk/REGENERATION_FOR_CHATGPT.md; reason: INTEGRATION.md. Target >= 3 source px per game px; the cutter keeps native resolution and never upscales. Runtime ids stay the same.",
+  "format": "shadows2d.artreq/1",
+  "id": "wld_regen_cliffs",
+  "kind": "environment",
+  "for": [
+    "wld_cliff_a_straight_cliff",
+    "wld_cliff_a_left_cliff_edge",
+    "wld_cliff_a_right_cliff_edge",
+    "wld_cliff_a_terraces",
+    "wld_cliff_a_broken_cliff_section",
+    "wld_cliff_a_slope",
+    "wld_cliff_b_straight_cliff",
+    "wld_cliff_b_left_cliff_edge",
+    "wld_cliff_b_right_cliff_edge",
+    "wld_cliff_b_terraces",
+    "wld_cliff_b_broken_cliff_section",
+    "wld_cliff_b_slope",
+    "wld_cliff_c_straight_cliff",
+    "wld_cliff_c_left_cliff_edge",
+    "wld_cliff_c_right_cliff_edge",
+    "wld_cliff_c_terraces",
+    "wld_cliff_c_broken_cliff_section",
+    "wld_cliff_c_slope"
+  ],
+  "status": "requested",
+  "priority": 5,
+  "deliver": {
+    "images": 3,
+    "size_px": [
+      1536,
+      1024
+    ],
+    "layout": "one image per rock variant A/B/C, 3 columns x 2 rows, each cliff ~450 px tall; edge pieces butt cleanly against a straight section"
+  },
+  "background": "flat magenta #FF00FF (water textures: none, fill the square)",
+  "style_refs": [
+    "art/source/wilderness_edk_v1/WLD_05A.png",
+    "art/source/wilderness_edk_v1/WLD_05B.png",
+    "art/source/wilderness_edk_v1/WLD_05C.png"
+  ],
+  "prompt": "straight cliff (150), left edge (150), right edge (150), terraces (130), broken section (120), slope (110). Game heights in brackets (game px); draw at about 3 image px per game px. Layout: one image per rock variant A/B/C, 3 columns x 2 rows, each cliff ~450 px tall; edge pieces butt cleanly against a straight section. Rules: Flat pure magenta #FF00FF background; no checkerboard, borders, labels or separators; >= 48 px clear magenta between objects and image edges; no magenta/pink tint in outlines; foliage gaps show magenta; lossless PNG at generated size, never upscaled. Style: approved Wilderness EDK v1 boards, soft daylight from upper left, painterly 2.5D side view. Ordinary nature (magick items: conventional Imperial magick, never the Beyond)."
+}
