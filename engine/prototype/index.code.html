@@ -4505,7 +4505,9 @@ function updateUtilityWorld(dt){
     if(u<1)continue;
     if(f.placement){
       P.elev=0;S.flags[utilityKey('placed',P.id)]=1;
-      runEffects(P.telekinesis.effects);f.done=true;continue;
+      runEffects(P.telekinesis.effects);
+      if(LEVEL==='maintenance'&&!S.flags.mr_cabinet_down&&[1,2,3].filter(i=>S.flags['mr_part_'+i]).length>=2){runEffects([{objective:'Talk to Alex.'},{checkpoint:true}])}
+      f.done=true;continue;
     }
     P.hid=true;S.flags[utilityKey('removed',P.id)]=1;
     const e=f.target;if(!e.dead&&Math.hypot(e.x-f.tx,e.z-f.tz)<=UTILITIES.telekinesis.tuning.impact_radius_px*K){
@@ -5093,10 +5095,10 @@ function step(dt){
   if(S.cine){stepCine(dt);pressed={};return}
   if(LEVEL==='maintenance'&&S.flags.mr_coached&&!S.flags.mr_awakened&&!S.invOpen&&!S.run&&!dlg.length){
     if(keys.utility){S.mrFocus=true;pressed.utility=false}
-    else if(S.mrFocus){
+    else if(S.mrFocus||pressed.utility){
       S.mrFocus=false;
       const effects=['awakening_evan','awakening_alex'].filter(f=>!S.flags[f]).map(f=>({set_flag:f}));
-      runEffects([{script:[{pose:{name:'reach'}},{sparks:{x:64,y:211,h:22,n:8}}, {wait:.4},{say:'mr_first_reach'},...effects,{set_flag:'mr_awakened'},{objective:'Approach a loose part and press U to move it into the bin. Place any two.'},{checkpoint:true}]}]);
+      runEffects([{script:[{pose:{name:'reach'}},{sparks:{x:64,y:211,h:22,n:8,color:'#a7213f'}},{prop_move:{id:'shelves',x:58,t:.14,wait:true}},{prop_move:{id:'shelves',x:57,t:.14,wait:true}},{wait:.25},{say:'mr_first_reach'},...effects,{set_flag:'mr_awakened'},{objective:'Approach a loose part and press U to move it into the bin. Place any two.'},{checkpoint:true}]}]);
       pressed.utility=false;
     }
   }

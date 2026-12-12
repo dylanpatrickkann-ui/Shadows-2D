@@ -328,6 +328,75 @@
       ],
       "triggers": [
         {
+          "id": "mr_clock",
+          "label": "Check the time",
+          "area": {
+            "x": 170,
+            "y": 190,
+            "w": 23,
+            "h": 20
+          },
+          "on": "interact",
+          "once": true,
+          "if": {
+            "not_flag": "mr_help_done"
+          },
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "4:12 a.m. How long were we out?"
+              }
+            }
+          ]
+        },
+        {
+          "id": "mr_shelf_inspect",
+          "label": "Inspect the shelves",
+          "area": {
+            "x": 35,
+            "y": 196,
+            "w": 55,
+            "h": 27
+          },
+          "on": "interact",
+          "once": true,
+          "if": {
+            "not_flag": "mr_help_done"
+          },
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Oil, old paper, spare parts. At least it's quiet in here."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mr_clouds",
+          "label": "Look outside",
+          "area": {
+            "x": 120,
+            "y": 190,
+            "w": 50,
+            "h": 11
+          },
+          "on": "interact",
+          "once": true,
+          "if": {
+            "not_flag": "mr_help_done"
+          },
+          "effects": [
+            {
+              "bark": {
+                "speaker": "evan",
+                "text": "Nothing but clouds. Nothing to tell us where we are."
+              }
+            }
+          ]
+        },
+        {
           "id": "mr_help",
           "label": "Talk to Alex",
           "area": {
@@ -511,7 +580,7 @@
             "w": 78,
             "h": 48
           },
-          "on": "enter",
+          "on": "interact",
           "once": true,
           "if": {
             "all": [
@@ -759,7 +828,24 @@
         }
       ],
       "exits": [],
-      "colliders": [],
+      "colliders": [
+        {
+          "id": "shelf_base",
+          "x": 43,
+          "y": 190,
+          "w": 28,
+          "d": 7,
+          "h": 24
+        },
+        {
+          "id": "desk_base",
+          "x": 209,
+          "y": 190,
+          "w": 52,
+          "d": 10,
+          "h": 22
+        }
+      ],
       "hero_outfit": "hospital_placeholder",
       "hero_scene": "evan_hospital_scene",
       "lighting": {
