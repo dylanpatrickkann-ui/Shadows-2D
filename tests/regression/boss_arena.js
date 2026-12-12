@@ -1,9 +1,9 @@
 // Isolated training arena: run with the existing headless regression harness.
 (() => {
   const checks=[], ok=(name,v,got)=>checks.push({name,ok:!!v,got:v?undefined:got});
-  const save=localStorage.getItem(SAVE_KEY), origLevel=arenaConfig.level;
+  const save=localStorage.getItem(SAVE_KEY), origLevel=arenaConfig.level, origBoss=arenaConfig.boss;
   try {
-    arenaTitle();
+    arenaConfig.boss='foreman';arenaTitle();
     const visibleOverlay=()=>[...document.querySelectorAll('.ov')].filter(el=>!el.hidden).map(el=>el.id).join(',');
     const testIds=['playAI','playUT','playCT','playL5T','playI1','play6','playHE','playBay','playSKY','playWLD','playIMP','playBoss'];
     ok('main title excludes all test environments',visibleOverlay()==='start'&&testIds.every(id=>document.getElementById(id).closest('.ov').id==='test-select'));
@@ -46,9 +46,39 @@
     ok('victory returns retry overlay',!running&&document.getElementById('endh').textContent==='Boss defeated');
     document.getElementById('again').click();
     ok('return to title hides training controls',!document.getElementById('start').hidden&&document.getElementById('boss-tools').hidden);
+    arenaPicker();
+    document.getElementById('boss-encounter').click();
+    ok('boss picker selects Dock Guardian',arenaConfig.boss==='guardian'&&document.getElementById('boss-encounter').textContent.includes('Dock Guardian'));
+    arenaLaunch('evan');
+    ok('Guardian staging has optional cargo but no Foreman breaker',room.props.some(p=>p.telekinesis?.target==='guardian')&&!room.props.some(p=>p.id==='foundry_breaker'));
+    const trigger=room.triggers.find(t=>t.id==='foundry_fight').area;
+    p.x=jx(trigger.x+trigger.w/2);p.z=jz(trigger.y+trigger.h/2);p.y=0;p.on=true;step(1/60);
+    const g=room.enemies.find(e=>e.k==='guardian');
+    ok('Guardian encounter starts with one boss',!!g&&room.enemies.length===1&&g.boss?.name==='Dock Guardian');
+    if(g){
+      ok('Guardian has exactly three attacks and one phase',g.ai.phases.length===1&&Object.keys(g.ai.attacks).sort().join(',')==='hydraulic_sweep,interception_charge,piston_slam');
+      const armor=enemyStats(g).armor;
+      ok('Guardian armored but never invulnerable by default',armor>0&&!g.invuln);
+      aiGoto(g,'stalk');
+      ok('ordinary hit stagger opens power assembly',aiStagger(g,.2)&&g.st==='core_exposed'&&g.t>=1.8&&enemyStats(g).armor===0);
+      aiGoto(g,'stalk');
+      ok('leaving exposure restores armor',enemyStats(g).armor===armor);
+      aiStartAttack(g,'piston_slam');aiPhase(g,'recover');aiNextPhase(g);
+      ok('slam creates natural no-TK core window',g.st==='core_exposed'&&!g.ph&&enemyStats(g).armor===0);
+      aiGoto(g,'stalk');aiStartAttack(g,'interception_charge');aiPhase(g,'active');
+      const blocked=g.ai.attacks.interception_charge.active.move.on_blocked;
+      aiGoto(g,blocked);
+      ok('charge collision destination opens core',blocked==='core_exposed'&&enemyStats(g).armor===0);
+      ok('optional cargo stagger configured',g.ai.stagger.cargo_s>0);
+    }
+    arenaLaunch('evan',true);
+    ok('Guardian retry preserves selected boss and resets encounter',arenaConfig.boss==='guardian'&&!S.enc&&p.hp===STAT.maxHp&&room.props.some(p=>p.telekinesis?.target==='guardian'));
+    finish();
+    ok('Guardian result names selected boss and leaves save intact',document.getElementById('endtxt').textContent.includes('Dock Guardian')&&localStorage.getItem(SAVE_KEY)===save);
+    arenaConfig.boss='foreman';
     HERO='evan';begin('aitest');
     ok('original AI test still starts in yard',rk==='ai_yard'&&S.party.length===1);
     ok('campaign save unchanged',localStorage.getItem(SAVE_KEY)===save);
-  } finally {arenaConfig.level=origLevel;arenaTitle();}
+  } finally {arenaConfig.level=origLevel;arenaConfig.boss=origBoss;arenaTitle();}
   return {checks};
 })()
