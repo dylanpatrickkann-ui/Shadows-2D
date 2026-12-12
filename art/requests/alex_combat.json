@@ -1,0 +1,505 @@
+{
+  "format": "shadows2d.alex_combat/1",
+  "_notes": "Master request for Alex's combat art (handoff art/source/alex_combat_2026-12-11, approved by the author 2026-12-11). tools/build_alex_combat.py reads this file and writes art/atlases/prototype/alex_combat{,_fx}.json + _atlas.webp and the review library art/sheets/alex_combat/. Scale: one factor per sheet from a reference pose (standing = the existing idle, 268 atlas px at density 4; guard = standing x the combat_entry guard/casual ratio), never per frame. Anchor modes: rear_foot (the planted rear foot is pinned; the root keeps the combat-idle guard's offset from it), cell (the sheet's own placement inside its cell, taken from the reference frame: drawn falls and recoils stay as drawn), hip (travel frames: the hips sit over the root, so engine movement is not drawn twice). Baseline = the frame's own lowest silhouette pixel unless 'row_baseline' (no feet: the median of the other frames in that row).",
+  "source_dir": "art/source/alex_combat_2026-12-11",
+  "density": 4,
+  "cell": 448,
+  "anchor": [
+    224,
+    432
+  ],
+  "standing_height": 268,
+  "guard_ratio_from": {
+    "sheet": "combat_entry",
+    "standing": 1,
+    "guard": 6
+  },
+  "body": {
+    "jab": {
+      "file": "source_sheets/physical/jab.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "cross": {
+      "file": "source_sheets/physical/cross.png",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "hook": {
+      "file": "source_sheets/physical/hook.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "uppercut": {
+      "file": "source_sheets/physical/uppercut.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "front_kick": {
+      "file": "source_sheets/physical/front_kick.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "block": {
+      "file": "source_sheets/defense/block.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "backward_dodge": {
+      "file": "source_sheets/defense/backward_dodge.png",
+      "matte": "backdrop",
+      "anchor": "hip",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "duck_weave": {
+      "file": "source_sheets/defense/duck_weave.png",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "combat_idle": {
+      "file": "source_sheets/states/combat_idle.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "combat_entry": {
+      "file": "source_sheets/states/combat_entry.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        6,
+        "guard"
+      ]
+    },
+    "hit_light": {
+      "file": "source_sheets/states/hit_light.png",
+      "matte": "alpha",
+      "anchor": "cell",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "hit_heavy": {
+      "file": "source_sheets/states/hit_heavy.png",
+      "matte": "alpha",
+      "anchor": "cell",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "knockdown": {
+      "file": "source_sheets/states/knockdown.png",
+      "matte": "alpha",
+      "anchor": "cell",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "ground_recovery": {
+      "file": "source_sheets/states/ground_recovery.png",
+      "matte": "alpha",
+      "anchor": "cell",
+      "ref": [
+        6,
+        "guard"
+      ]
+    },
+    "shadow_lash": {
+      "file": "source_sheets/magick/shadow_strike.png",
+      "sheet": "shadow_strike",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "claw_slash": {
+      "file": "source_sheets/magick/shadow_claws.png",
+      "sheet": "shadow_claws",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "devour": {
+      "file": "source_sheets/magick/devour.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "time_stop_cast": {
+      "file": "source_sheets/magick/time_stop.png",
+      "sheet": "time_stop",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "bolt_cast": {
+      "file": "source_sheets/magick/shadow_bolt_cast.png",
+      "sheet": "shadow_bolt_cast",
+      "matte": "backdrop",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ],
+      "frames": {
+        "4": {
+          "drop_detached_right_of": 470,
+          "_why": "frame 4 draws the released bolt; the engine projectile (fx_shadow_bolt_alex) replaces it"
+        }
+      }
+    },
+    "grasp_baked": {
+      "file": "source_sheets/magick/shadow_grasp.png",
+      "sheet": "shadow_grasp",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ],
+      "_notes": "approved baked variant (tendril drawn at a fixed length); kept for reference/fallback. The runtime uses cast_clean + channel_loop + fx_grasp_tendril."
+    },
+    "lunge": {
+      "file": "source_sheets/magick/savage_rush.png",
+      "sheet": "savage_rush",
+      "matte": "alpha",
+      "anchor": "hip",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "shadow_step": {
+      "file": "source_sheets/magick/shadow_step.png",
+      "matte": "alpha",
+      "anchor": "cell",
+      "ref": [
+        1,
+        "guard"
+      ],
+      "frames": {
+        "4": {
+          "row_baseline": true,
+          "_why": "shadow-only transit: no feet"
+        }
+      }
+    },
+    "frenzy_a": {
+      "file": "source_sheets/magick/frenzy_01_left.png",
+      "sheet": "frenzy_01_left",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        6,
+        "guard"
+      ]
+    },
+    "frenzy_b": {
+      "file": "source_sheets/magick/frenzy_02_right.png",
+      "sheet": "frenzy_02_right",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "frenzy_c",
+        1
+      ],
+      "matte": "gradient",
+      "edge": 40,
+      "pocket": 18,
+      "thr": [
+        10,
+        34
+      ],
+      "sigma": 24,
+      "rects": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          560,
+          512
+        ],
+        [
+          560,
+          512,
+          500,
+          512
+        ],
+        [
+          1060,
+          512,
+          476,
+          512
+        ]
+      ],
+      "frames": {
+        "5": {
+          "erase": [
+            [
+              480,
+              800,
+              24,
+              224
+            ]
+          ],
+          "_why": "the lower edge of the merge panel left a 14 px sliver beside frame 5"
+        }
+      },
+      "panels": [
+        [
+          [
+            0,
+            513
+          ],
+          [
+            590,
+            513
+          ],
+          [
+            597,
+            522
+          ],
+          [
+            597,
+            728
+          ],
+          [
+            585,
+            752
+          ],
+          [
+            560,
+            768
+          ],
+          [
+            520,
+            778
+          ],
+          [
+            506,
+            790
+          ],
+          [
+            506,
+            1024
+          ],
+          [
+            0,
+            1024
+          ]
+        ]
+      ],
+      "_notes": "user-approved merged sheet (frames 1-3, 5-6 earlier right-arm sheet, frame 4 corrected pose) on a painted brown backdrop; the darker rectangle behind frame 4 is the merge seam (panel). Scale from its ready pose matched to frenzy_c frame 1 (same pose, no guard frame on this sheet)."
+    },
+    "frenzy_c": {
+      "file": "source_sheets/magick/frenzy_03_left.png",
+      "sheet": "frenzy_03_left",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        6,
+        "guard"
+      ]
+    },
+    "cast_clean": {
+      "file": "source_sheets/utility/cast_clean.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "guard"
+      ]
+    },
+    "channel_loop": {
+      "file": "source_sheets/utility/channel_loop.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "cast_clean",
+        4
+      ]
+    },
+    "idle_low_sanity": {
+      "file": "source_sheets/utility/idle_low_sanity.png",
+      "matte": "alpha",
+      "anchor": "rear_foot",
+      "ref": [
+        1,
+        "standing"
+      ]
+    }
+  },
+  "fx": {
+    "fx_shadow_bolt_alex": {
+      "file": "source_sheets/vfx/shadow_bolt_chomp.png",
+      "sheet": "shadow_bolt_chomp",
+      "matte": "alpha",
+      "fit": [
+        "width",
+        40
+      ],
+      "pivot": "eye",
+      "_notes": "6-frame snapping-jaw loop; logical width 40 = the bolt drawn in the approved cast frame 4 at the body scale (measured, see frames.json)"
+    },
+    "fx_gnashing_maw": {
+      "file": "source_sheets/vfx/gnashing_maw.png",
+      "sheet": "gnashing_maw",
+      "matte": "alpha",
+      "fit": [
+        "width_of_frame",
+        4,
+        120
+      ],
+      "pivot": "rear_center",
+      "_notes": "standalone maw: pool, stretch, open, vast jaws, slam (5 = damage), dissipate. One scale for all frames (frame 4 width = 120 logical); pivot = the rear (caster side) centre of the effect"
+    },
+    "fx_shadow_impact": {
+      "file": "source_sheets/vfx/shadow_impact.png",
+      "sheet": "shadow_impact",
+      "matte": "alpha",
+      "fit": [
+        "width_of_frame",
+        3,
+        64
+      ],
+      "pivot": "center"
+    },
+    "fx_mod": {
+      "file": "source_sheets/vfx/shadow_modular_board.png",
+      "sheet": "shadow_modular_board",
+      "matte": "alpha",
+      "fit": [
+        "max_side_each",
+        64
+      ],
+      "pivot": "center",
+      "grid": [
+        4,
+        3
+      ],
+      "names": [
+        "rising_claws",
+        "descending_claws",
+        "horizontal_slashes",
+        "crescent_sweep",
+        "eye_burst",
+        "fragments",
+        "gnashing_jaws",
+        "tendril_cluster",
+        "curling_shadows",
+        "ground_eruption",
+        "shadow_streak",
+        "dissipating_wisps"
+      ],
+      "pivots": {
+        "ground_eruption": "bottom_center",
+        "tendril_cluster": "left_center",
+        "shadow_streak": "right_center"
+      }
+    },
+    "fx_grasp_tendril": {
+      "from_body": "grasp_baked",
+      "frames": [
+        3,
+        4
+      ],
+      "split_x": {
+        "3": 1136,
+        "4": 386
+      },
+      "feather": 10,
+      "pivot": "root",
+      "_notes": "the tendril of the approved baked Shadow Grasp frames 3 (extend) and 4 (grasp), cut at the wrist; stretched from the hand to the target at run time"
+    }
+  },
+  "aliases": {
+    "_notes": "Inventory keys (art/requests/book_one_combat_art.json) that the integration covers with a composition of these frames instead of a sheet of their own (read by tools/combat_art_inventory.py).",
+    "body": {
+      "maw": "cast_clean + fx_gnashing_maw (standalone maw in front)",
+      "tendril_grasp": "cast_clean + channel_loop + fx_grasp_tendril",
+      "frenzy": "frenzy_a -> frenzy_b -> frenzy_c (one strike per pulse)",
+      "jab2": "cross (combo hit 2)",
+      "kick": "front_kick / hook / uppercut (combo finisher)"
+    },
+    "fx": {
+      "fx_shadow_lash_alex": "baked in shadow_lash (approved sheet)",
+      "fx_shadow_claws": "baked in claw_slash (approved sheet)",
+      "fx_devour_essence": "fx_mod_gnashing_jaws + fx_mod_dissipating_wisps drawn into Alex",
+      "fx_shadow_claw_trail": "fx_mod_shadow_streak along the lunge",
+      "fx_shadow_maws_radial": "fx_gnashing_maw: one frontal maw (approved art); the hit shape stays the ability's radius - see open decision",
+      "fx_shadow_step_vanish": "baked dissolve in shadow_step + fx_mod_dissipating_wisps",
+      "fx_shadow_step_emerge": "baked re-form in shadow_step + fx_mod_shadow_streak",
+      "fx_shadow_tendril": "fx_grasp_tendril, stretched to the target",
+      "fx_shadow_tendril_multi": "fx_grasp_tendril, one per pulled target",
+      "fx_frenzy_slashes": "fx_mod_horizontal_slashes / descending_claws / crescent_sweep per strike",
+      "fx_seeking_bolt_mouth": "fx_shadow_bolt_alex (homing uses the same snapping-jaw loop)",
+      "fx_low_sanity_alex": "idle_low_sanity + Sanity-band manifestations (content/presentation/alex_combat_art.json)"
+    }
+  }
+}
