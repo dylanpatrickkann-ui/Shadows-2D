@@ -7,6 +7,9 @@ engine/prototype/index.code.html. When you add a key there, add it here too: eng
 """
 import copy
 import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 MOVES = {"hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap"}
 AI_CONDS = {"player_within", "player_beyond", "player_x_within", "player_depth_within", "hp_below", "hp_above",
@@ -18,7 +21,7 @@ LEVEL_CONDS = {"flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_l
                "inventory_empty", "all", "any", "not"}
 ENC_CONDS = {"alive_lte", "elapsed_gte", "wave_cleared", "boss_hp_below"} | LEVEL_CONDS
 AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable", "cooldown", "face_player", "aggro",
-           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "buff"}
+           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "buff", "shake", "hitstop", "vfx"}
 LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
@@ -29,7 +32,7 @@ ENC_EVENTS = {"start", "wave", "tick", "enemy_died", "clear"}
 PHASES = ("tell", "active", "recover")
 ANCHORS = {"player", "self", "home", "behind_player", "front_of_player", "cover"}
 STATE_KEYS = {"move", "duration", "then", "exit_if", "on_enter", "on_exit", "anim", "y"}
-ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max", "magical", "dispellable"}
+ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max", "magical", "dispellable", "sprite"}
 PHASE_KEYS = {"duration", "move", "hit", "events", "on_start", "on_end", "super_armor", "stagger_immune", "anim", "y",
               "face", "then"}
 
@@ -242,8 +245,19 @@ def ai_checks(docs):
         d = compile_def(e["ai"], modules, errs, where)
         check_def(d, enemies, errs, where)
         r = e.get("render", {})
-        if r and r.get("kind") not in ("figure", "brute", "orb", "drone"):
-            errs.append(f"{where}: render.kind must be figure, brute, orb or drone")
+        if r and r.get("kind") not in ("figure", "brute", "orb", "drone", "sprite"):
+            errs.append(f"{where}: render.kind must be figure, brute, orb, drone or sprite")
+        if r.get("kind") == "sprite":   # cast atlas character (art/atlases/prototype/atlas_meta.json) with anims
+            meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+            ch = meta.get(r.get("cast"), {}).get("chars", {}).get(r.get("char"))
+            if not ch:
+                errs.append(f"{where}: render cast/char {r.get('cast')}/{r.get('char')} not in atlas_meta.json")
+            else:
+                for k, fr in (r.get("attack_frames") or {}).items():
+                    n = len(ch.get("anims", {}).get(k, []))
+                    for ph, idx in fr.items():
+                        if any(i >= n for i in idx):
+                            errs.append(f"{where}: render.attack_frames.{k}.{ph} past the {n} frames of anim '{k}'")
         if (r.get("kind") == "drone") != bool(e.get("flies")) and r:
             errs.append(f"{where}: render kind 'drone' goes with \"flies\": true")
     for rel, t, lv in docs:

@@ -132,6 +132,12 @@ level condition (`flag`, `has_item`, `sanity_lte`, …). An object with several 
 `zone` {at, radius, delay, duration, multiplier, jumpable, ring, count, gap, tick} (a ground telegraph that fills, then
 hurts; `jumpable` zones miss an airborne player) · `spawn` {enemy_type, count, at, spread, max_alive, ai, stats,
 delay, stagger} (summons join the current encounter) · `die`.
+Presentation (2026-12-12, Guardian): `shake` {amp, t} (screen shake + pad rumble) · `hitstop` (s) · `vfx` {frame | pick [frames] |
+anim (frame-name prefix, played in order), dx, dy, jitter, life, fps, scale, yscale, ground} (pieces from the Guardian FX
+kit `GFX`). Dash moves take `"walls": true` to stop at the arena edge like cover (`on_blocked`). Attacks may name a
+`sprite` anim; `render.kind: "sprite"` draws a cast-atlas character (`cast`, `char`) with `state_anims` and per-phase
+`attack_frames` (tell frames spread over the tell, the striking frame held for the active window), `keep_wreck` and
+`clear_after` (seconds of death animation before the encounter clears).
 Any level effect also works (`set_flag`, `clear_flag`, `start_dialogue`, `bark` {speaker, text}, `checkpoint`, …).
 Any action can carry `"if"`.
 

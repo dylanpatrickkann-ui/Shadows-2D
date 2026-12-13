@@ -95,7 +95,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
       </div>
       <button id="tests-back">Back to main menu</button>
     </div>
-    <div class="ov" id="boss-select" hidden><h2>Boss training arena</h2><p>Choose a hero. All defined Arts are unlocked; adjust slots and forms in the Powers menu before crossing into combat. Campaign saves are untouched.</p><button id="boss-level">Level 1</button><div id="boss-heroes" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px"></div><button id="boss-back">Back to testing menu</button></div>
+    <div class="ov" id="boss-select" hidden><h2>Boss training arena</h2><p>Pick the boss, then choose a hero. All defined Arts are unlocked; adjust slots and forms in the Powers menu before crossing into combat. Campaign saves are untouched.</p><button id="boss-which">Boss: The Foreman</button><button id="boss-level">Level 1</button><div id="boss-heroes" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px"></div><button id="boss-back">Back to testing menu</button></div>
     <div class="ov" id="end" hidden><h2 id="endh">Errand complete</h2><p id="endtxt"></p><button class="go" id="boss-retry" hidden>Retry boss</button><button id="boss-change" hidden>Change character</button><button class="go" id="again">Back to start</button></div>
   </div>
   <div id="boss-tools" hidden><p class="note">Training only · I: Powers menu · Restart restores HP, resources, enemies and cooldowns.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button id="boss-reset">Restart fight</button><button id="boss-exit">Change character</button><button data-boss-art="art1">1</button><button data-boss-art="art2">2</button><button data-boss-art="art3">3</button><button data-boss-art="art4">4</button><button data-boss-art="art5">5</button><button data-boss-art="art6">6</button><button data-boss-art="toggle">Q</button></div></div>
@@ -346,7 +346,9 @@ const LAZY_CASTS={
   study_physician_cast:'@asset:art/atlases/prototype/study_physician_cast_atlas.webp',
   study_hero_scene_cast:'@asset:art/atlases/prototype/study_hero_scene_cast_atlas.webp',
   haven_military_cast:'@asset:art/atlases/prototype/haven_military_cast_atlas.webp',
-  haven_mech_soldier_cast:'@asset:art/atlases/prototype/haven_mech_soldier_cast_atlas.webp'};
+  haven_mech_soldier_cast:'@asset:art/atlases/prototype/haven_mech_soldier_cast_atlas.webp',
+  // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
+  guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
 // A redrawn character can keep its previous look under an alias for actors that only borrowed the cell (2026-12-05: the
 // Level 6 guards and employee keep the legacy receptionist while the receptionist herself uses medical_staff_cast).
@@ -3183,7 +3185,7 @@ function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id)
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
   S.enc=en;encFire(en,'start')}
-function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>1)&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
+function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>(ENEMIES[e.k]?.render?.clear_after??1))&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
 // exits
 const inArea=(a,pad=0)=>{const X=p.x/K,Y=FY0+p.z/K;return X>=a.x-pad&&X<=a.x+a.w+pad&&Y>=a.y-pad&&Y<=a.y+a.h+pad};
 function exitLocked(ex){return (S.enc&&S.enc.room===rk&&S.enc.lock_room!==false)||(ex.locked_if&&cond(ex.locked_if))}
@@ -3336,6 +3338,8 @@ for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
 // haven_engineering_kit (im:20, Emera's equipment), haven_vfx (im:21, shared explosion/smoke/electric/arcane/welding/light FX),
 // haven_phone_ui (im:22, phone UI components; text drawn at run time), opening_fx (im:23) and opening_backdrops (im:24).
 // Level-scoped: an atlas is fetched only when a frame of it is first drawn or a room lists it in its needs.
+// Guardian boss FX pieces (art/atlases/prototype/guardian_fx_hd.json): shockwave0-5 + six damage effects, drawn by drawAIVfx.
+const GFX={};const GFXSRC='@asset:art/atlases/prototype/guardian_fx_hd.png';
 const HHW={};const HARK={};const HITM={};const HENG={};const HVFX={};const HPUI={};const HOPF={};const HOPB={};
 for(const[k,src]of[['haven_weathered_kit','@asset:art/atlases/prototype/haven_weathered_kit_atlas.webp'],['arkham_story_kit','@asset:art/atlases/prototype/arkham_story_kit_atlas.webp'],
   ['haven_items_kit','@asset:art/atlases/prototype/haven_items_kit_atlas.webp'],['haven_engineering_kit','@asset:art/atlases/prototype/haven_engineering_kit_atlas.webp'],
@@ -3930,7 +3934,7 @@ if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 // Standalone, non-campaign combat lab. Reuse the authored Foreman room/AI without modifying the existing AI test.
-const arenaConfig={level:1,build:null};
+const arenaConfig={level:1,build:null,boss:'foreman'};const ARENA_BOSSES={};
 const arenaRoster=()=>Object.keys(CHARS).filter(id=>!id.startsWith('_')&&CHARS[id].class&&CHARS[id].stats);
 {
   const foundry=JSON.parse(JSON.stringify(LAI.rooms.find(r=>r.id==='ai_foundry')));
@@ -3938,6 +3942,15 @@ const arenaRoster=()=>Object.keys(CHARS).filter(id=>!id.startsWith('_')&&CHARS[i
   foundry.encounters.find(e=>e.id==='ai_foreman').on_clear=[{set_flag:'test_ai_boss_down'},{end_level:true}];
   LEVELS.bossarena={rooms:buildLevel({...LAI,rooms:[foundry]}),goal:foundry.id,start:foundry.id,spawn:'from_yard',
     title:'Boss training arena',goalText:'Set your Arts in the Powers menu, then approach the Foreman.',dis:[],end:{title:'Boss defeated',text:'Training complete. No campaign rewards or progress saved.'}};
+  ARENA_BOSSES.foreman={name:'The Foreman',level:LEVELS.bossarena};
+  // The Guardian (content/enemies/guardian.enemy.json): same foundry, its own encounter; spawned closer so its activation is on screen.
+  const gf=JSON.parse(JSON.stringify(LAI.rooms.find(r=>r.id==='ai_foundry')));gf.exits=[];
+  const genc=gf.encounters.find(e=>e.id==='ai_foreman');genc.id='arena_guardian';genc.on_clear=[{set_flag:'test_ai_boss_down'},{end_level:true}];
+  genc.waves=[{spawns:[{id:'guardian',enemy_type:'guardian',pos:{x:560,y:275},delay:0,boss:{name:'The Guardian'}}]}];
+  genc.reactions=[{on:'start',do:[{set_flag:'test_ai_boss_started'},{bark:{speaker:'narrator',text:'The Guardian powers up. Dodge the punch, jump the slam\'s shockwave, and bait its charge into the crates or the walls.'}}]}];
+  gf.triggers.find(t=>t.id==='foundry_fight').effects=[{start_encounter:'arena_guardian'}];
+  for(const tr of gf.triggers)for(const ef of tr.effects||[])if(ef.bark&&/Foreman/.test(ef.bark.text))ef.bark={...ef.bark,text:'The breaker slams down. The Guardian overloads: hit it now.'};
+  ARENA_BOSSES.guardian={name:'The Guardian',level:{...LEVELS.bossarena,rooms:buildLevel({...LAI,rooms:[gf]}),goalText:'Set your Arts in the Powers menu, then approach the Guardian.'}};
 }
 LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
 LEVELS.opening={cine:OPEN.player?.hud===false,freshNext:true,rooms:buildLevel(OPEN),goal:OPEN.player?.start_room,start:OPEN.player?.start_room,spawn:OPEN.player?.start_spawn,goalText:null,title:OPEN.title,dis:OPEN.player?.disabled,party:OPEN.player?.party,hero:OPEN.player?.hero,end:OPEN.end||null};
@@ -3992,6 +4005,7 @@ function reset(carry){
   if(LV.roster&&LV.party&&LV.party.length&&!LV.party.includes(HERO))HERO=LV.party[0];   // roster levels hand control to their own party
   if(HERO==='alex')ensureSheet('alex_scenes');for(const r of LV.appearance||[])if(r.outfit)ensureSheet((r.character||HERO)+'_'+r.outfit);
   for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);AM.enterLevel(LEVEL);castsFor(LEVEL);
+  if(LEVEL==='bossarena'&&arenaConfig.boss==='guardian'&&CASTSET.guardian_hd){CASTSET.guardian_hd.__level=true;ensureCast('guardian_hd')}
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   if(LEVEL==='bossarena'){S.debug={arena:true};const ch=S.chars[HERO],c=CHARS[HERO];ch.level=Math.min(arenaConfig.level,CAMPAIGN.level_cap);
@@ -4020,7 +4034,7 @@ function reset(carry){
     }
   }
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
-  pcReset();MOT={rk:null};S.evQ=[];enter(sr);evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+  quakeT=0;pcReset();MOT={rk:null};S.evQ=[];enter(sr);if(LEVEL==='bossarena'&&arenaConfig.boss==='guardian')gfxNeed();evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
@@ -4978,8 +4992,8 @@ const AI_MOVES={
   dash:(e,m,dt)=>{if(e.mv&&e.mv.blocked)return;if(!e.mv){const tg=m.aim==='forward'?{x:e.x+e.face*100,z:e.z}:m.aim==='predict'?{x:p.x+p.vx*.3,z:p.z+p.vz*.3}:{x:p.x,z:p.z};
       const dx=tg.x-e.x,dz=tg.z-e.z,d=Math.hypot(dx,dz)||1,s=aiSpd(e,m,300);e.mv={vx:dx/d*s,vz:dz/d*s*.7};if(dx)e.face=Math.sign(dx)}
     const n=Math.max(1,Math.ceil(Math.hypot(e.mv.vx*dt,e.mv.vz*dt)/8));
-    for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
-      if(hit){sparks(e.x,e.z,e.y+10,10);if(hit.art)barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
+    for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b)),wall=m.walls&&(x<(e.x0??30)+2||x>(e.x1??room.w-30)-2);
+      if(hit||wall){sparks(e.x,e.z,e.y+10,10);if(hit&&hit.art)barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
   leap:(e,m,dt)=>{if(!e.mv){const tg=aiAnchor(e,m.to||'player');e.mv={x0:e.x,z0:e.z,x1:tg.x,z1:tg.z,T:Math.max(.05,e.t),u:0}}
     const L=e.mv;L.u=Math.min(1,L.u+dt/L.T);e.x=L.x0+(L.x1-L.x0)*L.u;e.z=L.z0+(L.z1-L.z0)*L.u;e.y=e.ty+4*(m.height??90)*L.u*(1-L.u);e.face=Math.sign(L.x1-L.x0)||e.face}};
 // ----- actions (single key; anything not listed is run as a level effect: set_flag, start_dialogue, bark {speaker,text}, ...)
@@ -4994,7 +5008,8 @@ const AI_ACTS={
   push_player:(e,v)=>{const dir=Math.sign(p.x-e.x)||1;p.kbx=dir*(v.x??v);p.kbz=Math.sign(p.z-e.z)*(v.z??0)},
   hit:(e,v)=>aiHit(e,v,true), buff:(e,v)=>{(e.buffs||(e.buffs=[])).push({...v})},
   projectile:(e,v)=>aiShoot(e,v), zone:(e,v)=>aiZone(e,v), spawn:(e,v)=>aiSpawn(e,v),
-  die:(e,v)=>{e.hp=0;killEnemy(e)}};
+  die:(e,v)=>{e.hp=0;killEnemy(e)},
+  shake:(e,v)=>quake(v.amp??v,v.t??.3), hitstop:(e,v)=>{hitstop=Math.max(hitstop,v)}, vfx:(e,v)=>aiVfx(e,v)};
 function aiDo(e,list){if(!list)return;for(const a of (Array.isArray(list)?list:[list])){if(e.dead&&!e.dying)return;if(a.if&&!aiCond(e,a.if))continue;
   for(const k of Object.keys(a)){if(k==='if')continue;const v=a[k];
     if(k==='bark'&&typeof v==='string'){AI_ACTS.say(e,v);continue}const f=AI_ACTS[k];if(f)f(e,v);else runEffects([{[k]:v}],null)}}}
@@ -5054,7 +5069,20 @@ function endUpd(e,dt){const def=e.ai;if(!(e.mv&&e.mv.u!=null)){const cur=e.ph?de
   else if(!e.ph&&e.aggro&&e.st!==def.stagger.state&&isFinite(e.t)){const nx=(def.states[e.st]||{}).then;const goesAtk=nx==null&&(!def.engage||def.engage===e.st)||nx==='@attack'||(Array.isArray(nx)&&nx.some(x=>x.to==='@attack'||String(x.to).startsWith('attack:')))||String(nx).startsWith('attack:');
     e.intent=goesAtk?{kind:'attack',tell_in:Math.max(0,e.t),eta:Math.max(0,e.t)+.6}:null}else e.intent=null}
 // ----- projectiles and ground zones (room-scoped)
+// Sprite FX spawned by the AI "vfx" action (Guardian kit GFX): {frame|anim|pick, dx, dy, jitter, life, fps, scale, yscale, ground}
+const aiVfxL=()=>room.aiVfx||(room.aiVfx=[]);
+function aiVfx(e,v){const j=v.jitter||0;let fr;if(v.anim){fr=Object.keys(GFX.frames||{}).filter(n=>n.startsWith('guardian_'+v.anim)).sort()}else fr=[v.pick?v.pick[Math.floor(Math.random()*v.pick.length)]:v.frame];
+  if(!fr.length||!fr[0])return;const fps=v.fps||10;aiVfxL().push({fr,fps,t:0,life:v.anim?fr.length/fps:(v.life??.6),x:e.x+e.face*(v.dx||0)+(Math.random()-.5)*j,z:e.z+(v.ground?0:1),
+    y:(v.dy??40)+(Math.random()-.5)*j,sc:v.scale||1,ys:v.yscale||1,ground:!!v.ground,flip:Math.random()<.5&&!v.anim,rise:v.ground?0:(v.rise??14)});gfxNeed()}
+function gfxNeed(){AM.img(GFXSRC,'level');const en=AM.entry(GFXSRC,'level');AM.need.add(en.k);if(en.state==='idle')AM.request(en);return en}
+function drawAIVfx(f){const F=(GFX.frames||{})[f.fr[Math.min(f.fr.length-1,Math.floor(f.t*f.fps))]],en=gfxNeed();if(!F||en.state!=='ready')return;const im=AM.img(GFXSRC,'level'),r=F.res||1;
+  const w=F.w*f.sc,h=F.h*f.sc*f.ys,Y=sy(f.z,f.ground?0:f.y+f.rise*(f.t/f.life)),u=f.t/f.life;ctx.save();ctx.globalAlpha=f.ground?1:Math.min(1,(1-u)*2.5);
+  if(f.flip){ctx.translate(f.x,0);ctx.scale(-1,1);ctx.translate(-f.x,0)}ctx.drawImage(im,F.x,F.y,F.w*r,F.h*r,f.x-w/2,f.ground?Y-h*.62:Y-h/2,w,h);ctx.restore()}
+// gameplay screen shake (boss impacts): presentation only, decays to zero
+let quakeA=0,quakeT=0,quakeD=1;
+function quake(a,d){if(a>=quakeA*(quakeT/quakeD)){quakeA=a;quakeT=quakeD=Math.max(.05,d)}padRumble(Math.min(1,a/8),d*1000)}
 function updAIWorld(dt){
+  if(quakeT>0)quakeT=Math.max(0,quakeT-dt);if(room.aiVfx){for(const f of room.aiVfx)f.t+=dt;room.aiVfx=room.aiVfx.filter(f=>f.t<f.life)}
   for(const s of aiShots()){s.t+=dt;s.life-=dt;s.x+=s.vx*dt;s.z+=s.vz*dt;if(s.arc){s.vy-=900*dt;s.y=Math.max(0,s.y+s.vy*dt);if(s.y<=0)s.life=0}
     const cov=s.cover&&solids().find(b=>b.blocksDrone&&s.y<b.h+4&&s.x>b.x&&s.x<b.x+b.w&&s.z>b.z&&s.z<b.z+b.d);
     if(cov){s.life=0;sparks(s.x,s.z,s.y,6,s.col);if(cov.art)barrierHit(cov,s.mult);if(s.owner&&!s.owner.dead)aiFire(s.owner,'shot_blocked');continue}
@@ -5095,7 +5123,26 @@ function drawBossBar(){const en=S.enc;if(!en||en.room!==rk)return;const b=(en.mo
   ctx.fillStyle='#2a1f30';ctx.fillRect(x,y,w,9);ctx.fillStyle=b.invuln>0?'#a89aa8':'#c0503c';ctx.fillRect(x,y,w*f,9);
   ctx.fillStyle='#efe6dc';for(const P of b.ai.phases){const m=P.when&&P.when.hp_below;if(m)ctx.fillRect(x+w*m-1,y-2,2,13)}}
 // ----- placeholder rendering for AI enemies (look.render in the enemy file); kind "drone" reuses the drone sprite
+// Frame for a sprite AI enemy: attack phases map to render.attack_frames (tell frames spread over the tell; the striking frame
+// is shown for the whole active window, the only window that deals damage), states to render.state_anims, stalking to walk.
+function aiSpriteFrame(e,R){const C=META[R.char];if(!C||!C.anims)return null;const A=C.anims,fps=C.fps||{};
+  const once=(k,u)=>{const L=A[k]||A.idle;return L[Math.max(0,Math.min(L.length-1,Math.floor(u*L.length)))]},loop=(k)=>{const L=A[k]||A.idle;return L[Math.floor(t*(fps[k]||6)+(e.seed||0)*3)%L.length]};
+  if(e.dead)return once('death',e.deadT*(fps.death||6)/A.death.length);
+  const u=e.stT/Math.max(.001,e.stT+Math.max(0,isFinite(e.t)?e.t:0));
+  if(e.ph){const a=e.ai.attacks[e.atkId],key=a.sprite||'punch',F=R.attack_frames?.[key]?.[e.ph],L=A[key];
+    if(F&&L){const i=e.ph==='active'&&F.length>1?F[Math.floor(e.stT*(fps[key]||10))%F.length]:F[Math.min(F.length-1,Math.floor(u*F.length))];return L[i]}return loop('idle')}
+  const an=R.state_anims?.[e.st];
+  if(an==='activate'||an==='hurt')return once(an,u);if(an)return loop(an);
+  if(e.flash>0&&A.hurt)return A.hurt[1];
+  const mv=Math.hypot(e.x-(e._lx??e.x),e.z-(e._lz??e.z));e._lx=e.x;e._lz=e.z;e._mvT=mv>.15?.15:Math.max(0,(e._mvT||0)-1/60);return e._mvT>0?loop('walk'):loop('idle')}
+function drawAISprite(e,R){const C=META[R.char],set=CASTSET[R.cast],n=aiSpriteFrame(e,R),fr=n&&set&&set[n];if(!fr){if(set&&!set.__reg)ensureCast(R.cast);return false}
+  const X=Math.round(e.x),Y=sy(e.z,e.y-e.ty),im=fr[e.face>0?0:1],w=C.cw||C.cell,h=C.cell,sh=e.ph==='tell'&&(e.ai.attacks[e.atkId]?.sprite==='charge')?(Math.random()-.5)*2:0;
+  ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);
+  if(e.flash>0&&!e.dead){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55;ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);ctx.restore()}
+  if(e.invuln>0&&e.st==='activate'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25+.2*Math.sin(t*12);ctx.drawImage(im,X-C.ax,Y-C.ay,w,h);ctx.restore()}
+  aiDrawExtras(e,R);return true}
 function drawAI(e){const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph==='tell',act=e.ph==='active';
+  if(R.kind==='sprite'&&drawAISprite(e,R))return;
   if(R.kind==='drone'){const s0=e.state;e.state=tell?'windup':act?'charge':e.st===e.ai.stagger.state?'stall':'hover';const sc=room.enemyScale;if(R.scale)room.enemyScale=(sc??1)*R.scale;try{drawDrone(e)}finally{room.enemyScale=sc;e.state=s0}aiDrawExtras(e,R);return}
   const X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty),h=R.h??62,w=R.w??26,col=R.color||'#5a4a60',acc=R.accent||'#d0703c';ctx.save();
   if(e.dead){ctx.globalAlpha=Math.max(0,1-(e.deadT-.8));ctx.translate(X,Y);ctx.rotate(Math.min(1.4,e.deadT*3)*-e.face);ctx.translate(-X,-Y)}
@@ -5884,20 +5931,22 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();co
     const a=w2s(C.b.x0,C.b.y0-CAM_HEADROOM),b=w2s(C.b.x1,C.b.y1),x0=Math.max(V.vx,Math.round(a.x)),y0=Math.max(V.vy,Math.round(a.y)),x1=Math.min(V.vx+V.vw,Math.round(b.x)),y1=Math.min(V.vy+V.vh,Math.round(b.y));
     ctx.beginPath();ctx.rect(x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0));ctx.clip();ctx.imageSmoothingEnabled=false}
   ctx.translate(V.ox,V.oy);if(V.zoom!==1)ctx.scale(V.zoom,V.zoom);
+  if(quakeT>0&&!S.cine){const a=quakeA*quakeT/quakeD;ctx.translate(Math.round(Math.sin(t*71.3)*a),Math.round(Math.sin(t*53.7+1.3)*a*.6))}
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   if(room.painting)drawPainting(room.painting);
   else{ctx.drawImage(drawBg(rk),0,0);if(!room.motion)drawDirectBg(room.bg)}
   if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
   // shadow on whatever is under the hero
   const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
-  if(room.aiZones&&room.aiZones.length)drawAIZones();drawArtFloor();CVFX.drawLayer('back');
+  if(room.aiZones&&room.aiZones.length)drawAIZones();for(const f of room.aiVfx||[])if(f.ground)drawAIVfx(f);drawArtFloor();CVFX.drawLayer('back');
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P)});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
-  for(const e of room.enemies||[]){if(e.dead&&e.deadT>2.2)continue;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),16-e.y*.08,4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
+  for(const e of room.enemies||[]){const ER=ENEMIES[e.k]?.render;if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
   for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
+  for(const f of room.aiVfx||[])if(!f.ground)list.push({k:f.z,h:f.y,f:()=>drawAIVfx(f)});
   for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n)});
   list.push({k:heroKey(),h:p.y,f:drawHero});
   for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
@@ -6023,17 +6072,19 @@ function arenaUI(show){document.getElementById('boss-tools').hidden=!show;docume
 function hideTitleOverlays(){for(const el of document.querySelectorAll('.ov'))el.hidden=true;for(const b of document.querySelectorAll('.ov .padfocus'))b.classList.remove('padfocus')}
 function showTitleOverlay(id){running=false;keys={};pressed={};arenaUI(false);hideTitleOverlays();document.getElementById(id).hidden=false}
 function testMenu(){showTitleOverlay('test-select')}
-function arenaPicker(){showTitleOverlay('boss-select');document.getElementById('boss-level').textContent='Level '+arenaConfig.level}
+function arenaPicker(){showTitleOverlay('boss-select');document.getElementById('boss-level').textContent='Level '+arenaConfig.level;arenaBossLabel()}
+function arenaBossLabel(){document.getElementById('boss-which').textContent='Boss: '+ARENA_BOSSES[arenaConfig.boss].name}
+function arenaSetBoss(id){if(!ARENA_BOSSES[id])return false;arenaConfig.boss=id;LEVELS.bossarena=ARENA_BOSSES[id].level;arenaBossLabel();return true}
 function arenaTitle(){showTitleOverlay('start');document.getElementById('cont').hidden=!readSave()}
 function arenaLaunch(id,retry=false){
   if(!arenaRoster().includes(id))return false;
   arenaConfig.build=retry&&LEVEL==='bossarena'&&HERO===id?{hero:id,loadout:[...CH().loadout],mods:[...CH().mods]}:null;
-  HERO=id;begin('bossarena');return true
+  LEVELS.bossarena=ARENA_BOSSES[arenaConfig.boss].level;HERO=id;begin('bossarena');return true
 }
 function arenaResult(won){
   running=false;keys={};pressed={};arenaUI(true);document.getElementById('boss-tools').hidden=true;
   document.getElementById('endh').textContent=won?'Boss defeated':'Training attempt ended';
-  document.getElementById('endtxt').textContent=heroName()+' · Level '+CH().level+' · '+(won?'The Foreman is down.':'Knocked out by the Foreman.')+' No campaign progress saved.';
+  document.getElementById('endtxt').textContent=heroName()+' · Level '+CH().level+' · '+(won?ARENA_BOSSES[arenaConfig.boss].name+' is down.':'Knocked out by '+ARENA_BOSSES[arenaConfig.boss].name.replace(/^The /,'the ')+'.')+' No campaign progress saved.';
   document.getElementById('end').hidden=false;
 }
 function begin(lvl){LEVEL=lvl||'errand';hideTitleOverlays();arenaUI(LEVEL==='bossarena');reset();running=true;keys={};pressed={};cv.focus()}
@@ -6047,6 +6098,7 @@ document.getElementById('boss-change').onclick=arenaPicker;
 document.getElementById('boss-exit').onclick=arenaPicker;
 document.getElementById('boss-retry').onclick=()=>arenaLaunch(HERO,true);
 document.getElementById('boss-reset').onclick=()=>arenaLaunch(HERO,true);
+document.getElementById('boss-which').onclick=()=>{const ids=Object.keys(ARENA_BOSSES);arenaSetBoss(ids[(ids.indexOf(arenaConfig.boss)+1)%ids.length])};
 document.getElementById('boss-level').onclick=()=>{const levels=[...new Set([1,10,CAMPAIGN.level_cap].filter(l=>l<=CAMPAIGN.level_cap))];arenaConfig.level=levels[(levels.indexOf(arenaConfig.level)+1)%levels.length];document.getElementById('boss-level').textContent='Level '+arenaConfig.level};
 for(const id of arenaRoster()){const b=document.createElement('button');b.textContent=CHARS[id].name;b.onclick=()=>arenaLaunch(id);document.getElementById('boss-heroes').appendChild(b)}
 document.querySelectorAll('[data-boss-art]').forEach(b=>b.onclick=()=>{if(running&&LEVEL==='bossarena'){pressed[b.dataset.bossArt]=1;cv.focus()}});

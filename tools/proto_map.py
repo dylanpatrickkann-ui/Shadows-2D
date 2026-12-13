@@ -64,6 +64,7 @@ MAP = {
     "HPUI": ("file", "art/atlases/prototype/haven_phone_ui.json"),
     "HOPF": ("file", "art/atlases/prototype/opening_fx.json"),
     "HOPB": ("file", "art/atlases/prototype/opening_backdrops.json"),
+    "GFX": ("file", "art/atlases/prototype/guardian_fx_hd.json"),  # Guardian boss FX pieces (drawn by drawAIVfx, not the kit/prop path)
     # Wilderness EDK (2026-12-12): package kits (art/requests/wilderness_edk_v1.board_atlas.json) + derived kits (tools/derive_wilderness.py)
     "HWTR": ("file", "art/atlases/prototype/wld_trees_kit.json"),
     "HWUN": ("file", "art/atlases/prototype/wld_undergrowth_kit.json"),
