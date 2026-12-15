@@ -1424,6 +1424,7 @@ function derive(b,lv=1){return{maxHp:b.hp+b.vig*8+lv*4,atk:(b.atk+b.str*2)*(b.mm
 const dmgCalc=(atk,mult,armor,pierce)=>{const ea=armor*(1-pierce);return Math.max(1,Math.round(atk*mult*(1-ea/(ea+100))))};
 const DRONE=(s=>({hp:s.hp,atk:s.attack,armor:s.armor,pierce:s.pierce||0}))(ENEMIES.construct_drone.stats);
 let STAT,fx=[],pops=[],hitstop=0;
+let FDT=1/60;   // dt of the last step(): timers that tick inside draw code (NPC talk gestures, AI walk blend, exit cooldown) use it, not a fixed 1/60
 // ---------- level ----------
 const full=(x,w,h,k)=>({k,x,z:0,w,d:D,h});
 const npc=(id,x,z,name,o={})=>({id,x,z,name,face:-1,y:0,talks:0,...o});
@@ -1749,7 +1750,7 @@ function cineCamApply(){const C=S.cine;if(!C||!C.cam)return;const q=cineCamAt(C.
   if(cfg){x=camAxis(cfg.b.x0,cfg.b.x1,sw,x);y=camAxis(cfg.b.y0,cfg.b.y1,sh,y)}else{x=Math.max(0,Math.min(RW()-sw,x));y=Math.max(0,Math.min(H-sh,y))}
   camShot={room:rk,x,y,zoom:q.z};camX=x;camY=y;camRoom=rk}
 // the hero walks an authored straight path (no collision: author it clear); other actors move with "move"
-function cineWalk(T,v,instant){const C=S.cine,tx=jx(v.x),tz=v.y!=null?jz(v.y):p.z,dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),sp=(v.speed||80)*K,dt=1/60;
+function cineWalk(T,v,instant){const C=S.cine,tx=jx(v.x),tz=v.y!=null?jz(v.y):p.z,dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz),sp=(v.speed||80)*K,dt=T.dt||1/60;   // the frame's dt (was a fixed 1/60: walks ran 2.4x fast at 144 Hz)
   if(!T.started){T.started=true;C.heroMoved=true}
   if(instant||d<=sp*Math.max(dt,.001)*1.5||T.t>(v.max||8)){p.x=tx;p.z=tz;p.vx=p.vz=0;if(v.face)C_heroFace(v.face);return true}
   p.vx=dx/d*sp;p.vz=dz/d*sp;p.x+=p.vx*dt;p.z+=p.vz*dt;if(Math.abs(dx)>2)p.face=dx>0?1:-1;p.anim+=dt*sp*.05;return false}
@@ -3739,7 +3740,7 @@ function takeExit(ex){const R=ROOMS[ex.to_room],sp=R&&R.spawns[ex.to_spawn];if(!
   const keep=ex.keep_motion?{vx:p.vx,vz:p.vz,z:p.z,board:p.board,sk:p.sk}:null;
   Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(ex.to_room);
   if(keep){const[z0,z1]=zr();Object.assign(p,{vx:keep.vx,vz:keep.vz,z:Math.max(z0,Math.min(z1,keep.z)),board:keep.board&&!S.dis.has('board'),sk:keep.sk})}snapCam()}
-function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=1/60;
+function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=FDT;
   for(const ex of room.exits||[]){const a=ex.area,edge=a.x<=0?-1:a.x+a.w>=room.jw?1:0;
     if(ex.kind==='door'){if(inArea(a,6)){S.atDoor=ex;if(edge&&dir===edge&&!ex.lockpick){if(exitLocked(ex))lockedBark(ex);else{takeExit(ex);return}}}continue}
     if(!inArea(a))continue;
@@ -3845,8 +3846,40 @@ const HF=n=>{const f=HENV.frames[n];if(f&&f.im>=12&&!AM.pinned&&KITS_12[f.im-12]
 function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;const r=f.res||1;
   if(r===1)return g.drawImage(ENVIMG()[f.im||0],f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh);
   // high-density kit frame: source rect in atlas px, destination in logical px; resampled smoothly unless it lands 1:1
-  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
-  g.drawImage(ENVIMG()[f.im||0],f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
+  const im=ENVIMG()[f.im||0],sm=g.imageSmoothingEnabled;
+  if(g===ctx&&hPartLive(im,f,n,sx,sy_,sw,sh,r,Math.round(dx),Math.round(dy)))return;
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.drawImage(im,f.x+sx*r,f.y+sy_*r,sw*r,sh*r,Math.round(dx),Math.round(dy),sw,sh);g.imageSmoothingEnabled=sm}
+// Per-frame draws of high-density frames on the main canvas (Skyrail carriage plates, motion layers, tiled kit parts).
+// A 'high' quality resample from a multi-megapixel atlas is paid on every call (measured 2026-12-15: 20 ms/frame on
+// the Skyrail train at render scale 2, zoom 2; tests/perf). Two fast paths, both visually equivalent:
+// The cost is the source: a large atlas image is decoded/converted again on every draw, even at an exact 1:1 copy
+// (res 4 art at zoom 2 x render scale 2 measured 11 ms for 3 nearest-neighbour calls). So the frame part is resampled
+// once (same 'high' quality; an exact copy at 1:1) into a canvas at device size and cached (LRU, HRS.max bytes); later
+// frames blit that canvas 1:1. While the zoom is changing (camera tweens would fill the cache) frames resample the
+// small per-frame copy (hFrameCanvas) instead of the atlas. Builds are spread over frames (HRS.budget ms each), so
+// entering a room with many high-density parts no longer stalls its first frame (250 ms measured on the Skyrail).
+const HRS={m:new Map(),bytes:0,max:64*1048576,z0:null,z1:null,hits:0,miss:0,spent:0,budget:6};
+function hrsFrame(){HRS.z0=HRS.z1;HRS.z1=V.zoom;HRS.spent=0}   // once per draw(): the cache fills only while the zoom holds, HRS.budget ms per frame
+function hrsClear(){HRS.m.clear();HRS.bytes=0;HRS.z0=HRS.z1=null}
+function hrsPut(key,c){HRS.m.set(key,c);HRS.bytes+=c.width*c.height*4;
+  for(const[k2,c2]of HRS.m){if(HRS.bytes<=HRS.max)break;HRS.m.delete(k2);HRS.bytes-=c2.width*c2.height*4}return c}
+function hrsGet(key){const c=HRS.m.get(key);if(c){HRS.m.delete(key);HRS.m.set(key,c)}return c}   // LRU touch
+// the frame part copied out of its atlas once, at atlas density (decoded, small): the source for every resample
+function hFrameCanvas(im,f,n,sx,sy_,sw,sh,r){const key='src|'+n+'|'+sx+','+sy_+','+sw+','+sh;let c=hrsGet(key);if(c)return c;
+  const w=Math.max(1,Math.round(sw*r)),h=Math.max(1,Math.round(sh*r));if(w*h*4>HRS.max/4)return null;
+  c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,f.x+sx*r,f.y+sy_*r,sw*r,sh*r,0,0,w,h);return hrsPut(key,c)}
+function hPartLive(im,f,n,sx,sy_,sw,sh,r,dx,dy){const m=ctx.getTransform();
+  if(m.b||m.c||m.a<=0||Math.abs(m.d-m.a)>1e-6||!(im&&(im.naturalWidth||im.width)))return false;
+  const fc=hFrameCanvas(im,f,n,sx,sy_,sw,sh,r);if(!fc)return false;
+  const s=m.a*RS,W_=Math.round(sw*s),H_=Math.round(sh*s),sm=ctx.imageSmoothingEnabled;if(W_<1||H_<1)return true;
+  const key=n+'|'+sx+','+sy_+','+sw+','+sh+'|'+W_+'x'+H_;let c=hrsGet(key);
+  if(!c&&(HRS.z0===HRS.z1||HRS.z0==null)&&HRS.spent<HRS.budget&&W_*H_*4<=HRS.max/4){const t0=performance.now();c=document.createElement('canvas');c.width=W_;c.height=H_;const g=c.getContext('2d');
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(fc,0,0,fc.width,fc.height,0,0,W_,H_);hrsPut(key,c);HRS.miss++;HRS.spent+=performance.now()-t0}else if(c)HRS.hits++;
+  if(c){const ex=m.e*RS+dx*s,ey=m.f*RS+dy*s,snap=Math.abs(ex-Math.round(ex))<1e-3&&Math.abs(ey-Math.round(ey))<1e-3;   // on the pixel grid: exact copy; between pixels: bilinear, as the direct resample would
+    ctx.imageSmoothingEnabled=!snap;if(!snap)ctx.imageSmoothingQuality='low';ctx.drawImage(c,0,0,W_,H_,dx,dy,W_/s,H_/s)}
+  else{ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';ctx.drawImage(fc,0,0,fc.width,fc.height,dx,dy,sw,sh)}   // zoom in motion or build deferred: resample the small copy, not the atlas
+  ctx.imageSmoothingEnabled=sm;return true}
 function hBlit(g,n,x,y){const f=HF(n);if(f)hPart(g,n,0,0,f.w,f.h,x,y)}
 // a kit frame drawn at s x its logical size (smooth resampling; used where a recipe gives a size, e.g. wall decals)
 function hBlitS(g,n,x,y,s){const f=HF(n);if(!f)return;const r=f.res||1,sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
@@ -4469,6 +4502,7 @@ function transferHospitalVials(){
 let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
 function reset(carry){
   ROOMS=JSON.parse(JSON.stringify(LEVELS[LEVEL].rooms));dlg=[];
+  roomCachesFor(LEVEL);
   // JSON cloning duplicates block.prop objects. Restore references to canonical room props.
   for(const [id,R] of Object.entries(ROOMS)){
     // Decoded painting assets are immutable and cannot survive the JSON clone.
@@ -5612,7 +5646,7 @@ function aiSpriteFrame(e,R){const C=META[R.char];if(!C||!C.anims)return null;con
   const an=R.state_anims?.[e.st];
   if(an==='activate'||an==='hurt')return once(an,u);if(an)return loop(an);
   if(e.flash>0&&A.hurt)return A.hurt[1];
-  const mv=Math.hypot(e.x-(e._lx??e.x),e.z-(e._lz??e.z));e._lx=e.x;e._lz=e.z;e._mvT=mv>.15?.15:Math.max(0,(e._mvT||0)-1/60);return e._mvT>0?loop('walk'):loop('idle')}
+  const mv=Math.hypot(e.x-(e._lx??e.x),e.z-(e._lz??e.z));e._lx=e.x;e._lz=e.z;e._mvT=mv>.15?.15:Math.max(0,(e._mvT||0)-FDT);return e._mvT>0?loop('walk'):loop('idle')}
 function drawAISprite(e,R){const C=META[R.char],set=CASTSET[R.cast],n=aiSpriteFrame(e,R),fr=n&&set&&set[n];if(!fr){if(set&&!set.__reg)ensureCast(R.cast);return false}
   const X=Math.round(e.x),Y=sy(e.z,e.y-e.ty),im=fr[e.face>0?0:1],w=C.cw||C.cell,h=C.cell,sh=e.ph==='tell'&&(e.ai.attacks[e.atkId]?.sprite==='charge')?(Math.random()-.5)*2:0;
   ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);
@@ -5656,7 +5690,7 @@ function dlgInput(){const d=dlg[0];
   dlgEnded()}
 function dlgNext(){const d=dlg.shift();if(d&&d.next)enterNode(d.next[0],d.next[1])}
 function dlgEnded(){if(dlg.length)return;S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter&&!S.cine)finish()}
-function step(dt){
+function step(dt){FDT=dt;
   if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // quest runtime: auto starts, latched objective conditions (5 Hz, also during dialogue)
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(S.cine){stepCine(dt);pressed={};return}
@@ -5759,6 +5793,12 @@ function step(dt){
 const PAL={apt:['#1a2430','#24303a'],kitchen:['#2e2a24','#3a342c'],walkway:['#1b1328','#3b2238'],roof:['#140f26','#3a2240'],housing:['#1b1328','#3b2238'],market:['#21142a','#4a2a2e'],steam:['#120e12','#2a1e1a'],docks:['#1a1630','#4a2f3c']};
 const FLOOR={apt:['#5a3e30','#4a3226'],kitchen:['#5a5a60','#46464c'],walkway:['#4a4650','#3c3842'],roof:['#4a4248','#3a3238'],housing:['#3a3240','#2e2734'],market:['#5a3a2e','#4a2e24'],steam:['#2e2622','#251e1a'],docks:['#4a3528','#3c2a20']};
 const bgCache={};
+// Baked room canvases (backgrounds, motion segments, skies) and resampled frames belong to one level. They are dropped
+// when another level starts: they were never released before (memory grew with every level visited; tests/perf), and
+// skyCache is keyed by room only, so two levels with the same room key could share a sky.
+let CACHE_LEVEL=null;
+function roomCachesFor(lvl){if(CACHE_LEVEL===lvl)return;CACHE_LEVEL=lvl;for(const k in bgCache)delete bgCache[k];for(const k in MSEG)delete MSEG[k];for(const k in skyCache)delete skyCache[k];hrsClear()}
+function roomCacheBytes(){let b=0;const add=c=>{if(c&&c.width)b+=c.width*c.height*4};for(const k in bgCache)add(bgCache[k]);for(const k in MSEG)add(MSEG[k]);for(const k in skyCache)add(skyCache[k]);return b+HRS.bytes}
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return seed/2147483647}}
 function drawBg(k){const ck=LEVEL+k;if(bgCache[ck])return bgCache[ck];if(INTERIOR[ROOMS[k].d]){const c=INTERIOR[ROOMS[k].d](ROOMS[k]);if(ROOMS[k].d!=='kit'||ENVOK())bgCache[ck]=c;return c}if(ROOMS[k].env){if(!ENVOK())return drawDayBg(k);return bgCache[ck]=hEnvBg(k)}if(DAYFLOOR[ROOMS[k].d])return bgCache[ck]=drawDayBg(k);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');const d=ROOMS[k].d,[a,b]=PAL[d],R=rnd(k.charCodeAt(0)*977+k.charCodeAt(2)*31+7);
   const gr=g.createLinearGradient(0,0,0,FT);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.fillRect(0,0,W,FT);
@@ -6061,7 +6101,7 @@ function drawNpcUnscaled(n){
   else if(n.seatedPose){const e=SPR[n.seatedPose.atlas]?.[n.seatedPose.frame];im=e&&e[0]}
   else if(n.code&&n.code[0]==='a'){const c=n.code,nf=m=>{let k=0;while(NS[c+'_'+m+k])k++;return k};
     if(talking&&dlg[0]!==n.line){n.line=dlg[0];const G=NPCGEST[c]||[];n.gi=(n.gi||0)+1;n.gest=G.length&&n.gi%2?G[(n.gi>>1)%G.length]:null;n.gT=.9}
-    if(n.gT>0)n.gT-=1/60;const mode=talking?(n.gest&&n.gT>0?null:'talk'):n.walking?'walk':'idle';
+    if(n.gT>0)n.gT-=FDT;const mode=talking?(n.gest&&n.gT>0?null:'talk'):n.walking?'walk':'idle';
     const key=mode?c+'_'+mode+(Math.floor(t*(mode==='walk'?7:mode==='talk'?6:2.2)+n.x*.013)%Math.max(1,nf(mode))):c+'_'+n.gest;im=NS[key]&&NS[key][n.face>0?0:1]}
   else{const c=n.id===room.observer?.npc?'c10':n.code||'x7';if(c[0]==='x'){im=NS[c]&&NS[c][n.face>0?0:1]}
     else{const mode=talking?'talk':n.walking?'walk':n.idleAnim||'idle',fps=mode==='walk'?6:mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
@@ -6402,7 +6442,7 @@ function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMo
   if(m.sway)P.rot=Math.sin(phase*(m.sway_rate||1))*m.sway;   // radians (cargo, hanging hooks); pivot "top" swings from the cable
   if(m.pulse)P.alpha=1-m.pulse*(.5+.5*Math.sin(phase*(m.pulse_rate||1)));   // lighting / Aether glow pulse
 }}
-function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
+function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hrsFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
   ctx.save();
   if(C){ // camera room: dark outside fill, clip to viewport ∩ room bounds (+ headroom above), nearest-neighbour pixels
     ctx.fillStyle=C.fill;ctx.fillRect(0,0,LW(),LH());

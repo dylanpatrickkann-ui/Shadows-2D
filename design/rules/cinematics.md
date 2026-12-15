@@ -280,6 +280,26 @@ staging screenshot (960 px JPEG) and a patch template. Patches (`shadows2d.cinem
 `python tools/cinefx.py patch check|apply <patch.json>`; the Studio previews a patch, applies it as one undo step and saves
 only when asked. Handoffs: `design/handoffs/` (`shadows2d.handoff/1`) may name a cinematic and attach the context zip.
 
+### Performance and timing (2026-12-15)
+Measured with `tests/perf/` (headless Chrome, render scale 2; see `tests/perf/README.md`). Checks:
+`tests/regression/engine_perf.js` (harness label "Engine performance paths").
+- **High-density frames** (`res` > 1 kit frames: Skyrail carriage and motion layers, opening reel overlays) drawn on the
+  main canvas every frame go through a resample cache (`hPartLive`, `HRS` in the engine): the frame part is copied out
+  of its atlas once, resampled once (`high` quality) to its device size and blitted 1:1 afterwards. Drawing straight from
+  a multi-megapixel atlas cost 7–30 ms of main-thread time per frame (Skyrail cinematic 30 → 5 ms; opening shots
+  `op_project`, `op_fall`, `op_elysium`, `op_alarm` 7–11 → under 1 ms). While the zoom changes (camera tweens) nothing new
+  is cached; those frames resample the small per-frame copy. Builds are spread over frames (`HRS.budget` ms each);
+  cache size is bounded (`HRS.max`, 64 MB, LRU). Edges can be a little crisper than the direct resample (Chrome may use
+  a different `high` scaler for small offscreen canvases); placement is identical.
+- **Room caches belong to one level**: baked backgrounds, motion segments, skies and resamples are dropped when another
+  level starts (`roomCachesFor`). They were never released before (38 MB after seven levels and growing), and the sky
+  cache was keyed by room only.
+- **Timing is frame-rate independent**: `walk` advances by the frame's dt (it used a fixed 1/60 per frame, so walks ran
+  2.4x fast at 144 Hz and slow below 60 Hz), and timers that tick inside draw code (NPC talk gestures, AI walk blend,
+  exit cooldown) use the last step's dt (`FDT`). Scrubbing (`cineSeek`) and tests still step 1/60 and are unchanged.
+- Not yet: a global time scale with per-actor exemption (engine roadmap E4: time stop, "Pause.", slow motion). Plan it
+  as one engine clock: world dt scaled, director, camera, UI and exempt actors on unscaled dt.
+
 ### Studio Cinematic Director (tab "Director")
 Cinematic and room selection, actors and appearance, timeline tracks (visibility, locking), clips (add from the
 vocabulary per track kind, drag to move, drag the right edge to resize, copy / paste / delete), zoom and scroll, timeline
