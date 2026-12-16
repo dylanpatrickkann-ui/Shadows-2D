@@ -4,7 +4,7 @@
  "logical_canvas": [960, 544],
  "render_scale_rule": "design/rules/render-scale.md",
  "conditions": ["all", "any", "flag", "has_item", "in_party", "inventory_empty", "marks_gte", "marks_lt", "not", "not_flag", "not_item", "objective", "quest", "sanity_lte"],
- "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks"],
+ "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "lighting", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks"],
  "script_steps": ["__ev_done", "ambience", "branch", "camera_reveal", "coast_stop", "face", "go", "hide_below", "hide_hero", "marker", "move_to", "music", "parallel", "play", "pose", "prop_move", "say", "sequence", "sfx", "volume", "wait", "wait_until", "walk_to"],
  "content_types": {
   "ability": {"type": "ability", "required": ["id", "name", "owner", "tier", "cost"]},
@@ -50,6 +50,7 @@
   "intrusion": "shadows2d.intrusion/1",
   "item": "shadows2d.item/2",
   "level_perception": "shadows2d.level_perception/1",
+  "lighting_change": "shadows2d.lighting_change/1",
   "lockpick": "shadows2d.lockpick/1",
   "npc_charm": "shadows2d.npc_charm/1",
   "npc_steal": "shadows2d.npc_steal/1",
@@ -94,6 +95,7 @@
   "test_enemy_ai": "aitest",
   "test_imperial": "imptest",
   "test_level5_systems": "l5test",
+  "test_lighting": "littest",
   "test_utilities": "utiltest",
   "test_wilderness": "wildtest"
  },
@@ -145,6 +147,7 @@
   "LSKY": "content/levels/test_skyrail/test_skyrail.level.json",
   "LWLD": "content/levels/test_wilderness/test_wilderness.level.json",
   "LIMP": "content/levels/test_imperial/test_imperial.level.json",
+  "LLIT": "content/levels/test_lighting/test_lighting.level.json",
   "AMBP": "engine/shared/ambient_presets.json",
   "L5": "content/levels/level5_the_study/level5_the_study.level.json",
   "L5DLG": "content/levels/level5_the_study/dialogue",

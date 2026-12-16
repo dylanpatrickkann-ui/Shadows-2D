@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/dock_goggles_ponytail.npc.json` · speaker: `dock_goggles_ponytail`
 
-Levels: interlude_01_blue_rose · spoken lines: 0
+Levels: interlude_01_blue_rose, test_lighting · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/dock_goggles_ponytail.webp`
 

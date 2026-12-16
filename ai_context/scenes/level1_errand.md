@@ -58,6 +58,7 @@ Cinematic rooms (extra, decoded only while shown): `steamworks_balcony` +10.41 M
 | `art/atlases/prototype/haven_street_kit_atlas.webp` | 163 | `ai_context/previews/environments/haven_street_kit_atlas.webp` |
 | `art/atlases/prototype/interior_kit_atlas.png` | 130 | `ai_context/previews/environments/interior_kit_atlas.webp` |
 | `art/atlases/prototype/level4_kit_atlas.png` | 264 | `ai_context/previews/environments/level4_kit_atlas.webp` |
+| `art/atlases/prototype/level5_kit_atlas.png` | 249 | `ai_context/previews/environments/level5_kit_atlas.webp` |
 | `art/atlases/prototype/machine_room_kit_atlas.png` | 5 | `ai_context/previews/environments/machine_room_kit_atlas.webp` |
 | `art/atlases/prototype/skyrail_kit_atlas.webp` | 64 | `ai_context/previews/environments/skyrail_kit_atlas.webp` |
 | `art/atlases/prototype/skyrail_plates_atlas.webp` | 3 | `ai_context/previews/environments/skyrail_plates_atlas.webp` |
