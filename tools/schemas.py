@@ -146,23 +146,88 @@ ROOM_CAMERA = {**obj(["mode", "zoom"], {
 
 # rooms[].lighting in level files when it is an object (design/rules/room-lighting.md). A string stays a description.
 COLOR = {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+UNIT = {"type": "number", "minimum": 0, "maximum": 1}
+POS = obj([], {"x": NUM, "y": NUM, "h": {"type": "number", "minimum": 0}}, extra=False)
+ATTACH = {"type": "string", "pattern": r"^(hero|(npc|enemy|prop):[a-z][a-z0-9_]*)$"}   # an entity a light, glow or zone follows
+PULSE = obj([], {"period": {"type": "number", "exclusiveMinimum": 0, "maximum": 60}, "amount": UNIT, "phase": NUM,
+                 "wave": {"enum": ["sine", "square"]}}, extra=False)
+FLICKER = obj([], {"amount": UNIT, "speed": {"type": "number", "exclusiveMinimum": 0, "maximum": 20}, "seed": NUM}, extra=False)
+AFFECTS = obj([], {"background": {"type": "number", "minimum": 0, "maximum": 2}, "characters": {"type": "number", "minimum": 0, "maximum": 2},
+                   "props": {"type": "number", "minimum": 0, "maximum": 2}}, extra=False)
+_C = {"patternProperties": {"^_": {}}}
 LIGHT = {**obj(["id", "radius"], {
     "id": ID,
     "prop": ID,                                   # a prop id in the same room; "at" is then an offset from its anchor
-    "at": obj([], {"x": NUM, "y": NUM, "h": {"type": "number", "minimum": 0}}, extra=False),
+    "attach": ATTACH,                             # follow an entity; "at" is then an offset (x, h) from its feet
+    "at": POS,
     "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 2000},
     "color": COLOR,
     "intensity": {"type": "number", "minimum": 0, "maximum": 4},
     "falloff": {"enum": ["smooth", "linear"]},
     "aspect": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
-    "glow": {"type": "number", "minimum": 0, "maximum": 1},
-    "flicker": obj([], {"amount": {"type": "number", "minimum": 0, "maximum": 1},
-                         "speed": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
-                         "seed": NUM}, extra=False),
+    "shape": {"enum": ["radial", "cone"]},
+    "direction": {"type": "number", "minimum": -360, "maximum": 360},   # cone axis, degrees (0 = right, 90 = down)
+    "angle": {"type": "number", "exclusiveMinimum": 0, "maximum": 360},
+    "glow": UNIT,
+    "flicker": FLICKER,
+    "pulse": PULSE,
+    "negative": {"type": "boolean"},             # suppresses light instead of adding it
+    "enabled": {"type": "boolean"},              # false: off until an effect switches it on
+    "affects": AFFECTS,
     "on_if": {"type": "object"},                  # an engine condition (flag, not_flag, all, ...)
-    "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+    "notes": {"type": "string"}}, extra=False), **_C}
+EMISSIVE = {**obj(["id"], {"id": ID, "prop": ID, "attach": ATTACH, "at": POS, "color": COLOR,
+    "intensity": {"type": "number", "minimum": 0, "maximum": 4}, "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 400},
+    "core": UNIT, "pulse": PULSE, "flicker": FLICKER, "enabled": {"type": "boolean"}, "on_if": {"type": "object"},
+    "depth": {"enum": ["front"]}, "notes": {"type": "string"}}, extra=False), **_C}
+ZONE = {**obj(["id"], {"id": ID, "prop": ID, "attach": ATTACH, "at": POS, "global": {"type": "boolean"},
+    "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000}, "aspect": {"type": "number", "exclusiveMinimum": 0, "maximum": 4},
+    "desaturate": UNIT, "darken": UNIT, "tint": COLOR, "tint_amount": UNIT, "mode": {"enum": ["color", "hue"]}, "wash": UNIT, "wash_color": COLOR,
+    "pulse": PULSE, "enabled": {"type": "boolean"}, "on_if": {"type": "object"}, "notes": {"type": "string"}}, extra=False), **_C}
+EMITTER = {**obj([], {"prop": ID, "attach": ATTACH, "at": POS, "kind": {"enum": ["ember", "spark"]},
+    "rate": {"type": "number", "minimum": 0, "maximum": 60}, "color": COLOR, "rise": {"type": "number", "minimum": 0, "maximum": 400},
+    "spread": {"type": "number", "minimum": 0, "maximum": 400}, "life": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+    "size": {"type": "number", "exclusiveMinimum": 0, "maximum": 10}, "on_if": {"type": "object"}, "notes": {"type": "string"}}, extra=False), **_C}
+ATMOSPHERE = {**obj([], {
+    "haze": obj([], {"color": COLOR, "far": UNIT, "near": UNIT, "top": UNIT}, extra=False),
+    "dust": obj([], {"count": {"type": "integer", "minimum": 0, "maximum": 300}, "color": COLOR, "size": {"type": "number", "exclusiveMinimum": 0, "maximum": 8},
+                     "speed": {"type": "number", "minimum": 0, "maximum": 100}, "alpha": UNIT, "lit": {"type": "boolean"},
+                     "area": obj(["x", "w"], {"x": NUM, "w": {"type": "number", "exclusiveMinimum": 0}, "y": NUM, "h0": NUM, "h1": NUM}, extra=False)}, extra=False),
+    "embers": {"type": "array", "items": EMITTER},
+    "shafts": {"type": "array", "items": obj(["at"], {"at": POS, "prop": ID, "width": {"type": "number", "exclusiveMinimum": 0},
+        "length": {"type": "number", "exclusiveMinimum": 0}, "angle": {"type": "number", "minimum": -80, "maximum": 80}, "color": COLOR,
+        "alpha": UNIT, "sway": UNIT, "on_if": {"type": "object"}}, extra=False)},
+    "bloom": obj([], {"amount": {"type": "number", "minimum": 0, "maximum": 2}}, extra=False),
+    "gradient": obj([], {"top": COLOR, "top_alpha": UNIT, "bottom": COLOR, "bottom_alpha": UNIT}, extra=False),
+    "notes": {"type": "string"}}, extra=False), **_C}
+SHADOWS = {**obj([], {"opacity": UNIT, "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 3}, "depth": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "softness": UNIT, "color": COLOR, "direction": {"enum": ["none", "lights"]}, "length": {"type": "number", "minimum": 0, "maximum": 2},
+    "props": {"type": "array", "items": obj(["prop"], {"prop": ID, "w": {"type": "number", "exclusiveMinimum": 0}, "d": {"type": "number", "exclusiveMinimum": 0},
+                                                       "opacity": UNIT}, extra=False)},
+    "notes": {"type": "string"}}, extra=False), **_C}
+GRADIENT = obj([], {"top": COLOR, "bottom": COLOR, "from": UNIT, "to": UNIT}, extra=False)
+# a lighting change: preset, ambient, one light / zone / emissive, or maps of them; "t" seconds, "ease"; "reset" returns
+_SET = obj([], {"on": {"type": "boolean"}, "intensity": {"type": "number", "minimum": 0, "maximum": 4}, "color": COLOR,
+                "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000}, "desaturate": UNIT, "darken": UNIT, "tint_amount": UNIT, "wash": UNIT}, extra=False)
+LIGHTING_CHANGE = {**obj([], {"influence": obj([], {"background": UNIT, "characters": UNIT, "props": UNIT, "foreground": UNIT}, extra=False), "preset": ID, "reset": {"anyOf": [{"type": "boolean"}, {"enum": ["room", "dialogue", "cinematic"]}]},
+    "t": {"type": "number", "minimum": 0, "maximum": 60}, "duration": {"type": "number", "minimum": 0, "maximum": 60},
+    "ease": {"enum": ["smooth", "linear", "in", "out"]},
+    "ambient": COLOR, "ambient_intensity": {"type": "number", "minimum": 0, "maximum": 1}, "gradient": obj([], {"top": COLOR, "bottom": COLOR}, extra=False),
+    "light": ID, "zone": ID, "emissive": ID, "on": {"type": "boolean"}, "intensity": {"type": "number", "minimum": 0, "maximum": 4}, "color": COLOR,
+    "radius": {"type": "number", "exclusiveMinimum": 0, "maximum": 3000}, "desaturate": UNIT, "darken": UNIT, "tint_amount": UNIT, "wash": UNIT,
+    "lights": {"type": "object", "additionalProperties": _SET}, "zones": {"type": "object", "additionalProperties": _SET},
+    "emissives": {"type": "object", "additionalProperties": _SET}, "notes": {"type": "string"}}, extra=False), **_C}
+PRESET = {**obj([], {"influence": obj([], {"background": UNIT, "characters": UNIT, "props": UNIT, "foreground": UNIT}, extra=False), "ambient": COLOR, "ambient_intensity": {"type": "number", "minimum": 0, "maximum": 1}, "gradient": obj([], {"top": COLOR, "bottom": COLOR}, extra=False),
+    "lights": {"type": "object", "additionalProperties": _SET}, "zones": {"type": "object", "additionalProperties": _SET},
+    "emissives": {"type": "object", "additionalProperties": _SET}, "notes": {"type": "string"}}, extra=False), **_C}
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
-                                     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
+    "ambient_intensity": {"type": "number", "minimum": 0, "maximum": 1}, "gradient": GRADIENT,
+    "influence": obj([], {"background": UNIT, "characters": UNIT, "props": UNIT, "foreground": UNIT}, extra=False),
+    "shadows": SHADOWS, "emissive": {"type": "array", "items": EMISSIVE}, "zones": {"type": "array", "items": ZONE},
+    "atmosphere": ATMOSPHERE, "presets": {"type": "object", "propertyNames": ID, "additionalProperties": PRESET},
+    "during_dialogue": {"type": "object", "additionalProperties": {"anyOf": [ID, obj(["preset"], {"preset": ID, "t": {"type": "number", "minimum": 0, "maximum": 60},
+        "ease": {"enum": ["smooth", "linear", "in", "out"]}}, extra=False), {"type": "number"}]}},
+    "notes": {"type": "string"}}, extra=False), **_C}
 
 # Painted room images use content units for placement and source pixels for aligned state patches.
 ROOM_IMAGE = {"type": "string", "pattern": r"^art/(?:rooms|source)/[a-z0-9_/-]+\.(png|webp)$"}
@@ -476,6 +541,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
     "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
+    "lighting_change": ("shadows2d.lighting_change/1", LIGHTING_CHANGE),  # the "lighting" effect / script / cinematic step
     "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json
     "room_background_motion": ("shadows2d.room_background_motion/1", ROOM_BACKGROUND_MOTION),  # fragment, per room
     "background_layer_motion": ("shadows2d.background_layer_motion/1", BACKGROUND_LAYER_MOTION),  # fragment, per background entry

@@ -43,7 +43,7 @@ def room(id_, name, image, props=(), triggers=(), width=1672):
             "camera": {"mode": "fixed", "zoom": 1, "bounds": {"x": 0, "y": -14.5455, "w": w, "h": 370.9091}, "outside_fill": "#000000"},
             "lighting": "Painted plate; no runtime lighting.", "spawns": {"start": {"x": round(w / 2, 2), "y": 320}},
             "background": [], "exits": [], "hide_hero": True, "style": {"d": "painted", "grid": [0, 0]},
-            "painted": {"image": image, "top": -14.5455, "height": 370.9091, "smooth": True}, "props": list(props), "triggers": list(triggers), "npcs": []}
+            "painted": {"image": image, "top": -14.5455, "height": 370.9091, "smooth": True}, "props": list(props), "triggers": list(triggers), "npcs": []} | ({"lighting": LIGHTING[id_]} if id_ in LIGHTING else {})
 
 
 def dialogue(id_, title, nodes, notes):
@@ -95,6 +95,32 @@ SHOTS = [  # (room id, name, plate)
     ("op_sunset", "Sunset: overlook", EXT + "opening_sunset_sketch.png"),
     ("op_evening", "Evening: approach to the party", EXT + "opening_evening_party.png"),
 ]
+# Runtime lighting for painted shots (LightFX, design/rules/room-lighting.md). The plates carry baked light, so the
+# background takes little of it; what it adds is emissive glow, cold dust and a scriptable emergency preset. DRAFT values.
+LIGHTING = {
+    "op_project": {
+        "ambient": "#b8c8dc", "influence": {"background": 0.4, "characters": 1, "props": 1, "foreground": 0.3},
+        "sources": [
+            {"id": "ceiling_near", "at": {"x": 94.1, "y": 300, "h": 283.9}, "radius": 120, "color": "#f2f8ff", "intensity": 0.3, "flicker": {"amount": 0.05, "speed": 4}},
+            {"id": "ceiling_mid", "at": {"x": 51.1, "y": 300, "h": 198.6}, "radius": 80, "color": "#f2f8ff", "intensity": 0.25},
+            {"id": "surgical_lamp", "at": {"x": 533.9, "y": 300, "h": 219.1}, "radius": 140, "color": "#fff6e0", "intensity": 0.35, "shape": "cone", "direction": 90, "angle": 70},
+            {"id": "tube_a", "at": {"x": 278.2, "y": 300, "h": 212.3}, "radius": 90, "color": "#6ff4ff", "intensity": 0.28},
+            {"id": "tube_b", "at": {"x": 155.5, "y": 300, "h": 171.4}, "radius": 60, "color": "#6ff4ff", "intensity": 0.22},
+            {"id": "alarm_a", "at": {"x": 150, "y": 300, "h": 250}, "radius": 260, "color": "#ff2a20", "intensity": 0.9, "enabled": False, "pulse": {"period": 1.1, "amount": 0.85, "wave": "square"}},
+            {"id": "alarm_b", "at": {"x": 520, "y": 300, "h": 250}, "radius": 260, "color": "#ff2a20", "intensity": 0.9, "enabled": False, "pulse": {"period": 1.1, "amount": 0.85, "phase": 3.14, "wave": "square"}}],
+        "emissive": [
+            {"id": "tube_a_glow", "at": {"x": 278.2, "y": 300, "h": 212.3}, "color": "#6ff4ff", "radius": 16, "intensity": 0.45, "pulse": {"period": 3.2, "amount": 0.15}},
+            {"id": "tube_b_glow", "at": {"x": 155.5, "y": 300, "h": 171.4}, "color": "#6ff4ff", "radius": 11, "intensity": 0.4},
+            {"id": "tube_c_glow", "at": {"x": 100.9, "y": 300, "h": 144.1}, "color": "#6ff4ff", "radius": 8, "intensity": 0.35},
+            {"id": "monitor", "at": {"x": 431.6, "y": 300, "h": 163.2}, "color": "#4fffd0", "radius": 12, "intensity": 0.35, "pulse": {"period": 1.0, "amount": 0.2}},
+            {"id": "surgical_core", "at": {"x": 533.9, "y": 300, "h": 219.1}, "color": "#fff4dc", "radius": 14, "intensity": 0.55}],
+        "atmosphere": {"dust": {"count": 30, "color": "#e6f4ff", "size": 1.1, "speed": 3, "alpha": 0.35, "lit": True},
+                       "gradient": {"top": "#0a1420", "top_alpha": 0.18, "bottom": "#000000", "bottom_alpha": 0.1}},
+        "presets": {"emergency": {"ambient": "#6a5f66", "influence": {"background": 0.85},
+                                  "lights": {"alarm_a": {"on": True}, "alarm_b": {"on": True}, "ceiling_near": {"intensity": 0.05}, "ceiling_mid": {"intensity": 0.05}},
+                                  "notes": "scriptable emergency lighting: {\"lighting\": {\"preset\": \"emergency\", \"t\": 0.4}}"}},
+        "notes": "Sterile, cold, harsh; the plate's own light is kept (background influence 0.3). DRAFT values for author review."},
+}
 NXT = {SHOTS[i][0]: (SHOTS[i + 1][0], 'cine_' + SHOTS[i + 1][0]) for i in range(len(SHOTS) - 1)}
 PROPS = {
     "op_elysium": [prop("smoke_edge", "op_plume_small", 210, 520, 120, 92, ambient_motion={"range_x": 6, "period_s": 30, "bob": 0.6}),

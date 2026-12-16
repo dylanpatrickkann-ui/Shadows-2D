@@ -2841,7 +2841,246 @@
         },
         "outside_fill": "#0b0910"
       },
-      "lighting": "Warm booth lights; morning sun through windows",
+      "lighting": {
+        "ambient": "#f1e6d8",
+        "gradient": {
+          "top": "#fff6ea",
+          "bottom": "#e4d4c2",
+          "from": 0.3,
+          "to": 1
+        },
+        "influence": {
+          "background": 0.75,
+          "characters": 1,
+          "props": 0.9,
+          "foreground": 0.75
+        },
+        "sources": [
+          {
+            "id": "sconce_0",
+            "at": {
+              "x": 70,
+              "y": 190,
+              "h": 60
+            },
+            "radius": 70,
+            "color": "#ffd39a",
+            "intensity": 0.32,
+            "glow": 0.45
+          },
+          {
+            "id": "sconce_1",
+            "at": {
+              "x": 160,
+              "y": 190,
+              "h": 60
+            },
+            "radius": 70,
+            "color": "#ffd39a",
+            "intensity": 0.32,
+            "glow": 0.45
+          },
+          {
+            "id": "sconce_2",
+            "at": {
+              "x": 490,
+              "y": 190,
+              "h": 60
+            },
+            "radius": 70,
+            "color": "#ffd39a",
+            "intensity": 0.32,
+            "glow": 0.45
+          },
+          {
+            "id": "sconce_3",
+            "at": {
+              "x": 690,
+              "y": 190,
+              "h": 60
+            },
+            "radius": 70,
+            "color": "#ffd39a",
+            "intensity": 0.32,
+            "glow": 0.45
+          },
+          {
+            "id": "window_west",
+            "at": {
+              "x": 260,
+              "y": 200,
+              "h": 70
+            },
+            "radius": 160,
+            "color": "#e4eeff",
+            "intensity": 0.22,
+            "aspect": 0.6,
+            "affects": {
+              "background": 0.6,
+              "characters": 1,
+              "props": 1
+            }
+          },
+          {
+            "id": "window_east",
+            "at": {
+              "x": 560,
+              "y": 200,
+              "h": 70
+            },
+            "radius": 160,
+            "color": "#e4eeff",
+            "intensity": 0.22,
+            "aspect": 0.6,
+            "affects": {
+              "background": 0.6,
+              "characters": 1,
+              "props": 1
+            }
+          },
+          {
+            "id": "booth_pendant",
+            "at": {
+              "x": 630,
+              "y": 250,
+              "h": 75
+            },
+            "radius": 80,
+            "color": "#ffcd8a",
+            "intensity": 0.3,
+            "aspect": 0.75
+          },
+          {
+            "id": "jukebox_spill",
+            "at": {
+              "x": 735,
+              "y": 208,
+              "h": 20
+            },
+            "radius": 40,
+            "color": "#ff9ad0",
+            "intensity": 0.25,
+            "pulse": {
+              "period": 2.2,
+              "amount": 0.3
+            }
+          }
+        ],
+        "shadows": {
+          "opacity": 0.48,
+          "softness": 0.6,
+          "direction": "lights",
+          "length": 0.3
+        },
+        "emissive": [
+          {
+            "id": "sconce_0_bulb",
+            "at": {
+              "x": 70,
+              "y": 190,
+              "h": 60
+            },
+            "color": "#ffe0b0",
+            "radius": 3.5,
+            "intensity": 0.8
+          },
+          {
+            "id": "sconce_1_bulb",
+            "at": {
+              "x": 160,
+              "y": 190,
+              "h": 60
+            },
+            "color": "#ffe0b0",
+            "radius": 3.5,
+            "intensity": 0.8
+          },
+          {
+            "id": "sconce_2_bulb",
+            "at": {
+              "x": 490,
+              "y": 190,
+              "h": 60
+            },
+            "color": "#ffe0b0",
+            "radius": 3.5,
+            "intensity": 0.8
+          },
+          {
+            "id": "sconce_3_bulb",
+            "at": {
+              "x": 690,
+              "y": 190,
+              "h": 60
+            },
+            "color": "#ffe0b0",
+            "radius": 3.5,
+            "intensity": 0.8
+          }
+        ],
+        "atmosphere": {
+          "dust": {
+            "count": 30,
+            "color": "#fff2d8",
+            "size": 1.1,
+            "speed": 5,
+            "alpha": 0.5,
+            "lit": true,
+            "area": {
+              "x": 150,
+              "w": 560,
+              "y": 200,
+              "h0": 10,
+              "h1": 120
+            }
+          },
+          "shafts": [
+            {
+              "at": {
+                "x": 260,
+                "y": 190,
+                "h": 150
+              },
+              "width": 60,
+              "length": 210,
+              "angle": 18,
+              "color": "#fff4dc",
+              "alpha": 0.1
+            },
+            {
+              "at": {
+                "x": 560,
+                "y": 190,
+                "h": 150
+              },
+              "width": 60,
+              "length": 210,
+              "angle": 18,
+              "color": "#fff4dc",
+              "alpha": 0.09
+            }
+          ]
+        },
+        "presets": {
+          "intimate": {
+            "ambient": "#d6c2ae",
+            "ambient_intensity": 0.88,
+            "lights": {
+              "booth_pendant": {
+                "intensity": 0.6
+              },
+              "window_west": {
+                "intensity": 0.1
+              },
+              "window_east": {
+                "intensity": 0.14
+              }
+            },
+            "notes": "the room recedes around Evan and Chuck's booth"
+          }
+        },
+        "notes": "Warm booth lights; morning sun through windows | DRAFT values (LightFX, 2026-12-16) for author review; tuned from screenshots."
+      },
       "spawns": {
         "from_district": {
           "x": 80,
@@ -4116,7 +4355,12 @@
             "color": "#ffd9a0",
             "intensity": 0.35,
             "falloff": "smooth",
-            "glow": 0.25
+            "glow": 0.25,
+            "flicker": {
+              "amount": 0.12,
+              "speed": 6,
+              "seed": 1
+            }
           },
           {
             "id": "lamp_2",
@@ -4131,7 +4375,24 @@
             "falloff": "smooth",
             "glow": 0.25
           }
-        ]
+        ],
+        "shadows": {
+          "opacity": 0.44,
+          "softness": 0.65,
+          "length": 0.25,
+          "direction": "lights"
+        },
+        "atmosphere": {
+          "dust": {
+            "count": 14,
+            "color": "#fff0d6",
+            "size": 0.8,
+            "speed": 3,
+            "alpha": 0.35,
+            "lit": true
+          }
+        },
+        "notes": "Screen model (unchanged look); LightFX adds soft shadows, one tired lamp and lit dust. DRAFT values (LightFX, 2026-12-16) for author review; tuned from screenshots."
       },
       "spawns": {
         "start": {
@@ -4798,7 +5059,216 @@
           "notes": "cutscene: starts as soon as the hidden hero arrives (after the previous room's fade)"
         }
       ],
-      "exits": []
+      "exits": [],
+      "lighting": {
+        "ambient": "#d9dfe8",
+        "influence": {
+          "background": 0.25,
+          "characters": 1,
+          "props": 1,
+          "foreground": 0.25
+        },
+        "sources": [
+          {
+            "id": "lantern_w",
+            "at": {
+              "x": 91.4,
+              "y": 276,
+              "h": 73.7
+            },
+            "radius": 70,
+            "color": "#ffd29a",
+            "intensity": 0.32
+          },
+          {
+            "id": "lantern_e",
+            "at": {
+              "x": 321.8,
+              "y": 276,
+              "h": 73.7
+            },
+            "radius": 70,
+            "color": "#ffd29a",
+            "intensity": 0.32
+          },
+          {
+            "id": "gate_w",
+            "at": {
+              "x": 122,
+              "y": 276,
+              "h": 46.5
+            },
+            "radius": 50,
+            "color": "#ffd29a",
+            "intensity": 0.25
+          },
+          {
+            "id": "gate_e",
+            "at": {
+              "x": 290.5,
+              "y": 276,
+              "h": 46.5
+            },
+            "radius": 50,
+            "color": "#ffd29a",
+            "intensity": 0.25
+          },
+          {
+            "id": "platform_a",
+            "at": {
+              "x": 526.4,
+              "y": 300,
+              "h": 97.7
+            },
+            "radius": 80,
+            "color": "#ffd29a",
+            "intensity": 0.3,
+            "aspect": 0.7
+          },
+          {
+            "id": "platform_b",
+            "at": {
+              "x": 595.9,
+              "y": 300,
+              "h": 109.3
+            },
+            "radius": 80,
+            "color": "#ffd29a",
+            "intensity": 0.3,
+            "aspect": 0.7
+          },
+          {
+            "id": "train_lamp",
+            "at": {
+              "x": 595.2,
+              "y": 300,
+              "h": 36.4
+            },
+            "radius": 60,
+            "color": "#ffe2a8",
+            "intensity": 0.35,
+            "shape": "cone",
+            "direction": 200,
+            "angle": 60
+          },
+          {
+            "id": "cyan_column",
+            "at": {
+              "x": 493.6,
+              "y": 276,
+              "h": 129.6
+            },
+            "radius": 60,
+            "color": "#7ff2ff",
+            "intensity": 0.2
+          }
+        ],
+        "shadows": {
+          "opacity": 0.52,
+          "softness": 0.6,
+          "direction": "lights",
+          "length": 0.3
+        },
+        "emissive": [
+          {
+            "id": "lantern_w_c",
+            "at": {
+              "x": 91.4,
+              "y": 276,
+              "h": 73.7
+            },
+            "color": "#ffdca8",
+            "radius": 4,
+            "intensity": 0.8
+          },
+          {
+            "id": "lantern_e_c",
+            "at": {
+              "x": 321.8,
+              "y": 276,
+              "h": 73.7
+            },
+            "color": "#ffdca8",
+            "radius": 4,
+            "intensity": 0.8
+          },
+          {
+            "id": "train_head",
+            "at": {
+              "x": 595.2,
+              "y": 300,
+              "h": 36.4
+            },
+            "color": "#fff0c0",
+            "radius": 5,
+            "intensity": 0.8
+          },
+          {
+            "id": "cyan_col",
+            "at": {
+              "x": 493.6,
+              "y": 276,
+              "h": 129.6
+            },
+            "color": "#7ff2ff",
+            "radius": 7,
+            "intensity": 0.8
+          }
+        ],
+        "atmosphere": {
+          "dust": {
+            "count": 26,
+            "color": "#fff4e0",
+            "size": 1,
+            "speed": 4,
+            "alpha": 0.4,
+            "lit": true
+          },
+          "shafts": [
+            {
+              "at": {
+                "x": 540,
+                "y": 276,
+                "h": 230
+              },
+              "width": 70,
+              "length": 260,
+              "angle": -14,
+              "color": "#fff6e4",
+              "alpha": 0.1
+            },
+            {
+              "at": {
+                "x": 610,
+                "y": 276,
+                "h": 230
+              },
+              "width": 60,
+              "length": 240,
+              "angle": -14,
+              "color": "#fff6e4",
+              "alpha": 0.08
+            }
+          ],
+          "embers": [
+            {
+              "at": {
+                "x": 600,
+                "y": 300,
+                "h": 20
+              },
+              "kind": "ember",
+              "rate": 3,
+              "color": "#f4f4f4",
+              "rise": 30,
+              "spread": 30,
+              "life": 2.4,
+              "size": 1.6
+            }
+          ]
+        },
+        "notes": "Painted plate with baked light: background influence low (no double lighting); characters take the room's light. DRAFT values (LightFX, 2026-12-16) for author review; tuned from screenshots."
+      }
     },
     {
       "id": "steamworks_entrance",
@@ -5350,7 +5820,182 @@
           "notes": "cutscene: starts as soon as the hidden hero arrives (after the previous room's fade)"
         }
       ],
-      "exits": []
+      "exits": [],
+      "lighting": {
+        "ambient": "#b9c3d2",
+        "influence": {
+          "background": 0.25,
+          "characters": 1,
+          "props": 1,
+          "foreground": 0.25
+        },
+        "sources": [
+          {
+            "id": "rail_lantern_a",
+            "at": {
+              "x": 364.8,
+              "y": 262,
+              "h": 50.2
+            },
+            "radius": 80,
+            "color": "#ffd29a",
+            "intensity": 0.42,
+            "glow": 0.3
+          },
+          {
+            "id": "rail_lantern_b",
+            "at": {
+              "x": 659.3,
+              "y": 262,
+              "h": 50.2
+            },
+            "radius": 80,
+            "color": "#ffd29a",
+            "intensity": 0.42,
+            "glow": 0.3,
+            "flicker": {
+              "amount": 0.3,
+              "speed": 8,
+              "seed": 3
+            }
+          },
+          {
+            "id": "wall_lantern",
+            "at": {
+              "x": 168.4,
+              "y": 262,
+              "h": 97.9
+            },
+            "radius": 70,
+            "color": "#ffd29a",
+            "intensity": 0.32
+          },
+          {
+            "id": "furnace_glow",
+            "at": {
+              "x": 545.5,
+              "y": 262,
+              "h": 63.8
+            },
+            "radius": 110,
+            "color": "#ff9a50",
+            "intensity": 0.25,
+            "pulse": {
+              "period": 3.5,
+              "amount": 0.25
+            }
+          }
+        ],
+        "shadows": {
+          "opacity": 0.52,
+          "softness": 0.6,
+          "direction": "lights",
+          "length": 0.3
+        },
+        "emissive": [
+          {
+            "id": "rail_a_c",
+            "at": {
+              "x": 364.8,
+              "y": 262,
+              "h": 50.2
+            },
+            "color": "#ffdca8",
+            "radius": 4,
+            "intensity": 0.8
+          },
+          {
+            "id": "rail_b_c",
+            "at": {
+              "x": 659.3,
+              "y": 262,
+              "h": 50.2
+            },
+            "color": "#ffdca8",
+            "radius": 4,
+            "intensity": 0.8,
+            "flicker": {
+              "amount": 0.3,
+              "speed": 8,
+              "seed": 3
+            }
+          },
+          {
+            "id": "tube",
+            "at": {
+              "x": 137.7,
+              "y": 262,
+              "h": 172.9
+            },
+            "color": "#62f0ff",
+            "radius": 9,
+            "intensity": 0.5,
+            "pulse": {
+              "period": 3,
+              "amount": 0.2
+            }
+          }
+        ],
+        "atmosphere": {
+          "haze": {
+            "color": "#cfd6e0",
+            "top": 0.12,
+            "far": 0.1,
+            "near": 0
+          },
+          "dust": {
+            "count": 36,
+            "color": "#fff0d8",
+            "size": 1.2,
+            "speed": 7,
+            "alpha": 0.5,
+            "lit": true
+          },
+          "embers": [
+            {
+              "at": {
+                "x": 494.3,
+                "y": 262,
+                "h": 89.7
+              },
+              "kind": "spark",
+              "rate": 6,
+              "color": "#ffd27a",
+              "rise": 70,
+              "spread": 18,
+              "life": 0.7,
+              "size": 1
+            }
+          ],
+          "shafts": [
+            {
+              "at": {
+                "x": 388.6,
+                "y": 262,
+                "h": 227.5
+              },
+              "width": 60,
+              "length": 240,
+              "angle": 12,
+              "color": "#fff4dc",
+              "alpha": 0.11
+            },
+            {
+              "at": {
+                "x": 504.5,
+                "y": 262,
+                "h": 227.5
+              },
+              "width": 55,
+              "length": 230,
+              "angle": 12,
+              "color": "#fff4dc",
+              "alpha": 0.09
+            }
+          ]
+        },
+        "notes": "Painted plate with baked light: background influence low (no double lighting); characters take the room's light. DRAFT values (LightFX, 2026-12-16) for author review; tuned from screenshots."
+      }
     },
     {
       "id": "steamworks_balcony",

@@ -72,6 +72,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
       <div class="title-actions">
         <button id="open-tests">Testing &amp; development</button>
         <button id="rscale" class="menu-setting" title="Canvas resolution; the game area and layout stay the same">Render 2×</button>
+        <button id="lquality" class="menu-setting" title="Lighting quality: high (full), low (coarser light map, fewer particles, no halos), off (light map only)">Lighting: high</button>
       </div>
     </div>
     <div class="ov" id="test-select" hidden>
@@ -92,6 +93,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playSKY">Skyrail carriage (day / night)</button>
         <button id="playWLD">Wilderness kit</button>
         <button id="playIMP">Imperial kit</button>
+        <button id="playLIT">Lighting</button>
       </div>
       <button id="tests-back">Back to main menu</button>
     </div>
@@ -401,6 +403,7 @@ const ACP={};    // content/rules/alex_combat.presentation.json
 // Quest runtime (shadows2d.quest/1; design/rules/narrative.md "Quests"): pure module, state only in S.flags (quest:<id>:...).
 /*@include engine/shared/questfx.js*/
 /*@include engine/shared/ambientfx.js*/
+/*@include engine/shared/lightfx.js*/
 const QUESTS={};   // content/quests/*.quest.json with status "implemented" (planning records are never injected)
 const COSTUMES={};const SACTIONS={};const PAIRED={};const ATTACH={};
 const CFX=CharFX.library({META,COSTUMES,ACTIONS:SACTIONS,PAIRED,ATTACH,PORT,CHARS});
@@ -2723,7 +2726,7 @@ const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
 const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
-const LIMP={};   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
+const LIMP={};const LLIT={};   // LightFX test level (content/levels/test_lighting)   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
 const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
 // Level 4: Sneaking Out (first pass: Alex's bedroom). Master content/levels/level4_sneaking_out/
@@ -2789,6 +2792,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
   else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v};evHook('objective',{})}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
+  else if(k==='lighting')lfxApply(v,'room');   // presentation only: room-scoped, cleared on room change (design/rules/room-lighting.md)
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
   else if(k==='fade')pcFade(v);else if(k==='background_speed')setSceneSpeed(v)
   else if(k==='sparks'){const n=v.n||6,sp=v.spread||.35,x=jx(v.x),z=jz(v.y),y=(v.h||0)*K;   // small contact sparks (presentation only)
@@ -3005,7 +3009,7 @@ const CINE_WATCHDOG=180;   // s of non-dialogue time before a stuck cinematic is
 const CDIAG=[];   // runtime diagnostics (Studio, tests): {code, ...}
 function cineDiag(code,o){const d={code,...(o||{}),t:+t.toFixed(3)};CDIAG.push(d);if(CDIAG.length>200)CDIAG.shift();if(S&&S.preview)S.preview.diag.push(d);try{console.info('[cinematic] '+code+' '+JSON.stringify(o||{}))}catch(e){}}
 let PRES={lights:{},ambient:null,fog:1};   // temporary presentation overrides (lighting, ambient, fog); reset by cineRelease and enter()
-const presReset=()=>{PRES={lights:{},ambient:null,fog:1}};
+const presReset=()=>{PRES={lights:{},ambient:null,fog:1};if(room&&room.lightCfg)lfxReset('cinematic',.4)};   // cinematic lighting transitions end with the cinematic
 // audio: the prototype has no audio bus yet. Commands are validated, logged and kept for a future mixer (never silently "played").
 function audioCmd(k,v){(S.audio||(S.audio=[])).push({k,v,t:+t.toFixed(3)});if(S.audio.length>50)S.audio.shift();if(!audioCmd.warned){audioCmd.warned=1;cineDiag('audio_no_backend',{step:k})}}
 // cinematic actor key -> engine ref ('hero' | npc id); a raw 'hero' or room npc id is accepted too
@@ -3053,6 +3057,7 @@ function cineExt(T,k,v,instant){const C=S.cine;
   if(k==='attach'||k==='detach'){const r=cineRef(v.actor);if(k==='attach')C.own.attach.push([r,v.attachment]);cfxEffect(k,{...v,actor:r});return true}
   if(k==='light'){if(v.on==null)delete PRES.lights[v.id];else PRES.lights[v.id]=!!v.on;return true}
   if(k==='ambient'){PRES.ambient=v?hexRgb(v):null;return true}
+  if(k==='lighting'){lfxApply(instant?{...v,t:0}:v,'cinematic');return true}   // released (faded back) when the cinematic ends
   if(k==='fog'){PRES.fog=Math.max(0,+v.alpha);return true}
   if(k==='prop'){const P=(room.props||[]).find(q=>q.id===v.id);if(!P){cineDiag('prop_missing',{cinematic:C.id,prop:v.id});return true}
     if(v.restore){const o=C.own.props[v.id];if(o){P.hid=o.hid;P.animName=o.animName;P.animT=o.animT}return true}
@@ -3555,14 +3560,14 @@ function flushUi(){for(const[ax,ay,f]of uiQ){const s=w2s(ax,ay);ctx.save();ctx.s
 // 1/LSCALE of the viewport, then MULTIPLIED over the world pass only (clipped to the room). Multiply never brightens
 // art past its source colour, so overlapping lights saturate to neutral, never to white. HUD, dialogue, prompts and
 // the outside fill are drawn outside this pass. A "lighting" string (existing levels) is a description: no effect.
-const LSCALE=4,lcv=document.createElement('canvas'),lctx=lcv.getContext('2d');
+let LSCALE=LFX.q==='high'?4:8;const lcv=document.createElement('canvas'),lctx=lcv.getContext('2d');
 const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 function roomLight(r,R){const c=r.lighting;if(!c||typeof c!=='object')return null;
-  return{ambient:hexRgb(c.ambient||'#ffffff'),sources:(c.sources||[]).map(s=>{const P=s.prop?R.props.find(q=>q.id===s.prop):null,o=s.at||{};
+  return lfxParse(c,R,{ambient:hexRgb(c.ambient||'#ffffff'),sources:(c.sources||[]).map(s=>{const P=s.prop?R.props.find(q=>q.id===s.prop):null,o=s.at||{};
     const jxp=(P?P.jxp:0)+(o.x||0),jyp=(P?P.jyp:0)+(o.y||0); // with a prop, "at" is an offset from the prop's anchor
     const tb=P&&P.top?propBase(P,R):null; // tabletop prop: offset from where its base sits on the furniture
     return{id:s.id,prop:s.prop||null,x:tb?tb.x+(o.x||0)*K:jx(jxp),z:tb?0:jz(jyp),h:tb?FT-(tb.y-(o.h||0)*K):(o.h||0)*K,r:s.radius*K,col:hexRgb(s.color||'#ffffff'),i:s.intensity??1,
-      fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0,flicker:s.flicker||null}})}}
+      fall:s.falloff||'smooth',aspect:s.aspect||1,on_if:s.on_if||null,glow:s.glow||0,flicker:s.flicker||null}})})}   // lfxParse: engine/shared/lightfx.js
 const lightOn=L=>{const o=PRES.lights[L.id];return o!=null?o:cond(L.on_if)};   // PRES: a cinematic's temporary light switch
 // Cosmetic, deterministic irregular flicker. No randomness, flags, collision or simulation changes.
 function lightFlicker(L,time=t){const f=L.flicker;if(!f)return 1;const q=time*(f.speed??5)+(f.seed??0);
@@ -3572,19 +3577,11 @@ const propLights=P=>P&&P.id&&room.lightCfg?room.lightCfg.sources.filter(L=>L.pro
 function lightRect(){let x0=V.vx,y0=V.vy,x1=V.vx+V.vw,y1=V.vy+V.vh;
   if(V.cfg){const b=V.cfg.b,a=w2s(b.x0,b.y0),c=w2s(b.x1,b.y1);x0=Math.max(x0,Math.round(a.x));y0=Math.max(y0,Math.round(a.y));x1=Math.min(x1,Math.round(c.x));y1=Math.min(y1,Math.round(c.y))}
   return[x0,y0,Math.max(0,x1-x0),Math.max(0,y1-y0)]}
-function applyLighting(){const Lc=room.lightCfg,w=Math.ceil(V.vw/LSCALE),h=Math.ceil(V.vh/LSCALE);
-  if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h}
-  lctx.globalCompositeOperation='source-over';lctx.fillStyle='rgb('+(PRES.ambient||Lc.ambient).map(v=>Math.round(v*255))+')';lctx.fillRect(0,0,w,h);
-  lctx.globalCompositeOperation='lighter';const on=Lc.sources.filter(lightOn);
-  for(const L of on){const s=w2s(L.x,sy(L.z,L.h)),rr=L.r*V.zoom/LSCALE;if(rr<=0)continue;
-    lctx.save();lctx.translate((s.x-V.vx)/LSCALE,(s.y-V.vy)/LSCALE);lctx.scale(1,L.aspect);
-    const g=lctx.createRadialGradient(0,0,0,0,0,rr);
-    for(let k=0;k<=8;k++){const t=k/8,f=L.fall==='linear'?1-t:(1-t*t)*(1-t*t);g.addColorStop(t,'rgb('+L.col.map(v=>Math.round(255*Math.min(1,v*L.i*lightFlicker(L)*f)))+')')}
-    lctx.fillStyle=g;lctx.fillRect(-rr,-rr,2*rr,2*rr);lctx.restore()}
+function applyLighting(){const Lc=room.lightCfg,m=lfxBuildMap('all'),w=m.width,h=m.height,on=Lc.sources.filter(lightOn);   // map: engine/shared/lightfx.js (ambient, gradient, shaped / pulsing / attached / negative lights, cached)
   ctx.save();ctx.setTransform(1,0,0,1,0,0);const[x,y,cw,ch]=lightRect();ctx.beginPath();ctx.rect(x,y,cw,ch);ctx.clip();
-  ctx.globalCompositeOperation='multiply';ctx.imageSmoothingEnabled=true;ctx.drawImage(lcv,0,0,w,h,V.vx,V.vy,w*LSCALE,h*LSCALE);
+  ctx.globalCompositeOperation='multiply';lfxCompose(m);   // flat ambient + light rectangles (lightfx)
   ctx.globalCompositeOperation='lighter';  // restrained emitter glow at the source itself
-  for(const L of on)if(L.glow>0){const s=w2s(L.x,sy(L.z,L.h)),gr=6*V.zoom,g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,gr);
+  for(const L of on)if(L.glow>0&&!L.neg&&lfxXY(L)){const P_=lfxXY(L),s=w2s(P_.x,P_.y),gr=6*V.zoom,g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,gr);
     g.addColorStop(0,'rgba('+L.col.map(v=>Math.round(v*255))+','+Math.min(1,L.glow*lightFlicker(L))+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(s.x-gr,s.y-gr,2*gr,2*gr)}
   ctx.restore()}
 function drawCamDebug(){const C=room.camCfg;ctx.save();ctx.translate(V.ox,V.oy);ctx.scale(V.zoom,V.zoom);ctx.lineWidth=1/V.zoom;
@@ -3593,11 +3590,12 @@ function drawCamDebug(){const C=room.camCfg;ctx.save();ctx.translate(V.ox,V.oy);
   const ar=(a,col)=>{ctx.strokeStyle=col;ctx.strokeRect(jx(a.x),sy(jz(a.y),0),jx(a.w),jz(a.y+a.h)-jz(a.y))};
   for(const e of room.exits||[])ar(e.area,'#ffb347');for(const tr of room.triggers||[])ar(tr.area,'#ff6ad5');
   for(const bl of solids()){ctx.strokeStyle='rgba(255,80,80,.9)';ctx.strokeRect(bl.x,sy(bl.z,0),bl.w,bl.d)}
-  for(const L of room.lightCfg?room.lightCfg.sources:[]){ctx.strokeStyle=lightOn(L)?'#ffd795':'#776655';ctx.beginPath();ctx.ellipse(L.x,sy(L.z,L.h),L.r,L.r*L.aspect,0,0,7);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(L.x-1,sy(L.z,L.h)-1,2,2)}
+  for(const L of room.lightCfg?room.lightCfg.sources:[]){const P_=lfxXY(L);if(!P_)continue;const r_=lfxSrc(L).r;ctx.strokeStyle=L.neg?'#6fa8ff':lightOn(L)?'#ffd795':'#776655';ctx.beginPath();ctx.ellipse(P_.x,P_.y,r_,r_*L.aspect,0,0,7);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(P_.x-1,P_.y-1,2,2)}
+  if(room.lightCfg)lfxDebug();   // zones, cones, attachments, emissives, shafts
   ctx.strokeStyle='#fff';ctx.strokeRect(p.x-FW,sy(p.z,0)-FD,FW*2,FD*2);ctx.restore();
   ctx.strokeStyle='#ffe066';ctx.setLineDash([4,4]);ctx.strokeRect(V.vx+.5,V.vy+.5,V.vw-1,V.vh-1);ctx.setLineDash([]);
   ctx.font='12px monospace';ctx.textAlign='left';ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(8,H-58,560,50);ctx.fillStyle='#e8f6ff';
-  ctx.fillText(`cam ${C?C.mode:'legacy'} zoom ${V.zoom} view ${V.vw}x${V.vh} -> world ${(V.vw/V.zoom).toFixed(1)}x${(V.vh/V.zoom).toFixed(1)}  cam ${camX.toFixed(1)},${camY.toFixed(1)}`,14,H-40);
+  ctx.fillText(`cam ${C?C.mode:'legacy'} zoom ${V.zoom} view ${V.vw}x${V.vh} -> world ${(V.vw/V.zoom).toFixed(1)}x${(V.vh/V.zoom).toFixed(1)}  cam ${camX.toFixed(1)},${camY.toFixed(1)}`,14,H-40);if(room.lightCfg){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(8,H-80,760,20);ctx.fillStyle='#ffd795';ctx.fillText(lfxDebugText(),14,H-66);ctx.fillStyle='#e8f6ff'}
   const m=camMouse&&s2w(camMouse.x,camMouse.y);ctx.fillText(`hero x ${p.x.toFixed(1)} z ${p.z.toFixed(1)} y ${p.y.toFixed(1)}  feet->screen ${Math.round(w2s(p.x,sy(p.z,p.y)).x)},${Math.round(w2s(p.x,sy(p.z,p.y)).y)}`+(m?`  pointer->world ${m.x.toFixed(1)},${m.y.toFixed(1)}`:''),14,H-22)}
 // ---------- animated background layers (rules: design/rules/animated-backgrounds-and-perception.md §A) ----------
 // Opt-in per kit room: background entries with a "motion" object are drawn every frame; the static entries around them
@@ -3963,6 +3961,7 @@ LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),g
 LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
 LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
+if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room,start:LLIT.player.start_room,spawn:LLIT.player.start_spawn,goalText:LLIT.goal,title:LLIT.title,dis:LLIT.player.disabled,party:LLIT.player.party};
 if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
@@ -3997,7 +3996,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
+const LEVEL_BY_ID={test_lighting:'littest',opening:'opening',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -4072,7 +4071,7 @@ function reset(carry){
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.deathFired=0;e.encDeath=0;e.killCredited=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
-function enter(k){if(S.art||S.freeze)artClearRoom();ACOMBAT.roomReset();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();
+function enter(k){if(S.art||S.freeze)artClearRoom();ACOMBAT.roomReset();if(S.cine)endCine('abort');cfxInterruptAll('room_change');presReset();lfxRoomEnter();
   if(S.run&&S.run.ev&&(EVENTS[S.run.ev].interrupt||[]).includes('room_change')&&!(S.run.cur&&S.run.cur.go))evCancel(null,'room_change');
   S.evIn={};evHook('room_enter',{room:k});if(S.run?.cur?.camera_reveal){S.run=null;p.kin=false}camShot=null;rk=k;room=ROOMS[k];AM.enterRoom(k);syncUtilityProps();S.utilityModal=null;S.talkNpc=null;S.heroSeat=null;S.tkFlights=[];S.lockAction=null;S.suspicion=0;S.watchTime=0;S.atDoor=null;S.atInspect=null;if(PC){PC.cues=PC.cues.filter(c=>c.scope!=='room');PC.ents=PC.ents.filter(e=>e.space==='edge'&&e.scope!=='room')}MOT={rk:null};S.visited[k]=1;if(room.dis||S.roomDis){S.roomDis=!!room.dis;S.dis=new Set(room.dis||LEVELS[LEVEL].dis||[]);if(S.dis.has('board'))p.board=false}banner=2.5;fx=[];pops=[];for(const tr of room.triggers||[])tr.inside=false;if(typeof bcur!=='undefined'&&bcur)bcur.t=Math.min(bcur.t,.5);
   p.y=Math.max(p.y,topUnder(p.x,p.z));p.spawn={x:p.x,z:p.z,y:p.y};
@@ -4112,7 +4111,7 @@ function go(o){
 const fmt=x=>String(x).replace('{marks}',S.marks+' marks').replace('{inventory}',()=>S.inv.map(i=>i.name).join(', '));
 function talkTree(id){const seated=!!S.heroSeat;S.heroSeat=null;enterNode(id,TREES[id].start());if(seated)snapCam()}
 let ENTERING=null;   // the dialogue node whose effects are running (closeup binds to it)
-function enterNode(id,n){const CT=S.cine&&S.cine.talk;if(CT&&CT.until===n&&CT.tree===id){CT.reached=true;return}   // cinematic dialogue step: stop before 'until' (its effects run when a later step enters it)
+function enterNode(id,n){LFX.dlgTree=id;const CT=S.cine&&S.cine.talk;if(CT&&CT.until===n&&CT.tree===id){CT.reached=true;return}   // cinematic dialogue step: stop before 'until' (its effects run when a later step enters it)
   evHook('dialogue_node',{dialogue:id.replace(/^dlg_/,''),node:n});
   const tr=TREES[id],nd=tr.nodes[n];ENTERING=[id,n];try{if(nd.do)nd.do()}finally{ENTERING=null}
   const lines=(nd.s||[]).map((l,i)=>({...(Array.isArray(l)?{who:l[0],s:fmt(l[1]),pc:l[2],pe:l[3]}:{who:tr.who,s:fmt(l)}),tree:id,node:n,li:i+1}));
@@ -5212,7 +5211,7 @@ function dlgInput(){const d=dlg[0];
   dlgEnded()}
 function dlgNext(){const d=dlg.shift();if(d&&d.next)enterNode(d.next[0],d.next[1])}
 function dlgEnded(){if(dlg.length)return;S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter&&!S.cine)finish()}
-function step(dt){FDT=dt;
+function step(dt){FDT=dt;lfxUpdate(dt);
   if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // quest runtime: auto starts, latched objective conditions (5 Hz, also during dialogue)
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(S.cine){stepCine(dt);pressed={};return}
@@ -5503,7 +5502,7 @@ function heroSpriteKey(){const ck=cfxHeroSheetKey();if(ck)return ck;return p.she
 function heroSpriteKeyLegacy(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
   {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
-  const lighting=room.painting&&!room.painting.lighting&&room.lightCfg;
+  const lighting=room.painting&&!room.painting.lighting&&room.lightCfg&&!room.lightCfg.layered&&room.lightCfg;   // layered rooms: per-entity tint (lightfx)
   if(!lighting)return;
   const mean=rgb=>(rgb[0]+rgb[1]+rgb[2])/3;
   let light=mean(lighting.ambient);
@@ -5629,7 +5628,7 @@ function drawNpcUnscaled(n){
     else{const mode=talking?'talk':n.walking?'walk':n.idleAnim||'idle',fps=mode==='walk'?6:mode==='dance'?4:mode==='talk'?5:1.3;const f=NS[c+'_'+mode+(Math.floor(t*fps+n.x*.013)%2)];im=f&&f[n.face>0?0:1]}}
   if(!im)return;
   if(n.dance&&!nearNpc(n)&&Math.floor(t*.5+n.x)%2!==Math.floor((t-.016)*.5+n.x)%2)n.face=-n.face;
-  if(n.clipBelow==null&&!(n.sheet&&((META[n.sheet]||{}).no_shadow||[]).includes(n.anim))){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill()}   // no_shadow: poses lifted onto furniture (a sleeper on a bed)
+  if(n.clipBelow==null&&!(n.sheet&&((META[n.sheet]||{}).no_shadow||[]).includes(n.anim))&&!lfxShadow(n.x,n.z,n.y||0,n.sit?20:13,4,null,0)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,sy(n.z,n.y||0),n.sit?20:13,4,0,0,7);ctx.fill()}   // no_shadow: poses lifted onto furniture (a sleeper on a bed)
   ctx.save();paintedActorLight(n.x,sy(n.z,n.y||0)-30);
   if(n.clipBelow!=null){ctx.beginPath();ctx.rect(0,room.painting.top,room.w,n.clipBelow-room.painting.top);ctx.clip()}
   const breathe=(n.code||'x')[0]==='x'&&!n.sit?Math.round(Math.sin(t*2+n.x)*.6):0;
@@ -5964,7 +5963,7 @@ function updateAmbientProps(){for(const P of room.props||[]){const m=P.ambientMo
   if(m.sway)P.rot=Math.sin(phase*(m.sway_rate||1))*m.sway;   // radians (cargo, hanging hooks); pivot "top" swings from the cable
   if(m.pulse)P.alpha=1-m.pulse*(.5+.5*Math.sin(phase*(m.pulse_rate||1)));   // lighting / Aether glow pulse
 }}
-function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hrsFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
+function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hrsFrame();lfxFrame();const cx=Math.round(camX),C=V.cfg; // base transform (render scale) every frame, also after a tool resizes the canvas
   ctx.save();
   if(C){ // camera room: dark outside fill, clip to viewport ∩ room bounds (+ headroom above), nearest-neighbour pixels
     ctx.fillStyle=C.fill;ctx.fillRect(0,0,LW(),LH());
@@ -5975,23 +5974,23 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hr
   if(DAYFLOOR[room.d]){if(room.d!=='diner'){const sk=room.env&&room.env.sky?(ENVOK()?(skyCache[rk]||(skyCache[rk]=hSky(rk))):skyFor(rk)):(skyCache[rk]||(skyCache[rk]=skyFor(rk)));ctx.drawImage(sk,cx-Math.round(cx*(room.env&&room.env.sky?room.env.par:.25)),0)}else{ctx.fillStyle='#efe2c8';ctx.fillRect(cx,0,W,FT)}}
   if(room.painting)drawPainting(room.painting);
   else{ctx.drawImage(drawBg(rk),0,0);if(!room.motion)drawDirectBg(room.bg)}
-  if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');
+  if(room.motion)drawMotion();for(const P of room.props||[])if(P.layer==='wall')drawProp(P);drawPits();for(const v of vents())drawVent(v);for(const o of things())drawFloorThing(o);if(room.fog)drawFog('back');lfxBgStage();
   // shadow on whatever is under the hero
-  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
+  const gy=Math.max(0,groundAt(p.x,p.z,p.y+1));if(!activeHeroSeat()&&!cineFor('hero')?.pose&&!p.hideBelow&&!p.hidden&&!room.hideHero&&!(p.pose&&((META[room.heroScene||HERO+'_scene']||{}).no_shadow||[]).includes(p.pose.n))&&groundAt(p.x,p.z,p.y+1)>-1e8&&!lfxShadow(p.x,p.z,gy,14,4,null,p.y-gy)){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(p.x,sy(p.z,gy),14-Math.min(8,(p.y-gy)*.06),4,0,0,7);ctx.fill()}
   if(room.aiZones&&room.aiZones.length)drawAIZones();for(const f of room.aiVfx||[])if(f.ground)drawAIVfx(f);drawArtFloor();CVFX.drawLayer('back');
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
-  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P)});
-  for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o)});
+  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P),L:[P.cx,sy(P.zf,(P.elev||0)+12),'props']});
+  for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o),L:[o.x,sy(o.z,12),'props']});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
-  for(const e of room.enemies||[]){const ER=ENEMIES[e.k]?.render;if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill();list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e)})}
+  for(const e of room.enemies||[]){const ER=ENEMIES[e.k]?.render;if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);if(!lfxShadow(e.x,e.z,0,shw,shw/4,null,e.y)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill()}list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e),L:[e.x,sy(e.z,e.y+20),'characters']})}
   for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
   for(const f of room.aiVfx||[])if(!f.ground)list.push({k:f.z,h:f.y,f:()=>drawAIVfx(f)});
-  for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n)});
-  list.push({k:heroKey(),h:p.y,f:drawHero});
-  for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a)});
-  list.sort((a,b)=>a.k-b.k||a.h-b.h);for(const d of list)d.f();if(room.fog)drawFog('front');if(room.ambient)drawAmbient();
-  if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X)&&!ACOMBAT.active())drawCastFx();CVFX.drawLayer('front');drawArtFront();if(S.predicted.length){drawIntents();drawForesight()}
+  for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n),L:[n.x,sy(n.z,(n.y||0)+30),'characters']});
+  list.push({k:heroKey(),h:p.y,f:drawHero,L:[p.x,sy(p.z,p.y+30),'characters']});
+  for(const a of S.assists)list.push({k:a.z,h:0,f:()=>drawAssist(a),L:[a.x,sy(a.z,30),'characters']});
+  list.sort((a,b)=>a.k-b.k||a.h-b.h);lfxDrawList(list);if(room.fog)drawFog('front');if(room.ambient)drawAmbient();
+  if(p.cast&&p.cast.ph!=='wind'&&(!p.cast.a||(p.cast.a.delivery||'strike')==='strike')&&(HERO!=='evan'||EVAN_2X)&&!ACOMBAT.active())drawCastFx();CVFX.drawLayer('front');lfxForeground(drawArtFront);if(S.predicted.length){drawIntents();drawForesight()}
   for(const f of fx){if(f.smoke){ctx.fillStyle=`rgba(200,196,210,${f.t*.22})`;ctx.beginPath();ctx.arc(f.x+Math.sin(f.t*4)*3,sy(f.z,f.y),4+(1.6-f.t)*5,0,7);ctx.fill()}else{ctx.fillStyle=f.col;if(f.sm)ctx.fillRect(Math.round(f.x),Math.round(sy(f.z,f.y)),1,1);else ctx.fillRect(f.x-1,sy(f.z,f.y)-1,3,3)}}
   if(room.d==='walkway'){ctx.fillStyle='#2a2230';ctx.fillRect(0,sy(196,40),W,5);for(let x=8;x<W;x+=26)ctx.fillRect(x,sy(196,40),3,40);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(840,FT-150,120,D+150)}
   if(room.d==='apt'){ctx.fillStyle=`hsla(${(t*40)%360},80%,60%,.05)`;ctx.fillRect(0,0,W,H)}
@@ -6015,7 +6014,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hr
   for(const D of (S.lockAction?[]:[S.atInspect,S.atDoor]))if(D&&!dlg.length&&!S.cine&&(V.legacy||!heroBark())&&(D===S.atDoor||D.label||!npcsHere().some(nearNpc))){const a=D.area,x=jx(a.x+a.w/2),y=sy(jz(a.y),0)-70;ui(x,y,()=>ePrompt(x,y))}
   if(room.d==='steam'){const g=ctx.createRadialGradient(p.x,sy(p.z,p.y)-30,60,p.x,sy(p.z,p.y)-30,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   drawUtilityWorld();
-  if(V.lit&&(!room.painting||room.painting.lighting))applyLighting();
+  if(V.lit&&!room.lightCfg.layered&&(!room.painting||room.painting.lighting))applyLighting();lfxPost();
   drawPerception();
   ctx.restore();flushUi();
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
@@ -6145,7 +6144,9 @@ document.querySelectorAll('[data-boss-art]').forEach(b=>b.onclick=()=>{if(runnin
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
+document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
+{const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"
 document.getElementById('cont').onclick=()=>loadGame();document.getElementById('cont').hidden=!readSave();
 reset();draw();requestAnimationFrame(loop);
 document.getElementById('boot-help').hidden=true;

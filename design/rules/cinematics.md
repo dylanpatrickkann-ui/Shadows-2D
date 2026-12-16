@@ -280,6 +280,11 @@ staging screenshot (960 px JPEG) and a patch template. Patches (`shadows2d.cinem
 `python tools/cinefx.py patch check|apply <patch.json>`; the Studio previews a patch, applies it as one undo step and saves
 only when asked. Handoffs: `design/handoffs/` (`shadows2d.handoff/1`) may name a cinematic and attach the context zip.
 
+### Lighting steps (2026-12-16)
+`{"lighting": {...}}` in a cinematic (any lane) changes the room's lighting with a transition: presets, ambient,
+lights, zones, emissives, influence (design/rules/room-lighting.md §7). It is temporary: when the cinematic ends
+(complete, skip, abort) the lighting fades back in 0.4 s. The older `light` / `ambient` steps still work.
+
 ### Performance and timing (2026-12-15)
 Measured with `tests/perf/` (headless Chrome, render scale 2; see `tests/perf/README.md`). Checks:
 `tests/regression/engine_perf.js` (harness label "Engine performance paths").

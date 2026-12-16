@@ -25,7 +25,8 @@ MAP = {
     "LAI": ("file", "content/levels/test_enemy_ai/test_enemy_ai.level.json"),  # enemy AI + boss test level (design/rules/enemy-ai.md)
     "LSKY": ("file", "content/levels/test_skyrail/test_skyrail.level.json"),  # Skyrail carriage day/night test level (tools/layout_steamworks_cinematic.py)
     "LWLD": ("file", "content/levels/test_wilderness/test_wilderness.level.json"),  # Wilderness EDK demonstration room (tools/layout_wilderness.py)
-    "LIMP": ("file", "content/levels/test_imperial/test_imperial.level.json"),  # Imperial EDK validation rooms (tools/layout_imperial.py)
+    "LIMP": ("file", "content/levels/test_imperial/test_imperial.level.json"),
+    "LLIT": ("file", "content/levels/test_lighting/test_lighting.level.json"),  # LightFX demonstration rooms (design/rules/room-lighting.md)  # Imperial EDK validation rooms (tools/layout_imperial.py)
     "AMBP": ("file", "engine/shared/ambient_presets.json"),  # ambient emitter presets (engine/shared/ambientfx.js)
     "L5": ("file", "content/levels/level5_the_study/level5_the_study.level.json"),
     "L5DLG": ("dir", "content/levels/level5_the_study/dialogue"),

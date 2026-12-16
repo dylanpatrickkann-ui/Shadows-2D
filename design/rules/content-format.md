@@ -178,9 +178,14 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
-`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`,
+`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`, `lighting`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
 `end_paired_action`, `event`, `cancel_event`, `quest`
+
+- `lighting` (2026-12-16): a lighting change in the current room: `{"preset": id}`, `{"ambient": "#rrggbb"}`, one light /
+  zone / emissive (`{"light": id, "on", "intensity", "color", "radius"}`), maps `lights` / `zones` / `emissives`,
+  `influence`, `reset`; `t` seconds and `ease`. Presentation only, cleared on leaving the room. Format and examples:
+  design/rules/room-lighting.md "Scripting and transitions".
 
 - `quest` (2026-12-08, Phase 6B): `{"start"|"complete"|"fail"|"archive"|"reset": quest id}` or `{"quest", "objective"}`;
   idempotent, rewards once per run, quest items cleaned up on completion. Format and rules: `design/rules/narrative.md` "Quests".

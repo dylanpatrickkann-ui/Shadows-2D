@@ -49,7 +49,253 @@
     },
     "outside_fill": "#0b0910"
    },
-   "lighting": "Morning sun through teal glass, warm amber lamps; soft interior shadows.",
+   "lighting": {
+    "ambient": "#f1e6d8",
+    "gradient": {
+     "top": "#fff6ea",
+     "bottom": "#e4d4c2",
+     "from": 0.3,
+     "to": 1
+    },
+    "influence": {
+     "background": 0.75,
+     "characters": 1,
+     "props": 0.9,
+     "foreground": 0.75
+    },
+    "sources": [
+     {
+      "id": "sconce_0",
+      "at": {
+       "x": 70,
+       "y": 190,
+       "h": 60
+      },
+      "radius": 70,
+      "color": "#ffd39a",
+      "intensity": 0.32,
+      "glow": 0.45
+     },
+     {
+      "id": "sconce_1",
+      "at": {
+       "x": 160,
+       "y": 190,
+       "h": 60
+      },
+      "radius": 70,
+      "color": "#ffd39a",
+      "intensity": 0.32,
+      "glow": 0.45
+     },
+     {
+      "id": "sconce_2",
+      "at": {
+       "x": 490,
+       "y": 190,
+       "h": 60
+      },
+      "radius": 70,
+      "color": "#ffd39a",
+      "intensity": 0.32,
+      "glow": 0.45
+     },
+     {
+      "id": "sconce_3",
+      "at": {
+       "x": 690,
+       "y": 190,
+       "h": 60
+      },
+      "radius": 70,
+      "color": "#ffd39a",
+      "intensity": 0.32,
+      "glow": 0.45
+     },
+     {
+      "id": "window_west",
+      "at": {
+       "x": 260,
+       "y": 200,
+       "h": 70
+      },
+      "radius": 160,
+      "color": "#e4eeff",
+      "intensity": 0.22,
+      "aspect": 0.6,
+      "affects": {
+       "background": 0.6,
+       "characters": 1,
+       "props": 1
+      }
+     },
+     {
+      "id": "window_east",
+      "at": {
+       "x": 560,
+       "y": 200,
+       "h": 70
+      },
+      "radius": 160,
+      "color": "#e4eeff",
+      "intensity": 0.22,
+      "aspect": 0.6,
+      "affects": {
+       "background": 0.6,
+       "characters": 1,
+       "props": 1
+      }
+     },
+     {
+      "id": "booth_pendant",
+      "at": {
+       "x": 630,
+       "y": 250,
+       "h": 75
+      },
+      "radius": 80,
+      "color": "#ffcd8a",
+      "intensity": 0.3,
+      "aspect": 0.75
+     },
+     {
+      "id": "jukebox_spill",
+      "at": {
+       "x": 735,
+       "y": 208,
+       "h": 20
+      },
+      "radius": 40,
+      "color": "#ff9ad0",
+      "intensity": 0.25,
+      "pulse": {
+       "period": 2.2,
+       "amount": 0.3
+      }
+     }
+    ],
+    "shadows": {
+     "opacity": 0.48,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.3
+    },
+    "emissive": [
+     {
+      "id": "sconce_0_bulb",
+      "at": {
+       "x": 70,
+       "y": 190,
+       "h": 60
+      },
+      "color": "#ffe0b0",
+      "radius": 3.5,
+      "intensity": 0.8
+     },
+     {
+      "id": "sconce_1_bulb",
+      "at": {
+       "x": 160,
+       "y": 190,
+       "h": 60
+      },
+      "color": "#ffe0b0",
+      "radius": 3.5,
+      "intensity": 0.8
+     },
+     {
+      "id": "sconce_2_bulb",
+      "at": {
+       "x": 490,
+       "y": 190,
+       "h": 60
+      },
+      "color": "#ffe0b0",
+      "radius": 3.5,
+      "intensity": 0.8
+     },
+     {
+      "id": "sconce_3_bulb",
+      "at": {
+       "x": 690,
+       "y": 190,
+       "h": 60
+      },
+      "color": "#ffe0b0",
+      "radius": 3.5,
+      "intensity": 0.8
+     }
+    ],
+    "atmosphere": {
+     "dust": {
+      "count": 30,
+      "color": "#fff2d8",
+      "size": 1.1,
+      "speed": 5,
+      "alpha": 0.5,
+      "lit": true,
+      "area": {
+       "x": 150,
+       "w": 560,
+       "y": 200,
+       "h0": 10,
+       "h1": 120
+      }
+     },
+     "shafts": [
+      {
+       "at": {
+        "x": 260,
+        "y": 190,
+        "h": 150
+       },
+       "width": 60,
+       "length": 210,
+       "angle": 18,
+       "color": "#fff4dc",
+       "alpha": 0.1
+      },
+      {
+       "at": {
+        "x": 560,
+        "y": 190,
+        "h": 150
+       },
+       "width": 60,
+       "length": 210,
+       "angle": 18,
+       "color": "#fff4dc",
+       "alpha": 0.09
+      }
+     ]
+    },
+    "presets": {
+     "intimate": {
+      "ambient": "#d6c2ae",
+      "ambient_intensity": 0.88,
+      "lights": {
+       "booth_pendant": {
+        "intensity": 0.6
+       },
+       "window_west": {
+        "intensity": 0.1
+       },
+       "window_east": {
+        "intensity": 0.14
+       }
+      },
+      "notes": "the room recedes around Evan and Chuck's booth"
+     }
+    },
+    "notes": "Morning sun through teal glass, warm amber lamps; soft interior shadows. | DRAFT values (LightFX, 2026-12-16) for author review; tuned from screenshots.",
+    "during_dialogue": {
+     "diner_sunday_breakfast": {
+      "preset": "intimate",
+      "t": 1.6
+     },
+     "release_t": 1.4
+    }
+   },
    "spawns": {
     "arrival": {
      "x": 80,

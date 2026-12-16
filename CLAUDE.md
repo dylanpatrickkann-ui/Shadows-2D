@@ -48,6 +48,10 @@ Read `README.md` for the layout and the four rules. Short version:
   them on its existing cinematic and script runners. Events: `content/levels/<level>/events/*.event.json`. Never put
   persistent effects in staging (outcomes go in `end` / `on_complete`). Check: `python tools/cinefx.py check` (in
   validate.py); runtime probe `tests/regression/cinefx.js`; Studio tab "Director".
+- Lighting (LightFX, `design/rules/room-lighting.md`): runtime `engine/shared/lightfx.js` (inlined; edit that file). Rooms with
+  `lighting.influence` use the layered model (background multiply + per-entity tint); rooms without it keep the screen
+  model. Lighting changes are the `lighting` effect / cinematic step (presentation only). Probe `tests/regression/lightfx.js`,
+  profile `tests/perf/lighting_perf.js`, test level `content/levels/test_lighting/`. Values in dressed rooms are DRAFT.
 - Narrative framework (Phase 6; `design/rules/narrative.md`): Studio tab "Dialogue" (graph + text editing of the existing
   dialogue format, engine-runtime preview on a throw-away state), `./shadows dialogue ...` (`tools/dialoguefx.py`) and
   `./shadows flags ...` (`tools/flagindex.py`: derived flag/reference index, safe renames). `content/flags.json` stays the

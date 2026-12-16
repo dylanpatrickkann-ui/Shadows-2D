@@ -1,0 +1,1868 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_lighting",
+ "title": "Test: Lighting",
+ "order": "test",
+ "summary": "LightFX demonstration (design/rules/room-lighting.md): Fang's Point lower-dock lighting on the airship-bay layout, and a magick lab with Evan's graphite, Alex's suppression, the Mist and emergency lighting as data presets.",
+ "goal": "Walk the dock to the open edge, then the lab's five floor zones.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "fp_dock",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "fp_dock",
+   "name": "Lighting test: Fang's Point lower dock (night)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 381.82,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 230.91
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 49.55,
+     "w": 381.82,
+     "h": 182.72
+    },
+    "outside_fill": "#05050a"
+   },
+   "lighting": {
+    "ambient": "#3a4262",
+    "gradient": {
+     "top": "#a4b2e0",
+     "bottom": "#7c6c90",
+     "from": 0.25,
+     "to": 1
+    },
+    "influence": {
+     "background": 0.9,
+     "characters": 1,
+     "props": 0.95,
+     "foreground": 0.9
+    },
+    "sources": [
+     {
+      "id": "dock_lamp_0",
+      "prop": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 85,
+      "color": "#ffcf8a",
+      "intensity": 0.9,
+      "glow": 0.35,
+      "flicker": {
+       "amount": 0.06,
+       "speed": 3
+      }
+     },
+     {
+      "id": "dock_lamp_1",
+      "prop": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 85,
+      "color": "#ffcf8a",
+      "intensity": 0.9,
+      "glow": 0.35,
+      "flicker": {
+       "amount": 0.06,
+       "speed": 3.4,
+       "seed": 2
+      }
+     },
+     {
+      "id": "edge_sky",
+      "at": {
+       "x": 381,
+       "y": 205,
+       "h": 55
+      },
+      "radius": 175,
+      "color": "#9fc4ff",
+      "intensity": 0.6,
+      "aspect": 0.7,
+      "affects": {
+       "background": 0.35,
+       "characters": 1.25,
+       "props": 1
+      },
+      "notes": "cold sky over the open edge: whoever stands near the drop is rimmed against it"
+     },
+     {
+      "id": "beacon_glow",
+      "at": {
+       "x": 308.18,
+       "y": 194.09,
+       "h": 20.45
+      },
+      "radius": 34,
+      "color": "#ff7a40",
+      "intensity": 0.6,
+      "glow": 0.6,
+      "pulse": {
+       "period": 1.6,
+       "amount": 0.7
+      }
+     },
+     {
+      "id": "ship_running_lights",
+      "at": {
+       "x": 225,
+       "y": 169.55,
+       "h": 75
+      },
+      "radius": 64,
+      "color": "#8fe8ff",
+      "intensity": 0.3,
+      "pulse": {
+       "period": 5,
+       "amount": 0.25
+      }
+     },
+     {
+      "id": "hand_lamp",
+      "attach": "hero",
+      "at": {
+       "x": 6,
+       "h": 30
+      },
+      "radius": 38,
+      "color": "#ffe2b0",
+      "intensity": 0.0,
+      "enabled": false,
+      "notes": "entity-attached example: off until the blackout preset turns it on (a torch in the dark)"
+     }
+    ],
+    "shadows": {
+     "opacity": 0.55,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.45,
+     "props": [
+      {
+       "prop": "crate_rose",
+       "w": 34,
+       "d": 9
+      },
+      {
+       "prop": "cart",
+       "w": 40,
+       "d": 10
+      },
+      {
+       "prop": "crates_a",
+       "w": 30,
+       "d": 9
+      },
+      {
+       "prop": "barrel_a",
+       "w": 14,
+       "d": 5
+      }
+     ]
+    },
+    "emissive": [
+     {
+      "id": "lamp_0_bulb",
+      "prop": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9
+     },
+     {
+      "id": "lamp_1_bulb",
+      "prop": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9
+     },
+     {
+      "id": "beacon_core",
+      "at": {
+       "x": 308.18,
+       "y": 194.09,
+       "h": 20.45
+      },
+      "color": "#ff8a50",
+      "radius": 4,
+      "intensity": 1,
+      "pulse": {
+       "period": 1.6,
+       "amount": 0.7
+      }
+     }
+    ],
+    "atmosphere": {
+     "haze": {
+      "color": "#6f7fa8",
+      "top": 0.32,
+      "far": 0.26,
+      "near": 0.0
+     },
+     "dust": {
+      "count": 34,
+      "color": "#dfe8ff",
+      "size": 1.1,
+      "speed": 9,
+      "alpha": 0.45,
+      "lit": true
+     },
+     "bloom": {
+      "amount": 1
+     },
+     "gradient": {
+      "top": "#0a0c1a",
+      "top_alpha": 0.22,
+      "bottom": "#000000",
+      "bottom_alpha": 0.12
+     }
+    },
+    "presets": {
+     "blackout": {
+      "lights": {
+       "dock_lamp_0": {
+        "on": false
+       },
+       "dock_lamp_1": {
+        "on": false
+       },
+       "hand_lamp": {
+        "on": true,
+        "intensity": 0.7
+       }
+      },
+      "emissives": {
+       "lamp_0_bulb": {
+        "on": false
+       },
+       "lamp_1_bulb": {
+        "on": false
+       }
+      },
+      "ambient_intensity": 0.8
+     }
+    },
+    "notes": "DRAFT values for author review. Fang's Point brief (design/gdd/briefs/fangs_point.md): atmospheric perspective (haze), dramatic lamps against a cold open edge, silhouettes near the drop, drifting particles. Layout is the interlude airship bay; no Fang's Point art exists yet."
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "No travel: the dock is still. Only own-velocity drift (clouds, mist, distant generic airships), JSON px/s, slow and chosen by eye."
+   },
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 210.45
+    },
+    "from_lab": {
+     "x": 40,
+     "y": 210.45
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 381.82,
+      "h": 140.45
+     },
+     "sprite": "px_city_distant",
+     "sprite_drop": -27.27
+    },
+    {
+     "sprite": "district_float_large",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 12.27,
+      "y": 127.27
+     }
+    },
+    {
+     "sprite": "district_float_medium",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 109.55
+     }
+    },
+    {
+     "sprite": "district_float_small_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 158.18,
+      "y": 87.73
+     }
+    },
+    {
+     "sprite": "airship_far_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 87.73
+     },
+     "motion": {
+      "id": "airships_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      },
+      "gap": 380,
+      "initial_phase": 120
+     }
+    },
+    {
+     "sprite": "airship_far_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 72.73
+     },
+     "motion": {
+      "id": "airships_far_2",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 520,
+      "initial_phase": 40
+     }
+    },
+    {
+     "sprite": "cloud_bank_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 158.64
+     },
+     "motion": {
+      "id": "clouds_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -2,
+       "y": 0
+      },
+      "gap": 60,
+      "initial_phase": 0,
+      "alpha": 0.85
+     }
+    },
+    {
+     "sprite": "dock_skyline_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 170.45,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "sky_walkway_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 13.64,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "mist_ribbon_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 177.73
+     },
+     "motion": {
+      "id": "mist_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 40,
+      "initial_phase": 0,
+      "alpha": 0.7
+     }
+    },
+    {
+     "sprite": "blue_rose_side",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 114.55,
+      "y": 142.27
+     },
+     "notes": "the Blue Rose hangs at her mooring (exterior only); gentle idle motion not added (no bob system)"
+    },
+    {
+     "sprite": "district_underside_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 116.36
+     },
+     "notes": "the district plate overhead: fixed architecture, not a drifting cloud"
+    },
+    {
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "dock_tile_plate",
+     "atlas": "haven_dock_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "pillar_a",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 15.0,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "pillar_b",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 320.45,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "gantry",
+     "sprite": "dock_gantry",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 170.45,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "mooring gantry next to the ship"
+    },
+    {
+     "id": "lamp_0",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 70.91,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lamp_1",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 259.09,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "banner_rose",
+     "sprite": "banner_blue_rose",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 293.18,
+      "y": 153.18
+     },
+     "solid": false,
+     "notes": "Blue Rose-specific marking at her berth"
+    },
+    {
+     "id": "sign_b4",
+     "sprite": "dock_sign_b4",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.27,
+      "y": 142.27
+     },
+     "solid": false
+    },
+    {
+     "id": "crates_a",
+     "sprite": "crate_wood_stack",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 40.91,
+      "y": 205.0
+     },
+     "solid": true,
+     "footprint": {
+      "x": 27.27,
+      "y": 196.82,
+      "w": 27.27,
+      "h": 8.18
+     },
+     "height": 27.27
+    },
+    {
+     "id": "crate_rose",
+     "sprite": "crate_blue_rose",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 199.55
+     },
+     "solid": true,
+     "footprint": {
+      "x": 178.64,
+      "y": 194.09,
+      "w": 51.82,
+      "h": 5.45
+     },
+     "height": 20.45,
+     "notes": "Blue Rose marked cargo; contents unspecified"
+    },
+    {
+     "id": "cart",
+     "sprite": "freight_cart",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 285.0,
+      "y": 220.0
+     },
+     "solid": true,
+     "footprint": {
+      "x": 267.27,
+      "y": 214.55,
+      "w": 35.45,
+      "h": 5.45
+     },
+     "height": 20.45
+    },
+    {
+     "id": "barrel_a",
+     "sprite": "barrel_metal",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 19.09,
+      "y": 225.45
+     },
+     "solid": false
+    },
+    {
+     "id": "bollard_a",
+     "sprite": "dock_bollard",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 320.45,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "beacon",
+     "sprite": "dock_beacon",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 308.18,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "case_a",
+     "sprite": "case_metal_small",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 55.91,
+      "y": 210.45
+     },
+     "solid": false
+    },
+    {
+     "id": "winch",
+     "sprite": "dock_winch",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 140.45,
+      "y": 194.09
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "worker_manifest",
+     "character": "dock_clipboard_cap",
+     "name": "Dockworker",
+     "pos": {
+      "x": 150.0,
+      "y": 210.45
+     },
+     "facing": "right",
+     "anim": "manifest"
+    },
+    {
+     "id": "worker_signal",
+     "character": "dock_strongman",
+     "name": "Dockworker",
+     "pos": {
+      "x": 240.0,
+      "y": 205.0
+     },
+     "facing": "left",
+     "anim": "signal"
+    },
+    {
+     "id": "worker_controls",
+     "character": "dock_blonde_tablet",
+     "name": "Dockworker",
+     "pos": {
+      "x": 114.55,
+      "y": 196.82
+     },
+     "facing": "right",
+     "anim": "controls"
+    },
+    {
+     "id": "worker_carry",
+     "character": "dock_redhead_goggles",
+     "name": "Dockworker",
+     "pos": {
+      "x": 81.82,
+      "y": 221.36
+     },
+     "facing": "right",
+     "anim": "idle",
+     "walk_anim": "carry",
+     "wander": 70
+    },
+    {
+     "id": "worker_walk",
+     "character": "dock_bob_cap",
+     "name": "Dockworker",
+     "pos": {
+      "x": 204.55,
+      "y": 226.82
+     },
+     "facing": "left",
+     "wander": 60
+    },
+    {
+     "id": "worker_rest",
+     "character": "dock_goggles_ponytail",
+     "name": "Dockworker",
+     "pos": {
+      "x": 320.45,
+      "y": 217.27
+     },
+     "facing": "left",
+     "anim": "rest"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "power_fails",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 340,
+      "y": 190,
+      "w": 41.82,
+      "h": 40.91
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "blackout",
+        "t": 0.35,
+        "ease": "in"
+       }
+      }
+     ],
+     "notes": "walk to the open edge: the dock lamps die"
+    },
+    {
+     "id": "power_back",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 8,
+      "y": 190,
+      "w": 30,
+      "h": 40.91
+     },
+     "effects": [
+      {
+       "lighting": {
+        "reset": true,
+        "t": 2.5
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_lab",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 6,
+      "h": 40.91
+     },
+     "to_room": "magick_lab",
+     "to_spawn": "from_dock"
+    }
+   ],
+   "notes": "Interlude I, shot 1 (design/dialogues/interlude_01_blue_rose.md). Generic dock kit + Blue Rose exterior; dockworkers are ambient background actors (no dialogue, no tasks simulated). No cargo contents, district name or ship facts."
+  },
+  {
+   "id": "magick_lab",
+   "name": "Lighting test: magick and the Mist (Steamworks hallway layout)",
+   "style": {
+    "d": "painted",
+    "grid": [
+     8,
+     1
+    ]
+   },
+   "size": {
+    "w": 900,
+    "h": 329
+   },
+   "floor": {
+    "top": 261.04,
+    "bottom": 319.06,
+    "walk_padding": 0
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 29,
+     "w": 900,
+     "h": 300
+    },
+    "outside_fill": "#0b0910"
+   },
+   "painted": {
+    "image": "art/source/haven_steamworks_2026-12-04/backgrounds/03_observation_hallway.png",
+    "top": 29,
+    "height": 300,
+    "lighting": false,
+    "smooth": true
+   },
+   "hero_scale": 1.43,
+   "spawns": {
+    "start": {
+     "x": 40,
+     "y": 294
+    },
+    "from_dock": {
+     "x": 860,
+     "y": 294
+    }
+   },
+   "props": [
+    {
+     "id": "hall_crane_trolley",
+     "sprite": "stw_crane_trolley_b",
+     "atlas": "steamworks_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 314.92,
+      "y": 117.67
+     },
+     "solid": false,
+     "scale": 0.42,
+     "ambient_motion": {
+      "range_x": 95.3,
+      "period_s": 18,
+      "phase": 0
+     }
+    },
+    {
+     "id": "hall_crane_hook",
+     "sprite": "stw_crane_hook_small",
+     "atlas": "steamworks_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 314.92,
+      "y": 123.55
+     },
+     "solid": false,
+     "scale": 0.42,
+     "ambient_motion": {
+      "range_x": 95.3,
+      "period_s": 18,
+      "phase": 0,
+      "sway": 0.04,
+      "sway_rate": 1.7,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "hall_crane_load",
+     "sprite": "stw_crane_load_crate_small",
+     "atlas": "steamworks_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 314.92,
+      "y": 130.27
+     },
+     "solid": false,
+     "scale": 0.42,
+     "ambient_motion": {
+      "range_x": 95.3,
+      "period_s": 18,
+      "phase": 0,
+      "sway": 0.05,
+      "sway_rate": 1.7,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "hall_arm",
+     "sprite": "stw_welding_0",
+     "atlas": "steamworks_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 459.94,
+      "y": 189.77
+     },
+     "solid": false,
+     "scale": 0.42,
+     "anims": {
+      "work": {
+       "frames": [
+        "stw_welding_0",
+        "stw_welding_1",
+        "stw_welding_2",
+        "stw_welding_3"
+       ],
+       "fps": 1.4,
+       "mode": "pingpong"
+      }
+     },
+     "anim": "work"
+    },
+    {
+     "id": "hall_arm_sparks",
+     "sprite": "stw_fx_welding_sparks_0",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 476.52,
+      "y": 178.17
+     },
+     "solid": false,
+     "scale": 0.55,
+     "blend": "lighter",
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_welding_sparks_0",
+        "stw_fx_welding_sparks_1",
+        "stw_fx_welding_sparks_2",
+        "stw_fx_welding_sparks_3",
+        "stw_fx_welding_sparks_4",
+        "stw_fx_welding_sparks_5"
+       ],
+       "fps": 9,
+       "mode": "loop",
+       "hold_s": 1
+      }
+     },
+     "anim": "loop"
+    },
+    {
+     "id": "hall_steam_a",
+     "sprite": "stw_fx_steam_1",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 136.74,
+      "y": 186.46
+     },
+     "solid": false,
+     "scale": 0.7,
+     "alpha": 0.75,
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_steam_0",
+        "stw_fx_steam_1",
+        "stw_fx_steam_2",
+        "stw_fx_steam_3",
+        "stw_fx_steam_4",
+        "stw_fx_steam_5"
+       ],
+       "fps": 4,
+       "mode": "loop",
+       "hold_s": 1.3
+      }
+     },
+     "anim": "loop"
+    },
+    {
+     "id": "hall_steam_b",
+     "sprite": "stw_fx_steam_3",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 667.13,
+      "y": 178.17
+     },
+     "solid": false,
+     "scale": 0.7,
+     "alpha": 0.7,
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_steam_0",
+        "stw_fx_steam_1",
+        "stw_fx_steam_2",
+        "stw_fx_steam_3",
+        "stw_fx_steam_4",
+        "stw_fx_steam_5"
+       ],
+       "fps": 4,
+       "mode": "loop",
+       "hold_s": 1.8
+      }
+     },
+     "anim": "loop",
+     "anim_phase": 1.1
+    },
+    {
+     "id": "hall_steam_c",
+     "sprite": "stw_fx_steam_2",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 789.36,
+      "y": 190.6
+     },
+     "solid": false,
+     "scale": 0.6,
+     "alpha": 0.7,
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_steam_0",
+        "stw_fx_steam_1",
+        "stw_fx_steam_2",
+        "stw_fx_steam_3",
+        "stw_fx_steam_4",
+        "stw_fx_steam_5"
+       ],
+       "fps": 4,
+       "mode": "loop",
+       "hold_s": 1
+      }
+     },
+     "anim": "loop",
+     "anim_phase": 2.2
+    },
+    {
+     "id": "hall_aether_a",
+     "sprite": "stw_fx_aether_current_1",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 704.42,
+      "y": 99.44
+     },
+     "solid": false,
+     "scale": 0.8,
+     "blend": "lighter",
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_aether_current_0",
+        "stw_fx_aether_current_1",
+        "stw_fx_aether_current_2",
+        "stw_fx_aether_current_3",
+        "stw_fx_aether_current_4",
+        "stw_fx_aether_current_5"
+       ],
+       "fps": 6,
+       "mode": "loop"
+      }
+     },
+     "anim": "loop",
+     "ambient_motion": {
+      "pulse": 0.35,
+      "period_s": 3.2
+     }
+    },
+    {
+     "id": "hall_aether_b",
+     "sprite": "stw_fx_aether_current_3",
+     "atlas": "steamworks_fx_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 832.87,
+      "y": 101.51
+     },
+     "solid": false,
+     "scale": 0.8,
+     "blend": "lighter",
+     "anims": {
+      "loop": {
+       "frames": [
+        "stw_fx_aether_current_0",
+        "stw_fx_aether_current_1",
+        "stw_fx_aether_current_2",
+        "stw_fx_aether_current_3",
+        "stw_fx_aether_current_4",
+        "stw_fx_aether_current_5"
+       ],
+       "fps": 5,
+       "mode": "loop"
+      }
+     },
+     "anim": "loop",
+     "anim_phase": 0.5,
+     "ambient_motion": {
+      "pulse": 0.3,
+      "period_s": 4.1,
+      "phase": 1.3
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "hall_tech",
+     "character": "stw_technician_b",
+     "name": "Technician",
+     "pos": {
+      "x": 621.55,
+      "y": 281.76
+     },
+     "facing": "left",
+     "anim": "idle",
+     "scale": 1.3
+    },
+    {
+     "id": "hall_overseer",
+     "character": "stw_overseer_a",
+     "name": "Steamworks overseer",
+     "pos": {
+      "x": 779.01,
+      "y": 287.98
+     },
+     "facing": "left",
+     "anim": "idle",
+     "scale": 1.3
+    }
+   ],
+   "disabled": [
+    "attack",
+    "dash",
+    "board",
+    "powers"
+   ],
+   "notes": "Ultrawide (3:1) source kept whole; the camera tracks across it.",
+   "triggers": [
+    {
+     "id": "zone_graphite",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 110,
+      "y": 261.04,
+      "w": 50,
+      "h": 58
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "graphite",
+        "t": 1.4
+       }
+      },
+      {
+       "objective": "Lighting test: graphite"
+      }
+     ]
+    },
+    {
+     "id": "zone_suppression",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 290,
+      "y": 261.04,
+      "w": 50,
+      "h": 58
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "suppression",
+        "t": 1.4
+       }
+      },
+      {
+       "objective": "Lighting test: suppression"
+      }
+     ]
+    },
+    {
+     "id": "zone_mist",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 470,
+      "y": 261.04,
+      "w": 50,
+      "h": 58
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "mist",
+        "t": 1.4
+       }
+      },
+      {
+       "objective": "Lighting test: mist"
+      }
+     ]
+    },
+    {
+     "id": "zone_emergency",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 650,
+      "y": 261.04,
+      "w": 50,
+      "h": 58
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "emergency",
+        "t": 1.4
+       }
+      },
+      {
+       "objective": "Lighting test: emergency"
+      }
+     ]
+    },
+    {
+     "id": "zone_ordinary",
+     "on": "enter",
+     "once": false,
+     "area": {
+      "x": 800,
+      "y": 261.04,
+      "w": 50,
+      "h": 58
+     },
+     "effects": [
+      {
+       "lighting": {
+        "preset": "ordinary",
+        "t": 1.4
+       }
+      },
+      {
+       "objective": "Lighting test: ordinary"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_dock",
+     "kind": "edge",
+     "area": {
+      "x": 893,
+      "y": 261.04,
+      "w": 7,
+      "h": 58
+     },
+     "to_room": "fp_dock",
+     "to_spawn": "from_lab"
+    }
+   ],
+   "lighting": {
+    "ambient": "#b9c3d2",
+    "influence": {
+     "background": 0.25,
+     "characters": 1,
+     "props": 1
+    },
+    "sources": [
+     {
+      "id": "lantern_a",
+      "at": {
+       "x": 364.8,
+       "y": 262,
+       "h": 50.2
+      },
+      "radius": 80,
+      "color": "#ffcf8f",
+      "intensity": 0.45,
+      "glow": 0.4
+     },
+     {
+      "id": "lantern_b",
+      "at": {
+       "x": 659.3,
+       "y": 262,
+       "h": 50.2
+      },
+      "radius": 80,
+      "color": "#ffcf8f",
+      "intensity": 0.45,
+      "glow": 0.4,
+      "flicker": {
+       "amount": 0.35,
+       "speed": 9,
+       "seed": 4
+      },
+      "notes": "failing machinery lamp"
+     },
+     {
+      "id": "wall_lantern",
+      "at": {
+       "x": 168.4,
+       "y": 262,
+       "h": 97.9
+      },
+      "radius": 70,
+      "color": "#ffc27a",
+      "intensity": 0.35
+     },
+     {
+      "id": "evan_graphite_dim",
+      "attach": "hero",
+      "at": {
+       "x": 0,
+       "h": 30
+      },
+      "radius": 70,
+      "color": "#000000",
+      "intensity": 0.25,
+      "negative": true,
+      "enabled": false
+     },
+     {
+      "id": "alex_dark",
+      "attach": "hero",
+      "at": {
+       "x": 0,
+       "h": 28
+      },
+      "radius": 110,
+      "color": "#000000",
+      "intensity": 0.9,
+      "negative": true,
+      "enabled": false,
+      "pulse": {
+       "period": 2.4,
+       "amount": 0.35
+      },
+      "notes": "Alex: localised suppression of light around him, pulsing"
+     },
+     {
+      "id": "shade_dark",
+      "attach": "npc:hall_overseer",
+      "at": {
+       "x": 0,
+       "h": 30
+      },
+      "radius": 70,
+      "color": "#000000",
+      "intensity": 0.85,
+      "negative": true,
+      "enabled": false,
+      "pulse": {
+       "period": 1.7,
+       "amount": 0.3
+      }
+     },
+     {
+      "id": "alarm_a",
+      "at": {
+       "x": 250,
+       "y": 262,
+       "h": 120
+      },
+      "radius": 170,
+      "color": "#ff2a20",
+      "intensity": 0.9,
+      "enabled": false,
+      "pulse": {
+       "period": 1.2,
+       "amount": 0.85,
+       "wave": "square"
+      }
+     },
+     {
+      "id": "alarm_b",
+      "at": {
+       "x": 560,
+       "y": 262,
+       "h": 120
+      },
+      "radius": 170,
+      "color": "#ff2a20",
+      "intensity": 0.9,
+      "enabled": false,
+      "pulse": {
+       "period": 1.2,
+       "amount": 0.85,
+       "phase": 3.14,
+       "wave": "square"
+      }
+     },
+     {
+      "id": "spot",
+      "attach": "hero",
+      "at": {
+       "x": 0,
+       "h": 90
+      },
+      "shape": "cone",
+      "direction": 90,
+      "angle": 40,
+      "radius": 120,
+      "color": "#fff3dc",
+      "intensity": 0.0,
+      "enabled": false,
+      "notes": "a spotlight that follows a character (cone)"
+     }
+    ],
+    "shadows": {
+     "opacity": 0.55,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.35
+    },
+    "emissive": [
+     {
+      "id": "tube_glow",
+      "at": {
+       "x": 137.7,
+       "y": 262,
+       "h": 172.9
+      },
+      "color": "#62f0ff",
+      "radius": 9,
+      "intensity": 0.55,
+      "pulse": {
+       "period": 3,
+       "amount": 0.2
+      }
+     },
+     {
+      "id": "lantern_a_core",
+      "at": {
+       "x": 364.8,
+       "y": 262,
+       "h": 50.2
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9
+     },
+     {
+      "id": "lantern_b_core",
+      "at": {
+       "x": 659.3,
+       "y": 262,
+       "h": 50.2
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9,
+      "flicker": {
+       "amount": 0.35,
+       "speed": 9,
+       "seed": 4
+      }
+     },
+     {
+      "id": "shade_eye_l",
+      "attach": "npc:hall_overseer",
+      "at": {
+       "x": -2,
+       "h": 56
+      },
+      "color": "#ff2418",
+      "radius": 2.2,
+      "intensity": 1,
+      "enabled": false,
+      "core": 0.5,
+      "pulse": {
+       "period": 1.7,
+       "amount": 0.3
+      }
+     },
+     {
+      "id": "shade_eye_r",
+      "attach": "npc:hall_overseer",
+      "at": {
+       "x": 2,
+       "h": 56
+      },
+      "color": "#ff2418",
+      "radius": 2.2,
+      "intensity": 1,
+      "enabled": false,
+      "core": 0.5,
+      "pulse": {
+       "period": 1.7,
+       "amount": 0.3
+      }
+     }
+    ],
+    "zones": [
+     {
+      "id": "graphite",
+      "attach": "hero",
+      "at": {
+       "x": 0,
+       "h": 30
+      },
+      "radius": 120,
+      "aspect": 0.7,
+      "desaturate": 0.9,
+      "darken": 0.08,
+      "enabled": false,
+      "notes": "Evan: graphite, monochrome magick (localised desaturation)"
+     },
+     {
+      "id": "alex_hue",
+      "attach": "hero",
+      "at": {
+       "x": 0,
+       "h": 28
+      },
+      "radius": 130,
+      "aspect": 0.6,
+      "tint": "#4a1030",
+      "tint_amount": 0.4,
+      "mode": "hue",
+      "enabled": false,
+      "pulse": {
+       "period": 2.4,
+       "amount": 0.35
+      },
+      "notes": "Alex: unnatural shift of surrounding colour"
+     },
+     {
+      "id": "mist",
+      "global": true,
+      "desaturate": 0.55,
+      "darken": 0.12,
+      "wash": 0.32,
+      "wash_color": "#b8c0cc",
+      "enabled": false,
+      "notes": "the Mist: diffuse, desaturated, lower contrast and visibility"
+     }
+    ],
+    "atmosphere": {
+     "haze": {
+      "color": "#c4ccd8",
+      "top": 0.18,
+      "far": 0.14,
+      "near": 0.0
+     },
+     "dust": {
+      "count": 40,
+      "color": "#fff0d8",
+      "size": 1.2,
+      "speed": 7,
+      "alpha": 0.55,
+      "lit": true
+     },
+     "embers": [
+      {
+       "at": {
+        "x": 494.3,
+        "y": 262,
+        "h": 89.7
+       },
+       "kind": "spark",
+       "rate": 9,
+       "color": "#ffd27a",
+       "rise": 70,
+       "spread": 18,
+       "life": 0.7,
+       "size": 1
+      }
+     ],
+     "shafts": [
+      {
+       "at": {
+        "x": 388.6,
+        "y": 262,
+        "h": 227.5
+       },
+       "width": 60,
+       "length": 240,
+       "angle": 12,
+       "color": "#fff4dc",
+       "alpha": 0.12
+      },
+      {
+       "at": {
+        "x": 504.5,
+        "y": 262,
+        "h": 227.5
+       },
+       "width": 55,
+       "length": 230,
+       "angle": 12,
+       "color": "#fff4dc",
+       "alpha": 0.1
+      },
+      {
+       "at": {
+        "x": 593.2,
+        "y": 262,
+        "h": 227.5
+       },
+       "width": 50,
+       "length": 220,
+       "angle": 12,
+       "color": "#fff4dc",
+       "alpha": 0.09
+      }
+     ],
+     "bloom": {
+      "amount": 1
+     }
+    },
+    "presets": {
+     "ordinary": {
+      "ambient": "#b9c3d2",
+      "ambient_intensity": 1,
+      "lights": {
+       "evan_graphite_dim": {
+        "on": false
+       },
+       "alex_dark": {
+        "on": false
+       },
+       "shade_dark": {
+        "on": false
+       },
+       "alarm_a": {
+        "on": false
+       },
+       "alarm_b": {
+        "on": false
+       },
+       "spot": {
+        "on": false
+       },
+       "lantern_a": {
+        "on": true
+       },
+       "lantern_b": {
+        "on": true
+       }
+      },
+      "zones": {
+       "graphite": {
+        "on": false
+       },
+       "alex_hue": {
+        "on": false
+       },
+       "mist": {
+        "on": false
+       }
+      },
+      "emissives": {
+       "shade_eye_l": {
+        "on": false
+       },
+       "shade_eye_r": {
+        "on": false
+       },
+       "lantern_a_core": {
+        "on": true
+       },
+       "lantern_b_core": {
+        "on": true
+       }
+      },
+      "influence": {
+       "background": 0.25
+      }
+     },
+     "graphite": {
+      "ambient": "#b9c3d2",
+      "lights": {
+       "evan_graphite_dim": {
+        "on": true
+       },
+       "alex_dark": {
+        "on": false
+       },
+       "shade_dark": {
+        "on": false
+       },
+       "alarm_a": {
+        "on": false
+       },
+       "alarm_b": {
+        "on": false
+       },
+       "spot": {
+        "on": true,
+        "intensity": 0.35
+       }
+      },
+      "zones": {
+       "graphite": {
+        "on": true
+       },
+       "alex_hue": {
+        "on": false
+       },
+       "mist": {
+        "on": false
+       }
+      },
+      "emissives": {
+       "shade_eye_l": {
+        "on": false
+       },
+       "shade_eye_r": {
+        "on": false
+       }
+      },
+      "influence": {
+       "background": 0.25
+      }
+     },
+     "suppression": {
+      "ambient": "#8e97aa",
+      "lights": {
+       "evan_graphite_dim": {
+        "on": false
+       },
+       "alex_dark": {
+        "on": true
+       },
+       "shade_dark": {
+        "on": true
+       },
+       "alarm_a": {
+        "on": false
+       },
+       "alarm_b": {
+        "on": false
+       },
+       "spot": {
+        "on": false
+       }
+      },
+      "zones": {
+       "graphite": {
+        "on": false
+       },
+       "alex_hue": {
+        "on": true
+       },
+       "mist": {
+        "on": false
+       }
+      },
+      "emissives": {
+       "shade_eye_l": {
+        "on": true
+       },
+       "shade_eye_r": {
+        "on": true
+       }
+      },
+      "influence": {
+       "background": 0.8
+      }
+     },
+     "mist": {
+      "ambient": "#aeb6c4",
+      "ambient_intensity": 0.92,
+      "lights": {
+       "evan_graphite_dim": {
+        "on": false
+       },
+       "alex_dark": {
+        "on": false
+       },
+       "shade_dark": {
+        "on": false
+       },
+       "alarm_a": {
+        "on": false
+       },
+       "alarm_b": {
+        "on": false
+       },
+       "spot": {
+        "on": false
+       },
+       "lantern_a": {
+        "intensity": 0.15
+       },
+       "lantern_b": {
+        "intensity": 0.12
+       }
+      },
+      "zones": {
+       "graphite": {
+        "on": false
+       },
+       "alex_hue": {
+        "on": false
+       },
+       "mist": {
+        "on": true
+       }
+      },
+      "emissives": {
+       "shade_eye_l": {
+        "on": false
+       },
+       "shade_eye_r": {
+        "on": false
+       }
+      },
+      "influence": {
+       "background": 0.4
+      }
+     },
+     "emergency": {
+      "ambient": "#5a5f70",
+      "lights": {
+       "evan_graphite_dim": {
+        "on": false
+       },
+       "alex_dark": {
+        "on": false
+       },
+       "shade_dark": {
+        "on": false
+       },
+       "alarm_a": {
+        "on": true
+       },
+       "alarm_b": {
+        "on": true
+       },
+       "spot": {
+        "on": false
+       },
+       "lantern_a": {
+        "on": false
+       },
+       "lantern_b": {
+        "on": false
+       }
+      },
+      "zones": {
+       "graphite": {
+        "on": false
+       },
+       "alex_hue": {
+        "on": false
+       },
+       "mist": {
+        "on": false
+       }
+      },
+      "emissives": {
+       "shade_eye_l": {
+        "on": false
+       },
+       "shade_eye_r": {
+        "on": false
+       },
+       "lantern_a_core": {
+        "on": false
+       },
+       "lantern_b_core": {
+        "on": false
+       }
+      },
+      "influence": {
+       "background": 0.85
+      }
+     }
+    },
+    "notes": "Test room: walk right through five floor zones (graphite, suppression, mist, emergency, ordinary). Every effect is generic data (zones, negative and attached lights, emissives, presets); none is character code."
+   }
+  }
+ ],
+ "notes": "Test content only: no flags, items, story or progression. Lighting values are DRAFT, tuned from screenshots."
+}

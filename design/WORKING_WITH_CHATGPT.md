@@ -35,3 +35,8 @@ Follow this order for each room, including rooms that reuse an existing kit.
 - Missing art: use `todo_<name>` sprite ids and add an artreq.
 - Multi-value state = mutually exclusive flags `<name>_<value>`; list every new flag.
 - Follow `design/rules/content-format.md` for coordinates, dialogue and choice conventions.
+
+## Lighting (2026-12-16)
+Room lighting, shadows, atmosphere, magick zones and lighting presets are level data (`rooms[].lighting`, schema in the
+gpt-pack as `shadows2d.room_lighting/1`; changes as the `lighting` effect, `shadows2d.lighting_change/1`). Copy the
+examples in design/rules/room-lighting.md §3. Never invent new keys or bake light into art; Claude places and tunes.

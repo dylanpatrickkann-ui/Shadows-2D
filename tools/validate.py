@@ -503,6 +503,27 @@ def painting_checks(docs):
 def lighting_checks(docs):
     """rooms[].lighting objects: schema fragment + unique source ids + prop bindings that resolve."""
     errors = []
+    # "lighting" effects in dialogue / cinematic / event files of a level folder: schema + names in that level's rooms
+    by_level = {}
+    for rel, tname, data in docs:
+        if tname == "level":
+            lr = [r["lighting"] for r in data.get("rooms", []) if isinstance(r.get("lighting"), dict)]
+            by_level[str(rel).split("/")[2] if str(rel).startswith("content/levels/") else rel] = (
+                {k for L in lr for k in (L.get("presets") or {})},
+                {q.get("id") for L in lr for key in ("sources", "zones", "emissive") for q in L.get(key, [])})
+    for rel, tname, data in docs:
+        if tname == "level" or not str(rel).startswith("content/levels/"):
+            continue
+        pre, ids = by_level.get(str(rel).split("/")[2], (set(), set()))
+        for st in effect_steps(data):
+            if "lighting" in st and isinstance(st["lighting"], dict):
+                v, w = st["lighting"], f"{rel}: lighting"
+                errors += schema_errors(w, "lighting_change", v)
+                if v.get("preset") and v["preset"] not in pre:
+                    errors.append(f"{w}: unknown preset '{v['preset']}' (no room in this level defines it)")
+                for k in ("light", "zone", "emissive"):
+                    if v.get(k) and v[k] not in ids:
+                        errors.append(f"{w}: unknown {k} '{v[k]}'")
     for rel, tname, data in docs:
         if tname != "level":
             continue
@@ -520,6 +541,65 @@ def lighting_checks(docs):
                 seen.add(sid)
                 if src.get("prop") and src["prop"] not in props:
                     errors.append(f"{where}: source '{sid}' -> unknown prop id '{src['prop']}' (give the prop an \"id\")")
+            # LightFX (2026-12-16): attachments, emissives, zones, emitters, presets, dialogue presets
+            npcs = {n.get("id") for n in r.get("npcs", []) if n.get("id")}
+            enemies = {e.get("id") for e in r.get("enemies", []) if isinstance(e, dict) and e.get("id")}
+            def ref_ok(o, what):
+                errs = []
+                if o.get("prop") and o["prop"] not in props:
+                    errs.append(f"{where}: {what} -> unknown prop id '{o['prop']}'")
+                a = o.get("attach")
+                if isinstance(a, str) and ":" in a:
+                    k, i = a.split(":", 1)
+                    pool = {"npc": npcs, "prop": props, "enemy": enemies}.get(k, set())
+                    if i not in pool and not (k == "enemy" and not enemies):
+                        errs.append(f"{where}: {what} -> attach '{a}' names no {k} in this room")
+                return errs
+            if not isinstance(lit, dict):
+                continue
+            for src in lit.get("sources", []):
+                errors += ref_ok(src, f"source '{src.get('id')}'") if src.get("attach") else []
+            ids = {"lights": {q.get("id") for q in lit.get("sources", [])}, "zones": set(), "emissives": set()}
+            for key, what in (("emissive", "emissives"), ("zones", "zones")):
+                seen = set()
+                for o in lit.get(key, []):
+                    if o.get("id") in seen:
+                        errors.append(f"{where}: duplicate {key} id '{o.get('id')}'")
+                    seen.add(o.get("id"))
+                    errors += ref_ok(o, f"{key} '{o.get('id')}'")
+                    if key == "zones" and not o.get("global") and not (o.get("at") or o.get("prop") or o.get("attach")):
+                        errors.append(f"{where}: zone '{o.get('id')}' needs at, prop, attach or global")
+                ids[what] = seen
+            for e in (lit.get("atmosphere") or {}).get("embers", []):
+                errors += ref_ok(e, "ember emitter")
+            presets = lit.get("presets") or {}
+            for pid, pr in presets.items():
+                for key in ("lights", "zones", "emissives"):
+                    for i in (pr.get(key) or {}):
+                        if i not in ids[key]:
+                            errors.append(f"{where}: preset '{pid}' -> unknown {key[:-1]} '{i}'")
+            for tree, want in (lit.get("during_dialogue") or {}).items():
+                if tree == "release_t":
+                    continue
+                pid = want if isinstance(want, str) else (want or {}).get("preset")
+                if pid not in presets:
+                    errors.append(f"{where}: during_dialogue '{tree}' -> unknown preset '{pid}'")
+            sh = lit.get("shadows") or {}
+            for q in sh.get("props", []):
+                if q.get("prop") not in props:
+                    errors.append(f"{where}: shadows.props -> unknown prop id '{q.get('prop')}'")
+        lit_rooms = [r["lighting"] for r in data.get("rooms", []) if isinstance(r.get("lighting"), dict)]
+        all_presets = {k for L in lit_rooms for k in (L.get("presets") or {})}
+        all_ids = {q.get("id") for L in lit_rooms for key in ("sources", "zones", "emissive") for q in L.get(key, [])}
+        for st in effect_steps(data):
+            if "lighting" in st and isinstance(st["lighting"], dict):
+                v, w = st["lighting"], f"{rel}: lighting effect"
+                errors += schema_errors(w, "lighting_change", v)
+                if v.get("preset") and v["preset"] not in all_presets:
+                    errors.append(f"{w}: unknown preset '{v['preset']}' (no room in this level defines it)")
+                for k in ("light", "zone", "emissive"):
+                    if v.get(k) and v[k] not in all_ids:
+                        errors.append(f"{w}: unknown {k} '{v[k]}'")
         ids = [p.get("id") for r in data.get("rooms", []) for p in r.get("props", []) if p.get("id")]
         for d in {i for i in ids if ids.count(i) > 1}:
             errors.append(f"{rel}: prop id '{d}' used more than once")

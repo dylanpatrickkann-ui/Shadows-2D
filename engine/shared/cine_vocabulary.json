@@ -1332,6 +1332,20 @@
     }
    },
    "doc": "Timeline synchronization point: every track finishes what it started before the sync, then clips after it start (offsets measured from the sync). Emits no step."
+  },
+  "lighting": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "never",
+   "params": {
+    "_": {
+     "type": "any",
+     "req": true
+    }
+   },
+   "doc": "Lighting change (design/rules/room-lighting.md \"Scripted lighting\"): preset, ambient, ambient_intensity, gradient, one light/zone/emissive (on, intensity, color, radius, desaturate, darken, tint_amount) or maps lights/zones/emissives; t seconds, ease; reset. Temporary: faded back when the cinematic ends."
   }
  },
  "effects": {
@@ -1462,6 +1476,9 @@
   "quest": {
    "persistent": true,
    "doc": "Quest lifecycle (design/rules/narrative.md): {start|complete|fail|archive|reset: quest id} or {quest, objective}. Idempotent; rewards once."
+  },
+  "lighting": {
+   "persistent": false
   }
  },
  "conditions": [
@@ -1630,7 +1647,8 @@
    "steps": [
     "light",
     "ambient",
-    "fog"
+    "fog",
+    "lighting"
    ],
    "doc": "Lights, ambient, fog."
   },
