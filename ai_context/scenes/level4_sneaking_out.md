@@ -19,7 +19,7 @@ Preview: `ai_context/previews/scenes/level4_sneaking_out.webp` (all rooms); per 
 | `alex_bedroom` | Alex's room | 130.91×360 | darcy | upstairs_hallway | 19/18 |  |  |
 | `upstairs_hallway` | Upstairs hallway | 218.18×360 |  | alex_bedroom, darcy_bedroom | 8/2 |  |  |
 | `darcy_bedroom` | Darcy's room | 130.91×360 | darcy | upstairs_hallway | 9/3 |  |  |
-| `fire_escape` | Fire escape | 218.18×360 |  | alley_residential | 15/2 |  |  |
+| `fire_escape` | Fire escape | 218.18×360 |  | alley_residential | 18/2 |  |  |
 | `alley_residential` | Residential alley | 960.0×360 |  | fire_escape, alley_service | 7/3 |  |  |
 | `alley_service` | Service alley | 1280.0×360 |  | alley_residential, opening_street | 9/1 |  |  |
 | `opening_street` | Street corner | 960.0×360 |  | alley_service | 4/2 |  |  |
