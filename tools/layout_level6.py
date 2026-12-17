@@ -427,11 +427,14 @@ adaptation("l6_manifest_reaction", "The manifest", [
                       "And so many of them died."])
 ])
 
-clinic("hospital_cross_corridor", "Stair approach", 357, 140,
+CROSS_CORRIDOR_LAMPS = (54, 182, 263)
+cross_corridor = clinic("hospital_cross_corridor", "Stair approach", 357, 140,
        {"records": (52, 114), "landing": (317, 34)},
        [L5.deco("branch_return_art", "clinic_door", 52, 138),
         L5.wall("stair_door", "clinic_door", 319, 0),
         L5.wall("stair_sign", "clinic_sign_wayfinding", 115, 44),
+        *[L5.wall(f"stair_approach_lamp_{i}", "clinic_pendant_light", x, 67)
+          for i, x in enumerate(CROSS_CORRIDOR_LAMPS, 1)],
         L5.deco("workstation", "clinic_desk_workstation", 268, 27),
         L5.deco("trolley", "clinic_cart", 299, 73)],
        [door("return_records", (31, 120, 76, 140), "records_corridor", "stairs", "Records corridor"),
@@ -441,7 +444,21 @@ clinic("hospital_cross_corridor", "Stair approach", 357, 140,
               ("stair_inner", 0, 0, 284, 29)],
        npcs=[npc("stair_guard", "receptionist_legacy", 272, 43, "Security at workstation", "right")],
        observer={"npc": "stair_guard", "range": J(214), "suspicion_s": .95, "recovery_s": .6,
-                 "workstation": {"work_s": 3.2, "watch_s": 2.2}})
+                 "workstation": {"work_s": 3.2, "watch_s": 2.2}},
+       ambient="#929eaf")
+cross_corridor["lighting"]["sources"] = [
+    *[{
+        "id": f"stair_approach_pool_{i}", "prop": f"stair_approach_lamp_{i}",
+        "at": {"h": J(5)}, "radius": J(99), "aspect": 1.28,
+        "color": "#ffd299", "intensity": .39, "falloff": "smooth", "glow": .06,
+    } for i in range(1, len(CROSS_CORRIDOR_LAMPS) + 1)],
+    {
+        # Offset to the blue screen inside the workstation sprite.
+        "id": "stair_terminal_glow", "prop": "workstation",
+        "at": {"x": J(15), "h": J(28)}, "radius": J(56), "aspect": .88,
+        "color": "#87def7", "intensity": .45, "falloff": "smooth", "glow": .11,
+    },
+]
 
 clinic("hospital_stairwell", "Hospital stairwell · Ground floor", 174, 76, {"hall": (87, 58)},
        [L5.wall("stairs", "ci_stairs", 86, 0)],
