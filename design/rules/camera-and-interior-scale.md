@@ -49,3 +49,8 @@ Illustrative presets: outdoor existing 1x behavior; commercial interior 1.5–2x
 Smooth transitions, cinematic cameras, skateboard speed-based lookahead, advanced occlusion/lighting and any room-by-room polish beyond the reference bedroom are optional follow-ups. Skateboard scoring remains explicitly deferred.
 
 This brief records intended behavior, not verified current renderer support. Claude should report actual engine capabilities and any deviations before finalizing schema changes.
+
+
+## Implemented extension: elevation following (fire escape)
+
+A `follow` camera may set `"follow_height": true` to frame the controlled actor's projected height as well as floor position. Default is false, preserving ordinary platforming and all existing room cameras. The fire escape uses this at 3x, with the existing bounded camera and smoothing. Script `move_to` accepts `hold: true` to retain kinematic control at its endpoint through a subsequent pose, wait or bark; a later move without hold or script cleanup releases it. Do not use this as a persistent traversal state.

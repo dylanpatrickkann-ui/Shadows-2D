@@ -1227,7 +1227,7 @@
          "go": {
           "room": "fire_escape",
           "spawn": "window",
-          "h": 54.55
+          "h": 99.55
          }
         },
         {
@@ -1940,21 +1940,22 @@
     "h": 360
    },
    "floor": {
-    "top": 190,
-    "bottom": 230.91,
+    "top": 240,
+    "bottom": 280.91,
     "tile": "alley_ground_a"
    },
    "camera": {
-    "mode": "fixed",
-    "zoom": 2,
+    "mode": "follow",
+    "zoom": 3,
     "bounds": {
      "x": 0,
-     "y": 50.23,
+     "y": 0,
      "w": 218.18,
-     "h": 182.04
+     "h": 282.95
     },
     "outside_fill": "#07060c",
-    "notes": "Engine px: 320 wide, facade to 205, ground depth 60. 2x shows platform, ladder and dumpster together."
+    "notes": "3x elevation-following camera; tall facade continues above the landing and the camera descends with Alex.",
+    "follow_height": true
    },
    "disabled": [
     "attack",
@@ -1983,8 +1984,8 @@
       "id": "alex_window",
       "at": {
        "x": 47.73,
-       "y": 191.36,
-       "h": 69.55
+       "y": 241.36,
+       "h": 114.55
       },
       "radius": 28.64,
       "color": "#ffb36b",
@@ -1998,38 +1999,23 @@
    "spawns": {
     "window": {
      "x": 47.73,
-     "y": 198.18
+     "y": 248.18
     },
     "ground": {
      "x": 27.27,
-     "y": 217.27
+     "y": 267.27
     }
    },
    "background": [
     {
-     "exterior": "night",
-     "sprite": "haven_night_skyline",
-     "sprite_x": 0,
-     "sprite_drop": 27.27,
-     "pos": {
-      "x": 0,
-      "y": 70.0
-     },
-     "size": {
-      "w": 218.18,
-      "h": 19.77
-     },
-     "notes": "Sky + skyline layer above the roofline (separate layer)."
-    },
-    {
      "sprite": "ext_brick_tile",
      "atlas": "level4_kit_atlas",
      "pos": {
-      "x": 0.0,
-      "y": 190.0
+      "x": 0,
+      "y": 240
      },
      "repeat_x": true,
-     "rows": 4
+     "rows": 9
     },
     {
      "sprite": "alley_ground_a",
@@ -2041,7 +2027,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 27.95,
-      "y": 132.73
+      "y": 137.73
      },
      "notes": "Alex's window (lamp on)."
     },
@@ -2050,7 +2036,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 136.36,
-      "y": 132.73
+      "y": 137.73
      }
     },
     {
@@ -2058,24 +2044,87 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 81.82,
-      "y": 184.55
+      "y": 234.55
      }
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 101.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 136.36,
+      "y": 101.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 65.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 136.36,
+      "y": 65.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 29.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 136.36,
+      "y": 29.73
+     },
+     "notes": "Upper residential floor; facade continues above the camera."
+    },
+    {
+     "sprite": "ext_window_dark",
+     "atlas": "level4_kit_atlas",
+     "pos": {
+      "x": 27.95,
+      "y": 184.55
+     },
+     "notes": "Commercial/service story below the landing."
     },
     {
      "sprite": "ext_pilaster",
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 113.18,
-      "y": 190.0
+      "y": 240
      },
-     "rows": 1
+     "rows": 7
     },
     {
      "sprite": "ext_ac_unit",
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 163.64,
-      "y": 157.27
+      "y": 207.27
      }
     },
     {
@@ -2083,7 +2132,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 197.73,
-      "y": 190.0
+      "y": 240
      }
     },
     {
@@ -2091,7 +2140,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 197.73,
-      "y": 168.18
+      "y": 218.18
      }
     },
     {
@@ -2099,7 +2148,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 5.45,
-      "y": 169.55
+      "y": 219.55
      }
     }
    ],
@@ -2111,7 +2160,7 @@
      "layer": "wall",
      "pos": {
       "x": 47.73,
-      "y": 158.64
+      "y": 163.64
      },
      "solid": false
     },
@@ -2122,7 +2171,7 @@
      "layer": "wall",
      "pos": {
       "x": 102.27,
-      "y": 158.64
+      "y": 163.64
      },
      "solid": false
     },
@@ -2133,7 +2182,7 @@
      "layer": "wall",
      "pos": {
       "x": 68.18,
-      "y": 135.45
+      "y": 140.45
      },
      "solid": false,
      "notes": "Back rail: behind the actor."
@@ -2145,10 +2194,46 @@
      "layer": "wall",
      "pos": {
       "x": 121.36,
-      "y": 167.5
+      "y": 217.5
      },
      "solid": false,
-     "notes": "Ladder from the landing toward the dumpster."
+     "notes": "Bottom ladder module, native rung spacing."
+    },
+    {
+     "id": "ladder_upper_1",
+     "sprite": "fe_ladder",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 121.36,
+      "y": 185.4545
+     },
+     "solid": false,
+     "notes": "Repeated ladder module, native rung spacing."
+    },
+    {
+     "id": "ladder_upper_2",
+     "sprite": "fe_ladder",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 121.36,
+      "y": 153.4091
+     },
+     "solid": false,
+     "notes": "Repeated ladder module, native rung spacing."
+    },
+    {
+     "id": "ladder_upper_3",
+     "sprite": "fe_ladder",
+     "atlas": "level4_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 121.36,
+      "y": 121.3636
+     },
+     "solid": false,
+     "notes": "Repeated ladder module, native rung spacing."
     },
     {
      "id": "wall_lamp",
@@ -2157,7 +2242,7 @@
      "layer": "wall",
      "pos": {
       "x": 81.82,
-      "y": 110.91
+      "y": 115.91
      },
      "solid": false
     },
@@ -2167,10 +2252,10 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 51.82,
-      "y": 206.36
+      "y": 256.36
      },
      "solid": false,
-     "elev": 43.64
+     "elev": 88.64
     },
     {
      "id": "platform_b",
@@ -2178,10 +2263,10 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 99.55,
-      "y": 206.36
+      "y": 256.36
      },
      "solid": false,
-     "elev": 43.64
+     "elev": 88.64
     },
     {
      "id": "rail_front_a",
@@ -2189,10 +2274,10 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 40.23,
-      "y": 207.05
+      "y": 257.05
      },
      "solid": false,
-     "elev": 57.95,
+     "elev": 102.95,
      "notes": "Front rail: drawn in front of the actor."
     },
     {
@@ -2201,10 +2286,10 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 66.14,
-      "y": 207.05
+      "y": 257.05
      },
      "solid": false,
-     "elev": 57.95
+     "elev": 102.95
     },
     {
      "id": "rail_front_c",
@@ -2212,10 +2297,10 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 92.05,
-      "y": 207.05
+      "y": 257.05
      },
      "solid": false,
-     "elev": 57.95
+     "elev": 102.95
     },
     {
      "id": "story_dumpster",
@@ -2223,12 +2308,12 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 121.36,
-      "y": 211.82
+      "y": 261.82
      },
      "solid": true,
      "footprint": {
       "x": 100.91,
-      "y": 195.45,
+      "y": 245.45,
       "w": 40.91,
       "h": 16.36
      },
@@ -2249,7 +2334,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 155.45,
-      "y": 210.45
+      "y": 260.45
      },
      "solid": false
     },
@@ -2259,7 +2344,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 81.82,
-      "y": 207.73
+      "y": 257.73
      },
      "solid": false
     },
@@ -2268,8 +2353,8 @@
      "sprite": "greasy_wrapper",
      "atlas": "level4_kit_atlas",
      "pos": {
-      "x": 135.0,
-      "y": 220.0
+      "x": 135,
+      "y": 270
      },
      "solid": false,
      "if": {
@@ -2283,7 +2368,7 @@
      "atlas": "level4_kit_atlas",
      "pos": {
       "x": 178.64,
-      "y": 203.64
+      "y": 253.64
      },
      "solid": false
     }
@@ -2292,16 +2377,16 @@
     {
      "id": "landing",
      "x": 27.27,
-     "y": 190.0,
+     "y": 240,
      "w": 98.18,
      "d": 16.36,
-     "h": 54.55,
-     "notes": "Platform deck, 80 above the ground."
+     "h": 99.55,
+     "notes": "Raised landing deck, 146 engine px above the alley."
     },
     {
      "id": "rail_front",
      "x": 25.91,
-     "y": 205.0,
+     "y": 255,
      "w": 91.36,
      "d": 2.05,
      "h": 204.55,
@@ -2310,7 +2395,7 @@
     {
      "id": "rail_left",
      "x": 24.55,
-     "y": 190.0,
+     "y": 240,
      "w": 2.73,
      "d": 17.05,
      "h": 204.55
@@ -2318,7 +2403,7 @@
     {
      "id": "rail_right",
      "x": 125.45,
-     "y": 190.0,
+     "y": 240,
      "w": 2.73,
      "d": 17.05,
      "h": 204.55,
@@ -2330,7 +2415,7 @@
      "id": "to_alley",
      "area": {
       "x": 207.27,
-      "y": 190.0,
+      "y": 240,
       "w": 10.91,
       "h": 40.91
      },
@@ -2348,9 +2433,9 @@
      "once": false,
      "area": {
       "x": 107.73,
-      "y": 190.0,
+      "y": 240,
       "w": 19.09,
-      "h": 15.0
+      "h": 15
      },
      "if": {
       "all": [
@@ -2367,8 +2452,8 @@
        "script": [
         {
          "walk_to": {
-          "x": 121.36,
-          "y": 198.18
+          "x": 114.55,
+          "y": 248.18
          }
         },
         {
@@ -2377,11 +2462,25 @@
         {
          "move_to": {
           "x": 121.36,
-          "y": 198.18,
-          "h": 31.36,
-          "t": 1.3,
-          "pose": "ladder"
+          "y": 248.18,
+          "h": 99.55,
+          "t": 0.25,
+          "pose": "ladder0",
+          "hold": true
          }
+        },
+        {
+         "move_to": {
+          "x": 121.36,
+          "y": 248.18,
+          "h": 40.91,
+          "t": 3,
+          "pose": "ladder",
+          "hold": true
+         }
+        },
+        {
+         "pose": "ladder5"
         },
         {
          "bark": {
@@ -2392,11 +2491,12 @@
         {
          "move_to": {
           "x": 121.36,
-          "y": 200.91,
+          "y": 250.91,
           "h": 27.27,
-          "t": 0.25,
+          "t": 0.32,
           "ease": "fall",
-          "pose": "dump_drop"
+          "pose": "dump_drop",
+          "hold": true
          }
         },
         {
@@ -2417,11 +2517,12 @@
         {
          "move_to": {
           "x": 121.36,
-          "y": 200.91,
+          "y": 250.91,
           "h": 0,
           "t": 0.22,
           "ease": "fall",
-          "pose": "dump_fall"
+          "pose": "dump_fall",
+          "hold": true
          }
         },
         {
@@ -2448,7 +2549,7 @@
         {
          "move_to": {
           "x": 125.45,
-          "y": 210.45,
+          "y": 260.45,
           "h": 20.45,
           "t": 0.7,
           "ease": "out",
@@ -2458,7 +2559,7 @@
         {
          "move_to": {
           "x": 132.27,
-          "y": 217.27,
+          "y": 267.27,
           "h": 0,
           "t": 0.35,
           "ease": "fall",
@@ -2498,7 +2599,7 @@
        ]
       }
      ],
-     "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face); it clips the fall into the dumpster. The hands-on-rim and peek poses are drawn only above the lid (no clip). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item. Poses: approved back-view ladder descent and the eight-pose dumpster mishap (alex_scenes atlas, tools/build_alex_illustrated.py)."
+     "notes": "hide_below h 48: the visible rim line of the folded lid seen from Alex's depth (20 px behind the front face); it clips the fall into the dumpster. The hands-on-rim and peek poses are drawn only above the lid (no clip). Ladder + drop are a scripted descent (no general ladder physics). Impact happens once; no damage, no item. Poses: approved back-view ladder descent and the eight-pose dumpster mishap (alex_scenes atlas, tools/build_alex_illustrated.py). The descent mounts the ladder kinematically from a clear approach point, holds the final rung during Alex's line, then drops onto the lid."
     },
     {
      "id": "look_dumpster_after",
@@ -2506,7 +2607,7 @@
      "once": false,
      "area": {
       "x": 99.55,
-      "y": 210.45,
+      "y": 260.45,
       "w": 43.64,
       "h": 10.91
      },
@@ -2523,7 +2624,7 @@
      }
     }
    ],
-   "notes": "Short descent: window -> landing -> ladder -> scripted drop onto the story dumpster. Structure colliders are separate from the platform/rail art."
+   "notes": "Raised fire escape landing over a full lower story, with three additional upper residential rows. 3x camera follows elevation. Scripted ladder and dumpster remain distinct from general traversal."
   },
   {
    "id": "alley_residential",

@@ -60,5 +60,30 @@
       keys = {}; return out.join('|'); };
     ok('movement/collision/jumping identical with and without camera zoom and lighting', trace(false) === trace(true), null);
   }
+
+  // Raised fire escape: camera follows height, rung hold is kinematic, and the original story exit still unlocks.
+  {
+    start();
+    S.flags.l4_bedroom_escaped = 1;
+    p.x = jx(47.73); p.z = jz(248.18); p.y = jx(99.55);
+    enter('fire_escape'); p.on = true; snapCam(); draw();
+    const topCam = camTargetY(), high = p.y;
+    p.y = 0; const groundCam = camTargetY(); p.y = high; snapCam();
+    ok('fire escape camera follows elevation at 3x', V.zoom === 3 && room.camCfg.followHeight && groundCam > topCam + 30, {topCam, groundCam});
+    const ladders = room.props.filter(q => q.id === 'ladder' || q.id.startsWith('ladder_upper_'));
+    ok('ladder repeats native modules', ladders.length === 4 && ladders.every(q => HF(propSprite(q))), ladders.length);
+    p.x = jx(114.55); p.z = jz(248.18); p.y = high; p.on = true;
+    const tr = room.triggers.find(q => q.id === 'climb_down');
+    runEffects(tr.effects, tr);
+    let rungFrames = 0, maxDrift = 0, ran = 0;
+    for (let i = 0; i < 60 * 55 && S.run; i++) {
+      step(DT); ran++;
+      if (S.run?.cur?.bark?.text === 'Okay. Easy. Just drop.') {
+        rungFrames++; maxDrift = Math.max(maxDrift, Math.abs(p.y - jx(40.91)), Math.abs(p.x - jx(121.36)));
+      }
+    }
+    ok('bottom rung remains fixed during the anticipation bark', rungFrames > 10 && maxDrift < .2, {rungFrames, maxDrift});
+    ok('dumpster sequence completes and releases control', !S.run && !p.kin && !p.hideBelow && S.flags.l4_dumpster_collapsed && S.flags.l4_dumpster_sequence_complete && Math.abs(p.y) < 1, {ran, y:p.y, flags:S.flags, kin:p.kin});
+  }
   return { checks };
 })()

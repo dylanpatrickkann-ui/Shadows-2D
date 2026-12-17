@@ -1110,40 +1110,7 @@
    },
    "doc": "Script: hero walks (with collision)."
   },
-  "move_to": {
-   "category": "actor",
-   "runner": [
-    "script"
-   ],
-   "blocking": "always",
-   "params": {
-    "x": {
-     "type": "number"
-    },
-    "y": {
-     "type": "number"
-    },
-    "h": {
-     "type": "number"
-    },
-    "t": {
-     "type": "number"
-    },
-    "ease": {
-     "type": "string"
-    },
-    "arc": {
-     "type": "number"
-    },
-    "pose": {
-     "type": "id"
-    },
-    "face": {
-     "type": "dir"
-    }
-   },
-   "doc": "Script: kinematic hero move."
-  },
+  "move_to": {"category":"actor","runner":["script"],"blocking":"always","params":{"x":{"type":"number"},"y":{"type":"number"},"h":{"type":"number"},"t":{"type":"number"},"ease":{"type":"string"},"arc":{"type":"number"},"pose":{"type":"id"},"face":{"type":"dir"},"hold":{"type":"bool"}},"doc":"Script: kinematic hero move. hold=true retains kinematic control at the endpoint until another move or script cleanup."},
   "go": {
    "category": "environment",
    "runner": [
