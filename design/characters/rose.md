@@ -14,15 +14,21 @@ The approved images are the authority; this page only points at them and records
 | Portrait board | `art/reference/rose_portraits_v1.png` (Git blob `d45e4b8`) | design approved; visually inspected 2026-11-29 |
 | Supplemental boards (stealth, Lockpick, interlude, investigation) | `art/source/rose_blue_rose/rose/` (+ `PROVENANCE.json`) | source design approved 2026-11-29; frames pending author review |
 | Handoff reference copies | `art/reference/rose_blue_rose_reference_copies/` | traceability only: recompressed/resized copies of the two Git originals, never extracted from |
+| **HD masters (current runtime art)** | `art/source/rose_hd_2026-12-03/` (21 boards + `START_HERE.md`, `manifest.json`, `PROVENANCE.json`) | approved 2026-12-03; integrated 2026-12-17; author frame review pending |
 
 Distinguishing features to keep in every new piece (as drawn on the Bible, not from board captions): warm skin, long
 wavy dark hair worn loose, gold hoop earrings, red long coat with gold trim and epaulette cord, cream/white shirt,
-dark fitted trousers, tall brown boots, belt. **No cap** in the base look (the cap in the board caption and the "with cap"
+dark fitted trousers, tall brown boots, belt. Final pilot design (HD handoff 2026-12-03): a relaxed casual coat **without
+shoulder tassels / epaulette cord** and relaxed loose hair; the hospital disguise is a staff lab coat. **No cap** in the base look (the cap in the board caption and the "with cap"
 portrait are not the default). Board captions (roles, "Powers", archetype, outfit list) are not canon.
 
-Runtime: `art/atlases/prototype/rose_atlas.png` (`atlas_meta.json` → `rose`), cut by
-`python tools/cut_character_sheet.py art/requests/rose_sheet.json`. 67 engine px standing (Alex 66, Evan 68), 112 px
-cells, feet x56 y108, right-facing. Portrait crops (library only): `art/sheets/rose/portraits/`.
+Runtime (HD since 2026-12-17, `python tools/build_rose_hd.py`, manifest `art/requests/rose_hd.json`, record
+`design/levels/rose_hd_handoff/INTEGRATION.md`): `rose_atlas.webp` (pilot) with `rose_actions_atlas.webp` and
+`rose_interlude_atlas.webp` merged into the same sheet, `rose_hospital_atlas.webp` (disguise), and
+`hospital_escape_cast_rose_hd.webp` (escape gestures over the shared cast). Density 4 (Evan's), 67 logical px standing,
+112 logical cells, feet x56 y108, right-facing; every legacy key and timing kept (hurt0/hurt1 are still the legacy 1x
+cells). Dialogue portraits (18): `art/sheets/rose/portraits/`, packed at 2x into the dialogue atlas. The legacy 112 px
+sheets (`rose_sheet.json`, `rose_hospital_sheet.json`) are superseded.
 Coverage, deferred rows and visual debt: `art/character_art_registry.json` (records `rose_*`).
 
 ## Personality and voice

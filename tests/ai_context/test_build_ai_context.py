@@ -85,7 +85,7 @@ class TextOutputs(unittest.TestCase):
             self.assertEqual(a["pixels"], G.dims(a["path"]))
         anims = self.load("animations.json")["atlases"]
         rose = anims["rose"]
-        self.assertEqual(rose["cell"], [112, 112])
+        self.assertEqual(rose["logical_cell"], [112, 112])   # HD since 2026-12-17: cell is atlas px (448 at res 4)
         self.assertEqual(rose["anims"]["walk"], 8)
 
     def test_approval_never_inferred_from_existence(self):

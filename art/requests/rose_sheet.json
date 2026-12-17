@@ -1,6 +1,8 @@
 {
  "format": "shadows2d.character_sheet/1",
  "id": "rose",
+ "superseded_by": "art/requests/rose_hd.json",
+ "superseded": "2026-12-17: the approved HD boards (tools/build_rose_hd.py) replace this legacy 112 px sheet; kept for provenance. tools/cut_character_sheet.py refuses superseded manifests (it would overwrite the HD atlas_meta entry).",
  "_notes": "Rose (Alice Rose), hatless base look. Hand-reviewed rects proposed by tools/detect_board_frames.py, counts observed (not printed). Scales: base 67 engine px on idle0 (between Alex 66 and Evan 68; adult woman, judged against the boys - no printed scale used); interlude/investigation/lockpick boards scaled so their standing frame is also 67 px; the stealth board has no standing frame, its scale (0.48) was matched by head and boot size against the base idle (art/sheets/rose/scale_check.png). Right-facing; the engine mirrors. Combat and prop-composite rows are listed under deferred. Reference: art/source/2026-11-28_rose_base_hatless_v1.png (Git original, design_approved).",
  "sources": {
   "base": {

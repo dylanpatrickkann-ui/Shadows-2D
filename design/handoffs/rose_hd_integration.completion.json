@@ -1,0 +1,204 @@
+{
+ "format": "shadows2d.completion/1",
+ "task_id": "rose_hd_integration",
+ "handoff_sha256": "b172f7d8aff0c19386d535af0579f27cf437a55ab4fb2147430331c7739d5a90",
+ "completed": "2026-12-17",
+ "by": "claude",
+ "commit": "03f2d6f4c16df2a97b3c7d84d0657f7c6682d137",
+ "changes": [
+  {
+   "path": "art/source/rose_hd_2026-12-03/",
+   "summary": "21 approved boards + START_HERE.md + manifest.json moved byte-identical from art/ and the repository root; PROVENANCE.json added"
+  },
+  {
+   "path": "art/requests/rose_hd.json",
+   "summary": "extraction manifest: boards, scales, pose->key mapping, anchors, airborne ground poses"
+  },
+  {
+   "path": "tools/build_rose_hd.py",
+   "summary": "reproducible builder (component-assigned crops, magenta matte + edge despill, per-board scale, feet/hip anchors, --check)"
+  },
+  {
+   "path": "tools/preview_rose_hd.py",
+   "summary": "in-engine review media (GIF loops, stills, dialogue stills, MP4)"
+  },
+  {
+   "path": "engine/prototype/index.code.html",
+   "summary": "Rose sheets as gated lazy LAZY_SHEETS (hero/outfit_room/merge/gate), disguise requested in hero_outfit rooms, per-actor shared-cast overlays, portrait res"
+  },
+  {
+   "path": "tools/build_portrait_atlas.py",
+   "summary": "portraits packed at 2 atlas px per logical px; per-cell frame focus"
+  },
+  {
+   "path": "art/requests/rose_portraits.json",
+   "summary": "18 ids mapped to the three approved portrait boards; assignment statuses unchanged"
+  },
+  {
+   "path": "content/costumes/rose_field.costume.json",
+   "summary": "sheet merge rose_actions + rose_interlude, lazy_sheet"
+  },
+  {
+   "path": "content/costumes/rose_hospital.costume.json",
+   "summary": "lazy_sheet rose_hospital"
+  },
+  {
+   "path": "content/costumes/rose_escape_encounter.costume.json",
+   "summary": "art status integrated, overlay meta"
+  },
+  {
+   "path": "art/requests/rose_sheet.json",
+   "summary": "superseded_by rose_hd.json (cut_character_sheet.py refuses it)"
+  },
+  {
+   "path": "art/requests/rose_hospital_sheet.json",
+   "summary": "superseded_by rose_hd.json"
+  },
+  {
+   "path": "tools/cut_character_sheet.py",
+   "summary": "refuses superseded manifests"
+  },
+  {
+   "path": "tools/build_graph.py",
+   "summary": "manual target manual:rose_hd"
+  },
+  {
+   "path": "tests/regression/rose_hd.js",
+   "summary": "29-check probe, registered in harness.py"
+  },
+  {
+   "path": "tests/ai_context/test_build_ai_context.py",
+   "summary": "Rose cell checked in logical px (atlas px is 448 at density 4)"
+  },
+  {
+   "path": "design/handoffs/rose_hd_integration.handoff.json",
+   "summary": "input paths point at the archived masters (same SHA-256)"
+  },
+  {
+   "path": "design/levels/rose_hd_handoff/INTEGRATION.md",
+   "summary": "integration record"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "art/atlases/prototype/rose_atlas.webp",
+   "sha256": "4ee66bcc89aac1861f5e57f09408257f6b428c8764f1c80820ec0f4e8d079c74"
+  },
+  {
+   "path": "art/atlases/prototype/rose_actions_atlas.webp",
+   "sha256": "d83485f1b567e8fe2db6bb148c5368d8a3436ba00713b8ca829353f1783a5e69"
+  },
+  {
+   "path": "art/atlases/prototype/rose_interlude_atlas.webp",
+   "sha256": "8aa14835ee4bd413aaa993e9fe85fafdb02811f3505a6af3c194f50e2c537629"
+  },
+  {
+   "path": "art/atlases/prototype/rose_hospital_atlas.webp",
+   "sha256": "14b3431dca91b85f1cb755712468a27965f153c29a7f6049c0329073400f3e87"
+  },
+  {
+   "path": "art/atlases/prototype/hospital_escape_cast_rose_hd.webp",
+   "sha256": "1cf2ec7f262789afc9bc3522e104d8c269b137da7b7defa3a302cb6019e945e3"
+  },
+  {
+   "path": "art/atlases/prototype/atlas_meta.json",
+   "sha256": "697f22629949862adef3d979c23c1d858247ae3ea37e769702106c9033c9cd0e"
+  },
+  {
+   "path": "art/atlases/prototype/portraits_atlas.png",
+   "sha256": "54ea23694baf5fdb3a69cf616d0f48810b432d86f5e62a175302c58fdad061f1"
+  },
+  {
+   "path": "art/atlases/prototype/portraits.json",
+   "sha256": "d7f2f92c50125a8fcebe11c8651c6c071ec3cbdeb4a00405336be0adc1120f81"
+  },
+  {
+   "path": "art/sheets/rose_hd/frames.json",
+   "sha256": "b294fed1d6e71526c063fa847212517f9da5f28f4676dcc7a67ce704334ac943"
+  }
+ ],
+ "registries_updated": [
+  "art/character_art_registry.json (rose_hd_* records; legacy rose_* superseded; canonical reference)",
+  "TRACKER.csv",
+  "INTEGRATION_QUEUE.md",
+  "build/registry.json (tools/build_registry.py)",
+  "ai_context/ (tools/build_ai_context.py)",
+  "design/characters/rose.md",
+  "art/README.md",
+  "design/rules/asset-loading.md",
+  "design/rules/cinematics.md"
+ ],
+ "tests": [
+  {
+   "id": "validate",
+   "command": "python tools/shadows.py validate",
+   "result": "pass",
+   "detail": "tools/validate.py OK"
+  },
+  {
+   "id": "keys_resolve",
+   "command": "python tools/shadows.py art review rose rose_hospital hospital_escape_cast",
+   "result": "pass",
+   "detail": "art review: 0 errors (warnings: intentional holds, fixed-cell empty area); every legacy key resolves (tests/regression/rose_hd.js)"
+  },
+  {
+   "id": "hospital_78",
+   "command": null,
+   "result": "pass",
+   "detail": "78 disguise frames, 16 animations, fps unchanged; 8 escape gestures from the HD overlay"
+  },
+  {
+   "id": "portraits_18",
+   "command": null,
+   "result": "pass",
+   "detail": "18 ids in portraits.json; injured/cap/field gear/wet/bloodied explicit; neutral default"
+  },
+  {
+   "id": "regression",
+   "command": "python tools/shadows.py test --full",
+   "result": "pass",
+   "detail": "shadows test --full: 13/24 suites pass; the 11 failing suites fail identically on untouched main 03f2d6f (editor server, cinematic director, campaign; room renderer, fog, studio e2e, cinematic director e2e, campaign editor e2e, campaign search, cross-system integration; engine regression = the 2 known main failures, Level 3 recipe grade and tim_apartment lighting). Harness: 0 unexpected baseline differences; Rose HD 29/29, Interlude I + Level 6 80/80, Hospital escape 40/40, Cinematics + portraits 71/71."
+  },
+  {
+   "id": "review_media",
+   "command": null,
+   "result": "pass",
+   "detail": "art/sheets/rose_hd/review/ via tools/preview_rose_hd.py (not committed)"
+  }
+ ],
+ "test_report": {
+  "when": "2026-12-17T11:11:33",
+  "suites": [
+   [
+    "pipeline (build graph, art, QC, handoffs, audit)",
+    true
+   ]
+  ]
+ },
+ "limitations": [
+  "hurt0/hurt1 remain the legacy 1x cells: no approved HD hurt pose (mixed-source animation)",
+  "Crouched-board scales are matched by eye (pilot 0.9x idle, hospital 0.68x idle)",
+  "Portrait atlas PNG grew from 2.6 to 9.4 MB (all characters packed at 2x)"
+ ],
+ "deferred": [
+  "Unused approved poses: deck_wind rows 3-4, deck_phone 1 and 5-15, deck_gestures_exit 3/4/6, pilot_dialogue_command 6-7"
+ ],
+ "author_decisions": [
+  {
+   "id": "idle_key_mapping",
+   "status": "open",
+   "note": "4->7 spread 1,1,2,2,3,3,4 implemented per the brief; confirm in review/pilot_idle.gif"
+  },
+  {
+   "id": "combat_rows",
+   "status": "open",
+   "note": "No combat rows were mapped (none in this handoff)"
+  },
+  {
+   "id": "hurt_pose",
+   "status": "open",
+   "note": "Request an HD hurt/recoil pose to replace the legacy 1x cells"
+  }
+ ],
+ "commit_note": "Base revision; the integration is not committed yet (branch art/rose-hd-integration). Replace with the integration commit when it lands."
+}

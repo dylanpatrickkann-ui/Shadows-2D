@@ -9,6 +9,15 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Rose HD art (handoff 2026-12-03)
+
+- Status: integrated on branch `art/rose-hd-integration` (2026-12-17); author frame review pending.
+- Source: `START_HERE.md` + `manifest.json` + 21 approved boards (commit `b2264b4`), archived in
+  `art/source/rose_hd_2026-12-03/`. Record: `design/levels/rose_hd_handoff/INTEGRATION.md`.
+- Done: pilot (final casual coat), Blue Rose interlude, hospital disguise (78 keys), escape gestures (shared cast overlay),
+  18 portraits; density 4; lazy gated sheets; `tests/regression/rose_hd.js`.
+- Open: no approved HD hurt pose (legacy 1x hurt0/hurt1 kept); author check of crouch scales and the idle spread.
+
 ### Imperial Encampment EDK v1 / EDK-02 (2026-12-12)
 
 - Branch `edk02-imperial-encampment` (on top of `wilderness-edk-integration`, PR #27). Record:

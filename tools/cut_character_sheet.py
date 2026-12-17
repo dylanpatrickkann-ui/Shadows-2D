@@ -96,6 +96,8 @@ def cut_frame(src, S, f):
 def main():
     man = Path(sys.argv[1])
     M = json.loads((ROOT / man).read_text())
+    if M.get('superseded_by'):
+        raise SystemExit(f"{man} is superseded by {M['superseded_by']} (rebuild with that manifest's builder)")
     if 'master_group' in M:
         from build_evan_master import rebuild
         rebuild({M['master_group']})

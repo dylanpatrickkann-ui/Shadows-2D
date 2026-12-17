@@ -1,0 +1,5429 @@
+{
+ "format": "shadows2d.rose_hd_frames/1",
+ "manifest": "art/requests/rose_hd.json",
+ "density": 4,
+ "board_scales": {
+  "deck_gestures_exit": {
+   "scale": 1.11667,
+   "basis": "standing reference cells [0, 1, 2, 4, 5, 6, 11, 12] (median 240 px) -> 67 logical"
+  },
+  "deck_phone": {
+   "scale": 1.0229,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 15, 19] (median 262 px) -> 67 logical"
+  },
+  "deck_phone_reactions_final": {
+   "scale": 0.79762,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] (median 336 px) -> 67 logical"
+  },
+  "deck_wind": {
+   "scale": 0.95374,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 5, 6, 7] (median 281 px) -> 67 logical"
+  },
+  "hospital_camera_vial": {
+   "scale": 0.8,
+   "basis": "standing reference cells [0, 1, 2, 6, 7] (median 335 px) -> 67 logical"
+  },
+  "hospital_crouch_listen": {
+   "scale": 0.62625,
+   "basis": "0.68 x hospital_idle_walk (crouched board drawn about 1.5x larger: face, hand and boot size matched by eye against the hospital idle and the hospital lockpick kneel (art/sheets/rose_hd/scale_check_*.png))"
+  },
+  "hospital_escape_encounter_final": {
+   "scale": 0.6802,
+   "basis": "standing reference cells [0, 2, 3, 4, 5, 6] (median 394 px) -> 67 logical"
+  },
+  "hospital_idle_walk": {
+   "scale": 0.92096,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 5, 6] (median 291 px) -> 67 logical"
+  },
+  "hospital_lockpick": {
+   "scale": 0.78824,
+   "basis": "standing reference cells [0, 10] (median 340 px) -> 67 logical"
+  },
+  "hospital_pass_manifest": {
+   "scale": 0.93706,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (median 286 px) -> 67 logical"
+  },
+  "hospital_run_jump_land": {
+   "scale": 0.89632,
+   "basis": "standing reference cells [14] (median 299 px) -> 67 logical"
+  },
+  "pilot_dialogue_command": {
+   "scale": 0.79056,
+   "basis": "standing reference cells [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (median 339 px) -> 67 logical"
+  },
+  "pilot_idle_walk": {
+   "scale": 0.85623,
+   "basis": "standing reference cells [0, 1, 2, 3] (median 313 px) -> 67 logical"
+  },
+  "pilot_investigation": {
+   "scale": 0.96577,
+   "basis": "standing reference cells [0, 1, 2, 3] (median 278 px) -> 67 logical"
+  },
+  "pilot_lockpick": {
+   "scale": 0.98168,
+   "basis": "standing reference cells [0, 15] (median 273 px) -> 67 logical"
+  },
+  "pilot_run_jump_land": {
+   "scale": 1.12134,
+   "basis": "standing reference cells [13] (median 239 px) -> 67 logical"
+  },
+  "pilot_stealth_actions": {
+   "scale": 0.77061,
+   "basis": "0.9 x pilot_idle_walk (crouched board: head, hand and boot size matched by eye against idle0 at gameplay and 4x scale (art/sheets/rose_hd/scale_check_*.png); crouch 41-45 logical, legacy stealth 42-50)"
+  },
+  "pilot_stealth_motion": {
+   "scale": 0.77061,
+   "basis": "0.9 x pilot_idle_walk (as pilot_stealth_actions (same drawing size: median face area 546 vs 569 px))"
+  }
+ },
+ "targets": {
+  "rose": {
+   "idle0": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 0,
+    "crop_box": [
+     138,
+     13,
+     120,
+     314
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     167,
+     163,
+     103,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle1": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 0,
+    "crop_box": [
+     138,
+     13,
+     120,
+     314
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     167,
+     163,
+     103,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle2": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 1,
+    "crop_box": [
+     522,
+     13,
+     119,
+     315
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     102,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle3": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 1,
+    "crop_box": [
+     522,
+     13,
+     119,
+     315
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     102,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle4": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 2,
+    "crop_box": [
+     906,
+     13,
+     119,
+     314
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     102,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle5": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 2,
+    "crop_box": [
+     906,
+     13,
+     119,
+     314
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     102,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle6": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 3,
+    "crop_box": [
+     1290,
+     13,
+     119,
+     314
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     102,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "walk0": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 4,
+    "crop_box": [
+     95,
+     355,
+     213,
+     313
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     139,
+     165,
+     182,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "walk1": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 5,
+    "crop_box": [
+     491,
+     355,
+     150,
+     312
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     144,
+     166,
+     128,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "walk2": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 6,
+    "crop_box": [
+     888,
+     355,
+     128,
+     311
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     156,
+     167,
+     110,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.0
+   },
+   "walk3": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 7,
+    "crop_box": [
+     1252,
+     354,
+     205,
+     309
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     138,
+     168,
+     176,
+     265
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.5
+   },
+   "walk4": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 8,
+    "crop_box": [
+     87,
+     696,
+     237,
+     316
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     135,
+     162,
+     203,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "walk5": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 9,
+    "crop_box": [
+     490,
+     697,
+     161,
+     315
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     145,
+     163,
+     138,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "walk6": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 10,
+    "crop_box": [
+     883,
+     697,
+     141,
+     315
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     152,
+     163,
+     121,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "walk7": {
+    "board": "pilot_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+    "cell": 11,
+    "crop_box": [
+     1240,
+     696,
+     227,
+     316
+    ],
+    "flip": false,
+    "scale": 0.85623,
+    "anchor": "hip",
+    "placed": [
+     134,
+     162,
+     194,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "run0": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 0,
+    "crop_box": [
+     87,
+     13,
+     201,
+     238
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     134,
+     166,
+     225,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "run1": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 1,
+    "crop_box": [
+     483,
+     14,
+     165,
+     233
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     118,
+     172,
+     185,
+     261
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.5
+   },
+   "run2": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 2,
+    "crop_box": [
+     860,
+     13,
+     178,
+     233
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     130,
+     172,
+     200,
+     261
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.5
+   },
+   "run3": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 3,
+    "crop_box": [
+     1249,
+     8,
+     182,
+     233
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     120,
+     172,
+     204,
+     261
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.8
+   },
+   "run4": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 4,
+    "crop_box": [
+     84,
+     268,
+     218,
+     238
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     130,
+     166,
+     244,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "run5": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 5,
+    "crop_box": [
+     484,
+     271,
+     159,
+     231
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     139,
+     174,
+     178,
+     259
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.2
+   },
+   "run6": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 6,
+    "crop_box": [
+     859,
+     268,
+     180,
+     234
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     121,
+     171,
+     202,
+     262
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.0
+   },
+   "run7": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 7,
+    "crop_box": [
+     1250,
+     265,
+     175,
+     232
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     108,
+     173,
+     196,
+     260
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.8
+   },
+   "jump0": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 8,
+    "crop_box": [
+     113,
+     560,
+     156,
+     198
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     157,
+     210,
+     175,
+     222
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 55.5
+   },
+   "jump1": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 9,
+    "crop_box": [
+     485,
+     522,
+     175,
+     234
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     160,
+     168,
+     196,
+     262
+    ],
+    "lift_logical": 0.56,
+    "logical_height": 65.2
+   },
+   "jump2": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 10,
+    "crop_box": [
+     867,
+     516,
+     188,
+     196
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     137,
+     160,
+     211,
+     220
+    ],
+    "lift_logical": 13.18,
+    "logical_height": 54.2
+   },
+   "jump3": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 11,
+    "crop_box": [
+     1249,
+     522,
+     190,
+     236
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     146,
+     167,
+     213,
+     265
+    ],
+    "lift_logical": 0.28,
+    "logical_height": 66.0
+   },
+   "land0": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 12,
+    "crop_box": [
+     91,
+     806,
+     184,
+     209
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "hip",
+    "placed": [
+     118,
+     199,
+     206,
+     234
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 58.2
+   },
+   "land1": {
+    "board": "pilot_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+    "cell": 13,
+    "crop_box": [
+     510,
+     774,
+     116,
+     241
+    ],
+    "flip": false,
+    "scale": 1.12134,
+    "anchor": "feet",
+    "placed": [
+     150,
+     163,
+     130,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "talk0": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 0,
+    "crop_box": [
+     114,
+     10,
+     128,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     101,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "talk1": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 1,
+    "crop_box": [
+     476,
+     10,
+     126,
+     340
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     100,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "talk2": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 2,
+    "crop_box": [
+     837,
+     10,
+     160,
+     343
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     126,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "talk3": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 3,
+    "crop_box": [
+     113,
+     371,
+     175,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     138,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "talk4": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 4,
+    "crop_box": [
+     475,
+     371,
+     126,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     168,
+     162,
+     100,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "talk5": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 5,
+    "crop_box": [
+     836,
+     371,
+     127,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     168,
+     162,
+     100,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "hurt0": {
+    "legacy": "art/sheets/rose_hd/legacy_1x/rose_atlas_1x.png",
+    "key": "hurt0",
+    "scale": 4,
+    "filter": "nearest",
+    "notes": "legacy 1x cell kept: no approved HD pose matches this key"
+   },
+   "hurt1": {
+    "legacy": "art/sheets/rose_hd/legacy_1x/rose_atlas_1x.png",
+    "key": "hurt1",
+    "scale": 4,
+    "filter": "nearest",
+    "notes": "legacy 1x cell kept: no approved HD pose matches this key"
+   },
+   "interact": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 9,
+    "crop_box": [
+     471,
+     616,
+     156,
+     180
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     149,
+     259,
+     151,
+     174
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.8
+   },
+   "crouch_idle0": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 0,
+    "crop_box": [
+     79,
+     26,
+     221,
+     216
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     137,
+     267,
+     170,
+     166
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 41.0
+   },
+   "crouch_idle1": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 1,
+    "crop_box": [
+     462,
+     20,
+     222,
+     222
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     131,
+     262,
+     171,
+     171
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.2
+   },
+   "crouch_idle2": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 2,
+    "crop_box": [
+     848,
+     30,
+     220,
+     212
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     133,
+     270,
+     170,
+     163
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 40.2
+   },
+   "crouch_idle3": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 3,
+    "crop_box": [
+     1232,
+     29,
+     220,
+     212
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     134,
+     270,
+     170,
+     163
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 40.2
+   },
+   "crouch_idle4": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 4,
+    "crop_box": [
+     80,
+     286,
+     220,
+     212
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     134,
+     271,
+     170,
+     163
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 40.0
+   },
+   "crouch_idle5": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 5,
+    "crop_box": [
+     462,
+     291,
+     224,
+     206
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     134,
+     274,
+     173,
+     159
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.2
+   },
+   "crouch_walk0": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 8,
+    "crop_box": [
+     78,
+     537,
+     228,
+     208
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     146,
+     273,
+     176,
+     160
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.5
+   },
+   "crouch_walk1": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 9,
+    "crop_box": [
+     459,
+     538,
+     234,
+     208
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     148,
+     273,
+     180,
+     160
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.5
+   },
+   "crouch_walk2": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 10,
+    "crop_box": [
+     841,
+     538,
+     236,
+     208
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     149,
+     273,
+     182,
+     160
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.5
+   },
+   "crouch_walk3": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 11,
+    "crop_box": [
+     1230,
+     545,
+     230,
+     201
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     148,
+     278,
+     177,
+     155
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 38.2
+   },
+   "crouch_walk4": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 12,
+    "crop_box": [
+     74,
+     801,
+     236,
+     205
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     149,
+     274,
+     182,
+     158
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.2
+   },
+   "crouch_walk5": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 13,
+    "crop_box": [
+     456,
+     802,
+     238,
+     204
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     145,
+     275,
+     183,
+     157
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 39.0
+   },
+   "crouch_walk6": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 14,
+    "crop_box": [
+     845,
+     803,
+     232,
+     203
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     148,
+     277,
+     179,
+     156
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 38.5
+   },
+   "crouch_walk7": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 15,
+    "crop_box": [
+     1218,
+     803,
+     243,
+     203
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "hip",
+    "placed": [
+     136,
+     276,
+     187,
+     156
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 38.8
+   },
+   "stealth_stop0": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 0,
+    "crop_box": [
+     75,
+     20,
+     241,
+     233
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     128,
+     253,
+     186,
+     180
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 44.5
+   },
+   "stealth_stop1": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 1,
+    "crop_box": [
+     466,
+     23,
+     222,
+     229
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     142,
+     258,
+     171,
+     176
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.2
+   },
+   "stealth_stop2": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 2,
+    "crop_box": [
+     853,
+     34,
+     216,
+     215
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     152,
+     267,
+     166,
+     166
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 41.0
+   },
+   "stealth_stop3": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 3,
+    "crop_box": [
+     1240,
+     20,
+     211,
+     229
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     149,
+     257,
+     163,
+     176
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.5
+   },
+   "listen0": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 4,
+    "crop_box": [
+     93,
+     278,
+     196,
+     225
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     151,
+     260,
+     151,
+     173
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.0
+   },
+   "listen1": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 5,
+    "crop_box": [
+     473,
+     282,
+     205,
+     221
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     146,
+     262,
+     158,
+     170
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.2
+   },
+   "listen2": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 6,
+    "crop_box": [
+     856,
+     288,
+     206,
+     215
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     145,
+     266,
+     159,
+     166
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 41.2
+   },
+   "listen3": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 7,
+    "crop_box": [
+     1241,
+     283,
+     199,
+     220
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     146,
+     262,
+     153,
+     170
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.2
+   },
+   "alert0": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 8,
+    "crop_box": [
+     85,
+     544,
+     203,
+     218
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     149,
+     265,
+     156,
+     168
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 41.5
+   },
+   "alert1": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 9,
+    "crop_box": [
+     467,
+     540,
+     205,
+     222
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     147,
+     262,
+     158,
+     171
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.2
+   },
+   "alert2": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 10,
+    "crop_box": [
+     852,
+     534,
+     213,
+     228
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     144,
+     257,
+     164,
+     176
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.5
+   },
+   "alert3": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 11,
+    "crop_box": [
+     1227,
+     522,
+     234,
+     240
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     130,
+     248,
+     180,
+     185
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.5
+   },
+   "low_cover0": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 12,
+    "crop_box": [
+     79,
+     808,
+     214,
+     198
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     144,
+     280,
+     165,
+     153
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 37.8
+   },
+   "low_cover1": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 13,
+    "crop_box": [
+     461,
+     836,
+     217,
+     169
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     137,
+     302,
+     167,
+     130
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 32.5
+   },
+   "low_cover2": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 14,
+    "crop_box": [
+     839,
+     854,
+     224,
+     152
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     137,
+     316,
+     173,
+     117
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 28.8
+   },
+   "low_cover3": {
+    "board": "pilot_stealth_actions",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+    "cell": 15,
+    "crop_box": [
+     1224,
+     850,
+     216,
+     156
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     137,
+     313,
+     166,
+     120
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 29.5
+   },
+   "stealth_interact0": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 6,
+    "crop_box": [
+     835,
+     295,
+     281,
+     202
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     132,
+     277,
+     217,
+     156
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 38.5
+   },
+   "stealth_interact1": {
+    "board": "pilot_stealth_motion",
+    "source": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+    "cell": 7,
+    "crop_box": [
+     1225,
+     301,
+     237,
+     196
+    ],
+    "flip": false,
+    "scale": 0.77061,
+    "anchor": "feet",
+    "placed": [
+     134,
+     282,
+     183,
+     151
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 37.2
+   },
+   "command0": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 8,
+    "crop_box": [
+     837,
+     734,
+     126,
+     340
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     164,
+     100,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "command1": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 9,
+    "crop_box": [
+     114,
+     1095,
+     193,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     153,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "command2": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 10,
+    "crop_box": [
+     475,
+     1094,
+     200,
+     344
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     158,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "command3": {
+    "board": "pilot_dialogue_command",
+    "source": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+    "cell": 11,
+    "crop_box": [
+     837,
+     1094,
+     126,
+     342
+    ],
+    "flip": false,
+    "scale": 0.79056,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     100,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   }
+  },
+  "rose_actions": {
+   "lockpick_ready0": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 0,
+    "crop_box": [
+     140,
+     11,
+     107,
+     279
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     166,
+     159,
+     105,
+     274
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 68.0
+   },
+   "lockpick_ready1": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 1,
+    "crop_box": [
+     496,
+     13,
+     132,
+     277
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     160,
+     163,
+     130,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "lockpick_ready2": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 2,
+    "crop_box": [
+     856,
+     41,
+     142,
+     249
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     151,
+     191,
+     139,
+     244
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 60.0
+   },
+   "lockpick_ready3": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 3,
+    "crop_box": [
+     1229,
+     88,
+     162,
+     202
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     235,
+     159,
+     198
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 49.0
+   },
+   "lockpick_loop0": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 4,
+    "crop_box": [
+     84,
+     332,
+     173,
+     186
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     250,
+     170,
+     183
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "lockpick_loop1": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 5,
+    "crop_box": [
+     468,
+     332,
+     172,
+     186
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     250,
+     169,
+     183
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "lockpick_loop2": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 6,
+    "crop_box": [
+     852,
+     333,
+     173,
+     185
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     251,
+     170,
+     182
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.0
+   },
+   "lockpick_loop3": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 7,
+    "crop_box": [
+     1236,
+     333,
+     172,
+     185
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     251,
+     169,
+     182
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.0
+   },
+   "lockpick_loop4": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 8,
+    "crop_box": [
+     84,
+     546,
+     173,
+     188
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     248,
+     170,
+     185
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.5
+   },
+   "lockpick_loop5": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 9,
+    "crop_box": [
+     468,
+     548,
+     173,
+     186
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     250,
+     170,
+     183
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "lockpick_loop6": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 10,
+    "crop_box": [
+     852,
+     548,
+     172,
+     187
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     250,
+     169,
+     184
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.5
+   },
+   "lockpick_loop7": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 11,
+    "crop_box": [
+     1236,
+     548,
+     172,
+     186
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     148,
+     250,
+     169,
+     183
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "lockpick_recover0": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 12,
+    "crop_box": [
+     83,
+     812,
+     173,
+     202
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     146,
+     235,
+     170,
+     198
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 49.2
+   },
+   "lockpick_recover1": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 13,
+    "crop_box": [
+     479,
+     804,
+     147,
+     208
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     144,
+     229,
+     144,
+     204
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 50.5
+   },
+   "lockpick_recover2": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 14,
+    "crop_box": [
+     855,
+     762,
+     143,
+     250
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     151,
+     188,
+     140,
+     245
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 60.8
+   },
+   "lockpick_recover3": {
+    "board": "pilot_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+    "cell": 15,
+    "crop_box": [
+     1285,
+     743,
+     109,
+     271
+    ],
+    "flip": false,
+    "scale": 0.98168,
+    "anchor": "feet",
+    "placed": [
+     166,
+     167,
+     107,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.0
+   },
+   "read0": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 0,
+    "crop_box": [
+     135,
+     13,
+     122,
+     282
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     159,
+     161,
+     118,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "read1": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 1,
+    "crop_box": [
+     510,
+     16,
+     130,
+     279
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     151,
+     164,
+     126,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "read2": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 2,
+    "crop_box": [
+     897,
+     16,
+     129,
+     279
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     154,
+     164,
+     125,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "read3": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 3,
+    "crop_box": [
+     1281,
+     16,
+     129,
+     279
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     154,
+     164,
+     125,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "read4": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 4,
+    "crop_box": [
+     128,
+     312,
+     133,
+     277
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     152,
+     164,
+     128,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "read5": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 5,
+    "crop_box": [
+     512,
+     311,
+     134,
+     278
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     153,
+     164,
+     129,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "read6": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 6,
+    "crop_box": [
+     895,
+     313,
+     129,
+     276
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     152,
+     165,
+     125,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "read7": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 7,
+    "crop_box": [
+     1285,
+     310,
+     124,
+     279
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     157,
+     163,
+     120,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "retrieve0": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 8,
+    "crop_box": [
+     90,
+     600,
+     158,
+     196
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     150,
+     244,
+     153,
+     189
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 46.8
+   },
+   "retrieve1": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 9,
+    "crop_box": [
+     471,
+     616,
+     156,
+     180
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     149,
+     259,
+     151,
+     174
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 42.8
+   },
+   "retrieve2": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 10,
+    "crop_box": [
+     855,
+     621,
+     165,
+     175
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     146,
+     264,
+     159,
+     169
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 41.8
+   },
+   "retrieve3": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 11,
+    "crop_box": [
+     1242,
+     599,
+     156,
+     197
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     151,
+     243,
+     151,
+     190
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 47.0
+   },
+   "retrieve4": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 12,
+    "crop_box": [
+     92,
+     813,
+     156,
+     202
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     152,
+     238,
+     151,
+     195
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 47.8
+   },
+   "retrieve5": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 13,
+    "crop_box": [
+     475,
+     814,
+     157,
+     201
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     152,
+     239,
+     152,
+     194
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 48.0
+   },
+   "examine0": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 14,
+    "crop_box": [
+     897,
+     802,
+     102,
+     215
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     171,
+     224,
+     99,
+     208
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 51.8
+   },
+   "examine1": {
+    "board": "pilot_investigation",
+    "source": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+    "cell": 15,
+    "crop_box": [
+     1259,
+     817,
+     155,
+     200
+    ],
+    "flip": false,
+    "scale": 0.96577,
+    "anchor": "feet",
+    "placed": [
+     149,
+     239,
+     150,
+     193
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 48.0
+   }
+  },
+  "rose_interlude": {
+   "wind0": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 0,
+    "crop_box": [
+     138,
+     13,
+     120,
+     285
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     161,
+     161,
+     114,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "wind1": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 1,
+    "crop_box": [
+     507,
+     13,
+     135,
+     285
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     147,
+     161,
+     129,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "wind2": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 2,
+    "crop_box": [
+     863,
+     13,
+     163,
+     284
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     120,
+     161,
+     155,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "wind3": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 3,
+    "crop_box": [
+     1231,
+     13,
+     179,
+     284
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     105,
+     161,
+     171,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "wind4": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 4,
+    "crop_box": [
+     85,
+     316,
+     173,
+     279
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     110,
+     166,
+     165,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "wind5": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 5,
+    "crop_box": [
+     493,
+     315,
+     149,
+     280
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     133,
+     165,
+     142,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "wind6": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 6,
+    "crop_box": [
+     890,
+     316,
+     136,
+     279
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     146,
+     166,
+     130,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "wind7": {
+    "board": "deck_wind",
+    "source": "art/source/rose_hd_2026-12-03/deck_wind.png",
+    "cell": 7,
+    "crop_box": [
+     1290,
+     315,
+     120,
+     280
+    ],
+    "flip": false,
+    "scale": 0.95374,
+    "anchor": "feet",
+    "placed": [
+     161,
+     165,
+     114,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "phone_answer0": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 0,
+    "crop_box": [
+     96,
+     10,
+     104,
+     266
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     167,
+     163,
+     106,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_answer1": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 2,
+    "crop_box": [
+     650,
+     10,
+     105,
+     266
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     166,
+     163,
+     107,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_answer2": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 3,
+    "crop_box": [
+     928,
+     9,
+     104,
+     265
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     167,
+     162,
+     106,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_answer3": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 4,
+    "crop_box": [
+     1206,
+     10,
+     103,
+     264
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     105,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_talk0": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 0,
+    "crop_box": [
+     89,
+     14,
+     124,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     99,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "phone_talk1": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 0,
+    "crop_box": [
+     89,
+     14,
+     124,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     99,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "phone_talk2": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 1,
+    "crop_box": [
+     344,
+     14,
+     141,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     112,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_talk3": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 1,
+    "crop_box": [
+     344,
+     14,
+     141,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     112,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_talk4": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 2,
+    "crop_box": [
+     602,
+     14,
+     168,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     134,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_talk5": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 2,
+    "crop_box": [
+     602,
+     14,
+     168,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     134,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_talk6": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 3,
+    "crop_box": [
+     861,
+     14,
+     120,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     173,
+     163,
+     96,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_listen0": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 4,
+    "crop_box": [
+     88,
+     377,
+     125,
+     338
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     100,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_listen1": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 4,
+    "crop_box": [
+     88,
+     377,
+     125,
+     338
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     100,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_listen2": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 5,
+    "crop_box": [
+     342,
+     378,
+     127,
+     337
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     168,
+     164,
+     101,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "phone_listen3": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 6,
+    "crop_box": [
+     599,
+     378,
+     126,
+     337
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     168,
+     164,
+     100,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_listen4": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 7,
+    "crop_box": [
+     858,
+     375,
+     123,
+     340
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     171,
+     162,
+     98,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_end0": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 16,
+    "crop_box": [
+     376,
+     851,
+     101,
+     264
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     170,
+     162,
+     103,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "phone_end1": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 17,
+    "crop_box": [
+     652,
+     851,
+     102,
+     264
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     168,
+     162,
+     104,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "phone_end2": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 18,
+    "crop_box": [
+     930,
+     851,
+     104,
+     264
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     106,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "phone_end3": {
+    "board": "deck_phone",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone.png",
+    "cell": 19,
+    "crop_box": [
+     1206,
+     850,
+     103,
+     265
+    ],
+    "flip": false,
+    "scale": 1.0229,
+    "anchor": "feet",
+    "placed": [
+     167,
+     161,
+     105,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "gesture0": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 0,
+    "crop_box": [
+     139,
+     12,
+     103,
+     241
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     159,
+     164,
+     115,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "gesture1": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 1,
+    "crop_box": [
+     522,
+     12,
+     151,
+     241
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     158,
+     164,
+     169,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "gesture2": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 2,
+    "crop_box": [
+     903,
+     13,
+     162,
+     240
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     155,
+     165,
+     181,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "gesture3": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 5,
+    "crop_box": [
+     494,
+     267,
+     180,
+     242
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     127,
+     164,
+     201,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "gesture4": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 2,
+    "crop_box": [
+     903,
+     13,
+     162,
+     240
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     155,
+     165,
+     181,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "gesture5": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 1,
+    "crop_box": [
+     522,
+     12,
+     151,
+     241
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     158,
+     164,
+     169,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "phone_throw0": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 7,
+    "crop_box": [
+     1288,
+     267,
+     106,
+     241
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     156,
+     163,
+     118,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_throw1": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 8,
+    "crop_box": [
+     124,
+     522,
+     131,
+     242
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     142,
+     163,
+     146,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_throw2": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 9,
+    "crop_box": [
+     519,
+     523,
+     137,
+     241
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     155,
+     164,
+     153,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "phone_throw3": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 10,
+    "crop_box": [
+     903,
+     521,
+     161,
+     243
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     154,
+     162,
+     180,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "phone_throw4": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 11,
+    "crop_box": [
+     1288,
+     522,
+     106,
+     242
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     156,
+     163,
+     118,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "exhale0": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 8,
+    "crop_box": [
+     90,
+     738,
+     123,
+     339
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     98,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "exhale1": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 9,
+    "crop_box": [
+     348,
+     737,
+     121,
+     341
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     172,
+     161,
+     97,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "exhale2": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 10,
+    "crop_box": [
+     602,
+     740,
+     123,
+     337
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     170,
+     164,
+     98,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "exhale3": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 11,
+    "crop_box": [
+     861,
+     741,
+     120,
+     336
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     173,
+     165,
+     96,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "turn0": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 12,
+    "crop_box": [
+     139,
+     778,
+     104,
+     242
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     159,
+     163,
+     116,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "turn1": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 12,
+    "crop_box": [
+     139,
+     778,
+     104,
+     242
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     159,
+     163,
+     116,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "turn2": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 13,
+    "crop_box": [
+     522,
+     776,
+     105,
+     244
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     159,
+     161,
+     117,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "turn3": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 14,
+    "crop_box": [
+     903,
+     773,
+     101,
+     246
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "feet",
+    "placed": [
+     163,
+     157,
+     113,
+     275
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 68.2
+   },
+   "turn4": {
+    "board": "deck_gestures_exit",
+    "source": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+    "cell": 15,
+    "crop_box": [
+     1287,
+     776,
+     122,
+     243
+    ],
+    "flip": false,
+    "scale": 1.11667,
+    "anchor": "hip",
+    "placed": [
+     156,
+     162,
+     136,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "reaction0": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 12,
+    "crop_box": [
+     89,
+     1101,
+     124,
+     338
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     99,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "reaction1": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 13,
+    "crop_box": [
+     346,
+     1101,
+     123,
+     338
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     171,
+     163,
+     98,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "reaction2": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 14,
+    "crop_box": [
+     602,
+     1101,
+     123,
+     338
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     98,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "reaction3": {
+    "board": "deck_phone_reactions_final",
+    "source": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+    "cell": 15,
+    "crop_box": [
+     861,
+     1102,
+     120,
+     337
+    ],
+    "flip": false,
+    "scale": 0.79762,
+    "anchor": "feet",
+    "placed": [
+     173,
+     163,
+     96,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   }
+  },
+  "rose_hospital": {
+   "idle0": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 0,
+    "crop_box": [
+     141,
+     11,
+     104,
+     292
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     175,
+     163,
+     96,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle1": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 1,
+    "crop_box": [
+     454,
+     11,
+     104,
+     292
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     176,
+     163,
+     96,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle2": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 2,
+    "crop_box": [
+     767,
+     8,
+     102,
+     295
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     178,
+     160,
+     94,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.8
+   },
+   "idle3": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 3,
+    "crop_box": [
+     1076,
+     11,
+     106,
+     292
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     173,
+     163,
+     98,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle4": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 4,
+    "crop_box": [
+     1389,
+     11,
+     105,
+     292
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     174,
+     163,
+     97,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "idle5": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 5,
+    "crop_box": [
+     141,
+     335,
+     104,
+     289
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     175,
+     167,
+     96,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.0
+   },
+   "idle6": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 6,
+    "crop_box": [
+     454,
+     335,
+     105,
+     290
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "feet",
+    "placed": [
+     176,
+     166,
+     97,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "walk0": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 7,
+    "crop_box": [
+     743,
+     333,
+     154,
+     281
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     161,
+     174,
+     142,
+     259
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.2
+   },
+   "walk1": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 8,
+    "crop_box": [
+     1048,
+     335,
+     155,
+     277
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     160,
+     178,
+     143,
+     255
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 63.2
+   },
+   "walk2": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 9,
+    "crop_box": [
+     1383,
+     334,
+     128,
+     287
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     171,
+     169,
+     118,
+     264
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.5
+   },
+   "walk3": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 10,
+    "crop_box": [
+     128,
+     656,
+     120,
+     289
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     168,
+     168,
+     111,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.8
+   },
+   "walk4": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 11,
+    "crop_box": [
+     441,
+     655,
+     112,
+     290
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     174,
+     167,
+     103,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.0
+   },
+   "walk5": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 12,
+    "crop_box": [
+     752,
+     655,
+     134,
+     290
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     180,
+     167,
+     123,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.0
+   },
+   "walk6": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 13,
+    "crop_box": [
+     1056,
+     656,
+     140,
+     289
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     174,
+     168,
+     129,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.8
+   },
+   "walk7": {
+    "board": "hospital_idle_walk",
+    "source": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+    "cell": 14,
+    "crop_box": [
+     1357,
+     656,
+     182,
+     289
+    ],
+    "flip": false,
+    "scale": 0.92096,
+    "anchor": "hip",
+    "placed": [
+     153,
+     168,
+     168,
+     266
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 65.8
+   },
+   "run0": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 0,
+    "crop_box": [
+     61,
+     20,
+     211,
+     287
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     141,
+     175,
+     189,
+     257
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.0
+   },
+   "run1": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 1,
+    "crop_box": [
+     423,
+     20,
+     158,
+     285
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     172,
+     178,
+     142,
+     255
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 63.2
+   },
+   "run2": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 2,
+    "crop_box": [
+     715,
+     17,
+     200,
+     288
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     142,
+     174,
+     179,
+     258
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 63.8
+   },
+   "run3": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 3,
+    "crop_box": [
+     1030,
+     17,
+     206,
+     290
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     120,
+     172,
+     185,
+     260
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.5
+   },
+   "run4": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 4,
+    "crop_box": [
+     1353,
+     23,
+     201,
+     284
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     131,
+     177,
+     180,
+     255
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 63.8
+   },
+   "run5": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 5,
+    "crop_box": [
+     63,
+     350,
+     199,
+     272
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     146,
+     188,
+     178,
+     244
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 60.8
+   },
+   "run6": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 6,
+    "crop_box": [
+     395,
+     347,
+     184,
+     272
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     164,
+     188,
+     165,
+     244
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 60.8
+   },
+   "run7": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 7,
+    "crop_box": [
+     704,
+     340,
+     203,
+     282
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     142,
+     180,
+     182,
+     253
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 62.2
+   },
+   "jump0": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 8,
+    "crop_box": [
+     1038,
+     385,
+     187,
+     237
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     153,
+     220,
+     168,
+     212
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 52.8
+   },
+   "jump1": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 9,
+    "crop_box": [
+     1354,
+     324,
+     208,
+     285
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     144,
+     165,
+     186,
+     255
+    ],
+    "lift_logical": 3.14,
+    "logical_height": 63.0
+   },
+   "jump2": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 10,
+    "crop_box": [
+     76,
+     658,
+     185,
+     219
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     152,
+     172,
+     166,
+     196
+    ],
+    "lift_logical": 16.36,
+    "logical_height": 48.5
+   },
+   "jump3": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 11,
+    "crop_box": [
+     395,
+     659,
+     175,
+     286
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     153,
+     172,
+     157,
+     256
+    ],
+    "lift_logical": 0.9,
+    "logical_height": 63.8
+   },
+   "land0": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 12,
+    "crop_box": [
+     713,
+     718,
+     173,
+     231
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     154,
+     225,
+     155,
+     207
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 51.5
+   },
+   "land1": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 13,
+    "crop_box": [
+     1049,
+     681,
+     144,
+     269
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "hip",
+    "placed": [
+     160,
+     192,
+     129,
+     241
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 59.2
+   },
+   "land2": {
+    "board": "hospital_run_jump_land",
+    "source": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+    "cell": 14,
+    "crop_box": [
+     1390,
+     647,
+     123,
+     304
+    ],
+    "flip": false,
+    "scale": 0.89632,
+    "anchor": "feet",
+    "placed": [
+     164,
+     162,
+     110,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "crouch_idle0": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 0,
+    "crop_box": [
+     55,
+     52,
+     230,
+     281
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "feet",
+    "placed": [
+     164,
+     257,
+     144,
+     176
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.5
+   },
+   "crouch_idle1": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 1,
+    "crop_box": [
+     421,
+     49,
+     225,
+     284
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "feet",
+    "placed": [
+     166,
+     255,
+     141,
+     178
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 44.0
+   },
+   "crouch_idle2": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 2,
+    "crop_box": [
+     781,
+     56,
+     227,
+     277
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "feet",
+    "placed": [
+     164,
+     260,
+     142,
+     173
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.0
+   },
+   "crouch_walk0": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 3,
+    "crop_box": [
+     1131,
+     52,
+     264,
+     283
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     131,
+     256,
+     165,
+     177
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 43.8
+   },
+   "crouch_walk1": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 4,
+    "crop_box": [
+     51,
+     411,
+     246,
+     287
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     136,
+     253,
+     154,
+     180
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 44.5
+   },
+   "crouch_walk2": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 5,
+    "crop_box": [
+     423,
+     406,
+     235,
+     291
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     139,
+     250,
+     147,
+     182
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "crouch_walk3": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 6,
+    "crop_box": [
+     780,
+     406,
+     248,
+     293
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     139,
+     249,
+     155,
+     183
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.2
+   },
+   "crouch_walk4": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 7,
+    "crop_box": [
+     1143,
+     405,
+     227,
+     295
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     147,
+     248,
+     142,
+     185
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.5
+   },
+   "crouch_walk5": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 8,
+    "crop_box": [
+     57,
+     766,
+     247,
+     296
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "hip",
+    "placed": [
+     148,
+     247,
+     155,
+     185
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 46.0
+   },
+   "lockpick_ready0": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 0,
+    "crop_box": [
+     115,
+     13,
+     133,
+     342
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     105,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "lockpick_ready1": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 1,
+    "crop_box": [
+     468,
+     37,
+     147,
+     315
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     169,
+     186,
+     116,
+     248
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 61.2
+   },
+   "lockpick_ready2": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 2,
+    "crop_box": [
+     811,
+     81,
+     176,
+     271
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     154,
+     220,
+     139,
+     214
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 52.8
+   },
+   "lockpick_loop0": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 3,
+    "crop_box": [
+     1168,
+     108,
+     184,
+     244
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     155,
+     242,
+     145,
+     192
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 47.2
+   },
+   "lockpick_loop1": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 4,
+    "crop_box": [
+     83,
+     435,
+     183,
+     249
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     155,
+     238,
+     144,
+     196
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 48.2
+   },
+   "lockpick_loop2": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 5,
+    "crop_box": [
+     445,
+     432,
+     183,
+     252
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     155,
+     235,
+     144,
+     199
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 49.0
+   },
+   "lockpick_loop3": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 6,
+    "crop_box": [
+     807,
+     429,
+     183,
+     254
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     155,
+     234,
+     144,
+     200
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 49.2
+   },
+   "lockpick_recover0": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 7,
+    "crop_box": [
+     1165,
+     426,
+     187,
+     258
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     151,
+     231,
+     147,
+     203
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 50.0
+   },
+   "lockpick_recover1": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 8,
+    "crop_box": [
+     79,
+     802,
+     185,
+     270
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     147,
+     221,
+     146,
+     213
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 52.5
+   },
+   "lockpick_recover2": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 9,
+    "crop_box": [
+     442,
+     784,
+     176,
+     286
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     144,
+     208,
+     139,
+     225
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 55.8
+   },
+   "lockpick_recover3": {
+    "board": "hospital_lockpick",
+    "source": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+    "cell": 10,
+    "crop_box": [
+     839,
+     730,
+     129,
+     344
+    ],
+    "flip": false,
+    "scale": 0.78824,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     102,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "listen0": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 9,
+    "crop_box": [
+     416,
+     762,
+     229,
+     294
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "feet",
+    "placed": [
+     163,
+     248,
+     143,
+     184
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 45.5
+   },
+   "listen1": {
+    "board": "hospital_crouch_listen",
+    "source": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+    "cell": 10,
+    "crop_box": [
+     778,
+     770,
+     230,
+     286
+    ],
+    "flip": false,
+    "scale": 0.62625,
+    "anchor": "feet",
+    "placed": [
+     162,
+     253,
+     144,
+     179
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 44.8
+   },
+   "staff_pass0": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 0,
+    "crop_box": [
+     139,
+     12,
+     107,
+     292
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     172,
+     160,
+     100,
+     274
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.8
+   },
+   "staff_pass1": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 1,
+    "crop_box": [
+     452,
+     13,
+     108,
+     290
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     173,
+     161,
+     101,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "staff_pass2": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 2,
+    "crop_box": [
+     759,
+     12,
+     106,
+     291
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     172,
+     160,
+     99,
+     273
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "staff_pass3": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 3,
+    "crop_box": [
+     1059,
+     13,
+     170,
+     290
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     165,
+     161,
+     159,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "staff_pass4": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 4,
+    "crop_box": [
+     1386,
+     13,
+     109,
+     290
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     170,
+     161,
+     102,
+     272
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.5
+   },
+   "staff_pass5": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 5,
+    "crop_box": [
+     136,
+     335,
+     111,
+     289
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     169,
+     162,
+     104,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "retrieve0": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 6,
+    "crop_box": [
+     445,
+     336,
+     142,
+     288
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     174,
+     163,
+     133,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "retrieve1": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 7,
+    "crop_box": [
+     749,
+     336,
+     148,
+     288
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     139,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "retrieve2": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 8,
+    "crop_box": [
+     1062,
+     336,
+     139,
+     288
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     167,
+     163,
+     130,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "read_manifest0": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 9,
+    "crop_box": [
+     1381,
+     336,
+     131,
+     288
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     165,
+     163,
+     123,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "read_manifest1": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 10,
+    "crop_box": [
+     128,
+     657,
+     132,
+     288
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     166,
+     163,
+     124,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "read_manifest2": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 11,
+    "crop_box": [
+     438,
+     658,
+     140,
+     287
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     163,
+     164,
+     131,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "restore_manifest0": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 12,
+    "crop_box": [
+     748,
+     658,
+     131,
+     287
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     166,
+     164,
+     123,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "restore_manifest1": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 13,
+    "crop_box": [
+     1054,
+     658,
+     171,
+     287
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     164,
+     164,
+     160,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "restore_manifest2": {
+    "board": "hospital_pass_manifest",
+    "source": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+    "cell": 14,
+    "crop_box": [
+     1385,
+     658,
+     122,
+     287
+    ],
+    "flip": false,
+    "scale": 0.93706,
+    "anchor": "feet",
+    "placed": [
+     169,
+     164,
+     114,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "photograph0": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 0,
+    "crop_box": [
+     118,
+     14,
+     128,
+     338
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     170,
+     163,
+     102,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "photograph1": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 1,
+    "crop_box": [
+     476,
+     16,
+     132,
+     338
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     166,
+     164,
+     106,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "photograph2": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 2,
+    "crop_box": [
+     841,
+     15,
+     132,
+     339
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     168,
+     163,
+     106,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "photograph3": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 3,
+    "crop_box": [
+     1183,
+     30,
+     175,
+     322
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     154,
+     175,
+     140,
+     258
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.0
+   },
+   "photograph4": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 4,
+    "crop_box": [
+     116,
+     380,
+     140,
+     335
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     168,
+     166,
+     112,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "photograph5": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 5,
+    "crop_box": [
+     480,
+     380,
+     133,
+     335
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     170,
+     166,
+     106,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "photograph6": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 6,
+    "crop_box": [
+     841,
+     377,
+     129,
+     338
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     169,
+     163,
+     103,
+     270
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.0
+   },
+   "take_vial0": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 7,
+    "crop_box": [
+     1201,
+     379,
+     131,
+     335
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     167,
+     165,
+     105,
+     268
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.5
+   },
+   "take_vial1": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 8,
+    "crop_box": [
+     90,
+     788,
+     185,
+     288
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     148,
+     203,
+     148,
+     230
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 57.0
+   },
+   "take_vial2": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 9,
+    "crop_box": [
+     442,
+     808,
+     204,
+     268
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     139,
+     219,
+     163,
+     214
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 53.0
+   },
+   "take_vial3": {
+    "board": "hospital_camera_vial",
+    "source": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+    "cell": 10,
+    "crop_box": [
+     841,
+     735,
+     149,
+     341
+    ],
+    "flip": false,
+    "scale": 0.8,
+    "anchor": "feet",
+    "placed": [
+     169,
+     160,
+     119,
+     273
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.8
+   }
+  },
+  "rose_escape": {
+   "rose_escape__g0": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 0,
+    "crop_box": [
+     164,
+     23,
+     155,
+     395
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     275,
+     332,
+     105,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "rose_escape__g1": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 1,
+    "crop_box": [
+     578,
+     39,
+     180,
+     379
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     259,
+     343,
+     122,
+     258
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 64.0
+   },
+   "rose_escape__g2": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 2,
+    "crop_box": [
+     1028,
+     23,
+     168,
+     395
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     273,
+     332,
+     114,
+     269
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.8
+   },
+   "rose_escape__g3": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 3,
+    "crop_box": [
+     1401,
+     25,
+     228,
+     393
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     224,
+     334,
+     155,
+     267
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 66.2
+   },
+   "rose_escape__g4": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 4,
+    "crop_box": [
+     154,
+     465,
+     149,
+     398
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     267,
+     330,
+     101,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "rose_escape__g5": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 5,
+    "crop_box": [
+     594,
+     465,
+     153,
+     398
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     264,
+     330,
+     104,
+     271
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 67.2
+   },
+   "rose_escape__g6": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 6,
+    "crop_box": [
+     997,
+     462,
+     246,
+     403
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "feet",
+    "placed": [
+     263,
+     326,
+     167,
+     274
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 68.0
+   },
+   "rose_escape__g7": {
+    "board": "hospital_escape_encounter_final",
+    "source": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+    "cell": 7,
+    "crop_box": [
+     1417,
+     464,
+     267,
+     403
+    ],
+    "flip": false,
+    "scale": 0.6802,
+    "anchor": "hip",
+    "placed": [
+     242,
+     327,
+     182,
+     274
+    ],
+    "lift_logical": 0.0,
+    "logical_height": 68.0
+   }
+  }
+ }
+}

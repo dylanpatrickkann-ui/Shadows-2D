@@ -1443,11 +1443,12 @@
     }
   },
   "rose": {
-    "src": "rose_atlas.png",
-    "cell": 112,
-    "ax": 56,
-    "ay": 108,
-    "cols": 16,
+    "src": "rose_atlas.webp",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 9,
     "names": [
       "idle0",
       "idle1",
@@ -1519,90 +1520,10 @@
       "low_cover3",
       "stealth_interact0",
       "stealth_interact1",
-      "lockpick_ready0",
-      "lockpick_ready1",
-      "lockpick_ready2",
-      "lockpick_ready3",
-      "lockpick_loop0",
-      "lockpick_loop1",
-      "lockpick_loop2",
-      "lockpick_loop3",
-      "lockpick_loop4",
-      "lockpick_loop5",
-      "lockpick_loop6",
-      "lockpick_loop7",
-      "lockpick_recover0",
-      "lockpick_recover1",
-      "lockpick_recover2",
-      "lockpick_recover3",
-      "wind0",
-      "wind1",
-      "wind2",
-      "wind3",
-      "wind4",
-      "wind5",
-      "wind6",
-      "wind7",
-      "phone_answer0",
-      "phone_answer1",
-      "phone_answer2",
-      "phone_answer3",
-      "phone_talk0",
-      "phone_talk1",
-      "phone_talk2",
-      "phone_talk3",
-      "phone_talk4",
-      "phone_talk5",
-      "phone_talk6",
-      "phone_listen0",
-      "phone_listen1",
-      "phone_listen2",
-      "phone_listen3",
-      "phone_listen4",
-      "phone_end0",
-      "phone_end1",
-      "phone_end2",
-      "phone_end3",
-      "gesture0",
-      "gesture1",
-      "gesture2",
-      "gesture3",
-      "gesture4",
-      "gesture5",
-      "phone_throw0",
-      "phone_throw1",
-      "phone_throw2",
-      "phone_throw3",
-      "phone_throw4",
-      "exhale0",
-      "exhale1",
-      "exhale2",
-      "exhale3",
-      "turn0",
-      "turn1",
-      "turn2",
-      "turn3",
-      "turn4",
-      "reaction0",
-      "reaction1",
-      "reaction2",
-      "reaction3",
-      "read0",
-      "read1",
-      "read2",
-      "read3",
-      "read4",
-      "read5",
-      "read6",
-      "read7",
-      "retrieve0",
-      "retrieve1",
-      "retrieve2",
-      "retrieve3",
-      "retrieve4",
-      "retrieve5",
-      "examine0",
-      "examine1"
+      "command0",
+      "command1",
+      "command2",
+      "command3"
     ],
     "anims": {
       "idle": [
@@ -1705,121 +1626,11 @@
         "stealth_interact0",
         "stealth_interact1"
       ],
-      "lockpick_ready": [
-        "lockpick_ready0",
-        "lockpick_ready1",
-        "lockpick_ready2",
-        "lockpick_ready3"
-      ],
-      "lockpick_loop": [
-        "lockpick_loop0",
-        "lockpick_loop1",
-        "lockpick_loop2",
-        "lockpick_loop3",
-        "lockpick_loop4",
-        "lockpick_loop5",
-        "lockpick_loop6",
-        "lockpick_loop7"
-      ],
-      "lockpick_recover": [
-        "lockpick_recover0",
-        "lockpick_recover1",
-        "lockpick_recover2",
-        "lockpick_recover3"
-      ],
-      "wind": [
-        "wind0",
-        "wind1",
-        "wind2",
-        "wind3",
-        "wind4",
-        "wind5",
-        "wind6",
-        "wind7"
-      ],
-      "phone_answer": [
-        "phone_answer0",
-        "phone_answer1",
-        "phone_answer2",
-        "phone_answer3"
-      ],
-      "phone_talk": [
-        "phone_talk0",
-        "phone_talk1",
-        "phone_talk2",
-        "phone_talk3",
-        "phone_talk4",
-        "phone_talk5",
-        "phone_talk6"
-      ],
-      "phone_listen": [
-        "phone_listen0",
-        "phone_listen1",
-        "phone_listen2",
-        "phone_listen3",
-        "phone_listen4"
-      ],
-      "phone_end": [
-        "phone_end0",
-        "phone_end1",
-        "phone_end2",
-        "phone_end3"
-      ],
-      "gesture": [
-        "gesture0",
-        "gesture1",
-        "gesture2",
-        "gesture3",
-        "gesture4",
-        "gesture5"
-      ],
-      "phone_throw": [
-        "phone_throw0",
-        "phone_throw1",
-        "phone_throw2",
-        "phone_throw3",
-        "phone_throw4"
-      ],
-      "exhale": [
-        "exhale0",
-        "exhale1",
-        "exhale2",
-        "exhale3"
-      ],
-      "turn": [
-        "turn0",
-        "turn1",
-        "turn2",
-        "turn3",
-        "turn4"
-      ],
-      "reaction": [
-        "reaction0",
-        "reaction1",
-        "reaction2",
-        "reaction3"
-      ],
-      "read": [
-        "read0",
-        "read1",
-        "read2",
-        "read3",
-        "read4",
-        "read5",
-        "read6",
-        "read7"
-      ],
-      "retrieve": [
-        "retrieve0",
-        "retrieve1",
-        "retrieve2",
-        "retrieve3",
-        "retrieve4",
-        "retrieve5"
-      ],
-      "examine": [
-        "examine0",
-        "examine1"
+      "command": [
+        "command0",
+        "command1",
+        "command2",
+        "command3"
       ]
     },
     "fps": {
@@ -1853,8 +1664,17 @@
       "reaction": 4,
       "read": 4,
       "retrieve": 5,
-      "examine": 3
-    }
+      "examine": 3,
+      "command": 4
+    },
+    "status": "integrated 2026-12-17",
+    "outfit": "pilot",
+    "source": "art/requests/rose_hd.json",
+    "merge": [
+      "rose_actions",
+      "rose_interlude"
+    ],
+    "_notes": "GENERATED by tools/build_rose_hd.py from art/requests/rose_hd.json (rose). Pilot (final casual coat, relaxed hair, no shoulder tassels): locomotion, talk, stealth. lockpick/investigation frames load from rose_actions and interlude frames from rose_interlude into the same sheet (fps for every Rose anim kept here: the engine reads pose timing from this entry). hurt0/hurt1 are the legacy 1x cells (no approved HD hurt pose)."
   },
   "haven_dock_cast": {
     "src": "haven_dock_cast_atlas.png",
@@ -2261,11 +2081,12 @@
     "_notes": "GENERATED by tools/cut_cast_sheet.py from art/requests/haven_dockworkers.json"
   },
   "rose_hospital": {
-    "src": "rose_hospital_atlas.png",
-    "cell": 112,
-    "ax": 56,
-    "ay": 108,
-    "cols": 16,
+    "src": "rose_hospital_atlas.webp",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 9,
     "names": [
       "idle0",
       "idle1",
@@ -2467,7 +2288,11 @@
       "lockpick_ready": 10,
       "lockpick_loop": 6,
       "lockpick_recover": 9
-    }
+    },
+    "status": "integrated 2026-12-17",
+    "outfit": "hospital",
+    "source": "art/requests/rose_hd.json",
+    "_notes": "GENERATED by tools/build_rose_hd.py from art/requests/rose_hd.json (rose_hospital). Hospital staff disguise (lab coat), all 78 legacy keys from the six approved hospital boards."
   },
   "hospital_escape_cast": {
     "src": "hospital_escape_cast_atlas.png",
@@ -9333,5 +9158,312 @@
       }
     },
     "_notes": "GENERATED by tools/build_board_atlas.py from art/requests/guardian_hd.board_atlas.json (guardian_hd). Approved Guardian industrial construct, staging atlas; 4x HD. Does not replace existing security_construct assets until runtime review."
+  },
+  "rose_actions": {
+    "src": "rose_actions_atlas.webp",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "lockpick_ready0",
+      "lockpick_ready1",
+      "lockpick_ready2",
+      "lockpick_ready3",
+      "lockpick_loop0",
+      "lockpick_loop1",
+      "lockpick_loop2",
+      "lockpick_loop3",
+      "lockpick_loop4",
+      "lockpick_loop5",
+      "lockpick_loop6",
+      "lockpick_loop7",
+      "lockpick_recover0",
+      "lockpick_recover1",
+      "lockpick_recover2",
+      "lockpick_recover3",
+      "read0",
+      "read1",
+      "read2",
+      "read3",
+      "read4",
+      "read5",
+      "read6",
+      "read7",
+      "retrieve0",
+      "retrieve1",
+      "retrieve2",
+      "retrieve3",
+      "retrieve4",
+      "retrieve5",
+      "examine0",
+      "examine1"
+    ],
+    "anims": {
+      "lockpick_ready": [
+        "lockpick_ready0",
+        "lockpick_ready1",
+        "lockpick_ready2",
+        "lockpick_ready3"
+      ],
+      "lockpick_loop": [
+        "lockpick_loop0",
+        "lockpick_loop1",
+        "lockpick_loop2",
+        "lockpick_loop3",
+        "lockpick_loop4",
+        "lockpick_loop5",
+        "lockpick_loop6",
+        "lockpick_loop7"
+      ],
+      "lockpick_recover": [
+        "lockpick_recover0",
+        "lockpick_recover1",
+        "lockpick_recover2",
+        "lockpick_recover3"
+      ],
+      "read": [
+        "read0",
+        "read1",
+        "read2",
+        "read3",
+        "read4",
+        "read5",
+        "read6",
+        "read7"
+      ],
+      "retrieve": [
+        "retrieve0",
+        "retrieve1",
+        "retrieve2",
+        "retrieve3",
+        "retrieve4",
+        "retrieve5"
+      ],
+      "examine": [
+        "examine0",
+        "examine1"
+      ]
+    },
+    "fps": {
+      "lockpick_ready": 6,
+      "lockpick_loop": 8,
+      "lockpick_recover": 6,
+      "read": 4,
+      "retrieve": 5,
+      "examine": 3
+    },
+    "status": "integrated 2026-12-17",
+    "merge_into": "rose",
+    "_notes": "GENERATED by tools/build_rose_hd.py from art/requests/rose_hd.json (rose_actions). Pilot lockpick and investigation frames; merged into the rose sheet (LAZY_SHEETS merge)."
+  },
+  "rose_interlude": {
+    "src": "rose_interlude_atlas.webp",
+    "cell": 448,
+    "ax": 224,
+    "ay": 432,
+    "res": 4,
+    "cols": 8,
+    "names": [
+      "wind0",
+      "wind1",
+      "wind2",
+      "wind3",
+      "wind4",
+      "wind5",
+      "wind6",
+      "wind7",
+      "phone_answer0",
+      "phone_answer1",
+      "phone_answer2",
+      "phone_answer3",
+      "phone_talk0",
+      "phone_talk1",
+      "phone_talk2",
+      "phone_talk3",
+      "phone_talk4",
+      "phone_talk5",
+      "phone_talk6",
+      "phone_listen0",
+      "phone_listen1",
+      "phone_listen2",
+      "phone_listen3",
+      "phone_listen4",
+      "phone_end0",
+      "phone_end1",
+      "phone_end2",
+      "phone_end3",
+      "gesture0",
+      "gesture1",
+      "gesture2",
+      "gesture3",
+      "gesture4",
+      "gesture5",
+      "phone_throw0",
+      "phone_throw1",
+      "phone_throw2",
+      "phone_throw3",
+      "phone_throw4",
+      "exhale0",
+      "exhale1",
+      "exhale2",
+      "exhale3",
+      "turn0",
+      "turn1",
+      "turn2",
+      "turn3",
+      "turn4",
+      "reaction0",
+      "reaction1",
+      "reaction2",
+      "reaction3"
+    ],
+    "anims": {
+      "wind": [
+        "wind0",
+        "wind1",
+        "wind2",
+        "wind3",
+        "wind4",
+        "wind5",
+        "wind6",
+        "wind7"
+      ],
+      "phone_answer": [
+        "phone_answer0",
+        "phone_answer1",
+        "phone_answer2",
+        "phone_answer3"
+      ],
+      "phone_talk": [
+        "phone_talk0",
+        "phone_talk1",
+        "phone_talk2",
+        "phone_talk3",
+        "phone_talk4",
+        "phone_talk5",
+        "phone_talk6"
+      ],
+      "phone_listen": [
+        "phone_listen0",
+        "phone_listen1",
+        "phone_listen2",
+        "phone_listen3",
+        "phone_listen4"
+      ],
+      "phone_end": [
+        "phone_end0",
+        "phone_end1",
+        "phone_end2",
+        "phone_end3"
+      ],
+      "gesture": [
+        "gesture0",
+        "gesture1",
+        "gesture2",
+        "gesture3",
+        "gesture4",
+        "gesture5"
+      ],
+      "phone_throw": [
+        "phone_throw0",
+        "phone_throw1",
+        "phone_throw2",
+        "phone_throw3",
+        "phone_throw4"
+      ],
+      "exhale": [
+        "exhale0",
+        "exhale1",
+        "exhale2",
+        "exhale3"
+      ],
+      "turn": [
+        "turn0",
+        "turn1",
+        "turn2",
+        "turn3",
+        "turn4"
+      ],
+      "reaction": [
+        "reaction0",
+        "reaction1",
+        "reaction2",
+        "reaction3"
+      ]
+    },
+    "fps": {
+      "wind": 6,
+      "phone_answer": 5,
+      "phone_talk": 5,
+      "phone_listen": 3,
+      "phone_end": 5,
+      "gesture": 4,
+      "phone_throw": 8,
+      "exhale": 4,
+      "turn": 6,
+      "reaction": 4
+    },
+    "hold_last": [
+      "phone_throw"
+    ],
+    "status": "integrated 2026-12-17",
+    "merge_into": "rose",
+    "_notes": "GENERATED by tools/build_rose_hd.py from art/requests/rose_hd.json (rose_interlude). Blue Rose interlude (deck): wind, phone answer/talk/listen/end, gestures, phone toss, exhale, turn to leave, reaction. deck_phone_reactions_final.png wins for phone_talk, phone_listen, exhale and reaction."
+  },
+  "hospital_escape_cast_rose_hd": {
+    "src": "hospital_escape_cast_rose_hd.webp",
+    "cell": 640,
+    "ax": 320,
+    "ay": 600,
+    "res": 4,
+    "cols": 4,
+    "names": [
+      "rose_escape__g0",
+      "rose_escape__g1",
+      "rose_escape__g2",
+      "rose_escape__g3",
+      "rose_escape__g4",
+      "rose_escape__g5",
+      "rose_escape__g6",
+      "rose_escape__g7"
+    ],
+    "anims": {
+      "idle": [
+        "rose_escape__g0"
+      ],
+      "look": [
+        "rose_escape__g1"
+      ],
+      "hip": [
+        "rose_escape__g2"
+      ],
+      "beckon": [
+        "rose_escape__g3"
+      ],
+      "tool": [
+        "rose_escape__g4",
+        "rose_escape__g5"
+      ],
+      "gesture": [
+        "rose_escape__g6"
+      ],
+      "walk": [
+        "rose_escape__g7"
+      ],
+      "talk": [
+        "rose_escape__g6",
+        "rose_escape__g3"
+      ]
+    },
+    "fps": {
+      "tool": 2,
+      "talk": 1.5
+    },
+    "overlay_of": "hospital_escape_cast",
+    "actor": "rose_escape",
+    "status": "integrated 2026-12-17",
+    "_notes": "GENERATED by tools/build_rose_hd.py from art/requests/rose_hd.json (rose_escape). Rose replacement cells for the shared hospital escape cast: the engine loads these over the matching rose_escape__g0-g7 cells of hospital_escape_cast (other actors and lookups unchanged)."
   }
 }

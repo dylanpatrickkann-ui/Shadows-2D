@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-17",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -46,14 +46,28 @@
       }
     },
     "rose": {
-      "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
-      "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
-      "git_blob": "c1927a5cd1aa30c45de0ffc9207018b428c3057b",
-      "portraits": {
-        "path": "art/reference/rose_portraits_v1.png",
-        "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+      "path": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+      "sha256": "8eb04aca84983c3e4971ac4987c975adc8b4357510d62f68afdaacdb43f4bcc0",
+      "hospital": {
+        "path": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+        "sha256": "2c4f3652a0cf5fb9ce04b93964d586482b8846ec25633ab3ce20778ce3b3d69f"
       },
-      "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
+      "portraits": {
+        "path": "art/source/rose_hd_2026-12-03/portraits_expression_a.png",
+        "sha256": "1aa23a6d05637e238caf8935b60402a8951b21e997b30b862eaa03c6e901ca6c"
+      },
+      "approved": "2026-12-03",
+      "note": "Final approved design (HD handoff 2026-12-03, START_HERE.md): casual pilot coat without shoulder tassels, relaxed hair; hospital staff disguise. Supersedes the 2026-11-28 hatless base as the reference for new Rose art. design/characters/rose.md",
+      "previous": {
+        "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
+        "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
+        "git_blob": "c1927a5cd1aa30c45de0ffc9207018b428c3057b",
+        "portraits": {
+          "path": "art/reference/rose_portraits_v1.png",
+          "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
+        },
+        "note": "Git originals (hatless look) visually inspected 2026-11-29 and byte-verified against the handoff README blob SHAs. The handoff's two reference copies are recompressed/resized copies of the same designs (kept for traceability in art/reference/rose_blue_rose_reference_copies/, never used for extraction). design/characters/rose.md"
+      }
     },
     "chuck": {
       "path": "art/source/chuck_illustrated_2026-12-03/2026-12-03_chuck_core_candidate_v1.png",
@@ -305,7 +319,8 @@
       ],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested",
-      "superseded_by": "sadem_illustrated_v1"
+      "superseded_by": "sadem_illustrated_v1",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (sadem_illustrated_v1); its legacy outputs are no longer loaded"
     },
     {
       "id": "xeras_base",
@@ -351,7 +366,8 @@
       ],
       "integration_commit": "pending (this change)",
       "test_status": "tests/regression/level5.js 46/46 (headless); not author-playtested",
-      "superseded_by": "xeras_illustrated_v1"
+      "superseded_by": "xeras_illustrated_v1",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (xeras_illustrated_v1); its legacy outputs are no longer loaded"
     },
     {
       "id": "interview_doctor",
@@ -1092,9 +1108,9 @@
       "character_id": "rose",
       "outfit": "hatless base (red coat, gold trim)",
       "package": "hero core: idle 7, walk 8, run 8, jump 4, land 2, talk 6, hurt 2, interact 1",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded (hurt0/hurt1 cells kept in rose_hd_pilot)",
       "canonical_reference": {
         "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
         "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
@@ -1161,16 +1177,17 @@
         "No confirmed dodge/dash frames: dash uses run frames",
         "Combat art not integrated (Rose attacks are disabled in Level 6)",
         "Board caption mentions a cap; the art and the canon are hatless"
-      ]
+      ],
+      "superseded_by": "rose_hd_pilot"
     },
     {
       "id": "rose_stealth",
       "character_id": "rose",
       "outfit": "hatless base (red coat, gold trim)",
       "package": "crouch_idle 6, crouch_walk 8, stealth_stop 4, listen 4, alert 4, low_cover 4, stealth_interact 2",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
         "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
@@ -1231,16 +1248,17 @@
       "visual_debt": [
         "Scale is a visual match (+-5%), not measured",
         "Coat reads slightly larger than in the base frames when crouched"
-      ]
+      ],
+      "superseded_by": "rose_hd_pilot"
     },
     {
       "id": "rose_lockpick",
       "character_id": "rose",
       "outfit": "hatless base (red coat, gold trim)",
       "package": "lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand)",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
         "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
@@ -1285,16 +1303,17 @@
       "visual_debt": [
         "No dedicated success/interrupted frames until door-free frames or a synchronized door prop exist",
         "Lock state art (locked/picking/unlocked) and the tool pouch are reference only, not extracted"
-      ]
+      ],
+      "superseded_by": "rose_hd_pilot"
     },
     {
       "id": "rose_interlude",
       "character_id": "rose",
       "outfit": "hatless base (red coat, gold trim)",
       "package": "wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone_throw 5, exhale 4, turn 5, reaction 4",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_interlude); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
         "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
@@ -1375,16 +1394,17 @@
       "visual_debt": [
         "No rail-lean/finger-tap-on-rail frames: the melody tap uses a gesture frame + narrator line",
         "Exhale breath puffs clipped; faint edge may remain"
-      ]
+      ],
+      "superseded_by": "rose_hd_interlude"
     },
     {
       "id": "rose_investigation",
       "character_id": "rose",
       "outfit": "hatless base (red coat, gold trim)",
       "package": "read 8, retrieve 6, examine 2",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-      "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/source/2026-11-28_rose_base_hatless_v1.png",
         "sha256": "af3357cab1774a85f8fcec1ce4af6e084b81a444f4d4154d13feaa70a8edbb63",
@@ -1428,16 +1448,17 @@
       "review_notes": "retrieve is used for the staff-pass pickup at pz_bin. Terminal, drawer search, keycard, evidence and generic panel rows have hands on drawn props: archived only (no such mechanics approved).",
       "visual_debt": [
         "Retrieve is a floor pickup pose; the plaza bin is a standing can (reads acceptably at 2x; a reach-into-bin pose would be better)"
-      ]
+      ],
+      "superseded_by": "rose_hd_pilot"
     },
     {
       "id": "rose_portraits",
       "character_id": "rose",
       "outfit": "hatless base",
       "package": "dialogue portraits (12 expressions + 2 profiles; 4 alternate looks kept separate)",
-      "status": "design_approved",
+      "status": "superseded",
       "frame_status": "cropped 2026-11-29; author review pending",
-      "runtime_status": "library only (the prototype has no portrait UI)",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_portraits); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/reference/rose_portraits_v1.png",
         "sha256": "618bb4e06143ad2743a13f991df2352f3e2c9b14759a5476cdf809ce05b1e714"
@@ -1455,7 +1476,8 @@
       "previous_active_revision": null,
       "approval": "author: design approved 2026-11-29",
       "review_notes": "Cap, field gear, wet, bloodied and injured are separate and never auto-assigned; no outfit implemented. Mood assignment open.",
-      "visual_debt": []
+      "visual_debt": [],
+      "superseded_by": "rose_hd_portraits"
     },
     {
       "id": "haven_dockworkers",
@@ -1495,9 +1517,9 @@
       "character_id": "rose",
       "outfit": "hospital staff disguise",
       "package": "78 atlas cells across locomotion, stealth and interactions; camera withdrawal reuses earlier poses",
-      "status": "integrated",
+      "status": "superseded",
       "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.",
-      "runtime_status": "Rose only, from Level 6 hospital reception through the stair landing.",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_hospital); its legacy outputs are no longer loaded",
       "canonical_reference": {
         "path": "art/source/level6_hospital/rose_hospital_reference.png",
         "sha256": "8989245d0f8b3a3636b27bc9ed4aadb885f092565848077c253cd4e53024473d"
@@ -1614,7 +1636,8 @@
         "Kneeling Lockpick fits the alcove at gameplay scale. The hands are approximate relative to the door handle and are not registered to a lock socket.",
         "Crouch, listen, standalone paper-reading and remaining landing poses are review assets. Held vial poses are confined to the pickup action.",
         "Hospital conversation uses standing art when no specific gesture is scripted."
-      ]
+      ],
+      "superseded_by": "rose_hd_hospital"
     },
     {
       "id": "evan_alex_hospital_escape",
@@ -1679,9 +1702,9 @@
       "character_id": "rose",
       "outfit": "hospital staff disguise (lab coat) - escape gestures",
       "package": "8 gesture frames: idle, look, hip, beckon, multitool (2), gesture, step",
-      "status": "integrated",
+      "status": "superseded",
       "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-      "runtime_status": "hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged.",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_escape); its legacy outputs are no longer loaded",
       "candidate_sources": [
         {
           "path": "art/source/hospital_escape/source_sheet/roses_hospital_encounter_gesture_sprite_sheet.png",
@@ -1695,7 +1718,8 @@
       "debt": [
         "Single step frame: Rose does not walk; she appears in place."
       ],
-      "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified."
+      "source_approval": "Hospital escape sequence design approved in the prior Hospital Escape Development conversation (handoff 2026-12-01); individual file approval not independently verified.",
+      "superseded_by": "rose_hd_escape"
     },
     {
       "id": "emera_base",
@@ -1903,7 +1927,8 @@
       ],
       "integration_commit": null,
       "test_status": "Extraction/alpha/anchor checks and matched six-character room preview; production runtime activation pending.",
-      "superseded_by": "alex_illustrated_v2_hoodie"
+      "superseded_by": "alex_illustrated_v2_hoodie",
+      "runtime_status": "superseded 2026-12-17 by the approved HD art (alex_illustrated_v2_hoodie); its legacy outputs are no longer loaded"
     },
     {
       "id": "district_mira_illustrated_haven_v1",
@@ -4177,6 +4202,519 @@
       "approval": "package approval: approved",
       "review_notes": "Imported by tools/art_ingest.py. Status 'library' = runtime art available, not placed in a level; integration into levels is a separate step.",
       "visual_debt": []
+    },
+    {
+      "id": "rose_hd_pilot",
+      "outfit": "pilot: final casual coat (no shoulder tassels), relaxed hair",
+      "package": "locomotion, talk, hurt (legacy), interact, stealth/crouch, command gestures (rose sheet, density 4)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+          "sha256": "8eb04aca84983c3e4971ac4987c975adc8b4357510d62f68afdaacdb43f4bcc0"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+          "sha256": "5f9c314399a8b4ba451499c6d0664d420e8f0953ba1aa57482dd8becbfb49965"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+          "sha256": "a97af7d47a1ef0992b567683a63fb0f7c347d6f2de800840527b2720b3730aa2"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+          "sha256": "6c9b1bd60547aaef6cab6813be27f1d62e774ac9a6277fba48f915a3de94e7ff"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+          "sha256": "6029db010fa232b2aec8ef74aec9c733aece3b535d78d1ea336770f88acd4a2c"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose",
+        "manifest": "art/requests/rose_hd.json",
+        "report": "art/sheets/rose_hd/frames.json",
+        "contact": "art/sheets/rose_hd/contact_rose.jpg",
+        "merged_sheets": [
+          "rose_actions",
+          "rose_interlude"
+        ],
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7",
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "talk0",
+          "talk1",
+          "talk2",
+          "talk3",
+          "talk4",
+          "talk5",
+          "hurt0",
+          "hurt1",
+          "interact",
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2",
+          "crouch_idle3",
+          "crouch_idle4",
+          "crouch_idle5",
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5",
+          "crouch_walk6",
+          "crouch_walk7",
+          "stealth_stop0",
+          "stealth_stop1",
+          "stealth_stop2",
+          "stealth_stop3",
+          "listen0",
+          "listen1",
+          "listen2",
+          "listen3",
+          "alert0",
+          "alert1",
+          "alert2",
+          "alert3",
+          "low_cover0",
+          "low_cover1",
+          "low_cover2",
+          "low_cover3",
+          "stealth_interact0",
+          "stealth_interact1",
+          "command0",
+          "command1",
+          "command2",
+          "command3"
+        ]
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_base_hatless / rose_stealth / rose_lockpick / rose_investigation (112 px legacy)",
+      "review_notes": "Four idle poses over seven keys (1,1,2,2,3,3,4). interact = the kneeling reach of the investigation board (same pose as retrieve1). command0-3 kept as a separate animation.",
+      "visual_debt": [
+        "hurt0/hurt1 are the legacy 1x pixel cells (no approved HD hurt pose): mixed-source animation, old coat design visible during the 0.32 s hurt flash"
+      ],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
+    },
+    {
+      "id": "rose_hd_actions",
+      "outfit": "pilot: final casual coat (no shoulder tassels), relaxed hair",
+      "package": "lockpick ready/loop/recover, read, retrieve, examine (rose_actions sheet, merged into rose)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+          "sha256": "89929e884dd7be4c69727fe9b83bd2b0edba87b181f1aa5edc9c3ee5eb17d66b"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+          "sha256": "1e8e1353f581878b413a09afd1e5a0fd5d1f9d907ed87f593a53672f3be323d3"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_actions_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose_actions",
+        "manifest": "art/requests/rose_hd.json",
+        "report": "art/sheets/rose_hd/frames.json",
+        "contact": "art/sheets/rose_hd/contact_rose_actions.jpg",
+        "frame_keys": [
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2",
+          "lockpick_ready3",
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3",
+          "lockpick_loop4",
+          "lockpick_loop5",
+          "lockpick_loop6",
+          "lockpick_loop7",
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3",
+          "read0",
+          "read1",
+          "read2",
+          "read3",
+          "read4",
+          "read5",
+          "read6",
+          "read7",
+          "retrieve0",
+          "retrieve1",
+          "retrieve2",
+          "retrieve3",
+          "retrieve4",
+          "retrieve5",
+          "examine0",
+          "examine1"
+        ]
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_base_hatless / rose_stealth / rose_lockpick / rose_investigation (112 px legacy)",
+      "review_notes": "Merged at run time into the rose hero sheet (LAZY_SHEETS merge).",
+      "visual_debt": [],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
+    },
+    {
+      "id": "rose_hd_interlude",
+      "outfit": "pilot (Blue Rose deck)",
+      "package": "wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone_throw 5, exhale 4, turn 5, reaction 4",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/deck_wind.png",
+          "sha256": "54ef66bc954f87991e57003f0841187963cb514339fe60f64e5f0783c4b122db"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/deck_phone.png",
+          "sha256": "b66ab8ce4d7f4287c8f6bc05e3604a32aa36c22bf12978f6ba4646af25643d0c"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+          "sha256": "6078f6c063e583e26fa6dde1a6c4e05a9a85ddc1525cd74bbe5dfdaa2b7b58e6"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+          "sha256": "2ccc6526a9d8c7e9a5b27a4468aaf5e54a0bc51a1bd42f075d4f2856217afaf1"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_interlude_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose_interlude",
+        "manifest": "art/requests/rose_hd.json",
+        "report": "art/sheets/rose_hd/frames.json",
+        "contact": "art/sheets/rose_hd/contact_rose_interlude.jpg",
+        "frame_keys": [
+          "wind0",
+          "wind1",
+          "wind2",
+          "wind3",
+          "wind4",
+          "wind5",
+          "wind6",
+          "wind7",
+          "phone_answer0",
+          "phone_answer1",
+          "phone_answer2",
+          "phone_answer3",
+          "phone_talk0",
+          "phone_talk1",
+          "phone_talk2",
+          "phone_talk3",
+          "phone_talk4",
+          "phone_talk5",
+          "phone_talk6",
+          "phone_listen0",
+          "phone_listen1",
+          "phone_listen2",
+          "phone_listen3",
+          "phone_listen4",
+          "phone_end0",
+          "phone_end1",
+          "phone_end2",
+          "phone_end3",
+          "gesture0",
+          "gesture1",
+          "gesture2",
+          "gesture3",
+          "gesture4",
+          "gesture5",
+          "phone_throw0",
+          "phone_throw1",
+          "phone_throw2",
+          "phone_throw3",
+          "phone_throw4",
+          "exhale0",
+          "exhale1",
+          "exhale2",
+          "exhale3",
+          "turn0",
+          "turn1",
+          "turn2",
+          "turn3",
+          "turn4",
+          "reaction0",
+          "reaction1",
+          "reaction2",
+          "reaction3"
+        ]
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_interlude (112 px legacy)",
+      "review_notes": "deck_phone_reactions_final.png supplies phone_talk, phone_listen, exhale and reaction (holds spread to the existing key counts). Unused approved poses: deck_wind rows 3-4 (close views), deck_phone cells 1 and 5-15, deck_gestures_exit cells 3, 4, 6.",
+      "visual_debt": [],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
+    },
+    {
+      "id": "rose_hd_hospital",
+      "outfit": "hospital staff disguise (lab coat)",
+      "package": "78 atlas cells, 16 animations (unchanged keys)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+          "sha256": "2c4f3652a0cf5fb9ce04b93964d586482b8846ec25633ab3ce20778ce3b3d69f"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+          "sha256": "017a3f01f74e1bd5349d6c6173fd60a5a26166f0db1b30c796271d139213c9d7"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+          "sha256": "e379366986d0fe6061dead94820cec3870b77955378bb3cbdfe6b63d527cb51a"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+          "sha256": "3d7c42ce5087c1de6b815b871b6805bb34027d120dcf1db64e6f5be39786b5ac"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+          "sha256": "a2dc19238f3340b2d134141dd4affd1fbdfc960897787b4435455841331bff98"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+          "sha256": "7be116e355285972ffe8cacae4a690c93ee732031636cdceba1fc8a225445460"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/rose_hospital_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#rose_hospital",
+        "manifest": "art/requests/rose_hd.json",
+        "report": "art/sheets/rose_hd/frames.json",
+        "contact": "art/sheets/rose_hd/contact_rose_hospital.jpg",
+        "frame_keys": [
+          "idle0",
+          "idle1",
+          "idle2",
+          "idle3",
+          "idle4",
+          "idle5",
+          "idle6",
+          "walk0",
+          "walk1",
+          "walk2",
+          "walk3",
+          "walk4",
+          "walk5",
+          "walk6",
+          "walk7",
+          "run0",
+          "run1",
+          "run2",
+          "run3",
+          "run4",
+          "run5",
+          "run6",
+          "run7",
+          "jump0",
+          "jump1",
+          "jump2",
+          "jump3",
+          "land0",
+          "land1",
+          "land2",
+          "crouch_idle0",
+          "crouch_idle1",
+          "crouch_idle2",
+          "crouch_walk0",
+          "crouch_walk1",
+          "crouch_walk2",
+          "crouch_walk3",
+          "crouch_walk4",
+          "crouch_walk5",
+          "lockpick_ready0",
+          "lockpick_ready1",
+          "lockpick_ready2",
+          "lockpick_loop0",
+          "lockpick_loop1",
+          "lockpick_loop2",
+          "lockpick_loop3",
+          "lockpick_recover0",
+          "lockpick_recover1",
+          "lockpick_recover2",
+          "lockpick_recover3",
+          "listen0",
+          "listen1",
+          "staff_pass0",
+          "staff_pass1",
+          "staff_pass2",
+          "staff_pass3",
+          "staff_pass4",
+          "staff_pass5",
+          "retrieve0",
+          "retrieve1",
+          "retrieve2",
+          "read_manifest0",
+          "read_manifest1",
+          "read_manifest2",
+          "restore_manifest0",
+          "restore_manifest1",
+          "restore_manifest2",
+          "photograph0",
+          "photograph1",
+          "photograph2",
+          "photograph3",
+          "photograph4",
+          "photograph5",
+          "photograph6",
+          "take_vial0",
+          "take_vial1",
+          "take_vial2",
+          "take_vial3"
+        ]
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_hospital (112 px legacy)",
+      "review_notes": "Disguise worn in every room with hero_outfit rose_hospital; missing talk/hurt fall back to the disguise idle (never the pilot sheet).",
+      "visual_debt": [],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
+    },
+    {
+      "id": "rose_hd_escape",
+      "outfit": "hospital staff disguise - escape gestures",
+      "package": "8 gesture frames g0-g7 (idle, look, hip, beckon, multitool x2, gesture, step)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+          "sha256": "4092bfffc8fea2fc84e7b6f7e86338319b5cb87e87ecb4fcd77c09cd74aec3d0"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/hospital_escape_cast_rose_hd.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast_rose_hd",
+        "overlay_of": "hospital_escape_cast (rose_escape__g0-g7)",
+        "manifest": "art/requests/rose_hd.json",
+        "contact": "art/sheets/rose_hd/contact_rose_escape.jpg",
+        "frame_keys": [
+          "rose_escape__g0",
+          "rose_escape__g1",
+          "rose_escape__g2",
+          "rose_escape__g3",
+          "rose_escape__g4",
+          "rose_escape__g5",
+          "rose_escape__g6",
+          "rose_escape__g7"
+        ]
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_escape (160 px cast cells)",
+      "review_notes": "Facing matches the legacy cells (silhouette overlap); g7 step drawn as approved.",
+      "visual_debt": [
+        "Single step frame: Rose does not walk; she appears in place (unchanged)."
+      ],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
+    },
+    {
+      "id": "rose_hd_portraits",
+      "outfit": "hatless default + alternates",
+      "package": "18 portraits (12 expressions, 2 profiles, injured variant, 4 alternates)",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/rose_hd_2026-12-03/portraits_expression_a.png",
+          "sha256": "1aa23a6d05637e238caf8935b60402a8951b21e997b30b862eaa03c6e901ca6c"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/portraits_expression_b.png",
+          "sha256": "e56e3de992691b8e7992870b8fd4cf0ecb7465a3e05be98785791ac8139a4478"
+        },
+        {
+          "path": "art/source/rose_hd_2026-12-03/portraits_alternates.png",
+          "sha256": "fd06d4744c387f0b9be852b193916761e7a27524905475cb4f9c00ac453be331"
+        }
+      ],
+      "normalized_outputs": {
+        "library": "art/sheets/rose/portraits/",
+        "manifest": "art/requests/rose_portraits.json",
+        "atlas": "art/atlases/prototype/portraits_atlas.png (res 2)",
+        "contact": "art/sheets/rose/portraits/contact.png"
+      },
+      "active_revision": "rose_hd 2026-12-17",
+      "previous_active_revision": "rose_portraits (rose_portraits_v1.png crops)",
+      "review_notes": "Assignment unchanged: injured variant_not_default; with_cap, field_gear, wet_rain, bloodied alternate_not_default; the rest library. Hatless neutral is the default.",
+      "visual_debt": [],
+      "character_id": "rose",
+      "canonical_reference": {
+        "path": "art/source/rose_hd_2026-12-03/START_HERE.md",
+        "note": "Approved HD handoff 2026-12-03 (final casual pilot coat without shoulder tassels, relaxed hair); approval recorded in art/source/rose_hd_2026-12-03/PROVENANCE.json"
+      },
+      "approval": "author: approved source masters (START_HERE.md, handoff 2026-12-03; design/handoffs/rose_hd_integration.handoff.json)",
+      "integration_commit": "pending (branch art/rose-hd-integration)",
+      "test_status": "tests/regression/rose_hd.js 29/29; harness 0 unexpected differences",
+      "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending"
     }
   ],
   "scene_animation_debt": [

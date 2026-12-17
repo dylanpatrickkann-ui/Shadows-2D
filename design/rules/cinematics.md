@@ -140,7 +140,10 @@ The shared conversation box shows the current speaker's portrait beside the name
 
 Libraries: `art/sheets/<character>/portraits/` (cut by `tools/crop_portraits.py art/requests/<character>_portraits.json`
 from the approved boards). Pack: `python tools/build_portrait_atlas.py` → `art/atlases/prototype/portraits_atlas.png` +
-`portraits.json` (generated; injected as `PORT`). Current sets: Alex, Evan, Emera (12 each), Rose (18), Tim (6; 2026-12-05).
+`portraits.json` (generated; injected as `PORT`). Current sets: Alex, Evan, Emera (12 each), Rose (18, HD since 2026-12-17), Tim (6; 2026-12-05).
+The box shows each portrait at 112x132 logical px; the atlas holds them at `res` 2 (224x264 px cells, `cell` is in atlas px),
+so at the default render scale they are drawn 1:1 instead of upscaled. A library cell may set `"frame": [focus_x, top]` to
+place its crop (Rose's two profiles).
 
 Expression override example:
 ```json

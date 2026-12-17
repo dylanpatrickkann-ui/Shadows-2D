@@ -62,9 +62,14 @@ cell, density, anchor and frame count) is `ai_context/registry/animations.json` 
 - 2026-12-05 illustrated casts (Tim, medical staff, Study, Haven military): 672 px cells at density 6 (112 logical).
 - On screen: Evan ~68 px, Alex ~66 px, Rose ~67 px, NPCs ~62–64 px. Haven env/kit atlases are native size (scale 1).
 
-Rose / Blue Rose (2026-11-29): originals in `art/source/rose_blue_rose/<category>/` + `PROVENANCE.json`. Rose hero atlas:
-`requests/rose_sheet.json` -> `atlases/prototype/rose_atlas.png` (multi-board, `border` matte, per-board scale; frame report and
-`deferred` rows in `sheets/rose/`). Portraits: `tools/crop_portraits.py requests/<character>_portraits.json` (Rose, Evan, Alex, Emera), then `tools/build_portrait_atlas.py` packs every library into `atlases/prototype/portraits_atlas.png` for the dialogue box (design/rules/cinematics.md). Dock kit,
+Rose HD (2026-12-17, approved handoff of 2026-12-03): originals in `art/source/rose_hd_2026-12-03/` + `PROVENANCE.json`;
+`python tools/build_rose_hd.py` (`--check` compares with the committed outputs) cuts `requests/rose_hd.json` into
+`atlases/prototype/rose_atlas.webp` (pilot), `rose_actions_atlas.webp` + `rose_interlude_atlas.webp` (merged into the pilot
+sheet), `rose_hospital_atlas.webp` (disguise) and `hospital_escape_cast_rose_hd.webp` (escape gestures, an `overlay_of` the
+shared cast), all density 4 and at most 4096 px a side; review library, scale checks and frame report in `sheets/rose_hd/`,
+in-game captures `python tools/preview_rose_hd.py` -> `sheets/rose_hd/review/`. Record: `design/levels/rose_hd_handoff/INTEGRATION.md`.
+The 2026-11-29 legacy boards in `art/source/rose_blue_rose/` and `requests/rose_sheet.json` / `rose_hospital_sheet.json` are
+superseded (provenance only). Portraits: `tools/crop_portraits.py requests/<character>_portraits.json` (Rose, Evan, Alex, Emera), then `tools/build_portrait_atlas.py` packs every library into `atlases/prototype/portraits_atlas.png` for the dialogue box at 2 atlas px per logical px (`portraits.json` `res`; design/rules/cinematics.md). Dock kit,
 Blue Rose exterior, atmosphere (soft alpha `alpha_soft`) and the burner phone: `requests/haven_dock_extraction.json` ->
 `sheets/haven_dock/` + `haven_dock_kit_atlas` (im 6). Dockworkers: `tools/cut_cast_sheet.py requests/haven_dockworkers.json` ->
 `haven_dock_cast_atlas`. Rect proposals for illustrated boards: `tools/detect_board_frames.py` (review aid only).

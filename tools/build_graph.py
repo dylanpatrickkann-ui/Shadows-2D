@@ -112,6 +112,7 @@ LEGACY = {  # manifest format -> builder (manual targets)
     "shadows2d.alex_illustrated/1": "tools/build_alex_illustrated.py",
     "shadows2d.portrait_crops/1": "tools/crop_portraits.py",
     "shadows2d.escape_scene_extraction/1": "tools/cut_escape_scenes.py",
+    "shadows2d.rose_hd/1": "tools/build_rose_hd.py",
 }
 SRC_RE = re.compile(r'"((?:art|content)/[^"]+\.(?:png|webp|jpg|jpeg))"')
 
@@ -170,7 +171,7 @@ def targets(root=None):
         tool = LEGACY.get(fmt) or ("tools/build_evan_master.py" if p.name == "evan_master.json" else None)
         if tool:
             T.append(Target("manual:" + p.name.split(".")[0], "art", [rel] + manifest_sources(root, rel), [tool], [],
-                            cmd=[sys.executable, tool] + ([] if tool.endswith(("build_alex_illustrated.py", "build_evan_master.py", "cut_escape_scenes.py")) else [rel]),
+                            cmd=[sys.executable, tool] + ([] if tool.endswith(("build_alex_illustrated.py", "build_evan_master.py", "cut_escape_scenes.py", "build_rose_hd.py")) else [rel]),
                             auto=False, note=f"legacy builder {tool}: run by hand after reviewing (not byte-reproducible)"))
     art_targets = [t.name for t in T if t.auto]
     T.append(Target("registry", "data", ["content/**", "content/*"], ["tools/build_registry.py", "tools/schemas.py"],

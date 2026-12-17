@@ -1,0 +1,2492 @@
+{
+ "format": "shadows2d.rose_hd/1",
+ "id": "rose_hd",
+ "_notes": "Rose HD integration (handoff START_HERE.md + manifest.json, art/source/rose_hd_2026-12-03/). Built by tools/build_rose_hd.py. Pose-to-key mapping reviewed against the legacy atlases and the handoff contracts; holds spread n approved poses over k existing keys as key j -> pose floor(j*n/k) (4 over 7 = 1,1,2,2,3,3,4). Record: design/levels/rose_hd_handoff/INTEGRATION.md.",
+ "approval": {
+  "status": "approved",
+  "by": "author",
+  "date": "2026-12-03",
+  "notes": "START_HERE.md: the 21 PNGs are the approved source masters; design/handoffs/rose_hd_integration.handoff.json"
+ },
+ "handoff": "design/handoffs/rose_hd_integration.handoff.json",
+ "density": 4,
+ "library": "art/sheets/rose_hd",
+ "matte": {
+  "kind": "magenta",
+  "despill_band": 3,
+  "solid": 0.5,
+  "link_px": 3,
+  "min_part_px": 40
+ },
+ "boards": {
+  "pilot_idle_walk": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_idle_walk.png",
+   "sha256": "8eb04aca84983c3e4971ac4987c975adc8b4357510d62f68afdaacdb43f4bcc0",
+   "grid": [
+    4,
+    3
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "height": 67
+   }
+  },
+  "pilot_run_jump_land": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_run_jump_land.png",
+   "sha256": "5f9c314399a8b4ba451499c6d0664d420e8f0953ba1aa57482dd8becbfb49965",
+   "grid": [
+    4,
+    4
+   ],
+   "empty": [
+    15,
+    16
+   ],
+   "scale": {
+    "reference": [
+     13
+    ],
+    "height": 67
+   }
+  },
+  "pilot_dialogue_command": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_dialogue_command.png",
+   "sha256": "a97af7d47a1ef0992b567683a63fb0f7c347d6f2de800840527b2720b3730aa2",
+   "grid": [
+    3,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "height": 67
+   }
+  },
+  "pilot_stealth_actions": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_stealth_actions.png",
+   "sha256": "6c9b1bd60547aaef6cab6813be27f1d62e774ac9a6277fba48f915a3de94e7ff",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "relative": "pilot_idle_walk",
+    "k": 0.9,
+    "basis": "crouched board: head, hand and boot size matched by eye against idle0 at gameplay and 4x scale (art/sheets/rose_hd/scale_check_*.png); crouch 41-45 logical, legacy stealth 42-50"
+   }
+  },
+  "pilot_stealth_motion": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_stealth_motion.png",
+   "sha256": "6029db010fa232b2aec8ef74aec9c733aece3b535d78d1ea336770f88acd4a2c",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "relative": "pilot_idle_walk",
+    "k": 0.9,
+    "basis": "as pilot_stealth_actions (same drawing size: median face area 546 vs 569 px)"
+   }
+  },
+  "pilot_lockpick": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_lockpick.png",
+   "sha256": "89929e884dd7be4c69727fe9b83bd2b0edba87b181f1aa5edc9c3ee5eb17d66b",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     15
+    ],
+    "height": 67
+   }
+  },
+  "pilot_investigation": {
+   "path": "art/source/rose_hd_2026-12-03/pilot_investigation.png",
+   "sha256": "1e8e1353f581878b413a09afd1e5a0fd5d1f9d907ed87f593a53672f3be323d3",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "height": 67
+   }
+  },
+  "deck_wind": {
+   "path": "art/source/rose_hd_2026-12-03/deck_wind.png",
+   "sha256": "54ef66bc954f87991e57003f0841187963cb514339fe60f64e5f0783c4b122db",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "height": 67
+   }
+  },
+  "deck_phone": {
+   "path": "art/source/rose_hd_2026-12-03/deck_phone.png",
+   "sha256": "b66ab8ce4d7f4287c8f6bc05e3604a32aa36c22bf12978f6ba4646af25643d0c",
+   "grid": [
+    5,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     15,
+     19
+    ],
+    "height": 67
+   }
+  },
+  "deck_gestures_exit": {
+   "path": "art/source/rose_hd_2026-12-03/deck_gestures_exit.png",
+   "sha256": "6078f6c063e583e26fa6dde1a6c4e05a9a85ddc1525cd74bbe5dfdaa2b7b58e6",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     11,
+     12
+    ],
+    "height": 67
+   }
+  },
+  "deck_phone_reactions_final": {
+   "path": "art/source/rose_hd_2026-12-03/deck_phone_reactions_final.png",
+   "sha256": "2ccc6526a9d8c7e9a5b27a4468aaf5e54a0bc51a1bd42f075d4f2856217afaf1",
+   "grid": [
+    4,
+    4
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "height": 67
+   }
+  },
+  "hospital_idle_walk": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_idle_walk.png",
+   "sha256": "2c4f3652a0cf5fb9ce04b93964d586482b8846ec25633ab3ce20778ce3b3d69f",
+   "grid": [
+    5,
+    3
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "height": 67
+   }
+  },
+  "hospital_run_jump_land": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_run_jump_land.png",
+   "sha256": "017a3f01f74e1bd5349d6c6173fd60a5a26166f0db1b30c796271d139213c9d7",
+   "grid": [
+    5,
+    3
+   ],
+   "scale": {
+    "reference": [
+     14
+    ],
+    "height": 67
+   }
+  },
+  "hospital_crouch_listen": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_crouch_listen.png",
+   "sha256": "e379366986d0fe6061dead94820cec3870b77955378bb3cbdfe6b63d527cb51a",
+   "grid": [
+    4,
+    3
+   ],
+   "empty": [
+    12
+   ],
+   "scale": {
+    "relative": "hospital_idle_walk",
+    "k": 0.68,
+    "basis": "crouched board drawn about 1.5x larger: face, hand and boot size matched by eye against the hospital idle and the hospital lockpick kneel (art/sheets/rose_hd/scale_check_*.png)"
+   }
+  },
+  "hospital_lockpick": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_lockpick.png",
+   "sha256": "3d7c42ce5087c1de6b815b871b6805bb34027d120dcf1db64e6f5be39786b5ac",
+   "grid": [
+    4,
+    3
+   ],
+   "empty": [
+    12
+   ],
+   "scale": {
+    "reference": [
+     0,
+     10
+    ],
+    "height": 67
+   }
+  },
+  "hospital_pass_manifest": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_pass_manifest.png",
+   "sha256": "a2dc19238f3340b2d134141dd4affd1fbdfc960897787b4435455841331bff98",
+   "grid": [
+    5,
+    3
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "height": 67
+   }
+  },
+  "hospital_camera_vial": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_camera_vial.png",
+   "sha256": "7be116e355285972ffe8cacae4a690c93ee732031636cdceba1fc8a225445460",
+   "grid": [
+    4,
+    3
+   ],
+   "empty": [
+    12
+   ],
+   "scale": {
+    "reference": [
+     0,
+     1,
+     2,
+     6,
+     7
+    ],
+    "height": 67
+   }
+  },
+  "hospital_escape_encounter_final": {
+   "path": "art/source/rose_hd_2026-12-03/hospital_escape_encounter_final.png",
+   "sha256": "4092bfffc8fea2fc84e7b6f7e86338319b5cb87e87ecb4fcd77c09cd74aec3d0",
+   "grid": [
+    4,
+    2
+   ],
+   "scale": {
+    "reference": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "height": 67
+   }
+  }
+ },
+ "legacy": {
+  "rose_1x": {
+   "atlas": "art/sheets/rose_hd/legacy_1x/rose_atlas_1x.png",
+   "names": "art/sheets/rose_hd/legacy_1x/rose_atlas_1x.json"
+  }
+ },
+ "scale_checks": [
+  {
+   "id": "pilot",
+   "frames": [
+    [
+     "rose",
+     "idle0"
+    ],
+    [
+     "rose",
+     "walk2"
+    ],
+    [
+     "rose",
+     "run4"
+    ],
+    [
+     "rose",
+     "crouch_idle0"
+    ],
+    [
+     "rose",
+     "stealth_stop0"
+    ],
+    [
+     "rose",
+     "talk2"
+    ],
+    [
+     "rose_actions",
+     "lockpick_loop0"
+    ],
+    [
+     "rose_actions",
+     "read2"
+    ],
+    [
+     "rose_actions",
+     "retrieve1"
+    ],
+    [
+     "rose_interlude",
+     "wind3"
+    ],
+    [
+     "rose_interlude",
+     "phone_talk2"
+    ],
+    [
+     "rose_interlude",
+     "phone_throw2"
+    ]
+   ]
+  },
+  {
+   "id": "hospital",
+   "frames": [
+    [
+     "rose_hospital",
+     "idle0"
+    ],
+    [
+     "rose_hospital",
+     "walk2"
+    ],
+    [
+     "rose_hospital",
+     "run2"
+    ],
+    [
+     "rose_hospital",
+     "crouch_idle0"
+    ],
+    [
+     "rose_hospital",
+     "listen1"
+    ],
+    [
+     "rose_hospital",
+     "lockpick_loop0"
+    ],
+    [
+     "rose_hospital",
+     "staff_pass3"
+    ],
+    [
+     "rose_hospital",
+     "photograph3"
+    ],
+    [
+     "rose_hospital",
+     "take_vial2"
+    ]
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "id": "rose",
+   "meta_id": "rose",
+   "atlas": "art/atlases/prototype/rose_atlas.webp",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "cols": 9,
+   "frames": [
+    {
+     "name": "idle0",
+     "board": "pilot_idle_walk",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle1",
+     "board": "pilot_idle_walk",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle2",
+     "board": "pilot_idle_walk",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle3",
+     "board": "pilot_idle_walk",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle4",
+     "board": "pilot_idle_walk",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle5",
+     "board": "pilot_idle_walk",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle6",
+     "board": "pilot_idle_walk",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "walk0",
+     "board": "pilot_idle_walk",
+     "cell": 4,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk1",
+     "board": "pilot_idle_walk",
+     "cell": 5,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk2",
+     "board": "pilot_idle_walk",
+     "cell": 6,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk3",
+     "board": "pilot_idle_walk",
+     "cell": 7,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk4",
+     "board": "pilot_idle_walk",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk5",
+     "board": "pilot_idle_walk",
+     "cell": 9,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk6",
+     "board": "pilot_idle_walk",
+     "cell": 10,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk7",
+     "board": "pilot_idle_walk",
+     "cell": 11,
+     "anchor": "hip"
+    },
+    {
+     "name": "run0",
+     "board": "pilot_run_jump_land",
+     "cell": 0,
+     "anchor": "hip"
+    },
+    {
+     "name": "run1",
+     "board": "pilot_run_jump_land",
+     "cell": 1,
+     "anchor": "hip"
+    },
+    {
+     "name": "run2",
+     "board": "pilot_run_jump_land",
+     "cell": 2,
+     "anchor": "hip"
+    },
+    {
+     "name": "run3",
+     "board": "pilot_run_jump_land",
+     "cell": 3,
+     "anchor": "hip"
+    },
+    {
+     "name": "run4",
+     "board": "pilot_run_jump_land",
+     "cell": 4,
+     "anchor": "hip"
+    },
+    {
+     "name": "run5",
+     "board": "pilot_run_jump_land",
+     "cell": 5,
+     "anchor": "hip"
+    },
+    {
+     "name": "run6",
+     "board": "pilot_run_jump_land",
+     "cell": 6,
+     "anchor": "hip"
+    },
+    {
+     "name": "run7",
+     "board": "pilot_run_jump_land",
+     "cell": 7,
+     "anchor": "hip"
+    },
+    {
+     "name": "jump0",
+     "board": "pilot_run_jump_land",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "jump1",
+     "board": "pilot_run_jump_land",
+     "cell": 9,
+     "anchor": "hip",
+     "ground": 8
+    },
+    {
+     "name": "jump2",
+     "board": "pilot_run_jump_land",
+     "cell": 10,
+     "anchor": "hip",
+     "ground": 8
+    },
+    {
+     "name": "jump3",
+     "board": "pilot_run_jump_land",
+     "cell": 11,
+     "anchor": "hip",
+     "ground": 8
+    },
+    {
+     "name": "land0",
+     "board": "pilot_run_jump_land",
+     "cell": 12,
+     "anchor": "hip"
+    },
+    {
+     "name": "land1",
+     "board": "pilot_run_jump_land",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk0",
+     "board": "pilot_dialogue_command",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk1",
+     "board": "pilot_dialogue_command",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk2",
+     "board": "pilot_dialogue_command",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk3",
+     "board": "pilot_dialogue_command",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk4",
+     "board": "pilot_dialogue_command",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "talk5",
+     "board": "pilot_dialogue_command",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "hurt0",
+     "legacy": "rose_1x",
+     "key": "hurt0"
+    },
+    {
+     "name": "hurt1",
+     "legacy": "rose_1x",
+     "key": "hurt1"
+    },
+    {
+     "name": "interact",
+     "board": "pilot_investigation",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle0",
+     "board": "pilot_stealth_motion",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle1",
+     "board": "pilot_stealth_motion",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle2",
+     "board": "pilot_stealth_motion",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle3",
+     "board": "pilot_stealth_motion",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle4",
+     "board": "pilot_stealth_motion",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle5",
+     "board": "pilot_stealth_motion",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_walk0",
+     "board": "pilot_stealth_motion",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk1",
+     "board": "pilot_stealth_motion",
+     "cell": 9,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk2",
+     "board": "pilot_stealth_motion",
+     "cell": 10,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk3",
+     "board": "pilot_stealth_motion",
+     "cell": 11,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk4",
+     "board": "pilot_stealth_motion",
+     "cell": 12,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk5",
+     "board": "pilot_stealth_motion",
+     "cell": 13,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk6",
+     "board": "pilot_stealth_motion",
+     "cell": 14,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk7",
+     "board": "pilot_stealth_motion",
+     "cell": 15,
+     "anchor": "hip"
+    },
+    {
+     "name": "stealth_stop0",
+     "board": "pilot_stealth_actions",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "stealth_stop1",
+     "board": "pilot_stealth_actions",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "stealth_stop2",
+     "board": "pilot_stealth_actions",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "stealth_stop3",
+     "board": "pilot_stealth_actions",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen0",
+     "board": "pilot_stealth_actions",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen1",
+     "board": "pilot_stealth_actions",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen2",
+     "board": "pilot_stealth_actions",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen3",
+     "board": "pilot_stealth_actions",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "alert0",
+     "board": "pilot_stealth_actions",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "alert1",
+     "board": "pilot_stealth_actions",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "alert2",
+     "board": "pilot_stealth_actions",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "alert3",
+     "board": "pilot_stealth_actions",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "low_cover0",
+     "board": "pilot_stealth_actions",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "low_cover1",
+     "board": "pilot_stealth_actions",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "low_cover2",
+     "board": "pilot_stealth_actions",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "low_cover3",
+     "board": "pilot_stealth_actions",
+     "cell": 15,
+     "anchor": "feet"
+    },
+    {
+     "name": "stealth_interact0",
+     "board": "pilot_stealth_motion",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "stealth_interact1",
+     "board": "pilot_stealth_motion",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "command0",
+     "board": "pilot_dialogue_command",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "command1",
+     "board": "pilot_dialogue_command",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "command2",
+     "board": "pilot_dialogue_command",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "command3",
+     "board": "pilot_dialogue_command",
+     "cell": 11,
+     "anchor": "feet"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "run": [
+     "run0",
+     "run1",
+     "run2",
+     "run3",
+     "run4",
+     "run5",
+     "run6",
+     "run7"
+    ],
+    "jump": [
+     "jump0",
+     "jump1",
+     "jump2",
+     "jump3"
+    ],
+    "land": [
+     "land0",
+     "land1"
+    ],
+    "talk": [
+     "talk0",
+     "talk1",
+     "talk2",
+     "talk3",
+     "talk4",
+     "talk5"
+    ],
+    "hurt": [
+     "hurt0",
+     "hurt1"
+    ],
+    "interact": [
+     "interact"
+    ],
+    "crouch_idle": [
+     "crouch_idle0",
+     "crouch_idle1",
+     "crouch_idle2",
+     "crouch_idle3",
+     "crouch_idle4",
+     "crouch_idle5"
+    ],
+    "crouch_walk": [
+     "crouch_walk0",
+     "crouch_walk1",
+     "crouch_walk2",
+     "crouch_walk3",
+     "crouch_walk4",
+     "crouch_walk5",
+     "crouch_walk6",
+     "crouch_walk7"
+    ],
+    "stealth_stop": [
+     "stealth_stop0",
+     "stealth_stop1",
+     "stealth_stop2",
+     "stealth_stop3"
+    ],
+    "listen": [
+     "listen0",
+     "listen1",
+     "listen2",
+     "listen3"
+    ],
+    "alert": [
+     "alert0",
+     "alert1",
+     "alert2",
+     "alert3"
+    ],
+    "low_cover": [
+     "low_cover0",
+     "low_cover1",
+     "low_cover2",
+     "low_cover3"
+    ],
+    "stealth_interact": [
+     "stealth_interact0",
+     "stealth_interact1"
+    ],
+    "command": [
+     "command0",
+     "command1",
+     "command2",
+     "command3"
+    ]
+   },
+   "fps": {
+    "idle": 5,
+    "walk": 8,
+    "run": 12,
+    "jump": 6,
+    "land": 6,
+    "talk": 6,
+    "hurt": 6,
+    "interact": 1,
+    "crouch_idle": 4,
+    "crouch_walk": 8,
+    "stealth_stop": 5,
+    "listen": 3,
+    "alert": 6,
+    "low_cover": 3,
+    "stealth_interact": 4,
+    "lockpick_ready": 6,
+    "lockpick_loop": 8,
+    "lockpick_recover": 6,
+    "wind": 6,
+    "phone_answer": 5,
+    "phone_talk": 5,
+    "phone_listen": 3,
+    "phone_end": 5,
+    "gesture": 4,
+    "phone_throw": 8,
+    "exhale": 4,
+    "turn": 6,
+    "reaction": 4,
+    "read": 4,
+    "retrieve": 5,
+    "examine": 3,
+    "command": 4
+   },
+   "notes": "Pilot (final casual coat, relaxed hair, no shoulder tassels): locomotion, talk, stealth. lockpick/investigation frames load from rose_actions and interlude frames from rose_interlude into the same sheet (fps for every Rose anim kept here: the engine reads pose timing from this entry). hurt0/hurt1 are the legacy 1x cells (no approved HD hurt pose).",
+   "extra_meta": {
+    "status": "integrated 2026-12-17",
+    "outfit": "pilot",
+    "source": "art/requests/rose_hd.json",
+    "merge": [
+     "rose_actions",
+     "rose_interlude"
+    ]
+   }
+  },
+  {
+   "id": "rose_actions",
+   "meta_id": "rose_actions",
+   "atlas": "art/atlases/prototype/rose_actions_atlas.webp",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "cols": 8,
+   "frames": [
+    {
+     "name": "lockpick_ready0",
+     "board": "pilot_lockpick",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_ready1",
+     "board": "pilot_lockpick",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_ready2",
+     "board": "pilot_lockpick",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_ready3",
+     "board": "pilot_lockpick",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop0",
+     "board": "pilot_lockpick",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop1",
+     "board": "pilot_lockpick",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop2",
+     "board": "pilot_lockpick",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop3",
+     "board": "pilot_lockpick",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop4",
+     "board": "pilot_lockpick",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop5",
+     "board": "pilot_lockpick",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop6",
+     "board": "pilot_lockpick",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop7",
+     "board": "pilot_lockpick",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover0",
+     "board": "pilot_lockpick",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover1",
+     "board": "pilot_lockpick",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover2",
+     "board": "pilot_lockpick",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover3",
+     "board": "pilot_lockpick",
+     "cell": 15,
+     "anchor": "feet"
+    },
+    {
+     "name": "read0",
+     "board": "pilot_investigation",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "read1",
+     "board": "pilot_investigation",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "read2",
+     "board": "pilot_investigation",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "read3",
+     "board": "pilot_investigation",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "read4",
+     "board": "pilot_investigation",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "read5",
+     "board": "pilot_investigation",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "read6",
+     "board": "pilot_investigation",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "read7",
+     "board": "pilot_investigation",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve0",
+     "board": "pilot_investigation",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve1",
+     "board": "pilot_investigation",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve2",
+     "board": "pilot_investigation",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve3",
+     "board": "pilot_investigation",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve4",
+     "board": "pilot_investigation",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve5",
+     "board": "pilot_investigation",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "examine0",
+     "board": "pilot_investigation",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "examine1",
+     "board": "pilot_investigation",
+     "cell": 15,
+     "anchor": "feet"
+    }
+   ],
+   "anims": {
+    "lockpick_ready": [
+     "lockpick_ready0",
+     "lockpick_ready1",
+     "lockpick_ready2",
+     "lockpick_ready3"
+    ],
+    "lockpick_loop": [
+     "lockpick_loop0",
+     "lockpick_loop1",
+     "lockpick_loop2",
+     "lockpick_loop3",
+     "lockpick_loop4",
+     "lockpick_loop5",
+     "lockpick_loop6",
+     "lockpick_loop7"
+    ],
+    "lockpick_recover": [
+     "lockpick_recover0",
+     "lockpick_recover1",
+     "lockpick_recover2",
+     "lockpick_recover3"
+    ],
+    "read": [
+     "read0",
+     "read1",
+     "read2",
+     "read3",
+     "read4",
+     "read5",
+     "read6",
+     "read7"
+    ],
+    "retrieve": [
+     "retrieve0",
+     "retrieve1",
+     "retrieve2",
+     "retrieve3",
+     "retrieve4",
+     "retrieve5"
+    ],
+    "examine": [
+     "examine0",
+     "examine1"
+    ]
+   },
+   "fps": {
+    "lockpick_ready": 6,
+    "lockpick_loop": 8,
+    "lockpick_recover": 6,
+    "read": 4,
+    "retrieve": 5,
+    "examine": 3
+   },
+   "notes": "Pilot lockpick and investigation frames; merged into the rose sheet (LAZY_SHEETS merge).",
+   "extra_meta": {
+    "status": "integrated 2026-12-17",
+    "merge_into": "rose"
+   }
+  },
+  {
+   "id": "rose_interlude",
+   "meta_id": "rose_interlude",
+   "atlas": "art/atlases/prototype/rose_interlude_atlas.webp",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "cols": 8,
+   "frames": [
+    {
+     "name": "wind0",
+     "board": "deck_wind",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind1",
+     "board": "deck_wind",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind2",
+     "board": "deck_wind",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind3",
+     "board": "deck_wind",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind4",
+     "board": "deck_wind",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind5",
+     "board": "deck_wind",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind6",
+     "board": "deck_wind",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "wind7",
+     "board": "deck_wind",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_answer0",
+     "board": "deck_phone",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_answer1",
+     "board": "deck_phone",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_answer2",
+     "board": "deck_phone",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_answer3",
+     "board": "deck_phone",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk0",
+     "board": "deck_phone_reactions_final",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk1",
+     "board": "deck_phone_reactions_final",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk2",
+     "board": "deck_phone_reactions_final",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk3",
+     "board": "deck_phone_reactions_final",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk4",
+     "board": "deck_phone_reactions_final",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk5",
+     "board": "deck_phone_reactions_final",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_talk6",
+     "board": "deck_phone_reactions_final",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_listen0",
+     "board": "deck_phone_reactions_final",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_listen1",
+     "board": "deck_phone_reactions_final",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_listen2",
+     "board": "deck_phone_reactions_final",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_listen3",
+     "board": "deck_phone_reactions_final",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_listen4",
+     "board": "deck_phone_reactions_final",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_end0",
+     "board": "deck_phone",
+     "cell": 16,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_end1",
+     "board": "deck_phone",
+     "cell": 17,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_end2",
+     "board": "deck_phone",
+     "cell": 18,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_end3",
+     "board": "deck_phone",
+     "cell": 19,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture0",
+     "board": "deck_gestures_exit",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture1",
+     "board": "deck_gestures_exit",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture2",
+     "board": "deck_gestures_exit",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture3",
+     "board": "deck_gestures_exit",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture4",
+     "board": "deck_gestures_exit",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "gesture5",
+     "board": "deck_gestures_exit",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_throw0",
+     "board": "deck_gestures_exit",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_throw1",
+     "board": "deck_gestures_exit",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_throw2",
+     "board": "deck_gestures_exit",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_throw3",
+     "board": "deck_gestures_exit",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "phone_throw4",
+     "board": "deck_gestures_exit",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "exhale0",
+     "board": "deck_phone_reactions_final",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "exhale1",
+     "board": "deck_phone_reactions_final",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "exhale2",
+     "board": "deck_phone_reactions_final",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "exhale3",
+     "board": "deck_phone_reactions_final",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "turn0",
+     "board": "deck_gestures_exit",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "turn1",
+     "board": "deck_gestures_exit",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "turn2",
+     "board": "deck_gestures_exit",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "turn3",
+     "board": "deck_gestures_exit",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "turn4",
+     "board": "deck_gestures_exit",
+     "cell": 15,
+     "anchor": "hip"
+    },
+    {
+     "name": "reaction0",
+     "board": "deck_phone_reactions_final",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "reaction1",
+     "board": "deck_phone_reactions_final",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "reaction2",
+     "board": "deck_phone_reactions_final",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "reaction3",
+     "board": "deck_phone_reactions_final",
+     "cell": 15,
+     "anchor": "feet"
+    }
+   ],
+   "anims": {
+    "wind": [
+     "wind0",
+     "wind1",
+     "wind2",
+     "wind3",
+     "wind4",
+     "wind5",
+     "wind6",
+     "wind7"
+    ],
+    "phone_answer": [
+     "phone_answer0",
+     "phone_answer1",
+     "phone_answer2",
+     "phone_answer3"
+    ],
+    "phone_talk": [
+     "phone_talk0",
+     "phone_talk1",
+     "phone_talk2",
+     "phone_talk3",
+     "phone_talk4",
+     "phone_talk5",
+     "phone_talk6"
+    ],
+    "phone_listen": [
+     "phone_listen0",
+     "phone_listen1",
+     "phone_listen2",
+     "phone_listen3",
+     "phone_listen4"
+    ],
+    "phone_end": [
+     "phone_end0",
+     "phone_end1",
+     "phone_end2",
+     "phone_end3"
+    ],
+    "gesture": [
+     "gesture0",
+     "gesture1",
+     "gesture2",
+     "gesture3",
+     "gesture4",
+     "gesture5"
+    ],
+    "phone_throw": [
+     "phone_throw0",
+     "phone_throw1",
+     "phone_throw2",
+     "phone_throw3",
+     "phone_throw4"
+    ],
+    "exhale": [
+     "exhale0",
+     "exhale1",
+     "exhale2",
+     "exhale3"
+    ],
+    "turn": [
+     "turn0",
+     "turn1",
+     "turn2",
+     "turn3",
+     "turn4"
+    ],
+    "reaction": [
+     "reaction0",
+     "reaction1",
+     "reaction2",
+     "reaction3"
+    ]
+   },
+   "fps": {
+    "wind": 6,
+    "phone_answer": 5,
+    "phone_talk": 5,
+    "phone_listen": 3,
+    "phone_end": 5,
+    "gesture": 4,
+    "phone_throw": 8,
+    "exhale": 4,
+    "turn": 6,
+    "reaction": 4
+   },
+   "hold_last": [
+    "phone_throw"
+   ],
+   "notes": "Blue Rose interlude (deck): wind, phone answer/talk/listen/end, gestures, phone toss, exhale, turn to leave, reaction. deck_phone_reactions_final.png wins for phone_talk, phone_listen, exhale and reaction.",
+   "extra_meta": {
+    "status": "integrated 2026-12-17",
+    "merge_into": "rose"
+   }
+  },
+  {
+   "id": "rose_hospital",
+   "meta_id": "rose_hospital",
+   "atlas": "art/atlases/prototype/rose_hospital_atlas.webp",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "cols": 9,
+   "frames": [
+    {
+     "name": "idle0",
+     "board": "hospital_idle_walk",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle1",
+     "board": "hospital_idle_walk",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle2",
+     "board": "hospital_idle_walk",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle3",
+     "board": "hospital_idle_walk",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle4",
+     "board": "hospital_idle_walk",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle5",
+     "board": "hospital_idle_walk",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "idle6",
+     "board": "hospital_idle_walk",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "walk0",
+     "board": "hospital_idle_walk",
+     "cell": 7,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk1",
+     "board": "hospital_idle_walk",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk2",
+     "board": "hospital_idle_walk",
+     "cell": 9,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk3",
+     "board": "hospital_idle_walk",
+     "cell": 10,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk4",
+     "board": "hospital_idle_walk",
+     "cell": 11,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk5",
+     "board": "hospital_idle_walk",
+     "cell": 12,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk6",
+     "board": "hospital_idle_walk",
+     "cell": 13,
+     "anchor": "hip"
+    },
+    {
+     "name": "walk7",
+     "board": "hospital_idle_walk",
+     "cell": 14,
+     "anchor": "hip"
+    },
+    {
+     "name": "run0",
+     "board": "hospital_run_jump_land",
+     "cell": 0,
+     "anchor": "hip"
+    },
+    {
+     "name": "run1",
+     "board": "hospital_run_jump_land",
+     "cell": 1,
+     "anchor": "hip"
+    },
+    {
+     "name": "run2",
+     "board": "hospital_run_jump_land",
+     "cell": 2,
+     "anchor": "hip"
+    },
+    {
+     "name": "run3",
+     "board": "hospital_run_jump_land",
+     "cell": 3,
+     "anchor": "hip"
+    },
+    {
+     "name": "run4",
+     "board": "hospital_run_jump_land",
+     "cell": 4,
+     "anchor": "hip"
+    },
+    {
+     "name": "run5",
+     "board": "hospital_run_jump_land",
+     "cell": 5,
+     "anchor": "hip"
+    },
+    {
+     "name": "run6",
+     "board": "hospital_run_jump_land",
+     "cell": 6,
+     "anchor": "hip"
+    },
+    {
+     "name": "run7",
+     "board": "hospital_run_jump_land",
+     "cell": 7,
+     "anchor": "hip"
+    },
+    {
+     "name": "jump0",
+     "board": "hospital_run_jump_land",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "jump1",
+     "board": "hospital_run_jump_land",
+     "cell": 9,
+     "anchor": "hip",
+     "ground": 8
+    },
+    {
+     "name": "jump2",
+     "board": "hospital_run_jump_land",
+     "cell": 10,
+     "anchor": "hip",
+     "ground": 13
+    },
+    {
+     "name": "jump3",
+     "board": "hospital_run_jump_land",
+     "cell": 11,
+     "anchor": "hip",
+     "ground": 13
+    },
+    {
+     "name": "land0",
+     "board": "hospital_run_jump_land",
+     "cell": 12,
+     "anchor": "hip"
+    },
+    {
+     "name": "land1",
+     "board": "hospital_run_jump_land",
+     "cell": 13,
+     "anchor": "hip"
+    },
+    {
+     "name": "land2",
+     "board": "hospital_run_jump_land",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle0",
+     "board": "hospital_crouch_listen",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle1",
+     "board": "hospital_crouch_listen",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_idle2",
+     "board": "hospital_crouch_listen",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "crouch_walk0",
+     "board": "hospital_crouch_listen",
+     "cell": 3,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk1",
+     "board": "hospital_crouch_listen",
+     "cell": 4,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk2",
+     "board": "hospital_crouch_listen",
+     "cell": 5,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk3",
+     "board": "hospital_crouch_listen",
+     "cell": 6,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk4",
+     "board": "hospital_crouch_listen",
+     "cell": 7,
+     "anchor": "hip"
+    },
+    {
+     "name": "crouch_walk5",
+     "board": "hospital_crouch_listen",
+     "cell": 8,
+     "anchor": "hip"
+    },
+    {
+     "name": "lockpick_ready0",
+     "board": "hospital_lockpick",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_ready1",
+     "board": "hospital_lockpick",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_ready2",
+     "board": "hospital_lockpick",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop0",
+     "board": "hospital_lockpick",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop1",
+     "board": "hospital_lockpick",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop2",
+     "board": "hospital_lockpick",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_loop3",
+     "board": "hospital_lockpick",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover0",
+     "board": "hospital_lockpick",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover1",
+     "board": "hospital_lockpick",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover2",
+     "board": "hospital_lockpick",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "lockpick_recover3",
+     "board": "hospital_lockpick",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen0",
+     "board": "hospital_crouch_listen",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "listen1",
+     "board": "hospital_crouch_listen",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass0",
+     "board": "hospital_pass_manifest",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass1",
+     "board": "hospital_pass_manifest",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass2",
+     "board": "hospital_pass_manifest",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass3",
+     "board": "hospital_pass_manifest",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass4",
+     "board": "hospital_pass_manifest",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "staff_pass5",
+     "board": "hospital_pass_manifest",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve0",
+     "board": "hospital_pass_manifest",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve1",
+     "board": "hospital_pass_manifest",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "retrieve2",
+     "board": "hospital_pass_manifest",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "read_manifest0",
+     "board": "hospital_pass_manifest",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "read_manifest1",
+     "board": "hospital_pass_manifest",
+     "cell": 10,
+     "anchor": "feet"
+    },
+    {
+     "name": "read_manifest2",
+     "board": "hospital_pass_manifest",
+     "cell": 11,
+     "anchor": "feet"
+    },
+    {
+     "name": "restore_manifest0",
+     "board": "hospital_pass_manifest",
+     "cell": 12,
+     "anchor": "feet"
+    },
+    {
+     "name": "restore_manifest1",
+     "board": "hospital_pass_manifest",
+     "cell": 13,
+     "anchor": "feet"
+    },
+    {
+     "name": "restore_manifest2",
+     "board": "hospital_pass_manifest",
+     "cell": 14,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph0",
+     "board": "hospital_camera_vial",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph1",
+     "board": "hospital_camera_vial",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph2",
+     "board": "hospital_camera_vial",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph3",
+     "board": "hospital_camera_vial",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph4",
+     "board": "hospital_camera_vial",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph5",
+     "board": "hospital_camera_vial",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "photograph6",
+     "board": "hospital_camera_vial",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "take_vial0",
+     "board": "hospital_camera_vial",
+     "cell": 7,
+     "anchor": "feet"
+    },
+    {
+     "name": "take_vial1",
+     "board": "hospital_camera_vial",
+     "cell": 8,
+     "anchor": "feet"
+    },
+    {
+     "name": "take_vial2",
+     "board": "hospital_camera_vial",
+     "cell": 9,
+     "anchor": "feet"
+    },
+    {
+     "name": "take_vial3",
+     "board": "hospital_camera_vial",
+     "cell": 10,
+     "anchor": "feet"
+    }
+   ],
+   "anims": {
+    "idle": [
+     "idle0",
+     "idle1",
+     "idle2",
+     "idle3",
+     "idle4",
+     "idle5",
+     "idle6"
+    ],
+    "walk": [
+     "walk0",
+     "walk1",
+     "walk2",
+     "walk3",
+     "walk4",
+     "walk5",
+     "walk6",
+     "walk7"
+    ],
+    "run": [
+     "run0",
+     "run1",
+     "run2",
+     "run3",
+     "run4",
+     "run5",
+     "run6",
+     "run7"
+    ],
+    "jump": [
+     "jump0",
+     "jump1",
+     "jump2",
+     "jump3",
+     "land0",
+     "land1",
+     "land2"
+    ],
+    "crouch_idle": [
+     "crouch_idle0",
+     "crouch_idle1",
+     "crouch_idle2"
+    ],
+    "crouch_walk": [
+     "crouch_walk0",
+     "crouch_walk1",
+     "crouch_walk2",
+     "crouch_walk3",
+     "crouch_walk4",
+     "crouch_walk5"
+    ],
+    "lockpick_ready": [
+     "lockpick_ready0",
+     "lockpick_ready1",
+     "lockpick_ready2"
+    ],
+    "lockpick_loop": [
+     "lockpick_loop0",
+     "lockpick_loop1",
+     "lockpick_loop2",
+     "lockpick_loop3"
+    ],
+    "lockpick_recover": [
+     "lockpick_recover0",
+     "lockpick_recover1",
+     "lockpick_recover2",
+     "lockpick_recover3"
+    ],
+    "listen": [
+     "listen0",
+     "listen1"
+    ],
+    "staff_pass": [
+     "staff_pass0",
+     "staff_pass1",
+     "staff_pass2",
+     "staff_pass3",
+     "staff_pass4",
+     "staff_pass5"
+    ],
+    "retrieve": [
+     "retrieve0",
+     "retrieve1",
+     "retrieve2"
+    ],
+    "read_manifest": [
+     "read_manifest0",
+     "read_manifest1",
+     "read_manifest2"
+    ],
+    "restore_manifest": [
+     "restore_manifest0",
+     "restore_manifest1",
+     "restore_manifest2"
+    ],
+    "photograph": [
+     "photograph0",
+     "photograph1",
+     "photograph2",
+     "photograph3",
+     "photograph4",
+     "photograph5",
+     "photograph6"
+    ],
+    "take_vial": [
+     "take_vial0",
+     "take_vial1",
+     "take_vial2",
+     "take_vial3"
+    ]
+   },
+   "fps": {
+    "staff_pass": 8,
+    "retrieve": 6,
+    "restore_manifest": 6,
+    "photograph": 10,
+    "take_vial": 8,
+    "lockpick_ready": 10,
+    "lockpick_loop": 6,
+    "lockpick_recover": 9
+   },
+   "notes": "Hospital staff disguise (lab coat), all 78 legacy keys from the six approved hospital boards.",
+   "extra_meta": {
+    "status": "integrated 2026-12-17",
+    "outfit": "hospital",
+    "source": "art/requests/rose_hd.json"
+   }
+  },
+  {
+   "id": "rose_escape",
+   "meta_id": "hospital_escape_cast_rose_hd",
+   "atlas": "art/atlases/prototype/hospital_escape_cast_rose_hd.webp",
+   "cell": [
+    160,
+    160
+   ],
+   "anchor": [
+    80,
+    150
+   ],
+   "cols": 4,
+   "frames": [
+    {
+     "name": "g0",
+     "board": "hospital_escape_encounter_final",
+     "cell": 0,
+     "anchor": "feet"
+    },
+    {
+     "name": "g1",
+     "board": "hospital_escape_encounter_final",
+     "cell": 1,
+     "anchor": "feet"
+    },
+    {
+     "name": "g2",
+     "board": "hospital_escape_encounter_final",
+     "cell": 2,
+     "anchor": "feet"
+    },
+    {
+     "name": "g3",
+     "board": "hospital_escape_encounter_final",
+     "cell": 3,
+     "anchor": "feet"
+    },
+    {
+     "name": "g4",
+     "board": "hospital_escape_encounter_final",
+     "cell": 4,
+     "anchor": "feet"
+    },
+    {
+     "name": "g5",
+     "board": "hospital_escape_encounter_final",
+     "cell": 5,
+     "anchor": "feet"
+    },
+    {
+     "name": "g6",
+     "board": "hospital_escape_encounter_final",
+     "cell": 6,
+     "anchor": "feet"
+    },
+    {
+     "name": "g7",
+     "board": "hospital_escape_encounter_final",
+     "cell": 7,
+     "anchor": "hip"
+    }
+   ],
+   "prefix": "rose_escape__",
+   "anims": {
+    "idle": [
+     "g0"
+    ],
+    "look": [
+     "g1"
+    ],
+    "hip": [
+     "g2"
+    ],
+    "beckon": [
+     "g3"
+    ],
+    "tool": [
+     "g4",
+     "g5"
+    ],
+    "gesture": [
+     "g6"
+    ],
+    "walk": [
+     "g7"
+    ],
+    "talk": [
+     "g6",
+     "g3"
+    ]
+   },
+   "fps": {
+    "tool": 2,
+    "talk": 1.5
+   },
+   "notes": "Rose replacement cells for the shared hospital escape cast: the engine loads these over the matching rose_escape__g0-g7 cells of hospital_escape_cast (other actors and lookups unchanged).",
+   "extra_meta": {
+    "overlay_of": "hospital_escape_cast",
+    "actor": "rose_escape",
+    "status": "integrated 2026-12-17"
+   }
+  }
+ ]
+}

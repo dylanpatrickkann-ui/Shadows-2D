@@ -21,7 +21,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
-| xeras_base | uniform / authority idle | superseded | — / — | 2 |
+| xeras_base | uniform / authority idle | superseded | — / superseded 2026-12-17 by the approved HD art (xeras_illustrated_v1); its legacy outputs are no longer loaded | 2 |
 | xeras_illustrated_v1 | uniform as approved / idle 6, walk 8, talk 6, orders 8, terminal 6 + 8 directional reference views + console prop; 4 por | integrated | verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews / level5_the_study group_testing: replaces the cast actor xeras (same actor ids, dialogue, story flags and positions); player-facing label unchanged | 5 |
 
 

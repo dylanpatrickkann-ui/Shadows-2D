@@ -7,7 +7,11 @@
  "role": "playable",
  "sheet": {
   "kind": "hero",
-  "atlas": "rose"
+  "atlas": "rose",
+  "merge": [
+   "rose_actions",
+   "rose_interlude"
+  ]
  },
  "anchors": {
   "feet": [
@@ -47,10 +51,19 @@
  },
  "art": {
   "status": "integrated",
-  "request": "art/requests/rose_sheet.json",
+  "request": "art/requests/rose_hd.json",
   "atlas_meta": [
-   "rose"
+   "rose",
+   "rose_actions",
+   "rose_interlude"
   ],
   "lifecycle": "design/rules/character-art-lifecycle.md"
+ },
+ "legacy": {
+  "lazy_sheet": "rose"
+ },
+ "dimensions": {
+  "height": 67,
+  "_notes": "character-art-lifecycle.md §3: Rose ~67 engine px (HD, density 4, 2026-12-17)."
  }
 }

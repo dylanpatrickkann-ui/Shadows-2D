@@ -396,18 +396,19 @@
    "portraits": {"set": "rose", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "bloodied", "concerned", "field_gear", "flirtatious", "injured", "neutral", "profile_left", "profile_right", "resolute", "sad", "serious", "smirk", "surprised", "tired", "wet_rain", "with_cap"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": "gesture", "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": "talk", "use_item": "tool"},
    "missing_anchors": [],
-   "pending_art": ["art status 'approved_source'"],
+   "pending_art": [],
    "levels": ["hospital_awakening"],
-   "art": {"status": "approved_source", "atlas_meta": ["hospital_escape_cast.rose_escape"], "lifecycle": "design/rules/character-art-lifecycle.md"}
+   "art": {"status": "integrated", "atlas_meta": ["hospital_escape_cast.rose_escape", "hospital_escape_cast_rose_hd"], "lifecycle": "design/rules/character-art-lifecycle.md", "request": "art/requests/rose_hd.json"}
   },
   "rose_field": {
    "character": "rose",
    "name": "Rose — field outfit (default)",
    "role": "playable",
    "default": true,
-   "sheet": {"kind": "hero", "atlas": "rose", "present": true, "logical_cell": [112.0, 112.0], "res": 1},
+   "sheet": {"kind": "hero", "atlas": "rose", "merge": ["rose_actions", "rose_interlude"], "present": true, "logical_cell": [112.0, 112.0], "res": 4},
    "animations": {
     "alert": "own",
+    "command": "own",
     "crouch_idle": "own",
     "crouch_walk": "own",
     "examine": "own",
@@ -447,14 +448,14 @@
    "missing_anchors": [],
    "pending_art": [],
    "levels": ["level6_infiltration", "interlude_01_blue_rose"],
-   "art": {"status": "integrated", "request": "art/requests/rose_sheet.json", "atlas_meta": ["rose"], "lifecycle": "design/rules/character-art-lifecycle.md"}
+   "art": {"status": "integrated", "request": "art/requests/rose_hd.json", "atlas_meta": ["rose", "rose_actions", "rose_interlude"], "lifecycle": "design/rules/character-art-lifecycle.md"}
   },
   "rose_hospital": {
    "character": "rose",
    "name": "Rose — hospital staff disguise",
    "role": "playable",
    "default": false,
-   "sheet": {"kind": "hero", "atlas": "rose_hospital", "present": true, "logical_cell": [112.0, 112.0], "res": 1},
+   "sheet": {"kind": "hero", "atlas": "rose_hospital", "present": true, "logical_cell": [112.0, 112.0], "res": 4},
    "animations": {"crouch_idle": "own", "crouch_walk": "own", "idle": "own", "jump": "own", "land": "own", "listen": "own", "lockpick_loop": "own", "lockpick_ready": "own", "lockpick_recover": "own", "photograph": "own", "read_manifest": "own", "restore_manifest": "own", "retrieve": "own", "run": "own", "staff_pass": "own", "take_vial": "own", "walk": "own"},
    "required": {"engine": ["idle", "walk", "run", "jump", "land", "talk", "hurt"], "content": []},
    "missing_required": ["hurt", "talk"],
@@ -464,7 +465,7 @@
    "missing_anchors": [],
    "pending_art": [],
    "levels": ["level6_infiltration"],
-   "art": {"status": "integrated", "request": "art/requests/rose_hospital_sheet.json", "atlas_meta": ["rose_hospital"], "lifecycle": "design/rules/character-art-lifecycle.md"}
+   "art": {"status": "integrated", "request": "art/requests/rose_hd.json", "atlas_meta": ["rose_hospital"], "lifecycle": "design/rules/character-art-lifecycle.md"}
   }
  },
  "actions": {
@@ -545,8 +546,7 @@
   "missing_required_animation": [{"costume": "rose_hospital", "anim": "hurt", "kind": "engine"}, {"costume": "rose_hospital", "anim": "talk", "kind": "engine"}],
   "pending_art": [
    {"costume": "alex_study_seated", "note": "Level 5 Alex seated/collapse accepted for Alpha (character-art-lifecycle.md §8)."},
-   {"costume": "evan_study", "note": "Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8)."},
-   {"costume": "rose_escape_encounter", "note": "art status 'approved_source'"}
+   {"costume": "evan_study", "note": "Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8)."}
   ],
   "runtime_fallback": [
    {"costume": "rose_hospital", "anim": "hurt", "fallback": "idle"},
@@ -578,29 +578,31 @@
    "evan_attacks": 10.72,
    "evan_diner": 6.25,
    "level5_cast": 18.75,
-   "rose": 7.66,
-   "rose_hospital": 3.83
+   "rose": 62.02,
+   "rose_actions": 24.5,
+   "rose_interlude": 42.88,
+   "rose_hospital": 62.02
   },
   "levels": {
    "emera_drone_bay": {"atlases": ["emera"], "decoded_mb": 2.3},
    "hospital_awakening": {"atlases": ["alex_hospital_illustrated", "evan", "evan_alex_hospital", "evan_attacks", "hospital_escape_cast"], "decoded_mb": 90.97},
-   "interlude_01_blue_rose": {"atlases": ["rose"], "decoded_mb": 7.66},
+   "interlude_01_blue_rose": {"atlases": ["rose", "rose_actions", "rose_interlude"], "decoded_mb": 129.4},
    "level1_errand": {"atlases": ["chuck", "chuck_diner", "evan", "evan_attacks", "evan_diner", "skyrail_pairs"], "decoded_mb": 104.94},
    "level2_breakfast": {"atlases": ["chuck", "chuck_diner", "evan", "evan_attacks", "evan_diner"], "decoded_mb": 101.19},
    "level3_arkham_park": {"atlases": ["evan", "evan_attacks"], "decoded_mb": 53.6},
    "level4_sneaking_out": {"atlases": ["alex", "alex_scenes", "alex_tank_top"], "decoded_mb": 183.74},
    "level5_the_study": {"atlases": ["alex", "alex_scenes", "alex_study_illustrated", "level5_cast", "study_hero_scene_cast"], "decoded_mb": 195.33},
-   "level6_infiltration": {"atlases": ["rose", "rose_hospital"], "decoded_mb": 11.49},
+   "level6_infiltration": {"atlases": ["rose", "rose_actions", "rose_hospital", "rose_interlude"], "decoded_mb": 191.42},
    "opening": {"atlases": ["alex", "alex_scenes"], "decoded_mb": 110.24},
    "prologue_party": {"atlases": ["alex", "alex_scenes", "evan", "evan_attacks"], "decoded_mb": 163.84},
    "test_camera_bedroom": {"atlases": ["alex", "alex_scenes"], "decoded_mb": 110.24},
    "test_skyrail": {"atlases": ["skyrail_pairs"], "decoded_mb": 3.75}
   }
  },
- "summary": {"cinematic_fallback_in_use": 1, "missing_anchor": 1, "missing_portrait": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 20, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
+ "summary": {"cinematic_fallback_in_use": 1, "missing_anchor": 1, "missing_portrait": 1, "missing_required_animation": 2, "pending_art": 2, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 20, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
  "art_needed": [
-  {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "hurt", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
-  {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "talk", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
+  {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "hurt", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hd.json"},
+  {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "talk", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hd.json"},
   {
    "kind": "cinematic_pose",
    "cinematic": "diner_booth_plate",

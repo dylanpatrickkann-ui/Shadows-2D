@@ -41,6 +41,13 @@ Scopes:
 |---|---|---|---|
 | `shared` | Hero and main-character atlases, NPC sheet, portraits, drone, haven_props, the older kits (im 0–11) | At boot, in the background while the menu shows | Never (cached) |
 | `cached` | Hero outfit and scene sheets (`LAZY_SHEETS`) | On the level or appearance rule that asks for them | Never (main characters) |
+
+`LAZY_SHEETS` options (2026-12-17, Rose HD): `hero: <character>` requests the sheet when that character is in the level's
+party (`begin`), `outfit_room: <hero_outfit>` only when a room of the level wears that outfit, `merge: <sheet>` adds the
+frames to that hero sheet, and `gate: true` makes the loading screen wait for it (`AM.gate`, like a room's needs), so a
+hero never shows a placeholder or another outfit's frame while a lazy sheet decodes. `pinAll` cuts gated sheets too.
+Rose's four HD sheets are gated lazy sheets: they cost nothing in levels without Rose (their decoded frames, about 190 MB
+with the hospital disguise, would otherwise sit in the shared set).
 | `level` | Cast sheets (`LAZY_CASTS`), the new kits (im 12+: Haven street, Skyrail, Steamworks), painted plates and composites | When a room needs them, or for the whole level through a cast's `lazy_levels` | On a level change, or least-recently-used when decoded memory passes `AM.budget` (256 MB) |
 
 **Room needs.** On `enter(k)` the manager walks the room's own data and collects:

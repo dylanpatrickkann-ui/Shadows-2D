@@ -159,7 +159,7 @@ const CELL=META.alex.cell/(META.alex.res||1),AX=META.alex.ax/(META.alex.res||1),
 // (frame ids, characters, painted images, cinematics that play there); rooms reachable within two steps are prefetched.
 const ASSET_BASE=(()=>{let b=null;try{b=new URLSearchParams(location.search).get('assets')}catch(e){}return b??window.S2D_ASSET_BASE??/*@asset_base*/'../../'})();
 const ASSET_INFO={};   // injected by tools/build_prototype.py: path -> [bytes, width, height]
-const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set(),want:new Set(),needCache:new Map(),
+const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set(),want:new Set(),gate:new Set(),needCache:new Map(),
   pinned:false,budget:256e6,missing:new Map(),late:new Set(),level:null,room:null,blockT:0,
   stats:{requested:0,fetched:0,bytes:0,released:0,peakDecoded:0,errors:0},
   RANK:{shared:0,cached:1,level:2},
@@ -205,8 +205,8 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     this.need.add(e.k);this.request(e)},
   ready(keys){for(const k of keys){const e=this.E.get(k);if(e&&e.state!=='ready'&&e.state!=='error')return false}return true},
   sharedReady(){for(const e of this.E.values())if(e.scope==='shared'&&e.state!=='ready'&&e.state!=='error')return false;return true},
-  blocking(){return !this.sharedReady()||!this.ready(this.need)},
-  progress(){let a=0,b=0;for(const e of this.E.values()){if(!(e.scope==='shared'||this.need.has(e.k)))continue;const s=e.bytes||1;b+=s;if(e.state==='ready'||e.state==='error')a+=s}return b?a/b:1},
+  blocking(){return !this.sharedReady()||!this.ready(this.need)||!this.ready(this.gate)},
+  progress(){let a=0,b=0;for(const e of this.E.values()){if(!(e.scope==='shared'||this.need.has(e.k)||this.gate.has(e.k)))continue;const s=e.bytes||1;b+=s;if(e.state==='ready'||e.state==='error')a+=s}return b?a/b:1},
   // What a room draws: walk its data for kit frame ids, cast characters, painted images, room ids (prefetch) and cinematics.
   roomNeeds(k){const ck=LEVEL+'|'+k;if(this.needCache.has(ck))return this.needCache.get(ck);
     const keys=new Set(),rooms=new Set(),seen=new Set(),R=ROOMS[k];
@@ -239,7 +239,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     const c=[...this.E.values()].filter(e=>e.scope==='level'&&e.state==='ready'&&!keep(e.k)).sort((a,b)=>a.last-b.last);
     for(const e of c){if(d<=this.budget)break;d-=e.dec;this.release(e)}},
   // Tools and the regression harness: load every asset and never release (deterministic, synchronous room entry).
-  pinAll(){this.pinned=true;for(const c in LAZY_CASTS)ensureCast(c);
+  pinAll(){this.pinned=true;for(const c in LAZY_CASTS)ensureCast(c);for(const k in LAZY_SHEETS)if(LAZY_SHEETS[k].gate)ensureSheet(k);
     for(const k in LAZY_SHEETS){const e=this.entry(LAZY_SHEETS[k].src,'cached');if(e.state==='idle'&&!e.slicers.length){e.kind='prefetch';this.request(e)}}
     for(const e of this.E.values())if(e.state==='idle')this.request(e);
     return Promise.all([...this.E.values()].map(e=>this.done(e))).then(()=>this.summary())},
@@ -269,18 +269,23 @@ function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&
 // paying for a square cell. ax is the cell centre, so mirrored frames stay on their anchor.
 // Shared atlases keep their original cast. Illustrated replacement cells use the same
 // logical anchors and are loaded separately so the other cast can keep its own density.
-function loadSharedAtlas(m,base,illustrated){
-  if(!m.illustrated)return loadAtlas(m,base);
-  const frames=loadAtlas(m,base,{},new Set(m.illustrated.names));
-  return loadAtlas(m.illustrated,illustrated,frames);
+// Per-actor HD overlays (art/atlases/prototype atlas_meta entries with "overlay_of": the shared cast; e.g. Rose's escape
+// gestures, tools/build_rose_hd.py): [meta, '@asset:…'] pairs whose cells replace the same names of the shared cast.
+function loadSharedAtlas(m,base,illustrated,overlays=[]){
+  overlays=overlays.filter(o=>o[0]);
+  if(!m.illustrated&&!overlays.length)return loadAtlas(m,base);
+  const skip=new Set([...(m.illustrated?m.illustrated.names:[]),...overlays.flatMap(o=>o[0].names)]);
+  const frames=loadAtlas(m,base,{},skip);
+  if(m.illustrated)loadAtlas(m.illustrated,illustrated,frames);
+  for(const [om,src] of overlays)loadAtlas(om,src,frames);
+  return frames;
 }
 // Evan at twice the resolution (comparison, render-scale.md): ?evan_2x=1|0 or localStorage s2d_evan_2x=1.
 const EVAN_2X=(()=>{let v=null;try{v=new URLSearchParams(location.search).get('evan_2x')}catch(e){}if(v==null&&window.S2D_EVAN_2X!=null)v=window.S2D_EVAN_2X;if(v==null)try{v=localStorage.getItem('s2d_evan_2x')}catch(e){}return !!META.evan_2x&&(v==='1'||v===1||v===true)})();
 const SPR={evan:EVAN_2X?loadAtlas(META.evan_2x,'@asset:art/atlases/prototype/evan_2x_atlas.png'):loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
-// Rose (playable from Level 6; tools/cut_character_sheet.py art/requests/rose_sheet.json): same cell/anchor as the heroes,
-// standard hero frame names (idle0-6, walk0-7, run0-7, jump0-3, land0-1, talk0-5, hurt0-1, interact) plus named scene anims.
-if(META.rose_hospital)SPR.rose_hospital=loadAtlas(META.rose_hospital,'@asset:art/atlases/prototype/rose_hospital_atlas.png');
-if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atlas.png');
+// Rose (playable in the Blue Rose interlude and Level 6): HD sheets since 2026-12-17 (tools/build_rose_hd.py,
+// art/requests/rose_hd.json; density 4, same 112 logical cell and feet 56,108 as the heroes, every legacy key kept).
+// They are LAZY_SHEETS below (gated: a level with Rose in its party waits for them; nothing is decoded in other levels).
 // Emera (playable in the mining-drone bay; art/requests/emera_sheet.json) and the hospital escape's paired hero sprite
 // (Evan supporting Alex, art/requests/evan_alex_hospital_sheet.json; a room's "hero_sprite" selects it)
 if(META.emera)SPR.emera=loadAtlas(META.emera,'@asset:art/atlases/prototype/emera_atlas.png');
@@ -291,6 +296,13 @@ if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:
 // cast's hospital and study Alex load when a level that uses them starts (into: hero sheets SPR / NPC sheets NSH; merge:
 // frames join an existing sheet; replaces: the cast actor whose META/NSH entries switch over together once requested).
 const LAZY_SHEETS={
+  // Rose: pilot sheet + lockpick/investigation and interlude frames merged into it; hospital disguise (rooms with
+  // hero_outfit rose_hospital). "hero": loaded when that character is in the level's party; "outfit_room": loaded when a
+  // room of the level wears it; "gate": the loading screen waits for it, so no frame ever shows another outfit.
+  rose:{meta:'rose',src:'@asset:art/atlases/prototype/rose_atlas.webp',into:'SPR',hero:'rose',gate:true},
+  rose_actions:{meta:'rose_actions',src:'@asset:art/atlases/prototype/rose_actions_atlas.webp',into:'SPR',merge:'rose',hero:'rose',gate:true},
+  rose_interlude:{meta:'rose_interlude',src:'@asset:art/atlases/prototype/rose_interlude_atlas.webp',into:'SPR',merge:'rose',hero:'rose',gate:true},
+  rose_hospital:{meta:'rose_hospital',src:'@asset:art/atlases/prototype/rose_hospital_atlas.webp',into:'SPR',hero:'rose',outfit_room:'rose_hospital',gate:true},
   alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
   alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
   alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
@@ -298,8 +310,8 @@ const LAZY_SHEETS={
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
   sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
-function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
-  if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
+function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;if(L.gate)AM.gate.add(AM.key(L.src));
+  if(L.into==='SPR'){if(L.merge){if(LAZY_SHEETS[L.merge])ensureSheet(L.merge);loadAtlas(m,L.src,SPR[L.merge]||(SPR[L.merge]={}),null,'cached')}else SPR[k]=loadAtlas(m,L.src,SPR[k]||{},null,'cached');return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
@@ -325,7 +337,7 @@ if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
-if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
+if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png',[[META.hospital_escape_cast_rose_hd,'@asset:art/atlases/prototype/hospital_escape_cast_rose_hd.webp']]);for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // Cast atlases cut by tools/build_board_atlas.py (2026-12-04 handoffs). Each actor gets its NSH/META entry at boot (rooms are
 // built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
 // a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
@@ -4107,6 +4119,8 @@ function reset(carry){if(typeof CX!=='undefined'&&CX)cxCancel('reset');   // a l
   for(const k in LAZY_SHEETS)if((LAZY_SHEETS[k].levels||[]).includes(LEVEL))ensureSheet(k);AM.enterLevel(LEVEL);castsFor(LEVEL);
   if(LEVEL==='bossarena'&&arenaConfig.boss==='guardian'&&CASTSET.guardian_hd){CASTSET.guardian_hd.__level=true;ensureCast('guardian_hd')}
   S.party=(LV.party||[HERO]).filter(id=>CHARS[id]);if(!S.party.includes(HERO))S.party.unshift(HERO);
+  {const outfits=new Set(Object.values(ROOMS).map(r=>r.heroOutfit).filter(Boolean));   // hero sheets of the party and the outfits its rooms wear (gated)
+   for(const k in LAZY_SHEETS){const L=LAZY_SHEETS[k];if(L.hero&&S.party.includes(L.hero)&&(!L.outfit_room||outfits.has(L.outfit_room)))ensureSheet(k)}}
   S.chars=carry&&carry.chars?JSON.parse(JSON.stringify(carry.chars)):{};for(const id of S.party)if(!S.chars[id])S.chars[id]=newChar(id);
   if(LEVEL==='bossarena'){S.debug={arena:true};const ch=S.chars[HERO],c=CHARS[HERO];ch.level=Math.min(arenaConfig.level,CAMPAIGN.level_cap);
     if(c.art_requires_flag)S.flags[c.art_requires_flag]=1;
@@ -5567,7 +5581,7 @@ function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.w
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
 function heroSpriteKey(){const ck=cfxHeroSheetKey();if(ck)return ck;return p.sheetKey=heroSpriteKeyLegacy()}   // explicit costume (charfx) first
 function heroSpriteKeyLegacy(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
-  {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
+  {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}if(HERO==='rose'&&room.heroOutfit==='rose_hospital'){ensureSheet('rose_hospital');if(SPR.rose_hospital?.idle0)return 'rose_hospital'}return HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&!room.painting.lighting&&room.lightCfg&&!room.lightCfg.layered&&room.lightCfg;   // layered rooms: per-entity tint (lightfx)
   if(!lighting)return;
@@ -6001,7 +6015,7 @@ function portraitFor(d){if(!d||(S.cine&&!S.cine.portraits)||!PORT.chars)return n
   return set.neutral&&!set.neutral.explicit?set.neutral:null}
 function dlgUiScale(){const w=cv.clientWidth||W;return Math.max(1,Math.min(1.75,640/w))}
 function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=PORTIM.complete&&PORTIM.naturalWidth?portraitFor(d):null;
-  const R=x=>Math.round(x*u),narrow=u>1.2,ps=narrow?.78:1,pw=pt?Math.round(PORT.cell[0]*ps):0,ph=pt?Math.round(PORT.cell[1]*ps):0;
+  const R=x=>Math.round(x*u),narrow=u>1.2,ps=narrow?.78:1,pr=PORT.res||1,pw=pt?Math.round(PORT.cell[0]/pr*ps):0,ph=pt?Math.round(PORT.cell[1]/pr*ps):0;   // PORT.cell = atlas px, res = atlas px per logical px
   const bx=narrow?14:40,bw=W-bx*2,pad=narrow?14:24,tx=bx+pad+(pt?pw+(narrow?12:18):0),tw=bx+bw-pad-tx-(narrow?0:16);
   const fBody=(d.who?'':'italic ')+R(20)+'px Barlow, sans-serif',fCh=on=>(on?'600 ':'')+R(18)+'px Barlow, sans-serif';
   ctx.font=fBody;const lines=wrap(d.s,tw);const rowH=R(30),lineH=R(26),nameH=d.who?R(28):0;
@@ -6011,7 +6025,7 @@ function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=
   const bh=Math.max(Math.round((124+nCh*30)*(u>1?u:1)),need,pt?ph+28:0),by=H-(narrow?10:26)-bh;
   ctx.fillStyle='rgba(16,11,22,.94)';ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle='#b89560';ctx.lineWidth=2;ctx.strokeRect(bx+1,by+1,bw-2,bh-2);ctx.lineWidth=1;
   if(pt){const px=bx+(narrow?10:14),py=by+14,c=PORT.cell,i=pt.i;ctx.fillStyle='#07050a';ctx.fillRect(px-2,py-2,pw+4,ph+4);
-    ctx.save();ctx.imageSmoothingEnabled=ps!==1;ctx.imageSmoothingQuality='high';ctx.drawImage(PORTIM,(i%PORT.cols)*c[0],Math.floor(i/PORT.cols)*c[1],c[0],c[1],px,py,pw,ph);ctx.restore();
+    ctx.save();ctx.imageSmoothingEnabled=ps!==1||pr!==1;ctx.imageSmoothingQuality='high';ctx.drawImage(PORTIM,(i%PORT.cols)*c[0],Math.floor(i/PORT.cols)*c[1],c[0],c[1],px,py,pw,ph);ctx.restore();
     ctx.strokeStyle='#b89560';ctx.strokeRect(px-1.5,py-1.5,pw+3,ph+3)}
   ctx.textAlign='left';let y=by+R(32);if(d.who){ctx.fillStyle='#d0703c';ctx.font='700 '+R(20)+'px Oswald, sans-serif';ctx.fillText(d.who,tx,y);y+=nameH}
   ctx.fillStyle=d.who?'#efe6dc':'#cbbfcf';ctx.font=fBody;for(const l of lines){ctx.fillText(l,tx,y);y+=lineH}

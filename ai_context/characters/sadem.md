@@ -21,7 +21,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
-| sadem_base | lab coat / idle, talk, examine/lean, sleep | superseded | — / — | 2 |
+| sadem_base | lab coat / idle, talk, examine/lean, sleep | superseded | — / superseded 2026-12-17 by the approved HD art (sadem_illustrated_v1); its legacy outputs are no longer loaded | 2 |
 | sadem_illustrated_v1 | white lab coat, white shirt, red tie, black trousers, glasses / idle 6, walk 8, talk 6, glasses 6, clipboard 6, examine  | integrated | verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews / level5_the_study group_testing: replaces the cast actor sadem (same actor ids, dialogue, story flags and positions); player-facing label unchanged | 2 |
 
 

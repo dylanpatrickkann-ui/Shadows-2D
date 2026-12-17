@@ -177,6 +177,13 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
   },
+  "hospital_escape_cast_rose_hd": {
+   "approval": {"approval": "integrated", "records": ["rose_hd_escape"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
   "level5_cast": {
    "approval": {
     "approval": "mixed",
@@ -232,18 +239,32 @@
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
   },
   "rose": {
-   "approval": {"approval": "design_approved", "records": ["rose_base_hatless", "rose_stealth", "rose_lockpick", "rose_interlude", "rose_investigation"], "statuses": ["design_approved"], "evidence": "art/character_art_registry.json"},
-   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "handoff_pending"},
+   "approval": {"approval": "integrated", "records": ["rose_hd_pilot"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "rose_actions": {
+   "approval": {"approval": "integrated", "records": ["rose_hd_actions"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
   },
   "rose_hospital": {
-   "approval": {"approval": "integrated", "records": ["rose_hospital"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
-   "resolution": {"tier": "legacy_1x", "density": 1, "upgrade": "handoff_pending"},
+   "approval": {"approval": "integrated", "records": ["rose_hd_hospital"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "rose_interlude": {
+   "approval": {"approval": "integrated", "records": ["rose_hd_interlude"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
   },
   "sadem_illustrated": {
    "approval": {"approval": "integrated", "records": ["sadem_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
@@ -321,7 +342,7 @@
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/alex_hospital_atlas.png"
   },
-  {"id": "alex_illustrated_haven_v1", "character": "alex", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/alex/atlas.png"},
+  {"id": "alex_illustrated_haven_v1", "character": "alex", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": "superseded 2026-12-17 by the approved HD art (alex_illustrated_v2_hoodie); its legacy outputs are no longer loaded", "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/alex/atlas.png"},
   {
    "id": "alex_illustrated_v2_hoodie",
    "character": "alex",
@@ -429,9 +450,9 @@
    "id": "rose_base_hatless",
    "character": "rose",
    "outfit": "hatless base (red coat, gold trim)",
-   "status": "design_approved",
+   "status": "superseded",
    "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded (hurt0/hurt1 cells kept in rose_hd_pilot)",
    "visual_debt": 4,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
@@ -439,20 +460,26 @@
    "id": "rose_escape",
    "character": "rose",
    "outfit": "hospital staff disguise (lab coat) - escape gestures",
-   "status": "integrated",
+   "status": "superseded",
    "frame_status": "Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending.",
-   "runtime_status": "hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged.",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_escape); its legacy outputs are no longer loaded",
    "visual_debt": 0,
    "atlas": null
   },
-  {"id": "rose_hospital", "character": "rose", "outfit": "hospital staff disguise", "status": "integrated", "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.", "runtime_status": "Rose only, from Level 6 hospital reception through the stair landing.", "visual_debt": 4, "atlas": "art/atlases/prototype/rose_hospital_atlas.png"},
+  {"id": "rose_hd_actions", "character": "rose", "outfit": "pilot: final casual coat (no shoulder tassels), relaxed hair", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/rose_actions_atlas.webp"},
+  {"id": "rose_hd_escape", "character": "rose", "outfit": "hospital staff disguise - escape gestures", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/hospital_escape_cast_rose_hd.webp"},
+  {"id": "rose_hd_hospital", "character": "rose", "outfit": "hospital staff disguise (lab coat)", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/rose_hospital_atlas.webp"},
+  {"id": "rose_hd_interlude", "character": "rose", "outfit": "pilot (Blue Rose deck)", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/rose_interlude_atlas.webp"},
+  {"id": "rose_hd_pilot", "character": "rose", "outfit": "pilot: final casual coat (no shoulder tassels), relaxed hair", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/rose_atlas.webp"},
+  {"id": "rose_hd_portraits", "character": "rose", "outfit": "hatless default + alternates", "status": "integrated", "frame_status": "Extraction, scale, anchors and runtime engineering-reviewed 2026-12-17; author frame review pending", "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/portraits_atlas.png (res 2)"},
+  {"id": "rose_hospital", "character": "rose", "outfit": "hospital staff disguise", "status": "superseded", "frame_status": "Extraction and runtime reviewed for Alpha. Author frame review pending.", "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_hospital); its legacy outputs are no longer loaded", "visual_debt": 4, "atlas": "art/atlases/prototype/rose_hospital_atlas.png"},
   {
    "id": "rose_interlude",
    "character": "rose",
    "outfit": "hatless base (red coat, gold trim)",
-   "status": "design_approved",
+   "status": "superseded",
    "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_interlude); its legacy outputs are no longer loaded",
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
@@ -460,9 +487,9 @@
    "id": "rose_investigation",
    "character": "rose",
    "outfit": "hatless base (red coat, gold trim)",
-   "status": "design_approved",
+   "status": "superseded",
    "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
    "visual_debt": 1,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
@@ -470,24 +497,24 @@
    "id": "rose_lockpick",
    "character": "rose",
    "outfit": "hatless base (red coat, gold trim)",
-   "status": "design_approved",
+   "status": "superseded",
    "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
-  {"id": "rose_portraits", "character": "rose", "outfit": "hatless base", "status": "design_approved", "frame_status": "cropped 2026-11-29; author review pending", "runtime_status": "library only (the prototype has no portrait UI)", "visual_debt": 0, "atlas": null},
+  {"id": "rose_portraits", "character": "rose", "outfit": "hatless base", "status": "superseded", "frame_status": "cropped 2026-11-29; author review pending", "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_portraits); its legacy outputs are no longer loaded", "visual_debt": 0, "atlas": null},
   {
    "id": "rose_stealth",
    "character": "rose",
    "outfit": "hatless base (red coat, gold trim)",
-   "status": "design_approved",
+   "status": "superseded",
    "frame_status": "engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending",
-   "runtime_status": "integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it",
+   "runtime_status": "superseded 2026-12-17 by the approved HD art (rose_hd_pilot); its legacy outputs are no longer loaded",
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
-  {"id": "sadem_base", "character": "sadem", "outfit": "lab coat", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "sadem_base", "character": "sadem", "outfit": "lab coat", "status": "superseded", "frame_status": null, "runtime_status": "superseded 2026-12-17 by the approved HD art (sadem_illustrated_v1); its legacy outputs are no longer loaded", "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
   {
    "id": "sadem_illustrated_v1",
    "character": "sadem",
@@ -499,7 +526,7 @@
    "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
   },
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
-  {"id": "xeras_base", "character": "xeras", "outfit": "uniform", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "xeras_base", "character": "xeras", "outfit": "uniform", "status": "superseded", "frame_status": null, "runtime_status": "superseded 2026-12-17 by the approved HD art (xeras_illustrated_v1); its legacy outputs are no longer loaded", "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
   {
    "id": "xeras_illustrated_v1",
    "character": "xeras",
