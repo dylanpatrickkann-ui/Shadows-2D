@@ -2843,7 +2843,7 @@ function scriptStep(Q,R,k,v,st){
     else if(k==='wait'){if(Q.t<v)return false}
     else if(k==='walk_to'){const dx=jx(v.x)-p.x,dz=v.y!=null?jz(v.y)-p.z:0,d=Math.hypot(dx,dz);if(d>3&&Q.t<(v.max||4)){Q.ax=dx/d;Q.az=dz/d;return false}Q.ax=Q.az=0;p.vx=p.vz=0;if(v.face)p.face=v.face==='left'?-1:1}
     else if(k==='move_to'){if(!Q.started){Q.started=true;Q.from={x:p.x,z:p.z,y:p.y};if(v.pose)p.pose={n:v.pose,t:0,hold:1}}
-      const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1;
+      const u=Math.min(1,Q.t/(v.t||.5)),f=Q.from,ty=v.h!=null?v.h*K:f.y,e=v.ease==='fall'?u*u:v.ease==='out'?1-(1-u)*(1-u):u;p.kin=u<1||v.hold===true;
       p.x=f.x+((v.x!=null?jx(v.x):f.x)-f.x)*u;p.z=f.z+((v.y!=null?jz(v.y):f.z)-f.z)*u;p.y=f.y+(ty-f.y)*e+(v.arc?Math.sin(u*Math.PI)*v.arc*K:0);
       p.vx=p.vz=p.vy=0;p.on=true;if(v.face)p.face=v.face==='left'?-1:1;if(u<1)return false}
     else if(k==='pose'){p.pose=v==null?null:{n:v.name||v,t:0,hold:1,once:!!v.once,live:!!v.live}}   // {pose:null}: back to the gameplay pose   // once: stop on the last frame; live: keeps animating during dialogue
@@ -3597,7 +3597,7 @@ let camX=0,camY=0,camRoom=null,camDbg=false,camMouse=null,V={zoom:1,vx:0,vy:0,vw
 const RW=()=>room.w||W;
 function roomCam(r){const c=r.camera;if(!c||typeof c!=='object')return null; // legacy "follow"/"fixed" strings: unchanged behaviour
   const z=+c.zoom,b=c.bounds||{x:0,y:0,w:r.size.w,h:r.size.h};
-  return {zoom:z>0&&isFinite(z)?z:1,mode:c.mode==='follow'?'follow':'fixed',fill:c.outside_fill||'#0b0910',
+  return {zoom:z>0&&isFinite(z)?z:1,mode:c.mode==='follow'?'follow':'fixed',followHeight:c.follow_height===true,fill:c.outside_fill||'#0b0910',
     center:c.center?{x:jx(c.center.x),y:FT+jz(c.center.y)}:null,
     b:{x0:jx(b.x),x1:jx(b.x+b.w),y0:FT+jz(b.y),y1:FT+jz(b.y+b.h)}}}
 function camViewport(){const cw=LW(),ch=LH();if(!room||!room.camCfg)return{vx:0,vy:0,vw:cw,vh:ch};
@@ -3608,7 +3608,7 @@ function camTarget(){if(camShot&&camShot.room===rk)return camShot.x;const C=room
   const seat=activeHeroSeat(),vp=camViewport(),span=vp.vw/C.zoom,want=C.mode==='fixed'?(C.center?C.center.x:(C.b.x0+C.b.x1)/2)-span/2:(seat?seat.prop.cx:p.x)-span/2;
   return camAxis(C.b.x0,C.b.x1,span,want)}
 function camTargetY(){if(camShot&&camShot.room===rk)return camShot.y;const C=room.camCfg;if(!C)return 0;
-  const seat=activeHeroSeat(),vp=camViewport(),span=vp.vh/C.zoom,want=C.mode==='fixed'?(C.center?C.center.y:(C.b.y0+C.b.y1)/2)-span/2:sy(seat?seat.depth:p.z,0)-CAM_FOLLOW_BODY-span/2;
+  const seat=activeHeroSeat(),vp=camViewport(),span=vp.vh/C.zoom,want=C.mode==='fixed'?(C.center?C.center.y:(C.b.y0+C.b.y1)/2)-span/2:sy(seat?seat.depth:p.z,C.followHeight&&!seat?p.y:0)-CAM_FOLLOW_BODY-span/2;
   return camAxis(C.b.y0,C.b.y1,span,want)}
 function snapCam(){camX=camTarget();camY=camTargetY();camRoom=rk}
 function camFrame(){if(camRoom!==rk)snapCam(); // room changed since last frame: never draw the old framing
