@@ -1,6 +1,6 @@
 # Bestiary Moveset and Sprite Production Bible
-Revision 0.15 — 2026-12-17 — DRAFT for author review.
-Scope: all 180 approved catalog entries eventually; this revision completes individual review of Family 01 (11 entries) and begins Family 02 (3 of 11 entries approved). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
+Revision 0.16 — 2026-12-17 — DRAFT for author review.
+Scope: all 180 approved catalog entries eventually; this revision completes individual review of Family 01 (11 entries) and begins Family 02 (4 of 11 entries approved). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
 
 Sources: [catalog](enemy_catalog.json), [behavior review](BEHAVIOR_REVIEW_2026-12-08.md), [art packages](art_packages.csv), [boss addendum](BOSS_ADDENDUM.md), [art pipeline](../../art/README.md), [live generated animation registry](../../ai_context/registry/animations.json). If these disagree, use author-approved behavior and current runtime registry; flag differences rather than overwrite.
 
@@ -55,7 +55,7 @@ No universal frame counts are locked by this table. Scope and minimum visual set
 5. Swarm: reuse, no art request. Military mechanical soldier is a separate Book Two addendum; excluded from these 11.
 
 ## Coverage roadmap
-01 civilian/domestic security — interaction-first individual review complete (11/180; swarm inherits drone art and behavior; stunned frames remain for Guardian). 02 Haven human combatants — Street Brawler, Blade Fighter and Enforcer approved (3/11); 03 manufactured warlocks; 04 military terror constructs; 05 Imperial irregulars; 06 infantry/knights; 07 mages/Church; 08–10 undead/spectral/necromancers; 11–13 demons/spirits/witches; 14–19 natural and magickal fauna; 20–25 Beyond manifestations/horrors/wolves/altered humans/hazards. Named bosses are separate encounter-specific moveset sheets, not additional roster entries. Subsequent passes must preserve approved Book Two restrictions, canid affinity, pending Emissary/Flayed Hound design and wolf Sanity decisions. No production art or engine changes in this draft.
+01 civilian/domestic security — interaction-first individual review complete (11/180; swarm inherits drone art and behavior; stunned frames remain for Guardian). 02 Haven human combatants — Street Brawler, Blade Fighter, Enforcer and Gunman approved (4/11); 03 manufactured warlocks; 04 military terror constructs; 05 Imperial irregulars; 06 infantry/knights; 07 mages/Church; 08–10 undead/spectral/necromancers; 11–13 demons/spirits/witches; 14–19 natural and magickal fauna; 20–25 Beyond manifestations/horrors/wolves/altered humans/hazards. Named bosses are separate encounter-specific moveset sheets, not additional roster entries. Subsequent passes must preserve approved Book Two restrictions, canid affinity, pending Emissary/Flayed Hound design and wolf Sanity decisions. No production art or engine changes in this draft.
 
 ### Individual review decisions (2026-12-17)
 - Inspection drone: author explicitly approved the existing creature as perfect; no changes or additional assets. Swarm inherits the same complete art set; no unique sprite work.
@@ -90,3 +90,6 @@ Large muscular gang bruiser, slower than Brawler, high stagger resistance and lo
 
 ### Cross-region reuse — author direction 2026-12-17
 Haven street combatants are a basis for Imperial street toughs. Reuse Brawler, Blade Fighter and Enforcer moves, AI patterns, animation timing and pose references for appropriate Imperial street enemies. Retain existing catalog IDs and region-specific clothing, weapons and visual identity. Baked sprites cannot be reskinned automatically; generate regional variants only when necessary. Do not create extra catalog species just for outfit differences.
+
+### Gunman — approved 2026-12-17
+Pistol-armed street criminal, fragile ranged support behind melee allies. Moves: Aimed Shot (5 frames, raise/aim/fire), Rapid Fire (reuse firing frames, several less accurate shots), Reload (4, vulnerability window), Retreat (reuse run). Additional art: idle (3), walk (4), run (4), aim hold (1), hurt (3), knockdown (3), get up (3), defeat (3). Total 33 frames before reuse. Separate muzzle flash, projectile, impact and smoke VFX. No dedicated melee, block or magick. No numeric balance or new placement authorized.
