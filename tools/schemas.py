@@ -140,6 +140,7 @@ ROOM_CAMERA = {**obj(["mode", "zoom"], {
     "mode": {"enum": ["fixed", "follow"]},
     "zoom": {"type": "number", "exclusiveMinimum": 0, "maximum": 8},
     "center": obj(["x", "y"], {"x": NUM, "y": NUM}, extra=False),
+    "follow_height": {"type": "boolean"},
     "bounds": RECT,
     "outside_fill": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
     "notes": {"type": "string"}}, extra=False), "patternProperties": {"^_": {}}}
