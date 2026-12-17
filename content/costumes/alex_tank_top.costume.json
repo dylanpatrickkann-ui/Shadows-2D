@@ -2,11 +2,14 @@
  "format": "shadows2d.costume/1",
  "id": "alex_tank_top",
  "character": "alex",
- "name": "Alex — tank top (bedroom, Level 4)",
+ "name": "Alex — tank top",
  "role": "playable",
  "sheet": {
   "kind": "hero",
-  "atlas": "alex_tank_top"
+  "atlas": "alex_tank_top",
+  "merge": [
+   "alex_tank_top_contextual"
+  ]
  },
  "legacy": {
   "outfit": "tank_top",
@@ -30,7 +33,8 @@
   "running",
   "airborne",
   "skating",
-  "kneeling"
+  "kneeling",
+  "seated"
  ],
  "fallback": {
   "missing_animation": "idle"
@@ -53,7 +57,9 @@
   "kneel": "kneel",
   "cast": "cast",
   "use_item": "interact",
-  "recoil": "hurt"
+  "recoil": "hurt",
+  "sit": "sit",
+  "drink": "drink"
  },
  "action_fx": {
   "cast": "shadow_manifestation"
@@ -62,15 +68,38 @@
   "levels": [
    "level4_sneaking_out"
   ],
-  "narrative": "Alex's bedroom at night until he pulls on the hoodie (l4_hoodie_collected)."
+  "narrative": "Alex's bedroom at night until he pulls on the hoodie (l4_hoodie_collected). The outfit set is reusable (Book Two); it does not depend on the bedroom.",
+  "reusable": {
+   "_notes": "2026-12-17 contextual set (atlas alex_tank_top_contextual, merged into this sheet when an action needs it). Semantic poses, no story beats.",
+   "animations": [
+    "sit",
+    "seated_look_down",
+    "seated_talk",
+    "seated_think",
+    "seated_face_hands",
+    "seated_recover",
+    "drink",
+    "beer_hold",
+    "beer_talk",
+    "beer_lower",
+    "floor_interact"
+   ],
+   "notes": [
+    "A (sit, seated_*) and floor_interact are different sitting styles: feet down on a seat vs cross-legged on the floor; not interchangeable frame by frame.",
+    "drink plays bottle at chest -> raise -> drink -> back at chest and holds; beer_talk (free-hand dialogue) and beer_lower are separate poses, not part of the drink loop.",
+    "The bottle is drawn in the frames: do not also place a bottle prop in the hand; restore returns to the empty-handed idle.",
+    "floor_interact has no embedded prop: stage it against a room prop at floor height (the bedroom stereo uses stereo0-5, the same art lifted onto the desk chair seat)."
+   ]
+  }
  },
  "art": {
   "status": "integrated",
   "request": "art/requests/alex_illustrated.json",
   "atlas_meta": [
-   "alex_tank_top"
+   "alex_tank_top",
+   "alex_tank_top_contextual"
   ],
   "lifecycle": "design/rules/character-art-lifecycle.md"
  },
- "_notes": "No inheritance from the hoodie costume: the scene actions (window, ladder, pickup ...) are drawn in the hoodie and would switch his clothes mid-scene."
+ "_notes": "No inheritance from the hoodie costume: the scene actions (window, ladder, pickup ...) are drawn in the hoodie and would switch his clothes mid-scene. 2026-12-17: stereo, bodyspray and dress were redrawn in the tank top (art/source/alex_tank_top_bedroom_2026-12-17); aerosol still shows the old dark tee (unscripted, no replacement)."
 }

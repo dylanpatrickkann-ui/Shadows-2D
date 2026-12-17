@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-17",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -2516,8 +2516,8 @@
     },
     {
       "id": "alex_illustrated_v2_tank_top",
-      "outfit": "tank top (separate approved outfit); bedroom action boards draw a dark short-sleeved tee",
-      "package": "idle, walk, run (neutral expression), jump/land, push/ride/ollie, cast, hurt/kneel, six talk gestures; capacitor inspection, aerosol, Sword bodyspray gag, dressing into the hoodie",
+      "outfit": "tank top (separate approved outfit)",
+      "package": "idle, walk, run (neutral expression), jump/land, push/ride/ollie, cast, hurt/kneel, six talk gestures; capacitor inspection, aerosol, Sword bodyspray gag, dressing into the hoodie; 2026-12-17 tank-top redraws of the capacitor (cross-legged on the desk chair), Sword bodyspray and dressing boards, plus a reusable contextual set: seated dialogue (feet down), beer drink/gesture, cross-legged prop interaction",
       "status": "integrated",
       "candidate_sources": [
         {
@@ -2621,16 +2621,6 @@
           "visible_poses": 6
         },
         {
-          "path": "art/source/alex_illustrated_2026-12-03/alex_inspects_a_broken_capacitor.png",
-          "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9",
-          "original_filename": "Alex Inspects a Broken Capacitor.png",
-          "source_dimensions": [
-            1536,
-            1024
-          ],
-          "visible_poses": 6
-        },
-        {
           "path": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_aerosol_can_sheet.png",
           "sha256": "f1a0fcbf84fa794bc2a7ca41998de34db90b54ebea0d677c5d5f72f1ba11cd72",
           "original_filename": "Alex’s six-frame aerosol can sheet.png",
@@ -2641,24 +2631,59 @@
           "visible_poses": 6
         },
         {
-          "path": "art/source/alex_illustrated_2026-12-03/six_frame_sword_bodyspray_mishap.png",
-          "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53",
-          "original_filename": "Six-frame sword bodyspray mishap.png",
+          "path": "art/source/alex_tank_top_bedroom_2026-12-17/A_seated_dialogue.png",
+          "sha256": "583c2672c8e8e45e4c3f9626ea1d2e4d5e9be71e4584040b420c0905ef173754",
+          "original_filename": "A_seated_dialogue.png",
           "source_dimensions": [
             1536,
             1024
           ],
-          "visible_poses": 6
+          "visible_poses": 6,
+          "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md"
         },
         {
-          "path": "art/source/alex_illustrated_2026-12-03/alex_pulls_on_his_charcoal_hoodie.png",
-          "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b",
-          "original_filename": "Alex pulls on his charcoal hoodie.png",
+          "path": "art/source/alex_tank_top_bedroom_2026-12-17/B_drink_and_gesture.png",
+          "sha256": "b4a208c2714fd3cdd1ba1f08ed0ebbcc4fca6054d5b0cb3fed3dd0d36b4fd6a0",
+          "original_filename": "B_drink_and_gesture.png",
           "source_dimensions": [
             1536,
             1024
           ],
-          "visible_poses": 6
+          "visible_poses": 6,
+          "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md"
+        },
+        {
+          "path": "art/source/alex_tank_top_bedroom_2026-12-17/C_put_on_hoodie.png",
+          "sha256": "aad927e746465454ddd3f336483f80bfa21717db048b88d8194977a043b637d6",
+          "original_filename": "C_put_on_hoodie.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md"
+        },
+        {
+          "path": "art/source/alex_tank_top_bedroom_2026-12-17/D_sword_bodyspray.png",
+          "sha256": "3852d58d5b0caaa5c0c25da0d29405493136dccd813e7e9fc12f8953b502f76b",
+          "original_filename": "D_sword_bodyspray.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md"
+        },
+        {
+          "path": "art/source/alex_tank_top_bedroom_2026-12-17/E_generic_seated_interaction.png",
+          "sha256": "bb81f3b1e07664ca11c34ea773f57303e433b07d5e1c70a8cc6267508793696b",
+          "original_filename": "E_generic_seated_interaction.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md"
         }
       ],
       "superseded_sources": [
@@ -2673,20 +2698,60 @@
           "visible_poses": 8,
           "superseded_by": "art/source/alex_illustrated_2026-12-03/alexs_eight_frame_run_sheet_neutral_expression.png",
           "note": "retained as superseded reference; extracted for review, not packed"
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_inspects_a_broken_capacitor.png",
+          "sha256": "26af288ef9d7270d4decf54003eaef8d7967e007e7218dfe9f800718bffb62e9",
+          "original_filename": "Alex Inspects a Broken Capacitor.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "superseded_by": "art/source/alex_tank_top_bedroom_2026-12-17/E_generic_seated_interaction.png",
+          "note": "2026-12-17 clothing correction: this board draws a dark short-sleeved tee; extracted for reference, no longer packed"
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/six_frame_sword_bodyspray_mishap.png",
+          "sha256": "b68c58c7a0ac8fbe7a699b0d13acc922cb8b77338fdf68c0028f3a2854849c53",
+          "original_filename": "Six-frame sword bodyspray mishap.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "superseded_by": "art/source/alex_tank_top_bedroom_2026-12-17/D_sword_bodyspray.png",
+          "note": "2026-12-17 clothing correction: this board draws a dark short-sleeved tee; extracted for reference, no longer packed"
+        },
+        {
+          "path": "art/source/alex_illustrated_2026-12-03/alex_pulls_on_his_charcoal_hoodie.png",
+          "sha256": "81d64477d10f1cb9ee66da6fecf1147a76baa78ac96016f7ca264ee6d48bb37b",
+          "original_filename": "Alex pulls on his charcoal hoodie.png",
+          "source_dimensions": [
+            1536,
+            1024
+          ],
+          "visible_poses": 6,
+          "superseded_by": "art/source/alex_tank_top_bedroom_2026-12-17/C_put_on_hoodie.png",
+          "note": "2026-12-17 clothing correction: this board draws a dark short-sleeved tee; extracted for reference, no longer packed"
         }
       ],
       "normalized_outputs": {
         "full_crops": "art/sheets/alex_illustrated/full/tank_top/",
         "contact": "art/sheets/alex_illustrated/contact_tank_top.png",
         "atlas": "art/atlases/prototype/alex_tank_top_atlas.png",
-        "meta": "art/atlases/prototype/atlas_meta.json#alex_tank_top"
+        "meta": "art/atlases/prototype/atlas_meta.json#alex_tank_top",
+        "contextual_atlas": "art/atlases/prototype/alex_tank_top_contextual_atlas.png",
+        "contextual_meta": "art/atlases/prototype/atlas_meta.json#alex_tank_top_contextual"
       },
       "active_revision": "alex_illustrated_v2_tank_top",
       "previous_active_revision": null,
-      "runtime_status": "level4_sneaking_out bedroom (player.appearance until l4_hoodie_collected): stereo diagnosis, Sword bodyspray interruption, dressing",
+      "runtime_status": "level4_sneaking_out bedroom (player.appearance until l4_hoodie_collected): stereo diagnosis (sheet E on the desk chair), Sword bodyspray interruption (sheet D), dressing (sheet C). Contextual set (alex_tank_top_contextual: sit/seated_*, drink/beer_*, floor_interact) merged into the costume on demand for Book Two; not loaded in Level 4.",
       "visual_debt": [
-        "Capacitor, aerosol, bodyspray and dressing boards show a dark tee, not the tank top; between those actions the tank-top idle/walk is shown.",
-        "The aerosol board is extracted and packed but not scripted (the bodyspray board plays the spray beat)."
+        "The aerosol board (aerosol0-5) still shows the dark tee; it is unscripted and has no approved tank-top replacement.",
+        "Stereo diagnosis: sitting cross-legged on the desk chair, Alex's hands reach the desk front about 10 px below the desktop, not the stereo's controls (cross-legged posture vs a desk-height prop).",
+        "Dressing hand-over: the approved tank-top boards draw a purple beanie and darker jeans; the default hoodie atlas has a grey beanie and blue jeans, so both change at the switch to the hoodie sheet.",
+        "Sheets A and E (seated) are a softer, lower-detail illustration style than B/C/D and the standing atlas; their scale is a head-size match (A6 = 49.5 logical, E1 = 39.7 logical), not a measured standing height."
       ],
       "character_id": "alex",
       "approval": {
@@ -2723,7 +2788,15 @@
           }
         ]
       },
-      "integration_commit": null
+      "integration_commit": null,
+      "additional_approvals": [
+        {
+          "date": "2026-12-17",
+          "decision": "Five approved tank-top source sheets (Alex bedroom asset correction handoff)",
+          "scope": "Handoff README (HANDOFF_README.md): \"five approved source sheets\" for the bedroom clothing correction and the reusable Book Two tank-top set; the author asked for integration in chat on 2026-12-17.",
+          "provenance": "art/source/alex_tank_top_bedroom_2026-12-17/PROVENANCE.json"
+        }
+      ]
     },
     {
       "id": "alex_hospital_illustrated_v1",

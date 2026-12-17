@@ -92,6 +92,8 @@ now reads frame counts from the atlas. Every other legacy key resolves.
 - The window climb plays in front of the bedroom window; the sill is not under his hands. A fade covers the exit.
 - The bedroom action boards (capacitor, aerosol, bodyspray, dressing) draw a dark tee, while the idle/walk between them is
   the tank top, so the shirt changes between actions. A tee idle/walk board, or an author decision, would remove this.
+  (2026-12-17: capacitor, bodyspray and dressing redrawn in the tank top; only the unscripted aerosol board keeps the
+  tee. See `design/levels/alex_tank_top_bedroom_handoff/INTEGRATION.md`.)
 - The aerosol board is packed but not scripted; the bodyspray board plays the spray beat.
 - Hospital: no approved looting frames (legacy pixel cells kept for `loot`); `sit`/`rise` are packed but unscripted.
 - Level 5: seat/slump/floor remain the provisional legacy cells; only the vial beat is new.

@@ -184,7 +184,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
   done(e){return e.state==='ready'||e.state==='error'?Promise.resolve(e):new Promise(r=>e.waits.push(r))},
   pump(){while(this.active<this.maxActive&&this.queue.length){
     // rooms being entered (AM.need) jump the queue; prefetches and boot extras follow
-    let i=this.queue.findIndex(q=>this.need.has(q.k));if(i<0)i=0;const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}},
+    let i=this.queue.findIndex(q=>this.need.has(q.k)||this.heroNeed?.has(q.k));if(i<0)i=0;const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}},
   start(e){this.active++;e.state='loading';const im=e.kind==='img'?e.img:new Image();const url=this.url(e.k);
     const fin=ok=>{this.active--;if(ok){e.w=im.naturalWidth;e.h=im.naturalHeight;this.stats.fetched++;this.stats.bytes+=e.bytes;
         if(e.kind==='slice'){e.dec=0;for(const fn of e.slicers)fn(im,e);im.onload=im.onerror=null;im.removeAttribute('src')}else e.dec=e.kind==='img'?e.w*e.h*4:0;
@@ -205,7 +205,7 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     this.need.add(e.k);this.request(e)},
   ready(keys){for(const k of keys){const e=this.E.get(k);if(e&&e.state!=='ready'&&e.state!=='error')return false}return true},
   sharedReady(){for(const e of this.E.values())if(e.scope==='shared'&&e.state!=='ready'&&e.state!=='error')return false;return true},
-  blocking(){return !this.sharedReady()||!this.ready(this.need)},
+  blocking(){return !this.sharedReady()||!this.ready(this.need)||!this.ready(this.heroNeed||[])},
   progress(){let a=0,b=0;for(const e of this.E.values()){if(!(e.scope==='shared'||this.need.has(e.k)))continue;const s=e.bytes||1;b+=s;if(e.state==='ready'||e.state==='error')a+=s}return b?a/b:1},
   // What a room draws: walk its data for kit frame ids, cast characters, painted images, room ids (prefetch) and cinematics.
   roomNeeds(k){const ck=LEVEL+'|'+k;if(this.needCache.has(ck))return this.needCache.get(ck);
@@ -224,6 +224,12 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     const out={keys,rooms};this.needCache.set(ck,out);return out},
   enterLevel(level){this.needCache.clear();if(level!==this.level){this.level=level;this.levelSwitch=true}},
   enterRoom(k){this.room=k;const N=this.roomNeeds(k);this.need=new Set(N.keys);
+    // the hero's level outfit sheet (player.appearance): the loading screen also waits for it (blocking), so the default
+    // sheet never flashes in its place on entry or reload (Level 4 tank top, 2026-12-17). Kept out of need: ENVOK stays
+    // about the room's own art.
+    this.heroNeed=new Set();
+    {const o=typeof heroLook==='function'&&LEVELS[LEVEL]?heroLook().outfit:null,lk=o&&HERO+'_'+o,L=lk&&LAZY_SHEETS[lk];
+     if(L&&META[L.meta]){ensureSheet(lk);this.heroNeed.add(this.key(L.src))}}
     for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
     for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}
     // prefetch: rooms reachable within two steps (exits, doors, scripted moves, cinematic hand-offs)
@@ -292,6 +298,9 @@ if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:
 // frames join an existing sheet; replaces: the cast actor whose META/NSH entries switch over together once requested).
 const LAZY_SHEETS={
   alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
+  // reusable tank-top contextual actions (seated dialogue, beer, cross-legged prop interaction; 2026-12-17): joins the
+  // tank-top sheet when the costume's actions run (costume sheet.merge) or a level lists it here; not loaded in Level 4
+  alex_tank_top_contextual:{meta:'alex_tank_top_contextual',src:'@asset:art/atlases/prototype/alex_tank_top_contextual_atlas.png',into:'SPR',merge:'alex_tank_top'},
   alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
   alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening']},
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},

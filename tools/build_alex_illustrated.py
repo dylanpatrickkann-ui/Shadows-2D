@@ -82,8 +82,74 @@ def matte_alpha(sub, ramp=(40, 200)):
     return px[..., :3], alpha
 
 
+def _backing(cand, min_area):
+    """Backing candidates that touch the border, plus enclosed candidate holes of at least min_area px (gaps between
+    an arm and the body)."""
+    lab, n = ndi.label(cand)
+    if n == 0:
+        return cand
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    area = ndi.sum(cand, lab, range(1, n + 1))
+    return np.isin(lab, [i + 1 for i in range(n) if (i + 1) in border or area[i] >= min_area])
+
+
+def matte_black(sub, thresh=4, hole_area=40, soft=10):
+    """Pure-black backing (2026-12-17 sheet A): the backing is near-zero pixels reachable from the border (+ enclosed
+    near-zero holes). Dark linework (> thresh) is never keyed, so outlines stay opaque; only boundary pixels that are
+    themselves barely above black (<= soft) get a partial alpha."""
+    px = sub[..., :3].astype(np.float32)
+    v = px.max(2)
+    bg = _backing(v <= thresh, hole_area)
+    alpha = (~bg).astype(np.float32)
+    edge = (~bg) & ndi.binary_dilation(bg) & (v <= soft)
+    alpha[edge] = np.clip((v[edge] - thresh) / (soft - thresh + 1), .25, 1)
+    rgb = np.where(alpha[..., None] > 0, px / np.maximum(alpha, 1e-3)[..., None], 0)
+    return np.clip(rgb, 0, 255), alpha
+
+
+def matte_checker(sub, light=243, chroma=8, ink=200, close=2, hole_area=60, mist=None, mist_far=4, mist_blur=0.0):
+    """Baked near-white checkerboard (2026-12-17 sheets B and D; squares differ by only a few levels, so no colour key).
+    1) backing: light, neutral pixels connected to the border (+ large enclosed holes);
+    2) figure core: everything enclosed by the dark outline (lum < ink, closed by `close` px so a hairline gap where
+       spray meets the body does not open the pale tank top to the backing);
+    3) every other pixel is unmixed against the local backing colour. Its foreground colour is the nearest core pixel
+       within mist_far px (anti-aliased outline) or, farther out, the sheet's mist colour (spray), whose alpha is
+       smoothed by mist_blur because the checker modulates faint mist square by square."""
+    px = sub[..., :3].astype(np.float32)
+    lum = px.mean(2)
+    back = _backing((lum >= light) & (px.max(2) - px.min(2) <= chroma), hole_area)
+    W = np.full(px.shape, 252.0, np.float32)
+    if back.any():
+        idx = ndi.distance_transform_edt(~back, return_distances=False, return_indices=True)
+        W = ndi.uniform_filter(px[idx[0], idx[1]], size=(9, 9, 1))
+    dark = lum < ink
+    core = ndi.binary_fill_holes(ndi.binary_closing(dark, iterations=close) | dark) & ~back
+    outer = ~core
+    dist, ind = ndi.distance_transform_edt(outer, return_indices=True)
+    F = px[ind[0], ind[1]]
+    far = dist > mist_far
+    if mist is not None:
+        F[far] = np.array(mist, np.float32)
+    d = W - F
+    a_out = np.clip(((W - px) * d).sum(2) / np.maximum((d * d).sum(2), 1.0), 0, 1)
+    if mist is not None and mist_blur:
+        sm = ndi.gaussian_filter(np.where(outer & far, a_out, 0), mist_blur)
+        wt = ndi.gaussian_filter((outer & far).astype(np.float32), mist_blur)
+        a_out = np.where(far, sm / np.maximum(wt, 1e-3), a_out)
+    a_out[a_out < np.where(far, .07, .05)] = 0
+    alpha = np.where(outer, a_out, 1.0).astype(np.float32)
+    alpha[back] = 0
+    rgb = np.where(outer[..., None], (px - (1 - alpha[..., None]) * W) / np.maximum(alpha, 1e-3)[..., None], px)
+    low = outer & (alpha > 0) & (alpha < .35)          # faint mist: its own colour (unmixing would amplify checker noise)
+    rgb[low] = F[low]
+    return np.clip(rgb, 0, 255), alpha
+
+
 def isolate(alpha, keep, min_frac=0.002):
-    """Drop specks. keep='main': the largest connected part only; 'all': every part above min_frac of the mass."""
+    """Drop specks. keep='main': the largest connected part only; 'all': every part above min_frac of the mass;
+    'none': keep every pixel (soft spray mist that never reaches the solid threshold)."""
+    if keep == 'none':
+        return alpha
     solid = alpha > .35
     lab, n = ndi.label(ndi.binary_dilation(solid, iterations=2))
     if n <= 1:
@@ -96,12 +162,19 @@ def isolate(alpha, keep, min_frac=0.002):
     return alpha * np.isin(lab, list(ok))
 
 
-def cut(board, rect, matte, keep, ramp=(40, 200), min_alpha=0.0):
+def cut(board, rect, matte, keep, ramp=(40, 200), min_alpha=0.0, params=None):
     x, y, w, h = rect
     x0, y0 = max(0, x - PAD), max(0, y - PAD)
     x1, y1 = min(board.shape[1], x + w + PAD), min(board.shape[0], y + h + PAD)
     sub = board[y0:y1, x0:x1]
-    rgb, alpha = matte_magenta(sub[..., :3]) if matte == 'magenta' else matte_alpha(sub, ramp)
+    if matte == 'magenta':
+        rgb, alpha = matte_magenta(sub[..., :3])
+    elif matte == 'black':
+        rgb, alpha = matte_black(sub, **(params or {}))
+    elif matte == 'checker':
+        rgb, alpha = matte_checker(sub, **(params or {}))
+    else:
+        rgb, alpha = matte_alpha(sub, ramp)
     alpha = isolate(alpha, keep)
     alpha[alpha < min_alpha] = 0                     # optional: invisible remnants would only stretch the crop box
     ys, xs = np.nonzero(alpha > 0)
@@ -194,7 +267,7 @@ def extract(M):
             x, y, w, h = F['rect']
             if x < 0 or y < 0 or w <= 0 or h <= 0 or x + w > board.shape[1] or y + h > board.shape[0]:
                 raise SystemExit(f'{sid}.{F["id"]}: rectangle outside the source')
-            im, box = cut(board, F['rect'], S['matte'], F.get('keep', S.get('keep', 'all')), tuple(S.get('alpha_ramp', (40, 200))), S.get('min_alpha', 0.0))
+            im, box = cut(board, F['rect'], S['matte'], F.get('keep', S.get('keep', 'all')), tuple(S.get('alpha_ramp', (40, 200))), S.get('min_alpha', 0.0), S.get('matte_params'))
             crops[sid, F['id']] = im
             records[sid, F['id']] = dict(crop_box=box)
     return crops, records

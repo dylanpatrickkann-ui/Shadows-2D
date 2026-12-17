@@ -1,0 +1,132 @@
+{
+ "format": "shadows2d.completion/1",
+ "task_id": "alex_tank_top_bedroom",
+ "handoff_sha256": "7e1bc98a1af7aa535a3c68704e95d2b06c8d6beb1cf2f5d1f1873665a7e09ebf",
+ "completed": "2026-12-17",
+ "by": "claude",
+ "commit": "39e988592acd40068e5a4e035934373f1a8552bd",
+ "changes": [
+  "18 tank-top atlas cells redrawn from the 2026-12-17 sheets (stereo0-5 = E on the desk chair, bodyspray0-5 = D, dress0-5 = C); size, ids, anims, fps, anchors unchanged",
+  "New reusable atlas alex_tank_top_contextual (sit/seated_*, drink/beer_*, floor_interact), merged into the tank-top costume on demand",
+  "Builder: black and checker mattes, keep 'none'; manifest sheets tank_top_bedroom_*",
+  "Engine: loading screen waits for the hero's level outfit sheet (AM.heroNeed); LAZY_SHEETS entry for the contextual atlas",
+  "Bedroom: nightstand Sword can hidden while Alex holds his (flag l4_spray_in_hand); diagnosis note updated; generator mirrored",
+  "Costume alex_tank_top: merge, sit/drink actions, reusable set notes; registry record alex_illustrated_v2_tank_top updated",
+  "New probe tests/regression/alex_tank_top_bedroom.js (harness)"
+ ],
+ "outputs": [
+  {
+   "path": "art/atlases/prototype/alex_tank_top_atlas.png",
+   "sha256": "760be521ac6aecea6d1e224c8cdd9e842d853a5e29e91ddb5b38e2741a8c5f2a"
+  },
+  {
+   "path": "art/atlases/prototype/alex_tank_top_contextual_atlas.png",
+   "sha256": "3fd490d049f85c116ab84b61b09c9d32cf87d6a090381af807625c12e0e6c1c6"
+  },
+  {
+   "path": "design/levels/alex_tank_top_bedroom_handoff/INTEGRATION.md",
+   "sha256": "3428c6b3a12a2e5b93d370065d4bb3104cc7274fdb6501f9c330ecc45cfdbe1e"
+  }
+ ],
+ "registries_updated": [
+  "art/character_art_registry.json",
+  "art/atlases/prototype/atlas_meta.json",
+  "art/requests/alex_illustrated.json",
+  "content/flags.json",
+  "content/costumes/alex_tank_top.costume.json",
+  "build/registry.json (generated, not committed)"
+ ],
+ "tests": [
+  {
+   "id": "validate",
+   "command": "python tools/validate.py",
+   "result": "pass",
+   "detail": "OK"
+  },
+  {
+   "id": "atlas_pixels",
+   "command": null,
+   "result": "pass",
+   "detail": "only the 18 stereo/bodyspray/dress cells differ from 39e9885; 3584x5376, names/anims/fps/anchor identical"
+  },
+  {
+   "id": "bedroom_probe",
+   "command": "python tests/regression/harness.py run",
+   "result": "pass",
+   "detail": "Alex bedroom outfit continuity 23/23; 0 unexpected baseline differences; the 5 failing checks fail identically on main 39e9885"
+  },
+  {
+   "id": "builder_check",
+   "command": "python tools/build_alex_illustrated.py --check",
+   "result": "pass",
+   "detail": "sources, rectangles and calibration OK: 295 frames"
+  }
+ ],
+ "test_report": {
+  "when": "2026-12-17T17:41:41",
+  "suites": [
+   [
+    "validate",
+    true
+   ],
+   [
+    "validator rules",
+    true
+   ],
+   [
+    "painted camera bounds",
+    true
+   ],
+   [
+    "ai context",
+    true
+   ],
+   [
+    "editor server",
+    false
+   ],
+   [
+    "pipeline (build graph, art, QC, handoffs, audit)",
+    true
+   ],
+   [
+    "character framework",
+    true
+   ],
+   [
+    "cinematic director",
+    false
+   ],
+   [
+    "narrative (dialogue, flags, conformance)",
+    true
+   ],
+   [
+    "quests and world authoring",
+    true
+   ],
+   [
+    "campaign, progression, AI router",
+    false
+   ],
+   [
+    "room graph (all levels)",
+    true
+   ]
+  ],
+  "note": "./shadows test 9/12; the same three suites fail on main 39e9885"
+ },
+ "limitations": [
+  "Stereo: cross-legged hands reach the desk front ~10 logical px below the desktop, not the stereo controls",
+  "aerosol0-5 still show the dark tee (unscripted; no approved replacement)",
+  "Dressing hand-over changes beanie (purple to grey) and jeans shade: approved tank-top vs default hoodie art",
+  "Headless Chrome only; no human playtest, gamepad or touch run"
+ ],
+ "deferred": [
+  "Ladder descent and alley transition (out of scope)"
+ ],
+ "author_decisions": [
+  "stereo_hand_alignment",
+  "aerosol_board"
+ ]
+}

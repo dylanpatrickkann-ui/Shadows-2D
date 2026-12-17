@@ -44,7 +44,7 @@
   },
   "tank_top": {
    "standing_height": 66,
-   "note": "separate approved outfit; bedroom scene sheets draw a dark short-sleeved tee (see report)"
+   "note": "separate approved outfit; the 2026-12-03 capacitor/aerosol/bodyspray/dressing boards draw a dark short-sleeved tee: stereo, bodyspray and dress use the 2026-12-17 tank-top sheets (aerosol keeps the old board, unscripted)"
   },
   "hospital": {
    "standing_height": 66,
@@ -2363,7 +2363,8 @@
      ]
     }
    ],
-   "visible_poses": 6
+   "visible_poses": 6,
+   "superseded_by": "tank_top_bedroom_chair_interact (2026-12-17 clothing correction: this board draws a dark tee)"
   },
   "tank_top_aerosol": {
    "file": "art/source/alex_illustrated_2026-12-03/alexs_six_frame_aerosol_can_sheet.png",
@@ -2529,7 +2530,8 @@
      ]
     }
    ],
-   "visible_poses": 6
+   "visible_poses": 6,
+   "superseded_by": "tank_top_bedroom_bodyspray (2026-12-17 clothing correction: this board draws a dark tee)"
   },
   "tank_top_dress": {
    "file": "art/source/alex_illustrated_2026-12-03/alex_pulls_on_his_charcoal_hoodie.png",
@@ -2611,7 +2613,8 @@
      ]
     }
    ],
-   "visible_poses": 6
+   "visible_poses": 6,
+   "superseded_by": "tank_top_bedroom_dress (2026-12-17 clothing correction: this board draws a dark tee)"
   },
   "tank_top_run_early": {
    "file": "art/source/alex_illustrated_2026-12-03/early_haven_alex_eight_frame_run.png",
@@ -3645,6 +3648,521 @@
    "keep": "main",
    "keep_note": "one figure per supplied rectangle; the 6 px crop padding can reach the neighbouring cell, so only the main figure is kept",
    "min_alpha": 0.04
+  },
+  "tank_top_bedroom_seated": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/A_seated_dialogue.png",
+   "original_filename": "A_seated_dialogue.png",
+   "sha256": "583c2672c8e8e45e4c3f9626ea1d2e4d5e9be71e4584040b420c0905ef173754",
+   "png_mode": "RGB",
+   "action": "Seated reflection and dialogue, feet down (sitting on an unseen seat)",
+   "matte": "black",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "height_px",
+    "frame": "seat_5",
+    "logical": 49.5,
+    "note": "no standing pose; upright seated recovery = the approved seated-on-chair stereo height (stereo3-5 = 49.5 logical)"
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "seat_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "seat_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "seat_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "seat_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "seat_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "seat_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ]
+  },
+  "tank_top_bedroom_drink": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/B_drink_and_gesture.png",
+   "original_filename": "B_drink_and_gesture.png",
+   "sha256": "b4a208c2714fd3cdd1ba1f08ed0ebbcc4fca6054d5b0cb3fed3dd0d36b4fd6a0",
+   "png_mode": "RGB",
+   "action": "Beer interaction: bottle at chest, raise, drink (B3 corrected, tattooed foreground hand), back to chest, free-hand dialogue, bottle lowered",
+   "matte": "checker",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "drink_0",
+     "drink_3"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "drink_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "drink_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "drink_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "drink_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "drink_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "drink_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ]
+  },
+  "tank_top_bedroom_dress": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/C_put_on_hoodie.png",
+   "original_filename": "C_put_on_hoodie.png",
+   "sha256": "aad927e746465454ddd3f336483f80bfa21717db048b88d8194977a043b637d6",
+   "png_mode": "RGBA",
+   "action": "Tank top to charcoal hoodie, hood down at the end (replaces the dark-tee dressing board)",
+   "matte": "alpha",
+   "alpha_ramp": [
+    14,
+    236
+   ],
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "dress_0",
+     "dress_5"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "dress_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "dress_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "dress_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "dress_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "dress_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "dress_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ]
+  },
+  "tank_top_bedroom_bodyspray": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/D_sword_bodyspray.png",
+   "original_filename": "D_sword_bodyspray.png",
+   "sha256": "3852d58d5b0caaa5c0c25da0d29405493136dccd813e7e9fc12f8953b502f76b",
+   "png_mode": "RGB",
+   "action": "Sword bodyspray: can near hip, raise, upper/lower torso spray, stop, lower (can in the same hand throughout; replaces the dark-tee board)",
+   "matte": "checker",
+   "keep": "none",
+   "matte_params": {
+    "mist": [
+     196,
+     182,
+     176
+    ],
+    "close": 4,
+    "mist_blur": 1.6
+   },
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "standing",
+    "frames": [
+     "bodyspray_0",
+     "bodyspray_5"
+    ]
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "bodyspray_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "bodyspray_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "bodyspray_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "bodyspray_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "bodyspray_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "bodyspray_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ]
+  },
+  "tank_top_bedroom_floor_interact": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/E_generic_seated_interaction.png",
+   "original_filename": "E_generic_seated_interaction.png",
+   "sha256": "bb81f3b1e07664ca11c34ea773f57303e433b07d5e1c70a8cc6267508793696b",
+   "png_mode": "RGBA",
+   "action": "Cross-legged object interaction, no embedded prop (generic; pairs with a room prop)",
+   "matte": "alpha",
+   "alpha_ramp": [
+    14,
+    236
+   ],
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "height_px",
+    "frame": "interact_0",
+    "logical": 39.7,
+    "note": "no standing pose; head matched to sheet A (beanie top to chin: A1 57 px x 0.651 = E1 82 px x 0.4526), giving a 0.60 x standing cross-legged height"
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "interact_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ]
+  },
+  "tank_top_bedroom_chair_interact": {
+   "file": "art/source/alex_tank_top_bedroom_2026-12-17/E_generic_seated_interaction.png",
+   "original_filename": "E_generic_seated_interaction.png",
+   "sha256": "bb81f3b1e07664ca11c34ea773f57303e433b07d5e1c70a8cc6267508793696b",
+   "png_mode": "RGBA",
+   "action": "Sheet E seated cross-legged on the desk chair seat (bedroom stereo diagnosis): same art and scale, baseline lifted by the chair seat height",
+   "matte": "alpha",
+   "alpha_ramp": [
+    14,
+    236
+   ],
+   "size_px": [
+    1536,
+    1024
+   ],
+   "outfit": "tank_top",
+   "approval": "design_approved",
+   "visible_poses": 6,
+   "handoff": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "scale_ref": {
+    "method": "same_scale_as",
+    "sheet": "tank_top_bedroom_floor_interact"
+   },
+   "anchors": {
+    "default": "base_feet"
+   },
+   "frames": [
+    {
+     "id": "interact_0",
+     "rect": [
+      8,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_1",
+     "rect": [
+      520,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_2",
+     "rect": [
+      1032,
+      8,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_3",
+     "rect": [
+      8,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_4",
+     "rect": [
+      520,
+      520,
+      496,
+      496
+     ]
+    },
+    {
+     "id": "interact_5",
+     "rect": [
+      1032,
+      520,
+      496,
+      496
+     ]
+    }
+   ],
+   "anchor_offset": {
+    "base_feet": [
+     0,
+     -15.0
+    ]
+   }
   }
  },
  "runtime": {
@@ -4148,30 +4666,30 @@
     "cast3": "tank_top_cast.cast_3",
     "cast4": "tank_top_cast.cast_4",
     "cast5": "tank_top_cast.cast_5",
-    "stereo0": "tank_top_stereo.stereo_0",
-    "stereo1": "tank_top_stereo.stereo_1",
-    "stereo2": "tank_top_stereo.stereo_2",
-    "stereo3": "tank_top_stereo.stereo_3",
-    "stereo4": "tank_top_stereo.stereo_4",
-    "stereo5": "tank_top_stereo.stereo_5",
+    "stereo0": "tank_top_bedroom_chair_interact.interact_0",
+    "stereo1": "tank_top_bedroom_chair_interact.interact_1",
+    "stereo2": "tank_top_bedroom_chair_interact.interact_2",
+    "stereo3": "tank_top_bedroom_chair_interact.interact_3",
+    "stereo4": "tank_top_bedroom_chair_interact.interact_4",
+    "stereo5": "tank_top_bedroom_chair_interact.interact_5",
     "aerosol0": "tank_top_aerosol.aerosol_0",
     "aerosol1": "tank_top_aerosol.aerosol_1",
     "aerosol2": "tank_top_aerosol.aerosol_2",
     "aerosol3": "tank_top_aerosol.aerosol_3",
     "aerosol4": "tank_top_aerosol.aerosol_4",
     "aerosol5": "tank_top_aerosol.aerosol_5",
-    "bodyspray0": "tank_top_bodyspray.bodyspray_0",
-    "bodyspray1": "tank_top_bodyspray.bodyspray_1",
-    "bodyspray2": "tank_top_bodyspray.bodyspray_2",
-    "bodyspray3": "tank_top_bodyspray.bodyspray_3",
-    "bodyspray4": "tank_top_bodyspray.bodyspray_4",
-    "bodyspray5": "tank_top_bodyspray.bodyspray_5",
-    "dress0": "tank_top_dress.dress_0",
-    "dress1": "tank_top_dress.dress_1",
-    "dress2": "tank_top_dress.dress_2",
-    "dress3": "tank_top_dress.dress_3",
-    "dress4": "tank_top_dress.dress_4",
-    "dress5": "tank_top_dress.dress_5"
+    "bodyspray0": "tank_top_bedroom_bodyspray.bodyspray_0",
+    "bodyspray1": "tank_top_bedroom_bodyspray.bodyspray_1",
+    "bodyspray2": "tank_top_bedroom_bodyspray.bodyspray_2",
+    "bodyspray3": "tank_top_bedroom_bodyspray.bodyspray_3",
+    "bodyspray4": "tank_top_bedroom_bodyspray.bodyspray_4",
+    "bodyspray5": "tank_top_bedroom_bodyspray.bodyspray_5",
+    "dress0": "tank_top_bedroom_dress.dress_0",
+    "dress1": "tank_top_bedroom_dress.dress_1",
+    "dress2": "tank_top_bedroom_dress.dress_2",
+    "dress3": "tank_top_bedroom_dress.dress_3",
+    "dress4": "tank_top_bedroom_dress.dress_4",
+    "dress5": "tank_top_bedroom_dress.dress_5"
    },
    "anims": {
     "idle": [
@@ -4543,6 +5061,95 @@
    "status": "integrated",
    "replaces": "level5_cast.chars.alex_study",
    "note": "All frames are approved illustrated art without a chair; the room prop gr_alex_chair is always drawn behind Alex (its l5_alex_down condition was removed when the legacy cells with a baked-in chair were retired)."
+  },
+  "alex_tank_top_contextual": {
+   "_notes": "Reusable tank-top contextual actions (2026-12-17 handoff; Book Two). Not loaded in Level 4: merged into alex_tank_top only when the costume's actions run or a level lists it (LAZY_SHEETS). Semantic pose names, not story beats.",
+   "meta_key": "alex_tank_top_contextual",
+   "src": "alex_tank_top_contextual_atlas.png",
+   "cols": 8,
+   "frames": {
+    "seat_idle": "tank_top_bedroom_seated.seat_0",
+    "seat_look_down": "tank_top_bedroom_seated.seat_1",
+    "seat_talk": "tank_top_bedroom_seated.seat_2",
+    "seat_think": "tank_top_bedroom_seated.seat_3",
+    "seat_face_hands": "tank_top_bedroom_seated.seat_4",
+    "seat_recover": "tank_top_bedroom_seated.seat_5",
+    "drink0": "tank_top_bedroom_drink.drink_0",
+    "drink1": "tank_top_bedroom_drink.drink_1",
+    "drink2": "tank_top_bedroom_drink.drink_2",
+    "drink3": "tank_top_bedroom_drink.drink_3",
+    "beer_talk": "tank_top_bedroom_drink.drink_4",
+    "beer_lowered": "tank_top_bedroom_drink.drink_5",
+    "floor_interact0": "tank_top_bedroom_floor_interact.interact_0",
+    "floor_interact1": "tank_top_bedroom_floor_interact.interact_1",
+    "floor_interact2": "tank_top_bedroom_floor_interact.interact_2",
+    "floor_interact3": "tank_top_bedroom_floor_interact.interact_3",
+    "floor_interact4": "tank_top_bedroom_floor_interact.interact_4",
+    "floor_interact5": "tank_top_bedroom_floor_interact.interact_5"
+   },
+   "anims": {
+    "sit": [
+     "seat_idle"
+    ],
+    "seated_look_down": [
+     "seat_look_down"
+    ],
+    "seated_talk": [
+     "seat_talk"
+    ],
+    "seated_think": [
+     "seat_think"
+    ],
+    "seated_face_hands": [
+     "seat_face_hands"
+    ],
+    "seated_recover": [
+     "seat_recover"
+    ],
+    "drink": [
+     "drink0",
+     "drink1",
+     "drink2",
+     "drink3"
+    ],
+    "beer_hold": [
+     "drink0"
+    ],
+    "beer_talk": [
+     "beer_talk"
+    ],
+    "beer_lower": [
+     "beer_lowered"
+    ],
+    "floor_interact": [
+     "floor_interact0",
+     "floor_interact1",
+     "floor_interact2",
+     "floor_interact3",
+     "floor_interact4",
+     "floor_interact5"
+    ]
+   },
+   "fps": {
+    "sit": 1,
+    "seated_look_down": 1,
+    "seated_talk": 1,
+    "seated_think": 1,
+    "seated_face_hands": 1,
+    "seated_recover": 1,
+    "drink": 3,
+    "beer_hold": 1,
+    "beer_talk": 1,
+    "beer_lower": 1,
+    "floor_interact": 2.5
+   },
+   "hold_last": [
+    "drink",
+    "floor_interact"
+   ],
+   "outfit": "tank_top",
+   "status": "integrated",
+   "source": "art/source/alex_tank_top_bedroom_2026-12-17"
   }
  },
  "previews": {
@@ -4843,6 +5450,70 @@
     "add_study_seated_collapse.collapse_5"
    ],
    "fps": 2
+  },
+  "tank_top_bedroom_bodyspray": {
+   "frames": [
+    "tank_top_bedroom_bodyspray.bodyspray_0",
+    "tank_top_bedroom_bodyspray.bodyspray_1",
+    "tank_top_bedroom_bodyspray.bodyspray_2",
+    "tank_top_bedroom_bodyspray.bodyspray_3",
+    "tank_top_bedroom_bodyspray.bodyspray_4",
+    "tank_top_bedroom_bodyspray.bodyspray_5"
+   ],
+   "fps": 4
+  },
+  "tank_top_bedroom_dress": {
+   "frames": [
+    "tank_top_bedroom_dress.dress_0",
+    "tank_top_bedroom_dress.dress_1",
+    "tank_top_bedroom_dress.dress_2",
+    "tank_top_bedroom_dress.dress_3",
+    "tank_top_bedroom_dress.dress_4",
+    "tank_top_bedroom_dress.dress_5"
+   ],
+   "fps": 4
+  },
+  "tank_top_bedroom_chair_interact": {
+   "frames": [
+    "tank_top_bedroom_chair_interact.interact_0",
+    "tank_top_bedroom_chair_interact.interact_1",
+    "tank_top_bedroom_chair_interact.interact_2",
+    "tank_top_bedroom_chair_interact.interact_3",
+    "tank_top_bedroom_chair_interact.interact_4",
+    "tank_top_bedroom_chair_interact.interact_5"
+   ],
+   "fps": 2.5
+  },
+  "tank_top_bedroom_drink": {
+   "frames": [
+    "tank_top_bedroom_drink.drink_0",
+    "tank_top_bedroom_drink.drink_1",
+    "tank_top_bedroom_drink.drink_2",
+    "tank_top_bedroom_drink.drink_3"
+   ],
+   "fps": 3
+  },
+  "tank_top_bedroom_seated": {
+   "frames": [
+    "tank_top_bedroom_seated.seat_0",
+    "tank_top_bedroom_seated.seat_1",
+    "tank_top_bedroom_seated.seat_2",
+    "tank_top_bedroom_seated.seat_3",
+    "tank_top_bedroom_seated.seat_4",
+    "tank_top_bedroom_seated.seat_5"
+   ],
+   "fps": 1
+  },
+  "tank_top_bedroom_floor_interact": {
+   "frames": [
+    "tank_top_bedroom_floor_interact.interact_0",
+    "tank_top_bedroom_floor_interact.interact_1",
+    "tank_top_bedroom_floor_interact.interact_2",
+    "tank_top_bedroom_floor_interact.interact_3",
+    "tank_top_bedroom_floor_interact.interact_4",
+    "tank_top_bedroom_floor_interact.interact_5"
+   ],
+   "fps": 2.5
   }
  },
  "additional_archives": [

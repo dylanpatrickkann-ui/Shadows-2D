@@ -1,0 +1,165 @@
+{
+ "format": "shadows2d.handoff/1",
+ "task_id": "alex_tank_top_bedroom",
+ "type": "art_integration",
+ "title": "Alex bedroom clothing correction and reusable tank-top contextual set",
+ "summary": "Replace the dark-tee bedroom action frames of the tank-top atlas (stereo, bodyspray, dress) with the 2026-12-17 tank-top sheets, add seated dialogue, beer and cross-legged prop-interaction poses as a reusable tank-top set (Book Two), pair the interaction with the room's Bayze stereo, and keep the outfit continuous until the hoodie beat. Ladder descent and alley transition are out of scope.",
+ "created": "2026-12-17",
+ "requested_by": "author",
+ "assignee": "claude",
+ "scope": {
+  "characters": [
+   "alex"
+  ],
+  "levels": [
+   "level4_sneaking_out"
+  ],
+  "rooms": [
+   "alex_bedroom"
+  ],
+  "scenes": [],
+  "assets": [
+   "alex_tank_top",
+   "alex_tank_top_contextual"
+  ]
+ },
+ "source_revision": {
+  "git": "39e988592acd40068e5a4e035934373f1a8552bd",
+  "branch": "main"
+ },
+ "inputs": [
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/A_seated_dialogue.png",
+   "sha256": "583c2672c8e8e45e4c3f9626ea1d2e4d5e9be71e4584040b420c0905ef173754",
+   "role": "seated dialogue (feet down)",
+   "approval": "approved"
+  },
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/B_drink_and_gesture.png",
+   "sha256": "b4a208c2714fd3cdd1ba1f08ed0ebbcc4fca6054d5b0cb3fed3dd0d36b4fd6a0",
+   "role": "beer drink and gesture",
+   "approval": "approved"
+  },
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/C_put_on_hoodie.png",
+   "sha256": "aad927e746465454ddd3f336483f80bfa21717db048b88d8194977a043b637d6",
+   "role": "tank top to hoodie dressing",
+   "approval": "approved"
+  },
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/D_sword_bodyspray.png",
+   "sha256": "3852d58d5b0caaa5c0c25da0d29405493136dccd813e7e9fc12f8953b502f76b",
+   "role": "Sword bodyspray",
+   "approval": "approved"
+  },
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/E_generic_seated_interaction.png",
+   "sha256": "bb81f3b1e07664ca11c34ea773f57303e433b07d5e1c70a8cc6267508793696b",
+   "role": "cross-legged prop interaction (no prop)",
+   "approval": "approved"
+  },
+  {
+   "path": "art/source/alex_tank_top_bedroom_2026-12-17/HANDOFF_README.md",
+   "sha256": "8759d3ae84704f55b55d7ad22d6083cc020ddf1f672a7544f7430dd0e4106168",
+   "role": "handoff instructions",
+   "approval": "n/a"
+  }
+ ],
+ "approval": {
+  "art": "approved",
+  "narrative": "n/a",
+  "notes": "Handoff README: \"five approved source sheets\"; the author asked for integration in chat on 2026-12-17. Provenance: art/source/alex_tank_top_bedroom_2026-12-17/PROVENANCE.json."
+ },
+ "expected": {
+  "animations": {
+   "alex_tank_top": [
+    "stereo",
+    "bodyspray",
+    "dress"
+   ],
+   "alex_tank_top_contextual": [
+    "sit",
+    "seated_look_down",
+    "seated_talk",
+    "seated_think",
+    "seated_face_hands",
+    "seated_recover",
+    "drink",
+    "beer_hold",
+    "beer_talk",
+    "beer_lower",
+    "floor_interact"
+   ]
+  }
+ },
+ "requirements": [
+  "Preserve the tank-top atlas size, unaffected cells, identifiers, coordinates and metadata.",
+  "No dark short-sleeved shirt before dressing; hoodie only at the dressing hand-over.",
+  "No baked background, fringe or prop duplication; spray readable.",
+  "Outfit survives dialogue, interruption and reload."
+ ],
+ "constraints": [
+  "Do not set combat numbers (design/rules/stats.md).",
+  "Never edit generated files (build/, ai_context/, engine/prototype/index.html).",
+  "Do not modify the ladder descent or the alley transition.",
+  "Do not invent story beats; use the existing scene order and triggers.",
+  "Default hoodie art unchanged."
+ ],
+ "dependencies": [],
+ "acceptance_tests": [
+  {
+   "id": "validate",
+   "command": "python tools/validate.py",
+   "expect": "OK"
+  },
+  {
+   "id": "atlas_pixels",
+   "expect": "only stereo0-5, bodyspray0-5 and dress0-5 differ from 39e9885; size, names, anims, fps, anchors identical"
+  },
+  {
+   "id": "bedroom_probe",
+   "command": "python tests/regression/harness.py run",
+   "expect": "Alex bedroom outfit continuity all pass; no new failures vs main"
+  },
+  {
+   "id": "builder_check",
+   "command": "python tools/build_alex_illustrated.py --check",
+   "expect": "sources, rectangles and calibration OK"
+  }
+ ],
+ "deliverables": [
+  {
+   "path": "art/atlases/prototype/alex_tank_top_atlas.png",
+   "kind": "atlas",
+   "description": "18 corrected cells"
+  },
+  {
+   "path": "art/atlases/prototype/alex_tank_top_contextual_atlas.png",
+   "kind": "atlas",
+   "description": "18-frame reusable contextual set"
+  },
+  {
+   "path": "design/levels/alex_tank_top_bedroom_handoff/INTEGRATION.md",
+   "kind": "report",
+   "description": "integration record"
+  }
+ ],
+ "open_decisions": [
+  {
+   "id": "stereo_hand_alignment",
+   "question": "Cross-legged hands do not reach the desk-top stereo: move the stereo to the floor for the diagnosis, or request a chair-height variant of sheet E?",
+   "owner": "author"
+  },
+  {
+   "id": "aerosol_board",
+   "question": "aerosol0-5 (unscripted) still shows the dark tee: drop it, alias it to bodyspray, or request a tank-top redraw?",
+   "owner": "author"
+  }
+ ],
+ "context": {
+  "read_first": [
+   "ai_context/INDEX.md",
+   "ai_context/ASSISTANT_PROTOCOL.md"
+  ]
+ }
+}

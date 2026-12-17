@@ -325,7 +325,11 @@
       "x": 0,
       "y": 190
      },
-     "solid": false
+     "solid": false,
+     "if": {
+      "not_flag": "l4_spray_in_hand"
+     },
+     "notes": "Hidden while Alex holds the can (the bodyspray frames draw it in his hand)."
     },
     {
      "id": "energy_can",
@@ -672,7 +676,7 @@
        ]
       }
      ],
-     "notes": "Scene 01: diagnosis (no repair minigame). Alex sits on the desk chair (approved capacitor-inspection sheet, alex_tank_top stereo0-5; no chair is baked into the art)."
+     "notes": "Scene 01: diagnosis (no repair minigame). Alex sits cross-legged on the desk chair (2026-12-17 tank-top sheet E as alex_tank_top stereo0-5, lifted to the seat; no chair or prop baked into the art). His hands reach the desk front, not the stereo's controls: see design/levels/alex_tank_top_bedroom_handoff/INTEGRATION.md."
     },
     {
      "id": "lamp_a",
@@ -859,6 +863,9 @@
          "face": "right"
         },
         {
+         "set_flag": "l4_spray_in_hand"
+        },
+        {
          "pose": {
           "name": "bodyspray",
           "once": true
@@ -896,6 +903,9 @@
         },
         {
          "objective": "Grab your hoodie and your board, then talk to Darcy."
+        },
+        {
+         "clear_flag": "l4_spray_in_hand"
         }
        ]
       }
