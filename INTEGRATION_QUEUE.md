@@ -11,7 +11,7 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ### Rose HD art (handoff 2026-12-03)
 
-- Status: integrated on branch `art/rose-hd-integration` (2026-12-17); author frame review pending.
+- Status: integrated on branch `art/rose-hd-integration` (2026-12-17, commit 10533bf); author frame review pending.
 - Source: `START_HERE.md` + `manifest.json` + 21 approved boards (commit `b2264b4`), archived in
   `art/source/rose_hd_2026-12-03/`. Record: `design/levels/rose_hd_handoff/INTEGRATION.md`.
 - Done: pilot (final casual coat), Blue Rose interlude, hospital disguise (78 keys), escape gestures (shared cast overlay),
