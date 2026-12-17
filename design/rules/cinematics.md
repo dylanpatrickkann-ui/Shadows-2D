@@ -68,12 +68,15 @@ The level finish (`end_level`) waits for the outro and `end` effects, then the n
   (`S.run`), and both use `camShot`, which `enter()` clears. A `{"cinematic": id}` requested while a script runs (e.g. the
   last step after a `go`) is queued and starts as soon as that script ends (2026-12-05).
 - `skip_end` (optional, 2026-12-05): effects applied instead of `end` when the cinematic finishes by a skip. The opening
-  reel uses it so that a skip on any shot goes straight to the Prologue, while `end` chains to the next shot.
+  reel uses it so that a skip on any shot goes straight to the Prologue. `skip_end` also replaces a `transition` step: a
+  skip during the fade-out cancels the transition and runs `skip_end` (2026-12-17).
 
 ### Reels of painted shots (opening, 2026-12-05)
 A reel is a level whose rooms are painted plates (`hide_hero`, fixed camera, `"smooth": true` plate scaling), one
-cinematic per room. Each room's cinematic `end` runs a script `fade -> go next room -> fade in -> {"cinematic": next}`;
-`skip_end` ends the level. A level with `LEVELS[k].freshNext` (the opening) hands over to the next level as a fresh start
+cinematic per room. Each shot's outro ends with a `transition` step to the next room and cinematic (see "Transitions
+between shots"; before 2026-12-17 the chain was a script in `end`, which released the camera first and snapped every
+shot back to the room framing before its fade). The first shot opens from black itself (`hold`, its shots, then a
+`fade` to 0); the last fades to black inside the cinematic and its `end` runs `end_level`. `skip_end` ends the level. A level with `LEVELS[k].freshNext` (the opening) hands over to the next level as a fresh start
 (no carried marks, inventory, flags or hero), exactly like that level's own start button. Generator:
 `tools/layout_opening.py` (content/levels/opening/). Effects used in reels:
 - `phone`: runtime phone UI (UI-001) over a close-up plate: `{"quad": [[x, y] x4 logical screen px, TL TR BR BL], "time",
@@ -177,8 +180,8 @@ Studio preview and the validator read identical data. Legacy cinematics are pass
   `restore_camera` (cut or `move` back to the gameplay camera), plus the existing `shot`. Logical coordinates and room
   camera bounds are kept (`cineCamApply`); camera steps never move actors.
 - Environment: `light` (switch a room source), `ambient`, `fog` (opacity multiplier), `prop` (`visible`, `anim`),
-  `perception` and `intrusion` (scope `cinematic`), `fade`, `transition` (end, then fade / go / fade in / settle /
-  `then` effects).
+  `perception` and `intrusion` (scope `cinematic`), `fade`, `transition` (a directed cut to a room and/or the next
+  cinematic: fade through a colour, cross-dissolve or cut; "Transitions between shots").
 - Dialogue: `{"dialogue": {"node", "tree", "until"}}` starts the conversation (or its entry rules when `node` is omitted)
   and waits until the player has advanced to node `until` (not entered: a later dialogue step starts there and runs its
   effects once) or the conversation ends. Lines advance only on player input; cues (`"node#N"`) still stage single lines.
@@ -235,6 +238,70 @@ whose non-dialogue time exceeds `max_s` (default 180 s) is aborted (`watchdog`).
 camera targets and audio produce diagnostics (`CDIAG`, the Studio shows them); the actor keeps its gameplay sprite.
 A save taken during a cinematic stores the pre-cinematic checkpoint place and the committed appearance, never staging.
 `"once": true` records `S.seen["cine:<id>"]` and refuses replays; completion effects run exactly once (also on skip).
+
+### Transitions between shots (2026-12-17)
+`{"transition": {"room", "spawn", "cinematic", "style", "fade", "hold", "fade_in", "color", "then", "settle"}}` hands a
+running cinematic over to a room and/or the next cinematic as one directed cut. Everything is optional: no `room` keeps
+the current room (two cinematics in one room); no `cinematic` hands back to gameplay. Engine: `cxBegin` / `cxTick` /
+`cxHandoff` / `cxDraw` (`CX`), next to `cineRelease`.
+- **Outgoing shot held until concealed.** While the transition covers it, the cinematic keeps owning everything it
+  owned: camera position and zoom, a camera move in progress (it keeps moving), lighting overrides of scope
+  `cinematic`, props, perception cues, hidden actors and the letterbox. Nothing is restored on screen.
+- **Hand-off in one step.** Once concealed (fade: after `fade` + `hold` s; dissolve: on the frame after the snapshot;
+  cut: at once), with no frame drawn in between: the rest of the outro runs at once (or the outro, if the step sat in the
+  intro or a cue), the cinematic is released (`endCine('complete')`: camera, lighting, props, cues restored; `end`
+  effects run), `room` / `spawn` is entered, the gameplay camera is snapped, `cinematic` starts with the letterbox carried
+  over and is pre-rolled one zero-length step, so its first `shot` / `focus` framing (and any move it starts) exists
+  before a pixel of it is shown. `then` effects run after arrival; `settle` s of locked control follow when no cinematic
+  follows.
+- **Reveal.** `fade`: fade in over `fade_in` s (default `fade`) while the incoming shot already plays (its camera move
+  proceeds during the fade-in). `dissolve`: the outgoing frame cross-dissolves over the live incoming shot for `fade_in` s
+  (default `fade`, 0.5). `cut`: none. The incoming cinematic's dialogue waits until the reveal is complete, and the phone
+  UI of a close-up is revealed with its plate, so no line or overlay of the new shot appears over the old picture.
+- **Dissolve resources.** The snapshot is one canvas at the canvas's device size, taken from the frame already drawn
+  (world pass, under letterbox and UI) on the first frame of the transition, blended with `drawImage` under the
+  letterbox, and freed (`width = 0`) as soon as the dissolve ends, is skipped, aborted or replaced. No texture is
+  duplicated, nothing is allocated per frame. At render scale 2 it is 1920 × 1088 × 4 B ≈ 8 MB for at most `fade_in` s.
+  If no frame was drawn since the step began (hidden tab, tests), the hand-off draws the outgoing frame once.
+- **Letterbox.** Carried from the outgoing to the incoming cinematic, so bars never slide in or out between shots. A
+  cinematic that starts on a fully black screen starts with its bars already in. A dissolve back to gameplay fades the
+  bars out with the outgoing frame.
+- **Ordering.** A transition does not start while the previous dissolve is still revealing (no double exposure, no
+  cut-short reveal). A `transition` reached through an `end` step (instant outro) becomes a cut.
+- **Skip, abort, level change.** Skip: `skip_end` replaces the transition (cancelled, its cover removed, `skip_end` runs);
+  without `skip_end` the transition still plays (as before). Skip of the incoming shot during a dissolve drops the
+  snapshot at once. Abort (room change, reload, error, watchdog) cancels the transition, clears its fade over 0.3 s and
+  releases the snapshot; the gameplay camera and control return as for any abort. `reset()` (level change) releases any
+  transition. Preview lists the transition as the outcome and never plays it.
+- **Instant fades.** `fade` with `duration` 0 covers the screen on the frame it is applied (it used to take effect one
+  frame later, which let one uncovered frame through).
+- Validation (`tools/cinefx.py`): `room` and `spawn` must exist when given (a `spawn` needs its `room`); `cinematic` must
+  exist and play in the room the transition lands in (`invalid_room_transition`); `style` is `fade`, `dissolve` or `cut`
+  (vocabulary `values`, checked for every step). Probe: `tests/regression/cinematic_transitions.js`.
+
+#### Opening reel transitions
+Every hand-off in `tools/layout_opening.py` (`TRANS`). Shots, plates, overlays, narration and dialogue are unchanged.
+Fades through black keep the 2026-12-05 timing (0.7 s out, 0.1 s covered, 0.9 s in) unless noted.
+
+| Out of | Into | Style | Why |
+|---|---|---|---|
+| Elysium before the fall | The fall | dissolve 1.6 s | the same city before and during its fall |
+| The fall | Victory hall | dissolve 1.4 s | "The Empire declared its victory" carries straight into the hall |
+| Victory hall | Haven | fade 0.9 / 0.3 / 1.1 s | the "But …" turn from the Empire to the refuge; the hall's 14 s push is still moving as it fades |
+| Haven | The Project | dissolve 1.2 s | Haven waited → what Haven did |
+| The Project | Alex's alarm | fade (unchanged) | the shot already hard-cuts to black; the present day opens from it |
+| Alex's alarm | Alex's phone | dissolve 0.8 s | the alarm is silenced → the phone in the same hand; the phone UI dissolves in with the plate |
+| Alex's phone | Evan waits | fade (unchanged) | time passes; outside |
+| Evan waits | Alex emerges | cut | Evan's line → Alex's answer (reverse shot) |
+| Alex emerges | Morning walk | dissolve 1.2 s | out of the door → on their way |
+| Morning walk | Skatepark | fade 0.9 / 0.2 / 1.0 s | morning → afternoon |
+| Skatepark | Sunset | dissolve 1.6 s | afternoon → sunset |
+| Sunset | Evening | dissolve 1.6 s | sunset → evening |
+| Evening | Prologue | fade 1.4 s + 0.1 s in the cinematic, then `end_level` | hands over to the party (fresh start from black) |
+
+Shots with long camera moves (Elysium, The fall, Victory hall 14 s; Haven 12 s; The Project 10 s; Skatepark 10 s;
+Evening 12 s; the 5 s kiosk move in the morning walk) are usually still moving when the player advances the narration.
+Their transitions now begin from wherever the move has reached, and the move continues under the fade or dissolve.
 
 ### Preview, scrub, skip
 - Player skip (unchanged policy): hold Esc / Tab / I or the on-screen control; skippable unless `"skippable": false`.

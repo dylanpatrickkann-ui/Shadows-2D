@@ -5,8 +5,11 @@
 # design/levels/art_2026-12-05/handoffs/Opening_Cinematic_Art_Handoff and Opening_Extension_and_Haven_Phone_UI_Handoff.
 # Plates are drawn straight from art/source/ (no runtime copies); overlays come from the opening_fx / opening_backdrops kits
 # (art/requests/opening_fx.board_atlas.json) and the phone UI from haven_phone_ui. Narration and phone text are runtime text.
-# Each cinematic's "end" chains to the next shot; its "skip_end" skips the whole reel to prologue_party, which starts fresh
-# (the level's handover is a fresh start, exactly like the Prologue button).
+# Each cinematic's outro ends with a "transition" step to the next shot (TRANS: fade through black, cross-dissolve or cut;
+# design/rules/cinematics.md "Transitions between shots"): the outgoing shot keeps its camera, zoom, move, lighting,
+# overlays and letterbox until it is concealed, and the next shot is framed before it is revealed. The last shot fades to
+# black inside the cinematic and its "end" hands over to prologue_party, which starts fresh (exactly like the Prologue
+# button). "skip_end" skips the whole reel to prologue_party (it replaces the transition too).
 import json
 from pathlib import Path
 
@@ -58,15 +61,36 @@ DLG, CINES, ROOMS = [], [], []
 SKIP = [{"phone": None}, {"fade": {"to": 1, "duration": 0.4}}, {"end_level": "prologue_party"}]
 
 
-def cine(id_, room_id, intro, dlg=None, cues=None, outro=(), nxt=None, notes=""):
-    end = [{"phone": None}]
+# How each shot hands over to the next (keyed by the outgoing room). Timing of a fade through black is unchanged from the
+# 2026-12-05 chain (0.7 s out, 0.1 s covered, 0.9 s in); a dissolve overlaps the two plates for its length while the
+# incoming shot already plays. Reasons in design/rules/cinematics.md ("Opening reel transitions").
+FADE = {"style": "fade", "fade": 0.7, "hold": 0.1, "fade_in": 0.9}
+TRANS = {
+    "op_elysium": {"style": "dissolve", "fade_in": 1.6},   # the same city before and during its fall
+    "op_fall": {"style": "dissolve", "fade_in": 1.4},      # "The Empire declared its victory" -> the victory hall
+    "op_hall": {"style": "fade", "fade": 0.9, "hold": 0.3, "fade_in": 1.1},   # "But ...": the turn from the Empire to the refuge
+    "op_haven": {"style": "dissolve", "fade_in": 1.2},     # Haven waited -> what Haven did
+    "op_project": FADE,                                    # the shot already hard-cuts to black; the present day opens from it
+    "op_alarm": {"style": "dissolve", "fade_in": 0.8},     # the alarm is silenced -> the phone in the same hand
+    "op_phone": FADE,                                      # time passes; outside
+    "op_waiting": {"style": "cut"},                        # Evan's line -> Alex's answer (reverse shot)
+    "op_emerges": {"style": "dissolve", "fade_in": 1.2},   # out of the door -> on their way
+    "op_walk": {"style": "fade", "fade": 0.9, "hold": 0.2, "fade_in": 1.0},   # morning -> afternoon
+    "op_skatepark": {"style": "dissolve", "fade_in": 1.6}, # afternoon -> sunset
+    "op_sunset": {"style": "dissolve", "fade_in": 1.6},    # sunset -> evening
+}
+LAST_FADE = [{"fade": {"to": 1, "duration": 1.4, "wait": True}}, {"hold": 0.1}]   # the reel's last shot (then end_level)
+
+
+def cine(id_, room_id, intro, dlg=None, cues=None, outro=(), nxt=None, notes="", intro_pre=()):
+    end, outro = [{"phone": None}], list(outro)
     if nxt:
-        end.append({"script": [{"fade": {"to": 1, "duration": 0.7}}, {"wait": 0.8}, {"go": {"room": nxt[0], "spawn": "start"}},
-                               {"fade": {"to": 0, "duration": 0.9}}, {"cinematic": nxt[1]}]})
+        outro.append({"transition": {"room": nxt[0], "spawn": "start", "cinematic": nxt[1], **TRANS[room_id]}})
     else:
-        end.append({"script": [{"fade": {"to": 1, "duration": 1.4}}, {"wait": 1.5}, {"end_level": "prologue_party"}]})
+        outro += LAST_FADE
+        end.append({"end_level": "prologue_party"})
     c = {"format": "shadows2d.cinematic/1", "id": id_, "title": id_.replace('_', ' '), "room": room_id, "portraits": False,
-         "skippable": True, "actors": {"hero": {"ref": "hero"}}, "intro": [{"letterbox": True}, *intro], "outro": list(outro), "end": end, "skip_end": SKIP,
+         "skippable": True, "actors": {"hero": {"ref": "hero"}}, "intro": [{"letterbox": True}, *intro_pre, *intro], "outro": outro, "end": end, "skip_end": SKIP,
          "_notes": notes + " Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party."}
     if dlg:
         c["dialogue"] = dlg
@@ -154,11 +178,11 @@ for rid, name, plate in SHOTS:
     trig = []
     if rid == "op_elysium":
         trig = [{"id": "opening_start", "on": "enter", "once": True, "area": {"x": 0, "y": 300, "w": 9999, "h": 40},
-                 "effects": [{"fade": {"to": 1, "duration": 0}}, {"script": [{"wait": 0.4}, {"fade": {"to": 0, "duration": 2.0}}, {"cinematic": "cine_op_elysium"}]}]}]
+                 "effects": [{"fade": {"to": 1, "duration": 0}}, {"cinematic": "cine_op_elysium"}]}]   # the first shot opens from black itself
     ROOMS.append(room(rid, name, plate, PROPS.get(rid, ()), trig))
 
-cine("cine_op_elysium", "op_elysium", [shot(836, 470), shot(836, 450, 1.06, move=14)],
-     narr("op_narr_elysium", "Elysium", ["Fifteen years ago, the Great War brought an end to Elysium."]), outro=[{"hold": 1.2}], nxt=NXT["op_elysium"],
+cine("cine_op_elysium", "op_elysium", [shot(836, 470), shot(836, 450, 1.06, move=14), {"fade": {"to": 0, "duration": 2.0}}],
+     narr("op_narr_elysium", "Elysium", ["Fifteen years ago, the Great War brought an end to Elysium."]), outro=[{"hold": 1.2}], nxt=NXT["op_elysium"], intro_pre=[{"hold": 0.4}],
      notes="BG-001: slow push; drifting smoke at the edges (the plate's own smoke stays static).")
 cine("cine_op_fall", "op_fall", [shot(836, 470), shot(900, 470, 1.06, move=14)],
      narr("op_narr_fall", "The fall", ["Its towers fell. Its people scattered. The Empire declared its victory."]), outro=[{"hold": 1.4}], nxt=NXT["op_fall"],

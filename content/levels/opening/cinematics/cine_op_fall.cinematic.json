@@ -36,39 +36,20 @@
  "outro": [
   {
    "hold": 1.4
+  },
+  {
+   "transition": {
+    "room": "op_hall",
+    "spawn": "start",
+    "cinematic": "cine_op_hall",
+    "style": "dissolve",
+    "fade_in": 1.4
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_hall",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_hall"
-    }
-   ]
   }
  ],
  "skip_end": [

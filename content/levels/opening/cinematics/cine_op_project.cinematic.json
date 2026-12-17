@@ -59,39 +59,22 @@
   },
   {
    "hold": 0.6
+  },
+  {
+   "transition": {
+    "room": "op_alarm",
+    "spawn": "start",
+    "cinematic": "cine_op_alarm",
+    "style": "fade",
+    "fade": 0.7,
+    "hold": 0.1,
+    "fade_in": 0.9
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_alarm",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_alarm"
-    }
-   ]
   }
  ],
  "skip_end": [

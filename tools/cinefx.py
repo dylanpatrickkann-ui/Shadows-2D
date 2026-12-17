@@ -724,6 +724,8 @@ def _params_ok(k, v, spec, where, p, out):
             out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be a number"))
         if name in v and d["type"] == "dir" and v[name] not in ("left", "right"):
             out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be left or right"))
+        if name in v and d.get("values") and v[name] not in d["values"]:
+            out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be one of {', '.join(map(str, d['values']))}"))
 
 
 def check_steps(steps, runner, where, path, env, out):
@@ -821,14 +823,19 @@ def check_steps(steps, runner, where, path, env, out):
             out.append(finding("error", "unknown_prop", where, f"{p}: room {room.get('id')} has no prop {v.get('id')!r}"))
         if k == "perception" and ctx.cues and v.get("cue") not in ctx.cues:
             out.append(finding("error", "unknown_cue", where, f"{p}: unknown perception cue {v.get('cue')!r}"))
-        if k in ("transition", "go"):
-            L = ctx.levels.get(env.get("level"))
+        if k == "go" or (k == "transition" and (v.get("room") is not None or v.get("spawn") is not None)):
             r = ctx.room(env.get("level"), v.get("room"))
             if r is None:
                 out.append(finding("error", "invalid_room_transition", where, f"{p}: {k} -> room {v.get('room')!r} is not in level {env.get('level')}"))
             elif v.get("spawn") not in (r.get("spawns") or {}):
                 out.append(finding("error", "invalid_room_transition", where, f"{p}: {k} -> room {r['id']} has no spawn {v.get('spawn')!r}"))
-            del L
+        if k == "transition" and v.get("cinematic") is not None:   # the incoming cinematic must play where the transition lands
+            nxt = ctx.cinematics.get(v["cinematic"])
+            dest = v.get("room") if v.get("room") is not None else (room or {}).get("id")
+            if not nxt:
+                out.append(finding("error", "unknown_cinematic", where, f"{p}: transition -> unknown cinematic {v['cinematic']!r}"))
+            elif nxt.get("room") and dest is not None and nxt["room"] != dest:
+                out.append(finding("error", "invalid_room_transition", where, f"{p}: transition -> cinematic {v['cinematic']} plays in room {nxt['room']!r}, not {dest!r}"))
         if k == "dialogue":
             tree = v.get("tree") or env.get("dialogue")
             D = ctx.dialogues.get(tree)

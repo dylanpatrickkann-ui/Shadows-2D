@@ -2898,7 +2898,8 @@ function startCine(id,o){o=o||{};thawFreeze('cinematic');const J=CINE[id];
   if(J&&S.run&&!o.fromScript&&!S.cine&&!S.cineQ){S.cineQ=id;return true}   // requested from a script (e.g. after a 'go'): starts when the script ends (script step "play" yields to it instead)
   if(J&&J.once&&!o.preview&&S.seen['cine:'+id]){cineDiag('once_already_played',{cinematic:id});return false}
   if(!J||S.cine||(S.run&&!o.fromScript)||(J.room&&J.room!==rk)){if(!J)console.warn('[cinematic] unknown '+id);else if(J.room!==rk)console.warn('[cinematic] '+id+' plays in room '+J.room);return false}
-  const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:0,lbOn:J.letterbox!==false,
+  const lb0=o.handoff?o.handoff.lb:(PC&&PC.fade&&PC.fade.v>=.99)?1:0;   // letterbox carried across a transition; a cinematic that opens on black opens with its bars in
+  const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:J.letterbox!==false?lb0:0,lbOn:J.letterbox!==false,
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
     p0:{x:p.x,z:p.z,y:p.y,face:p.face},clock:0,busy:0,marks:{},talk:null,follow:null,shake:null,after:null,spk:null,
     own:{hid:{},props:{},appearance:{},expr:{},attach:[],pair:false},preview:o.preview||null};
@@ -2959,7 +2960,7 @@ function cineMove(T,v,instant){const a=cineActor(v.actor),o=cineObj(a);if(!o)ret
   if(v.face)cineFace(v.actor,v.face);return u>=1}
 function cineCue(C,d){const cues=C.J.cues;if(!cues||!d.node||d.tree!=='dlg_'+C.J.dialogue)return null;
   const a=d.li===1?cues[d.node]:null,b=cues[d.node+'#'+d.li];return a&&b?[...a,...b]:(a||b||null)}
-function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C.cam){C.cam.t=C.cam.d;cineCamApply()}}
+function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C.cam){C.cam.t=C.cam.d;cineCamApply()}if(CX&&CX.phase==='in')cxRelease()}   // a dissolve still revealing this shot ends with it
 // A failed step never strands the player: any exception aborts the cinematic, which restores control, camera and actors.
 function stepCine(dt){try{stepCineInner(dt)}catch(e){const C=S.cine;cineDiag('cinematic_error',{cinematic:C&&C.id,error:String(e&&e.message||e)});console.warn(e);if(S.cine)endCine('abort')}}
 function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
@@ -2975,6 +2976,7 @@ function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;i
   if(C.endReq){if(C.owned&&dlg.length)dlg=[];cineRun(cineTimeline(J.outro),0,true);endCine('complete');return}
   if(C.phase==='intro'){if(C.talk&&dlg.length){cineDialogueInput(C);if(S.cine!==C)return}
     if(!cineRun(C.T,dt,C.skipping)||S.cine!==C)return;
+    if(!C.skipping&&((C.reveal&&C.clock<C.reveal)||(CX&&CX.phase==='in')))return;   // opened by a transition: no line over a picture that is still being revealed
     if(C.owned&&J.dialogue&&J.auto_dialogue!==false){C.phase='dialogue';if(J.start_node)enterNode('dlg_'+J.dialogue,J.start_node);else talkTree('dlg_'+J.dialogue)}
     else{C.phase='outro';C.T=cineTimeline(J.outro)}return}
   if(C.phase==='dialogue'){
@@ -2983,7 +2985,10 @@ function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;i
     C.phase='outro';C.T=cineTimeline(J.outro)}
   if(C.phase==='outro'&&cineRun(C.T,dt,C.skipping))endCine('complete')}
 // how: 'complete' (also after a skip) or 'abort'. Restores camera, controls, actors and HUD in every case.
-function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;cineRelease(C,how);
+function endCine(how){const C=S.cine;if(!C)return;S.cine=null;camShot=null;
+  if(CX&&CX.C===C&&!CX.handing){if(how==='abort')cxCancel('abort');else if(C.skipping&&C.J.skip_end)cxCancel('skip');else CX.ended=true}   // ended by an "end" step: the transition becomes a cut
+  else if(CX&&CX.phase==='in'&&how==='abort')cxRelease();
+  cineRelease(C,how);
   for(const id in C.npc0){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)Object.assign(n,C.npc0[id])}
   if(C.heroMoved||how==='abort'){const r=how!=='abort'&&C.J.release,q=r?{x:jx(r.x),z:jz(r.y),y:0,face:r.face==='left'?-1:r.face==='right'?1:C.p0.face}:C.p0;
     p.x=q.x;p.z=q.z;p.y=q.y||0;p.face=q.face}
@@ -3065,8 +3070,13 @@ function cineExt(T,k,v,instant){const C=S.cine;
   if(k==='perception'){pcCue({...v,scope:'cinematic'});return true}
   if(k==='intrusion'){pcIntrusion({...v,scope:'cinematic'});return true}
   if(k==='fade'){if(!T.started){T.started=true;pcFade(instant?{...v,duration:0}:v)}return !(v.wait&&!instant&&PC.fade&&PC.fade.t<PC.fade.dur)}
-  if(k==='transition'){const f=v.fade??.5,fi=v.fade_in??f,sc=[{fade:{to:1,duration:f}},{wait:f},{go:{room:v.room,spawn:v.spawn}},{fade:{to:0,duration:fi}}];if(v.settle)sc.push({wait:v.settle});
-    C.after=[{script:sc},...(v.then||[])];C.endReq=true;return true}
+  if(k==='transition'){   // a directed cut to another room and/or cinematic (cxBegin, "Transitions between shots")
+    if(CX&&CX.C===C&&CX.handing)return true;   // met again while the hand-off completes the outro at once
+    if(C.skipping&&C.J.skip_end){if(CX&&CX.C===C)cxCancel('skip');return true}   // skip_end replaces the whole ending, transition included
+    if(C.preview){C.after=[{transition:v}];C.endReq=true;return true}   // preview lists the hand-off as the outcome, never plays it
+    if(!T.started){if(CX&&CX.phase==='in'&&!instant)return false;   // a shot is fully revealed before it hands over (no double exposure, no pop)
+      T.started=true;cxBegin(C,v,instant&&!C.skipping)}   // instant outside a skip (an "end" step): a cut
+    return false}   // waits: cxTick hands the cinematic over once the outgoing shot is concealed
   if(k==='music'||k==='ambience'||k==='sfx'||k==='volume'){audioCmd(k,v);return true}
   if(k==='event'){evQueue(v);return true}
   cineDiag('unknown_step',{cinematic:C.id,step:k});return true}
@@ -3103,6 +3113,61 @@ function cineRelease(C,how){
   for(const ch in C.own.expr){const v=C.own.expr[ch];S.expr=S.expr||{};if(v==null)delete S.expr[ch];else S.expr[ch]=v}
   for(const[r,id]of C.own.attach){const a=cfxActor(r);if(a&&S.attach&&S.attach[a.key])S.attach[a.key]=S.attach[a.key].filter(x=>x!==id)}
   presReset();if(typeof PC!=='undefined'&&PC)pcClear({scope:'cinematic'});C.talk=null;C.follow=null;C.shake=null}
+// ---- transitions between shots (design/rules/cinematics.md "Transitions between shots"). The transition step hands the
+// running cinematic over to a room and/or the next cinematic as one directed cut, never as "end, restore the room, then
+// fade". Until the outgoing shot is concealed the cinematic keeps owning everything it owned: camera position, zoom and any
+// move in progress, lighting, props, perception cues, letterbox. Then, in one step with no frame drawn in between, the
+// rest of its outro runs at once, it is released (endCine 'complete': "end" effects), the destination is entered, the
+// incoming cinematic starts with the letterbox carried over and is pre-rolled one zero-length step so its first framing
+// exists before any of it is visible, and the reveal begins while it plays on.
+//   fade      out to a colour (fade s), stay covered (hold s), fade in (fade_in s) while the incoming shot runs
+//   dissolve  one snapshot of the outgoing frame (world pass, under letterbox and UI) blended over the live incoming shot
+//             for fade_in s, then released: one canvas per dissolve, no per-frame allocation, no texture copies
+//   cut       hand-off with no fade
+// Skip: skip_end replaces the transition; without it the transition still plays. Abort (room change, reload, error,
+// watchdog) cancels it and clears its cover. Nothing here is saved.
+let CX=null;   // {C, v, style, phase:'out'|'in', t, out, hold, din, want, snap, handing, ended, lb, steps}
+const CX_STYLES=['fade','dissolve','cut'];
+function cxBegin(C,v,instant){if(CX)cxRelease();
+  const style=instant?'cut':CX_STYLES.includes(v.style)?v.style:'fade',f=Math.max(0,v.fade??.5);
+  CX={C,v,style,phase:'out',t:0,out:style==='fade'?f:0,hold:style==='fade'?Math.max(0,v.hold||0):0,din:Math.max(0,v.fade_in??f),
+    want:style==='dissolve',snap:null,handing:false,ended:false,lb:C.lb,steps:0};
+  if(style==='fade')pcFade({to:1,duration:CX.out,color:v.color})}
+function cxTick(dt){const X=CX;
+  if(X.phase==='out'){X.t+=dt;X.steps++;
+    const ready=X.ended||X.style==='cut'||(X.style==='fade'?X.t>=X.out+X.hold:!!X.snap||X.steps>2);   // dissolve: snapshot taken by the last draw (else cxHandoff draws once)
+    if(ready&&(X.ended||S.cine===X.C))cxHandoff();return}
+  X.t+=dt;if(X.t>=X.din)cxRelease()}
+function cxHandoff(){const X=CX,C=X.C,v=X.v;X.handing=true;
+  if(S.cine===C){if(C.owned&&dlg.length)dlg=[];X.lb=C.lb;
+    if(C.phase==='outro')cineRun(C.T,0,true);else cineRun(cineTimeline(C.J.outro),0,true);   // the rest of the ending, at once
+    if(X.style==='dissolve'&&!X.snap&&!C.preview){X.cap=true;draw();X.cap=false}   // no frame drawn since the step began (hidden tab, test): draw the outgoing frame once
+    if(S.cine===C)endCine('complete')}   // released under cover: camera, lighting, props, cues; "end" effects run
+  if(CX!==X)return;   // the ending reset the level (end_level) or started another transition
+  if(v.room&&ROOMS[v.room]){const sp=ROOMS[v.room].spawns[v.spawn];
+    if(sp){Object.assign(p,{x:sp.x,z:sp.z,y:(v.h||0)*K,vx:0,vz:0,vy:0,on:true,atk:null,dash:null});enter(v.room)}else cineDiag('transition_spawn_missing',{room:v.room,spawn:v.spawn})}
+  snapCam();
+  if(v.cinematic){if(startCine(v.cinematic,{fromScript:true,handoff:X})&&S.cine&&S.cine.id===v.cinematic){S.cine.reveal=X.style==='cut'?0:X.din;stepCine(0)}   // pre-roll: first framing before the reveal; its dialogue waits for the reveal
+    else cineDiag('transition_cinematic_failed',{cinematic:v.cinematic,room:rk})}
+  if(!v.cinematic&&v.settle)runEffects([{script:[{wait:v.settle}]}]);   // control returns after settle s (as before)
+  if(v.then)runEffects(v.then);
+  if(CX!==X)return;
+  if(X.style==='fade')pcFade({to:0,duration:X.din,color:v.color});
+  if(X.style==='dissolve'&&X.snap&&X.din>0){X.phase='in';X.t=0;X.handing=false}else cxRelease()}
+// the transition is over (or replaced): drop the snapshot at once
+function cxRelease(){const X=CX;if(!X)return;CX=null;if(X.snap){X.snap.width=X.snap.height=0;X.snap=null}}
+// skip / abort / reset while a transition runs: release it and never leave the screen covered
+function cxCancel(how){const X=CX;if(!X)return;if(X.style==='fade'&&X.phase==='out'&&how!=='reset'&&PC&&PC.fade)pcFade({to:0,duration:how==='skip'?0:.3});cxRelease()}
+// draw(): take the dissolve snapshot / blend it over the incoming shot (screen space, before letterbox and UI)
+function cxDraw(){const X=CX;
+  if(X.phase==='out'){if(X.want&&!X.snap&&(X.cap||S.cine===X.C))X.snap=cxSnapshot();return}
+  if(!X.snap)return;const u=X.din>0?Math.min(1,X.t/X.din):1,a=1-u*u*(3-2*u);if(a<=0)return;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=a;ctx.drawImage(X.snap,0,0,cv.width,cv.height);ctx.restore()}
+function cxSnapshot(){try{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c}catch(e){cineDiag('transition_snapshot_failed',{error:String(e&&e.message||e)});return null}}
+// how far a dissolve has revealed the incoming shot (1 = fully): screen-space overlays of that shot (phone UI) follow it
+function cxReveal(){const X=CX;if(!X||X.phase!=='in'||!X.snap)return 1;const u=X.din>0?Math.min(1,X.t/X.din):1;return u*u*(3-2*u)}
+// the outgoing letterbox while a dissolve reveals a scene without one (gameplay), so the bars never pop
+function cxBarsLb(){const X=CX;if(!X||X.phase!=='in'||!X.lb)return 0;const u=X.din>0?Math.min(1,X.t/X.din):1;return X.lb*(1-u)}
 // a save taken while a cinematic runs stores the committed appearance, never the temporary one
 function cineSaveView(o){const C=S&&S.cine;if(!C||!C.own)return o;const A={...(o.appearance||{})},E={...(o.expressions||{})};
   for(const ch in C.own.appearance){const v=C.own.appearance[ch];if(v==null)delete A[ch];else A[ch]=v}
@@ -3163,7 +3228,8 @@ function drawCineActor(a,X,Y,face,scale){const F=cinePoseFrame(a);if(!F||F.P.boo
   ctx.save();paintedActorLight(X,Y-30);ctx.translate(Math.round(X+o[0]*K*f),Math.round(Y-o[1]*K));if(s!==1)ctx.scale(s,s);
   const g=P.mirror?-f:f;ctx.drawImage(F.img[g>0?0:1],-(g>0?F.ax:F.cell-F.ax),-F.ay);ctx.restore();return true}
 // letterbox + skip control (screen space); the HUD is hidden while a cinematic runs
-function drawCineBars(){const C=S.cine,h=Math.round(H*.085*C.lb);if(h>0){ctx.fillStyle='#000';ctx.fillRect(0,0,W,h);ctx.fillRect(0,H-h,W,h)}
+function drawBars(lb){const h=Math.round(H*.085*lb);if(h>0){ctx.fillStyle='#000';ctx.fillRect(0,0,W,h);ctx.fillRect(0,H-h,W,h)}}
+function drawCineBars(){const C=S.cine;drawBars(C.lb);
   if(C.J.skippable===false||C.skipping){C.skipRect=null;return}
   const touch=matchMedia&&matchMedia('(pointer:coarse)').matches,lab=touch&&PAD.mode!=='pad'?'Skip ▸▸':kp('Hold Esc · Skip','Hold '+G(9)+' · Skip');ctx.font='600 14px Barlow, sans-serif';
   const w=Math.ceil(ctx.measureText(lab).width)+24,x=W-w-14,y=10;C.skipRect=[x,y,w,26];
@@ -3797,7 +3863,8 @@ function updPerception(dt){if(!PC)pcReset();
   const P=perceptionLevel(),f=1-Math.exp(-dt/Math.max(.05,(P&&P.smoothing_s)||PERC.smoothing_s||.6));
   for(const k of PCH)PC.cur[k]+=(tg[k]-PC.cur[k])*f;const tc=hexRgb(tcol||'#6a4a8a');PC.col=PC.col.map((v,i)=>v+(tc[i]-v)*f);
   const F=PC.fade;if(F){F.t+=dt;const u=F.dur>0?Math.min(1,F.t/F.dur):1;F.v=F.from+(F.to-F.from)*u*u*(3-2*u);if(u>=1&&F.to<=0)PC.fade=null}}
-function pcFade(v){const o=typeof v==='number'?{to:v}:v||{},cur=PC.fade?PC.fade.v:0;PC.fade={from:cur,to:pcClamp(o.to??1),dur:Math.max(0,+o.duration||0),t:0,v:cur,col:o.color||'#000000'}}
+function pcFade(v){const o=typeof v==='number'?{to:v}:v||{},cur=PC.fade?PC.fade.v:0,to=pcClamp(o.to??1),dur=Math.max(0,+o.duration||0);
+  PC.fade={from:cur,to,dur,t:0,v:dur>0?cur:to,col:o.color||'#000000'}}   // duration 0 covers this very frame (a cut to black never shows one more frame)
 const pcVisible=()=>!!PC&&(PC.ents.length>0||PCH.some(k=>!PAUDIO[k]&&PC.cur[k]>.003));
 // intrusion placeholders (code-drawn; art replaces them later): silhouette, tendril, vista, eye_glow
 function drawEnt(e,a){if(e.sprite&&e.space!=='actor'&&drawEntSprite(e,a))return;const col=e.color;ctx.save();ctx.globalAlpha=Math.min(1,a);
@@ -4021,7 +4088,7 @@ function transferHospitalVials(){
   return Math.min(quantity,rewards.length);
 }
 let ROOMS,S,keys={},pressed={},room,rk,p,dlg=[],toast={t:0,s:''},banner=0,t=0,running=false,startTime=0,fade=0;
-function reset(carry){
+function reset(carry){if(typeof CX!=='undefined'&&CX)cxCancel('reset');   // a level change never inherits a transition (its snapshot is released)
   ROOMS=JSON.parse(JSON.stringify(LEVELS[LEVEL].rooms));dlg=[];
   roomCachesFor(LEVEL);
   // JSON cloning duplicates block.prop objects. Restore references to canonical room props.
@@ -5211,7 +5278,7 @@ function dlgInput(){const d=dlg[0];
   dlgEnded()}
 function dlgNext(){const d=dlg.shift();if(d&&d.next)enterNode(d.next[0],d.next[1])}
 function dlgEnded(){if(dlg.length)return;S.talkNpc=null;if(S.heroSeat){S.heroSeat=null;snapCam()}if(S.finishAfter&&!S.cine)finish()}
-function step(dt){FDT=dt;lfxUpdate(dt);
+function step(dt){FDT=dt;lfxUpdate(dt);if(CX)cxTick(dt);   // transitions between shots: hand-off and dissolve clock
   if(!S.preview&&(S.questT=(S.questT||0)+dt)>=.2){S.questT=0;QuestFX.tick(questHost())}   // quest runtime: auto starts, latched objective conditions (5 Hz, also during dialogue)
   if(S.utilityModal){updateUtilityModal(dt);pressed={};return}
   if(S.cine){stepCine(dt);pressed={};return}
@@ -5864,7 +5931,7 @@ menuTab({id:'powers',label:'Powers',order:50,
     if(ch.pending>0&&artOpen(id)&&artOptions(id).length)out.push({header:1,label:ch.pending+' level-up choice'+(ch.pending>1?'s':'')+' waiting'});
     return out}});
 
-function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars();   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
+function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars();else if(CX)drawBars(cxBarsLb());   // cinematic levels (player.hud false): no HUD bars, room banner or minimap; dialogue/toasts/fades stay
   if(!cine){ctx.fillStyle='rgba(12,9,18,.7)';ctx.fillRect(14,14,232,42);ctx.font='700 16px Oswald, sans-serif';ctx.textAlign='left';ctx.fillStyle='#efe6dc';ctx.fillText(CHARS[HERO].name.toUpperCase(),24,33);{const nw=ctx.measureText(CHARS[HERO].name.toUpperCase()).width;ctx.font='600 12px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.fillText('Lv '+CH().level,30+nw,33)}
    ctx.font='600 13px Barlow, sans-serif';ctx.fillStyle='#a89aa8';ctx.textAlign='right';ctx.fillText(Math.max(0,Math.ceil(p.hp))+' / '+STAT.maxHp,236,33);
    ctx.fillStyle='#2a1f30';ctx.fillRect(24,40,212,8);ctx.fillStyle=p.hp/STAT.maxHp>.35?'#7fbf6a':'#d0603c';ctx.fillRect(24,40,212*Math.max(0,p.hp)/STAT.maxHp,8);
@@ -5883,15 +5950,15 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
   if(toast.t>0){ctx.globalAlpha=Math.min(1,toast.t);ctx.font='600 18px Barlow, sans-serif';ctx.textAlign='center';const w=ctx.measureText(toast.s).width+30;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(W/2-w/2,64,w,34);ctx.fillStyle='#efe6dc';ctx.fillText(toast.s,W/2,87);ctx.globalAlpha=1}
   if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade*1.6})`;ctx.fillRect(0,0,W,H)}
   if(S.invOpen)drawMenu();
-  if(S.phone)drawPhone(S.phone);
+  if(S.phone)drawPhone(S.phone,cxReveal());   // part of the shot: revealed with it
   if(S.closeup)drawCloseup();
   if(dlg.length&&!(S.cine&&S.cine.block))drawDialogue()}
 // phone effect (UI-001 Haven phone, 2026-12-05): {quad: [[x,y]x4] logical screen px of the inner glass (TL, TR, BR, BL),
 // time, contact, messages: [{from: "in"|"out", text, at: s}, {typing: "in"|"out", at, until}]}. Drawn into a rectangle
 // and mapped onto the glass with an affine fit (TL/TR/BL), clipped to the quad. Deep teal glass, gold incoming / cyan
 // outgoing bubbles (3-slice from the kit), cream text; all text is runtime.
-function drawPhone(P){const q=P.quad;if(!q)return;const W0=300,H0=540,el=t-P.t0,g=ctx;
-  g.save();g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)g.lineTo(q[i][0],q[i][1]);g.closePath();g.clip();
+function drawPhone(P,ga=1){const q=P.quad;if(!q||ga<=0)return;const W0=300,H0=540,el=t-P.t0,g=ctx;   // ga: overall opacity (a dissolve revealing the shot)
+  g.save();g.globalAlpha=ga;g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)g.lineTo(q[i][0],q[i][1]);g.closePath();g.clip();
   g.transform((q[1][0]-q[0][0])/W0,(q[1][1]-q[0][1])/W0,(q[3][0]-q[0][0])/H0,(q[3][1]-q[0][1])/H0,q[0][0],q[0][1]);
   const bg=g.createLinearGradient(0,0,0,H0);bg.addColorStop(0,'#0f3b3d');bg.addColorStop(1,'#0a2a2d');g.fillStyle=bg;g.fillRect(0,0,W0,H0);
   g.fillStyle='rgba(120,230,230,.06)';for(let y=0;y<H0;y+=4)g.fillRect(0,y,W0,1);
@@ -5901,8 +5968,8 @@ function drawPhone(P){const q=P.quad;if(!q)return;const W0=300,H0=540,el=t-P.t0,
   g.fillStyle='#f2e6c8';g.font='700 22px Oswald, sans-serif';g.textAlign='center';g.fillText(P.contact||'',W0/2,78);
   let y=110;g.font='20px Barlow, sans-serif';
   for(const m of P.messages||[]){if(el<(m.at||0)||(m.until!=null&&el>=m.until))continue;const a=Math.min(1,(el-(m.at||0))/.25),side=m.typing||m.from,out=side==='out';
-    g.globalAlpha=a;
-    if(m.typing){const f=HF('ui_typing_indicator');if(f){const s=40/f.h,x=out?W0-14-f.w*s:14;hBlitS(g,'ui_typing_indicator',x,y,s)}y+=52;g.globalAlpha=1;continue}
+    g.globalAlpha=a*ga;
+    if(m.typing){const f=HF('ui_typing_indicator');if(f){const s=40/f.h,x=out?W0-14-f.w*s:14;hBlitS(g,'ui_typing_indicator',x,y,s)}y+=52;g.globalAlpha=ga;continue}
     const n=out?'ui_bubble_out_short':'ui_bubble_in_short',f=HF(n),tw=g.measureText(m.text).width,h=48,w=Math.min(W0-28,Math.max(90,tw+44)),x=out?W0-14-w:14;
     if(f){const s=h/f.h,cap=Math.min(f.w*.3,24/s);   // 3-slice: caps keep their trim, the middle stretches with the text
       const r=f.res||1,im=ENVIMG()[f.im||0];g.imageSmoothingEnabled=true;
@@ -6020,6 +6087,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hr
   if(room.d==='diner'){ctx.fillStyle='rgba(255,190,110,.07)';ctx.fillRect(0,0,W,H)}
   if(!perceptionLevel()&&!(PC&&PC.dbg.band))drawSanityFx(); // levels with "perception": the controller draws Sanity instead
   if(bcur&&!heroBark()){ctx.font='italic 17px Barlow, sans-serif';const ls=wrap(bcur.s,560),w=Math.max(...ls.map(l=>ctx.measureText(l).width))+40,h=ls.length*22+16;ctx.fillStyle='rgba(16,11,22,.86)';ctx.fillRect(W/2-w/2,H-24-h,w,h);ctx.strokeStyle='#b89560';ctx.strokeRect(W/2-w/2+.5,H-24-h+.5,w-1,h-1);ctx.fillStyle='#e8dccb';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,W/2,H-24-h+27+i*22))}
+  if(CX)cxDraw();   // dissolve: snapshot / blend, under the letterbox and UI
   if(camDbg)drawCamDebug();
   drawUI();drawUtilityModal();drawCineFade();if(PC&&PC.dbg.panel)drawPcDebug()}
 const heroBark=()=>bcur&&(bcur.who==='evan'||bcur.who===HERO); // the controlled hero's barks are speech bubbles over them

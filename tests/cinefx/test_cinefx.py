@@ -250,6 +250,19 @@ class Findings(unittest.TestCase):
         self.assertTrue(all(f.get("heuristic") for f in F if f["code"] == "missing_completion_behavior"))
         self.assertEqual(codes(findings({"intro": [{"move": {"actor": "ghost", "x": 1}}], "end": [{"set_flag": "x"}]}), "error") & {"missing_actor"}, {"missing_actor"})
 
+    def test_transitions_between_shots(self):
+        """transition: room optional, incoming cinematic must exist and play where the transition lands, style is a closed set."""
+        E = lambda doc: codes(findings({"end": [{"set_flag": "x"}], **doc}), "error")
+        roof_cine = next(c for c, J in CTX.cinematics.items() if J.get("room") == ROOF["room"])
+        other = next(c for c, J in CTX.cinematics.items() if J.get("room") and J.get("room") != ROOF["room"])
+        self.assertEqual(E({"outro": [{"transition": {"cinematic": roof_cine, "style": "dissolve", "fade_in": 1.2}}]}) & {"invalid_room_transition", "unknown_cinematic", "bad_param"}, set())
+        self.assertEqual(E({"outro": [{"transition": {"style": "fade", "fade": 0.7, "hold": 0.1}}]}) & {"invalid_room_transition", "missing_param"}, set())
+        self.assertIn("bad_param", E({"outro": [{"transition": {"style": "wipe"}}]}))
+        self.assertIn("unknown_cinematic", E({"outro": [{"transition": {"cinematic": "no_such_cinematic"}}]}))
+        self.assertIn("invalid_room_transition", E({"outro": [{"transition": {"cinematic": other}}]}))   # plays in another room
+        self.assertIn("invalid_room_transition", E({"outro": [{"transition": {"spawn": "start"}}]}))     # a spawn needs its room
+        self.assertIn("unknown_param", E({"outro": [{"transition": {"dissolve": 1}}]}))
+
     def test_audio_is_flagged_not_pretended(self):
         F = findings({"intro": [{"music": {"id": "theme"}}], "end": [{"set_flag": "x"}]})
         self.assertTrue(any(f["code"] == "unsupported_action" and f["severity"] == "warning" and f.get("backend") == "audio" for f in F))

@@ -52,38 +52,20 @@
    "hold": 0.6
   }
  ],
- "outro": [],
+ "outro": [
+  {
+   "transition": {
+    "room": "op_phone",
+    "spawn": "start",
+    "cinematic": "cine_op_phone",
+    "style": "dissolve",
+    "fade_in": 0.8
+   }
+  }
+ ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_phone",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_phone"
-    }
-   ]
   }
  ],
  "skip_end": [

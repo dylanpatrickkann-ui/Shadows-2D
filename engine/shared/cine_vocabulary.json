@@ -950,27 +950,42 @@
    "blocking": "always",
    "params": {
     "room": {
-     "type": "id",
-     "req": true
+     "type": "id"
     },
     "spawn": {
-     "type": "id",
-     "req": true
+     "type": "id"
+    },
+    "cinematic": {
+     "type": "id"
+    },
+    "style": {
+     "type": "string",
+     "values": [
+      "fade",
+      "dissolve",
+      "cut"
+     ]
     },
     "fade": {
      "type": "number"
     },
-    "then": {
-     "type": "effects"
+    "hold": {
+     "type": "number"
     },
     "fade_in": {
      "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "then": {
+     "type": "effects"
     },
     "settle": {
      "type": "number"
     }
    },
-   "doc": "End the cinematic and move to another room of the level: fade out (fade s), go, fade in (fade_in s, default fade), wait settle s, then effects. Runs after the cinematic's end effects."
+   "doc": "A directed cut to another room and/or the next cinematic (design/rules/cinematics.md 'Transitions between shots'). The outgoing shot keeps its camera, zoom, move, lighting, props, cues and letterbox until it is concealed; then the rest of the outro runs at once, the cinematic is released (its end effects run), room/spawn is entered, cinematic starts with the letterbox carried over and its first framing set before the reveal. style fade (default): fade s out to color, hold s covered, fade_in s in (default fade) while the incoming shot plays. dissolve: the outgoing frame cross-dissolves over the live incoming shot for fade_in s (default fade). cut: no fade. then: effects after arrival; settle: s of locked control after arrival when no cinematic follows. Skip: skip_end replaces the transition, else it still plays."
   },
   "music": {
    "category": "audio",

@@ -29,39 +29,19 @@
  "outro": [
   {
    "hold": 0.4
+  },
+  {
+   "transition": {
+    "room": "op_emerges",
+    "spawn": "start",
+    "cinematic": "cine_op_emerges",
+    "style": "cut"
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_emerges",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_emerges"
-    }
-   ]
   }
  ],
  "skip_end": [

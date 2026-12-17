@@ -39,39 +39,20 @@
  "outro": [
   {
    "hold": 1.4
+  },
+  {
+   "transition": {
+    "room": "op_project",
+    "spawn": "start",
+    "cinematic": "cine_op_project",
+    "style": "dissolve",
+    "fade_in": 1.2
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_project",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_project"
-    }
-   ]
   }
  ],
  "skip_end": [

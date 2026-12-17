@@ -40,38 +40,22 @@
    "hold": 2.6
   }
  ],
- "outro": [],
+ "outro": [
+  {
+   "transition": {
+    "room": "op_skatepark",
+    "spawn": "start",
+    "cinematic": "cine_op_skatepark",
+    "style": "fade",
+    "fade": 0.9,
+    "hold": 0.2,
+    "fade_in": 1.0
+   }
+  }
+ ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_skatepark",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_skatepark"
-    }
-   ]
   }
  ],
  "skip_end": [

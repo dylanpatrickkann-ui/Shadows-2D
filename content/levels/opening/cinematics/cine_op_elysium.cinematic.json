@@ -15,6 +15,9 @@
    "letterbox": true
   },
   {
+   "hold": 0.4
+  },
+  {
    "shot": {
     "x": 329.52,
     "y": 330,
@@ -31,44 +34,31 @@
     "move": 14,
     "ease": "smooth"
    }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 2.0
+   }
   }
  ],
  "outro": [
   {
    "hold": 1.2
+  },
+  {
+   "transition": {
+    "room": "op_fall",
+    "spawn": "start",
+    "cinematic": "cine_op_fall",
+    "style": "dissolve",
+    "fade_in": 1.6
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_fall",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_fall"
-    }
-   ]
   }
  ],
  "skip_end": [

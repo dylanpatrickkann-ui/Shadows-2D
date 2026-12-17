@@ -36,39 +36,22 @@
  "outro": [
   {
    "hold": 1.2
+  },
+  {
+   "transition": {
+    "room": "op_haven",
+    "spawn": "start",
+    "cinematic": "cine_op_haven",
+    "style": "fade",
+    "fade": 0.9,
+    "hold": 0.3,
+    "fade_in": 1.1
+   }
   }
  ],
  "end": [
   {
    "phone": null
-  },
-  {
-   "script": [
-    {
-     "fade": {
-      "to": 1,
-      "duration": 0.7
-     }
-    },
-    {
-     "wait": 0.8
-    },
-    {
-     "go": {
-      "room": "op_haven",
-      "spawn": "start"
-     }
-    },
-    {
-     "fade": {
-      "to": 0,
-      "duration": 0.9
-     }
-    },
-    {
-     "cinematic": "cine_op_haven"
-    }
-   ]
   }
  ],
  "skip_end": [
