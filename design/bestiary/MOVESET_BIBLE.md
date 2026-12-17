@@ -1,6 +1,6 @@
 # Bestiary Moveset and Sprite Production Bible
-Revision 0.12 — 2026-12-17 — DRAFT for author review.
-Scope: all 180 approved catalog entries eventually; this revision specifies Family 01 (11 entries, 10 distinct visual archetypes). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
+Revision 0.13 — 2026-12-17 — DRAFT for author review.
+Scope: all 180 approved catalog entries eventually; this revision completes individual review of Family 01 (11 entries) and begins Family 02 (1 of 11 entries approved). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
 
 Sources: [catalog](enemy_catalog.json), [behavior review](BEHAVIOR_REVIEW_2026-12-08.md), [art packages](art_packages.csv), [boss addendum](BOSS_ADDENDUM.md), [art pipeline](../../art/README.md), [live generated animation registry](../../ai_context/registry/animations.json). If these disagree, use author-approved behavior and current runtime registry; flag differences rather than overwrite.
 
@@ -55,7 +55,7 @@ No universal frame counts are locked by this table. Scope and minimum visual set
 5. Swarm: reuse, no art request. Military mechanical soldier is a separate Book Two addendum; excluded from these 11.
 
 ## Coverage roadmap
-01 civilian/domestic security — interaction-first individual review complete (11/180; swarm inherits drone art and behavior; stunned frames remain for Guardian). 02 Haven human combatants; 03 manufactured warlocks; 04 military terror constructs; 05 Imperial irregulars; 06 infantry/knights; 07 mages/Church; 08–10 undead/spectral/necromancers; 11–13 demons/spirits/witches; 14–19 natural and magickal fauna; 20–25 Beyond manifestations/horrors/wolves/altered humans/hazards. Named bosses are separate encounter-specific moveset sheets, not additional roster entries. Subsequent passes must preserve approved Book Two restrictions, canid affinity, pending Emissary/Flayed Hound design and wolf Sanity decisions. No production art or engine changes in this draft.
+01 civilian/domestic security — interaction-first individual review complete (11/180; swarm inherits drone art and behavior; stunned frames remain for Guardian). 02 Haven human combatants — Street Brawler approved (1/11); 03 manufactured warlocks; 04 military terror constructs; 05 Imperial irregulars; 06 infantry/knights; 07 mages/Church; 08–10 undead/spectral/necromancers; 11–13 demons/spirits/witches; 14–19 natural and magickal fauna; 20–25 Beyond manifestations/horrors/wolves/altered humans/hazards. Named bosses are separate encounter-specific moveset sheets, not additional roster entries. Subsequent passes must preserve approved Book Two restrictions, canid affinity, pending Emissary/Flayed Hound design and wolf Sanity decisions. No production art or engine changes in this draft.
 
 ### Individual review decisions (2026-12-17)
 - Inspection drone: author explicitly approved the existing creature as perfect; no changes or additional assets. Swarm inherits the same complete art set; no unique sprite work.
@@ -77,3 +77,7 @@ No universal frame counts are locked by this table. Scope and minimum visual set
 - Construct Gunner: author approved 2026-12-17. Burst Fire (6), Cooldown (3), Retreat (reuse walk); idle (3), walk (4), aim hold (1), hurt (2), shutdown (3). Total 22 frames before reuse. Ranged support with integrated firearm and civilian Art Deco aesthetic. No melee, block or special abilities. Separate muzzle flash, projectiles, steam and sparks. Exact visual design pending art review.
 
 - Guardian: author confirmed 2026-12-17 that the boss is already implemented as the test boss and needs only stunned frames. Existing implementation and artwork retained; supersedes earlier proposed additions (including new attacks and exposed-core clip). Proposed three stunned frames only; frame count not yet approved. No runtime ID change requested. Family 01 review complete; this does not mean all its proposed art is produced.
+
+## Family 02 — Haven human combatants
+### Street Brawler — approved 2026-12-17
+Ordinary street thug, aggressive, undisciplined, relatively fragile. Moves: Jab (3 frames, quick weak punch), Haymaker (5, heavily telegraphed swinging punch), Kick (4, short-range knockback). Additional art: idle (4), walk (4), run (4), hurt (3), knockdown (3), get up (3), defeat (3). Total 36 frames before reuse. May hesitate/flee when overwhelmed; reuse idle/run. No blocking, elaborate combos or magick. Reusable civilian humanoid foundation where silhouettes and baked clothing permit. Existing runtime/atlas coverage not visually audited; avoid replacing verified art. No stats or new encounter placement authorized.
