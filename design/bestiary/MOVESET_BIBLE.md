@@ -1,5 +1,5 @@
 # Bestiary Moveset and Sprite Production Bible
-Revision 0.2 — 2026-12-17 — DRAFT for author review.
+Revision 0.3 — 2026-12-17 — DRAFT for author review.
 Scope: all 180 approved catalog entries eventually; this revision specifies Family 01 (11 entries, 10 distinct visual archetypes). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
 
 Sources: [catalog](enemy_catalog.json), [behavior review](BEHAVIOR_REVIEW_2026-12-08.md), [art packages](art_packages.csv), [boss addendum](BOSS_ADDENDUM.md), [art pipeline](../../art/README.md), [live generated animation registry](../../ai_context/registry/animations.json). If these disagree, use author-approved behavior and current runtime registry; flag differences rather than overwrite.
@@ -33,8 +33,8 @@ Normally neutral or restraint-oriented; no invented combat in Sophetia's descent
 
 | Creature / scope | Actual moves and interactions | Minimum visual set | Conditional / reuse / separate effects |
 |---|---|---|---|
-| Inspection drone — minor | **Ram:** hover → flare/shake → straight committed charge → stall → resume hover. Sidestep and punish stall. Neutral variant scans or communicates. | Existing hover, windup, fire/charge, hit and fall; verify stall uses existing pose. | Existing drone_illustrated 18 frames; ambient haven_constructs poses. Warning flare, sparks and impact separate. No new board unless gap verified. |
-| Inspection drone swarm — encounter preset | **Ram:** same individual attack, group staggers charges; no unique attack. | Reuse drone completely. | Zero unique frames. |
+| Inspection drone — minor | **Ram:** hover → flare/shake → straight committed charge → stall → resume hover. Sidestep and punish stall. Neutral variant scans or communicates. | Existing set approved complete by author (2026-12-17). | Existing drone_illustrated 18 frames and ambient haven_constructs poses. No additional sprites, VFX, behavior changes or audit requested. |
+| Inspection drone swarm — encounter preset | **Ram:** same individual attack, group staggers charges; no unique attack. | Reuse drone completely. | Zero unique frames; inherited art complete. Swarm-specific encounter behavior not separately reviewed. |
 | Maintenance construct — ambient | **Work:** hold tool, repair, return to idle. **Tool swing (conditional hostile):** raise tool slowly → strike → long recovery. | Existing idle/hold_wrench/repair/recover poses for normal use. | Only if combat placement: swing clip, shared hurt/shutdown pose and walk if needed; sparks/impact separate. |
 | Loader — ambient / conditional heavy | **Cargo handling:** lift, carry, lower. **Hydraulic punch:** draw back arm → punch → recover. **Overhead slam:** raise arms → slam → slow recovery. **Grab attempt:** reach → briefly restrain if supported → release, with escape opening. Combat moves deferred until placement. | Idle and cargo poses; locomotion if actually traveling. | Compare cargo_porter_construct stills to approved loader silhouette; conditional combat needs punch, slam, grab (hold pose if required), impact/shutdown, not an entire hero set. Dust/impacts separate. |
 | Welder — ambient / conditional minor | **Weld:** tool at workpiece. **Heat burst:** raise/aim tool → short-range discharge → obvious cooldown. Interrupt or back away. | Idle/work pose; spark effect. | Conditional combat: aim/burst/recover can use one short clip, reaction and shutdown if targetable. Heat/sparks separate. |
@@ -48,7 +48,7 @@ Normally neutral or restraint-oriented; no invented combat in Sophetia's descent
 No universal frame counts are locked by this table. Scope and minimum visual sets are proposals for individual author review; conditional attacks retain approved behavior even when their production art is deferred.
 
 ### Family 01 production sequence
-1. Verify inspection drone and Guardian actual frames and behavior mappings before new requests (Guardian atlas exists; older art_packages regeneration instruction is not a current missing-art finding).
+1. Inspection drone: author-approved complete; skip further production work. Verify Guardian actual frames and behavior mappings before new requests (Guardian atlas exists; older art_packages regeneration instruction is not a current missing-art finding).
 2. Sentinel, security Watcher, construct gunner (gunner appearance approval first).
 3. Maintenance/loader/welder ambient clips first; combat clips only when applicable.
 4. Marshal and Bulwark when placement justifies them.
@@ -56,3 +56,6 @@ No universal frame counts are locked by this table. Scope and minimum visual set
 
 ## Coverage roadmap
 01 civilian/domestic security — interaction-first draft complete (11/180; individual review pending). 02 Haven human combatants; 03 manufactured warlocks; 04 military terror constructs; 05 Imperial irregulars; 06 infantry/knights; 07 mages/Church; 08–10 undead/spectral/necromancers; 11–13 demons/spirits/witches; 14–19 natural and magickal fauna; 20–25 Beyond manifestations/horrors/wolves/altered humans/hazards. Named bosses are separate encounter-specific moveset sheets, not additional roster entries. Subsequent passes must preserve approved Book Two restrictions, canid affinity, pending Emissary/Flayed Hound design and wolf Sanity decisions. No production art or engine changes in this draft.
+
+### Individual review decisions (2026-12-17)
+- Inspection drone: author explicitly approved the existing creature as perfect; no changes or additional assets. Swarm inherits the same complete art set; no unique sprite work.
