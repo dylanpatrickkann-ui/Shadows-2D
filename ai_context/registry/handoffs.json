@@ -3,6 +3,19 @@
  "_notes": "AI task handoffs (shadows2d.handoff/1) and completions; format in design/infrastructure/handoffs.md. Validity here is structural; `shadows handoff validate` also checks input hashes.",
  "handoffs": [
   {
+   "task_id": "alex_tank_top_bedroom",
+   "type": "art_integration",
+   "title": "Alex bedroom clothing correction and reusable tank-top contextual set",
+   "assignee": "claude",
+   "status": "completed",
+   "file": "design/handoffs/alex_tank_top_bedroom.handoff.json",
+   "completion": "design/handoffs/alex_tank_top_bedroom.completion.json",
+   "example": false,
+   "valid": true,
+   "scope": {"characters": ["alex"], "levels": ["level4_sneaking_out"], "rooms": ["alex_bedroom"], "scenes": [], "assets": ["alex_tank_top", "alex_tank_top_contextual"]},
+   "open_decisions": ["stereo_hand_alignment", "aerosol_board"]
+  },
+  {
    "task_id": "example_tim_apartment_dressing",
    "type": "room_patch",
    "title": "EXAMPLE: dress Tim's apartment with more clutter near the couch",
