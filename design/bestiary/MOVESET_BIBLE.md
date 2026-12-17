@@ -1,5 +1,5 @@
 # Bestiary Moveset and Sprite Production Bible
-Revision 0.3 — 2026-12-17 — DRAFT for author review.
+Revision 0.4 — 2026-12-17 — DRAFT for author review.
 Scope: all 180 approved catalog entries eventually; this revision specifies Family 01 (11 entries, 10 distinct visual archetypes). No changes to canon, combat balance, runtime IDs, encounters or art authorized by this draft.
 
 Sources: [catalog](enemy_catalog.json), [behavior review](BEHAVIOR_REVIEW_2026-12-08.md), [art packages](art_packages.csv), [boss addendum](BOSS_ADDENDUM.md), [art pipeline](../../art/README.md), [live generated animation registry](../../ai_context/registry/animations.json). If these disagree, use author-approved behavior and current runtime registry; flag differences rather than overwrite.
@@ -35,7 +35,7 @@ Normally neutral or restraint-oriented; no invented combat in Sophetia's descent
 |---|---|---|---|
 | Inspection drone — minor | **Ram:** hover → flare/shake → straight committed charge → stall → resume hover. Sidestep and punish stall. Neutral variant scans or communicates. | Existing set approved complete by author (2026-12-17). | Existing drone_illustrated 18 frames and ambient haven_constructs poses. No additional sprites, VFX, behavior changes or audit requested. |
 | Inspection drone swarm — encounter preset | **Ram:** same individual attack, group staggers charges; no unique attack. | Reuse drone completely. | Zero unique frames; inherited art complete. Swarm-specific encounter behavior not separately reviewed. |
-| Maintenance construct — ambient | **Work:** hold tool, repair, return to idle. **Tool swing (conditional hostile):** raise tool slowly → strike → long recovery. | Existing idle/hold_wrench/repair/recover poses for normal use. | Only if combat placement: swing clip, shared hurt/shutdown pose and walk if needed; sparks/impact separate. |
+| Maintenance construct — ambient | **Work:** hold tool, repair, return to idle. **Tool swing (conditional hostile):** raise tool slowly → strike → long recovery. | Existing idle/hold_wrench/repair/recover poses for normal use. | Author-approved 2026-12-17. Walk as needed; only if combat placement: one simple slow telegraphed tool swing, hit reaction 1–2 frames, shutdown 1–2 frames; no combos, guard or special moves. Sparks/impact separate. |
 | Loader — ambient / conditional heavy | **Cargo handling:** lift, carry, lower. **Hydraulic punch:** draw back arm → punch → recover. **Overhead slam:** raise arms → slam → slow recovery. **Grab attempt:** reach → briefly restrain if supported → release, with escape opening. Combat moves deferred until placement. | Idle and cargo poses; locomotion if actually traveling. | Compare cargo_porter_construct stills to approved loader silhouette; conditional combat needs punch, slam, grab (hold pose if required), impact/shutdown, not an entire hero set. Dust/impacts separate. |
 | Welder — ambient / conditional minor | **Weld:** tool at workpiece. **Heat burst:** raise/aim tool → short-range discharge → obvious cooldown. Interrupt or back away. | Idle/work pose; spark effect. | Conditional combat: aim/burst/recover can use one short clip, reaction and shutdown if targetable. Heat/sparks separate. |
 | Sentinel — standard | **Baton strike:** raise baton → electrified swing → recover. **Punch:** chamber fist → short punch → recover. **Block:** raise guard → hold until release/guard break; flank or interrupt. Patrol and apprehend; normally restrained. | Idle/patrol gait, baton strike, punch, guard pose, hurt/guard-break reaction (reuse if readable), shutdown. | Friendly idle reuse ordinary idle unless unique gesture needed. Separate baton arc/electric VFX. No military chassis substitute. |
@@ -59,3 +59,5 @@ No universal frame counts are locked by this table. Scope and minimum visual set
 
 ### Individual review decisions (2026-12-17)
 - Inspection drone: author explicitly approved the existing creature as perfect; no changes or additional assets. Swarm inherits the same complete art set; no unique sprite work.
+
+- Maintenance construct: author approved the minimal interaction/moveset proposal. Existing idle and repair art; walking as needed; single slow tool swing, 1–2-frame hit and shutdown reactions only if combat is needed. No additional combat production required until placement warrants it.
