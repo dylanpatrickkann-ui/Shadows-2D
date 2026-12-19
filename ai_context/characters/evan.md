@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
 
-Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_imperial, test_level5_systems, test_lighting, test_skyrail, test_utilities, test_wilderness · spoken lines: 121 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 121 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
 
@@ -25,6 +25,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `skyrail_pairs` → `pair_evan_chuck_train` | `art/atlases/prototype/skyrail_pairs_atlas.webp` | 3840×256 | 320×256 @x4 (logical 64.0) | 7 | chuck_explains:1, evan_headache:1, evan_responds:1, evan_withdraws:1, idle:1, quiet_hangover:1, shared_silence:1 | approval **other** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `study_hero_scene_cast` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `study_hero_scene_cast` → `evan_scene_b` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 18 | amused:1, cuff:1, interview_seat:1, interview_talk:1, lounge_doorway:1, lounge_impatient:1, lounge_phone:1, lounge_recline:1, lounge_relieved:1, lounge_seat:1, offer_arm:1, vitals_listen:1, vitals_seat:1, vitals_talk:1, waiver_accept:1, waiver_sign:1, withdrawn:1, wrist_reveal:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `veraken_pairs` → `pair_evan_veraken` | `art/atlases/prototype/veraken_pairs_atlas.webp` | 2688×960 | 448×320 @x4 (logical 80.0) | 7 | crouch_talk:1, explain:1, hold:1, hug:1, proud:1, question:1, shoulder:1 | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `veraken_pairs` → `pair_evan_veraken_drawing` | `art/atlases/prototype/veraken_pairs_atlas.webp` | 2688×960 | 448×320 @x4 (logical 80.0) | 7 | hold:1, pass_pencil:1, praise:1, show_drawing:1, sketch:1, veraken_draws:1, watch:1 | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)

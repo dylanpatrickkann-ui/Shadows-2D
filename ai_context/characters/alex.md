@@ -26,6 +26,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `skyrail_pairs` → `pair_evan_alex_train` | `art/atlases/prototype/skyrail_pairs_atlas.webp` | 3840×256 | 320×256 @x4 (logical 64.0) | 7 | alex_explains:1, alex_jokes:1, alex_reclines:1, alex_shows_phone:1, idle:1, quiet_ride:1, relaxed_pair:1 | approval **other** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `study_hero_scene_cast` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `study_hero_scene_cast` → `alex_scene_b` | `art/atlases/prototype/study_hero_scene_cast_atlas.webp` | 4032×2688 | 672×672 @x6 (logical 112.0) | 6 | joke:1, look_away:1, neutral:1, offer_wrist:1, pulse_ready:1, vitals_seat:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `veraken_pairs` → `pair_alex_veraken` | `art/atlases/prototype/veraken_pairs_atlas.webp` | 2688×960 | 448×320 @x4 (logical 80.0) | 7 | comfort:1, fist_bump:1, hold:1, laugh:1, protect:1, ruffle:1, tease:1 | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)
