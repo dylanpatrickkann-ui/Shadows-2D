@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Imperial Settlement Kit v1, Veraken art, pilot civilians (2026-12-19)
+
+- Status: in_progress (integrated; author review pending).
+- Records: `design/levels/imperial_settlement/INTEGRATION.md`, `design/characters/veraken_art/INTEGRATION.md`.
+- Author decisions: IMP_01 rural homes approval, heraldry canon, which pilot civilians stay.
+- Art still missing: Veraken portraits, open boom gate / gates, fence end caps, civilian walk and talk frames.
+- Done when: the author has walked "Settlement kit and Veraken" in the test menu and the decisions are recorded.
+
 ### Haven morning, the playable opening section (2026-12-19)
 
 - Status: in_progress (integrated; author review pending).

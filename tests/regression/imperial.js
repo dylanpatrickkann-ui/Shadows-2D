@@ -7,13 +7,13 @@
   const into = k => { HERO = 'evan'; begin('imptest'); enter(k); snapCam(); quiet(); };
 
   // 1. kits registered: 16 kits on image slots 37-52, every frame resolvable, kit animation library loaded
-  { const kits = KITS_12.filter(q => /^imp_.*_kit$/.test(q.k));
+  { const kits = KITS_12.filter(q => /^imp_(?!set_).*_kit$/.test(q.k));
     ok('16 Imperial kits registered (level-scoped)', kits.length === 16, kits.map(q => q.k));
-    const n = Object.keys(HENV.frames).filter(k => k.startsWith('imp_')).length;
+    const n = Object.keys(HENV.frames).filter(k => k.startsWith('imp_') && !k.startsWith('imp_set_')).length;
     ok('372 Imperial frames merged into HENV', n === 372, n);
     ok('11 six-frame kit animations', Object.keys(HANIM).length === 11 && Object.values(HANIM).every(a => a.frames.length === 6 && a.frames.every(f => HF(f))),
        Object.keys(HANIM));
-    ok('Imperial frames sit on slots 37-52', Object.keys(HENV.frames).filter(k => k.startsWith('imp_')).every(k => HF(k).im >= 37 && HF(k).im <= 52)); }
+    ok('Imperial frames sit on slots 37-52', Object.keys(HENV.frames).filter(k => k.startsWith('imp_') && !k.startsWith('imp_set_')).every(k => HF(k).im >= 37 && HF(k).im <= 52)); }
 
   // 2. every prop/background sprite in every validation room exists, and each room draws without throwing
   { const missing = [], errs = [];

@@ -114,7 +114,7 @@ def checker_model(px):
     return np.where((((xx + ox) // P) + ((yy + oy) // P)) % 2 == 0, t0, t1).astype(np.float32)
 
 
-def matte_white_fx(px, steam=False, checker=False):
+def matte_white_fx(px, steam=False, checker=False, gain=1.0):
     """Art on a baked near-white backdrop (Steamworks effects board, values 247-255 with faint noise).
     Emissive: for each pixel the smallest alpha that explains it as a colour over white, a = max_c (W - O_c) / W,
     colour unmixed F = W - (W - O) / a. Saturated fire, sparks and Aether cores come out opaque with their own colour;
@@ -139,6 +139,8 @@ def matte_white_fx(px, steam=False, checker=False):
         rgb = np.clip(px * 0.98, 0, 255)                          # steam keeps its own pale shading
         alpha[alpha < .04] = 0
         return rgb, alpha
+    if gain != 1.0:                      # opt-in (Veraken 2026-12-19): denser, paler glow, so it does not turn olive on dark rooms
+        a_em = np.clip(a_em * gain, 0, 1)
     a = np.maximum(a_em, 1e-3)[..., None]
     rgb = W - d / a
     a_em[a_em < .03] = 0
@@ -232,6 +234,11 @@ def apply_matte(sub, S):
     m = S['matte']
     if m == 'magenta':
         rgb, a = matte_magenta(sub)
+        if S.get('keep_violet'):         # opt-in (Imperial Settlement 2026-12-19): violet paint (flowers, dyed cloth, glass) has
+            px = sub[..., :3].astype(np.float32)     # more blue than red, the backing does not: keep it opaque in its own colour.
+            core = ndi.distance_transform_edt(a > .06) > 1.5     # the antialiased rim next to the backing stays keyed
+            v = core & (a > .3) & (px[..., 2] - px[..., 0] > S['keep_violet'])
+            rgb, a = np.where(v[..., None], px, rgb), np.where(v, 1.0, a).astype(np.float32)
         if S.get('despill_edge'):        # opt-in: magenta baked into opaque outline pixels of downscaled boards
             band = (ndi.distance_transform_edt(a > .5) <= S['despill_edge']) & (a > 0)
             ex = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 6, 0, None) * band
@@ -240,6 +247,12 @@ def apply_matte(sub, S):
         return rgb, a
     if m == 'alpha':
         rgb, a = matte_alpha(sub, tuple(S.get('ramp', (40, 200))))
+        if S.get('despill_edge'):        # opt-in (Veraken 2026-12-19): magenta baked into the soft rim of an RGBA board
+            rgb = rgb.copy()
+            band = (ndi.distance_transform_edt(a > .5) <= S['despill_edge']) & (a > 0)
+            ex = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 6, 0, None) * band
+            rgb[..., 0] -= ex
+            rgb[..., 2] -= ex
         if S.get('despeckle'):           # opt-in (Imperial EDK 2026-12-12): faint isolated generator speckles on RGBA FX
             n_px, a_max = S['despeckle']    # boards: parts of <= n_px pixels whose peak alpha stays below a_max are dropped
             lab, n = ndi.label(a > 0)
@@ -252,7 +265,7 @@ def apply_matte(sub, S):
     if m == 'backdrop':
         return matte_backdrop(sub, S.get('dark', False), S.get('flat_std', 3.0), S.get('min_area', 300), S.get('feather', 1.6), S.get('light_min', 222), S.get('holes', False))
     if m == 'white_fx':
-        return matte_white_fx(sub, S.get('steam', False), S.get('checker', False))
+        return matte_white_fx(sub, S.get('steam', False), S.get('checker', False), S.get('gain', 1.0))
     if m == 'none':                      # opaque painted plate (panorama): kept whole
         return sub[..., :3].astype(np.float32), np.ones(sub.shape[:2], np.float32)
     raise SystemExit(f'unknown matte {m}')
@@ -295,6 +308,13 @@ class Board:
         x0, y0, x1, y1 = max(0, x - PAD), max(0, y - PAD), min(self.w, x + w + PAD), min(self.h, y + h + PAD)
         sub = self.px[y0:y1, x0:x1].copy()
         rgb, alpha = apply_matte(sub, {**self.S, **matte_opts} if matte_opts else self.S)   # per-piece matte overrides
+        for gx, gy, gw, gh in self.S.get('glow_boxes', ()):    # opt-in (Veraken 2026-12-19): emissive art painted into a backdrop
+            a0, b0 = max(0, gy - y0), max(0, gx - x0)             # board (board coordinates): unmixed from white inside these boxes
+            a1, b1 = max(0, gy + gh - y0), max(0, gx + gw - x0)
+            if sub[a0:a1, b0:b1].size:
+                r_, a_ = matte_white_fx(sub[a0:a1, b0:b1], gain=1.6)
+                rgb = np.array(rgb, np.float32)
+                rgb[a0:a1, b0:b1], alpha[a0:a1, b0:b1] = r_, a_
         # nothing outside the reviewed rect (+PAD) belongs to this frame; a neighbour's limb inside PAD is removed by
         # "keep" or an explicit erase box (board coordinates)
         for ex, ey, ew, eh in erase:

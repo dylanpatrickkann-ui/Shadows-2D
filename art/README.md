@@ -81,3 +81,9 @@ Imperial EDK (2026-12-12): originals in `art/source/imperial_edk_v1/` (43 boards
 16 shared Imperial kits `imp_{tents,shelters,fort,military,vehicles,furniture,medical,kitchen,storage,domestic,lighting,
 heraldry,ruins,parallax,fx,icons}_kit` (im 37–52, native density per piece capped at 6; parallax 4; icons 8). Sizes vs
 Evan 68 px (1 m = 38.86 px). Map, discovery index and scale sheet: `design/levels/imperial_edk/`.
+
+Imperial Settlement Kit, Veraken and pilot civilians (2026-12-19): `requests/imperial_settlement_v1.board_atlas.json` -> 8 kits
+`imp_set_{buildings,street,structure,market,trades,interior,civic,damage}_kit` (im 53-60);
+`requests/veraken_approved_2026_12_14.board_atlas.json` -> casts `veraken_cast`, `veraken_hood_cast`, `veraken_pairs` and kit
+`veraken_chain_fx` (im 61); `python tools/imperial_civilians.py` -> cast `imperial_civilians`. Next free kit slot: im 62.
+Records: `design/levels/imperial_settlement/INTEGRATION.md`, `design/characters/veraken_art/INTEGRATION.md`.

@@ -1,0 +1,16 @@
+# Imperial civilian kit — static pre-alpha v0.2-preview
+All twelve approved art sheets, 117 extracted PNGs (including 4 reference/control figures), a deterministic offline compositor and examples. No engine files or atlas updated. Source sheets are authoritative, and extracted images are candidates rather than final approved fits. Family labels: A standard adult, B feminine adult, C stocky adult, D child. All outputs 384x384 RGBA, baseline y=360 (proposed anchor 192,360), right-facing idle. Adult heights approximately 302–312px; child 226px. Final engine sizing and x-anchor require checking in current engine. Render source files separately from atlases.
+
+## Run
+Python 3 with `pip install -r requirements.txt`. From this folder:
+- `python extract.py` regenerates components and crop manifest.
+- `python compose.py --seed 100 --count 20 --profile village --output generated` generates sprite PNGs and explicit JSON configs.
+- `python compose.py --config examples/a_1.json --output replay` reproduces a specific NPC (same kit version).
+- `python validate.py` exercises repeatability and geometry for all four profiles/families. It does not certify visual fit for every possible combination.
+Profiles: village, market, refugees, artisan. `--family a/b/c/d` overrides weighted profile family selection.
+
+## Integration instructions for Claude
+Stage this folder outside the runtime atlas inputs, e.g. `tools/imperial_civilian_kit/`. Keep the prior prototype intact until this kit is accepted. Run validation; review examples at gameplay scale and inspect generated variants. Register only chosen finished PNGs in the normal NPC sprite registry, not the individual modular pieces. Preserve 384px masters; use the current high-resolution atlas pipeline to trim/scale with correct feet pivot. Verify actual x pivot against visible feet, and avoid independently rescaling pieces at atlas time. Store explicit configs with NPC IDs; keep seeds and version stable. Do not overwrite bespoke character sprites. Build atlas once alongside other pending assets. No runtime compositor is necessary. Suggested pilot profiles: Ostet village, Calais village/market, Ardenne refugees/market.
+
+## Limits and further work
+All new fits are provisional. The enabled subset includes family-specific heads, garments, shoes/boots, selected A hair and two A belt accessories. Other hair, beards, cloaks, hats, footwear, full dresses, aprons, held objects and accessories are extracted but not selectable until individually fitted and occlusion-tested. `components.json` lists source crop and extracted dimensions; actual placement and compatibility are in `compose.py`. Body/head tone matching and palette variations are approximate RGB adjustments, not hand-authored masks; dark stitching, belts and skin may still need refinement. Some magenta fringe and neck/cuff seams remain. The child template is intentionally separate. Static idle only; animation, grip poses, precise per-head anchors, rear/foreground overlays and formal atlas integration are pending. No playtest performed. Do not claim all 117 pieces are interchangeable. Store approved originals until art revision is complete; avoid committing duplicate previews or source sheets into the runtime atlas.

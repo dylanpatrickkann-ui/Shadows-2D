@@ -1,0 +1,46 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "veraken_default",
+ "character": "veraken",
+ "name": "Veraken — hood down (default)",
+ "default": true,
+ "role": "npc",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "veraken_cast",
+  "actor": "veraken"
+ },
+ "legacy": {
+  "actors": [
+   "veraken"
+  ]
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "actions": {
+  "talk": "talk",
+  "pick_up": "pickup",
+  "inspect": "scout_peek",
+  "recoil": "hit",
+  "cast": "cast",
+  "collapse": "exhaust",
+  "stand_up": "exhaust_recover",
+  "sit": "camp_sit",
+  "laugh": "camp_laugh"
+ },
+ "availability": {
+  "levels": [
+   "test_settlement"
+  ],
+  "narrative": "no story level uses this art yet"
+ },
+ "art": {
+  "status": "integrated 2026-12-19",
+  "request": "art/requests/veraken_approved_2026_12_14.board_atlas.json",
+  "atlas_meta": [
+   "veraken_cast.veraken"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

@@ -1,0 +1,3816 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_settlement",
+ "title": "Test: Settlement kit and Veraken",
+ "order": "test",
+ "summary": "Imperial Settlement Kit v1, Veraken approved art and pilot civilians: scale, state pairs, three settlement block-outs, interiors and all Veraken animation families.",
+ "goal": "Walk the six settlement validation rooms.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "set_scale",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "board",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "set_scale",
+   "name": "Settlement test: scale and state pairs",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 300
+    },
+    "from_ostet": {
+     "x": 1460,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#8c8272",
+      "stripe": "#7f7565"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6f6656"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "set_scale_door",
+     "sprite": "imp_set_timber_door_closed",
+     "layer": "wall",
+     "pos": {
+      "x": 150,
+      "y": 198
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_settlement_open"
+       },
+       "sprite": "imp_set_timber_door_open"
+      }
+     ]
+    },
+    {
+     "id": "set_scale_shutters",
+     "sprite": "imp_set_shutters_closed",
+     "layer": "wall",
+     "pos": {
+      "x": 220,
+      "y": 176
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_settlement_open"
+       },
+       "sprite": "imp_set_shutters_open"
+      }
+     ]
+    },
+    {
+     "id": "set_scale_ornate",
+     "sprite": "imp_set_ornate_door",
+     "layer": "wall",
+     "pos": {
+      "x": 300,
+      "y": 198
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_gothic",
+     "sprite": "imp_set_gothic_window",
+     "layer": "wall",
+     "pos": {
+      "x": 370,
+      "y": 180
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_flower_window",
+     "sprite": "imp_set_flower_window",
+     "layer": "wall",
+     "pos": {
+      "x": 430,
+      "y": 176
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_tile_awning",
+     "sprite": "imp_set_tile_awning",
+     "layer": "wall",
+     "pos": {
+      "x": 520,
+      "y": 150
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_cloth_awning",
+     "sprite": "imp_set_cloth_awning",
+     "layer": "wall",
+     "pos": {
+      "x": 600,
+      "y": 150
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_balcony",
+     "sprite": "imp_set_balcony",
+     "layer": "wall",
+     "pos": {
+      "x": 690,
+      "y": 130
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_sign_t",
+     "sprite": "imp_set_tavern_sign",
+     "layer": "wall",
+     "pos": {
+      "x": 760,
+      "y": 140
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_sign_s",
+     "sprite": "imp_set_smith_sign",
+     "layer": "wall",
+     "pos": {
+      "x": 800,
+      "y": 140
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_sign_a",
+     "sprite": "imp_set_apothecary_sign",
+     "layer": "wall",
+     "pos": {
+      "x": 840,
+      "y": 140
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_lantern",
+     "sprite": "imp_set_wall_lantern",
+     "layer": "wall",
+     "pos": {
+      "x": 880,
+      "y": 140
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_lamp",
+     "sprite": "imp_set_enchanted_wall_lamp",
+     "layer": "wall",
+     "pos": {
+      "x": 915,
+      "y": 140
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_shelf",
+     "sprite": "imp_set_bottle_shelf",
+     "layer": "wall",
+     "pos": {
+      "x": 970,
+      "y": 150
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_broken_door",
+     "sprite": "imp_set_broken_door",
+     "layer": "wall",
+     "pos": {
+      "x": 1310,
+      "y": 198
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_broken_window",
+     "sprite": "imp_set_broken_window",
+     "layer": "wall",
+     "pos": {
+      "x": 1385,
+      "y": 176
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_broken_sign",
+     "sprite": "imp_set_broken_hanging_sign",
+     "layer": "wall",
+     "pos": {
+      "x": 1445,
+      "y": 170
+     },
+     "solid": false
+    },
+    {
+     "id": "set_scale_s_wood_bench",
+     "sprite": "imp_set_wood_bench",
+     "pos": {
+      "x": 259.71,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 242.74,
+      "y": 239.43,
+      "w": 33.95,
+      "h": 10.57
+     },
+     "height": 26.47
+    },
+    {
+     "id": "set_scale_s_stone_bench",
+     "sprite": "imp_set_stone_bench",
+     "pos": {
+      "x": 311.77,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 294.28,
+      "y": 239.43,
+      "w": 34.98,
+      "h": 10.57
+     },
+     "height": 29.09
+    },
+    {
+     "id": "set_scale_s_mounting_block",
+     "sprite": "imp_set_mounting_block",
+     "pos": {
+      "x": 361.1,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 346.58,
+      "y": 236.77,
+      "w": 29.04,
+      "h": 13.23
+     },
+     "height": 26.47
+    },
+    {
+     "id": "set_scale_s_hitching_post",
+     "sprite": "imp_set_hitching_post",
+     "pos": {
+      "x": 409.35,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 392.75,
+      "y": 242.02,
+      "w": 33.2,
+      "h": 7.98
+     },
+     "height": 31.82
+    },
+    {
+     "id": "set_scale_s_trestle_table",
+     "sprite": "imp_set_trestle_table",
+     "pos": {
+      "x": 461.52,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 443.52,
+      "y": 236.77,
+      "w": 36.0,
+      "h": 13.23
+     },
+     "height": 25.11
+    },
+    {
+     "id": "set_scale_s_produce_rack",
+     "sprite": "imp_set_produce_rack",
+     "pos": {
+      "x": 516.01,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 497.36,
+      "y": 236.77,
+      "w": 37.29,
+      "h": 13.23
+     },
+     "height": 42.39
+    },
+    {
+     "id": "set_scale_s_direction_signpost",
+     "sprite": "imp_set_direction_signpost",
+     "pos": {
+      "x": 567.12,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 552.12,
+      "y": 242.02,
+      "w": 30.0,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_street_lantern",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 617.9,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 599.66,
+      "y": 242.02,
+      "w": 36.48,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_noticeboard",
+     "sprite": "imp_set_noticeboard",
+     "pos": {
+      "x": 683.02,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 655.62,
+      "y": 242.02,
+      "w": 54.82,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_open_well",
+     "sprite": "imp_set_open_well",
+     "pos": {
+      "x": 761.07,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 731.76,
+      "y": 226.14,
+      "w": 58.64,
+      "h": 23.86
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_stone_stairs",
+     "sprite": "imp_set_stone_stairs",
+     "pos": {
+      "x": 832.77,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 810.75,
+      "y": 231.45,
+      "w": 44.04,
+      "h": 18.55
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_scale_s_timber_stairs",
+     "sprite": "imp_set_timber_stairs",
+     "pos": {
+      "x": 905.99,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 875.27,
+      "y": 234.11,
+      "w": 61.43,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_entry_porch",
+     "sprite": "imp_set_entry_porch",
+     "pos": {
+      "x": 992.13,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 958.96,
+      "y": 236.77,
+      "w": 66.34,
+      "h": 13.23
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_warded_arch",
+     "sprite": "imp_set_warded_arch",
+     "pos": {
+      "x": 1082.5,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1048.17,
+      "y": 239.43,
+      "w": 68.66,
+      "h": 10.57
+     },
+     "height": 60
+    },
+    {
+     "id": "set_scale_s_covered_wagon",
+     "sprite": "imp_set_covered_wagon",
+     "pos": {
+      "x": 1175.18,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1140.61,
+      "y": 231.45,
+      "w": 69.13,
+      "h": 18.55
+     },
+     "height": 60
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_ostet",
+     "kind": "edge",
+     "area": {
+      "x": 1490,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_ostet",
+     "to_spawn": "from_scale"
+    }
+   ],
+   "notes": "One ground line: Evan 68 px, Veraken 55 px, adults 61-66 px, child 48 px. The door and shutter pairs must not move when they swap.",
+   "npcs": [
+    {
+     "id": "v_idle",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 100,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "v_hood",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 130,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "c_adult",
+     "character": "civ_ostet_01",
+     "name": "Villager",
+     "pos": {
+      "x": 160,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "c_woman",
+     "character": "civ_ostet_05",
+     "name": "Villager",
+     "pos": {
+      "x": 190,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "c_stocky",
+     "character": "civ_ostet_07",
+     "name": "Villager",
+     "pos": {
+      "x": 225,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "c_child",
+     "character": "civ_ostet_08",
+     "name": "Villager",
+     "pos": {
+      "x": 258,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "pair_open",
+     "area": {
+      "x": 130,
+      "y": 200,
+      "w": 40,
+      "h": 20
+     },
+     "on": "interact",
+     "if": {
+      "not_flag": "test_settlement_open"
+     },
+     "label": "Open",
+     "effects": [
+      {
+       "set_flag": "test_settlement_open"
+      }
+     ]
+    },
+    {
+     "id": "pair_close",
+     "area": {
+      "x": 130,
+      "y": 200,
+      "w": 40,
+      "h": 20
+     },
+     "on": "interact",
+     "if": {
+      "flag": "test_settlement_open"
+     },
+     "label": "Close",
+     "effects": [
+      {
+       "clear_flag": "test_settlement_open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set_ostet",
+   "name": "Settlement test: Ostet village",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 2100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_scale": {
+     "x": 40,
+     "y": 320
+    },
+    "from_calais": {
+     "x": 2060,
+     "y": 320
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "set_ostet_store",
+     "sprite": "imp_set_general_store",
+     "pos": {
+      "x": 250,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 153.05,
+      "y": 208.23,
+      "w": 193.9,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ostet_home",
+     "sprite": "imp_set_prosperous_home",
+     "pos": {
+      "x": 760,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 649.72,
+      "y": 208.23,
+      "w": 220.56,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ostet_apothecary",
+     "sprite": "imp_set_apothecary",
+     "pos": {
+      "x": 1060,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 967.48,
+      "y": 208.23,
+      "w": 185.04,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ostet_fence_0",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1220.77,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1185.69,
+      "y": 226.68,
+      "w": 70.16,
+      "h": 5.32
+     },
+     "height": 34.44
+    },
+    {
+     "id": "set_ostet_fence_1",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1298.32,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1263.24,
+      "y": 226.68,
+      "w": 70.16,
+      "h": 5.32
+     },
+     "height": 34.44
+    },
+    {
+     "id": "set_ostet_fence_2",
+     "sprite": "imp_set_wooden_gate",
+     "pos": {
+      "x": 1360.61,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1338.62,
+      "y": 226.68,
+      "w": 43.98,
+      "h": 5.32
+     },
+     "height": 40.1
+    },
+    {
+     "id": "set_ostet_fence_3",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1422.9,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1387.82,
+      "y": 226.68,
+      "w": 70.16,
+      "h": 5.32
+     },
+     "height": 34.44
+    },
+    {
+     "id": "set_ostet_fence_4",
+     "sprite": "imp_set_short_fence_return",
+     "pos": {
+      "x": 1480.82,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1462.65,
+      "y": 226.68,
+      "w": 36.34,
+      "h": 5.32
+     },
+     "height": 34.32
+    },
+    {
+     "id": "set_ostet_well",
+     "sprite": "imp_set_roofed_well",
+     "pos": {
+      "x": 560,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 526.9,
+      "y": 238.14,
+      "w": 66.2,
+      "h": 23.86
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ostet_garden",
+     "sprite": "imp_set_kitchen_garden",
+     "pos": {
+      "x": 1240,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1219.61,
+      "y": 252.11,
+      "w": 40.77,
+      "h": 15.89
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_ostet_hives",
+     "sprite": "imp_set_beehives",
+     "pos": {
+      "x": 1330,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1308.69,
+      "y": 251.43,
+      "w": 42.61,
+      "h": 10.57
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_ostet_trellis",
+     "sprite": "imp_set_flower_trellis",
+     "pos": {
+      "x": 450,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 432.48,
+      "y": 230.68,
+      "w": 35.04,
+      "h": 5.32
+     },
+     "height": 52.96
+    },
+    {
+     "id": "set_ostet_laundry",
+     "sprite": "imp_set_laundry_line",
+     "pos": {
+      "x": 1420,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1393.41,
+      "y": 256.68,
+      "w": 53.18,
+      "h": 5.32
+     },
+     "height": 52.96
+    },
+    {
+     "id": "set_ostet_station",
+     "sprite": "imp_set_laundry_station",
+     "pos": {
+      "x": 1480,
+      "y": 272
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1464.66,
+      "y": 261.43,
+      "w": 30.68,
+      "h": 10.57
+     },
+     "height": 34.43
+    },
+    {
+     "id": "set_ostet_hay",
+     "sprite": "imp_set_hay_cart",
+     "pos": {
+      "x": 1640,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1609.63,
+      "y": 246.11,
+      "w": 60.75,
+      "h": 15.89
+     },
+     "height": 52.98
+    },
+    {
+     "id": "set_ostet_plough",
+     "sprite": "imp_set_plough",
+     "pos": {
+      "x": 1730,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1708.35,
+      "y": 262.02,
+      "w": 43.29,
+      "h": 7.98
+     },
+     "height": 36.36
+    },
+    {
+     "id": "set_ostet_harrow",
+     "sprite": "imp_set_harrow",
+     "pos": {
+      "x": 1800,
+      "y": 274
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1782.92,
+      "y": 263.43,
+      "w": 34.16,
+      "h": 10.57
+     },
+     "height": 33.52
+    },
+    {
+     "id": "set_ostet_mill",
+     "sprite": "imp_set_grain_mill",
+     "pos": {
+      "x": 1870,
+      "y": 258
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1852.14,
+      "y": 244.77,
+      "w": 35.73,
+      "h": 13.23
+     },
+     "height": 42.39
+    },
+    {
+     "id": "set_ostet_scythes",
+     "sprite": "imp_set_scythe_rack",
+     "pos": {
+      "x": 1950,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1930.43,
+      "y": 248.02,
+      "w": 39.14,
+      "h": 7.98
+     },
+     "height": 50.34
+    },
+    {
+     "id": "set_ostet_trough",
+     "sprite": "imp_set_wooden_trough",
+     "pos": {
+      "x": 1560,
+      "y": 284
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1537.23,
+      "y": 270.77,
+      "w": 45.54,
+      "h": 13.23
+     },
+     "height": 29.43
+    },
+    {
+     "id": "set_ostet_bench",
+     "sprite": "imp_set_wood_bench",
+     "pos": {
+      "x": 480,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 463.02,
+      "y": 251.43,
+      "w": 33.95,
+      "h": 10.57
+     },
+     "height": 26.47
+    },
+    {
+     "id": "set_ostet_clutter",
+     "sprite": "imp_set_doorstep_clutter",
+     "pos": {
+      "x": 380,
+      "y": 254
+     },
+     "solid": true,
+     "footprint": {
+      "x": 362.85,
+      "y": 240.77,
+      "w": 34.29,
+      "h": 13.23
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_ostet_sign",
+     "sprite": "imp_set_direction_signpost",
+     "pos": {
+      "x": 60,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 45.0,
+      "y": 254.02,
+      "w": 30.0,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ostet_shrine",
+     "sprite": "imp_set_healing_shrine",
+     "pos": {
+      "x": 2040,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 2017.94,
+      "y": 234.11,
+      "w": 44.11,
+      "h": 15.89
+     },
+     "height": 60
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_scale",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_scale",
+     "to_spawn": "from_ostet"
+    },
+    {
+     "id": "to_set_calais",
+     "kind": "edge",
+     "area": {
+      "x": 2090,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_calais",
+     "to_spawn": "from_ostet"
+    }
+   ],
+   "notes": "Pre-alpha block-out of Ostet from modular pieces (handoff direction); not a final village layout.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "npcs": [
+    {
+     "id": "npc_civ_ostet_01",
+     "character": "civ_ostet_01",
+     "name": "Villager",
+     "pos": {
+      "x": 330,
+      "y": 285
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_02",
+     "character": "civ_ostet_02",
+     "name": "Villager",
+     "pos": {
+      "x": 620,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_03",
+     "character": "civ_ostet_03",
+     "name": "Villager",
+     "pos": {
+      "x": 760,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_04",
+     "character": "civ_ostet_04",
+     "name": "Villager",
+     "pos": {
+      "x": 930,
+      "y": 284
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_05",
+     "character": "civ_ostet_05",
+     "name": "Villager",
+     "pos": {
+      "x": 1280,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_06",
+     "character": "civ_ostet_06",
+     "name": "Villager",
+     "pos": {
+      "x": 1450,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_07",
+     "character": "civ_ostet_07",
+     "name": "Villager",
+     "pos": {
+      "x": 1690,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ostet_08",
+     "character": "civ_ostet_08",
+     "name": "Villager",
+     "pos": {
+      "x": 430,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "lighting": {
+    "ambient": "#f0e8da"
+   }
+  },
+  {
+   "id": "set_calais",
+   "name": "Settlement test: Calais market",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "size": {
+    "w": 2200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_ostet": {
+     "x": 40,
+     "y": 320
+    },
+    "from_ardenne": {
+     "x": 2160,
+     "y": 320
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_packed_dirt",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_mud",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "set_calais_bakery",
+     "sprite": "imp_set_bakery",
+     "pos": {
+      "x": 230,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 126.47,
+      "y": 208.23,
+      "w": 207.06,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_tailor",
+     "sprite": "imp_set_tailor",
+     "pos": {
+      "x": 600,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 483.99,
+      "y": 208.23,
+      "w": 232.02,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_inn",
+     "sprite": "imp_set_inn",
+     "pos": {
+      "x": 1000,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 874.51,
+      "y": 208.23,
+      "w": 250.97,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_home",
+     "sprite": "imp_set_prosperous_home",
+     "pos": {
+      "x": 1980,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1869.72,
+      "y": 208.23,
+      "w": 220.56,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_stall_a",
+     "sprite": "imp_set_striped_stall",
+     "pos": {
+      "x": 1240,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1209.52,
+      "y": 231.45,
+      "w": 60.95,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_stall_b",
+     "sprite": "imp_set_tan_shop_booth",
+     "pos": {
+      "x": 1360,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1322.81,
+      "y": 231.45,
+      "w": 74.38,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_stall_c",
+     "sprite": "imp_set_textile_stall",
+     "pos": {
+      "x": 1490,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1457.58,
+      "y": 231.45,
+      "w": 64.84,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_rack",
+     "sprite": "imp_set_produce_rack",
+     "pos": {
+      "x": 1590,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1571.35,
+      "y": 242.77,
+      "w": 37.29,
+      "h": 13.23
+     },
+     "height": 42.39
+    },
+    {
+     "id": "set_calais_vendor",
+     "sprite": "imp_set_vendor_cart",
+     "pos": {
+      "x": 1680,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1651.67,
+      "y": 246.11,
+      "w": 56.66,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_fountain",
+     "sprite": "imp_set_town_fountain",
+     "pos": {
+      "x": 800,
+      "y": 292
+     },
+     "solid": true,
+     "footprint": {
+      "x": 761.92,
+      "y": 254.91,
+      "w": 76.16,
+      "h": 37.09
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_table_a",
+     "sprite": "imp_set_trestle_table",
+     "pos": {
+      "x": 420,
+      "y": 274
+     },
+     "solid": true,
+     "footprint": {
+      "x": 402.0,
+      "y": 260.77,
+      "w": 36.0,
+      "h": 13.23
+     },
+     "height": 25.11
+    },
+    {
+     "id": "set_calais_table_b",
+     "sprite": "imp_set_trestle_table",
+     "pos": {
+      "x": 1300,
+      "y": 310
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1282.0,
+      "y": 296.77,
+      "w": 36.0,
+      "h": 13.23
+     },
+     "height": 25.11
+    },
+    {
+     "id": "set_calais_bread",
+     "sprite": "imp_set_bread_group",
+     "pos": {
+      "x": 420,
+      "y": 274
+     },
+     "solid": false,
+     "on_top": {
+      "of": "set_calais_table_a",
+      "x": 0,
+      "inset": 5
+     }
+    },
+    {
+     "id": "set_calais_pots",
+     "sprite": "imp_set_pottery_group",
+     "pos": {
+      "x": 1300,
+      "y": 310
+     },
+     "solid": false,
+     "on_top": {
+      "of": "set_calais_table_b",
+      "x": 0,
+      "inset": 5
+     }
+    },
+    {
+     "id": "set_calais_produce",
+     "sprite": "imp_set_produce_group",
+     "pos": {
+      "x": 1620,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1606.3,
+      "y": 289.43,
+      "w": 27.41,
+      "h": 10.57
+     },
+     "height": 26.47
+    },
+    {
+     "id": "set_calais_fish",
+     "sprite": "imp_set_fish_group",
+     "pos": {
+      "x": 1440,
+      "y": 306
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1426.91,
+      "y": 295.43,
+      "w": 26.18,
+      "h": 10.57
+     },
+     "height": 21.25
+    },
+    {
+     "id": "set_calais_cloth",
+     "sprite": "imp_set_textile_group",
+     "pos": {
+      "x": 1540,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1526.06,
+      "y": 289.43,
+      "w": 27.89,
+      "h": 10.57
+     },
+     "height": 26.47
+    },
+    {
+     "id": "set_calais_herbs",
+     "sprite": "imp_set_herb_group",
+     "pos": {
+      "x": 1390,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1375.55,
+      "y": 289.43,
+      "w": 28.91,
+      "h": 10.57
+     },
+     "height": 29.09
+    },
+    {
+     "id": "set_calais_lantern_a",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 400,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 381.76,
+      "y": 242.02,
+      "w": 36.48,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_lantern_b",
+     "sprite": "imp_set_crystal_street_lamp",
+     "pos": {
+      "x": 1180,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1163.74,
+      "y": 245.43,
+      "w": 32.52,
+      "h": 10.57
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_notice",
+     "sprite": "imp_set_noticeboard",
+     "pos": {
+      "x": 1780,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1752.59,
+      "y": 242.02,
+      "w": 54.82,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_wagon",
+     "sprite": "imp_set_freight_wagon",
+     "pos": {
+      "x": 1840,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1808.84,
+      "y": 284.11,
+      "w": 62.32,
+      "h": 15.89
+     },
+     "height": 42.39
+    },
+    {
+     "id": "set_calais_barrels",
+     "sprite": "imp_set_barrel_cart",
+     "pos": {
+      "x": 120,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 95.32,
+      "y": 286.77,
+      "w": 49.36,
+      "h": 13.23
+     },
+     "height": 45.04
+    },
+    {
+     "id": "set_calais_pallet",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 1760,
+      "y": 312
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1738.97,
+      "y": 298.77,
+      "w": 42.07,
+      "h": 13.23
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_calais_stone_bench",
+     "sprite": "imp_set_stone_bench",
+     "pos": {
+      "x": 900,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 882.51,
+      "y": 259.43,
+      "w": 34.98,
+      "h": 10.57
+     },
+     "height": 29.09
+    },
+    {
+     "id": "set_calais_fountain_w",
+     "sprite": "imp_set_wall_fountain",
+     "pos": {
+      "x": 1830,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1810.77,
+      "y": 224.11,
+      "w": 38.45,
+      "h": 15.89
+     },
+     "height": 58.29
+    },
+    {
+     "id": "set_calais_fountain_e",
+     "sprite": "imp_set_enchanted_fountain",
+     "pos": {
+      "x": 60,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 43.43,
+      "y": 240.11,
+      "w": 33.14,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "set_calais_lectern",
+     "sprite": "imp_set_civic_lectern",
+     "pos": {
+      "x": 2140,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 2115.01,
+      "y": 248.77,
+      "w": 49.98,
+      "h": 13.23
+     },
+     "height": 60
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_ostet",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_ostet",
+     "to_spawn": "from_calais"
+    },
+    {
+     "id": "to_set_ardenne",
+     "kind": "edge",
+     "area": {
+      "x": 2190,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_ardenne",
+     "to_spawn": "from_calais"
+    }
+   ],
+   "notes": "Pre-alpha market block-out: stalls, goods (grouped displays), fountain, street lights.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "npcs": [
+    {
+     "id": "npc_civ_calais_01",
+     "character": "civ_calais_01",
+     "name": "Villager",
+     "pos": {
+      "x": 330,
+      "y": 284
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_02",
+     "character": "civ_calais_02",
+     "name": "Villager",
+     "pos": {
+      "x": 470,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_03",
+     "character": "civ_calais_03",
+     "name": "Villager",
+     "pos": {
+      "x": 680,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_04",
+     "character": "civ_calais_04",
+     "name": "Villager",
+     "pos": {
+      "x": 1270,
+      "y": 280
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_05",
+     "character": "civ_calais_05",
+     "name": "Villager",
+     "pos": {
+      "x": 960,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_06",
+     "character": "civ_calais_06",
+     "name": "Villager",
+     "pos": {
+      "x": 1130,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_07",
+     "character": "civ_calais_07",
+     "name": "Villager",
+     "pos": {
+      "x": 1500,
+      "y": 284
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_08",
+     "character": "civ_calais_08",
+     "name": "Villager",
+     "pos": {
+      "x": 1660,
+      "y": 320
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_calais_09",
+     "character": "civ_calais_09",
+     "name": "Villager",
+     "pos": {
+      "x": 720,
+      "y": 318
+     },
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "lighting": {
+    "ambient": "#f2eadb",
+    "sources": [
+     {
+      "id": "l_a",
+      "prop": "set_calais_lantern_a",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 58
+      },
+      "radius": 46,
+      "color": "#ffb15c",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_b",
+      "prop": "set_calais_lantern_b",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 62
+      },
+      "radius": 46,
+      "color": "#a9d8ff",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "set_ardenne",
+   "name": "Settlement test: Ardenne checkpoint and ruins",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "size": {
+    "w": 2200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_calais": {
+     "x": 40,
+     "y": 320
+    },
+    "from_interiors": {
+     "x": 2160,
+     "y": 320
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "set_ardenne_wall_0",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 76.17,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 62.33,
+      "y": 215.43,
+      "w": 27.68,
+      "h": 10.57
+     },
+     "height": 35.3
+    },
+    {
+     "id": "set_ardenne_wall_1",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 125.14,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 94.35,
+      "y": 216.73,
+      "w": 61.57,
+      "h": 9.27
+     },
+     "height": 30.87
+    },
+    {
+     "id": "set_ardenne_wall_2",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 193.72,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 162.94,
+      "y": 216.73,
+      "w": 61.57,
+      "h": 9.27
+     },
+     "height": 30.87
+    },
+    {
+     "id": "set_ardenne_wall_3",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 262.3,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 231.52,
+      "y": 216.73,
+      "w": 61.57,
+      "h": 9.27
+     },
+     "height": 30.87
+    },
+    {
+     "id": "set_ardenne_wall_4",
+     "sprite": "imp_set_double_gate",
+     "pos": {
+      "x": 328.98,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 299.83,
+      "y": 216.73,
+      "w": 58.29,
+      "h": 9.27
+     },
+     "height": 40.96
+    },
+    {
+     "id": "set_ardenne_wall_5",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 395.65,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 364.87,
+      "y": 216.73,
+      "w": 61.57,
+      "h": 9.27
+     },
+     "height": 30.87
+    },
+    {
+     "id": "set_ardenne_wall_6",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 464.24,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 433.45,
+      "y": 216.73,
+      "w": 61.57,
+      "h": 9.27
+     },
+     "height": 30.87
+    },
+    {
+     "id": "set_ardenne_wall_7",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 526.55,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 501.08,
+      "y": 212.77,
+      "w": 50.93,
+      "h": 13.23
+     },
+     "height": 45.04
+    },
+    {
+     "id": "set_ardenne_wall_8",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 583.71,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 557.33,
+      "y": 215.43,
+      "w": 52.77,
+      "h": 10.57
+     },
+     "height": 45.04
+    },
+    {
+     "id": "set_ardenne_boom",
+     "sprite": "imp_set_boom_gate_closed",
+     "pos": {
+      "x": 760,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 735.97,
+      "y": 260.02,
+      "w": 48.07,
+      "h": 7.98
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_ardenne_sentry",
+     "sprite": "imp_set_sentry_shelter",
+     "pos": {
+      "x": 690,
+      "y": 252
+     },
+     "solid": true,
+     "footprint": {
+      "x": 660.68,
+      "y": 236.11,
+      "w": 58.64,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_desk",
+     "sprite": "imp_set_checkpoint_desk",
+     "pos": {
+      "x": 860,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 829.66,
+      "y": 234.11,
+      "w": 60.68,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_rack",
+     "sprite": "imp_set_weapon_rack",
+     "pos": {
+      "x": 960,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 938.52,
+      "y": 239.43,
+      "w": 42.95,
+      "h": 10.57
+     },
+     "height": 52.96
+    },
+    {
+     "id": "set_ardenne_barricade",
+     "sprite": "imp_set_barricade",
+     "pos": {
+      "x": 640,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 618.15,
+      "y": 289.43,
+      "w": 43.7,
+      "h": 10.57
+     },
+     "height": 33.07
+    },
+    {
+     "id": "set_ardenne_standard",
+     "sprite": "imp_set_freestanding_standard",
+     "pos": {
+      "x": 1030,
+      "y": 252
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1017.73,
+      "y": 244.02,
+      "w": 24.54,
+      "h": 7.98
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_entrance",
+     "sprite": "imp_set_ruined_entrance",
+     "pos": {
+      "x": 1200,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1167.31,
+      "y": 225.43,
+      "w": 65.38,
+      "h": 10.57
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_r_well",
+     "sprite": "imp_set_ruined_well",
+     "pos": {
+      "x": 1330,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1301.23,
+      "y": 234.8,
+      "w": 57.54,
+      "h": 21.2
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_shelter",
+     "sprite": "imp_set_collapsed_shelter",
+     "pos": {
+      "x": 1470,
+      "y": 244
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1434.72,
+      "y": 222.8,
+      "w": 70.57,
+      "h": 21.2
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_torn",
+     "sprite": "imp_set_torn_stall",
+     "pos": {
+      "x": 1620,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1590.96,
+      "y": 231.45,
+      "w": 58.09,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_wreck",
+     "sprite": "imp_set_wrecked_cart",
+     "pos": {
+      "x": 1730,
+      "y": 276
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1702.49,
+      "y": 262.77,
+      "w": 55.02,
+      "h": 13.23
+     },
+     "height": 39.74
+    },
+    {
+     "id": "set_ardenne_burned",
+     "sprite": "imp_set_burned_fence",
+     "pos": {
+      "x": 1830,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1809.38,
+      "y": 234.68,
+      "w": 41.25,
+      "h": 5.32
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_ardenne_gate_b",
+     "sprite": "imp_set_broken_double_gate",
+     "pos": {
+      "x": 1930,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1909.17,
+      "y": 232.02,
+      "w": 41.66,
+      "h": 7.98
+     },
+     "height": 52.98
+    },
+    {
+     "id": "set_ardenne_wagon",
+     "sprite": "imp_set_covered_wagon",
+     "pos": {
+      "x": 2060,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 2025.43,
+      "y": 237.45,
+      "w": 69.13,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "set_ardenne_handcart",
+     "sprite": "imp_set_handcart",
+     "pos": {
+      "x": 560,
+      "y": 290
+     },
+     "solid": true,
+     "footprint": {
+      "x": 539.03,
+      "y": 276.77,
+      "w": 41.93,
+      "h": 13.23
+     },
+     "height": 34.43
+    },
+    {
+     "id": "set_ardenne_luggage",
+     "sprite": "imp_set_travel_luggage",
+     "pos": {
+      "x": 500,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 481.45,
+      "y": 286.77,
+      "w": 37.09,
+      "h": 13.23
+     },
+     "height": 31.82
+    },
+    {
+     "id": "set_ardenne_pallet",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 420,
+      "y": 306
+     },
+     "solid": true,
+     "footprint": {
+      "x": 398.97,
+      "y": 292.77,
+      "w": 42.07,
+      "h": 13.23
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_ardenne_trough",
+     "sprite": "imp_set_horse_head_trough",
+     "pos": {
+      "x": 180,
+      "y": 256
+     },
+     "solid": true,
+     "footprint": {
+      "x": 148.09,
+      "y": 240.11,
+      "w": 63.82,
+      "h": 15.89
+     },
+     "height": 46.36
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_calais",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_calais",
+     "to_spawn": "from_ardenne"
+    },
+    {
+     "id": "to_set_interiors",
+     "kind": "edge",
+     "area": {
+      "x": 2190,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_interiors",
+     "to_spawn": "from_ardenne"
+    }
+   ],
+   "notes": "Guard checkpoint and ordinary war damage. Only the closed boom gate exists as art, so it does not open.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "npcs": [
+    {
+     "id": "npc_civ_ardenne_01",
+     "character": "civ_ardenne_01",
+     "name": "Villager",
+     "pos": {
+      "x": 240,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_02",
+     "character": "civ_ardenne_02",
+     "name": "Villager",
+     "pos": {
+      "x": 380,
+      "y": 280
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_03",
+     "character": "civ_ardenne_03",
+     "name": "Villager",
+     "pos": {
+      "x": 460,
+      "y": 284
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_04",
+     "character": "civ_ardenne_04",
+     "name": "Villager",
+     "pos": {
+      "x": 530,
+      "y": 320
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_05",
+     "character": "civ_ardenne_05",
+     "name": "Villager",
+     "pos": {
+      "x": 600,
+      "y": 270
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_06",
+     "character": "civ_ardenne_06",
+     "name": "Villager",
+     "pos": {
+      "x": 1120,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_07",
+     "character": "civ_ardenne_07",
+     "name": "Villager",
+     "pos": {
+      "x": 1270,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_08",
+     "character": "civ_ardenne_08",
+     "name": "Villager",
+     "pos": {
+      "x": 1400,
+      "y": 296
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_09",
+     "character": "civ_ardenne_09",
+     "name": "Villager",
+     "pos": {
+      "x": 1560,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_10",
+     "character": "civ_ardenne_10",
+     "name": "Villager",
+     "pos": {
+      "x": 1290,
+      "y": 318
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "npc_civ_ardenne_11",
+     "character": "civ_ardenne_11",
+     "name": "Villager",
+     "pos": {
+      "x": 1425,
+      "y": 318
+     },
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "lighting": {
+    "ambient": "#d6d2ce"
+   }
+  },
+  {
+   "id": "set_interiors",
+   "name": "Settlement test: tavern, home, smithy, mage guild",
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "outside_fill": "#0d0c10",
+    "notes": "interior zoom 2"
+   },
+   "spawns": {
+    "from_ardenne": {
+     "x": 40,
+     "y": 330
+    },
+    "from_veraken": {
+     "x": 1460,
+     "y": 330
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "set_interiors_hearth",
+     "sprite": "imp_set_tavern_hearth",
+     "pos": {
+      "x": 90,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 66.07,
+      "y": 200.77,
+      "w": 47.86,
+      "h": 13.23
+     },
+     "height": 55.64
+    },
+    {
+     "id": "set_interiors_counter",
+     "sprite": "imp_set_serving_counter",
+     "pos": {
+      "x": 190,
+      "y": 232
+     },
+     "solid": true,
+     "footprint": {
+      "x": 167.19,
+      "y": 216.11,
+      "w": 45.61,
+      "h": 15.89
+     },
+     "height": 34.43
+    },
+    {
+     "id": "set_interiors_taps",
+     "sprite": "imp_set_tap_barrel_rack",
+     "pos": {
+      "x": 270,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 249.89,
+      "y": 200.77,
+      "w": 40.23,
+      "h": 13.23
+     },
+     "height": 50.34
+    },
+    {
+     "id": "set_interiors_shelf",
+     "sprite": "imp_set_bottle_shelf",
+     "layer": "wall",
+     "pos": {
+      "x": 190,
+      "y": 166
+     },
+     "solid": false
+    },
+    {
+     "id": "set_interiors_dining",
+     "sprite": "imp_set_dining_table",
+     "pos": {
+      "x": 130,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 112.48,
+      "y": 286.77,
+      "w": 35.04,
+      "h": 13.23
+     },
+     "height": 30.46
+    },
+    {
+     "id": "set_interiors_bench",
+     "sprite": "imp_set_bench_chair_group",
+     "pos": {
+      "x": 220,
+      "y": 310
+     },
+     "solid": true,
+     "footprint": {
+      "x": 205.31,
+      "y": 299.43,
+      "w": 29.39,
+      "h": 10.57
+     },
+     "height": 27.84
+    },
+    {
+     "id": "set_interiors_window_a",
+     "sprite": "imp_set_gothic_window",
+     "layer": "wall",
+     "pos": {
+      "x": 335,
+      "y": 178
+     },
+     "solid": false
+    },
+    {
+     "id": "set_interiors_bed",
+     "sprite": "imp_set_bed",
+     "pos": {
+      "x": 430,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 406.07,
+      "y": 231.45,
+      "w": 47.86,
+      "h": 18.55
+     },
+     "height": 44.81
+    },
+    {
+     "id": "set_interiors_wardrobe",
+     "sprite": "imp_set_wardrobe",
+     "pos": {
+      "x": 510,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 489.61,
+      "y": 201.43,
+      "w": 40.77,
+      "h": 10.57
+     },
+     "height": 55.64
+    },
+    {
+     "id": "set_interiors_wash",
+     "sprite": "imp_set_washstand",
+     "pos": {
+      "x": 570,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 552.85,
+      "y": 203.43,
+      "w": 34.29,
+      "h": 10.57
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_interiors_cupboard",
+     "sprite": "imp_set_kitchen_cupboard",
+     "pos": {
+      "x": 630,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 611.83,
+      "y": 201.43,
+      "w": 36.34,
+      "h": 10.57
+     },
+     "height": 55.68
+    },
+    {
+     "id": "set_interiors_cook",
+     "sprite": "imp_set_cooking_hearth",
+     "pos": {
+      "x": 710,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 687.23,
+      "y": 200.77,
+      "w": 45.54,
+      "h": 13.23
+     },
+     "height": 58.29
+    },
+    {
+     "id": "set_interiors_wheel",
+     "sprite": "imp_set_spinning_wheel",
+     "pos": {
+      "x": 640,
+      "y": 290
+     },
+     "solid": true,
+     "footprint": {
+      "x": 624.52,
+      "y": 279.43,
+      "w": 30.95,
+      "h": 10.57
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_interiors_window_b",
+     "sprite": "imp_set_shutters_open",
+     "layer": "wall",
+     "pos": {
+      "x": 455,
+      "y": 170
+     },
+     "solid": false
+    },
+    {
+     "id": "set_interiors_forge",
+     "sprite": "imp_set_forge",
+     "pos": {
+      "x": 830,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 800.17,
+      "y": 198.8,
+      "w": 59.66,
+      "h": 21.2
+     },
+     "height": 60
+    },
+    {
+     "id": "set_interiors_anvil",
+     "sprite": "imp_set_anvil",
+     "pos": {
+      "x": 890,
+      "y": 280
+     },
+     "solid": true,
+     "footprint": {
+      "x": 875.85,
+      "y": 269.43,
+      "w": 28.29,
+      "h": 10.57
+     },
+     "height": 27.84
+    },
+    {
+     "id": "set_interiors_bellows",
+     "sprite": "imp_set_bellows",
+     "pos": {
+      "x": 820,
+      "y": 284
+     },
+     "solid": true,
+     "footprint": {
+      "x": 801.45,
+      "y": 273.43,
+      "w": 37.09,
+      "h": 10.57
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_interiors_grind",
+     "sprite": "imp_set_grindstone",
+     "pos": {
+      "x": 950,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 934.18,
+      "y": 289.43,
+      "w": 31.64,
+      "h": 10.57
+     },
+     "height": 34.43
+    },
+    {
+     "id": "set_interiors_workbench",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 930,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 912.38,
+      "y": 212.77,
+      "w": 35.25,
+      "h": 13.23
+     },
+     "height": 33.07
+    },
+    {
+     "id": "set_interiors_tools",
+     "sprite": "imp_set_tool_rack",
+     "pos": {
+      "x": 1000,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 980.74,
+      "y": 204.02,
+      "w": 38.52,
+      "h": 7.98
+     },
+     "height": 45.0
+    },
+    {
+     "id": "set_interiors_alchemy",
+     "sprite": "imp_set_alchemy_station",
+     "pos": {
+      "x": 1120,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1094.91,
+      "y": 202.77,
+      "w": 50.18,
+      "h": 13.23
+     },
+     "height": 50.34
+    },
+    {
+     "id": "set_interiors_enchant",
+     "sprite": "imp_set_enchantment_desk",
+     "pos": {
+      "x": 1210,
+      "y": 224
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1181.98,
+      "y": 208.11,
+      "w": 56.04,
+      "h": 15.89
+     },
+     "height": 52.98
+    },
+    {
+     "id": "set_interiors_lectern",
+     "sprite": "imp_set_scholarly_lectern",
+     "pos": {
+      "x": 1160,
+      "y": 300
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1146.06,
+      "y": 289.43,
+      "w": 27.89,
+      "h": 10.57
+     },
+     "height": 45.0
+    },
+    {
+     "id": "set_interiors_books",
+     "sprite": "imp_set_bookcase",
+     "pos": {
+      "x": 1290,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1268.93,
+      "y": 201.43,
+      "w": 42.14,
+      "h": 10.57
+     },
+     "height": 58.29
+    },
+    {
+     "id": "set_interiors_ritual",
+     "sprite": "imp_set_ritual_table",
+     "pos": {
+      "x": 1250,
+      "y": 306
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1230.4,
+      "y": 287.45,
+      "w": 39.2,
+      "h": 18.55
+     },
+     "height": 45.0
+    },
+    {
+     "id": "set_interiors_sphere",
+     "sprite": "imp_set_armillary_sphere",
+     "pos": {
+      "x": 1350,
+      "y": 230
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1337.18,
+      "y": 219.43,
+      "w": 25.64,
+      "h": 10.57
+     },
+     "height": 47.73
+    },
+    {
+     "id": "set_interiors_marker",
+     "sprite": "imp_set_guild_marker",
+     "pos": {
+      "x": 1420,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1396.68,
+      "y": 218.02,
+      "w": 46.64,
+      "h": 7.98
+     },
+     "height": 60
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_ardenne",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_ardenne",
+     "to_spawn": "from_interiors"
+    },
+    {
+     "id": "to_set_veraken",
+     "kind": "edge",
+     "area": {
+      "x": 1490,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_veraken",
+     "to_spawn": "from_interiors"
+    }
+   ],
+   "notes": "Furniture of four interiors side by side; placeholder walls and floor.",
+   "lighting": {
+    "ambient": "#94887f",
+    "sources": [
+     {
+      "id": "l_hearth",
+      "prop": "set_interiors_hearth",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 14
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_cook",
+      "prop": "set_interiors_cook",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 14
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_forge",
+      "prop": "set_interiors_forge",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 26
+      },
+      "radius": 70,
+      "color": "#ffb15c",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "l_enchant",
+      "prop": "set_interiors_enchant",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 34
+      },
+      "radius": 50,
+      "color": "#8fd0ff",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "set_veraken",
+   "name": "Settlement test: Veraken animation families",
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     0
+    ]
+   },
+   "size": {
+    "w": 1900,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_interiors": {
+     "x": 30,
+     "y": 325
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#575c66",
+      "stripe": "#4f545e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1900,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#474b54"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "set_veraken_fx_links",
+     "sprite": "veraken_fx_links",
+     "pos": {
+      "x": 560,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    },
+    {
+     "id": "set_veraken_fx_projectile",
+     "sprite": "veraken_fx_projectile",
+     "pos": {
+      "x": 630,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    },
+    {
+     "id": "set_veraken_fx_lash",
+     "sprite": "veraken_fx_lash",
+     "pos": {
+      "x": 700,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    },
+    {
+     "id": "set_veraken_fx_binding_loop",
+     "sprite": "veraken_fx_binding_loop",
+     "pos": {
+      "x": 770,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    },
+    {
+     "id": "set_veraken_fx_shield_ring",
+     "sprite": "veraken_fx_shield_ring",
+     "pos": {
+      "x": 840,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    },
+    {
+     "id": "set_veraken_fx_fragments",
+     "sprite": "veraken_fx_fragments",
+     "pos": {
+      "x": 910,
+      "y": 338
+     },
+     "elev": 6,
+     "solid": false,
+     "notes": "Chain FX piece: presentation only"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_interiors",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_interiors",
+     "to_spawn": "from_veraken"
+    }
+   ],
+   "notes": "Back row: hood down; middle: hood up, then paired poses with Evan and Alex; front: Chain FX. Not gameplay.",
+   "npcs": [
+    {
+     "id": "v_idle",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 70,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "v_walk",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 148,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "walk"
+    },
+    {
+     "id": "v_run",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 226,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "run"
+    },
+    {
+     "id": "v_sneak",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 304,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "sneak"
+    },
+    {
+     "id": "v_talk",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 382,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "talk"
+    },
+    {
+     "id": "v_pickup",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 460,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "pickup"
+    },
+    {
+     "id": "v_reach",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 538,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "reach"
+    },
+    {
+     "id": "v_cast",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 616,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "cast"
+    },
+    {
+     "id": "v_barrier",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 694,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "barrier"
+    },
+    {
+     "id": "v_hit",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 772,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "hit"
+    },
+    {
+     "id": "v_jump",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 850,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "jump"
+    },
+    {
+     "id": "v_roll",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 928,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "roll"
+    },
+    {
+     "id": "v_climb_side",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1006,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "climb_side"
+    },
+    {
+     "id": "v_climb_rear",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1084,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "climb_rear"
+    },
+    {
+     "id": "v_exhaust",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1162,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "exhaust"
+    },
+    {
+     "id": "v_exhaust_recover",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1240,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "exhaust_recover"
+    },
+    {
+     "id": "v_scout_peek",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1318,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "scout_peek"
+    },
+    {
+     "id": "v_scout_alert",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1396,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "scout_alert"
+    },
+    {
+     "id": "v_camp_sit",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1474,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "camp_sit"
+    },
+    {
+     "id": "v_camp_eat",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1552,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "camp_eat"
+    },
+    {
+     "id": "v_camp_laugh",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1630,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "camp_laugh"
+    },
+    {
+     "id": "v_camp_sleep",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 1708,
+      "y": 236
+     },
+     "facing": "right",
+     "anim": "camp_sleep"
+    },
+    {
+     "id": "h_idle",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 70,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "h_walk",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 140,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "walk"
+    },
+    {
+     "id": "h_run",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 210,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "run"
+    },
+    {
+     "id": "h_sneak",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 280,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "sneak"
+    },
+    {
+     "id": "h_talk",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 350,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "talk"
+    },
+    {
+     "id": "h_talk_defiant",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 420,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "talk_defiant"
+    },
+    {
+     "id": "h_talk_hips",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 490,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "talk_hips"
+    },
+    {
+     "id": "h_hood_up",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 560,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "hood_up"
+    },
+    {
+     "id": "h_hood_down",
+     "character": "veraken_hood",
+     "name": "Veraken",
+     "pos": {
+      "x": 630,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "hood_down"
+    },
+    {
+     "id": "pair_evan_veraken_explain",
+     "character": "pair_evan_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 760,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "explain"
+    },
+    {
+     "id": "pair_evan_veraken_shoulder",
+     "character": "pair_evan_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 880,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "shoulder"
+    },
+    {
+     "id": "pair_evan_veraken_hug",
+     "character": "pair_evan_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 1000,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "hug"
+    },
+    {
+     "id": "pair_evan_veraken_drawing_watch",
+     "character": "pair_evan_veraken_drawing",
+     "name": "Pair",
+     "pos": {
+      "x": 1120,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "watch"
+    },
+    {
+     "id": "pair_evan_veraken_drawing_pass_pencil",
+     "character": "pair_evan_veraken_drawing",
+     "name": "Pair",
+     "pos": {
+      "x": 1240,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "pass_pencil"
+    },
+    {
+     "id": "pair_evan_veraken_drawing_show_drawing",
+     "character": "pair_evan_veraken_drawing",
+     "name": "Pair",
+     "pos": {
+      "x": 1360,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "show_drawing"
+    },
+    {
+     "id": "pair_alex_veraken_tease",
+     "character": "pair_alex_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 1480,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "tease"
+    },
+    {
+     "id": "pair_alex_veraken_ruffle",
+     "character": "pair_alex_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 1600,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "ruffle"
+    },
+    {
+     "id": "pair_alex_veraken_comfort",
+     "character": "pair_alex_veraken",
+     "name": "Pair",
+     "pos": {
+      "x": 1720,
+      "y": 296
+     },
+     "facing": "right",
+     "anim": "comfort"
+    }
+   ]
+  }
+ ],
+ "notes": "Generated by tools/layout_settlement.py. Test content only: no story, items or progression (one local test flag)."
+}

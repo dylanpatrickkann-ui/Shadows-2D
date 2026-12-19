@@ -94,6 +94,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playSKY">Skyrail carriage (day / night)</button>
         <button id="playWLD">Wilderness kit</button>
         <button id="playIMP">Imperial kit</button>
+        <button id="playSET">Settlement kit and Veraken</button>
         <button id="playLIT">Lighting</button>
       </div>
       <button id="tests-back">Back to main menu</button>
@@ -361,6 +362,12 @@ const LAZY_CASTS={
   haven_mech_soldier_cast:'@asset:art/atlases/prototype/haven_mech_soldier_cast_atlas.webp',
   // 2026-12-19 Haven opening: the civilian Evan defends (art/requests/haven_opening_2026_12_19.board_atlas.json)
   haven_opening_civilian:'@asset:art/atlases/prototype/haven_opening_civilian_atlas.webp',
+  // 2026-12-19 Veraken (art/requests/veraken_approved_2026_12_14.board_atlas.json): hood down, hood up + transition, paired scene
+  // poses with Evan and Alex; and the pilot Imperial civilians (tools/imperial_civilians.py; static idle, provisional)
+  veraken_cast:'@asset:art/atlases/prototype/veraken_cast_atlas.webp',
+  veraken_hood_cast:'@asset:art/atlases/prototype/veraken_hood_cast_atlas.webp',
+  veraken_pairs:'@asset:art/atlases/prototype/veraken_pairs_atlas.webp',
+  imperial_civilians:'@asset:art/atlases/prototype/imperial_civilians_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
@@ -2738,6 +2745,7 @@ const L3DLG={};
 // camera test level (design/rules/camera-and-interior-scale.md): master content/levels/test_camera_bedroom/
 const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
+const LSET={};   // Imperial Settlement Kit, Veraken and civilian validation rooms (content/levels/test_settlement; tools/layout_settlement.py)
 const LIMP={};const LLIT={};   // LightFX test level (content/levels/test_lighting)   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
 const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
@@ -3449,6 +3457,12 @@ const HIK_TENTS={};const HIK_SHELTERS={};const HIK_FORT={};const HIK_MILITARY={}
 const HIMPK=[HIK_TENTS,HIK_SHELTERS,HIK_FORT,HIK_MILITARY,HIK_VEHICLES,HIK_FURNITURE,HIK_MEDICAL,HIK_KITCHEN,HIK_STORAGE,HIK_DOMESTIC,HIK_LIGHTING,HIK_HERALDRY,HIK_RUINS,HIK_PARALLAX,HIK_FX,HIK_ICONS];
 for(const[k,src]of[['imp_tents_kit','@asset:art/atlases/prototype/imp_tents_kit_atlas.webp'],['imp_shelters_kit','@asset:art/atlases/prototype/imp_shelters_kit_atlas.webp'],['imp_fort_kit','@asset:art/atlases/prototype/imp_fort_kit_atlas.webp'],['imp_military_kit','@asset:art/atlases/prototype/imp_military_kit_atlas.webp'],['imp_vehicles_kit','@asset:art/atlases/prototype/imp_vehicles_kit_atlas.webp'],['imp_furniture_kit','@asset:art/atlases/prototype/imp_furniture_kit_atlas.webp'],['imp_medical_kit','@asset:art/atlases/prototype/imp_medical_kit_atlas.webp'],['imp_kitchen_kit','@asset:art/atlases/prototype/imp_kitchen_kit_atlas.webp'],['imp_storage_kit','@asset:art/atlases/prototype/imp_storage_kit_atlas.webp'],['imp_domestic_kit','@asset:art/atlases/prototype/imp_domestic_kit_atlas.webp'],['imp_lighting_kit','@asset:art/atlases/prototype/imp_lighting_kit_atlas.webp'],['imp_heraldry_kit','@asset:art/atlases/prototype/imp_heraldry_kit_atlas.webp'],['imp_ruins_kit','@asset:art/atlases/prototype/imp_ruins_kit_atlas.webp'],['imp_parallax_kit','@asset:art/atlases/prototype/imp_parallax_kit_atlas.webp'],['imp_fx_kit','@asset:art/atlases/prototype/imp_fx_kit_atlas.webp'],['imp_icons_kit','@asset:art/atlases/prototype/imp_icons_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 const HANIM={};for(const J of HIMPK){Object.assign(HENV.frames,J.frames||{});Object.assign(HANIM,J.anims||{})}
+// Imperial Settlement Kit v1 (2026-12-19; design/levels/imperial_settlement/INTEGRATION.md): im 53-60 from the approved package
+// (art/requests/imperial_settlement_v1.board_atlas.json), and Veraken's Chain FX pieces, im 61 (art/requests/veraken_approved_2026_12_14.board_atlas.json;
+// presentation only, no ability uses them yet). Native density per frame (res); level-scoped like every kit since im 12.
+const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_MARKET={};const HSET_TRADES={};const HSET_INTERIOR={};const HSET_CIVIC={};const HSET_DAMAGE={};const HVCF={};
+for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -4048,6 +4062,7 @@ LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSK
 if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
 if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room,start:LLIT.player.start_room,spawn:LLIT.player.start_spawn,goalText:LLIT.goal,title:LLIT.title,dis:LLIT.player.disabled,party:LLIT.player.party};
 if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
+if(LSET.rooms)LEVELS.settest={rooms:buildLevel(LSET),goal:LSET.player.start_room,start:LSET.player.start_room,spawn:LSET.player.start_spawn,goalText:LSET.goal,title:LSET.title,dis:LSET.player.disabled,party:LSET.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
 LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 // Standalone, non-campaign combat lab. Reuse the authored Foreman room/AI without modifying the existing AI test.
@@ -4083,7 +4098,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={test_lighting:'littest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest'};
+const LEVEL_BY_ID={test_lighting:'littest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -6244,6 +6259,7 @@ document.querySelectorAll('[data-boss-art]').forEach(b=>b.onclick=()=>{if(runnin
 document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
+document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"
