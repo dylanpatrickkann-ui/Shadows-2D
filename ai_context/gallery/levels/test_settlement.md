@@ -2,7 +2,55 @@
 
 `test_settlement` · [← all levels](../README.md) · [scene notes](../../scenes/test_settlement.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50509304845/artifacts/17318966539)** (2.3 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50511228061/artifacts/17318794018)** (2.9 MB, until 18 Jan 2027)
+
+<a id="test-settlement-set-ostet"></a>
+
+## Settlement test: Ostet village
+
+Room `set_ostet` · changed 19 Dec 2026
+
+On arrival
+
+![Settlement test: Ostet village, On arrival](../thumbs/test_settlement/set_ostet.webp)
+
+<details><summary>Whole room</summary>
+
+![Settlement test: Ostet village, whole room](../../previews/rooms/test_settlement__set_ostet.webp)
+
+</details>
+
+<a id="test-settlement-set-rural"></a>
+
+## Settlement test: Ostet outskirts, rural homes
+
+Room `set_rural` · changed 19 Dec 2026
+
+On arrival
+
+![Settlement test: Ostet outskirts, rural homes, On arrival](../thumbs/test_settlement/set_rural.webp)
+
+<details><summary>Whole room</summary>
+
+![Settlement test: Ostet outskirts, rural homes, whole room](../../previews/rooms/test_settlement__set_rural.webp)
+
+</details>
+
+<a id="test-settlement-set-calais"></a>
+
+## Settlement test: Calais market
+
+Room `set_calais` · changed 19 Dec 2026
+
+On arrival
+
+![Settlement test: Calais market, On arrival](../thumbs/test_settlement/set_calais.webp)
+
+<details><summary>Whole room</summary>
+
+![Settlement test: Calais market, whole room](../../previews/rooms/test_settlement__set_calais.webp)
+
+</details>
 
 <a id="test-settlement-set-scale"></a>
 
@@ -21,38 +69,6 @@ Later state
 <details><summary>Whole room</summary>
 
 ![Settlement test: scale and state pairs, whole room](../../previews/rooms/test_settlement__set_scale.webp)
-
-</details>
-
-<a id="test-settlement-set-ostet"></a>
-
-## Settlement test: Ostet village
-
-Room `set_ostet` · changed 19 Dec 2026
-
-On arrival
-
-![Settlement test: Ostet village, On arrival](../thumbs/test_settlement/set_ostet.webp)
-
-<details><summary>Whole room</summary>
-
-![Settlement test: Ostet village, whole room](../../previews/rooms/test_settlement__set_ostet.webp)
-
-</details>
-
-<a id="test-settlement-set-calais"></a>
-
-## Settlement test: Calais market
-
-Room `set_calais` · changed 19 Dec 2026
-
-On arrival
-
-![Settlement test: Calais market, On arrival](../thumbs/test_settlement/set_calais.webp)
-
-<details><summary>Whole room</summary>
-
-![Settlement test: Calais market, whole room](../../previews/rooms/test_settlement__set_calais.webp)
 
 </details>
 
