@@ -2,7 +2,7 @@
 
 `level2_breakfast` · [← all levels](../README.md) · [scene notes](../../scenes/level2_breakfast.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313408209)** (0.6 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498408941/artifacts/17313433350)** (0.6 MB, until 18 Jan 2027)
 
 <a id="level2-breakfast-diner"></a>
 
