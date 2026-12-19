@@ -4,7 +4,7 @@
  "title": "Test: Settlement kit and Veraken",
  "order": "test",
  "summary": "Imperial Settlement Kit v1, Veraken approved art and pilot civilians: scale, state pairs, three settlement block-outs, interiors and all Veraken animation families.",
- "goal": "Walk the six settlement validation rooms.",
+ "goal": "Walk the seven settlement validation rooms.",
  "player": {
   "party": [
    "evan"
@@ -656,7 +656,7 @@
      "x": 40,
      "y": 320
     },
-    "from_calais": {
+    "from_rural": {
      "x": 2060,
      "y": 320
     }
@@ -1135,7 +1135,7 @@
      "to_spawn": "from_ostet"
     },
     {
-     "id": "to_set_calais",
+     "id": "to_set_rural",
      "kind": "edge",
      "area": {
       "x": 2090,
@@ -1143,7 +1143,7 @@
       "w": 10,
       "h": 70
      },
-     "to_room": "set_calais",
+     "to_room": "set_rural",
      "to_spawn": "from_ostet"
     }
    ],
@@ -1248,6 +1248,343 @@
    }
   },
   {
+   "id": "set_rural",
+   "name": "Settlement test: Ostet outskirts, rural homes",
+   "style": {
+    "d": "kit",
+    "grid": [
+     6,
+     0
+    ]
+   },
+   "size": {
+    "w": 2000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_ostet": {
+     "x": 40,
+     "y": 320
+    },
+    "from_calais": {
+     "x": 1960,
+     "y": 320
+    }
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "props": [
+    {
+     "id": "set_rural_cottage",
+     "sprite": "imp_set_thatched_cottage",
+     "pos": {
+      "x": 220,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 137.54,
+      "y": 208.23,
+      "w": 164.93,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_farmhouse",
+     "sprite": "imp_set_stone_farmhouse",
+     "pos": {
+      "x": 530,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 435.47,
+      "y": 208.23,
+      "w": 189.06,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_woodshed",
+     "sprite": "imp_set_cottage_woodshed",
+     "pos": {
+      "x": 840,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 747.14,
+      "y": 208.23,
+      "w": 185.72,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_weathered",
+     "sprite": "imp_set_weathered_dwelling",
+     "pos": {
+      "x": 1130,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1037.1,
+      "y": 208.23,
+      "w": 185.79,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_timber",
+     "sprite": "imp_set_timber_family_home",
+     "pos": {
+      "x": 1450,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1340.81,
+      "y": 208.23,
+      "w": 218.38,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_village",
+     "sprite": "imp_set_two_story_village_home",
+     "pos": {
+      "x": 1780,
+      "y": 240
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1674.83,
+      "y": 208.23,
+      "w": 210.34,
+      "h": 31.77
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_hay",
+     "sprite": "imp_set_hay_cart",
+     "pos": {
+      "x": 380,
+      "y": 280
+     },
+     "solid": true,
+     "footprint": {
+      "x": 349.63,
+      "y": 264.11,
+      "w": 60.75,
+      "h": 15.89
+     },
+     "height": 52.98
+    },
+    {
+     "id": "set_rural_well",
+     "sprite": "imp_set_open_well",
+     "pos": {
+      "x": 690,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 660.68,
+      "y": 244.14,
+      "w": 58.64,
+      "h": 23.86
+     },
+     "height": 60
+    },
+    {
+     "id": "set_rural_laundry",
+     "sprite": "imp_set_laundry_line",
+     "pos": {
+      "x": 985,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 958.41,
+      "y": 256.68,
+      "w": 53.18,
+      "h": 5.32
+     },
+     "height": 52.96
+    },
+    {
+     "id": "set_rural_garden",
+     "sprite": "imp_set_kitchen_garden",
+     "pos": {
+      "x": 1290,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1269.61,
+      "y": 254.11,
+      "w": 40.77,
+      "h": 15.89
+     },
+     "height": 39.77
+    },
+    {
+     "id": "set_rural_hives",
+     "sprite": "imp_set_beehives",
+     "pos": {
+      "x": 1610,
+      "y": 266
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1588.69,
+      "y": 255.43,
+      "w": 42.61,
+      "h": 10.57
+     },
+     "height": 37.04
+    },
+    {
+     "id": "set_rural_trough",
+     "sprite": "imp_set_wooden_trough",
+     "pos": {
+      "x": 60,
+      "y": 274
+     },
+     "solid": true,
+     "footprint": {
+      "x": 37.23,
+      "y": 260.77,
+      "w": 45.54,
+      "h": 13.23
+     },
+     "height": 29.43
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_set_ostet",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_ostet",
+     "to_spawn": "from_rural"
+    },
+    {
+     "id": "to_set_calais",
+     "kind": "edge",
+     "area": {
+      "x": 1990,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "set_calais",
+     "to_spawn": "from_rural"
+    }
+   ],
+   "notes": "The six IMP_01 homes (approved 2026-12-19) beside farm props; block-out only.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "lighting": {
+    "ambient": "#f0e8da"
+   }
+  },
+  {
    "id": "set_calais",
    "name": "Settlement test: Calais market",
    "style": {
@@ -1271,7 +1608,7 @@
     "outside_fill": "#0d0c10"
    },
    "spawns": {
-    "from_ostet": {
+    "from_rural": {
      "x": 40,
      "y": 320
     },
@@ -1802,7 +2139,7 @@
    ],
    "exits": [
     {
-     "id": "to_set_ostet",
+     "id": "to_set_rural",
      "kind": "edge",
      "area": {
       "x": 0,
@@ -1810,7 +2147,7 @@
       "w": 10,
       "h": 70
      },
-     "to_room": "set_ostet",
+     "to_room": "set_rural",
      "to_spawn": "from_calais"
     },
     {

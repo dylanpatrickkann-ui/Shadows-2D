@@ -8,7 +8,7 @@ Crops: design/levels/imperial_settlement/crops_reviewed.json (tools/settlement_c
 Scale: the live Evan stands 68 logical px = 1.75 m, so 1 m = 38.86 logical px (tools/imperial_edk.py, same rules): upright
 props by bounding box (height + about a quarter of the ground depth), low/long props by width, buildings so that their doors
 read about 2 m, fence/wall/gate pieces and open/closed pairs at one shared board scale. Never upscaled.
-IMP_01 (rural homes) has no explicit approval in the handoff: it stays in the pack and is NOT imported.
+IMP_01 (rural homes) is marked "generated" in the handoff; the author approved it on 2026-12-19 (APPROVED_LATER).
 Record: design/levels/imperial_settlement/INTEGRATION.md.
 """
 import csv
@@ -22,8 +22,9 @@ REC = ROOT / 'design/levels/imperial_settlement'
 PKG_ID = 'imperial_settlement_v1'
 KM = 68 / 1.75
 
+APPROVED_LATER = {'IMP_01_rural_homes': 'approved by the author in chat, 2026-12-19'}
 KITS = {   # kit -> (im, boards, notes)
-    'imp_set_buildings_kit': (53, ['imp02'], 'village shops and homes (baked composites)'),
+    'imp_set_buildings_kit': (53, ['imp01', 'imp02'], 'rural homes, village shops and homes (baked composites)'),
     'imp_set_street_kit': (54, ['imp03', 'imp07', 'imp13', 'imp20'], 'wells, fountains, signs, lanterns, street furniture, domestic street props'),
     'imp_set_structure_kit': (55, ['imp04', 'imp11', 'imp12'], 'fences, walls, gates, doors, windows, awnings, stairs'),
     'imp_set_market_kit': (56, ['imp05', 'imp06', 'imp21'], 'stalls, goods displays, carts and cargo'),
@@ -35,6 +36,7 @@ KITS = {   # kit -> (im, boards, notes)
 # name: (size, solid depth in m or 0, layer). size = metres tall, ('w', metres wide) or ('of', piece: same board scale)
 W, OF = 'w', 'of'
 P = {
+    'thatched_cottage': (5.6, 1.2), 'timber_family_home': (8.6, 1.2), 'stone_farmhouse': (6.8, 1.2), 'cottage_woodshed': (6.0, 1.2), 'weathered_dwelling': (6.4, 1.2), 'two_story_village_home': (8.4, 1.2),
     'prosperous_home': (9.0, 1.2), 'bakery': (8.6, 1.2), 'tailor': (8.6, 1.2), 'general_store': (7.8, 1.2), 'apothecary': (8.0, 1.2), 'inn': (9.2, 1.2),
     'roofed_well': (3.0, .9), 'open_well': (2.6, .9), 'horse_head_trough': ((W, 2.8), .6), 'wooden_trough': ((W, 2.0), .5), 'wall_fountain': (2.2, .6), 'town_fountain': (3.4, 1.4),
     'split_rail_fence': (1.3, .2), 'wooden_gate': ((OF, 'split_rail_fence'), .2), 'short_fence_return': ((OF, 'split_rail_fence'), .2),
@@ -61,13 +63,13 @@ P = {
 PAIRS = {'timber_door_closed': 'timber_door', 'timber_door_open': 'timber_door', 'shutters_closed': 'shutters', 'shutters_open': 'shutters'}
 GROUND_WALL = {'timber_door_closed', 'timber_door_open', 'ornate_door', 'broken_door'}        # wall layer, but standing on the floor line
 BLOCKS = {'warded_arch': [[0, .26], [.74, 1]], 'entry_porch': [[0, .22], [.78, 1]]}           # passage between the posts
-TAGS = {'imp02': ['building', 'shop'], 'imp03': ['water_fixture'], 'imp04': ['fence', 'modular'], 'imp05': ['market', 'stall'], 'imp06': ['market', 'goods'],
+TAGS = {'imp01': ['building', 'home', 'rural'], 'imp02': ['building', 'shop'], 'imp03': ['water_fixture'], 'imp04': ['fence', 'modular'], 'imp05': ['market', 'stall'], 'imp06': ['market', 'goods'],
         'imp07': ['sign', 'lighting'], 'imp08': ['smithing', 'workshop'], 'imp09': ['farming'], 'imp10': ['imperial_magick', 'not_beyond'],
         'imp11': ['door', 'window', 'modular'], 'imp12': ['architecture'], 'imp13': ['street_furniture'], 'imp14': ['tavern', 'interior'],
         'imp15': ['domestic', 'interior'], 'imp16': ['guard', 'checkpoint'], 'imp17': ['mage_guild', 'imperial_magick', 'not_beyond'],
         'imp18': ['damage', 'war_damaged'], 'imp19': ['damage', 'war_damaged'], 'imp20': ['domestic', 'village'], 'imp21': ['vehicle', 'cargo']}
 # violet paint the shared magenta key would wash out to blue (builder option keep_violet, per piece)
-VIOLET = {'flower_trellis', 'kitchen_garden', 'herb_group', 'textile_group', 'produce_group', 'apothecary', 'apothecary_sign', 'alchemy_station',
+VIOLET = {'cottage_woodshed', 'flower_trellis', 'kitchen_garden', 'herb_group', 'textile_group', 'produce_group', 'apothecary', 'apothecary_sign', 'alchemy_station',
           'crystal_street_lamp', 'enchantment_desk', 'guild_marker', 'short_fence_return'}
 # source defects: backing tinted with painted streaks that the key cannot tell from art (board px)
 ERASE = {'scholarly_lectern': [[1319, 302, 25, 48]]}
@@ -110,7 +112,7 @@ def targets(man):
                     q['matte_opts'] = {'keep_violet': 18}
                 if n in PAIRS:
                     q['pair'] = PAIRS[n]
-                q.update(family='settlement', asset='imperial_' + n, tags=TAGS[key] + ([f'heraldry_unconfirmed'] if n in HERALDRY else []))
+                q.update(family='settlement', asset='imperial_' + n, tags=TAGS[key] + (['heraldry'] if n in HERALDRY else []))
                 hang = layer == 'wall' and n not in GROUND_WALL
                 q['collision'] = {'solid': bool(depth), 'pivot': 'wall_mount' if hang else 'ground_contact_center'}
                 if depth:
@@ -122,7 +124,7 @@ def targets(man):
                 if hang:                                       # elevation anchor: top centre of the mounting face
                     q['anchors'] = {'mount': [round(w / 2, 1), 0]}
                 if n in HERALDRY:
-                    q['notes'] = f'{HERALDRY[n]} motif: faction not confirmed as canon (handoff README 6)'
+                    q['notes'] = f'{HERALDRY[n]} emblem: canon (author, 2026-12-19); which faction or house it marks is not recorded'
                 pieces.append(q)
         kits.append({'id': kid, 'atlas': f'art/atlases/prototype/{kid}_atlas.webp', 'json': f'art/atlases/prototype/{kid}.json', 'im': im,
                      'density': 1, 'native_max': 6.0, 'notes': f'Imperial Settlement Kit v1: {note}. Native source density per piece, capped at 6, never upscaled.',
@@ -139,7 +141,7 @@ def package(src, out):
     files = []
     import hashlib
     for b in man['boards']:
-        if b['status'] != 'approved':
+        if b['status'] != 'approved' and b['board'] not in APPROVED_LATER:
             print('not imported (no explicit approval):', b['board'])
             continue
         p = src / b['image']
@@ -147,10 +149,10 @@ def package(src, out):
             raise SystemExit(f'{p}: hash differs from the handoff manifest')
         shutil.copy2(p, out / p.name)
         files.append({'path': p.name, 'kind': 'prop_board', 'key': b['board'][:6].lower().replace('_', ''), 'matte': 'magenta',
-                      'notes': f"{b['source_filename']}; handoff status approved. {b['notes']}"})
+                      'notes': f"{b['source_filename']}; {APPROVED_LATER.get(b['board'], 'handoff status approved')}. {b['notes']}"})
     M = {'format': 'shadows2d.art_package/1', 'id': PKG_ID, 'title': 'Imperial Settlement Environment Kit v1', 'received': '2026-12-14', 'author': 'ChatGPT',
          'approval': {'status': 'approved', 'by': 'author', 'date': '2026-12-12',
-                      'notes': 'Handoff README and manifest: twenty boards explicitly approved. IMP_01_rural_homes is "generated" (no explicit approval) and is not part of this import. Hashes verified.'},
+                      'notes': 'Handoff README and manifest: twenty boards explicitly approved; IMP_01_rural_homes approved by the author on 2026-12-19. Hashes verified.'},
          'files': files, 'targets': {'kits': targets(man)}}
     (out / 'art_package.json').write_text(json.dumps(M, indent=1) + '\n')
     print(f"{out}: {len(files)} boards, {sum(len(k['pieces']) for k in M['targets']['kits'])} pieces")

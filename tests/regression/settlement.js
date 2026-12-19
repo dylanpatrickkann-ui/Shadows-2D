@@ -7,11 +7,11 @@
   const into = k => { HERO = 'evan'; begin('settest'); enter(k); snapCam(); quiet(); };
   const set = Object.keys(HENV.frames).filter(k => k.startsWith('imp_set_'));
   ok('8 settlement kits registered', KITS_12.filter(q => /^imp_set_.*_kit$/.test(q.k)).length === 8);
-  ok('120 settlement pieces on slots 53-60', set.length === 120 && set.every(k => HF(k).im >= 53 && HF(k).im <= 60), set.length);
+  ok('126 settlement pieces on slots 53-60', set.length === 126 && set.every(k => HF(k).im >= 53 && HF(k).im <= 60), set.length);
   ok('every kit slot points at its own atlas', [...set, 'veraken_fx_links'].every(k => { const q = KITS_12[HF(k).im - 12]; return q && (k === 'veraken_fx_links' ? q.k === 'veraken_chain_fx' : q.k.startsWith('imp_set_')); }));
-  ok('unapproved IMP_01 homes are not in the runtime', !set.some(k => /thatched_cottage|stone_farmhouse|weathered_dwelling/.test(k)));
+  ok('the six rural homes (IMP_01, approved 2026-12-19) are in the buildings kit', ['thatched_cottage', 'timber_family_home', 'stone_farmhouse', 'cottage_woodshed', 'weathered_dwelling', 'two_story_village_home'].every(k => HF('imp_set_' + k) && HF('imp_set_' + k).im === 53));
   ok('6 Chain FX pieces', Object.keys(HENV.frames).filter(k => k.startsWith('veraken_fx_')).length === 6);
-  ok('heraldic pieces carry the unconfirmed tag', HF('imp_set_weapon_rack').tags.includes('heraldry_unconfirmed') && HF('imp_set_inn').tags.includes('heraldry_unconfirmed'));
+  ok('heraldic pieces carry the heraldry tag', HF('imp_set_weapon_rack').tags.includes('heraldry') && HF('imp_set_inn').tags.includes('heraldry'));
 
   const missing = [], errs = [], anims = [];
   into('set_scale');
@@ -22,7 +22,7 @@
   }
   ok('all room sprites resolve', !missing.length, missing.slice(0, 8));
   ok('every NPC animation names existing cast frames', !anims.length, anims.slice(0, 8));
-  ok('all six rooms draw', !errs.length && Object.keys(ROOMS).length === 6, errs);
+  ok('all seven rooms draw', !errs.length && Object.keys(ROOMS).length === 7, errs);
 
   for (const [a, b] of [['timber_door_closed', 'timber_door_open'], ['shutters_closed', 'shutters_open']]) {
     const A = HF('imp_set_' + a), B = HF('imp_set_' + b);

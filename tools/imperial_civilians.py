@@ -34,7 +34,7 @@ if not CONF.exists() or '--reselect' in sys.argv:
         for i, q in enumerate(picks, 1):
             out[f'civ_{place}_{i:02}'] = {'place': place, 'config': C.config(int(q[1:]), prof, q[0])}
     CONF.parent.mkdir(parents=True, exist_ok=True)
-    CONF.write_text(json.dumps({'format': 'shadows2d.civilian_configs/1', 'kit': C.VERSION, 'status': 'provisional pilot: the author chooses which stay',
+    CONF.write_text(json.dumps({'format': 'shadows2d.civilian_configs/1', 'kit': C.VERSION, 'status': 'all 28 kept for now (author, 2026-12-19); fits provisional',
                                 'npcs': out}, indent=1) + '\n')
 npcs = json.loads(CONF.read_text())['npcs']
 LIB.mkdir(parents=True, exist_ok=True)
