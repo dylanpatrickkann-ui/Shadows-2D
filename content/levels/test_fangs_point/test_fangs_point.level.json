@@ -1,0 +1,733 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_fangs_point",
+ "title": "Test: Fang's Point wrench beat",
+ "order": "test",
+ "status": "draft",
+ "summary": "Blocking pass of unit 1.19 (design/gdd/briefs/fangs_point.md): Emera's one contextual throw breaks Sophetia's grip on Evan. Approved frames only; missing poses are marked art_needed. Not part of the campaign.",
+ "goal": "Pick up the wrench on the workbench.",
+ "player": {
+  "party": [
+   "emera"
+  ],
+  "roster": "emera",
+  "start_room": "fp_lower_dock",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "fp_lower_dock",
+   "name": "Fang's Point lower dock (wrench beat, blocking)",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 381.82,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 230.91
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 49.55,
+     "w": 381.82,
+     "h": 182.72
+    },
+    "outside_fill": "#05050a"
+   },
+   "lighting": {
+    "ambient": "#7d86ab",
+    "gradient": {
+     "top": "#a4b2e0",
+     "bottom": "#7c6c90",
+     "from": 0.25,
+     "to": 1
+    },
+    "influence": {
+     "background": 0.9,
+     "characters": 1,
+     "props": 0.95,
+     "foreground": 0.9
+    },
+    "sources": [
+     {
+      "id": "dock_lamp_0",
+      "prop": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 85,
+      "color": "#ffcf8a",
+      "intensity": 0.9,
+      "glow": 0.35,
+      "flicker": {
+       "amount": 0.06,
+       "speed": 3
+      }
+     },
+     {
+      "id": "dock_lamp_1",
+      "prop": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "radius": 85,
+      "color": "#ffcf8a",
+      "intensity": 0.9,
+      "glow": 0.35,
+      "flicker": {
+       "amount": 0.06,
+       "speed": 3.4,
+       "seed": 2
+      }
+     },
+     {
+      "id": "edge_sky",
+      "at": {
+       "x": 381,
+       "y": 205,
+       "h": 55
+      },
+      "radius": 175,
+      "color": "#9fc4ff",
+      "intensity": 0.6,
+      "aspect": 0.7,
+      "affects": {
+       "background": 0.35,
+       "characters": 1.25,
+       "props": 1
+      },
+      "notes": "cold sky over the open edge: whoever stands near the drop is rimmed against it"
+     },
+     {
+      "id": "beacon_glow",
+      "at": {
+       "x": 308.18,
+       "y": 194.09,
+       "h": 20.45
+      },
+      "radius": 34,
+      "color": "#ff7a40",
+      "intensity": 0.6,
+      "glow": 0.6,
+      "pulse": {
+       "period": 1.6,
+       "amount": 0.7
+      }
+     },
+     {
+      "id": "ship_running_lights",
+      "at": {
+       "x": 225,
+       "y": 169.55,
+       "h": 75
+      },
+      "radius": 64,
+      "color": "#8fe8ff",
+      "intensity": 0.3,
+      "pulse": {
+       "period": 5,
+       "amount": 0.25
+      }
+     },
+     {
+      "id": "hand_lamp",
+      "attach": "hero",
+      "at": {
+       "x": 6,
+       "h": 30
+      },
+      "radius": 38,
+      "color": "#ffe2b0",
+      "intensity": 0.0,
+      "enabled": false,
+      "notes": "entity-attached example: off until the blackout preset turns it on (a torch in the dark)"
+     },
+     {
+      "id": "bench_lamp",
+      "at": {
+       "x": 100,
+       "y": 208,
+       "h": 30
+      },
+      "radius": 60,
+      "color": "#ffe0b0",
+      "intensity": 0.7,
+      "notes": "blocking key light on the throw mark"
+     },
+     {
+      "id": "grip_lamp",
+      "at": {
+       "x": 248,
+       "y": 208,
+       "h": 30
+      },
+      "radius": 60,
+      "color": "#ffe0b0",
+      "intensity": 0.5,
+      "notes": "blocking key light on the grip"
+     }
+    ],
+    "shadows": {
+     "opacity": 0.55,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.45,
+     "props": []
+    },
+    "emissive": [
+     {
+      "id": "lamp_0_bulb",
+      "prop": "lamp_0",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9
+     },
+     {
+      "id": "lamp_1_bulb",
+      "prop": "lamp_1",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 43.64
+      },
+      "color": "#ffd9a0",
+      "radius": 5,
+      "intensity": 0.9
+     },
+     {
+      "id": "beacon_core",
+      "at": {
+       "x": 308.18,
+       "y": 194.09,
+       "h": 20.45
+      },
+      "color": "#ff8a50",
+      "radius": 4,
+      "intensity": 1,
+      "pulse": {
+       "period": 1.6,
+       "amount": 0.7
+      }
+     }
+    ],
+    "atmosphere": {
+     "haze": {
+      "color": "#6f7fa8",
+      "top": 0.32,
+      "far": 0.26,
+      "near": 0.0
+     },
+     "dust": {
+      "count": 34,
+      "color": "#dfe8ff",
+      "size": 1.1,
+      "speed": 9,
+      "alpha": 0.45,
+      "lit": true
+     },
+     "bloom": {
+      "amount": 1
+     },
+     "gradient": {
+      "top": "#0a0c1a",
+      "top_alpha": 0.22,
+      "bottom": "#000000",
+      "bottom_alpha": 0.12
+     }
+    },
+    "presets": {
+     "blackout": {
+      "lights": {
+       "dock_lamp_0": {
+        "on": false
+       },
+       "dock_lamp_1": {
+        "on": false
+       },
+       "hand_lamp": {
+        "on": true,
+        "intensity": 0.7
+       }
+      },
+      "emissives": {
+       "lamp_0_bulb": {
+        "on": false
+       },
+       "lamp_1_bulb": {
+        "on": false
+       }
+      },
+      "ambient_intensity": 0.8
+     }
+    },
+    "notes": "DRAFT. Lighting copied from test_lighting / fp_dock; the layout is the Blue Rose interlude's airship bay. No Fang's Point lower-dock art exists."
+   },
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "No travel: the dock is still. Only own-velocity drift (clouds, mist, distant generic airships), JSON px/s, slow and chosen by eye."
+   },
+   "spawns": {
+    "start": {
+     "x": 60,
+     "y": 212
+    }
+   },
+   "background": [
+    {
+     "exterior": "night",
+     "pos": {
+      "x": 0,
+      "y": 190.0
+     },
+     "size": {
+      "w": 381.82,
+      "h": 140.45
+     },
+     "sprite": "px_city_distant",
+     "sprite_drop": -27.27
+    },
+    {
+     "sprite": "district_float_large",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 12.27,
+      "y": 127.27
+     }
+    },
+    {
+     "sprite": "district_float_medium",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 204.55,
+      "y": 109.55
+     }
+    },
+    {
+     "sprite": "district_float_small_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 158.18,
+      "y": 87.73
+     }
+    },
+    {
+     "sprite": "airship_far_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 87.73
+     },
+     "motion": {
+      "id": "airships_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -5,
+       "y": 0
+      },
+      "gap": 380,
+      "initial_phase": 120
+     }
+    },
+    {
+     "sprite": "airship_far_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 72.73
+     },
+     "motion": {
+      "id": "airships_far_2",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 520,
+      "initial_phase": 40
+     }
+    },
+    {
+     "sprite": "cloud_bank_c",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 158.64
+     },
+     "motion": {
+      "id": "clouds_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": -2,
+       "y": 0
+      },
+      "gap": 60,
+      "initial_phase": 0,
+      "alpha": 0.85
+     }
+    },
+    {
+     "sprite": "dock_skyline_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 170.45,
+      "y": 185.91
+     }
+    },
+    {
+     "sprite": "sky_walkway_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 13.64,
+      "y": 162.73
+     }
+    },
+    {
+     "sprite": "mist_ribbon_b",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 177.73
+     },
+     "motion": {
+      "id": "mist_far",
+      "travel_factor": 0,
+      "camera_factor": 0,
+      "velocity": {
+       "x": 3,
+       "y": 0
+      },
+      "gap": 40,
+      "initial_phase": 0,
+      "alpha": 0.7
+     }
+    },
+    {
+     "sprite": "blue_rose_side",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 114.55,
+      "y": 142.27
+     },
+     "notes": "the Blue Rose hangs at her mooring (exterior only); gentle idle motion not added (no bob system)"
+    },
+    {
+     "sprite": "district_underside_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 116.36
+     },
+     "notes": "the district plate overhead: fixed architecture, not a drifting cloud"
+    },
+    {
+     "sprite": "dock_rail_a",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 0.0,
+      "y": 190.0
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "dock_tile_plate",
+     "atlas": "haven_dock_kit_atlas",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "pillar_a",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 15.0,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "pillar_b",
+     "sprite": "dock_pillar_truss",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 320.45,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "gantry",
+     "sprite": "dock_gantry",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 170.45,
+      "y": 190.0
+     },
+     "solid": false,
+     "notes": "mooring gantry next to the ship"
+    },
+    {
+     "id": "lamp_0",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 70.91,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "lamp_1",
+     "sprite": "dock_pillar_lamp_arm",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 259.09,
+      "y": 190.0
+     },
+     "solid": false
+    },
+    {
+     "id": "banner_rose",
+     "sprite": "banner_blue_rose",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 293.18,
+      "y": 153.18
+     },
+     "solid": false,
+     "notes": "Blue Rose-specific marking at her berth"
+    },
+    {
+     "id": "sign_b4",
+     "sprite": "dock_sign_b4",
+     "atlas": "haven_dock_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.27,
+      "y": 142.27
+     },
+     "solid": false
+    },
+    {
+     "id": "bollard_a",
+     "sprite": "dock_bollard",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 320.45,
+      "y": 195.45
+     },
+     "solid": false
+    },
+    {
+     "id": "beacon",
+     "sprite": "dock_beacon",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 308.18,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "winch",
+     "sprite": "dock_winch",
+     "atlas": "haven_dock_kit_atlas",
+     "pos": {
+      "x": 140.45,
+      "y": 194.09
+     },
+     "solid": false
+    },
+    {
+     "id": "workbench",
+     "sprite": "mr_workbench_fg",
+     "atlas": "machine_room_kit_atlas",
+     "pos": {
+      "x": 84,
+      "y": 198
+     },
+     "solid": true,
+     "footprint": {
+      "x": 51.5,
+      "y": 190,
+      "w": 65,
+      "h": 8
+     },
+     "height": 20
+    },
+    {
+     "id": "wrench",
+     "sprite": "emera_wrench_right_profile",
+     "atlas": "haven_engineering_kit_atlas",
+     "pos": {
+      "x": 98,
+      "y": 199
+     },
+     "elev": 20,
+     "scale": 0.3,
+     "solid": false,
+     "if": {
+      "not_flag": "test_fp_wrench_thrown"
+     },
+     "notes": "picked up and thrown by cine_fp_wrench_throw (clips wrench_to_hand, wrench_flight, wrench_drop)"
+    },
+    {
+     "id": "wrench_floor",
+     "sprite": "emera_wrench_right_profile",
+     "atlas": "haven_engineering_kit_atlas",
+     "pos": {
+      "x": 222,
+      "y": 217
+     },
+     "scale": 0.3,
+     "solid": false,
+     "if": {
+      "flag": "test_fp_wrench_thrown"
+     },
+     "notes": "where clip wrench_drop lands: move both together"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_sophetia",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 256,
+      "y": 212
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "not_flag": "test_fp_wrench_thrown"
+     }
+    },
+    {
+     "id": "fp_evan",
+     "character": "evan_companion",
+     "name": "Evan",
+     "pos": {
+      "x": 278,
+      "y": 212
+     },
+     "facing": "left",
+     "if": {
+      "not_flag": "test_fp_wrench_thrown"
+     }
+    },
+    {
+     "id": "fp_sophetia_after",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 240,
+      "y": 212
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "flag": "test_fp_wrench_thrown"
+     }
+    },
+    {
+     "id": "fp_evan_after",
+     "character": "evan_companion",
+     "name": "Evan",
+     "pos": {
+      "x": 270,
+      "y": 212
+     },
+     "facing": "left",
+     "if": {
+      "flag": "test_fp_wrench_thrown"
+     }
+    },
+    {
+     "id": "worker_manifest",
+     "character": "dock_clipboard_cap",
+     "name": "Dockworker",
+     "pos": {
+      "x": 20,
+      "y": 206
+     },
+     "facing": "right",
+     "anim": "manifest"
+    },
+    {
+     "id": "worker_rest",
+     "character": "dock_goggles_ponytail",
+     "name": "Dockworker",
+     "pos": {
+      "x": 352,
+      "y": 206
+     },
+     "facing": "left",
+     "anim": "rest"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "fp_wrench",
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "test_fp_wrench_thrown"
+     },
+     "area": {
+      "x": 82,
+      "y": 196,
+      "w": 36,
+      "h": 24
+     },
+     "label": "Wrench",
+     "effects": [
+      {
+       "cinematic": "cine_fp_wrench_throw"
+      }
+     ],
+     "notes": "the one throw: an ordinary room interaction; timing lives in the cinematic"
+    }
+   ],
+   "exits": [],
+   "notes": "Blocking set only: Blue Rose interlude dock kit, the drone bay's workbench, approved wrench art.",
+   "hero_sprite": "emera_illustrated"
+  }
+ ],
+ "notes": "Test content only. Record: design/levels/fangs_point/INTEGRATION.md."
+}

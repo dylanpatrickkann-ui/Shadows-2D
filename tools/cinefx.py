@@ -375,6 +375,9 @@ def step_time(k, v):
         return (mv if (v or {}).get("wait") else 0.0), mv
     if k == "shake":
         return (float(v.get("t", 0)) if v.get("wait") else 0.0), float(v.get("t", 0))
+    if k == "prop_move":
+        t = float(v.get("t", 1) or 1)   # engine default 1 s (propMove)
+        return (t if v.get("wait") else 0.0), t
     if k == "fade":
         d = float(v.get("duration", 0) or 0)
         return (d if v.get("wait") else 0.0), d

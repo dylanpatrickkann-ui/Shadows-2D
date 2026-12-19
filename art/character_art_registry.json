@@ -4661,6 +4661,48 @@
       "approval": "package approval: approved (author, 2026-12-14)",
       "review_notes": "Imported by tools/art_ingest.py. Status 'library' = runtime art available, not placed in a level; integration into levels is a separate step.",
       "visual_debt": []
+    },
+    {
+      "id": "sophetia_fangs_point_blocking",
+      "character_id": "sophetia",
+      "outfit": "scholar robes (December 10-11 boards)",
+      "package": "Fang's Point blocking: idle 4, walk 8, reach, hurt 2 (15 of the donor's 126 frames)",
+      "status": "library",
+      "canonical_reference": {
+        "path": "design/characters/sophetia_visual_reference.md",
+        "image_sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
+        "image_in_repo": false
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_idle_walk.png",
+          "sha256": "03428acb391e73efed47ef01853dfd16cd2b89e6c962fc77b183bb8ffa6f4f2a",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_hurt_ko.png",
+          "sha256": "28a8235a7fa90dba15727c37747794d692030a621e0fe73a5b25335abae075f9",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_interactions.png",
+          "sha256": "288a25b49fb3b962280380411f480af2949d37062e64299c260b141df59469ca",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#sophetia_cast",
+        "manifest": "art/requests/sophetia_fangs_point.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 4,
+      "review_notes": "Imported from PR #25 at d8b3f8dc for blocking in test_fangs_point only. Pixel-identical to the donor atlas cells.",
+      "visual_debt": [
+        "Off palette against the 2026-12-19 guide: the cloak reads crimson-plum instead of slate-charcoal. Do not ship.",
+        "No wrist-grab, drag or grip-break pose exists; reach is an open hand."
+      ]
     }
   ],
   "scene_animation_debt": [

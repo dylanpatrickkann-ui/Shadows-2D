@@ -1218,6 +1218,7 @@
   "prop_move": {
    "category": "environment",
    "runner": [
+    "cinematic",
     "script"
    ],
    "blocking": "tween",
@@ -1225,9 +1226,39 @@
     "id": {
      "type": "id",
      "req": true
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "spin": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "fade_from": {
+     "type": "number"
+    },
+    "hide": {
+     "type": "bool"
+    },
+    "wait": {
+     "type": "bool"
     }
    },
-   "doc": "Script: move a prop."
+   "doc": "Move a prop to x, y, h (JSON px) in t seconds with arc, spin (turns) and ease. In a cinematic the prop returns to its place at the end."
   },
   "hide_hero": {
    "category": "actor",
@@ -1616,6 +1647,7 @@
    ],
    "steps": [
     "prop",
+    "prop_move",
     "prop_frame",
     "attach",
     "detach"

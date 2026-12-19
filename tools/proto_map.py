@@ -28,6 +28,7 @@ MAP = {
     "LIMP": ("file", "content/levels/test_imperial/test_imperial.level.json"),
     "LSET": ("file", "content/levels/test_settlement/test_settlement.level.json"),  # settlement kit / Veraken / civilians (tools/layout_settlement.py)
     "LLIT": ("file", "content/levels/test_lighting/test_lighting.level.json"),  # LightFX demonstration rooms (design/rules/room-lighting.md)  # Imperial EDK validation rooms (tools/layout_imperial.py)
+    "LFPT": ("file", "content/levels/test_fangs_point/test_fangs_point.level.json"),  # Fang's Point wrench beat, blocking (design/levels/fangs_point/INTEGRATION.md)
     "AMBP": ("file", "engine/shared/ambient_presets.json"),  # ambient emitter presets (engine/shared/ambientfx.js)
     "L5": ("file", "content/levels/level5_the_study/level5_the_study.level.json"),
     "L5DLG": ("dir", "content/levels/level5_the_study/dialogue"),

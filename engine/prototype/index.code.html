@@ -90,6 +90,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="play6">Level 6: Hospital infiltration (Rose)</button>
         <button id="playHE">Hospital escape (Evan)</button>
         <button id="playBay">Mining-drone bay (Emera)</button>
+        <button id="playFP">Fang's Point: wrench beat, blocking (Emera)</button>
         <div class="menu-section">Environment previews</div>
         <button id="playSKY">Skyrail carriage (day / night)</button>
         <button id="playWLD">Wilderness kit</button>
@@ -308,7 +309,10 @@ const LAZY_SHEETS={
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
-  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']}};
+  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']},
+  // Emera, approved illustrated sheet (tools/build_emera_illustrated.py; same 43 hero keys + work poses): rooms opt in with
+  // hero_sprite "emera_illustrated"; the default emera sheet and the drone bay are unchanged
+  emera_illustrated:{meta:'emera_illustrated',src:'@asset:art/sheets/haven_illustrated/emera/atlas.png',into:'SPR',levels:['fptest']}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
@@ -332,6 +336,8 @@ if(META.level5_cast){const A=META.level5_cast,SS=loadSharedAtlas(A,'@asset:art/a
 if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH.alex_companion=SPR.alex;
   META.alex_companion={...META.level5_cast.chars.alex_companion,anims:{idle:META.alex.anims.idle,walk:META.alex.anims.walk,talk:['talk0','talk0','talk1','talk2','talk2','talk3'],interact:['interact']},
     fps:{idle:5,walk:10,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
+// Evan as an NPC (Fang's Point, when someone else is controlled): his own illustrated hero frames, no second sheet
+NSH.evan_companion=SPR.evan;{const M=EVAN_2X?META.evan_2x:META.evan,q=(n,c)=>Array.from({length:c},(_,i)=>n+i);META.evan_companion={anims:{idle:q('idle',7),walk:q('walk',8),talk:q('talk',6)},fps:{idle:5,walk:10,talk:6},source:'atlas:evan',cell:M.cell,ax:M.ax,ay:M.ay}}
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
@@ -368,6 +374,8 @@ const LAZY_CASTS={
   veraken_hood_cast:'@asset:art/atlases/prototype/veraken_hood_cast_atlas.webp',
   veraken_pairs:'@asset:art/atlases/prototype/veraken_pairs_atlas.webp',
   imperial_civilians:'@asset:art/atlases/prototype/imperial_civilians_atlas.webp',
+  // 2026-12-19 Sophetia, Fang's Point blocking frames only (art/requests/sophetia_fangs_point.board_atlas.json; pre-palette boards)
+  sophetia_cast:'@asset:art/atlases/prototype/sophetia_cast_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
@@ -1628,7 +1636,7 @@ const L1DLG={
   "notes": "Reuses Marlowe sprite as a provisional pedestrian; not necessarily the party character in story canon."
  }
 };
-const EVX=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');
+const EVX=SPR.evan_attacks=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');   // SPR: cinematic poses can name its frames
 const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
 const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=AM.img('@asset:art/atlases/prototype/haven_props.png');
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt frames
@@ -2746,6 +2754,7 @@ const L3DLG={};
 const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
 const LSET={};   // Imperial Settlement Kit, Veraken and civilian validation rooms (content/levels/test_settlement; tools/layout_settlement.py)
+const LFPT={};   // Fang's Point blocking level (content/levels/test_fangs_point)
 const LIMP={};const LLIT={};   // LightFX test level (content/levels/test_lighting)   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
 const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
@@ -2925,7 +2934,7 @@ function startCine(id,o){o=o||{};thawFreeze('cinematic');const J=CINE[id];
   const C=S.cine={id,J,room:rk,phase:J.attach?'dialogue':'intro',T:cineTimeline(J.intro),cue:null,line:null,actors:{},npc0:{},lb:J.letterbox!==false?lb0:0,lbOn:J.letterbox!==false,
     portraits:J.portraits!==false,skipping:false,skipHold:0,skipReq:0,owned:!J.attach,cam:null,heroMoved:false,block:false,endReq:false,
     p0:{x:p.x,z:p.z,y:p.y,face:p.face},clock:0,busy:0,marks:{},talk:null,follow:null,shake:null,after:null,spk:null,
-    own:{hid:{},props:{},appearance:{},expr:{},attach:[],pair:false},preview:o.preview||null};
+    own:{hid:{},props:{},propPos:{},appearance:{},expr:{},attach:[],pair:false},preview:o.preview||null};
   if(o.preview)S.preview={cine:id,suppressed:[],diag:[]};
   for(const[k,a]of Object.entries(J.actors||{}))C.actors[k]={key:k,ref:a.ref==='hero'?'hero':a.npc,scale:a.scale??1,pose:null,pt:0,face:null};
   p.vx=p.vz=p.vy=0;p.atk=null;p.dash=null;p.lurch=null;bq=[];bcur=null;keys={};toast.t=0;for(const n of room.npcs||[])n.bub=null;
@@ -3090,6 +3099,9 @@ function cineExt(T,k,v,instant){const C=S.cine;
   if(k==='prop'){const P=(room.props||[]).find(q=>q.id===v.id);if(!P){cineDiag('prop_missing',{cinematic:C.id,prop:v.id});return true}
     if(v.restore){const o=C.own.props[v.id];if(o){P.hid=o.hid;P.animName=o.animName;P.animT=o.animT}return true}
     if(!(v.id in C.own.props))C.own.props[v.id]={hid:!!P.hid,animName:P.animName,animT:P.animT};if(v.visible!=null)P.hid=!v.visible;if(v.anim!==undefined){P.animName=v.anim;P.animT=t}return true}
+  if(k==='prop_move'){const P=(room.props||[]).find(q=>q.id===v.id);if(!P){cineDiag('prop_missing',{cinematic:C.id,prop:v.id});return true}   // same motion as the script step; the prop returns to its place when the cinematic ends
+    if(!T.started){T.started=true;if(!(v.id in C.own.propPos))C.own.propPos[v.id]={cx:P.cx,zf:P.zf,wy:P.wy,elev:P.elev,rot:P.rot,alpha:P.alpha,hid:!!P.hid};propMove(P,v);if(instant){P.mv.t=P.mv.d;updPropMoves(0)}}
+    return !(v.wait&&!instant&&P.mv)}
   if(k==='perception'){pcCue({...v,scope:'cinematic'});return true}
   if(k==='intrusion'){pcIntrusion({...v,scope:'cinematic'});return true}
   if(k==='fade'){if(!T.started){T.started=true;pcFade(instant?{...v,duration:0}:v)}return !(v.wait&&!instant&&PC.fade&&PC.fade.t<PC.fade.dur)}
@@ -3131,6 +3143,7 @@ function cineRelease(C,how){
   for(const k in C.actors){const r=C.actors[k].ref,a=cfxActor(r);if(a&&a.o.act&&a.o.act.owner==='cine')cfxStop(r)}
   cfxReleaseOwner('cine');if(C.own.pair&&S.pair)cfxEndPair('cinematic_'+how);
   for(const id in C.own.hid){const n=(ROOMS[C.room].npcs||[]).find(q=>q.id===id);if(n)n.cineHid=C.own.hid[id]}
+  for(const id in C.own.propPos){const P=(ROOMS[C.room].props||[]).find(q=>q.id===id);if(P){P.mv=null;Object.assign(P,C.own.propPos[id])}}
   for(const id in C.own.props){const P=(ROOMS[C.room].props||[]).find(q=>q.id===id),o=C.own.props[id];if(P){P.hid=o.hid;P.animName=o.animName;P.animT=o.animT}}
   for(const ch in C.own.appearance){const v=C.own.appearance[ch];S.appearance=S.appearance||{};if(v==null)delete S.appearance[ch];else S.appearance[ch]=v}
   for(const ch in C.own.expr){const v=C.own.expr[ch];S.expr=S.expr||{};if(v==null)delete S.expr[ch];else S.expr[ch]=v}
@@ -3264,7 +3277,8 @@ function drawCineBars(){const C=S.cine;drawBars(C.lb);
 // Presentation only: never collides, never saved (rooms are rebuilt on load).
 function propMove(P,v){P.hid=false;P.mv={t:0,d:v.t||1,from:{x:P.cx,z:P.zf,e:P.elev},to:{x:v.x!=null?jx(v.x):P.cx,z:v.y!=null?jz(v.y)+4:P.zf,e:v.h!=null?v.h*K:P.elev},ease:v.ease,arc:(v.arc||0)*K,spin:v.spin||0,fade:v.fade_from,hide:!!v.hide}}
 function updPropMoves(dt){if(!room)return;for(const P of room.props||[]){const m=P.mv;if(!m)continue;m.t+=dt;const u=Math.min(1,m.t/m.d),e=m.ease==='fall'?u*u:m.ease==='out'?1-(1-u)*(1-u):u;
-  P.cx=m.from.x+(m.to.x-m.from.x)*u;P.zf=m.from.z+(m.to.z-m.from.z)*u;P.elev=m.from.e+(m.to.e-m.from.e)*e+Math.sin(u*Math.PI)*m.arc;P.rot=m.spin*u*Math.PI*2;
+  const z0=P.zf;P.cx=m.from.x+(m.to.x-m.from.x)*u;P.zf=m.from.z+(m.to.z-m.from.z)*u;if((P.visualScale??1)!==1&&P.layer!=='wall')P.wy+=P.zf-z0;   // wy: the point a scaled prop is scaled around (drawProp) moves with it
+ P.elev=m.from.e+(m.to.e-m.from.e)*e+Math.sin(u*Math.PI)*m.arc;P.rot=m.spin*u*Math.PI*2;
   P.alpha=m.fade!=null&&u>m.fade?Math.max(0,1-(u-m.fade)/(1-m.fade)):1;if(u>=1){P.mv=null;if(m.hide)P.hid=true}}}
 // barks: Evan's float over his head, the narrator's sit in a hint strip, NPCs get their own bubbles
 let bq=[],bcur=null;
@@ -4061,6 +4075,7 @@ LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid
 LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
 if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room,start:LLIT.player.start_room,spawn:LLIT.player.start_spawn,goalText:LLIT.goal,title:LLIT.title,dis:LLIT.player.disabled,party:LLIT.player.party};
+if(LFPT.rooms)LEVELS.fptest={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,start:LFPT.player.start_room,spawn:LFPT.player.start_spawn,goalText:LFPT.goal,title:LFPT.title,dis:LFPT.player.disabled,party:LFPT.player.party,roster:LFPT.player.roster};
 if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
 if(LSET.rooms)LEVELS.settest={rooms:buildLevel(LSET),goal:LSET.player.start_room,start:LSET.player.start_room,spawn:LSET.player.start_spawn,goalText:LSET.goal,title:LSET.title,dis:LSET.player.disabled,party:LSET.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
@@ -4098,7 +4113,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={test_lighting:'littest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
+const LEVEL_BY_ID={test_lighting:'littest',test_fangs_point:'fptest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -6260,6 +6275,7 @@ document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
 document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
+document.getElementById('playFP').onclick=()=>{HERO='emera';begin('fptest')};
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"
