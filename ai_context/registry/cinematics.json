@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.cinematic_coverage/1",
  "vocabulary": "engine/shared/cine_vocabulary.json",
- "counts": {"cinematics": 21, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 4},
+ "counts": {"cinematics": 25, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 5},
  "by_code": {
   "missing_actor": [],
   "missing_appearance": [],
@@ -18,6 +18,7 @@
   "conflicting_camera_tracks": [],
   "unbounded_wait": [],
   "missing_completion_behavior": [
+   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
    {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
   ],
   "possible_duplicate_persistent_effect": [
@@ -28,12 +29,65 @@
   "asset_requires_preload": []
  },
  "findings": [
+  {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
  ],
  "cinematics": {
+  "cine_hm_aftermath": {
+   "level": "haven_morning",
+   "room": "haven_commercial",
+   "file": "content/levels/haven_morning/cinematics/cine_hm_aftermath.cinematic.json",
+   "format": "steps",
+   "dialogue": "hm_aftermath",
+   "actors": ["civ", "evan"],
+   "steps": {"effects": 6, "hold": 4, "letterbox": 1, "move": 2, "shot": 2, "walk": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_hm_intervene": {
+   "level": "haven_morning",
+   "room": "haven_commercial",
+   "file": "content/levels/haven_morning/cinematics/cine_hm_intervene.cinematic.json",
+   "format": "steps",
+   "dialogue": "hm_intervene",
+   "actors": ["civ", "evan"],
+   "steps": {"effects": 1, "hold": 1, "letterbox": 1, "shot": 3, "walk": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_hm_phone": {
+   "level": "haven_morning",
+   "room": "hm_phone",
+   "file": "content/levels/haven_morning/cinematics/cine_hm_phone.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["hero"],
+   "steps": {"effects": 3, "hold": 4, "letterbox": 1, "shot": 2, "transition": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_hm_wake": {
+   "level": "haven_morning",
+   "room": "hm_wake",
+   "file": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["hero"],
+   "steps": {"fade": 1, "hold": 2, "letterbox": 1, "shot": 2, "transition": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 1
+  },
   "cine_op_alarm": {
    "level": "opening",
    "room": "op_alarm",
@@ -145,7 +199,7 @@
    "format": "steps",
    "dialogue": "op_narr_project",
    "actors": ["hero"],
-   "steps": {"effects": 4, "hold": 3, "letterbox": 1, "shot": 2, "transition": 1},
+   "steps": {"effects": 4, "hold": 3, "letterbox": 1, "shot": 2},
    "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,

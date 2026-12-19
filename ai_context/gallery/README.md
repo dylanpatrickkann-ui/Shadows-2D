@@ -6,6 +6,46 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Haven, early morning](levels/haven_morning.md#haven-morning-brewer-hallway) · Apartment hallway**  
+Room · 19 Dec 2026
+
+[![Apartment hallway](thumbs/haven_morning/brewer_hallway.webp)](levels/haven_morning.md#haven-morning-brewer-hallway)
+
+**[Haven, early morning](levels/haven_morning.md#haven-morning-brewer-living) · Brewer apartment**  
+Room · 19 Dec 2026
+
+[![Brewer apartment](thumbs/haven_morning/brewer_living.webp)](levels/haven_morning.md#haven-morning-brewer-living)
+
+**[Haven, early morning](levels/haven_morning.md#haven-morning-evan-bedroom) · Evan's room**  
+Room · 19 Dec 2026
+
+[![Evan's room](thumbs/haven_morning/evan_bedroom.webp)](levels/haven_morning.md#haven-morning-evan-bedroom)
+
+**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial) · Commercial block**  
+Room · 19 Dec 2026
+
+[![Commercial block](thumbs/haven_morning/haven_commercial.webp)](levels/haven_morning.md#haven-morning-haven-commercial)
+
+**[Opening](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium) · cine op elysium**  
+Cinematic · 19 Dec 2026
+
+[![cine op elysium](thumbs/opening/cinematic--cine_op_elysium--1.webp)](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium)
+
+**[Opening](levels/opening.md#opening-op-fall-cinematic-cine-op-fall) · cine op fall**  
+Cinematic · 19 Dec 2026
+
+[![cine op fall](thumbs/opening/cinematic--cine_op_fall--1.webp)](levels/opening.md#opening-op-fall-cinematic-cine-op-fall)
+
+**[Opening](levels/opening.md#opening-op-hall-cinematic-cine-op-hall) · cine op hall**  
+Cinematic · 19 Dec 2026
+
+[![cine op hall](thumbs/opening/cinematic--cine_op_hall--1.webp)](levels/opening.md#opening-op-hall-cinematic-cine-op-hall)
+
+**[Opening](levels/opening.md#opening-op-haven-cinematic-cine-op-haven) · cine op haven**  
+Cinematic · 19 Dec 2026
+
+[![cine op haven](thumbs/opening/cinematic--cine_op_haven--1.webp)](levels/opening.md#opening-op-haven-cinematic-cine-op-haven)
+
 **[Level 4: Sneaking Out](levels/level4_sneaking_out.md#level4-sneaking-out-alex-bedroom) · Alex's room**  
 Room · 17 Dec 2026
 
@@ -26,51 +66,12 @@ Room · 17 Dec 2026
 
 [![New Innsmouth Medical School plaza](thumbs/level5_the_study/medical_plaza.webp)](levels/level5_the_study.md#level5-the-study-medical-plaza)
 
-**[Level 5: The Study](levels/level5_the_study.md#level5-the-study-testing-wing) · Testing wing**  
-Room · 17 Dec 2026
-
-[![Testing wing](thumbs/level5_the_study/testing_wing.webp)](levels/level5_the_study.md#level5-the-study-testing-wing)
-
-**[Opening](levels/opening.md#opening-op-alarm-cinematic-cine-op-alarm) · cine op alarm**  
-Cinematic · 17 Dec 2026
-
-[![cine op alarm](thumbs/opening/cinematic--cine_op_alarm--1.webp)](levels/opening.md#opening-op-alarm-cinematic-cine-op-alarm)
-
-**[Opening](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium) · cine op elysium**  
-Cinematic · 17 Dec 2026
-
-[![cine op elysium](thumbs/opening/cinematic--cine_op_elysium--1.webp)](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium)
-
-**[Opening](levels/opening.md#opening-op-emerges-cinematic-cine-op-emerges) · cine op emerges**  
-Cinematic · 17 Dec 2026
-
-[![cine op emerges](thumbs/opening/cinematic--cine_op_emerges--1.webp)](levels/opening.md#opening-op-emerges-cinematic-cine-op-emerges)
-
-**[Opening](levels/opening.md#opening-op-evening-cinematic-cine-op-evening) · cine op evening**  
-Cinematic · 17 Dec 2026
-
-[![cine op evening](thumbs/opening/cinematic--cine_op_evening--1.webp)](levels/opening.md#opening-op-evening-cinematic-cine-op-evening)
-
-**[Level 1: The Errand](levels/level1_errand.md#level1-errand-diner) · The diner**  
-Room · 16 Dec 2026
-
-[![The diner](thumbs/level1_errand/diner.webp)](levels/level1_errand.md#level1-errand-diner)
-
-**[Level 2: Breakfast with Dad](levels/level2_breakfast.md#level2-breakfast-diner) · The diner**  
-Room · 16 Dec 2026
-
-[![The diner](thumbs/level2_breakfast/diner.webp)](levels/level2_breakfast.md#level2-breakfast-diner)
-
-**[Prologue: The Party](levels/prologue_party.md#prologue-party-0-0) · Unit 4C, living room**  
-Room · 16 Dec 2026
-
-[![Unit 4C, living room](thumbs/prologue_party/0-0.webp)](levels/prologue_party.md#prologue-party-0-0)
-
 ## Levels
 
+- **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
+- **[Haven, early morning](levels/haven_morning.md)** · 19 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 17 Dec 2026<br>7 rooms
 - **[Level 5: The Study](levels/level5_the_study.md)** · 17 Dec 2026<br>8 rooms
-- **[Opening](levels/opening.md)** · 17 Dec 2026<br>13 rooms, 13 cinematics
 - **[Prologue: The Party](levels/prologue_party.md)** · 16 Dec 2026<br>4 rooms, 1 cinematic
 - **[Level 2: Breakfast with Dad](levels/level2_breakfast.md)** · 16 Dec 2026<br>1 room, 1 cinematic
 - **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
