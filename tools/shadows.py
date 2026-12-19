@@ -17,6 +17,7 @@
     room graph LEVEL                   room connectivity and broken exits (tools/room_graph.py)
     room patch check|apply PATCH       structured room patches (tools/room_patch.py)
     context [--check|--no-previews]    AI context generation (tools/build_ai_context.py)
+    gallery [render|index|status] [--levels A,B] [--force|--full]   phone-friendly screenshots by level and room (tools/visual_review.py)
     handoff new|validate|complete|list structured AI handoff / completion manifests (tools/handoff.py)
     review                             consolidated development report (build/reports/dev_report.md)
     audit storage                      repository storage audit (no changes)
@@ -141,6 +142,7 @@ SUITES = [  # name, command, quick?
     ("validator rules", [PY, "tests/validator/test_v4_rules.py"], True),
     ("painted camera bounds", [PY, "tests/validator/test_camera_painted_bounds.py"], True),
     ("ai context", [PY, "tests/ai_context/test_build_ai_context.py"], True),
+    ("visual review gallery", [PY, "tests/ai_context/test_visual_review.py"], True),
     ("editor server", [PY, "-m", "unittest", "discover", "-s", "tools/room_editor", "-p", "test_*server.py"], True),
     ("pipeline (build graph, art, QC, handoffs, audit)", [PY, "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_*.py"], True),
     ("character framework", [PY, "tests/charfx/test_charfx.py"], True),
@@ -198,6 +200,10 @@ def passthrough(cmd):
 
 def cmd_validate(a):
     return passthrough([PY, "tools/validate.py"] + (["--strict"] if a.strict else []) + (["--todos"] if a.todos else []))
+
+
+def cmd_gallery(a):
+    return passthrough([PY, "tools/visual_review.py"] + (a.args or ["render"]))
 
 
 def cmd_context(a):
@@ -327,6 +333,7 @@ def main(argv=None):
     ar.add_argument("--approve", action="store_true"); ar.add_argument("--yes", action="store_true"); ar.add_argument("--dry-run", action="store_true")
     ar.add_argument("--force", action="store_true"); ar.add_argument("--anim", action="store_true")
     r = sub.add_parser("room", help="render, graph, patch"); r.add_argument("action", choices=["render", "graph", "patch"]); r.add_argument("args", nargs=argparse.REMAINDER)
+    gl = sub.add_parser("gallery", help="visual review gallery"); gl.add_argument("args", nargs=argparse.REMAINDER)
     c = sub.add_parser("context", help="AI context"); c.add_argument("--check", action="store_true"); c.add_argument("--no-previews", action="store_true"); c.add_argument("--force", action="store_true")
     h = sub.add_parser("handoff", help="AI handoff/completion manifests"); h.add_argument("action", choices=["new", "validate", "complete", "list"]); h.add_argument("args", nargs="*")
     rv = sub.add_parser("review", help="consolidated development report"); rv.add_argument("--tests", action="store_true", help="also run the quick test suites")
@@ -356,7 +363,7 @@ def main(argv=None):
     JSON = a.json
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
-          "room": cmd_room, "context": cmd_context, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
+          "room": cmd_room, "context": cmd_context, "gallery": cmd_gallery, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
           "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)

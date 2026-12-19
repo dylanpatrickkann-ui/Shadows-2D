@@ -116,6 +116,8 @@ class Renderer:
             return None
         out = []
         for s in c.get('sources') or []:
+            if s.get('enabled') is False or s.get('attach') or s.get('negative'):   # LightFX: off until scripted, follows an entity, or darkens
+                continue
             P = next((q for q in R.props if q.id == s.get('prop')), None) if s.get('prop') else None
             o = s.get('at') or {}
             jxp = (P.jxp if P else 0) + (o.get('x') or 0)
@@ -129,7 +131,7 @@ class Renderer:
                          i=s.get('intensity', 1) if s.get('intensity') is not None else 1,
                          fall=s.get('falloff') or 'smooth', aspect=s.get('aspect') or 1, on_if=s.get('on_if'),
                          glow=s.get('glow') or 0, flicker=s.get('flicker')))
-        return O(ambient=hex_rgb(c.get('ambient') or '#ffffff'), sources=out)
+        return O(ambient=hex_rgb(c.get('ambient') or '#ffffff'), sources=out, layered=c.get('influence') or None)
 
     def roomFog(self, r):
         """Room "fog" layers (engine roomFog; design/rules/room-fog.md)."""
@@ -1880,7 +1882,8 @@ class Renderer:
     # ---------- characters ----------
     def paintedActorLight(self, x, y):
         R = self.room
-        lighting = R.painting and not R.painting.lighting and R.lightCfg
+        layered = R.lightCfg.layered if R.lightCfg else None
+        lighting = R.lightCfg if layered else (R.painting and not R.painting.lighting and R.lightCfg)
         if not lighting:
             return
         mean = lambda rgb: (rgb[0] + rgb[1] + rgb[2]) / 3  # noqa: E731
@@ -1890,6 +1893,8 @@ class Renderer:
                 dist = math.hypot(x - s.x, (y - self.sy(s.z, s.h)) / s.aspect) / s.r
                 if dist < 1:
                     light += mean(s.col) * s.i * self.lightFlicker(s) * ((1 - dist) if s.fall == 'linear' else (1 - dist * dist) ** 2)
+        if layered:     # LightFX layered rooms tint each character; here only the brightness of that tint
+            light = 1 + (light - 1) * layered.get('characters', 1)
         self.ctx.filter = 'brightness(%.3f)' % min(1.06, light)
 
     def activeHeroSeat(self):
@@ -2183,7 +2188,7 @@ class Renderer:
         wave = (math.sin(q) + .5 * math.sin(q * 2.31) + .25 * math.sin(q * 5.13)) / 1.75
         return 1 - max(0, min(1, f.get('amount', .2))) * (.5 + .5 * wave)
 
-    def applyLighting(self):
+    def applyLighting(self, alpha=1.0):
         R, V, ctx, LS = self.room, self.V, self.ctx, self.E.LSCALE
         Lc = R.lightCfg
         w, h = math.ceil(V.vw / LS), math.ceil(V.vh / LS)
@@ -2215,8 +2220,10 @@ class Renderer:
         ctx.rect(x, y, cw, ch)
         ctx.clip()
         ctx.globalCompositeOperation = 'multiply'
+        ctx.globalAlpha = min(1, alpha)
         ctx.imageSmoothingEnabled = True
         ctx.drawImage(lc, 0, 0, w, h, V.vx, V.vy, w * LS, h * LS)
+        ctx.globalAlpha = 1
         ctx.globalCompositeOperation = 'lighter'
         for L in on:
             if L.glow > 0:
@@ -2379,6 +2386,10 @@ class Renderer:
                 ctx.drawImage(bg, 0, 0)
         if R.motion:
             self.drawMotion()
+        if R.lightCfg and R.lightCfg.layered:   # LightFX "influence" rooms: the map lights the background only (engine/shared/lightfx.js)
+            if R.lightCfg.layered.get('background', 1) > .02:
+                self.applyLighting(R.lightCfg.layered.get('background', 1))
+            self.note('layered lighting: background map and character brightness are drawn; tint colour, zones, emissive glow and particles are not')
         for P in R.props:
             if P.layer == 'wall':
                 self.drawProp(P)
@@ -2430,7 +2441,7 @@ class Renderer:
             g.addColorStop(1, 'rgba(0,0,0,.5)')
             ctx.fillStyle = g
             ctx.fillRect(0, 0, full_w, H)
-        if V.lit and (not R.painting or R.painting.lighting):
+        if V.lit and not R.lightCfg.layered and (not R.painting or R.painting.lighting):
             self.applyLighting()
         ctx.restore()
         if R.d == 'diner':

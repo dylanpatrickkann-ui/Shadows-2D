@@ -1145,7 +1145,7 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
             if prev:
                 newp[key] = prev
             return
-        if not force and prev and prev.get("fp") == f_ and ((out / key).is_file() or prev.get("error")):
+        if not force and prev and prev.get("fp") == f_ and (out / key).is_file() and not prev.get("error"):   # a failure is tried again
             newp[key] = prev
             stats["unchanged"] += 1
             return
@@ -1217,6 +1217,8 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
                ["one character (art, statuses, levels, portraits)", "`characters/<id>.md` + `previews/characters/<id>.webp`"],
                ["one level / scene (rooms, assets, dialogue, cast)", "`scenes/<level_id>.md` + `previews/scenes/<level_id>.webp`"],
                ["a room at game scale (lightweight)", "`previews/rooms/<level_id>__<room_id>.webp`"],
+               ["how a room, encounter or cinematic looks in the running game (newest changes first)",
+                "`gallery/README.md`, then `gallery/levels/<level_id>.md`"],
                ["an environment kit", "`previews/environments/<atlas>.webp`, frames in `registry/environments.json`"],
                ["ids ChatGPT may use", "`build/registry.json` via `python tools/build_registry.py` (gpt-pack)"],
                ["allowed conditions / effects / formats", "`registry/engine_capabilities.json`"],

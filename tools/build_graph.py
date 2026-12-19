@@ -193,6 +193,11 @@ def targets(root=None):
                      "tools/narrative_context.py", "tools/narrcore.py", "tools/flagindex.py", "tools/questfx.py", "tools/campaignfx.py"],
                     ["ai_context/"], cmd=[sys.executable, "tools/build_ai_context.py"], after=art_targets + ["prototype", "registry"],
                     note="AI context index, packs and previews (its previews are incremental too)"))
+    T.append(Target("visual_review", "context", ["content/**", "content/*", "engine/prototype/index.code.html", "engine/shared/*", "@engine_assets",
+                                                 "tools/ai_context_config.json"],
+                    ["tools/visual_review.py", "tools/review/capture.js", "tools/build_prototype.py", "tools/proto_serve.py"],
+                    ["ai_context/gallery/"], cmd=[sys.executable, "tools/visual_review.py", "render"], after=["ai_context"], auto=False,
+                    note="phone-friendly screenshot gallery; needs Playwright + Chrome, so CI runs it (design/infrastructure/visual_review.md)"))
     T.append(Target("character_coverage", "report", ["content/costumes/*", "content/actions/*", "content/paired_actions/*", "content/attachments/*",
                                                      "content/levels/**", "art/atlases/prototype/atlas_meta.json", "art/atlases/prototype/portraits.json"],
                     ["tools/charfx.py"], ["build/reports/character_coverage.json", "build/reports/character_coverage.md"],
