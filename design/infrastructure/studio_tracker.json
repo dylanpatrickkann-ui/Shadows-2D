@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.infrastructure_tracker/1",
  "_notes": "Status of each Shadows 2D Studio / infrastructure improvement. status (Phase 6D): verified = automated tests include an end-to-end suite (Studio e2e, engine regression or tests/integration) that passed in the latest phase run; tested = covered by unit suites that passed; integrated = on the integrated branch, no automated test; implemented = on a branch, not yet integrated; partial = some of the brief missing (see deferred_because); deferred = deliberately postponed; blocked = waits for an author decision (blocked_by); planned = not started. verified, tested, integrated and implemented count as complete work. Update with each change; tests name the automated checks that cover an item. Phase 2 = room editor upgrade (report: design/infrastructure/studio_phase2_report.md). Production pipeline items (track 'pipeline'; report: design/infrastructure/phase3_report.md). Phase 4 = character and animation framework (track 'characters'; report: design/infrastructure/phase4_report.md). Phase 5 = cinematic director and event scripting (track 'cinematics'; report: design/infrastructure/phase5_report.md). Phase 6 = narrative, quest and campaign framework (track 'narrative'; audit design/infrastructure/phase6_audit.md; reports phase6a_report.md, phase6b_report.md, phase6c_report.md). Phase 6D = integration and stabilization (report: design/infrastructure/phase6d_report.md).",
- "updated": "2026-12-09",
+ "updated": "2026-12-19",
  "items": [
   {
    "id": "ai_context_pipeline",
@@ -1158,6 +1158,36 @@
     "content/characters/{evan,alex}.char.json"
    ],
    "tests": []
+  },
+  {
+   "id": "visual_review_gallery",
+   "phase": "6D",
+   "track": "pipeline",
+   "status": "verified",
+   "what": "Phone-friendly screenshot gallery by level and room (newest changes first) in ai_context/gallery/, captured from the running engine; full-resolution pages as expiring artifacts. Room renderer repaired for LightFX and layered lighting.",
+   "where": [
+    "tools/visual_review.py",
+    "tools/review/",
+    "ai_context/gallery/",
+    ".github/workflows/ai-context.yml",
+    "design/infrastructure/visual_review.md"
+   ],
+   "tests": [
+    "tests/ai_context/test_visual_review.py"
+   ]
+  },
+  {
+   "id": "art_barrier_hides_hospital_walls",
+   "phase": "6D",
+   "track": "engine",
+   "status": "planned",
+   "what": "drawBlock returns drawArtBarrier for every collider with an `art` name before its hospital_wall branch, so walls in staff_corridor, records_corridor and hospital_cross_corridor (and art-named colliders in level 4) are drawn as grey hatched wedges. Found by the gallery.",
+   "where": [
+    "engine/prototype/index.code.html (drawBlock, drawArtBarrier)"
+   ],
+   "tests": [
+    "tests/regression/harness.py"
+   ]
   }
  ]
 }

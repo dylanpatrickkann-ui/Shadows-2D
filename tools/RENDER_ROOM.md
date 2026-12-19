@@ -61,6 +61,9 @@ spawns fail with the list of valid ids. stdout is just the output path. Default 
   states, `on_top`, wall layer, scale and elevation, code furniture blocks, character atlases, cast sheets, seated
   booth poses with their table-front foreground, the lighting pass (ambient, light pools and glows) and the diner's
   warm screen tint.
+- Rooms on the layered model (`lighting.influence`, LightFX) light the background and dim the characters by
+  `influence.characters`. Tint colour, zones, emissive and particles are not drawn; a `NOTE` line says so. For the exact
+  in-game picture use the gallery (`design/infrastructure/visual_review.md`).
 - Depth order is the engine's: sort by depth key, then height, then insertion order. So foreground occlusion
   matches the game. A lamp in a facade recipe's `decor` or `fixtures` is part of the backdrop, behind everyone. A
   lamp placed as a room prop is depth-sorted with the characters.

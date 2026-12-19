@@ -2,6 +2,11 @@ name: Maintain AI context
 # Regenerates ai_context/ (tools/build_ai_context.py): registries, character/scene packs, INDEX.md and the WebP previews
 # whose inputs changed (sha256 fingerprints in ai_context/manifest.json, so unchanged previews are never re-rendered).
 #
+# Then refreshes the visual review gallery (tools/visual_review.py, design/infrastructure/visual_review.md): thumbnails and
+# index in ai_context/gallery/ are committed, full-resolution pages are temporary artifacts. Order matters:
+#   capture -> upload new pages -> commit the index that links them -> only then delete superseded pages.
+# If anything before the commit fails, the last gallery, its links and its artifacts all stay as they were.
+#
 # No recursion:
 #  - ai_context/** is not in the trigger paths, so the bot commit touches nothing that starts this workflow;
 #  - commits pushed with GITHUB_TOKEN never start workflows (GitHub rule), and the job also skips runs started by
@@ -15,6 +20,7 @@ on:
       - 'art/**'
       - 'design/**'
       - 'engine/prototype/index.code.html'
+      - 'engine/shared/**'
       - 'tools/**'
       - 'TRACKER.csv'
       - 'manifest.json'
@@ -26,6 +32,8 @@ on:
       - 'tools/ai_context_config.json'
       - 'tools/build_registry.py'
       - 'tests/ai_context/**'
+      - 'tools/visual_review.py'
+      - 'tools/review/**'
       - '.github/workflows/ai-context.yml'
   workflow_dispatch:
     inputs:
@@ -33,11 +41,16 @@ on:
         description: 'Rebuild every preview'
         type: boolean
         default: false
+      review_levels:
+        description: 'Full-resolution screenshots for these level ids (comma-separated, or "all"). Empty: only what changed'
+        type: string
+        default: ''
 permissions:
   contents: write
+  actions: write      # delete this workflow's own superseded screenshot artifacts
 concurrency:
   group: ai-context-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false     # never stop between uploading pages and committing their links; a newer push still replaces a waiting run
 jobs:
   test:
     if: github.event_name == 'pull_request'
@@ -47,8 +60,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pillow numpy jsonschema
+      - run: python -m pip install pillow numpy jsonschema playwright
       - run: python tests/ai_context/test_build_ai_context.py
+      - name: Visual review gallery (logic, and one level captured in the real engine)
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: python tests/ai_context/test_visual_review.py
       - name: Generated text is current (warning only)
         run: python tools/build_ai_context.py --check || echo "::warning::ai_context/ text is stale; it is regenerated on main"
 
@@ -64,11 +81,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pillow numpy jsonschema
+      - run: python -m pip install pillow numpy jsonschema playwright
       - name: Validate content (the gpt-pack validator)
         run: python tools/validate.py
       - name: Regenerate ai_context (incremental)
         run: python tools/build_ai_context.py --jobs 2 ${{ inputs.force && '--force' || '' }}
+      - name: Capture the visual review gallery (incremental)
+        id: review
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+          LEVELS: ${{ inputs.review_levels }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(--pages)
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          if [ "$LEVELS" = "all" ]; then args+=(--force --full); elif [ -n "$LEVELS" ]; then args+=(--levels "$LEVELS" --full); fi
+          python tools/visual_review.py render "${args[@]}"
+          cat build/visual_review/report.md >> "$GITHUB_STEP_SUMMARY"
+          if ls build/visual_review/full/*.html >/dev/null 2>&1; then echo "pages=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Install the artifact client
+        if: steps.review.outputs.pages == 'true'
+        run: npm install --prefix build/visual_review/node --no-audit --no-fund --ignore-scripts @actions/artifact@6.3.1
+      - name: Upload full-resolution pages (temporary, un-zipped, one per level)
+        if: steps.review.outputs.pages == 'true'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const {pathToFileURL} = require('url'), path = require('path');
+            const {uploadPages} = await import(pathToFileURL(path.resolve('tools/review/upload.mjs')));
+            await uploadPages({core, run: context.runId});
+      - name: Link the uploaded pages
+        if: steps.review.outputs.pages == 'true'
+        run: python tools/visual_review.py publish --links build/visual_review/links.json
       - name: Commit changes to ai_context/
         run: |
           git config user.name "github-actions[bot]"
@@ -81,3 +125,16 @@ jobs:
             sleep $((i * 10))
           done
           exit 1
+      - name: Delete superseded full-resolution pages
+        # only reached when the new index is on the branch; touches only artifacts named visual-review--*.html made on this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p build/visual_review
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[]' | jq -s '.' > build/visual_review/artifacts.json
+          for id in $(python tools/visual_review.py superseded --artifacts build/visual_review/artifacts.json --branch "$GITHUB_REF_NAME"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" && echo "deleted superseded artifact $id" || echo "::warning::could not delete artifact $id"
+          done
+      - name: Report rendering failures
+        # last on purpose: what did render is already published, and the run still shows red
+        run: python tools/visual_review.py status

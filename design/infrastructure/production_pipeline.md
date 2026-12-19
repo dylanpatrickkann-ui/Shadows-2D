@@ -25,6 +25,7 @@ Every command takes `--json` (machine-readable output on stdout) and prints its 
 | `art approve ID --yes` · `art propose BOARD` · `art audit` · `art review [ids] [--anim]` | promote a staged package · frame proposals for one board · art inventory · visual QC |
 | `room render LEVEL [ROOM]` · `room graph LEVEL` · `room patch check|apply PATCH` | PNG render (`tools/render_room.py`) · connectivity · AI room patches |
 | `context [--check]` | regenerate `ai_context/` (incremental previews) |
+| `gallery [render|index|status]` | phone-friendly screenshots by level and room, newest first ([visual review](visual_review.md)) |
 | `handoff new|validate|complete|list` | AI handoff and completion manifests ([handoffs](handoffs.md)) |
 | `review [--tests]` | full development report `build/reports/dev_report.{md,json}` |
 | `audit storage` | read-only storage audit `build/reports/storage_audit.{md,json}` |
@@ -44,6 +45,7 @@ Targets, in dependency order:
 | `validate` | content, atlas metadata, art registries | — (must print OK) |
 | `prototype` | engine code, content, atlas metadata, every engine-loaded asset | `engine/prototype/index.html`, `build/prototype_assets.json` |
 | `ai_context` | content, art, engine code, tracker, handoffs, infrastructure docs | `ai_context/` |
+| `visual_review` (needs a browser; runs in CI, or by name) | content, engine code, engine-loaded assets | `ai_context/gallery/` |
 
 A target's fingerprint is the SHA-256 of its command, configuration, every input file's content hash and every tool's
 content hash (plus the graph version). File hashes are cached by size and modification time in

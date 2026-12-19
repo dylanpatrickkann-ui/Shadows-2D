@@ -47,7 +47,7 @@ class Engine:
         self.PAL = jslit.const(c, 'PAL')
         self.LEVEL_BY_ID = jslit.const(c, 'LEVEL_BY_ID')
         self.CAM_HEADROOM = int(_need(re.search(r'const CAM_HEADROOM=(\d+)', c), 'CAM_HEADROOM').group(1))
-        self.LSCALE = int(_need(re.search(r'const LSCALE=(\d+)', c), 'LSCALE').group(1))
+        self.LSCALE = int(_need(re.search(r"(?:const|let) LSCALE=(?:LFX\.q==='high'\?)?(\d+)", c), 'LSCALE').group(1))
         self.INTERIOR_KINDS = set(re.findall(r'^\s+(\w+)\(R\)\{', c[c.index('const INTERIOR={'):c.index('function drawLamp')], re.M))
         # masters
         self.META = self.master('META')

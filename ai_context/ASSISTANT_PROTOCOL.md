@@ -62,6 +62,7 @@ index replaces dozens of directory listings.
 |---|---|---|
 | Character art, outfit or animation | `ai_context/characters/<id>.md` | `previews/characters/<id>.webp` |
 | A level, room, scene or dialogue | `ai_context/scenes/<level_id>.md` | `previews/scenes/<level_id>.webp`, then single rooms `previews/rooms/<level>__<room>.webp` |
+| What the player actually sees (characters, fights, cinematic shots) | `ai_context/gallery/README.md` | `gallery/thumbs/<level>/<shot>.webp` |
 | An environment kit or props | `ai_context/registry/environments.json` (the entry) | `previews/environments/<atlas>.webp` |
 | Writing new content (ids, formats) | `ai_context/registry/engine_capabilities.json` + the gpt-pack registry | the template named in `design/WORKING_WITH_CHATGPT.md` |
 | "Is X approved / sliced / packed / in the game?" | `ai_context/registry/art_status.json` | `registry/assets_source.json` for one source file |
@@ -196,6 +197,7 @@ Reply with **one `shadows2d.room_patch/1` JSON** (spec: `tools/room_patch.py`):
 python tools/build_ai_context.py                  # text + changed previews (incremental; ~2 s when nothing changed)
 python tools/build_ai_context.py --no-previews    # text only (~3 s)
 python tools/build_ai_context.py --select rose,level3_arkham_park   # refresh previews for these ids only
+python tools/visual_review.py render              # screenshot gallery (needs Playwright + Chrome; CI does it on every push)
 python tools/build_ai_context.py --force          # rebuild every preview (~3 min, 2 parallel room renders)
 python tools/build_ai_context.py --check          # exit 1 if a text file is out of date
 python tests/ai_context/test_build_ai_context.py  # generator tests
