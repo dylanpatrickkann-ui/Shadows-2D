@@ -167,17 +167,21 @@
   { const party0 = () => { begin('party'); return {room: rk, hero: HERO, marks: S.marks, inv: JSON.stringify(S.inv), flags: JSON.stringify(S.flags), drunk: S.drunk}; };
     const ref = party0(); const intro0 = dlg.map(d => d.s);
     const toParty = max => { let g = 0; while (LEVEL === 'opening' && running && g++ < max) { if (dlg.length && !(S.cine && S.cine.block)) { pressed = {use: 1}; } step(dt); } };
+    // the playable Haven morning (haven_morning.js) sits between the Project and Alex's alarm: finish it at once here
+    const cross = () => { if (LEVEL === 'morning') { if (S.cine) endCine('abort'); S.nextLevel = 'opening'; realFinish(); } };
     begin('opening'); let g = 0; while (!S.cine && g++ < 300) step(dt);
     ok('new game: the opening starts with its first shot', LEVEL === 'opening' && S.cine?.id === 'cine_op_elysium' && room.hideHero, {LEVEL, id: S.cine?.id});
-    const seen = new Set(); { let k = 0; while (LEVEL === 'opening' && running && k++ < 60 * 400) { if (S.cine) seen.add(S.cine.id); if (dlg.length && !(S.cine && S.cine.block)) pressed = {use: 1}; step(dt); } }
+    const seen = new Set(); { let k = 0; while ((LEVEL === 'opening' || LEVEL === 'morning') && running && k++ < 60 * 400) { cross(); if (S.cine) seen.add(S.cine.id); if (dlg.length && !(S.cine && S.cine.block)) pressed = {use: 1}; step(dt); } }
     const st = {room: rk, hero: HERO, marks: S.marks, inv: JSON.stringify(S.inv), flags: JSON.stringify(S.flags), drunk: S.drunk};
     ok('the full opening plays all thirteen shots in order and hands over to the prologue', seen.size === 13 && LEVEL === 'party', {n: seen.size, LEVEL});
     ok('after the opening the prologue starts exactly like the Prologue button (fresh: Alex, drunk, marks, flags, inventory)', JSON.stringify(st) === JSON.stringify(ref), {st, ref});
     ok('the prologue intro plays once (not twice)', JSON.stringify(dlg.map(d => d.s)) === JSON.stringify(intro0), dlg.map(d => d.s));
     begin('opening'); g = 0; while (!S.cine && g++ < 300) step(dt); run(120);
     S.cine.skipReq = 1; g = 0; while (LEVEL === 'opening' && running && g++ < 600) step(dt);
-    ok('skipping any shot of the opening goes straight to a fresh prologue', LEVEL === 'party' && !S.phone && JSON.stringify({room: rk, hero: HERO, marks: S.marks, inv: JSON.stringify(S.inv), flags: JSON.stringify(S.flags), drunk: S.drunk}) === JSON.stringify(ref), {LEVEL});
-    begin('opening'); g = 0; while (S.cine?.id !== 'cine_op_phone' && g++ < 60 * 300) { if (dlg.length && !(S.cine && S.cine.block)) pressed = {use: 1}; step(dt); }
+    ok('skipping a history shot goes to the playable Haven morning (Evan, fresh), never past it', LEVEL === 'morning' && HERO === 'evan' && rk === 'hm_wake' && !Object.keys(S.flags).length, {LEVEL, HERO, rk});
+    cross(); g = 0; while (!S.cine && g++ < 300) step(dt); S.cine.skipReq = 1; g = 0; while (LEVEL === 'opening' && running && g++ < 600) step(dt);
+    ok('skipping a present-day shot goes straight to a fresh prologue', LEVEL === 'party' && !S.phone && JSON.stringify({room: rk, hero: HERO, marks: S.marks, inv: JSON.stringify(S.inv), flags: JSON.stringify(S.flags), drunk: S.drunk}) === JSON.stringify(ref), {LEVEL});
+    begin('opening'); g = 0; while (S.cine?.id !== 'cine_op_phone' && g++ < 60 * 300) { cross(); if (dlg.length && !(S.cine && S.cine.block)) pressed = {use: 1}; step(dt); }
     run(60 * 4); draw();
     ok('the phone close-up draws runtime text (You awake? / unfortunately) over the blank screen', S.phone && S.phone.messages.map(m => m.text).filter(Boolean).join('|') === 'You awake?|unfortunately', S.phone);
     S.cine.skipReq = 1; g = 0; while (LEVEL === 'opening' && running && g++ < 600) step(dt);

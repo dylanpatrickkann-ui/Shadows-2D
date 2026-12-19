@@ -1,0 +1,2040 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "haven_morning",
+ "title": "Haven, early morning",
+ "order": "0.5",
+ "status": "draft",
+ "summary": "The playable part of the opening. Evan wakes, gets Chuck's reminder about tomorrow's breakfast, messages Alex and walks through the district. He defends a man from two street toughs (combat tutorial), then has time to kill before Alex is up.",
+ "goal": "Head to Alex's place.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "hero": "evan",
+  "start_room": "hm_wake",
+  "start_spawn": "start",
+  "goal_room": "haven_commercial",
+  "disabled": [
+   "powers",
+   "board"
+  ],
+  "show_goal": true,
+  "knockout_text": "Evan goes down... then gets back up. Not done yet."
+ },
+ "end": {
+  "title": "Haven morning",
+  "text": "(Fallback only: this section hands back to the opening.)"
+ },
+ "rooms": [
+  {
+   "id": "hm_wake",
+   "name": "Evan's room: waking",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": {
+    "ambient": "#ffffff",
+    "influence": {
+     "background": 0.2,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.2
+    },
+    "sources": [],
+    "emissive": [
+     {
+      "id": "bedside_lamp",
+      "at": {
+       "x": 29.6,
+       "y": 300,
+       "h": 178.6
+      },
+      "color": "#ffc878",
+      "radius": 34,
+      "intensity": 0.22,
+      "pulse": {
+       "period": 4.2,
+       "amount": 0.25
+      }
+     },
+     {
+      "id": "aether_tube",
+      "at": {
+       "x": 643.7,
+       "y": 300,
+       "h": 170.7
+      },
+      "color": "#7fe4ff",
+      "radius": 15,
+      "intensity": 0.35,
+      "pulse": {
+       "period": 3.1,
+       "amount": 0.35
+      }
+     }
+    ],
+    "atmosphere": {
+     "dust": {
+      "count": 34,
+      "color": "#ffe9bd",
+      "size": 1.2,
+      "speed": 3,
+      "alpha": 0.42,
+      "lit": false
+     }
+    },
+    "notes": "Presentation only; the plate's own light is kept. DRAFT values for author review."
+   },
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/opening_evan_wakes.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [
+    {
+     "id": "hm_start",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 300,
+      "w": 9999,
+      "h": 40
+     },
+     "effects": [
+      {
+       "fade": {
+        "to": 1,
+        "duration": 0
+       }
+      },
+      {
+       "cinematic": "cine_hm_wake"
+      }
+     ]
+    }
+   ],
+   "npcs": []
+  },
+  {
+   "id": "hm_phone",
+   "name": "Evan's room: the phone",
+   "size": {
+    "w": 659.04,
+    "h": 360
+   },
+   "floor": {
+    "top": 300,
+    "bottom": 340
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": -14.5455,
+     "w": 659.04,
+     "h": 370.9091
+    },
+    "outside_fill": "#000000"
+   },
+   "lighting": {
+    "ambient": "#ffffff",
+    "influence": {
+     "background": 0.2,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.2
+    },
+    "sources": [],
+    "emissive": [
+     {
+      "id": "bedside_lamp",
+      "at": {
+       "x": 29.6,
+       "y": 300,
+       "h": 178.6
+      },
+      "color": "#ffc878",
+      "radius": 34,
+      "intensity": 0.22,
+      "pulse": {
+       "period": 4.2,
+       "amount": 0.25
+      }
+     },
+     {
+      "id": "aether_tube",
+      "at": {
+       "x": 643.7,
+       "y": 300,
+       "h": 170.7
+      },
+      "color": "#7fe4ff",
+      "radius": 15,
+      "intensity": 0.35,
+      "pulse": {
+       "period": 3.1,
+       "amount": 0.35
+      }
+     },
+     {
+      "id": "phone_glow",
+      "at": {
+       "x": 333.1,
+       "y": 300,
+       "h": 117.5
+      },
+      "color": "#8fd8ff",
+      "radius": 26,
+      "intensity": 0.28,
+      "pulse": {
+       "period": 2.4,
+       "amount": 0.3
+      }
+     }
+    ],
+    "atmosphere": {
+     "dust": {
+      "count": 34,
+      "color": "#ffe9bd",
+      "size": 1.2,
+      "speed": 3,
+      "alpha": 0.42,
+      "lit": false
+     }
+    },
+    "notes": "Presentation only; the plate's own light is kept. DRAFT values for author review."
+   },
+   "spawns": {
+    "start": {
+     "x": 329.52,
+     "y": 320
+    }
+   },
+   "background": [],
+   "exits": [],
+   "hide_hero": true,
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/opening_evan_checks_phone.png",
+    "top": -14.5455,
+    "height": 370.9091,
+    "smooth": true
+   },
+   "props": [],
+   "triggers": [],
+   "npcs": []
+  },
+  {
+   "id": "evan_bedroom",
+   "name": "Evan's room",
+   "size": {
+    "w": 296.788,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 226.363,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 102.7363,
+     "w": 296.788,
+     "h": 123.6364
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/evan_bedroom.png",
+    "top": 102.7363,
+    "height": 123.6364,
+    "smooth": true
+   },
+   "spawns": {
+    "start": {
+     "x": 106.98,
+     "y": 202.07
+    },
+    "from_living": {
+     "x": 273.56,
+     "y": 197.49
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [],
+   "colliders": [
+    {
+     "id": "clothes_pile",
+     "x": 32.86,
+     "y": 186,
+     "w": 33.62,
+     "d": 7.21,
+     "h": 4,
+     "notes": "baked clothes pile"
+    }
+   ],
+   "exits": [
+    {
+     "id": "bedroom_to_living",
+     "area": {
+      "x": 260.57,
+      "y": 180,
+      "w": 28.27,
+      "h": 25.27
+     },
+     "to_room": "brewer_living",
+     "to_spawn": "from_bedroom",
+     "kind": "door"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "hm_controls",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 9999,
+      "h": 999
+     },
+     "effects": [
+      {
+       "objective": "Head to Alex's place."
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Move with {key:move}. {key:use} looks at things and opens doors."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bedroom_desk",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 187.98,
+      "y": 180,
+      "w": 64.19,
+      "h": 25.27
+     },
+     "label": "Desk",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Still not finished."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bedroom_bed",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 25.98,
+      "y": 180,
+      "w": 67.24,
+      "h": 25.27
+     },
+     "label": "Bed",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Five more minutes would've been nice."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bedroom_window",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 103.92,
+      "y": 180,
+      "w": 70.3,
+      "h": 25.27
+     },
+     "label": "Window",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Clear morning. Good light, too."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [],
+   "disabled": [
+    "attack",
+    "powers",
+    "board"
+   ]
+  },
+  {
+   "id": "brewer_living",
+   "name": "Brewer apartment",
+   "size": {
+    "w": 296.788,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 232.934,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 109.3078,
+     "w": 296.788,
+     "h": 123.6364
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/brewer_living_kitchen.png",
+    "top": 109.3078,
+    "height": 123.6364,
+    "smooth": true
+   },
+   "spawns": {
+    "from_bedroom": {
+     "x": 21.4,
+     "y": 199.48
+    },
+    "from_hallway": {
+     "x": 278.14,
+     "y": 199.48
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [],
+   "colliders": [
+    {
+     "id": "coffee_table",
+     "x": 74.27,
+     "y": 186,
+     "w": 33.01,
+     "d": 5.38,
+     "h": 14,
+     "notes": "baked coffee table"
+    }
+   ],
+   "exits": [
+    {
+     "id": "living_to_bedroom",
+     "area": {
+      "x": 8.41,
+      "y": 180,
+      "w": 25.98,
+      "h": 28.03
+     },
+     "to_room": "evan_bedroom",
+     "to_spawn": "from_living",
+     "kind": "door"
+    },
+    {
+     "id": "living_to_hallway",
+     "area": {
+      "x": 265.15,
+      "y": 180,
+      "w": 25.98,
+      "h": 28.03
+     },
+     "to_room": "brewer_hallway",
+     "to_spawn": "from_apartment",
+     "kind": "door"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "living_tv",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 64.19,
+      "y": 180,
+      "w": 42.79,
+      "h": 28.03
+     },
+     "label": "Television",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Nothing on. There's never anything on this early."
+       }
+      }
+     ]
+    },
+    {
+     "id": "living_table",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 147.48,
+      "y": 180,
+      "w": 38.21,
+      "h": 28.03
+     },
+     "label": "Table",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Two mugs out. Dad's already gone."
+       }
+      }
+     ]
+    },
+    {
+     "id": "living_fridge",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 239.94,
+      "y": 180,
+      "w": 16.81,
+      "h": 28.03
+     },
+     "label": "Icebox",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Half a takeout box and some eggs. Breakfast can wait."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [],
+   "disabled": [
+    "attack",
+    "powers",
+    "board"
+   ]
+  },
+  {
+   "id": "brewer_hallway",
+   "name": "Apartment hallway",
+   "size": {
+    "w": 297.094,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 233.545,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3,
+    "bounds": {
+     "x": 0,
+     "y": 109.9191,
+     "w": 297.094,
+     "h": 123.6364
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/brewer_apartment_hallway.png",
+    "top": 109.9191,
+    "height": 123.6364,
+    "smooth": true
+   },
+   "spawns": {
+    "from_apartment": {
+     "x": 24.45,
+     "y": 200.09
+    },
+    "from_street": {
+     "x": 268.21,
+     "y": 200.09
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "hallway_to_apartment",
+     "area": {
+      "x": 11.46,
+      "y": 180,
+      "w": 26.74,
+      "h": 28.29
+     },
+     "to_room": "brewer_living",
+     "to_spawn": "from_hallway",
+     "kind": "door"
+    },
+    {
+     "id": "hallway_elevator",
+     "area": {
+      "x": 250.63,
+      "y": 180,
+      "w": 35.15,
+      "h": 28.29
+     },
+     "to_room": "haven_promenade",
+     "to_spawn": "from_building",
+     "kind": "door"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "hallway_mail",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 52.73,
+      "y": 180,
+      "w": 24.45,
+      "h": 28.29
+     },
+     "label": "Mailboxes",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Nothing for us."
+       }
+      }
+     ]
+    },
+    {
+     "id": "hallway_board",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 164.29,
+      "y": 180,
+      "w": 28.27,
+      "h": 28.29
+     },
+     "label": "Notice board",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Laundry room's out of order. Again."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [],
+   "disabled": [
+    "attack",
+    "powers",
+    "board"
+   ],
+   "notes": "The elevator is a direct transition to the street (no elevator interior)."
+  },
+  {
+   "id": "haven_promenade",
+   "name": "Residential promenade",
+   "size": {
+    "w": 593.577,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 291.161,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 43.8982,
+     "w": 593.577,
+     "h": 247.2727
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/haven_residential_promenade.png",
+    "top": 43.8982,
+    "height": 247.2727,
+    "smooth": true
+   },
+   "spawns": {
+    "from_building": {
+     "x": 64.19,
+     "y": 205.89
+    },
+    "from_row": {
+     "x": 559.34,
+     "y": 227.29
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "pro_news",
+     "sprite": "hv_newspaper_stand",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 357.61,
+      "y": 192.45
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pro_umbrella",
+     "character": "resident_umbrella",
+     "name": "Neighbor",
+     "pos": {
+      "x": 275.09,
+      "y": 215.06
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "They said rain. They always say rain."
+     ],
+     "wander": 55
+    },
+    {
+     "id": "pro_cane",
+     "character": "resident_cane",
+     "name": "Neighbor",
+     "pos": {
+      "x": 382.07,
+      "y": 202.84
+     },
+     "facing": "left",
+     "anim": "idle",
+     "barks": [
+      "Morning, Evan. Up early for once."
+     ]
+    }
+   ],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "promenade_to_building",
+     "area": {
+      "x": 36.68,
+      "y": 180,
+      "w": 55.02,
+      "h": 52.49
+     },
+     "to_room": "brewer_hallway",
+     "to_spawn": "from_street",
+     "kind": "door"
+    },
+    {
+     "id": "promenade_to_row",
+     "area": {
+      "x": 579.58,
+      "y": 180,
+      "w": 14,
+      "h": 121.16
+     },
+     "to_room": "haven_row",
+     "to_spawn": "from_promenade",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "promenade_checkpoint",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 9999,
+      "h": 999
+     },
+     "if": {
+      "not_flag": "hm_fight_done"
+     },
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "promenade_overlook",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 440.14,
+      "y": 180,
+      "w": 79.47,
+      "h": 52.49
+     },
+     "label": "Overlook",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Never gets old."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": []
+  },
+  {
+   "id": "haven_row",
+   "name": "Residential row",
+   "size": {
+    "w": 594.188,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 289.327,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 42.0643,
+     "w": 594.188,
+     "h": 247.2727
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/haven_residential_row.png",
+    "top": 42.0643,
+    "height": 247.2727,
+    "smooth": true
+   },
+   "spawns": {
+    "from_promenade": {
+     "x": 33.62,
+     "y": 225.46
+    },
+    "from_commercial": {
+     "x": 559.34,
+     "y": 225.46
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "row_bicycle",
+     "sprite": "hv_bicycle",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 505.85,
+      "y": 190.92
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "row_groceries",
+     "character": "resident_groceries_woman",
+     "name": "Neighbor",
+     "pos": {
+      "x": 195.62,
+      "y": 222.4
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "The baker's only just opened. Go now, before the line."
+     ],
+     "wander": 60
+    },
+    {
+     "id": "row_headphones",
+     "character": "resident_headphones",
+     "name": "Commuter",
+     "pos": {
+      "x": 379.01,
+      "y": 201.0
+     },
+     "facing": "left",
+     "anim": "idle",
+     "barks": [
+      "Hm? Oh. Morning."
+     ]
+    }
+   ],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "row_to_promenade",
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 14,
+      "h": 119.33
+     },
+     "to_room": "haven_promenade",
+     "to_spawn": "from_row",
+     "kind": "edge"
+    },
+    {
+     "id": "row_to_commercial",
+     "area": {
+      "x": 580.19,
+      "y": 180,
+      "w": 14,
+      "h": 119.33
+     },
+     "to_room": "haven_commercial",
+     "to_spawn": "from_row",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "row_lockers",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 255.22,
+      "y": 180,
+      "w": 33.62,
+      "h": 51.72
+     },
+     "label": "Parcel lockers",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Nothing under Brewer."
+       }
+      }
+     ]
+    },
+    {
+     "id": "row_shout",
+     "once": true,
+     "area": {
+      "x": 452.37,
+      "y": 180,
+      "w": 39.73,
+      "h": 999
+     },
+     "if": {
+      "not_flag": "hm_fight_done"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "...Somebody's shouting."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": []
+  },
+  {
+   "id": "haven_commercial",
+   "name": "Commercial block",
+   "size": {
+    "w": 593.577,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 288.716,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 41.453,
+     "w": 593.577,
+     "h": 247.2727
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/haven_commercial_block.png",
+    "top": 41.453,
+    "height": 247.2727,
+    "smooth": true
+   },
+   "spawns": {
+    "from_row": {
+     "x": 45.85,
+     "y": 224.84
+    },
+    "from_park": {
+     "x": 531.84,
+     "y": 224.84
+    },
+    "from_service": {
+     "x": 501.27,
+     "y": 230.96
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "dropped_bag",
+     "sprite": "hv_grocery_bag",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 284.26,
+      "y": 212.62
+     },
+     "solid": false,
+     "scale": 1.5,
+     "if": {
+      "not_flag": "hm_bag_taken"
+     }
+    },
+    {
+     "id": "dropped_parcel",
+     "sprite": "hv_small_parcel",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 294.65,
+      "y": 216.29
+     },
+     "solid": false,
+     "scale": 1.5,
+     "if": {
+      "not_flag": "hm_bag_taken"
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "civ_held",
+     "character": "tutorial_civilian",
+     "name": "Man",
+     "pos": {
+      "x": 268.97,
+      "y": 206.51
+     },
+     "facing": "right",
+     "anim": "startled",
+     "barks": [
+      "Please, just..."
+     ],
+     "if": {
+      "not_flag": "hm_intervened"
+     }
+    },
+    {
+     "id": "civ_hiding",
+     "character": "tutorial_civilian",
+     "name": "Man",
+     "pos": {
+      "x": 116.15,
+      "y": 194.28
+     },
+     "facing": "right",
+     "anim": "startled",
+     "barks": [
+      "Look out!"
+     ],
+     "anim_states": [
+      {
+       "if": {
+        "flag": "hm_tut_two"
+       },
+       "anim": "cower"
+      },
+      {
+       "if": {
+        "flag": "hm_tut_combo"
+       },
+       "anim": "defensive"
+      }
+     ],
+     "if": {
+      "all": [
+       {
+        "flag": "hm_intervened"
+       },
+       {
+        "not_flag": "hm_fight_done"
+       }
+      ]
+     }
+    },
+    {
+     "id": "civ_after",
+     "character": "tutorial_civilian",
+     "name": "Man",
+     "pos": {
+      "x": 116.15,
+      "y": 194.28
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "Thanks again."
+     ],
+     "if": {
+      "all": [
+       {
+        "flag": "hm_fight_done"
+       },
+       {
+        "not_flag": "hm_aftermath_done"
+       }
+      ]
+     }
+    },
+    {
+     "id": "com_shopper",
+     "character": "resident_groceries_man",
+     "name": "Shopper",
+     "pos": {
+      "x": 232.3,
+      "y": 212.62
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "Saw the whole thing. Good on you, kid."
+     ],
+     "wander": 50,
+     "if": {
+      "flag": "hm_aftermath_done"
+     }
+    },
+    {
+     "id": "com_scarf",
+     "character": "resident_teal_scarf",
+     "name": "Passerby",
+     "pos": {
+      "x": 434.03,
+      "y": 203.45
+     },
+     "facing": "left",
+     "anim": "idle",
+     "barks": [
+      "There's already a line at the bakery."
+     ],
+     "if": {
+      "flag": "hm_aftermath_done"
+     }
+    }
+   ],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "commercial_to_row",
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 14,
+      "h": 118.72
+     },
+     "to_room": "haven_row",
+     "to_spawn": "from_commercial",
+     "kind": "edge",
+     "locked_bark": "I'm not leaving him to it."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "hm_fight_start",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 9999,
+      "h": 999
+     },
+     "if": {
+      "not_flag": "hm_fight_done"
+     },
+     "effects": [
+      {
+       "start_encounter": "hm_street_fight"
+      },
+      {
+       "script": [
+        {
+         "branch": {
+          "if": {
+           "not_flag": "hm_intervened"
+          },
+          "then": [
+           {
+            "play": {
+             "cinematic": "cine_hm_intervene"
+            }
+           }
+          ],
+          "else": [
+           {
+            "bark": {
+             "speaker": "narrator",
+             "text": "{key:attack} to strike, {key:dash} to dodge."
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "One trigger on purpose: a knockout re-arms the trigger that started the encounter, and the talk is skipped on a retry."
+    },
+    {
+     "id": "commercial_corner",
+     "once": false,
+     "area": {
+      "x": 559.58,
+      "y": 180,
+      "w": 34,
+      "h": 999
+     },
+     "if": {
+      "flag": "hm_aftermath_done"
+     },
+     "effects": [
+      {
+       "start_dialogue": "hm_corner"
+      }
+     ],
+     "notes": "The way on: Alex's place, or an optional walk."
+    },
+    {
+     "id": "commercial_corner_again",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 533.58,
+      "y": 180,
+      "w": 60,
+      "h": 999
+     },
+     "label": "Where to?",
+     "effects": [
+      {
+       "start_dialogue": "hm_corner"
+      }
+     ],
+     "if": {
+      "flag": "hm_aftermath_done"
+     }
+    },
+    {
+     "id": "commercial_vending",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 379.01,
+      "y": 180,
+      "w": 32.09,
+      "h": 51.46
+     },
+     "label": "Vending machine",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Out of the good kind."
+       }
+      }
+     ],
+     "if": {
+      "flag": "hm_aftermath_done"
+     }
+    },
+    {
+     "id": "commercial_bakery",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 178.81,
+      "y": 180,
+      "w": 32.09,
+      "h": 51.46
+     },
+     "label": "Bakery",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Smells amazing. Maybe on the way back."
+       }
+      }
+     ],
+     "if": {
+      "flag": "hm_aftermath_done"
+     }
+    }
+   ],
+   "encounters": [
+    {
+     "id": "hm_street_fight",
+     "auto_start": false,
+     "lock_room": true,
+     "anchors": {
+      "escape": {
+       "x": 635.58,
+       "y": 237.07
+      }
+     },
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "haven_tough",
+         "pos": {
+          "x": 323.99,
+          "y": 208.95
+         },
+         "ai": {
+          "vars": {
+           "got": 0,
+           "swings": 0
+          },
+          "attacks": {
+           "jab": {
+            "if": {
+             "flag": "hm_tut_combo"
+            },
+            "active": {
+             "on_start": [
+              {
+               "add": {
+                "swings": 1
+               }
+              }
+             ]
+            }
+           },
+           "lunge": {
+            "if": {
+             "flag": "hm_tut_combo"
+            },
+            "weight": 4,
+            "tell": {
+             "stagger_immune": true
+            },
+            "active": {
+             "on_start": [
+              {
+               "add": {
+                "swings": 1
+               }
+              }
+             ]
+            }
+           }
+          },
+          "add_reactions": [
+           {
+            "on": "hurt",
+            "do": [
+             {
+              "add": {
+               "got": 1
+              }
+             }
+            ]
+           },
+           {
+            "on": "hurt",
+            "if": {
+             "all": [
+              {
+               "var_gte": {
+                "got": 3
+               }
+              },
+              {
+               "not_flag": "hm_tut_combo"
+              }
+             ]
+            },
+            "once": true,
+            "do": [
+             {
+              "set_flag": "hm_tut_combo"
+             },
+             {
+              "bark": {
+               "speaker": "narrator",
+               "text": "He's winding up. {key:dash} with a direction to dodge, then hit back while he's off balance.",
+               "now": true
+              }
+             },
+             {
+              "goto": "square_up"
+             }
+            ]
+           },
+           {
+            "on": "tick",
+            "if": {
+             "all": [
+              {
+               "fight_time_gte": 9
+              },
+              {
+               "not_flag": "hm_tut_combo"
+              }
+             ]
+            },
+            "once": true,
+            "do": [
+             {
+              "set_flag": "hm_tut_combo"
+             },
+             {
+              "bark": {
+               "speaker": "narrator",
+               "text": "He's winding up. {key:dash} with a direction to dodge, then hit back while he's off balance.",
+               "now": true
+              }
+             },
+             {
+              "goto": "square_up"
+             }
+            ]
+           },
+           {
+            "on": "player_evaded",
+            "once": true,
+            "do": [
+             {
+              "bark": "Hold still!"
+             }
+            ]
+           },
+           {
+            "on": "tick",
+            "if": {
+             "all": [
+              {
+               "not_flag": "hm_tut_two"
+              },
+              {
+               "attacking": false
+              },
+              {
+               "any": [
+                {
+                 "all": [
+                  {
+                   "hp_below": 0.55
+                  },
+                  {
+                   "var_gte": {
+                    "swings": 1
+                   }
+                  }
+                 ]
+                },
+                {
+                 "hp_below": 0.25
+                }
+               ]
+              }
+             ]
+            },
+            "once": true,
+            "do": [
+             {
+              "set_flag": "hm_tut_two"
+             },
+             {
+              "bark": "Get him!"
+             },
+             {
+              "bark": {
+               "speaker": "narrator",
+               "text": "Two of them now. Use the whole depth of the street so they can't get either side of you.",
+               "now": true
+              }
+             }
+            ]
+           },
+           {
+            "on": "yield",
+            "do": [
+             {
+              "set_flag": "hm_tut_combo"
+             },
+             {
+              "set_flag": "hm_tut_two"
+             },
+             {
+              "bark": "Okay! Okay, I'm done!"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "enemy_type": "haven_tough",
+         "pos": {
+          "x": 375.95,
+          "y": 221.79
+         },
+         "ai": {
+          "engage": "watch",
+          "fallback": "close_in",
+          "states": {
+           "watch": {
+            "move": {
+             "range": 235
+            },
+            "exit_if": [
+             {
+              "if": {
+               "flag": "hm_tut_two"
+              },
+              "to": "flank"
+             }
+            ]
+           }
+          },
+          "attacks": {
+           "jab": {
+            "if": {
+             "flag": "hm_tut_two"
+            }
+           },
+           "lunge": {
+            "if": {
+             "flag": "hm_tut_two"
+            },
+            "cooldown": 4
+           }
+          },
+          "add_reactions": [
+           {
+            "on": "hurt",
+            "if": {
+             "not_flag": "hm_tut_two"
+            },
+            "once": true,
+            "do": [
+             {
+              "set_flag": "hm_tut_two"
+             },
+             {
+              "bark": "Get him!"
+             },
+             {
+              "bark": {
+               "speaker": "narrator",
+               "text": "Two of them now. Use the whole depth of the street so they can't get either side of you.",
+               "now": true
+              }
+             }
+            ]
+           },
+           {
+            "on": "yield",
+            "do": [
+             {
+              "bark": "He's crazy. I'm out of here!"
+             }
+            ]
+           }
+          ]
+         },
+         "stats": {
+          "hp_mult": 0.8
+         }
+        }
+       ]
+      }
+     ],
+     "reset_effects": [
+      {
+       "clear_flag": "hm_tut_combo"
+      },
+      {
+       "clear_flag": "hm_tut_two"
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "hm_fight_done"
+      },
+      {
+       "cinematic": "cine_hm_aftermath"
+      }
+     ],
+     "notes": "First fight of the game. The leader only crowds Evan until he has been hit three times (attack, combo) or 9 s pass, then steps back and commits to a long, readable lunge (dodge); the second joins once the leader has swung and is down to about half (positioning). Beaten toughs run; nobody dies."
+    }
+   ]
+  },
+  {
+   "id": "haven_park",
+   "name": "Civic park",
+   "size": {
+    "w": 593.577,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 291.772,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 44.5095,
+     "w": 593.577,
+     "h": 247.2727
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/haven_civic_park.png",
+    "top": 44.5095,
+    "height": 247.2727,
+    "smooth": true
+   },
+   "spawns": {
+    "from_commercial": {
+     "x": 33.62,
+     "y": 227.9
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [
+    {
+     "id": "park_musician",
+     "character": "street_musician",
+     "name": "Street musician",
+     "pos": {
+      "x": 360.67,
+      "y": 198.86
+     },
+     "facing": "left",
+     "anim": "play_instrument",
+     "barks": [
+      "Requests are free. Tips aren't.",
+      "This one's older than the city."
+     ]
+    },
+    {
+     "id": "park_reader",
+     "character": "ambient_newspaper",
+     "name": "Neighbor",
+     "pos": {
+      "x": 131.43,
+      "y": 198.86
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "Same headlines as yesterday."
+     ]
+    },
+    {
+     "id": "park_phone",
+     "character": "resident_plum_coat",
+     "name": "Neighbor",
+     "pos": {
+      "x": 223.13,
+      "y": 224.84
+     },
+     "facing": "right",
+     "anim": "idle",
+     "barks": [
+      "I come here before work. Best ten minutes of the day."
+     ]
+    }
+   ],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "park_to_commercial",
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 14,
+      "h": 121.77
+     },
+     "to_room": "haven_commercial",
+     "to_spawn": "from_park",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "park_fountain",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 262.86,
+      "y": 180,
+      "w": 67.24,
+      "h": 52.74
+     },
+     "label": "Fountain",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Somebody's thrown in a whole mark. Optimist."
+       }
+      }
+     ]
+    },
+    {
+     "id": "park_bench",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 452.37,
+      "y": 180,
+      "w": 48.9,
+      "h": 52.74
+     },
+     "label": "Sketch the skyline",
+     "effects": [
+      {
+       "script": [
+        {
+         "face": "left"
+        },
+        {
+         "pose": "sketch"
+        },
+        {
+         "wait": 2.6
+        },
+        {
+         "bark": {
+          "speaker": "evan",
+          "text": "The towers are easy. It's the clouds."
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "pose": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "park_corner",
+     "once": false,
+     "area": {
+      "x": 559.58,
+      "y": 180,
+      "w": 34,
+      "h": 999
+     },
+     "effects": [
+      {
+       "start_dialogue": "hm_corner_park"
+      }
+     ]
+    },
+    {
+     "id": "park_corner_again",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 533.58,
+      "y": 180,
+      "w": 60,
+      "h": 999
+     },
+     "label": "Where to?",
+     "effects": [
+      {
+       "start_dialogue": "hm_corner_park"
+      }
+     ]
+    }
+   ],
+   "encounters": [],
+   "ambient": {
+    "wind": {
+     "x": 8
+    },
+    "emitters": [
+     {
+      "preset": "pollen",
+      "rate": 3,
+      "cap": 16
+     }
+    ]
+   },
+   "notes": "Optional. No timer."
+  },
+  {
+   "id": "haven_service",
+   "name": "Service street",
+   "size": {
+    "w": 594.188,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 289.938,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 42.6756,
+     "w": 594.188,
+     "h": 247.2727
+    },
+    "outside_fill": "#0b0910"
+   },
+   "lighting": "Painted plate with baked light.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/source/haven_opening_2026_12_19/haven_service_street.png",
+    "top": 42.6756,
+    "height": 247.2727,
+    "smooth": true
+   },
+   "spawns": {
+    "from_commercial": {
+     "x": 33.62,
+     "y": 226.07
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [
+    {
+     "id": "svc_worker",
+     "character": "municipal_maintenance_worker",
+     "name": "Maintenance worker",
+     "pos": {
+      "x": 189.5,
+      "y": 207.73
+     },
+     "facing": "left",
+     "anim": "inspect_wrench",
+     "barks": [
+      "Fans are older than I am. Don't lean on anything."
+     ]
+    },
+    {
+     "id": "svc_construct",
+     "character": "maintenance_construct",
+     "name": "Maintenance construct",
+     "pos": {
+      "x": 223.13,
+      "y": 213.84
+     },
+     "facing": "left",
+     "anim": "idle",
+     "barks": [
+      "Maintenance in progress. Please mind your step."
+     ]
+    }
+   ],
+   "colliders": [],
+   "exits": [
+    {
+     "id": "service_to_commercial",
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 14,
+      "h": 119.94
+     },
+     "to_room": "haven_commercial",
+     "to_spawn": "from_service",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "service_cabinet",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 281.2,
+      "y": 180,
+      "w": 29.04,
+      "h": 51.97
+     },
+     "label": "Cabinet",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Alex would have this open in about four seconds."
+       }
+      }
+     ]
+    },
+    {
+     "id": "service_gap",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 394.29,
+      "y": 180,
+      "w": 48.9,
+      "h": 51.97
+     },
+     "label": "View",
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Best view in the district, and it's between two drainpipes."
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [],
+   "notes": "Optional side street; no fight."
+  }
+ ],
+ "notes": "Generated by tools/layout_haven_morning.py. Pre-Awakening: no powers, no Sanity. Nothing carries over to the opening or the prologue (LEVELS.morning.freshNext)."
+}

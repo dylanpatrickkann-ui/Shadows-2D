@@ -1,0 +1,63 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "hm_intervene",
+ "title": "Evan steps in",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "civilian": {
+   "name": "Man",
+   "character": "tutorial_civilian",
+   "portrait": false
+  },
+  "tough": {
+   "name": "Street tough",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "demand"
+  }
+ ],
+ "nodes": {
+  "demand": {
+   "speaker": "tough",
+   "lines": [
+    "Bag. Now. I'm not asking again."
+   ],
+   "next": "plead"
+  },
+  "plead": {
+   "speaker": "civilian",
+   "lines": [
+    "It's just groceries. Please."
+   ],
+   "next": "hey"
+  },
+  "hey": {
+   "speaker": "evan",
+   "lines": [
+    "Hey. Leave him alone."
+   ],
+   "next": "walk_on"
+  },
+  "walk_on": {
+   "speaker": "tough",
+   "lines": [
+    "Keep walking."
+   ],
+   "next": "no"
+  },
+  "no": {
+   "speaker": "evan",
+   "lines": [
+    "Yeah. I don't think so."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "PROPOSED dialogue (2026-12-19 integration; README suggestions adapted): wording pending author review."
+}

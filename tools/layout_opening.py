@@ -59,6 +59,11 @@ def dialogue(id_, title, nodes, notes):
 
 DLG, CINES, ROOMS = [], [], []
 SKIP = [{"phone": None}, {"fade": {"to": 1, "duration": 0.4}}, {"end_level": "prologue_party"}]
+# 2026-12-19: the playable Haven morning (Evan; tools/layout_haven_morning.py) sits between the history shots and Alex's alarm.
+# The Project hands over to it, and it hands back to op_alarm (player.entry_from below). Skipping a history shot goes to the
+# playable section; skipping a present-day shot still goes to prologue_party.
+HISTORY = ("op_elysium", "op_fall", "op_hall", "op_haven", "op_project")
+SKIP_HISTORY = [{"phone": None}, {"fade": {"to": 1, "duration": 0.4}}, {"end_level": "haven_morning"}]
 
 
 # How each shot hands over to the next (keyed by the outgoing room). Timing of a fade through black is unchanged from the
@@ -70,7 +75,6 @@ TRANS = {
     "op_fall": {"style": "dissolve", "fade_in": 1.4},      # "The Empire declared its victory" -> the victory hall
     "op_hall": {"style": "fade", "fade": 0.9, "hold": 0.3, "fade_in": 1.1},   # "But ...": the turn from the Empire to the refuge
     "op_haven": {"style": "dissolve", "fade_in": 1.2},     # Haven waited -> what Haven did
-    "op_project": FADE,                                    # the shot already hard-cuts to black; the present day opens from it
     "op_alarm": {"style": "dissolve", "fade_in": 0.8},     # the alarm is silenced -> the phone in the same hand
     "op_phone": FADE,                                      # time passes; outside
     "op_waiting": {"style": "cut"},                        # Evan's line -> Alex's answer (reverse shot)
@@ -84,14 +88,16 @@ LAST_FADE = [{"fade": {"to": 1, "duration": 1.4, "wait": True}}, {"hold": 0.1}] 
 
 def cine(id_, room_id, intro, dlg=None, cues=None, outro=(), nxt=None, notes="", intro_pre=()):
     end, outro = [{"phone": None}], list(outro)
-    if nxt:
+    if room_id == "op_project":
+        end.append({"end_level": "haven_morning"})   # already on black
+    elif nxt:
         outro.append({"transition": {"room": nxt[0], "spawn": "start", "cinematic": nxt[1], **TRANS[room_id]}})
     else:
         outro += LAST_FADE
         end.append({"end_level": "prologue_party"})
     c = {"format": "shadows2d.cinematic/1", "id": id_, "title": id_.replace('_', ' '), "room": room_id, "portraits": False,
-         "skippable": True, "actors": {"hero": {"ref": "hero"}}, "intro": [{"letterbox": True}, *intro_pre, *intro], "outro": outro, "end": end, "skip_end": SKIP,
-         "_notes": notes + " Skip (hold Esc/Tab/I or the on-screen button) jumps to prologue_party."}
+         "skippable": True, "actors": {"hero": {"ref": "hero"}}, "intro": [{"letterbox": True}, *intro_pre, *intro], "outro": outro, "end": end, "skip_end": SKIP_HISTORY if room_id in HISTORY else SKIP,
+         "_notes": notes + f" Skip (hold Esc/Tab/I or the on-screen button) jumps to {'haven_morning' if room_id in HISTORY else 'prologue_party'}."}
     if dlg:
         c["dialogue"] = dlg
     if cues:
@@ -229,7 +235,8 @@ level = {"format": "shadows2d.level/1", "id": "opening", "title": "Opening", "or
          "summary": "New-game opening reel: Elysium's fall, the Empire, Haven, the Project; then Alex's alarm, Evan's text, the morning walk past the recruitment poster, and the day up to Walt's party.",
          "goal": None,
          "player": {"party": ["alex"], "hero": "alex", "start_room": "op_elysium", "start_spawn": "start",
-                    "disabled": ["attack", "offense", "board", "dash", "powers"], "hud": False},
+                    "disabled": ["attack", "offense", "board", "dash", "powers"], "hud": False,
+                    "entry_from": {"haven_morning": {"room": "op_alarm", "spawn": "start", "cinematic": "cine_op_alarm"}}},
          "end": {"title": "Opening", "text": "(Fallback only: the opening hands over to the Prologue.)"},
          "rooms": ROOMS,
          "notes": "Non-interactive reel (tools/layout_opening.py). Hands over to prologue_party as a fresh start, so the prologue's own intro, starting conditions, flags and inventory are exactly those of the Prologue button. No marks, items, flags or saves carry over. Skippable from every shot."}

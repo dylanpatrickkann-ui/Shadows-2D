@@ -1,0 +1,21 @@
+{
+  "id": "haven_tough",
+  "name": "Street tough",
+  "family": "human",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn figure): no approved street tough art exists. Request: art/requests/haven_street_tough.artreq.json.",
+  "lore": "An ordinary Haven bully. Beaten toughs give up and run; they are never killed.",
+  "stats": { "hp": 400, "attack": 20, "armor": 4, "pierce": 0, "move_speed": 1.0 },
+  "flies": false,
+  "behaviour": {
+    "summary": "Walks in and swings; a long wind-up shows every attack. Gives up and runs when beaten.",
+    "weak_to": [], "resists": []
+  },
+  "defeat": { "state": "give_up", "text": "He's had enough." },
+  "ai": { "use": ["street_tough"] },
+  "render": { "kind": "figure", "color": "#3d4250", "accent": "#c9a27a", "w": 25, "h": 66, "clear_after": 0 },
+  "rewards": { "marks": 0, "items": [], "xp": 0 },
+  "sprites": { "atlas": "code", "frames": [], "todo": ["sheet: idle, walk, tell, jab, lunge, recover, hurt, winded, run"] },
+  "_notes": "Stats DRAFT (tutorial tuning; no enemy stat curve exists in design/rules/stats.md yet). Separate from street_thug, which stays a test fixture."
+}

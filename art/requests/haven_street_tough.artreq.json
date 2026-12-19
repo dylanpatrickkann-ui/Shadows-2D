@@ -1,0 +1,23 @@
+{
+  "_notes": "DRAFT request (2026-12-19 Haven opening integration, design/levels/haven_morning/INTEGRATION.md). No approved street tough art was found on main or on any branch; haven_tough draws the code placeholder figure until this arrives. Cut with tools/build_board_atlas.py at density 4 (logical height 66). Two looks are enough: the fight has a leader and a second. Non-lethal enemy: no death row.",
+  "format": "shadows2d.artreq/1",
+  "id": "haven_street_tough",
+  "kind": "enemy",
+  "for": ["haven_tough"],
+  "grid": {"cols": 6, "rows": 9, "cell": 512, "baseline_y": 470, "deliver_px": [3072, 4608]},
+  "background": "flat magenta #FF00FF, or transparent with hard alpha (0/255 only)",
+  "facing": "right",
+  "rows": [
+    {"row": 0, "anim": "idle", "frames": 4},
+    {"row": 1, "anim": "walk", "frames": 6},
+    {"row": 2, "anim": "run", "frames": 6, "_notes": "running away after giving up; also the lunge approach"},
+    {"row": 3, "anim": "jab", "frames": 4, "_notes": "tell (fist drawn back, clearly readable), tell-hold, strike, recover"},
+    {"row": 4, "anim": "lunge", "frames": 5, "_notes": "big wind-up x2, shoulder charge x2, stumbling recover"},
+    {"row": 5, "anim": "hurt", "frames": 2},
+    {"row": 6, "anim": "staggered", "frames": 2},
+    {"row": 7, "anim": "give_up", "frames": 3, "_notes": "winded, hands up, backing off; no blood, not lying down"},
+    {"row": 8, "anim": "talk", "frames": 2, "_notes": "menacing the civilian before the fight"}
+  ],
+  "style_refs": ["art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png", "art/source/haven_opening_2026_12_19/tutorial_civilian_reactions.png"],
+  "prompt": "Side-view 2.5D action RPG sprite sheet, crisp illustrated rendering matching the supplied Evan and civilian references. An ordinary young Haven street bully in casual clothes: no uniform, no weapon, no magick, no gang insignia. One sheet per look (A: the leader, broader build; B: the second, leaner), same grid. 6 columns x 9 rows, one pose per 512 px cell, one scale on every row (about Evan's height), feet on one baseline at y=470, facing right, generous gaps, no text, labels, ground shadows or effects. Rows: idle 4; walk 6; run 6; jab (draw back, hold, strike, recover); lunge (wind-up, wind-up hold, charge, charge, stumble); hurt 2; staggered 2; giving up (winded, hands raised, backing away); talking menacingly 2."
+}

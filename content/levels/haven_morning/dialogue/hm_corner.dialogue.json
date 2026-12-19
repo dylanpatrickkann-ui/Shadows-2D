@@ -1,0 +1,85 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "hm_corner",
+ "title": "The corner by the shops",
+ "speakers": {
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  }
+ },
+ "entry": [
+  {
+   "node": "where"
+  }
+ ],
+ "nodes": {
+  "where": {
+   "speaker": "narrator",
+   "lines": [
+    "*Alex's place is a few minutes from here. There's no hurry.*"
+   ],
+   "choices": [
+    {
+     "text": "*Head to Alex's*",
+     "next": "@end",
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.9
+         }
+        },
+        {
+         "wait": 1.0
+        },
+        {
+         "end_level": "opening"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "*Walk through the park*",
+     "next": "@end",
+     "effects": [
+      {
+       "script": [
+        {
+         "go": {
+          "room": "haven_park",
+          "spawn": "from_commercial"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "*Cut down the service street*",
+     "next": "@end",
+     "effects": [
+      {
+       "script": [
+        {
+         "go": {
+          "room": "haven_service",
+          "spawn": "from_commercial"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "*Stay around here*",
+     "next": "@end"
+    }
+   ]
+  }
+ },
+ "notes": "PROPOSED dialogue (2026-12-19 integration; README suggestions adapted): wording pending author review."
+}

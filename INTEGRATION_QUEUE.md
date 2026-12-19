@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Haven morning, the playable opening section (2026-12-19)
+
+- Status: in_progress (integrated; author review pending).
+- Record: `design/levels/haven_morning/INTEGRATION.md`.
+- Art needed: street toughs (`art/requests/haven_street_tough.artreq.json`); the fight uses the code-drawn placeholder.
+- Author decisions: proposed dialogue and texts, skip behaviour of the history shots, "Dad's already gone".
+- Done when: tough art is wired, lines are confirmed and the author has played New game → party.
+
 ### Imperial Encampment EDK v1 / EDK-02 (2026-12-12)
 
 - Branch `edk02-imperial-encampment` (on top of `wilderness-edk-integration`, PR #27). Record:

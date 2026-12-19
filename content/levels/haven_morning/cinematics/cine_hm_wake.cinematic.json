@@ -1,0 +1,61 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_hm_wake",
+ "title": "cine hm wake",
+ "room": "hm_wake",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "shot": {
+    "x": 275.92,
+    "y": 330,
+    "h": 175.05,
+    "zoom": 1.07,
+    "move": 9,
+    "ease": "smooth"
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 2.4
+   }
+  },
+  {
+   "hold": 6.2
+  }
+ ],
+ "outro": [
+  {
+   "transition": {
+    "room": "hm_phone",
+    "spawn": "start",
+    "cinematic": "cine_hm_phone",
+    "style": "dissolve",
+    "fade_in": 1.4
+   }
+  }
+ ],
+ "end": [],
+ "_notes": "Evan wakes: opens from black, slow push, lamp and dust. Skip goes to the next shot, then to the playable bedroom."
+}

@@ -1,0 +1,165 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_hm_phone",
+ "title": "cine hm phone",
+ "room": "hm_phone",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 329.52,
+    "y": 330,
+    "h": 159.29,
+    "zoom": 1.0
+   }
+  },
+  {
+   "shot": {
+    "x": 354.75,
+    "y": 330,
+    "h": 165.2,
+    "zoom": 1.05,
+    "move": 14,
+    "ease": "smooth"
+   }
+  },
+  {
+   "hold": 2.0
+  },
+  {
+   "effects": [
+    {
+     "phone": {
+      "quad": [
+       [
+        652,
+        66
+       ],
+       [
+        866,
+        66
+       ],
+       [
+        866,
+        451
+       ],
+       [
+        652,
+        451
+       ]
+      ],
+      "frame": "ui_screen_thread",
+      "time": "06:24",
+      "contact": "Dad",
+      "messages": [
+       {
+        "from": "in",
+        "text": "Breakfast tomorrow.",
+        "at": 0.5
+       },
+       {
+        "from": "in",
+        "text": "Don't forget.",
+        "at": 1.5
+       },
+       {
+        "typing": "out",
+        "at": 2.8,
+        "until": 4.0
+       },
+       {
+        "from": "out",
+        "text": "I remember.",
+        "at": 4.0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "hold": 6.2
+  },
+  {
+   "effects": [
+    {
+     "phone": {
+      "quad": [
+       [
+        652,
+        66
+       ],
+       [
+        866,
+        66
+       ],
+       [
+        866,
+        451
+       ],
+       [
+        652,
+        451
+       ]
+      ],
+      "frame": "ui_screen_thread",
+      "time": "06:25",
+      "contact": "Alex",
+      "messages": [
+       {
+        "typing": "out",
+        "at": 0.5,
+        "until": 1.9
+       },
+       {
+        "from": "out",
+        "text": "heading over in a bit",
+        "at": 1.9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "hold": 4.6
+  },
+  {
+   "effects": [
+    {
+     "phone": null
+    }
+   ]
+  },
+  {
+   "hold": 0.5
+  }
+ ],
+ "outro": [
+  {
+   "transition": {
+    "room": "evan_bedroom",
+    "spawn": "start",
+    "style": "fade",
+    "fade": 0.8,
+    "hold": 0.2,
+    "fade_in": 0.9
+   }
+  }
+ ],
+ "end": [
+  {
+   "phone": null
+  }
+ ],
+ "_notes": "Runtime phone UI (haven_phone_ui) on the right of the plate. Chuck's reminder is the Sunday breakfast of Level 1; Alex doesn't answer."
+}

@@ -1,0 +1,164 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_hm_aftermath",
+ "title": "cine hm aftermath",
+ "room": "haven_commercial",
+ "portraits": true,
+ "skippable": true,
+ "dialogue": "hm_aftermath",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "civ": {
+   "ref": "npc",
+   "npc": "civ_after"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 250.63,
+    "y": 212.62,
+    "h": 24,
+    "zoom": 2,
+    "frame_y": 0.42,
+    "move": 0.8,
+    "ease": "smooth"
+   }
+  },
+  {
+   "walk": {
+    "actor": "evan",
+    "x": 323.99,
+    "y": 218.73,
+    "speed": 95,
+    "face": "left"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "civ_after",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "civ",
+    "x": 268.36,
+    "y": 211.4,
+    "t": 2.8,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "civ_after",
+      "anim": "retrieve"
+     }
+    }
+   ]
+  },
+  {
+   "hold": 1.1
+  },
+  {
+   "effects": [
+    {
+     "set_flag": "hm_bag_taken"
+    }
+   ]
+  },
+  {
+   "hold": 0.35
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "civ_after",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "cues": {
+  "thanks": [
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "civ_after",
+       "anim": "thankful"
+      }
+     }
+    ]
+   }
+  ],
+  "sleeping": [
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "civ_after",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "civ",
+     "x": -30,
+     "y": 224.84,
+     "t": 4.4,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "shot": {
+     "x": 323.99,
+     "y": 218.73,
+     "h": 24,
+     "zoom": 2,
+     "frame_y": 0.42,
+     "move": 0.8,
+     "ease": "smooth"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "hm_bag_taken"
+  },
+  {
+   "set_flag": "hm_aftermath_done"
+  },
+  {
+   "objective": "Head to Alex's place. No rush."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "_notes": "Held reaction poses (retrieve, thankful), then the walk cycle. No timer follows."
+}

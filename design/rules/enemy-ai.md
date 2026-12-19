@@ -96,7 +96,7 @@ Ground enemies slide along solid props; `dash` stops at cover (`blocks_drone`) a
 ```
 **Events**: `spawn` · `aggro` · `hurt` · `ally_hurt` · `staggered` · `attack_start` (filter with `"attack": id`) ·
 `hit_player` · `player_evaded` (a hit met dash i-frames) · `blocked` (dash hit cover) · `shot_blocked` · `phase` ·
-`death` · `ally_died` · `tick` (every frame: needs `cooldown`, `once` or a `flag` condition) ·
+`death` · `ally_died` · `yield` · `ally_yielded` · `tick` (every frame: needs `cooldown`, `once` or a `flag` condition) ·
 player actions seen within `react_px`: `player_attack` · `player_dash` · `player_cast` · `player_jump`.
 
 A reaction that does `goto` or `attack` interrupts whatever the enemy was doing (guard with `{ "attacking": false }`).
@@ -140,6 +140,13 @@ kit `GFX`). Dash moves take `"walls": true` to stop at the arena edge like cover
 `clear_after` (seconds of death animation before the encounter clears).
 Any level effect also works (`set_flag`, `clear_flag`, `start_dialogue`, `bark` {speaker, text}, `checkpoint`, …).
 Any action can carry `"if"`.
+
+`leave` takes the enemy out of the fight without dying (it counts as gone for the encounter).
+
+### Non-lethal defeat (2026-12-19, `haven_tough`)
+Enemy file: `"defeat": {"state": "give_up", "text": "He's had enough."}`. At 0 HP the enemy yields instead of dying: it can't be hit,
+gives no kill credit, XP or on-kill effects, fires `yield` (allies get `ally_yielded`) and enters `state`. That state must lead to one
+whose `on_enter` runs `{"leave": true}` (validator). Module `street_tough`: winded, then runs to `anchor:escape`.
 
 **Anchors** (`at`, `to`): `player` · `self` · `home` (spawn point) · `behind_player` · `front_of_player` · `cover` (far
 side of the nearest cover) · `anchor:<id>` (encounter `anchors`, then the room's `spawns`).

@@ -1,0 +1,59 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "hm_aftermath",
+ "title": "After the fight",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "civilian": {
+   "name": "Man",
+   "character": "tutorial_civilian",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "alright"
+  }
+ ],
+ "nodes": {
+  "alright": {
+   "speaker": "evan",
+   "lines": [
+    "You alright?"
+   ],
+   "next": "thanks"
+  },
+  "thanks": {
+   "speaker": "civilian",
+   "lines": [
+    "I think so. Yeah. Thank you."
+   ],
+   "next": "careful"
+  },
+  "careful": {
+   "speaker": "evan",
+   "lines": [
+    "Don't worry about it. Get home safe."
+   ],
+   "next": "sleeping"
+  },
+  "sleeping": {
+   "speaker": "evan",
+   "lines": [
+    "Alex won't be up for a while anyway. He always sleeps in."
+   ],
+   "next": "kill_time"
+  },
+  "kill_time": {
+   "speaker": "evan",
+   "lines": [
+    "Might as well kill some time."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "PROPOSED dialogue (2026-12-19 integration; README suggestions adapted): wording pending author review."
+}

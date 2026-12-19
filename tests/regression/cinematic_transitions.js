@@ -26,7 +26,12 @@
   const T = [];   // {from, to, style, out:[cam], handoff:{...}, inDone, release}
   let cur = null, lbMin = 1, lbFrom = null, lastId = S.cine?.id, bad = [], lineOverReveal = [], phoneA = [];
   g = 0;
-  while (LEVEL === 'opening' && running && g++ < 60 * 600) {
+  let resumed = null;
+  // 2026-12-19: the Project hands over to the playable Haven morning, which hands back to Alex's alarm. The walk crosses that
+  // gap by finishing the playable level at once (haven_morning.js plays it properly).
+  const crossMorning = () => { const from = S.cine?.id || rk; if (S.cine) endCine('abort'); pcFade({to: 1, duration: 0}); S.nextLevel = 'opening'; finish(); let k = 0; while (!S.cine && k++ < 30) step(dt); resumed = {from, id: S.cine?.id, rk, fade: PC.fade?.v, lb: S.cine?.lb}; cur = null; };
+  while ((LEVEL === 'opening' || LEVEL === 'morning') && running && g++ < 60 * 600) {
+    if (LEVEL === 'morning') { crossMorning(); continue; }
     if (dlg.length && !(S.cine && S.cine.block)) pressed = {use: 1};
     const before = S.cine;
     step(dt);
@@ -49,9 +54,10 @@
     if (S.cine && S.cine.id !== lastId) lastId = S.cine.id;
   }
   const byStyle = s => T.filter(x => x.style === s);
-  ok('the opening runs all twelve transitions through the transition step and hands over to the prologue', T.length === 12 && LEVEL === 'party' && finishes.includes('opening'), {n: T.length, LEVEL, T: T.map(x => x.from + '>' + x.to)});
+  ok('the history reel hands over to Haven morning and the day resumes at the alarm, opening from black with its bars in', resumed && resumed.id === 'cine_op_alarm' && resumed.rk === 'op_alarm' && resumed.fade > .9 && resumed.lb > .95, resumed);
+  ok('the opening runs all eleven transitions through the transition step and hands over to the prologue', T.length === 11 && LEVEL === 'party' && finishes.includes('opening'), {n: T.length, LEVEL, T: T.map(x => x.from + '>' + x.to)});
   ok('no transition starts while the previous dissolve is still revealing (no double exposure, no cut-short reveal)', T.every((x, i) => !i || T[i - 1].done), T.map(x => [x.from, !!x.done]));
-  ok('transition styles: fades through black, cross-dissolves and a cut', byStyle('fade').length === 4 && byStyle('dissolve').length === 7 && byStyle('cut').length === 1, T.map(x => x.style));
+  ok('transition styles: fades through black, cross-dissolves and a cut', byStyle('fade').length === 3 && byStyle('dissolve').length === 7 && byStyle('cut').length === 1, T.map(x => x.style));
   // fade-out: the outgoing shot keeps its own camera, room and zoom every frame, and its move continues smoothly
   const outBad = [];
   for (const x of T) for (let i = 0; i < x.out.length; i++) {
