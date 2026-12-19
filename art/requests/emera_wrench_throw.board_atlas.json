@@ -1,0 +1,148 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "emera_wrench_throw",
+ "density": 6,
+ "library": "art/sheets/emera_wrench_throw",
+ "_notes": "Recovered six-pose throw sheet. CANDIDATE: no recorded author approval; outfit differs from Emera's approved illustrated sheet. Used only in the draft test level test_fangs_point.",
+ "sources": {
+  "emera_throw": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/emeras_wrench_throw_sprite_sheet.png",
+   "sha256": "bf4e2a223058ac521b55e7b29985c9f7bdf97c14f85c3f2b7a672be3fef66075",
+   "matte": "alpha",
+   "ramp": [
+    40,
+    200
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "emera_throw_cast",
+   "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp",
+   "meta_id": "emera_throw_cast",
+   "cell": [
+    112,
+    80
+   ],
+   "anchor": [
+    56,
+    76
+   ],
+   "density": 6,
+   "cols": 3,
+   "lazy_levels": [
+    "fptest"
+   ],
+   "notes": "Emera's wrench throw, one pose per frame; timing belongs to the cinematic.",
+   "characters": {
+    "emera_throw": {
+     "height": 62,
+     "anchor": "hip",
+     "role": "cinematic",
+     "reference": [
+      "throw_ready"
+     ],
+     "frames": [
+      {
+       "name": "throw_ready",
+       "source": "emera_throw",
+       "rect": [
+        103,
+        14,
+        301,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "throw_aim",
+       "source": "emera_throw",
+       "rect": [
+        593,
+        22,
+        270,
+        466
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "throw_raise",
+       "source": "emera_throw",
+       "rect": [
+        1095,
+        19,
+        391,
+        471
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "throw_release",
+       "source": "emera_throw",
+       "rect": [
+        23,
+        528,
+        406,
+        472
+       ],
+       "keep": "main",
+       "erase": [
+        [
+         430,
+         528,
+         160,
+         90
+        ]
+       ],
+       "notes": "the detached wrench and its streak are left out: the registered emera_wrench prop flies under Director control"
+      },
+      {
+       "name": "throw_follow",
+       "source": "emera_throw",
+       "rect": [
+        531,
+        530,
+        474,
+        471
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "throw_recover",
+       "source": "emera_throw",
+       "rect": [
+        1093,
+        532,
+        361,
+        469
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "throw_ready"
+      ],
+      "throw": [
+       "throw_ready",
+       "throw_aim",
+       "throw_raise",
+       "throw_release",
+       "throw_follow",
+       "throw_recover"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "throw": 8
+     },
+     "hold_last": [
+      "throw"
+     ],
+     "status": "candidate: awaiting author approval",
+     "notes": "62 = wide ready stance against the approved Emera's 64 standing. throw_ready, throw_aim and throw_raise have a wrench drawn in the hand: hide the wrench prop while they show."
+    }
+   }
+  }
+ ]
+}

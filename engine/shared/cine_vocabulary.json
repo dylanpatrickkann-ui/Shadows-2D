@@ -1227,6 +1227,9 @@
      "type": "id",
      "req": true
     },
+    "from": {
+     "type": "point"
+    },
     "x": {
      "type": "number"
     },
@@ -1258,7 +1261,7 @@
      "type": "bool"
     }
    },
-   "doc": "Move a prop to x, y, h (JSON px) in t seconds with arc, spin (turns) and ease. In a cinematic the prop returns to its place at the end."
+   "doc": "Move a prop (from {x, y, h}, default where it is) to x, y, h (JSON px) in t seconds with arc, spin (turns) and ease. In a cinematic the prop returns to its place at the end."
   },
   "hide_hero": {
    "category": "actor",

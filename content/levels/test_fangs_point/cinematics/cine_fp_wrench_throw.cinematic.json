@@ -7,7 +7,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Blocking pass. Every time, position, framing and pose cue is data here (Studio > Director). Contact = clip wrench_flight arriving; keep soph_hit, evan_free, shake_hit and wrench_drop on the same 'at'.",
+ "notes": "Draft. Emera's throw uses the recovered sheet (candidate; outfit differs from her approved sheet). Sophetia and Evan are still stand-ins. Every time, position, framing and pose cue is data here (Studio > Director). Three sync points: ready (Emera on her mark), release (hand opens, wrench leaves) and contact (wrench_flight has arrived; every reaction hangs off it, so changing the flight's t and dur retimes contact by itself). emera_ready, emera_aim and emera_raise have the wrench drawn in her hand: wrench_in_hand hides the prop from emera_ready until wrench_flight.",
  "actors": {
   "emera": {
    "ref": "hero"
@@ -22,21 +22,47 @@
   }
  },
  "poses": {
-  "emera_windup": {
-   "atlas": "emera_illustrated",
+  "emera_ready": {
+   "atlas": "emera_throw",
    "frames": [
-    "talk1"
+    "emera_throw__throw_ready"
    ],
-   "shadow": true,
-   "art_needed": "Emera throw wind-up, wrench hand drawn back (emera_throw0, emera_throw1)"
+   "shadow": true
+  },
+  "emera_aim": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_aim"
+   ],
+   "shadow": true
+  },
+  "emera_raise": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_raise"
+   ],
+   "shadow": true
   },
   "emera_release": {
-   "atlas": "emera_illustrated",
+   "atlas": "emera_throw",
    "frames": [
-    "deploy5"
+    "emera_throw__throw_release"
    ],
-   "shadow": true,
-   "art_needed": "Emera throw release and follow-through (emera_throw2, emera_throw3)"
+   "shadow": true
+  },
+  "emera_follow": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_follow"
+   ],
+   "shadow": true
+  },
+  "emera_recover": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_recover"
+   ],
+   "shadow": true
   },
   "soph_grab": {
    "atlas": "sophetia",
@@ -210,8 +236,7 @@
      {
       "id": "cam_contact",
       "at": {
-       "after": "ready",
-       "offset": 3.5
+       "after": "contact"
       },
       "dur": 0,
       "step": {
@@ -227,8 +252,8 @@
      {
       "id": "shake_hit",
       "at": {
-       "after": "ready",
-       "offset": 3.52
+       "after": "contact",
+       "offset": 0.02
       },
       "dur": 0.2,
       "step": {
@@ -241,8 +266,8 @@
      {
       "id": "cam_back",
       "at": {
-       "after": "ready",
-       "offset": 5.0
+       "after": "contact",
+       "offset": 1.5
       },
       "dur": 0.6,
       "step": {
@@ -272,24 +297,51 @@
       }
      },
      {
-      "id": "emera_windup",
+      "id": "emera_ready",
       "at": {
        "after": "ready",
-       "offset": 2.35
+       "offset": 2.25
       },
       "dur": 0,
       "step": {
        "pose": {
         "actor": "emera",
-        "pose": "emera_windup"
+        "pose": "emera_ready"
+       }
+      }
+     },
+     {
+      "id": "emera_aim",
+      "at": {
+       "after": "ready",
+       "offset": 2.5
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_aim"
+       }
+      }
+     },
+     {
+      "id": "emera_raise",
+      "at": {
+       "after": "ready",
+       "offset": 2.7
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_raise"
        }
       }
      },
      {
       "id": "emera_release",
       "at": {
-       "after": "ready",
-       "offset": 3.0
+       "after": "release"
       },
       "dur": 0,
       "step": {
@@ -300,10 +352,38 @@
       }
      },
      {
+      "id": "emera_follow",
+      "at": {
+       "after": "release",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_follow"
+       }
+      }
+     },
+     {
+      "id": "emera_recover",
+      "at": {
+       "after": "release",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_recover"
+       }
+      }
+     },
+     {
       "id": "emera_settle",
       "at": {
-       "after": "ready",
-       "offset": 3.9
+       "after": "contact",
+       "offset": 1.45
       },
       "dur": 0,
       "step": {
@@ -322,6 +402,27 @@
      {
       "id": "ready",
       "at": 0.6,
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "release",
+      "at": {
+       "after": "ready",
+       "offset": 3.0
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "contact",
+      "at": {
+       "after": "wrench_flight"
+      },
       "dur": 0,
       "step": {
        "sync": true
@@ -387,8 +488,7 @@
      {
       "id": "soph_hit",
       "at": {
-       "after": "ready",
-       "offset": 3.5
+       "after": "contact"
       },
       "dur": 0.3,
       "step": {
@@ -404,8 +504,8 @@
      {
       "id": "soph_recover",
       "at": {
-       "after": "ready",
-       "offset": 4.6
+       "after": "contact",
+       "offset": 1.1
       },
       "dur": 0,
       "step": {
@@ -472,8 +572,7 @@
      {
       "id": "evan_free",
       "at": {
-       "after": "ready",
-       "offset": 3.5
+       "after": "contact"
       },
       "dur": 0.4,
       "step": {
@@ -489,8 +588,8 @@
      {
       "id": "evan_recover",
       "at": {
-       "after": "ready",
-       "offset": 4.4
+       "after": "contact",
+       "offset": 0.9
       },
       "dur": 0,
       "step": {
@@ -507,33 +606,33 @@
     "kind": "props",
     "clips": [
      {
-      "id": "wrench_to_hand",
+      "id": "wrench_in_hand",
       "at": {
        "after": "ready",
-       "offset": 2.35
+       "offset": 2.25
       },
-      "dur": 0.2,
+      "dur": 0,
       "step": {
-       "prop_move": {
+       "prop": {
         "id": "wrench",
-        "x": 114,
-        "y": 214,
-        "h": 21,
-        "t": 0.2,
-        "wait": true
+        "visible": false
        }
       }
      },
      {
       "id": "wrench_flight",
       "at": {
-       "after": "ready",
-       "offset": 3.0
+       "after": "release"
       },
       "dur": 0.5,
       "step": {
        "prop_move": {
         "id": "wrench",
+        "from": {
+         "x": 119,
+         "y": 214,
+         "h": 29
+        },
         "x": 238,
         "y": 214,
         "h": 19,
@@ -547,8 +646,7 @@
      {
       "id": "wrench_drop",
       "at": {
-       "after": "ready",
-       "offset": 3.5
+       "after": "contact"
       },
       "dur": 0.4,
       "step": {
@@ -574,8 +672,7 @@
      {
       "id": "sparks_hit",
       "at": {
-       "after": "ready",
-       "offset": 3.5
+       "after": "contact"
       },
       "dur": 0,
       "step": {

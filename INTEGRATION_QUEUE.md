@@ -11,9 +11,9 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ### Fang's Point wrench beat and airship drop (2026-12-19)
 
-- Status: waiting_for_source (blocking pass of the wrench beat is playable in the test menu; not shipping).
+- Status: in_progress (46 recovered originals filed 2026-12-19; the throw is wired in the draft test level; 12 candidate kits staged; author approval pending).
 - Record: `design/levels/fangs_point/INTEGRATION.md` (edit points, inventory, exact missing poses).
-- Done when: the approved Fang's Point and airship-drop sheets are in the repo and replace the stand-ins.
+- Done when: the author has approved the sheets and answered the decisions in the record, and the Sophetia and Evan grab, drag and grip-break poses exist.
 
 ### Imperial Settlement Kit v1, Veraken art, pilot civilians (2026-12-19)
 

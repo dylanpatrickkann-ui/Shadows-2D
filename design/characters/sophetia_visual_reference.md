@@ -3,7 +3,7 @@
 **Status:** author-approved design, 2026-12-19. This is the visual master for subsequent illustrated sprite sheets, not an imported atlas.
 
 - Original design board: `art/source/2026-11-28_sophetia_base_white_magick_v1.png`.
-- Approved upgraded full-body reference: generated in the Dec 19 art conversation, 1024 × 1536 RGBA PNG, SHA-256 `7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb`. Import this exact source alongside the animation-sheet package when ready; do not replace or redraw it.
+- Approved upgraded full-body reference: generated in the Dec 19 art conversation, 1024 × 1536 RGBA PNG, SHA-256 `7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb`. Filed byte-identical at `art/source/2026-12-19_sophetia_hd_design_master_v1.png`; do not replace or redraw it.
 - Fidelity benchmark: approved illustrated HD Evan sheet. The reference is a design master, not a motion frame.
 
 ## Locked palette

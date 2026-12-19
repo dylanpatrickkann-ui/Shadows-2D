@@ -11,14 +11,14 @@
   const toEnd = () => { let n = 0; while (S.cine && n++ < 60 * 60) step(dt); return n * dt; };
   const free = () => { const x0 = p.x; keys = {right: true}; run(.4); keys = {}; return p.x - x0; };
   try {
-    fresh(); for (let i = 0; i < 200 && !SPR.emera_illustrated?.idle0; i++) await new Promise(r => setTimeout(r, 25));   // the opt-in sheet is cut after the level asks for it
+    fresh(); for (let i = 0; i < 200 && !(SPR.emera_illustrated?.idle0 && NSH.emera_throw?.emera_throw__throw_ready); i++) await new Promise(r => setTimeout(r, 25));   // the opt-in sheet is cut after the level asks for it
     fresh();
     ok('the room opens with Emera on her approved illustrated sheet', rk === 'fp_lower_dock' && HERO === 'emera' && heroSpriteKey() === 'emera_illustrated', [rk, HERO, heroSpriteKey()]);
     const setOf = a => SPR[a] || NSH[a] || {};
     const miss = Object.entries(J.poses).flatMap(([k, P]) => P.frames.filter(f => !setOf(P.atlas)[f]).map(f => k + ':' + f));
     ok('every pose frame resolves', !miss.length, miss);
     ok('Sophetia and Evan have their own sheets (no stand-in passer-by)', room.npcs.filter(n => n.id.startsWith('fp_')).every(n => n.sheet && NSH[n.sheet] && META[n.sheet].anims.idle), room.npcs.map(n => [n.id, n.sheet, n.code]));
-    ok('every stand-in pose says which art it waits for', Object.values(J.poses).every(P => P.art_needed));
+    ok('Sophetia and Evan stand-in poses say which art they wait for', Object.entries(J.poses).every(([k, P]) => k.startsWith('emera_') || P.art_needed));
     const w0 = {cx: prop('wrench').cx, elev: prop('wrench').elev, wy: prop('wrench').wy};
     use();
     ok('the wrench interaction starts the beat', S.cine?.id === ID, S.cine?.id);
@@ -32,6 +32,13 @@
     ok('the bench wrench is back in its authored place (hidden by its flag)', Math.abs(prop('wrench').cx - w0.cx) < .01 && Math.abs(prop('wrench').elev - w0.elev) < .01 && prop('wrench').wy === w0.wy && !prop('wrench').mv);
     ok('no missing pose, prop or camera diagnostics', !CDIAG.length, CDIAG);
     use(); ok('it plays once: the trigger does not fire again', !S.cine, S.cine?.id);
+    for (const d of [1 / 144, 1 / 60, 1 / 30, 1 / 20]) {   // the wrench is drawn in her hand until release: never two, never none
+      fresh(); use(); let two = 0, none = 0, rel = null, fly = null, hit = null, free_ = null, i = 0;
+      while (S.cine && i++ < 9000) { step(d); if (!S.cine) break; const a = cineActor('emera').pose || '', P = prop('wrench'), held = /ready|aim|raise/.test(a);
+        if (held && !P.hid) two++; if (!held && P.hid) none++;
+        if (a === 'emera_release' && rel == null) rel = i; if (P.mv && fly == null) fly = i;
+        if (cineActor('sophetia').pose === 'soph_hit' && hit == null) hit = i; if (cineActor('evan').pose === 'evan_free' && free_ == null) free_ = i; }
+      ok('one wrench at every frame, release and contact in step (' + Math.round(1 / d) + ' fps)', !two && !none && rel != null && rel === fly && hit != null && hit === free_, {two, none, rel, fly, hit, free_}); }
     fresh(); ok('restart resets the beat', !S.flags[F] && vis() === 'fp_evan,fp_sophetia' && !S.cine, vis());
     for (const at of [.1, 1.2, 3.3, 3.8]) { fresh(); use(); run(at); S.cine.skipReq = 1; const took = toEnd();
       ok('skip at ' + at + ' s ends in the same state, at once', took < .2 && S.flags[F] && vis() === 'fp_evan_after,fp_sophetia_after' && !prop('wrench').mv && Math.abs(prop('wrench').cx - w0.cx) < .01 && !camShot && free() > 5, {took, vis: vis()}); }

@@ -77,6 +77,12 @@
         "path": "art/source/2026-11-28_emera_base_v1.png",
         "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
       }
+    },
+    "sophetia": {
+      "path": "art/source/2026-12-19_sophetia_hd_design_master_v1.png",
+      "sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
+      "approved": "2026-12-19",
+      "note": "Design master, not an animation frame. Palette and invariants: design/characters/sophetia_visual_reference.md. Supersedes older Sophetia designs."
     }
   },
   "records": [
@@ -4669,9 +4675,9 @@
       "package": "Fang's Point blocking: idle 4, walk 8, reach, hurt 2 (15 of the donor's 126 frames)",
       "status": "library",
       "canonical_reference": {
-        "path": "design/characters/sophetia_visual_reference.md",
-        "image_sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
-        "image_in_repo": false
+        "path": "art/source/2026-12-19_sophetia_hd_design_master_v1.png",
+        "sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
+        "doc": "design/characters/sophetia_visual_reference.md"
       },
       "candidate_sources": [
         {
@@ -4702,6 +4708,34 @@
       "visual_debt": [
         "Off palette against the 2026-12-19 guide: the cloak reads crimson-plum instead of slate-charcoal. Do not ship.",
         "No wrist-grab, drag or grip-break pose exists; reach is an open hand."
+      ]
+    },
+    {
+      "id": "emera_wrench_throw_candidate",
+      "character_id": "emera",
+      "outfit": "red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit)",
+      "package": "wrench throw: ready, aim, raise, release, follow, recover",
+      "status": "candidate",
+      "candidate_source": {
+        "path": "art/source/fangs_point_recovered_2026_12_19/emeras_wrench_throw_sprite_sheet.png",
+        "sha256": "bf4e2a223058ac521b55e7b29985c9f7bdf97c14f85c3f2b7a672be3fef66075",
+        "source_dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#emera_throw_cast",
+        "manifest": "art/requests/emera_wrench_throw.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 62,
+      "atlas_density": 6,
+      "review_notes": "Author asked for it in the draft Director scene (2026-12-19). No approval of the sheet itself is recorded.",
+      "visual_debt": [
+        "Outfit, hair and goggles differ from emera_illustrated_haven_v1: she changes clothes when the throw starts and when it ends.",
+        "The drawn wrench is plain steel; the registered emera_wrench has a wrapped brown handle."
       ]
     }
   ],

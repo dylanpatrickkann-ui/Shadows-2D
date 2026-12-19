@@ -376,6 +376,8 @@ const LAZY_CASTS={
   imperial_civilians:'@asset:art/atlases/prototype/imperial_civilians_atlas.webp',
   // 2026-12-19 Sophetia, Fang's Point blocking frames only (art/requests/sophetia_fangs_point.board_atlas.json; pre-palette boards)
   sophetia_cast:'@asset:art/atlases/prototype/sophetia_cast_atlas.webp',
+  // 2026-12-19 Emera's recovered wrench throw (art/requests/emera_wrench_throw.board_atlas.json): CANDIDATE, draft test level only
+  emera_throw_cast:'@asset:art/atlases/prototype/emera_throw_cast_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
@@ -3275,7 +3277,9 @@ function drawCineBars(){const C=S.cine;drawBars(C.lb);
 // scripted prop motion (e.g. the interlude's thrown phone): {id, x, y (JSON px), h (height above floor, JSON px), t, ease,
 // arc (JSON px), spin (turns), fade_from (0-1: alpha fades out after this share of t), hide (gone at the end), wait}.
 // Presentation only: never collides, never saved (rooms are rebuilt on load).
-function propMove(P,v){P.hid=false;P.mv={t:0,d:v.t||1,from:{x:P.cx,z:P.zf,e:P.elev},to:{x:v.x!=null?jx(v.x):P.cx,z:v.y!=null?jz(v.y)+4:P.zf,e:v.h!=null?v.h*K:P.elev},ease:v.ease,arc:(v.arc||0)*K,spin:v.spin||0,fade:v.fade_from,hide:!!v.hide}}
+function propMove(P,v){P.hid=false;const s=v.from;   // from {x, y, h}: start there instead of where the prop is (a thrown prop leaving a drawn hand)
+  if(s){const z0=P.zf;if(s.x!=null)P.cx=jx(s.x);if(s.y!=null)P.zf=jz(s.y)+4;if(s.h!=null)P.elev=s.h*K;if((P.visualScale??1)!==1&&P.layer!=='wall')P.wy+=P.zf-z0}
+  P.mv={t:0,d:v.t||1,from:{x:P.cx,z:P.zf,e:P.elev},to:{x:v.x!=null?jx(v.x):P.cx,z:v.y!=null?jz(v.y)+4:P.zf,e:v.h!=null?v.h*K:P.elev},ease:v.ease,arc:(v.arc||0)*K,spin:v.spin||0,fade:v.fade_from,hide:!!v.hide}}
 function updPropMoves(dt){if(!room)return;for(const P of room.props||[]){const m=P.mv;if(!m)continue;m.t+=dt;const u=Math.min(1,m.t/m.d),e=m.ease==='fall'?u*u:m.ease==='out'?1-(1-u)*(1-u):u;
   const z0=P.zf;P.cx=m.from.x+(m.to.x-m.from.x)*u;P.zf=m.from.z+(m.to.z-m.from.z)*u;if((P.visualScale??1)!==1&&P.layer!=='wall')P.wy+=P.zf-z0;   // wy: the point a scaled prop is scaled around (drawProp) moves with it
  P.elev=m.from.e+(m.to.e-m.from.e)*e+Math.sin(u*Math.PI)*m.arc;P.rot=m.spin*u*Math.PI*2;
