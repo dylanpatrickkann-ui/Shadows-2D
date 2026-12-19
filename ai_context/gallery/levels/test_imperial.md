@@ -2,7 +2,7 @@
 
 `test_imperial` · [← all levels](../README.md) · [scene notes](../../scenes/test_imperial.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `test_imperial` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313089012)** (3.4 MB, until 18 Jan 2027)
 
 <a id="test-imperial-imp-scale"></a>
 

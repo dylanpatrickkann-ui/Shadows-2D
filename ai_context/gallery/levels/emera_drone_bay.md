@@ -2,7 +2,7 @@
 
 `emera_drone_bay` · [← all levels](../README.md) · [scene notes](../../scenes/emera_drone_bay.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `emera_drone_bay` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313123823)** (0.3 MB, until 18 Jan 2027)
 
 <a id="emera-drone-bay-drone-bay"></a>
 

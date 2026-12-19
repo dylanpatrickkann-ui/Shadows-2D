@@ -2,7 +2,7 @@
 
 `test_wilderness` · [← all levels](../README.md) · [scene notes](../../scenes/test_wilderness.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `test_wilderness` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313502904)** (1.2 MB, until 18 Jan 2027)
 
 <a id="test-wilderness-wild-clearing"></a>
 

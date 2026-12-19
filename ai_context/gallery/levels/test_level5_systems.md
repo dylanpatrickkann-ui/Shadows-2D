@@ -2,7 +2,7 @@
 
 `test_level5_systems` · [← all levels](../README.md) · [scene notes](../../scenes/test_level5_systems.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `test_level5_systems` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313163777)** (0.1 MB, until 18 Jan 2027)
 
 <a id="test-level5-systems-train-cabin-test"></a>
 

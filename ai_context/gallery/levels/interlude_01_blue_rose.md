@@ -2,7 +2,7 @@
 
 `interlude_01_blue_rose` · [← all levels](../README.md) · [scene notes](../../scenes/interlude_01_blue_rose.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `interlude_01_blue_rose` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17312784929)** (0.3 MB, until 18 Jan 2027)
 
 <a id="interlude-01-blue-rose-haven-airship-bay"></a>
 

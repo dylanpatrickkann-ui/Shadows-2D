@@ -2,7 +2,7 @@
 
 `test_enemy_ai` · [← all levels](../README.md) · [scene notes](../../scenes/test_enemy_ai.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `test_enemy_ai` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313123848)** (1.8 MB, until 18 Jan 2027)
 
 <a id="test-enemy-ai-ai-yard"></a>
 

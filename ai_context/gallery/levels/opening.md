@@ -2,7 +2,7 @@
 
 `opening` · [← all levels](../README.md) · [scene notes](../../scenes/opening.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `opening` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313936032)** (13.2 MB, until 18 Jan 2027)
 
 <a id="opening-op-elysium"></a>
 

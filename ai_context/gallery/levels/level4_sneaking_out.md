@@ -2,7 +2,7 @@
 
 `level4_sneaking_out` · [← all levels](../README.md) · [scene notes](../../scenes/level4_sneaking_out.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `level4_sneaking_out` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313044133)** (1.1 MB, until 18 Jan 2027)
 
 <a id="level4-sneaking-out-alex-bedroom"></a>
 
@@ -33,10 +33,6 @@ Room `fire_escape` · changed 17 Dec 2026
 On arrival
 
 ![Fire escape, On arrival](../thumbs/level4_sneaking_out/fire_escape.webp)
-
-Later state
-
-![Fire escape, Later state](../thumbs/level4_sneaking_out/fire_escape--later.webp)
 
 <details><summary>Whole room</summary>
 

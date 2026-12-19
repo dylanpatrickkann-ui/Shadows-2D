@@ -2,7 +2,7 @@
 
 `level5_the_study` · [← all levels](../README.md) · [scene notes](../../scenes/level5_the_study.md)
 
-Full resolution: not available right now. [Run the workflow](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml) with level `level5_the_study` to make it.
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313353218)** (2.6 MB, until 18 Jan 2027)
 
 <a id="level5-the-study-medical-plaza"></a>
 
