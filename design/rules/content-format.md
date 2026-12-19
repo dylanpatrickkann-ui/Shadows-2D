@@ -273,6 +273,14 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - A level that ends on a full cinematic fade opens the next level from black (1.4 s fade-in).
 
 
+## Haven morning additions (2026-12-19; all optional, absent = old behaviour)
+- Level `player.entry_from`: `{"<level id>": {"room", "spawn", "cinematic"}}`: where this level starts when that level hands over to it
+  as a fresh start (the opening resumes at Alex's alarm after `haven_morning`).
+- Level `player.show_goal: true` keeps the current `objective` on the HUD; `player.knockout_text` replaces the knockout line.
+- Bark text may contain `{key:attack}` (`attack`, `dash`, `jump`, `use`, `utility`, `inv`, `move`): shown as the key, gamepad button or
+  touch button in use. Bark `"now": true` replaces whatever is being said.
+- Effect `phone` takes `"frame": "ui_screen_thread"`: draws the kit's phone around the quad when the plate has no close-up phone.
+
 ### Hospital interaction fields
 
 - An exit with `kind: "door"` can declare `lockpick: {flag, seconds, checkpoint?}` when its only lock condition is `locked_if: {not_flag: flag}`. The flag must be registered. `seconds` is positive. Set `checkpoint` only at a safe door. The utility respects ownership, reach and grounded state. Press interact to start, then interact again or move to cancel. A completed action sets the unlock flag. A subsequent interact uses the door.

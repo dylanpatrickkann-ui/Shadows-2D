@@ -280,7 +280,7 @@ the current room (two cinematics in one room); no `cinematic` hands back to game
   (vocabulary `values`, checked for every step). Probe: `tests/regression/cinematic_transitions.js`.
 
 #### Opening reel transitions
-Every hand-off in `tools/layout_opening.py` (`TRANS`). Shots, plates, overlays, narration and dialogue are unchanged.
+Every hand-off inside the reel is in `tools/layout_opening.py` (`TRANS`). Shots, plates, overlays, narration and dialogue are unchanged.
 Fades through black keep the 2026-12-05 timing (0.7 s out, 0.1 s covered, 0.9 s in) unless noted.
 
 | Out of | Into | Style | Why |
@@ -289,7 +289,7 @@ Fades through black keep the 2026-12-05 timing (0.7 s out, 0.1 s covered, 0.9 s 
 | The fall | Victory hall | dissolve 1.4 s | "The Empire declared its victory" carries straight into the hall |
 | Victory hall | Haven | fade 0.9 / 0.3 / 1.1 s | the "But …" turn from the Empire to the refuge; the hall's 14 s push is still moving as it fades |
 | Haven | The Project | dissolve 1.2 s | Haven waited → what Haven did |
-| The Project | Alex's alarm | fade (unchanged) | the shot already hard-cuts to black; the present day opens from it |
+| The Project | *`haven_morning` (playable)* → Alex's alarm | level hand-over on black, both ways (2026-12-19) | the shot already hard-cuts to black; Evan's morning opens from it, and the alarm opens from black after it |
 | Alex's alarm | Alex's phone | dissolve 0.8 s | the alarm is silenced → the phone in the same hand; the phone UI dissolves in with the plate |
 | Alex's phone | Evan waits | fade (unchanged) | time passes; outside |
 | Evan waits | Alex emerges | cut | Evan's line → Alex's answer (reverse shot) |

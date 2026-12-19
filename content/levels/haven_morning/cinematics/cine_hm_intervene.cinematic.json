@@ -1,0 +1,101 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_hm_intervene",
+ "title": "cine hm intervene",
+ "room": "haven_commercial",
+ "portraits": true,
+ "skippable": true,
+ "dialogue": "hm_intervene",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "civ": {
+   "ref": "npc",
+   "npc": "civ_held"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "shot": {
+    "x": 299.54,
+    "y": 212.62,
+    "h": 24,
+    "zoom": 2.2,
+    "frame_y": 0.42
+   }
+  },
+  {
+   "hold": 0.9
+  }
+ ],
+ "cues": {
+  "plead": [
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "civ_held",
+       "anim": "defensive"
+      }
+     }
+    ]
+   }
+  ],
+  "hey": [
+   {
+    "shot": {
+     "x": 189.5,
+     "y": 212.62,
+     "h": 24,
+     "zoom": 2,
+     "frame_y": 0.42,
+     "move": 0.7,
+     "ease": "smooth"
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 213.96,
+     "y": 221.79,
+     "speed": 95,
+     "face": "right"
+    }
+   }
+  ],
+  "walk_on": [
+   {
+    "shot": {
+     "x": 275.09,
+     "y": 212.62,
+     "h": 24,
+     "zoom": 2,
+     "frame_y": 0.42,
+     "move": 0.5,
+     "ease": "smooth"
+    }
+   }
+  ]
+ },
+ "release": {
+  "x": 213.96,
+  "y": 221.79,
+  "face": "right"
+ },
+ "end": [
+  {
+   "set_flag": "hm_intervened"
+  },
+  {
+   "bark": {
+    "speaker": "narrator",
+    "text": "{key:attack} to strike. Keep hitting to chain a three-hit combo."
+   }
+  }
+ ],
+ "_notes": "The toughs are the encounter's own spawns (started by the same trigger); they stand still while the cinematic runs."
+}

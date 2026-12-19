@@ -21,13 +21,13 @@ LEVEL_CONDS = {"flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_l
                "inventory_empty", "all", "any", "not"}
 ENC_CONDS = {"alive_lte", "elapsed_gte", "wave_cleared", "boss_hp_below"} | LEVEL_CONDS
 AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable", "cooldown", "face_player", "aggro",
-           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "buff", "shake", "hitstop", "vfx"}
+           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "leave", "buff", "shake", "hitstop", "vfx"}
 LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
 EVENTS = {"spawn", "aggro", "hurt", "ally_hurt", "staggered", "attack_start", "hit_player", "player_evaded", "blocked",
           "shot_blocked", "phase", "death", "ally_died", "tick", "player_attack", "player_dash", "player_cast",
-          "player_jump"}
+          "player_jump", "yield", "ally_yielded"}
 ENC_EVENTS = {"start", "wave", "tick", "enemy_died", "clear"}
 PHASES = ("tell", "active", "recover")
 ANCHORS = {"player", "self", "home", "behind_player", "front_of_player", "cover"}
@@ -244,6 +244,12 @@ def ai_checks(docs):
         where = f"content/enemies/{eid}.enemy.json"
         d = compile_def(e["ai"], modules, errs, where)
         check_def(d, enemies, errs, where)
+        if "defeat" in e:   # non-lethal defeat: the state the enemy gives up in, which must lead to the "leave" action
+            df = e["defeat"] or {}
+            if df.get("state") not in d.get("states", {}):
+                errs.append(f"{where}: defeat.state -> unknown state '{df.get('state')}'")
+            elif not any("leave" in a for s in d["states"].values() for a in s.get("on_enter", []) if isinstance(a, dict)):
+                errs.append(f"{where}: defeat needs a state with the 'leave' action (the encounter could never clear)")
         r = e.get("render", {})
         if r and r.get("kind") not in ("figure", "brute", "orb", "drone", "sprite"):
             errs.append(f"{where}: render.kind must be figure, brute, orb, drone or sprite")

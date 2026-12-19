@@ -26,6 +26,7 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 | # | Unit | Ch | Lead | Type | What it is for | Encounter / power | Status |
 |---|---|---|---|---|---|---|---|
 | 1.0 | Opening cinematic | — | — | C | Elysium's history (official story), the Project's shadow, an Alex/Evan morning | — | Designed [A 2026-11-30] |
+| 1.0b | `haven_morning` | 1 | Evan | L | The playable part of the opening: home, the district, the first fight (combat tutorial) | Two street toughs; they run, nobody dies | Built 2026-12-19; toughs are placeholder figures, lines proposed |
 | 1.1 | `prologue_party` | 1 | Alex | L | Movement, talk, a real party; the rooftop knee beat; "Just one more." | — | Built; add Evan's ichor vision on the roof [A D22] |
 | 1.2 | `level1_errand` | 1 | Evan | L | Hungover rush across Haven; drone combat baseline | Malfunctioning inspection drones | Partial (code-drawn rooms; train breakdown and wristband beats missing) |
 | 1.3 | `level2_breakfast` | 1 | Evan | D | Chuck; the plate slide | — | Built |

@@ -34,6 +34,8 @@ MAP = {
     "INT1DLG": ("dir", "content/levels/interlude_01_blue_rose/dialogue"),
     "OPEN": ("file", "content/levels/opening/opening.level.json"),  # opening reel (tools/layout_opening.py)
     "OPENDLG": ("dir", "content/levels/opening/dialogue"),
+    "HMRN": ("file", "content/levels/haven_morning/haven_morning.level.json"),  # playable Evan section of the opening (tools/layout_haven_morning.py)
+    "HMRNDLG": ("dir", "content/levels/haven_morning/dialogue"),
     "AWAKE": ("file", "content/levels/hospital_awakening/hospital_awakening.level.json"),
     "AWAKEDLG": ("dir", "content/levels/hospital_awakening/dialogue"),
     "BAY": ("file", "content/levels/emera_drone_bay/emera_drone_bay.level.json"),  # Emera's drone repair (tools/layout_hospital_escape.py)

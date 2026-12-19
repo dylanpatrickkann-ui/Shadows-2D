@@ -1,0 +1,21 @@
+{
+  "id": "street_tough",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "An ordinary person picking a fight: the melee brawler with slower, clearly readable swings. Gives up when beaten (winded, then runs off); never dies.",
+  "_notes": "Engine px and seconds. All numbers DRAFT, tuned for the first fight of the game (haven_morning). Pair with \"defeat\": {\"state\": \"give_up\"} in the enemy file; the encounter needs an \"escape\" anchor off the edge of the room.",
+  "use": ["melee_brawler"],
+  "states": {
+    "close_in": { "move": { "type": "approach", "range": 44, "speed": 78 }, "duration": [0.7, 1.3] },
+    "watch": { "move": { "type": "keep_distance", "range": 165, "speed": 60 }, "duration": 1 },
+    "flank": { "move": { "type": "keep_distance", "side": "behind", "range": 95, "speed": 115 }, "duration": [0.9, 1.5], "then": "@attack" },
+    "square_up": { "move": { "type": "retreat", "range": 150, "speed": 170 }, "duration": 0.8, "then": "attack:lunge", "anim": "walk" },
+    "give_up": { "move": { "type": "hold" }, "duration": 1.1, "then": "run_off" },
+    "run_off": { "move": { "type": "to_anchor", "anchor": "anchor:escape", "speed": 235, "arrive": "gone" }, "duration": 7, "then": "gone", "anim": "walk" },
+    "gone": { "move": { "type": "hold" }, "on_enter": [ { "leave": true } ] }
+  },
+  "attacks": {
+    "jab": { "cooldown": 1.0, "tell": { "duration": 0.55 }, "recover": { "duration": 0.6 } },
+    "lunge": { "cooldown": 3, "tell": { "duration": 0.85 }, "active": { "super_armor": false, "move": { "speed": 300 } }, "recover": { "duration": 1.15 } }
+  }
+}

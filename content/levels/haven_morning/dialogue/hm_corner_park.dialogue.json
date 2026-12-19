@@ -1,0 +1,53 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "hm_corner_park",
+ "title": "The far side of the park",
+ "speakers": {
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  }
+ },
+ "entry": [
+  {
+   "node": "where"
+  }
+ ],
+ "nodes": {
+  "where": {
+   "speaker": "narrator",
+   "lines": [
+    "*Alex's building is just past the park.*"
+   ],
+   "choices": [
+    {
+     "text": "*Head to Alex's*",
+     "next": "@end",
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.9
+         }
+        },
+        {
+         "wait": 1.0
+        },
+        {
+         "end_level": "opening"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "*Stay a little longer*",
+     "next": "@end"
+    }
+   ]
+  }
+ },
+ "notes": "PROPOSED dialogue (2026-12-19 integration; README suggestions adapted): wording pending author review."
+}
