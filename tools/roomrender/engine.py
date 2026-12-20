@@ -184,6 +184,12 @@ class Engine:
                                                anims=dict(idle=A['anims']['idle'], walk=A['anims']['walk'], talk=['talk0'], interact=['interact']),
                                                fps=dict(idle=5, walk=10, talk=1))
             out['NSH:alex_companion'] = out['SPR:alex']
+        # Evan as an NPC plays his hero frames (engine: NSH.evan_companion=SPR.evan)
+        if 'SPR:evan' in out and 'NSH.evan_companion=SPR.evan' in c:
+            A = out['SPR:evan']['meta']
+            self.META['evan_companion'] = dict(cell=A['cell'], ax=A['ax'], ay=A['ay'], fps=dict(idle=5, walk=10, talk=6),
+                                               anims=dict(idle=['idle%d' % i for i in range(7)], walk=['walk%d' % i for i in range(8)], talk=['talk%d' % i for i in range(6)]))
+            out['NSH:evan_companion'] = out['SPR:evan']
         # Cast atlases loaded per level (LAZY_CASTS, tools/build_board_atlas.py): every actor's NSH entry is the shared sheet
         casts = re.search(r'const LAZY_CASTS=\{(.*?)\};', c, re.S)
         for k, f in re.findall(r"(\w+):'@asset:([^']+)'", casts.group(1) if casts else ''):

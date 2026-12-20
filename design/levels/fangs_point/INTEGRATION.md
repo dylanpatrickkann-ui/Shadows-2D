@@ -135,7 +135,7 @@ master.
 - A scaled prop scales around its current position while it moves.
 - `evan_companion`: Evan as an NPC from his own sheet.
 - `lead` effect: a story cut hands control to another character.
-- `painted.x`: offsets a room plate. `sophetia_standin`: Sophetia as the controlled lead from her NPC cast.
+- `sophetia_standin`: Sophetia as the controlled lead from her NPC cast.
 
 **Limits**
 - No follower: Evan waits at the service door.

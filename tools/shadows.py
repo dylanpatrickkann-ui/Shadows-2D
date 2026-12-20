@@ -151,6 +151,7 @@ SUITES = [  # name, command, quick?
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
     ("campaign, progression, AI router", [PY, "tests/campaign/test_campaign.py"], True),   # compiler, templates, validation, patches, context packages   # conformance vectors (Python + engine runtime in node)
     ("room graph (all levels)", [PY, "-c", "import sys,subprocess,pathlib;sys.exit(max([subprocess.call([sys.executable,'tools/room_graph.py',p.parent.name],stdout=subprocess.DEVNULL) for p in pathlib.Path('content/levels').glob('*/*.level.json') if not p.parent.name.startswith('_')]))"], True),
+    ("room renderer reads the engine", [PY, "tests/render_room/test_engine_contract.py"], True),
     ("room renderer", [PY, "tests/render_room/test_render_room.py"], False),
     ("fog", [PY, "tests/fog/test_fog.py"], False),
     ("editor e2e", [PY, "tools/room_editor/test_editor_e2e.py"], False),

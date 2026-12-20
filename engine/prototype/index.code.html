@@ -1647,7 +1647,8 @@ const L1DLG={
   "notes": "Reuses Marlowe sprite as a provisional pedestrian; not necessarily the party character in story canon."
  }
 };
-const EVX=SPR.evan_attacks=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');   // SPR: cinematic poses can name its frames
+const EVX=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');
+SPR.evan_attacks=EVX;   // cinematic poses can name its frames (own line: tools/roomrender reads the line above)
 const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
 const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=AM.img('@asset:art/atlases/prototype/haven_props.png');
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt frames
@@ -1679,7 +1680,7 @@ function paintedImage(src){
 }
 function roomPainting(config){
   if(!config)return null;
-  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),x:jx(config.x||0),
+  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),
     layers:(config.layers||[]).map(layer=>({...layer,image:paintedImage(layer.image)}))}
 }
 function drawPainting(painting){
@@ -1689,10 +1690,10 @@ function drawPainting(painting){
   // painted.smooth (opt-in): filter a finely detailed plate (Steamworks glass and lattice) even in camera rooms that draw
   // sprites nearest-neighbour, so it does not alias when resampled at 1x
   const sm=ctx.imageSmoothingEnabled;if(painting.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
-  ctx.drawImage(image,painting.x||0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
+  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
   for(const layer of layers)if(cond(layer.if)){
     const {image,x,y}=layer;
-    ctx.drawImage(image,(painting.x||0)+x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
+    ctx.drawImage(image,x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
   }
 }
 // Anchored interactions share the existing near-object priority and transition behavior.
@@ -3492,7 +3493,8 @@ const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_
 for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
 // Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, approved 2026-12-20 (the ship hull is a placeholder), level test_fangs_point only.
-const HFPB={};{const im=AM.img('@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp','level');KITS_12.push({k:'fangs_point_blocking',im,a:AM.byImg.get(im)})}
+const HFPB={};
+for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 Object.assign(HENV.frames,HFPB.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
