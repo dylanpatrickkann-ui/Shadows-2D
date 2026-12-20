@@ -20,7 +20,7 @@ zoom gives uneven pixel widths; the validator warns). F9 in game toggles the cam
 
 ## Authored scene placement
 
-- `painted` embeds an image with its authored `top` and `height`. Optional `x` offsets the plate (negative crops its left side). The background uses the source aspect ratio.
+- `painted` embeds an image with its authored `top` and `height`. The background uses the source aspect ratio.
   `painted.lighting: true` applies the room lighting pass over the plate and actors. Omit it for plates with baked
   lighting that need actor-only light correction. `floor.walk_padding` sets a symmetric movement inset in JSON px.
 - `interactions` places close-range `door`, `stairs` and `note` hotspots. Each has an `id` and `pos`. A transition
