@@ -1,17 +1,17 @@
 {
  "format": "shadows2d.level/1",
  "id": "test_fangs_point",
- "title": "Test: Fang's Point wrench beat",
+ "title": "Test: Fang's Point, level blocking",
  "order": "test",
  "status": "draft",
- "summary": "Blocking pass of unit 1.19 (design/gdd/briefs/fangs_point.md): Emera's one contextual throw breaks Sophetia's grip on Evan. Approved frames only; missing poses are marked art_needed. Not part of the campaign.",
- "goal": "Pick up the wrench on the workbench.",
+ "summary": "Draft blocking of units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: skyport concourse, Guardian checkpoint, service corridor, lower dock with the Blue Rose berth, observation corridor. Candidate art and stand-in poses; missing scenes are named, not faked. Not part of the campaign.",
+ "goal": "Cross the concourse.",
  "player": {
   "party": [
-   "emera"
+   "evan"
   ],
-  "roster": "emera",
-  "start_room": "fp_lower_dock",
+  "hero": "evan",
+  "start_room": "fp_skyport",
   "start_spawn": "start",
   "disabled": [
    "attack",
@@ -23,145 +23,943 @@
  },
  "rooms": [
   {
-   "id": "fp_lower_dock",
-   "name": "Fang's Point lower dock (wrench beat, blocking)",
-   "style": {
-    "d": "kit",
-    "grid": [
-     0,
-     0
-    ]
-   },
+   "id": "fp_skyport",
+   "name": "Skyport concourse",
    "size": {
-    "w": 381.82,
+    "w": 569.58,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 230.91
+    "bottom": 246,
+    "walk_padding": 4
    },
    "camera": {
     "mode": "follow",
     "zoom": 2,
     "bounds": {
      "x": 0,
-     "y": 49.55,
-     "w": 381.82,
-     "h": 182.72
+     "y": 63.34,
+     "w": 569.58,
+     "h": 189.86
+    },
+    "outside_fill": "#05050a"
+   },
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png",
+    "top": 63.34,
+    "height": 189.86,
+    "smooth": true
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "disabled": [
+    "board"
+   ],
+   "lighting": {
+    "ambient": "#b9b3b8",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.6
+    },
+    "sources": [
+     {
+      "id": "sky_lamp_a",
+      "at": {
+       "x": 90.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "sky_lamp_b",
+      "at": {
+       "x": 256.5,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "sky_lamp_c",
+      "at": {
+       "x": 402.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "sky_dawn",
+      "at": {
+       "x": 495.0,
+       "y": 199.0,
+       "h": 60.0
+      },
+      "radius": 120.0,
+      "color": "#b9a4e8",
+      "intensity": 0.5
+     }
+    ],
+    "emissive": [],
+    "shadows": {
+     "opacity": 0.5,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.4,
+     "props": []
+    },
+    "atmosphere": {
+     "dust": {
+      "count": 26,
+      "color": "#ffe9c8",
+      "size": 1,
+      "speed": 6,
+      "alpha": 0.35,
+      "lit": true
+     }
+    },
+    "notes": "DRAFT. The plate has baked light (influence.background 0); these lights only tint actors and props."
+   },
+   "spawns": {
+    "start": {
+     "x": 48.0,
+     "y": 217.0
+    },
+    "from_checkpoint": {
+     "x": 525.0,
+     "y": 220.0
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "sky_console",
+     "sprite": "fp_checkpoint_console",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 375.0,
+      "y": 202.0
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "fp_goal_walk",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 175.0,
+      "w": 1498.5,
+      "h": 120.0
+     },
+     "effects": [
+      {
+       "objective": "Cross the concourse to the checkpoint."
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "sky_to_checkpoint",
+     "area": {
+      "x": 546.0,
+      "y": 184.0,
+      "w": 24.0,
+      "h": 72.0
+     },
+     "to_room": "fp_checkpoint",
+     "to_spawn": "from_skyport",
+     "kind": "edge"
+    }
+   ],
+   "notes": "Art: candidate, the author's proposed connecting concourse. The arch at the left is the Skyway Bar exit (1.15 ends there)."
+  },
+  {
+   "id": "fp_checkpoint",
+   "name": "Checkpoint",
+   "size": {
+    "w": 569.58,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 239,
+    "walk_padding": 4
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 54.42,
+     "w": 569.58,
+     "h": 189.86
+    },
+    "outside_fill": "#05050a"
+   },
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png",
+    "top": 54.42,
+    "height": 189.86,
+    "smooth": true
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "disabled": [
+    "board"
+   ],
+   "lighting": {
+    "ambient": "#b4b2bc",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.6
+    },
+    "sources": [
+     {
+      "id": "chk_lamp_a",
+      "at": {
+       "x": 117.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "chk_lamp_b",
+      "at": {
+       "x": 328.5,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "chk_lamp_c",
+      "at": {
+       "x": 423.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     }
+    ],
+    "emissive": [],
+    "shadows": {
+     "opacity": 0.5,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.4,
+     "props": []
+    },
+    "atmosphere": {
+     "dust": {
+      "count": 26,
+      "color": "#ffe9c8",
+      "size": 1,
+      "speed": 6,
+      "alpha": 0.35,
+      "lit": true
+     }
+    },
+    "notes": "DRAFT. The plate has baked light (influence.background 0); these lights only tint actors and props."
+   },
+   "spawns": {
+    "from_skyport": {
+     "x": 60.0,
+     "y": 217.0
+    },
+    "after": {
+     "x": 165.0,
+     "y": 220.0
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "chk_trunk_a",
+     "sprite": "fp_cargo_trunk_large",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 192.0,
+      "y": 203.5
+     },
+     "solid": true,
+     "height": 22,
+     "footprint": {
+      "x": 168.0,
+      "y": 193.0,
+      "w": 48.0,
+      "h": 12.0
+     },
+     "blocks_drone": true,
+     "label": "cargo",
+     "examine": "Cargo trunks. Something to climb, and something to get a charge stuck in."
+    },
+    {
+     "id": "chk_trunk_b",
+     "sprite": "fp_crate_strapped",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 339.0,
+      "y": 205.0
+     },
+     "solid": true,
+     "height": 22,
+     "footprint": {
+      "x": 319.5,
+      "y": 194.5,
+      "w": 39.0,
+      "h": 12.0
+     },
+     "blocks_drone": true,
+     "label": "cargo",
+     "examine": "Cargo trunks. Something to climb, and something to get a charge stuck in."
+    },
+    {
+     "id": "chk_trunk_c",
+     "sprite": "fp_cargo_trunk_small",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 528.0,
+      "y": 202.0
+     },
+     "solid": false
+    },
+    {
+     "id": "split_panel",
+     "sprite": "fp_ceiling_panel_cracked",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 399.0,
+      "y": 199.0
+     },
+     "solid": false,
+     "elev": 150.0,
+     "layer": "wall",
+     "hidden": true
+    },
+    {
+     "id": "split_rubble",
+     "sprite": "fp_rubble_barrier",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 402.0,
+      "y": 214.0
+     },
+     "solid": false,
+     "hidden": true,
+     "scale": 0.75
+    },
+    {
+     "id": "split_cables",
+     "sprite": "fp_cables_hanging_c",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 354.0,
+      "y": 190.0
+     },
+     "solid": false,
+     "elev": 87.0,
+     "layer": "wall",
+     "hidden": true
+    },
+    {
+     "id": "split_dust",
+     "sprite": "fpfx_dust_plume_0",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 399.0,
+      "y": 226.0
+     },
+     "solid": false,
+     "hidden": true,
+     "anims": {
+      "rise": {
+       "frames": [
+        "fpfx_dust_plume_0",
+        "fpfx_dust_plume_1",
+        "fpfx_dust_plume_2",
+        "fpfx_dust_plume_3",
+        "fpfx_dust_plume_4",
+        "fpfx_dust_plume_5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     }
+    },
+    {
+     "id": "split_debris",
+     "sprite": "fpfx_debris_burst_0",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 400.5,
+      "y": 224.5
+     },
+     "solid": false,
+     "hidden": true,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_debris_burst_0",
+        "fpfx_debris_burst_1",
+        "fpfx_debris_burst_2",
+        "fpfx_debris_burst_3",
+        "fpfx_debris_burst_4",
+        "fpfx_debris_burst_5"
+       ],
+       "fps": 10,
+       "mode": "once"
+      }
+     }
+    },
+    {
+     "id": "rubble_after",
+     "sprite": "fp_rubble_barrier",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 402.0,
+      "y": 214.0
+     },
+     "solid": false,
+     "scale": 0.75,
+     "if": {
+      "flag": "test_fp_split"
+     }
+    },
+    {
+     "id": "cables_after",
+     "sprite": "fp_cables_hanging_c",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 354.0,
+      "y": 190.0
+     },
+     "solid": false,
+     "elev": 87.0,
+     "layer": "wall",
+     "if": {
+      "flag": "test_fp_split"
+     }
+    }
+   ],
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "fp_goal_guardian",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 175.0,
+      "w": 1498.5,
+      "h": 120.0
+     },
+     "effects": [
+      {
+       "objective": "Get past the checkpoint."
+      }
+     ],
+     "if": {
+      "not_flag": "test_fp_guardian_down"
+     }
+    },
+    {
+     "id": "fp_guardian_fight",
+     "area": {
+      "x": 120.0,
+      "y": 184.0,
+      "w": 45.0,
+      "h": 66.0
+     },
+     "once": true,
+     "if": {
+      "not_flag": "test_fp_guardian_down"
+     },
+     "effects": [
+      {
+       "start_encounter": "fp_guardian"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "fp_guardian",
+     "auto_start": false,
+     "lock_room": true,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "guardian",
+         "enemy_type": "guardian",
+         "pos": {
+          "x": 375.0,
+          "y": 217.0
+         },
+         "delay": 0,
+         "boss": {
+          "name": "The Guardian"
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "test_fp_guardian_down"
+      },
+      {
+       "cinematic": "cine_fp_split"
+      }
+     ],
+     "notes": "The registered Guardian unchanged (content/enemies/guardian.enemy.json). Open for unit 1.16: the weak point and TK cargo of the brief."
+    }
+   ],
+   "exits": [
+    {
+     "id": "checkpoint_to_skyport",
+     "area": {
+      "x": 0.0,
+      "y": 184.0,
+      "w": 18.0,
+      "h": 66.0
+     },
+     "to_room": "fp_skyport",
+     "to_spawn": "from_checkpoint",
+     "kind": "edge"
+    }
+   ],
+   "notes": "Art: candidate, the author's proposed Guardian arena. The shutter painted at the left is the one that drops behind the party; the open door at the right leads to the upper corridor."
+  },
+  {
+   "id": "fp_service_corridor",
+   "name": "Service corridor",
+   "size": {
+    "w": 477.71,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 235,
+    "walk_padding": 4
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2.35,
+    "bounds": {
+     "x": 0,
+     "y": 81.57,
+     "w": 477.71,
+     "h": 159.24
+    },
+    "outside_fill": "#05050a"
+   },
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png",
+    "top": 81.57,
+    "height": 159.24,
+    "smooth": true
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "hero_sprite": "sophetia_standin",
+   "lighting": {
+    "ambient": "#b3aab2",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.6
+    },
+    "sources": [
+     {
+      "id": "svc_lamp_a",
+      "at": {
+       "x": 25.5,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "svc_hang_a",
+      "at": {
+       "x": 177.0,
+       "y": 199.0,
+       "h": 99.0
+      },
+      "radius": 90.0,
+      "color": "#ffdca0",
+      "intensity": 0.8
+     },
+     {
+      "id": "svc_lamp_b",
+      "at": {
+       "x": 288.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "svc_hang_b",
+      "at": {
+       "x": 358.5,
+       "y": 199.0,
+       "h": 99.0
+      },
+      "radius": 75.0,
+      "color": "#ffdca0",
+      "intensity": 0.6
+     },
+     {
+      "id": "svc_alarm",
+      "at": {
+       "x": 127.5,
+       "y": 199.0,
+       "h": 99.0
+      },
+      "radius": 82.5,
+      "color": "#ff4030",
+      "intensity": 0.7,
+      "pulse": {
+       "period": 1.4,
+       "amount": 0.8
+      }
+     },
+     {
+      "id": "knob_flash",
+      "at": {
+       "x": 399.0,
+       "y": 202.0,
+       "h": 33.0
+      },
+      "radius": 75.0,
+      "color": "#fff2c0",
+      "intensity": 1.6,
+      "enabled": false
+     }
+    ],
+    "emissive": [],
+    "shadows": {
+     "opacity": 0.5,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.4,
+     "props": []
+    },
+    "atmosphere": {
+     "dust": {
+      "count": 26,
+      "color": "#ffe9c8",
+      "size": 1,
+      "speed": 6,
+      "alpha": 0.35,
+      "lit": true
+     }
+    },
+    "notes": "DRAFT. The plate has baked light (influence.background 0); these lights only tint actors and props."
+   },
+   "spawns": {
+    "landing": {
+     "x": 138.0,
+     "y": 217.0
+    },
+    "door": {
+     "x": 348.0,
+     "y": 217.0
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "service_door",
+     "sprite": "fp_service_door_intact",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 384.0,
+      "y": 190.0
+     },
+     "solid": false,
+     "layer": "wall",
+     "anims": {
+      "intact": {
+       "frames": [
+        "fp_service_door_intact"
+       ],
+       "fps": 1
+      },
+      "knob_cut": {
+       "frames": [
+        "fp_service_door_knob_cut"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "fp_service_door_open"
+       ],
+       "fps": 1
+      }
+     },
+     "states": [
+      {
+       "if": {
+        "flag": "test_fp_door_open"
+       },
+       "sprite": "fp_service_door_open"
+      }
+     ]
+    },
+    {
+     "id": "knob",
+     "sprite": "fp_doorknob_severed",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 396.0,
+      "y": 205.0
+     },
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "landing_rubble",
+     "sprite": "fp_rubble_small",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 105.0,
+      "y": 214.0
+     },
+     "solid": false
+    },
+    {
+     "id": "landing_rubble_b",
+     "sprite": "fp_rubble_low",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 168.0,
+      "y": 200.5
+     },
+     "solid": false
+    },
+    {
+     "id": "landing_cables",
+     "sprite": "fp_cables_hanging_a",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 144.0,
+      "y": 190.0
+     },
+     "solid": false,
+     "elev": 99.0,
+     "layer": "wall"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_evan_descent",
+     "character": "evan_companion",
+     "name": "Evan",
+     "pos": {
+      "x": 309.0,
+      "y": 211.0
+     },
+     "facing": "right",
+     "notes": "Waits at the door: the engine has no follower yet, so the short leash of the brief is not playable."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "fp_goal_descent",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 175.0,
+      "w": 1498.5,
+      "h": 120.0
+     },
+     "effects": [
+      {
+       "objective": "Reach the service door."
+      }
+     ]
+    },
+    {
+     "id": "fp_door",
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "test_fp_door_open"
+     },
+     "area": {
+      "x": 339.0,
+      "y": 187.0,
+      "w": 90.0,
+      "h": 51.0
+     },
+     "label": "Service door",
+     "effects": [
+      {
+       "cinematic": "cine_fp_doorknob"
+      }
+     ]
+    }
+   ],
+   "exits": [],
+   "notes": "Art: candidate. The landing (x 92) lies under the floor cut of fp_checkpoint. Open for unit 1.18: follower, shadow hazard bands, the one required ward."
+  },
+  {
+   "id": "fp_lower_dock",
+   "name": "Lower dock",
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "size": {
+    "w": 553.87,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 246
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 42.37,
+     "w": 553.87,
+     "h": 214.62
     },
     "outside_fill": "#05050a"
    },
    "lighting": {
-    "ambient": "#7d86ab",
-    "gradient": {
-     "top": "#a4b2e0",
-     "bottom": "#7c6c90",
-     "from": 0.25,
-     "to": 1
-    },
+    "ambient": "#8a86a4",
     "influence": {
-     "background": 0.9,
+     "background": 0,
      "characters": 1,
-     "props": 0.95,
-     "foreground": 0.9
+     "props": 1,
+     "foreground": 0.6
     },
     "sources": [
      {
-      "id": "dock_lamp_0",
-      "prop": "lamp_0",
+      "id": "dock_lamp_a",
       "at": {
-       "x": 0,
-       "y": 0,
-       "h": 43.64
+       "x": 40,
+       "y": 196,
+       "h": 68
       },
-      "radius": 85,
+      "radius": 100,
       "color": "#ffcf8a",
-      "intensity": 0.9,
-      "glow": 0.35,
-      "flicker": {
-       "amount": 0.06,
-       "speed": 3
-      }
+      "intensity": 0.55
      },
      {
-      "id": "dock_lamp_1",
-      "prop": "lamp_1",
+      "id": "dock_lamp_b",
       "at": {
-       "x": 0,
-       "y": 0,
-       "h": 43.64
+       "x": 273,
+       "y": 196,
+       "h": 68
       },
-      "radius": 85,
+      "radius": 100,
       "color": "#ffcf8a",
-      "intensity": 0.9,
-      "glow": 0.35,
-      "flicker": {
-       "amount": 0.06,
-       "speed": 3.4,
-       "seed": 2
-      }
+      "intensity": 0.55
      },
      {
       "id": "edge_sky",
       "at": {
-       "x": 381,
+       "x": 470,
        "y": 205,
-       "h": 55
+       "h": 70
       },
-      "radius": 175,
-      "color": "#9fc4ff",
-      "intensity": 0.6,
-      "aspect": 0.7,
-      "affects": {
-       "background": 0.35,
-       "characters": 1.25,
-       "props": 1
-      },
-      "notes": "cold sky over the open edge: whoever stands near the drop is rimmed against it"
+      "radius": 170,
+      "color": "#c0a8f4",
+      "intensity": 0.6
      },
      {
-      "id": "beacon_glow",
+      "id": "dock_alarm",
       "at": {
-       "x": 308.18,
-       "y": 194.09,
-       "h": 20.45
-      },
-      "radius": 34,
-      "color": "#ff7a40",
-      "intensity": 0.6,
-      "glow": 0.6,
-      "pulse": {
-       "period": 1.6,
-       "amount": 0.7
-      }
-     },
-     {
-      "id": "ship_running_lights",
-      "at": {
-       "x": 225,
-       "y": 169.55,
+       "x": 4,
+       "y": 196,
        "h": 75
       },
-      "radius": 64,
-      "color": "#8fe8ff",
-      "intensity": 0.3,
+      "radius": 60,
+      "color": "#ff4030",
+      "intensity": 0.5,
       "pulse": {
-       "period": 5,
-       "amount": 0.25
+       "period": 1.4,
+       "amount": 0.8
       }
      },
      {
-      "id": "hand_lamp",
-      "attach": "hero",
+      "id": "ship_lights",
       "at": {
-       "x": 6,
+       "x": 450,
+       "y": 200,
        "h": 30
       },
-      "radius": 38,
-      "color": "#ffe2b0",
-      "intensity": 0.0,
-      "enabled": false,
-      "notes": "entity-attached example: off until the blackout preset turns it on (a torch in the dark)"
+      "radius": 90,
+      "color": "#ffc88a",
+      "intensity": 0.45
+     },
+     {
+      "id": "gunship_glare",
+      "at": {
+       "x": 470,
+       "y": 205,
+       "h": 90
+      },
+      "radius": 260,
+      "color": "#ffe9d0",
+      "intensity": 1.1,
+      "enabled": false
      },
      {
       "id": "bench_lamp",
@@ -172,8 +970,8 @@
       },
       "radius": 60,
       "color": "#ffe0b0",
-      "intensity": 0.7,
-      "notes": "blocking key light on the throw mark"
+      "intensity": 0.6,
+      "notes": "blocking key light"
      },
      {
       "id": "grip_lamp",
@@ -185,7 +983,7 @@
       "radius": 60,
       "color": "#ffe0b0",
       "intensity": 0.5,
-      "notes": "blocking key light on the grip"
+      "notes": "blocking key light"
      },
      {
       "id": "flight_lamp",
@@ -196,7 +994,7 @@
       },
       "radius": 85,
       "color": "#fff0d8",
-      "intensity": 0.9,
+      "intensity": 0.6,
       "affects": {
        "background": 0,
        "characters": 0.2,
@@ -205,408 +1003,121 @@
       "notes": "keeps the dark wrench readable in flight; props only. DRAFT"
      }
     ],
+    "emissive": [],
     "shadows": {
-     "opacity": 0.55,
+     "opacity": 0.5,
      "softness": 0.6,
      "direction": "lights",
-     "length": 0.45,
+     "length": 0.4,
      "props": []
     },
-    "emissive": [
-     {
-      "id": "lamp_0_bulb",
-      "prop": "lamp_0",
-      "at": {
-       "x": 0,
-       "y": 0,
-       "h": 43.64
-      },
-      "color": "#ffd9a0",
-      "radius": 5,
-      "intensity": 0.9
-     },
-     {
-      "id": "lamp_1_bulb",
-      "prop": "lamp_1",
-      "at": {
-       "x": 0,
-       "y": 0,
-       "h": 43.64
-      },
-      "color": "#ffd9a0",
-      "radius": 5,
-      "intensity": 0.9
-     },
-     {
-      "id": "beacon_core",
-      "at": {
-       "x": 308.18,
-       "y": 194.09,
-       "h": 20.45
-      },
-      "color": "#ff8a50",
-      "radius": 4,
-      "intensity": 1,
-      "pulse": {
-       "period": 1.6,
-       "amount": 0.7
-      }
-     }
-    ],
     "atmosphere": {
-     "haze": {
-      "color": "#6f7fa8",
-      "top": 0.32,
-      "far": 0.26,
-      "near": 0.0
-     },
      "dust": {
-      "count": 34,
-      "color": "#dfe8ff",
-      "size": 1.1,
-      "speed": 9,
-      "alpha": 0.45,
+      "count": 26,
+      "color": "#ffe9c8",
+      "size": 1,
+      "speed": 6,
+      "alpha": 0.35,
       "lit": true
-     },
-     "bloom": {
-      "amount": 1
-     },
-     "gradient": {
-      "top": "#0a0c1a",
-      "top_alpha": 0.22,
-      "bottom": "#000000",
-      "bottom_alpha": 0.12
      }
     },
-    "presets": {
-     "blackout": {
-      "lights": {
-       "dock_lamp_0": {
-        "on": false
-       },
-       "dock_lamp_1": {
-        "on": false
-       },
-       "hand_lamp": {
-        "on": true,
-        "intensity": 0.7
-       }
-      },
-      "emissives": {
-       "lamp_0_bulb": {
-        "on": false
-       },
-       "lamp_1_bulb": {
-        "on": false
-       }
-      },
-      "ambient_intensity": 0.8
-     }
-    },
-    "notes": "DRAFT. Lighting copied from test_lighting / fp_dock; the layout is the Blue Rose interlude's airship bay. No Fang's Point lower-dock art exists."
-   },
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "No travel: the dock is still. Only own-velocity drift (clouds, mist, distant generic airships), JSON px/s, slow and chosen by eye."
+    "notes": "DRAFT. The plate has baked light (influence.background 0); these lights only tint actors and props."
    },
    "spawns": {
     "start": {
      "x": 60,
      "y": 212
+    },
+    "berth": {
+     "x": 360,
+     "y": 226
     }
    },
-   "background": [
-    {
-     "exterior": "night",
-     "pos": {
-      "x": 0,
-      "y": 190.0
-     },
-     "size": {
-      "w": 381.82,
-      "h": 140.45
-     },
-     "sprite": "px_city_distant",
-     "sprite_drop": -27.27
-    },
-    {
-     "sprite": "district_float_large",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 12.27,
-      "y": 127.27
-     }
-    },
-    {
-     "sprite": "district_float_medium",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 204.55,
-      "y": 109.55
-     }
-    },
-    {
-     "sprite": "district_float_small_a",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 158.18,
-      "y": 87.73
-     }
-    },
-    {
-     "sprite": "airship_far_b",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 87.73
-     },
-     "motion": {
-      "id": "airships_far",
-      "travel_factor": 0,
-      "camera_factor": 0,
-      "velocity": {
-       "x": -5,
-       "y": 0
-      },
-      "gap": 380,
-      "initial_phase": 120
-     }
-    },
-    {
-     "sprite": "airship_far_c",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 72.73
-     },
-     "motion": {
-      "id": "airships_far_2",
-      "travel_factor": 0,
-      "camera_factor": 0,
-      "velocity": {
-       "x": 3,
-       "y": 0
-      },
-      "gap": 520,
-      "initial_phase": 40
-     }
-    },
-    {
-     "sprite": "cloud_bank_c",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 158.64
-     },
-     "motion": {
-      "id": "clouds_far",
-      "travel_factor": 0,
-      "camera_factor": 0,
-      "velocity": {
-       "x": -2,
-       "y": 0
-      },
-      "gap": 60,
-      "initial_phase": 0,
-      "alpha": 0.85
-     }
-    },
-    {
-     "sprite": "dock_skyline_b",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 170.45,
-      "y": 185.91
-     }
-    },
-    {
-     "sprite": "sky_walkway_b",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 13.64,
-      "y": 162.73
-     }
-    },
-    {
-     "sprite": "mist_ribbon_b",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 177.73
-     },
-     "motion": {
-      "id": "mist_far",
-      "travel_factor": 0,
-      "camera_factor": 0,
-      "velocity": {
-       "x": 3,
-       "y": 0
-      },
-      "gap": 40,
-      "initial_phase": 0,
-      "alpha": 0.7
-     }
-    },
-    {
-     "sprite": "blue_rose_side",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 114.55,
-      "y": 142.27
-     },
-     "notes": "the Blue Rose hangs at her mooring (exterior only); gentle idle motion not added (no bob system)"
-    },
-    {
-     "sprite": "district_underside_a",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 116.36
-     },
-     "notes": "the district plate overhead: fixed architecture, not a drifting cloud"
-    },
-    {
-     "sprite": "dock_rail_a",
-     "atlas": "haven_dock_kit_atlas",
-     "pos": {
-      "x": 0.0,
-      "y": 190.0
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "dock_tile_plate",
-     "atlas": "haven_dock_kit_atlas",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
     {
-     "id": "pillar_a",
-     "sprite": "dock_pillar_truss",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
+     "id": "gunship",
+     "sprite": "hgs_side",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 15.0,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "pillar_b",
-     "sprite": "dock_pillar_truss",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 320.45,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "gantry",
-     "sprite": "dock_gantry",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 170.45,
-      "y": 190.0
+      "x": 680,
+      "y": 186
      },
      "solid": false,
-     "notes": "mooring gantry next to the ship"
+     "elev": 64,
+     "scale": 0.28,
+     "layer": "wall",
+     "hidden": true,
+     "notes": "military airship, far; flown in by cine_fp_airship"
     },
     {
-     "id": "lamp_0",
-     "sprite": "dock_pillar_lamp_arm",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
+     "id": "ship_berth",
+     "sprite": "brs_b_worn",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 70.91,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "lamp_1",
-     "sprite": "dock_pillar_lamp_arm",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 259.09,
-      "y": 190.0
-     },
-     "solid": false
-    },
-    {
-     "id": "banner_rose",
-     "sprite": "banner_blue_rose",
-     "atlas": "haven_dock_kit_atlas",
-     "layer": "wall",
-     "pos": {
-      "x": 293.18,
-      "y": 153.18
+      "x": 506,
+      "y": 200
      },
      "solid": false,
-     "notes": "Blue Rose-specific marking at her berth"
-    },
-    {
-     "id": "sign_b4",
-     "sprite": "dock_sign_b4",
-     "atlas": "haven_dock_kit_atlas",
      "layer": "wall",
+     "notes": "PLACEHOLDER hull (recovered schooner, design basis only). Replaced by the Blue Rose master; nothing depends on its details. It overhangs the open edge at the right."
+    },
+    {
+     "id": "clamp_a",
+     "sprite": "fp_mooring_clamp_closed",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 102.27,
-      "y": 142.27
+      "x": 392,
+      "y": 206
      },
      "solid": false
     },
     {
-     "id": "bollard_a",
-     "sprite": "dock_bollard",
-     "atlas": "haven_dock_kit_atlas",
+     "id": "dock_lever",
+     "sprite": "fp_dock_lever",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 320.45,
-      "y": 195.45
+      "x": 352,
+      "y": 198
      },
      "solid": false
     },
     {
-     "id": "beacon",
-     "sprite": "dock_beacon",
-     "atlas": "haven_dock_kit_atlas",
+     "id": "dock_tarp",
+     "sprite": "fp_cargo_tarped",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 308.18,
-      "y": 194.09
+      "x": 322,
+      "y": 196
      },
      "solid": false
     },
     {
-     "id": "winch",
-     "sprite": "dock_winch",
-     "atlas": "haven_dock_kit_atlas",
+     "id": "dock_beacon_fp",
+     "sprite": "fp_warning_beacon",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 140.45,
-      "y": 194.09
+      "x": 428,
+      "y": 206
      },
      "solid": false
     },
     {
      "id": "workbench",
-     "sprite": "mr_workbench_fg",
-     "atlas": "machine_room_kit_atlas",
+     "sprite": "fp_workbench_clear",
+     "atlas": "fangs_point_blocking_atlas",
      "pos": {
       "x": 84,
       "y": 198
      },
      "solid": true,
      "footprint": {
-      "x": 51.5,
+      "x": 44,
       "y": 190,
-      "w": 65,
+      "w": 80,
       "h": 8
      },
-     "height": 20
+     "height": 26
     },
     {
      "id": "wrench",
@@ -616,7 +1127,7 @@
       "x": 98,
       "y": 199
      },
-     "elev": 20,
+     "elev": 24.5,
      "scale": 0.3,
      "solid": false,
      "if": {
@@ -694,28 +1205,6 @@
      "if": {
       "flag": "test_fp_wrench_thrown"
      }
-    },
-    {
-     "id": "worker_manifest",
-     "character": "dock_clipboard_cap",
-     "name": "Dockworker",
-     "pos": {
-      "x": 20,
-      "y": 206
-     },
-     "facing": "right",
-     "anim": "manifest"
-    },
-    {
-     "id": "worker_rest",
-     "character": "dock_goggles_ponytail",
-     "name": "Dockworker",
-     "pos": {
-      "x": 352,
-      "y": 206
-     },
-     "facing": "left",
-     "anim": "rest"
     }
    ],
    "triggers": [
@@ -739,12 +1228,275 @@
       }
      ],
      "notes": "the one throw: an ordinary room interaction; timing lives in the cinematic"
+    },
+    {
+     "id": "fp_goal_wrench",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 999,
+      "h": 80
+     },
+     "effects": [
+      {
+       "objective": "Pick up the wrench on the workbench."
+      }
+     ],
+     "if": {
+      "not_flag": "test_fp_wrench_thrown"
+     }
+    },
+    {
+     "id": "fp_berth",
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "test_fp_wrench_thrown"
+       },
+       {
+        "not_flag": "test_fp_window"
+       }
+      ]
+     },
+     "area": {
+      "x": 370,
+      "y": 190,
+      "w": 80,
+      "h": 56
+     },
+     "label": "Blue Rose berth",
+     "effects": [
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.7
+         }
+        },
+        {
+         "wait": 0.75
+        },
+        {
+         "lead": "alex"
+        },
+        {
+         "go": {
+          "room": "fp_observation",
+          "spawn": "from_checkpoint"
+         }
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.8
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fp_airship_in",
+     "on": "enter",
+     "once": true,
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "area": {
+      "x": 0,
+      "y": 180,
+      "w": 999,
+      "h": 80
+     },
+     "effects": [
+      {
+       "cinematic": "cine_fp_airship"
+      }
+     ]
     }
    ],
    "exits": [],
-   "notes": "Blocking set only: Blue Rose interlude dock kit, the drone bay's workbench, approved wrench art.",
-   "hero_sprite": "emera_illustrated"
+   "notes": "Art: candidate plate. Choreography coordinates of cine_fp_wrench_throw are unchanged; only the backdrop and dressing moved. The painted upper window (x 66-240) is the window of fp_observation.",
+   "hero_sprite": "emera_illustrated",
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png",
+    "top": 42.37,
+    "height": 214.62,
+    "smooth": true,
+    "x": -90
+   }
+  },
+  {
+   "id": "fp_observation",
+   "name": "Observation corridor",
+   "size": {
+    "w": 493.64,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 226,
+    "walk_padding": 4
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 2.3,
+    "bounds": {
+     "x": 0,
+     "y": 66.36,
+     "w": 493.64,
+     "h": 164.55
+    },
+    "outside_fill": "#05050a"
+   },
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png",
+    "top": 66.36,
+    "height": 164.55,
+    "smooth": true
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "lighting": {
+    "ambient": "#8f86a0",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0.6
+    },
+    "sources": [
+     {
+      "id": "obs_lamp_a",
+      "at": {
+       "x": 96.0,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "obs_lamp_b",
+      "at": {
+       "x": 424.5,
+       "y": 199.0,
+       "h": 67.5
+      },
+      "radius": 105.0,
+      "color": "#ffcf8a",
+      "intensity": 0.55
+     },
+     {
+      "id": "obs_alarm",
+      "at": {
+       "x": 73.5,
+       "y": 199.0,
+       "h": 75.0
+      },
+      "radius": 67.5,
+      "color": "#ff4030",
+      "intensity": 0.6,
+      "pulse": {
+       "period": 1.4,
+       "amount": 0.8
+      }
+     },
+     {
+      "id": "obs_dawn",
+      "at": {
+       "x": 285.0,
+       "y": 196.0,
+       "h": 67.5
+      },
+      "radius": 165.0,
+      "color": "#b7a2f0",
+      "intensity": 0.55
+     }
+    ],
+    "emissive": [],
+    "shadows": {
+     "opacity": 0.5,
+     "softness": 0.6,
+     "direction": "lights",
+     "length": 0.4,
+     "props": []
+    },
+    "atmosphere": {
+     "dust": {
+      "count": 26,
+      "color": "#ffe9c8",
+      "size": 1,
+      "speed": 6,
+      "alpha": 0.35,
+      "lit": true
+     }
+    },
+    "notes": "DRAFT. The plate has baked light (influence.background 0); these lights only tint actors and props."
+   },
+   "spawns": {
+    "from_checkpoint": {
+     "x": 45.0,
+     "y": 212.5
+    }
+   },
+   "background": [],
+   "props": [],
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "fp_goal_window",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 175.0,
+      "w": 1498.5,
+      "h": 120.0
+     },
+     "effects": [
+      {
+       "objective": "Run to the window."
+      }
+     ]
+    },
+    {
+     "id": "fp_window",
+     "area": {
+      "x": 277.5,
+      "y": 184.0,
+      "w": 21.0,
+      "h": 51.0
+     },
+     "once": true,
+     "if": {
+      "not_flag": "test_fp_window"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_fp_window"
+      }
+     ]
+    }
+   ],
+   "exits": [],
+   "notes": "Art: candidate. The painted window already looks down into the same hangar as fp_lower_dock. Rose, Sadem and the soldiers are not placed: their poses for this scene do not exist."
   }
  ],
- "notes": "Test content only. Record: design/levels/fangs_point/INTEGRATION.md."
+ "notes": "Test content only. Spatial frame and record: design/levels/fangs_point/INTEGRATION.md. The lead passes by the \"lead\" effect between rooms.",
+ "end": {
+  "title": "Fang's Point: end of the blocking",
+  "text": "The drives fail and the Blue Rose falls: the next cinematic waits for the ship master and the falling poses."
+ }
 }

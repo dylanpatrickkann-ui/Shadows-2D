@@ -90,7 +90,11 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="play6">Level 6: Hospital infiltration (Rose)</button>
         <button id="playHE">Hospital escape (Evan)</button>
         <button id="playBay">Mining-drone bay (Emera)</button>
-        <button id="playFP">Fang's Point: wrench beat, blocking (Emera)</button>
+        <button id="playFP_walk">Fang's Point blocking: whole level (Evan)</button>
+        <button id="playFP_guardian">Fang's Point blocking: the Guardian (Evan)</button>
+        <button id="playFP_descent">Fang's Point blocking: the descent (Sophetia)</button>
+        <button id="playFP_wrench">Fang's Point blocking: the wrench (Emera)</button>
+        <button id="playFP_window">Fang's Point blocking: the window (Alex)</button>
         <div class="menu-section">Environment previews</div>
         <button id="playSKY">Skyrail carriage (day / night)</button>
         <button id="playWLD">Wilderness kit</button>
@@ -338,6 +342,11 @@ if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH
     fps:{idle:5,walk:10,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
 // Evan as an NPC (Fang's Point, when someone else is controlled): his own illustrated hero frames, no second sheet
 NSH.evan_companion=SPR.evan;{const M=EVAN_2X?META.evan_2x:META.evan,q=(n,c)=>Array.from({length:c},(_,i)=>n+i);META.evan_companion={anims:{idle:q('idle',7),walk:q('walk',8),talk:q('talk',6)},fps:{idle:5,walk:10,talk:6},source:'atlas:evan',cell:M.cell,ax:M.ax,ay:M.ay}}
+// Sophetia as the controlled lead in Fang's Point blocking: her NPC cast under hero frame names. STAND-IN until the 2026-12-19 production sheets
+// arrive (idle, walk, reach, hurt only; anything else shows idle). Rooms opt in with hero_sprite "sophetia_standin".
+SPR.sophetia_standin=new Proxy({},{get:(_,n)=>{const S_=NSH.sophetia;if(!S_||typeof n!=='string')return undefined;const m=/^(idle|run|walk|interact)(\d*)$/.exec(n);
+  if(m&&m[1]==='idle'){const q=META.sophetia?.anims.idle;return q&&S_[q[+m[2]]]}return S_['sophetia__'+n.replace(/^run/,'walk').replace(/^interact$/,'reach')]}});
+META.sophetia_standin={_cast:'sophetia_cast'};
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
@@ -1670,7 +1679,7 @@ function paintedImage(src){
 }
 function roomPainting(config){
   if(!config)return null;
-  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),
+  return {image:paintedImage(config.image),lighting:!!config.lighting,smooth:!!config.smooth,top:sy(jz(config.top),0),height:jx(config.height),x:jx(config.x||0),
     layers:(config.layers||[]).map(layer=>({...layer,image:paintedImage(layer.image)}))}
 }
 function drawPainting(painting){
@@ -1680,10 +1689,10 @@ function drawPainting(painting){
   // painted.smooth (opt-in): filter a finely detailed plate (Steamworks glass and lattice) even in camera rooms that draw
   // sprites nearest-neighbour, so it does not alias when resampled at 1x
   const sm=ctx.imageSmoothingEnabled;if(painting.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
-  ctx.drawImage(image,0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
+  ctx.drawImage(image,painting.x||0,top,image.naturalWidth*scale,height);ctx.imageSmoothingEnabled=sm;
   for(const layer of layers)if(cond(layer.if)){
     const {image,x,y}=layer;
-    ctx.drawImage(image,x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
+    ctx.drawImage(image,(painting.x||0)+x*scale,top+y*scale,image.naturalWidth*scale,image.naturalHeight*scale)
   }
 }
 // Anchored interactions share the existing near-object priority and transition behavior.
@@ -2810,6 +2819,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='bark'){if(v.now){bq=[];bcur=null}queueBark(v.speaker,v.text)}   // now: replaces whatever is being said (a tutorial hint that must match the action)
   else if(k==='checkpoint'){const q0=S.cine?S.cine.p0:p;S.cp={room:S.cine?S.cine.room:rk,x:q0.x,z:q0.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
+  else if(k==='lead')setLead(v);
   else if(k==='start_dialogue')talkTree('dlg_'+v);
   else if(k==='give_item'){const id=v.id||v,it=ITEMS[id]||{};addItem(id,v.name||it.name||id,v.desc||it.description||'',v.reward)}
   else if(k==='take_item')S.inv=S.inv.filter(i=>i.id!==(v.id||v));
@@ -3481,6 +3491,9 @@ const HANIM={};for(const J of HIMPK){Object.assign(HENV.frames,J.frames||{});Obj
 const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_MARKET={};const HSET_TRADES={};const HSET_INTERIOR={};const HSET_CIVIC={};const HSET_DAMAGE={};const HVCF={};
 for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
+// Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, CANDIDATE art, level test_fangs_point only.
+const HFPB={};{const im=AM.img('@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp','level');KITS_12.push({k:'fangs_point_blocking',im,a:AM.byImg.get(im)})}
+Object.assign(HENV.frames,HFPB.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -4079,7 +4092,13 @@ LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid
 LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
 if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
 if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room,start:LLIT.player.start_room,spawn:LLIT.player.start_spawn,goalText:LLIT.goal,title:LLIT.title,dis:LLIT.player.disabled,party:LLIT.player.party};
-if(LFPT.rooms)LEVELS.fptest={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,start:LFPT.player.start_room,spawn:LFPT.player.start_spawn,goalText:LFPT.goal,title:LFPT.title,dis:LFPT.player.disabled,party:LFPT.player.party,roster:LFPT.player.roster};
+if(LFPT.rooms)LEVELS.fptest={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,start:LFPT.player.start_room,spawn:LFPT.player.start_spawn,goalText:LFPT.goal,title:LFPT.title,dis:LFPT.player.disabled,party:LFPT.player.party,hero:LFPT.player.hero,end:LFPT.end||null};
+// Start the blocking level at one unit: who leads, where, and what has already happened.
+const FP_UNITS={walk:['evan'],guardian:['evan','fp_checkpoint','from_skyport'],descent:['sophetia','fp_service_corridor','landing',['split']],wrench:['emera','fp_lower_dock','start',['split','door_open']],
+  window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown']]};
+// One shared frame for both storeys: world x (room px) of each room's left edge; the lower dock is 0 (design/levels/fangs_point/INTEGRATION.md).
+const FP_WORLD={fp_skyport:-1247.2,fp_checkpoint:-677.6,fp_observation:-108,fp_service_corridor:-417,fp_lower_dock:0};
+function beginFP(u){const[h,r,sp,fl]=FP_UNITS[u];begin('fptest');for(const f of fl||[])S.flags['test_fp_'+f]=1;if(!r)return;setLead(h);const q=ROOMS[r].spawns[sp];Object.assign(p,{x:q.x,z:q.z,y:0,vx:0,vz:0,vy:0,on:true});S.cp={room:r,x:q.x,z:q.z};enter(r);snapCam()}
 if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
 if(LSET.rooms)LEVELS.settest={rooms:buildLevel(LSET),goal:LSET.player.start_room,start:LSET.player.start_room,spawn:LSET.player.start_spawn,goalText:LSET.goal,title:LSET.title,dis:LSET.player.disabled,party:LSET.player.party};
 LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
@@ -4608,6 +4627,10 @@ function artAbsorb(d){const s=p.shield;if(!s)return{d,stag:true};const a=Math.mi
 // Sophetia: Light Bolt replaces the melee combo while powers are enabled (free, interval-based); weak physical fallback otherwise
 function heroBasic(){if(!powersOn())return null;const ch=CH();for(const id of [...ch.story,...ch.learned]){const a=ABILITIES[id];if(a&&a.kind==='basic')return effAbility(id)}return null}
 // --- character switching: outside combat only; assists never switch control
+// the "lead" effect: a story cut hands control to someone else (design/rules/content-format.md). The party becomes the new lead,
+// so Tab never switches back; every character keeps their own hp, level and gear in S.chars.
+function setLead(id){if(!CHARS[id]||id===HERO)return false;CH().hp=p.hp;artHeroClear();HERO=id;S.party=[id];if(!S.chars[id])S.chars[id]=newChar(id);
+  const ch=CH();STAT=charStat(id);p.hp=ch.hp==null?STAT.maxHp:Math.min(ch.hp,STAT.maxHp);p.board=false;p.atk=p.cast=p.dash=p.pose=null;syncStoryGrants();return true}
 function switchChar(to){if(S.utilityModal||S.lockAction||dlg.length)return false;if(S.inCombat&&RULES.party.switch_outside_combat_only){toast={t:1.6,s:'Not in the middle of a fight.'};return false}
   const av=available().filter(i=>i!==HERO);if(!av.length)return false;
   let next=to;if(!next){const i=S.party.indexOf(HERO);for(let k=1;k<=S.party.length;k++){const c=S.party[(i+k)%S.party.length];if(av.includes(c)){next=c;break}}}
@@ -6279,7 +6302,7 @@ document.getElementById('playUT').onclick=()=>{HERO='evan';begin('utiltest')};
 document.getElementById('playWLD').onclick=()=>{HERO='evan';begin('wildtest')};
 document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
 document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
-document.getElementById('playFP').onclick=()=>{HERO='emera';begin('fptest')};
+for(const u in FP_UNITS)document.getElementById('playFP_'+u).onclick=()=>beginFP(u);
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"

@@ -1,0 +1,121 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_window",
+ "title": "Fang's Point: the window (blocking)",
+ "room": "fp_observation",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Draft, framing only: unit 1.20 up to the cut. Sadem, the soldiers, Rose and the restraint have no approved poses. A cinematic plays in one room, so the view down into the dock is the painted window.",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {},
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_alex",
+      "at": 0,
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 285.0,
+        "y": 211.0,
+        "h": 42.0,
+        "zoom": 2.6,
+        "frame_y": 0.6,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_window",
+      "at": 0.8,
+      "dur": 1.6,
+      "step": {
+       "shot": {
+        "x": 322.5,
+        "y": 205.0,
+        "h": 51.0,
+        "zoom": 2.6,
+        "frame_y": 0.6,
+        "move": 1.6
+       }
+      }
+     },
+     {
+      "id": "cam_hold",
+      "at": 2.5,
+      "dur": 1.0,
+      "step": {
+       "hold": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "id": "hero",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "alex_mark",
+      "at": 0,
+      "dur": 0.5,
+      "step": {
+       "walk": {
+        "actor": "alex",
+        "x": 294.0,
+        "y": 202.0,
+        "speed": 70,
+        "face": "right"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_window"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.6
+     }
+    },
+    {
+     "wait": 0.65
+    },
+    {
+     "lead": "emera"
+    },
+    {
+     "go": {
+      "room": "fp_lower_dock",
+      "spawn": "berth"
+     }
+    },
+    {
+     "wait": 0.2
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -235,6 +235,7 @@ ROOM_IMAGE = {"type": "string", "pattern": r"^art/(?:rooms|source)/[a-z0-9_/-]+\
 ROOM_PAINTING = obj(["image", "top", "height"], {
     "image": ROOM_IMAGE,
     "top": NUM,
+    "x": NUM,   # plate offset in room px (default 0); negative crops its left side
     "lighting": {"type": "boolean"},
     "smooth": {"type": "boolean"},   # filter a finely detailed plate even in nearest-neighbour camera rooms
     "height": {"type": "number", "exclusiveMinimum": 0},

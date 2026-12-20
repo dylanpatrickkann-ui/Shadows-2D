@@ -17,3 +17,5 @@ Use `art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png` as the 
 Sources, hashes, crops, aliases and scale corrections: `art/requests/emera_illustrated_candidate.json` and `art/sheets/haven_illustrated/emera/frames.json`. Regenerate with `python tools/build_emera_illustrated.py`.
 
 Artwork is approved and normalized; production activation remains pending. The regular game continues to use `art/atlases/prototype/emera_atlas.png`. See `design/levels/emera_illustrated_review/INTEGRATION.md` for scene checks and `art/character_art_registry.json` for lifecycle status. New equipment and rifle drawings do not define gameplay mechanics or combat values.
+
+Confirmed 2026-12-20: the teal jacket and backpack stay canonical everywhere, Fang's Point included; the recovered red-jacket throw poses are temporary stand-ins.

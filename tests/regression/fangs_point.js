@@ -1,4 +1,4 @@
-// Fang's Point wrench beat, blocking pass (content/levels/test_fangs_point; design/levels/fangs_point/INTEGRATION.md).
+// Fang's Point blocking level and its wrench beat (content/levels/test_fangs_point; design/levels/fangs_point/INTEGRATION.md).
 // Checks what must stay true while the author retunes it: the trigger plays it once, the hit reactions start when the
 // wrench arrives, poses resolve, control returns, skip and abort are clean, a restart resets it. No timing is asserted.
 (async () => {
@@ -6,7 +6,7 @@
   const dt = 1 / 60, F = 'test_fp_wrench_thrown', ID = 'cine_fp_wrench_throw', J = CINE[ID];
   const run = s => { for (let i = 0; i < Math.round(s / dt); i++) step(dt); };
   const prop = id => room.props.find(q => q.id === id), vis = () => npcsHere().map(n => n.id).filter(i => i.startsWith('fp_')).sort().join();
-  const fresh = () => { HERO = 'emera'; begin('fptest'); keys = {}; pressed = {}; CDIAG.length = 0; run(.3); };
+  const fresh = () => { beginFP('wrench'); keys = {}; pressed = {}; CDIAG.length = 0; run(.3); };
   const use = () => { p.x = jx(98); p.z = jz(212); p.vx = p.vz = 0; run(.1); pressed = {use: 1}; step(dt); pressed = {}; };
   const toEnd = () => { let n = 0; while (S.cine && n++ < 60 * 60) step(dt); return n * dt; };
   const free = () => { const x0 = p.x; keys = {right: true}; run(.4); keys = {}; return p.x - x0; };
@@ -45,6 +45,34 @@
     fresh(); use(); run(3.2); endCine('abort');
     ok('abort applies no outcome and puts everything back', !S.flags[F] && vis() === 'fp_evan,fp_sophetia' && !prop('wrench').mv && Math.abs(prop('wrench').cx - w0.cx) < .01 && !camShot);
     fresh(); use(); run(3.2); fresh(); ok('restart in mid-flight is clean', !S.cine && !S.flags[F] && !prop('wrench').mv && Math.abs(prop('wrench').cx - w0.cx) < .01);
+    // ----- the connected level (2026-12-20): rooms, leads, hand-overs and the shared spatial frame
+    const at = (x, y) => { p.x = jx(x); p.z = jz(y); p.vx = p.vz = 0; run(.1); };
+    const useAt = (x, y) => { at(x, y); pressed = {use: 1}; step(dt); pressed = {}; };
+    const until = (f, s = 12) => { let n = 0; while (!f() && n++ < s / dt) step(dt); return !!f(); };
+    const here = () => ({rk, HERO, cine: S.cine?.id, flags: Object.keys(S.flags).filter(k => k.startsWith('test_fp_'))});
+    for (const skip of [false, true]) { const tag = skip ? ' (skipping every cinematic)' : '';
+      const cine = id => { const on = until(() => S.cine?.id === id, 6); if (on && skip) { run(.2); S.cine.skipReq = 1; } return on && until(() => !S.cine, 20); };
+      beginFP('walk'); keys = {}; pressed = {}; CDIAG.length = 0; run(.3);
+      ok('the level opens on Evan in the concourse' + tag, rk === 'fp_skyport' && HERO === 'evan' && !S.dis.has('attack'), here());
+      keys = {right: true}; const arrived = until(() => rk === 'fp_checkpoint'); keys = {}; ok('he walks through to the checkpoint' + tag, arrived, here());
+      run(.6); at(140, 215); run(.3); const g = S.enc?.mobs[0];
+      ok('the registered Guardian starts and the room locks' + tag, g?.k === 'guardian' && g.hp === ENEMIES.guardian.stats.hp && exitLocked(room.exits[0]), [g?.k, g?.hp]);
+      killEnemy(g); ok('its defeat plays the collapse' + tag, until(() => S.flags.test_fp_guardian_down, 12) && cine('cine_fp_split'), here());
+      ok('control passes to Sophetia at the landing' + tag, until(() => rk === 'fp_service_corridor' && !S.run) && HERO === 'sophetia' && S.party.join() === 'sophetia' && heroSpriteKey() === 'sophetia_standin' && S.dis.has('attack'), here());
+      ok('she can walk' + tag, free() > 5); useAt(350, 206);
+      ok('the doorknob beat plays from the door' + tag, cine('cine_fp_doorknob') && S.flags.test_fp_door_open, here());
+      ok('control passes to Emera on the dock' + tag, until(() => rk === 'fp_lower_dock' && !S.run) && HERO === 'emera' && heroSpriteKey() === 'emera_illustrated', here());
+      use(); ok('the one wrench cinematic plays inside the level' + tag, cine(ID) && S.flags[F], here());
+      useAt(400, 212); ok('control passes to Alex at the corridor' + tag, until(() => rk === 'fp_observation' && !S.run) && HERO === 'alex', here());
+      keys = {right: true}; const seen = until(() => S.cine?.id === 'cine_fp_window'); keys = {}; ok('the window cinematic starts where he reaches it' + tag, seen && cine('cine_fp_window'), here());
+      ok('the airship beat closes the level' + tag, until(() => rk === 'fp_lower_dock', 8) && cine('cine_fp_airship') && until(() => !running || S.done, 4), here());
+      ok('no missing pose, prop or camera diagnostics in the level' + tag, !CDIAG.length, CDIAG.slice(0, 4)); }
+    beginFP('guardian'); run(.4); keys = {tab: true}; switchChar(); keys = {}; ok('a story lead cannot be switched away', HERO === 'evan' && S.party.length === 1);
+    {const W = FP_WORLD, near = (a, b, d) => Math.abs(a - b) <= d;
+      ok('spatial frame: window over window, door behind door, landing under the collapse', near(W.fp_observation + 261, W.fp_lower_dock + 153, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock - 32, 6)
+        && near(W.fp_checkpoint + ROOMS.fp_checkpoint.props.find(q => q.id === 'split_rubble').jxp, W.fp_service_corridor + ROOMS.fp_service_corridor.spawns.landing.x / K, 12) && near(W.fp_checkpoint + ROOMS.fp_checkpoint.jw, W.fp_observation, 2), W);}
+    {const bad = []; for (const l in LEVELS) if (l !== 'fptest') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (HFPB.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
+      ok('candidate blocking art is used by the test level only', !bad.length, bad);}
   } catch (e) { ok('probe ran', false, String(e && e.stack || e)); }
   HERO = 'evan'; begin('littest'); keys = {}; pressed = {}; CDIAG.length = 0;   // leave a hero that exists in the running level
   return {checks};
