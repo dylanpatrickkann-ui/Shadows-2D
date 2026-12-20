@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -4669,11 +4669,11 @@
       "visual_debt": []
     },
     {
-      "id": "sophetia_fangs_point_blocking",
+      "id": "sophetia_hd_actor_2026_12_20",
       "character_id": "sophetia",
-      "outfit": "scholar robes (December 10-11 boards)",
-      "package": "Fang's Point blocking: idle 4, walk 8, reach, hurt 2 (15 of the donor's 126 frames)",
-      "status": "library",
+      "outfit": "approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring)",
+      "package": "NPC and stand-in lead: idle 4, walk 8, run 6, reach, hurt 2, talk 4",
+      "status": "integrated",
       "canonical_reference": {
         "path": "art/source/2026-12-19_sophetia_hd_design_master_v1.png",
         "sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
@@ -4681,18 +4681,28 @@
       },
       "candidate_sources": [
         {
-          "path": "art/source/sophetia_illustrated_2026_12_10/actor_idle_walk.png",
-          "sha256": "03428acb391e73efed47ef01853dfd16cd2b89e6c962fc77b183bb8ffa6f4f2a",
+          "path": "art/source/fangs_point_hd_2026_12_20/sophetia_idle_walk_hd.png",
+          "sha256": "d6c01ec8a83816da834e17d9512c3cd39ff7ae0d76acc952c6680bc6a533161a",
           "handoff_status": "approved"
         },
         {
-          "path": "art/source/sophetia_illustrated_2026_12_10/actor_hurt_ko.png",
-          "sha256": "28a8235a7fa90dba15727c37747794d692030a621e0fe73a5b25335abae075f9",
+          "path": "art/source/fangs_point_hd_2026_12_20/sophetia_run_hd.png",
+          "sha256": "7ea1ff229710d1f1ca32db4074de7dc0a2fb904cce2bdade039d9f538fe3e113",
           "handoff_status": "approved"
         },
         {
-          "path": "art/source/sophetia_illustrated_2026_12_10/actor_interactions.png",
-          "sha256": "288a25b49fb3b962280380411f480af2949d37062e64299c260b141df59469ca",
+          "path": "art/source/fangs_point_hd_2026_12_20/sophetia_interactions_hd.png",
+          "sha256": "1af520e0e67933253dfbbda1b4a3d78efc6bcf98c63aee6ea8359f2d0d8e1fd6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/sophetia_hurt_ko_hd.png",
+          "sha256": "ce73705f686e344d86ef89e5551324d62f237dd5cb52233c991ba8fa44b874c9",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/sophetia_dialogue_hd.png",
+          "sha256": "97fd25a8685d08a5c20d8ec9bc609769a8ff587fdfa3deca14aa1211093a5319",
           "handoff_status": "approved"
         }
       ],
@@ -4703,22 +4713,22 @@
         "builder": "tools/build_board_atlas.py"
       },
       "logical_height": 65,
-      "atlas_density": 4,
-      "review_notes": "Imported from PR #25 at d8b3f8dc for blocking in test_fangs_point only. Pixel-identical to the donor atlas cells.",
+      "atlas_density": 5,
+      "review_notes": "HD sheets approved 2026-12-20 replace the pre-palette blocking frames under the same cast id and frame names. Lineup-checked against Evan 68 and Emera 64. The other 20 approved Sophetia sheets (abilities, ritual, portraits, equipment) are filed but not cut: no scene or class uses them yet.",
       "visual_debt": [
-        "Off palette against the 2026-12-19 guide: the cloak reads crimson-plum instead of slate-charcoal. Do not ship.",
-        "No wrist-grab, drag or grip-break pose exists; reach is an open hand."
+        "Not a full hero sheet: no jump, dash or attacks are cut for the controlled lead.",
+        "Walk frames are drawn about 5% shorter than idle on the sheet; scaled 1.03."
       ]
     },
     {
-      "id": "emera_wrench_throw_candidate",
+      "id": "emera_wrench_throw_hd",
       "character_id": "emera",
-      "outfit": "red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit)",
+      "outfit": "canonical teal jacket, cream shirt, brown backpack, goggles",
       "package": "wrench throw: ready, aim, raise, release, follow, recover",
-      "status": "candidate",
+      "status": "integrated",
       "candidate_source": {
-        "path": "art/source/fangs_point_recovered_2026_12_19/emeras_wrench_throw_sprite_sheet.png",
-        "sha256": "bf4e2a223058ac521b55e7b29985c9f7bdf97c14f85c3f2b7a672be3fef66075",
+        "path": "art/source/fangs_point_hd_2026_12_20/emera_wrench_throw_hd.png",
+        "sha256": "875c6ab6f0240757d8740e9cec9dc06e6b4c3305171b0253d16d391914e5f632",
         "source_dimensions": [
           1536,
           1024
@@ -4732,11 +4742,88 @@
       },
       "logical_height": 62,
       "atlas_density": 6,
-      "review_notes": "Author asked for it in the draft Director scene (2026-12-19). No approval of the sheet itself is recorded. Author decision 2026-12-20: the teal jacket and backpack are canonical and the six poses will be redrawn; this sheet is a temporary stand-in.",
+      "review_notes": "Approved 2026-12-20. Same cast id and frame names as the red-jacket stand-in it replaces; the Director scene is unchanged.",
       "visual_debt": [
-        "Outfit, hair and goggles differ from emera_illustrated_haven_v1: she changes clothes when the throw starts and when it ends.",
-        "The drawn wrench is plain steel; the registered emera_wrench has a wrapped brown handle."
+        "The drawn wrench (first three poses) is plain steel; the registered emera_wrench prop has a wrapped handle."
       ]
+    },
+    {
+      "id": "fp_hd_wrench_pairs",
+      "character_id": "sophetia,evan",
+      "outfit": "approved",
+      "package": "Fang's Point wrench beat: Sophetia grab 2, drag 8, grip break 2; Evan the matching 12",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_wrist_grab_hd.png",
+          "sha256": "4496b8b2c0adcf7ee124e15d6cf310bcc5d78cfe8aff70e6d2d30bc3a3ef1359",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_drag_step1_hd.png",
+          "sha256": "aae97228c05b352c0ef9ceb9bdf4f9643b6118c9a1760fbc331200365e5755f5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_drag_step2_hd.png",
+          "sha256": "7e66e2d72925005ff53dd9ba6fa095203f8ad710170ce38402fd9936744422b5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_grip_break_hd.png",
+          "sha256": "f05ee4ce0c01f543ea17071c6cd6fcdf471f372d93425389f0342d3d6863c753",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_wrench_pairs_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_wrench_pairs",
+        "manifest": "art/requests/fangs_point_hd_wrench.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 6,
+      "review_notes": "Approved 2026-12-20. Contact measured from the cut frames: Evan 34.5 / 33.5 room px right of Sophetia. Pivot and pulled frames are not cut (shorter reach).",
+      "visual_debt": []
+    },
+    {
+      "id": "fp_hd_hostage_pairs",
+      "character_id": "sophetia,emera,evan",
+      "outfit": "approved",
+      "package": "Fang's Point hostage and boarding: restraint 3+3, escort 4+4, Evan surrender 6 and boarding 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_emera_restraint_hd.png",
+          "sha256": "e857f4eeddde2d87a5d3e6bca815e64ed1382af3f483e9a8220abf1db1bdb413",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_evan_surrender_hd.png",
+          "sha256": "24ed04ffb0572f4720085db7dd86f0b42a8aee94cb98913192452ba69b501fe4",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_boarding_hostage_hd.png",
+          "sha256": "00053786878942057941536216a8b6d814ae3f307493d159818baaa6e68fd743",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_evan_boarding_hd.png",
+          "sha256": "2f2a97d773f869b34e965526d2102afaf4ca83c3a77aad920ffbe1e29073b58f",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_hostage_pairs_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_hostage_pairs",
+        "manifest": "art/requests/fangs_point_hd_hostage.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 5,
+      "review_notes": "Approved 2026-12-20. Pair spacing 11 room px; one scale per character per board keeps kneeling and crouched heights.",
+      "visual_debt": []
     }
   ],
   "scene_animation_debt": [

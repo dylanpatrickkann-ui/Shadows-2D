@@ -1,0 +1,339 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "blue_rose_hd",
+ "density": 4,
+ "library": "art/sheets/blue_rose_hd",
+ "_notes": "The Blue Rose, approved 2026-12-20 (art/source/fangs_point_hd_2026_12_20): bare hull, deckhouse, rails and gate, and the six-state drive, cut as exact canvases with a shared pivot so every part placed at the same point registers to the master (blue_rose_master_hd, used only as the registration reference). 36 ft = 420 logical px. Overhead views are not cut: no scene shows the ship from above yet.",
+ "sources": {
+  "hull": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_base_hull_hd.png",
+   "sha256": "5d3aca6a87fba762345672bfbc32a7132f2f6d27a0d45a0ca2025deecfa44184",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "hull_damage": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_hull_damage_hd.png",
+   "sha256": "e0e9f85b3b7819d2b6efe3736b163cf5263ec9ff653ff78ce62e3917b9b73259",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "deckhouse": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_deckhouse_hd.png",
+   "sha256": "8d6fbd1bc32c2c4a570143a4aa7a4e9e1f88edcc55f2d2767540588fe4e9b2fc",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "rails": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_railing_layers_hd.png",
+   "sha256": "d2dec16ee595b3b9668ac448f99a062f111bedc7e1e7dc2908144ead13c2bd30",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "drive_states": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_drive_states_hd.png",
+   "sha256": "d43ddb34da19cded9f3355d65dc421437555c37a54b5b467ec0f0f9cd2e0892a",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "drive_damage": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_drive_damage_hd.png",
+   "sha256": "6c5e3dcd272bb2d01b5c541eee0ad8995557837b3e85cd141b1433edfb619a62",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "drive_repaired": {
+   "path": "art/source/fangs_point_hd_2026_12_20/blue_rose_drive_repaired_hd.png",
+   "sha256": "d8b15dcd8fec1c8d0f41c02027fb3e9c5188fb715a0a461e89da6c49cf07c0fb",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  }
+ },
+ "kits": [
+  {
+   "id": "blue_rose_hd",
+   "atlas": "art/atlases/prototype/blue_rose_hd_atlas.webp",
+   "json": "art/atlases/prototype/blue_rose_hd.json",
+   "im": 63,
+   "density": 4,
+   "native_max": 8,
+   "notes": "Blue Rose modular parts (approved 2026-12-20). Pivot = ship origin (bow edge of the hull, near rim at the gate); drives' pivot is their own canvas top-left (mount offsets are in the room).",
+   "pieces": [
+    {
+     "id": "br_hull",
+     "source": "hull",
+     "rect": [
+      55,
+      119,
+      1452,
+      347
+     ],
+     "scale": 0.293296,
+     "keep": "canvas",
+     "pivot": [
+      0.0,
+      62.472
+     ],
+     "role": "vehicle",
+     "notes": "bare hull and planked deck, six mounts; registration master for every other part"
+    },
+    {
+     "id": "br_hull_damaged",
+     "source": "hull_damage",
+     "rect": [
+      55,
+      119,
+      1452,
+      347
+     ],
+     "scale": 0.293296,
+     "keep": "canvas",
+     "pivot": [
+      0.0,
+      62.472
+     ],
+     "role": "vehicle",
+     "notes": "after the water landing (Chapter Six): same rect and registration as br_hull"
+    },
+    {
+     "id": "br_cabin",
+     "source": "deckhouse",
+     "rect": [
+      94,
+      16,
+      995,
+      688
+     ],
+     "scale": 0.117318,
+     "keep": "canvas",
+     "pivot": [
+      -264.553,
+      92.975
+     ],
+     "role": "vehicle",
+     "notes": "deckhouse, near 3/4 view; fitted to the master by matching (scale .40)"
+    },
+    {
+     "id": "br_rail_far",
+     "source": "rails",
+     "rect": [
+      24,
+      37,
+      2126,
+      171
+     ],
+     "scale": 0.181844,
+     "keep": "canvas",
+     "pivot": [
+      -12.025,
+      52.207
+     ],
+     "role": "vehicle",
+     "notes": "far rail, behind deck actors"
+    },
+    {
+     "id": "br_rail_near_bow",
+     "source": "rails",
+     "rect": [
+      24,
+      240,
+      907,
+      215
+     ],
+     "scale": 0.181844,
+     "keep": "canvas",
+     "pivot": [
+      -7.708,
+      38.623
+     ],
+     "role": "vehicle",
+     "notes": "near rail, bow section; sheared to the hull rim (y falls 0.0375 px per px aft)",
+     "shear": -0.0375
+    },
+    {
+     "id": "br_rail_near_stern",
+     "source": "rails",
+     "rect": [
+      1135,
+      286,
+      1008,
+      168
+     ],
+     "scale": 0.181844,
+     "keep": "canvas",
+     "pivot": [
+      -209.736,
+      38.523
+     ],
+     "role": "vehicle",
+     "notes": "near rail, stern section without its first bay: the gate opening is 3.3 ft (author: fit a 3 ft gate by the near segments, never stretch actors)",
+     "shear": -0.0375
+    },
+    {
+     "id": "br_gate_closed",
+     "source": "rails",
+     "rect": [
+      752,
+      556,
+      238,
+      118
+     ],
+     "scale": 0.130989,
+     "keep": "canvas",
+     "pivot": [
+      -175.055,
+      18.386
+     ],
+     "role": "vehicle",
+     "notes": "near-rail gate, closed; sized by post height"
+    },
+    {
+     "id": "br_gate_open",
+     "source": "rails",
+     "rect": [
+      1206,
+      533,
+      118,
+      141
+     ],
+     "scale": 0.130989,
+     "keep": "canvas",
+     "pivot": [
+      -172.135,
+      21.399
+     ],
+     "role": "vehicle",
+     "notes": "near-rail gate swung open (hinge at the bow-side post)"
+    },
+    {
+     "id": "br_drive_off",
+     "source": "drive_states",
+     "rect": [
+      78,
+      90,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state off; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    },
+    {
+     "id": "br_drive_on",
+     "source": "drive_states",
+     "rect": [
+      826,
+      90,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state on; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    },
+    {
+     "id": "br_drive_burnt",
+     "source": "drive_damage",
+     "rect": [
+      79,
+      90,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state burnt; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    },
+    {
+     "id": "br_drive_open",
+     "source": "drive_damage",
+     "rect": [
+      826,
+      89,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state open; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    },
+    {
+     "id": "br_drive_rep_closed",
+     "source": "drive_repaired",
+     "rect": [
+      76,
+      90,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state rep_closed; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    },
+    {
+     "id": "br_drive_rep_open",
+     "source": "drive_repaired",
+     "rect": [
+      813,
+      90,
+      640,
+      367
+     ],
+     "scale": 0.092388,
+     "keep": "canvas",
+     "pivot": [
+      0,
+      0
+     ],
+     "role": "vehicle",
+     "notes": "drive, side view, state rep_open; same barrel registration in every state (front pipes and bands); pivot is the canvas top-left, each mount places it"
+    }
+   ]
+  }
+ ]
+}

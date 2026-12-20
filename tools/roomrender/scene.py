@@ -1551,6 +1551,8 @@ class Renderer:
         b = self.propBase(P)
         if b is None:
             return self.report(self.pdesc(P), 'on_top base %r missing or has no sprite (the game throws in propBase); not drawn' % P.top.of)
+        if isinstance(f.get('pivot'), list):    # numeric pivot [x, y] (logical px from the frame top-left) sits on the base (engine drawKitProp)
+            b = dict(x=b['x'] - f['pivot'][0] + f['w'] / 2, y=b['y'] - f['pivot'][1] + f['h'])
         if P.rot or (P.alpha is not None and P.alpha < 1):
             ctx.save()
             ctx.globalAlpha = P.alpha if P.alpha is not None else 1

@@ -7,7 +7,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft: the gunship slides in past the open edge. Change gunship_in (x, h, t) and the glare. The ship behind the clamp is a placeholder hull.",
+ "notes": "Draft: the gunship slides in past the open edge. Change gunship_in (x, h, t) and the glare. The ship behind the clamp is a placeholder hull. The controlled lead is hidden: Emera is aboard as a hostage (fp_emera_aboard). The fall itself is not built yet: it needs an open-sky set and a shared transform for the ship and everyone on it.",
  "actors": {
   "emera": {
    "ref": "hero"
@@ -118,6 +118,22 @@
         "to": 1,
         "duration": 0.8,
         "wait": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "lead",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "hide_lead",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "emera"
        }
       }
      }
