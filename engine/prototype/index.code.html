@@ -3491,7 +3491,7 @@ const HANIM={};for(const J of HIMPK){Object.assign(HENV.frames,J.frames||{});Obj
 const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_MARKET={};const HSET_TRADES={};const HSET_INTERIOR={};const HSET_CIVIC={};const HSET_DAMAGE={};const HVCF={};
 for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
-// Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, CANDIDATE art, level test_fangs_point only.
+// Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, approved 2026-12-20 (the ship hull is a placeholder), level test_fangs_point only.
 const HFPB={};{const im=AM.img('@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp','level');KITS_12.push({k:'fangs_point_blocking',im,a:AM.byImg.get(im)})}
 Object.assign(HENV.frames,HFPB.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
@@ -4097,7 +4097,7 @@ if(LFPT.rooms)LEVELS.fptest={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,
 const FP_UNITS={walk:['evan'],guardian:['evan','fp_checkpoint','from_skyport'],descent:['sophetia','fp_service_corridor','landing',['split']],wrench:['emera','fp_lower_dock','start',['split','door_open']],
   window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown']]};
 // One shared frame for both storeys: world x (room px) of each room's left edge; the lower dock is 0 (design/levels/fangs_point/INTEGRATION.md).
-const FP_WORLD={fp_skyport:-1247.2,fp_checkpoint:-677.6,fp_observation:-108,fp_service_corridor:-417,fp_lower_dock:0};
+const FP_WORLD={fp_skyport:-1157.2,fp_checkpoint:-587.6,fp_observation:-18,fp_service_corridor:-327,fp_lower_dock:0};
 function beginFP(u){const[h,r,sp,fl]=FP_UNITS[u];begin('fptest');for(const f of fl||[])S.flags['test_fp_'+f]=1;if(!r)return;setLead(h);const q=ROOMS[r].spawns[sp];Object.assign(p,{x:q.x,z:q.z,y:0,vx:0,vz:0,vy:0,on:true});S.cp={room:r,x:q.x,z:q.z};enter(r);snapCam()}
 if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
 if(LSET.rooms)LEVELS.settest={rooms:buildLevel(LSET),goal:LSET.player.start_room,start:LSET.player.start_room,spawn:LSET.player.start_spawn,goalText:LSET.goal,title:LSET.title,dis:LSET.player.disabled,party:LSET.player.party};
