@@ -14,6 +14,12 @@ On arrival
 
 ![Skyport concourse, On arrival](../thumbs/test_fangs_point/fp_skyport.webp)
 
+<details><summary>Whole room</summary>
+
+![Skyport concourse, whole room](../../previews/rooms/test_fangs_point__fp_skyport.webp)
+
+</details>
+
 <a id="test-fangs-point-fp-checkpoint"></a>
 
 ## Checkpoint
@@ -27,6 +33,12 @@ On arrival
 Later state
 
 ![Checkpoint, Later state](../thumbs/test_fangs_point/fp_checkpoint--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Checkpoint, whole room](../../previews/rooms/test_fangs_point__fp_checkpoint.webp)
+
+</details>
 
 <a id="test-fangs-point-fp-checkpoint-encounter-fp-guardian"></a>
 
@@ -66,6 +78,12 @@ Later state
 
 ![Service corridor, Later state](../thumbs/test_fangs_point/fp_service_corridor--later.webp)
 
+<details><summary>Whole room</summary>
+
+![Service corridor, whole room](../../previews/rooms/test_fangs_point__fp_service_corridor.webp)
+
+</details>
+
 <a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-doorknob"></a>
 
 ### Fang's Point: the doorknob (blocking)
@@ -93,6 +111,12 @@ On arrival
 Later state
 
 ![Lower dock, Later state](../thumbs/test_fangs_point/fp_lower_dock--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Lower dock, whole room](../../previews/rooms/test_fangs_point__fp_lower_dock.webp)
+
+</details>
 
 <a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-airship"></a>
 
@@ -139,6 +163,12 @@ Room `fp_observation` · changed 20 Dec 2026
 On arrival
 
 ![Observation corridor, On arrival](../thumbs/test_fangs_point/fp_observation.webp)
+
+<details><summary>Whole room</summary>
+
+![Observation corridor, whole room](../../previews/rooms/test_fangs_point__fp_observation.webp)
+
+</details>
 
 <a id="test-fangs-point-fp-observation-cinematic-cine-fp-window"></a>
 
