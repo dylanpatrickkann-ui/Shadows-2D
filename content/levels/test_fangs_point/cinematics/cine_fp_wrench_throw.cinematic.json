@@ -1,0 +1,705 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_wrench_throw",
+ "title": "Fang's Point: the wrench (blocking)",
+ "room": "fp_lower_dock",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Draft. Emera's throw uses the recovered sheet (candidate; outfit differs from her approved sheet). Sophetia and Evan are still stand-ins. Every time, position, framing and pose cue is data here (Studio > Director). Three sync points: ready (Emera on her mark), release (hand opens, wrench leaves) and contact (wrench_flight has arrived; every reaction hangs off it, so changing the flight's t and dur retimes contact by itself). emera_ready, emera_aim and emera_raise have the wrench drawn in her hand: wrench_in_hand hides the prop from emera_ready until wrench_flight.",
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan"
+  }
+ },
+ "poses": {
+  "emera_ready": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_ready"
+   ],
+   "shadow": true
+  },
+  "emera_aim": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_aim"
+   ],
+   "shadow": true
+  },
+  "emera_raise": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_raise"
+   ],
+   "shadow": true
+  },
+  "emera_release": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_release"
+   ],
+   "shadow": true
+  },
+  "emera_follow": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_follow"
+   ],
+   "shadow": true
+  },
+  "emera_recover": {
+   "atlas": "emera_throw",
+   "frames": [
+    "emera_throw__throw_recover"
+   ],
+   "shadow": true
+  },
+  "soph_grab": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__reach"
+   ],
+   "shadow": true,
+   "art_needed": "Sophetia closing her hand on Evan's wrist, 2026-12-19 palette (sophetia_wrist_grab_contact)"
+  },
+  "soph_step_1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__walk0",
+    "sophetia__walk1",
+    "sophetia__walk2",
+    "sophetia__walk3"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true,
+   "art_needed": "Sophetia walking while pulling Evan by the wrist, first step, 2026-12-19 palette (sophetia_drag_step0-3)"
+  },
+  "soph_step_2": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__walk4",
+    "sophetia__walk5",
+    "sophetia__walk6",
+    "sophetia__walk7"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true,
+   "art_needed": "the same, second step (sophetia_drag_step4-7)"
+  },
+  "soph_hit": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__hurt0",
+    "sophetia__hurt1"
+   ],
+   "fps": 8,
+   "once": true,
+   "shadow": true,
+   "art_needed": "Sophetia's hand knocked off Evan's wrist, 2026-12-19 palette (sophetia_grip_break0-1)"
+  },
+  "evan_held": {
+   "atlas": "evan",
+   "frames": [
+    "idle0"
+   ],
+   "shadow": true,
+   "art_needed": "Evan resisting with his wrist held forward (evan_wrist_held)"
+  },
+  "evan_step_1": {
+   "atlas": "evan",
+   "frames": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true,
+   "art_needed": "Evan dragged by the wrist, first step (evan_dragged0-3)"
+  },
+  "evan_step_2": {
+   "atlas": "evan",
+   "frames": [
+    "walk4",
+    "walk5",
+    "walk6",
+    "walk7"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true,
+   "art_needed": "the same, second step (evan_dragged4-7)"
+  },
+  "evan_free": {
+   "atlas": "evan_attacks",
+   "frames": [
+    "hurt0",
+    "hurt1"
+   ],
+   "fps": 6,
+   "once": true,
+   "shadow": true,
+   "art_needed": "Evan stumbling free as the grip breaks (evan_grip_break0-1)"
+  }
+ },
+ "markers": {
+  "throw_mark": {
+   "x": 194,
+   "y": 212,
+   "face": "right"
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_wide",
+      "at": 0,
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 270,
+        "y": 212,
+        "h": 26,
+        "zoom": 2,
+        "frame_y": 0.6,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_grip",
+      "at": {
+       "after": "ready"
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 352,
+        "y": 212,
+        "h": 20,
+        "zoom": 3,
+        "frame_y": 0.55
+       }
+      }
+     },
+     {
+      "id": "cam_emera",
+      "at": {
+       "after": "ready",
+       "offset": 2.25
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 200,
+        "y": 212,
+        "h": 20,
+        "zoom": 3,
+        "frame_y": 0.55
+       }
+      }
+     },
+     {
+      "id": "cam_flight",
+      "at": {
+       "after": "ready",
+       "offset": 2.95
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 270,
+        "y": 212,
+        "h": 26,
+        "zoom": 2,
+        "frame_y": 0.6
+       }
+      }
+     },
+     {
+      "id": "cam_contact",
+      "at": {
+       "after": "contact"
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 334,
+        "y": 212,
+        "h": 20,
+        "zoom": 3,
+        "frame_y": 0.55
+       }
+      }
+     },
+     {
+      "id": "shake_hit",
+      "at": {
+       "after": "contact",
+       "offset": 0.02
+      },
+      "dur": 0.2,
+      "step": {
+       "shake": {
+        "amp": 2,
+        "t": 0.2
+       }
+      }
+     },
+     {
+      "id": "cam_back",
+      "at": {
+       "after": "contact",
+       "offset": 1.5
+      },
+      "dur": 0.6,
+      "step": {
+       "restore_camera": {
+        "move": 0.6,
+        "wait": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "emera_to_mark",
+      "at": 0,
+      "dur": 0.6,
+      "step": {
+       "walk": {
+        "actor": "emera",
+        "to": "throw_mark",
+        "speed": 70,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "emera_ready",
+      "at": {
+       "after": "ready",
+       "offset": 2.25
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_ready"
+       }
+      }
+     },
+     {
+      "id": "emera_aim",
+      "at": {
+       "after": "ready",
+       "offset": 2.5
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_aim"
+       }
+      }
+     },
+     {
+      "id": "emera_raise",
+      "at": {
+       "after": "ready",
+       "offset": 2.7
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_raise"
+       }
+      }
+     },
+     {
+      "id": "emera_release",
+      "at": {
+       "after": "release"
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_release"
+       }
+      }
+     },
+     {
+      "id": "emera_follow",
+      "at": {
+       "after": "release",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_follow"
+       }
+      }
+     },
+     {
+      "id": "emera_recover",
+      "at": {
+       "after": "release",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_recover"
+       }
+      }
+     },
+     {
+      "id": "emera_settle",
+      "at": {
+       "after": "contact",
+       "offset": 1.45
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sync",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "ready",
+      "at": 0.6,
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "release",
+      "at": {
+       "after": "ready",
+       "offset": 3.0
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "contact",
+      "at": {
+       "after": "wrench_flight"
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "grab_contact",
+      "at": {
+       "after": "ready",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 346,
+        "y": 212,
+        "pose": "soph_grab",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "soph_drag_1",
+      "at": {
+       "after": "ready",
+       "offset": 0.95
+      },
+      "dur": 0.55,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 335,
+        "t": 0.55,
+        "pose": "soph_step_1",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "soph_drag_2",
+      "at": {
+       "after": "ready",
+       "offset": 1.6
+      },
+      "dur": 0.55,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 324,
+        "t": 0.55,
+        "pose": "soph_step_2",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "soph_hit",
+      "at": {
+       "after": "contact"
+      },
+      "dur": 0.3,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 330,
+        "t": 0.3,
+        "pose": "soph_hit",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "soph_recover",
+      "at": {
+       "after": "contact",
+       "offset": 1.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_held",
+      "at": {
+       "after": "ready",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_held"
+       }
+      }
+     },
+     {
+      "id": "evan_drag_1",
+      "at": {
+       "after": "ready",
+       "offset": 1.0
+      },
+      "dur": 0.55,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 357,
+        "t": 0.55,
+        "pose": "evan_step_1",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "evan_drag_2",
+      "at": {
+       "after": "ready",
+       "offset": 1.65
+      },
+      "dur": 0.55,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 346,
+        "t": 0.55,
+        "pose": "evan_step_2",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "evan_free",
+      "at": {
+       "after": "contact"
+      },
+      "dur": 0.4,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 360,
+        "t": 0.4,
+        "pose": "evan_free",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "evan_recover",
+      "at": {
+       "after": "contact",
+       "offset": 0.9
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "wrench",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "wrench_in_hand",
+      "at": {
+       "after": "ready",
+       "offset": 2.25
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "wrench",
+        "visible": false
+       }
+      }
+     },
+     {
+      "id": "wrench_flight",
+      "at": {
+       "after": "release"
+      },
+      "dur": 0.5,
+      "step": {
+       "prop_move": {
+        "id": "wrench",
+        "from": {
+         "x": 209,
+         "y": 214,
+         "h": 29
+        },
+        "x": 328,
+        "y": 214,
+        "h": 19,
+        "t": 0.5,
+        "arc": 9,
+        "spin": 2,
+        "wait": true
+       }
+      }
+     },
+     {
+      "id": "wrench_drop",
+      "at": {
+       "after": "contact"
+      },
+      "dur": 0.4,
+      "step": {
+       "prop_move": {
+        "id": "wrench",
+        "x": 312,
+        "y": 217,
+        "h": 0,
+        "t": 0.4,
+        "arc": 6,
+        "spin": -1,
+        "ease": "fall",
+        "wait": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "impact",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "sparks_hit",
+      "at": {
+       "after": "contact"
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "sparks": {
+          "x": 328,
+          "y": 215,
+          "h": 20,
+          "n": 5
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "release": {
+  "x": 194,
+  "y": 212,
+  "face": "right"
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_wrench_thrown"
+  }
+ ]
+}

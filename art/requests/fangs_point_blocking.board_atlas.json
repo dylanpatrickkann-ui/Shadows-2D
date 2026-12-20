@@ -1,0 +1,692 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "fangs_point_blocking",
+ "density": 4,
+ "library": "art/sheets/fangs_point_blocking",
+ "_notes": "41 pieces approved by the author on 2026-12-20, cut with the staged kits' rectangles and sizes. Exception: brs_b_worn is a PLACEHOLDER hull until the Blue Rose master arrives. When a staged kit is approved and gets its own slot, these duplicates are retired. Used by the draft level test_fangs_point only (checked by tests/regression/fangs_point.js).",
+ "sources": {
+  "steampunk_art_deco_industrial_props_sprite_sheet": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_industrial_props_sprite_sheet.png",
+   "sha256": "13cc7903f462e0aa12bcb1cbb018302bf7ae2ef8259096b3259d09b06d54b29b",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "steampunk_engineer_workshop_sprite_sheet": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/steampunk_engineer_workshop_sprite_sheet.png",
+   "sha256": "c06eb467640bcfa793e481410190a38b96d227460fdebe9de5a2aa2307fc20cc",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "steampunk_airship_dock_asset_sheet": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/steampunk_airship_dock_asset_sheet.png",
+   "sha256": "4add1cbb67330accfd8d83cb8e2d1773e4655eb44208357e3c8d753ac2f9cad3",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "art_deco_ruins_debris_tileset": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/art_deco_ruins_debris_tileset.png",
+   "sha256": "eafd5a2834264a1118547a140a924b75148ab26085d11cc8857254ef8dd4dca3",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "blue_rose_airship_intact_to_wrecked": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/blue_rose_airship_intact_to_wrecked.png",
+   "sha256": "5c7c7b4993c3ec9c753716ce62650330b073ad495eb6c1d2da2a324adf174ded",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "steampunk_airship_sprite_sheet_assets": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/steampunk_airship_sprite_sheet_assets.png",
+   "sha256": "02aa09c918dcffbeceddf7439b0b663de1aef4a2926deee05dadf9919e5111e6",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "chroma_key_collapse_vfx_sprite_sheet": {
+   "path": "art/source/fangs_point_recovered_2026_12_19/chroma_key_collapse_vfx_sprite_sheet.png",
+   "sha256": "ecb9c72e422bfa065920926f00bd7154af23f95327b06887ead17919beaea86e",
+   "matte": "magenta",
+   "despill_edge": 2
+  }
+ },
+ "kits": [
+  {
+   "id": "fangs_point_blocking",
+   "atlas": "art/atlases/prototype/fangs_point_blocking_atlas.webp",
+   "json": "art/atlases/prototype/fangs_point_blocking.json",
+   "im": 62,
+   "density": 4,
+   "native_max": 8,
+   "notes": "Author approved 2026-12-20 (brs_b_worn is a placeholder hull). Draft level test_fangs_point only; retire when the full staged kits are registered.",
+   "pieces": [
+    {
+     "id": "fp_cargo_trunk_large",
+     "source": "steampunk_art_deco_industrial_props_sprite_sheet",
+     "rect": [
+      19,
+      570,
+      427,
+      293
+     ],
+     "height": 48,
+     "role": "decor",
+     "keep": "main"
+    },
+    {
+     "id": "fp_cargo_trunk_small",
+     "source": "steampunk_art_deco_industrial_props_sprite_sheet",
+     "rect": [
+      528,
+      637,
+      212,
+      209
+     ],
+     "height": 34,
+     "role": "decor",
+     "keep": "main"
+    },
+    {
+     "id": "fp_checkpoint_console",
+     "source": "steampunk_art_deco_industrial_props_sprite_sheet",
+     "rect": [
+      1277,
+      550,
+      209,
+      304
+     ],
+     "height": 52,
+     "role": "decor",
+     "keep": "main"
+    },
+    {
+     "id": "fp_warning_beacon",
+     "source": "steampunk_art_deco_industrial_props_sprite_sheet",
+     "rect": [
+      1575,
+      570,
+      132,
+      275
+     ],
+     "height": 44,
+     "role": "decor",
+     "overlaps": "dock_beacon",
+     "notes": "same object as registered dock_beacon (density 1): possible upgrade, author decides; do not register both",
+     "keep": "main"
+    },
+    {
+     "id": "fp_service_door_intact",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      18,
+      7,
+      417,
+      382
+     ],
+     "height": 112,
+     "role": "door",
+     "pair": "fp_service_door",
+     "align": "bottom_center",
+     "keep": "main"
+    },
+    {
+     "id": "fp_service_door_knob_cut",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      462,
+      8,
+      417,
+      381
+     ],
+     "height": 112,
+     "role": "door",
+     "pair": "fp_service_door",
+     "align": "bottom_center",
+     "keep": "main"
+    },
+    {
+     "id": "fp_service_door_open",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      905,
+      7,
+      417,
+      406
+     ],
+     "height": 119.6,
+     "role": "door",
+     "pair": "fp_service_door",
+     "align": "bottom_center",
+     "keep": "main"
+    },
+    {
+     "id": "fp_toolbox_closed",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      28,
+      714,
+      258,
+      162
+     ],
+     "height": 22,
+     "role": "decor",
+     "keep": "main"
+    },
+    {
+     "id": "fp_doorknob_severed",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      1544,
+      462,
+      153,
+      123
+     ],
+     "height": 5,
+     "role": "decor",
+     "notes": "the doorknob beat (unit 1.18)",
+     "keep": "main"
+    },
+    {
+     "id": "fp_gangplank_extended",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      95,
+      14,
+      1120,
+      272
+     ],
+     "height": 64,
+     "role": "decor",
+     "pair": "fp_gangplank",
+     "keep": "main"
+    },
+    {
+     "id": "fp_mooring_clamp_closed",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      40,
+      321,
+      435,
+      176
+     ],
+     "height": 32,
+     "role": "decor",
+     "overlaps": "dock_mooring_clamp",
+     "notes": "same object as registered dock_mooring_clamp (density 1): possible upgrade, author decides; do not register both",
+     "keep": "main"
+    },
+    {
+     "id": "fp_dock_lever",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      1005,
+      278,
+      152,
+      219
+     ],
+     "height": 34,
+     "role": "decor",
+     "keep": "main"
+    },
+    {
+     "id": "fp_crate_wood",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      41,
+      554,
+      206,
+      149
+     ],
+     "height": 32,
+     "role": "decor",
+     "overlaps": "crate_wood_small",
+     "notes": "same object as registered crate_wood_small (density 1): possible upgrade, author decides; do not register both",
+     "keep": "main"
+    },
+    {
+     "id": "fp_crate_strapped",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      293,
+      534,
+      274,
+      170
+     ],
+     "height": 36,
+     "role": "decor",
+     "overlaps": "crate_metal_stack",
+     "notes": "same object as registered crate_metal_stack (density 1): possible upgrade, author decides; do not register both",
+     "keep": "main"
+    },
+    {
+     "id": "fp_cargo_tarped",
+     "source": "steampunk_airship_dock_asset_sheet",
+     "rect": [
+      922,
+      517,
+      350,
+      187
+     ],
+     "height": 56,
+     "role": "decor",
+     "overlaps": "cargo_tarp",
+     "notes": "same object as registered cargo_tarp (density 1): possible upgrade, author decides; do not register both"
+    },
+    {
+     "id": "fp_ceiling_panel_intact",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      25,
+      37,
+      380,
+      156
+     ],
+     "height": 65.52,
+     "role": "debris"
+    },
+    {
+     "id": "fp_ceiling_panel_cracked",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      417,
+      30,
+      320,
+      163
+     ],
+     "height": 68.46,
+     "role": "debris"
+    },
+    {
+     "id": "fp_ceiling_panel_broken",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      754,
+      18,
+      306,
+      213
+     ],
+     "height": 89.46,
+     "role": "debris"
+    },
+    {
+     "id": "fp_cables_hanging_a",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      1378,
+      18,
+      106,
+      195
+     ],
+     "height": 81.9,
+     "role": "debris"
+    },
+    {
+     "id": "fp_cables_hanging_c",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      1623,
+      18,
+      130,
+      176
+     ],
+     "height": 73.92,
+     "role": "debris"
+    },
+    {
+     "id": "fp_beam_snapped",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      703,
+      237,
+      229,
+      135
+     ],
+     "height": 56.7,
+     "role": "debris",
+     "keep": "main"
+    },
+    {
+     "id": "fp_rubble_barrier",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      21,
+      489,
+      947,
+      185
+     ],
+     "height": 77.7,
+     "role": "debris"
+    },
+    {
+     "id": "fp_rubble_medium",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      989,
+      537,
+      282,
+      134
+     ],
+     "height": 56.28,
+     "role": "debris"
+    },
+    {
+     "id": "fp_rubble_small",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      1293,
+      579,
+      222,
+      90
+     ],
+     "height": 37.8,
+     "role": "debris"
+    },
+    {
+     "id": "fp_rubble_low",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      1537,
+      595,
+      212,
+      72
+     ],
+     "height": 30.24,
+     "role": "debris"
+    },
+    {
+     "id": "fp_floor_edge_gap_wide",
+     "source": "art_deco_ruins_debris_tileset",
+     "rect": [
+      1146,
+      710,
+      424,
+      154
+     ],
+     "height": 64.68,
+     "role": "debris"
+    },
+    {
+     "id": "brs_b_worn",
+     "source": "blue_rose_airship_intact_to_wrecked",
+     "rect": [
+      122,
+      11,
+      1536,
+      410
+     ],
+     "width": 400,
+     "role": "vehicle",
+     "pair": "brs_b",
+     "keep": "main"
+    },
+    {
+     "id": "hgs_side",
+     "source": "steampunk_airship_sprite_sheet_assets",
+     "rect": [
+      31,
+      8,
+      2071,
+      465
+     ],
+     "width": 1130,
+     "role": "vehicle",
+     "matte_opts": {
+      "keep_violet": 18
+     },
+     "keep": "main"
+    },
+    {
+     "id": "fpfx_dust_plume_0",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      20,
+      4,
+      327,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_dust_plume_1",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      347,
+      4,
+      337,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_dust_plume_2",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      684,
+      4,
+      381,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_dust_plume_3",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1065,
+      4,
+      375,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_dust_plume_4",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1440,
+      4,
+      377,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_dust_plume_5",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1817,
+      4,
+      333,
+      236
+     ],
+     "height": 106.2,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_dust_plume"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_0",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      18,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_1",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      365,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_2",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      712,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_3",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1059,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_4",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1406,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fpfx_debris_burst_5",
+     "source": "chroma_key_collapse_vfx_sprite_sheet",
+     "rect": [
+      1753,
+      272,
+      347,
+      208
+     ],
+     "height": 93.6,
+     "role": "fx",
+     "keep": "canvas",
+     "tags": [
+      "fx",
+      "fpfx_debris_burst"
+     ],
+     "matte_opts": {
+      "despill_edge": 400
+     }
+    },
+    {
+     "id": "fp_workbench_clear",
+     "source": "steampunk_engineer_workshop_sprite_sheet",
+     "rect": [
+      622,
+      483,
+      480,
+      220
+     ],
+     "height": 40,
+     "role": "decor",
+     "keep": "main"
+    }
+   ]
+  }
+ ]
+}

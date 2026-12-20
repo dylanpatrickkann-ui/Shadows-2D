@@ -1,0 +1,281 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "sophetia_fangs_point",
+ "density": 4,
+ "library": "art/sheets/sophetia_fangs_point",
+ "_notes": "Selective import from donor PR #25 (d8b3f8dcf): only the frames the Fang's Point wrench beat blocks with. Rects, matte and scales are the donor's. BLOCKING ONLY: these boards predate the 2026-12-19 palette (design/characters/sophetia_visual_reference.md).",
+ "sources": {
+  "actor_idle_walk": {
+   "path": "art/source/sophetia_illustrated_2026_12_10/actor_idle_walk.png",
+   "sha256": "03428acb391e73efed47ef01853dfd16cd2b89e6c962fc77b183bb8ffa6f4f2a",
+   "matte": "alpha",
+   "grid": [
+    4,
+    3
+   ]
+  },
+  "actor_interactions": {
+   "path": "art/source/sophetia_illustrated_2026_12_10/actor_interactions.png",
+   "sha256": "288a25b49fb3b962280380411f480af2949d37062e64299c260b141df59469ca",
+   "matte": "alpha",
+   "grid": [
+    3,
+    2
+   ]
+  },
+  "actor_hurt_ko": {
+   "path": "art/source/sophetia_illustrated_2026_12_10/actor_hurt_ko.png",
+   "sha256": "28a8235a7fa90dba15727c37747794d692030a621e0fe73a5b25335abae075f9",
+   "matte": "alpha",
+   "grid": [
+    3,
+    2
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "sophetia_cast",
+   "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp",
+   "meta_id": "sophetia_cast",
+   "cell": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    108
+   ],
+   "density": 4,
+   "cols": 5,
+   "lazy_levels": [],
+   "notes": "Sophetia NPC / cinematic blocking frames (Fang's Point). Not a hero sheet.",
+   "characters": {
+    "sophetia": {
+     "height": 65,
+     "anchor": "base_feet",
+     "role": "npc",
+     "reference": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "reach",
+      "hurt0",
+      "hurt1"
+     ],
+     "source_heights": {
+      "actor_hurt_ko": 63.8,
+      "actor_interactions": 63.45
+     },
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "actor_idle_walk",
+       "rect": [
+        0,
+        0,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "actor_idle_walk",
+       "rect": [
+        362,
+        0,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle2",
+       "source": "actor_idle_walk",
+       "rect": [
+        724,
+        0,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle3",
+       "source": "actor_idle_walk",
+       "rect": [
+        1086,
+        0,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "actor_idle_walk",
+       "rect": [
+        0,
+        362,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk1",
+       "source": "actor_idle_walk",
+       "rect": [
+        362,
+        362,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk2",
+       "source": "actor_idle_walk",
+       "rect": [
+        724,
+        362,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk3",
+       "source": "actor_idle_walk",
+       "rect": [
+        1086,
+        362,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk4",
+       "source": "actor_idle_walk",
+       "rect": [
+        0,
+        724,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk5",
+       "source": "actor_idle_walk",
+       "rect": [
+        362,
+        724,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk6",
+       "source": "actor_idle_walk",
+       "rect": [
+        724,
+        724,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk7",
+       "source": "actor_idle_walk",
+       "rect": [
+        1086,
+        724,
+        362,
+        362
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach",
+       "source": "actor_interactions",
+       "rect": [
+        512,
+        0,
+        512,
+        512
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt0",
+       "source": "actor_hurt_ko",
+       "rect": [
+        0,
+        0,
+        512,
+        512
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt1",
+       "source": "actor_hurt_ko",
+       "rect": [
+        512,
+        0,
+        512,
+        512
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle1",
+       "idle2",
+       "idle3",
+       "idle3",
+       "idle2",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7"
+      ],
+      "reach": [
+       "reach"
+      ],
+      "hurt": [
+       "hurt0",
+       "hurt1"
+      ]
+     },
+     "fps": {
+      "idle": 5,
+      "walk": 8,
+      "reach": 1,
+      "hurt": 8
+     },
+     "hold_last": [
+      "hurt"
+     ],
+     "status": "blocking only: superseded by the 2026-12-19 palette",
+     "notes": "reach is an open-hand reach, not a wrist grab."
+    }
+   }
+  }
+ ]
+}

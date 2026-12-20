@@ -1,0 +1,436 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_doorknob",
+ "title": "Fang's Point: the doorknob (blocking)",
+ "room": "fp_service_corridor",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Draft. One sync point, cut: the flash, the knob and Evan's recoil hang off it. Stand-in poses say which art they wait for.",
+ "actors": {
+  "sophetia": {
+   "ref": "hero"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_descent"
+  }
+ },
+ "poses": {
+  "evan_grab": {
+   "atlas": "evan",
+   "frames": [
+    "cast1"
+   ],
+   "shadow": true,
+   "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"
+  },
+  "evan_recoil": {
+   "atlas": "evan_attacks",
+   "frames": [
+    "hurt0",
+    "hurt1"
+   ],
+   "fps": 6,
+   "once": true,
+   "shadow": true,
+   "art_needed": "Evan snatching his hand back (evan_knob_recoil)"
+  },
+  "soph_point": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__reach"
+   ],
+   "shadow": true,
+   "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_door",
+      "at": 0,
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 369.0,
+        "y": 214.0,
+        "h": 39.0,
+        "zoom": 2.6,
+        "frame_y": 0.6,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_knob",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 384.0,
+        "y": 214.0,
+        "h": 33.0,
+        "zoom": 3.2,
+        "frame_y": 0.6
+       }
+      }
+     },
+     {
+      "id": "shake_cut",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0.18,
+      "step": {
+       "shake": {
+        "amp": 2,
+        "t": 0.18
+       }
+      }
+     },
+     {
+      "id": "cam_open",
+      "at": {
+       "after": "cut",
+       "offset": 1.0
+      },
+      "dur": 0.4,
+      "step": {
+       "shot": {
+        "x": 369.0,
+        "y": 214.0,
+        "h": 39.0,
+        "zoom": 2.6,
+        "frame_y": 0.6,
+        "move": 0.4
+       }
+      }
+     },
+     {
+      "id": "cam_hold",
+      "at": {
+       "after": "cut",
+       "offset": 2.6
+      },
+      "dur": 0.5,
+      "step": {
+       "hold": 0.5
+      }
+     }
+    ]
+   },
+   {
+    "id": "hero",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "soph_mark",
+      "at": 0,
+      "dur": 0.7,
+      "step": {
+       "walk": {
+        "actor": "sophetia",
+        "x": 324.0,
+        "y": 209.5,
+        "speed": 90,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "soph_aim",
+      "at": 0.95,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "soph_point"
+       }
+      }
+     },
+     {
+      "id": "soph_rest",
+      "at": {
+       "after": "cut",
+       "offset": 0.9
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_step",
+      "at": 0.2,
+      "dur": 0.5,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 379.5,
+        "y": 199.0,
+        "t": 0.5
+       }
+      }
+     },
+     {
+      "id": "evan_hand",
+      "at": 0.75,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_grab"
+       }
+      }
+     },
+     {
+      "id": "evan_jump",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0.25,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 364.5,
+        "t": 0.25,
+        "pose": "evan_recoil",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "evan_rest",
+      "at": {
+       "after": "cut",
+       "offset": 0.7
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "knob_gone",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "service_door",
+        "anim": "knob_cut"
+       }
+      }
+     },
+     {
+      "id": "knob_show",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "knob",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "knob_fall",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0.4,
+      "step": {
+       "prop_move": {
+        "id": "knob",
+        "from": {
+         "x": 399.0,
+         "y": 199.0,
+         "h": 27.0
+        },
+        "x": 393.0,
+        "y": 208.0,
+        "h": 0.0,
+        "t": 0.4,
+        "arc": 4,
+        "spin": 1,
+        "ease": "fall"
+       }
+      }
+     },
+     {
+      "id": "door_open",
+      "at": {
+       "after": "cut",
+       "offset": 1.9
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "service_door",
+        "anim": "open"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "flash_on",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "knob_flash",
+        "on": true
+       }
+      }
+     },
+     {
+      "id": "flash_off",
+      "at": {
+       "after": "cut",
+       "offset": 0.14
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "knob_flash",
+        "on": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "fx",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "cut",
+      "at": 1.35,
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "sparks_cut",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "sparks": {
+          "x": 399.0,
+          "y": 199.0,
+          "h": 27.0,
+          "n": 9,
+          "color": "#fff2c0"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "line_cut",
+      "at": {
+       "after": "cut",
+       "offset": 0.7
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "bark": {
+          "speaker": "sophetia",
+          "text": "Don't do that again."
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_door_open"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.6
+     }
+    },
+    {
+     "wait": 0.65
+    },
+    {
+     "lead": "emera"
+    },
+    {
+     "go": {
+      "room": "fp_lower_dock",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.2
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

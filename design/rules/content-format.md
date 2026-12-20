@@ -20,7 +20,7 @@ zoom gives uneven pixel widths; the validator warns). F9 in game toggles the cam
 
 ## Authored scene placement
 
-- `painted` embeds an image with its authored `top` and `height`. The background uses the source aspect ratio.
+- `painted` embeds an image with its authored `top` and `height`. Optional `x` offsets the plate (negative crops its left side). The background uses the source aspect ratio.
   `painted.lighting: true` applies the room lighting pass over the plate and actors. Omit it for plates with baked
   lighting that need actor-only light correction. `floor.walk_padding` sets a symmetric movement inset in JSON px.
 - `interactions` places close-range `door`, `stairs` and `note` hotspots. Each has an `id` and `pos`. A transition
@@ -178,7 +178,7 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
 `script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
-`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `phone`, `prop_anim`, `sparks`, `lighting`,
+`transfer_marks`, `cinematic`, `closeup`, `hero_place`, `lead`, `phone`, `prop_anim`, `sparks`, `lighting`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
 `end_paired_action`, `event`, `cancel_event`, `quest`
 
@@ -214,6 +214,8 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 - `closeup` (2026-12-05): `{"sprite": kit frame, "hold": "dialogue"?}` shows readable inspection art (e.g.
   `ark_study_flyer_closeup`) centred over the scene while the dialogue node that set it shows (or the whole conversation
   with `"hold": "dialogue"`). Never blocks input.
+- `lead` (2026-12-20): `"<character id>"` hands control to another lead at a story cut (under a fade, usually followed by a script
+  `go`). The party becomes that character, so switching back is not offered; hp, level and gear stay with each character.
 - `hero_place` (2026-12-05): `{"x", "y", "face", "pose"}` places the hero instantly inside a conversation (scripts wait for
   dialogue to close, so they can't stage a node); `"pose"` sets a scene pose or `null` clears it. Used by the vitals station.
 - `anim` on the hero inside a dialogue node keeps a script's held pose; hero scene poses resolve from `<hero>_scene`, then

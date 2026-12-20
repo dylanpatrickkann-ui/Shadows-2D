@@ -77,6 +77,12 @@
         "path": "art/source/2026-11-28_emera_base_v1.png",
         "sha256": "4b58f41c2579c487f20c580c5b8e2399a199892d8477028e8f6cd71686787515"
       }
+    },
+    "sophetia": {
+      "path": "art/source/2026-12-19_sophetia_hd_design_master_v1.png",
+      "sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
+      "approved": "2026-12-19",
+      "note": "Design master, not an animation frame. Palette and invariants: design/characters/sophetia_visual_reference.md. Supersedes older Sophetia designs."
     }
   },
   "records": [
@@ -4661,6 +4667,76 @@
       "approval": "package approval: approved (author, 2026-12-14)",
       "review_notes": "Imported by tools/art_ingest.py. Status 'library' = runtime art available, not placed in a level; integration into levels is a separate step.",
       "visual_debt": []
+    },
+    {
+      "id": "sophetia_fangs_point_blocking",
+      "character_id": "sophetia",
+      "outfit": "scholar robes (December 10-11 boards)",
+      "package": "Fang's Point blocking: idle 4, walk 8, reach, hurt 2 (15 of the donor's 126 frames)",
+      "status": "library",
+      "canonical_reference": {
+        "path": "art/source/2026-12-19_sophetia_hd_design_master_v1.png",
+        "sha256": "7b22f6a026d91be5ba91f2b5d700efef9c2dbcdd77b2517c73a2cbd63c59b9bb",
+        "doc": "design/characters/sophetia_visual_reference.md"
+      },
+      "candidate_sources": [
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_idle_walk.png",
+          "sha256": "03428acb391e73efed47ef01853dfd16cd2b89e6c962fc77b183bb8ffa6f4f2a",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_hurt_ko.png",
+          "sha256": "28a8235a7fa90dba15727c37747794d692030a621e0fe73a5b25335abae075f9",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/sophetia_illustrated_2026_12_10/actor_interactions.png",
+          "sha256": "288a25b49fb3b962280380411f480af2949d37062e64299c260b141df59469ca",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#sophetia_cast",
+        "manifest": "art/requests/sophetia_fangs_point.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 4,
+      "review_notes": "Imported from PR #25 at d8b3f8dc for blocking in test_fangs_point only. Pixel-identical to the donor atlas cells.",
+      "visual_debt": [
+        "Off palette against the 2026-12-19 guide: the cloak reads crimson-plum instead of slate-charcoal. Do not ship.",
+        "No wrist-grab, drag or grip-break pose exists; reach is an open hand."
+      ]
+    },
+    {
+      "id": "emera_wrench_throw_candidate",
+      "character_id": "emera",
+      "outfit": "red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit)",
+      "package": "wrench throw: ready, aim, raise, release, follow, recover",
+      "status": "candidate",
+      "candidate_source": {
+        "path": "art/source/fangs_point_recovered_2026_12_19/emeras_wrench_throw_sprite_sheet.png",
+        "sha256": "bf4e2a223058ac521b55e7b29985c9f7bdf97c14f85c3f2b7a672be3fef66075",
+        "source_dimensions": [
+          1536,
+          1024
+        ]
+      },
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#emera_throw_cast",
+        "manifest": "art/requests/emera_wrench_throw.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 62,
+      "atlas_density": 6,
+      "review_notes": "Author asked for it in the draft Director scene (2026-12-19). No approval of the sheet itself is recorded. Author decision 2026-12-20: the teal jacket and backpack are canonical and the six poses will be redrawn; this sheet is a temporary stand-in.",
+      "visual_debt": [
+        "Outfit, hair and goggles differ from emera_illustrated_haven_v1: she changes clothes when the throw starts and when it ends.",
+        "The drawn wrench is plain steel; the registered emera_wrench has a wrapped brown handle."
+      ]
     }
   ],
   "scene_animation_debt": [

@@ -1,0 +1,272 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_split",
+ "title": "Fang's Point: the ceiling comes down (blocking)",
+ "room": "fp_checkpoint",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Draft, environment only: unit 1.17 without its actors (Xeras, the shadow tide, the ring beam and the floor cut have no approved poses or effects). Retime panel_fall; the impact hangs off it.",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  }
+ },
+ "poses": {},
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_ceiling",
+      "at": 0,
+      "dur": 0.6,
+      "step": {
+       "shot": {
+        "x": 375.0,
+        "y": 214.0,
+        "h": 96.0,
+        "zoom": 2,
+        "frame_y": 0.6,
+        "move": 0.6
+       }
+      }
+     },
+     {
+      "id": "shake_warn",
+      "at": 0.7,
+      "dur": 0.5,
+      "step": {
+       "shake": {
+        "amp": 1.5,
+        "t": 0.5
+       }
+      }
+     },
+     {
+      "id": "shake_hit",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0.5,
+      "step": {
+       "shake": {
+        "amp": 6,
+        "t": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_rubble",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0.35
+      },
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 375.0,
+        "y": 214.0,
+        "h": 45.0,
+        "zoom": 2,
+        "frame_y": 0.6,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_hold",
+      "at": {
+       "after": "cam_rubble",
+       "offset": 0
+      },
+      "dur": 1.1,
+      "step": {
+       "hold": 1.1
+      }
+     }
+    ]
+   },
+   {
+    "id": "hero",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_back",
+      "at": 0.2,
+      "dur": 0.8,
+      "step": {
+       "walk": {
+        "actor": "evan",
+        "x": 285.0,
+        "y": 220.0,
+        "speed": 110,
+        "face": "right"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "panel_crack",
+      "at": 0.7,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_panel",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "panel_fall",
+      "at": 1.3,
+      "dur": 0.42,
+      "step": {
+       "prop_move": {
+        "id": "split_panel",
+        "x": 402.0,
+        "y": 214.0,
+        "h": 0.0,
+        "t": 0.42,
+        "ease": "fall",
+        "hide": true,
+        "wait": true
+       }
+      }
+     },
+     {
+      "id": "rubble_in",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_rubble",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "cables_in",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_cables",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "dust_in",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_dust",
+        "visible": true,
+        "anim": "rise"
+       }
+      }
+     },
+     {
+      "id": "debris_in",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_debris",
+        "visible": true,
+        "anim": "burst"
+       }
+      }
+     },
+     {
+      "id": "debris_out",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0.6
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_debris",
+        "visible": false
+       }
+      }
+     },
+     {
+      "id": "dust_out",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0.78
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_dust",
+        "visible": false
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_split"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.6
+     }
+    },
+    {
+     "wait": 0.65
+    },
+    {
+     "lead": "sophetia"
+    },
+    {
+     "go": {
+      "room": "fp_service_corridor",
+      "spawn": "landing"
+     }
+    },
+    {
+     "wait": 0.2
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

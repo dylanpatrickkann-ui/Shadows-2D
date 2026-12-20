@@ -1,0 +1,133 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_airship",
+ "title": "Fang's Point: the military airship (blocking)",
+ "room": "fp_lower_dock",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Draft: the gunship slides in past the open edge. Change gunship_in (x, h, t) and the glare. The ship behind the clamp is a placeholder hull.",
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  }
+ },
+ "poses": {},
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_berth",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 530,
+        "y": 212,
+        "h": 62,
+        "zoom": 2,
+        "frame_y": 0.6
+       }
+      }
+     },
+     {
+      "id": "shake_engines",
+      "at": 1.2,
+      "dur": 2.4,
+      "step": {
+       "shake": {
+        "amp": 1.5,
+        "t": 2.4
+       }
+      }
+     },
+     {
+      "id": "cam_hold",
+      "at": 4.0,
+      "dur": 1.4,
+      "step": {
+       "hold": 1.4
+      }
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "gunship_show",
+      "at": 0.4,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "gunship",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "gunship_in",
+      "at": 0.4,
+      "dur": 3.6,
+      "step": {
+       "prop_move": {
+        "id": "gunship",
+        "x": 588,
+        "y": 186,
+        "h": 58,
+        "t": 3.6,
+        "ease": "out",
+        "wait": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "glare_on",
+      "at": 2.4,
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "gunship_glare",
+        "on": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "fade",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "to_black",
+      "at": 5.4,
+      "dur": 0.8,
+      "step": {
+       "fade": {
+        "to": 1,
+        "duration": 0.8,
+        "wait": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "end_level": true
+  }
+ ]
+}

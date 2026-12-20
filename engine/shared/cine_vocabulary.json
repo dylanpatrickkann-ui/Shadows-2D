@@ -1218,6 +1218,7 @@
   "prop_move": {
    "category": "environment",
    "runner": [
+    "cinematic",
     "script"
    ],
    "blocking": "tween",
@@ -1225,9 +1226,42 @@
     "id": {
      "type": "id",
      "req": true
+    },
+    "from": {
+     "type": "point"
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "spin": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "fade_from": {
+     "type": "number"
+    },
+    "hide": {
+     "type": "bool"
+    },
+    "wait": {
+     "type": "bool"
     }
    },
-   "doc": "Script: move a prop."
+   "doc": "Move a prop (from {x, y, h}, default where it is) to x, y, h (JSON px) in t seconds with arc, spin (turns) and ease. In a cinematic the prop returns to its place at the end."
   },
   "hide_hero": {
    "category": "actor",
@@ -1421,6 +1455,10 @@
   },
   "closeup": {
    "persistent": false
+  },
+  "lead": {
+   "persistent": true,
+   "doc": "Story cut to another lead: {lead: character id}. The party becomes that character; hp and levels are kept per character."
   },
   "hero_place": {
    "persistent": false
@@ -1616,6 +1654,7 @@
    ],
    "steps": [
     "prop",
+    "prop_move",
     "prop_frame",
     "attach",
     "detach"

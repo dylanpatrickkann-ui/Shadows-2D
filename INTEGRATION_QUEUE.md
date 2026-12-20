@@ -9,6 +9,12 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Fang's Point level blocking, wrench beat and airship drop (2026-12-20)
+
+- Status: in_progress (46 recovered originals filed 2026-12-19; units 1.16-1.21 blocked as five connected rooms in the draft test level on 2026-12-20; plates and 41 pieces approved 2026-12-20; the rest of the 12 staged kits is not).
+- Record: `design/levels/fangs_point/INTEGRATION.md` (edit points, inventory, exact missing poses).
+- Done when: the author has approved the sheets and answered the decisions in the record, and the replacement sheets (Emera's teal throw, Sophetia, Evan, the Blue Rose master) are integrated.
+
 ### Imperial Settlement Kit v1, Veraken art, pilot civilians (2026-12-19)
 
 - Status: in_progress (integrated; author review pending).

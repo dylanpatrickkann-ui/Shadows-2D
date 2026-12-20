@@ -180,6 +180,7 @@ Studio preview and the validator read identical data. Legacy cinematics are pass
   `restore_camera` (cut or `move` back to the gameplay camera), plus the existing `shot`. Logical coordinates and room
   camera bounds are kept (`cineCamApply`); camera steps never move actors.
 - Environment: `light` (switch a room source), `ambient`, `fog` (opacity multiplier), `prop` (`visible`, `anim`),
+  `prop_move` (`from` {x, y, h}, `x`, `y`, `h`, `t`, `arc`, `spin`, `ease`, `wait`: a thrown or carried prop; back in its place at the end),
   `perception` and `intrusion` (scope `cinematic`), `fade`, `transition` (a directed cut to a room and/or the next
   cinematic: fade through a colour, cross-dissolve or cut; "Transitions between shots").
 - Dialogue: `{"dialogue": {"node", "tree", "until"}}` starts the conversation (or its entry rules when `node` is omitted)
