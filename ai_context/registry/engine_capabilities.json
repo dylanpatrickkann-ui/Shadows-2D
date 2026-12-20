@@ -4,7 +4,7 @@
  "logical_canvas": [960, 544],
  "render_scale_rule": "design/rules/render-scale.md",
  "conditions": ["all", "any", "flag", "has_item", "in_party", "inventory_empty", "marks_gte", "marks_lt", "not", "not_flag", "not_item", "objective", "quest", "sanity_lte"],
- "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "lighting", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks"],
+ "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "lead", "lighting", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks"],
  "script_steps": ["__ev_done", "ambience", "branch", "camera_reveal", "coast_stop", "face", "go", "hide_below", "hide_hero", "marker", "move_to", "music", "parallel", "play", "pose", "prop_move", "say", "sequence", "sfx", "volume", "wait", "wait_until", "walk_to"],
  "content_types": {
   "ability": {"type": "ability", "required": ["id", "name", "owner", "tier", "cost"]},
@@ -94,6 +94,7 @@
   "prologue_party": "party",
   "test_camera_bedroom": "camtest",
   "test_enemy_ai": "aitest",
+  "test_fangs_point": "fptest",
   "test_imperial": "imptest",
   "test_level5_systems": "l5test",
   "test_lighting": "littest",
@@ -103,6 +104,7 @@
  },
  "lazy_casts": {
   "arkham_tim": "art/atlases/prototype/arkham_tim_atlas.webp",
+  "emera_throw_cast": "art/atlases/prototype/emera_throw_cast_atlas.webp",
   "guardian_hd": "art/atlases/prototype/guardian_hd.png",
   "haven_constructs": "art/atlases/prototype/haven_constructs_atlas.webp",
   "haven_mech_soldier_cast": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp",
@@ -118,6 +120,7 @@
   "prologue_guests_walkway": "art/atlases/prototype/prologue_guests_walkway_atlas.webp",
   "skyrail_cast": "art/atlases/prototype/skyrail_cast_atlas.webp",
   "skyrail_pairs": "art/atlases/prototype/skyrail_pairs_atlas.webp",
+  "sophetia_cast": "art/atlases/prototype/sophetia_cast_atlas.webp",
   "steamworks_cast": "art/atlases/prototype/steamworks_cast_atlas.webp",
   "steamworks_pairs": "art/atlases/prototype/steamworks_pairs_atlas.webp",
   "study_group_cast": "art/atlases/prototype/study_group_cast_atlas.webp",
@@ -134,7 +137,8 @@
   {"key": "alex_hospital_illustrated", "meta": "alex_hospital_illustrated", "src": "art/atlases/prototype/alex_hospital_atlas.png", "replaces": null},
   {"key": "alex_study_illustrated", "meta": "alex_study_illustrated", "src": "art/atlases/prototype/alex_study_atlas.png", "replaces": null},
   {"key": "xeras_illustrated", "meta": "xeras_illustrated", "src": "art/atlases/prototype/xeras_illustrated_atlas.png", "replaces": null},
-  {"key": "sadem_illustrated", "meta": "sadem_illustrated", "src": "art/atlases/prototype/sadem_illustrated_atlas.png", "replaces": null}
+  {"key": "sadem_illustrated", "meta": "sadem_illustrated", "src": "art/atlases/prototype/sadem_illustrated_atlas.png", "replaces": null},
+  {"key": "emera_illustrated", "meta": "emera_illustrated", "src": "art/sheets/haven_illustrated/emera/atlas.png", "replaces": null}
  ],
  "master_injection": {
   "PROLOGUE": "content/levels/prologue_party/prologue_party.level.json",
@@ -157,6 +161,7 @@
   "LIMP": "content/levels/test_imperial/test_imperial.level.json",
   "LSET": "content/levels/test_settlement/test_settlement.level.json",
   "LLIT": "content/levels/test_lighting/test_lighting.level.json",
+  "LFPT": "content/levels/test_fangs_point/test_fangs_point.level.json",
   "AMBP": "engine/shared/ambient_presets.json",
   "L5": "content/levels/level5_the_study/level5_the_study.level.json",
   "L5DLG": "content/levels/level5_the_study/dialogue",
@@ -235,6 +240,7 @@
   "HSET_CIVIC": "art/atlases/prototype/imp_set_civic_kit.json",
   "HSET_DAMAGE": "art/atlases/prototype/imp_set_damage_kit.json",
   "HVCF": "art/atlases/prototype/veraken_chain_fx.json",
+  "HFPB": "art/atlases/prototype/fangs_point_blocking.json",
   "HFOG": "art/atlases/prototype/fog_atlas.json",
   "PROPMAP": "content/props.json",
   "CHARS": "content/characters",

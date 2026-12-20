@@ -1,0 +1,155 @@
+# Test: Fang's Point, level blocking
+
+`test_fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/test_fangs_point.md)
+
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50648485567/artifacts/17375536636)** (8.7 MB, until 19 Jan 2027)
+
+<a id="test-fangs-point-fp-skyport"></a>
+
+## Skyport concourse
+
+Room `fp_skyport` · changed 20 Dec 2026
+
+On arrival
+
+![Skyport concourse, On arrival](../thumbs/test_fangs_point/fp_skyport.webp)
+
+<a id="test-fangs-point-fp-checkpoint"></a>
+
+## Checkpoint
+
+Room `fp_checkpoint` · changed 20 Dec 2026
+
+On arrival
+
+![Checkpoint, On arrival](../thumbs/test_fangs_point/fp_checkpoint.webp)
+
+Later state
+
+![Checkpoint, Later state](../thumbs/test_fangs_point/fp_checkpoint--later.webp)
+
+<a id="test-fangs-point-fp-checkpoint-encounter-fp-guardian"></a>
+
+### fp_guardian (guardian)
+
+Encounter `fp_guardian` · changed 20 Dec 2026
+
+Encounter
+
+![fp_guardian (guardian), Encounter](../thumbs/test_fangs_point/encounter--fp_guardian.webp)
+
+<a id="test-fangs-point-fp-checkpoint-cinematic-cine-fp-split"></a>
+
+### Fang's Point: the ceiling comes down (blocking)
+
+Cinematic `cine_fp_split` · changed 20 Dec 2026
+
+Cinematic 1/2
+
+![Fang's Point: the ceiling comes down (blocking), Cinematic 1/2](../thumbs/test_fangs_point/cinematic--cine_fp_split--1.webp)
+
+Cinematic 2/2
+
+![Fang's Point: the ceiling comes down (blocking), Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_split--2.webp)
+
+<a id="test-fangs-point-fp-service-corridor"></a>
+
+## Service corridor
+
+Room `fp_service_corridor` · changed 20 Dec 2026
+
+On arrival
+
+![Service corridor, On arrival](../thumbs/test_fangs_point/fp_service_corridor.webp)
+
+Later state
+
+![Service corridor, Later state](../thumbs/test_fangs_point/fp_service_corridor--later.webp)
+
+<a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-doorknob"></a>
+
+### Fang's Point: the doorknob (blocking)
+
+Cinematic `cine_fp_doorknob` · changed 20 Dec 2026
+
+Cinematic 1/2
+
+![Fang's Point: the doorknob (blocking), Cinematic 1/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--1.webp)
+
+Cinematic 2/2
+
+![Fang's Point: the doorknob (blocking), Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--2.webp)
+
+<a id="test-fangs-point-fp-lower-dock"></a>
+
+## Lower dock
+
+Room `fp_lower_dock` · changed 20 Dec 2026
+
+On arrival
+
+![Lower dock, On arrival](../thumbs/test_fangs_point/fp_lower_dock.webp)
+
+Later state
+
+![Lower dock, Later state](../thumbs/test_fangs_point/fp_lower_dock--later.webp)
+
+<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-airship"></a>
+
+### Fang's Point: the military airship (blocking)
+
+Cinematic `cine_fp_airship` · changed 20 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the military airship (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the military airship (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the military airship (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--3.webp)
+
+<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-wrench-throw"></a>
+
+### Fang's Point: the wrench (blocking)
+
+Cinematic `cine_fp_wrench_throw` · changed 20 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the wrench (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the wrench (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the wrench (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--3.webp)
+
+<a id="test-fangs-point-fp-observation"></a>
+
+## Observation corridor
+
+Room `fp_observation` · changed 20 Dec 2026
+
+On arrival
+
+![Observation corridor, On arrival](../thumbs/test_fangs_point/fp_observation.webp)
+
+<a id="test-fangs-point-fp-observation-cinematic-cine-fp-window"></a>
+
+### Fang's Point: the window (blocking)
+
+Cinematic `cine_fp_window` · changed 20 Dec 2026
+
+Cinematic 1/2
+
+![Fang's Point: the window (blocking), Cinematic 1/2](../thumbs/test_fangs_point/cinematic--cine_fp_window--1.webp)
+
+Cinematic 2/2
+
+![Fang's Point: the window (blocking), Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_window--2.webp)

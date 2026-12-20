@@ -19,9 +19,11 @@ Preview: `ai_context/previews/scenes/test_utilities.webp` (all rooms); per room 
 | `utility_yard` | Utility practice yard | 655×360 | white_jacket_guy |  | 7/1 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (0.63 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/sophetia_cast_atlas.webp` | 2240×1344 | 0.63 | not_recorded |
 
 
 ## Dialogue

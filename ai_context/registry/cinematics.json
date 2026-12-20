@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.cinematic_coverage/1",
  "vocabulary": "engine/shared/cine_vocabulary.json",
- "counts": {"cinematics": 25, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 5},
+ "counts": {"cinematics": 30, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 5},
  "by_code": {
   "missing_actor": [],
   "missing_appearance": [],
@@ -36,6 +36,71 @@
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
  ],
  "cinematics": {
+  "cine_fp_airship": {
+   "level": "test_fangs_point",
+   "room": "fp_lower_dock",
+   "file": "content/levels/test_fangs_point/cinematics/cine_fp_airship.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["emera"],
+   "steps": {"fade": 1, "hold": 1, "light": 1, "parallel": 1, "prop": 1, "prop_move": 1, "shake": 1, "shot": 1, "wait": 5},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_fp_doorknob": {
+   "level": "test_fangs_point",
+   "room": "fp_service_corridor",
+   "file": "content/levels/test_fangs_point/cinematics/cine_fp_doorknob.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["evan", "sophetia"],
+   "steps": {"effects": 2, "hold": 1, "light": 2, "move": 2, "parallel": 2, "pose": 4, "prop": 3, "prop_move": 1, "shake": 1, "shot": 3, "wait": 10, "walk": 1},
+   "assets": {"pose_atlases": ["evan", "evan_attacks", "sophetia"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 56.2,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_fp_split": {
+   "level": "test_fangs_point",
+   "room": "fp_checkpoint",
+   "file": "content/levels/test_fangs_point/cinematics/cine_fp_split.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["evan"],
+   "steps": {"hold": 1, "parallel": 1, "prop": 7, "prop_move": 1, "shake": 2, "shot": 2, "wait": 9, "walk": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_fp_window": {
+   "level": "test_fangs_point",
+   "room": "fp_observation",
+   "file": "content/levels/test_fangs_point/cinematics/cine_fp_window.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["alex"],
+   "steps": {"hold": 1, "parallel": 1, "shot": 2, "wait": 2, "walk": 1},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_fp_wrench_throw": {
+   "level": "test_fangs_point",
+   "room": "fp_lower_dock",
+   "file": "content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["emera", "evan", "sophetia"],
+   "steps": {"effects": 1, "move": 6, "parallel": 4, "place": 1, "pose": 10, "prop": 1, "prop_move": 2, "restore_camera": 1, "shake": 1, "shot": 5, "wait": 19, "walk": 1},
+   "assets": {"pose_atlases": ["emera_throw", "evan", "evan_attacks", "sophetia"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 56.2,
+   "errors": 0,
+   "warnings": 0
+  },
   "cine_hm_aftermath": {
    "level": "haven_morning",
    "room": "haven_commercial",

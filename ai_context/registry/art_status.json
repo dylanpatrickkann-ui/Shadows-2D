@@ -86,6 +86,20 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
   },
+  "emera_illustrated": {
+   "approval": {"approval": "frame_approved", "records": ["emera_illustrated_haven_v1"], "statuses": ["frame_approved"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "emera_throw_cast": {
+   "approval": {"approval": "candidate", "records": ["emera_wrench_throw_candidate"], "statuses": ["candidate"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
   "evan": {
    "approval": {"approval": "not_recorded"},
    "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
@@ -126,7 +140,7 @@
    "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": []}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
   },
   "haven_constructs": {
    "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#haven_constructs.chars[].status"},
@@ -287,6 +301,13 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "test_skyrail"]}
   },
+  "sophetia_cast": {
+   "approval": {"approval": "library", "records": ["sophetia_fangs_point_blocking"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point", "test_utilities"]}
+  },
   "steamworks_cast": {
    "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#steamworks_cast.chars[].status"},
    "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
@@ -420,6 +441,7 @@
    "atlas": "art/atlases/prototype/emera_atlas.png"
   },
   {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
+  {"id": "emera_wrench_throw_candidate", "character": "emera", "outfit": "red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit)", "status": "candidate", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
   {
    "id": "evan_alex_hospital_escape",
    "character": "evan",
@@ -541,6 +563,7 @@
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
   },
+  {"id": "sophetia_fangs_point_blocking", "character": "sophetia", "outfit": "scholar robes (December 10-11 boards)", "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp"},
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_cast__veraken", "character": "veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_cast_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_hood_cast__veraken_hood", "character": "veraken_hood", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_hood_cast_atlas.webp"},

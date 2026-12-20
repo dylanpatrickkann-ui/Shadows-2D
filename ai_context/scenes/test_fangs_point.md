@@ -1,0 +1,62 @@
+# Test: Fang's Point, level blocking (`test_fangs_point`) — scene context
+
+Region: haven · order: test · engine key: `fptest` · master: `content/levels/test_fangs_point/test_fangs_point.level.json` · TEST LEVEL
+
+Party: evan · start: fp_skyport · tracker: type=level, written=yes, art_requested=partial, art_in=partial, integrated=yes, tested=yes
+
+**Summary:** Draft blocking of units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: skyport concourse, Guardian checkpoint, service corridor, lower dock with the Blue Rose berth, observation corridor. Approved plates and pieces, stand-in poses; missing scenes are named, not faked. Not part of the campaign.
+
+**Goal:** Cross the concourse.
+
+Design docs: `design/gdd/briefs/fangs_point.md`
+
+Preview: `ai_context/previews/scenes/test_fangs_point.webp` (all rooms); per room `ai_context/previews/rooms/test_fangs_point__<room>.webp`
+
+## Rooms
+
+| room | name | size | npcs | exits | props/triggers |  | painted plate |
+|---|---|---|---|---|---|---|---|
+| `fp_skyport` | Skyport concourse | 569.58×360 |  | fp_checkpoint | 1/1 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` |
+| `fp_checkpoint` | Checkpoint | 569.58×360 |  | fp_skyport | 10/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` |
+| `fp_service_corridor` | Service corridor | 477.71×360 | evan_companion |  | 5/2 |  | `art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png` |
+| `fp_lower_dock` | Lower dock | 643.87×360 | sophetia, evan_companion, sophetia, evan_companion |  | 9/4 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png` |
+| `fp_observation` | Observation corridor | 493.64×360 |  |  | 0/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` |
+
+
+## Runtime art loaded for this level (37.26 MB on disk, plus shared boot art)
+
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 0.46 | not_recorded |
+| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 4076×1504 | 4.71 | not_recorded |
+| `art/atlases/prototype/guardian_hd.png` | 3792×4096 | 11.66 | not_recorded |
+| `art/atlases/prototype/haven_engineering_kit_atlas.webp` | 4046×2034 | 7.05 | not_recorded |
+| `art/atlases/prototype/sophetia_cast_atlas.webp` | 2240×1344 | 0.63 | not_recorded |
+| `art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png` | 2172×724 | 2.29 | candidate |
+| `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` | 2172×724 | 2.71 | candidate |
+| `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` | 2172×724 | 2.78 | candidate |
+| `art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png` | 2172×724 | 2.51 | candidate |
+| `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` | 2172×724 | 2.47 | candidate |
+
+
+## Environment kits
+
+| atlas | frames | preview |
+|---|---|---|
+| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 41 | `ai_context/previews/environments/fangs_point_blocking_atlas.webp` |
+| `art/atlases/prototype/haven_engineering_kit_atlas.webp` | 54 | `ai_context/previews/environments/haven_engineering_kit_atlas.webp` |
+
+## Dialogue
+
+_none_
+
+
+## Characters (packs in `ai_context/characters/`)
+
+`evan`, `evan_companion`, `sophetia`
+
+## Retrieval
+
+- Edit the master JSON above (and dialogue under its folder), never `engine/prototype/index.html`.
+- Room render at game scale: `python tools/render_room.py test_fangs_point <room> -o out.png`.
+- Formats and allowed effects: `ai_context/registry/engine_capabilities.json`.

@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
 
-Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 121 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, opening, prologue_party, test_enemy_ai, test_fangs_point, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 121 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
 

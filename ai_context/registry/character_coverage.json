@@ -701,7 +701,18 @@
  },
  "issues": {
   "cinematic_fallback_in_use": [
-   {"level": "level2_breakfast", "cinematic": "diner_booth_plate", "pose": "chuck_slide", "art_needed": "chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"}
+   {"level": "level2_breakfast", "cinematic": "diner_booth_plate", "pose": "chuck_slide", "art_needed": "chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "soph_point", "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "soph_grab", "art_needed": "Sophetia closing her hand on Evan's wrist, 2026-12-19 palette (sophetia_wrist_grab_contact)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "soph_step_1", "art_needed": "Sophetia walking while pulling Evan by the wrist, first step, 2026-12-19 palette (sophetia_drag_step0-3)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "soph_step_2", "art_needed": "the same, second step (sophetia_drag_step4-7)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "soph_hit", "art_needed": "Sophetia's hand knocked off Evan's wrist, 2026-12-19 palette (sophetia_grip_break0-1)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "evan_held", "art_needed": "Evan resisting with his wrist held forward (evan_wrist_held)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "evan_step_1", "art_needed": "Evan dragged by the wrist, first step (evan_dragged0-3)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "evan_step_2", "art_needed": "the same, second step (evan_dragged4-7)"},
+   {"level": "test_fangs_point", "cinematic": "cine_fp_wrench_throw", "pose": "evan_free", "art_needed": "Evan stumbling free as the grip breaks (evan_grip_break0-1)"}
   ],
   "content_animation_unavailable": [
    {"level": "haven_morning", "anim": "sketch", "where": "/rooms[8]/triggers[1]/effects[0]/script[1]", "kind": "hero_pose", "note": "no costume available in this level has it (may be an uncostumed hero sheet)"}
@@ -770,7 +781,7 @@
    "test_skyrail": {"atlases": ["skyrail_pairs"], "decoded_mb": 3.75}
   }
  },
- "summary": {"cinematic_fallback_in_use": 1, "content_animation_unavailable": 1, "missing_anchor": 1, "missing_portrait": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 25, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
+ "summary": {"cinematic_fallback_in_use": 12, "content_animation_unavailable": 1, "missing_anchor": 1, "missing_portrait": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 25, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
  "art_needed": [
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "hurt", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "talk", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
@@ -781,6 +792,17 @@
    "requirement": "content",
    "art_needed": "chuck_diner 'plate_slide' (3 frames, booth anchor [38,114]): lifts the used napkin off his plate, pushes the plate across the table with his right hand, lets go; plus prop 'diner_plate_half_eaten' (half the eggs, a few sausages) drawn on the tabletop under the booth foreground"
   },
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "requirement": "content", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "requirement": "content", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "soph_point", "requirement": "content", "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "soph_grab", "requirement": "content", "art_needed": "Sophetia closing her hand on Evan's wrist, 2026-12-19 palette (sophetia_wrist_grab_contact)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "soph_step_1", "requirement": "content", "art_needed": "Sophetia walking while pulling Evan by the wrist, first step, 2026-12-19 palette (sophetia_drag_step0-3)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "soph_step_2", "requirement": "content", "art_needed": "the same, second step (sophetia_drag_step4-7)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "soph_hit", "requirement": "content", "art_needed": "Sophetia's hand knocked off Evan's wrist, 2026-12-19 palette (sophetia_grip_break0-1)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "evan_held", "requirement": "content", "art_needed": "Evan resisting with his wrist held forward (evan_wrist_held)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "evan_step_1", "requirement": "content", "art_needed": "Evan dragged by the wrist, first step (evan_dragged0-3)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "evan_step_2", "requirement": "content", "art_needed": "the same, second step (evan_dragged4-7)"},
+  {"kind": "cinematic_pose", "cinematic": "cine_fp_wrench_throw", "pose": "evan_free", "requirement": "content", "art_needed": "Evan stumbling free as the grip breaks (evan_grip_break0-1)"},
   {"kind": "portrait", "character": "alex", "costume": "alex_hospital_gown", "expression": "*", "requirement": "speculative"},
   {"kind": "anchor_data", "costume": "evan_default", "attachment": "evan_sketchpad", "anchor": "hand_l", "requirement": "speculative", "note": "measure hand/back anchors on the approved frames (data, not new art)"}
  ]

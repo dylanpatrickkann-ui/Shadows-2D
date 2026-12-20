@@ -83,6 +83,7 @@ Room · 17 Dec 2026
 
 ## Test levels
 
+- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 20 Dec 2026<br>5 rooms, 5 cinematics, 1 encounter
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms
 - **[Test: Imperial kit](levels/test_imperial.md)** · 12 Dec 2026<br>6 rooms

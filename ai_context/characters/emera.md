@@ -13,6 +13,9 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
 | `emera` | `art/atlases/prototype/emera_atlas.png` | 1792×336 | 112×112 @x1 (logical 112.0) | 43 | crouch_work:5, hurt:2, idle:7, interact:1, jump:4, land:2, run:8, talk:6, walk:8 | approval **integrated** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
+| `emera_illustrated` | `art/sheets/haven_illustrated/emera/atlas.png` | 3584×3584 | 448×448 @x4 (logical 112.0) | 62 | crouch_hold:1, crouch_work:5, deploy:6, hurt:2, idle:7, interact:1, jump:4, land:2, repair:6, rifle_aim:2, rifle_fire:2, rifle_recoil:1, rifle_recover:1, run:8, talk:6, walk:8 | approval **frame_approved** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (cached) |
+| `emera_throw_cast` | `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 672×480 @x6 (logical 80.0) | 0 |  | approval **candidate** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `emera_throw_cast` → `emera_throw` | `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 672×480 @x6 (logical 80.0) | 7 | idle:1, throw:6 | approval **candidate** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)
@@ -21,6 +24,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 |---|---|---|---|---|
 | emera_base | base work outfit (teal utility jacket, goggles, tool belt, backpack) / 43 hero frames: idle 7, walk 8, run 8, jump 4, la | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / Playable hero of emera_drone_bay (Emera roster). | 0 |
 | emera_illustrated_haven_v1 | base work outfit: teal utility jacket, goggles, tool belt and backpack / illustrated movement, conversation, repair, dep | frame_approved | — / — | 5 |
+| emera_wrench_throw_candidate | red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit) / wrench throw: ready, ai | candidate | — / — | 2 |
 
 
 Open visual debt (active records, first items):
@@ -29,6 +33,8 @@ Open visual debt (active records, first items):
 - emera_illustrated_haven_v1: Check repair/deploy hand contact, prop placement, collision alignment and scene occlusion in the mining-drone bay.
 - emera_illustrated_haven_v1: Four prop sizes are proposed; no scene placements or collision values changed.
 - emera_illustrated_haven_v1: Review portrait and scene-override consistency before activation.
+- emera_wrench_throw_candidate: Outfit, hair and goggles differ from emera_illustrated_haven_v1: she changes clothes when the throw starts and when it ends.
+- emera_wrench_throw_candidate: The drawn wrench is plain steel; the registered emera_wrench has a wrapped brown handle.
 
 
 ## Portraits (12) — `art/atlases/prototype/portraits_atlas.png`
