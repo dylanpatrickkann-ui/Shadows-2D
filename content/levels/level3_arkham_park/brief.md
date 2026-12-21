@@ -26,6 +26,8 @@ outskirts → boulevard (optional viewpoint at x 515–665: sketch pose + line) 
 - Final exit is a `todo` ("Finish Level 3 …") instead of `end_level: level4_new_innsmouth`, so `validate.py --strict`
   stays green; the engine shows the Level 3 completion screen. Switch it to `end_level` when Level 4 exists.
 - Narrator lines wrapped `*like this*`.
+- **Approved painted rooms (author, 2026-12-21, decision A5):** `tim_apartment` and `flyer_lane` draw painted plates instead of the
+  recipes below; `tim_apartment` keeps its authored lighting (work lamp, window).
 - Backgrounds: recipes `haven_facade_03/04/05`, `haven_arkham_lobby_01`, `haven_tim_apartment_01` in
   `art/atlases/prototype/haven_kit.json`, plus a per-room `grade` (cold desaturated daylight, horizon fog; dim amber interiors).
 - Props mapped to library frames (see each prop's `notes`); the closed shop, lift display, apartment window and

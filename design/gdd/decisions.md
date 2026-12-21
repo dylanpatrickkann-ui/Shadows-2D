@@ -77,6 +77,12 @@ Author approvals in [hub and side quest design](hub_and_side_quest_design.md) §
 | A2 | E1.q1, A1.q1, S1.q1 and S1.q3 mandatory; other first-tier quests optional | The Leylines precedes the Scavengers regional finale; A1 has guaranteed mandatory-route provision shortfall resolution |
 | A3 | Blindfold exercise folded into E1.q1 training | Rainoc's sparring remains the regional boss; no separate mandatory boss, exact drill mechanics TBD |
 
+## Decided 2026-12-21 — Level 3 painted rooms
+
+| # | Decision | Scope |
+|---|---|---|
+| A5 | Painted plates of `tim_apartment` and `flyer_lane`, and `tim_apartment`'s lighting: **approved as they are in the game** | Record: `content/levels/level3_arkham_park/brief.md`; probes `level3.js` and `lighting.js` now require them |
+
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 
@@ -87,7 +93,6 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 |---|---|---|---|
 | A1 | How the fifteen Act II hubs interleave across the three routes | Register order, barriers, level bands | Proposal H1 (PR #16 commit `041380d`): five tiers, all leads finish hub N before N+1, free order within a tier. Not approved on record |
 | A4 | Rose's lockpick on Level 6 (`staff_corridor`, `records_corridor` exits) | `level6_infiltration.md` (author-confirmed 2026-11-29: Lockpick tutorial in her first level) conflicts with `book-one-environmental-interactions.md` (approved 2026-12-06: Rose's Lockpick is Book Two onward, report conflicts) | Keep as an approved Level 6 exception · replace with authored scene / key / ordinary route · move Level 6 to Book Two |
-| A5 | Approval of Level 3 painted plates `tim_apartment`, `flyer_lane` and `tim_apartment`'s lighting | Two engine regression probes stay failing until recorded | Approve (record in the level docs; the probes are then updated) · revert to Haven recipes / unlit |
 | A6 | The three Level 3 side quests (`arkham_last_mile`, `arkham_technical_difficulties`, `arkham_forgotten_towers_quest`) are tagged [P] | Quest masters' design tag | Confirm as [A] · keep [P] |
 | A7 | Discovery rewards, counters and placements; local reputation groups | Deferred engine/Studio features | Proposals in `design/rules/book-one-discovery-placement.md`, `design/rules/book-one-dialogue-consequences.md` |
 

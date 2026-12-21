@@ -20,15 +20,15 @@
   {
     const bad = [];
     // Rooms whose authored lighting is author-approved, with the record: the Arkham tower lobby's painted plate "opts
-    // into lighting" (design/levels/arkham_tower_lobby.md, "Approved painted tower lobby"). Each must keep its lighting.
-    const APPROVED_LIT = { arkham: ['tower_lobby'], errand: ['diner', 'steamworks_station', 'steamworks_hallway'], breakfast: ['diner'] };   // + LightFX demonstration rooms (2026-12-16, DRAFT values)
+    // into lighting" (design/levels/arkham_tower_lobby.md, "Approved painted tower lobby"); Tim's apartment (decision A5, 2026-12-21). Each must keep its lighting.
+    const APPROVED_LIT = { arkham: ['tower_lobby', 'tim_apartment'], errand: ['diner', 'steamworks_station', 'steamworks_hallway'], breakfast: ['diner'] };   // + LightFX demonstration rooms (2026-12-16, DRAFT values)
     const lost = [];
     for (const lv of ['errand', 'breakfast', 'arkham']) { HERO = 'evan'; begin(lv); for (const k in ROOMS) { enter(k); draw();
       const approved = (APPROVED_LIT[lv] || []).includes(k);
       if (approved) { if (!room.lightCfg) lost.push(k); continue; }
       if (k === 'steamworks_train' ? !room.lightCfg : (room.lightCfg || V.lit)) bad.push(k); } }
     ok('existing rooms: no lighting pass', !bad.length, bad);
-    ok('approved lighting (tower lobby) is kept', !lost.length, lost);
+    ok('approved lighting (tower lobby, Tim\'s apartment) is kept', !lost.length, lost);
     HERO = 'evan'; begin('arkham'); enter('outskirts');
     ok('"lighting" description strings change nothing', typeof room.lightCfg === 'object' && room.lightCfg === null, room.lightCfg);
   }
