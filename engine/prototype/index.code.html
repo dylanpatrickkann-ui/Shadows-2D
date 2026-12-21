@@ -91,6 +91,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playHE">Hospital escape (Evan)</button>
         <button id="playMR">Maintenance room (Evan)</button>
         <button id="playBay">Mining-drone bay (Emera)</button>
+        <button id="playSkyBar">Skyway Bar (Alex)</button>
         <button id="playFP_walk">Fang's Point blocking: whole level (Evan)</button>
         <button id="playFP_guardian">Fang's Point blocking: the Guardian (Evan)</button>
         <button id="playFP_descent">Fang's Point blocking: the descent (Sophetia)</button>
@@ -329,6 +330,8 @@ function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
 const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
+// Rose can appear as an NPC without duplicating her approved hero atlas.
+if(META.rose)NSH.rose=SPR.rose;
 // Tim: illustrated cast arkham_tim (LAZY_CASTS, 2026-12-05); the x3 stand-in tim_atlas.png is retired.
 if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png');
 if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png');
@@ -2798,6 +2801,8 @@ const AWAKEDLG={};
 const MAINT={};
 const MAINTDLG={};
 const BAY={};
+const SKYBAR={};
+const SKYBARDLG={};
 const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's mining-drone repair, ends at the lift
 const L6={};
 const L6DLG={};
@@ -4153,6 +4158,8 @@ LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_roo
 for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(MAINTDLG))regDialogue(dialogue);
+for(const dialogue of Object.values(SKYBARDLG))regDialogue(dialogue);
+LEVELS.skybar={rooms:buildLevel(SKYBAR),goal:SKYBAR.player.start_room,start:SKYBAR.player.start_room,spawn:SKYBAR.player.start_spawn,goalText:SKYBAR.goal,title:SKYBAR.title,dis:SKYBAR.player.disabled,party:SKYBAR.player.party,hero:SKYBAR.player.hero,roster:SKYBAR.player.roster,end:SKYBAR.end};
 LEVELS.maintenance={rooms:buildLevel(MAINT),goal:MAINT.player.start_room,start:MAINT.player.start_room,spawn:MAINT.player.start_spawn,goalText:MAINT.goal,title:MAINT.title,dis:MAINT.player.disabled,party:MAINT.player.party,roster:MAINT.player.roster,end:MAINT.end||null};
 LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};
 LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWAKE.player.start_room,
@@ -4160,7 +4167,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={test_lighting:'littest',test_fangs_point:'fptest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
+const LEVEL_BY_ID={test_lighting:'littest',test_fangs_point:'fptest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -6410,6 +6417,7 @@ function arenaResult(won){
 function begin(lvl){LEVEL=lvl||'errand';hideTitleOverlays();arenaUI(LEVEL==='bossarena');reset();running=true;keys={};pressed={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playHM').onclick=()=>begin('morning');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=arenaTitle;
 document.getElementById('playMR').onclick=()=>{HERO='evan';begin('maintenance')};
+document.getElementById('playSkyBar').onclick=()=>begin('skybar');
 document.getElementById('playBoss').onclick=arenaPicker;
 document.getElementById('open-tests').onclick=testMenu;
 document.getElementById('tests-back').onclick=arenaTitle;

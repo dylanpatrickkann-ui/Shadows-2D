@@ -1,0 +1,733 @@
+{
+  "format": "shadows2d.cinematic/1",
+  "id": "cine_skyway_bar",
+  "title": "Skyway Bar — Awakening",
+  "room": "skyway_bar_room",
+  "dialogue": "skyway_bar_talk",
+  "once": true,
+  "skippable": true,
+  "actors": {
+    "evan": {
+      "ref": "npc",
+      "npc": "bar_evan"
+    },
+    "rose": {
+      "ref": "npc",
+      "npc": "bar_rose"
+    },
+    "soph": {
+      "ref": "npc",
+      "npc": "bar_soph"
+    },
+    "bartender": {
+      "ref": "npc",
+      "npc": "bar_bartender"
+    },
+    "waitress": {
+      "ref": "npc",
+      "npc": "bar_waitress"
+    },
+    "counter": {
+      "ref": "npc",
+      "npc": "bar_counter_patron"
+    },
+    "book": {
+      "ref": "npc",
+      "npc": "bar_book_patron"
+    },
+    "phone": {
+      "ref": "npc",
+      "npc": "bar_phone_patron"
+    },
+    "alex": {
+      "ref": "hero"
+    }
+  },
+  "poses": {
+    "alex_seat": {
+      "atlas": "rooftop_cine",
+      "frames": [
+        "alex_seated"
+      ],
+      "density": 2.2,
+      "art_needed": "Dedicated borrowed-clothes Alex booth seated, finger drumming and beer poses"
+    },
+    "evan_seat": {
+      "atlas": "rooftop_cine",
+      "frames": [
+        "evan_seated"
+      ],
+      "density": 2.2,
+      "art_needed": "Dedicated borrowed-clothes Evan booth seated and tabletop tracing"
+    },
+    "evan_reach": {
+      "atlas": "rooftop_cine",
+      "frames": [
+        "evan_reach"
+      ],
+      "density": 2.2,
+      "art_needed": "Evan gently draws Alex back to the booth by the arm"
+    },
+    "alex_talk": {
+      "atlas": "alex",
+      "frames": [
+        "talk0",
+        "talk1",
+        "talk2",
+        "talk3"
+      ],
+      "fps": 5,
+      "shadow": true
+    },
+    "alex_slam": {
+      "atlas": "alex",
+      "frames": [
+        "interact"
+      ],
+      "shadow": true,
+      "art_needed": "Alex slams the tabletop; current frame is the approved interact pose"
+    },
+    "rose_signal": {
+      "atlas": "rose",
+      "frames": [
+        "gesture0",
+        "gesture1",
+        "gesture2",
+        "gesture3"
+      ],
+      "fps": 5,
+      "once": true,
+      "shadow": true,
+      "art_needed": "Rose seated, three-finger signal; existing standing gesture used"
+    },
+    "soph_walk": {
+      "atlas": "sophetia",
+      "frames": [
+        "sophetia__walk0",
+        "sophetia__walk1",
+        "sophetia__walk2",
+        "sophetia__walk3",
+        "sophetia__walk4",
+        "sophetia__walk5",
+        "sophetia__walk6",
+        "sophetia__walk7"
+      ],
+      "fps": 9,
+      "shadow": true
+    },
+    "evan_stand": {
+      "atlas": "evan",
+      "frames": [
+        "idle0",
+        "idle1",
+        "idle2",
+        "idle3"
+      ],
+      "fps": 4,
+      "shadow": true
+    }
+  },
+  "intro": [
+    {
+      "hide": {
+        "actor": "soph"
+      }
+    },
+    {
+      "ambience": {
+        "id": "skyway_bar_room",
+        "volume": 1
+      }
+    },
+    {
+      "place": {
+        "actor": "evan",
+        "x": 207,
+        "y": 192,
+        "h": 12,
+        "pose": "evan_seat",
+        "face": "left"
+      }
+    },
+    {
+      "shot": {
+        "x": 207,
+        "y": 198,
+        "h": 34,
+        "zoom": 2.4,
+        "frame_y": 0.48,
+        "move": 0
+      }
+    },
+    {
+      "walk": {
+        "actor": "alex",
+        "x": 183,
+        "y": 218,
+        "face": "right"
+      }
+    },
+    {
+      "place": {
+        "actor": "alex",
+        "x": 183,
+        "y": 192,
+        "h": 12,
+        "pose": "alex_seat",
+        "face": "right"
+      }
+    },
+    {
+      "hold": 0.25
+    },
+    {
+      "shot": {
+        "x": 209,
+        "y": 192,
+        "h": 33,
+        "zoom": 3,
+        "frame_y": 0.48,
+        "move": 0
+      }
+    }
+  ],
+  "cues": {
+    "camera": [
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "order": [
+      {
+        "pose": {
+          "actor": "rose",
+          "pose": "rose_signal"
+        }
+      },
+      {
+        "hold": 0.8
+      },
+      {
+        "pose": {
+          "actor": "rose",
+          "pose": null
+        }
+      },
+      {
+        "move": {
+          "actor": "waitress",
+          "x": 219,
+          "y": 215,
+          "t": 1.0,
+          "face": "right"
+        }
+      },
+      {
+        "hold": 0.45
+      },
+      {
+        "move": {
+          "actor": "waitress",
+          "x": 151,
+          "y": 203,
+          "t": 1.0,
+          "face": "left"
+        }
+      }
+    ],
+    "beer": [
+      {
+        "shot": {
+          "x": 209,
+          "y": 192,
+          "h": 33,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "captain": [
+      {
+        "shot": {
+          "x": 237,
+          "y": 201,
+          "h": 41,
+          "zoom": 3.1,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "secrets": [
+      {
+        "shot": {
+          "x": 209,
+          "y": 192,
+          "h": 33,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "awakening": [
+      {
+        "shot": {
+          "x": 237,
+          "y": 201,
+          "h": 41,
+          "zoom": 3.1,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "why": [
+      {
+        "shot": {
+          "x": 184,
+          "y": 194,
+          "h": 35,
+          "zoom": 3.5,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "study": [
+      {
+        "shot": {
+          "x": 209,
+          "y": 192,
+          "h": 33,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "arrival": [
+      {
+        "shot": {
+          "x": 282,
+          "y": 209,
+          "h": 38,
+          "zoom": 2.1,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      },
+      {
+        "show": {
+          "actor": "soph"
+        }
+      },
+      {
+        "pose": {
+          "actor": "soph",
+          "pose": "soph_walk"
+        }
+      },
+      {
+        "move": {
+          "actor": "soph",
+          "x": 267,
+          "y": 213,
+          "t": 1.6,
+          "face": "left"
+        }
+      },
+      {
+        "move": {
+          "actor": "soph",
+          "x": 260,
+          "y": 201,
+          "t": 0.45,
+          "face": "left"
+        }
+      },
+      {
+        "pose": {
+          "actor": "soph",
+          "pose": null
+        }
+      },
+      {
+        "hold": 0.25
+      },
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "quiet": [
+      {
+        "shot": {
+          "x": 254,
+          "y": 203,
+          "h": 44,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "shore": [
+      {
+        "shot": {
+          "x": 254,
+          "y": 203,
+          "h": 44,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "slam": [
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      },
+      {
+        "place": {
+          "actor": "alex",
+          "x": 188,
+          "y": 204,
+          "h": 0,
+          "pose": "alex_slam",
+          "face": "right"
+        }
+      },
+      {
+        "shake": {
+          "amp": 2,
+          "t": 0.25
+        }
+      },
+      {
+        "sfx": {
+          "id": "table_thump"
+        }
+      },
+      {
+        "volume": {
+          "channel": "ambience",
+          "value": 0.12,
+          "fade": 0.15
+        }
+      },
+      {
+        "face": {
+          "actor": "bartender",
+          "dir": "right"
+        }
+      },
+      {
+        "face": {
+          "actor": "waitress",
+          "dir": "right"
+        }
+      },
+      {
+        "face": {
+          "actor": "counter",
+          "dir": "right"
+        }
+      },
+      {
+        "face": {
+          "actor": "book",
+          "dir": "left"
+        }
+      },
+      {
+        "face": {
+          "actor": "phone",
+          "dir": "left"
+        }
+      },
+      {
+        "hold": 0.3
+      }
+    ],
+    "apology": [
+      {
+        "pose": {
+          "actor": "evan",
+          "pose": "evan_reach"
+        }
+      },
+      {
+        "hold": 0.35
+      },
+      {
+        "place": {
+          "actor": "alex",
+          "x": 183,
+          "y": 192,
+          "h": 12,
+          "pose": "alex_seat",
+          "face": "right"
+        }
+      },
+      {
+        "place": {
+          "actor": "evan",
+          "x": 207,
+          "y": 192,
+          "h": 12,
+          "pose": "evan_seat",
+          "face": "left"
+        }
+      }
+    ],
+    "feel": [
+      {
+        "shot": {
+          "x": 184,
+          "y": 194,
+          "h": 35,
+          "zoom": 3.5,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      },
+      {
+        "portraits": false
+      },
+      {
+        "perception": {
+          "cue": "skyway_attention",
+          "intensity": 0.8,
+          "duration": 1.7
+        }
+      },
+      {
+        "intrusion": {
+          "kind": "eye",
+          "sprite": "bey_eye_lidded",
+          "edge": "left",
+          "at": 0.34,
+          "alpha": 0.3,
+          "scale": 0.85,
+          "life_s": 2.5,
+          "attack_s": 0.3,
+          "release_s": 0.8
+        }
+      },
+      {
+        "intrusion": {
+          "kind": "eye",
+          "sprite": "bey_eye_crimson",
+          "edge": "right",
+          "at": 0.65,
+          "alpha": 0.3,
+          "scale": 0.75,
+          "life_s": 2.5,
+          "attack_s": 0.45,
+          "release_s": 0.9
+        }
+      },
+      {
+        "hold": 1.8
+      },
+      {
+        "volume": {
+          "channel": "ambience",
+          "value": 1,
+          "fade": 1.2
+        }
+      },
+      {
+        "hold": 0.7
+      },
+      {
+        "portraits": true
+      },
+      {
+        "shot": {
+          "x": 209,
+          "y": 192,
+          "h": 33,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "help_us": [
+      {
+        "shot": {
+          "x": 254,
+          "y": 203,
+          "h": 44,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "war": [
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "fine": [
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "or": [
+      {
+        "place": {
+          "actor": "evan",
+          "x": 210,
+          "y": 215,
+          "h": 0,
+          "pose": "evan_stand",
+          "face": "right"
+        }
+      }
+    ],
+    "survive": [
+      {
+        "shot": {
+          "x": 254,
+          "y": 203,
+          "h": 44,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "name": [
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ],
+    "look": [
+      {
+        "shot": {
+          "x": 254,
+          "y": 203,
+          "h": 44,
+          "zoom": 3,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      },
+      {
+        "hold": 0.7
+      }
+    ],
+    "sophetia": [
+      {
+        "hold": 0.3
+      }
+    ],
+    "last_drink": [
+      {
+        "place": {
+          "actor": "alex",
+          "x": 183,
+          "y": 216,
+          "h": 0,
+          "pose": "alex_talk",
+          "face": "right"
+        }
+      },
+      {
+        "shot": {
+          "x": 207,
+          "y": 198,
+          "h": 34,
+          "zoom": 2.4,
+          "frame_y": 0.48,
+          "move": 0
+        }
+      }
+    ]
+  },
+  "outro": [
+    {
+      "shot": {
+        "x": 207,
+        "y": 198,
+        "h": 34,
+        "zoom": 2.4,
+        "frame_y": 0.48,
+        "move": 0
+      }
+    },
+    {
+      "hold": 0.65
+    },
+    {
+      "fade": {
+        "to": 1,
+        "duration": 0.65,
+        "wait": true
+      }
+    }
+  ],
+  "end": [
+    {
+      "set_flag": "l_bar_alex_felt_room"
+    },
+    {
+      "set_flag": "sophetia_met"
+    },
+    {
+      "end_level": true
+    }
+  ],
+  "release": {
+    "x": 183,
+    "y": 220,
+    "face": "right"
+  },
+  "notes": "[C] Chapter Four: question, order, Awakening explanation, newcomer, outburst, Alex’s felt scrutiny, warning and name. [P] Adjustable first-pass shots and acting. No telepathy granted. End flags occur only on completion or skip (never abort). Sound cues are logged, pending audio backend."
+}

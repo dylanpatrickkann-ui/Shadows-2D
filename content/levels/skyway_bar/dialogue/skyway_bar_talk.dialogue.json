@@ -1,0 +1,492 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "skyway_bar_talk",
+  "title": "Awakening at the Skyway Bar",
+  "level": "skyway_bar",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    },
+    "old_woman": {
+      "name": "Old woman",
+      "character": "sophetia",
+      "portrait": false
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "node": "wait"
+    }
+  ],
+  "nodes": {
+    "wait": {
+      "speaker": "alex",
+      "lines": [
+        "How long we gotta wait?"
+      ],
+      "next": "soon",
+      "expression": "frustrated"
+    },
+    "soon": {
+      "speaker": "rose",
+      "lines": [
+        "Shouldn’t be too long."
+      ],
+      "next": "exposed"
+    },
+    "exposed": {
+      "speaker": "alex",
+      "lines": [
+        "I ain’t likin’ this. Out in the open and all."
+      ],
+      "next": "camera"
+    },
+    "camera": {
+      "speaker": "rose",
+      "lines": [
+        "We should be safe. Hidden in the crowd. And the man who runs this place disables the security feeds."
+      ],
+      "next": "contraband"
+    },
+    "contraband": {
+      "speaker": "rose",
+      "lines": [
+        "Doesn’t want to get caught with all the contraband he’s moving."
+      ],
+      "next": "round"
+    },
+    "round": {
+      "speaker": "alex",
+      "lines": [
+        "How ’bout a round, then? Ah, shit, left my wallet in my other pants. You spot me?"
+      ],
+      "next": "really",
+      "expression": "smirk"
+    },
+    "really": {
+      "speaker": "evan",
+      "lines": [
+        "Really, man?"
+      ],
+      "next": "drink",
+      "expression": "frustrated"
+    },
+    "drink": {
+      "speaker": "alex",
+      "lines": [
+        "You telling me you don’t need a drink after that shit?"
+      ],
+      "next": "order"
+    },
+    "order": {
+      "speaker": "narrator",
+      "lines": [
+        "Rose raises a hand and holds up three fingers for the bartender."
+      ],
+      "next": "delivery"
+    },
+    "beer": {
+      "speaker": "evan",
+      "lines": [
+        "You are something else, dude. So… who are you? Really?"
+      ],
+      "next": "captain"
+    },
+    "captain": {
+      "speaker": "rose",
+      "lines": [
+        "An airship captain. My ship’s nearby. We’re just waiting on my friend."
+      ],
+      "next": "gulp"
+    },
+    "secrets": {
+      "speaker": "alex",
+      "lines": [
+        "Okay, yo, I am getting fed up with all this secret shit. You tell me what the fuck is going on now, or he and I walk, get it?"
+      ],
+      "next": "altered",
+      "expression": "angry"
+    },
+    "altered": {
+      "speaker": "rose",
+      "lines": [
+        "You two have been… altered. I’m trying to blow the whistle on it."
+      ],
+      "next": "what"
+    },
+    "what": {
+      "speaker": "alex",
+      "lines": [
+        "The fuck do you mean by—?"
+      ],
+      "next": "what_evan"
+    },
+    "what_evan": {
+      "speaker": "evan",
+      "lines": [
+        "What do you mean, altered?"
+      ],
+      "next": "process",
+      "expression": "concerned"
+    },
+    "process": {
+      "speaker": "rose",
+      "lines": [
+        "They subjected your brains to an unknown process, one that I’ve been trying to investigate for some time."
+      ],
+      "next": "awakening"
+    },
+    "awakening": {
+      "speaker": "rose",
+      "lines": [
+        "Mechanically, I can’t really say if it’s chemical or surgical, but they refer to the process as Awakening."
+      ],
+      "next": "help"
+    },
+    "help": {
+      "speaker": "rose",
+      "lines": [
+        "I’m sorry I can’t tell you more. I’m not a wizard, and I’m not a doctor. I’m just trying to help."
+      ],
+      "next": "bait"
+    },
+    "bait": {
+      "speaker": "alex",
+      "lines": [
+        "Yeah, yeah, trying to help. Swallowed that bait before. Right before they…"
+      ],
+      "next": "why",
+      "expression": "frustrated"
+    },
+    "why": {
+      "speaker": "alex",
+      "lines": [
+        "Why us?"
+      ],
+      "next": "targets",
+      "expression": "in_thought"
+    },
+    "targets": {
+      "speaker": "rose",
+      "lines": [
+        "If I knew more, I’d tell you. The military has gone to some incredible lengths to keep this whole thing under wraps. But they’ve been targeting ichor addicts."
+      ],
+      "next": "addict"
+    },
+    "addict": {
+      "speaker": "alex",
+      "lines": [
+        "Addict? That’s a bit rough."
+      ],
+      "next": "study",
+      "expression": "defiant"
+    },
+    "study": {
+      "speaker": "evan",
+      "lines": [
+        "Alex, they did get us there with a study. A study for ichor addiction."
+      ],
+      "next": "fault",
+      "expression": "in_thought"
+    },
+    "fault": {
+      "speaker": "alex",
+      "lines": [
+        "Yo, this ain’t your fault, man."
+      ],
+      "next": "whose"
+    },
+    "whose": {
+      "speaker": "evan",
+      "lines": [
+        "Then whose fault is it?"
+      ],
+      "next": "arrival",
+      "expression": "concerned"
+    },
+    "arrival": {
+      "speaker": "narrator",
+      "lines": [
+        "Rose taps the table, then points. An old woman in a hooded coat approaches."
+      ],
+      "next": "quiet"
+    },
+    "quiet": {
+      "speaker": "old_woman",
+      "lines": [
+        "Please don’t stare, boys. Don’t do anything that might draw attention."
+      ],
+      "next": "developments"
+    },
+    "developments": {
+      "speaker": "rose",
+      "lines": [
+        "Any developments?"
+      ],
+      "next": "shore"
+    },
+    "shore": {
+      "speaker": "old_woman",
+      "lines": [
+        "Nothing unexpected. Though I can’t imagine that state of affairs is going to last long, not now that they’re in striking distance of the shore."
+      ],
+      "next": "striking"
+    },
+    "striking": {
+      "speaker": "alex",
+      "lines": [
+        "Striking distance?"
+      ],
+      "next": "explain",
+      "expression": "confused"
+    },
+    "explain": {
+      "speaker": "old_woman",
+      "lines": [
+        "It’s a bit much to explain right now."
+      ],
+      "next": "owe"
+    },
+    "owe": {
+      "speaker": "alex",
+      "lines": [
+        "I’d say you owe us."
+      ],
+      "next": "yeah"
+    },
+    "yeah": {
+      "speaker": "evan",
+      "lines": [
+        "Yeah."
+      ],
+      "next": "priority"
+    },
+    "priority": {
+      "speaker": "old_woman",
+      "lines": [
+        "I’ll explain everything when time allows. But our first priority is getting you two to safety."
+      ],
+      "next": "go"
+    },
+    "go": {
+      "speaker": "rose",
+      "lines": [
+        "So, shall we go?"
+      ],
+      "next": "where"
+    },
+    "where": {
+      "speaker": "evan",
+      "lines": [
+        "Go where?"
+      ],
+      "next": "safe"
+    },
+    "safe": {
+      "speaker": "old_woman",
+      "lines": [
+        "Somewhere safe."
+      ],
+      "next": "slam"
+    },
+    "slam": {
+      "speaker": "alex",
+      "lines": [
+        "Look, quit it with all the vague shit! Give it to me straight, cuz I am not going anywhere until you tell me who the hell you are, where the hell we are going, and what in the nine hells is going on!"
+      ],
+      "next": "apology",
+      "expression": "angry"
+    },
+    "apology": {
+      "speaker": "evan",
+      "lines": [
+        "Sorry, my… uh… my friend gets a little excited when he drinks."
+      ],
+      "next": "feel",
+      "expression": "confused"
+    },
+    "feel": {
+      "speaker": "narrator",
+      "lines": [
+        "The stares slowly fade. But Alex doesn’t just see them—he feels them. A low throbbing grows in his temples."
+      ],
+      "next": "help_us"
+    },
+    "help_us": {
+      "speaker": "old_woman",
+      "lines": [
+        "I’m taking you two somewhere you’ll be safe from the ones who altered you. But I need your help."
+      ],
+      "next": "hold"
+    },
+    "hold": {
+      "speaker": "alex",
+      "lines": [
+        "Hold up."
+      ],
+      "next": "need"
+    },
+    "need": {
+      "speaker": "evan",
+      "lines": [
+        "You need our help?"
+      ],
+      "next": "war",
+      "expression": "confused"
+    },
+    "war": {
+      "speaker": "old_woman",
+      "lines": [
+        "A great many lives are on the line. And it is within your power to save them. Please. I do not wish to see the specter of war rise again."
+      ],
+      "next": "another"
+    },
+    "another": {
+      "speaker": "alex",
+      "lines": [
+        "Another war? What? We goin’ back to fight the Empire?"
+      ],
+      "next": "impossible",
+      "expression": "amused"
+    },
+    "impossible": {
+      "speaker": "evan",
+      "lines": [
+        "That’s impossible. How could they even know we exist? We haven’t been seen for fifteen years."
+      ],
+      "next": "spies"
+    },
+    "spies": {
+      "speaker": "alex",
+      "lines": [
+        "Unless, like, some of ’em got into the city. Like, spies or some shit."
+      ],
+      "next": "privacy",
+      "expression": "in_thought"
+    },
+    "privacy": {
+      "speaker": "rose",
+      "lines": [
+        "I think that conversation requires a little more privacy."
+      ],
+      "next": "fine"
+    },
+    "fine": {
+      "speaker": "alex",
+      "lines": [
+        "Oh, yeah, like this ain’t private enough. Fine. Fuck. Whatever. Let’s go."
+      ],
+      "next": "last_drink"
+    },
+    "come": {
+      "speaker": "alex",
+      "lines": [
+        "C’mon, man. Apparently we gotta move again before anyone fills us in."
+      ],
+      "next": "or"
+    },
+    "or": {
+      "speaker": "evan",
+      "lines": [
+        "Or…"
+      ],
+      "next": "piss_off"
+    },
+    "piss_off": {
+      "speaker": "alex",
+      "lines": [
+        "Oh, yeah, or we could tell these broads to piss off."
+      ],
+      "next": "rescue"
+    },
+    "rescue": {
+      "speaker": "alex",
+      "lines": [
+        "Thanks for the rescue, but I think we got it—"
+      ],
+      "next": "survive"
+    },
+    "survive": {
+      "speaker": "old_woman",
+      "lines": [
+        "You won’t survive long. You have magick now. Magick that’s going to eat you from the inside out."
+      ],
+      "next": "losing"
+    },
+    "losing": {
+      "speaker": "old_woman",
+      "lines": [
+        "You’ll lose your minds. You’re already feeling it, aren’t you?"
+      ],
+      "next": "answers"
+    },
+    "answers": {
+      "speaker": "old_woman",
+      "lines": [
+        "You don’t know the first thing about what’s happened to you, and you know even less about those who altered you so. If you want any answers, you’ll accompany us."
+      ],
+      "next": "name"
+    },
+    "name": {
+      "speaker": "evan",
+      "lines": [
+        "Lady, if I’m going with you, I at least need to know your name."
+      ],
+      "next": "look",
+      "expression": "determined"
+    },
+    "look": {
+      "speaker": "narrator",
+      "lines": [
+        "She studies Evan, then Alex. Measured, tired—but also apologetic. Finally she answers."
+      ],
+      "next": "sophetia"
+    },
+    "sophetia": {
+      "speaker": "sophetia",
+      "lines": [
+        "Sophetia."
+      ],
+      "next": "@end"
+    },
+    "delivery": {
+      "speaker": "narrator",
+      "lines": [
+        "The waitress sets three beers on the table."
+      ],
+      "next": "beer"
+    },
+    "gulp": {
+      "speaker": "narrator",
+      "lines": [
+        "Alex drains his beer and signals for another."
+      ],
+      "next": "secrets"
+    },
+    "last_drink": {
+      "speaker": "narrator",
+      "lines": [
+        "Alex finishes his drink and gets to his feet."
+      ],
+      "next": "come"
+    }
+  },
+  "notes": "[C] Chapter Four pp. 27–29, manuscript dialogue; concise narrator transitions [P]. No new story outcomes. The old woman is labelled only by description until her own name reveal."
+}
