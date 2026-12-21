@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
 
-Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, maintenance_room, opening, prologue_party, test_enemy_ai, test_fangs_point, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 152 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_enemy_ai, test_fangs_point, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 164 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
 
@@ -60,7 +60,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `hm_aftermath`, `hm_intervene`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_voicemail`, `mr_window`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_skyrail_talk`
+`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `hm_aftermath`, `hm_intervene`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_voicemail`, `mr_window`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`, `skyway_bar_talk`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_skyrail_talk`
 
 
 ## Retrieval

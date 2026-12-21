@@ -2,7 +2,7 @@
 
 `hospital_awakening` · [← all levels](../README.md) · [scene notes](../../scenes/hospital_awakening.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50869406849/artifacts/17467733148)** (0.4 MB, until 20 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50903043974/artifacts/17482712776)** (0.5 MB, until 20 Jan 2027)
 
 <a id="hospital-awakening-hospital-exit"></a>
 

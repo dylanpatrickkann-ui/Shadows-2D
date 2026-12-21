@@ -1,13 +1,18 @@
 {
  "format": "shadows2d.cinematic_coverage/1",
  "vocabulary": "engine/shared/cine_vocabulary.json",
- "counts": {"cinematics": 31, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 7},
+ "counts": {"cinematics": 32, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 11},
  "by_code": {
   "missing_actor": [],
   "missing_appearance": [],
   "missing_animation": [],
   "missing_portrait": [],
-  "unsupported_action": [],
+  "unsupported_action": [
+   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "intro[1]: ambience is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[4]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.feel[6]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"}
+  ],
   "invalid_attachment": [],
   "invalid_attachment_anchor": [],
   "invalid_camera_target": [],
@@ -35,6 +40,10 @@
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "intro[1]: ambience is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[4]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.feel[6]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
  ],
  "cinematics": {
@@ -336,6 +345,19 @@
    "decoded_mb": 0.0,
    "errors": 0,
    "warnings": 0
+  },
+  "cine_skyway_bar": {
+   "level": "skyway_bar",
+   "room": "skyway_bar_room",
+   "file": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json",
+   "format": "steps",
+   "dialogue": "skyway_bar_talk",
+   "actors": ["alex", "bartender", "book", "counter", "evan", "phone", "rose", "soph", "waitress"],
+   "steps": {"ambience": 1, "face": 5, "fade": 1, "hide": 1, "hold": 11, "intrusion": 2, "move": 4, "perception": 1, "place": 7, "portraits": 2, "pose": 5, "sfx": 1, "shake": 1, "shot": 24, "show": 1, "volume": 2, "walk": 1},
+   "assets": {"pose_atlases": ["alex", "evan", "rooftop_cine", "rose", "sophetia"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 111.2,
+   "errors": 0,
+   "warnings": 4
   },
   "diner_booth_plate": {
    "level": "level2_breakfast",

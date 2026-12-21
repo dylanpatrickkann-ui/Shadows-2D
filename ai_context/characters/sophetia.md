@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/sophetia.char.json` · speaker: `sophetia`
 
-Levels: test_fangs_point, test_utilities · spoken lines: 0 · tracker: type=character, written=yes, art_requested=partial
+Levels: skyway_bar, test_fangs_point, test_utilities · spoken lines: 1 · tracker: type=character, written=yes, art_requested=partial
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sophetia.webp`
 
@@ -29,6 +29,11 @@ Open visual debt (active records, first items):
 
 - sophetia_hd_actor_2026_12_20: Not a full hero sheet: no jump, dash or attacks are cut for the controlled lead.
 - sophetia_hd_actor_2026_12_20: Walk frames are drawn about 5% shorter than idle on the sheet; scaled 1.03.
+
+
+## Dialogue
+
+`skyway_bar_talk`
 
 
 ## Retrieval

@@ -117,6 +117,7 @@
   "l6_vial_a": {"m": "Rose collected the first supply vial", "s": ["level6_infiltration/level6_infiltration.level.json"], "c": ["level6_infiltration/level6_infiltration.level.json"], "engine": true},
   "l6_vial_b": {"m": "Rose collected the second supply vial", "s": ["level6_infiltration/level6_infiltration.level.json"], "c": ["level6_infiltration/level6_infiltration.level.json"], "engine": true},
   "l6_vials_transferred": {"m": "The later reward handoff was processed", "s": ["engine/prototype/index.code.html"], "c": ["engine/prototype/index.code.html"], "engine": true},
+  "l_bar_alex_felt_room": {"m": "Alex felt the patrons’ scrutiny after his outburst; no telepathy utility granted.", "s": ["skyway_bar/cinematics/cine_skyway_bar.cinematic.json"]},
   "l_maint_sketch_done": {"m": "Ordinary hospital drawing completed (not magical Sketch)", "s": ["maintenance_room/maintenance_room.level.json"], "c": ["maintenance_room/maintenance_room.level.json"]},
   "l_maint_voicemail_left": {"m": "Evan left Emera the full voicemail", "s": ["maintenance_room/maintenance_room.level.json"], "c": ["maintenance_room/maintenance_room.level.json"]},
   "mr_awakened": {"m": "Evan reached for the red star; local utility gate opened", "c": ["engine/prototype/index.code.html", "maintenance_room/maintenance_room.level.json"], "engine": true},
@@ -151,6 +152,7 @@
   "roof_evan_contact_unremarked": {"m": "Response to the shoulder/knee contact", "g": "roof_evan_contact", "s": ["prologue_party/dialogue/prologue_rooftop_evan.dialogue.json"]},
   "roof_ichor_offer_not_offered": {"m": "Whether Alex offered ichor", "g": "roof_ichor_offer", "s": ["prologue_party/dialogue/prologue_rooftop_evan.dialogue.json"]},
   "roof_ichor_offer_offered": {"m": "Whether Alex offered ichor", "g": "roof_ichor_offer", "s": ["prologue_party/dialogue/prologue_rooftop_evan.dialogue.json"]},
+  "sophetia_met": {"m": "Sophetia introduces herself and the group agrees to follow her.", "s": ["skyway_bar/cinematics/cine_skyway_bar.cinematic.json"], "c": ["skyway_bar/skyway_bar.level.json"]},
   "stw_balcony_rear": {"m": "Balcony: the pair has turned to the railing (rear-view composite shown)", "s": ["level1_errand/cinematics/steamworks_balcony.cinematic.json"], "x": ["level1_errand/cinematics/steamworks_balcony.cinematic.json"], "c": ["level1_errand/level1_errand.level.json"]},
   "stw_balcony_seen": {"m": "Steamworks balcony scene finished", "s": ["level1_errand/cinematics/steamworks_balcony.cinematic.json"], "c": ["level1_errand/level1_errand.level.json"]},
   "stw_entrance_seen": {"m": "Steamworks entrance shot played", "s": ["level1_errand/cinematics/steamworks_entrance.cinematic.json"], "c": ["level1_errand/level1_errand.level.json"]},
@@ -305,6 +307,7 @@
   "prologue_rooftop_evan": {"level": "prologue_party", "nodes": 8, "entry_flags": [], "sets": ["prologue_rooftop_evan_completed", "roof_evan_contact_unremarked", "roof_ichor_offer_not_offered", "roof_ichor_offer_offered"]},
   "prologue_stairwell_dealer": {"level": "prologue_party", "nodes": 17, "entry_flags": ["prologue_ichor_bought"], "sets": ["prologue_ichor_bought"]},
   "prologue_ted": {"level": "prologue_party", "nodes": 4, "entry_flags": [], "sets": ["prologue_ted_paid"]},
+  "skyway_bar_talk": {"level": "skyway_bar", "nodes": 62, "entry_flags": [], "sets": []},
   "steamworks_balcony_talk": {"level": "level1_errand", "nodes": 24, "entry_flags": [], "sets": []},
   "steamworks_entrance_talk": {"level": "level1_errand", "nodes": 3, "entry_flags": [], "sets": []},
   "steamworks_hallway_talk": {"level": "level1_errand", "nodes": 1, "entry_flags": [], "sets": []},
@@ -337,7 +340,7 @@
   "condition": "any condition"
  },
  "quest_unsupported": {"protect": "no NPC health / follower mechanic in the engine", "escort": "no follower mechanic in the engine"},
- "campaign_overview": "campaign book_one: prologue_party, level1_errand, level3_arkham_park (cap 20)\nlevels: emera_drone_bay[emera]→·; haven_morning[evan]→opening; hospital_awakening[evan]→maintenance_room; interlude_01_blue_rose[rose]→level6_infiltration; level1_errand[evan]→·; level2_breakfast[evan]→level3_arkham_park; level3_arkham_park[evan]→·; level4_sneaking_out[alex]→·; level5_the_study[evan]→interlude_01_blue_rose; level6_infiltration[rose]→hospital_awakening; maintenance_room[evan]→emera_drone_bay; opening[alex]→·; prologue_party[alex]→·\nact 1 Act I: briefed 9, implemented 7, playable 6, blocked 4, deferred 1\nact 2 Act II prelude: planned 17\nact 2 Act II hubs: planned 91\nact 3 Act III Kantsville: planned 19\nact 4 Act IV Pursuit: planned 14\nact 5 Act V Gate: planned 19\nopen decisions: hub_interleaving (How the fifteen Act II hubs interleave across the three rout); rose_lockpick_book_one (Rose's lockpick doors in level6_infiltration on a Book One r)\nstory grants: alex:awakening_alex→shadow_strike/shadow_claw@engine/prototype/index.code.html; alex:power_devour_alex→devour@unset; alex:power_chronokinesis_alex→alex_chronokinesis/alex_shadow_step@unset; alex:power_time_stop_alex→time_stop@unset; evan:awakening_evan→shadow_strike@engine/prototype/index.code.html,test_level5_systems; evan:power_precognition_evan→shadow_blade/precognition@unset; evan:power_sketch_evan→evan_sketch_creation/evan_sketch_platform@unset; sophetia:join→sophetia_light_bolt/sophetia_sun_ring/sophetia_onyx_ring/sophetia_wardcraft/sophetia_arcane_lore@unset",
+ "campaign_overview": "campaign book_one: prologue_party, level1_errand, level3_arkham_park (cap 20)\nlevels: emera_drone_bay[emera]→·; haven_morning[evan]→opening; hospital_awakening[evan]→maintenance_room; interlude_01_blue_rose[rose]→level6_infiltration; level1_errand[evan]→·; level2_breakfast[evan]→level3_arkham_park; level3_arkham_park[evan]→·; level4_sneaking_out[alex]→·; level5_the_study[evan]→interlude_01_blue_rose; level6_infiltration[rose]→hospital_awakening; maintenance_room[evan]→emera_drone_bay; opening[alex]→·; prologue_party[alex]→·; skyway_bar[alex]→·\nact 1 Act I: briefed 8, implemented 8, playable 6, blocked 4, deferred 1\nact 2 Act II prelude: planned 17\nact 2 Act II hubs: planned 91\nact 3 Act III Kantsville: planned 19\nact 4 Act IV Pursuit: planned 14\nact 5 Act V Gate: planned 19\nopen decisions: hub_interleaving (How the fifteen Act II hubs interleave across the three rout); rose_lockpick_book_one (Rose's lockpick doors in level6_infiltration on a Book One r)\nstory grants: alex:awakening_alex→shadow_strike/shadow_claw@engine/prototype/index.code.html; alex:power_devour_alex→devour@unset; alex:power_chronokinesis_alex→alex_chronokinesis/alex_shadow_step@unset; alex:power_time_stop_alex→time_stop@unset; evan:awakening_evan→shadow_strike@engine/prototype/index.code.html,test_level5_systems; evan:power_precognition_evan→shadow_blade/precognition@unset; evan:power_sketch_evan→evan_sketch_creation/evan_sketch_platform@unset; sophetia:join→sophetia_light_bolt/sophetia_sun_ring/sophetia_onyx_ring/sophetia_wardcraft/sophetia_arcane_lore@unset",
  "campaign_levels": {
   "emera_drone_bay": {"party": ["emera"], "next": [], "quests": []},
   "haven_morning": {"party": ["evan"], "next": ["opening"], "quests": []},
@@ -351,6 +354,7 @@
   "level6_infiltration": {"party": ["rose"], "next": ["hospital_awakening"], "quests": []},
   "maintenance_room": {"party": ["evan"], "next": ["emera_drone_bay"], "quests": []},
   "opening": {"party": ["alex"], "next": [], "quests": []},
-  "prologue_party": {"party": ["alex"], "next": [], "quests": []}
+  "prologue_party": {"party": ["alex"], "next": [], "quests": []},
+  "skyway_bar": {"party": ["alex"], "next": [], "quests": []}
  }
 }

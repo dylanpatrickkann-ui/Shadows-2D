@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/alex.char.json` · bio: `design/characters/alex.md` · speaker: `alex`
 
-Levels: level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, test_camera_bedroom, test_utilities · spoken lines: 119 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_utilities · spoken lines: 139 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex.webp`
 
@@ -73,7 +73,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`l4_darcy_doorway`, `l4_darcy_interrupt`, `l4_evan_message`, `l4_father_photo`, `l4_stereo_diagnosis`, `l5_group_enter`, `l5_lounge`, `l5_lounge_staff`, `l5_obs_airship`, `l5_obs_drone`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_tests_alex`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_window`, `op_emerges`, `op_evening`, `op_skatepark`, `op_sunset`, `prologue_living_room_intro`, `prologue_rooftop_evan`
+`l4_darcy_doorway`, `l4_darcy_interrupt`, `l4_evan_message`, `l4_father_photo`, `l4_stereo_diagnosis`, `l5_group_enter`, `l5_lounge`, `l5_lounge_staff`, `l5_obs_airship`, `l5_obs_drone`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_tests_alex`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_window`, `op_emerges`, `op_evening`, `op_skatepark`, `op_sunset`, `prologue_living_room_intro`, `prologue_rooftop_evan`, `skyway_bar_talk`
 
 
 ## Retrieval

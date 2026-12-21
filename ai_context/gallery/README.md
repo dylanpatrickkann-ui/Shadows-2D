@@ -8,6 +8,16 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room) · Skyway Bar — Fang’s Point**  
+Room · 21 Dec 2026
+
+[![Skyway Bar — Fang’s Point](thumbs/skyway_bar/skyway_bar_room.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room)
+
+**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar) · Skyway Bar — Awakening**  
+Cinematic · 21 Dec 2026
+
+[![Skyway Bar — Awakening](thumbs/skyway_bar/cinematic--cine_skyway_bar--1.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar)
+
 **[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-exit) · Outside the hospital**  
 Room · 21 Dec 2026
 
@@ -58,18 +68,9 @@ Cinematic · 19 Dec 2026
 
 [![cine op haven](thumbs/opening/cinematic--cine_op_haven--1.webp)](levels/opening.md#opening-op-haven-cinematic-cine-op-haven)
 
-**[Level 4: Sneaking Out](levels/level4_sneaking_out.md#level4-sneaking-out-alex-bedroom) · Alex's room**  
-Room · 17 Dec 2026
-
-[![Alex's room](thumbs/level4_sneaking_out/alex_bedroom.webp)](levels/level4_sneaking_out.md#level4-sneaking-out-alex-bedroom)
-
-**[Level 4: Sneaking Out](levels/level4_sneaking_out.md#level4-sneaking-out-fire-escape) · Fire escape**  
-Room · 17 Dec 2026
-
-[![Fire escape](thumbs/level4_sneaking_out/fire_escape.webp)](levels/level4_sneaking_out.md#level4-sneaking-out-fire-escape)
-
 ## Levels
 
+- **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 21 Dec 2026<br>1 room
 - **[Hospital escape](levels/hospital_awakening.md)** · 21 Dec 2026<br>4 rooms
 - **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
