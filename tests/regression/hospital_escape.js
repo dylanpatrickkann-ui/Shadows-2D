@@ -5,7 +5,7 @@
   const checks = [], info = {};
   const ok = (name, cond, got) => checks.push({ name, ok: !!cond, got: cond ? undefined : JSON.parse(JSON.stringify(got === undefined ? null : got)) });
   const DT = 1 / 60, said = [], poses = new Set();
-  let sparkFx = 0, hiddenFrames = 0, stagedHidden = 0, stagedVisible = 0, modal = 0;
+  let sparkFx = 0, hiddenFrames = 0, stagedHidden = 0, stagedVisible = 0, modal = 0; const still = { frames: 0, clear: 0, ok: true };
   const quiet = () => { toast.t = 0; banner = 0; fade = 0; };
   const clear = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} };
   const watch = () => {
@@ -14,6 +14,7 @@
     if (p.hidden) hiddenFrames++;
     if (S.flags.bay_panel_staged) { if (p.hidden) stagedHidden++; else stagedVisible++; }
     if (S.utilityModal) modal++;
+    if (rk === 'hospital_exit') { still.frames++; if (PC.fade && PC.fade.v < .05) still.clear++; still.ok = still.ok && !!room.hideHero && room.bg[0].sprite === 'he_exit_still'; }   // the still plays through to the next level on its own
   };
   const tick = (n = 1) => { for (let i = 0; i < n; i++) { if (dlg.length) { const d = dlg[0]; if (!d._seen) { d._seen = 1; said.push((d.who || '') + ': ' + d.s); } pressed.use = 1; } step(DT); watch(); } };
   const settle = (max = 9000) => { let n = 0; while ((S.run || dlg.length) && n < max && running) { tick(); n++; } if (running) tick(2); return n; };
@@ -72,8 +73,8 @@
   { const ex = room.exits.find(e => e.id === 'to_stairs'); standIn(ex.area); tick(4); quiet(); }
   ok('the corridor leads to the service stairwell', rk === 'hospital_stairwell', rk);
   const endBefore = ends;
-  ok('Rose opens the alarmed exit with a multitool, then the outside still', enterArea('he_bypass') && (settle(), S.flags.he_exit_open) && has(/multitool/) && rk === 'hospital_exit', rk);
-  ok('outside is a cinematic still: the hero is hidden (its actors are baked into the composite)', room.hideHero && room.bg[0].sprite === 'he_exit_still');
+  ok('Rose opens the alarmed exit with a multitool, then the outside still', enterArea('he_bypass') && (settle(), S.flags.he_exit_open) && has(/multitool/) && still.frames > 0, { rk, still });
+  ok('outside is a cinematic still: the hero is hidden (its actors are baked into the composite)', still.ok && still.clear > 5, still);
   settle();
   ok('outside narration, then the level hands over to the maintenance room (once)', S.flags.he_escaped && has(/strange moon/) && ends === endBefore + 1 &&
      LEVEL === 'maintenance' && HERO === 'evan' && document.getElementById('end').hidden, { ends, LEVEL, said: said.slice(-3) });

@@ -69,7 +69,7 @@ so the room's night exterior shows through), `derive: lid_fold`, per-piece `tol`
 Hallway: Alex's door, sconces, father photo above the console, Darcy's door, stairwell portal (visual; bark only), runner.
 Darcy's room: floral bed under the night window, nightstand, one bookshelf (uneven stacks), free-standing mirror, rug, chair,
 plant, Haven poster and blossom print; central floor clear; door open, Alex talks from the threshold.
-Fire escape: deck art, back rail (behind) and front rails (in front of the actor); structure is colliders (`landing` 80 high,
+Fire escape: deck art, back rail (behind) and front rails (in front of the actor); structure is colliders (`landing` 146 high since 2026-12-17,
 `rail_front`/`rail_left`/`rail_right` 300 high) so the only way down is the ladder beat.
 
 ## Scene sequence (flags in `content/flags.json`)

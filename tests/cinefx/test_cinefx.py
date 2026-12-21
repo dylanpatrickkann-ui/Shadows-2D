@@ -119,7 +119,8 @@ class Migrations(unittest.TestCase):
         self.assertEqual(J["intro"], orig)
         self.assertEqual(J["end"][0], {"set_flag": "stw_station_seen"})
 
-    def test_skyrail_timeline_keeps_every_beat_time(self):
+    def test_skyrail_timeline_opens_and_dialogue_cues_carry_the_beats(self):
+        # restaged 2026-12-10 (71b7e90): a timed opening, then the player-advanced dialogue poses the pair line by line
         J, info = cinefx.compile_cinematic(CTX.cinematics["steamworks_skyrail"], CTX, "s", [])
         lanes = J["intro"][0]["parallel"]
         times = {}
@@ -135,8 +136,11 @@ class Migrations(unittest.TestCase):
                     times.setdefault("shots", []).append(round(t, 4))
                     t += v.get("move", 0) if v.get("wait") else 0
         self.assertEqual({k: v for k, v in times.items() if k != "shots"},
-                         {"quiet_hangover": 0, "chuck_explains": 5.8, "evan_headache": 8.4, "evan_responds": 10.6, "evan_withdraws": 13.0, "shared_silence": 15.2})
-        self.assertEqual(times["shots"], [0, 2.4, 16.8])
+                         {"quiet_hangover": 0})
+        self.assertEqual(times["shots"], [0, 2.4])
+        cued = {st["pose"]["pose"] for steps in J["cues"].values() for st in steps if "pose" in st}
+        self.assertEqual(cued, {"chuck_explains", "evan_headache", "evan_responds", "evan_withdraws"})
+        self.assertEqual(next(st["pose"]["pose"] for st in J["outro"] if "pose" in st), "shared_silence")
         self.assertEqual(J["end"][0], {"set_flag": "stw_skyrail_seen"})
 
     def test_rooftop_seat_marker_and_cues_untouched(self):
@@ -305,7 +309,14 @@ class Events(unittest.TestCase):
 
 class Patches(unittest.TestCase):
     def setUp(self):
+        # patch mechanics are tested on a longer timeline than the current scene has (it only times its opening), so
+        # restaging the scene cannot break them
         self.doc = copy.deepcopy(CTX.cinematics["steamworks_skyrail"])
+        pair = next(t for t in self.doc["timeline"]["tracks"] if t["id"] == "pair")
+        pair["clips"] = [clip(i, at, {"pose": {"actor": "pair", "pose": p}}) for i, at, p in (
+            ("p_quiet", 0, "quiet_hangover"), ("p_explains", 5.8, "chuck_explains"), ("p_headache", 8.4, "evan_headache"),
+            ("p_responds", 10.6, "evan_responds"), ("p_withdraws", 13.0, "evan_withdraws"), ("p_silence", 15.2, "shared_silence"))]
+        next(t for t in self.doc["timeline"]["tracks"] if t["id"] == "camera")["clips"].append(clip("tail", 18, {"hold": 1}))
         self.rev = cinefx.sha(json.dumps(self.doc))
 
     def patch(self, ops, rev=None):
@@ -395,10 +406,10 @@ class Handoffs(unittest.TestCase):
                  "changes": [], "outputs": [{"path": str(pp.relative_to(ROOT))}], "tests": [{"id": t["id"], "result": "pass"} for t in h["acceptance_tests"]],
                  "limitations": [], "deferred": [], "author_decisions": []}
             pp.write_text(json.dumps({"format": "shadows2d.cinematic_patch/1", "cinematic": "steamworks_skyrail", "base_revision": rev,
-                                      "ops": [{"op": "set_clip", "clip": "p_explains", "set": {"at": 6}}]}))
+                                      "ops": [{"op": "set_clip", "clip": "push_in", "set": {"at": 2.6}}]}))
             self.assertEqual(H.validate_completion(c)[0], [])
             pp.write_text(json.dumps({"format": "shadows2d.cinematic_patch/1", "cinematic": "steamworks_skyrail", "base_revision": "0" * 64,
-                                      "ops": [{"op": "set_clip", "clip": "p_explains", "set": {"at": 6}}]}))
+                                      "ops": [{"op": "set_clip", "clip": "push_in", "set": {"at": 2.6}}]}))
             self.assertTrue(any("rejected" in e for e in H.validate_completion(c)[0]))
             bad = {**h, "cinematic": None}
             self.assertTrue(any("names its cinematic" in e for e in H.validate_handoff(bad)[0]))

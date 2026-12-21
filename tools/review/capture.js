@@ -37,7 +37,7 @@ window.__review = spec => {
   if (spec.kind === 'encounter') {
     arrive(); const en = (room.encounters || []).find(e => e.id === spec.id); if (!en) throw Error('no encounter ' + spec.id);
     Object.assign(room, {triggers: [], exits: []}); S.debug = {invuln: true};
-    startEncounter(spec.id, null); if (!S.enc) throw Error('encounter did not start');
+    startEncounter(spec.id, null); if (!en.active) throw Error('encounter did not start');
     let g = 0; while (!(room.enemies || []).length && g++ < 600) tick();
     if (!(room.enemies || []).length) throw Error('no enemies spawned in 10 s');
     const e0 = room.enemies[0], [z0, z1] = zr(); place(Math.max(30, e0.x - 130), Math.max(z0, Math.min(z1, e0.z))); snapCam();

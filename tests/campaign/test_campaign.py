@@ -102,6 +102,10 @@ class Model(unittest.TestCase):
         tmp = fixture_root()
         try:
             (tmp / CF.REGISTER).write_text(REGISTER)
+            dec = json.loads((tmp / CF.DECISIONS).read_text())             # own statuses: the author closes the real ones over time
+            for d in dec["decisions"]:
+                d["status"] = {"blindfold_trial": "open", "first_hub_mandatory_quests": "decided"}.get(d["id"], d["status"])
+            (tmp / CF.DECISIONS).write_text(json.dumps(dec))
             ctx = N.Ctx(tmp)
             m = CF.model(ctx)
             U = {u["unit_id"]: u for u in m["units"]}
@@ -110,7 +114,7 @@ class Model(unittest.TestCase):
             self.assertTrue(U["1.12"]["blocked"])                          # blockers column
             self.assertEqual(U["1.99"]["indicator"], "planned")            # register says built, no such level: corrected down
             self.assertIn("blindfold_trial", U["E1.q1"]["decisions"])      # open decision attached, never resolved
-            self.assertIn("first_hub_mandatory_quests", U["E1.q2"]["decisions"])
+            self.assertNotIn("first_hub_mandatory_quests", U["E1.q2"]["decisions"])   # decided: no longer attached
             F = CF.check_model(m, ctx)
             self.assertTrue(any(f["code"] == "register_evidence" and f["where"] == "1.99" for f in F))
             self.assertTrue(any(f["code"] == "open_decision" and f["where"] == "E1.q2" for f in F))

@@ -127,6 +127,15 @@ def main():
             check("15. preview, seek and stop leave flags, marks, inventory and once-records untouched", flags0 == flags1, [flags0, flags1])
 
             # ---- editing: clips, drag/resize, undo/redo, copy/paste, markers, dialogue inspector
+            # The Skyrail scene only times its opening since 2026-12-10 (dialogue cues carry the rest). Timeline editing is tested
+            # on the staged copy with a longer pair track, so restaging the real scene cannot break these checks.
+            sky = tmp / "content/levels/level1_errand/cinematics/steamworks_skyrail.cinematic.json"
+            J = json.loads(sky.read_text(encoding="utf-8"))
+            next(t for t in J["timeline"]["tracks"] if t["id"] == "pair")["clips"] = [
+                {"id": i, "at": at, "dur": dur, "step": {"pose": {"actor": "pair", "pose": p}}} for i, at, dur, p in (
+                    ("p_quiet", 0, 5.8, "quiet_hangover"), ("p_explains", 5.8, 2.6, "chuck_explains"), ("p_headache", 8.4, 2.2, "evan_headache"),
+                    ("p_responds", 10.6, 2.4, "evan_responds"), ("p_withdraws", 13.0, 2.2, "evan_withdraws"), ("p_silence", 15.2, 1.6, "shared_silence"))]
+            sky.write_text(json.dumps(J, indent=1), encoding="utf-8")
             A("await Studio.cinematics.open('steamworks_skyrail')")
             page.wait_for_function("Studio.cinematics.cur && Studio.cinematics.cur.id === 'steamworks_skyrail' && Studio.doc.id === 'level1_errand'", timeout=60000)
             n0 = E("Studio.cinematics.cur.doc.timeline.tracks.flatMap(t => t.clips).length")

@@ -76,7 +76,8 @@ def main():
                       and not any(f"level:{u['unit_id']}" in level_nodes for u in units), {"later": sorted(later), "built": built[:5]})
             else:
                 check("13. without the register, no planning unit is shown as content (and the tab says why)", "PR #16" in tab)
-            check("open decisions are listed, none resolved", {x["id"] for x in d["model"]["decisions"]} >= {"hub_interleaving", "first_hub_mandatory_quests", "blindfold_trial"} and all(x["status"] == "open" for x in d["model"]["decisions"]))
+            real = {x["id"]: x["status"] for x in json.loads((ROOT / "design/gdd/production/open_decisions.json").read_text(encoding="utf-8"))["decisions"]}
+            check("author decisions are listed with their recorded status, none resolved by the Studio", {x["id"]: x["status"] for x in d["model"]["decisions"]} == real and real.get("hub_interleaving") == "open", d["model"]["decisions"])
             check("continuity findings include the approved renames still open in Level 3", any(f.get("rule") == "pomni_park_name" for f in d["findings"]))
             r = A("return await Studio.campaign.simulate(['level2_breakfast', 'emera_drone_bay'], 3000)")
             check("15. the bounded progression search runs from the Studio", [x["verdict"] for x in r["results"]] == ["proven_reachable", "proven_reachable"], r["results"])
