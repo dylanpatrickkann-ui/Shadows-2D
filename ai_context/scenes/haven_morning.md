@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/haven_morning.webp` (all rooms); per room `
 | `haven_service` | Service street | 594.188×360 | municipal_maintenance_worker, maintenance_construct | haven_commercial | 0/2 |  | `art/source/haven_opening_2026_12_19/haven_service_street.png` |
 
 
-## Runtime art loaded for this level (33.77 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (36.1 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -37,6 +37,7 @@ Preview: `ai_context/previews/scenes/haven_morning.webp` (all rooms); per room `
 | `art/atlases/prototype/haven_residents_a_atlas.webp` | 3840×2688 | 2.02 | not_recorded |
 | `art/atlases/prototype/haven_residents_b_atlas.webp` | 4032×2688 | 2.17 | not_recorded |
 | `art/atlases/prototype/haven_street_kit_atlas.webp` | 4059×1006 | 3.61 | not_recorded |
+| `art/atlases/prototype/haven_street_tough_cast_atlas.webp` | 4032×3584 | 2.33 | not_recorded |
 | `art/atlases/prototype/haven_vendors_atlas.webp` | 3840×2688 | 2.59 | not_recorded |
 | `art/source/haven_opening_2026_12_19/brewer_apartment_hallway.png` | 1944×809 | 2.43 | approved |
 | `art/source/haven_opening_2026_12_19/brewer_living_kitchen.png` | 1942×809 | 2.34 | approved |

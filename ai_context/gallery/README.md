@@ -8,6 +8,16 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene) · cine hm intervene**  
+Cinematic · 21 Dec 2026
+
+[![cine hm intervene](thumbs/haven_morning/cinematic--cine_hm_intervene--1.webp)](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene)
+
+**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial-encounter-hm-street-fight) · hm_street_fight (haven_tough)**  
+Encounter · 21 Dec 2026
+
+[![hm_street_fight (haven_tough)](thumbs/haven_morning/encounter--hm_street_fight.webp)](levels/haven_morning.md#haven-morning-haven-commercial-encounter-hm-street-fight)
+
 **[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room) · Skyway Bar — Fang’s Point**  
 Room · 21 Dec 2026
 
@@ -58,23 +68,13 @@ Cinematic · 19 Dec 2026
 
 [![cine op fall](thumbs/opening/cinematic--cine_op_fall--1.webp)](levels/opening.md#opening-op-fall-cinematic-cine-op-fall)
 
-**[Opening](levels/opening.md#opening-op-hall-cinematic-cine-op-hall) · cine op hall**  
-Cinematic · 19 Dec 2026
-
-[![cine op hall](thumbs/opening/cinematic--cine_op_hall--1.webp)](levels/opening.md#opening-op-hall-cinematic-cine-op-hall)
-
-**[Opening](levels/opening.md#opening-op-haven-cinematic-cine-op-haven) · cine op haven**  
-Cinematic · 19 Dec 2026
-
-[![cine op haven](thumbs/opening/cinematic--cine_op_haven--1.webp)](levels/opening.md#opening-op-haven-cinematic-cine-op-haven)
-
 ## Levels
 
+- **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 21 Dec 2026<br>1 room
 - **[Hospital escape](levels/hospital_awakening.md)** · 21 Dec 2026<br>4 rooms
 - **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
-- **[Haven, early morning](levels/haven_morning.md)** · 19 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 17 Dec 2026<br>7 rooms
 - **[Level 5: The Study](levels/level5_the_study.md)** · 17 Dec 2026<br>8 rooms
 - **[Prologue: The Party](levels/prologue_party.md)** · 16 Dec 2026<br>4 rooms, 1 cinematic

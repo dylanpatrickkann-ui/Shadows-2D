@@ -2,7 +2,73 @@
 
 `haven_morning` · [← all levels](../README.md) · [scene notes](../../scenes/haven_morning.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50500232902/artifacts/17314103701)** (9.8 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50919133159/artifacts/17489461731)** (9.8 MB, until 20 Jan 2027)
+
+<a id="haven-morning-haven-commercial"></a>
+
+## Commercial block
+
+Room `haven_commercial` · changed 19 Dec 2026
+
+On arrival
+
+![Commercial block, On arrival](../thumbs/haven_morning/haven_commercial.webp)
+
+Later state
+
+![Commercial block, Later state](../thumbs/haven_morning/haven_commercial--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Commercial block, whole room](../../previews/rooms/haven_morning__haven_commercial.webp)
+
+</details>
+
+<a id="haven-morning-haven-commercial-encounter-hm-street-fight"></a>
+
+### hm_street_fight (haven_tough)
+
+Encounter `hm_street_fight` · changed 21 Dec 2026
+
+Encounter
+
+![hm_street_fight (haven_tough), Encounter](../thumbs/haven_morning/encounter--hm_street_fight.webp)
+
+<a id="haven-morning-haven-commercial-cinematic-cine-hm-aftermath"></a>
+
+### cine hm aftermath
+
+Cinematic `cine_hm_aftermath` · changed 19 Dec 2026
+
+Cinematic 1/3
+
+![cine hm aftermath, Cinematic 1/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--1.webp)
+
+Cinematic 2/3
+
+![cine hm aftermath, Cinematic 2/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--2.webp)
+
+Cinematic 3/3
+
+![cine hm aftermath, Cinematic 3/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--3.webp)
+
+<a id="haven-morning-haven-commercial-cinematic-cine-hm-intervene"></a>
+
+### cine hm intervene
+
+Cinematic `cine_hm_intervene` · changed 21 Dec 2026
+
+Cinematic 1/3
+
+![cine hm intervene, Cinematic 1/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--1.webp)
+
+Cinematic 2/3
+
+![cine hm intervene, Cinematic 2/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--2.webp)
+
+Cinematic 3/3
+
+![cine hm intervene, Cinematic 3/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--3.webp)
 
 <a id="haven-morning-hm-wake"></a>
 
@@ -143,72 +209,6 @@ On arrival
 ![Residential row, whole room](../../previews/rooms/haven_morning__haven_row.webp)
 
 </details>
-
-<a id="haven-morning-haven-commercial"></a>
-
-## Commercial block
-
-Room `haven_commercial` · changed 19 Dec 2026
-
-On arrival
-
-![Commercial block, On arrival](../thumbs/haven_morning/haven_commercial.webp)
-
-Later state
-
-![Commercial block, Later state](../thumbs/haven_morning/haven_commercial--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Commercial block, whole room](../../previews/rooms/haven_morning__haven_commercial.webp)
-
-</details>
-
-<a id="haven-morning-haven-commercial-encounter-hm-street-fight"></a>
-
-### hm_street_fight (haven_tough)
-
-Encounter `hm_street_fight` · changed 19 Dec 2026
-
-Encounter
-
-![hm_street_fight (haven_tough), Encounter](../thumbs/haven_morning/encounter--hm_street_fight.webp)
-
-<a id="haven-morning-haven-commercial-cinematic-cine-hm-aftermath"></a>
-
-### cine hm aftermath
-
-Cinematic `cine_hm_aftermath` · changed 19 Dec 2026
-
-Cinematic 1/3
-
-![cine hm aftermath, Cinematic 1/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--1.webp)
-
-Cinematic 2/3
-
-![cine hm aftermath, Cinematic 2/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--2.webp)
-
-Cinematic 3/3
-
-![cine hm aftermath, Cinematic 3/3](../thumbs/haven_morning/cinematic--cine_hm_aftermath--3.webp)
-
-<a id="haven-morning-haven-commercial-cinematic-cine-hm-intervene"></a>
-
-### cine hm intervene
-
-Cinematic `cine_hm_intervene` · changed 19 Dec 2026
-
-Cinematic 1/3
-
-![cine hm intervene, Cinematic 1/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--1.webp)
-
-Cinematic 2/3
-
-![cine hm intervene, Cinematic 2/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--2.webp)
-
-Cinematic 3/3
-
-![cine hm intervene, Cinematic 3/3](../thumbs/haven_morning/cinematic--cine_hm_intervene--3.webp)
 
 <a id="haven-morning-haven-park"></a>
 
