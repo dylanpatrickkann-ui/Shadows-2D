@@ -1,0 +1,69 @@
+{
+  "id": "bow_user",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Bow (archer, poacher): keeps distance, a readable draw, a fast arrow (Precognition reads the draw), retreats when rushed, a weak sidearm up close.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "use": [
+    "ranged_shooter"
+  ],
+  "attacks": {
+    "shot": {
+      "range": [
+        110,
+        520
+      ],
+      "weight": 3,
+      "cooldown": 1.4,
+      "tell": {
+        "duration": 0.85,
+        "anim": "draw"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 520,
+                  "multiplier": 0.9,
+                  "radius": 4,
+                  "color": "#d8c8a0"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.5
+      }
+    },
+    "burst": null,
+    "sidearm": {
+      "range": [
+        0,
+        48
+      ],
+      "weight": 2,
+      "cooldown": 1.5,
+      "tell": {
+        "duration": 0.4
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.5,
+          "reach": 42,
+          "knockback": 200
+        }
+      },
+      "recover": {
+        "duration": 0.5,
+        "then": "evade"
+      }
+    }
+  }
+}

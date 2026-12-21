@@ -1,0 +1,49 @@
+{
+  "id": "sheep",
+  "name": "Sheep",
+  "family": "beast",
+  "bestiary_family": "Passive wildlife and livestock",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry sheep.",
+  "lore": "See design/bestiary/BESTIARY.md (sheep).",
+  "stats": {
+    "hp": 40,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Feeds and wanders; scatters inside its area when startled or hit, then settles. Never fights.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "livestock"
+    ]
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#dcd6c8",
+    "accent": "#202020",
+    "w": 44,
+    "h": 42,
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: idle, graze, walk, startled, run"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

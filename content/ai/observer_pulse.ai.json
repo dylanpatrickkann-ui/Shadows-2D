@@ -1,0 +1,126 @@
+{
+  "id": "observer_pulse",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Watching eyes (Beyond watcher): floats at range and tracks the hero; sustained observation presses on a warlock's Sanity; a focused psychic pulse when hostile; weak up close.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Sanity amounts are DRAFT and only ever reach warlock heroes (the sanity effect ignores everyone else). Observation pressure runs whatever the disposition, so a Watcher that ignores a warlock still unsettles them. No overlap cap yet (review asks for diminishing returns).",
+  "hover_y": 80,
+  "engage": "watch",
+  "fallback": "watch",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 30,
+        "speed": 20
+      },
+      "y": 80
+    },
+    "watch": {
+      "move": {
+        "type": "keep_distance",
+        "range": 220,
+        "speed": 60,
+        "jitter": 10
+      },
+      "duration": [
+        1.2,
+        2.0
+      ],
+      "y": 80
+    },
+    "flinch": {
+      "move": {
+        "type": "retreat",
+        "range": 260,
+        "speed": 140
+      },
+      "duration": 0.6,
+      "y": 90
+    }
+  },
+  "attacks": {
+    "pulse": {
+      "range": [
+        60,
+        360
+      ],
+      "weight": 1,
+      "cooldown": 3.5,
+      "magical": true,
+      "tell": {
+        "duration": 0.9,
+        "anim": "focus"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "zone": {
+                  "at": "player",
+                  "radius": 54,
+                  "delay": 0.7,
+                  "multiplier": 0.6,
+                  "ring": true,
+                  "color": "#9a6cff"
+                }
+              },
+              {
+                "sanity": -3,
+                "if": {
+                  "hero_warlock": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "hero_warlock": true
+          },
+          {
+            "player_within": 260
+          }
+        ]
+      },
+      "cooldown": 2,
+      "do": [
+        {
+          "sanity": -1
+        }
+      ]
+    },
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "player_within": 80
+          },
+          {
+            "attacking": false
+          }
+        ]
+      },
+      "cooldown": 2,
+      "do": [
+        {
+          "goto": "flinch"
+        }
+      ]
+    }
+  ]
+}

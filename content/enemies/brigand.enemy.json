@@ -1,0 +1,106 @@
+{
+  "id": "brigand",
+  "name": "Brigand",
+  "family": "human",
+  "bestiary_family": "Imperial irregular combatants",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry brigand.",
+  "lore": "See design/bestiary/BESTIARY.md (brigand).",
+  "stats": {
+    "hp": 240,
+    "attack": 22,
+    "armor": 10,
+    "pierce": 0,
+    "move_speed": 0.9
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Experienced bandit: blocks behind a heavy weapon, counters deliberately, hits hard.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "guard_fighter"
+    ],
+    "guard": {
+      "reduce": 0.6,
+      "break_after": 3
+    },
+    "attacks": {
+      "strike": {
+        "tell": {
+          "duration": 0.7
+        },
+        "active": {
+          "hit": {
+            "multiplier": 1.4,
+            "reach": 60,
+            "knockback": 240
+          }
+        },
+        "recover": {
+          "duration": 0.9
+        }
+      }
+    },
+    "states": {
+      "flee": {
+        "move": {
+          "type": "flee",
+          "speed": 200
+        },
+        "anim": "run"
+      }
+    },
+    "add_reactions": [
+      {
+        "on": "hurt",
+        "if": {
+          "hp_below": 0.25
+        },
+        "chance": 0.5,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      },
+      {
+        "on": "ally_died",
+        "if": {
+          "allies_lte": 0
+        },
+        "chance": 0.4,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      }
+    ]
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#5a4636",
+    "accent": "#c9a27a",
+    "w": 32,
+    "h": 72
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: heavy weapon, block, counter"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

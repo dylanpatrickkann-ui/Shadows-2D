@@ -1,0 +1,53 @@
+{
+  "id": "wolf",
+  "name": "Wolf",
+  "family": "beast",
+  "bestiary_family": "Ordinary hostile wildlife",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry wolf.",
+  "lore": "See design/bestiary/BESTIARY.md (wolf).",
+  "stats": {
+    "hp": 110,
+    "attack": 16,
+    "armor": 4,
+    "pierce": 0,
+    "move_speed": 1.15
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Pack predator: circles, darts in to bite and peels away; packmates take turns. Trusts Alex (canid rule): never attacks him, flees if he attacks; any wolf flees at half health.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "pack_hunter",
+      "canid_affinity"
+    ],
+    "disposition": {
+      "default": "hostile"
+    }
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#6a6460",
+    "accent": "#ffd060",
+    "w": 48,
+    "h": 40,
+    "death": "collapse"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: idle, walk, run, lunge, bite, hurt, flee, follow"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Ordinary wildlife, not Alex's Beyond pack (D04: the pack is Book Two). Affinity applies to Alex only; D07 placeholders for party switching and follower limits."
+}

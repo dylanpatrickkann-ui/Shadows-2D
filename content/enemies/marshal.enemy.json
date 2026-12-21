@@ -1,0 +1,79 @@
+{
+  "id": "marshal",
+  "name": "Marshal",
+  "family": "construct",
+  "bestiary_family": "Haven civilian and domestic security",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry marshal.",
+  "lore": "See design/bestiary/BESTIARY.md (marshal).",
+  "stats": {
+    "hp": 320,
+    "attack": 24,
+    "armor": 14,
+    "pierce": 0,
+    "move_speed": 0.85
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Heavy security construct: grapple-and-knockdown lunges and defensive heavy strikes, with a clear release window afterwards.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "heavy_striker"
+    ],
+    "attacks": {
+      "grapple": {
+        "range": [
+          40,
+          140
+        ],
+        "weight": 2,
+        "cooldown": 4,
+        "tell": {
+          "duration": 0.8
+        },
+        "active": {
+          "duration": 0.3,
+          "move": {
+            "type": "dash",
+            "speed": 300
+          },
+          "hit": {
+            "shape": "contact",
+            "multiplier": 1.2,
+            "reach": 30,
+            "knockback": 360
+          }
+        },
+        "recover": {
+          "duration": 1.4,
+          "anim": "release"
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#b6bcc6",
+    "accent": "#60c8ff",
+    "w": 36,
+    "h": 82,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: grapple, knockdown, heavy strike, block, release, stagger"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. A real grapple (hold, escape input) needs S08; the lunge plus knockback stands in."
+}

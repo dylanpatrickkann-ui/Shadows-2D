@@ -1,0 +1,51 @@
+{
+  "id": "skitterer",
+  "name": "Skitterer",
+  "family": "horror",
+  "bestiary_family": "Beyond lesser manifestations",
+  "eldritch": true,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry skitterer.",
+  "lore": "See design/bestiary/BESTIARY.md (skitterer).",
+  "stats": {
+    "hp": 25,
+    "attack": 8,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.2
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Small shifting arthropod body: erratic darting, a brief stillness, a weak scratch. Comes in groups; area attacks break them up.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "swarmling",
+      "faction_beyond"
+    ]
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#18101c",
+    "accent": "#c040ff",
+    "w": 18,
+    "h": 12,
+    "death": "disperse",
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: discontinuous crawl, strike, disperse"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Group sizes are encounter data (a wave of several); spawn groups (S16) are not built."
+}

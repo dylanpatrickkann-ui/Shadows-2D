@@ -1,0 +1,50 @@
+{
+  "id": "tendril",
+  "name": "Tendril",
+  "family": "horror",
+  "bestiary_family": "Beyond lesser manifestations",
+  "eldritch": true,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry tendril.",
+  "lore": "See design/bestiary/BESTIARY.md (tendril).",
+  "stats": {
+    "hp": 80,
+    "attack": 18,
+    "armor": 4,
+    "pierce": 0,
+    "move_speed": 0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Appendage rooted in a wall or floor: the surface darkens, it extends and lashes or sweeps, then retracts. Hit it while it is out.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "stationary_appendage",
+      "faction_beyond"
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#120a16",
+    "accent": "#c040ff",
+    "w": 14,
+    "h": 90,
+    "death": "disperse"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: emergence, tell, extend, sweep, retract, defeat"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

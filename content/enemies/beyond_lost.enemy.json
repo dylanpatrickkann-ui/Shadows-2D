@@ -1,0 +1,73 @@
+{
+  "id": "beyond_lost",
+  "name": "Lost",
+  "family": "human",
+  "bestiary_family": "Humans touched by the Beyond",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry beyond_lost.",
+  "lore": "See design/bestiary/BESTIARY.md (beyond_lost).",
+  "stats": {
+    "hp": 60,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "A recognisable civilian, altered: wanders, reacts to things no one else sees, and flees when attacked. Not a fighter, never a kill.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "frightened_civilian"
+    ],
+    "states": {
+      "slump": {
+        "move": {
+          "type": "hold"
+        },
+        "duration": 1.0,
+        "anim": "disturbed",
+        "then": "gone"
+      },
+      "gone": {
+        "move": {
+          "type": "hold"
+        },
+        "on_enter": [
+          {
+            "leave": true
+          }
+        ]
+      }
+    }
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#6a6070",
+    "accent": "#e0d0c0",
+    "w": 24,
+    "h": 66,
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "reuse civilian sprites: disturbed idle, wander, reaction"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Non-lethal defeat: beaten Lost leave, they never die and give nothing. Hostile, defensive or lucid dispositions are spawn patches.",
+  "defeat": {
+    "state": "slump",
+    "text": "They stumble away."
+  }
+}

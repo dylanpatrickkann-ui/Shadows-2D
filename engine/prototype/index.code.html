@@ -3322,6 +3322,7 @@ function updBarks(dt){if(bcur){bcur.t-=dt;if(bcur.t<=0)bcur=null}if(!bcur&&bq.le
 function startEncounter(id,tr){const en=(room.encounters||[]).find(e=>e.id===id);if(!en||en.active)return;
   en.active=true;en.trig=tr;en.room=rk;en.mobs=[];en.waveMobs=[];en.spawned=[];en.idx=0;en.t=0;en.rfired={};
   en.waves.forEach((w,i)=>{if(!w.when&&!w.manual)encSpawnWave(en,i)});   // waves with "when"/"manual" wait (design/rules/enemy-ai.md)
+  if(en.ambient){encFire(en,'start');return}   // ambient population (wildlife, workers, crowds): no S.enc, no room lock, no combat state of its own
   S.enc=en;encFire(en,'start')}
 function updEncounter(){const en=S.enc;if(!en||en.room!==rk)return;if(en.mobs.every(e=>e.dead&&e.deadT>(ENEMIES[e.k]?.render?.clear_after??1))&&!encPending(en)){S.enc=null;en.active=false;encFire(en,'clear');runEffects(en.on_clear);evHook('encounter_clear',{room:en.room,encounter:en.id})}}
 // exits
@@ -4502,7 +4503,7 @@ function artDamage(e,h,o={}){if(e.dead||e.invuln>0)return 0;const es=enemyStats(
   else{const spell=h.scaling==='spell',atk=spell?spellAtk():STAT.atk,band=h.damage_type==='eldritch'&&isWarlock(HERO)?eldritchBonus(sanState(CH().sanity)):0;
     let m=(o.mult??h.multiplier??1)*(o.bonus||1);if(e.vuln&&e.vuln.t>0&&MAGICAL.includes(h.damage_type))m*=e.vuln.mult;
     d=dmgCalc(atk*(1+band)*vsMult(e),m,es.armor,Math.min(1,(spell?0:STAT.pierce)+(h.armor_ignore||0)))}
-  e.hp-=d;e.flash=.12;const dir=o.dir??(Math.sign(e.x-p.x)||p.face);pop(e.x,e.z,e.y+26,String(d),o.col||(h.damage_type==='light'?'#fff2b0':h.damage_type==='physical'?'#dcdcdc':'#c9a0ff'));
+  if(e.ai)d=aiGuardDmg(e,d,p.x,h.damage_type);e.hp-=d;e.flash=.12;const dir=o.dir??(Math.sign(e.x-p.x)||p.face);pop(e.x,e.z,e.y+26,String(d),o.col||(h.damage_type==='light'?'#fff2b0':h.damage_type==='physical'?'#dcdcdc':'#c9a0ff'));
   sparks(e.x-dir*6,e.z,e.y,o.sparks??8,o.col||(h.damage_type==='light'?'#fff6c8':'#b48cff'));if(!o.noHitstop)hitstop=o.hitstop??Math.max(hitstop,.05);
   reactEnemy(e,{kb:dir*(o.kb??h.knockback??0),stagger:h.stagger_s||0,hurt:d});ACOMBAT.onHit(e,h);if(e.hp<=0)killEnemy(e);return d}
 function reactEnemy(e,r){if(S.freeze&&!frozenImmune(e)){const q=e.deferred||(e.deferred={kb:0,stagger:0,hurt:0,pull:null});if(r.kb)q.kb=r.kb;q.stagger=Math.max(q.stagger,r.stagger||0);q.hurt+=r.hurt||0;if(r.pull)q.pull=r.pull;return}
@@ -4671,7 +4672,7 @@ function assist(id){if(S.dis.has('offense'))return false;if(id===HERO||!S.party.
   S.assists.push({id,x:p.x-p.face*34,z:p.z+6,face:p.face,t:0,st:charStat(id),hit:false});return true}
 function updAssists(dt){for(const a of S.assists){a.t+=dt;if(!a.hit&&a.t>.18){a.hit=true;
     for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-a.x)*a.face;if(fxd>-8&&fxd<90&&Math.abs(e.z-a.z)<26&&Math.abs(e.y-38)<40){
-      const es=enemyStats(e),d=dmgCalc(a.st.atk,1,es.armor,a.st.pierce);e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e);else aiHurt(e,d)}}}}
+      const es=enemyStats(e),d=aiGuardDmg(e,dmgCalc(a.st.atk,1,es.armor,a.st.pierce),a.x,'physical');e.hp-=d;e.flash=.12;pop(e.x,e.z,e.y+26,String(d),'#9fd0ff');if(e.hp<=0&&!e.dead)killEnemy(e);else aiHurt(e,d)}}}}
   S.assists=S.assists.filter(a=>a.t<.6)}
 // --- innate utility handlers; approved behavior + provisional tuning in content/utilities/
 const UTIL_HANDLERS={repair:startRepair,arcane:startArcane,steal:startSteal,telekinesis:startTelekinesis,telepathy:startTelepathy,strength_utility:startStrength,charm:startCharm,lockpick:door=>{if(!door||S.lockAction||!room.exits.includes(door)||!canPick(door))return false;startLockpick(door);return true}};
@@ -5081,7 +5082,7 @@ function updAttack(dt){const a=p.atk;if(!a)return;a.t+=dt*heroAspd();
   if(ph==='act'&&!a.hit){const H=BC.hits[a.n],reach=a.n===BC.hits.length-1?(BC.finisher_reach_by_character[HERO]??H.reach):H.reach;
     for(const e of room.enemies||[]){if(e.dead||e.invuln>0)continue;const fxd=(e.x-p.x)*p.face;
       if(fxd>-8&&fxd<reach&&Math.abs(e.z-p.z)<22&&Math.abs(e.y-(p.y+38))<34){a.hit=true;
-        const mult=H.multiplier*(a.bonus||1),es=enemyStats(e);const d=dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce);e.hp-=d;e.flash=.12;
+        const mult=H.multiplier*(a.bonus||1),es=enemyStats(e);const d=aiGuardDmg(e,dmgCalc(STAT.atk*vsMult(e),mult,es.armor,STAT.pierce),p.x,'physical');e.hp-=d;e.flash=.12;
         pop(e.x,e.z,e.y+26,String(d),a.n===2?'#ffd060':'#ffffff');sparks(e.x-p.face*6,e.z,e.y,a.n===2?12:6);hitstop=a.n===2?.09:.05;
         reactEnemy(e,{kb:p.face*H.knockback,stagger:H.stagger_s||0,hurt:d});
         if(e.hp<=0)killEnemy(e)}}}
@@ -5146,15 +5147,17 @@ function aiInit(e,spawn){const def=aiDef(e.k,spawn&&spawn.ai);if(!def)return;con
   e.ai=def;e.v={speed_mult:1,damage_mult:1,armor_mult:1,...(def.vars||{})};e.cds={};e.rcd={};e.once={};e.phase=-1;e.aggro=false;e.aggroT=0;e.stT=0;e.ph=null;e.atkId=null;
   e.invuln=0;e.staggerImm=0;e.hits=0;e.lastHurt=-9;e.say=null;e.fly=!!d.flies;e.ty=e.fly?(def.hover_y??44):(def.center_y??36);e.y=e.ty;e.home={x:e.x,z:e.z};e.seed=Math.random()*6;e.boss=s.boss?(s.boss===true?{name:d.name}:s.boss):null;
   const st=s.stats||{};if(st.hp_mult){e.max=e.hp=Math.round(e.max*st.hp_mult)}if(st.attack_mult)e.v.damage_mult*=st.attack_mult;
-  aiGoto(e,s.start_state||def.start||'idle');aiFire(e,'spawn')}
-function aiAggro(e,delay){if(e.aggro)return;e.aggro=true;e.aggroT=0;const s=e.ai.engage;if(s&&!e.ph)aiGoto(e,s);if(delay)e.t+=delay;aiFire(e,'aggro')}
+  e.disp=null;e.dispForce=null;e.provokedBy=null;e.guardHits=0;e.guardOn=false;e.hidden=0;e.emerge=null;e.fled=0;
+  if(def.disposition)e.disp=aiDispOf(e);
+  aiGoto(e,s.start_state||(e.disp&&e.disp!=='hostile'?aiDispState(e,e.disp):null)||def.start||'idle');aiFire(e,'spawn')}
+function aiAggro(e,delay){if(e.aggro||(e.disp&&e.disp!=='hostile'))return;e.aggro=true;e.aggroT=0;const s=e.ai.engage;if(s&&!e.ph)aiGoto(e,s);if(delay)e.t+=delay;aiFire(e,'aggro')}
 // ----- state machine
 function aiLeave(e){if(!e.ph&&e.st&&e.ai.states[e.st]){const x=e.ai.states[e.st].on_exit;if(x){const st=e.st;e.st=null;aiDo(e,x);e.st=st}}}
 function aiGoto(e,id){if(id==null)return;if(id==='@attack')return aiChoose(e);
   if(id.startsWith('attack:'))return aiStartAttack(e,id.slice(7));
   const S_=e.ai.states[id];if(!S_){console.warn('[ai] unknown state',id,e.k);return}
   aiLeave(e);e.ph=null;e.atkId=null;e.st=id;e.stT=0;e.hits=0;e.t=aiRange(S_.duration??Infinity);e.mv=null;e.state=id;e.pose=S_.anim||id;aiDo(e,S_.on_enter)}
-function aiAttackOk(e,id,a){if(!a||(e.cds[id]||0)>0)return false;const P=e.ai.phases[e.phase];if(P&&P.attacks&&!P.attacks.includes(id))return false;
+function aiAttackOk(e,id,a){if(!a||(e.cds[id]||0)>0||e.hidden)return false;const P=e.ai.phases[e.phase];if(P&&P.attacks&&!P.attacks.includes(id))return false;
   if(a.range){const d=aiDist(e);if(d<a.range[0]||d>a.range[1])return false}
   const h=a.active&&a.active.hit;if(h&&!h.shape&&Math.abs(p.z-e.z)>(a.depth_max??h.depth??18))return false;   // melee waits until lined up in depth
   return aiCond(e,a.if)}
@@ -5199,6 +5202,10 @@ const AI_CONDS={
   allies_gte:(e,v)=>aiAllies(e).length>=v, allies_lte:(e,v)=>aiAllies(e).length<=v,
   time_in_state_gte:(e,v)=>e.stT>=v, fight_time_gte:(e,v)=>e.aggro&&e.aggroT>=v, hits_taken_gte:(e,v)=>e.hits>=v, hurt_within:(e,v)=>t-e.lastHurt<=v,
   cooldown_ready:(e,v)=>(e.cds[v]||0)<=0, chance:(e,v)=>Math.random()<v, aggro:(e,v)=>e.aggro===!!v,
+  // allegiance (bestiary S04/S06): the controlled hero, provocation, current disposition; guard (S11); vanish (S12)
+  hero:(e,v)=>Array.isArray(v)?v.includes(HERO):HERO===v, hero_warlock:(e,v)=>isWarlock(HERO)===!!v,
+  provoked:(e,v)=>!!e.provokedBy===!!v, provoked_by:(e,v)=>e.provokedBy===v, disposition:(e,v)=>(e.disp||'hostile')===v,
+  player_speed_gte:(e,v)=>Math.hypot(p.vx||0,p.vz||0)>=v, hidden:(e,v)=>!!e.hidden===!!v, guarding:(e,v)=>aiGuarding(e)===!!v,
   all:(e,v)=>v.every(c=>aiCond(e,c)), any:(e,v)=>v.some(c=>aiCond(e,c)), not:(e,v)=>!aiCond(e,v)};
 function aiCond(e,c){if(!c)return true;if(Array.isArray(c))return c.every(x=>aiCond(e,x));const ks=Object.keys(c);if(ks.length>1)return ks.every(k=>aiCond(e,{[k]:c[k]}));
   const k=ks[0],f=AI_CONDS[k];return f?f(e,c[k]):cond(c)}
@@ -5232,13 +5239,20 @@ const AI_MOVES={
     const n=Math.max(1,Math.ceil(Math.hypot(e.mv.vx*dt,e.mv.vz*dt)/8));
     for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b)),wall=m.walls&&(x<(e.x0??30)+2||x>(e.x1??room.w-30)-2);
       if(hit||wall){sparks(e.x,e.z,e.y+10,10);if(hit&&hit.art)barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
+  // flee: run away from the hero along x; with leave (default) it runs off the room edge, fires "fled" and leaves the fight
+  flee:(e,m,dt)=>{const dir=Math.sign(e.x-p.x)||e.face||1,sp=aiSpd(e,m,170),out=m.leave!==false;e.face=dir;if(out){e.x0=-140;e.x1=room.w+140}
+    aiMoveBy(e,dir*sp*dt,Math.sign(e.z-p.z||1)*sp*dt*.15);
+    if(out&&!e.fled&&(e.x<-70||e.x>room.w+70)){e.fled=1;aiFire(e,'fled');if(!e.dead)AI_ACTS.leave(e)}},
+  // follow: trail the hero at range on the side away from where they face; snaps along when left beyond leash
+  follow:(e,m,dt)=>{const r=m.range??70,tx=p.x-p.face*r,tz=p.z+(((e.seed||0)*7)%1-.5)*(m.spread??40),d=Math.hypot(tx-e.x,tz-e.z);
+    if(d>(m.leash??700)){e.x=tx;e.z=tz;return}if(d>r*.4){aiStepTo(e,tx,tz,aiSpd(e,m,d>r*2?210:110),dt);e.face=Math.sign(tx-e.x)||e.face}else e.face=Math.sign(p.x-e.x)||e.face},
   leap:(e,m,dt)=>{if(!e.mv){const tg=aiAnchor(e,m.to||'player');e.mv={x0:e.x,z0:e.z,x1:tg.x,z1:tg.z,T:Math.max(.05,e.t),u:0}}
     const L=e.mv;L.u=Math.min(1,L.u+dt/L.T);e.x=L.x0+(L.x1-L.x0)*L.u;e.z=L.z0+(L.z1-L.z0)*L.u;e.y=e.ty+4*(m.height??90)*L.u*(1-L.u);e.face=Math.sign(L.x1-L.x0)||e.face}};
 // ----- actions (single key; anything not listed is run as a level effect: set_flag, start_dialogue, bark {speaker,text}, ...)
 const AI_ACTS={
   goto:(e,v)=>aiGoto(e,v), attack:(e,v)=>{if(Array.isArray(v))aiChoose(e,v);else aiStartAttack(e,v)},
   set:(e,v)=>Object.assign(e.v,v), add:(e,v)=>{for(const k in v)e.v[k]=(e.v[k]??0)+v[k]},
-  say:(e,v)=>{e.say={s:v,t:1.4+String(v).length*.045}},
+  say:(e,v)=>{if(Array.isArray(v))v=v[Math.floor(Math.random()*v.length)];e.say={s:v,t:1.4+String(v).length*.045}},   // a list = one line at random
   heal:(e,v)=>{e.hp=Math.min(e.max,e.hp+e.max*v)}, invulnerable:(e,v)=>{e.invuln=Math.max(e.invuln,v)},
   cooldown:(e,v)=>{for(const k in v)e.cds[k]=v[k]}, face_player:(e,v)=>{e.face=Math.sign(p.x-e.x)||e.face},
   aggro:(e,v)=>aiAggro(e), sparks:(e,v)=>sparks(e.x,e.z,e.y+20,v.n??v,v.color),
@@ -5248,12 +5262,14 @@ const AI_ACTS={
   projectile:(e,v)=>aiShoot(e,v), zone:(e,v)=>aiZone(e,v), spawn:(e,v)=>aiSpawn(e,v),
   die:(e,v)=>{e.hp=0;killEnemy(e)},
   leave:(e,v)=>{e.dead=true;e.deadT=99;e.gone=1;e.intent=null},   // out of the fight without dying (non-lethal defeat, or an enemy that runs)
-  shake:(e,v)=>quake(v.amp??v,v.t??.3), hitstop:(e,v)=>{hitstop=Math.max(hitstop,v)}, vfx:(e,v)=>aiVfx(e,v)};
+  shake:(e,v)=>quake(v.amp??v,v.t??.3), hitstop:(e,v)=>{hitstop=Math.max(hitstop,v)}, vfx:(e,v)=>aiVfx(e,v),
+  disposition:(e,v)=>{e.dispForce=v||null;aiDispUpdate(e)}, guard:(e,v)=>{e.guardOn=!!v;if(!v)e.guardHits=0},
+  hide:(e,v)=>aiHide(e,v), emerge:(e,v)=>aiEmerge(e,v)};
 function aiDo(e,list){if(!list)return;for(const a of (Array.isArray(list)?list:[list])){if(e.dead&&!e.dying)return;if(a.if&&!aiCond(e,a.if))continue;
   for(const k of Object.keys(a)){if(k==='if')continue;const v=a[k];
     if(k==='bark'&&typeof v==='string'){AI_ACTS.say(e,v);continue}const f=AI_ACTS[k];if(f)f(e,v);else runEffects([{[k]:v}],null)}}}
 // ----- hits on the player
-function aiHit(e,h,force){const reach=h.reach??38,depth=h.depth??18,hgt=h.height??50;const mult=(h.multiplier??1);
+function aiHit(e,h,force){if(e.hidden)return false;const reach=h.reach??38,depth=h.depth??18,hgt=h.height??50;const mult=(h.multiplier??1);
   const ok=h.shape==='around'?(aiDist(e)<=reach&&Math.abs(p.y-e.y)<hgt):h.shape==='contact'?(Math.abs(p.x-e.x)<reach&&Math.abs(p.z-e.z)<depth&&Math.abs(p.y+30-e.y)<hgt):
     ((p.x-e.x)*e.face>-10&&(p.x-e.x)*e.face<reach&&Math.abs(p.z-e.z)<depth&&p.y+38-e.y<hgt);
   if(!ok)return false;{const bb=barrierBetween(e);if(bb){barrierHit(bb,mult);aiFire(e,'player_evaded',{attack:e.atkId});return true}}
@@ -5272,12 +5288,46 @@ function aiSpawn(e,v){const n=v.count??1,cap=v.max_alive??99,en=S.enc&&S.enc.roo
     const a=aiAnchor(e,v.at||'self')||{x:e.x,z:e.z};const m={id:null,k:v.enemy_type,x:a.x+(Math.random()-.5)*(v.spread??60),z:a.z+(Math.random()-.5)*(v.spread??60)*.4,x0:30,x1:room.w-30,summoned:true};
     initEnemy(m,{ai:v.ai,stats:v.stats,start_state:v.start_state});aiClamp(m);sparks(m.x,m.z,m.y+10,12,'#b48cff');
     if(m.ai)aiAggro(m,(v.delay??.6)+i*(v.stagger??.4));room.enemies.push(m);if(en)en.mobs.push(m)}}
+// ----- allegiance (bestiary S04 v1, S06): ai.disposition = {default, rules:{id:{if, is, order}}, states:{neutral, afraid, friendly}}
+// Dispositions: hostile (fights; the only one that aggroes, locks combat state and attacks) · neutral (ignores the hero) · afraid
+// (runs: states.afraid, default "flee") · friendly (keeps near or follows: states.friendly). Rules are an object so modules and
+// spawns can patch one rule by id; they run in "order" (default 50), the first whose "if" holds wins, else "default". Being hurt
+// records the hero who did it (conditions provoked / provoked_by). The action {"disposition": x} pins one until {"disposition": null}.
+// Enemies without a disposition block are always hostile (unchanged behaviour).
+const AI_DISPS=['hostile','neutral','afraid','friendly'];
+function aiDispOf(e){if(e.dispForce)return e.dispForce;const D=e.ai.disposition;
+  const L=Object.values(D.rules||{}).filter(r=>r&&r.is).sort((a,b)=>(a.order??50)-(b.order??50));
+  for(const r of L)if(aiCond(e,r.if))return r.is;return D.default||'hostile'}
+function aiDispState(e,d){const M=(e.ai.disposition||{}).states||{},id=M[d]??(d==='afraid'?'flee':d==='hostile'?e.ai.engage:e.ai.start);
+  return id&&(e.ai.states[id]||id==='@attack')?id:(e.ai.start||'idle')}
+function aiDispUpdate(e){const was=e.disp||'hostile',now=aiDispOf(e);if(now===was)return;e.disp=now;
+  if(now==='hostile'){aiAggro(e)}
+  else{e.aggro=false;e.intent=null;e.ph=null;e.atkId=null;e.mv=null;if(e.hidden&&!e.emerge)aiEmerge(e,{at:'self',warn:.3});aiGoto(e,aiDispState(e,now))}
+  aiFire(e,'disposition',{from:was,to:now})}
+// ----- guard (bestiary S11): ai.guard = {states:[...], arc:"front", reduce, break_after, break_state, reset_s, bypass:[damage types]}
+// While the enemy is in a guard state (and not attacking) or after {"guard": true}, a hit from the side it faces loses "reduce" of
+// its damage. Every break_after guarded hits it goes to break_state (guard broken; "guard_break" event). Hits from behind (flanking)
+// and damage types in "bypass" go through. "guarded" fires on every blocked hit (use it for a weight-0 counter or parry).
+function aiGuarding(e){const G=e.ai&&e.ai.guard;if(!G||e.dead||e.yielded)return false;return e.guardOn||(!e.ph&&(G.states||[]).includes(e.st))}
+function aiGuardDmg(e,d,fromX,dtype){if(!e.ai||!aiGuarding(e))return d;const G=e.ai.guard;if(dtype&&(G.bypass||[]).includes(dtype))return d;
+  if(G.arc!=='all'&&Math.sign(fromX-e.x)!==e.face)return d;   // flanked
+  if(t-(e.guardLast??-99)>(G.reset_s??2.5))e.guardHits=0;e.guardLast=t;e.guardHits++;const k=Math.round(d*(1-(G.reduce??.75)));
+  pop(e.x,e.z,e.y+44,'Guard','#a9c4dc');sparks(e.x+e.face*10,e.z,e.y+10,5,'#cfe2ff');aiFire(e,'guarded');
+  if(G.break_after&&e.guardHits>=G.break_after&&!e.dead){e.guardHits=0;e.guardOn=false;aiFire(e,'guard_break');if(G.break_state&&e.ai.states[G.break_state])aiGoto(e,G.break_state)}
+  return k}
+// ----- vanish and emerge (bestiary S12): hidden enemies can't be hit or seen; "emerge" shows a cue at the exit point first
+function aiHide(e,v){e.hidden=1;e.ph=null;e.atkId=null;e.intent=null;e.invuln=Math.max(e.invuln,1e6);sparks(e.x,e.z,e.y+16,10,(v&&v.color)||'#2a1838');aiFire(e,'hidden')}
+function aiEmerge(e,v){const a=aiAnchor(e,(v&&(v.at||v.to))||(typeof v==='string'?v:'behind_player'))||{x:e.x,z:e.z};
+  e.emerge={x:a.x,z:a.z,t:(v&&v.warn)??.7,T:(v&&v.warn)??.7,col:(v&&v.color)||'#3a1848'}}
+function aiEmergeNow(e){const m=e.emerge;e.emerge=null;e.x=m.x;e.z=m.z;aiClamp(e);e.hidden=0;e.invuln=0;e.face=Math.sign(p.x-e.x)||e.face;sparks(e.x,e.z,e.y+16,12,m.col);aiFire(e,'emerged')}
+function drawAIEmergeCue(e){const m=e.emerge;if(!m)return;const u=1-m.t/Math.max(.01,m.T),Y=sy(m.z,0);ctx.save();ctx.globalAlpha=.35+.45*u;ctx.fillStyle=m.col;
+  ctx.beginPath();ctx.ellipse(m.x,Y,10+26*u,(10+26*u)*.32,0,0,7);ctx.fill();ctx.strokeStyle='#b48cff';ctx.globalAlpha=.6;ctx.lineWidth=2;ctx.stroke();ctx.restore()}
 // ----- hooks from the combat code
-function aiHurt(e,d){if(!e.ai)return;e.lastHurt=t;e.hits++;if(!e.aggro)aiAggro(e);aiFire(e,'hurt',{damage:d});for(const o of aiAllies(e))if(o.ai&&Math.hypot(o.x-e.x,o.z-e.z)<300)aiFire(o,'ally_hurt')}
+function aiHurt(e,d){if(!e.ai)return;e.lastHurt=t;e.hits++;if(e.ai.disposition){e.provokedBy=HERO;aiDispUpdate(e);if(e.dead)return}if(!e.aggro)aiAggro(e);aiFire(e,'hurt',{damage:d});for(const o of aiAllies(e))if(o.ai&&Math.hypot(o.x-e.x,o.z-e.z)<300)aiFire(o,'ally_hurt')}
 function aiStagger(e,s){const def=e.ai,st=def.stagger,a=e.ph&&def.attacks[e.atkId],P=a&&a[e.ph];
   if(e.staggerImm>0||(st.immune_states||[]).includes(e.st)&&!e.ph||(P&&(P.super_armor||P.stagger_immune))||((st.immune_phases||[]).includes(e.ph))||(def.phases[e.phase]||{}).stagger_immune)return false;
   const dur=s*(1-(st.resist||0));if(dur<=0)return false;aiGoto(e,st.state);e.t=dur;e.staggerImm=dur+(st.cooldown_s||0);aiFire(e,'staggered');return true}
-function aiOnDeath(e){if(!e.ai||e.deathFired)return;e.deathFired=1;e.dying=1;aiFire(e,'death');e.dying=0;for(const o of aiAllies(e))if(o.ai)aiFire(o,'ally_died',{who:e.k})}
+function aiOnDeath(e){if(!e.ai||e.deathFired)return;e.deathFired=1;{const dm=(ENEMIES[e.k].render||{}).death;if(dm==='disperse')sparks(e.x,e.z,e.y+20,22,'#2a1030');else if(dm==='shutdown')sparks(e.x,e.z,e.y+20,8,'#8fd0ff')}e.dying=1;aiFire(e,'death');e.dying=0;for(const o of aiAllies(e))if(o.ai)aiFire(o,'ally_died',{who:e.k})}
 function aiClamp(e){const[z0,z1]=zr();e.x=Math.max(e.x0??30,Math.min(e.x1??room.w-30,e.x));e.z=Math.max(z0,Math.min(z1,e.z))}
 // ----- per-frame update for one AI enemy
 function updAI(e,dt){
@@ -5285,6 +5335,8 @@ function updAI(e,dt){
   const def=e.ai;e.t-=dt;e.stT+=dt;e.flash-=dt;if(e.invuln>0)e.invuln-=dt;if(e.staggerImm>0)e.staggerImm-=dt;if(e.aggro)e.aggroT+=dt;
   for(const k in e.cds)if(e.cds[k]>0)e.cds[k]-=dt;for(const k in e.rcd)if(e.rcd[k]>0)e.rcd[k]-=dt;if(e.say&&(e.say.t-=dt)<=0)e.say=null;
   if(e.kb){aiMoveBy(e,e.kb*dt*(def.knockback_scale??1),0);e.kb*=Math.pow(.01,dt);if(Math.abs(e.kb)<6)e.kb=0}
+  if(e.emerge&&(e.emerge.t-=dt)<=0)aiEmergeNow(e);
+  if(def.disposition&&!e.yielded){aiDispUpdate(e);if(e.dead)return}
   const dist=aiDist(e);
   if(!e.aggro&&dist<def.senses.aggro_px&&p.y<def.senses.ignore_above)aiAggro(e);
   if(e.aggro&&def.senses.leash_px&&Math.hypot(e.x-e.home.x,e.z-e.home.z)>def.senses.leash_px&&!e.ph){e.aggro=false;aiGoto(e,def.leash_state||def.start)}
@@ -5347,7 +5399,7 @@ function encCond(en,c){if(!c)return true;if(Array.isArray(c))return c.every(x=>e
   return cond(c)}
 function encSpawnWave(en,wi){if(en.spawned[wi])return;en.spawned[wi]=1;const w=en.waves[wi];en.waveMobs[wi]=[];let i=w.when?0:en.idx;
   for(const s of w.spawns){const e={id:s.id||null,k:s.enemy_type,x:jx(s.pos.x),z:jz(s.pos.y),x0:30,x1:room.w-30};initEnemy(e,s);
-    if(e.ai)aiAggro(e,(s.delay??(w.when?.6:1.3))+i*(w.stagger??1.2));else{e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1}
+    if(e.ai){if(!en.ambient)aiAggro(e,(s.delay??(w.when?.6:1.3))+i*(w.stagger??1.2))}else{e.state='hover';e.t=1.3+i*1.2;e.face=Math.sign(p.x-e.x)||-1}
     sparks(e.x,e.z,e.y,10);room.enemies.push(e);en.mobs.push(e);en.waveMobs[wi].push(e);i++}
   if(!w.when)en.idx=i;encFire(en,'wave',wi)}
 function encFire(en,ev,arg){for(const[i,r]of (en.reactions||[]).entries()){if(r.on!==ev||(r.wave!=null&&r.wave!==arg))continue;if(r.once!==false&&en.rfired[i])continue;if(!encCond(en,r.if))continue;en.rfired[i]=1;
@@ -5380,13 +5432,26 @@ function drawAISprite(e,R){const C=META[R.char],set=CASTSET[R.cast],n=aiSpriteFr
   if(e.flash>0&&!e.dead){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55;ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);ctx.restore()}
   if(e.invuln>0&&e.st==='activate'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25+.2*Math.sin(t*12);ctx.drawImage(im,X-C.ax,Y-C.ay,w,h);ctx.restore()}
   aiDrawExtras(e,R);return true}
-function drawAI(e){if(e.gone)return;const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph==='tell',act=e.ph==='active';
+function drawAI(e){if(e.gone)return;if(e.emerge)drawAIEmergeCue(e);if(e.hidden&&!e.dead)return;const R=ENEMIES[e.k].render||{kind:'figure'};const tell=e.ph==='tell',act=e.ph==='active';
   if(R.kind==='sprite'&&drawAISprite(e,R))return;
   if(R.kind==='drone'){const s0=e.state;e.state=tell?'windup':act?'charge':e.st===e.ai.stagger.state?'stall':'hover';const sc=room.enemyScale;if(R.scale)room.enemyScale=(sc??1)*R.scale;try{drawDrone(e)}finally{room.enemyScale=sc;e.state=s0}aiDrawExtras(e,R);return}
   const X=e.x,Y=sy(e.z,e.fly?e.y:e.y-e.ty),h=R.h??62,w=R.w??26,col=R.color||'#5a4a60',acc=R.accent||'#d0703c';ctx.save();
-  if(e.dead){ctx.globalAlpha=Math.max(0,1-(e.deadT-.8));ctx.translate(X,Y);ctx.rotate(Math.min(1.4,e.deadT*3)*-e.face);ctx.translate(-X,-Y)}
+  if(e.dead){const dm=R.death||'fade';   // defeat look (bestiary S02): fade (default) · collapse (topples; with keep_wreck it stays) · disperse (Beyond) · shutdown (machines)
+    if(dm==='disperse'){const u=Math.min(1,e.deadT/.7);ctx.globalAlpha=Math.max(0,1-u);ctx.translate(X,Y);ctx.scale(1+u*.5,1-u*.85);ctx.translate(-X,-Y)}
+    else if(dm==='shutdown'){ctx.globalAlpha=R.keep_wreck?1:Math.max(0,1-(e.deadT-1.4));ctx.filter='brightness(.55) saturate(.4)';ctx.translate(X,Y);ctx.rotate(Math.min(.22,e.deadT*.8)*-e.face);ctx.scale(1,1-Math.min(.12,e.deadT*.3));ctx.translate(-X,-Y)}
+    else if(dm==='collapse'){ctx.globalAlpha=R.keep_wreck?1:Math.max(0,1-(e.deadT-1.6));ctx.translate(X,Y);ctx.rotate(Math.min(Math.PI/2,e.deadT*4)*-e.face);ctx.translate(-X,-Y)}
+    else{ctx.globalAlpha=Math.max(0,1-(e.deadT-.8));ctx.translate(X,Y);ctx.rotate(Math.min(1.4,e.deadT*3)*-e.face);ctx.translate(-X,-Y)}}
   const sh=tell?(Math.random()-.5)*3:0,lean=act?e.face*6:e.st===e.ai.stagger.state?-e.face*5:0,bob=Math.sin(t*4+(e.seed||0))*1.5;
-  if(R.kind==='orb'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(X+sh,Y-h/2+bob,w/2,0,7);ctx.fill();ctx.fillStyle=tell?'#fff':acc;ctx.beginPath();ctx.arc(X+sh+e.face*w*.2,Y-h/2+bob,w*.16,0,7);ctx.fill()}
+  if(R.kind==='beast'){   // quadruped placeholder: body, head, four legs; "h" = shoulder height, "w" = body length
+    const by=Y-h*.62+bob,gait=Math.sin(t*(e.mv||e.ph?12:3)+(e.seed||0))*(act?5:3);ctx.fillStyle=col;
+    for(const[i,lx]of[[0,-.36],[1,-.2],[2,.2],[3,.36]])ctx.fillRect(X+lx*w+sh+(i%2?gait:-gait)*.5-2,by,4,Y-by);
+    ctx.beginPath();ctx.ellipse(X+sh+lean,by,w/2,h*.2,0,0,7);ctx.fill();
+    const hx=X+sh+lean*1.6+e.face*w*.55,hy=by-h*.14+(tell?4:0);ctx.beginPath();ctx.ellipse(hx,hy,w*.17,h*.13,0,0,7);ctx.fill();
+    ctx.fillStyle=tell?'#fff':acc;ctx.fillRect(hx+e.face*w*.06-1.5,hy-2,3,3)}
+  else if(R.kind==='bird'){const fl=Math.sin(t*(e.st==='perch'||e.st==='peck'?2:16)+(e.seed||0));ctx.fillStyle=col;
+    ctx.beginPath();ctx.ellipse(X+sh,Y-h/2+bob,w/2,h*.22,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(X-w*.1,Y-h/2);ctx.lineTo(X-w*.6,Y-h/2-fl*h*.35);ctx.lineTo(X+w*.2,Y-h/2);ctx.fill();
+    ctx.fillStyle=tell?'#fff':acc;ctx.fillRect(X+e.face*w*.38-1,Y-h/2-2,3,2)}
+  else if(R.kind==='orb'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(X+sh,Y-h/2+bob,w/2,0,7);ctx.fill();ctx.fillStyle=tell?'#fff':acc;ctx.beginPath();ctx.arc(X+sh+e.face*w*.2,Y-h/2+bob,w*.16,0,7);ctx.fill()}
   else{ // figure / brute: legs, torso, head, a striking arm
     ctx.fillStyle=col;ctx.fillRect(X-w*.35+sh,Y-h*.42,w*.28,h*.42);ctx.fillRect(X+w*.07+sh,Y-h*.42,w*.28,h*.42);
     ctx.beginPath();ctx.moveTo(X-w/2+sh+lean,Y-h*.4);ctx.lineTo(X+w/2+sh+lean,Y-h*.4);ctx.lineTo(X+w*.42+sh+lean*1.4,Y-h*.86);ctx.lineTo(X-w*.42+sh+lean*1.4,Y-h*.86);ctx.fill();
@@ -5398,8 +5463,8 @@ function drawAI(e){if(e.gone)return;const R=ENEMIES[e.k].render||{kind:'figure'}
   ctx.restore();ctx.globalAlpha=1;aiDrawExtras(e,R)}
 function aiDrawExtras(e,R){const X=e.x,Y=sy(e.z,R.kind==='drone'||e.fly?e.y:e.y-e.ty),h=R.kind==='drone'?40:(R.h??62);if(e.dead){if(e.say)aiSay(X,Y,h,e.say.s);return}
   if(e.ph==='tell'&&(R.tell_mark!==false)){ctx.fillStyle=Math.floor(t*12)%2?'#ffd060':'#ff7040';ctx.font='700 18px Oswald, sans-serif';ctx.textAlign='center';ctx.fillText('!',X,Y-h-10)}
-  if(e.invuln>0&&!e.yielded){ctx.strokeStyle='rgba(180,140,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y-h/2,(R.w??26)*.9,h*.6,0,0,7);ctx.stroke()}
-  if(!e.boss&&!e.yielded&&e.hp<e.max&&R.kind!=='drone'){const w=40;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-h-8,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-h-7,w*Math.max(0,e.hp)/e.max,4)}
+  if(e.invuln>0&&!e.yielded&&!e.hidden){ctx.strokeStyle='rgba(180,140,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y-h/2,(R.w??26)*.9,h*.6,0,0,7);ctx.stroke()}
+  if(!e.boss&&!e.yielded&&e.hp<e.max&&R.kind!=='drone'&&!R.no_hp_bar){const w=40;ctx.fillStyle='rgba(12,9,18,.8)';ctx.fillRect(X-w/2-1,Y-h-8,w+2,6);ctx.fillStyle='#d0703c';ctx.fillRect(X-w/2,Y-h-7,w*Math.max(0,e.hp)/e.max,4)}
   if(e.say)aiSay(X,Y,h,e.say.s)}
 function aiSay(X,Y,h,s){ctx.font='600 13px Barlow, sans-serif';ctx.textAlign='center';const tw=ctx.measureText(s).width+14;ctx.fillStyle='rgba(12,9,18,.85)';ctx.fillRect(X-tw/2,Y-h-40,tw,22);ctx.fillStyle='#efe6dc';ctx.fillText(s,X,Y-h-24)}
 function drawAIZones(){for(const z of aiZones()){const Y=sy(z.z,0),u=Math.min(1,z.t/z.delay),live=z.t>=z.delay;ctx.save();
@@ -6203,7 +6268,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hr
   for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P),L:[P.cx,sy(P.zf,(P.elev||0)+12),'props']});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o),L:[o.x,sy(o.z,12),'props']});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
-  for(const e of room.enemies||[]){const ER=ENEMIES[e.k]?.render;if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);if(!lfxShadow(e.x,e.z,0,shw,shw/4,null,e.y)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill()}list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e),L:[e.x,sy(e.z,e.y+20),'characters']})}
+  for(const e of room.enemies||[]){const ER=ENEMIES[e.k]?.render;if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;if(e.hidden&&!e.dead){if(e.emerge)list.push({k:e.emerge.z,h:0,f:()=>drawAIEmergeCue(e),L:[e.emerge.x,sy(e.emerge.z,0),'characters']});continue}const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);if(!lfxShadow(e.x,e.z,0,shw,shw/4,null,e.y)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill()}list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e),L:[e.x,sy(e.z,e.y+20),'characters']})}
   for(const s_ of room.aiShots||[])list.push({k:s_.z,h:s_.y,f:()=>drawAIShot(s_)});
   for(const f of room.aiVfx||[])if(!f.ground)list.push({k:f.z,h:f.y,f:()=>drawAIVfx(f)});
   for(const n of npcsHere())list.push({k:n.z+(n.sit?18:0)+(n.sortOff||0),h:n.y||0,f:()=>drawNpc(n),L:[n.x,sy(n.z,(n.y||0)+30),'characters']});

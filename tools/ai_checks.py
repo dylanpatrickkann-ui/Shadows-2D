@@ -11,23 +11,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-MOVES = {"hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap"}
+MOVES = {"hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap", "flee", "follow"}
 AI_CONDS = {"player_within", "player_beyond", "player_x_within", "player_depth_within", "hp_below", "hp_above",
             "player_hp_below", "player_attacking", "player_dashing", "player_casting", "player_airborne",
             "player_elevated", "player_behind_cover", "near_cover", "player_facing", "player_in_area", "phase", "state",
             "attacking", "attack_phase", "var_gte", "var_lte", "allies_gte", "allies_lte", "time_in_state_gte",
-            "fight_time_gte", "hits_taken_gte", "hurt_within", "cooldown_ready", "chance", "aggro", "all", "any", "not"}
+            "fight_time_gte", "hits_taken_gte", "hurt_within", "cooldown_ready", "chance", "aggro", "all", "any", "not",
+            # allegiance, guard and vanish (bestiary S04/S06/S11/S12, 2026-12-21)
+            "hero", "hero_warlock", "provoked", "provoked_by", "disposition", "player_speed_gte", "hidden", "guarding"}
 LEVEL_CONDS = {"flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_lt", "sanity_lte", "in_party",
                "inventory_empty", "all", "any", "not"}
 ENC_CONDS = {"alive_lte", "elapsed_gte", "wave_cleared", "boss_hp_below"} | LEVEL_CONDS
 AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable", "cooldown", "face_player", "aggro",
-           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "leave", "buff", "shake", "hitstop", "vfx"}
+           "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "leave", "buff", "shake", "hitstop", "vfx",
+           "disposition", "guard", "hide", "emerge"}
+DISPOSITIONS = {"hostile", "neutral", "afraid", "friendly"}
 LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
 EVENTS = {"spawn", "aggro", "hurt", "ally_hurt", "staggered", "attack_start", "hit_player", "player_evaded", "blocked",
           "shot_blocked", "phase", "death", "ally_died", "tick", "player_attack", "player_dash", "player_cast",
-          "player_jump", "yield", "ally_yielded"}
+          "player_jump", "yield", "ally_yielded",
+          "disposition", "guarded", "guard_break", "hidden", "emerged", "fled"}
 ENC_EVENTS = {"start", "wave", "tick", "enemy_died", "clear"}
 PHASES = ("tell", "active", "recover")
 ANCHORS = {"player", "self", "home", "behind_player", "front_of_player", "cover"}
@@ -221,6 +226,37 @@ def check_def(d, enemies, errs, where, anchors=None):
                 errs.append(f"{w}: unknown attack '{x}'")
         target(P.get("goto"), f"{w}.goto")
         actions(P.get("on_enter"), w)
+    disp = d.get("disposition")
+    if disp is not None:
+        w = f"{where}: disposition"
+        if not isinstance(disp, dict):
+            errs.append(f"{w}: must be an object")
+        else:
+            if disp.get("default", "hostile") not in DISPOSITIONS:
+                errs.append(f"{w}.default: one of {sorted(DISPOSITIONS)}")
+            for rid, r in (disp.get("rules") or {}).items():
+                if r is None:
+                    continue
+                if r.get("is") not in DISPOSITIONS:
+                    errs.append(f"{w}.rules.{rid}.is: one of {sorted(DISPOSITIONS)}")
+                conds(r.get("if"), f"{w}.rules.{rid}")
+            for k, sid in (disp.get("states") or {}).items():
+                if k not in DISPOSITIONS:
+                    errs.append(f"{w}.states: unknown disposition '{k}'")
+                target(sid, f"{w}.states.{k}")
+            if disp.get("default", "hostile") != "hostile" or any((r or {}).get("is") == "afraid" for r in (disp.get("rules") or {}).values()):
+                if "afraid" in {(r or {}).get("is") for r in (disp.get("rules") or {}).values()} | {disp.get("default")} \
+                        and not (disp.get("states") or {}).get("afraid") and "flee" not in states:
+                    errs.append(f"{w}: can become afraid but has no states.afraid and no 'flee' state")
+    g = d.get("guard")
+    if g is not None:
+        for sid in g.get("states", []):
+            if sid not in states:
+                errs.append(f"{where}: guard.states -> unknown state '{sid}'")
+        if g.get("break_state"):
+            target(g["break_state"], f"{where}: guard.break_state")
+        if g.get("arc", "front") not in ("front", "all"):
+            errs.append(f"{where}: guard.arc must be front or all")
     for i, r in enumerate(d.get("reactions", [])):
         w = f"{where}: reactions[{i}]"
         if r.get("on") not in EVENTS:
@@ -251,8 +287,10 @@ def ai_checks(docs):
             elif not any("leave" in a for s in d["states"].values() for a in s.get("on_enter", []) if isinstance(a, dict)):
                 errs.append(f"{where}: defeat needs a state with the 'leave' action (the encounter could never clear)")
         r = e.get("render", {})
-        if r and r.get("kind") not in ("figure", "brute", "orb", "drone", "sprite"):
-            errs.append(f"{where}: render.kind must be figure, brute, orb, drone or sprite")
+        if r and r.get("kind") not in ("figure", "brute", "orb", "drone", "sprite", "beast", "bird"):
+            errs.append(f"{where}: render.kind must be figure, brute, orb, drone, sprite, beast or bird")
+        if r.get("death") not in (None, "fade", "collapse", "disperse", "shutdown"):
+            errs.append(f"{where}: render.death must be fade, collapse, disperse or shutdown")
         if r.get("kind") == "sprite":   # cast atlas character (art/atlases/prototype/atlas_meta.json) with anims
             meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
             ch = meta.get(r.get("cast"), {}).get("chars", {}).get(r.get("char"))
@@ -264,8 +302,10 @@ def ai_checks(docs):
                     for ph, idx in fr.items():
                         if any(i >= n for i in idx):
                             errs.append(f"{where}: render.attack_frames.{k}.{ph} past the {n} frames of anim '{k}'")
-        if (r.get("kind") == "drone") != bool(e.get("flies")) and r:
+        if r and r.get("kind") == "drone" and not e.get("flies"):
             errs.append(f"{where}: render kind 'drone' goes with \"flies\": true")
+        if r and e.get("flies") and r.get("kind") not in ("drone", "orb", "bird", "sprite"):
+            errs.append(f"{where}: a flying enemy draws as drone, orb, bird or sprite")
     for rel, t, lv in docs:
         if t != "level":
             continue

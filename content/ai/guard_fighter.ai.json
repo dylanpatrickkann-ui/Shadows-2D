@@ -1,0 +1,133 @@
+{
+  "id": "guard_fighter",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Guarded melee (sentinel, shieldbearer, bulwark, knight): advances behind a front guard, blocks frontal hits, counters with a bash when it blocks, and is open after its guard breaks. Flank it or break the guard.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "engage": "advance",
+  "fallback": "advance",
+  "guard": {
+    "states": [
+      "advance",
+      "hold_guard"
+    ],
+    "arc": "front",
+    "reduce": 0.75,
+    "break_after": 4,
+    "break_state": "guard_broken",
+    "reset_s": 2.5,
+    "bypass": [
+      "eldritch",
+      "spell"
+    ],
+    "_notes": "Arts go through a physical guard (BESTIARY: counter through stagger, flank or Arts). reduce/break_after DRAFT."
+  },
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "advance": {
+      "move": {
+        "type": "approach",
+        "range": 50,
+        "speed": 55
+      },
+      "duration": [
+        0.9,
+        1.5
+      ],
+      "anim": "guard_walk"
+    },
+    "hold_guard": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": [
+        0.6,
+        1.1
+      ],
+      "anim": "guard",
+      "then": "@attack"
+    },
+    "guard_broken": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.3,
+      "anim": "guard_break",
+      "then": "advance"
+    }
+  },
+  "attacks": {
+    "strike": {
+      "range": [
+        0,
+        58
+      ],
+      "weight": 3,
+      "cooldown": 1.2,
+      "tell": {
+        "duration": 0.5
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 54,
+          "knockback": 180
+        }
+      },
+      "recover": {
+        "duration": 0.6,
+        "then": "hold_guard"
+      }
+    },
+    "bash": {
+      "range": [
+        0,
+        60
+      ],
+      "weight": 0,
+      "cooldown": 2.5,
+      "tell": {
+        "duration": 0.3
+      },
+      "active": {
+        "duration": 0.12,
+        "hit": {
+          "multiplier": 0.6,
+          "reach": 48,
+          "knockback": 340
+        }
+      },
+      "recover": {
+        "duration": 0.5,
+        "then": "hold_guard"
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "guarded",
+      "if": {
+        "all": [
+          {
+            "attacking": false
+          },
+          {
+            "player_within": 70
+          }
+        ]
+      },
+      "chance": 0.5,
+      "cooldown": 2.5,
+      "do": [
+        {
+          "attack": "bash"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "frightened_civilian",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "A person who is not a fighter (Lost, bystanders): wanders, reacts, and flees when attacked or when a fight starts close by. Never rewards a kill.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "start": "wander",
+  "engage": "flee",
+  "fallback": "flee",
+  "senses": {
+    "aggro_px": 0
+  },
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "hurt": {
+        "order": 10,
+        "if": {
+          "provoked": true
+        },
+        "is": "afraid"
+      }
+    },
+    "states": {
+      "neutral": "wander",
+      "afraid": "flee"
+    }
+  },
+  "states": {
+    "wander": {
+      "move": {
+        "type": "wander",
+        "range": 70,
+        "speed": 26
+      },
+      "duration": [
+        2,
+        4
+      ],
+      "then": "still"
+    },
+    "still": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "disturbed",
+      "duration": [
+        1.5,
+        3.5
+      ],
+      "then": "wander"
+    },
+    "flee": {
+      "move": {
+        "type": "flee",
+        "speed": 190
+      },
+      "anim": "run"
+    }
+  }
+}

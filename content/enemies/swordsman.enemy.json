@@ -1,0 +1,81 @@
+{
+  "id": "swordsman",
+  "name": "Swordsman",
+  "family": "human",
+  "bestiary_family": "Imperial infantry and knights",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry swordsman.",
+  "lore": "See design/bestiary/BESTIARY.md (swordsman).",
+  "stats": {
+    "hp": 170,
+    "attack": 19,
+    "armor": 10,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Professional soldier: disciplined guard, a two-hit combination, punishes your recovery with a counter.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "guard_fighter",
+      "faction_imperial"
+    ],
+    "guard": {
+      "reduce": 0.6,
+      "break_after": 3
+    },
+    "attacks": {
+      "strike": {
+        "chain": {
+          "to": "follow_cut",
+          "chance": 0.6,
+          "if": {
+            "player_within": 64
+          }
+        }
+      },
+      "follow_cut": {
+        "weight": 0,
+        "tell": {
+          "duration": 0.22
+        },
+        "active": {
+          "duration": 0.12,
+          "hit": {
+            "multiplier": 0.9,
+            "reach": 56
+          }
+        },
+        "recover": {
+          "duration": 0.6,
+          "then": "hold_guard"
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#7a7462",
+    "accent": "#d0c090",
+    "w": 26,
+    "h": 68
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: sword combo, guard, parry"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

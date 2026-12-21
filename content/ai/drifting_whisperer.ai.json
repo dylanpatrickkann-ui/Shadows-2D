@@ -1,0 +1,157 @@
+{
+  "id": "drifting_whisperer",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Whisperer: drifts slowly closer, voices press harder the nearer it is, a short-range shadow cast; speaks to the current hero's insecurities. Leave its range or interrupt it.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Lines: only the approved required ones (BEHAVIOR_REVIEW §20). The expanded draft lines and the voice-selection system are proposals and are NOT used.",
+  "engage": "drift",
+  "fallback": "drift",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 30,
+        "speed": 18
+      }
+    },
+    "drift": {
+      "move": {
+        "type": "approach",
+        "range": 80,
+        "speed": 32
+      },
+      "duration": [
+        1.5,
+        2.5
+      ],
+      "anim": "drift"
+    },
+    "linger": {
+      "move": {
+        "type": "approach",
+        "range": 140,
+        "speed": 22
+      },
+      "anim": "drift"
+    }
+  },
+  "attacks": {
+    "shadow_cast": {
+      "range": [
+        0,
+        120
+      ],
+      "weight": 1,
+      "cooldown": 3.2,
+      "magical": true,
+      "tell": {
+        "duration": 0.8,
+        "anim": "whisper"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "zone": {
+                  "at": "player",
+                  "radius": 50,
+                  "delay": 0.6,
+                  "multiplier": 0.8,
+                  "color": "#3a1848"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "hero_warlock": true
+          },
+          {
+            "player_within": 200
+          }
+        ]
+      },
+      "cooldown": 1.5,
+      "do": [
+        {
+          "sanity": -1
+        }
+      ]
+    },
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "hero_warlock": true
+          },
+          {
+            "player_within": 90
+          }
+        ]
+      },
+      "cooldown": 1.5,
+      "do": [
+        {
+          "sanity": -1
+        }
+      ]
+    },
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "hero": "evan"
+          },
+          {
+            "player_within": 220
+          }
+        ]
+      },
+      "cooldown": 9,
+      "do": [
+        {
+          "say": "You could paint the world better."
+        }
+      ]
+    },
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "hero": "alex"
+          },
+          {
+            "player_within": 220
+          }
+        ]
+      },
+      "cooldown": 7,
+      "do": [
+        {
+          "say": [
+            "Failure.",
+            "Waste.",
+            "Addict."
+          ]
+        }
+      ]
+    }
+  ]
+}

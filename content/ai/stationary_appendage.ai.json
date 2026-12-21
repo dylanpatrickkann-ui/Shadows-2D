@@ -1,0 +1,87 @@
+{
+  "id": "stationary_appendage",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Tendril / hungry shadow: rooted to a surface; the surface darkens, the appendage extends and sweeps, then retracts. Avoid the reach or hit it while it is extended.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Grab/restrain needs player status effects (S08), not built: the grab is a heavy lash for now. Speeds are irrelevant (move hold).",
+  "engage": "lurk",
+  "fallback": "lurk",
+  "knockback_scale": 0,
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "dormant"
+    },
+    "lurk": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": [
+        0.8,
+        1.6
+      ],
+      "anim": "dormant"
+    },
+    "retracted": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.2,
+      "anim": "retract"
+    }
+  },
+  "attacks": {
+    "lash": {
+      "range": [
+        0,
+        110
+      ],
+      "weight": 2,
+      "cooldown": 1.8,
+      "tell": {
+        "duration": 0.75,
+        "anim": "emerge"
+      },
+      "active": {
+        "duration": 0.2,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 108,
+          "depth": 26,
+          "knockback": 240
+        }
+      },
+      "recover": {
+        "duration": 1.0,
+        "anim": "extended"
+      }
+    },
+    "sweep": {
+      "range": [
+        0,
+        100
+      ],
+      "weight": 1,
+      "cooldown": 4,
+      "tell": {
+        "duration": 0.9,
+        "anim": "emerge"
+      },
+      "active": {
+        "duration": 0.3,
+        "hit": {
+          "shape": "around",
+          "multiplier": 0.8,
+          "reach": 98
+        }
+      },
+      "recover": {
+        "duration": 1.2,
+        "then": "retracted",
+        "anim": "extended"
+      }
+    }
+  }
+}
