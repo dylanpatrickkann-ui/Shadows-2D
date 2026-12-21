@@ -1,0 +1,55 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "mr_voicemail",
+  "title": "Voicemail to Emera",
+  "level": "maintenance_room",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "node": "n0"
+    }
+  ],
+  "nodes": {
+    "n0": {
+      "speaker": "narrator",
+      "lines": [
+        "*The call goes to voicemail.*"
+      ],
+      "next": "n1"
+    },
+    "n1": {
+      "speaker": "evan",
+      "lines": [
+        "Emera, it's Evan. I… I know I owe you a call. I owe you a lot, more than I can say now.",
+        "I'm just sorry. Sorry we didn't work out. Sorry I was too… too me."
+      ],
+      "next": "n2"
+    },
+    "n2": {
+      "speaker": "evan",
+      "lines": [
+        "Listen, something really messed up happened. I'm afraid of dragging you into it, but I don't know if I'm going to get another chance, so I wanted to tell you again how sorry I am that things didn't work out.",
+        "Thanks for loving me, even if I didn't deserve it."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Adapted from Chapter 4, Flight; core dialogue transcribed from the manuscript, tutorial narration provisional."
+}

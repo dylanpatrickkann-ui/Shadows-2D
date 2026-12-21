@@ -1,0 +1,65 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "mr_land",
+  "title": "Land",
+  "level": "maintenance_room",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
+    }
+  },
+  "entry": [
+    {
+      "node": "n0"
+    }
+  ],
+  "nodes": {
+    "n0": {
+      "speaker": "alex",
+      "lines": [
+        "By the gods…"
+      ],
+      "next": "n1"
+    },
+    "n1": {
+      "speaker": "evan",
+      "lines": [
+        "What?"
+      ],
+      "next": "n2"
+    },
+    "n2": {
+      "speaker": "alex",
+      "lines": [
+        "I can see land."
+      ],
+      "next": "n3",
+      "effects": [
+        {
+          "set_flag": "mr_coast_revealed"
+        }
+      ]
+    },
+    "n3": {
+      "speaker": "narrator",
+      "lines": [
+        "*Through a break in the clouds, a strip of green coastline. Haven has not moved within sight of land since the Fall.*"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Adapted from Chapter 4, Flight; core dialogue transcribed from the manuscript, tutorial narration provisional."
+}

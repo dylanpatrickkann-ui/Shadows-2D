@@ -40,6 +40,8 @@ MAP = {
     "HMRNDLG": ("dir", "content/levels/haven_morning/dialogue"),
     "AWAKE": ("file", "content/levels/hospital_awakening/hospital_awakening.level.json"),
     "AWAKEDLG": ("dir", "content/levels/hospital_awakening/dialogue"),
+    "MAINT": ("file", "content/levels/maintenance_room/maintenance_room.level.json"),
+    "MAINTDLG": ("dir", "content/levels/maintenance_room/dialogue"),
     "BAY": ("file", "content/levels/emera_drone_bay/emera_drone_bay.level.json"),  # Emera's drone repair (tools/layout_hospital_escape.py)
     "BAYDLG": ("dir", "content/levels/emera_drone_bay/dialogue"),
     "L6": ("file", "content/levels/level6_infiltration/level6_infiltration.level.json"),  # opening slice (tools/layout_level6.py)
