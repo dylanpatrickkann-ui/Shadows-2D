@@ -2,7 +2,81 @@
 
 `test_fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/test_fangs_point.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50648485567/artifacts/17375536636)** (8.7 MB, until 19 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50758395503/artifacts/17420176966)** (10.0 MB, until 20 Jan 2027)
+
+<a id="test-fangs-point-fp-lower-dock"></a>
+
+## Lower dock
+
+Room `fp_lower_dock` · changed 21 Dec 2026
+
+On arrival
+
+![Lower dock, On arrival](../thumbs/test_fangs_point/fp_lower_dock.webp)
+
+Later state
+
+![Lower dock, Later state](../thumbs/test_fangs_point/fp_lower_dock--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Lower dock, whole room](../../previews/rooms/test_fangs_point__fp_lower_dock.webp)
+
+</details>
+
+<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-airship"></a>
+
+### Fang's Point: the military airship (blocking)
+
+Cinematic `cine_fp_airship` · changed 21 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the military airship (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the military airship (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the military airship (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--3.webp)
+
+<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-hostage"></a>
+
+### Fang's Point: the hostage and the boarding
+
+Cinematic `cine_fp_hostage` · changed 21 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the hostage and the boarding, Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_hostage--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the hostage and the boarding, Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_hostage--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the hostage and the boarding, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_hostage--3.webp)
+
+<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-wrench-throw"></a>
+
+### Fang's Point: the wrench (blocking)
+
+Cinematic `cine_fp_wrench_throw` · changed 21 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the wrench (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the wrench (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the wrench (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--3.webp)
 
 <a id="test-fangs-point-fp-skyport"></a>
 
@@ -97,62 +171,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![Fang's Point: the doorknob (blocking), Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--2.webp)
-
-<a id="test-fangs-point-fp-lower-dock"></a>
-
-## Lower dock
-
-Room `fp_lower_dock` · changed 20 Dec 2026
-
-On arrival
-
-![Lower dock, On arrival](../thumbs/test_fangs_point/fp_lower_dock.webp)
-
-Later state
-
-![Lower dock, Later state](../thumbs/test_fangs_point/fp_lower_dock--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Lower dock, whole room](../../previews/rooms/test_fangs_point__fp_lower_dock.webp)
-
-</details>
-
-<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-airship"></a>
-
-### Fang's Point: the military airship (blocking)
-
-Cinematic `cine_fp_airship` · changed 20 Dec 2026
-
-Cinematic 1/3
-
-![Fang's Point: the military airship (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--1.webp)
-
-Cinematic 2/3
-
-![Fang's Point: the military airship (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--2.webp)
-
-Cinematic 3/3
-
-![Fang's Point: the military airship (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_airship--3.webp)
-
-<a id="test-fangs-point-fp-lower-dock-cinematic-cine-fp-wrench-throw"></a>
-
-### Fang's Point: the wrench (blocking)
-
-Cinematic `cine_fp_wrench_throw` · changed 20 Dec 2026
-
-Cinematic 1/3
-
-![Fang's Point: the wrench (blocking), Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--1.webp)
-
-Cinematic 2/3
-
-![Fang's Point: the wrench (blocking), Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--2.webp)
-
-Cinematic 3/3
-
-![Fang's Point: the wrench (blocking), Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_wrench_throw--3.webp)
 
 <a id="test-fangs-point-fp-observation"></a>
 

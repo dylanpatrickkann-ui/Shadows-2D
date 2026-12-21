@@ -2,7 +2,7 @@
 
 `test_imperial` · [← all levels](../README.md) · [scene notes](../../scenes/test_imperial.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50652590134/artifacts/17376892507)** (3.4 MB, until 19 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50758395503/artifacts/17420391342)** (3.4 MB, until 20 Jan 2027)
 
 <a id="test-imperial-imp-scale"></a>
 

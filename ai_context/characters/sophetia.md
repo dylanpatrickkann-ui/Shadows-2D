@@ -12,21 +12,23 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
-| `sophetia_cast` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 2240×1344 | 448×448 @x4 (logical 112.0) | 0 |  | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
-| `sophetia_cast` → `sophetia` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 2240×1344 | 448×448 @x4 (logical 112.0) | 18 | hurt:2, idle:7, reach:1, walk:8 | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_hostage_pairs` → `sophetia_fph` | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 480×400 @x5 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_wrench_pairs` → `sophetia_fpw` | `art/atlases/prototype/fp_wrench_pairs_atlas.webp` | 4032×1920 | 576×480 @x6 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `sophetia_cast` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 400×400 @x5 (logical 80.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `sophetia_cast` → `sophetia` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 400×400 @x5 (logical 80.0) | 30 | hurt:2, idle:7, reach:1, run:6, talk:6, walk:8 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)
 
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
-| sophetia_fangs_point_blocking | scholar robes (December 10-11 boards) / Fang's Point blocking: idle 4, walk 8, reach, hurt 2 (15 of the donor's 126 fram | library | — / — | 2 |
+| sophetia_hd_actor_2026_12_20 | approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring) / NPC and stand-in lead: idle 4,  | integrated | — / — | 2 |
 
 
 Open visual debt (active records, first items):
 
-- sophetia_fangs_point_blocking: Off palette against the 2026-12-19 guide: the cloak reads crimson-plum instead of slate-charcoal. Do not ship.
-- sophetia_fangs_point_blocking: No wrist-grab, drag or grip-break pose exists; reach is an open hand.
+- sophetia_hd_actor_2026_12_20: Not a full hero sheet: no jump, dash or attacks are cut for the controlled lead.
+- sophetia_hd_actor_2026_12_20: Walk frames are drawn about 5% shorter than idle on the sheet; scaled 1.03.
 
 
 ## Retrieval

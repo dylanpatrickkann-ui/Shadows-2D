@@ -19,19 +19,23 @@ Preview: `ai_context/previews/scenes/test_fangs_point.webp` (all rooms); per roo
 | `fp_skyport` | Skyport concourse | 569.58×360 |  | fp_checkpoint | 1/1 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` |
 | `fp_checkpoint` | Checkpoint | 569.58×360 |  | fp_skyport | 10/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` |
 | `fp_service_corridor` | Service corridor | 477.71×360 | evan_companion |  | 5/2 |  | `art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png` |
-| `fp_lower_dock` | Lower dock | 643.87×360 | sophetia, evan_companion, sophetia, evan_companion |  | 9/4 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png` |
+| `fp_lower_dock` | Lower dock | 643.87×360 | sophetia, evan_companion, sophetia, evan_companion, sophetia_fph, emera_fph, evan_fph |  | 23/3 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png` |
 | `fp_observation` | Observation corridor | 493.64×360 |  |  | 0/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` |
 
 
-## Runtime art loaded for this level (37.26 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (45.1 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 0.46 | not_recorded |
-| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 4076×1504 | 4.71 | not_recorded |
+| `art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp` | 1494×428 | 0.23 | not_recorded |
+| `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
+| `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 0.49 | not_recorded |
+| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 4076×1504 | 4.76 | not_recorded |
+| `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 1.62 | not_recorded |
+| `art/atlases/prototype/fp_wrench_pairs_atlas.webp` | 4032×1920 | 2.11 | not_recorded |
 | `art/atlases/prototype/guardian_hd.png` | 3792×4096 | 11.66 | not_recorded |
 | `art/atlases/prototype/haven_engineering_kit_atlas.webp` | 4046×2034 | 7.05 | not_recorded |
-| `art/atlases/prototype/sophetia_cast_atlas.webp` | 2240×1344 | 0.63 | not_recorded |
+| `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
 | `art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png` | 2172×724 | 2.29 | candidate |
 | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` | 2172×724 | 2.71 | candidate |
 | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` | 2172×724 | 2.78 | candidate |
@@ -43,7 +47,9 @@ Preview: `ai_context/previews/scenes/test_fangs_point.webp` (all rooms); per roo
 
 | atlas | frames | preview |
 |---|---|---|
-| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 41 | `ai_context/previews/environments/fangs_point_blocking_atlas.webp` |
+| `art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp` | 3 | `ai_context/previews/environments/blue_rose_gangplank_hd_atlas.webp` |
+| `art/atlases/prototype/blue_rose_hd_atlas.webp` | 14 | `ai_context/previews/environments/blue_rose_hd_atlas.webp` |
+| `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 42 | `ai_context/previews/environments/fangs_point_blocking_atlas.webp` |
 | `art/atlases/prototype/haven_engineering_kit_atlas.webp` | 54 | `ai_context/previews/environments/haven_engineering_kit_atlas.webp` |
 
 ## Dialogue

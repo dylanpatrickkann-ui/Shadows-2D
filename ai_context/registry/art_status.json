@@ -94,7 +94,7 @@
    "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
   },
   "emera_throw_cast": {
-   "approval": {"approval": "candidate", "records": ["emera_wrench_throw_candidate"], "statuses": ["candidate"], "evidence": "art/character_art_registry.json"},
+   "approval": {"approval": "integrated", "records": ["emera_wrench_throw_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
@@ -134,6 +134,20 @@
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "fp_hostage_pairs": {
+   "approval": {"approval": "integrated", "records": ["fp_hd_hostage_pairs"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
+  "fp_wrench_pairs": {
+   "approval": {"approval": "integrated", "records": ["fp_hd_wrench_pairs"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
   },
   "guardian_hd": {
    "approval": {"approval": "library", "records": ["guardian_hd__guardian_hd__guardian"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
@@ -302,8 +316,8 @@
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "test_skyrail"]}
   },
   "sophetia_cast": {
-   "approval": {"approval": "library", "records": ["sophetia_fangs_point_blocking"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
-   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "approval": {"approval": "integrated", "records": ["sophetia_hd_actor_2026_12_20"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point", "test_utilities"]}
@@ -441,7 +455,7 @@
    "atlas": "art/atlases/prototype/emera_atlas.png"
   },
   {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
-  {"id": "emera_wrench_throw_candidate", "character": "emera", "outfit": "red cropped jacket, yellow goggle band, tool pouch, no backpack (not the approved work outfit)", "status": "candidate", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
+  {"id": "emera_wrench_throw_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, brown backpack, goggles", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
   {
    "id": "evan_alex_hospital_escape",
    "character": "evan",
@@ -457,6 +471,8 @@
   {"id": "evan_illustrated_haven_v1", "character": "evan", "outfit": "pre-Awakening street", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/evan/atlas.png"},
   {"id": "evan_scene_b_study_v2", "character": "evan", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
   {"id": "evan_street_study_poses", "character": "evan", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 6, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "fp_hd_hostage_pairs", "character": "sophetia,emera,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_hostage_pairs_atlas.webp"},
+  {"id": "fp_hd_wrench_pairs", "character": "sophetia,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_wrench_pairs_atlas.webp"},
   {"id": "guardian_hd__guardian_hd__guardian", "character": "guardian", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/guardian_hd.png"},
   {"id": "haven_dockworkers", "character": "generic_dockworkers", "outfit": "Haven lower-district dock crews (10 design families)", "status": "design_approved", "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending", "runtime_status": "integrated as ambient background actors in Interlude I", "visual_debt": 3, "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png"},
   {"id": "haven_enlisted_guard_v1", "character": "haven_enlisted_guard", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
@@ -563,7 +579,7 @@
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
   },
-  {"id": "sophetia_fangs_point_blocking", "character": "sophetia", "outfit": "scholar robes (December 10-11 boards)", "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp"},
+  {"id": "sophetia_hd_actor_2026_12_20", "character": "sophetia", "outfit": "approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp"},
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_cast__veraken", "character": "veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_cast_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_hood_cast__veraken_hood", "character": "veraken_hood", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_hood_cast_atlas.webp"},
