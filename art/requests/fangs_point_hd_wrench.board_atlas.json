@@ -1,0 +1,412 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "fangs_point_hd_wrench",
+ "density": 6,
+ "library": "art/sheets/fangs_point_hd_wrench",
+ "_notes": "Approved 2026-12-20 (art/source/fangs_point_hd_2026_12_20). The paired wrench-beat poses: Sophetia's grab, two drag steps and the grip break, with Evan's matching frames. Left-facing art is stored mirrored (\"mirror\"), so the Director's face: left shows it as drawn. Heights per board are the actor's canonical height (Sophetia 65, Evan 68) times the pose's stoop, checked in a lineup against their standing sprites. The grab sheet's pivot and pulled frames are not cut (unused: shorter reach opens the grip).",
+ "sources": {
+  "fp_sophetia_evan_wrist_grab_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_wrist_grab_hd.png",
+   "sha256": "4496b8b2c0adcf7ee124e15d6cf310bcc5d78cfe8aff70e6d2d30bc3a3ef1359",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_sophetia_evan_drag_step1_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_drag_step1_hd.png",
+   "sha256": "aae97228c05b352c0ef9ceb9bdf4f9643b6118c9a1760fbc331200365e5755f5",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_sophetia_evan_drag_step2_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_drag_step2_hd.png",
+   "sha256": "7e66e2d72925005ff53dd9ba6fa095203f8ad710170ce38402fd9936744422b5",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_sophetia_evan_grip_break_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_evan_grip_break_hd.png",
+   "sha256": "f05ee4ce0c01f543ea17071c6cd6fcdf471f372d93425389f0342d3d6863c753",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "fp_wrench_pairs",
+   "atlas": "art/atlases/prototype/fp_wrench_pairs_atlas.webp",
+   "meta_id": "fp_wrench_pairs",
+   "cell": [
+    96,
+    80
+   ],
+   "anchor": [
+    48,
+    76
+   ],
+   "density": 6,
+   "cols": 7,
+   "lazy_levels": [
+    "fptest"
+   ],
+   "notes": "Fang's Point wrench beat, Sophetia and Evan paired frames (approved 2026-12-20). Timing, positions and contact live in cine_fp_wrench_throw.",
+   "characters": {
+    "sophetia_fpw": {
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "grab_contact",
+      "drag0",
+      "drag4",
+      "grip_break0"
+     ],
+     "source_heights": {
+      "fp_sophetia_evan_wrist_grab_hd": 63.5,
+      "fp_sophetia_evan_drag_step1_hd": 59.5,
+      "fp_sophetia_evan_drag_step2_hd": 59.5,
+      "fp_sophetia_evan_grip_break_hd": 61.5
+     },
+     "height": 63.5,
+     "frames": [
+      {
+       "name": "reach",
+       "source": "fp_sophetia_evan_wrist_grab_hd",
+       "rect": [
+        63,
+        11,
+        396,
+        498
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "grab_contact",
+       "source": "fp_sophetia_evan_wrist_grab_hd",
+       "rect": [
+        571,
+        11,
+        356,
+        499
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "drag0",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        51,
+        12,
+        337,
+        428
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag1",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        561,
+        12,
+        260,
+        425
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag2",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        1007,
+        12,
+        256,
+        425
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag3",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        1397,
+        12,
+        322,
+        426
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag4",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        37,
+        10,
+        338,
+        433
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag5",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        553,
+        10,
+        272,
+        431
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag6",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        990,
+        11,
+        275,
+        431
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "drag7",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        1375,
+        10,
+        336,
+        434
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "grip_break0",
+       "source": "fp_sophetia_evan_grip_break_hd",
+       "rect": [
+        33,
+        12,
+        497,
+        624
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "grip_break1",
+       "source": "fp_sophetia_evan_grip_break_hd",
+       "rect": [
+        647,
+        11,
+        516,
+        624
+       ],
+       "keep": "main",
+       "mirror": true
+      }
+     ],
+     "anims": {
+      "idle": [
+       "grab_contact"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "status": "approved 2026-12-20",
+     "notes": "stored facing right; drag and grip-break frames are drawn facing left (Director face: left)."
+    },
+    "evan_fpw": {
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "reach",
+      "dragged0",
+      "dragged4",
+      "grip_break0"
+     ],
+     "source_heights": {
+      "fp_sophetia_evan_wrist_grab_hd": 65.5,
+      "fp_sophetia_evan_drag_step1_hd": 61.5,
+      "fp_sophetia_evan_drag_step2_hd": 61.5,
+      "fp_sophetia_evan_grip_break_hd": 63
+     },
+     "height": 65.5,
+     "frames": [
+      {
+       "name": "reach",
+       "source": "fp_sophetia_evan_wrist_grab_hd",
+       "rect": [
+        76,
+        507,
+        333,
+        498
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "wrist_held",
+       "source": "fp_sophetia_evan_wrist_grab_hd",
+       "rect": [
+        516,
+        519,
+        364,
+        486
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged0",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        51,
+        449,
+        399,
+        429
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged1",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        481,
+        449,
+        358,
+        429
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged2",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        918,
+        448,
+        364,
+        430
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged3",
+       "source": "fp_sophetia_evan_drag_step1_hd",
+       "rect": [
+        1367,
+        448,
+        389,
+        429
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged4",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        42,
+        448,
+        400,
+        434
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged5",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        472,
+        446,
+        363,
+        434
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged6",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        911,
+        447,
+        373,
+        432
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "dragged7",
+       "source": "fp_sophetia_evan_drag_step2_hd",
+       "rect": [
+        1363,
+        450,
+        395,
+        432
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "grip_break0",
+       "source": "fp_sophetia_evan_grip_break_hd",
+       "rect": [
+        16,
+        660,
+        583,
+        636
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "grip_break1",
+       "source": "fp_sophetia_evan_grip_break_hd",
+       "rect": [
+        686,
+        659,
+        488,
+        643
+       ],
+       "keep": "main",
+       "mirror": true
+      }
+     ],
+     "anims": {
+      "idle": [
+       "wrist_held"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "status": "approved 2026-12-20",
+     "notes": "drawn facing left; stored mirrored (Director face: left)."
+    }
+   }
+  }
+ ]
+}

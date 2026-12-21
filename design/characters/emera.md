@@ -18,4 +18,4 @@ Sources, hashes, crops, aliases and scale corrections: `art/requests/emera_illus
 
 Artwork is approved and normalized; production activation remains pending. The regular game continues to use `art/atlases/prototype/emera_atlas.png`. See `design/levels/emera_illustrated_review/INTEGRATION.md` for scene checks and `art/character_art_registry.json` for lifecycle status. New equipment and rifle drawings do not define gameplay mechanics or combat values.
 
-Confirmed 2026-12-20: the teal jacket and backpack stay canonical everywhere, Fang's Point included; the recovered red-jacket throw poses are temporary stand-ins.
+Confirmed 2026-12-20: the teal jacket and backpack stay canonical everywhere, Fang's Point included; the red-jacket throw poses were replaced on 2026-12-20 by the approved teal throw (`emera_wrench_throw_hd`).

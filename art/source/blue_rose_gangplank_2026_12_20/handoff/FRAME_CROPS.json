@@ -1,0 +1,40 @@
+{
+  "png": "original_pngs/blue_rose_side_gangplank_hd.png",
+  "image_size": [
+    1536,
+    1024
+  ],
+  "rect_format": "half-open x0,y0,x1,y1",
+  "crops": [
+    {
+      "name": "assembled_reference",
+      "rect": [
+        67,
+        14,
+        1505,
+        645
+      ],
+      "role": "registration reference, NOT runtime alongside layers"
+    },
+    {
+      "name": "deck_far_rail",
+      "rect": [
+        26,
+        647,
+        797,
+        1002
+      ],
+      "role": "walkable deck and far rail, behind actors"
+    },
+    {
+      "name": "near_rail",
+      "rect": [
+        798,
+        678,
+        1497,
+        998
+      ],
+      "role": "foreground occluding layer"
+    }
+  ]
+}

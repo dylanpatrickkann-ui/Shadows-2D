@@ -1,0 +1,438 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "fangs_point_hd_hostage",
+ "density": 5,
+ "library": "art/sheets/fangs_point_hd_hostage",
+ "_notes": "Approved 2026-12-20 (art/source/fangs_point_hd_2026_12_20): Sophetia restrains Emera (ring at her ear), Evan surrenders and boards, Sophetia walks Emera aboard (canon, Chapter Five p.33). One scale per character per board, so kneeling and crouched poses keep their real height. Left-facing frames are stored mirrored.",
+ "sources": {
+  "fp_sophetia_emera_restraint_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_emera_restraint_hd.png",
+   "sha256": "e857f4eeddde2d87a5d3e6bca815e64ed1382af3f483e9a8220abf1db1bdb413",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_evan_surrender_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_evan_surrender_hd.png",
+   "sha256": "24ed04ffb0572f4720085db7dd86f0b42a8aee94cb98913192452ba69b501fe4",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_boarding_hostage_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_boarding_hostage_hd.png",
+   "sha256": "00053786878942057941536216a8b6d814ae3f307493d159818baaa6e68fd743",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_evan_boarding_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/fp_evan_boarding_hd.png",
+   "sha256": "2f2a97d773f869b34e965526d2102afaf4ca83c3a77aad920ffbe1e29073b58f",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "fp_hostage_pairs",
+   "atlas": "art/atlases/prototype/fp_hostage_pairs_atlas.webp",
+   "meta_id": "fp_hostage_pairs",
+   "cell": [
+    96,
+    80
+   ],
+   "anchor": [
+    48,
+    76
+   ],
+   "density": 5,
+   "cols": 8,
+   "lazy_levels": [
+    "fptest"
+   ],
+   "notes": "Fang's Point hostage and boarding frames (approved 2026-12-20). Timing, positions and contact live in cine_fp_hostage.",
+   "characters": {
+    "sophetia_fph": {
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "ring_threat",
+      "escort0"
+     ],
+     "source_heights": {
+      "fp_sophetia_emera_restraint_hd": 63.5,
+      "fp_boarding_hostage_hd": 61
+     },
+     "height": 63.5,
+     "frames": [
+      {
+       "name": "restrain_reach",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        20,
+        46,
+        509,
+        466
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_threat",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        573,
+        8,
+        387,
+        504
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_advance",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        1063,
+        8,
+        406,
+        506
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escort0",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        51,
+        5,
+        374,
+        435
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escort1",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        530,
+        3,
+        318,
+        439
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escort2",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        947,
+        5,
+        340,
+        437
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escort3",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        1408,
+        6,
+        313,
+        436
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "ring_threat"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "status": "approved 2026-12-20",
+     "notes": "drawn facing right"
+    },
+    "emera_fph": {
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "arm_held",
+      "escorted0"
+     ],
+     "source_heights": {
+      "fp_sophetia_emera_restraint_hd": 61.5,
+      "fp_boarding_hostage_hd": 60
+     },
+     "height": 61.5,
+     "frames": [
+      {
+       "name": "aid_reach",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        32,
+        559,
+        506,
+        453
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "arm_held",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        605,
+        521,
+        317,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "fear_hold",
+       "source": "fp_sophetia_emera_restraint_hd",
+       "rect": [
+        1093,
+        518,
+        261,
+        499
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escorted0",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        42,
+        452,
+        383,
+        427
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escorted1",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        539,
+        446,
+        271,
+        434
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escorted2",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        928,
+        448,
+        352,
+        434
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "escorted3",
+       "source": "fp_boarding_hostage_hd",
+       "rect": [
+        1431,
+        448,
+        281,
+        430
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "arm_held"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "status": "approved 2026-12-20",
+     "notes": "drawn facing right"
+    },
+    "evan_fph": {
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "stand_surrender",
+      "hesitant_step"
+     ],
+     "source_heights": {
+      "fp_evan_surrender_hd": 67,
+      "fp_evan_boarding_hd": 66
+     },
+     "height": 67,
+     "frames": [
+      {
+       "name": "kneel_alarm",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        132,
+        80,
+        308,
+        375
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "kneel_raise",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        626,
+        74,
+        299,
+        381
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "kneel_surrender",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        1129,
+        58,
+        289,
+        397
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "rise_start",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        110,
+        547,
+        330,
+        438
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "rise_mid",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        606,
+        516,
+        315,
+        468
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "stand_surrender",
+       "source": "fp_evan_surrender_hd",
+       "rect": [
+        1136,
+        476,
+        254,
+        511
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "hesitant_step",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        125,
+        19,
+        261,
+        466
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "run_start",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        558,
+        21,
+        354,
+        456
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "run_stride",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        1043,
+        19,
+        438,
+        419
+       ],
+       "keep": "main",
+       "lift": 6.8,
+       "notes": "airborne: lifted by its height over the sheet's row baseline (y 485)"
+      },
+      {
+       "name": "deck_step",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        40,
+        531,
+        375,
+        446
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "brake_turn",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        595,
+        504,
+        326,
+        482
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "boarded_surrender",
+       "source": "fp_evan_boarding_hd",
+       "rect": [
+        1139,
+        490,
+        247,
+        499
+       ],
+       "keep": "main",
+       "mirror": true
+      }
+     ],
+     "anims": {
+      "idle": [
+       "stand_surrender"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "status": "approved 2026-12-20",
+     "notes": "surrender frames and boarded_surrender are drawn facing left (stored mirrored); boarding frames 1-5 face right"
+    }
+   }
+  }
+ ]
+}

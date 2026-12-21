@@ -939,17 +939,6 @@
       }
      },
      {
-      "id": "ship_lights",
-      "at": {
-       "x": 540,
-       "y": 200,
-       "h": 30
-      },
-      "radius": 90,
-      "color": "#ffc88a",
-      "intensity": 0.45
-     },
-     {
       "id": "gunship_glare",
       "at": {
        "x": 560,
@@ -1001,6 +990,82 @@
        "props": 1.6
       },
       "notes": "keeps the dark wrench readable in flight; props only. DRAFT"
+     },
+     {
+      "id": "glow_p1",
+      "at": {
+       "x": 531.0,
+       "y": 184,
+       "h": 14.59
+      },
+      "radius": 26,
+      "color": "#5ff0ff",
+      "intensity": 0.55
+     },
+     {
+      "id": "glow_p2",
+      "at": {
+       "x": 602.6,
+       "y": 184,
+       "h": 17.79
+      },
+      "radius": 26,
+      "color": "#5ff0ff",
+      "intensity": 0.55
+     },
+     {
+      "id": "glow_p3",
+      "at": {
+       "x": 678.0,
+       "y": 184,
+       "h": 23.39
+      },
+      "radius": 26,
+      "color": "#5ff0ff",
+      "intensity": 0.55
+     },
+     {
+      "id": "ship_lights",
+      "at": {
+       "x": 649.0,
+       "y": 182,
+       "h": 70.4
+      },
+      "radius": 70,
+      "color": "#ffc88a",
+      "intensity": 0.45
+     },
+     {
+      "id": "ring_heat",
+      "at": {
+       "x": 352,
+       "y": 213,
+       "h": 39
+      },
+      "radius": 16,
+      "color": "#ffb050",
+      "intensity": 1.1,
+      "enabled": false,
+      "pulse": {
+       "period": 0.5,
+       "amount": 0.35
+      }
+     },
+     {
+      "id": "ring_heat_deck",
+      "at": {
+       "x": 566,
+       "y": 180.3,
+       "h": 75
+      },
+      "radius": 16,
+      "color": "#ffb050",
+      "intensity": 1.0,
+      "enabled": false,
+      "pulse": {
+       "period": 0.5,
+       "amount": 0.35
+      }
      }
     ],
     "emissive": [],
@@ -1051,48 +1116,6 @@
      "notes": "military airship, far; flown in by cine_fp_airship"
     },
     {
-     "id": "ship_berth",
-     "sprite": "brs_b_worn",
-     "atlas": "fangs_point_blocking_atlas",
-     "pos": {
-      "x": 596,
-      "y": 200
-     },
-     "solid": false,
-     "layer": "wall",
-     "notes": "PLACEHOLDER hull (recovered schooner, design basis only). Replaced by the Blue Rose master; nothing depends on its details. It overhangs the open edge at the right."
-    },
-    {
-     "id": "clamp_a",
-     "sprite": "fp_mooring_clamp_closed",
-     "atlas": "fangs_point_blocking_atlas",
-     "pos": {
-      "x": 482,
-      "y": 206
-     },
-     "solid": false
-    },
-    {
-     "id": "dock_lever",
-     "sprite": "fp_dock_lever",
-     "atlas": "fangs_point_blocking_atlas",
-     "pos": {
-      "x": 442,
-      "y": 198
-     },
-     "solid": false
-    },
-    {
-     "id": "dock_tarp",
-     "sprite": "fp_cargo_tarped",
-     "atlas": "fangs_point_blocking_atlas",
-     "pos": {
-      "x": 412,
-      "y": 196
-     },
-     "solid": false
-    },
-    {
      "id": "dock_beacon_fp",
      "sprite": "fp_warning_beacon",
      "atlas": "fangs_point_blocking_atlas",
@@ -1140,7 +1163,7 @@
      "sprite": "emera_wrench_right_profile",
      "atlas": "haven_engineering_kit_atlas",
      "pos": {
-      "x": 312,
+      "x": 330,
       "y": 217
      },
      "scale": 0.3,
@@ -1149,6 +1172,496 @@
       "flag": "test_fp_wrench_thrown"
      },
      "notes": "where clip wrench_drop lands: move both together"
+    },
+    {
+     "id": "clamp_a",
+     "sprite": "fp_mooring_clamp_closed",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 356,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "dock_lever",
+     "sprite": "fp_dock_lever",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 575,
+      "y": 206
+     },
+     "solid": false
+    },
+    {
+     "id": "dock_tarp",
+     "sprite": "fp_cargo_tarped",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 540,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "br_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4.5,
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_hull",
+     "sprite": "br_hull",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4,
+     "anims": {
+      "intact": {
+       "frames": [
+        "br_hull"
+       ],
+       "fps": 1
+      },
+      "damaged": {
+       "frames": [
+        "br_hull_damaged"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -3.5,
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_gate",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 430,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.6,
+     "anims": {
+      "closed": {
+       "frames": [
+        "br_gate_closed"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_gate_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part (approved 2026-12-20): every part shares pos/elev; the frame pivot registers it to the hull. Moored beyond the hangar edge 2026-12-20 (gangplank supplement): origin x 430, depth 180, so the keel and drives clear the dock edge."
+    },
+    {
+     "id": "br_drive_p1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 495.0,
+      "y": 180
+     },
+     "elev": 26.19,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "port drive p1 (fore to aft = P1..P3); states off/on/burnt/open/rep_closed/rep_open"
+    },
+    {
+     "id": "br_drive_s1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 498.0,
+      "y": 180
+     },
+     "elev": 49.19,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "starboard drive s1, far side: hidden behind the hull in this view, kept for its state"
+    },
+    {
+     "id": "br_drive_p2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 566.6,
+      "y": 180
+     },
+     "elev": 29.39,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "port drive p2 (fore to aft = P1..P3); states off/on/burnt/open/rep_closed/rep_open"
+    },
+    {
+     "id": "br_drive_s2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 569.6,
+      "y": 180
+     },
+     "elev": 52.39,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "starboard drive s2, far side: hidden behind the hull in this view, kept for its state"
+    },
+    {
+     "id": "br_drive_p3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 642.0,
+      "y": 180
+     },
+     "elev": 34.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "port drive p3 (fore to aft = P1..P3); states off/on/burnt/open/rep_closed/rep_open"
+    },
+    {
+     "id": "br_drive_s3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 645.0,
+      "y": 180
+     },
+     "elev": 57.99,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "starboard drive s3, far side: hidden behind the hull in this view, kept for its state"
+    },
+    {
+     "id": "brg_plank",
+     "sprite": "brg_plank",
+     "atlas": "blue_rose_gangplank_hd_atlas",
+     "pos": {
+      "x": 560.35,
+      "y": 181
+     },
+     "elev": 34.93,
+     "solid": false,
+     "sort_offset": 0.67,
+     "if": {
+      "not_flag": "test_fp_plank_withdrawn"
+     },
+     "notes": "Blue Rose gangplank (approved 2026-12-20): deck and far rail. A dock prop, never parented to the ship: dock-end plate on the dock edge (tip x 441.0 at depth 197.5, hinge x 457.2 depth 192.4 h 1.5), gate-end hinge at the gap centre (x 560.4, depth 184.8, h 36). Key 184.4: in front of the ship's near rail, gate and drives, behind everyone on the plank. Withdrawn with flag test_fp_plank_withdrawn (set it before the ship moves)."
+    },
+    {
+     "id": "brg_gate_plate",
+     "sprite": "brg_gate_plate",
+     "atlas": "blue_rose_gangplank_hd_atlas",
+     "pos": {
+      "x": 560.35,
+      "y": 181
+     },
+     "elev": 34.93,
+     "solid": false,
+     "sort_offset": -4.13,
+     "if": {
+      "not_flag": "test_fp_plank_withdrawn"
+     },
+     "notes": "gangplank gate-end plate on the ship's deck: key 179.6, in front of the hull, behind deck actors"
+    },
+    {
+     "id": "brg_rail_near",
+     "sprite": "brg_rail_near",
+     "atlas": "blue_rose_gangplank_hd_atlas",
+     "pos": {
+      "x": 560.35,
+      "y": 181
+     },
+     "elev": 34.93,
+     "solid": false,
+     "sort_offset": 21.27,
+     "if": {
+      "not_flag": "test_fp_plank_withdrawn"
+     },
+     "notes": "gangplank near rail (independent layer, registered to the front trim): key 205, in front of everyone on the plank, behind actors on the dock (212+)"
     }
    ],
    "npcs": [
@@ -1171,7 +1684,7 @@
      "character": "evan_companion",
      "name": "Evan",
      "pos": {
-      "x": 368,
+      "x": 380.5,
       "y": 212
      },
      "facing": "left",
@@ -1190,20 +1703,81 @@
      "facing": "left",
      "anim": "idle",
      "if": {
-      "flag": "test_fp_wrench_thrown"
-     }
+      "all": [
+       {
+        "flag": "test_fp_wrench_thrown"
+       },
+       {
+        "not_flag": "test_fp_boarded"
+       }
+      ]
+     },
+     "sort_offset": 3.5,
+     "notes": "sort_offset 3.5: on the gangplank Sophetia walks up to 3.2 px of depth behind Emera (feet on the slope, grip at the flat-dock offset); this keeps her hands over Emera's wrist and ear (cine_fp_hostage)"
     },
     {
      "id": "fp_evan_after",
      "character": "evan_companion",
      "name": "Evan",
      "pos": {
-      "x": 360,
+      "x": 372,
       "y": 212
      },
      "facing": "left",
      "if": {
-      "flag": "test_fp_wrench_thrown"
+      "all": [
+       {
+        "flag": "test_fp_wrench_thrown"
+       },
+       {
+        "not_flag": "test_fp_boarded"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_sophetia_aboard",
+     "character": "sophetia_fph",
+     "name": "Sophetia",
+     "pos": {
+      "x": 553,
+      "y": 180.3
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle",
+     "if": {
+      "flag": "test_fp_boarded"
+     }
+    },
+    {
+     "id": "fp_emera_aboard",
+     "character": "emera_fph",
+     "name": "Emera",
+     "pos": {
+      "x": 564,
+      "y": 179.8
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle",
+     "if": {
+      "flag": "test_fp_boarded"
+     }
+    },
+    {
+     "id": "fp_evan_aboard",
+     "character": "evan_fph",
+     "name": "Evan",
+     "pos": {
+      "x": 582,
+      "y": 180.0
+     },
+     "elevation": 36,
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "flag": "test_fp_boarded"
      }
     }
    ],
@@ -1249,58 +1823,6 @@
      }
     },
     {
-     "id": "fp_berth",
-     "on": "interact",
-     "once": true,
-     "if": {
-      "all": [
-       {
-        "flag": "test_fp_wrench_thrown"
-       },
-       {
-        "not_flag": "test_fp_window"
-       }
-      ]
-     },
-     "area": {
-      "x": 460,
-      "y": 190,
-      "w": 80,
-      "h": 56
-     },
-     "label": "Blue Rose berth",
-     "effects": [
-      {
-       "script": [
-        {
-         "fade": {
-          "to": 1,
-          "duration": 0.7
-         }
-        },
-        {
-         "wait": 0.75
-        },
-        {
-         "lead": "alex"
-        },
-        {
-         "go": {
-          "room": "fp_observation",
-          "spawn": "from_checkpoint"
-         }
-        },
-        {
-         "fade": {
-          "to": 0,
-          "duration": 0.8
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
      "id": "fp_airship_in",
      "on": "enter",
      "once": true,
@@ -1321,7 +1843,7 @@
     }
    ],
    "exits": [],
-   "notes": "Choreography of cine_fp_wrench_throw shifted right as one block by 90 px on 2026-12-20 (author: show the entrance door, x 28-88); timings, distances and framing offsets unchanged. The painted upper window (x 156-330) is the window of fp_observation; its height (about ten feet) is accepted.",
+   "notes": "Choreography of cine_fp_wrench_throw shifted right as one block by 90 px on 2026-12-20 (author: show the entrance door, x 28-88); timings, distances and framing offsets unchanged. The painted upper window (x 156-330) is the window of fp_observation; its height (about ten feet) is accepted. Boarding (2026-12-20, approved gangplank): the Blue Rose is moored beyond the hangar edge (origin x 430, depth 180; 36 ft = 420 engine px, its stern runs past the frame) and boarded by the gangplank from the dock edge (plate tip x 441.0, hinge x 457.2) to the side gate (gap x 547.7-573.0); the staged stairs are gone.",
    "hero_sprite": "emera_illustrated",
    "painted": {
     "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png",

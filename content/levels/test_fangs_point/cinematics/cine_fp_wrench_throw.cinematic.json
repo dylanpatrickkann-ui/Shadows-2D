@@ -7,7 +7,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft. Emera's throw uses the recovered sheet (candidate; outfit differs from her approved sheet). Sophetia and Evan are still stand-ins. Every time, position, framing and pose cue is data here (Studio > Director). Three sync points: ready (Emera on her mark), release (hand opens, wrench leaves) and contact (wrench_flight has arrived; every reaction hangs off it, so changing the flight's t and dur retimes contact by itself). emera_ready, emera_aim and emera_raise have the wrench drawn in her hand: wrench_in_hand hides the prop from emera_ready until wrench_flight.",
+ "notes": "Emera's throw and the Sophetia/Evan grab, drag and grip break use the approved 2026-12-20 HD frames (fp_wrench_pairs, emera_throw_cast). Every time, position, framing and pose cue is data here (Studio > Director). Three sync points: ready (Emera on her mark), release (hand opens, wrench leaves) and contact (wrench_flight has arrived; every reaction hangs off it, so changing the flight's t and dur retimes contact by itself). emera_ready, emera_aim and emera_raise have the wrench drawn in her hand: wrench_in_hand hides the prop from emera_ready until wrench_flight. Contact geometry (2026-12-20): measured from the cut frames, Sophetia's fist closes on Evan's wrist with Evan 34.5 room px right of her at the grab and 33.5 during the drag (the stand-ins stood 22 apart); her travel, timing and marks are unchanged, Evan's marks moved right to keep the grip. Sophetia stands 0.5 px nearer the camera so her hand covers his wrist. The flight leaves Emera's open hand (release frame, x 212, h 35) and lands on the grip (x 341, h 29). The sheet's optional pivot and pulled frames are left out: their arms are shorter, so at the grip spacing they open a gap of about six px.",
  "actors": {
   "emera": {
    "ref": "hero"
@@ -65,94 +65,92 @@
    "shadow": true
   },
   "soph_grab": {
-   "atlas": "sophetia",
+   "atlas": "sophetia_fpw",
    "frames": [
-    "sophetia__reach"
-   ],
-   "shadow": true,
-   "art_needed": "Sophetia closing her hand on Evan's wrist, 2026-12-19 palette (sophetia_wrist_grab_contact)"
-  },
-  "soph_step_1": {
-   "atlas": "sophetia",
-   "frames": [
-    "sophetia__walk0",
-    "sophetia__walk1",
-    "sophetia__walk2",
-    "sophetia__walk3"
-   ],
-   "fps": 7,
-   "once": true,
-   "shadow": true,
-   "art_needed": "Sophetia walking while pulling Evan by the wrist, first step, 2026-12-19 palette (sophetia_drag_step0-3)"
-  },
-  "soph_step_2": {
-   "atlas": "sophetia",
-   "frames": [
-    "sophetia__walk4",
-    "sophetia__walk5",
-    "sophetia__walk6",
-    "sophetia__walk7"
-   ],
-   "fps": 7,
-   "once": true,
-   "shadow": true,
-   "art_needed": "the same, second step (sophetia_drag_step4-7)"
-  },
-  "soph_hit": {
-   "atlas": "sophetia",
-   "frames": [
-    "sophetia__hurt0",
-    "sophetia__hurt1"
+    "sophetia_fpw__reach",
+    "sophetia_fpw__grab_contact"
    ],
    "fps": 8,
    "once": true,
-   "shadow": true,
-   "art_needed": "Sophetia's hand knocked off Evan's wrist, 2026-12-19 palette (sophetia_grip_break0-1)"
+   "shadow": true
+  },
+  "soph_step_1": {
+   "atlas": "sophetia_fpw",
+   "frames": [
+    "sophetia_fpw__drag0",
+    "sophetia_fpw__drag1",
+    "sophetia_fpw__drag2",
+    "sophetia_fpw__drag3"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true
+  },
+  "soph_step_2": {
+   "atlas": "sophetia_fpw",
+   "frames": [
+    "sophetia_fpw__drag4",
+    "sophetia_fpw__drag5",
+    "sophetia_fpw__drag6",
+    "sophetia_fpw__drag7"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true
+  },
+  "soph_hit": {
+   "atlas": "sophetia_fpw",
+   "frames": [
+    "sophetia_fpw__grip_break0",
+    "sophetia_fpw__grip_break1"
+   ],
+   "fps": 8,
+   "once": true,
+   "shadow": true
   },
   "evan_held": {
-   "atlas": "evan",
+   "atlas": "evan_fpw",
    "frames": [
-    "idle0"
-   ],
-   "shadow": true,
-   "art_needed": "Evan resisting with his wrist held forward (evan_wrist_held)"
-  },
-  "evan_step_1": {
-   "atlas": "evan",
-   "frames": [
-    "walk0",
-    "walk1",
-    "walk2",
-    "walk3"
-   ],
-   "fps": 7,
-   "once": true,
-   "shadow": true,
-   "art_needed": "Evan dragged by the wrist, first step (evan_dragged0-3)"
-  },
-  "evan_step_2": {
-   "atlas": "evan",
-   "frames": [
-    "walk4",
-    "walk5",
-    "walk6",
-    "walk7"
-   ],
-   "fps": 7,
-   "once": true,
-   "shadow": true,
-   "art_needed": "the same, second step (evan_dragged4-7)"
-  },
-  "evan_free": {
-   "atlas": "evan_attacks",
-   "frames": [
-    "hurt0",
-    "hurt1"
+    "evan_fpw__reach",
+    "evan_fpw__wrist_held"
    ],
    "fps": 6,
    "once": true,
-   "shadow": true,
-   "art_needed": "Evan stumbling free as the grip breaks (evan_grip_break0-1)"
+   "shadow": true
+  },
+  "evan_step_1": {
+   "atlas": "evan_fpw",
+   "frames": [
+    "evan_fpw__dragged0",
+    "evan_fpw__dragged1",
+    "evan_fpw__dragged2",
+    "evan_fpw__dragged3"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true
+  },
+  "evan_step_2": {
+   "atlas": "evan_fpw",
+   "frames": [
+    "evan_fpw__dragged4",
+    "evan_fpw__dragged5",
+    "evan_fpw__dragged6",
+    "evan_fpw__dragged7"
+   ],
+   "fps": 7,
+   "once": true,
+   "shadow": true
+  },
+  "evan_free": {
+   "atlas": "evan_fpw",
+   "frames": [
+    "evan_fpw__grip_break0",
+    "evan_fpw__grip_break1"
+   ],
+   "fps": 6,
+   "once": true,
+   "shadow": true
   }
  },
  "markers": {
@@ -191,7 +189,7 @@
       "dur": 0,
       "step": {
        "shot": {
-        "x": 352,
+        "x": 363,
         "y": 212,
         "h": 20,
         "zoom": 3,
@@ -241,7 +239,7 @@
       "dur": 0,
       "step": {
        "shot": {
-        "x": 334,
+        "x": 342,
         "y": 212,
         "h": 20,
         "zoom": 3,
@@ -445,7 +443,7 @@
        "place": {
         "actor": "sophetia",
         "x": 346,
-        "y": 212,
+        "y": 212.5,
         "pose": "soph_grab",
         "face": "right"
        }
@@ -464,7 +462,8 @@
         "x": 335,
         "t": 0.55,
         "pose": "soph_step_1",
-        "face": "left"
+        "face": "left",
+        "y": 212.5
        }
       }
      },
@@ -481,7 +480,8 @@
         "x": 324,
         "t": 0.55,
         "pose": "soph_step_2",
-        "face": "left"
+        "face": "left",
+        "y": 212.5
        }
       }
      },
@@ -545,7 +545,7 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 357,
+        "x": 368.5,
         "t": 0.55,
         "pose": "evan_step_1",
         "face": "left"
@@ -562,7 +562,7 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 346,
+        "x": 357.5,
         "t": 0.55,
         "pose": "evan_step_2",
         "face": "left"
@@ -578,7 +578,7 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 360,
+        "x": 372,
         "t": 0.4,
         "pose": "evan_free",
         "face": "left"
@@ -629,13 +629,13 @@
        "prop_move": {
         "id": "wrench",
         "from": {
-         "x": 209,
+         "x": 212,
          "y": 214,
-         "h": 29
+         "h": 35
         },
-        "x": 328,
+        "x": 341,
         "y": 214,
-        "h": 19,
+        "h": 29,
         "t": 0.5,
         "arc": 9,
         "spin": 2,
@@ -652,7 +652,7 @@
       "step": {
        "prop_move": {
         "id": "wrench",
-        "x": 312,
+        "x": 330,
         "y": 217,
         "h": 0,
         "t": 0.4,
@@ -679,9 +679,9 @@
        "effects": [
         {
          "sparks": {
-          "x": 328,
+          "x": 341,
           "y": 215,
-          "h": 20,
+          "h": 29,
           "n": 5
          }
         }
@@ -700,6 +700,9 @@
  "end": [
   {
    "set_flag": "test_fp_wrench_thrown"
+  },
+  {
+   "cinematic": "cine_fp_hostage"
   }
  ]
 }

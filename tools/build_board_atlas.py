@@ -18,7 +18,7 @@ Manifest (shadows2d.board_atlas/1)
       {"id", "atlas", "meta_id", "cell": [w, h], "anchor": [ax, ay], "density", "cols", "lazy_levels", "notes",
        "characters": {char: {"height": logical px of the median "reference" pose, "source_heights": {source: px},
                              "reference": [frame names], "anchor": "base_feet"|"hip"|"bottom_center"|"pair"|"center",
-                             "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift"}],
+                             "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift", "mirror"}],
                              "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes"}}}]
   "kits": [ packed prop atlases (frames {x, y in atlas px; w, h logical; res}) merged into HENV.frames like every kit
       {"id", "atlas", "json", "im", "density", "notes",
@@ -414,6 +414,8 @@ def build_cast(M, C, check, report):
                 continue
             S = M['sources'][F['source']]
             im, box = Board.get(F['source'], S).cut(F['rect'], F.get('keep', A.get('keep', 'all')), F.get('erase', ()))
+            if F.get('mirror'):                  # art drawn facing left: stored facing right like every other cell, so
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)   # a Director "face: left" shows it as drawn (2026-12-20)
             crops[F['name']] = (im, box, F)
         # one scale per (character, board): the median height of the reference poses on that board -> logical height
         scales = {}
@@ -568,6 +570,11 @@ def build_kit(M, K, check, report):
         im, box = Board.get(P['source'], S).cut(P['rect'], P.get('keep', 'all'), P.get('erase', ()), P.get('matte_opts'))
         if P.get('rotate'):
             im = im.rotate(P['rotate'], expand=True)
+        if P.get('shear'):                   # opt-in (Blue Rose 2026-12-20): y += shear * x, verticals stay vertical; the
+            k = P['shear']                   # canvas grows by |shear| * width (a rail drawn level fitted to a sloping rim)
+            c = max(0.0, -k * im.width)
+            H = im.height + int(round(abs(k) * im.width))
+            im = im.transform((im.width, H), Image.AFFINE, (1, 0, 0, -k, 1, -c), resample=Image.BICUBIC)
         crops[P['id']] = (im, box)
     # "native_max": N (opt-in, Wilderness EDK 2026-12-12): every piece keeps its own source density (source px per logical
     # px) up to N. Pieces drawn coarser than N are never upscaled (frame res = their native density); denser pieces are

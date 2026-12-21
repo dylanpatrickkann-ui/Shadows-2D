@@ -1,35 +1,53 @@
 {
  "format": "shadows2d.board_atlas/1",
  "id": "sophetia_fangs_point",
- "density": 4,
+ "density": 5,
  "library": "art/sheets/sophetia_fangs_point",
- "_notes": "Selective import from donor PR #25 (d8b3f8dcf): only the frames the Fang's Point wrench beat blocks with. Rects, matte and scales are the donor's. BLOCKING ONLY: these boards predate the 2026-12-19 palette (design/characters/sophetia_visual_reference.md).",
+ "_notes": "Sophetia's general actor frames from the approved 2026-12-19 design (HD sheets approved 2026-12-20, art/source/fangs_point_hd_2026_12_20). Same cast id and frame names as the pre-palette blocking frames they replace; run and talk are new. The other 20 approved Sophetia sheets (abilities, ritual, portraits) stay unregistered until a scene or her class uses them.",
  "sources": {
-  "actor_idle_walk": {
-   "path": "art/source/sophetia_illustrated_2026_12_10/actor_idle_walk.png",
-   "sha256": "03428acb391e73efed47ef01853dfd16cd2b89e6c962fc77b183bb8ffa6f4f2a",
+  "sophetia_idle_walk_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_idle_walk_hd.png",
+   "sha256": "d6c01ec8a83816da834e17d9512c3cd39ff7ae0d76acc952c6680bc6a533161a",
    "matte": "alpha",
-   "grid": [
-    4,
-    3
+   "ramp": [
+    24,
+    210
    ]
   },
-  "actor_interactions": {
-   "path": "art/source/sophetia_illustrated_2026_12_10/actor_interactions.png",
-   "sha256": "288a25b49fb3b962280380411f480af2949d37062e64299c260b141df59469ca",
+  "sophetia_run_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_run_hd.png",
+   "sha256": "7ea1ff229710d1f1ca32db4074de7dc0a2fb904cce2bdade039d9f538fe3e113",
    "matte": "alpha",
-   "grid": [
-    3,
-    2
+   "ramp": [
+    24,
+    210
    ]
   },
-  "actor_hurt_ko": {
-   "path": "art/source/sophetia_illustrated_2026_12_10/actor_hurt_ko.png",
-   "sha256": "28a8235a7fa90dba15727c37747794d692030a621e0fe73a5b25335abae075f9",
+  "sophetia_interactions_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_interactions_hd.png",
+   "sha256": "1af520e0e67933253dfbbda1b4a3d78efc6bcf98c63aee6ea8359f2d0d8e1fd6",
    "matte": "alpha",
-   "grid": [
-    3,
-    2
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "sophetia_hurt_ko_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_hurt_ko_hd.png",
+   "sha256": "ce73705f686e344d86ef89e5551324d62f237dd5cb52233c991ba8fa44b874c9",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "sophetia_dialogue_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_dialogue_hd.png",
+   "sha256": "97fd25a8685d08a5c20d8ec9bc609769a8ff587fdfa3deca14aa1211093a5319",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
    ]
   }
  },
@@ -39,17 +57,17 @@
    "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp",
    "meta_id": "sophetia_cast",
    "cell": [
-    112,
-    112
+    80,
+    80
    ],
    "anchor": [
-    56,
-    108
+    40,
+    76
    ],
-   "density": 4,
-   "cols": 5,
+   "density": 5,
+   "cols": 10,
    "lazy_levels": [],
-   "notes": "Sophetia NPC / cinematic blocking frames (Fang's Point). Not a hero sheet.",
+   "notes": "Sophetia NPC and stand-in lead frames, approved 2026-12-19 design. Not a full hero sheet (no jump, dash or attacks).",
    "characters": {
     "sophetia": {
      "height": 65,
@@ -59,178 +77,293 @@
       "idle0",
       "idle1",
       "idle2",
-      "idle3",
-      "reach",
-      "hurt0",
-      "hurt1"
+      "idle3"
      ],
-     "source_heights": {
-      "actor_hurt_ko": 63.8,
-      "actor_interactions": 63.45
-     },
      "frames": [
       {
        "name": "idle0",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        0,
-        0,
-        362,
-        362
+        118,
+        10,
+        146,
+        327
        ],
        "keep": "main"
       },
       {
        "name": "idle1",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        362,
-        0,
-        362,
-        362
+        501,
+        9,
+        147,
+        328
        ],
        "keep": "main"
       },
       {
        "name": "idle2",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        724,
-        0,
-        362,
-        362
+        887,
+        10,
+        144,
+        327
        ],
        "keep": "main"
       },
       {
        "name": "idle3",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        1086,
-        0,
-        362,
-        362
+        1271,
+        10,
+        144,
+        327
        ],
        "keep": "main"
       },
       {
        "name": "walk0",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        0,
-        362,
-        362,
-        362
+        94,
+        349,
+        204,
+        312
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk1",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        362,
-        362,
-        362,
-        362
+        484,
+        349,
+        174,
+        313
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk2",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        724,
-        362,
-        362,
-        362
+        892,
+        349,
+        131,
+        314
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk3",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        1086,
-        362,
-        362,
-        362
+        1248,
+        348,
+        205,
+        312
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk4",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        0,
-        724,
-        362,
-        362
+        93,
+        690,
+        198,
+        314
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk5",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        362,
-        724,
-        362,
-        362
+        496,
+        689,
+        151,
+        314
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk6",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        724,
-        724,
-        362,
-        362
+        895,
+        691,
+        130,
+        312
        ],
-       "keep": "main"
+       "keep": "main",
+       "scale": 1.03
       },
       {
        "name": "walk7",
-       "source": "actor_idle_walk",
+       "source": "sophetia_idle_walk_hd",
        "rect": [
-        1086,
-        724,
-        362,
-        362
+        1247,
+        691,
+        209,
+        313
+       ],
+       "keep": "main",
+       "scale": 1.03
+      },
+      {
+       "name": "run0",
+       "source": "sophetia_run_hd",
+       "rect": [
+        78,
+        7,
+        364,
+        488
        ],
        "keep": "main"
       },
       {
-       "name": "reach",
-       "source": "actor_interactions",
+       "name": "run1",
+       "source": "sophetia_run_hd",
        "rect": [
-        512,
-        0,
-        512,
-        512
+        613,
+        15,
+        266,
+        479
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "run2",
+       "source": "sophetia_run_hd",
+       "rect": [
+        1093,
+        1,
+        295,
+        458
+       ],
+       "keep": "main",
+       "lift": 4.7,
+       "notes": "airborne: lifted by its height over the sheet's run baseline (y 495)"
+      },
+      {
+       "name": "run3",
+       "source": "sophetia_run_hd",
+       "rect": [
+        86,
+        517,
+        365,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "run4",
+       "source": "sophetia_run_hd",
+       "rect": [
+        601,
+        530,
+        279,
+        474
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "run5",
+       "source": "sophetia_run_hd",
+       "rect": [
+        1091,
+        513,
+        309,
+        467
+       ],
+       "keep": "main",
+       "lift": 3.1,
+       "notes": "airborne: lifted by its height over the sheet's run baseline (y 1004)"
+      },
+      {
+       "name": "reach",
+       "source": "sophetia_interactions_hd",
+       "rect": [
+        601,
+        11,
+        331,
+        494
        ],
        "keep": "main"
       },
       {
        "name": "hurt0",
-       "source": "actor_hurt_ko",
+       "source": "sophetia_hurt_ko_hd",
        "rect": [
-        0,
-        0,
-        512,
-        512
+        94,
+        17,
+        293,
+        500
        ],
        "keep": "main"
       },
       {
        "name": "hurt1",
-       "source": "actor_hurt_ko",
+       "source": "sophetia_hurt_ko_hd",
        "rect": [
-        512,
-        0,
-        512,
-        512
+        569,
+        27,
+        366,
+        490
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk0",
+       "source": "sophetia_dialogue_hd",
+       "rect": [
+        174,
+        6,
+        212,
+        482
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk1",
+       "source": "sophetia_dialogue_hd",
+       "rect": [
+        643,
+        7,
+        223,
+        481
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk2",
+       "source": "sophetia_dialogue_hd",
+       "rect": [
+        152,
+        521,
+        263,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "talk3",
+       "source": "sophetia_dialogue_hd",
+       "rect": [
+        1099,
+        520,
+        306,
+        488
        ],
        "keep": "main"
       }
@@ -255,25 +388,50 @@
        "walk6",
        "walk7"
       ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5"
+      ],
       "reach": [
        "reach"
       ],
       "hurt": [
        "hurt0",
        "hurt1"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk0",
+       "talk2",
+       "talk0",
+       "talk3"
       ]
      },
      "fps": {
       "idle": 5,
       "walk": 8,
+      "run": 10,
       "reach": 1,
-      "hurt": 8
+      "hurt": 8,
+      "talk": 4
      },
      "hold_last": [
       "hurt"
      ],
-     "status": "blocking only: superseded by the 2026-12-19 palette",
-     "notes": "reach is an open-hand reach, not a wrist grab."
+     "status": "approved 2026-12-20",
+     "notes": "walk frames are drawn about 5% shorter than idle on the sheet; scaled 1.03 so the head does not drop when she starts walking.",
+     "source_heights": {
+      "sophetia_idle_walk_hd": 65,
+      "sophetia_run_hd": 63.5,
+      "sophetia_interactions_hd": 64,
+      "sophetia_hurt_ko_hd": 63,
+      "sophetia_dialogue_hd": 65
+     }
     }
    }
   }

@@ -1,0 +1,844 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_hostage",
+ "title": "Fang's Point: the hostage and the boarding",
+ "room": "fp_lower_dock",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Canon, Chapter Five p.33: Emera runs to Evan; Sophetia pins Emera's arm behind her back and holds the hot ring by her ear; Evan freezes on one knee, palms up, gives in and runs aboard with his hands up; Sophetia walks Emera aboard. Approved 2026-12-20 frames (fp_hostage_pairs). Sync points: grab (Sophetia's hand closes), give_in (Evan rises), aboard (Evan stands on deck). The ring's heat is a light, not painted. Pair spacing measured from the frames: Emera 11 room px right of Sophetia, Sophetia 0.5 px nearer the camera so her hands cover Emera's wrist and ear. Up the approved gangplank (2026-12-20) from the dock edge to the side gate, then onto the deck (depth 179.8-180.3, height 36). Foot path on the plank's centre line (plate tip x 441.0 on the dock, dock-end hinge x 457.2 h 1.5, gate-end hinge x 560.4 depth 184.8 h 36); each move ends exactly on a surface break, so nobody rises before the plank or floats over the plate. Sophetia walks 11 px behind Emera with her feet on the plank and the flat-dock screen offset (0.5 px below Emera), up to 3.2 px of depth toward the far rail; her NPC sorts +3.5 so her hands stay over Emera's wrist and ear. Times and sync points are unchanged; the longer route (the ship is moored beyond the hangar edge) is covered at one speed per window in linear legs that end on the surface breaks, with brisker cycles (escort 8 fps, Evan's sprint 11 fps) so the strides match the old ones. The 'aboard' barrier still closes the 1.3 s walk (give_in +2.0 .. +3.3). Xeras's arrival and Alex at the window belong to cine_fp_window. No lines are written here: the dialogue is the author's.",
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_after"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_after"
+  }
+ },
+ "poses": {
+  "emera_aid": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__aid_reach"
+   ],
+   "shadow": true
+  },
+  "emera_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held",
+    "emera_fph__fear_hold"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "emera_escorted": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__escorted0",
+    "emera_fph__escorted1",
+    "emera_fph__escorted2",
+    "emera_fph__escorted3"
+   ],
+   "fps": 6,
+   "shadow": true
+  },
+  "soph_restrain": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__restrain_reach"
+   ],
+   "shadow": true
+  },
+  "soph_threat": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__ring_threat",
+    "sophetia_fph__ring_advance"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "soph_escort": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__escort0",
+    "sophetia_fph__escort1",
+    "sophetia_fph__escort2",
+    "sophetia_fph__escort3"
+   ],
+   "fps": 6,
+   "shadow": true
+  },
+  "evan_kneel": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_alarm",
+    "evan_fph__kneel_raise",
+    "evan_fph__kneel_surrender"
+   ],
+   "fps": 4,
+   "once": true,
+   "shadow": true
+  },
+  "evan_rise": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__rise_start",
+    "evan_fph__rise_mid",
+    "evan_fph__stand_surrender"
+   ],
+   "fps": 5,
+   "once": true,
+   "shadow": true
+  },
+  "evan_hesitate": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__hesitant_step"
+   ],
+   "shadow": true
+  },
+  "evan_run": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__run_start",
+    "evan_fph__run_stride"
+   ],
+   "fps": 7,
+   "shadow": true
+  },
+  "evan_deck_step": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__deck_step"
+   ],
+   "shadow": true
+  },
+  "evan_turn": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__brake_turn"
+   ],
+   "shadow": true
+  },
+  "evan_aboard": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__boarded_surrender"
+   ],
+   "shadow": true
+  },
+  "emera_escorted_brisk": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__escorted0",
+    "emera_fph__escorted1",
+    "emera_fph__escorted2",
+    "emera_fph__escorted3"
+   ],
+   "fps": 8,
+   "shadow": true
+  },
+  "soph_escort_brisk": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__escort0",
+    "sophetia_fph__escort1",
+    "sophetia_fph__escort2",
+    "sophetia_fph__escort3"
+   ],
+   "fps": 8,
+   "shadow": true
+  },
+  "evan_sprint": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__run_start",
+    "evan_fph__run_stride"
+   ],
+   "fps": 11,
+   "shadow": true
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "sync",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "grab",
+      "at": 1.45,
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "give_in",
+      "at": {
+       "after": "grab",
+       "offset": 2.6
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "aboard",
+      "at": {
+       "after": "give_in",
+       "offset": 3.1
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_wide",
+      "at": 0,
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 300,
+        "y": 212,
+        "h": 24,
+        "zoom": 2.1,
+        "frame_y": 0.58,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_grab",
+      "at": {
+       "after": "grab",
+       "offset": 0
+      },
+      "dur": 0.4,
+      "step": {
+       "shot": {
+        "x": 352,
+        "y": 212,
+        "h": 26,
+        "zoom": 2.8,
+        "frame_y": 0.58,
+        "move": 0.4
+       }
+      }
+     },
+     {
+      "id": "cam_evan",
+      "at": {
+       "after": "grab",
+       "offset": 1.2
+      },
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 366,
+        "y": 212,
+        "h": 22,
+        "zoom": 2.6,
+        "frame_y": 0.58,
+        "move": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_board",
+      "at": {
+       "after": "give_in",
+       "offset": 0.3
+      },
+      "dur": 0.8,
+      "step": {
+       "shot": {
+        "x": 456,
+        "y": 212,
+        "h": 34,
+        "zoom": 2.0,
+        "frame_y": 0.62,
+        "move": 0.8
+       }
+      }
+     },
+     {
+      "id": "cam_hold",
+      "at": {
+       "after": "aboard",
+       "offset": 1.6
+      },
+      "dur": 0.4,
+      "step": {
+       "hold": 0.4
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "emera_rush",
+      "at": 0.15,
+      "dur": 1.15,
+      "step": {
+       "walk": {
+        "actor": "emera",
+        "x": 350,
+        "y": 213,
+        "speed": 135,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "emera_reach",
+      "at": {
+       "after": "grab",
+       "offset": -0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_aid"
+       }
+      }
+     },
+     {
+      "id": "emera_caught",
+      "at": {
+       "after": "grab",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_held"
+       }
+      }
+     },
+     {
+      "id": "emera_walked",
+      "at": {
+       "after": "give_in",
+       "offset": 2.0
+      },
+      "dur": 1.08,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 441.04,
+        "y": 197.51,
+        "h": 0.0,
+        "t": 1.08,
+        "pose": "emera_escorted_brisk",
+        "face": "right",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "emera_plate",
+      "at": {
+       "after": "give_in",
+       "offset": 3.08
+      },
+      "dur": 0.22,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 457.23,
+        "y": 192.4,
+        "h": 1.5,
+        "t": 0.22,
+        "pose": "emera_escorted_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "emera_gate",
+      "at": {
+       "after": "aboard",
+       "offset": 0.05
+      },
+      "dur": 0.95,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 553.35,
+        "y": 185.32,
+        "h": 33.66,
+        "t": 0.95,
+        "pose": "emera_escorted_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "emera_deck",
+      "at": {
+       "after": "aboard",
+       "offset": 1.0
+      },
+      "dur": 0.45,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 564,
+        "y": 179.8,
+        "h": 36,
+        "t": 0.45,
+        "pose": "emera_escorted"
+       }
+      }
+     },
+     {
+      "id": "emera_still",
+      "at": {
+       "after": "aboard",
+       "offset": 1.5
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_held"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "soph_turn",
+      "at": 1.0,
+      "dur": 0.4,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 339,
+        "y": 213.5,
+        "t": 0.4,
+        "pose": "soph_restrain",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "soph_ring",
+      "at": {
+       "after": "grab",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "soph_threat"
+       }
+      }
+     },
+     {
+      "id": "soph_walk",
+      "at": {
+       "after": "give_in",
+       "offset": 2.0
+      },
+      "dur": 1.08,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 430.04,
+        "y": 198.01,
+        "h": 0.0,
+        "t": 1.08,
+        "pose": "soph_escort_brisk",
+        "face": "right",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_dock",
+      "at": {
+       "after": "give_in",
+       "offset": 3.08
+      },
+      "dur": 0.22,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 446.23,
+        "y": 191.88,
+        "h": 0.48,
+        "t": 0.22,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_plate",
+      "at": {
+       "after": "aboard",
+       "offset": 0.05
+      },
+      "dur": 0.11,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 457.23,
+        "y": 188.41,
+        "h": 1.5,
+        "t": 0.11,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_gate",
+      "at": {
+       "after": "aboard",
+       "offset": 0.16
+      },
+      "dur": 0.84,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 542.35,
+        "y": 182.14,
+        "h": 29.98,
+        "t": 0.84,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_deck",
+      "at": {
+       "after": "aboard",
+       "offset": 1.0
+      },
+      "dur": 0.45,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 553,
+        "y": 180.3,
+        "h": 36,
+        "t": 0.45,
+        "pose": "soph_escort"
+       }
+      }
+     },
+     {
+      "id": "soph_still",
+      "at": {
+       "after": "aboard",
+       "offset": 1.5
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "soph_threat"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_freeze",
+      "at": {
+       "after": "grab",
+       "offset": 0.3
+      },
+      "dur": 0.3,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 381,
+        "t": 0.3,
+        "pose": "evan_kneel",
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "evan_up",
+      "at": {
+       "after": "give_in",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_rise"
+       }
+      }
+     },
+     {
+      "id": "evan_go",
+      "at": {
+       "after": "give_in",
+       "offset": 0.75
+      },
+      "dur": 0.25,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 386,
+        "t": 0.25,
+        "pose": "evan_hesitate",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "evan_dash",
+      "at": {
+       "after": "give_in",
+       "offset": 1.0
+      },
+      "dur": 0.34,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 441.04,
+        "y": 197.51,
+        "h": 0.0,
+        "t": 0.34,
+        "pose": "evan_sprint",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "evan_plate",
+      "at": {
+       "after": "give_in",
+       "offset": 1.34
+      },
+      "dur": 0.1,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 457.23,
+        "y": 192.4,
+        "h": 1.5,
+        "t": 0.1,
+        "pose": "evan_sprint",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "evan_climb",
+      "at": {
+       "after": "give_in",
+       "offset": 1.44
+      },
+      "dur": 0.61,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 560.35,
+        "y": 184.8,
+        "h": 36,
+        "t": 0.61,
+        "pose": "evan_sprint",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "evan_step",
+      "at": {
+       "after": "give_in",
+       "offset": 2.05
+      },
+      "dur": 0.35,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 570.35,
+        "y": 180.0,
+        "h": 36,
+        "t": 0.35,
+        "pose": "evan_deck_step",
+        "arc": 3
+       }
+      }
+     },
+     {
+      "id": "evan_brake",
+      "at": {
+       "after": "give_in",
+       "offset": 2.4
+      },
+      "dur": 0.3,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 582,
+        "t": 0.3,
+        "pose": "evan_turn"
+       }
+      }
+     },
+     {
+      "id": "evan_hands",
+      "at": {
+       "after": "give_in",
+       "offset": 2.75
+      },
+      "dur": 0,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 582,
+        "t": 0.05,
+        "pose": "evan_aboard",
+        "face": "left"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ship",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "gate_open",
+      "at": {
+       "after": "give_in",
+       "offset": 1.6
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "br_gate",
+        "anim": "open"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "ring_hot",
+      "at": {
+       "after": "grab",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat",
+        "on": true
+       }
+      }
+     },
+     {
+      "id": "ring_hot_off",
+      "at": {
+       "after": "give_in",
+       "offset": 1.9
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat",
+        "on": false
+       }
+      }
+     },
+     {
+      "id": "ring_hot_deck",
+      "at": {
+       "after": "aboard",
+       "offset": 1.5
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat_deck",
+        "on": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_boarded"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.7
+     }
+    },
+    {
+     "wait": 0.75
+    },
+    {
+     "lead": "alex"
+    },
+    {
+     "go": {
+      "room": "fp_observation",
+      "spawn": "from_checkpoint"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

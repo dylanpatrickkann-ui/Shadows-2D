@@ -342,10 +342,10 @@ if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH
     fps:{idle:5,walk:10,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
 // Evan as an NPC (Fang's Point, when someone else is controlled): his own illustrated hero frames, no second sheet
 NSH.evan_companion=SPR.evan;{const M=EVAN_2X?META.evan_2x:META.evan,q=(n,c)=>Array.from({length:c},(_,i)=>n+i);META.evan_companion={anims:{idle:q('idle',7),walk:q('walk',8),talk:q('talk',6)},fps:{idle:5,walk:10,talk:6},source:'atlas:evan',cell:M.cell,ax:M.ax,ay:M.ay}}
-// Sophetia as the controlled lead in Fang's Point blocking: her NPC cast under hero frame names. STAND-IN until the 2026-12-19 production sheets
-// arrive (idle, walk, reach, hurt only; anything else shows idle). Rooms opt in with hero_sprite "sophetia_standin".
-SPR.sophetia_standin=new Proxy({},{get:(_,n)=>{const S_=NSH.sophetia;if(!S_||typeof n!=='string')return undefined;const m=/^(idle|run|walk|interact)(\d*)$/.exec(n);
-  if(m&&m[1]==='idle'){const q=META.sophetia?.anims.idle;return q&&S_[q[+m[2]]]}return S_['sophetia__'+n.replace(/^run/,'walk').replace(/^interact$/,'reach')]}});
+// Sophetia as the controlled lead in Fang's Point: her cast (approved 2026-12-19 design) under hero frame names. Not a full hero sheet:
+// idle, walk, run (6 frames, looped over the hero's 8), reach and hurt; anything else shows idle. Rooms opt in with hero_sprite "sophetia_standin".
+SPR.sophetia_standin=new Proxy({},{get:(_,n)=>{const S_=NSH.sophetia;if(!S_||typeof n!=='string')return undefined;const m=/^(idle|run|walk|interact|hurt)(\d*)$/.exec(n);
+  if(!m)return undefined;const A=META.sophetia?.anims||{},q=A[m[1]==='interact'?'reach':m[1]];return q&&S_[q[(+m[2]||0)%q.length]]}});
 META.sophetia_standin={_cast:'sophetia_cast'};
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
@@ -383,9 +383,12 @@ const LAZY_CASTS={
   veraken_hood_cast:'@asset:art/atlases/prototype/veraken_hood_cast_atlas.webp',
   veraken_pairs:'@asset:art/atlases/prototype/veraken_pairs_atlas.webp',
   imperial_civilians:'@asset:art/atlases/prototype/imperial_civilians_atlas.webp',
-  // 2026-12-19 Sophetia, Fang's Point blocking frames only (art/requests/sophetia_fangs_point.board_atlas.json; pre-palette boards)
+  // Sophetia, approved 2026-12-19 design (art/requests/sophetia_fangs_point.board_atlas.json; HD sheets 2026-12-20)
   sophetia_cast:'@asset:art/atlases/prototype/sophetia_cast_atlas.webp',
-  // 2026-12-19 Emera's recovered wrench throw (art/requests/emera_wrench_throw.board_atlas.json): CANDIDATE, draft test level only
+  // 2026-12-20 Fang's Point HD (art/source/fangs_point_hd_2026_12_20, approved): paired cinematic frames, test level only
+  fp_wrench_pairs:'@asset:art/atlases/prototype/fp_wrench_pairs_atlas.webp',
+  fp_hostage_pairs:'@asset:art/atlases/prototype/fp_hostage_pairs_atlas.webp',
+  // Emera's wrench throw, teal jacket (art/requests/emera_wrench_throw.board_atlas.json), approved 2026-12-20
   emera_throw_cast:'@asset:art/atlases/prototype/emera_throw_cast_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
@@ -3493,9 +3496,11 @@ const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_
 for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
 // Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, approved 2026-12-20 (the ship hull is a placeholder), level test_fangs_point only.
-const HFPB={};
-for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-Object.assign(HENV.frames,HFPB.frames||{});
+const HFPB={};const HBRH={};const HBRG={};
+// 2026-12-20 the Blue Rose (art/requests/blue_rose_hd.board_atlas.json): im 63, approved; modular hull, deckhouse, rails, gate, drive states
+// 2026-12-20 the Blue Rose gangplank (art/requests/blue_rose_gangplank_hd.board_atlas.json): im 64, approved; plank + far rail, gate-end plate, near rail
+for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp'],['blue_rose_hd','@asset:art/atlases/prototype/blue_rose_hd_atlas.webp'],['blue_rose_gangplank_hd','@asset:art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HFPB,HBRH,HBRG])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);

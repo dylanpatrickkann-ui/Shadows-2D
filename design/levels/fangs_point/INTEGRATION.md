@@ -1,8 +1,76 @@
-# Fang's Point: level blocking, wrench beat and recovered art (2026-12-20)
+# Fang's Point: level blocking, HD cinematic art and the Blue Rose (2026-12-20)
 
 **Draft, not shipping.** Units 1.16 to 1.21 of `design/gdd/briefs/fangs_point.md`, level `test_fangs_point`. Play: test menu → "Fang's Point blocking: …" (whole
 level, or start at the Guardian, the descent, the wrench or the window).
-Preview: `level_blocking.webp`.
+Preview: `level_blocking.webp`; HD art review: `hd_2026_12_20_review.webp`.
+
+## HD art handoff (2026-12-20, approved)
+47 sheets approved by the author, filed byte-identical in `art/source/fangs_point_hd_2026_12_20/` (package `approved`; the author's brief, approvals,
+provenance and advisory crops in `handoff/`). Hashes: 47/47. Cut only what a scene plays; the rest stays filed.
+
+| Registered | From | Used by |
+|---|---|---|
+| `emera_throw_cast` (same ids, teal) | `emera_wrench_throw_hd` | `cine_fp_wrench_throw`, unchanged |
+| `fp_wrench_pairs` (24 frames, density 6) | wrist grab, drag 1 and 2, grip break | `cine_fp_wrench_throw` |
+| `sophetia_cast` (same ids, + run, talk) | idle/walk, run, interactions, hurt, dialogue | her NPCs and the Sophetia lead |
+| `fp_hostage_pairs` (26 frames, density 5) | restraint, surrender, boarding hostage, Evan boarding | `cine_fp_hostage` (new) |
+| `blue_rose_hd` kit (slot 63, 14 pieces) | bare and damaged hull, deckhouse, rails, gate, six drive states | the berth in `fp_lower_dock` |
+
+**Filed, not cut:** 20 Sophetia sheets (dash, jump, portraits, KO, abilities, ritual, rest, refugees, aid, equipment), the release and drive cast, plunge, Evan's railing,
+Emera's rail climb and repair, deceleration and wet recovery, the overhead ship views and the master (registration reference only). Their mattes were checked on black and
+white with the builder's ramp: the three flagged sheets come out clean.
+
+**Contact and scale.** Heights per board from the canonical heights (Evan 68, Sophetia 65, Emera 64) and checked in lineups. The grip spacing was measured from the cut
+frames: the stand-ins stood 22 room px apart, the drawn arms need 34.5 at the grab and 33.5 while dragging. Sophetia's marks and every time are unchanged; Evan's marks
+moved right to keep the grip, and the wrench now lands on the grip (x 341, h 29) from Emera's open hand (x 212, h 35). The sheet's pivot and pulled frames are left
+out: their shorter arms open a gap. Hostage pairs: Emera 11 room px ahead of Sophetia.
+
+**The Blue Rose.** 36 ft = 420 logical px. Every part is an exact canvas with a pivot at one ship origin, so all of them sit on one prop position. The deckhouse and the
+drives were fitted to the master by matching; the far rail sits on the far rim; the near rail is sheared (posts stay vertical) to follow the sloping near rim, and its
+stern section drops its first bay so the gate opening is 3.3 ft, as the brief asked, instead of stretching anything. Drive states are registered on their front pipes
+and bands. Paint order: starboard drives, far rail, hull, deckhouse, deck actors, near rail and gate, port drives. Six drives `br_drive_p1..p3`, `br_drive_s1..s3`
+(the starboard three are hidden behind the hull in this view), each with off, on, burnt, open, repaired closed and repaired open. Port side to the camera, bow left.
+Since the gangplank supplement (below) it is moored beyond the hangar edge and boarded by the approved gangplank; the staged deck stairs are gone.
+
+## Gangplank supplement (2026-12-20, approved)
+One author-approved sheet, filed byte-identical as its own package `art/source/blue_rose_gangplank_2026_12_20/` (SHA-256 `f2173edb…40a7b2`; brief, approvals,
+provenance and crops in `handoff/`); the 47-sheet package is unchanged. Cut by `art/requests/blue_rose_gangplank_hd.board_atlas.json` into kit `blue_rose_gangplank_hd`
+(slot 64, 3 pieces, 1494x428, density 4): `brg_plank` (deck and far rail), `brg_gate_plate` (the gate-end plate, split off at its hinge) and `brg_rail_near`. The assembled
+preview at the top of the sheet is the registration reference only: never cut, never loaded.
+
+**Registration.** The two runtime layers are separately generated perspectives. The near rail is scaled 0.888 of the deck and sheared -0.0126 so its six post feet sit on
+the deck's front trim between the two hinges (deck crop: first foot 127,307, last 709,121); the assembled view matched by eye, and the layers rebuilt from the atlas by their
+pivots are shown on dark, light and grey in the review. Every piece shares one pivot, the gate-end hinge on the deck centre line, so all three sit on one prop position.
+Matte: the sheet's alpha (max 254, lots of alpha 1 dust) through the usual ramp 24-210; clean on all three backgrounds.
+
+**Fit.** Scale 0.25 engine px per source px: near posts about 22 engine px (1.9 ft) against Evan's 68, density 4.0. All pieces get a vertical shear of -0.088 (posts stay
+vertical; the slope is about 4.5 degrees steeper than drawn) so the plank climbs from the dock edge to the deck (4.5 ft) in 103 room px. It runs lower left to upper right
+from the dock edge (plate tip x 441 on the dock, hinge x 457.2, depth 192.4) to the side gate (hinge x 560.35, depth 184.8, h 36), the centre of the 3.2 ft opening between the
+near-rail sections (x 547.7-573.0). Its length is about 13.7 ft and its rails are low: with the art's proportions, a nominal 8-10 ft plank would bring the rails down to the
+knee, so the rail height won.
+
+**The ship.** Moored beyond the hangar edge: origin x 430 (was 350), depth 180 (was 192); keel and port drives now clear the dock's far edge, the bow starts at the opening's
+column. Still 36 ft (425.87 engine px), six drives, one shared origin. The plate is flat, so the bow is drawn over the opening's column (a foreground cut of the column
+would need art). The deckhouse is now at the right edge of the frame.
+
+**Depth (keys in room px).** Ship far rail 178.2, hull 178.7, gangplank plate 179.6, deck actors 179.8-180.3 (Sophetia 183.8 with her +3.5), ship near rails and gate
+184.2-184.3 (sort_offset raised 1.5 for that), plank 184.4, everyone on the plank 184.8 and up, plank near rail 205, actors on the dock 212 and up. So the far rail stays
+behind the walkers, the near rail covers only their feet and shins, and people step behind the ship's rail only at the gate.
+
+**Choreography.** Every time and sync point is unchanged; the old dash/climb, walk and stairs windows now carry the longer route. Evan: dash, plate, plank in linear legs
+at one speed in the old window (give_in +1.0 .. +2.05), sprint cycle 11 fps; step through the gate (+2.05), brake, hands up at x 582. The pair: dock -> plate tip ->
+dock-end hinge before the `aboard` barrier (which still closes the 1.3 s walk), up the plank in the old stairs window, through the gate at aboard +1.0. Escort cycle 8 fps
+so the strides match. Emera on the centre line; Sophetia 11 px behind with her feet on the slope and the flat-dock screen offset (0.5 px), up to 3.2 px of depth toward the
+far rail, so the grip holds; `fp_sophetia_after` sorts +3.5 to keep her hands over Emera's wrist and ear. Deck marks: Sophetia 553, Emera 564, Evan 582 (and the aboard NPCs).
+
+**Withdrawal.** The plank is a dock prop with its own position (never parented to the ship) and hides with flag `test_fp_plank_withdrawn`. Nothing sets it yet: the first
+beat that moves the ship (departure or the fall, not built) must set it first. No stairs or second bridge remain in the room.
+
+**Review.** `gangplank_2026_12_20_review.webp`: before and after, the crossing, dock edge, gate (Evan, then the pair), lineup on the plank (a staged still) and on deck,
+the layers on dark/light/grey. Edit in the Director: `evan_dash`, `evan_plate`, `evan_climb`, `emera_walked`, `emera_plate`, `emera_gate`, `soph_walk`, `soph_dock`,
+`soph_plate`, `soph_gate`; move the gangplank with the three `brg_*` props together.
+
+
 
 ## Author decisions (2026-12-20)
 - **Emera:** teal jacket and backpack are canonical. The six throw poses are being redrawn; the red-jacket ones stay as stand-ins. Choreography and Director values are unchanged.
@@ -32,9 +100,9 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 | 1.16 | Evan | concourse walk; the registered Guardian in the checkpoint, unchanged | weak point and TK cargo, shutter drop, companions |
 | 1.17 | Evan | `cine_fp_split`: ceiling, dust, rubble | Xeras, shadow tide, ring beam, the cut floor, all dialogue |
 | 1.18 | Sophetia | walk to the door; `cine_fp_doorknob` | Evan following, hazard bands, the one required ward |
-| 1.19 | Emera | `cine_fp_wrench_throw`, the one wrench cinematic | ring threat, surrender, gangplank |
+| 1.19 | Emera | `cine_fp_wrench_throw`, then `cine_fp_hostage`: restraint, surrender, boarding | Xeras arriving, all dialogue |
 | 1.20 | Alex | run to the window; `cine_fp_window` (framing) | Rose, Sadem, the soldiers, the strike, the restraint |
-| 1.21 | none | `cine_fp_airship`: the gunship arrives | drive failures, the fall |
+| 1.21 | none | `cine_fp_airship`: the gunship arrives at the hangar | departure, drive sabotage, the fall |
 
 ## Where to edit
 Studio (`python tools/room_editor/server.py`) → Director → `cine_fp_wrench_throw`
@@ -105,17 +173,13 @@ The corridor, observation corridor and hangar share doors, lamps and dawn light,
 ## Still missing
 | Beat | Needed |
 |---|---|
-| Grab and drag | `sophetia_wrist_grab_contact`, `sophetia_drag_step0-7`, `evan_wrist_held`, `evan_dragged0-7` |
-| Contact | `sophetia_grip_break0-1`, `evan_grip_break0-1` |
-| Sophetia | production locomotion, casting and portraits in the December 19 design |
-| Hostage | Sophetia's ring threat, Emera restrained, Evan's surrender |
-| Emera | the throw in her approved outfit, being redrawn |
-| Finale | boarding and falling poses; Evan's railing sequence in his approved outfit (the recovered one has a dark coat, red scarf and gloves) |
-| Blue Rose | the schooner master, undamaged, with six separately switchable drives; tilt and inverted states |
+| Sabotage and fall | art is in (release, drive cast, plunge, railing, climb, repair, recovery). Needs an open-sky set and a shared transform for the ship and everyone on it. |
+| Xeras | his arrival on the dock (an existing Xeras sheet may cover it; not checked against this scene) |
 | Split | Xeras casting and the shadow tide; the ring beam; the party reacting; a top view of the cut floor |
 | Doorknob | `evan_knob_grab`, `evan_knob_recoil`, `sophetia_ring_aim` |
 | Window | Alex at the glass, the strike, pulling the shadows back, collapse; Rose hit; Sadem and the soldiers |
 | Plates | a foreground crane layer for the hangar (the gunship passes in front of the painted crane) |
+| Gunship | canon is about 100 ft; at the berth it is drawn smaller than the Blue Rose because the hangar view cannot hold it |
 
 **Found in this handoff:** the throw, the service door in four states, workbench, gangplank, lower-dock and corridor plates, drive states, military airship, collapse and splash effects, the Sophetia
 master.
@@ -135,10 +199,12 @@ master.
 - A scaled prop scales around its current position while it moves.
 - `evan_companion`: Evan as an NPC from his own sheet.
 - `lead` effect: a story cut hands control to another character.
-- `sophetia_standin`: Sophetia as the controlled lead from her NPC cast.
+- `sophetia_standin`: Sophetia as the controlled lead from her cast (now the approved design, with run frames).
+- Atlas builder: `mirror` (left-facing art stored facing right) for cast frames, `shear` for kit pieces. Room previews honour numeric frame pivots like the engine.
 
 **Limits**
 - No follower: Evan waits at the service door.
+- No shared transform: props rotate about their own centres, so the ship cannot tilt with its crew aboard yet. The fall is not built.
 - A cinematic plays in one room, so Alex's view down is the painted window, not a live shot of the dock.
 - Plates are one flat image: nothing passes behind their railings, cranes or window frames.
 - No sound backend.
@@ -147,8 +213,12 @@ master.
 - Guardian numbers are DRAFT. A simple scripted player at level 1 beat it in 25 s without dying.
 
 ## Memory
-One blocking kit 24.5 MB, one plate 6.3 MB per room. Level art loaded while walking through: 43-90 MB, plus Emera's sheet (51 MB), `sophetia_cast` (12 MB) and `emera_throw_cast` (7.7 MB). Nothing is added at
-boot. All staged kits together would be 117 MB.
+One blocking kit 24.5 MB, one plate 6.3 MB per room. Level art loaded while walking through: 43-90 MB, plus Emera's sheet (51 MB), `sophetia_cast` (19.2 MB, was 12) and `emera_throw_cast` (7.7 MB).
+New for the dock, decoded, this level only: `fp_wrench_pairs` 31.0 MB, `fp_hostage_pairs` 24.6 MB, `blue_rose_hd` 17.7 MB (73.3 MB; 6.3 MB of webp on disk). Nothing is added at boot.
+Gangplank: `blue_rose_gangplank_hd` 2.6 MB decoded (0.23 MB webp), this level only; the sheet itself is never loaded.
+All staged kits together would be 117 MB. Densities: pairs 6 and 5, the ship 3.4 (hull, its native) to 8; the benchmark is 4.
 
 ## Checks
-Probe `tests/regression/fangs_point.js`: the wrench beat, the whole level played and skipped, the spatial frame, the blocking kit confined to this level. Lighting, positions and timing are DRAFT.
+Probe `tests/regression/fangs_point.js` (80 checks): the wrench beat and its grip spacing, the hostage beat, the whole level played and skipped, the ship's shared origin,
+six drives with six states, deck layering, the gangplank (three layers on one origin, not on the ship, hinge in the gate, plate at the dock edge, depth order,
+withdrawal flag, feet on the surface, the grip on the slope, skip at six times and abort mid-crossing), the ship clear of the dock edge, the spatial frame, the blocking kit confined to this level. Lighting, positions and timing are DRAFT.
