@@ -1,0 +1,255 @@
+{
+  "format": "shadows2d.level/1",
+  "id": "skyway_bar",
+  "title": "Haven: Skyway Bar",
+  "order": "6.4",
+  "status": "draft",
+  "summary": "Alex, Evan and Rose meet at the Skyway Bar. Rose explains the Awakening; Sophetia arrives and names herself. Chapter Four, pp. 27–29.",
+  "goal": "Join Rose and Evan at the booth.",
+  "player": {
+    "party": [
+      "alex"
+    ],
+    "hero": "alex",
+    "roster": "main",
+    "start_room": "skyway_bar_room",
+    "start_spawn": "arrival",
+    "disabled": [
+      "attack",
+      "offense",
+      "board",
+      "dash",
+      "powers"
+    ]
+  },
+  "end": {
+    "title": "To the docks",
+    "text": "Sophetia has revealed her name. The group heads for the Blue Rose. Next: Emera’s search and Fang’s Point checkpoint (blocking available separately)."
+  },
+  "rooms": [
+    {
+      "id": "skyway_bar_room",
+      "name": "Skyway Bar — Fang’s Point",
+      "size": {
+        "w": 455.664,
+        "h": 360
+      },
+      "floor": {
+        "top": 190,
+        "bottom": 243,
+        "walk_padding": 3
+      },
+      "camera": {
+        "mode": "follow",
+        "zoom": 2,
+        "bounds": {
+          "x": 0,
+          "y": 92.5,
+          "w": 455.664,
+          "h": 151.888
+        },
+        "outside_fill": "#08060b"
+      },
+      "painted": {
+        "image": "art/source/fangs_point_recovered_2026_12_19/skyway_bar_at_fangs_point.png",
+        "top": 92.5,
+        "height": 151.888,
+        "smooth": true
+      },
+      "style": {
+        "d": "painted",
+        "grid": [
+          0,
+          0
+        ]
+      },
+      "spawns": {
+        "arrival": {
+          "x": 143,
+          "y": 229
+        }
+      },
+      "background": [],
+      "props": [
+        {
+          "id": "bar_booth_table_fg",
+          "pos": {
+            "x": 204.336,
+            "y": 189.423
+          },
+          "depth_offset": 0,
+          "sort_offset": 12,
+          "solid": false,
+          "composite": {
+            "image": "art/rooms/skyway_bar/booth_table_foreground.png",
+            "columns": 1,
+            "rows": 1,
+            "width": 34.406,
+            "height": 33.776
+          },
+          "notes": "Pixel-aligned foreground cut of the approved plate: drawn over the seated boys; no source edits."
+        }
+      ],
+      "npcs": [
+        {
+          "id": "bar_evan",
+          "character": "evan_companion",
+          "pos": {
+            "x": 208,
+            "y": 190
+          },
+          "facing": "left",
+          "name": "Evan"
+        },
+        {
+          "id": "bar_rose",
+          "character": "rose",
+          "pos": {
+            "x": 244,
+            "y": 200
+          },
+          "facing": "left",
+          "name": "Rose"
+        },
+        {
+          "id": "bar_soph",
+          "character": "sophetia",
+          "pos": {
+            "x": 438,
+            "y": 222
+          },
+          "facing": "left",
+          "name": "Old woman",
+          "scale": 1
+        },
+        {
+          "id": "bar_bartender",
+          "character": "barista",
+          "pos": {
+            "x": 102,
+            "y": 193
+          },
+          "facing": "right",
+          "name": "Bartender",
+          "clip_below": 161.501
+        },
+        {
+          "id": "bar_waitress",
+          "character": "resident_denim_woman",
+          "pos": {
+            "x": 151,
+            "y": 203
+          },
+          "facing": "right",
+          "name": "Waitress"
+        },
+        {
+          "id": "bar_counter_patron",
+          "character": "resident_bomber_glasses",
+          "pos": {
+            "x": 74,
+            "y": 213
+          },
+          "facing": "right",
+          "name": "Patron"
+        },
+        {
+          "id": "bar_book_patron",
+          "character": "passenger_book",
+          "pos": {
+            "x": 396,
+            "y": 191
+          },
+          "facing": "left",
+          "name": "Patron"
+        },
+        {
+          "id": "bar_phone_patron",
+          "character": "passenger_phone",
+          "pos": {
+            "x": 431,
+            "y": 191
+          },
+          "facing": "right",
+          "name": "Patron"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "bar_start",
+          "label": "Join Rose at the booth",
+          "area": {
+            "x": 163,
+            "y": 195,
+            "w": 101,
+            "h": 45
+          },
+          "on": "enter",
+          "once": false,
+          "effects": [
+            {
+              "cinematic": "cine_skyway_bar"
+            }
+          ],
+          "if": {
+            "not_flag": "sophetia_met"
+          }
+        }
+      ],
+      "exits": [],
+      "colliders": [
+        {
+          "id": "bar_counter",
+          "x": 0,
+          "y": 190,
+          "w": 162,
+          "d": 12,
+          "h": 36
+        },
+        {
+          "id": "bar_booth",
+          "x": 170,
+          "y": 190,
+          "w": 80,
+          "d": 5,
+          "h": 26
+        }
+      ],
+      "lighting": {
+        "ambient": "#c1b9b4",
+        "influence": {
+          "background": 0,
+          "characters": 1,
+          "props": 0,
+          "foreground": 0
+        },
+        "sources": [
+          {
+            "id": "booth_lamp",
+            "at": {
+              "x": 204,
+              "y": 192,
+              "h": 32
+            },
+            "radius": 62,
+            "color": "#ffcc88",
+            "intensity": 0.38
+          },
+          {
+            "id": "dock_dawn",
+            "at": {
+              "x": 260,
+              "y": 191,
+              "h": 76
+            },
+            "radius": 160,
+            "color": "#c6d7ff",
+            "intensity": 0.24
+          }
+        ]
+      },
+      "notes": "[A] Five background NPCs maximum: 3 patrons + 2 staff. [P] Rose and Sophetia stand at the booth until their seated art is approved. The boys use the approved rooftop sitting frames as borrowed-clothes stand-ins. The illustrated denim-clad resident is the temporary waitress."
+    }
+  ],
+  "notes": "Draft story vignette; no combat, new powers, branching plot or Sanity costs. The standalone title entry does not skip the unfinished Emera lift/search scenes in campaign progression."
+}

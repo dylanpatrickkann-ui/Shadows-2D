@@ -184,6 +184,8 @@ class Engine:
                                                anims=dict(idle=A['anims']['idle'], walk=A['anims']['walk'], talk=['talk0'], interact=['interact']),
                                                fps=dict(idle=5, walk=10, talk=1))
             out['NSH:alex_companion'] = out['SPR:alex']
+        if 'SPR:rose' in out and 'NSH.rose=SPR.rose' in c:
+            out['NSH:rose'] = out['SPR:rose']
         # Evan as an NPC plays his hero frames (engine: NSH.evan_companion=SPR.evan)
         if 'SPR:evan' in out and 'NSH.evan_companion=SPR.evan' in c:
             A = out['SPR:evan']['meta']

@@ -44,6 +44,8 @@ MAP = {
     "MAINTDLG": ("dir", "content/levels/maintenance_room/dialogue"),
     "BAY": ("file", "content/levels/emera_drone_bay/emera_drone_bay.level.json"),  # Emera's drone repair (tools/layout_hospital_escape.py)
     "BAYDLG": ("dir", "content/levels/emera_drone_bay/dialogue"),
+    "SKYBAR": ("file", "content/levels/skyway_bar/skyway_bar.level.json"),
+    "SKYBARDLG": ("dir", "content/levels/skyway_bar/dialogue"),
     "L6": ("file", "content/levels/level6_infiltration/level6_infiltration.level.json"),  # opening slice (tools/layout_level6.py)
     "L6DLG": ("dir", "content/levels/level6_infiltration/dialogue"),
     "META": ("file", "art/atlases/prototype/atlas_meta.json"),
