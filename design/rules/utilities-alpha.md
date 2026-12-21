@@ -40,6 +40,7 @@ Room-local positions retain the existing JSON-pixel convention. Optional fragmen
 ```
 
 `target` references an encounter spawn's stable `id`; omit it to aim at the closest living enemy.
+For non-combat placement, opt in with `"placement": true` and set `target` to a distinct non-solid prop anchor in the same room. The source must also be non-solid. The object lands without damage or removal, is not targetable again, and its anchored position is restored from the saved utility flag. Only one placement flight is allowed at a time. The default enemy-targeted throw path is unchanged. Placement still requires Awakening and unlocked powers, but works when offense is disabled.
 The usual prop fields (sprite, label, pos, solid) still apply. Props need stable IDs. A tagged prop
 without a telekinesis fragment is not an eligible target. Hidden/conditional props are ignored.
 
