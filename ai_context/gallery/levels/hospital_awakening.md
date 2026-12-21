@@ -4,6 +4,22 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313323357)** (0.5 MB, until 18 Jan 2027)
 
+<a id="hospital-awakening-hospital-exit"></a>
+
+## Outside the hospital
+
+Room `hospital_exit` · changed 21 Dec 2026
+
+On arrival
+
+![Outside the hospital, On arrival](../thumbs/hospital_awakening/hospital_exit.webp)
+
+<details><summary>Whole room</summary>
+
+![Outside the hospital, whole room](../../previews/rooms/hospital_awakening__hospital_exit.webp)
+
+</details>
+
 <a id="hospital-awakening-hospital-subject-room"></a>
 
 ## Hospital subject room
@@ -53,21 +69,5 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![Service stairwell, whole room](../../previews/rooms/hospital_awakening__hospital_stairwell.webp)
-
-</details>
-
-<a id="hospital-awakening-hospital-exit"></a>
-
-## Outside the hospital
-
-Room `hospital_exit` · changed 1 Dec 2026
-
-On arrival
-
-![Outside the hospital, On arrival](../thumbs/hospital_awakening/hospital_exit.webp)
-
-<details><summary>Whole room</summary>
-
-![Outside the hospital, whole room](../../previews/rooms/hospital_awakening__hospital_exit.webp)
 
 </details>

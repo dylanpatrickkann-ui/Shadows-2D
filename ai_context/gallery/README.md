@@ -6,6 +6,16 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-exit) · Outside the hospital**  
+Room · 21 Dec 2026
+
+[![Outside the hospital](thumbs/hospital_awakening/hospital_exit.webp)](levels/hospital_awakening.md#hospital-awakening-hospital-exit)
+
+**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance) · Maintenance room — 4:12 a.m.**  
+Room · 21 Dec 2026
+
+[![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
+
 **[Haven, early morning](levels/haven_morning.md#haven-morning-brewer-hallway) · Apartment hallway**  
 Room · 19 Dec 2026
 
@@ -56,18 +66,10 @@ Room · 17 Dec 2026
 
 [![Fire escape](thumbs/level4_sneaking_out/fire_escape.webp)](levels/level4_sneaking_out.md#level4-sneaking-out-fire-escape)
 
-**[Level 5: The Study](levels/level5_the_study.md#level5-the-study-interview-room) · Interview room**  
-Room · 17 Dec 2026
-
-[![Interview room](thumbs/level5_the_study/interview_room.webp)](levels/level5_the_study.md#level5-the-study-interview-room)
-
-**[Level 5: The Study](levels/level5_the_study.md#level5-the-study-medical-plaza) · New Innsmouth Medical School plaza**  
-Room · 17 Dec 2026
-
-[![New Innsmouth Medical School plaza](thumbs/level5_the_study/medical_plaza.webp)](levels/level5_the_study.md#level5-the-study-medical-plaza)
-
 ## Levels
 
+- **[Haven: Maintenance room](levels/maintenance_room.md)** · 21 Dec 2026<br>1 room
+- **[Hospital escape](levels/hospital_awakening.md)** · 21 Dec 2026<br>4 rooms
 - **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
 - **[Haven, early morning](levels/haven_morning.md)** · 19 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 17 Dec 2026<br>7 rooms
@@ -77,7 +79,6 @@ Room · 17 Dec 2026
 - **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 5 Dec 2026<br>10 rooms
 - **[Level 3: Arkham Park](levels/level3_arkham_park.md)** · 5 Dec 2026<br>5 rooms
-- **[Hospital escape](levels/hospital_awakening.md)** · 1 Dec 2026<br>4 rooms
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 1 Dec 2026<br>1 room
 - **[Interlude: The Blue Rose](levels/interlude_01_blue_rose.md)** · 29 Nov 2026<br>2 rooms
 

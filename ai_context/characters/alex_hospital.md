@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/alex_hospital.npc.json` · speaker: `alex_hospital`
 
-Levels: hospital_awakening · spoken lines: 0
+Levels: hospital_awakening, maintenance_room · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex_hospital.webp`
 

@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/rose.char.json` · bio: `design/characters/rose.md` · speaker: `rose`
 
-Levels: hospital_awakening, interlude_01_blue_rose, level6_infiltration, test_utilities · spoken lines: 10 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, test_utilities · spoken lines: 12 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rose.webp`
 
@@ -59,7 +59,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`int_blue_rose_call`, `l6_dead_drop`
+`int_blue_rose_call`, `l6_dead_drop`, `mr_rose`
 
 
 ## Retrieval
