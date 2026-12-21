@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -4824,6 +4824,156 @@
       "atlas_density": 5,
       "review_notes": "Approved 2026-12-20. Pair spacing 11 room px; one scale per character per board keeps kneeling and crouched heights.",
       "visual_debt": []
+    },
+    {
+      "id": "haven_ruffians_2026_12_21__haven_street_tough_cast__haven_tough_a",
+      "character_id": "haven_tough_a",
+      "outfit": null,
+      "package": "art package haven_ruffians_2026_12_21: haven_street_tough_cast",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_a_1_idle_4_walk_6.png",
+          "sha256": "7dfef6690fbd7c71eb9028b229f949034abe83a08930e722a273f6b5c80ade3f",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_a_2_run_6_jab_4.png",
+          "sha256": "b338940012caf8d29dd70131dfc61ccc857e4e9967e0bf3b54136b09e0ebd600",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_a_3_lunge_5_hurt_2_stagger_2.png",
+          "sha256": "10d1507e5a3314caab7db7d155effeb5f1eb41515c982e219a0791fc52f755ce",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_a_4_give_up_3_talk_2.png",
+          "sha256": "df9c2b8fb85aef2182516c4325d8d4e591bf2a500a7c3eaf1a817d9b6f9bb84a",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_street_tough_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_street_tough_cast",
+        "manifest": "art/requests/haven_ruffians_2026_12_21.board_atlas.json",
+        "frame_keys": [
+          "haven_tough_a__give_up0",
+          "haven_tough_a__give_up1",
+          "haven_tough_a__give_up2",
+          "haven_tough_a__hurt0",
+          "haven_tough_a__hurt1",
+          "haven_tough_a__idle0",
+          "haven_tough_a__idle1",
+          "haven_tough_a__idle2",
+          "haven_tough_a__idle3",
+          "haven_tough_a__jab0",
+          "haven_tough_a__jab1",
+          "haven_tough_a__jab2",
+          "haven_tough_a__jab3",
+          "haven_tough_a__lunge0",
+          "haven_tough_a__lunge1",
+          "haven_tough_a__lunge2",
+          "haven_tough_a__lunge3",
+          "haven_tough_a__lunge4",
+          "haven_tough_a__run0",
+          "haven_tough_a__run1",
+          "haven_tough_a__run2",
+          "haven_tough_a__run3",
+          "haven_tough_a__run4",
+          "haven_tough_a__run5",
+          "haven_tough_a__staggered0",
+          "haven_tough_a__staggered1",
+          "haven_tough_a__talk0",
+          "haven_tough_a__talk1",
+          "haven_tough_a__walk0",
+          "haven_tough_a__walk1",
+          "haven_tough_a__walk2",
+          "haven_tough_a__walk3",
+          "haven_tough_a__walk4",
+          "haven_tough_a__walk5"
+        ]
+      },
+      "approval": "package approval: approved (Dylan Kann (author), 2026-12-21)",
+      "review_notes": "Imported by tools/art_ingest.py; placed 2026-12-21 in haven_morning / hm_street_fight as the leader (spawn render patch on haven_tough). Shared base look for Haven's generic criminals: design/bestiary/HAVEN_CRIMINAL_CAST.md. Per-frame dx registration on walk, run and lunge; source pixels unchanged.",
+      "visual_debt": [
+        "Denim, bomber and dark hair lean plum/red-brown in the approved boards themselves (not matte spill); left as approved, author to say if a cooler regrade is wanted."
+      ]
+    },
+    {
+      "id": "haven_ruffians_2026_12_21__haven_street_tough_cast__haven_tough_b",
+      "character_id": "haven_tough_b",
+      "outfit": null,
+      "package": "art package haven_ruffians_2026_12_21: haven_street_tough_cast",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_b_1_idle_4_walk_6.png",
+          "sha256": "39d34601ed2b7c6e4450aaa5600e14a2ab5540b5fb63251c2c0f0d35c3ab9fb8",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_b_2_run_6_jab_4.png",
+          "sha256": "38fcec0746a2daf13c954c90c2ae6ad320f15b0cee8edf8f47a172bb4cee9cfa",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_b_3_lunge_5_hurt_2_stagger_2.png",
+          "sha256": "b7cfa8b946777dbea8c4098423f30ee3d4b4f071e52ebec9a06a37cb6d0d76e5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/haven_ruffians_2026_12_21/haven_tough_b_4_give_up_3_talk_2.png",
+          "sha256": "b37e2272d1319e8bce6d635703b255f6165493d0c7b1b81534d7ec9e12ef4f09",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/haven_street_tough_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#haven_street_tough_cast",
+        "manifest": "art/requests/haven_ruffians_2026_12_21.board_atlas.json",
+        "frame_keys": [
+          "haven_tough_b__give_up0",
+          "haven_tough_b__give_up1",
+          "haven_tough_b__give_up2",
+          "haven_tough_b__hurt0",
+          "haven_tough_b__hurt1",
+          "haven_tough_b__idle0",
+          "haven_tough_b__idle1",
+          "haven_tough_b__idle2",
+          "haven_tough_b__idle3",
+          "haven_tough_b__jab0",
+          "haven_tough_b__jab1",
+          "haven_tough_b__jab2",
+          "haven_tough_b__jab3",
+          "haven_tough_b__lunge0",
+          "haven_tough_b__lunge1",
+          "haven_tough_b__lunge2",
+          "haven_tough_b__lunge3",
+          "haven_tough_b__lunge4",
+          "haven_tough_b__run0",
+          "haven_tough_b__run1",
+          "haven_tough_b__run2",
+          "haven_tough_b__run3",
+          "haven_tough_b__run4",
+          "haven_tough_b__run5",
+          "haven_tough_b__staggered0",
+          "haven_tough_b__staggered1",
+          "haven_tough_b__talk0",
+          "haven_tough_b__talk1",
+          "haven_tough_b__walk0",
+          "haven_tough_b__walk1",
+          "haven_tough_b__walk2",
+          "haven_tough_b__walk3",
+          "haven_tough_b__walk4",
+          "haven_tough_b__walk5"
+        ]
+      },
+      "approval": "package approval: approved (Dylan Kann (author), 2026-12-21)",
+      "review_notes": "Imported by tools/art_ingest.py; placed 2026-12-21 in haven_morning / hm_street_fight as the accomplice (spawn render patch on haven_tough). Shared base look for Haven's generic criminals: design/bestiary/HAVEN_CRIMINAL_CAST.md. Per-frame dx registration on walk, run and lunge; source pixels unchanged.",
+      "visual_debt": [
+        "Denim, tee and dark hair lean plum/red-brown in the approved boards themselves (not matte spill); left as approved, author to say if a cooler regrade is wanted."
+      ]
     }
   ],
   "scene_animation_debt": [

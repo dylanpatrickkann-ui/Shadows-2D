@@ -28,7 +28,7 @@ AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable"
 DISPOSITIONS = {"hostile", "neutral", "afraid", "friendly"}
 LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
-                 "npc_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
+                 "npc_anim", "enemy_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
 EVENTS = {"spawn", "aggro", "hurt", "ally_hurt", "staggered", "attack_start", "hit_player", "player_evaded", "blocked",
           "shot_blocked", "phase", "death", "ally_died", "tick", "player_attack", "player_dash", "player_cast",
           "player_jump", "yield", "ally_yielded",
@@ -267,6 +267,26 @@ def check_def(d, enemies, errs, where, anchors=None):
         actions(r.get("do"), w)
 
 
+def check_sprite(r, errs, where):
+    """A render block with kind "sprite": its cast actor exists and every frame it names is there."""
+    meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+    ch = meta.get(r.get("cast"), {}).get("chars", {}).get(r.get("char"))
+    if not ch:
+        errs.append(f"{where}: render cast/char {r.get('cast')}/{r.get('char')} not in atlas_meta.json")
+        return
+    anims = ch.get("anims", {})
+    for k, fr in (r.get("attack_frames") or {}).items():
+        n = len(anims.get(k, []))
+        for ph, idx in fr.items():
+            if any(i >= n for i in idx):
+                errs.append(f"{where}: render.attack_frames.{k}.{ph} past the {n} frames of anim '{k}'")
+    for st, a in (r.get("state_anims") or {}).items():
+        if isinstance(a, dict):   # {"anim", "frames", "once", "fps"}
+            n = len(anims.get(a.get("anim"), []))
+            if not n or any(i >= n for i in a.get("frames", [])):
+                errs.append(f"{where}: render.state_anims.{st}: anim '{a.get('anim')}' has {n} frames")
+
+
 def ai_checks(docs):
     errs = []
     modules = {d["id"]: d for _, t, d in docs if t == "ai_module"}
@@ -292,16 +312,7 @@ def ai_checks(docs):
         if r.get("death") not in (None, "fade", "collapse", "disperse", "shutdown"):
             errs.append(f"{where}: render.death must be fade, collapse, disperse or shutdown")
         if r.get("kind") == "sprite":   # cast atlas character (art/atlases/prototype/atlas_meta.json) with anims
-            meta = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
-            ch = meta.get(r.get("cast"), {}).get("chars", {}).get(r.get("char"))
-            if not ch:
-                errs.append(f"{where}: render cast/char {r.get('cast')}/{r.get('char')} not in atlas_meta.json")
-            else:
-                for k, fr in (r.get("attack_frames") or {}).items():
-                    n = len(ch.get("anims", {}).get(k, []))
-                    for ph, idx in fr.items():
-                        if any(i >= n for i in idx):
-                            errs.append(f"{where}: render.attack_frames.{k}.{ph} past the {n} frames of anim '{k}'")
+            check_sprite(r, errs, where)
         if r and r.get("kind") == "drone" and not e.get("flies"):
             errs.append(f"{where}: render kind 'drone' goes with \"flies\": true")
         if r and e.get("flies") and r.get("kind") not in ("drone", "orb", "bird", "sprite"):
@@ -323,6 +334,13 @@ def ai_checks(docs):
                         if ("ai" in s or "boss" in s or "start_state" in s) and "ai" not in e:
                             errs.append(f"{w0}.waves[{wi}].spawns[{si}]: ai/boss/start_state need an enemy with an \"ai\" block")
                             continue
+                        if "render" in s:   # per-spawn look on top of the enemy file's render (never behaviour or numbers)
+                            wr = f"{w0}.waves[{wi}].spawns[{si}]"
+                            if "ai" not in e:
+                                errs.append(f"{wr}: render needs an enemy with an \"ai\" block")
+                            rr = merge(e.get("render", {}), s["render"])
+                            if rr.get("kind") == "sprite":
+                                check_sprite(rr, errs, wr)
                         if "ai" in e:
                             d = compile_def(e["ai"], modules, errs, w0)
                             if s.get("ai"):

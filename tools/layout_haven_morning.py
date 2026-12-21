@@ -205,7 +205,7 @@ ROOMS = [
          props=[prop("row_bicycle", "hv_bicycle", "haven_street_kit_atlas", ROW, 1655, 487)]),
 ]
 
-# ---------- the fight (design/rules/enemy-ai.md; placeholder figures until street tough art is approved) ----------
+# ---------- the fight (design/rules/enemy-ai.md; looks: haven_street_tough_cast, A leads, B follows) ----------
 BAG = (930, 560)
 lesson = lambda flag, *do: [{"set_flag": flag}, *do]
 TEACH_DODGE = lesson("hm_tut_combo", hint_now("He's winding up. {key:dash} with a direction to dodge, then hit back while he's off balance."), {"goto": "square_up"})
@@ -228,8 +228,8 @@ SECOND = {"engage": "watch", "fallback": "close_in",
 P = COM
 fight = {"id": "hm_street_fight", "auto_start": False, "lock_room": True,
          "anchors": {"escape": {"x": round(P.w + 42, 2), "y": P.y(640)}},
-         "waves": [{"spawns": [{"enemy_type": "haven_tough", "pos": {"x": P.x(1060), "y": P.y(548)}, "ai": LEADER},
-                               {"enemy_type": "haven_tough", "pos": {"x": P.x(1230), "y": P.y(590)}, "ai": SECOND, "stats": {"hp_mult": 0.8}}]}],
+         "waves": [{"spawns": [{"id": "hm_leader", "enemy_type": "haven_tough", "render": {"char": "haven_tough_a"}, "pos": {"x": P.x(1060), "y": P.y(548)}, "ai": LEADER},
+                               {"id": "hm_second", "enemy_type": "haven_tough", "render": {"char": "haven_tough_b"}, "pos": {"x": P.x(1230), "y": P.y(590)}, "ai": SECOND, "stats": {"hp_mult": 0.8}}]}],
          "reset_effects": [{"clear_flag": "hm_tut_combo"}, {"clear_flag": "hm_tut_two"}],
          "on_clear": [{"set_flag": "hm_fight_done"}, {"cinematic": "cine_hm_aftermath"}],
          "notes": "First fight of the game. The leader only crowds Evan until he has been hit three times (attack, combo) or 9 s pass, then steps back and commits to a long, readable lunge (dodge); the second joins once the leader has swung and is down to about half (positioning). Beaten toughs run; nobody dies."}
@@ -312,6 +312,7 @@ def cine(id_, room_id, **k):
 
 
 anim = lambda i, a: {"effects": [{"npc_anim": {"id": i, "anim": a}}]}
+foe = lambda i, a=None, f=None: {"effects": [{"enemy_anim": {"id": i, "anim": a, **({"frame": f} if f is not None else {})}}]}
 cs = lambda px, py, h, zoom, move=None: {"shot": {"x": P.x(px), "y": P.y(py), "h": h, "zoom": zoom, "frame_y": 0.42, **({"move": move, "ease": "smooth"} if move else {})}}
 CINES = [
     cine("cine_hm_wake", "hm_wake", actors={"hero": {"ref": "hero"}},
@@ -326,8 +327,9 @@ CINES = [
     cine("cine_hm_intervene", "haven_commercial", dialogue="hm_intervene", portraits=True,
          actors={"evan": {"ref": "hero"}, "civ": {"ref": "npc", "npc": "civ_held"}},
          intro=[{"letterbox": True}, cs(980, 560, 24, 2.2), {"hold": 0.9}],
-         cues={"plead": [anim("civ_held", "defensive")], "hey": [cs(620, 560, 24, 2, 0.7), {"walk": {"actor": "evan", "x": P.x(700), "y": P.y(590), "speed": 95, "face": "right"}}],
-               "walk_on": [cs(900, 560, 24, 2, 0.5)]},
+         cues={"demand": [foe("hm_leader", "talk", 1)], "plead": [anim("civ_held", "defensive")], "hey": [foe("hm_leader"), cs(620, 560, 24, 2, 0.7), {"walk": {"actor": "evan", "x": P.x(700), "y": P.y(590), "speed": 95, "face": "right"}}],
+               "walk_on": [foe("hm_leader", "talk", 0), foe("hm_second", "talk", 1), cs(900, 560, 24, 2, 0.5)],
+               "no": [foe("hm_leader"), foe("hm_second")]},
          release={"x": P.x(700), "y": P.y(590), "face": "right"},
          end=[{"set_flag": "hm_intervened"}, hint("{key:attack} to strike. Keep hitting to chain a three-hit combo.")],
          _notes="The toughs are the encounter's own spawns (started by the same trigger); they stand still while the cinematic runs."),

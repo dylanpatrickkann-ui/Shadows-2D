@@ -158,7 +158,7 @@ preview cue, `O` clear all, `M` reduce distortion (accessibility, remembered). T
 - Name prompts over NPCs are hidden while a script runs.
 
 ## Encounters with AI enemies (2026-12-02; all optional, absent = old behaviour)
-Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, `delay`; wave keys `when`, `manual`,
+Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, `delay`; wave keys `when`, `manual`,
 `stagger`; encounter keys `anchors`, `reactions`, `reset_effects`. Full reference: `design/rules/enemy-ai.md`.
 
 ## Conditions (single key)
@@ -177,7 +177,7 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
 ## Effects (single key)
 `set_flag`, `clear_flag`, `give_item`, `take_item`, `add_marks`, `sanity`, `bark`, `anim`, `unlock_exit`,
 `start_dialogue`, `start_encounter`, `end_level`, `checkpoint`, `todo` (request for a new effect),
-`script`, `npc_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
+`script`, `npc_anim`, `enemy_anim`, `objective`, `board`, `perception`, `perception_clear`, `intrusion`, `fade`, `background_speed`,
 `transfer_marks`, `cinematic`, `closeup`, `hero_place`, `lead`, `phone`, `prop_anim`, `sparks`, `lighting`,
 `appearance`, `prefetch_appearance`, `expression`, `action`, `stop_action`, `attach`, `detach`, `paired_action`,
 `end_paired_action`, `event`, `cancel_event`, `quest`
@@ -211,6 +211,7 @@ Spawn keys `ai` (patch), `boss`, `stats` {hp_mult, attack_mult}, `start_state`, 
   until finished), `{"hide_below": {prop, h}}` / `null` (masks the hero below a prop's rim), `{"coast_stop": {brake}}`.
   Gate a script's trigger with flags it sets at the end, so it can't replay.
 - `npc_anim`: `{"id", "anim"}` switches an NPC sheet animation (also from dialogue node effects).
+- `enemy_anim`: `{"id", "anim", "frame"}` poses an encounter enemy (by its spawn `id`) while a cinematic or script runs; presentation only.
 - `closeup` (2026-12-05): `{"sprite": kit frame, "hold": "dialogue"?}` shows readable inspection art (e.g.
   `ark_study_flyer_closeup`) centred over the scene while the dialogue node that set it shows (or the whole conversation
   with `"hold": "dialogue"`). Never blocks input.
