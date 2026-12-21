@@ -1,0 +1,51 @@
+{
+  "id": "deer",
+  "name": "Deer",
+  "family": "beast",
+  "bestiary_family": "Passive wildlife and livestock",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry deer.",
+  "lore": "See design/bestiary/BESTIARY.md (deer).",
+  "stats": {
+    "hp": 40,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Grazes and wanders; bolts off the edge of the room when startled or hurt. Falls and stays down when killed.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "wildlife_prey"
+    ]
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#8a6a48",
+    "accent": "#f0e0c0",
+    "w": 56,
+    "h": 62,
+    "death": "collapse",
+    "keep_wreck": true,
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "PRIORITY sheet: graze, walk, look, startled, run, hit reaction, collapse, stable dead pose"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Story-critical (Ch14): spawn patch {\"disposition\": {\"rules\": {\"startled\": null}}} keeps it still for Evan's shot. Collapse + keep_wreck = stable dead pose until the room unloads."
+}

@@ -4,6 +4,7 @@
 `enemy_catalog.json` (178 entries), both filed unchanged in this folder.
 **Audited against:** `main` 26e6d92 (2026-12-06) and the Book One adaptation plan (branch `book-one-adaptation-plan`, 47c3922).
 **Status:** planning only. No enemy, AI module, level, engine code or art was changed by this pass.
+**AI pass (2026-12-21):** Book One roster AI (engine S02/S04/S05/S06/S11/S12 partial, 24 modules, 42 enemy files, draft numbers): [AI_PASS_2026-12-21.md](AI_PASS_2026-12-21.md).
 
 ## How to read this folder
 | File | What it is | Authority |

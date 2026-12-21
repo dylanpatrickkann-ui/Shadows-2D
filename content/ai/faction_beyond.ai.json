@@ -1,0 +1,39 @@
+{
+  "id": "faction_beyond",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Beyond manifestations: hostile to non-warlocks, ignore warlocks (locked Book One rule) unless a warlock attacks them first.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Kinship is not immunity: attacking one makes it fight back (provoked).",
+  "disposition": {
+    "default": "hostile",
+    "rules": {
+      "struck_back": {
+        "order": 20,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      },
+      "warlock_kin": {
+        "order": 30,
+        "if": {
+          "hero_warlock": true
+        },
+        "is": "neutral",
+        "_notes": "design/book_one_campaign_roadmap.md: Mist creatures normally do not attack warlocks. A rare hostile-to-warlock exception is a spawn patch {\"disposition\": {\"rules\": {\"warlock_kin\": null}}}."
+      }
+    },
+    "states": {
+      "neutral": "linger"
+    }
+  },
+  "states": {
+    "linger": {
+      "move": {
+        "type": "wander",
+        "range": 50,
+        "speed": 30
+      }
+    }
+  }
+}

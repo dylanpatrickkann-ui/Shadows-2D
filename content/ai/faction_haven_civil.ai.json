@@ -1,0 +1,47 @@
+{
+  "id": "faction_haven_civil",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Haven civilian machines: ordinarily non-hostile (work, ignore people); a machine that is attacked defends itself. Rogue or tech-runner variants set default hostile per spawn.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Rogue construct / tech runner machine = the same enemy with a spawn patch {\"disposition\": {\"default\": \"hostile\"}} plus overlays (S03, not built).",
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "defends_itself": {
+        "order": 40,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      }
+    },
+    "states": {
+      "neutral": "work"
+    }
+  },
+  "states": {
+    "work": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "work",
+      "duration": [
+        3,
+        6
+      ],
+      "then": "shuffle"
+    },
+    "shuffle": {
+      "move": {
+        "type": "wander",
+        "range": 40,
+        "speed": 30
+      },
+      "duration": [
+        1.5,
+        3
+      ],
+      "then": "work"
+    }
+  }
+}

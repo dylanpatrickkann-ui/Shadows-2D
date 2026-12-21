@@ -1,0 +1,63 @@
+{
+  "id": "maintenance_construct",
+  "name": "Maintenance construct",
+  "family": "construct",
+  "bestiary_family": "Haven civilian and domestic security",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry maintenance_construct.",
+  "lore": "See design/bestiary/BESTIARY.md (maintenance_construct).",
+  "stats": {
+    "hp": 160,
+    "attack": 14,
+    "armor": 8,
+    "pierce": 0,
+    "move_speed": 0.85
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Works at its station and ignores people. If attacked it defends itself with slow, obvious tool swings and long recoveries.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "heavy_striker",
+      "faction_haven_civil"
+    ],
+    "attacks": {
+      "slam": {
+        "tell": {
+          "duration": 1.1
+        },
+        "recover": {
+          "duration": 1.4
+        }
+      },
+      "sweep": {
+        "weight": 0
+      }
+    }
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#6c7078",
+    "accent": "#e0b060",
+    "w": 30,
+    "h": 70,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: tool work, idle, walk, strike, hurt, defeat (haven_constructs_atlas has ambient rows)"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

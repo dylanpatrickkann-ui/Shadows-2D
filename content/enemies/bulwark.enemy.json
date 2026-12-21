@@ -1,0 +1,62 @@
+{
+  "id": "bulwark",
+  "name": "Bulwark",
+  "family": "construct",
+  "bestiary_family": "Haven civilian and domestic security",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry bulwark.",
+  "lore": "See design/bestiary/BESTIARY.md (bulwark).",
+  "stats": {
+    "hp": 320,
+    "attack": 14,
+    "armor": 16,
+    "pierce": 0,
+    "move_speed": 0.75
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Shield construct: slow advance behind a frontal shield that soaks almost everything, then a shield bash that pushes you away. Go around it, break the guard or use Arts.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "guard_fighter"
+    ],
+    "guard": {
+      "reduce": 0.9,
+      "break_after": 6
+    },
+    "attacks": {
+      "bash": {
+        "weight": 2,
+        "cooldown": 1.8
+      },
+      "strike": {
+        "weight": 1
+      }
+    }
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#aab2bc",
+    "accent": "#7fd0ff",
+    "w": 40,
+    "h": 76,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: shield stance, walk, bash, guard break, defeat"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

@@ -1,0 +1,128 @@
+{
+  "id": "reach_fighter",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Spear reach (spearman, levy with spear): holds the player at spear length, thrusts and sweeps; weaker once the player is inside its reach, so it backs away.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "engage": "keep_reach",
+  "fallback": "keep_reach",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "keep_reach": {
+      "move": {
+        "type": "keep_distance",
+        "range": 92,
+        "speed": 70
+      },
+      "duration": [
+        0.6,
+        1.2
+      ]
+    },
+    "back_away": {
+      "move": {
+        "type": "retreat",
+        "range": 110,
+        "speed": 130
+      },
+      "duration": 0.6,
+      "anim": "walk"
+    }
+  },
+  "attacks": {
+    "thrust": {
+      "range": [
+        55,
+        120
+      ],
+      "weight": 3,
+      "cooldown": 1.1,
+      "tell": {
+        "duration": 0.5
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 112,
+          "depth": 14,
+          "knockback": 160
+        }
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "sweep": {
+      "range": [
+        40,
+        105
+      ],
+      "weight": 1,
+      "cooldown": 3.5,
+      "tell": {
+        "duration": 0.65
+      },
+      "active": {
+        "duration": 0.2,
+        "hit": {
+          "shape": "around",
+          "multiplier": 0.8,
+          "reach": 100
+        }
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    },
+    "butt": {
+      "range": [
+        0,
+        45
+      ],
+      "weight": 1,
+      "cooldown": 2,
+      "tell": {
+        "duration": 0.35
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.4,
+          "reach": 40,
+          "knockback": 260
+        }
+      },
+      "recover": {
+        "duration": 0.4,
+        "then": "back_away"
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "player_within": 42
+          },
+          {
+            "attacking": false
+          }
+        ]
+      },
+      "cooldown": 1.6,
+      "chance": 0.6,
+      "do": [
+        {
+          "goto": "back_away"
+        }
+      ]
+    }
+  ]
+}

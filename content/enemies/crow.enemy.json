@@ -1,0 +1,49 @@
+{
+  "id": "crow",
+  "name": "Crow",
+  "family": "beast",
+  "bestiary_family": "Passive wildlife and livestock",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry crow.",
+  "lore": "See design/bestiary/BESTIARY.md (crow).",
+  "stats": {
+    "hp": 6,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": true,
+  "behaviour": {
+    "summary": "Perches and pecks; takes off and flies away when approached. Not always a Yarth signal.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "ambient_bird"
+    ]
+  },
+  "render": {
+    "kind": "bird",
+    "color": "#1e1e24",
+    "accent": "#c0c0c0",
+    "w": 18,
+    "h": 16,
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: perch, peck, takeoff, flight, land"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

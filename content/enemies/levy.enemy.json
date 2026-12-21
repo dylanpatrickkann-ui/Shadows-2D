@@ -1,0 +1,86 @@
+{
+  "id": "levy",
+  "name": "Levy",
+  "family": "human",
+  "bestiary_family": "Imperial infantry and knights",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry levy.",
+  "lore": "See design/bestiary/BESTIARY.md (levy).",
+  "stats": {
+    "hp": 110,
+    "attack": 15,
+    "armor": 6,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Basic soldier: plain strikes, stronger in groups; breaks and runs when the fight turns.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "melee_brawler",
+      "faction_imperial"
+    ],
+    "states": {
+      "flee": {
+        "move": {
+          "type": "flee",
+          "speed": 200
+        },
+        "anim": "run"
+      }
+    },
+    "add_reactions": [
+      {
+        "on": "hurt",
+        "if": {
+          "hp_below": 0.25
+        },
+        "chance": 0.5,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      },
+      {
+        "on": "ally_died",
+        "if": {
+          "allies_lte": 0
+        },
+        "chance": 0.4,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      }
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#6e6250",
+    "accent": "#b8a070",
+    "w": 26,
+    "h": 66
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: shared infantry base and weapon poses"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

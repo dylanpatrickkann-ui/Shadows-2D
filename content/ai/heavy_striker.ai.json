@@ -1,0 +1,82 @@
+{
+  "id": "heavy_striker",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Slow heavy melee (loader, enforcer, man-at-arms): plods in, long wind-ups, an overhead slam and a wide sweep, then a long recovery you can punish.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "engage": "plod",
+  "fallback": "plod",
+  "stagger": {
+    "state": "staggered",
+    "resist": 0.4
+  },
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "plod": {
+      "move": {
+        "type": "approach",
+        "range": 56,
+        "speed": 60
+      },
+      "duration": [
+        0.8,
+        1.4
+      ],
+      "anim": "walk"
+    }
+  },
+  "attacks": {
+    "slam": {
+      "range": [
+        0,
+        70
+      ],
+      "weight": 3,
+      "cooldown": 1.6,
+      "tell": {
+        "duration": 0.9
+      },
+      "active": {
+        "duration": 0.18,
+        "super_armor": true,
+        "hit": {
+          "multiplier": 1.4,
+          "reach": 62,
+          "depth": 24,
+          "knockback": 260
+        }
+      },
+      "recover": {
+        "duration": 1.2
+      }
+    },
+    "sweep": {
+      "range": [
+        0,
+        80
+      ],
+      "weight": 1,
+      "cooldown": 4,
+      "tell": {
+        "duration": 0.8
+      },
+      "active": {
+        "duration": 0.25,
+        "super_armor": true,
+        "hit": {
+          "shape": "around",
+          "multiplier": 1.0,
+          "reach": 78,
+          "knockback": 220
+        }
+      },
+      "recover": {
+        "duration": 1.0
+      }
+    }
+  }
+}

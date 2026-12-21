@@ -1,0 +1,38 @@
+{
+  "id": "faction_imperial",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Imperial soldiers: fight the Haven fugitives, stand down for Sophetia (Act II faction rule) unless she attacks them.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "disposition": {
+    "default": "hostile",
+    "rules": {
+      "struck_back": {
+        "order": 20,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      },
+      "sophetia_ally": {
+        "order": 30,
+        "if": {
+          "hero": "sophetia"
+        },
+        "is": "neutral",
+        "_notes": "design/gdd/act2_three_routes.md: Imperials ally with Sophetia and fight the Haven fugitives."
+      }
+    },
+    "states": {
+      "neutral": "stand_easy"
+    }
+  },
+  "states": {
+    "stand_easy": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "idle"
+    }
+  }
+}

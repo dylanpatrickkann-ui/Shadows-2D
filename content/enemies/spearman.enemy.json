@@ -1,0 +1,50 @@
+{
+  "id": "spearman",
+  "name": "Spearman",
+  "family": "human",
+  "bestiary_family": "Imperial infantry and knights",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry spearman.",
+  "lore": "See design/bestiary/BESTIARY.md (spearman).",
+  "stats": {
+    "hp": 150,
+    "attack": 18,
+    "armor": 8,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Spear soldier: keeps you at spear length with thrusts and sweeps; backs away when you get inside.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "reach_fighter",
+      "faction_imperial"
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#6e6a58",
+    "accent": "#c8b888",
+    "w": 24,
+    "h": 68,
+    "reach": 60
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: spear ready, thrust, sweep, recovery"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

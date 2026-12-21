@@ -1,0 +1,26 @@
+{
+  "id": "territorial",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Neutral until the hero comes inside its space or attacks; then it fights, and calms again once the hero backs off (unless provoked).",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Layer it over a combat module (bear, thunderstag, treant, a neutral spirit). Radius is DRAFT.",
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "provoked": {
+        "order": 20,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      },
+      "too_close": {
+        "order": 45,
+        "if": {
+          "player_within": 140
+        },
+        "is": "hostile"
+      }
+    }
+  }
+}

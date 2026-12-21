@@ -4,7 +4,7 @@
  "title": "Test: enemy AI and boss",
  "order": "test",
  "status": "draft",
- "summary": "Engine test environment for design/rules/enemy-ai.md. Not campaign content. Room 1: a mixed squad (melee, ranged, flying) with a second wave that waits for the first to thin out and a per-spawn AI patch. Room 2: a three-phase placeholder boss that reacts to dashing, climbing, cover and a breaker switch.",
+ "summary": "Engine test environment for design/rules/enemy-ai.md. Not campaign content. Room 1: a mixed squad (melee, ranged, flying) with a second wave that waits for the first to thin out and a per-spawn AI patch. Room 2: a three-phase placeholder boss that reacts to dashing, climbing, cover and a breaker switch. Room 3 (west of the yard, 2026-12-21): the bestiary pen: ambient wildlife and canids, Beyond manifestations and a guard drill, all reacting to the controlled hero.",
  "goal": "Clear the yard, then beat the Foreman. Try the crates and the breaker switch (E).",
  "player": {
   "party": [
@@ -65,6 +65,10 @@
     "from_foundry": {
      "x": 1200,
      "y": 270
+    },
+    "from_pen": {
+     "x": 80,
+     "y": 300
     }
    },
    "props": [
@@ -125,6 +129,18 @@
       "not_flag": "test_ai_squad_clear"
      },
      "locked_bark": "Not with them still standing."
+    },
+    {
+     "id": "yard_to_pen",
+     "area": {
+      "x": 0,
+      "y": 190,
+      "w": 30,
+      "h": 150
+     },
+     "to_room": "ai_pen",
+     "to_spawn": "from_yard",
+     "kind": "edge"
     }
    ],
    "triggers": [
@@ -537,6 +553,361 @@
       }
      ],
      "notes": "Boss bar from the spawn's \"boss\". Phases, reactions and summons are in content/enemies/test_boss_foreman.enemy.json."
+    }
+   ]
+  },
+  {
+   "id": "ai_pen",
+   "name": "Bestiary pen",
+   "style": {
+    "grid": [
+     -1,
+     0
+    ]
+   },
+   "size": {
+    "w": 1700,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "tile": "haven_floor_01"
+   },
+   "camera": "follow",
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false
+    },
+    {
+     "sprite": "haven_facade_03",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false
+    }
+   ],
+   "spawns": {
+    "from_yard": {
+     "x": 1640,
+     "y": 270
+    }
+   },
+   "props": [
+    {
+     "id": "pen_crates",
+     "sprite": "haven_crates_01",
+     "atlas": "haven_kit_atlas",
+     "pos": {
+      "x": 760,
+      "y": 262
+     },
+     "label": "crates",
+     "solid": true,
+     "height": 40,
+     "footprint": {
+      "x": 730,
+      "y": 244,
+      "w": 60,
+      "h": 18
+     },
+     "blocks_drone": true,
+     "examine": "Crates. Something to put between you and an arrow."
+    }
+   ],
+   "exits": [
+    {
+     "id": "pen_to_yard",
+     "area": {
+      "x": 1670,
+      "y": 190,
+      "w": 30,
+      "h": 150
+     },
+     "to_room": "ai_yard",
+     "to_spawn": "from_pen",
+     "kind": "edge"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "pen_populate",
+     "area": {
+      "x": 1560,
+      "y": 190,
+      "w": 140,
+      "h": 150
+     },
+     "once": true,
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Bestiary pen. Animals, Beyond things and soldiers react to who you are. Step on a marker to play Evan, Alex or Sophetia."
+       }
+      },
+      {
+       "start_encounter": "pen_wildlife"
+      },
+      {
+       "start_encounter": "pen_beyond"
+      }
+     ]
+    },
+    {
+     "id": "pen_guard_drill",
+     "area": {
+      "x": 1150,
+      "y": 190,
+      "w": 50,
+      "h": 150
+     },
+     "once": true,
+     "if": {
+      "not_flag": "test_ai_pen_guard_clear"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Guards block from the front. Get behind them, or break the guard."
+       }
+      },
+      {
+       "start_encounter": "pen_guard"
+      }
+     ]
+    },
+    {
+     "id": "pen_play_evan",
+     "area": {
+      "x": 1420,
+      "y": 300,
+      "w": 30,
+      "h": 36
+     },
+     "once": false,
+     "effects": [
+      {
+       "lead": "evan"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Now playing Evan."
+       }
+      }
+     ],
+     "_notes": "Test-level hero switch (the lead effect): canids trust Alex, Beyond things ignore warlocks, Imperials stand down for Sophetia."
+    },
+    {
+     "id": "pen_play_alex",
+     "area": {
+      "x": 1465,
+      "y": 300,
+      "w": 30,
+      "h": 36
+     },
+     "once": false,
+     "effects": [
+      {
+       "lead": "alex"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Now playing Alex."
+       }
+      }
+     ],
+     "_notes": "Test-level hero switch (the lead effect): canids trust Alex, Beyond things ignore warlocks, Imperials stand down for Sophetia."
+    },
+    {
+     "id": "pen_play_sophetia",
+     "area": {
+      "x": 1510,
+      "y": 300,
+      "w": 30,
+      "h": 36
+     },
+     "once": false,
+     "effects": [
+      {
+       "lead": "sophetia"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Now playing Sophetia."
+       }
+      }
+     ],
+     "_notes": "Test-level hero switch (the lead effect): canids trust Alex, Beyond things ignore warlocks, Imperials stand down for Sophetia."
+    }
+   ],
+   "encounters": [
+    {
+     "id": "pen_wildlife",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "deer",
+         "pos": {
+          "x": 300,
+          "y": 240
+         }
+        },
+        {
+         "enemy_type": "rabbit",
+         "pos": {
+          "x": 200,
+          "y": 300
+         }
+        },
+        {
+         "enemy_type": "crow",
+         "pos": {
+          "x": 420,
+          "y": 320
+         }
+        },
+        {
+         "enemy_type": "sheep",
+         "pos": {
+          "x": 520,
+          "y": 230
+         }
+        },
+        {
+         "enemy_type": "chicken",
+         "pos": {
+          "x": 560,
+          "y": 300
+         }
+        },
+        {
+         "enemy_type": "dog",
+         "pos": {
+          "x": 120,
+          "y": 280
+         }
+        },
+        {
+         "enemy_type": "fox",
+         "pos": {
+          "x": 640,
+          "y": 320
+         }
+        },
+        {
+         "enemy_type": "wolf",
+         "pos": {
+          "x": 470,
+          "y": 280
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient population: no room lock, no combat state until something turns hostile."
+    },
+    {
+     "id": "pen_beyond",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 880,
+          "y": 300
+         }
+        },
+        {
+         "enemy_type": "beyond_watcher",
+         "pos": {
+          "x": 960,
+          "y": 230
+         }
+        },
+        {
+         "enemy_type": "whisperer",
+         "pos": {
+          "x": 1020,
+          "y": 280
+         }
+        },
+        {
+         "enemy_type": "beyond_lost",
+         "pos": {
+          "x": 940,
+          "y": 330
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Beyond things ignore warlocks (Evan, Alex) unless attacked; they hunt Sophetia."
+    },
+    {
+     "id": "pen_guard",
+     "lock_room": true,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "sentinel",
+         "pos": {
+          "x": 1300,
+          "y": 250
+         }
+        },
+        {
+         "enemy_type": "swordsman",
+         "pos": {
+          "x": 1360,
+          "y": 310
+         }
+        }
+       ]
+      },
+      {
+       "when": {
+        "alive_lte": 0
+       },
+       "spawns": [
+        {
+         "enemy_type": "spearman",
+         "pos": {
+          "x": 1320,
+          "y": 260
+         }
+        },
+        {
+         "enemy_type": "archer",
+         "pos": {
+          "x": 1500,
+          "y": 300
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "test_ai_pen_guard_clear"
+      }
+     ],
+     "notes": "Imperials stand down for Sophetia (they still fight if she attacks)."
     }
    ]
   }

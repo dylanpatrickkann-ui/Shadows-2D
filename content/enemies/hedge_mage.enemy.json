@@ -1,0 +1,97 @@
+{
+  "id": "hedge_mage",
+  "name": "Hedge mage",
+  "family": "human",
+  "bestiary_family": "Imperial irregular combatants",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry hedge_mage.",
+  "lore": "See design/bestiary/BESTIARY.md (hedge_mage).",
+  "stats": {
+    "hp": 90,
+    "attack": 18,
+    "armor": 2,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Untrained caster: simple elemental bolts and a ground burst from range; casts can be interrupted or dispelled; weak up close.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "conventional_caster"
+    ],
+    "attacks": {
+      "bolt": {
+        "tell": {
+          "duration": 0.9
+        }
+      },
+      "eruption": {
+        "tell": {
+          "duration": 0.8
+        }
+      }
+    },
+    "states": {
+      "flee": {
+        "move": {
+          "type": "flee",
+          "speed": 200
+        },
+        "anim": "run"
+      }
+    },
+    "add_reactions": [
+      {
+        "on": "hurt",
+        "if": {
+          "hp_below": 0.25
+        },
+        "chance": 0.5,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      },
+      {
+        "on": "ally_died",
+        "if": {
+          "allies_lte": 0
+        },
+        "chance": 0.4,
+        "once": true,
+        "do": [
+          {
+            "goto": "flee"
+          }
+        ]
+      }
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#5a4a66",
+    "accent": "#ff9a40",
+    "w": 24,
+    "h": 64
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: cast, interrupt, recover"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

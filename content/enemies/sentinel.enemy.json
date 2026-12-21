@@ -1,0 +1,62 @@
+{
+  "id": "sentinel",
+  "name": "Sentinel",
+  "family": "construct",
+  "bestiary_family": "Haven civilian and domestic security",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry sentinel.",
+  "lore": "See design/bestiary/BESTIARY.md (sentinel).",
+  "stats": {
+    "hp": 180,
+    "attack": 16,
+    "armor": 10,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Security construct: advances behind its guard, blocks frontal blows, jabs with an electrified baton and bashes back when it blocks. Flank it or break its guard.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "guard_fighter"
+    ],
+    "attacks": {
+      "strike": {
+        "tell": {
+          "duration": 0.45
+        },
+        "active": {
+          "hit": {
+            "multiplier": 0.9,
+            "reach": 56
+          }
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#c8ccd4",
+    "accent": "#60c8ff",
+    "w": 26,
+    "h": 70,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: patrol, baton, block, hurt, defeat, friendly idle (art/requests/sentinel.artreq.json)"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Restraint-oriented by design; whether Sophetia's escape uses fights or pressure is open (D06)."
+}

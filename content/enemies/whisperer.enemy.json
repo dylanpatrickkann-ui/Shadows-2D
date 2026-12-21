@@ -1,0 +1,50 @@
+{
+  "id": "whisperer",
+  "name": "Whisperer",
+  "family": "horror",
+  "bestiary_family": "Beyond lesser manifestations",
+  "eldritch": true,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry whisperer.",
+  "lore": "See design/bestiary/BESTIARY.md (whisperer).",
+  "stats": {
+    "hp": 120,
+    "attack": 14,
+    "armor": 2,
+    "pierce": 0,
+    "move_speed": 0.8
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Indistinct elongated figure: drifts closer while voices press on a warlock's Sanity, a short-range shadow cast; speaks to the current hero.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "drifting_whisperer",
+      "faction_beyond"
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#1c1424",
+    "accent": "#b48cff",
+    "w": 22,
+    "h": 84,
+    "death": "disperse"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: idle, drift, whisper, shadow cast, disperse"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

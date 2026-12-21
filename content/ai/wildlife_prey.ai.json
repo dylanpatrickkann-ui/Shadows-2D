@@ -1,0 +1,76 @@
+{
+  "id": "wildlife_prey",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Passive wildlife: grazes and wanders; startles at a running hero or any attack and flees off the edge of the room. No combat.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Story kill (the deer Evan shoots, Ch14): spawn patch {\"disposition\": {\"rules\": {\"startled\": null}}} so it holds still until the shot.",
+  "start": "graze",
+  "engage": "flee",
+  "fallback": "flee",
+  "senses": {
+    "aggro_px": 0
+  },
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "hurt": {
+        "order": 10,
+        "if": {
+          "provoked": true
+        },
+        "is": "afraid"
+      },
+      "startled": {
+        "order": 40,
+        "if": {
+          "all": [
+            {
+              "player_within": 120
+            },
+            {
+              "player_speed_gte": 150
+            }
+          ]
+        },
+        "is": "afraid"
+      }
+    },
+    "states": {
+      "neutral": "graze",
+      "afraid": "flee"
+    }
+  },
+  "states": {
+    "graze": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "graze",
+      "duration": [
+        2.5,
+        5
+      ],
+      "then": "amble"
+    },
+    "amble": {
+      "move": {
+        "type": "wander",
+        "range": 60,
+        "speed": 28
+      },
+      "duration": [
+        1.5,
+        3
+      ],
+      "then": "graze",
+      "anim": "walk"
+    },
+    "flee": {
+      "move": {
+        "type": "flee",
+        "speed": 230
+      },
+      "anim": "run"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "kamikaze_flyer",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Flying suicide construct (Tick): flies straight at the hero, a short blinking tell within reach, then bursts; fragile and immediate pressure.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Destroyed before it bursts = no explosion. The Warhawk releases this exact enemy (spawn).",
+  "hover_y": 40,
+  "engage": "home_in",
+  "fallback": "home_in",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 20
+      }
+    },
+    "home_in": {
+      "move": {
+        "type": "approach",
+        "range": 20,
+        "speed": 230
+      },
+      "duration": 0.2,
+      "anim": "flight"
+    }
+  },
+  "attacks": {
+    "burst": {
+      "range": [
+        0,
+        60
+      ],
+      "weight": 1,
+      "cooldown": 0,
+      "tell": {
+        "duration": 0.55,
+        "anim": "warning"
+      },
+      "active": {
+        "duration": 0.05,
+        "events": [
+          {
+            "at": 0,
+            "multiplier": 1.6,
+            "shape": "around",
+            "reach": 62,
+            "knockback": 280
+          },
+          {
+            "at": 0.01,
+            "do": [
+              {
+                "sparks": {
+                  "n": 26,
+                  "color": "#ffb040"
+                }
+              },
+              {
+                "shake": {
+                  "amp": 4,
+                  "t": 0.2
+                }
+              },
+              {
+                "die": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

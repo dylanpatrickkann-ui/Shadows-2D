@@ -1,0 +1,102 @@
+{
+  "id": "canid_affinity",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Alex canid affinity (BESTIARY §1, required rule): canids trust Alex and never attack or flee him unless he attacks them; if he does they flee, never retaliate. At half health any canid flees. Some follow Alex for a while.",
+  "_notes": "The rule is checked against the controlled hero every frame (D07 proposal, placeholder): switch to Evan and a wolf follows its ordinary instinct. Followers trail Alex inside the room only; fighting at his side needs S07 (ally targeting), not built. Follow chance 0.35 and the half-health threshold: the threshold is the one approved number; the chance is DRAFT. Never use on mechanical Hounds or Alex's Beyond pack. Put this module LAST in \"use\" so its rules and states win.",
+  "disposition": {
+    "rules": {
+      "alex_attacked": {
+        "order": 10,
+        "if": {
+          "provoked_by": "alex"
+        },
+        "is": "afraid"
+      },
+      "half_health": {
+        "order": 15,
+        "if": {
+          "hp_below": 0.5
+        },
+        "is": "afraid"
+      },
+      "trusts_alex": {
+        "order": 30,
+        "if": {
+          "hero": "alex"
+        },
+        "is": "friendly"
+      },
+      "provoked": {
+        "order": 40,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      }
+    },
+    "states": {
+      "afraid": "flee",
+      "friendly": "greet"
+    }
+  },
+  "states": {
+    "greet": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "idle",
+      "duration": 0.4,
+      "then": [
+        {
+          "if": {
+            "var_gte": {
+              "follower": 1
+            }
+          },
+          "to": "follow_alex"
+        },
+        {
+          "to": "sniff"
+        }
+      ]
+    },
+    "sniff": {
+      "move": {
+        "type": "wander",
+        "range": 60,
+        "speed": 40
+      },
+      "anim": "walk"
+    },
+    "follow_alex": {
+      "move": {
+        "type": "follow",
+        "range": 70,
+        "speed": 130
+      },
+      "anim": "follow"
+    },
+    "flee": {
+      "move": {
+        "type": "flee",
+        "speed": 240
+      },
+      "anim": "run"
+    }
+  },
+  "reactions": [
+    {
+      "on": "spawn",
+      "chance": 0.35,
+      "once": true,
+      "do": [
+        {
+          "set": {
+            "follower": 1
+          }
+        }
+      ]
+    }
+  ]
+}

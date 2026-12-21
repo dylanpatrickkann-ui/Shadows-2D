@@ -2,7 +2,7 @@
 
 Status: **DRAFT** (system built 2026-12-02; every number in the example enemies is a placeholder).
 Engine: "enemy AI" block in `engine/prototype/index.code.html` (`aiDef`, `updAI`, tables `AI_MOVES`, `AI_CONDS`,
-`AI_ACTS`). Validator: `tools/ai_checks.py` (run by `validate.py`). Tests: `tests/regression/enemy_ai.js` (65 checks).
+`AI_ACTS`). Validator: `tools/ai_checks.py` (run by `validate.py`). Tests: `tests/regression/enemy_ai.js` (65 checks), `tests/regression/bestiary_ai.js` (49 checks).
 Playable test: title menu → **Test: enemy AI & boss** (level `test_enemy_ai`, not campaign content).
 
 ## The idea in one paragraph
@@ -60,7 +60,7 @@ A value written `[a, b]` for a duration or cooldown means "random between a and 
 - `y`: hover height while in this state (flyers only).
 - A `staggered` state always exists (hold still); define your own to change it.
 
-**Move types** (`AI_MOVES`): `hold` · `wander` (range around spawn) · `approach` (range, closes in and lines up in
+**Move types** (`AI_MOVES`): `hold` · `flee` · `follow` (see Allegiance) · `wander` (range around spawn) · `approach` (range, closes in and lines up in
 depth) · `keep_distance` (range, `side`: near/behind/front, `jitter`) · `retreat` (range) · `strafe` (range, depth) ·
 `to_anchor` (anchor, `arrive`: state) · `dash` (speed, `aim`: player/forward/predict, `on_blocked`: state) ·
 `leap` (`to`: anchor, height; lasts the phase's duration). All take `speed` (engine px/s) and `face: false`.
@@ -148,6 +148,59 @@ Enemy file: `"defeat": {"state": "give_up", "text": "He's had enough."}`. At 0 H
 gives no kill credit, XP or on-kill effects, fires `yield` (allies get `ally_yielded`) and enters `state`. That state must lead to one
 whose `on_enter` runs `{"leave": true}` (validator). Module `street_tough`: winded, then runs to `anchor:escape`.
 
+### Allegiance and disposition (2026-12-21, bestiary S04 v1 / S05 / S06)
+Hostility is contextual (BESTIARY §1). An `ai` block may carry a **disposition**; without one the enemy is always hostile (every
+enemy before 2026-12-21 is unchanged).
+```json
+"disposition": {
+  "default": "neutral",                                   // hostile | neutral | afraid | friendly
+  "rules": {                                              // an object, so a module or a spawn can patch or null one rule
+    "hurt":     { "order": 10, "if": { "provoked": true }, "is": "afraid" },
+    "startled": { "order": 40, "if": { "all": [ { "player_within": 120 }, { "player_speed_gte": 150 } ] }, "is": "afraid" } },
+  "states": { "neutral": "graze", "afraid": "flee", "friendly": "greet" }
+}
+```
+- Checked every frame: the first rule (by `order`, default 50) whose `if` holds wins, else `default`. Only **hostile** aggroes,
+  attacks, shows Precognition intent and puts the room in combat. Turning non-hostile drops aggro, interrupts any attack and goes
+  to `states[d]` (afraid defaults to `flee`, others to `start`); turning hostile aggroes and goes to `engage`. Event `disposition`.
+- **Provocation**: any hit records the controlled hero (`provoked`, `provoked_by: "alex"`), then the rules run again at once.
+- Conditions: `hero` (id or list: the controlled hero), `hero_warlock`, `provoked`, `provoked_by`, `disposition`,
+  `player_speed_gte` (px/s: a running hero startles animals). Action `{"disposition": "afraid"}` pins one; `null` releases it.
+- The hero switch is honoured live (D07 proposal): switch from Alex to Evan and a wolf stops trusting.
+- Shared layers in `content/ai/`: `faction_beyond` (ignores warlocks unless attacked, the locked Book One rule; a rare exception
+  is the spawn patch `{"disposition": {"rules": {"warlock_kin": null}}}`), `faction_imperial` (stands down for Sophetia),
+  `faction_haven_civil` (works, defends itself), `wildlife_prey`, `livestock`, `ambient_bird`, `territorial`,
+  `frightened_civilian`, and `canid_affinity` (Alex's rule; list it last in `use`).
+- **Moves** `flee` (`speed`, `leave`: default true = runs off the room edge, fires `fled` and leaves the fight, no kill, no reward;
+  false = scatters inside the room) and `follow` (`range`, `speed`, `leash`, `spread`: trails the hero inside the room).
+  Followers don't fight yet (ally targeting, S07).
+- **Ambient encounters**: `"ambient": true` on an encounter spawns its waves without `S.enc`, room lock or aggro: wildlife,
+  workers, bystanders. Something in it that turns hostile still starts combat through its own aggro.
+- Sanity pressure (S09) uses the existing `sanity` effect, which only ever reaches warlock heroes; guard it with
+  `{"if": {"hero_warlock": true}}` when a non-warlock should get something else. Tick reactions run whatever the disposition, so
+  a Watcher that ignores a warlock still unsettles one. No overlap cap yet.
+
+### Guard (2026-12-21, bestiary S11)
+```json
+"guard": { "states": ["advance", "hold_guard"], "arc": "front", "reduce": 0.75, "break_after": 4, "break_state": "guard_broken",
+           "reset_s": 2.5, "bypass": ["eldritch", "spell"] }
+```
+While in a guard state (not mid-attack) or after `{"guard": true}`, a hit from the side the enemy faces loses `reduce` of its
+damage; flanking hits (`arc: "all"` guards everywhere) and damage types in `bypass` go through. Events `guarded` (each blocked
+hit: hang a weight-0 counter on it) and `guard_break` (every `break_after` blocked hits within `reset_s` of each other; then
+`break_state`). Applies to combo hits, Arts (`artDamage`) and assists; telekinesis throws are not guarded. Condition `guarding`.
+Module `guard_fighter`.
+
+### Vanish and emerge (2026-12-21, bestiary S12)
+`{"hide": true}`: untargetable and invisible (no shadow, can't attack or hit; event `hidden`). `{"emerge": {"at": anchor,
+"warn": 0.7}}`: a dark cue grows at the exit point for `warn` seconds, then the enemy appears there facing the hero (event
+`emerged`). Turning non-hostile while hidden surfaces it in place. Condition `hidden`. Module `ambusher` (Stalker, Maw).
+
+### Defeat looks and placeholders (2026-12-21, bestiary S02)
+`render.death`: `fade` (default) · `collapse` (topples; with `keep_wreck` it stays as a dead pose: the deer) · `disperse`
+(Beyond: stretches and fades, dark motes) · `shutdown` (machines: darkens and slumps). `render.kind` adds `beast` (quadruped)
+and `bird` placeholders; `render.no_hp_bar` hides the small bar (animals, bystanders). `say` takes a list (one line at random).
+
 **Anchors** (`at`, `to`): `player` · `self` · `home` (spawn point) · `behind_player` · `front_of_player` · `cover` (far
 side of the nearest cover) · `anchor:<id>` (encounter `anchors`, then the room's `spawns`).
 
@@ -204,6 +257,9 @@ matching set in `tools/ai_checks.py` and a line in this doc. Enemy art: `render`
 `brute`, `orb`, or `drone` for flyers) until a sheet exists; `state`/`anim` names are what a sheet's rows will map to.
 
 ## Series bestiary
+Book One AI pass (2026-12-21): 42 enemy files and 23 new modules; the roster map is `design/bestiary/AI_PASS_2026-12-21.md`.
+Playable: title menu → **Test: enemy AI & boss**, walk west from the yard into the **bestiary pen** and step on the markers by the entrance to play Evan, Alex or Sophetia.
+Probe: `tests/regression/bestiary_ai.js`.
 The approved enemy roster for all five books is `design/bestiary/BESTIARY.md` (lore rules in its §1). Its
 `enemy_catalog.json` is a planning aid, not a registry. `design/bestiary/README.md` maps each entry to runtime ids,
 modules and art, and lists the engine systems (S01–S19) and the ordered backlog the roster needs.

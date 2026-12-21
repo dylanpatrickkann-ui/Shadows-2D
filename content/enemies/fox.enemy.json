@@ -1,0 +1,62 @@
+{
+  "id": "fox",
+  "name": "Fox",
+  "family": "beast",
+  "bestiary_family": "Passive wildlife and livestock",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry fox.",
+  "lore": "See design/bestiary/BESTIARY.md (fox).",
+  "stats": {
+    "hp": 30,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.1
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Elusive: keeps clear of people and flees when they come close. Trusts Alex (canid rule) and may follow him.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "wildlife_prey",
+      "canid_affinity"
+    ],
+    "disposition": {
+      "rules": {
+        "startled": {
+          "order": 35,
+          "if": {
+            "player_within": 150
+          },
+          "is": "afraid"
+        },
+        "provoked": null
+      }
+    }
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#c8682c",
+    "accent": "#ffffff",
+    "w": 32,
+    "h": 24,
+    "no_hp_bar": true
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: idle, walk, run, follow, flee"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

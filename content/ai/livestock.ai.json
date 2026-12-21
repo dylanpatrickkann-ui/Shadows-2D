@@ -1,0 +1,77 @@
+{
+  "id": "livestock",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Farm animals: feed and wander; scatter inside their area when startled or hit, then calm down. Never leave the room, never fight.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "start": "graze",
+  "engage": "graze",
+  "fallback": "graze",
+  "senses": {
+    "aggro_px": 0
+  },
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "spooked": {
+        "order": 10,
+        "if": {
+          "any": [
+            {
+              "hurt_within": 4
+            },
+            {
+              "all": [
+                {
+                  "player_within": 90
+                },
+                {
+                  "player_speed_gte": 160
+                }
+              ]
+            }
+          ]
+        },
+        "is": "afraid"
+      }
+    },
+    "states": {
+      "neutral": "graze",
+      "afraid": "scatter"
+    }
+  },
+  "states": {
+    "graze": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "graze",
+      "duration": [
+        2.5,
+        5
+      ],
+      "then": "amble"
+    },
+    "amble": {
+      "move": {
+        "type": "wander",
+        "range": 60,
+        "speed": 28
+      },
+      "duration": [
+        1.5,
+        3
+      ],
+      "then": "graze",
+      "anim": "walk"
+    },
+    "scatter": {
+      "move": {
+        "type": "flee",
+        "speed": 170,
+        "leave": false
+      },
+      "anim": "run"
+    }
+  }
+}

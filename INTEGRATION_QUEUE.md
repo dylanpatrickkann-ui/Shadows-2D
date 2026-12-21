@@ -48,10 +48,10 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ### Series bestiary (2026-12-06)
 
-- Status: ready (filed; implementation not started).
+- Status: in_progress (2026-12-21: Book One AI pass on branch `feature/bestiary-enemy-ai`, draft; `design/bestiary/AI_PASS_2026-12-21.md`).
 - Source: `City_of_Shadows_Bestiary_Claude.zip`, author-approved roster; filed unchanged in `design/bestiary/`.
 - Record: `design/bestiary/README.md` (audit against main 26e6d92, Book One requirements, engine gaps S01–S19, art packages A01–A17, ordered work items B-001…).
-- Next: author decisions D01–D09 (`design/bestiary/open_decisions.csv`), then M1 Foundation (S01 sprite-sheet enemy renderer first).
+- Next: author review of the pen (Test: enemy AI & boss), decisions D01–D09 (`design/bestiary/open_decisions.csv`), S01 sprite renderer for new enemy art, S07 allies and S08 player statuses.
 - Done when: P1 (Haven slice) entries are implemented or explicitly deferred; later phases tracked from the same files.
 
 ### Opening reel and Study cinematics: author review and remaining art (2026-12-05)

@@ -1,0 +1,108 @@
+{
+  "id": "conventional_caster",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Conventional elemental caster (hedge mage, street mage): keeps distance, casts a structured elemental bolt or a ground burst; casts are magical (dispellable) and a stagger interrupts the tell. Weak in melee.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Element (fire here) is presentation; Cryomancer slows and barriers need player status effects (S08), not built.",
+  "use": [
+    "ranged_shooter"
+  ],
+  "attacks": {
+    "shot": null,
+    "burst": null,
+    "bolt": {
+      "range": [
+        90,
+        460
+      ],
+      "weight": 3,
+      "cooldown": 1.6,
+      "magical": true,
+      "dispellable": true,
+      "tell": {
+        "duration": 0.75,
+        "anim": "cast"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 280,
+                  "multiplier": 1.0,
+                  "radius": 8,
+                  "color": "#ff9a40"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "eruption": {
+      "range": [
+        60,
+        300
+      ],
+      "weight": 1,
+      "cooldown": 5,
+      "magical": true,
+      "dispellable": true,
+      "tell": {
+        "duration": 0.6,
+        "anim": "cast"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "zone": {
+                  "at": "player",
+                  "radius": 46,
+                  "delay": 0.9,
+                  "multiplier": 1.1,
+                  "color": "#ff7a30"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.9
+      }
+    },
+    "shove": {
+      "range": [
+        0,
+        46
+      ],
+      "weight": 1,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.45
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.3,
+          "reach": 40,
+          "knockback": 320
+        }
+      },
+      "recover": {
+        "duration": 0.6,
+        "then": "evade"
+      }
+    }
+  }
+}

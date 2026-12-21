@@ -1,0 +1,138 @@
+{
+  "id": "pack_hunter",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Pack predator (wolf, dog, warhound): circles at a distance, darts in for a bite and peels away; pack members take turns instead of all striking at once.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md. Turn-taking is a simple random hold-off (\"waiting\"), not a scheduler; a real attack token is a later engine item.",
+  "engage": "circle",
+  "fallback": "circle",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 40,
+        "speed": 30
+      }
+    },
+    "circle": {
+      "move": {
+        "type": "strafe",
+        "range": 120,
+        "depth": 60,
+        "speed": 140
+      },
+      "duration": [
+        0.9,
+        1.8
+      ],
+      "anim": "run"
+    },
+    "peel_off": {
+      "move": {
+        "type": "retreat",
+        "range": 170,
+        "speed": 220
+      },
+      "duration": 0.5,
+      "anim": "run"
+    }
+  },
+  "attacks": {
+    "lunge_bite": {
+      "range": [
+        40,
+        180
+      ],
+      "weight": 3,
+      "cooldown": 2.2,
+      "if": {
+        "var_lte": {
+          "waiting": 0
+        }
+      },
+      "tell": {
+        "duration": 0.45,
+        "anim": "crouch"
+      },
+      "active": {
+        "duration": 0.26,
+        "move": {
+          "type": "dash",
+          "speed": 380
+        },
+        "hit": {
+          "shape": "contact",
+          "multiplier": 0.9,
+          "reach": 26,
+          "knockback": 150
+        },
+        "on_start": [
+          {
+            "set": {
+              "waiting": 0
+            }
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.5,
+        "then": "peel_off"
+      }
+    },
+    "snap": {
+      "range": [
+        0,
+        44
+      ],
+      "weight": 1,
+      "cooldown": 1.2,
+      "tell": {
+        "duration": 0.3
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.6,
+          "reach": 40
+        }
+      },
+      "recover": {
+        "duration": 0.45,
+        "then": "peel_off"
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "tick",
+      "if": {
+        "allies_gte": 1
+      },
+      "cooldown": 1.5,
+      "chance": 0.35,
+      "do": [
+        {
+          "set": {
+            "waiting": 1
+          }
+        },
+        {
+          "cooldown": {
+            "lunge_bite": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "on": "tick",
+      "cooldown": 2.5,
+      "do": [
+        {
+          "set": {
+            "waiting": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "security_watcher",
+  "name": "Watcher (security)",
+  "family": "construct",
+  "bestiary_family": "Haven civilian and domestic security",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry security_watcher.",
+  "lore": "See design/bestiary/BESTIARY.md (security_watcher).",
+  "stats": {
+    "hp": 70,
+    "attack": 12,
+    "armor": 4,
+    "pierce": 0,
+    "move_speed": 1.1
+  },
+  "flies": true,
+  "behaviour": {
+    "summary": "Surveillance drone: hovers out of reach, evades, and fires a telegraphed electrical pulse at the ground under the hero.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "swooper"
+    ],
+    "attacks": {
+      "swoop": null,
+      "dart": null,
+      "pulse": {
+        "range": [
+          60,
+          380
+        ],
+        "weight": 1,
+        "cooldown": 2.6,
+        "tell": {
+          "duration": 0.8
+        },
+        "active": {
+          "duration": 0.1,
+          "events": [
+            {
+              "at": 0,
+              "do": [
+                {
+                  "zone": {
+                    "at": "player",
+                    "radius": 44,
+                    "delay": 0.8,
+                    "multiplier": 0.8,
+                    "color": "#60c8ff"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recover": {
+          "duration": 0.6
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "orb",
+    "color": "#d6dae2",
+    "accent": "#60c8ff",
+    "w": 20,
+    "h": 40,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: hover, survey, pulse, evade, hurt, defeat (level5 drone_security_orb is a single frame)"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

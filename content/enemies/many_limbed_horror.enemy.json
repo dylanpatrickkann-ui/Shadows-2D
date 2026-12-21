@@ -1,0 +1,92 @@
+{
+  "id": "many_limbed_horror",
+  "name": "Many-Limbed Horror",
+  "family": "horror",
+  "bestiary_family": "Beyond intermediate horrors",
+  "eldritch": true,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry many_limbed_horror.",
+  "lore": "See design/bestiary/BESTIARY.md (many_limbed_horror).",
+  "stats": {
+    "hp": 600,
+    "attack": 26,
+    "armor": 8,
+    "pierce": 0,
+    "move_speed": 0.85
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Irregular arachnid horror: visible unfolding before broad sweeps, a lunge, and reach on several depth planes; long recoveries to punish.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "heavy_striker",
+      "faction_beyond"
+    ],
+    "stagger": {
+      "resist": 0.6
+    },
+    "attacks": {
+      "lunge": {
+        "range": [
+          70,
+          220
+        ],
+        "weight": 2,
+        "cooldown": 3.5,
+        "tell": {
+          "duration": 0.8,
+          "anim": "unfold"
+        },
+        "active": {
+          "duration": 0.3,
+          "super_armor": true,
+          "move": {
+            "type": "dash",
+            "speed": 340
+          },
+          "hit": {
+            "shape": "contact",
+            "multiplier": 1.3,
+            "reach": 40,
+            "depth": 40
+          }
+        },
+        "recover": {
+          "duration": 1.2
+        }
+      },
+      "sweep": {
+        "weight": 2,
+        "active": {
+          "hit": {
+            "reach": 110
+          }
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#0e0a12",
+    "accent": "#ff4060",
+    "w": 60,
+    "h": 90,
+    "death": "disperse"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: limb idle, sweep, lunge, restrain, stagger, defeat"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Generic variant only. The Kantsville story variant follows the authored level/cinematic plan (ignores Alex = the warlock_kin rule; targets patrons needs S04 targeting of NPCs). Restraint needs S08; limbs need S17."
+}

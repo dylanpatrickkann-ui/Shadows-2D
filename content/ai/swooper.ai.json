@@ -1,0 +1,102 @@
+{
+  "id": "swooper",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Flying skirmisher (shrike, shrieker): hovers out of reach, fires, then commits to a swoop that leaves it low and open for a moment.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "hover_y": 70,
+  "engage": "hover",
+  "fallback": "hover",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 40
+      }
+    },
+    "hover": {
+      "move": {
+        "type": "keep_distance",
+        "range": 170,
+        "speed": 110,
+        "jitter": 20
+      },
+      "duration": [
+        1.0,
+        1.8
+      ],
+      "y": 70
+    },
+    "grounded": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.1,
+      "y": 18,
+      "anim": "recovery"
+    }
+  },
+  "attacks": {
+    "dart": {
+      "range": [
+        100,
+        420
+      ],
+      "weight": 2,
+      "cooldown": 1.8,
+      "tell": {
+        "duration": 0.6
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 330,
+                  "multiplier": 0.7,
+                  "radius": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.5
+      }
+    },
+    "swoop": {
+      "range": [
+        0,
+        260
+      ],
+      "weight": 2,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.7,
+        "y": 90
+      },
+      "active": {
+        "duration": 0.45,
+        "y": 30,
+        "move": {
+          "type": "dash",
+          "speed": 360
+        },
+        "hit": {
+          "shape": "contact",
+          "multiplier": 1.0,
+          "reach": 30,
+          "depth": 18
+        }
+      },
+      "recover": {
+        "duration": 0.2,
+        "then": "grounded"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "archer",
+  "name": "Archer",
+  "family": "human",
+  "bestiary_family": "Imperial infantry and knights",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry archer.",
+  "lore": "See design/bestiary/BESTIARY.md (archer).",
+  "stats": {
+    "hp": 100,
+    "attack": 17,
+    "armor": 4,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Military archer: a readable draw and a fast arrow (the first projectile Precognition lets Evan dodge, Ch11); vulnerable up close.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "bow_user",
+      "faction_imperial"
+    ]
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#646a52",
+    "accent": "#d8c8a0",
+    "w": 24,
+    "h": 66
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: bow draw, fire, recover"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

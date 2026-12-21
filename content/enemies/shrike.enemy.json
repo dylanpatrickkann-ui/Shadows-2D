@@ -1,0 +1,49 @@
+{
+  "id": "shrike",
+  "name": "Shrike",
+  "family": "construct",
+  "bestiary_family": "Haven military terror constructs",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry shrike.",
+  "lore": "See design/bestiary/BESTIARY.md (shrike).",
+  "stats": {
+    "hp": 80,
+    "attack": 14,
+    "armor": 4,
+    "pierce": 0,
+    "move_speed": 1.1
+  },
+  "flies": true,
+  "behaviour": {
+    "summary": "Light flying construct: hovers at range firing darts, then swoops; it is low and open for a moment after the swoop.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "swooper"
+    ]
+  },
+  "render": {
+    "kind": "bird",
+    "color": "#4a5058",
+    "accent": "#ff7040",
+    "w": 34,
+    "h": 30,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: flight, hover, swoop, fire, recovery, defeat"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+}

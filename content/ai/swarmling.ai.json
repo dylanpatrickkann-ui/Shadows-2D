@@ -1,0 +1,66 @@
+{
+  "id": "swarmling",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Small swarm unit (skitterer, corpse swarm): erratic darting, brief stillness, then a weak scratch; dangerous in numbers, fragile alone.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "engage": "dart",
+  "fallback": "dart",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 30,
+        "speed": 60
+      }
+    },
+    "dart": {
+      "move": {
+        "type": "strafe",
+        "range": 50,
+        "depth": 80,
+        "rate": 3.2,
+        "speed": 190,
+        "jitter": 30
+      },
+      "duration": [
+        0.4,
+        0.9
+      ]
+    },
+    "freeze": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": [
+        0.25,
+        0.5
+      ],
+      "then": "@attack",
+      "anim": "still"
+    }
+  },
+  "attacks": {
+    "scratch": {
+      "range": [
+        0,
+        40
+      ],
+      "weight": 1,
+      "cooldown": 0.9,
+      "tell": {
+        "duration": 0.35
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.35,
+          "reach": 34
+        }
+      },
+      "recover": {
+        "duration": 0.4
+      }
+    }
+  }
+}

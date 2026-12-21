@@ -1,0 +1,73 @@
+{
+  "id": "ambient_bird",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Perching bird (crow): perches, pecks, takes off and flies away when the hero comes close or attacks.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "start": "perch",
+  "engage": "fly_off",
+  "fallback": "fly_off",
+  "hover_y": 10,
+  "senses": {
+    "aggro_px": 0
+  },
+  "disposition": {
+    "default": "neutral",
+    "rules": {
+      "hurt": {
+        "order": 10,
+        "if": {
+          "provoked": true
+        },
+        "is": "afraid"
+      },
+      "approached": {
+        "order": 40,
+        "if": {
+          "player_within": 110
+        },
+        "is": "afraid"
+      }
+    },
+    "states": {
+      "neutral": "perch",
+      "afraid": "fly_off"
+    }
+  },
+  "states": {
+    "perch": {
+      "move": {
+        "type": "hold"
+      },
+      "anim": "perch",
+      "duration": [
+        2,
+        4
+      ],
+      "then": "peck",
+      "y": 10
+    },
+    "peck": {
+      "move": {
+        "type": "wander",
+        "range": 20,
+        "speed": 20
+      },
+      "anim": "peck",
+      "duration": [
+        1,
+        2
+      ],
+      "then": "perch",
+      "y": 10
+    },
+    "fly_off": {
+      "move": {
+        "type": "flee",
+        "speed": 260
+      },
+      "anim": "flight",
+      "y": 120
+    }
+  }
+}

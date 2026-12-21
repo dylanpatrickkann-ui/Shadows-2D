@@ -1,0 +1,49 @@
+{
+  "id": "tick",
+  "name": "Tick",
+  "family": "construct",
+  "bestiary_family": "Haven military terror constructs",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry tick.",
+  "lore": "See design/bestiary/BESTIARY.md (tick).",
+  "stats": {
+    "hp": 30,
+    "attack": 20,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": true,
+  "behaviour": {
+    "summary": "Flying suicide construct, an intelligent missile: flies straight at the hero, blinks a warning, then bursts. Shoot it down first.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "kamikaze_flyer"
+    ]
+  },
+  "render": {
+    "kind": "orb",
+    "color": "#3a3f48",
+    "accent": "#ff5030",
+    "w": 14,
+    "h": 30,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet: flight, turn, warning, burst, destroyed"
+    ]
+  },
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Flies; no crawling or latching Tick, no subtypes (BESTIARY §1)."
+}

@@ -1,0 +1,138 @@
+{
+  "id": "skirmisher",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Fast light melee (highwayman, blade fighter, ghoul-like movers): quick lunges, short combos, dodges back from swings and disengages; fragile when caught.",
+  "_notes": "Engine px and seconds. All numbers DRAFT placeholders (no enemy stat curve yet; design/rules/stats.md). Bestiary source: design/bestiary/BESTIARY.md and BEHAVIOR_REVIEW_2026-12-08.md.",
+  "engage": "circle",
+  "fallback": "circle",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "circle": {
+      "move": {
+        "type": "strafe",
+        "range": 100,
+        "depth": 50,
+        "speed": 130
+      },
+      "duration": [
+        0.6,
+        1.2
+      ]
+    },
+    "hop_back": {
+      "move": {
+        "type": "retreat",
+        "range": 150,
+        "speed": 240
+      },
+      "duration": 0.35,
+      "anim": "dodge"
+    }
+  },
+  "attacks": {
+    "lunge": {
+      "range": [
+        50,
+        170
+      ],
+      "weight": 3,
+      "cooldown": 1.4,
+      "tell": {
+        "duration": 0.4
+      },
+      "active": {
+        "duration": 0.24,
+        "move": {
+          "type": "dash",
+          "speed": 400
+        },
+        "hit": {
+          "shape": "contact",
+          "multiplier": 0.9,
+          "reach": 28
+        }
+      },
+      "recover": {
+        "duration": 0.55,
+        "then": "hop_back"
+      }
+    },
+    "slash": {
+      "range": [
+        0,
+        50
+      ],
+      "weight": 2,
+      "cooldown": 0.8,
+      "tell": {
+        "duration": 0.3
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.6,
+          "reach": 44
+        }
+      },
+      "recover": {
+        "duration": 0.35
+      },
+      "chain": {
+        "to": "slash_2",
+        "chance": 0.6,
+        "if": {
+          "player_within": 56
+        }
+      }
+    },
+    "slash_2": {
+      "weight": 0,
+      "tell": {
+        "duration": 0.18
+      },
+      "active": {
+        "duration": 0.1,
+        "hit": {
+          "multiplier": 0.6,
+          "reach": 44
+        }
+      },
+      "recover": {
+        "duration": 0.6,
+        "then": "hop_back"
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "player_attack",
+      "if": {
+        "all": [
+          {
+            "player_within": 70
+          },
+          {
+            "attacking": false
+          },
+          {
+            "not": {
+              "state": "staggered"
+            }
+          }
+        ]
+      },
+      "chance": 0.45,
+      "cooldown": 1.8,
+      "do": [
+        {
+          "goto": "hop_back"
+        }
+      ]
+    }
+  ]
+}
