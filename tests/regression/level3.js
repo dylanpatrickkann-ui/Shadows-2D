@@ -32,7 +32,8 @@
   start('arkham');
   ok('direct start: outskirts arrival with 20 Marks', rk === 'outskirts' && S.marks === 20, { rk, m: S.marks });
   ok('attack, powers and board disabled', ['attack', 'powers', 'board'].every(k => S.dis.has(k)), [...S.dis]);
-  ok('every room composes from a Haven recipe with a grade', Object.values(ROOMS).every(R => R.env && HENV.facades[R.env.facade] && R.env.grade),
+  const PAINTED = ['tim_apartment', 'flyer_lane'];   // approved painted plates (decision A5, 2026-12-21)
+  ok('every room composes from a Haven recipe with a grade, or is an approved painted plate', Object.values(ROOMS).every(R => PAINTED.includes(R.id) ? !!(R.painting && R.painting.image) : R.env && HENV.facades[R.env.facade] && R.env.grade),
     Object.values(ROOMS).map(R => [R.id, R.env && R.env.facade]));
   let drawErr = null;
   try { for (const k in ROOMS) { enter(k); camX = 0; draw(); } } catch (e) { drawErr = String(e); }

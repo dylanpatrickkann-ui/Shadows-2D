@@ -84,11 +84,12 @@
   useDoor('to_hall'); useDoor('to_alex_room');
   ok('back in Alex\'s room', rk === 'alex_bedroom', rk);
   ok('window exit starts', press('window_escape'), null); settle();
-  ok('window exit lands Alex on the fire escape landing (80 px up), control returned', rk === 'fire_escape' && Math.abs(p.y - 80) < 1 && !S.run && S.flags.l4_bedroom_escaped, { rk, y: p.y });
+  // the landing was raised from 80 to 146 px with the staged ladder descent (80b14ca, 2026-12-17)
+  ok('window exit lands Alex on the fire escape landing (146 px up), control returned', rk === 'fire_escape' && Math.abs(p.y - 146) < 1 && !S.run && S.flags.l4_bedroom_escaped, { rk, y: p.y });
 
   // 05 fire escape: landing, ladder, dumpster
   { for (const k of ['left', 'down', 'right']) { keys = { [k]: true }; for (let i = 0; i < 120; i++) step(DT); keys = {}; pressed.jump = 1; keys = { jump: true }; for (let i = 0; i < 40; i++) step(DT); keys = {}; tick(30); }
-    ok('Alex cannot fall or jump off the landing (rail colliders)', Math.abs(p.y - 80) < 1, { x: p.x, z: p.z, y: p.y }); }
+    ok('Alex cannot fall or jump off the landing (rail colliders)', Math.abs(p.y - 146) < 1, { x: p.x, z: p.z, y: p.y }); }
   ok('alley exit locked until the dumpster beat is done', exitLocked(room.exits[0]), null);
   { const D = room.props.find(q => q.id === 'story_dumpster'), f0 = HF(propSprite(D)), b0 = propBase(D);
     let impacts = 0, was = false, minY = 1e9, hidden = false;

@@ -468,7 +468,7 @@
    "id": "preexisting_test_failures",
    "phase": 3,
    "track": "pipeline",
-   "status": "partial",
+   "status": "tested",
    "what": "Pre-existing failures reconciled in Phase 6D: validator fixture and strict validation (6C); room renderer (shared-atlas casts mirrored; boulevard size from the approved crown reveal) and fog (res-aware sprite anchors; hero-mask sampling) fixed; tower lobby lighting asserted as approved. Remaining: two Level 3 probes (tim_apartment / flyer_lane painted plates, tim_apartment lighting) wait for author approval (decisions.md A5)",
    "where": [
     "tests/validator/test_v4_rules.py",
@@ -479,8 +479,7 @@
     "tests/regression/harness.py",
     "tests/render_room/test_render_room.py"
    ],
-   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting.",
-   "deferred_because": "Author approval record needed for the Level 3 painted plates and lighting (A5); the probes are kept failing until then."
+   "notes": "Phase 6C: tests/validator \"untouched content validates\" fixed (validator now knows atlas cast actors; prologue vials use the registered ichor ids, with a save migration). Remaining: the two Level 3 probes wait for author approval of the painted tim_apartment / flyer_lane plates and tim_apartment lighting. Closed 2026-12-21: plates and lighting approved (A5)."
   },
   {
    "id": "studio_art_review_panel",
@@ -1134,11 +1133,8 @@
    "id": "level3_painted_rooms_approval",
    "phase": "6D",
    "track": "pipeline",
-   "status": "blocked",
-   "what": "Level 3 probes: tim_apartment / flyer_lane painted plates without a Haven recipe, tim_apartment lighting; tests kept failing until approval is recorded",
-   "blocked_by": [
-    "author approval record for the painted plates and lighting"
-   ],
+   "status": "tested",
+   "what": "Level 3 probes: painted tim_apartment / flyer_lane plates and tim_apartment lighting approved by the author 2026-12-21 (decision A5); probes now require them",
    "where": [
     "tests/regression/level3.js",
     "tests/regression/lighting.js"

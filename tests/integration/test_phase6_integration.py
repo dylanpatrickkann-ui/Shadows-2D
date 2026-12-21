@@ -250,8 +250,11 @@ def campaign_e():
     later = {u["indicator"] for u in units if str(u.get("act")) in ("2", "3", "4", "5")}
     check("E. planned Act II-V units stay planning records (not playable)", later <= {"planned", "briefed", "blocked", "deferred"}, sorted(later))
     open_ids = {d["id"] for d in m["decisions"] if d.get("status") == "open"}
-    check("E. unresolved author decisions stay open blockers", {"hub_interleaving", "first_hub_mandatory_quests", "blindfold_trial", "rose_lockpick_book_one"} <= open_ids, sorted(open_ids))
-    blocked = [u["unit_id"] for u in units if "first_hub_mandatory_quests" in (u.get("decisions") or [])]
+    check("E. unresolved author decisions stay open blockers", {"hub_interleaving", "rose_lockpick_book_one"} <= open_ids, sorted(open_ids))
+    closed = [d for d in m["decisions"] if d.get("status") == "decided"]   # blindfold trial and first-hub quests: decided by the author 2026-12-09
+    check("E. a decided question records its answer and source, and blocks nothing", closed and all(d.get("decision") and d.get("source") for d in closed)
+          and not any(d["id"] in (u.get("decisions") or []) for d in closed for u in units), [d["id"] for d in closed])
+    blocked = [u["unit_id"] for u in units if "hub_interleaving" in (u.get("decisions") or [])]
     check("E. the decisions are attached to the units they affect", any(b.startswith("E1.") for b in blocked) and any(b.startswith("S1.") for b in blocked), blocked[:8])
     check("E. the real campaign has no continuity or model errors", not [f for f in CF.check_model(m, ctx) if f["severity"] == "error"])
     order = m["campaigns"]["book_one"]["levels"]

@@ -167,7 +167,7 @@ plaza = {"id": "medical_plaza", "name": "New Innsmouth Medical School plaza", "s
      light("school_windows", 150, -20, 70, 150, "#ffd898", .35, notes="lit windows on the classical school, far side of the plaza"),
      light("kiosk_glow", 396, 4, 40, 40, "#8fe0ff", .3)],
    "notes": "Night campus: cool ambient over neutral daytime architecture, warm window/entrance pools, lamp posts. Murals take ambient + local light only (nonemissive)."},
- "spawns": {"from_station": at(24, 34), "from_lobby": at(560, 30)},
+ "spawns": {"from_station": at(52.8, 34), "from_lobby": at(560, 30)},
  "background": [
    {"exterior": "night", "pos": {"x": 0, "y": WY(0)}, "size": {"w": J(W), "h": J(WALL)}, "sprite": "px_city_distant", "sprite_drop": J(-60)},
    bg("ci_facade_arch", 40, 6), bg("ci_facade_windows", 104, 6), bg("ci_entrance_door", 169, 6), bg("ci_facade_banner", 225, 6), bg("ci_facade_tall", 274, 6),
