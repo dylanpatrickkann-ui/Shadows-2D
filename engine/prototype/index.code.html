@@ -3496,10 +3496,11 @@ const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_
 for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
 // Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, approved 2026-12-20 (the ship hull is a placeholder), level test_fangs_point only.
-const HFPB={};const HBRH={};
+const HFPB={};const HBRH={};const HBRG={};
 // 2026-12-20 the Blue Rose (art/requests/blue_rose_hd.board_atlas.json): im 63, approved; modular hull, deckhouse, rails, gate, drive states
-for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp'],['blue_rose_hd','@asset:art/atlases/prototype/blue_rose_hd_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HFPB,HBRH])Object.assign(HENV.frames,J.frames||{});
+// 2026-12-20 the Blue Rose gangplank (art/requests/blue_rose_gangplank_hd.board_atlas.json): im 64, approved; plank + far rail, gate-end plate, near rail
+for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp'],['blue_rose_hd','@asset:art/atlases/prototype/blue_rose_hd_atlas.webp'],['blue_rose_gangplank_hd','@asset:art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HFPB,HBRH,HBRG])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);

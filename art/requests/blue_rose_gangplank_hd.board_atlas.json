@@ -1,0 +1,88 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "blue_rose_gangplank_hd",
+ "density": 4,
+ "library": "art/sheets/blue_rose_gangplank_hd",
+ "_notes": "The Blue Rose side-boarding gangplank, approved 2026-12-20 (art/source/blue_rose_gangplank_2026_12_20, supplement to fangs_point_hd_2026_12_20). Runtime layers only: the lower-left deck + far rail and the lower-right near rail; the assembled preview at the top of the sheet is the registration reference and is never cut or loaded. Rects are [x, y, w, h] (the handoff's FRAME_CROPS are half-open x0,y0,x1,y1: deck_far_rail 26,647,797,1002; near_rail 798,678,1497,998). Scale 0.235 logical px per source px: near-rail posts about 21 logical px (1.8 ft) against Evan's 68, run 142 px from dock-end hinge to gate-end hinge. Every piece's pivot is the gate-end hinge on the deck centreline (deck-crop source point 705, 94.4), so all three pieces placed at one prop position register to each other. Near rail: scale 0.888 of the deck's and vertical shear -0.0126 so its post feet sit on the deck's front trim (deck-crop line y = 268 - 0.32 (x - 250)); first post foot at deck-crop (127, 307), last at (709, 121), between the two hinges.",
+ "sources": {
+  "gangplank": {
+   "path": "art/source/blue_rose_gangplank_2026_12_20/blue_rose_side_gangplank_hd.png",
+   "sha256": "f2173edb6e4bfbb21a767bf2e57dffe4d0a4cea4e950186799c2a3e09740a7b2",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  }
+ },
+ "kits": [
+  {
+   "id": "blue_rose_gangplank_hd",
+   "atlas": "art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp",
+   "json": "art/atlases/prototype/blue_rose_gangplank_hd.json",
+   "im": 64,
+   "density": 4,
+   "native_max": 8,
+   "notes": "Blue Rose gangplank (approved 2026-12-20). Pivot = gate-end hinge on the deck centreline for every piece. Depth layering in the room: plank (deck + far rail) behind the actors on it and in front of the ship's near rail; the gate-end plate behind deck actors; the near rail in front of everyone on the plank.",
+   "pieces": [
+    {
+     "id": "brg_plank",
+     "source": "gangplank",
+     "rect": [
+      26,
+      647,
+      735,
+      355
+     ],
+     "scale": 0.25,
+     "keep": "canvas",
+     "pivot": [
+      176.25,
+      24.262
+     ],
+     "role": "vehicle",
+     "notes": "walkable deck, far rail, both hinges and the dock-end plate; behind the actors on it (deck-crop x 0-735)",
+     "shear": -0.08824
+    },
+    {
+     "id": "brg_gate_plate",
+     "source": "gangplank",
+     "rect": [
+      761,
+      647,
+      36,
+      355
+     ],
+     "scale": 0.25,
+     "keep": "canvas",
+     "pivot": [
+      -7.5,
+      25.056
+     ],
+     "role": "vehicle",
+     "notes": "gate-end plate lying on the ship's deck (deck-crop x 735-771): behind deck actors, so it never covers feet inside the gate",
+     "shear": -0.08824
+    },
+    {
+     "id": "brg_rail_near",
+     "source": "gangplank",
+     "rect": [
+      798,
+      678,
+      699,
+      320
+     ],
+     "scale": 0.222,
+     "shear": -0.10084,
+     "keep": "canvas",
+     "pivot": [
+      148.83,
+      18.353
+     ],
+     "role": "vehicle",
+     "notes": "independent near rail, foreground: 0.888 of the deck's scale, sheared -0.0126 so the six post feet follow the front trim; in front of the actors on the plank"
+    }
+   ]
+  }
+ ]
+}

@@ -80,6 +80,45 @@
       ok('every hostage and boarding pose frame resolves', !miss.length, miss);
       const R = LFPT.rooms.find(r => r.id === 'fp_lower_dock'), npc = id => R.npcs.find(n => n.id === id);
       ok('aboard: Emera held 11 px ahead of Sophetia, all three standing on the deck', npc('fp_emera_aboard').pos.x - npc('fp_sophetia_aboard').pos.x === 11 && ['fp_sophetia_aboard', 'fp_emera_aboard', 'fp_evan_aboard'].every(i => npc(i).elevation === 36));}
+    // ----- the approved gangplank (2026-12-20 supplement): layers, registration, mooring, foot path, skip and abort
+    J.end = chain;
+    {beginFP('wrench'); run(.3); const R = LFPT.rooms.find(r => r.id === 'fp_lower_dock'), G = ['brg_plank', 'brg_gate_plate', 'brg_rail_near'].map(prop), B = ['br_hull', 'br_rail_near_bow', 'br_rail_near_stern', 'br_gate'].map(prop);
+      const key = q => q.zf / K + (q.sortOff || 0) / K + 190;   // depth key in room px (what the depth sort compares, actors use their depth)
+      const fr = q => HF(propSprite(q)), XT = G[0].cx / K, DT = 184.8, XH = 457.23, XP = 441.04;
+      const surf = x => x <= XP ? 0 : x <= XH ? 1.5 * (x - XP) / (XH - XP) : 1.5 + 34.5 * (Math.min(x, XT) - XH) / (XT - XH);
+      ok('the staged boarding stairs are gone: no stairs or second bridge in the room', !R.props.some(q => /stairs|bridge|gangway/.test(q.id + ' ' + (q.sprite || ''))) && R.props.filter(q => /^brg_/.test(q.id)).length === 3, R.props.map(q => q.id));
+      ok('gangplank: three approved layers on one origin, registered by their frame pivots, from their own atlas', G.every(q => q && q.cx === G[0].cx && q.zf === G[0].zf && q.elev === G[0].elev && Array.isArray(fr(q)?.pivot) && fr(q).im === 64));
+      ok('gangplank is a dock prop, not parented to the ship (own position)', G[0].cx !== B[0].cx && !G.some(q => q.top));
+      const gapL = (B[1].cx - fr(B[1]).pivot[0] + fr(B[1]).w) / K, gapR = (B[2].cx - fr(B[2]).pivot[0]) / K;
+      ok('its gate end lands in the side gate: hinge inside the near-rail opening (3.2 ft)', XT > gapL + 4 && XT < gapR - 4 && Math.abs((gapR - gapL) * K / 11.67 - 3.2) < .2, {XT, gapL, gapR});
+      const hullBottom = Math.max(...room.props.filter(q => /^br_(hull|drive_p)/.test(q.id)).map(q => { const f = fr(q); return sy(q.zf, 0) - (Array.isArray(f.pivot) ? f.pivot[1] - f.h : 0) - q.elev; }));
+      ok('the Blue Rose is moored beyond the dock edge: hull and port drives clear the dock\'s far edge, origin past the hangar column', hullBottom < sy(jz(190), 0) && B[0].cx / K >= 430, {hullBottom, edge: sy(jz(190), 0), x: B[0].cx / K});
+      ok('the Blue Rose keeps 36 ft (420 engine px) and its six drives', Math.abs(fr(B[0]).w - 425.87) < .01 && room.props.filter(q => /^br_drive_/.test(q.id)).length === 6);
+      const dockEnd = (G[0].cx - fr(G[0]).pivot[0]) / K;
+      ok('dock end on the dock at its edge (plate tip within 4 px of the modelled tip, depth 190-200)', Math.abs(dockEnd - XP) < 4 && XP > 0, {dockEnd, XP});
+      const kNear = Math.max(...B.slice(1).map(key)), kDrive = Math.max(...room.props.filter(q => /^br_drive_p/.test(q.id)).map(key));
+      ok('depth order: ship near rail, gate and drives < plank < everyone on it (from 184.8) < plank near rail < actors on the dock (212)', kNear < key(G[0]) && kDrive < key(G[0]) && key(G[0]) < DT && key(G[2]) > 205 - .01 && key(G[2]) < 212 && key(G[1]) > key(B[0]) && key(G[1]) < 179.8, {kNear, kDrive, plank: key(G[0]), plate: key(G[1]), near: key(G[2])});
+      const propVisible = q => !q.cond || cond(q.cond); S.flags.test_fp_plank_withdrawn = 1; ok('withdrawing the plank (flag test_fp_plank_withdrawn) hides all three layers and nothing else', G.every(q => !propVisible(q)) && B.every(q => propVisible(q))); delete S.flags.test_fp_plank_withdrawn;
+      // play the beat: wrench (skipped) -> hostage; sample every frame
+      fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4);
+      const st = {foot: 0, footAt: null, grip: 0, gripAt: null, order: 0, onPlank: {emera: 0, sophetia: 0, evan: 0}, rail: 0, ends: null};
+      const A = k => { const o = cineObj(cineActor(k)); return {x: o.x / K, d: o.z / K + 190, h: (o.y || 0) / K, key: o.z / K + 190 + (o.sortOff || 0) / K}; };
+      let n = 0; while (S.cine?.id === 'cine_fp_hostage' && n++ < 60 * 20) { step(dt); if (S.cine?.id !== 'cine_fp_hostage') break;
+        const a = {emera: A('emera'), sophetia: A('sophetia'), evan: A('evan')};
+        for (const k in a) { const q = a[k]; if (q.x > XP + .5 && q.x < XT - .5 && q.d > 183) { st.onPlank[k]++; const e = Math.abs(q.h - surf(q.x)); if (e > st.foot) { st.foot = e; st.footAt = [k, q]; } } }
+        const e = a.emera, so = a.sophetia;
+        if (so.x > XP - 11 && e.d > 183 && cineActor('emera').pose?.startsWith('emera_escort')) { const g = Math.max(Math.abs(e.x - so.x - 11), Math.abs((so.d - so.h) - (e.d - e.h) - .5)); if (g > st.grip) { st.grip = g; st.gripAt = [e, so]; } if (so.key <= e.d) st.order++; }
+        if (e.d < 183 && e.h > 30 && key(G[2]) < e.d) st.rail++; }
+      ok('everyone climbs on the plank (feet on its surface within 0.6 px, never sliding at the wrong height)', st.foot < .6 && Object.values(st.onPlank).every(v => v > 10), st);
+      ok('the hostage grip holds on the slope: Emera 11 px ahead, the flat-dock screen offset, within 1 px', st.grip < 1, st);
+      ok('Sophetia stays in front of Emera all the way up (her hands over the wrist and ear)', !st.order, st.order);
+      ok('lineup on deck inside the gate: Emera 11 px ahead of Sophetia, everyone at deck height behind the ship\'s near rail', S.flags.test_fp_boarded && npcsHere().some(q => q.id === 'fp_emera_aboard') && !CDIAG.length, {flags: Object.keys(S.flags), diag: CDIAG.slice(0, 3)});
+      const g0 = G.map(q => [q.cx, q.zf, q.elev]), b0 = room.props.filter(q => /^br_/.test(q.id)).map(q => [q.id, q.cx, q.zf, q.elev, q.animName || null]);
+      for (const at of [1, 4.2, 5.6, 6.4, 7.0, 7.6]) { fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); run(at); const was = S.cine?.id; if (S.cine) S.cine.skipReq = 1; const took = toEnd();
+        const aboard = ['fp_sophetia_aboard', 'fp_emera_aboard', 'fp_evan_aboard'].every(i => npcsHere().some(q => q.id === i) || rk !== 'fp_lower_dock');
+        ok('hostage beat: skip at ' + at + ' s ends boarded at once, gangplank and ship untouched', was === 'cine_fp_hostage' && took < .3 && S.flags.test_fp_boarded && aboard && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1] && q.elev === g0[i][2]) && !CDIAG.length, {at, was, took, aboard, diag: CDIAG.slice(0, 2)}); }
+      fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); run(6.4); endCine('abort');
+      ok('hostage beat: abort mid-crossing applies no outcome and puts actors, gangplank and ship back', !S.flags.test_fp_boarded && vis() === 'fp_evan_after,fp_sophetia_after' && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1]) && room.props.filter(q => /^br_/.test(q.id)).every((q, i) => q.cx === b0[i][1] && q.zf === b0[i][2] && (q.animName || null) === b0[i][4]), {vis: vis(), gate: prop('br_gate').animName});}
     beginFP('guardian'); run(.4); keys = {tab: true}; switchChar(); keys = {}; ok('a story lead cannot be switched away', HERO === 'evan' && S.party.length === 1);
     {const W = FP_WORLD, near = (a, b, d) => Math.abs(a - b) <= d;
       ok('spatial frame: window over window, door behind door, landing under the collapse', near(W.fp_observation + 261, W.fp_lower_dock + 243, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock + 58, 6)

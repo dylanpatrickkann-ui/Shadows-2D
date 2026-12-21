@@ -7,7 +7,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Canon, Chapter Five p.33: Emera runs to Evan; Sophetia pins Emera's arm behind her back and holds the hot ring by her ear; Evan freezes on one knee, palms up, gives in and runs aboard with his hands up; Sophetia walks Emera aboard. Approved 2026-12-20 frames (fp_hostage_pairs). Sync points: grab (Sophetia's hand closes), give_in (Evan rises), aboard (Evan stands on deck). The ring's heat is a light, not painted. Pair spacing measured from the frames: Emera 11 room px right of Sophetia, Sophetia 0.5 px nearer the camera so her hands cover Emera's wrist and ear. Up the staged stairs (depth 199, height 31) and onto the deck (depth 193.5, height 36). Xeras's arrival and Alex at the window belong to cine_fp_window. No lines are written here: the dialogue is the author's.",
+ "notes": "Canon, Chapter Five p.33: Emera runs to Evan; Sophetia pins Emera's arm behind her back and holds the hot ring by her ear; Evan freezes on one knee, palms up, gives in and runs aboard with his hands up; Sophetia walks Emera aboard. Approved 2026-12-20 frames (fp_hostage_pairs). Sync points: grab (Sophetia's hand closes), give_in (Evan rises), aboard (Evan stands on deck). The ring's heat is a light, not painted. Pair spacing measured from the frames: Emera 11 room px right of Sophetia, Sophetia 0.5 px nearer the camera so her hands cover Emera's wrist and ear. Up the approved gangplank (2026-12-20) from the dock edge to the side gate, then onto the deck (depth 179.8-180.3, height 36). Foot path on the plank's centre line (plate tip x 441.0 on the dock, dock-end hinge x 457.2 h 1.5, gate-end hinge x 560.4 depth 184.8 h 36); each move ends exactly on a surface break, so nobody rises before the plank or floats over the plate. Sophetia walks 11 px behind Emera with her feet on the plank and the flat-dock screen offset (0.5 px below Emera), up to 3.2 px of depth toward the far rail; her NPC sorts +3.5 so her hands stay over Emera's wrist and ear. Times and sync points are unchanged; the longer route (the ship is moored beyond the hangar edge) is covered at one speed per window in linear legs that end on the surface breaks, with brisker cycles (escort 8 fps, Evan's sprint 11 fps) so the strides match the old ones. The 'aboard' barrier still closes the 1.3 s walk (give_in +2.0 .. +3.3). Xeras's arrival and Alex at the window belong to cine_fp_window. No lines are written here: the dialogue is the author's.",
  "actors": {
   "emera": {
    "ref": "hero"
@@ -136,6 +136,37 @@
     "evan_fph__boarded_surrender"
    ],
    "shadow": true
+  },
+  "emera_escorted_brisk": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__escorted0",
+    "emera_fph__escorted1",
+    "emera_fph__escorted2",
+    "emera_fph__escorted3"
+   ],
+   "fps": 8,
+   "shadow": true
+  },
+  "soph_escort_brisk": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__escort0",
+    "sophetia_fph__escort1",
+    "sophetia_fph__escort2",
+    "sophetia_fph__escort3"
+   ],
+   "fps": 8,
+   "shadow": true
+  },
+  "evan_sprint": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__run_start",
+    "evan_fph__run_stride"
+   ],
+   "fps": 11,
+   "shadow": true
   }
  },
  "timeline": {
@@ -240,7 +271,7 @@
       "dur": 0.8,
       "step": {
        "shot": {
-        "x": 432,
+        "x": 456,
         "y": 212,
         "h": 34,
         "zoom": 2.0,
@@ -314,33 +345,55 @@
        "after": "give_in",
        "offset": 2.0
       },
-      "dur": 1.3,
+      "dur": 1.08,
       "step": {
        "move": {
         "actor": "emera",
-        "x": 395,
-        "y": 213,
-        "t": 1.3,
-        "pose": "emera_escorted",
-        "face": "right"
+        "x": 441.04,
+        "y": 197.51,
+        "h": 0.0,
+        "t": 1.08,
+        "pose": "emera_escorted_brisk",
+        "face": "right",
+        "ease": "linear"
        }
       }
      },
      {
-      "id": "emera_stairs",
+      "id": "emera_plate",
+      "at": {
+       "after": "give_in",
+       "offset": 3.08
+      },
+      "dur": 0.22,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 457.23,
+        "y": 192.4,
+        "h": 1.5,
+        "t": 0.22,
+        "pose": "emera_escorted_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "emera_gate",
       "at": {
        "after": "aboard",
        "offset": 0.05
       },
-      "dur": 0.9,
+      "dur": 0.95,
       "step": {
        "move": {
         "actor": "emera",
-        "x": 455,
-        "y": 199,
-        "h": 31,
-        "t": 0.9,
-        "pose": "emera_escorted"
+        "x": 553.35,
+        "y": 185.32,
+        "h": 33.66,
+        "t": 0.95,
+        "pose": "emera_escorted_brisk",
+        "ease": "linear"
        }
       }
      },
@@ -354,8 +407,8 @@
       "step": {
        "move": {
         "actor": "emera",
-        "x": 482,
-        "y": 193.5,
+        "x": 564,
+        "y": 179.8,
         "h": 36,
         "t": 0.45,
         "pose": "emera_escorted"
@@ -417,33 +470,74 @@
        "after": "give_in",
        "offset": 2.0
       },
-      "dur": 1.3,
+      "dur": 1.08,
       "step": {
        "move": {
         "actor": "sophetia",
-        "x": 384,
-        "y": 213.5,
-        "t": 1.3,
-        "pose": "soph_escort",
-        "face": "right"
+        "x": 430.04,
+        "y": 198.01,
+        "h": 0.0,
+        "t": 1.08,
+        "pose": "soph_escort_brisk",
+        "face": "right",
+        "ease": "linear"
        }
       }
      },
      {
-      "id": "soph_stairs",
+      "id": "soph_dock",
+      "at": {
+       "after": "give_in",
+       "offset": 3.08
+      },
+      "dur": 0.22,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 446.23,
+        "y": 191.88,
+        "h": 0.48,
+        "t": 0.22,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_plate",
       "at": {
        "after": "aboard",
        "offset": 0.05
       },
-      "dur": 0.9,
+      "dur": 0.11,
       "step": {
        "move": {
         "actor": "sophetia",
-        "x": 444,
-        "y": 199.5,
-        "h": 31,
-        "t": 0.9,
-        "pose": "soph_escort"
+        "x": 457.23,
+        "y": 188.41,
+        "h": 1.5,
+        "t": 0.11,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "soph_gate",
+      "at": {
+       "after": "aboard",
+       "offset": 0.16
+      },
+      "dur": 0.84,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 542.35,
+        "y": 182.14,
+        "h": 29.98,
+        "t": 0.84,
+        "pose": "soph_escort_brisk",
+        "ease": "linear"
        }
       }
      },
@@ -457,8 +551,8 @@
       "step": {
        "move": {
         "actor": "sophetia",
-        "x": 471,
-        "y": 194,
+        "x": 553,
+        "y": 180.3,
         "h": 36,
         "t": 0.45,
         "pose": "soph_escort"
@@ -539,14 +633,35 @@
        "after": "give_in",
        "offset": 1.0
       },
-      "dur": 0.5,
+      "dur": 0.34,
       "step": {
        "move": {
         "actor": "evan",
-        "x": 398,
-        "y": 208,
-        "t": 0.5,
-        "pose": "evan_run"
+        "x": 441.04,
+        "y": 197.51,
+        "h": 0.0,
+        "t": 0.34,
+        "pose": "evan_sprint",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "evan_plate",
+      "at": {
+       "after": "give_in",
+       "offset": 1.34
+      },
+      "dur": 0.1,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 457.23,
+        "y": 192.4,
+        "h": 1.5,
+        "t": 0.1,
+        "pose": "evan_sprint",
+        "ease": "linear"
        }
       }
      },
@@ -554,17 +669,18 @@
       "id": "evan_climb",
       "at": {
        "after": "give_in",
-       "offset": 1.5
+       "offset": 1.44
       },
-      "dur": 0.55,
+      "dur": 0.61,
       "step": {
        "move": {
         "actor": "evan",
-        "x": 458,
-        "y": 199,
-        "h": 31,
-        "t": 0.55,
-        "pose": "evan_run"
+        "x": 560.35,
+        "y": 184.8,
+        "h": 36,
+        "t": 0.61,
+        "pose": "evan_sprint",
+        "ease": "linear"
        }
       }
      },
@@ -578,12 +694,12 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 500,
-        "y": 193.5,
+        "x": 570.35,
+        "y": 180.0,
         "h": 36,
         "t": 0.35,
-        "arc": 3,
-        "pose": "evan_deck_step"
+        "pose": "evan_deck_step",
+        "arc": 3
        }
       }
      },
@@ -597,7 +713,7 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 512,
+        "x": 582,
         "t": 0.3,
         "pose": "evan_turn"
        }
@@ -613,7 +729,7 @@
       "step": {
        "move": {
         "actor": "evan",
-        "x": 512,
+        "x": 582,
         "t": 0.05,
         "pose": "evan_aboard",
         "face": "left"
