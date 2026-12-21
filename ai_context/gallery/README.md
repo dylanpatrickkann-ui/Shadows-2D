@@ -2,6 +2,8 @@
 
 Every level, room, cinematic and encounter at gameplay scale, newest changes first. Generated; do not edit.
 
+> ⚠ 0 picture(s) could not be refreshed and show the last good version; 2 item(s) have no picture yet. [Run log](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml)
+
 **Jump to:** [recent changes](#recent-changes) · [levels](#levels) · [test levels](#test-levels)
 
 ## Recent changes
@@ -84,13 +86,13 @@ Room · 17 Dec 2026
 
 ## Test levels
 
+- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters · ⚠
 - **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 21 Dec 2026<br>5 rooms, 6 cinematics, 1 encounter
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms
 - **[Test: Imperial kit](levels/test_imperial.md)** · 12 Dec 2026<br>6 rooms
 - **[Test: Wilderness kit](levels/test_wilderness.md)** · 12 Dec 2026<br>2 rooms
 - **[Test: Skyrail day / night](levels/test_skyrail.md)** · 5 Dec 2026<br>2 rooms
-- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 2 Dec 2026<br>2 rooms, 2 encounters
 - **[Test: innate utilities](levels/test_utilities.md)** · 30 Nov 2026<br>1 room, 1 encounter
 - **[Test: Level 5 scenery and perception](levels/test_level5_systems.md)** · 29 Nov 2026<br>2 rooms
 - **[Test: camera and bedroom scale](levels/test_camera_bedroom.md)** · 29 Nov 2026<br>3 rooms

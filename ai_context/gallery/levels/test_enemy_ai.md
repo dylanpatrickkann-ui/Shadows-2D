@@ -8,7 +8,7 @@
 
 ## Test yard (squad)
 
-Room `ai_yard` · changed 2 Dec 2026
+Room `ai_yard` · changed 21 Dec 2026
 
 On arrival
 
@@ -29,6 +29,48 @@ Encounter `ai_squad` · changed 2 Dec 2026
 Encounter
 
 ![ai_squad (construct_drone_swarm, construct_gunner, street_thug), Encounter](../thumbs/test_enemy_ai/encounter--ai_squad.webp)
+
+<a id="test-enemy-ai-ai-pen"></a>
+
+## Bestiary pen
+
+Room `ai_pen` · changed 21 Dec 2026
+
+On arrival
+
+![Bestiary pen, On arrival](../thumbs/test_enemy_ai/ai_pen.webp)
+
+<details><summary>Whole room</summary>
+
+![Bestiary pen, whole room](../../previews/rooms/test_enemy_ai__ai_pen.webp)
+
+</details>
+
+<a id="test-enemy-ai-ai-pen-encounter-pen-beyond"></a>
+
+### pen_beyond (beyond_crawler, beyond_lost, beyond_watcher, whisperer)
+
+Encounter `pen_beyond` · changed 21 Dec 2026
+
+_No picture yet: rendering failed (see the run log)._
+
+<a id="test-enemy-ai-ai-pen-encounter-pen-guard"></a>
+
+### pen_guard (archer, sentinel, spearman, swordsman)
+
+Encounter `pen_guard` · changed 21 Dec 2026
+
+Encounter
+
+![pen_guard (archer, sentinel, spearman, swordsman), Encounter](../thumbs/test_enemy_ai/encounter--pen_guard.webp)
+
+<a id="test-enemy-ai-ai-pen-encounter-pen-wildlife"></a>
+
+### pen_wildlife (chicken, crow, deer, dog, fox, rabbit, sheep, wolf)
+
+Encounter `pen_wildlife` · changed 21 Dec 2026
+
+_No picture yet: rendering failed (see the run log)._
 
 <a id="test-enemy-ai-ai-foundry"></a>
 
