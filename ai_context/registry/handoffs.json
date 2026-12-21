@@ -62,12 +62,6 @@
   {"id": "sanity_environment_effects", "phase": 3, "status": "partial", "what": "Cinematic controls for perception cues, intrusions (eyes, silhouettes, whispers), fog, ambient, lights, fades and sanity branches (phase 5). A sanity environment editor is still planned."},
   {"id": "development_dashboard", "phase": 3, "status": "partial", "what": "Data layer done: build/reports/dev_report.json (shadows review / status). The Studio panel that displays it is still planned."},
   {"id": "art_ingestion_review", "phase": 3, "status": "partial", "what": "Art packages are staged, QC-reviewed and approved from the CLI (tools/art_ingest.py, tools/art_qc.py); a Studio review panel over build/art_staging is still planned."},
-  {
-   "id": "preexisting_test_failures",
-   "phase": 3,
-   "status": "partial",
-   "what": "Pre-existing failures reconciled in Phase 6D: validator fixture and strict validation (6C); room renderer (shared-atlas casts mirrored; boulevard size from the approved crown reveal) and fog (res-aware sprite anchors; hero-mask sampling) fixed; tower lobby lighting asserted as approved. Remaining: two Level 3 probes (tim_apartment / flyer_lane painted plates, tim_apartment lighting) wait for author approval (decisions.md A5)"
-  },
   {"id": "studio_art_review_panel", "phase": 3, "status": "planned", "what": "Studio tab over build/art_staging: overlays, QC findings, approve button (calls art_ingest.approve)"},
   {"id": "animation_controller", "phase": 4, "status": "partial", "what": "Priority state machine with one-shot completion, owner-released holds, watchdog and interruption on room change/reload, used for semantic, paired and cinematic actions"},
   {"id": "attachments", "phase": 4, "status": "partial", "what": "Attachment system (anchors per frame/animation/costume, hide/override, mirroring, front/behind) with 6 attachments"},
@@ -81,7 +75,6 @@
   {"id": "discovery_tracking", "phase": 6, "status": "partial", "what": "Exploration points derived per room (mandatory/optional/reward, requirements) and drawn as an overlay"},
   {"id": "first_hub_register_roles", "phase": "6D", "status": "blocked", "what": "Act II hub interleaving, first-hub mandatory quests, blindfold trial: register keeps tbd roles; proposal H1-H3 in PR #16 commit 041380d"},
   {"id": "level6_lockpick_route", "phase": "6D", "status": "blocked", "what": "Level 6 staff_corridor / records_corridor lockpick exits on a Book One route (Book Two utility) vs the author-confirmed Level 6 lockpick tutorial"},
-  {"id": "level3_painted_rooms_approval", "phase": "6D", "status": "blocked", "what": "Level 3 probes: tim_apartment / flyer_lane painted plates without a Haven recipe, tim_apartment lighting; tests kept failing until approval is recorded"},
   {"id": "telepathy_story_gates", "phase": "6D", "status": "planned", "what": "Per-character telepathy grants (Alex at Fang's Point, Evan on Tulio's ship; GDD §6 G1): engine still gates telepathy on Awakening for both; not reachable in shipped levels yet"},
   {"id": "art_barrier_hides_hospital_walls", "phase": "6D", "status": "planned", "what": "drawBlock returns drawArtBarrier for every collider with an `art` name before its hospital_wall branch, so walls in staff_corridor, records_corridor and hospital_cross_corridor (and art-named colliders in level 4) are drawn as grey hatched wedges. Found by the gallery."}
  ]

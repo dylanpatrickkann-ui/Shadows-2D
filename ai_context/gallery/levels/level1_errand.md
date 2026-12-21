@@ -2,7 +2,7 @@
 
 `level1_errand` · [← all levels](../README.md) · [scene notes](../../scenes/level1_errand.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50919133159/artifacts/17489886079)** (12.9 MB, until 20 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17491664594)** (12.9 MB, until 20 Jan 2027)
 
 <a id="level1-errand-diner"></a>
 

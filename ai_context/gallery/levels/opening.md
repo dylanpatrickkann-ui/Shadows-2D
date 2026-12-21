@@ -2,7 +2,7 @@
 
 `opening` · [← all levels](../README.md) · [scene notes](../../scenes/opening.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50648485567/artifacts/17374957366)** (13.2 MB, until 19 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17493063175)** (13.2 MB, until 20 Jan 2027)
 
 <a id="opening-op-elysium"></a>
 

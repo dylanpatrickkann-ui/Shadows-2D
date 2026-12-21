@@ -2,11 +2,14 @@
 
 Every level, room, cinematic and encounter at gameplay scale, newest changes first. Generated; do not edit.
 
-> ⚠ 0 picture(s) could not be refreshed and show the last good version; 2 item(s) have no picture yet. [Run log](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml)
-
 **Jump to:** [recent changes](#recent-changes) · [levels](#levels) · [test levels](#test-levels)
 
 ## Recent changes
+
+**[Level 6: Infiltration](levels/level6_infiltration.md#level6-infiltration-medical-plaza) · New Innsmouth Medical School plaza**  
+Room · 21 Dec 2026
+
+[![New Innsmouth Medical School plaza](thumbs/level6_infiltration/medical_plaza.webp)](levels/level6_infiltration.md#level6-infiltration-medical-plaza)
 
 **[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene) · cine hm intervene**  
 Cinematic · 21 Dec 2026
@@ -63,13 +66,9 @@ Cinematic · 19 Dec 2026
 
 [![cine op elysium](thumbs/opening/cinematic--cine_op_elysium--1.webp)](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium)
 
-**[Opening](levels/opening.md#opening-op-fall-cinematic-cine-op-fall) · cine op fall**  
-Cinematic · 19 Dec 2026
-
-[![cine op fall](thumbs/opening/cinematic--cine_op_fall--1.webp)](levels/opening.md#opening-op-fall-cinematic-cine-op-fall)
-
 ## Levels
 
+- **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms
 - **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 21 Dec 2026<br>1 room
@@ -80,14 +79,13 @@ Cinematic · 19 Dec 2026
 - **[Prologue: The Party](levels/prologue_party.md)** · 16 Dec 2026<br>4 rooms, 1 cinematic
 - **[Level 2: Breakfast with Dad](levels/level2_breakfast.md)** · 16 Dec 2026<br>1 room, 1 cinematic
 - **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
-- **[Level 6: Infiltration](levels/level6_infiltration.md)** · 5 Dec 2026<br>10 rooms
 - **[Level 3: Arkham Park](levels/level3_arkham_park.md)** · 5 Dec 2026<br>5 rooms
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 1 Dec 2026<br>1 room
 - **[Interlude: The Blue Rose](levels/interlude_01_blue_rose.md)** · 29 Nov 2026<br>2 rooms
 
 ## Test levels
 
-- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters · ⚠
+- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 21 Dec 2026<br>5 rooms, 6 cinematics, 1 encounter
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms

@@ -2,7 +2,7 @@
 
 `test_enemy_ai` · [← all levels](../README.md) · [scene notes](../../scenes/test_enemy_ai.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313123848)** (1.8 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17493371069)** (3.6 MB, until 20 Jan 2027)
 
 <a id="test-enemy-ai-ai-yard"></a>
 
@@ -52,7 +52,9 @@ On arrival
 
 Encounter `pen_beyond` · changed 21 Dec 2026
 
-_No picture yet: rendering failed (see the run log)._
+Encounter
+
+![pen_beyond (beyond_crawler, beyond_lost, beyond_watcher, whisperer), Encounter](../thumbs/test_enemy_ai/encounter--pen_beyond.webp)
 
 <a id="test-enemy-ai-ai-pen-encounter-pen-guard"></a>
 
@@ -70,7 +72,9 @@ Encounter
 
 Encounter `pen_wildlife` · changed 21 Dec 2026
 
-_No picture yet: rendering failed (see the run log)._
+Encounter
+
+![pen_wildlife (chicken, crow, deer, dog, fox, rabbit, sheep, wolf), Encounter](../thumbs/test_enemy_ai/encounter--pen_wildlife.webp)
 
 <a id="test-enemy-ai-ai-foundry"></a>
 

@@ -2,7 +2,23 @@
 
 `level6_infiltration` · [← all levels](../README.md) · [scene notes](../../scenes/level6_infiltration.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313931035)** (1.3 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17491898996)** (1.3 MB, until 20 Jan 2027)
+
+<a id="level6-infiltration-medical-plaza"></a>
+
+## New Innsmouth Medical School plaza
+
+Room `medical_plaza` · changed 21 Dec 2026
+
+On arrival
+
+![New Innsmouth Medical School plaza, On arrival](../thumbs/level6_infiltration/medical_plaza.webp)
+
+<details><summary>Whole room</summary>
+
+![New Innsmouth Medical School plaza, whole room](../../previews/rooms/level6_infiltration__medical_plaza.webp)
+
+</details>
 
 <a id="level6-infiltration-research-lobby"></a>
 
@@ -129,22 +145,6 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![Hospital stairwell · Ground floor, whole room](../../previews/rooms/level6_infiltration__hospital_stairwell.webp)
-
-</details>
-
-<a id="level6-infiltration-medical-plaza"></a>
-
-## New Innsmouth Medical School plaza
-
-Room `medical_plaza` · changed 30 Nov 2026
-
-On arrival
-
-![New Innsmouth Medical School plaza, On arrival](../thumbs/level6_infiltration/medical_plaza.webp)
-
-<details><summary>Whole room</summary>
-
-![New Innsmouth Medical School plaza, whole room](../../previews/rooms/level6_infiltration__medical_plaza.webp)
 
 </details>
 
