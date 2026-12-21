@@ -53,8 +53,8 @@ Package `haven_ruffians_2026_12_21`: eight approved boards, 68 frames, originals
   `art/requests/haven_ruffians_2026_12_21.board_atlas.json` keeps it on one line (walk, run, charge). No pixel, crop or scale was changed.
 - **Memory:** 2.3 MB file, 52 MiB decoded while this level is loaded, nothing at boot, released afterwards. The fight room needs 105 MiB
   of the 244 MiB budget.
-- **For the author:** the denim, the bomber and the second's tee lean plum in the approved boards themselves (the handoff text says
-  charcoal-blue and slate). Left as approved.
+- **Colour (author, 2026-12-21):** the denim, the bomber and the second's tee lean plum in the approved boards (the handoff text says
+  charcoal-blue and slate). Accepted as drawn; no regrade.
 - **Reuse:** `design/bestiary/HAVEN_CRIMINAL_CAST.md`.
 
 ## Author decisions
