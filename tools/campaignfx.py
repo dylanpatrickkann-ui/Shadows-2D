@@ -505,7 +505,7 @@ class Sim:
                 nd = d["nodes"][n]
                 for ef in nd.get("effects") or []:
                     k = next(iter(ef), None)
-                    if k and k not in ("bark", "anim", "npc_anim", "expression", "closeup", "hero_place", "objective") and ef.get("set_flag") != f:
+                    if k and k not in ("bark", "anim", "npc_anim", "enemy_anim", "expression", "closeup", "hero_place", "objective") and ef.get("set_flag") != f:
                         out.add(json.dumps(ef, sort_keys=True))
                 if nd.get("choices"):
                     for c in nd["choices"]:

@@ -23,7 +23,7 @@ Level `haven_morning` (engine key `morning`). Generator: `tools/layout_haven_mor
 1. The leader only crowds Evan until he has been hit three times (or 9 s pass): **attack, combo**.
 2. He squares up and commits to a 0.85 s wind-up lunge that can't be staggered: **dodge**.
 3. After his first swing and at about half health, the second tough joins from the far side: **positioning**.
-At 0 HP a tough gives up, backs off and runs. He is never dead, gives no kill credit and can't be hit again. A knockout restarts the
+At 0 HP a tough gives up (winded, hands up, backing away) and runs. He is never dead, gives no kill credit and can't be hit again. A knockout restarts the
 fight at full health without the talk. Numbers (`haven_tough`, `street_tough`) are DRAFT.
 
 ## Engine additions (all opt-in)
@@ -40,9 +40,22 @@ fight at full health without the talk. Numbers (`haven_tough`, `street_tough`) a
 - Decoded art per room: stills 19 MB, interiors 6 MB, streets 61–87 MB (budget 256 MB). Nothing new loads at boot.
 
 ## Missing art
-- **Street toughs** (blocks final look, not play): no approved art on `main` or any branch. The fight uses the code-drawn
-  placeholder. Request: `art/requests/haven_street_tough.artreq.json`. To wire it: set `render.kind: "sprite"`.
 - Audio: none staged (the prototype has no audio bus).
+
+## Street toughs (2026-12-21)
+Package `haven_ruffians_2026_12_21`: eight approved boards, 68 frames, originals byte-identical in `art/source/haven_ruffians_2026_12_21/`.
+- **Who:** spawn `hm_leader` draws `haven_tough_a`, `hm_second` draws `haven_tough_b`. Both are still the one enemy `haven_tough`.
+- **Talk:** the leader holds out a hand on "Bag. Now.", then points Evan away on "Keep walking." while the second sneers.
+- **Attacks:** jab tell 0-1, strike 2, recover 3; shoulder charge tell 0-1, dash 2-3, recover 4. The AI's own phase timing drives them.
+- **Beaten:** winded, hands up, backs away facing Evan, then turns and runs. The old 1.1 s stop is now 0.55 s still + 0.55 s stepping back
+  (about 33 px). HP, damage, attack timing, flags, rewards and the escape anchor are unchanged.
+- **Registration:** centring each frame on its feet moved the torso by up to 28 px between run frames. Per-frame `dx` in
+  `art/requests/haven_ruffians_2026_12_21.board_atlas.json` keeps it on one line (walk, run, charge). No pixel, crop or scale was changed.
+- **Memory:** 2.3 MB file, 52 MiB decoded while this level is loaded, nothing at boot, released afterwards. The fight room needs 105 MiB
+  of the 244 MiB budget.
+- **Colour (author, 2026-12-21):** the denim, the bomber and the second's tee lean plum in the approved boards (the handoff text says
+  charcoal-blue and slate). Accepted as drawn; no regrade.
+- **Reuse:** `design/bestiary/HAVEN_CRIMINAL_CAST.md`.
 
 ## Author decisions
 1. All new lines and both text threads are PROPOSED. README's "You up yet?" to Alex became "heading over in a bit", because the next
@@ -53,5 +66,5 @@ fight at full health without the talk. Numbers (`haven_tough`, `street_tough`) a
 5. Skip behaviour for the history shots (above).
 
 ## Tests
-`tests/regression/haven_morning.js` (45 checks) plays New game → party with real inputs. `cinematic.js` and
+`tests/regression/haven_morning.js` (50 checks) plays New game → party with real inputs. `cinematic.js` and
 `cinematic_transitions.js` were updated for the new hand-over (eleven in-reel transitions instead of twelve).

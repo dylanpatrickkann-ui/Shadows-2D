@@ -137,7 +137,7 @@ anim (frame-name prefix, played in order), dx, dy, jitter, life, fps, scale, ysc
 kit `GFX`). Dash moves take `"walls": true` to stop at the arena edge like cover (`on_blocked`). Attacks may name a
 `sprite` anim; `render.kind: "sprite"` draws a cast-atlas character (`cast`, `char`) with `state_anims` and per-phase
 `attack_frames` (tell frames spread over the tell, the striking frame held for the active window), `keep_wreck` and
-`clear_after` (seconds of death animation before the encounter clears).
+`clear_after` (seconds of death animation before the encounter clears). More keys and per-spawn looks: "Sprite looks" below.
 Any level effect also works (`set_flag`, `clear_flag`, `start_dialogue`, `bark` {speaker, text}, `checkpoint`, …).
 Any action can carry `"if"`.
 
@@ -146,7 +146,21 @@ Any action can carry `"if"`.
 ### Non-lethal defeat (2026-12-19, `haven_tough`)
 Enemy file: `"defeat": {"state": "give_up", "text": "He's had enough."}`. At 0 HP the enemy yields instead of dying: it can't be hit,
 gives no kill credit, XP or on-kill effects, fires `yield` (allies get `ally_yielded`) and enters `state`. That state must lead to one
-whose `on_enter` runs `{"leave": true}` (validator). Module `street_tough`: winded, then runs to `anchor:escape`.
+whose `on_enter` runs `{"leave": true}` (validator). Module `street_tough`: winded with hands coming up, backs away facing the hero, then runs to `anchor:escape`.
+
+### Sprite looks (2026-12-21, Haven street toughs)
+The look (`render`) is independent of the behaviour (`ai`). All keys are opt-in; reference block `content/enemies/haven_tough.enemy.json`,
+reuse plan `design/bestiary/HAVEN_CRIMINAL_CAST.md`.
+- **Per spawn**: an encounter spawn may carry `"render": {"char": "haven_tough_b"}`, merged over the enemy file's `render` for that
+  one enemy. Never stats or behaviour.
+- `attack_frames` keys are anim names: the attack's `sprite` if it has one, else the attack's own id, else `punch`.
+- `state_anims` values: an anim name (loops), or `{"anim", "frames": [0, 0, 1], "once": true, "fps"}` for chosen frames; `once` spreads
+  them over the state's duration.
+- `stride`: engine px covered by one walk cycle. Walk frames then follow the ground covered, and play backwards when backing off.
+- `flinch`: seconds the `hurt` anim shows after a hit (not during an attack). `spawn_sparks: false`: no arrival sparks.
+- A cast without a `death` row holds its last `staggered` pose if killed: give it a non-lethal `defeat` or draw the row.
+- Effect `enemy_anim`: `{"id": <spawn id>, "anim", "frame"}` poses an enemy while a cinematic or script runs (gestures before a fight);
+  `frame` holds one frame, `"anim": null` ends it, and it always ends with the scene.
 
 ### Allegiance and disposition (2026-12-21, bestiary S04 v1 / S05 / S06)
 Hostility is contextual (BESTIARY §1). An `ai` block may carry a **disposition**; without one the enemy is always hostile (every

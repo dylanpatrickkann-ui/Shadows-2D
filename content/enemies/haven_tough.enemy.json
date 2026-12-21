@@ -4,7 +4,7 @@
   "family": "human",
   "eldritch": false,
   "status": "draft",
-  "look": "PLACEHOLDER (code-drawn figure): no approved street tough art exists. Request: art/requests/haven_street_tough.artreq.json.",
+  "look": "Approved 2026-12-21, two looks in haven_street_tough_cast: haven_tough_a (leader: broad, charcoal bomber, rust-red tee) and haven_tough_b (accomplice: lean, olive hoodie). A spawn picks its look with \"render\": {\"char\": ...}.",
   "lore": "An ordinary Haven bully. Beaten toughs give up and run; they are never killed.",
   "stats": { "hp": 400, "attack": 20, "armor": 4, "pierce": 0, "move_speed": 1.0 },
   "flies": false,
@@ -14,8 +14,21 @@
   },
   "defeat": { "state": "give_up", "text": "He's had enough." },
   "ai": { "use": ["street_tough"] },
-  "render": { "kind": "figure", "color": "#3d4250", "accent": "#c9a27a", "w": 25, "h": 66, "clear_after": 0 },
+  "render": {
+    "kind": "sprite", "cast": "haven_street_tough_cast", "char": "haven_tough_a", "w": 25, "h": 66, "color": "#3d4250", "accent": "#c9a27a", "clear_after": 0,
+    "stride": 76, "flinch": 0.24, "spawn_sparks": false,
+    "state_anims": {
+      "staggered": "staggered",
+      "give_up": { "anim": "give_up", "frames": [0, 0, 1], "once": true },
+      "back_away": { "anim": "give_up", "frames": [2, 1], "fps": 4 },
+      "run_off": "run"
+    },
+    "attack_frames": {
+      "jab": { "tell": [0, 1], "active": [2], "recover": [3] },
+      "lunge": { "tell": [0, 1], "active": [2, 3], "recover": [4] }
+    }
+  },
   "rewards": { "marks": 0, "items": [], "xp": 0 },
-  "sprites": { "atlas": "code", "frames": [], "todo": ["sheet: idle, walk, tell, jab, lunge, recover, hurt, winded, run"] },
+  "sprites": { "atlas": "haven_street_tough_cast", "frames": ["idle", "walk", "run", "jab", "lunge", "hurt", "staggered", "give_up", "talk"] },
   "_notes": "Stats DRAFT (tutorial tuning; no enemy stat curve exists in design/rules/stats.md yet). Separate from street_thug, which stays a test fixture."
 }

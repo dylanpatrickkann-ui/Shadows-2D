@@ -42,6 +42,7 @@ These come from `BESTIARY.md` §1 and the locked allegiance rules in `design/boo
 | `construct_drone_swarm` | `inspection_drone_swarm` (an encounter preset in the catalog) | `drone_charger` | Drone sprite at 75% | `test_enemy_ai` |
 | `construct_gunner` | `construct_gunner` | `ranged_shooter` | Code placeholder (`figure`) | `test_enemy_ai` |
 | `street_thug` | `street_brawler` | `melee_brawler` | Code placeholder | `test_enemy_ai` |
+| `haven_tough` | none (named tutorial toughs; look shared with `street_brawler`) | `street_tough` | `haven_street_tough_cast` A and B (2026-12-21); reuse map `HAVEN_CRIMINAL_CAST.md` | `haven_morning` |
 | `test_boss_foreman` | none (an engine test fixture; **not** the Guardian, D01) | `boss_rules` + 3 phases | Code placeholder (`brute`) | `test_enemy_ai` |
 
 The AI system (`design/rules/enemy-ai.md`) is a strong base. It has JSON state machines, tell → active → recover attacks,
