@@ -132,8 +132,12 @@ def main():
             check("9. findings name the encounter that nothing starts (no auto_start, no start_encounter)", any(f["code"] == "encounter_never_starts" and "zz_e2e_fight" in f["where"] for f in r["findings"]), [f["code"] for f in r["findings"]])
             E("Studio.world.setEncounter('zz_e2e_fight', e => { e.auto_start = true; })")
             E("document.getElementById('save').click()")
-            page.wait_for_timeout(1500)
-            lv = json.loads((tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json").read_text())
+            lvp = tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json"
+            for _ in range(80):   # the save validates all content first: wait for the write (up to 20 s), not a fixed 1.5 s
+                page.wait_for_timeout(250)
+                if "zz_e2e_fight" in lvp.read_text():
+                    break
+            lv = json.loads(lvp.read_text())
             enc = next(e for r_ in lv["rooms"] for e in r_.get("encounters", []) if e["id"] == "zz_e2e_fight")
             check("9. the encounter saves with the level (validated main save)", enc["auto_start"] and len(enc["waves"]) == 2 and enc["waves"][1]["when"] == {"alive_lte": 0}, enc)
 
