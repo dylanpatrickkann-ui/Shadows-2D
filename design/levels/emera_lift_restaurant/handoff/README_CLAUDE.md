@@ -1,0 +1,33 @@
+# Emera's lift and Uncle Pai's — implementation handoff
+
+**2026-12-24 · approved source artwork, not sliced, packed or integrated.** See `art_package.json`, `APPROVALS.tsv`, `PROVENANCE.json`. The approved revised restaurant background is the version with indigo noren, paper lantern and latticework; do not substitute the earlier candidate. Retain byte-identical originals. The accompanying old lift README is archived for geometry/layer guidance only; its narrative choices are superseded below.
+
+## Objective
+
+Finish the transition from the existing `emera_drone_bay` (the mining drone repair) to the existing `skyway_bar` without rebuilding either level. Treat the lift and restaurant as scripted, skippable scene beats; reuse the current Director, existing content/asset systems and current approach for dialogue. Use the build and integration conventions on current main, resolving any concurrent work rather than replacing it. Update `CURRENT_ART_OBJECTIVES.md` and the relevant integration record with actual status.
+
+## Sequence (manuscript Ch. 4, published cut pp. 26–27)
+
+1. Existing mining-bay sequence: Evan calls at work; Emera is irritated, ignores it. Preserve the existing repair, scrap test and dialogue.
+2. She enters the lift, ascends past vast docking/processing decks, specialist mechs and relatively few workers. The carriage and Emera stay still in camera space; shaft/scenery translate downward. Use separate layers and the mechanical floor divider behind the carriage; ramp industrial cool light into warm farm sun-light. Neither character nor carriage should be baked into a scrolling plate.
+3. As the lift reaches/passes the farms, her phone buzzes. New HD standing poses show reach/read/mild irritation/dismiss/lower. She checks the notification, **does not play the voicemail here**, and is mildly relieved Evan has finally called back. Use the manuscript or existing authored lines, not invented canon. Street arrival may be a brief transition using existing Haven assets; old preview is reference-only.
+4. At Uncle Pai's, roughly 5 a.m., use the approved warm Art Deco–Albian restaurant plate. A few patrons and one worker can reuse current residents/vendors/restaurant NPCs if needed. Keep the room quiet. Use an existing walking cycle to enter; cut to seated Emera with backpack set beside her (standalone bag). The separate table, bowl and utensil states let her eat; play the spoon key poses, full → half → empty. Use the actor/object anchors and foreground occlusion, not a baked actor composite.
+5. After finishing her soup, play Evan's voicemail from the authoritative maintenance-room dialogue. No synthetic audio or invented message; use existing text and phone interface (audio only if supplied/implemented in current engine). Seated voicemail poses: retrieve, read, listen, growing concern, alarm, lower. Let the emotional transition breathe; hold frames with Director cues. She knows something is seriously wrong.
+6. Rise, pocket phone, collect backpack, shoulder it, brisk walk out; blend into the existing HD movement family. The departure's first frame has phone at ear whereas the final voicemail frame lowers it; either start departure from the previous listening frame or omit the first departure cell. Do not teleport the phone to her ear. Hide the standalone backpack as soon as it becomes part of the hand/action sprite; do not duplicate held spoon or phone. The restaurant-to-bar cut is a narrative POV transition, not Emera physically entering the boys' scene.
+
+## Source and production notes
+
+- 7 newly approved images: revised restaurant plate, furniture/meal board, HD seated eating, HD seated voicemail, HD standing phone check, HD departure, accessory board.
+- 6 recovered approved lift layer/prop sources; 3 old scene previews + old phone/identity and other references separated. All 11 recovered handoff image hashes were verified against the older manifest.
+- Each new 3×2 character sheet has **six intentional key poses**, not a guaranteed seamless loop. Read per-file notes for order. Align scale to current canonical Emera 64 logical px standing (Evan 68) with pelvis/seat position for seated sets and planted feet for standing/transition; confirm exact measured anchors in engine. Do not align by the top of her ponytail or independently rescale individual cells.
+- True-matte character boards can contain residual colored RGB in transparent pixels or low-alpha haze; asset extraction should remove matte debris (inspect against black, white, checker), preserve fine edges, and avoid trimming hair or boots. Prop board has visible fringe specks to clean in extraction. Never edit originals.
+- `art_package.json` is source-only (empty targets); do not treat a successful import as proof of complete animation mapping or runnable content. Use the current art ingestion pipeline and its real QC; define measured crop rectangles, frame names, source-specific matte options, pivots, scale and kit mappings after inspecting the actual boards. Reference-only images stay outside promotion. Verify source-mode/alpha on old lift boards; no blind even slicing or scaling stretch.
+- Match approved HD illustrated Evan and Emera core references. Avoid loading all staging art into runtime. Keep render/atlas scale high enough for cinematic zoom; log measured density and decoded memory, use lossless atlas files, stage assets only on the relevant scenes. No new combat or progression tuning.
+- For the restaurant flat plate, chairs and tables are baked scenery. Use explicit foreground alpha occlusion or dedicated close staging with modular furniture; do not double-overlay the same table. Bowl states should share the same pivot and rim height. Match phone display size and draw UI in-engine, not by modifying the source plate.
+
+## Acceptance
+
+- From the existing mining bay normal completion reaches lift → restaurant → existing Skyway Bar; skip/replay/checkpoint behavior doesn't strand input, duplicate dialogue, or lose flags.
+- Show industrial, transition, farm, restaurant meal, voicemail reaction, and departure in actual runtime screenshots or silent video. Validate carriage and worker scales, rail/divider depth, sun-light state/layer alignment, actor hand/prop registration, seating and feet.
+- Run repo's content validator, relevant scene/Director regression and normal build. Report actual command outcomes and any pre-existing failures/untested behavior. Do not mark integrated before evidence.
+- Record exact branch/commit/PR and update art lifecycle + `CURRENT_ART_OBJECTIVES.md`; preserve concurrent edits and avoid pushing to main without the owner's normal requested workflow. No game files are changed by this zip itself.

@@ -1,0 +1,3137 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_el_ascent",
+ "title": "The lift: industry to farms",
+ "room": "lift_shaft",
+ "skippable": true,
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "phone_reach": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_reach"
+   ],
+   "shadow": true
+  },
+  "phone_take": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_take"
+   ],
+   "shadow": true
+  },
+  "phone_read": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_read"
+   ],
+   "shadow": true
+  },
+  "phone_look_up": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_look_up"
+   ],
+   "shadow": true
+  },
+  "phone_dismiss": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_dismiss"
+   ],
+   "shadow": true
+  },
+  "phone_lower": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_lower"
+   ],
+   "shadow": true
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "open",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "open",
+      "at": 0,
+      "dur": 1.4,
+      "step": {
+       "fade": {
+        "to": 0,
+        "duration": 1.4
+       }
+      }
+     },
+     {
+      "id": "to_restaurant",
+      "at": 29.8,
+      "step": {
+       "transition": {
+        "room": "uncle_pai",
+        "spawn": "door",
+        "cinematic": "cine_el_arrival",
+        "style": "fade",
+        "fade": 1.3,
+        "hold": 0.5,
+        "fade_in": 1.1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "wide",
+      "at": 0,
+      "step": {
+       "shot": {
+        "x": 128.022,
+        "y": 190,
+        "h": 38.973,
+        "zoom": 2.575,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "push_in",
+      "at": 17.5,
+      "dur": 1.6,
+      "step": {
+       "shot": {
+        "x": 107.195,
+        "y": 196.891,
+        "h": 27,
+        "zoom": 4.1,
+        "frame_y": 0.5,
+        "move": 1.6
+       }
+      }
+     },
+     {
+      "id": "pull_back",
+      "at": 25.8,
+      "dur": 2.4,
+      "step": {
+       "shot": {
+        "x": 128.022,
+        "y": 190,
+        "h": 38.973,
+        "zoom": 2.575,
+        "frame_y": 0.5,
+        "move": 2.4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "stand",
+      "at": 0,
+      "step": {
+       "place": {
+        "actor": "emera",
+        "x": 92.648,
+        "y": 196.891,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "reach",
+      "at": 17.5,
+      "dur": 0.7,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_reach"
+       }
+      }
+     },
+     {
+      "id": "take",
+      "at": 18.2,
+      "dur": 0.8,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_take"
+       }
+      }
+     },
+     {
+      "id": "read",
+      "at": 19.0,
+      "dur": 2.8,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_read"
+       }
+      }
+     },
+     {
+      "id": "look_up",
+      "at": 21.8,
+      "dur": 1.5,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_look_up"
+       }
+      }
+     },
+     {
+      "id": "dismiss",
+      "at": 23.3,
+      "dur": 1.1,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_dismiss"
+       }
+      }
+     },
+     {
+      "id": "lower",
+      "at": 24.4,
+      "dur": 3.2,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "phone_lower"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sound",
+    "kind": "audio",
+    "clips": [
+     {
+      "id": "buzz",
+      "at": 17.0,
+      "step": {
+       "sfx": {
+        "id": "phone_buzz"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "phone",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "notice",
+      "at": 19.3,
+      "dur": 4.6,
+      "step": {
+       "effects": [
+        {
+         "phone": {
+          "frame": "up_phone_lit",
+          "frame_rect": [
+           763.9,
+           92,
+           166.1,
+           330
+          ],
+          "quad": [
+           [
+            806.3,
+            121.3
+           ],
+           [
+            909.5,
+            131.5
+           ],
+           [
+            922.7,
+            373.0
+           ],
+           [
+            818.8,
+            382.5
+           ]
+          ],
+          "screen": "ui_screen_lock",
+          "items": [
+           {
+            "text": "4:48",
+            "x": 150,
+            "y": 150,
+            "size": 58,
+            "align": "center",
+            "head": true
+           },
+           {
+            "sprite": "ui_missed_call",
+            "x": 62,
+            "y": 268,
+            "h": 44,
+            "at": 0.3
+           },
+           {
+            "text": "Evan",
+            "x": 96,
+            "y": 262,
+            "size": 23,
+            "at": 0.3
+           },
+           {
+            "text": "New voicemail",
+            "x": 96,
+            "y": 287,
+            "size": 18,
+            "color": "#8fe6e2",
+            "at": 0.3
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "away",
+      "at": 24.0,
+      "step": {
+       "effects": [
+        {
+         "phone": null
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "climb",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "gather",
+      "at": 0,
+      "dur": 3.0,
+      "step": {
+       "parallel": [
+        [
+         {
+          "prop_move": {
+           "id": "far_city",
+           "h": 68.25,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0",
+           "h": -28.237,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_0",
+           "h": 48.331,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_1",
+           "h": -5.573,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_2",
+           "h": 63.032,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1",
+           "h": 97.899,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_3",
+           "h": 174.467,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_4",
+           "h": 120.563,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_5",
+           "h": 143.993,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2",
+           "h": 224.035,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_6",
+           "h": 300.604,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_7",
+           "h": 246.7,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_8",
+           "h": 317.602,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_0",
+           "h": 90.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_1",
+           "h": 90.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_2",
+           "h": 90.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_0",
+           "h": 216.535,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_1",
+           "h": 216.535,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_2",
+           "h": 216.535,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm",
+           "h": 357.672,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_0",
+           "h": 468.389,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_1",
+           "h": 468.389,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_water",
+           "h": 419.539,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_prune",
+           "h": 411.423,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l0",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r0",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l1",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r1",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l2",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r2",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l3",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r3",
+           "h": 335.172,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_0",
+           "h": 345.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_0",
+           "h": 352.899,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_1",
+           "h": 345.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_1",
+           "h": 352.899,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_2",
+           "h": 345.399,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_2",
+           "h": 352.899,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_0",
+           "h": 348.808,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_1",
+           "h": 348.808,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_2",
+           "h": 348.808,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l0",
+           "h": -75.758,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r0",
+           "h": -75.758,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l0",
+           "h": 0.605,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r0",
+           "h": 0.605,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_0",
+           "h": 102.878,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_1",
+           "h": 102.878,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_2",
+           "h": 102.878,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l1",
+           "h": 41.514,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r1",
+           "h": 41.514,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l2",
+           "h": 158.787,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r2",
+           "h": 158.787,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l2",
+           "h": 235.151,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r2",
+           "h": 235.151,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_0",
+           "h": 337.424,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_1",
+           "h": 337.424,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_2",
+           "h": 337.424,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l3",
+           "h": 276.06,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r3",
+           "h": 276.06,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l4",
+           "h": 393.333,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r4",
+           "h": 393.333,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l4",
+           "h": 469.696,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r4",
+           "h": 469.696,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_0",
+           "h": 571.969,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_1",
+           "h": 571.969,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_2",
+           "h": 571.969,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l5",
+           "h": 510.605,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r5",
+           "h": 510.605,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l6",
+           "h": 627.878,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r6",
+           "h": 627.878,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l6",
+           "h": 704.242,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r6",
+           "h": 704.242,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_0",
+           "h": 806.514,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_1",
+           "h": 806.514,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_2",
+           "h": 806.514,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l7",
+           "h": 745.151,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r7",
+           "h": 745.151,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l8",
+           "h": 862.424,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r8",
+           "h": 862.424,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l8",
+           "h": 938.787,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r8",
+           "h": 938.787,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_0",
+           "h": 1041.06,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_1",
+           "h": 1041.06,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_2",
+           "h": 1041.06,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l9",
+           "h": 979.696,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r9",
+           "h": 979.696,
+           "t": 3.0,
+           "wait": true,
+           "ease": "fall"
+          }
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "id": "cruise",
+      "at": 3.0,
+      "dur": 13.5,
+      "step": {
+       "parallel": [
+        [
+         {
+          "prop_move": {
+           "id": "far_city",
+           "h": 44.318,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0",
+           "h": -282.373,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_0",
+           "h": -205.804,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_1",
+           "h": -259.708,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_2",
+           "h": -191.103,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1",
+           "h": -156.236,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_3",
+           "h": -79.668,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_4",
+           "h": -133.572,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_5",
+           "h": -110.142,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2",
+           "h": -30.1,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_6",
+           "h": 46.468,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_7",
+           "h": -7.436,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_8",
+           "h": 63.467,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_0",
+           "h": -163.736,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_1",
+           "h": -163.736,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_2",
+           "h": -163.736,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_0",
+           "h": -37.6,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_1",
+           "h": -37.6,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_2",
+           "h": -37.6,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm",
+           "h": 103.537,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_0",
+           "h": 214.254,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_1",
+           "h": 214.254,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_water",
+           "h": 165.404,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_prune",
+           "h": 157.287,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l0",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r0",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l1",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r1",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l2",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r2",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l3",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r3",
+           "h": 81.037,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_0",
+           "h": 91.264,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_0",
+           "h": 98.764,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_1",
+           "h": 91.264,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_1",
+           "h": 98.764,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_2",
+           "h": 91.264,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_2",
+           "h": 98.764,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_0",
+           "h": 94.673,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_1",
+           "h": 94.673,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_2",
+           "h": 94.673,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l0",
+           "h": -634.856,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r0",
+           "h": -634.856,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l0",
+           "h": -558.492,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r0",
+           "h": -558.492,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_0",
+           "h": -456.22,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_1",
+           "h": -456.22,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_2",
+           "h": -456.22,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l1",
+           "h": -517.583,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r1",
+           "h": -517.583,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l2",
+           "h": -400.31,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r2",
+           "h": -400.31,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l2",
+           "h": -323.947,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r2",
+           "h": -323.947,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_0",
+           "h": -221.674,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_1",
+           "h": -221.674,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_2",
+           "h": -221.674,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l3",
+           "h": -283.038,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r3",
+           "h": -283.038,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l4",
+           "h": -165.765,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r4",
+           "h": -165.765,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l4",
+           "h": -89.401,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r4",
+           "h": -89.401,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_0",
+           "h": 12.871,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_1",
+           "h": 12.871,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_2",
+           "h": 12.871,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l5",
+           "h": -48.492,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r5",
+           "h": -48.492,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l6",
+           "h": 68.78,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r6",
+           "h": 68.78,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l6",
+           "h": 145.144,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r6",
+           "h": 145.144,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_0",
+           "h": 247.417,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_1",
+           "h": 247.417,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_2",
+           "h": 247.417,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l7",
+           "h": 186.053,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r7",
+           "h": 186.053,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l8",
+           "h": 303.326,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r8",
+           "h": 303.326,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l8",
+           "h": 379.69,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r8",
+           "h": 379.69,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_0",
+           "h": 481.962,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_1",
+           "h": 481.962,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_2",
+           "h": 481.962,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l9",
+           "h": 420.599,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r9",
+           "h": 420.599,
+           "t": 13.5,
+           "wait": true
+          }
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "id": "settle",
+      "at": 16.5,
+      "dur": 11.0,
+      "step": {
+       "parallel": [
+        [
+         {
+          "prop_move": {
+           "id": "far_city",
+           "h": 34.568,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0",
+           "h": -385.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_0",
+           "h": -309.341,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_1",
+           "h": -363.245,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_0_fig_2",
+           "h": -294.64,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1",
+           "h": -259.773,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_3",
+           "h": -183.205,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_4",
+           "h": -237.109,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_1_fig_5",
+           "h": -213.679,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2",
+           "h": -133.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_6",
+           "h": -57.068,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_7",
+           "h": -110.972,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "deck_2_fig_8",
+           "h": -40.07,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_0",
+           "h": -267.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_1",
+           "h": -267.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_0_2",
+           "h": -267.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_0",
+           "h": -141.136,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_1",
+           "h": -141.136,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "girder_1_2",
+           "h": -141.136,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm",
+           "h": 0.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_0",
+           "h": 110.718,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "sun_1",
+           "h": 110.718,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_water",
+           "h": 61.867,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "farm_mech_prune",
+           "h": 53.751,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l0",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r0",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l1",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r1",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l2",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r2",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_l3",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_brace_r3",
+           "h": -22.5,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_0",
+           "h": -12.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_0",
+           "h": -4.773,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_1",
+           "h": -12.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_1",
+           "h": -4.773,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_low_2",
+           "h": -12.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_top_2",
+           "h": -4.773,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_0",
+           "h": -8.864,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_1",
+           "h": -8.864,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "divider_plate_2",
+           "h": -8.864,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l0",
+           "h": -862.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r0",
+           "h": -862.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l0",
+           "h": -786.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r0",
+           "h": -786.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_0",
+           "h": -684.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_1",
+           "h": -684.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_1_2",
+           "h": -684.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l1",
+           "h": -745.364,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r1",
+           "h": -745.364,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l2",
+           "h": -628.091,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r2",
+           "h": -628.091,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l2",
+           "h": -551.727,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r2",
+           "h": -551.727,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_0",
+           "h": -449.455,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_1",
+           "h": -449.455,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_3_2",
+           "h": -449.455,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l3",
+           "h": -510.818,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r3",
+           "h": -510.818,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l4",
+           "h": -393.545,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r4",
+           "h": -393.545,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l4",
+           "h": -317.182,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r4",
+           "h": -317.182,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_0",
+           "h": -214.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_1",
+           "h": -214.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_5_2",
+           "h": -214.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l5",
+           "h": -276.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r5",
+           "h": -276.273,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l6",
+           "h": -159.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r6",
+           "h": -159.0,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l6",
+           "h": -82.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r6",
+           "h": -82.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_0",
+           "h": 19.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_1",
+           "h": 19.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_7_2",
+           "h": 19.636,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l7",
+           "h": -41.727,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r7",
+           "h": -41.727,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l8",
+           "h": 75.545,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r8",
+           "h": 75.545,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_l8",
+           "h": 151.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "lamp_r8",
+           "h": 151.909,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_0",
+           "h": 254.182,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_1",
+           "h": 254.182,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "shaft_beam_9_2",
+           "h": 254.182,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_l9",
+           "h": 192.818,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ],
+        [
+         {
+          "prop_move": {
+           "id": "rail_r9",
+           "h": 192.818,
+           "t": 11.0,
+           "wait": true,
+           "ease": "out"
+          }
+         }
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "sunlight",
+      "at": 13.0,
+      "dur": 6,
+      "step": {
+       "lighting": {
+        "ambient": "#fff1d6",
+        "t": 6
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "el_lift_done"
+  }
+ ],
+ "notes": "The carriage and Emera are still in camera space; every scenery prop translates down (climb: gather, cruise, settle). She reads the notification and puts it away: the message is not played here. No lines, no player input."
+}

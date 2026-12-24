@@ -31,14 +31,14 @@ Tags: [C] canon (chapter), [A] approved adaptation, [P] proposal, [?] open.
 | **New Innsmouth** | Air-train stop and central plaza. **New Innsmouth Medical School**: white-domed classical campus. Secondary research building of steel and glass with **murals of Elysian progress**. New Innsmouth College runs Steamworks apprenticeships [C Ch1–2] | [A] `level5_the_study` |
 | Study hospital | Subject rooms with plaques (C-49, B-52), plastic-panelled corridors, no windows, ichor cabinets, dark back stair, alarmed steel exit [C Ch3] | [A] `level6_infiltration`, `hospital_awakening` |
 | Maintenance room | Oil and old paper, shelves of components, rickety desk, wall clock, brass-key wall phone, window over the clouds and the coast [C Ch4] | **missing** |
-| Mining platforms | Aerial drone platforms; lift past docking bays, processing, mechs, **sun-lit farms** with harvest mechs [C Ch4] | [A] `emera_drone_bay` (lift is the end) |
+| Mining platforms | Aerial drone platforms; lift past docking bays, processing, mechs, **sun-lit farms** with harvest mechs [C Ch4] | [A] `emera_drone_bay`; lift, decks and farms in `emera_lift_restaurant` |
 | **Fang's Point** | One of the largest **Airship Guild** facilities. Open cavern docks in its side; string of dingy bars above [C Ch4–5] | **missing** |
 | **Skyway Bar** | Overlooks the docks; owner disables cameras (contraband) [C Ch4] | **missing** |
 | **Huxley Medical Center** | Secure facility; Rose cuffed to a bed [C Ch6–7] | **missing** |
 | **Rico's Plaza** | Skatepark (Emera checks there [C Ch5]); "Ricos Plaza" alley where the party returns (Ch26). Alex's shadow-step lands at "the skatepark" (Ch7) [?] same place | **missing** |
 | Elysian Museum of Artistic Heritage | Evan's haunt [C Ch5] | mention only |
 | Hall of Heroes | Haven's highest honour; Evan added for "exposing Sophetia" [C Ch11] | mention only |
-| Uncle Pai's | Albian food [C Ch4] | mention only |
+| Uncle Pai's | Albian food [C Ch4] | [A] `emera_lift_restaurant` (approved plate 2026-12-24) |
 
 ### Society and technology [C]
 - HPD (Haven Police Department) uniforms and badges. Military mechanical soldiers: **skeletal bronze, skull-parody heads, glowing Aethertech eyes**, "a fixture in every war movie" [C Ch5]. Military airship: about 100 ft, guns, two heavy turrets, a dozen mech soldiers [C Ch5].

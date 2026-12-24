@@ -91,6 +91,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playHE">Hospital escape (Evan)</button>
         <button id="playMR">Maintenance room (Evan)</button>
         <button id="playBay">Mining-drone bay (Emera)</button>
+        <button id="playLift">Lift and Uncle Pai's (Emera)</button>
         <button id="playSkyBar">Skyway Bar (Alex)</button>
         <button id="playFP_walk">Fang's Point blocking: whole level (Evan)</button>
         <button id="playFP_guardian">Fang's Point blocking: the Guardian (Evan)</button>
@@ -238,7 +239,9 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     // about the room's own art.
     this.heroNeed=new Set();
     {const o=typeof heroLook==='function'&&LEVELS[LEVEL]?heroLook().outfit:null,lk=o&&HERO+'_'+o,L=lk&&LAZY_SHEETS[lk];
-     if(L&&META[L.meta]){ensureSheet(lk);this.heroNeed.add(this.key(L.src))}}
+     if(L&&META[L.meta]){ensureSheet(lk);this.heroNeed.add(this.key(L.src))}
+     // the same for a room's own hero_sprite sheet (2026-12-24): Emera's 1x sheet must not stand in on the lift
+     const hs=ROOMS[k]?.heroSprite,Q=hs&&LAZY_SHEETS[hs];if(Q&&META[Q.meta]){ensureSheet(hs);this.heroNeed.add(this.key(Q.src))}}
     for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
     for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}
     // prefetch: rooms reachable within two steps (exits, doors, scripted moves, cinematic hand-offs)
@@ -318,7 +321,7 @@ const LAZY_SHEETS={
   sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']},
   // Emera, approved illustrated sheet (tools/build_emera_illustrated.py; same 43 hero keys + work poses): rooms opt in with
   // hero_sprite "emera_illustrated"; the default emera sheet and the drone bay are unchanged
-  emera_illustrated:{meta:'emera_illustrated',src:'@asset:art/sheets/haven_illustrated/emera/atlas.png',into:'SPR',levels:['fptest']}};
+  emera_illustrated:{meta:'emera_illustrated',src:'@asset:art/sheets/haven_illustrated/emera/atlas.png',into:'SPR',levels:['fptest','elift']}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
@@ -396,6 +399,8 @@ const LAZY_CASTS={
   fp_hostage_pairs:'@asset:art/atlases/prototype/fp_hostage_pairs_atlas.webp',
   // Emera's wrench throw, teal jacket (art/requests/emera_wrench_throw.board_atlas.json), approved 2026-12-20
   emera_throw_cast:'@asset:art/atlases/prototype/emera_throw_cast_atlas.webp',
+  // 2026-12-24 Emera on the lift and at Uncle Pai's (art/requests/emera_lift_restaurant_hd_2026_12_24.board_atlas.json): 24 held key poses
+  emera_lift_cast:'@asset:art/atlases/prototype/emera_lift_cast_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
@@ -2803,6 +2808,7 @@ const AWAKEDLG={};
 const MAINT={};
 const MAINTDLG={};
 const BAY={};
+const ELIFT={};
 const SKYBAR={};
 const SKYBARDLG={};
 const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's mining-drone repair, ends at the lift
@@ -3513,6 +3519,10 @@ const HFPB={};const HBRH={};const HBRG={};
 // 2026-12-20 the Blue Rose gangplank (art/requests/blue_rose_gangplank_hd.board_atlas.json): im 64, approved; plank + far rail, gate-end plate, near rail
 for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp'],['blue_rose_hd','@asset:art/atlases/prototype/blue_rose_hd_atlas.webp'],['blue_rose_gangplank_hd','@asset:art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 for(const J of[HFPB,HBRH,HBRG])Object.assign(HENV.frames,J.frames||{});
+// 2026-12-24 Emera's lift (im 65) and Uncle Pai's tableware, backpack and phone (im 66); approved package emera_lift_restaurant_hd_2026_12_24
+const HELK={};const HUPK={};
+for(const[k,src]of[['emera_lift_kit','@asset:art/atlases/prototype/emera_lift_kit_atlas.webp'],['uncle_pai_kit','@asset:art/atlases/prototype/uncle_pai_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+for(const J of[HELK,HUPK])Object.assign(HENV.frames,J.frames||{});
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -4064,7 +4074,7 @@ function drawKitProp(P){const n=propSprite(P),f=HF(n);if(!f)return;let b=propBas
     if(P.pivotTop){ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),0)}
     else{ctx.translate(Math.round(b.x),Math.round(b.y-P.elev)-f.h/2);ctx.rotate(P.rot||0);hBlit(ctx,n,-Math.round(f.w/2),-Math.round(f.h/2))}ctx.restore();return}
   if(P.blend){ctx.save();ctx.globalCompositeOperation=P.blend;hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h);ctx.restore();return}
-  if(P.haze){ctx.drawImage(hazedFrame(n,f,P.haze),Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h,f.w,f.h);return}
+  if(P.haze){const hs=ctx.imageSmoothingEnabled;if(P.haze.smooth)ctx.imageSmoothingEnabled=true;ctx.drawImage(hazedFrame(n,f,P.haze),Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h,f.w,f.h);ctx.imageSmoothingEnabled=hs;return}
   hBlit(ctx,n,Math.round(b.x-f.w/2),Math.round(b.y-P.elev)-f.h);
   if(LEVEL==='maintenance'&&P.id==='window'&&S.flags.mr_coast_revealed){
     // Draft coastline through the two panes. Preserve the existing sill, frame and mullion.
@@ -4093,6 +4103,11 @@ function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
     const cue=S.cine?.propFrame,index=cue?.id===P.id?cue.index:0;
     const w=board.image.naturalWidth/board.columns,h=board.image.naturalHeight/board.rows;
     const dw=jx(board.width),dh=jx(board.height);
+    // opt-in (Emera's lift 2026-12-24): "smooth" filters a detailed plate, "crop" [x, y, w, h] uses part of the image, "flip_x" mirrors it
+    if(board.smooth||board.crop||board.flip_x){const[qx,qy,qw,qh]=board.crop||[0,0,w,h],X=P.cx-dw/2,Y=sy(P.zf,P.elev||0)-dh,m=ctx.getTransform();
+      if((Y+dh)*m.d+m.f<0||Y*m.d+m.f>LH())return;   // a scrolling plate outside the view costs nothing
+      ctx.save();if(board.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+      if(board.flip_x){ctx.translate(P.cx*2,0);ctx.scale(-1,1)}ctx.drawImage(board.image,qx,qy,qw,qh,X,Y,dw,dh);ctx.restore();return}
     ctx.drawImage(board.image,index%board.columns*w,Math.floor(index/board.columns)*h,w,h,
       P.cx-dw/2,sy(P.zf,P.elev||0)-dh,dw,dh);return
   }
@@ -4162,6 +4177,8 @@ for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(MAINTDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(SKYBARDLG))regDialogue(dialogue);
+// Emera's lift ride and Uncle Pai's (tools/layout_emera_lift_restaurant.py): four Director cinematics between the bay and the bar
+LEVELS.elift={cine:ELIFT.player.hud===false,rooms:buildLevel(ELIFT),goal:ELIFT.player.start_room,start:ELIFT.player.start_room,spawn:ELIFT.player.start_spawn,goalText:null,title:ELIFT.title,dis:ELIFT.player.disabled,party:ELIFT.player.party,roster:ELIFT.player.roster,end:ELIFT.end||null};
 LEVELS.skybar={rooms:buildLevel(SKYBAR),goal:SKYBAR.player.start_room,start:SKYBAR.player.start_room,spawn:SKYBAR.player.start_spawn,goalText:SKYBAR.goal,title:SKYBAR.title,dis:SKYBAR.player.disabled,party:SKYBAR.player.party,hero:SKYBAR.player.hero,roster:SKYBAR.player.roster,end:SKYBAR.end};
 LEVELS.maintenance={rooms:buildLevel(MAINT),goal:MAINT.player.start_room,start:MAINT.player.start_room,spawn:MAINT.player.start_spawn,goalText:MAINT.goal,title:MAINT.title,dis:MAINT.player.disabled,party:MAINT.player.party,roster:MAINT.player.roster,end:MAINT.end||null};
 LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};
@@ -4170,7 +4187,7 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={test_lighting:'littest',test_fangs_point:'fptest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
+const LEVEL_BY_ID={test_lighting:'littest',test_fangs_point:'fptest',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -6183,10 +6200,16 @@ function drawUI(){const cine=LEVELS[LEVEL].cine||!!S.cine;if(S.cine)drawCineBars
 // and mapped onto the glass with an affine fit (TL/TR/BL), clipped to the quad. Deep teal glass, gold incoming / cyan
 // outgoing bubbles (3-slice from the kit), cream text; all text is runtime.
 function drawPhone(P,ga=1){const q=P.quad;if(!q||ga<=0)return;const W0=300,H0=540,el=t-P.t0,g=ctx;   // ga: overall opacity (a dissolve revealing the shot)
-  const FR=P.frame&&HF(P.frame);if(FR){const w=q[1][0]-q[0][0],h=q[3][1]-q[0][1],mx=w*.075,my=h*.055,r=FR.res||1;g.save();g.globalAlpha=ga;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=22;
-    g.drawImage(ENVIMG()[FR.im||0],FR.x,FR.y,FR.w*r,FR.h*r,q[0][0]-mx,q[0][1]-my,w+2*mx,h+2*my);g.restore()}
+  const FR=P.frame&&HF(P.frame);if(FR){const w=q[1][0]-q[0][0],h=q[3][1]-q[0][1],mx=w*.075,my=h*.055,r=FR.res||1,B=P.frame_rect||[q[0][0]-mx,q[0][1]-my,w+2*mx,h+2*my];g.save();g.globalAlpha=ga;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=22;
+    g.drawImage(ENVIMG()[FR.im||0],FR.x,FR.y,FR.w*r,FR.h*r,B[0],B[1],B[2],B[3]);g.restore()}
   g.save();g.globalAlpha=ga;g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)g.lineTo(q[i][0],q[i][1]);g.closePath();g.clip();
   g.transform((q[1][0]-q[0][0])/W0,(q[1][1]-q[0][1])/W0,(q[3][0]-q[0][0])/H0,(q[3][1]-q[0][1])/H0,q[0][0],q[0][1]);
+  if(P.screen){const f=HF(P.screen);if(f){const r=f.res||1;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.fillStyle='#04191c';g.fillRect(0,0,W0,H0);   // a UI-001 screen template with authored icons and text (300 x 540 glass units)
+      g.drawImage(ENVIMG()[f.im||0],f.x,f.y,f.w*r,f.h*r,0,0,W0,H0)}
+    for(const c of P.items||[]){if(el<(c.at||0))continue;g.globalAlpha=ga*Math.min(1,(el-(c.at||0))/.25);
+      if(c.sprite){const f=HF(c.sprite);if(f)hBlitS(g,c.sprite,c.x-f.w*c.h/f.h/2,c.y-c.h/2,c.h/f.h)}
+      else{g.fillStyle=c.color||'#f2e6c8';g.font=(c.weight||600)+' '+(c.size||20)+'px '+(c.head?'Oswald':'Barlow')+', sans-serif';g.textAlign=c.align||'left';g.fillText(c.text,c.x,c.y)}}
+    g.restore();return}
   const bg=g.createLinearGradient(0,0,0,H0);bg.addColorStop(0,'#0f3b3d');bg.addColorStop(1,'#0a2a2d');g.fillStyle=bg;g.fillRect(0,0,W0,H0);
   g.fillStyle='rgba(120,230,230,.06)';for(let y=0;y<H0;y+=4)g.fillRect(0,y,W0,1);
   g.fillStyle='#f2e6c8';g.font='600 18px Barlow, sans-serif';g.textAlign='left';g.fillText(P.time||'07:00',16,28);
@@ -6330,7 +6353,7 @@ function finish(){if(LEVEL==='bossarena'){arenaResult(true);return}const nx=S.ne
     // a reel (the opening) hands over as a fresh start of the next level
   if(nx&&LEVELS[nx]){CH().hp=p.hp;const carry={hp:p.hp,inv:S.inv,marks:S.marks,earned:S.earned,flags:S.flags,seen:S.seen,from:LEVEL,chars:S.chars,roster:S.roster,rosters:S.rosters,hero:HERO,...cfxSaved()};
     const black=PC&&PC.fade&&PC.fade.v>=.99;LEVEL=nx;reset(carry);fade=1;pressed={};
-    if(['awakening','maintenance','bay'].includes(nx))saveGame();
+    if(['awakening','maintenance','bay','elift','skybar'].includes(nx))saveGame();
     if(black){PC.fade={from:1,to:0,dur:1.4,t:0,v:1,col:'#000000'};fade=0}return}   // a level ending on black opens from black (a cinematic re-blacks on its first step)
   running=false;const s=Math.round((performance.now()-startTime)/1000);
   if(LEVEL==='arkham'){const it=S.inv.filter(i=>/^ichor/.test(i.id)).map(i=>i.name);document.getElementById('endh').textContent='Level 3 complete';document.getElementById('endtxt').textContent=`Evan found Tim${it.length?' and left with '+it.join(', '):' and left empty-handed'}, then read the study notice on the wall. Marks: ${S.marks}. The next level (New Innsmouth Hospital) isn't wired yet.`;document.getElementById('end').hidden=false;return}
@@ -6426,6 +6449,7 @@ function arenaResult(won){
 function begin(lvl){LEVEL=lvl||'errand';hideTitleOverlays();arenaUI(LEVEL==='bossarena');reset();running=true;keys={};pressed={};cv.focus()}
 document.getElementById('play').onclick=()=>{HERO='evan';begin('errand')};document.getElementById('playO').onclick=()=>begin('opening');document.getElementById('playHM').onclick=()=>begin('morning');document.getElementById('playP').onclick=()=>begin('party');document.getElementById('play3').onclick=()=>{HERO='evan';begin('arkham')};document.getElementById('playCT').onclick=()=>{HERO='alex';begin('camtest')};document.getElementById('playSKY').onclick=()=>{HERO='evan';begin('skyrailtest')};document.getElementById('playL5T').onclick=()=>{HERO='evan';begin('l5test')};document.getElementById('playAI').onclick=()=>{HERO='evan';begin('aitest')};document.getElementById('play4').onclick=()=>{HERO='alex';begin('sneak')};document.getElementById('play5').onclick=()=>{HERO='evan';begin('study')};document.getElementById('playI1').onclick=()=>{HERO='rose';begin('interlude')};document.getElementById('play6').onclick=()=>{HERO='rose';begin('infil')};document.getElementById('playHE').onclick=()=>{HERO='evan';begin('awakening')};document.getElementById('playBay').onclick=()=>{HERO='emera';begin('bay')};document.getElementById('again').onclick=arenaTitle;
 document.getElementById('playMR').onclick=()=>{HERO='evan';begin('maintenance')};
+document.getElementById('playLift').onclick=()=>{HERO='emera';begin('elift')};
 document.getElementById('playSkyBar').onclick=()=>begin('skybar');
 document.getElementById('playBoss').onclick=arenaPicker;
 document.getElementById('open-tests').onclick=testMenu;

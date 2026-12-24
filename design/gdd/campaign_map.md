@@ -39,7 +39,7 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 | 1.10 | ~~*valeport_outriders*~~ | 3 | — | — | **Cut** [A 2026-12-06, D5]. Gretta is introduced in Act II (2.4) | — | Cut |
 | 1.11 | `hospital_awakening` | 3 | Evan | L | The dream, the IV, waking Alex, the escape with Rose | Checkpoints | Built |
 | 1.12 | *maintenance_room* | 4 | Evan | L | Drawing to cope; **telekinesis tutorial**; voicemail; land sighted | Sets `awakening_evan`, `awakening_alex` | Designed; [brief](briefs/maintenance_room.md) |
-| 1.13 | `emera_drone_bay` | 4 | Emera | V | Emera's competence; the lift and farms | Scripted repair | Partial (ends at the lift) |
+| 1.13 | `emera_drone_bay` → `emera_lift_restaurant` | 4 | Emera | V | Emera's competence; the lift and farms; soup at Uncle Pai's; the voicemail | Scripted repair, then scripted scenes | Partial (author review; hands over to 1.14) |
 | 1.14 | *skyway_bar* | 4 | Evan (Alex beat) | D | The Awakening explained; Sophetia arrives; Alex feels the room | — | Designed; [brief](briefs/skyway_bar.md) |
 | 1.15 | *emera_search* | 5 | Emera | C | Montage; the voicemail at last; to Fang's Point | — | Designed [A]; folded into [Fang's Point brief](briefs/fangs_point.md) |
 | 1.16 | *fangs_point* (concourse) | 5 | Evan | B | **B01 Guardian** (security construct): TK exposes its core | Guardian | Designed; [brief](briefs/fangs_point.md) |

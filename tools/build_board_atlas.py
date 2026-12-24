@@ -568,6 +568,8 @@ def build_kit(M, K, check, report):
     for P in K['pieces']:
         S = M['sources'][P['source']]
         im, box = Board.get(P['source'], S).cut(P['rect'], P.get('keep', 'all'), P.get('erase', ()), P.get('matte_opts'))
+        if P.get('mirror'):                  # opt-in (Emera's lift 2026-12-24): the opposite-hand fitting (a lamp on the right rail)
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
         if P.get('rotate'):
             im = im.rotate(P['rotate'], expand=True)
         if P.get('shear'):                   # opt-in (Blue Rose 2026-12-20): y += shear * x, verticals stay vertical; the

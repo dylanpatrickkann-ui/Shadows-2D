@@ -13,7 +13,7 @@
 #   Every other line is narration paraphrasing the scene plan's narrative anchors: provisional, for author review, never
 #   new spoken script. Rose's clothes stay in narration (no clothing art).
 # - Emera's repair is scripted (no repair minigame, no Repair utility handler): she moves round the drone with small contact
-#   sparks, ignores the call midway, replaces the fried lensing array and runs the scrap test. The level stops at the lift.
+#   sparks, ignores the call midway, replaces the fried lensing array and runs the scrap test. The lift hands over to emera_lift_restaurant.
 import json
 import sys
 from pathlib import Path
@@ -297,7 +297,7 @@ bay["triggers"] = [
         {"prop_move": {"id": "scrap_out", "x": J(340), "y": FY(6), "h": J(34), "t": .45, "ease": "fall", "wait": True}},
         say("bay_scrap"), {"set_flag": "bay_scrap_test"}, {"objective": "Take the lift."}, {"checkpoint": True}]}],
          ALL(F("bay_lens_replaced"), NF("bay_scrap_test")), label="Scrap test"),
-    beat("bay_lift", (388, 0, 436, 18), [{"script": [{"fade": {"to": 1, "duration": .8}}, {"wait": .85}, {"set_flag": "bay_lift"}, {"end_level": True}]}],
+    beat("bay_lift", (388, 0, 436, 18), [{"script": [{"fade": {"to": 1, "duration": .8}}, {"wait": .85}, {"set_flag": "bay_lift"}, {"end_level": "emera_lift_restaurant"}]}],
          F("bay_scrap_test"), label="Lift")]
 bay["notes"] = ("Plate industrial_mining_drone_repair_bay at 0.261 (Emera 64 px). Foreground workbench/crate are exact difference cut-outs of "
                 "'drone_repair_bay_with_new_foreground_props'; panel_work is the staged repair composite (hero hidden while it shows). Powered "
@@ -308,7 +308,7 @@ bayl = {"format": "shadows2d.level/1", "id": BA, "title": "Haven: mining-drone b
     "goal": "Repair the mining drone.",
     "player": {"party": ["emera"], "roster": "emera", "start_room": "drone_bay", "start_spawn": "start",
                "disabled": ["attack", "offense", "board", "dash", "powers"]},
-    "end": {"title": "Drone repaired", "text": "Development boundary: the lift ride, where Emera checks Evan's voicemail, is a later slice."},
+    "end": {"title": "Drone repaired", "text": "Emera takes the lift up through Haven (emera_lift_restaurant)."},
     "notes": ("Built by tools/layout_hospital_escape.py. Scripted repair only (no repair minigame; the Repair utility keeps no handler). Order 6.3: "
               "the maintenance-room telekinesis tutorial (6.2, where Evan makes the call) is not built yet, so this level is reached from the "
               "title-menu test entry. Emera's own roster (no Evan/Alex inventory)."),
@@ -331,7 +331,7 @@ FLAGS = [
     ("he_exit_open", "hospital_awakening", "Rose opened the alarmed exit"),
     ("he_escaped", "hospital_awakening", "Outside the hospital (level complete)"),
     ("bay_disconnected", "emera_drone_bay", "Drive and primary engine disconnected"),
-    ("bay_call_ignored", "emera_drone_bay", "Emera ignored Evan's call (voicemail heard later, on the lift)"),
+    ("bay_call_ignored", "emera_drone_bay", "Emera ignored Evan's call (voicemail heard later, at Uncle Pai's)"),
     ("bay_panel_staged", "emera_drone_bay", "Presentation: the staged open-panel repair layer is showing"),
     ("bay_diag_done", "emera_drone_bay", "Diagnostics done; the lensing array is fried"),
     ("bay_have_lens", "emera_drone_bay", "Replacement lensing array taken from the parts drawers"),

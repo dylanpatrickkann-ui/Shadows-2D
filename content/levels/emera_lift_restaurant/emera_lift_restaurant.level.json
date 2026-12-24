@@ -1,0 +1,1691 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "emera_lift_restaurant",
+ "title": "Haven: the lift and Uncle Pai's",
+ "order": "6.35",
+ "status": "draft",
+ "summary": "After her shift Emera rides the lift up past the docking and processing decks to the farms, sees that Evan left a voicemail and saves it for later; over soup at Uncle Pai's she finally plays it, and leaves in a hurry.",
+ "goal": "Ride up and get breakfast.",
+ "player": {
+  "party": [
+   "emera"
+  ],
+  "roster": "emera",
+  "start_room": "lift_shaft",
+  "start_spawn": "start",
+  "hud": false,
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ]
+ },
+ "end": {
+  "title": "Emera goes looking for Evan",
+  "text": "Next: the Skyway Bar."
+ },
+ "notes": "Built by tools/layout_emera_lift_restaurant.py. Chapter 4 [C] beats, staged after the author's 2026-12-24 handoff. Scripted and skippable; no new lines.",
+ "rooms": [
+  {
+   "id": "lift_shaft",
+   "name": "Service lift",
+   "size": {
+    "w": 256.044,
+    "h": 360
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "hero_sprite": "emera_illustrated",
+   "floor": {
+    "top": 190,
+    "bottom": 202.273,
+    "walk_padding": 2
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 2.575,
+    "bounds": {
+     "x": 0,
+     "y": 78.976,
+     "w": 256.044,
+     "h": 144.101
+    },
+    "outside_fill": "#0b1024"
+   },
+   "painted": {
+    "image": "art/rooms/emera_lift_restaurant/lift_backdrop.png",
+    "top": 78.976,
+    "height": 144.101,
+    "smooth": true
+   },
+   "background": [],
+   "spawns": {
+    "start": {
+     "x": 92.648,
+     "y": 196.891
+    }
+   },
+   "props": [
+    {
+     "id": "far_city",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 70.909,
+     "depth_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/source/emera_lift_restaurant_hd_2026_12_24/industrial_far_panorama.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 266.591,
+      "height": 59.774,
+      "smooth": true,
+      "crop": [
+       0,
+       36,
+       2172,
+       487
+      ]
+     }
+    },
+    {
+     "id": "deck_0",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/source/emera_lift_restaurant_hd_2026_12_24/industrial_processing_midground.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 256.044,
+      "height": 144.101,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_0_fig_0",
+     "sprite": "el_worker_clipboard",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 201.834,
+      "y": 223.077
+     },
+     "elev": 76.568,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_0_fig_1",
+     "sprite": "el_mech_maint",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 79.631,
+      "y": 223.077
+     },
+     "elev": 22.664,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_0_fig_2",
+     "sprite": "el_mech_lift_drone",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 186.061,
+      "y": 223.077
+     },
+     "elev": 91.269,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_1",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 126.136,
+     "depth_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/source/emera_lift_restaurant_hd_2026_12_24/industrial_processing_midground.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 256.044,
+      "height": 144.101,
+      "smooth": true,
+      "flip_x": true
+     }
+    },
+    {
+     "id": "deck_1_fig_3",
+     "sprite": "el_mech_porter",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 54.21,
+      "y": 223.077
+     },
+     "elev": 202.705,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_1_fig_4",
+     "sprite": "el_worker_tools",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 12.557,
+      "y": 223.077
+     },
+     "elev": 148.801,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_1_fig_5",
+     "sprite": "el_mech_lift_drone",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 102.908,
+      "y": 223.077
+     },
+     "elev": 172.23,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_2",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 252.273,
+     "depth_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/source/emera_lift_restaurant_hd_2026_12_24/industrial_processing_midground.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 256.044,
+      "height": 144.101,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_2_fig_6",
+     "sprite": "el_worker_stand",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 201.834,
+      "y": 223.077
+     },
+     "elev": 328.841,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_2_fig_7",
+     "sprite": "el_mech_porter",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 79.631,
+      "y": 223.077
+     },
+     "elev": 274.937,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "deck_2_fig_8",
+     "sprite": "el_mech_lift_drone",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 174.575,
+      "y": 223.077
+     },
+     "elev": 345.839,
+     "solid": false,
+     "haze": {
+      "color": "#2b3560",
+      "amount": 0.34,
+      "smooth": true
+     }
+    },
+    {
+     "id": "girder_0_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 118.636,
+     "solid": false
+    },
+    {
+     "id": "girder_0_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 118.636,
+     "solid": false
+    },
+    {
+     "id": "girder_0_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 118.636,
+     "solid": false
+    },
+    {
+     "id": "girder_1_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 244.773,
+     "solid": false
+    },
+    {
+     "id": "girder_1_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 244.773,
+     "solid": false
+    },
+    {
+     "id": "girder_1_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 244.773,
+     "solid": false
+    },
+    {
+     "id": "farm",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 385.909,
+     "depth_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/source/emera_lift_restaurant_hd_2026_12_24/farm_clean_background.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 256.044,
+      "height": 144.101,
+      "smooth": true
+     }
+    },
+    {
+     "id": "sun_0",
+     "sprite": "el_sun_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 93.719,
+      "y": 223.077
+     },
+     "elev": 496.627,
+     "solid": false
+    },
+    {
+     "id": "sun_1",
+     "sprite": "el_sun_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 178.404,
+      "y": 223.077
+     },
+     "elev": 496.627,
+     "solid": false
+    },
+    {
+     "id": "farm_mech_water",
+     "sprite": "el_mech_water",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 76.874,
+      "y": 223.077
+     },
+     "elev": 447.776,
+     "solid": false,
+     "haze": {
+      "color": "#8a7a4a",
+      "amount": 0.16,
+      "smooth": true
+     }
+    },
+    {
+     "id": "farm_mech_prune",
+     "sprite": "el_mech_prune",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 202.446,
+      "y": 223.077
+     },
+     "elev": 439.66,
+     "solid": false,
+     "haze": {
+      "color": "#8a7a4a",
+      "amount": 0.16,
+      "smooth": true
+     }
+    },
+    {
+     "id": "divider_brace_l0",
+     "sprite": "el_brace_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 26.591,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_r0",
+     "sprite": "el_brace_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 44.318,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_l1",
+     "sprite": "el_brace_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 90.682,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_r1",
+     "sprite": "el_brace_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 108.409,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_l2",
+     "sprite": "el_brace_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 154.773,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_r2",
+     "sprite": "el_brace_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 172.5,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_l3",
+     "sprite": "el_brace_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 218.864,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_brace_r3",
+     "sprite": "el_brace_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 236.591,
+      "y": 223.077
+     },
+     "elev": 363.409,
+     "solid": false
+    },
+    {
+     "id": "divider_low_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 373.636,
+     "solid": false
+    },
+    {
+     "id": "divider_top_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 381.136,
+     "solid": false
+    },
+    {
+     "id": "divider_low_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 373.636,
+     "solid": false
+    },
+    {
+     "id": "divider_top_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 381.136,
+     "solid": false
+    },
+    {
+     "id": "divider_low_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 373.636,
+     "solid": false
+    },
+    {
+     "id": "divider_top_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 381.136,
+     "solid": false
+    },
+    {
+     "id": "divider_plate_0",
+     "sprite": "el_plate",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 55.909,
+      "y": 223.077
+     },
+     "elev": 377.045,
+     "solid": false
+    },
+    {
+     "id": "divider_plate_1",
+     "sprite": "el_plate",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.182,
+      "y": 223.077
+     },
+     "elev": 377.045,
+     "solid": false
+    },
+    {
+     "id": "divider_plate_2",
+     "sprite": "el_plate",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 200.455,
+      "y": 223.077
+     },
+     "elev": 377.045,
+     "solid": false
+    },
+    {
+     "id": "rail_l0",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": -13.636,
+     "solid": false
+    },
+    {
+     "id": "rail_r0",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": -13.636,
+     "solid": false
+    },
+    {
+     "id": "lamp_l0",
+     "sprite": "el_lamp_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 30.682,
+      "y": 223.077
+     },
+     "elev": 62.727,
+     "solid": false
+    },
+    {
+     "id": "lamp_r0",
+     "sprite": "el_lamp_on_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 225.362,
+      "y": 223.077
+     },
+     "elev": 62.727,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_1_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 165.0,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_1_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 165.0,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_1_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 165.0,
+     "solid": false
+    },
+    {
+     "id": "rail_l1",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 103.636,
+     "solid": false
+    },
+    {
+     "id": "rail_r1",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 103.636,
+     "solid": false
+    },
+    {
+     "id": "rail_l2",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 220.909,
+     "solid": false
+    },
+    {
+     "id": "rail_r2",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 220.909,
+     "solid": false
+    },
+    {
+     "id": "lamp_l2",
+     "sprite": "el_lamp_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 30.682,
+      "y": 223.077
+     },
+     "elev": 297.273,
+     "solid": false
+    },
+    {
+     "id": "lamp_r2",
+     "sprite": "el_lamp_on_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 225.362,
+      "y": 223.077
+     },
+     "elev": 297.273,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_3_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 399.545,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_3_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 399.545,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_3_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 399.545,
+     "solid": false
+    },
+    {
+     "id": "rail_l3",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 338.182,
+     "solid": false
+    },
+    {
+     "id": "rail_r3",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 338.182,
+     "solid": false
+    },
+    {
+     "id": "rail_l4",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 455.455,
+     "solid": false
+    },
+    {
+     "id": "rail_r4",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 455.455,
+     "solid": false
+    },
+    {
+     "id": "lamp_l4",
+     "sprite": "el_lamp_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 30.682,
+      "y": 223.077
+     },
+     "elev": 531.818,
+     "solid": false
+    },
+    {
+     "id": "lamp_r4",
+     "sprite": "el_lamp_on_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 225.362,
+      "y": 223.077
+     },
+     "elev": 531.818,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_5_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 634.091,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_5_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 634.091,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_5_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 634.091,
+     "solid": false
+    },
+    {
+     "id": "rail_l5",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 572.727,
+     "solid": false
+    },
+    {
+     "id": "rail_r5",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 572.727,
+     "solid": false
+    },
+    {
+     "id": "rail_l6",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 690.0,
+     "solid": false
+    },
+    {
+     "id": "rail_r6",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 690.0,
+     "solid": false
+    },
+    {
+     "id": "lamp_l6",
+     "sprite": "el_lamp_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 30.682,
+      "y": 223.077
+     },
+     "elev": 766.364,
+     "solid": false
+    },
+    {
+     "id": "lamp_r6",
+     "sprite": "el_lamp_on_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 225.362,
+      "y": 223.077
+     },
+     "elev": 766.364,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_7_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 868.636,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_7_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 868.636,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_7_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 868.636,
+     "solid": false
+    },
+    {
+     "id": "rail_l7",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 807.273,
+     "solid": false
+    },
+    {
+     "id": "rail_r7",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 807.273,
+     "solid": false
+    },
+    {
+     "id": "rail_l8",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 924.545,
+     "solid": false
+    },
+    {
+     "id": "rail_r8",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 924.545,
+     "solid": false
+    },
+    {
+     "id": "lamp_l8",
+     "sprite": "el_lamp_on",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 30.682,
+      "y": 223.077
+     },
+     "elev": 1000.909,
+     "solid": false
+    },
+    {
+     "id": "lamp_r8",
+     "sprite": "el_lamp_on_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 225.362,
+      "y": 223.077
+     },
+     "elev": 1000.909,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_9_0",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 42.113,
+      "y": 223.077
+     },
+     "elev": 1103.182,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_9_1",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 213.931,
+      "y": 223.077
+     },
+     "elev": 1103.182,
+     "solid": false
+    },
+    {
+     "id": "shaft_beam_9_2",
+     "sprite": "el_girder",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 128.022,
+      "y": 223.077
+     },
+     "elev": 1103.182,
+     "solid": false
+    },
+    {
+     "id": "rail_l9",
+     "sprite": "el_rail_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 17.727,
+      "y": 223.077
+     },
+     "elev": 1041.818,
+     "solid": false
+    },
+    {
+     "id": "rail_r9",
+     "sprite": "el_rail_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.317,
+      "y": 223.077
+     },
+     "elev": 1041.818,
+     "solid": false
+    },
+    {
+     "id": "carriage",
+     "sprite": "el_carriage",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 130.932,
+      "y": 223.077
+     },
+     "elev": -1.091,
+     "solid": false
+    },
+    {
+     "id": "panel",
+     "sprite": "el_panel",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 41.041,
+      "y": 223.077
+     },
+     "elev": 44.869,
+     "solid": false
+    },
+    {
+     "id": "gate_left",
+     "sprite": "el_gate_left",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 22.97,
+      "y": 223.077
+     },
+     "elev": 18.836,
+     "solid": false
+    },
+    {
+     "id": "gate_right",
+     "sprite": "el_gate_right",
+     "atlas": "emera_lift_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 238.893,
+      "y": 223.077
+     },
+     "elev": 18.836,
+     "solid": false
+    }
+   ],
+   "npcs": [],
+   "exits": [],
+   "colliders": [
+    {
+     "id": "gate_l",
+     "x": 0,
+     "y": 190,
+     "w": 35.221,
+     "d": 40,
+     "h": 30
+    },
+    {
+     "id": "gate_r",
+     "x": 229.705,
+     "y": 190,
+     "w": 26.339,
+     "d": 40,
+     "h": 30
+    }
+   ],
+   "triggers": [
+    {
+     "id": "lift_fallback",
+     "area": {
+      "x": 45.941,
+      "y": 190,
+      "w": 168.45,
+      "h": 20
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Ride the lift",
+     "effects": [
+      {
+       "cinematic": "cine_el_ascent"
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "ambient": "#b3bfe8",
+    "influence": {
+     "background": 0.55,
+     "characters": 1,
+     "props": 1,
+     "foreground": 0
+    },
+    "sources": [
+     {
+      "id": "panel_glow",
+      "at": {
+       "x": 42.113,
+       "y": 192,
+       "h": 25.268
+      },
+      "radius": 34,
+      "color": "#ffb45a",
+      "intensity": 0.3
+     }
+    ]
+   },
+   "notes": "Kit and plates of the approved lift handoff. Paint order (props are wall layer, in list order): far city, decks with a few workers and mechs, girders, farm and suns, floor divider, shaft rails and beams, carriage. Emera draws in front of all of it."
+  },
+  {
+   "id": "uncle_pai",
+   "name": "Uncle Pai's",
+   "size": {
+    "w": 241.909,
+    "h": 360
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "hero_sprite": "emera_illustrated",
+   "floor": {
+    "top": 190,
+    "bottom": 234.591,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3.1,
+    "bounds": {
+     "x": 0,
+     "y": 113.636,
+     "w": 241.909,
+     "h": 120.955
+    },
+    "outside_fill": "#0a0705"
+   },
+   "painted": {
+    "image": "art/source/emera_lift_restaurant_hd_2026_12_24/uncle_pai_restaurant_plate.png",
+    "top": 113.636,
+    "height": 120.955,
+    "smooth": true
+   },
+   "background": [],
+   "spawns": {
+    "door": {
+     "x": 228.0,
+     "y": 209.909
+    },
+    "booth": {
+     "x": 155.455,
+     "y": 202.273
+    }
+   },
+   "props": [
+    {
+     "id": "booth_table_fg",
+     "pos": {
+      "x": 168.0,
+      "y": 191.909
+     },
+     "elev": -0.545,
+     "depth_offset": 0,
+     "sort_offset": 4,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/emera_lift_restaurant/booth_table_foreground.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 25.091,
+      "height": 18.818,
+      "smooth": true
+     },
+     "notes": "pixel-aligned foreground cut of the approved plate, so seated people are behind the table; nothing is drawn twice at another place"
+    },
+    {
+     "id": "front_table_fg",
+     "pos": {
+      "x": 113.591,
+      "y": 204.318
+     },
+     "elev": -0.682,
+     "depth_offset": 0,
+     "sort_offset": 6,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/emera_lift_restaurant/front_table_foreground.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 32.182,
+      "height": 23.182,
+      "smooth": true
+     },
+     "notes": "pixel-aligned foreground cut of the approved plate, so seated people are behind the table; nothing is drawn twice at another place"
+    },
+    {
+     "id": "table_napkin",
+     "sprite": "up_napkin",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 160.091,
+      "y": 191.909
+     },
+     "elev": 14.591,
+     "depth_offset": 0,
+     "sort_offset": 4.1,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "utensils",
+     "sprite": "up_utensils",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 160.091,
+      "y": 191.909
+     },
+     "elev": 14.455,
+     "depth_offset": 0,
+     "sort_offset": 4.2,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "chopsticks",
+     "sprite": "up_chopsticks",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 160.091,
+      "y": 191.909
+     },
+     "elev": 15.764,
+     "depth_offset": 0,
+     "sort_offset": 4.2,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "table_teapot",
+     "sprite": "up_teapot",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 175.636,
+      "y": 191.909
+     },
+     "elev": 15.682,
+     "depth_offset": 0,
+     "sort_offset": 4.1,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "table_cup",
+     "sprite": "up_cup",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 172.909,
+      "y": 191.909
+     },
+     "elev": 14.727,
+     "depth_offset": 0,
+     "sort_offset": 4.3,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "bowl_empty",
+     "sprite": "up_bowl_empty",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 166.227,
+      "y": 191.909
+     },
+     "elev": 15.545,
+     "depth_offset": 0,
+     "sort_offset": 4.4,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "bowl_half",
+     "sprite": "up_bowl_half",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 166.227,
+      "y": 191.909
+     },
+     "elev": 15.545,
+     "depth_offset": 0,
+     "sort_offset": 4.5,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "bowl_full",
+     "sprite": "up_bowl_full",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 166.227,
+      "y": 191.909
+     },
+     "elev": 15.545,
+     "depth_offset": 0,
+     "sort_offset": 4.6,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "backpack",
+     "sprite": "up_backpack",
+     "atlas": "uncle_pai_kit_atlas",
+     "pos": {
+      "x": 140.455,
+      "y": 196.0
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true,
+     "notes": "beside her, on the floor against the booth; hidden the moment it is in her hand (go_take_bag)"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pai_cook",
+     "character": "food_cart_cook",
+     "name": "Cook",
+     "pos": {
+      "x": 66.0,
+      "y": 196.0
+     },
+     "facing": "right",
+     "clip_below": 175.136
+    },
+    {
+     "id": "pai_reader",
+     "character": "passenger_newspaper",
+     "name": "Patron",
+     "pos": {
+      "x": 124.364,
+      "y": 205.545
+     },
+     "facing": "left",
+     "scale": 1.1
+    },
+    {
+     "id": "pai_phone",
+     "character": "passenger_phone",
+     "name": "Patron",
+     "pos": {
+      "x": 104.455,
+      "y": 205.818
+     },
+     "facing": "right",
+     "scale": 1.1
+    }
+   ],
+   "exits": [],
+   "colliders": [
+    {
+     "id": "counter",
+     "x": 0,
+     "y": 190,
+     "w": 85.227,
+     "d": 11.591,
+     "h": 30
+    },
+    {
+     "id": "front_table",
+     "x": 90.682,
+     "y": 192.045,
+     "w": 46.364,
+     "d": 15.0,
+     "h": 20
+    },
+    {
+     "id": "booth",
+     "x": 137.045,
+     "y": 190,
+     "w": 60.682,
+     "d": 3.409,
+     "h": 20
+    },
+    {
+     "id": "right_table",
+     "x": 175.227,
+     "y": 195.455,
+     "w": 38.182,
+     "d": 12.545,
+     "h": 20
+    }
+   ],
+   "triggers": [
+    {
+     "id": "booth_fallback",
+     "area": {
+      "x": 137.727,
+      "y": 193.409,
+      "w": 36.818,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Sit down",
+     "if": {
+      "not_flag": "el_message_heard"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_el_meal"
+      }
+     ]
+    },
+    {
+     "id": "door_fallback",
+     "area": {
+      "x": 215.455,
+      "y": 200.909,
+      "w": 24.545,
+      "h": 15.0
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Leave",
+     "if": {
+      "flag": "el_message_heard"
+     },
+     "effects": [
+      {
+       "end_level": "skyway_bar"
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "ambient": "#d8c4b0",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 0.5,
+     "foreground": 0
+    },
+    "sources": [
+     {
+      "id": "booth_lamps",
+      "at": {
+       "x": 169.091,
+       "y": 192,
+       "h": 60
+      },
+      "radius": 90,
+      "color": "#ffca8a",
+      "intensity": 0.34
+     },
+     {
+      "id": "counter_lamps",
+      "at": {
+       "x": 49.091,
+       "y": 192,
+       "h": 60
+      },
+      "radius": 80,
+      "color": "#ffc27a",
+      "intensity": 0.34
+     },
+     {
+      "id": "door_lamp",
+      "at": {
+       "x": 227.045,
+       "y": 192,
+       "h": 70
+      },
+      "radius": 70,
+      "color": "#ffca8a",
+      "intensity": 0.34
+     }
+    ]
+   },
+   "notes": "About 5 a.m., quiet: one cook, two patrons (existing cast). The plate's own booth, tables and chairs are the furniture; the modular furniture of the handoff board is not placed. Fallback triggers only matter if a cinematic is ever aborted."
+  }
+ ]
+}

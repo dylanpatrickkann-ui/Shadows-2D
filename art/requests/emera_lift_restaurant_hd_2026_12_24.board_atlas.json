@@ -1,0 +1,913 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "emera_lift_restaurant_hd_2026_12_24",
+ "density": 7,
+ "library": "art/sheets/emera_lift_restaurant_hd_2026_12_24",
+ "_notes": "Approved Emera lift + Uncle Pai art (2026-12-24). Rects measured on the boards (components, ramp 24-210); one scale per board. The boards are NOT drawn at one scale: matched on her face, goggles and boots, the eating board is 1.13x and the voicemail board 1.177x the lift board, the departure board 0.965x; source_heights carries that. Record: design/levels/emera_lift_restaurant/INTEGRATION.md.",
+ "sources": {
+  "uncle_pai_props": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/uncle_pai_furniture_meal_board.png",
+   "sha256": "0c8939c756808c9172ad37e6d5d0aded2b1bc4a2e2e9927c5a823430a304079d",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "emera_seated_eating": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_seated_eating_hd.png",
+   "sha256": "f9b43458a033ac6303540bd4b1ea48d8a83e88417e23bc8e7e583a203a7cd825",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "emera_seated_voicemail": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_seated_voicemail_hd.png",
+   "sha256": "fe2941d9f8ac1df0e472662d492b7a2babd65e0684a574413b7569f853e7dedd",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "emera_lift_phone_check": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_lift_phone_check_hd.png",
+   "sha256": "3963e04cb4ca3f933ce6a4a788a696215f391987dd7dfa168ea5e6236d28c14c",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "emera_departure": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_departure_hd.png",
+   "sha256": "5e298def9b518f3ac39036c9a575e5b208a7ef0a0108eb368416c060bb43bcbf",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "emera_accessories": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_backpack_phone_board.png",
+   "sha256": "c8e936d79b3c441a7edc7b11cd3ff64a0256cde76ad95cb9f2639639fd87419f",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "artificial_sun_states": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/artificial_sun_states.png",
+   "sha256": "3471253c7d3972de6885c9ea649343d9b9c227588d62dd65194a21cf17296b33",
+   "matte": "alpha",
+   "ramp": [
+    90,
+    225
+   ]
+  },
+  "lift_carriage_hardware": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/lift_carriage_hardware.png",
+   "sha256": "f9aa61e897ee2d1ab33b457900c71ea155283a9d592ece4dcd4e84ffe836a657",
+   "matte": "alpha",
+   "ramp": [
+    90,
+    225
+   ]
+  },
+  "lift_shaft_structure": {
+   "path": "art/source/emera_lift_restaurant_hd_2026_12_24/lift_shaft_structure.png",
+   "sha256": "3f261597dd38239a305826c7e42b8fb2bb550e88acd850ba1b254264ce1c8c0b",
+   "matte": "alpha",
+   "ramp": [
+    90,
+    225
+   ]
+  },
+  "con_a": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/service_constructs_a.png",
+   "sha256": "f9fd39e0848b54963550a4f503ea28f7ae37550b21eecb32175c41773bbce62e",
+   "matte": "magenta"
+  },
+  "con_b": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/service_constructs_b.png",
+   "sha256": "f2627edcdaab564cbbed4fa228cffc078a3f758819bfca443ee83f96d78cce44",
+   "matte": "magenta"
+  },
+  "con_drones": {
+   "path": "art/source/haven_vendors_env_2026-12-04/constructs/civilian_flying_drones.png",
+   "sha256": "1d3f2d38566c44e24790dc9dbb5b8614b7e1f35da360de082454e54e7829b2a0",
+   "matte": "magenta"
+  },
+  "st_workers": {
+   "path": "art/source/haven_steamworks_2026-12-04/sprites/06_workers.png",
+   "sha256": "926cbab7276c0bf7323153b98ec891d67ad2570fb2508b3173a82f878b7d3415",
+   "matte": "magenta"
+  }
+ },
+ "casts": [
+  {
+   "id": "emera_lift_cast",
+   "atlas": "art/atlases/prototype/emera_lift_cast_atlas.webp",
+   "meta_id": "emera_lift_cast",
+   "cell": [
+    60,
+    68
+   ],
+   "anchor": [
+    30,
+    66
+   ],
+   "density": 7,
+   "cols": 8,
+   "lazy_levels": [
+    "elift"
+   ],
+   "notes": "Emera on the lift and at Uncle Pai: 24 approved key poses (2026-12-24), held and timed by the Director; no loop is implied.",
+   "characters": {
+    "emera_lift": {
+     "height": 64,
+     "source_heights": {
+      "emera_lift_phone_check": 64,
+      "emera_seated_eating": 55.94,
+      "emera_seated_voicemail": 55.05,
+      "emera_departure": 64.95
+     },
+     "reference": [
+      "phone_reach",
+      "phone_take",
+      "phone_read",
+      "eat_idle",
+      "eat_dip",
+      "eat_raise",
+      "eat_swallow",
+      "vm_reach",
+      "vm_read",
+      "vm_listen",
+      "go_shoulder",
+      "go_adjust"
+     ],
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "seated": true,
+     "frames": [
+      {
+       "name": "phone_reach",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        189,
+        12,
+        173,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_take",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        669,
+        11,
+        173,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_read",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        1165,
+        11,
+        167,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_look_up",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        197,
+        526,
+        168,
+        485
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_dismiss",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        669,
+        522,
+        183,
+        489
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_lower",
+       "source": "emera_lift_phone_check",
+       "rect": [
+        1158,
+        527,
+        174,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_idle",
+       "source": "emera_seated_eating",
+       "rect": [
+        146,
+        18,
+        273,
+        478
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_dip",
+       "source": "emera_seated_eating",
+       "rect": [
+        608,
+        17,
+        328,
+        479
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_raise",
+       "source": "emera_seated_eating",
+       "rect": [
+        1111,
+        17,
+        283,
+        479
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_sip",
+       "source": "emera_seated_eating",
+       "rect": [
+        131,
+        524,
+        288,
+        485
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_swallow",
+       "source": "emera_seated_eating",
+       "rect": [
+        610,
+        529,
+        280,
+        480
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "eat_rest",
+       "source": "emera_seated_eating",
+       "rect": [
+        1125,
+        525,
+        285,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_reach",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        94,
+        10,
+        335,
+        491
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_read",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        636,
+        10,
+        296,
+        491
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_listen",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        1150,
+        11,
+        294,
+        491
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_worry",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        126,
+        525,
+        295,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_alarm",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        629,
+        525,
+        303,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "vm_lower",
+       "source": "emera_seated_voicemail",
+       "rect": [
+        1142,
+        519,
+        302,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "go_seated_phone",
+       "source": "emera_departure",
+       "rect": [
+        164,
+        43,
+        244,
+        437
+       ],
+       "keep": "main",
+       "notes": "registered, not used: the voicemail ends with the phone lowered (README_CLAUDE.md step 6)"
+      },
+      {
+       "name": "go_rise",
+       "source": "emera_departure",
+       "rect": [
+        655,
+        43,
+        206,
+        437
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "go_take_bag",
+       "source": "emera_departure",
+       "rect": [
+        1120,
+        13,
+        240,
+        467
+       ],
+       "notes": "anchor px reviewed: the bag hangs beside her boots",
+       "anchor_px": [
+        163,
+        467
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "go_shoulder",
+       "source": "emera_departure",
+       "rect": [
+        156,
+        526,
+        233,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "go_adjust",
+       "source": "emera_departure",
+       "rect": [
+        660,
+        520,
+        207,
+        483
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "go_step",
+       "source": "emera_departure",
+       "rect": [
+        1111,
+        528,
+        311,
+        473
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "phone_lower"
+      ],
+      "eat": [
+       "eat_dip",
+       "eat_raise",
+       "eat_sip",
+       "eat_swallow"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "eat": 2
+     },
+     "status": "approved 2026-12-24",
+     "notes": "Seated frames share planted boots, so the hip stays within 1 logical px between poses. The spoon, phone and (go_*) bag are drawn into the hands: hide the matching prop while they show."
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "emera_lift_kit",
+   "atlas": "art/atlases/prototype/emera_lift_kit_atlas.webp",
+   "json": "art/atlases/prototype/emera_lift_kit.json",
+   "im": 65,
+   "density": 6,
+   "native_max": 6,
+   "notes": "Lift carriage, shaft, suns and the deck figures. The four big plates are read straight from art/source.",
+   "pieces": [
+    {
+     "id": "el_carriage",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      18,
+      74,
+      1738,
+      436
+     ],
+     "width": 335.4,
+     "keep": "main"
+    },
+    {
+     "id": "el_gate_left",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      148,
+      560,
+      204,
+      302
+     ],
+     "width": 24,
+     "keep": "main"
+    },
+    {
+     "id": "el_gate_right",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      526,
+      560,
+      210,
+      302
+     ],
+     "scale_of": "el_gate_left",
+     "keep": "main"
+    },
+    {
+     "id": "el_panel",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      877,
+      543,
+      154,
+      309
+     ],
+     "height": 40,
+     "keep": "main"
+    },
+    {
+     "id": "el_lamp_off",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      1173,
+      580,
+      167,
+      251
+     ],
+     "height": 33.7,
+     "keep": "main",
+     "pair": "el_lamp",
+     "align": "bottom_center"
+    },
+    {
+     "id": "el_lamp_on",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      1445,
+      580,
+      168,
+      252
+     ],
+     "scale_of": "el_lamp_off",
+     "keep": "main",
+     "pair": "el_lamp",
+     "align": "bottom_center"
+    },
+    {
+     "id": "el_lamp_on_right",
+     "source": "lift_carriage_hardware",
+     "rect": [
+      1445,
+      580,
+      168,
+      252
+     ],
+     "scale_of": "el_lamp_off",
+     "keep": "main",
+     "mirror": true
+    },
+    {
+     "id": "el_rail_left",
+     "source": "lift_shaft_structure",
+     "rect": [
+      143,
+      51,
+      138,
+      796
+     ],
+     "width": 30,
+     "keep": "main"
+    },
+    {
+     "id": "el_rail_right",
+     "source": "lift_shaft_structure",
+     "rect": [
+      371,
+      51,
+      137,
+      795
+     ],
+     "scale_of": "el_rail_left",
+     "keep": "main"
+    },
+    {
+     "id": "el_girder",
+     "source": "lift_shaft_structure",
+     "rect": [
+      579,
+      147,
+      1123,
+      112
+     ],
+     "width": 134,
+     "keep": "main"
+    },
+    {
+     "id": "el_brace_left",
+     "source": "lift_shaft_structure",
+     "rect": [
+      1016,
+      413,
+      270,
+      279
+     ],
+     "height": 22,
+     "keep": "main",
+     "notes": "head left, foot right"
+    },
+    {
+     "id": "el_brace_right",
+     "source": "lift_shaft_structure",
+     "rect": [
+      643,
+      413,
+      271,
+      280
+     ],
+     "scale_of": "el_brace_left",
+     "keep": "main"
+    },
+    {
+     "id": "el_plate",
+     "source": "lift_shaft_structure",
+     "rect": [
+      1534,
+      515,
+      115,
+      115
+     ],
+     "width": 16,
+     "keep": "main"
+    },
+    {
+     "id": "el_sun_off",
+     "source": "artificial_sun_states",
+     "rect": [
+      102,
+      65,
+      767,
+      666
+     ],
+     "width": 57,
+     "keep": "main",
+     "pair": "el_sun"
+    },
+    {
+     "id": "el_sun_on",
+     "source": "artificial_sun_states",
+     "rect": [
+      1075,
+      65,
+      767,
+      666
+     ],
+     "scale_of": "el_sun_off",
+     "keep": "main",
+     "pair": "el_sun"
+    },
+    {
+     "id": "el_worker_clipboard",
+     "source": "st_workers",
+     "rect": [
+      496,
+      543,
+      115,
+      266
+     ],
+     "height": 13,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_worker_tools",
+     "source": "st_workers",
+     "rect": [
+      1168,
+      265,
+      148,
+      273
+     ],
+     "height": 13.3,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_worker_stand",
+     "source": "st_workers",
+     "rect": [
+      155,
+      1,
+      98,
+      266
+     ],
+     "height": 13,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_mech_porter",
+     "source": "con_b",
+     "rect": [
+      560,
+      747,
+      245,
+      337
+     ],
+     "height": 17,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_mech_maint",
+     "source": "con_a",
+     "rect": [
+      293,
+      762,
+      241,
+      252
+     ],
+     "height": 14,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_mech_lift_drone",
+     "source": "con_drones",
+     "rect": [
+      553,
+      1008,
+      251,
+      349
+     ],
+     "height": 20,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_mech_water",
+     "source": "con_b",
+     "rect": [
+      285,
+      28,
+      255,
+      294
+     ],
+     "height": 15,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    },
+    {
+     "id": "el_mech_prune",
+     "source": "con_b",
+     "rect": [
+      557,
+      28,
+      257,
+      297
+     ],
+     "height": 15,
+     "role": "background_figure",
+     "notes": "existing approved cast art at the painted decks scale (railing about 3.5 ft)"
+    }
+   ]
+  },
+  {
+   "id": "uncle_pai_kit",
+   "atlas": "art/atlases/prototype/uncle_pai_kit_atlas.webp",
+   "json": "art/atlases/prototype/uncle_pai_kit.json",
+   "im": 66,
+   "density": 9,
+   "native_max": 9,
+   "notes": "Meal states, tableware, the standalone backpack and phone. Modular booth, table, chair and tray stay in the source: the plate already paints them.",
+   "pieces": [
+    {
+     "id": "up_bowl_full",
+     "source": "uncle_pai_props",
+     "rect": [
+      45,
+      463,
+      284,
+      252
+     ],
+     "width": 10,
+     "keep": "main",
+     "pair": "up_bowl"
+    },
+    {
+     "id": "up_bowl_half",
+     "source": "uncle_pai_props",
+     "rect": [
+      398,
+      462,
+      282,
+      253
+     ],
+     "scale_of": "up_bowl_full",
+     "keep": "main",
+     "pair": "up_bowl"
+    },
+    {
+     "id": "up_bowl_empty",
+     "source": "uncle_pai_props",
+     "rect": [
+      745,
+      462,
+      283,
+      253
+     ],
+     "scale_of": "up_bowl_full",
+     "keep": "main",
+     "pair": "up_bowl"
+    },
+    {
+     "id": "up_utensils",
+     "source": "uncle_pai_props",
+     "rect": [
+      1082,
+      494,
+      342,
+      211
+     ],
+     "width": 7.5
+    },
+    {
+     "id": "up_chopsticks",
+     "source": "uncle_pai_props",
+     "rect": [
+      1082,
+      494,
+      342,
+      94
+     ],
+     "scale_of": "up_utensils",
+     "erase": [
+      [
+       1190,
+       552,
+       240,
+       60
+      ],
+      [
+       1098,
+       588,
+       120,
+       40
+      ]
+     ],
+     "notes": "chopsticks and the visible end of the rest: shown while the spoon is in her hand"
+    },
+    {
+     "id": "up_napkin",
+     "source": "uncle_pai_props",
+     "rect": [
+      40,
+      822,
+      293,
+      204
+     ],
+     "width": 6,
+     "keep": "main"
+    },
+    {
+     "id": "up_cup",
+     "source": "uncle_pai_props",
+     "rect": [
+      424,
+      830,
+      171,
+      188
+     ],
+     "width": 3.8,
+     "keep": "main"
+    },
+    {
+     "id": "up_teapot",
+     "source": "uncle_pai_props",
+     "rect": [
+      653,
+      770,
+      352,
+      265
+     ],
+     "width": 10,
+     "keep": "main"
+    },
+    {
+     "id": "up_backpack",
+     "source": "emera_accessories",
+     "rect": [
+      40,
+      13,
+      420,
+      446
+     ],
+     "height": 19.5,
+     "keep": "main"
+    },
+    {
+     "id": "up_phone_lit",
+     "source": "emera_accessories",
+     "rect": [
+      659,
+      529,
+      227,
+      451
+     ],
+     "height": 225,
+     "keep": "main"
+    },
+    {
+     "id": "up_phone_off",
+     "source": "emera_accessories",
+     "rect": [
+      163,
+      530,
+      232,
+      450
+     ],
+     "scale_of": "up_phone_lit",
+     "keep": "main"
+    }
+   ]
+  }
+ ]
+}

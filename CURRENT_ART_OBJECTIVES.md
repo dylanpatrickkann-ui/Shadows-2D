@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-24 (Haven slice audit against `main`).
+**Last reviewed:** 2026-12-24 (Emera's lift and Uncle Pai's integrated on `feature/emera-lift-restaurant`; Haven slice audit against `main`).
 **Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -52,11 +52,12 @@ Sources: [bestiary art packages](design/bestiary/art_packages.csv), [Guardian co
 
 ## P2 — Emera's transition and search
 
-**Active art pass (2026-12-24):** the author chose Emera's lift and restaurant next. Recovered the [December 1 approved lift handoff](https://chatgpt.com/library?file_id=libfile_992b28c62ab48191ad13fcf76adaa45f&account_id=personal) (`city_of_shadows_emera_lift_codex_handoff.zip`); all 11 image SHA-256 hashes match its manifest. Source package is in Library, not yet integrated into current main. Older handoff moved voicemail onto lift and skipped breakfast; the current restaurant request restores the manuscript sequence as the proposed staging: phone buzz/check in ascent, street arrival, soup, then voicemail and concern. Confirm exact blocking with author.
+**Integrated 2026-12-24, author review pending** (branch `feature/emera-lift-restaurant`, not on `main` until merged): level `emera_lift_restaurant` between the drone bay and the Skyway Bar. All 13 approved sources of the handoff are filed byte-identical in `art/source/emera_lift_restaurant_hd_2026_12_24/`. Record, measurements and edit points: [integration record](design/levels/emera_lift_restaurant/INTEGRATION.md).
 
-- [ ] **PROCESS — EM-01 Lift and infrastructure.** Approved carriage and hardware, shaft structure, industrial processing midground and far panorama, farm background, artificial sun states and three staging previews recovered. Reuse originals: fixed carriage and character, background scrolls down, structural divider behind actor, controlled light blend. Drone repair and scrap test already built.
-- [ ] **PROCESS — EM-01b Lift character.** Existing eight approved phone key poses (reach, retrieve, read, tap, listen, concern, look ahead, lower). New six-frame HD standing phone-check board **author-approved**. Match current HD Emera before activation; she checks but does not play the message until after eating. A candidate street-level preview exists in Library, confirm before reuse.
-- [ ] **PROCESS/STAGE — EM-02 Restaurant.** Revised Uncle Pai's background (subtle Albian/Japanese influence: noren, paper lantern, lattice and ceramics) **author-approved** 2026-12-24. Matching furniture/meal board (two booth seats, pedestal table, chair, three bowl fill states, utensils, napkin, cup, teapot, tray) also **author-approved**; clean alpha fringes and align bowl state pivots when slicing. Six HD seated soup-eating poses also **author-approved**. Six HD seated voicemail/concern poses **author-approved**. Six-frame HD hurried departure board (rise, retrieve backpack, shoulder it, walk) **author-approved**. Standalone backpack/phone prop board **author-approved**. All seven new sources and six recovered lift sources packaged, with references and SHA-256 provenance, in [Emera_Lift_and_Uncle_Pai_Approved_Art_Handoff.zip](https://chatgpt.com/library?file_id=libfile_0706c95dcc0c8191a24fcbcf9ecd0c46&account_id=personal). **PROCESS/STAGE next:** slice, register, integrate and review in-game; no new boards required for the core sequence. Reuse existing residents/vendors for a few patrons/staff unless author requests new cast. Approved art is not yet integrated.
+- [x] **DONE — EM-01 Lift and infrastructure.** Carriage, shaft, processing decks (three levels), far panorama, floor divider, farm and lit suns staged as separate layers; carriage and Emera stay still, scenery travels down, light goes from cool to warm. Not staged: the unlit sun and unlit lamp states (registered).
+- [x] **DONE — EM-01b Lift phone check.** The new six-pose HD board is used. She sees the notification and does not play it. The older eight-pose sheet is superseded; do not integrate it.
+- [x] **DONE — EM-02 Restaurant.** Revised plate, bowl states, tableware, standalone backpack and phone, seated eating, voicemail and departure poses staged. One cook and two patrons are existing cast. Not placed because the plate already paints them: modular booths, table, chair, tray.
+- [ ] **CHECK — EM-02b Review findings (no redraw unless the author wants it).** The four boards draw Emera at different sizes (corrected with one measured scale each). The plates are shown at 1.2x to 2x their own pixels in the closest shots. The street arrival between lift and restaurant is a fade; the older street preview stays reference only.
 - [ ] **DRAW/CHECK — EM-03 Search montage.** A compact set of reusable exterior/still shots for Emera searching, ending at Fang's Point; use existing locations instead of building every mentioned stop.
 
 Sources: [escape scene plan](design/levels/haven_escape_scene_and_asset_plan.md), [drone bay context](ai_context/scenes/emera_drone_bay.md).
@@ -83,6 +84,7 @@ Source: [non-background art status](design/non_background_art_status.md) (older 
 
 ## DONE / do not regenerate by default
 
+- Emera's lift ride and Uncle Pai's (2026-12-24, on `feature/emera-lift-restaurant` until merged): lift kit, farm, suns, restaurant, meal props, 24 HD Emera poses.
 - Opening/Haven morning environment and cast package; two integrated street toughs (eight source boards, 68 frames).
 - Upgraded Evan base, physical attacks, core movement and dialogue; Alex hoodie/tank top, bedroom, skateboard, hospital and Study variants; Alex combat package (32 sheets, 168 body frames plus FX).
 - Darcy HD, Chuck HD and diner pairing; illustrated Sadem and Xeras base designs.

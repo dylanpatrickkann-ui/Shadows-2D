@@ -1,0 +1,28 @@
+{
+ "format": "shadows2d.event/1",
+ "id": "el_resume_restaurant",
+ "on": {
+  "room_enter": {
+   "room": "uncle_pai"
+  }
+ },
+ "if": {
+  "all": [
+   {
+    "flag": "el_lift_done"
+   },
+   {
+    "not_flag": "el_arrived"
+   }
+  ]
+ },
+ "once": false,
+ "steps": [
+  {
+   "play": {
+    "cinematic": "cine_el_arrival"
+   }
+  }
+ ],
+ "notes": "Only a reload of the restaurant checkpoint: in play the lift's transition starts the arrival itself, which sets el_arrived after saving."
+}

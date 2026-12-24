@@ -1,0 +1,107 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_el_arrival",
+ "title": "Uncle Pai's: arrival",
+ "room": "uncle_pai",
+ "skippable": true,
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  }
+ },
+ "poses": {},
+ "intro": [
+  {
+   "effects": [
+    {
+     "checkpoint": true
+    },
+    {
+     "set_flag": "el_arrived"
+    }
+   ]
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 228.0,
+    "y": 209.909,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 184.091,
+    "y": 190.0,
+    "h": 20,
+    "zoom": 3.1,
+    "frame_y": 0.5,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 212.727,
+       "y": 213.182,
+       "speed": 62
+      }
+     },
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 159.545,
+       "y": 212.909,
+       "speed": 62
+      }
+     },
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 155.182,
+       "y": 202.273,
+       "speed": 55,
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.3
+     },
+     {
+      "shot": {
+       "x": 136.364,
+       "y": 190.0,
+       "h": 20,
+       "zoom": 3.1,
+       "frame_y": 0.5,
+       "move": 4.0,
+       "wait": true
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "hold": 0.35
+  }
+ ],
+ "outro": [
+  {
+   "transition": {
+    "cinematic": "cine_el_meal",
+    "style": "dissolve",
+    "fade": 1.1,
+    "fade_in": 1.1
+   }
+  }
+ ],
+ "notes": "Existing HD walk cycle (emera_illustrated, backpack on). The dissolve carries the order and the wait."
+}
