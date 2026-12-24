@@ -33,7 +33,7 @@ Every beat can be skipped; the flags are the same. Reloads return to the last ch
 | Plate | 5 plate px per engine px, uniform. Floor line at plate y 590. Follow camera at zoom 3.542 shows about two thirds of the plate |
 | Window | Both strips scaled .541 and placed by their own moon on the plate's moon (1118, 266); masked to the three panes, so frame and mullions stay the plate's. Bright clouds are toned down up to 24% to sit with the plate |
 | Evan's boards | The drawing board is drawn 1.10 times larger than the other two; corrected with one factor for the whole board |
-| Alex | Right-facing only (asymmetric tattoos). He is staged so that the approved poses are never mirrored; a probe checks every frame |
+| Alex | Drawn facing right; flipped horizontally when he faces left (author, 2026-12-24), so his tattoos swap arms there. He also stands and talks in the approved pose (`idle_sheet`) |
 | Evan's tendril to the left | Mirrored kit frame, rooted at the drawn fingertips. Evan has no asymmetric marks |
 | Cord | Beads of the approved cord laid along a hanging curve (two shapes: at the ear, returning) |
 | Chair, parts, bin | Existing art: `chair_hoodie_plain`, engineering gear, bearing and coupling, `component_bin` |
@@ -51,13 +51,13 @@ The plate has 5 px per engine px and is shown at 7.1 at default render scale, so
 ## Remaining defects
 1. **Evan has no solo hospital walk.** Walking still shows his street sprite, muted. Standing uses an approved hospital pose, so the outfit changes when he starts or stops. Needs an 8-frame walk and a neutral stand in hospital clothes.
 2. **The parts bin is an 11 x 8 px sprite** and looks blocky here. Kept for now (author, 2026-12-24).
-3. Alex watches Evan's first reach on his older sprite, because his new poses only face right.
-4. Alex's drooping stand and walk are the older hospital sheet (density 4), slightly softer than the new poses.
-5. Dialogue portraits show street clothes.
-6. No audio (the engine has no audio bus); the rattle, crash and hook sounds are logged cues.
+3. Alex's walk is the older hospital sheet (density 4), slightly softer than the new poses.
+4. Dialogue portraits show street clothes.
+5. No audio (the engine has no audio bus); the rattle, crash and hook sounds are logged cues.
 
 ## Author decisions (2026-12-24)
 - Keep the existing parts bin for now.
+- Left-facing Alex: flip the approved right-facing poses horizontally. No new left-facing art.
 - The clothes change hands during a short fade, as staged. No handover art is needed.
 
 ## Tests

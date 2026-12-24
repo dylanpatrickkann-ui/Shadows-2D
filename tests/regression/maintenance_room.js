@@ -13,7 +13,7 @@
   const seen = {};
   const watch = () => { if (LEVEL !== 'maintenance') return; const c = S.cine, e = pose('evan'), a = pose('alex');
     if (c) { (seen[c.id] = seen[c.id] || new Set()); for (const q of [e, a, pose('rose')]) if (q) seen[c.id].add(q) }
-    if (a && ALEX_HD.has(a) && (c.actors.alex.face ?? npc('alex')?.face) < 0) note('alex_mirrored', c.id + ':' + a);
+    if (a && ALEX_HD.has(a) && (c.actors.alex.face ?? npc('alex')?.face) < 0) (seen.left = seen.left || new Set()).add(a);
     if (!!(e && HELD.includes(e)) !== shown('phone_off')) note('phone', [c?.id, e, shown('phone_off')]);
     if (shown('phone') === shown('phone_off')) note('phone_double', c?.id);
     if ((shown('cord') || shown('cord_low')) !== shown('phone_off') || (shown('cord') && shown('cord_low'))) note('cord', [c?.id, e]);
@@ -60,7 +60,7 @@
     const used = {evan: new Set(), alex: new Set(), rose: new Set()}; for (const id of IDS) for (const [k, q] of Object.entries(CINE[id].poses || {})) if (seen[id]?.has(k)) for (const f of q.frames) used[q.atlas.split('_')[0]]?.add(f);
     ok('every approved key pose is staged', used.evan.size === 18 && used.alex.size === 12 && used.rose.size === 6, {evan: used.evan.size, alex: used.alex.size, rose: used.rose.size,
       left: ['evan', 'alex', 'rose'].flatMap(w => Object.keys(NSH[w + '_maint']).filter(f => !used[w].has(f)))});
-    ok('Alex is never mirrored in the approved poses', !bad.alex_mirrored, bad.alex_mirrored);
+    ok('left-facing Alex uses the approved poses, flipped, and stands in them too', seen.left?.size >= 2 && !META.alex_maint.no_mirror && LEVELS.maintenance.rooms.maintenance.npcs.find(n => n.id === 'alex').idleSheet === 'alex_maint' && !!NSH.alex_maint[META.alex_maint.anims.idle[0]]?.[1], seen.left && [...seen.left]);
     ok('off-hook plate and one cord exactly while the receiver is drawn in his hand', !bad.phone && !bad.phone_double && !bad.cord, bad);
     ok('one cabinet, one Alex, one bundle at any time', !bad.cabinet && !bad.two_alex && !bad.bundle_twice, bad);
     ok('no land and no Rose before their cue; nobody left off the floor; Evan can walk away after every beat', !bad.trapped && !bad.coast_early && !bad.rose_early && !bad.off_floor && !bad.stuck, bad);

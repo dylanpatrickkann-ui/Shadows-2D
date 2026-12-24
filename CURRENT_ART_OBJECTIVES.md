@@ -38,7 +38,7 @@ Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [
 
 - [ ] **CREATE — MR-05 Evan in hospital clothes: 8-frame walk and one neutral stand.** Not in the package. Until then he walks as his muted street sprite.
 - [x] **DECIDED — MR-06 Parts bin.** Author, 2026-12-24: keep the existing bin for now. The existing bin is an 11 x 8 px sprite and looks blocky next to the HD room. If it is replaced later, recommended: HD matching blue-gray industrial bin, same dimensions/placement and open top; existing engineering parts remain reusable.
-- [ ] **DRAW/CHECK — MR-07 Alex left-facing.** Playtest currently falls back to older sprite on the left-facing observation beat. Generate the missing left-facing hospital poses only, with correct asymmetric tattoos; do not indiscriminately mirror the approved right-facing boards.
+- [x] **DECIDED — MR-07 Alex left-facing.** Author, 2026-12-24: flip the approved right-facing poses horizontally. Done; the older sprite is no longer used when he stands or talks. No new left-facing art needed.
 - [ ] **DRAW/CHECK — MR-08 Hospital dialogue portraits.** Current portraits still depict street clothing; match existing expressions, hospital outfit, and subtle low-light eye treatment. Limit new variants to characters/expressions actually displayed in this scene.
 - [ ] **STAGE — MR-09 Follow-up review.** Short fade for the wardrobe change confirmed by the author, 2026-12-24; no additional clothes-transfer art needed unless requested. Sound is a separate engine capability, not an art blocker. PR #39 is stacked on #38; merge #38 first only with author approval. New Evan idle/walk generation blocked by current image generation limit; no new source created.
 

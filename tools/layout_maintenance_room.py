@@ -30,7 +30,7 @@ CALL = (1712, 640)                         # Evan at the phone (staged inside th
 OFF_DESK = (1690, 704)
 CAB, CAB_DOWN = (1965, 612), (1892, 664)
 ALEX = (985, 668)                          # by the window
-REACH_A = (150, 652)                       # Alex left of the shelf: his boards are right-facing (tattoos), never mirrored
+REACH_A = (150, 652)                       # Alex left of the shelf, reaching right as drawn
 REACH_E = (655, 672)                       # Evan right of the shelf, facing it
 BIN = (650, 728)
 PARTS = [('part_1', 'eng_brass_gear', 262, 694), ('part_2', 'eng_bearing', 392, 726), ('part_3', 'eng_coupling', 520, 690)]
@@ -125,7 +125,7 @@ room = {
     "painted": {"image": SRC + "01_maintenance_room_background.png", "top": Y(0), "height": U(PH_), "smooth": True},
     "background": [], "spawns": {"start": at(300, 700)}, "props": props,
     "npcs": [
-        {"id": "alex", "character": "alex_hospital", "name": "Alex", "pos": at(*ALEX), "facing": "left", "anim": "idle", "idle_lines": ["…"], "if": nf('mr_clothes_given')},
+        {"id": "alex", "character": "alex_hospital", "idle_sheet": "alex_maint", "name": "Alex", "pos": at(*ALEX), "facing": "left", "anim": "idle", "idle_lines": ["…"], "if": nf('mr_clothes_given')},
         {"id": "alex_dressed", "character": "alex_companion", "name": "Alex", "pos": at(*ALEX), "facing": "left", "anim": "idle", "if": f_('mr_clothes_given'), "notes": "existing hoodie frames, after Rose hands over the clothes"},
         {"id": "rose", "character": "rose_escape", "name": "Rose", "pos": at(150, 676), "facing": "right", "anim": "idle", "if": f_('mr_land_seen'), "idle_lines": ["We need to move."]}],
     "triggers": triggers, "exits": [],
@@ -237,15 +237,15 @@ discovery = cine(
     end=[{"set_flag": "l_maint_sketch_done"}, {"set_flag": "mr_coached"}, {"objective": "Hold U to think of the star. Release U to reach."}, {"checkpoint": True}],
     outro=[prop('wisp_shelf', False), {"face": {"actor": "evan", "dir": "right"}}, *alex_walk((420, 730), (720, 740), ALEX, start=REACH_A, face='left', speed=74)],
     release=at(*EV_NEAR, face="left"),
-    notes="Alex stands left of the shelf so the right-facing board is never mirrored. Evan's failed reach has no effect on purpose.")
+    notes="Evan's failed reach has no effect on purpose.")
 first_reach = cine(
-    'cine_mr_first_reach', 'Evan reaches', 'mr_first_reach', poses=P(EV, 'focus_star', 'reach_success', 'reach_shock', TALK),
-    intro=[shot(560, 3.7, .7), pose('evan', 'focus_star'), walk(REACH_E, 'left', 90), pose('evan', 'focus_star'), {"face": {"actor": "alex", "dir": "left"}}, hold(.35),
+    'cine_mr_first_reach', 'Evan reaches', 'mr_first_reach', poses={**P(EV, 'focus_star', 'reach_success', 'reach_shock', TALK), **P(AL, 'surprised', 'argue', 'excited_hand')},
+    intro=[shot(560, 3.7, .7), pose('evan', 'focus_star'), walk(REACH_E, 'left', 90), pose('evan', 'focus_star'), {"face": {"actor": "alex", "dir": "left"}}, pose('alex', 'excited_hand'), hold(.35),
            pose('evan', 'reach_success'), sfx('shadow_lash'), prop('tendril'), prop('embers'), *rattle(.7, 6), hold(.45), gone('tendril', .5), gone('embers', .7), hold(.3)],
-    cues={"n1": [{"face": {"actor": "evan", "dir": "right"}}, pose('evan', 'reach_shock'), shot(800, 3.7, 1.0), hold(.35)], "n3": [pose('evan', TALK)], "n5": [pose('evan', 'focus_star')]},
+    cues={"n1": [{"face": {"actor": "evan", "dir": "right"}}, pose('evan', 'reach_shock'), pose('alex', 'surprised'), shot(800, 3.7, 1.0), hold(.35)], "n2": [pose('alex', 'argue')], "n3": [pose('evan', TALK), pose('alex', None)], "n4": [pose('alex', 'argue')], "n5": [pose('evan', 'focus_star')]},
     end=[{"set_flag": "awakening_evan"}, {"set_flag": "awakening_alex"}, {"set_flag": "mr_awakened"},
          {"objective": "Approach a loose part and press U to move it into the bin. Place any two."}, {"checkpoint": True}],
-    release=at(*REACH_E, face="left"), notes="Started by the engine when U is released (room first_magick.release). Alex watches from the window on his integrated sprite: his key poses only face right.")
+    release=at(*REACH_E, face="left"), notes="Started by the engine when U is released (room first_magick.release). Alex watches from the window, his poses flipped to face left.")
 TALK_E = (1110, 690)
 tip = {"parallel": [
     [{"prop_move": {"id": "cabinet_tipping", "x": X(CAB[0] - 80), "y": Y(CAB[1] + 44), "h": L(-9), "t": .42, "spin": -.25, "ease": "fall", "wait": True}}, prop('cabinet_tipping', False),

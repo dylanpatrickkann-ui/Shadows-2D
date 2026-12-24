@@ -292,6 +292,7 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - Room `first_magick` (2026-12-24): `{tether, embers, star, hand: [x, h], pose, focus_pose, release}`. Kit frames and hero_scene poses for telekinesis
   in that room: the tether runs from the drawn hand (sprite px from the feet) to the flying part; `release` is the cinematic played when U is let go.
 - `lighting.soft_edges: true` (layered rooms, 2026-12-24): clean tinting of soft edges and smoke; costs more per tinted sprite, so only where it shows.
+- NPC `idle_sheet: "<cast id>"` (2026-12-24): while the NPC stands or talks in `idle`, that cast's idle is drawn; walking keeps the NPC's own sheet.
 - Room `hero_idle` (an anim of the room's `hero_scene`) is held while the hero stands; `hero_outfit_filter` replaces the placeholder outfit's canvas
   filter; `hero_outfit_until` names the flag that ends both.
 - A room's `hero_sprite` sheet is now waited for like a level outfit, so the default sheet never shows first.
