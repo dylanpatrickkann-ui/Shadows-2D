@@ -10,6 +10,8 @@ Base URLs (branch `main`):
   (JSON with base64 `content` and a blob `sha`. Files up to 1 MB come back inline; the generator warns if a text file
   nears that limit. Sizes are listed at the end of `INDEX.md`.)
 
+**Art planning / next assets:** For broad questions about what art is needed, what to work on next, or where the current art pass left off, fetch [`CURRENT_ART_OBJECTIVES.md`](../CURRENT_ART_OBJECTIVES.md) at the repository root first. It is the maintained priority list; only consult the named scene, character, or registry entries to resolve a specific gap. Update it after author approvals, handoffs, integrations and priority changes. Specific art production tasks still use the task router below.
+
 ## 0. Start every task from the task router (Phase 6D)
 
 Before searching or listing anything, get the briefing for the task. It is deterministic, 4–9 KB, and names the
