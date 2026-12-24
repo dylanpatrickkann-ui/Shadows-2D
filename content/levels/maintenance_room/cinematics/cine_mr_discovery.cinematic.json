@@ -1,0 +1,579 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_discovery",
+ "title": "Alex: first magick",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_magick_demo",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "draw_startled": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_startled"
+   ],
+   "shadow": false
+  },
+  "draw_rise": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_rise"
+   ],
+   "shadow": false
+  },
+  "reach_failed": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_failed"
+   ],
+   "shadow": true
+  },
+  "focus_star": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__focus_star"
+   ],
+   "shadow": true
+  },
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "first_reach": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__first_reach"
+   ],
+   "shadow": true
+  },
+  "surprised": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__surprised"
+   ],
+   "shadow": true
+  },
+  "deliberate_reach": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__deliberate_reach"
+   ],
+   "shadow": true
+  },
+  "excited_hand": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__excited_hand"
+   ],
+   "shadow": true
+  },
+  "argue": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__argue"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 20.455,
+    "y": 198.455,
+    "face": "right",
+    "pose": "first_reach"
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 222.545,
+    "y": 194.091,
+    "face": "right",
+    "pose": "draw_startled"
+   }
+  },
+  {
+   "prop": {
+    "id": "live_3",
+    "visible": true
+   }
+  },
+  {
+   "shot": {
+    "x": 223.636,
+    "y": 199.545,
+    "h": 27.273,
+    "zoom": 4.6,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "shot": {
+    "x": 45.0,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 1.15,
+    "wait": true
+   }
+  },
+  {
+   "sfx": {
+    "id": "shadow_lash"
+   }
+  },
+  {
+   "prop": {
+    "id": "lash",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "shelf_shaking",
+    "visible": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 53.473,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 52.19,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 53.24,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 52.423,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 53.006,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 52.656,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "shelf_shaking",
+    "x": 52.773,
+    "t": 0.05,
+    "wait": true
+   }
+  },
+  {
+   "prop": {
+    "id": "shelf_shaking",
+    "visible": false
+   }
+  },
+  {
+   "prop_move": {
+    "id": "lash",
+    "t": 0.4,
+    "fade_from": 0,
+    "hide": true
+   }
+  },
+  {
+   "hold": 0.35
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "surprised"
+    }
+   },
+   {
+    "shot": {
+     "x": 40.909,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 4.3,
+     "frame_y": 0.42,
+     "move": 0.8
+    }
+   }
+  ],
+  "n2": [
+   {
+    "shot": {
+     "x": 57.273,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 3.542,
+     "frame_y": 0.42,
+     "move": 0.9
+    }
+   },
+   {
+    "place": {
+     "actor": "evan",
+     "x": 133.636,
+     "y": 203.636,
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 95.455,
+     "y": 202.818,
+     "speed": 78,
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n3": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n3#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "surprised"
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n5": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "deliberate_reach"
+    }
+   },
+   {
+    "hold": 0.25
+   },
+   {
+    "prop": {
+     "id": "grasp",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "shelf_shaking",
+     "visible": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 53.273,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 52.373,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 53.073,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 52.573,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 52.873,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "shelf_shaking",
+     "x": 52.773,
+     "t": 0.05,
+     "wait": true
+    }
+   },
+   {
+    "prop": {
+     "id": "shelf_shaking",
+     "visible": false
+    }
+   },
+   {
+    "hold": 0.35
+   },
+   {
+    "prop_move": {
+     "id": "grasp",
+     "t": 0.6,
+     "fade_from": 0,
+     "hide": true
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "excited_hand"
+    }
+   },
+   {
+    "prop": {
+     "id": "wisp_shelf",
+     "visible": true
+    }
+   }
+  ],
+  "n6": [
+   {
+    "prop": {
+     "id": "wisp_shelf",
+     "visible": false
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_failed"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "surprised"
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n7": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n7#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "excited_hand"
+    }
+   },
+   {
+    "prop": {
+     "id": "wisp_shelf",
+     "visible": true
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "l_maint_sketch_done"
+  },
+  {
+   "set_flag": "mr_coached"
+  },
+  {
+   "objective": "Hold U to think of the star. Release U to reach."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "outro": [
+  {
+   "prop": {
+    "id": "wisp_shelf",
+    "visible": false
+   }
+  },
+  {
+   "face": {
+    "actor": "evan",
+    "dir": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 57.273,
+    "y": 209.091,
+    "t": 0.52,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 98.182,
+    "y": 210.455,
+    "t": 0.55,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 134.318,
+    "y": 200.636,
+    "t": 0.51,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "face": {
+    "actor": "alex",
+    "dir": "left"
+   }
+  }
+ ],
+ "release": {
+  "x": 95.455,
+  "y": 202.818,
+  "face": "left"
+ },
+ "notes": "Alex stands left of the shelf so the right-facing board is never mirrored. Evan's failed reach has no effect on purpose."
+}

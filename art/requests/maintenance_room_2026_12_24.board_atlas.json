@@ -1,0 +1,870 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "maintenance_room_2026_12_24",
+ "density": 7,
+ "library": "art/sheets/maintenance_room_2026_12_24",
+ "_notes": "Approved maintenance room art (2026-12-24). Rects measured on the boards. FX keep their soft alpha (ramp 6-235). The room plate and window panoramas are read by tools/layout_maintenance_room.py.",
+ "sources": {
+  "props": {
+   "path": "art/source/maintenance_room_2026_12_24/02_maintenance_interactive_props.png",
+   "sha256": "d9ed1e91bc649f3285371e256b85e54de768be0f51b03f57d7c7a8facaa7d6d3",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "sketch": {
+   "path": "art/source/maintenance_room_2026_12_24/04_evan_hospital_sketch_progression.png",
+   "sha256": "c0b0ee9250ec0090a25bdcd3b597595e63d9690c003082b2e2335ae6ea31be6a",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "draw": {
+   "path": "art/source/maintenance_room_2026_12_24/05_evan_hospital_drawing.png",
+   "sha256": "a5058c5006b55c174c10801264bc0ff5d8594035d1e0948e66e76343694d14c8",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "phone": {
+   "path": "art/source/maintenance_room_2026_12_24/06_evan_hospital_phone_voicemail.png",
+   "sha256": "5f9151c23f52d6184049e5a2b4788ead335ea997157633d20d411d8337c59be6",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "alex_magick": {
+   "path": "art/source/maintenance_room_2026_12_24/07_alex_hospital_first_magick.png",
+   "sha256": "4b436ada938f3dc69e974d25f1863fef90789ebfcdce62d12f7f1206551d95f5",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "alex_privacy": {
+   "path": "art/source/maintenance_room_2026_12_24/08_alex_hospital_phone_privacy.png",
+   "sha256": "995ca8d08b799b7ec64746f7fc0695363b0ac2d7b9398a5d12ac13cc9c081b7b",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "evan_magick": {
+   "path": "art/source/maintenance_room_2026_12_24/09_evan_hospital_first_magick.png",
+   "sha256": "ec57ab5075dc986a9fadef4dc0c59b702517630c8c6da55e55cce11809c06f25",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "rose_clothes": {
+   "path": "art/source/maintenance_room_2026_12_24/10_rose_hospital_clothes_handoff.png",
+   "sha256": "611f2eba5b524d4c8432c7806b0d464c52a8f01d35ab4b6c69b7f7331823c935",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fx": {
+   "path": "art/source/maintenance_room_2026_12_24/11_first_magick_telekinesis_fx.png",
+   "sha256": "18510ebcd94e298a995c5f8d1a7ee5faca9626d4614d69b7057163c7671dc222",
+   "matte": "alpha",
+   "ramp": [
+    6,
+    235
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "maintenance_cast",
+   "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp",
+   "meta_id": "maintenance_cast",
+   "cell": [
+    64,
+    74
+   ],
+   "anchor": [
+    32,
+    71
+   ],
+   "density": 7,
+   "cols": 9,
+   "lazy_levels": [
+    "maintenance"
+   ],
+   "notes": "Maintenance room: 36 approved key poses (2026-12-24), held and timed by the Director; no loop is implied.",
+   "characters": {
+    "evan_maint": {
+     "height": 68,
+     "source_heights": {
+      "draw": 56.86,
+      "phone": 68,
+      "evan_magick": 68.6
+     },
+     "reference": [
+      "draw_ready",
+      "draw_stroke_a",
+      "draw_pause",
+      "phone_reach",
+      "phone_pickup",
+      "phone_listen",
+      "reach_failed",
+      "reach_doubt",
+      "reach_success"
+     ],
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "frames": [
+      {
+       "name": "draw_ready",
+       "source": "draw",
+       "rect": [
+        114,
+        22,
+        252,
+        448
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "draw_stroke_a",
+       "source": "draw",
+       "rect": [
+        626,
+        23,
+        253,
+        447
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "draw_stroke_b",
+       "source": "draw",
+       "rect": [
+        1138,
+        23,
+        253,
+        447
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "draw_pause",
+       "source": "draw",
+       "rect": [
+        114,
+        535,
+        253,
+        447
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "draw_startled",
+       "source": "draw",
+       "rect": [
+        632,
+        530,
+        247,
+        452
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "draw_rise",
+       "source": "draw",
+       "rect": [
+        1141,
+        519,
+        222,
+        463
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_reach",
+       "source": "phone",
+       "rect": [
+        159,
+        15,
+        220,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_pickup",
+       "source": "phone",
+       "rect": [
+        671,
+        16,
+        205,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_dial",
+       "source": "phone",
+       "rect": [
+        1183,
+        16,
+        234,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_listen",
+       "source": "phone",
+       "rect": [
+        159,
+        529,
+        148,
+        485
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_voicemail",
+       "source": "phone",
+       "rect": [
+        671,
+        530,
+        155,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "phone_return",
+       "source": "phone",
+       "rect": [
+        1183,
+        530,
+        206,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_failed",
+       "source": "evan_magick",
+       "rect": [
+        154,
+        11,
+        232,
+        493
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_doubt",
+       "source": "evan_magick",
+       "rect": [
+        665,
+        12,
+        154,
+        492
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "focus_star",
+       "source": "evan_magick",
+       "rect": [
+        1178,
+        12,
+        152,
+        492
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_success",
+       "source": "evan_magick",
+       "rect": [
+        155,
+        523,
+        258,
+        493
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_shock",
+       "source": "evan_magick",
+       "rect": [
+        650,
+        523,
+        178,
+        493
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_headache",
+       "source": "evan_magick",
+       "rect": [
+        1165,
+        526,
+        169,
+        490
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "focus_star"
+      ],
+      "reach": [
+       "reach_success"
+      ],
+      "focus": [
+       "focus_star"
+      ],
+      "draw": [
+       "draw_stroke_a",
+       "draw_stroke_b"
+      ]
+     },
+     "fps": {
+      "draw": 2
+     },
+     "status": "approved 2026-12-24",
+     "notes": "The seated board is drawn 1.10x larger; source_heights corrects it. The receiver is drawn into phone_pickup..phone_return: hide the free receiver."
+    },
+    "alex_maint": {
+     "height": 66,
+     "reference": [
+      "argue",
+      "first_reach",
+      "surprised",
+      "privacy_cover",
+      "privacy_hold",
+      "privacy_release"
+     ],
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "no_mirror": [
+      "anxious_head",
+      "argue",
+      "first_reach",
+      "surprised",
+      "deliberate_reach",
+      "excited_hand",
+      "privacy_raise",
+      "privacy_cover",
+      "privacy_hold",
+      "privacy_shrug",
+      "privacy_look_away",
+      "privacy_release"
+     ],
+     "frames": [
+      {
+       "name": "anxious_head",
+       "source": "alex_magick",
+       "rect": [
+        166,
+        15,
+        175,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "argue",
+       "source": "alex_magick",
+       "rect": [
+        635,
+        15,
+        223,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "first_reach",
+       "source": "alex_magick",
+       "rect": [
+        1132,
+        12,
+        265,
+        490
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "surprised",
+       "source": "alex_magick",
+       "rect": [
+        156,
+        529,
+        180,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "deliberate_reach",
+       "source": "alex_magick",
+       "rect": [
+        619,
+        528,
+        297,
+        486
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "excited_hand",
+       "source": "alex_magick",
+       "rect": [
+        1143,
+        528,
+        194,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_raise",
+       "source": "alex_privacy",
+       "rect": [
+        195,
+        10,
+        171,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_cover",
+       "source": "alex_privacy",
+       "rect": [
+        682,
+        11,
+        183,
+        493
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_hold",
+       "source": "alex_privacy",
+       "rect": [
+        1161,
+        11,
+        182,
+        493
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_shrug",
+       "source": "alex_privacy",
+       "rect": [
+        201,
+        525,
+        175,
+        491
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_look_away",
+       "source": "alex_privacy",
+       "rect": [
+        685,
+        526,
+        168,
+        489
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "privacy_release",
+       "source": "alex_privacy",
+       "rect": [
+        1165,
+        527,
+        157,
+        488
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "privacy_release"
+      ],
+      "reach": [
+       "first_reach"
+      ]
+     },
+     "fps": {},
+     "status": "approved 2026-12-24",
+     "notes": "Right-facing only: his tattoos are asymmetric. Stage him facing right in these poses."
+    },
+    "rose_maint": {
+     "height": 67,
+     "reference": [
+      "clothes_hold",
+      "clothes_present",
+      "clothes_release"
+     ],
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "frames": [
+      {
+       "name": "clothes_carry_step_a",
+       "source": "rose_clothes",
+       "rect": [
+        111,
+        10,
+        286,
+        491
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "clothes_carry_step_b",
+       "source": "rose_clothes",
+       "rect": [
+        645,
+        10,
+        239,
+        491
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "clothes_hold",
+       "source": "rose_clothes",
+       "rect": [
+        1179,
+        9,
+        188,
+        492
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "clothes_present",
+       "source": "rose_clothes",
+       "rect": [
+        144,
+        521,
+        265,
+        492
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "clothes_release",
+       "source": "rose_clothes",
+       "rect": [
+        647,
+        521,
+        251,
+        492
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "clothes_beckon",
+       "source": "rose_clothes",
+       "rect": [
+        1138,
+        521,
+        287,
+        494
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "clothes_hold"
+      ],
+      "carry": [
+       "clothes_carry_step_a",
+       "clothes_carry_step_b"
+      ]
+     },
+     "fps": {
+      "carry": 3
+     },
+     "status": "approved 2026-12-24",
+     "notes": "The bundle is drawn into the first four poses."
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "maintenance_kit",
+   "atlas": "art/atlases/prototype/maintenance_kit_atlas.webp",
+   "json": "art/atlases/prototype/maintenance_kit.json",
+   "im": 67,
+   "density": 8,
+   "native_max": 8,
+   "notes": "Props, sketch states and first-magick FX. Pivots of FX pieces are the root (hand) point.",
+   "pieces": [
+    {
+     "id": "mr_cabinet_up",
+     "source": "props",
+     "rect": [
+      163,
+      49,
+      198,
+      437
+     ],
+     "height": 50,
+     "keep": "main"
+    },
+    {
+     "id": "mr_cabinet_down",
+     "source": "props",
+     "rect": [
+      529,
+      250,
+      445,
+      210
+     ],
+     "scale_of": "mr_cabinet_up",
+     "keep": "main"
+    },
+    {
+     "id": "mr_clock_0412",
+     "source": "props",
+     "rect": [
+      1089,
+      84,
+      340,
+      350
+     ],
+     "height": 12.5,
+     "keep": "main"
+    },
+    {
+     "id": "mr_phone_on",
+     "source": "props",
+     "rect": [
+      135,
+      572,
+      263,
+      405
+     ],
+     "height": 13.37,
+     "keep": "canvas",
+     "pivot": [
+      5.68,
+      0
+     ]
+    },
+    {
+     "id": "mr_phone_off",
+     "source": "props",
+     "rect": [
+      626,
+      572,
+      257,
+      305
+     ],
+     "scale_of": "mr_phone_on",
+     "keep": "canvas",
+     "pivot": [
+      5.18,
+      0
+     ]
+    },
+    {
+     "id": "mr_sketch_blank",
+     "source": "sketch",
+     "rect": [
+      54,
+      41,
+      668,
+      443
+     ],
+     "width": 167,
+     "keep": "main",
+     "pair": "mr_sketch",
+     "align": "bottom_center"
+    },
+    {
+     "id": "mr_sketch_layout",
+     "source": "sketch",
+     "rect": [
+      813,
+      41,
+      669,
+      443
+     ],
+     "width": 167,
+     "keep": "main",
+     "pair": "mr_sketch",
+     "align": "bottom_center"
+    },
+    {
+     "id": "mr_sketch_detail",
+     "source": "sketch",
+     "rect": [
+      54,
+      541,
+      668,
+      447
+     ],
+     "width": 167,
+     "keep": "main",
+     "pair": "mr_sketch",
+     "align": "bottom_center"
+    },
+    {
+     "id": "mr_sketch_complete",
+     "source": "sketch",
+     "rect": [
+      814,
+      542,
+      668,
+      446
+     ],
+     "width": 167,
+     "keep": "main",
+     "pair": "mr_sketch",
+     "align": "bottom_center"
+    },
+    {
+     "id": "mr_fx_wisp",
+     "source": "fx",
+     "rect": [
+      84,
+      66,
+      314,
+      390
+     ],
+     "width": 14.27,
+     "keep": "canvas",
+     "pivot": [
+      8.27,
+      12.45
+     ]
+    },
+    {
+     "id": "mr_fx_barb",
+     "source": "fx",
+     "rect": [
+      488,
+      196,
+      536,
+      184
+     ],
+     "width": 28.82,
+     "keep": "canvas",
+     "pivot": [
+      0.97,
+      6.56
+     ]
+    },
+    {
+     "id": "mr_fx_grasp",
+     "source": "fx",
+     "rect": [
+      1044,
+      172,
+      470,
+      216
+     ],
+     "width": 29.38,
+     "keep": "canvas",
+     "pivot": [
+      1.75,
+      9.12
+     ]
+    },
+    {
+     "id": "mr_fx_tendril",
+     "source": "fx",
+     "rect": [
+      30,
+      668,
+      536,
+      178
+     ],
+     "width": 28.82,
+     "keep": "canvas",
+     "pivot": [
+      1.72,
+      6.88
+     ]
+    },
+    {
+     "id": "mr_fx_star",
+     "source": "fx",
+     "rect": [
+      640,
+      566,
+      316,
+      346
+     ],
+     "width": 79.0,
+     "keep": "canvas",
+     "pivot": [
+      40.75,
+      47.0
+     ]
+    },
+    {
+     "id": "mr_fx_embers",
+     "source": "fx",
+     "rect": [
+      1112,
+      624,
+      350,
+      252
+     ],
+     "width": 38.89,
+     "keep": "canvas",
+     "pivot": [
+      16.67,
+      15.11
+     ]
+    },
+    {
+     "id": "mr_fx_tendril_left",
+     "source": "fx",
+     "rect": [
+      30,
+      668,
+      536,
+      178
+     ],
+     "width": 28.82,
+     "keep": "canvas",
+     "pivot": [
+      27.1,
+      6.88
+     ],
+     "mirror": true
+    }
+   ]
+  }
+ ]
+}

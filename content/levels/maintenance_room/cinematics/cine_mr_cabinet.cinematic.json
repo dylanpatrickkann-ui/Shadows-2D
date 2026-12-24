@@ -1,0 +1,514 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_cabinet",
+ "title": "Nothing's free",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_nothing_free",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "focus_star": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__focus_star"
+   ],
+   "shadow": true
+  },
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "reach_shock": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_shock"
+   ],
+   "shadow": true
+  },
+  "reach_headache": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_headache"
+   ],
+   "shadow": true
+  },
+  "excited_hand": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__excited_hand"
+   ],
+   "shadow": true
+  },
+  "argue": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__argue"
+   ],
+   "shadow": true
+  },
+  "first_reach": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__first_reach"
+   ],
+   "shadow": true
+  },
+  "surprised": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__surprised"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 163.636,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.7,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 151.364,
+       "y": 203.636,
+       "speed": 62,
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "alex",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 175.909,
+       "y": 201.727,
+       "t": 0.9,
+       "ease": "linear",
+       "face": "right"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "idle"
+        }
+       }
+      ]
+     },
+     {
+      "face": {
+       "actor": "alex",
+       "dir": "right"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "focus_star"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "excited_hand"
+   }
+  },
+  {
+   "prop": {
+    "id": "wisp_talk",
+    "visible": true
+   }
+  },
+  {
+   "hold": 0.5
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   }
+  ],
+  "n3": [
+   {
+    "prop": {
+     "id": "wisp_talk",
+     "visible": false
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   }
+  ],
+  "n5": [
+   {
+    "prop": {
+     "id": "cabinet_landed",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "cabinet_fallen",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "cabinet_tipping",
+     "visible": true
+    }
+   },
+   {
+    "shot": {
+     "x": 231.818,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 3.542,
+     "frame_y": 0.42,
+     "move": 0.9
+    }
+   },
+   {
+    "move": {
+     "actor": "alex",
+     "x": 210.682,
+     "y": 201.727,
+     "t": 0.9,
+     "ease": "smooth"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "first_reach"
+    }
+   },
+   {
+    "hold": 0.25
+   },
+   {
+    "sfx": {
+     "id": "shadow_lash"
+    }
+   },
+   {
+    "prop": {
+     "id": "lash_cabinet",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.08
+   },
+   {
+    "prop": {
+     "id": "lash_cabinet_far",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.1
+   },
+   {
+    "parallel": [
+     [
+      {
+       "prop_move": {
+        "id": "cabinet_tipping",
+        "x": 257.045,
+        "y": 199.0,
+        "h": -6.136,
+        "t": 0.42,
+        "spin": -0.25,
+        "ease": "fall",
+        "wait": true
+       }
+      },
+      {
+       "prop": {
+        "id": "cabinet_tipping",
+        "visible": false
+       }
+      },
+      {
+       "prop": {
+        "id": "cabinet_landed",
+        "visible": true
+       }
+      },
+      {
+       "sfx": {
+        "id": "cabinet_crash"
+       }
+      },
+      {
+       "shake": {
+        "amp": 2.2,
+        "t": 0.4
+       }
+      },
+      {
+       "effects": [
+        {
+         "sparks": {
+          "x": 258.0,
+          "y": 200.091,
+          "h": 4,
+          "n": 14,
+          "spread": 0.9,
+          "color": "#5d6a72"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "hold": 0.18
+      },
+      {
+       "prop_move": {
+        "id": "lash_cabinet",
+        "t": 0.4,
+        "fade_from": 0,
+        "hide": true
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.18
+      },
+      {
+       "prop_move": {
+        "id": "lash_cabinet_far",
+        "t": 0.4,
+        "fade_from": 0,
+        "hide": true
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n6": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "excited_hand"
+    }
+   }
+  ],
+  "n6#2": [
+   {
+    "place": {
+     "actor": "evan",
+     "x": 184.773,
+     "y": 203.636,
+     "face": "right",
+     "pose": "reach_headache"
+    }
+   },
+   {
+    "shot": {
+     "x": 212.727,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 4.0,
+     "frame_y": 0.42,
+     "move": 1.0
+    }
+   }
+  ],
+  "n7": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_headache"
+    }
+   }
+  ],
+  "n8": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n8#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "excited_hand"
+    }
+   }
+  ],
+  "n9": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ]
+ },
+ "end": [
+  {
+   "objective": "Inspect the fallen cabinet."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 184.773,
+  "y": 203.636,
+  "face": "right"
+ },
+ "outro": [
+  {
+   "hold": 0.2
+  },
+  {
+   "shot": {
+    "x": 177.273,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 1.0
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 134.318,
+    "y": 200.636,
+    "t": 1.03,
+    "ease": "linear",
+    "face": "left"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "face": {
+    "actor": "alex",
+    "dir": "right"
+   }
+  }
+ ],
+ "notes": "mr_cabinet_down is set by the dialogue's own node effect; stand-ins cover the swap until the tip has played."
+}

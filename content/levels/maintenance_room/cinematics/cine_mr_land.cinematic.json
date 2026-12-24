@@ -1,0 +1,222 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_land",
+ "title": "Land",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_land",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "focus_star": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__focus_star"
+   ],
+   "shadow": true
+  },
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "surprised": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__surprised"
+   ],
+   "shadow": true
+  },
+  "first_reach": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__first_reach"
+   ],
+   "shadow": true
+  },
+  "privacy_release": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_release"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 150.0,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.7,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 182.045,
+       "y": 202.818,
+       "speed": 62,
+       "face": "left"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "alex",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 123.409,
+       "y": 200.636,
+       "t": 0.24,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "idle"
+        }
+       }
+      ]
+     },
+     {
+      "face": {
+       "actor": "alex",
+       "dir": "right"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "focus_star"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "privacy_release"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "surprised"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "first_reach"
+    }
+   },
+   {
+    "prop_move": {
+     "id": "window_fading",
+     "t": 3.4,
+     "fade_from": 0,
+     "hide": true
+    }
+   },
+   {
+    "shot": {
+     "x": 152.727,
+     "y": 190.0,
+     "h": 31.364,
+     "zoom": 5.0,
+     "frame_y": 0.42,
+     "move": 2.6
+    }
+   },
+   {
+    "hold": 2.6
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 1.4
+  },
+  {
+   "shot": {
+    "x": 150.0,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.7,
+    "frame_y": 0.42,
+    "move": 1.6,
+    "wait": true
+   }
+  },
+  {
+   "transition": {
+    "cinematic": "cine_mr_rose",
+    "style": "cut"
+   }
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "mr_land_seen"
+  }
+ ],
+ "notes": "The node effect flips the window to the coast; the clouds stand-in on top fades, so the moon and frame never move."
+}

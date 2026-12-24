@@ -17,7 +17,7 @@
     if (rk === 'hospital_exit') { still.frames++; if (PC.fade && PC.fade.v < .05) still.clear++; still.ok = still.ok && !!room.hideHero && room.bg[0].sprite === 'he_exit_still'; }   // the still plays through to the next level on its own
   };
   const tick = (n = 1) => { for (let i = 0; i < n; i++) { if (dlg.length) { const d = dlg[0]; if (!d._seen) { d._seen = 1; said.push((d.who || '') + ': ' + d.s); } pressed.use = 1; } step(DT); watch(); } };
-  const settle = (max = 9000) => { let n = 0; while ((S.run || dlg.length) && n < max && running) { tick(); n++; } if (running) tick(2); return n; };
+  const settle = (max = 9000) => { let n = 0; while ((S.run || S.cine || dlg.length) && n < max && running) { tick(); n++; } if (running) tick(2); return n; };
   const T = id => room.triggers.find(q => q.id === id);
   const standIn = a => { for (let k = 0; k < 2; k++) for (let fx_ = .5; fx_ <= .95; fx_ += .05) for (const sx of [1, -1]) {
       const X = a.x + a.w * (sx > 0 ? fx_ : 1 - fx_), Y = a.y + a.h * (k ? .8 : .5); const x = jx(X), z = jz(Y); const [z0, z1] = zr();
@@ -92,7 +92,7 @@
   ok('argument, then ordinary drawing', press('mr_help') && (settle(), S.flags.mr_help_done) && has(/besides me/));
   ok('three drawing stages unlock coaching, not magical Sketch', press('mr_draw') && (settle(), S.flags.mr_stroke_1) && press('mr_draw_2') && (settle(), S.flags.mr_stroke_2) && press('mr_draw_3') && (settle(), S.flags.l_maint_sketch_done && S.flags.mr_coached) && powersBlocked());
   pressed.utility = 1; tick(1);
-  ok('tap alone cannot awaken Evan', !S.flags.mr_awakened && !S.run);
+  ok('tap alone cannot awaken Evan', !S.flags.mr_awakened && !S.run && !S.cine);
   keys.utility = true; pressed.utility = 1; tick(5);
   ok('holding U brings up star focus without awakening', S.mrFocus && !S.flags.mr_awakened);
   keys.utility = false; tick(3); settle();

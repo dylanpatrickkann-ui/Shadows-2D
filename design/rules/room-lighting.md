@@ -45,6 +45,7 @@ the entity's feet): `hero`, `npc:<id>`, `enemy:<id>`, `prop:<id>`.
 | `ambient_intensity` | 1 | 0–1 multiplier on the ambient. |
 | `gradient` | none | `{top, bottom, from, to}`: ambient multiplied by a vertical gradient (fractions of the room height). |
 | `influence` | none (screen model) | `{background, characters, props, foreground}` 0–1; presence selects the layered model. |
+| `soft_edges` | false | Layered rooms only: removes the pale fringe that tinting leaves on soft edges and smoke. Each tint costs about twice as much to build, so use it where soft-edged art needs it. |
 | `sources[]` | [] | Lights (below). |
 | `shadows` | none | Soft contact shadows (§4). |
 | `emissive[]` | [] | Luminous surfaces / selective bloom (§5). |

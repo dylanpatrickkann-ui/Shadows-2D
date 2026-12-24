@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Maintenance room (2026-12-24)
+
+- Status: in_progress (integrated on branch `feature/maintenance-room-art`, which builds on `feature/emera-lift-restaurant`; author review and merge pending).
+- Source: `Maintenance_Room_Approved_Art_Handoff.zip`, filed in `art/source/maintenance_room_2026_12_24/`.
+- Record: `design/levels/maintenance_room/INTEGRATION.md`.
+- Art still missing: Evan's solo hospital walk and neutral stand.
+- Done when: the author has played the room, and the branch is merged.
+
 ### Emera's lift and Uncle Pai's (2026-12-24)
 
 - Status: in_progress (integrated on branch `feature/emera-lift-restaurant`; author review and merge pending).

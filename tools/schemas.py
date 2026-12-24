@@ -223,6 +223,7 @@ PRESET = {**obj([], {"influence": obj([], {"background": UNIT, "characters": UNI
     "emissives": {"type": "object", "additionalProperties": _SET}, "notes": {"type": "string"}}, extra=False), **_C}
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
     "ambient_intensity": {"type": "number", "minimum": 0, "maximum": 1}, "gradient": GRADIENT,
+    "soft_edges": {"type": "boolean"},  # layered rooms: clean tinting of soft edges and smoke
     "influence": obj([], {"background": UNIT, "characters": UNIT, "props": UNIT, "foreground": UNIT}, extra=False),
     "shadows": SHADOWS, "emissive": {"type": "array", "items": EMISSIVE}, "zones": {"type": "array", "items": ZONE},
     "atmosphere": ATMOSPHERE, "presets": {"type": "object", "propertyNames": ID, "additionalProperties": PRESET},

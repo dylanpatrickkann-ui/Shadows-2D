@@ -1,0 +1,273 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_rose",
+ "title": "Time to move",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_rose",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "rose"
+  },
+  "alex_dressed": {
+   "ref": "npc",
+   "npc": "alex_dressed"
+  }
+ },
+ "poses": {
+  "focus_star": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__focus_star"
+   ],
+   "shadow": true
+  },
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "privacy_release": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_release"
+   ],
+   "shadow": true
+  },
+  "clothes_hold": {
+   "atlas": "rose_maint",
+   "frames": [
+    "rose_maint__clothes_hold"
+   ],
+   "shadow": true
+  },
+  "clothes_present": {
+   "atlas": "rose_maint",
+   "frames": [
+    "rose_maint__clothes_present"
+   ],
+   "shadow": true
+  },
+  "clothes_release": {
+   "atlas": "rose_maint",
+   "frames": [
+    "rose_maint__clothes_release"
+   ],
+   "shadow": true
+  },
+  "clothes_beckon": {
+   "atlas": "rose_maint",
+   "frames": [
+    "rose_maint__clothes_beckon"
+   ],
+   "shadow": true
+  },
+  "clothes_carry": {
+   "atlas": "rose_maint",
+   "frames": [
+    "rose_maint__clothes_carry_step_a",
+    "rose_maint__clothes_carry_step_b"
+   ],
+   "fps": 3.2,
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 182.045,
+    "y": 202.818,
+    "face": "left",
+    "pose": "focus_star"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 123.409,
+    "y": 200.636,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 13.091,
+    "y": 199.545,
+    "face": "right",
+    "pose": "clothes_carry"
+   }
+  },
+  {
+   "shot": {
+    "x": 150.0,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.7,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "shot": {
+    "x": 76.364,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 1.3
+   }
+  },
+  {
+   "move": {
+    "actor": "rose",
+    "x": 94.091,
+    "y": 202.818,
+    "t": 2.6,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "clothes_hold"
+   }
+  },
+  {
+   "shot": {
+    "x": 133.636,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.7,
+    "frame_y": 0.42,
+    "move": 0.9
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "focus_star"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "clothes_present"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n3": [
+   {
+    "fade": {
+     "to": 1,
+     "duration": 0.55,
+     "wait": true
+    }
+   },
+   {
+    "effects": [
+     {
+      "set_flag": "mr_clothes_given"
+     }
+    ]
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "place": {
+     "actor": "alex_dressed",
+     "x": 123.409,
+     "y": 200.636,
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "clothes_release"
+    }
+   },
+   {
+    "hold": 0.55
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.6,
+     "wait": true
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "clothes_release"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "clothes_beckon"
+   }
+  },
+  {
+   "hold": 1.1
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.8,
+    "wait": true
+   }
+  },
+  {
+   "hold": 0.05
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "mr_clothes_given"
+  },
+  {
+   "end_level": "emera_drone_bay"
+  }
+ ],
+ "notes": "Rose is the 'rose' NPC, present only after mr_land_seen. The clothes change hands during a short fade: the bundle is drawn in her arms before it and gone after it."
+}
