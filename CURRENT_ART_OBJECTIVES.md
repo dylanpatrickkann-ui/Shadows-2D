@@ -50,8 +50,11 @@ Sources: [bestiary art packages](design/bestiary/art_packages.csv), [Guardian co
 
 ## P2 — Emera's transition and search
 
-- [ ] **DRAW/CHECK — EM-01 Lift and infrastructure.** Industrial lift interior and layered cargo processing/farming panoramas; artificial sun-lights, crop beds, harvest constructs and workers as needed. Drone bay and scrap test already built.
-- [ ] **DRAW/CHECK — EM-02 Restaurant.** Uncle Pai's interior, soup/bowl/utensils, Emera eating and listening to voicemail.
+**Active art pass (2026-12-24):** the author chose Emera's lift and restaurant next. Recovered the [December 1 approved lift handoff](https://chatgpt.com/library?file_id=libfile_992b28c62ab48191ad13fcf76adaa45f&account_id=personal) (`city_of_shadows_emera_lift_codex_handoff.zip`); all 11 image SHA-256 hashes match its manifest. Source package is in Library, not yet integrated into current main. Older handoff moved voicemail onto lift and skipped breakfast; the current restaurant request restores the manuscript sequence as the proposed staging: phone buzz/check in ascent, street arrival, soup, then voicemail and concern. Confirm exact blocking with author.
+
+- [ ] **PROCESS — EM-01 Lift and infrastructure.** Approved carriage and hardware, shaft structure, industrial processing midground and far panorama, farm background, artificial sun states and three staging previews recovered. Reuse originals: fixed carriage and character, background scrolls down, structural divider behind actor, controlled light blend. Drone repair and scrap test already built.
+- [ ] **CHECK/DRAW — EM-01b Lift character.** Existing eight approved phone key poses (reach, retrieve, read, tap, listen, concern, look ahead, lower). Match current HD Emera before activation; change timing/expressions to fit the restored restaurant beat. A candidate street-level preview exists in Library, confirm before reuse.
+- [ ] **DRAW — EM-02 Restaurant.** New candidate background generated 2026-12-24; **awaiting author approval**. Next: matching modular booth/table/chair, soup and utensils, HD Emera seated eating, phone playback and concern poses. No regeneration of candidate or integration before author review.
 - [ ] **DRAW/CHECK — EM-03 Search montage.** A compact set of reusable exterior/still shots for Emera searching, ending at Fang's Point; use existing locations instead of building every mentioned stop.
 
 Sources: [escape scene plan](design/levels/haven_escape_scene_and_asset_plan.md), [drone bay context](ai_context/scenes/emera_drone_bay.md).
