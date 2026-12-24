@@ -50,11 +50,15 @@ The plate has 5 px per engine px and is shown at 7.1 at default render scale, so
 
 ## Remaining defects
 1. **Evan has no solo hospital walk.** Walking still shows his street sprite, muted. Standing uses an approved hospital pose, so the outfit changes when he starts or stops. Needs an 8-frame walk and a neutral stand in hospital clothes.
-2. **The parts bin is an 11 x 8 px sprite** and looks blocky here. The handoff asked to keep it.
+2. **The parts bin is an 11 x 8 px sprite** and looks blocky here. Kept for now (author, 2026-12-24).
 3. Alex watches Evan's first reach on his older sprite, because his new poses only face right.
 4. Alex's drooping stand and walk are the older hospital sheet (density 4), slightly softer than the new poses.
 5. Dialogue portraits show street clothes.
 6. No audio (the engine has no audio bus); the rattle, crash and hook sounds are logged cues.
+
+## Author decisions (2026-12-24)
+- Keep the existing parts bin for now.
+- The clothes change hands during a short fade, as staged. No handover art is needed.
 
 ## Tests
 `tests/regression/maintenance_room.js` (whole scene, prop states, reload, skip, abort) and `tests/regression/hospital_escape.js` (gates in order, from the hospital to the bay).
