@@ -66,7 +66,7 @@ Earlier: D4 (Chuck's look) resolved 2026-12-05; D29/D30 (Skyrail and Steamworks 
 | D23 | Spoiler-heavy docs in a public repo | **Leave public** |
 | — | Merge the design branches into main | **Yes** (done 2026-12-06) |
 | — | Chuck's height | **6 ft 11 in** (scale change is art work) |
-| — | Dealer's name on screen | **Ted** on screen; keep the `tim` id |
+| — | Dealer's name on screen | **Tim** on screen, as in the manuscript [A 2026-12-24; replaces the 2026-12-06 answer "Ted", which clashed with the party guest Ted]; id `tim` |
 
 ## Decided 2026-12-09 — first-tier hubs
 
@@ -98,14 +98,14 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 
 ## Follow-up work the decisions create
 1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.
-2. **D3 Pomni Park:** player-facing strings in `content/levels/level3_arkham_park/` (id unchanged).
-3. **D6 Tim's lines:** needs the manuscript's Ch2 exchange.
+2. **D3 Pomni Park:** done 2026-12-24 (level title, first area, sketch item, title menu; ids unchanged).
+3. **D6 Tim's lines:** done 2026-12-24 (Publish Cut 2, p. 11), with the flyer text.
 4. **G3, D8:** reflected in [briefs/fangs_point.md](briefs/fangs_point.md).
 5. **D5:** Valeport removed from the campaign map; Gretta's first appearance moves to Act II.
 6. **D11:** the boss tracker and roadmap now say golden locket.
 7. **D21, D25, D26:** recorded in `design/adaptation/decision_log.md` for the bible.
 8. **D22:** roof vision layer in `prologue_party` (Evan sketched-hallucination pool, perception cue at the inhale).
-9. **Ted:** player-facing "Tim" → "Ted" in Level 3 (NPC name, speaker labels, "Tim's apartment"); ids unchanged.
+9. ~~**Ted:** rename Tim in Level 3.~~ Withdrawn 2026-12-24: the dealer stays **Tim**.
 10. **Chuck 6 ft 11 in:** rescale Chuck's sprites relative to Evan (5 ft 11 in) in every scene he appears in.
 
 ## Bestiary checkpoint (2026-12-08)

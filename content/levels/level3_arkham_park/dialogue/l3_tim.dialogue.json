@@ -10,6 +10,10 @@
     "tim": {
       "name": "Tim",
       "character": "tim"
+    },
+    "narrator": {
+      "name": "",
+      "character": "narrator"
     }
   },
   "entry": [
@@ -23,7 +27,7 @@
       "if": {
         "flag": "l3_tim_spoken"
       },
-      "node": "shop"
+      "node": "shop_again"
     },
     {
       "node": "open"
@@ -33,46 +37,8 @@
     "open": {
       "speaker": "tim",
       "lines": [
-        "Oh. Evan."
-      ],
-      "next": "moon",
-      "effects": [
-        {
-          "npc_anim": {
-            "id": "tim_dealer",
-            "anim": "idle"
-          }
-        }
-      ]
-    },
-    "moon": {
-      "speaker": "tim",
-      "lines": [
-        "You ever wonder what’s behind the moon?",
-        "The people behind it."
-      ],
-      "next": "reply",
-      "effects": [
-        {
-          "npc_anim": {
-            "id": "tim_dealer",
-            "anim": "moon"
-          }
-        }
-      ],
-      "expression": "distant"
-    },
-    "reply": {
-      "speaker": "evan",
-      "lines": [
-        "What people?"
-      ],
-      "next": "answer"
-    },
-    "answer": {
-      "speaker": "tim",
-      "lines": [
-        "Never mind. What do you need?"
+        "Oh. Evan.",
+        "What do you need?"
       ],
       "next": "shop",
       "effects": [
@@ -81,12 +47,8 @@
             "id": "tim_dealer",
             "anim": "idle"
           }
-        },
-        {
-          "set_flag": "l3_tim_spoken"
         }
-      ],
-      "expression": "conspiratorial"
+      ]
     },
     "shop": {
       "speaker": "tim",
@@ -144,7 +106,7 @@
         },
         {
           "text": "Not today.",
-          "next": "leave"
+          "next": "smile"
         }
       ],
       "effects": [
@@ -158,6 +120,144 @@
       "expression": "amused"
     },
     "sold": {
+      "speaker": "tim",
+      "lines": [
+        "There you go."
+      ],
+      "next": "smile",
+      "expression": "amused"
+    },
+    "smile": {
+      "speaker": "tim",
+      "lines": [
+        "Hey, man, smile!",
+        "You got a lot to look forward to!",
+        "They told me so, and They never lie!"
+      ],
+      "next": "they",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "grin"
+          }
+        },
+        {
+          "set_flag": "l3_tim_spoken"
+        }
+      ],
+      "expression": "amused"
+    },
+    "they": {
+      "speaker": "evan",
+      "lines": [
+        "They?"
+      ],
+      "next": "moon"
+    },
+    "moon": {
+      "speaker": "tim",
+      "lines": [
+        "The people behind the moon! You’ve heard Them!",
+        "They told me They talk to you, too.",
+        "You might want to get your hearing checked!"
+      ],
+      "next": "leave_first",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "moon"
+          }
+        }
+      ],
+      "expression": "distant"
+    },
+    "leave_first": {
+      "speaker": "narrator",
+      "lines": [
+        "*Too much ichor, Evan tells himself. Tim fried himself a long time ago.*"
+      ],
+      "next": "@end",
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ]
+    },
+    "shop_again": {
+      "speaker": "tim",
+      "lines": [
+        "Twenty marks for a vial. Twelve for half."
+      ],
+      "choices": [
+        {
+          "text": "A full vial.",
+          "next": "sold_again",
+          "if": {
+            "marks_gte": 20
+          },
+          "effects": [
+            {
+              "add_marks": -20
+            },
+            {
+              "give_item": "ichor_vial"
+            },
+            {
+              "set_flag": "l3_ichor_bought"
+            },
+            {
+              "npc_anim": {
+                "id": "tim_dealer",
+                "anim": "sale"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Half a vial.",
+          "next": "sold_again",
+          "if": {
+            "marks_gte": 12
+          },
+          "effects": [
+            {
+              "add_marks": -12
+            },
+            {
+              "give_item": "ichor_half_vial"
+            },
+            {
+              "set_flag": "l3_ichor_bought"
+            },
+            {
+              "npc_anim": {
+                "id": "tim_dealer",
+                "anim": "handoff"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Not today.",
+          "next": "leave"
+        }
+      ],
+      "effects": [
+        {
+          "npc_anim": {
+            "id": "tim_dealer",
+            "anim": "idle"
+          }
+        }
+      ],
+      "expression": "amused"
+    },
+    "sold_again": {
       "speaker": "tim",
       "lines": [
         "There you go."
@@ -197,5 +297,5 @@
       "expression": "neutral"
     }
   },
-  "notes": "Provisional adaptation; 20/12 Marks borrowed from prologue dealer example, not confirmed canon Tim pricing. One purchase per visit sequence; if broke, player may still progress. Art cues (2026-12-05 Arkham handoff): npc_anim on open/moon/answer/shop/leave/after; the full-vial choice plays the one-shot \"sale\" (held on its last key until \"leave\" returns Tim to idle), the half-vial choice the generic \"handoff\" (the drawn vial is full). Lines, choices, marks and flags unchanged. Portraits (2026-12-05): moon distant, answer conspiratorial, shop/sold amused (handoff dialogue_cues.md)."
+  "notes": "Manuscript exchange (Publish Cut 2, Ch. 2, p. 11; decision D6): smile, they, moon are verbatim, split across boxes; leave_first is manuscript narration in present tense. It plays once, as Evan goes to leave, whether he buys or declines. open, shop, sold, leave and after are game lines. Prices are provisional. l3_tim_spoken is set on smile so an interrupted exchange can't lock the exit. Art cues: grin on smile, moon on moon, sale/handoff on the purchases, idle at the end. On-screen name is Tim (author, 2026-12-24)."
 }

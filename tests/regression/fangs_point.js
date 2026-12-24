@@ -1,7 +1,10 @@
 // Fang's Point blocking level, its wrench, hostage and boarding beats and the assembled Blue Rose (content/levels/test_fangs_point; design/levels/fangs_point/INTEGRATION.md).
 // Checks what must stay true while the author retunes it: the trigger plays it once, the hit reactions start when the
 // wrench arrives, poses resolve, control returns, skip and abort are clean, a restart resets it. No timing is asserted.
-(async () => {
+(async engineStep => {
+  // lines wait for the player: advance them while a cinematic plays (HOLD_LINES stops that)
+  let HOLD_LINES = false;
+  const step = d => { const talk = S.cine && dlg.length && !HOLD_LINES; if (talk) pressed = {use: 1}; engineStep(d); if (talk) pressed = {}; };
   const checks = [], ok = (name, v, got) => checks.push({name, ok: !!v, got: v ? undefined : got});
   const dt = 1 / 60, F = 'test_fp_wrench_thrown', ID = 'cine_fp_wrench_throw', J = CINE[ID];
   const run = s => { for (let i = 0; i < Math.round(s / dt); i++) step(dt); };
@@ -113,6 +116,12 @@
       ok('the hostage grip holds on the slope: Emera 11 px ahead, the flat-dock screen offset, within 1 px', st.grip < 1, st);
       ok('Sophetia stays in front of Emera all the way up (her hands over the wrist and ear)', !st.order, st.order);
       ok('lineup on deck inside the gate: Emera 11 px ahead of Sophetia, everyone at deck height behind the ship\'s near rail', S.flags.test_fp_boarded && npcsHere().some(q => q.id === 'fp_emera_aboard') && !CDIAG.length, {flags: Object.keys(S.flags), diag: CDIAG.slice(0, 3)});
+      // the manuscript lines (Ch. 5, p. 33): in order, each pause waits for the player, on the right staging
+      { fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); HOLD_LINES = true; const said = [], stage = [];
+        let m = 0; while (S.cine?.id === 'cine_fp_hostage' && m++ < 60 * 60) { if (dlg.length) { const c0 = S.cine.clock, s = dlg[0].s; said.push(s); run(.5); stage.push([cineActor('emera').pose, dlg[0]?.s === s]); let q = 0; while (dlg[0]?.s === s && q++ < 20) { pressed = {use: 1}; engineStep(dt); pressed = {}; } } else engineStep(dt); }
+        HOLD_LINES = false;
+        ok('hostage beat speaks its six manuscript lines in order', said.length === 6 && /^Emera/.test(said[0]) && /What are/.test(said[1]) && /Leave her/.test(said[2]) && /whatever you want/.test(said[3]) && /rose on the side/.test(said[4]) && /got me/.test(said[5]), said);
+        ok('each line waits for the player; Emera is free for the first two and held for the rest', stage.every(q => q[1]) && stage.slice(0, 2).every(q => q[0] === 'emera_aid') && stage.slice(2).every(q => q[0] === 'emera_held'), stage); }
       const g0 = G.map(q => [q.cx, q.zf, q.elev]), b0 = room.props.filter(q => /^br_/.test(q.id)).map(q => [q.id, q.cx, q.zf, q.elev, q.animName || null]);
       for (const at of [1, 4.2, 5.6, 6.4, 7.0, 7.6]) { fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); run(at); const was = S.cine?.id; if (S.cine) S.cine.skipReq = 1; const took = toEnd();
         const aboard = ['fp_sophetia_aboard', 'fp_emera_aboard', 'fp_evan_aboard'].every(i => npcsHere().some(q => q.id === i) || rk !== 'fp_lower_dock');
@@ -129,4 +138,4 @@
   J.end = chain;
   HERO = 'evan'; begin('littest'); keys = {}; pressed = {}; CDIAG.length = 0;   // leave a hero that exists in the running level
   return {checks};
-})()
+})(step)

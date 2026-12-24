@@ -1,0 +1,63 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_hostage_talk",
+  "title": "The hostage",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "emera": {
+      "name": "Emera",
+      "character": "emera"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    }
+  },
+  "entry": [
+    {
+      "node": "found"
+    }
+  ],
+  "nodes": {
+    "found": {
+      "speaker": "evan",
+      "lines": [
+        "Emera?",
+        "What are…?"
+      ],
+      "next": "leave_her"
+    },
+    "leave_her": {
+      "speaker": "evan",
+      "lines": [
+        "Leave her alone."
+      ],
+      "next": "okay"
+    },
+    "okay": {
+      "speaker": "evan",
+      "lines": [
+        "Okay! Let her go, and I’ll—I’ll do whatever you want."
+      ],
+      "next": "order"
+    },
+    "order": {
+      "speaker": "sophetia",
+      "lines": [
+        "Onto the airship. The one with the rose on the side. Quick!"
+      ],
+      "next": "got_me"
+    },
+    "got_me": {
+      "speaker": "evan",
+      "lines": [
+        "Okay, okay, you got me. Now let her—!"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 5, p. 33), verbatim; dialogue tags omitted, hyphen breaks set as dashes. Played by cine_fp_hostage in three pauses. Xeras's entrance, which cuts off the last line, is not staged here."
+}

@@ -104,6 +104,12 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 | 1.20 | Alex | run to the window; `cine_fp_window` (framing) | Rose, Sadem, the soldiers, the strike, the restraint |
 | 1.21 | none | `cine_fp_airship`: the gunship arrives at the hangar | departure, drive sabotage, the fall |
 
+## Hostage dialogue (2026-12-24)
+`cine_fp_hostage` now plays the manuscript's lines (Publish Cut 2, Ch. 5, p. 33) from `dialogue/fp_hostage_talk.dialogue.json`
+in three pauses that wait for the player: Evan sees Emera, the bargain while he kneels, and his last line while Sophetia
+holds Emera at the gangplank's edge. The grab moved from 1.45 to 1.9 s; every offset after the sync points is unchanged.
+Evan stands for "Emera?" (the manuscript has him on the ground). Xeras's entrance is still missing.
+
 ## Where to edit
 Studio (`python tools/room_editor/server.py`) → Director → `cine_fp_wrench_throw`
 (`content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json`); level `test_fangs_point`, room `fp_lower_dock`, trigger `fp_wrench`. The other four: `cine_fp_split`, `cine_fp_doorknob` (sync `cut`), `cine_fp_window`, `cine_fp_airship`.

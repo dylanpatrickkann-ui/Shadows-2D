@@ -24,7 +24,7 @@ Full list in `design/gdd/decisions.md`. Canon and bible facts from these answers
 - **D17:** the scarred older man in the study is **Xeras**.
 - **D22:** Evan's ichor visions on the roof are shown (a brief layer on his side of the frame), an approved exception to the strict Alex POV.
 - **D23:** the repo stays public.
-- **Chuck is 6 ft 11 in.** The dealer is **Ted** on screen (the `tim` id stays).
+- **Chuck is 6 ft 11 in.** The dealer is **Tim** on screen (author, 2026-12-24; the 2026-12-06 answer "Ted" is withdrawn).
 
 ---
 

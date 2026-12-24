@@ -131,7 +131,7 @@ class Continuity(unittest.TestCase):
     def test_real_content_findings_are_warnings(self):
         F = CF.continuity(CTX)
         self.assertFalse([f for f in F if f["severity"] == "error" and f["code"] != "unknown_event"])
-        self.assertTrue(any(f.get("rule") == "pomni_park_name" for f in F), "D3 Pomni Park rename is still open in Level 3 text")
+        self.assertFalse([f for f in F if f.get("rule") in ("pomni_park_name", "dealer_named_tim")], "D3 Pomni Park and the dealer's name are settled in Level 3 text (2026-12-24)")
 
     def test_deliberately_invalid_progression(self):
         tmp = fixture_root()

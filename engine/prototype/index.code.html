@@ -66,7 +66,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playHM">Haven morning (Evan)</button>
         <button id="playP">Prologue: The Party (Alex)</button>
         <button id="play">Level 1: The Errand (Evan)</button>
-        <button id="play3">Level 3: Arkham Park</button>
+        <button id="play3">Level 3: Pomni Park</button>
         <button id="play4">Level 4: Alex's bedroom</button>
         <button id="play5">Level 5: The Study</button>
       </div>
@@ -2776,6 +2776,7 @@ const LSKY={};   // Skyrail day/night test level (content/levels/test_skyrail)
 const LWLD={};   // Wilderness EDK demonstration level (content/levels/test_wilderness)
 const LSET={};   // Imperial Settlement Kit, Veraken and civilian validation rooms (content/levels/test_settlement; tools/layout_settlement.py)
 const LFPT={};   // Fang's Point blocking level (content/levels/test_fangs_point)
+const LFPTDLG={};
 const LIMP={};const LLIT={};   // LightFX test level (content/levels/test_lighting)   // Imperial EDK validation rooms (content/levels/test_imperial; tools/layout_imperial.py)
 const AMBP={};   // ambient emitter presets (engine/shared/ambient_presets.json; engine/shared/ambientfx.js)
 const LCT={};
@@ -4162,6 +4163,7 @@ for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(MAINTDLG))regDialogue(dialogue);
 for(const dialogue of Object.values(SKYBARDLG))regDialogue(dialogue);
+for(const dialogue of Object.values(LFPTDLG))regDialogue(dialogue);
 LEVELS.skybar={rooms:buildLevel(SKYBAR),goal:SKYBAR.player.start_room,start:SKYBAR.player.start_room,spawn:SKYBAR.player.start_spawn,goalText:SKYBAR.goal,title:SKYBAR.title,dis:SKYBAR.player.disabled,party:SKYBAR.player.party,hero:SKYBAR.player.hero,roster:SKYBAR.player.roster,end:SKYBAR.end};
 LEVELS.maintenance={rooms:buildLevel(MAINT),goal:MAINT.player.start_room,start:MAINT.player.start_room,spawn:MAINT.player.start_spawn,goalText:MAINT.goal,title:MAINT.title,dis:MAINT.player.disabled,party:MAINT.player.party,roster:MAINT.player.roster,end:MAINT.end||null};
 LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};

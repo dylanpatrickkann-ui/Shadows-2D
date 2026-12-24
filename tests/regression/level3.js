@@ -91,6 +91,16 @@
   // decline at 0
   start('arkham'); S.marks = 0; talkTim(); runTo(); pick(0); closeAll();
   ok('decline at 0 marks still unlocks progress, no charge', S.flags.l3_tim_spoken && S.marks === 0 && !S.flags.l3_ichor_bought, { f: S.flags, m: S.marks });
+  // the manuscript exchange (Ch. 2, p. 11) plays once, bought or declined
+  const smiles = () => { let n = 0, hit = false; while (dlg.length && n++ < 30) { hit = hit || lines().some(s => /They never lie/.test(s)); adv(); } return hit; };
+  start('arkham'); S.marks = 0; talkTim(); runTo(); pick(0);
+  ok('declining still plays the manuscript exchange', smiles());
+  S.marks = 20; talkTim(); runTo(); pick(0);
+  ok('returning to buy does not repeat it', !smiles() && S.flags.l3_ichor_bought);
+  start('arkham'); S.marks = 20; talkTim(); runTo(); pick(0);
+  ok('buying plays the manuscript exchange', smiles());
+  start('arkham'); S.marks = 0; talkTim(); runTo(); pick(0); dlg = []; tick(1);
+  ok('interrupting the exchange cannot lock the exit', S.flags.l3_tim_spoken, S.flags);
   // interrupted first talk is re-enterable
   start('arkham'); talkTim(); dlg = []; tick(1);
   ok('Tim intro interrupted before the end: spoken flag not yet set', !S.flags.l3_tim_spoken, S.flags);

@@ -24,13 +24,36 @@
         "*A hooded figure in black. Featherlike tendrils reach from its silhouette.*",
         "*A medical study flyer covers its outstretched hand.*"
       ],
+      "next": "cute"
+    },
+    "cute": {
+      "speaker": "evan",
+      "lines": [
+        "Cute."
+      ],
       "next": "flyer"
     },
     "flyer": {
       "speaker": "narrator",
       "lines": [
-        "*Outpatient accommodations. Meals. Medical ichor.*",
-        "*Cash compensation: $5,000.*"
+        "*Wanted: ichor users and addicts for medical study.*",
+        "*To aid research into developing addiction treatment plans, doctors will be gathering data on the effects of ichor on the brain and body.*"
+      ],
+      "next": "flyer_terms",
+      "effects": [
+        {
+          "closeup": {
+            "sprite": "ark_study_flyer_closeup"
+          }
+        }
+      ]
+    },
+    "flyer_terms": {
+      "speaker": "narrator",
+      "lines": [
+        "*Subjects will receive outpatient treatment.*",
+        "*All accommodations, meals, and medical ichor dosages provided.*",
+        "*Payment: All participants will receive five thousand dollars cash compensation at the end of the study.*"
       ],
       "next": "evan",
       "effects": [
@@ -44,16 +67,28 @@
     "evan": {
       "speaker": "evan",
       "lines": [
-        "Medical ichor?",
-        "Maybe I should look into this."
+        "Five thousand bucks?"
+      ],
+      "next": "seal"
+    },
+    "seal": {
+      "speaker": "narrator",
+      "lines": [
+        "*At the very end is the state seal. Serve Your Country.*",
+        "*Wasn’t Dad always telling him to serve his country?*"
       ],
       "next": "@end",
       "effects": [
+        {
+          "closeup": {
+            "sprite": "ark_study_flyer_closeup"
+          }
+        },
         {
           "set_flag": "l3_flyer_read"
         }
       ]
     }
   },
-  "notes": "Adapted from recovered outline; compensation wording provisional, not a currency reward. Verify against manuscript. Art (2026-12-05): the readable flyer close-up shows during \"flyer\" only (closeup effect, arkham_story_kit)."
+  "notes": "Flyer text is verbatim from the manuscript (Publish Cut 2, Ch. 2, p. 11), split across boxes. The closing thought and \"Cute\" are the manuscript's; seal narration is condensed to present tense. The $5,000 is story text, not a currency reward. The close-up shows on the flyer and seal nodes (arkham_story_kit)."
 }
