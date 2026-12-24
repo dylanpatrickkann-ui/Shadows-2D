@@ -37,7 +37,10 @@ Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [
 - [ ] **AUTHOR REVIEW — MR-04** Staged and tested 2026-12-24; open until the author has reviewed it in the engine. Scope: slice/register all approved sources and replace temporary presentation using handoff scene direction. Verify three drawing interactions, first failed/successful reach, two-of-three parts, flags/reload, cabinet, phone/privacy, mandatory future dialogue, land reveal, Rose and Emera transition in-engine. Review render before declaring DONE.
 
 - [ ] **CREATE — MR-05 Evan in hospital clothes: 8-frame walk and one neutral stand.** Not in the package. Until then he walks as his muted street sprite.
-- [ ] **DECIDE — MR-06 Parts bin.** The existing bin is an 11 x 8 px sprite and looks blocky next to the HD room. Kept as the handoff asked.
+- [ ] **DECIDE — MR-06 Parts bin.** The existing bin is an 11 x 8 px sprite and looks blocky next to the HD room. Kept as the handoff asked. Recommended: HD matching blue-gray industrial bin, same dimensions/placement and open top; existing engineering parts remain reusable. Await author approval.
+- [ ] **DRAW/CHECK — MR-07 Alex left-facing.** Playtest currently falls back to older sprite on the left-facing observation beat. Generate the missing left-facing hospital poses only, with correct asymmetric tattoos; do not indiscriminately mirror the approved right-facing boards.
+- [ ] **DRAW/CHECK — MR-08 Hospital dialogue portraits.** Current portraits still depict street clothing; match existing expressions, hospital outfit, and subtle low-light eye treatment. Limit new variants to characters/expressions actually displayed in this scene.
+- [ ] **STAGE — MR-09 Follow-up review.** Suggested: retain short fade for wardrobe change (author confirmation pending); no additional clothes-transfer art needed unless requested. Sound is a separate engine capability, not an art blocker. PR #39 is stacked on #38; merge #38 first only with author approval. New Evan idle/walk generation blocked by current image generation limit; no new source created.
 
 Source: [first playable pass](design/levels/maintenance_room_first_pass.md).
 
