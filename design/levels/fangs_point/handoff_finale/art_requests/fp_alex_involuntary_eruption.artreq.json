@@ -1,0 +1,42 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_alex_involuntary_eruption",
+  "kind": "character_sheet",
+  "subject": "Alex: anger and involuntary eruption",
+  "status": "approved",
+  "image_file": "../approved/fp_alex_involuntary_eruption.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Top row faces left, bottom turns right. Stage the turn or arrange scene marks for continuity; do not silently change staging. Alex is scared/angry, not choosing to attack Rose. Animate shadow entity on its own layer; do not bake FX onto body. Nominal grid only; measure actual silhouette and foot/hand anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "character": "alex",
+  "rows": [
+    {
+      "anim": "fp_alex_involuntary_eruption_row_1",
+      "frames": 3,
+      "frame_names": [
+        "window_dread",
+        "realization",
+        "accuse"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    },
+    {
+      "anim": "fp_alex_involuntary_eruption_row_2",
+      "frames": 3,
+      "frame_names": [
+        "involuntary_eruption",
+        "recoil",
+        "horror"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    }
+  ]
+}

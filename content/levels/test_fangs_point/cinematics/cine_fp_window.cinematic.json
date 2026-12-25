@@ -1,80 +1,1835 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_fp_window",
- "title": "Fang's Point: the window (blocking)",
+ "title": "Fang's Point: the window",
  "room": "fp_observation",
+ "dialogue": "fp_window_talk",
  "once": true,
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft, framing only: unit 1.20 up to the cut. Sadem, the soldiers, Rose and the restraint have no approved poses. A cinematic plays in one room, so the view down into the dock is the painted window.",
+ "notes": "Unit 1.20, manuscript pp. 33-34, approved art of 2026-12-24. Alex and Rose reach the glass; Sadem comes from the door behind them with eight mechanical soldiers (existing cast). One shot, one soldier takes it (sync: fire). No attack prompt. Ends on the call from below and cuts to cine_fp_below.",
  "actors": {
   "alex": {
    "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "fp_rose_window"
+  },
+  "sadem": {
+   "ref": "npc",
+   "npc": "fp_sadem_window"
+  },
+  "s1": {
+   "ref": "npc",
+   "npc": "fp_soldier_1"
+  },
+  "s2": {
+   "ref": "npc",
+   "npc": "fp_soldier_2"
+  },
+  "s3": {
+   "ref": "npc",
+   "npc": "fp_soldier_3"
+  },
+  "s4": {
+   "ref": "npc",
+   "npc": "fp_soldier_4"
+  },
+  "s5": {
+   "ref": "npc",
+   "npc": "fp_soldier_5"
+  },
+  "s6": {
+   "ref": "npc",
+   "npc": "fp_soldier_6"
+  },
+  "s7": {
+   "ref": "npc",
+   "npc": "fp_soldier_7"
+  },
+  "s8": {
+   "ref": "npc",
+   "npc": "fp_soldier_8"
   }
  },
- "poses": {},
+ "poses": {
+  "a_run": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__run"
+   ],
+   "shadow": true
+  },
+  "a_winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "a_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "a_insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "a_startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "a_back": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true,
+   "mirror": false
+  },
+  "a_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "a_fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "a_accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "a_alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "a_recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "a_shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "a_strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "a_clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "a_pull": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__pull_back"
+   ],
+   "shadow": true
+  },
+  "a_knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "a_kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "a_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "a_backl": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  },
+  "r_reassure": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__reassure"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_startled": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__startled"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_holster": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__reach_holster"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_hand": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__hand_on_holster"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_draw": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__draw"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_aim": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_fire": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__fire"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_recover": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__recover"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_ready": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__ready"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_empty": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__empty"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_lower": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__lower"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_drop": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__drop_pistol"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_knife0": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__draw_knife"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_guard": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__knife_guard"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_knife": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__knife_ready"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_last": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__knife_last"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_hit": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__hit"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_lift": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__hit_lift"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_fall": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__fall"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_slump": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__slump"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_down": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__down"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_run": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__run"
+   ],
+   "shadow": true
+  },
+  "r_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "r_point": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__point"
+   ],
+   "shadow": true
+  },
+  "r_volley": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__fire",
+    "rose_fpw__recover",
+    "rose_fpw__ready"
+   ],
+   "shadow": true,
+   "mirror": true,
+   "fps": 9
+  },
+  "d_walk": {
+   "atlas": "sadem_illustrated",
+   "frames": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "walk4",
+    "walk5",
+    "walk6",
+    "walk7"
+   ],
+   "shadow": true,
+   "fps": 7
+  },
+  "d_idle": {
+   "atlas": "sadem_illustrated",
+   "frames": [
+    "idle0",
+    "idle1",
+    "idle2",
+    "idle3"
+   ],
+   "shadow": true,
+   "fps": 2
+  },
+  "d_talk": {
+   "atlas": "sadem_illustrated",
+   "frames": [
+    "talk0",
+    "talk1",
+    "talk2",
+    "talk3"
+   ],
+   "shadow": true,
+   "fps": 4,
+   "once": true
+  },
+  "d_open": {
+   "atlas": "sadem_illustrated",
+   "frames": [
+    "talk2",
+    "talk3"
+   ],
+   "shadow": true,
+   "fps": 1.2
+  },
+  "d_glasses": {
+   "atlas": "sadem_illustrated",
+   "frames": [
+    "glasses0",
+    "glasses1",
+    "glasses2",
+    "glasses3"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": true
+  },
+  "m_walk": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__walk0",
+    "haven_mech_soldier__walk1",
+    "haven_mech_soldier__walk2",
+    "haven_mech_soldier__walk3",
+    "haven_mech_soldier__walk4",
+    "haven_mech_soldier__walk5"
+   ],
+   "shadow": true,
+   "fps": 7
+  },
+  "m_ready": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__raise1"
+   ],
+   "shadow": true
+  },
+  "m_step": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__intercept_step",
+    "haven_mech_soldier__plant"
+   ],
+   "shadow": true,
+   "fps": 6,
+   "once": true
+  },
+  "m_block": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__raise_block",
+    "haven_mech_soldier__braced_block"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
+  },
+  "m_maul": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__mauled_impact",
+    "haven_mech_soldier__mauled_stumble",
+    "haven_mech_soldier__damaged_stance"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": true
+  },
+  "m_hurt": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__damaged_idle"
+   ],
+   "shadow": true
+  },
+  "m_aim": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__raise2",
+    "haven_mech_soldier__raise3",
+    "haven_mech_soldier__raise4",
+    "haven_mech_soldier__aim_hold"
+   ],
+   "shadow": true,
+   "fps": 8,
+   "once": true
+  }
+ },
+ "cues": {
+  "there": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_point"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_listen"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 212,
+     "h": 46,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0.5
+    }
+   }
+  ],
+  "not_leaving": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_insist"
+    }
+   },
+   {
+    "shot": {
+     "x": 244,
+     "y": 212,
+     "h": 42,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0.3
+    }
+   }
+  ],
+  "care": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_reassure"
+    }
+   },
+   {
+    "face": {
+     "actor": "rose",
+     "dir": "left"
+    }
+   }
+  ],
+  "hope": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_startled"
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_startled"
+    }
+   }
+  ],
+  "unnecessary": [
+   {
+    "shot": {
+     "x": 168,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0.4
+    }
+   }
+  ],
+  "you": [
+   {
+    "shot": {
+     "x": 292,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.7,
+     "frame_y": 0.5,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_backl"
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   }
+  ],
+  "remember": [
+   {
+    "shot": {
+     "x": 156,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_open"
+    }
+   }
+  ],
+  "remember#2": [
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_glasses"
+    }
+   }
+  ],
+  "remember#3": [
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_talk"
+    }
+   }
+  ],
+  "run": [
+   {
+    "shot": {
+     "x": 290,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0
+    }
+   }
+  ],
+  "no": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_fists"
+    }
+   }
+  ],
+  "what": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_reassure"
+    }
+   }
+  ],
+  "dark": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_accuse"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_ready"
+    }
+   }
+  ],
+  "dark#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_fists"
+    }
+   }
+  ],
+  "brave": [
+   {
+    "shot": {
+     "x": 156,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.6,
+     "frame_y": 0.5,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_open"
+    }
+   }
+  ],
+  "brave#3": [
+   {
+    "shot": {
+     "x": 196,
+     "y": 212,
+     "h": 42,
+     "zoom": 2.3,
+     "frame_y": 0.5,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_talk"
+    }
+   }
+  ],
+  "brave#4": [
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_idle"
+    }
+   }
+  ],
+  "brave#6": [
+   {
+    "pose": {
+     "actor": "sadem",
+     "pose": "d_open"
+    }
+   },
+   {
+    "shot": {
+     "x": 160,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.7,
+     "frame_y": 0.5,
+     "move": 1.0
+    }
+   }
+  ],
+  "called": [
+   {
+    "shot": {
+     "x": 296,
+     "y": 212,
+     "h": 44,
+     "zoom": 2.7,
+     "frame_y": 0.5,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_alarm"
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "right"
+    }
+   }
+  ]
+ },
  "timeline": {
   "tracks": [
    {
-    "id": "camera",
-    "kind": "camera",
+    "id": "fade",
+    "kind": "transitions",
     "clips": [
      {
-      "id": "cam_alex",
+      "id": "black",
       "at": 0,
-      "dur": 0.5,
+      "dur": 0,
       "step": {
-       "shot": {
-        "x": 285.0,
-        "y": 211.0,
-        "h": 42.0,
-        "zoom": 2.6,
-        "frame_y": 0.6,
-        "move": 0.5
+       "fade": {
+        "to": 1,
+        "duration": 0
        }
       }
      },
      {
-      "id": "cam_window",
-      "at": 0.8,
-      "dur": 1.6,
+      "id": "clear",
+      "at": 0.12,
+      "dur": 0.4,
       "step": {
-       "shot": {
-        "x": 322.5,
-        "y": 205.0,
-        "h": 51.0,
-        "zoom": 2.6,
-        "frame_y": 0.6,
-        "move": 1.6
+       "fade": {
+        "to": 0,
+        "duration": 0.4
        }
-      }
-     },
-     {
-      "id": "cam_hold",
-      "at": 2.5,
-      "dur": 1.0,
-      "step": {
-       "hold": 1.0
       }
      }
     ]
    },
    {
-    "id": "hero",
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_run",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 238,
+        "y": 212,
+        "h": 42,
+        "zoom": 2.35,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_door",
+      "at": {
+       "after": "say_ship",
+       "offset": 0.12
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 143,
+        "y": 212,
+        "h": 42,
+        "zoom": 2.3,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_wide",
+      "at": {
+       "after": "sadem_stop",
+       "offset": -0.5
+      },
+      "dur": 0.6,
+      "step": {
+       "shot": {
+        "x": 196,
+        "y": 212,
+        "h": 42,
+        "zoom": 2.3,
+        "frame_y": 0.5,
+        "move": 0.6
+       }
+      }
+     },
+     {
+      "id": "shake_shot",
+      "at": {
+       "after": "fire",
+       "offset": 0
+      },
+      "dur": 0.2,
+      "step": {
+       "shake": {
+        "amp": 2.2,
+        "t": 0.2
+       }
+      }
+     },
+     {
+      "id": "cam_out",
+      "at": {
+       "after": "say_call",
+       "offset": 0.05
+      },
+      "dur": 0.35,
+      "step": {
+       "hold": 0.35
+      }
+     }
+    ]
+   },
+   {
+    "id": "alex",
     "kind": "actor",
     "clips": [
      {
-      "id": "alex_mark",
-      "at": 0,
-      "dur": 0.5,
+      "id": "a_in",
+      "at": 0.1,
+      "dur": 0,
       "step": {
-       "walk": {
+       "place": {
         "actor": "alex",
-        "x": 294.0,
-        "y": 202.0,
-        "speed": 70,
+        "x": 178,
+        "y": 211,
+        "face": "right",
+        "pose": "a_run"
+       }
+      }
+     },
+     {
+      "id": "a_run",
+      "at": 0.12,
+      "dur": 0.62,
+      "step": {
+       "move": {
+        "actor": "alex",
+        "x": 228,
+        "y": 211,
+        "t": 0.62,
+        "pose": "a_run",
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "id": "a_stop",
+      "at": 0.8,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "a_winded"
+       }
+      }
+     },
+     {
+      "id": "a_behind",
+      "at": {
+       "after": "sadem_stop",
+       "offset": -0.3
+      },
+      "dur": 0.7,
+      "step": {
+       "move": {
+        "actor": "alex",
+        "x": 320,
+        "y": 206,
+        "t": 0.7,
+        "pose": "a_backl",
+        "ease": "smooth",
         "face": "right"
+       }
+      }
+     },
+     {
+      "id": "a_wall",
+      "at": {
+       "after": "sadem_stop",
+       "offset": 0.45
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "alex",
+        "x": 320,
+        "y": 206,
+        "face": "left",
+        "pose": "a_stand"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "rose",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "r_in",
+      "at": 0.1,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "rose",
+        "x": 214,
+        "y": 208,
+        "face": "right",
+        "pose": "r_run"
+       }
+      }
+     },
+     {
+      "id": "r_run",
+      "at": 0.12,
+      "dur": 0.62,
+      "step": {
+       "move": {
+        "actor": "rose",
+        "x": 266,
+        "y": 208,
+        "t": 0.62,
+        "pose": "r_run",
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "id": "r_stop",
+      "at": 0.8,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_winded"
+       }
+      }
+     },
+     {
+      "id": "r_hand",
+      "at": {
+       "after": "sadem_stop",
+       "offset": -0.1
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "rose",
+        "x": 262,
+        "y": 208,
+        "face": "left",
+        "pose": "r_hand"
+       }
+      }
+     },
+     {
+      "id": "r_draw",
+      "at": {
+       "after": "sadem_stop",
+       "offset": 0.2
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_draw"
+       }
+      }
+     },
+     {
+      "id": "r_aim",
+      "at": {
+       "after": "sadem_stop",
+       "offset": 0.4
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_aim"
+       }
+      }
+     },
+     {
+      "id": "r_fire",
+      "at": {
+       "after": "fire",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_fire"
+       }
+      }
+     },
+     {
+      "id": "r_recover",
+      "at": {
+       "after": "fire",
+       "offset": 0.16
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_recover"
+       }
+      }
+     },
+     {
+      "id": "r_ready",
+      "at": {
+       "after": "fire",
+       "offset": 0.42
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "rose",
+        "pose": "r_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sadem",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "d_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sadem",
+        "x": 38,
+        "y": 209,
+        "face": "right",
+        "pose": "d_walk"
+       }
+      }
+     },
+     {
+      "id": "d_walk",
+      "at": {
+       "after": "say_hope",
+       "offset": 0
+      },
+      "dur": 1.8,
+      "step": {
+       "move": {
+        "actor": "sadem",
+        "x": 130,
+        "y": 209,
+        "t": 1.8,
+        "pose": "d_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "sadem_stop",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sadem",
+        "pose": "d_idle"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s1",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s1_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s1",
+        "x": 18,
+        "y": 203,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s1_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s1",
+        "x": 104,
+        "y": 203,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s1_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s1",
+        "pose": "m_ready"
+       }
+      }
+     },
+     {
+      "id": "s1_step",
+      "at": {
+       "after": "fire",
+       "offset": -0.42
+      },
+      "dur": 0.36,
+      "step": {
+       "move": {
+        "actor": "s1",
+        "x": 163,
+        "y": 213,
+        "t": 0.36,
+        "pose": "m_step",
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "id": "s1_block",
+      "at": {
+       "after": "fire",
+       "offset": -0.05
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s1",
+        "pose": "m_block"
+       }
+      }
+     },
+     {
+      "id": "s1_hit",
+      "at": {
+       "after": "fire",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s1",
+        "pose": "m_maul"
+       }
+      }
+     },
+     {
+      "id": "s1_back",
+      "at": {
+       "after": "fire",
+       "offset": 0.75
+      },
+      "dur": 0.9,
+      "step": {
+       "move": {
+        "actor": "s1",
+        "x": 112,
+        "y": 204,
+        "t": 0.9,
+        "pose": "m_hurt",
+        "ease": "out"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s2_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s2",
+        "x": 2,
+        "y": 214,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s2_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s2",
+        "x": 88,
+        "y": 214,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s2_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s2",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s3_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s3",
+        "x": -14,
+        "y": 205,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s3_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s3",
+        "x": 72,
+        "y": 205,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s3_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s3",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s4_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s4",
+        "x": -30,
+        "y": 216,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s4_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s4",
+        "x": 56,
+        "y": 216,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s4_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s4",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s5_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s5",
+        "x": -42,
+        "y": 206,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s5_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s5",
+        "x": 44,
+        "y": 206,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s5_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s5",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s6_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s6",
+        "x": -58,
+        "y": 215,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s6_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s6",
+        "x": 28,
+        "y": 215,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s6_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s6",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s7_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s7",
+        "x": -72,
+        "y": 207,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s7_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s7",
+        "x": 14,
+        "y": 207,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s7_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s7",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s8_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "s8",
+        "x": -84,
+        "y": 214,
+        "face": "right",
+        "pose": "m_walk"
+       }
+      }
+     },
+     {
+      "id": "s8_go",
+      "at": {
+       "after": "say_hope",
+       "offset": -0.0
+      },
+      "dur": 1.7,
+      "step": {
+       "move": {
+        "actor": "s8",
+        "x": 2,
+        "y": 214,
+        "t": 1.7,
+        "pose": "m_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "s8_halt",
+      "at": {
+       "after": "say_hope",
+       "offset": 1.75
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "s8",
+        "pose": "m_ready"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sync",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "fire",
+      "at": {
+       "after": "sadem_stop",
+       "offset": 0.95
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "hit_sparks",
+      "at": {
+       "after": "fire",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "sparks": {
+          "x": 176,
+          "y": 213,
+          "h": 36,
+          "n": 12,
+          "color": "#ffc070"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "shotfx",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "muzzle",
+      "at": {
+       "after": "fire",
+       "offset": 0
+      },
+      "dur": 0.09,
+      "step": {
+       "beam": {
+        "from": {
+         "actor": "rose",
+         "x": 29,
+         "h": 41
+        },
+        "to": {
+         "x": 178,
+         "y": 213,
+         "h": 36
+        },
+        "t": 0.09,
+        "width": 0.7,
+        "color": "#ffcf80"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "shadow",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "coil_on",
+      "at": {
+       "after": "fire",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "sadem_coil",
+        "visible": true,
+        "anim": "drift"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say_ship",
+      "at": 1.2,
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "further",
+        "until": "hope"
+       }
+      }
+     },
+     {
+      "id": "say_hope",
+      "at": {
+       "after": "say_ship",
+       "offset": 0.45
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "hope",
+        "until": "unnecessary"
+       }
+      }
+     },
+     {
+      "id": "say_doctor",
+      "at": {
+       "after": "fire",
+       "offset": 1.0
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "unnecessary",
+        "until": "called"
+       }
+      }
+     },
+     {
+      "id": "say_call",
+      "at": {
+       "after": "say_doctor",
+       "offset": 0.05
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "called"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "to_below",
+      "at": {
+       "after": "say_call",
+       "offset": 0.42
+      },
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_lower_dock",
+        "spawn": "berth",
+        "cinematic": "cine_fp_below",
+        "style": "cut"
        }
       }
      }
@@ -82,20 +1837,24 @@
    }
   ]
  },
- "end": [
+ "end": [],
+ "skip_end": [
   {
    "set_flag": "test_fp_window"
+  },
+  {
+   "set_flag": "test_fp_alex_restrained"
   },
   {
    "script": [
     {
      "fade": {
       "to": 1,
-      "duration": 0.6
+      "duration": 0
      }
     },
     {
-     "wait": 0.65
+     "wait": 0.1
     },
     {
      "lead": "emera"
@@ -107,12 +1866,12 @@
      }
     },
     {
-     "wait": 0.2
+     "wait": 0.1
     },
     {
      "fade": {
       "to": 0,
-      "duration": 0.8
+      "duration": 0.5
      }
     }
    ]

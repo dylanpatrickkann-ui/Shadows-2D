@@ -1,0 +1,427 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_plummet",
+ "title": "Fang's Point: the Blue Rose falls",
+ "room": "fp_exterior",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "The approved exterior plate. The whole ship and crew play at half size in one rig, the gunship's approved three-quarter reveal in another at the same half size: 591 against 213 engine px, 100 ft against 36. The Blue Rose drops bow first out of the port and shrinks into the cloud.",
+ "actors": {
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_ship_x"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "fp_emera_ship_x"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_ship_x"
+  }
+ },
+ "poses": {
+  "s_alarm": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__alarm"
+   ],
+   "shadow": false,
+   "mirror": true
+  },
+  "m_alarm": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__alarm"
+   ],
+   "shadow": false
+  },
+  "e_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": false
+  },
+  "s_reach": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__reach"
+   ],
+   "shadow": false,
+   "mirror": true,
+   "offset": [
+    -31.48,
+    -31.85
+   ]
+  },
+  "m_reach": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__reach"
+   ],
+   "shadow": false
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 700,
+        "y": 180,
+        "h": 0,
+        "zoom": 1,
+        "frame_y": 0.5
+       }
+      }
+     },
+     {
+      "id": "cam_down",
+      "at": 0.35,
+      "dur": 1.7,
+      "step": {
+       "shot": {
+        "x": 660,
+        "y": 196,
+        "h": 0,
+        "zoom": 1.25,
+        "frame_y": 0.5,
+        "move": 1.7,
+        "ease": "smooth"
+       }
+      }
+     },
+     {
+      "id": "shake",
+      "at": 0,
+      "dur": 2.2,
+      "step": {
+       "shake": {
+        "amp": 2.5,
+        "t": 2.2
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 683,
+        "y": 180.3,
+        "face": "left",
+        "pose": "s_alarm",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "m0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "emera",
+        "x": 714,
+        "y": 180.4,
+        "face": "right",
+        "pose": "m_alarm",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "e0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 730,
+        "y": 179.6,
+        "face": "right",
+        "pose": "e_reach",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ship",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "ship0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "rig": {
+        "id": "ship",
+        "props": [
+         "brx_*"
+        ],
+        "actors": [
+         "sophetia",
+         "emera",
+         "evan"
+        ],
+        "pivot": {
+         "x": 705,
+         "y": 180,
+         "h": 34
+        },
+        "scale": 0.5,
+        "x": -155,
+        "h": -34,
+        "rot": -10
+       }
+      }
+     },
+     {
+      "id": "ship_fall",
+      "at": 0.04,
+      "dur": 2.6,
+      "step": {
+       "rig": {
+        "id": "ship",
+        "scale": 0.2,
+        "x": -95,
+        "h": -150,
+        "rot": -52,
+        "t": 2.6,
+        "ease": "fall",
+        "sway": {
+         "rot": 2,
+         "x": 0.6,
+         "period": 0.35
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "gun",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "gun0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "rig": {
+        "id": "gun",
+        "props": [
+         "reveal"
+        ],
+        "pivot": {
+         "x": 820,
+         "y": 180,
+         "h": 40
+        },
+        "scale": 0.5,
+        "x": -14,
+        "h": 0
+       }
+      }
+     },
+     {
+      "id": "gun_drift",
+      "at": 0.04,
+      "dur": 3.2,
+      "step": {
+       "rig": {
+        "id": "gun",
+        "x": -34,
+        "h": 8,
+        "t": 3.2,
+        "ease": "linear",
+        "sway": {
+         "h": 0.8,
+         "period": 2.6
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "drives",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "d_p1",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "brx_drive_p1",
+        "visible": true,
+        "anim": "burnt"
+       }
+      }
+     },
+     {
+      "id": "d_p2",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "brx_drive_p2",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "d_s1",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "brx_drive_s1",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "d_s2",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "brx_drive_s2",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "mist",
+      "at": 1.5,
+      "dur": 1.6,
+      "step": {
+       "prop_move": {
+        "id": "mist_a",
+        "x": 590,
+        "y": 330,
+        "h": 62,
+        "t": 1.6,
+        "ease": "out"
+       }
+      }
+     },
+     {
+      "id": "mist2",
+      "at": 1.3,
+      "dur": 1.8,
+      "step": {
+       "prop_move": {
+        "id": "mist_b",
+        "x": 720,
+        "y": 330,
+        "h": 40,
+        "t": 1.8,
+        "ease": "out"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "card",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "card",
+      "at": 2.95,
+      "dur": 3.0,
+      "step": {
+       "card": {
+        "text": "END OF ACT I",
+        "t": 3.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "dark",
+      "at": 2.45,
+      "dur": 0.35,
+      "step": {
+       "fade": {
+        "to": 1,
+        "duration": 0.35
+       }
+      }
+     },
+     {
+      "id": "to_deck",
+      "at": 6.0,
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_open_sky",
+        "spawn": "view",
+        "cinematic": "cine_fp_falling",
+        "style": "cut"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [],
+ "skip_end": [
+  {
+   "set_flag": "test_fp_fallen"
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
+  },
+  {
+   "end_level": true
+  }
+ ]
+}

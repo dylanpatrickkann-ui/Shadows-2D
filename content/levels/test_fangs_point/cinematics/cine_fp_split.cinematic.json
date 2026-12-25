@@ -8,7 +8,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Unit 1.17, manuscript pp. 31-32, approved art of 2026-12-24. Xeras walks in and never gestures while the ceiling comes down. Sync: contact (Evan's hands on Alex, one joined drawing), panel_fall (the impact hangs off it). One shared frame: the floor cut (x 353) lies over the landing of fp_service_corridor (x 92); the collapse (x 420) falls between Evan and the open door Alex and Rose leave by. Joined drawings play on one actor while the other is hidden; Alex reappears where the drawing left him (21.6 px right of Evan, then 27.3). Rose is only drawn with Alex: her single sheet is still the old density-1 one. No precognition flash. Not staged: the light lance and the coil of shadow that stops it, and the limbs of darkness behind Xeras (no approved art).",
+ "notes": "Unit 1.17, manuscript pp. 31-32, approved art of 2026-12-24. Xeras walks in and never gestures while the ceiling comes down. Sync: contact (Evan's hands on Alex, one joined drawing), panel_fall (the impact hangs off it). One shared frame: the floor cut (x 353) lies over the landing of fp_service_corridor (x 92); the collapse (x 420) falls between Evan and the open door Alex and Rose leave by. Joined drawings play on one actor while the other is hidden; Alex reappears where the drawing left him (21.6 px right of Evan, then 27.3). Rose is only drawn with Alex: her single sheet is still the old density-1 one. No precognition flash. The lance (beam step) is caught by a coil of shadow and limbs rise behind Xeras: pieces of the recovered shadow kit, cleared by the author on 2026-12-24.",
  "actors": {
   "evan": {
    "ref": "hero"
@@ -332,6 +332,49 @@
      "actor": "xeras",
      "pose": "x_rest"
     }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "sophetia",
+      "x": 15,
+      "h": 43
+     },
+     "n": 12,
+     "radius": 8,
+     "t": 1.1,
+     "wait": false
+    }
+   },
+   {
+    "wait": 0.35
+   },
+   {
+    "prop": {
+     "id": "xeras_coil",
+     "visible": true,
+     "anim": "catch"
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "actor": "sophetia",
+      "x": 17,
+      "h": 43
+     },
+     "to": {
+      "x": 289,
+      "y": 217,
+      "h": 36
+     },
+     "t": 0.42,
+     "width": 1.3,
+     "color": "#ffd890"
+    }
+   },
+   {
+    "wait": 0.5
    }
   ],
   "who": [
@@ -347,6 +390,20 @@
     "pose": {
      "actor": "xeras",
      "pose": "x_lower"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "sophetia",
+      "x": 13,
+      "h": 26
+     },
+     "n": 11,
+     "radius": 8,
+     "t": 9,
+     "prism": true,
+     "wait": false
     }
    }
   ],
@@ -369,6 +426,38 @@
     "pose": {
      "actor": "sophetia",
      "pose": "s_down"
+    }
+   },
+   {
+    "prop": {
+     "id": "xeras_limbs",
+     "visible": true,
+     "anim": "sink"
+    }
+   }
+  ],
+  "improved": [
+   {
+    "prop": {
+     "id": "xeras_coil",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "xeras_limbs",
+     "visible": true,
+     "anim": "rise"
+    }
+   },
+   {
+    "shot": {
+     "x": 300,
+     "y": 212,
+     "h": 34,
+     "zoom": 2.6,
+     "frame_y": 0.47,
+     "move": 0.6
     }
    }
   ]
@@ -1159,6 +1248,27 @@
         "t": 0.8,
         "width": 1.1,
         "color": "#ffd48a"
+       }
+      }
+     },
+     {
+      "id": "ward_motes",
+      "at": {
+       "after": "say_names",
+       "offset": 0.3
+      },
+      "dur": 0,
+      "step": {
+       "motes": {
+        "at": {
+         "actor": "sophetia",
+         "x": 15,
+         "h": 43
+        },
+        "n": 14,
+        "radius": 11,
+        "t": 1.6,
+        "wait": false
        }
       }
      }

@@ -1,0 +1,42 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_evan_doorknob",
+  "kind": "character_sheet",
+  "subject": "Evan: knob grab and recoil",
+  "status": "approved",
+  "image_file": "../approved/fp_evan_doorknob.png",
+  "background": "pale partially transparent matte; requires extraction",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Body only. Match the invisible knob to the existing door prop at grab and cut using contact marks. Recoil is fear, not an injury. Alpha min 80: pale partially transparent matte needs actual extraction; review light hair and shoes against dark/light/gray. Nominal grid only; measure actual silhouette and foot/hand anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "character": "evan",
+  "rows": [
+    {
+      "anim": "fp_evan_doorknob_row_1",
+      "frames": 3,
+      "frame_names": [
+        "notice",
+        "reach",
+        "grasp"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    },
+    {
+      "anim": "fp_evan_doorknob_row_2",
+      "frames": 3,
+      "frame_names": [
+        "recoil",
+        "hands_up",
+        "reluctant_compliance"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    }
+  ]
+}

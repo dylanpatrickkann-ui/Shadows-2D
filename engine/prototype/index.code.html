@@ -98,6 +98,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playFP_descent">Fang's Point blocking: the descent (Sophetia)</button>
         <button id="playFP_wrench">Fang's Point blocking: the wrench (Emera)</button>
         <button id="playFP_window">Fang's Point blocking: the window (Alex)</button>
+        <button id="playFP_finale">Fang's Point blocking: the gunship and the fall</button>
         <div class="menu-section">Environment previews</div>
         <button id="playSKY">Skyrail carriage (day / night)</button>
         <button id="playWLD">Wilderness kit</button>
@@ -321,13 +322,13 @@ const LAZY_SHEETS={
   alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
   // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
   xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test']},
-  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test']},
+  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test','fptest']},
   // Emera, approved illustrated sheet (tools/build_emera_illustrated.py; same 43 hero keys + work poses): rooms opt in with
   // hero_sprite "emera_illustrated"; the default emera sheet and the drone bay are unchanged
   emera_illustrated:{meta:'emera_illustrated',src:'@asset:art/sheets/haven_illustrated/emera/atlas.png',into:'SPR',levels:['fptest','elift']}};
 function ensureSheet(k){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m||L.done)return;L.done=1;
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
-  NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m}
+  NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m;NSH[L.meta]=NSH[L.replaces]}   // also under its own name, so a cinematic pose can name the sheet it was drawn on
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
 function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
@@ -414,6 +415,11 @@ const LAZY_CASTS={
   evan_hospital_walk_cast:'@asset:art/atlases/prototype/evan_hospital_walk_atlas.webp',
   // 2026-12-24 Fang's Point split, floor cut and descent (art/requests/fangs_point_continuation_2026_12_24.board_atlas.json), approved;
   // xeras_sweep_cast is registered for later scenes: no level loads it
+  // Fang's Point finale (art/requests/fangs_point_finale_2026_12_24.board_atlas.json): doorknob and window, Sadem's hand on Alex's
+  // shoulder, and the Blue Rose's fall (boards approved 2026-12-20)
+  fp_window_cast:'@asset:art/atlases/prototype/fp_window_cast_atlas.webp',
+  fp_shoulder_cast:'@asset:art/atlases/prototype/fp_shoulder_cast_atlas.webp',
+  fp_fall_cast:'@asset:art/atlases/prototype/fp_fall_cast_atlas.webp',
   fp_split_cast:'@asset:art/atlases/prototype/fp_split_cast_atlas.webp',
   fp_split_pairs:'@asset:art/atlases/prototype/fp_split_pairs_atlas.webp',
   xeras_sweep_cast:'@asset:art/atlases/prototype/xeras_sweep_atlas.webp',
@@ -1699,7 +1705,7 @@ function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
   const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
-  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||(pr.anim&&HANIM[pr.anim]?{[pr.anim]:HANIM[pr.anim]}:null),animName:pr.anim||null,animT:-animPhase(pr),visualScale:pr.scale??1,haze:pr.haze||null,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
+  const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||(pr.anim&&HANIM[pr.anim]?{[pr.anim]:HANIM[pr.anim]}:null),animName:pr.anim||null,animT:-animPhase(pr),visualScale:pr.scale??1,flipX:!!pr.flip_x,unlit:!!pr.unlit,haze:pr.haze||null,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
     composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
   const fp=pr.footprint;
@@ -3048,7 +3054,7 @@ function cineSkip(){const C=S.cine;C.skipping=true;C.skipReq=0;C.skipHold=0;if(C
 // A failed step never strands the player: any exception aborts the cinematic, which restores control, camera and actors.
 function stepCine(dt){try{stepCineInner(dt)}catch(e){const C=S.cine;cineDiag('cinematic_error',{cinematic:C&&C.id,error:String(e&&e.message||e)});console.warn(e);if(S.cine)endCine('abort')}}
 function stepCineInner(dt){const C=S.cine,J=C.J;t+=dt;if(toast.t>0)toast.t-=dt;if(banner>0)banner-=dt;if(fade>0)fade-=dt;
-  updMotion(dt);updAmbient(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;cfxTick(dt);C.clock+=dt;for(const b of C.beams||[])b.t+=dt;
+  updMotion(dt);updAmbient(dt);updPerception(dt);updPropMoves(dt);for(const k in C.actors)C.actors[k].pt+=dt;cfxTick(dt);C.clock+=dt;for(const b of C.beams||[])b.t+=dt;for(const k in C.rigs||{})cineRigTick(C.rigs[k],dt);if(C.card)C.card.t+=dt;
   if(!dlg.length&&!C.cue){C.busy+=dt;if(C.busy>(J.max_s||CINE_WATCHDOG)){cineDiag('watchdog',{cinematic:C.id,after_s:Math.round(C.busy)});endCine('abort');return}}
   C.lb=Math.max(0,Math.min(1,C.lb+(C.lbOn?dt:-dt)*3));
   if(C.cam&&C.cam.t<C.cam.d){C.cam.t=Math.min(C.cam.d,C.cam.t+dt);cineCamApply()}
@@ -3119,6 +3125,9 @@ function cineExt(T,k,v,instant){const C=S.cine;
   if(k==='follow'){const o=cineObj(cineActor(v.actor));if(!o){cineDiag('camera_target_missing',{cinematic:C.id,actors:[v.actor]});return true}C.follow={actor:v.actor,h:v.h,zoom:v.zoom,frame_y:v.frame_y};cineFollow();return true}
   if(k==='shake'){if(!T.started){T.started=true;if(!C.cam)C.cam=cineCamNow();C.shake={amp:v.amp,d:instant?0:v.t,t:0}}return !(v.wait&&!instant&&C.shake&&C.shake.t<C.shake.d)}
   if(k==='beam'){if(!T.started){T.started=true;if(!instant)(C.beams=C.beams||[]).push({v,t:0,d:v.t??.4})}return instant||!v.wait||T.t>=(v.t??.4)}   // a thin ray of light, drawn by drawCineBeams
+  if(k==='motes'){if(!T.started){T.started=true;if(!instant)(C.beams=C.beams||[]).push({v:{...v,motes:true},t:0,d:v.t??1})}return instant||!v.wait||T.t>=(v.t??1)}   // light gathering round a hand (drawCineBeams)
+  if(k==='card'){if(!T.started){T.started=true;C.card=instant?null:{v,t:0,d:v.t??2.5}}return instant||v.wait===false||T.t>=(v.t??2.5)}   // title card over the picture (drawCineCard)
+  if(k==='rig'){if(!T.started){T.started=true;T.d=cineRigStep(C,v,instant)}return instant||!v.wait||T.t>=T.d}
   if(k==='restore_camera'){C.follow=null;C.shake=null;if(!T.started){T.started=true;const mv=instant?0:(v&&v.move)||0;
       if(!mv){C.cam=null;camShot=null;snapCam();return true}const vp=camViewport(),cfg=room.camCfg,z=cfg?cfg.zoom:1,cs=camShot;camShot=null;
       const to={x:camTarget()+vp.vw/z/2,y:camTargetY()+vp.vh/z/2,z,fy:.5};camShot=cs;C.cam={from:C.cam?cineCamAt(C.cam):cineCamNow().to,to,t:0,d:mv,ease:'smooth',restore:true}}
@@ -3318,8 +3327,32 @@ function drawCineActor(a,X,Y,face,scale){const F=cinePoseFrame(a);if(!F||F.P.boo
   const g=P.mirror?-f:f;ctx.drawImage(F.img[g>0?0:1],-(g>0?F.ax:F.cell-F.ax),-F.ay);ctx.restore();return true}
 // Cinematic "beam" step: a drawn-in-code ray (glow, body, white core) from a point or an actor's hand {actor, x forward, h} to a
 // point; "sweep" moves its far end there over the step. Presentation only; gone with the cinematic.
-function cineBeamAt(v,o){if(o&&o.actor){const a=cineActor(o.actor),q=cineObj(a);if(!q)return null;const f=(a?.face??q.face)<0?-1:1;return[q.x+jx(o.x||0)*f,sy(q.z,(q.y||0)+(o.h||0)*K)]}return[jx(o.x),sy(jz(o.y),(o.h||0)*K)]}
-function drawCineBeams(only){const C=S.cine;if(!C||!C.beams)return;for(const b of C.beams){if(b.t>=b.d||(only?b!==only:b.v.depth!=null))continue;const v=b.v,u=b.t/b.d,A=cineBeamAt(v,v.from),B0=cineBeamAt(v,v.to),B1=v.sweep?cineBeamAt(v,v.sweep):B0;if(!A||!B0||!B1)continue;
+function cineBeamAt(v,o){if(o&&o.actor){const a=cineActor(o.actor),q=cineObj(a);if(!q)return null;const f=(a?.face??q.face)<0?-1:1;return cineRigPt(cineRigOf('a',a.ref),[q.x+jx(o.x||0)*f,sy(q.z,(q.y||0)+(o.h||0)*K)])}return cineRigPt(o&&o.rig&&S.cine?.rigs?.[o.rig],[jx(o.x),sy(jz(o.y),(o.h||0)*K)])}
+// Cinematic "rig" step: one transform (offset, rotation, scale about a shared pivot, optional sway) for a set of props and actors,
+// so a ship tilts with its rails, drives, cargo and everyone aboard. Members keep their own room positions, poses, prop_move and
+// depth order: only drawing is transformed (drawProp, drawNpc, drawHero, beams). Presentation only: gone with the cinematic.
+function cineRigStep(C,v,instant){const R=(C.rigs=C.rigs||{});if(v.release){delete R[v.id];return 0}
+  let q=R[v.id];if(!q)q=R[v.id]={props:new Set(),actors:new Set(),pv:[0,0],cur:{x:0,h:0,rot:0,scale:1},sw:null,st:0,t:0,d:0,sx:0,sh:0,sr:0};
+  for(const m of v.props||[])if(m.endsWith('*')){for(const P of room.props||[])if(P.id.startsWith(m.slice(0,-1)))q.props.add(P.id)}else q.props.add(m);
+  for(const a of v.actors||[])q.actors.add(cineRef(a));for(const m of v.drop||[]){q.props.delete(m);q.actors.delete(cineRef(m))}
+  if(v.pivot)q.pv=[jx(v.pivot.x),sy(jz(v.pivot.y),(v.pivot.h||0)*K)];
+  if(v.sway!==undefined){q.sw=v.sway;q.st=0}
+  q.from={...q.cur};q.to={x:v.x??q.cur.x,h:v.h??q.cur.h,rot:v.rot??q.cur.rot,scale:v.scale??q.cur.scale};q.ease=v.ease;q.t=0;q.d=instant?0:v.t||0;
+  if(!q.d)q.cur={...q.to};return q.d}
+function cineRigTick(q,dt){if(q.t<q.d){q.t=Math.min(q.d,q.t+dt);const u=q.t/q.d,e=q.ease==='linear'?u:q.ease==='fall'?u*u:q.ease==='out'?1-(1-u)*(1-u):u*u*(3-2*u);for(const k in q.to)q.cur[k]=q.from[k]+(q.to[k]-q.from[k])*e}
+  q.st+=dt;const s=q.sw,w=s?q.st*2*Math.PI/(s.period||3):0;q.sx=s?(s.x||0)*Math.sin(w*.8):0;q.sh=s?(s.h||0)*Math.sin(w):0;q.sr=s?(s.rot||0)*Math.sin(w*.9+.7):0}
+function cineRigOf(k,id){const R=S&&S.cine&&S.cine.rigs;if(!R)return null;for(const i in R)if(R[i][k==='p'?'props':'actors'].has(id))return R[i];return null}
+function cineRigged(q,f){ctx.save();ctx.translate(q.pv[0]+(q.cur.x+q.sx)*K,q.pv[1]-(q.cur.h+q.sh)*K);ctx.rotate((q.cur.rot+q.sr)*Math.PI/180);ctx.scale(q.cur.scale,q.cur.scale);ctx.translate(-q.pv[0],-q.pv[1]);try{return f()}finally{ctx.restore()}}
+function cineRigPt(q,p){if(!q||!p)return p;const a=(q.cur.rot+q.sr)*Math.PI/180,x=(p[0]-q.pv[0])*q.cur.scale,y=(p[1]-q.pv[1])*q.cur.scale;return[q.pv[0]+(q.cur.x+q.sx)*K+x*Math.cos(a)-y*Math.sin(a),q.pv[1]-(q.cur.h+q.sh)*K+x*Math.sin(a)+y*Math.cos(a)]}
+// Cinematic "motes" step: points of light circling a hand, drawn in code and deterministic (Sophetia's constellation).
+function drawCineMotes(b){const v=b.v,A=cineBeamAt(v,v.at);if(!A)return;const n=v.n||9,R=(v.radius||9)*K,al=Math.min(1,b.t/.2,(b.d-b.t)/.2);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const w=b.t*(1.6+(i%3)*.55)+i*2.399,r=R*(.35+.65*((i*7)%n)/n)*(.85+.15*Math.sin(b.t*5+i)),x=A[0]+Math.cos(w)*r,y=A[1]+Math.sin(w)*r*.72,q=(.75+(i%3)*.35)*(.75+.25*Math.sin(b.t*9+i*1.7));
+    const c=v.prism&&i%3?['#ffb7d8','#a8e4ff'][i%2]:v.color||'#ffd890',g=ctx.createRadialGradient(x,y,0,x,y,q*3.2);g.addColorStop(0,'#fffaf0');g.addColorStop(.3,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=al*.9;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,q*3.2,0,7);ctx.fill()}
+  ctx.restore()}
+function drawCineCard(){const c=S.cine&&S.cine.card;if(!c||c.t>=c.d)return;const a=Math.max(0,Math.min(1,c.t/.6,(c.d-c.t)/.6));ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#efe6dc';ctx.font='600 40px Oswald, sans-serif';ctx.fillText(c.v.text||'',W/2,H/2);
+  if(c.v.sub){ctx.fillStyle='#b8a68c';ctx.font='400 20px Barlow, sans-serif';ctx.fillText(c.v.sub,W/2,H/2+36)}ctx.restore()}
+function drawCineBeams(only){const C=S.cine;if(!C||!C.beams)return;for(const b of C.beams){if(b.t>=b.d||(only?b!==only:b.v.depth!=null))continue;const v=b.v;if(v.motes){drawCineMotes(b);continue}const u=b.t/b.d,A=cineBeamAt(v,v.from),B0=cineBeamAt(v,v.to),B1=v.sweep?cineBeamAt(v,v.sweep):B0;if(!A||!B0||!B1)continue;
     const B=[B0[0]+(B1[0]-B0[0])*u,B0[1]+(B1[1]-B0[1])*u],al=Math.min(1,b.t/.05,(b.d-b.t)/.09)*(.9+.1*Math.sin(b.t*70)),w=v.width||1.2;
     ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
     for(const[q,c,o]of[[w*5,v.color||'#ffd890',.16],[w*2.2,v.color||'#ffd890',.5],[w*.8,'#fffaf0',1]]){ctx.globalAlpha=al*o;ctx.strokeStyle=c;ctx.lineWidth=q;ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke()}
@@ -3557,9 +3590,10 @@ const HMRK={};
 for(const[k,src]of[['maintenance_kit','@asset:art/atlases/prototype/maintenance_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
 Object.assign(HENV.frames,HMRK.frames||{});
 // 2026-12-24 Xeras's shadow tide (im 68); approved package fangs_point_continuation_2026_12_24
-const HFPT={};
-for(const[k,src]of[['fp_shadow_tide','@asset:art/atlases/prototype/fp_shadow_tide_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-Object.assign(HENV.frames,HFPT.frames||{});
+const HFPT={};const HFPF={};
+for(const[k,src]of[['fp_shadow_tide','@asset:art/atlases/prototype/fp_shadow_tide_atlas.webp'],['fp_finale_fx','@asset:art/atlases/prototype/fp_finale_fx_atlas.webp'],['alex_combat_fx','@asset:art/atlases/prototype/alex_combat_fx_atlas.webp'+'#props']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
+Object.assign(HENV.frames,HFPT.frames||{},HFPF.frames||{});
+for(const k in ACFX.frames||{})HENV.frames[k]={...ACFX.frames[k],im:70};   // Alex's approved combat effects as props (cinematics); same file; '#props' keeps this whole image apart from the entry his combat code slices
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.sharedReady()&&AM.ready(AM.need);
@@ -4025,7 +4059,7 @@ function drawPerception(){if(!pcVisible())return;const C=PC.cur;ctx.save();ctx.s
   for(const e of PC.ents){const a=pcEnv(e);if(a>.003)drawEnt(e,a)}
   if(C.vignette>.01){const cx=x+w/2,cy=y+h/2,g=ctx.createRadialGradient(cx,cy,Math.min(w,h)*.28,cx,cy,Math.hypot(w,h)*.55);g.addColorStop(0,'rgba(14,6,24,0)');g.addColorStop(1,'rgba(14,6,24,'+Math.min(.92,C.vignette*.95)+')');ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}
   ctx.restore()}
-function drawCineFade(){const F=PC&&PC.fade;if(!F||F.v<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,F.v);ctx.fillStyle=F.col;ctx.fillRect(0,0,LW(),LH());ctx.restore()}
+function drawCineFade(){const F=PC&&PC.fade;if(!F||F.v<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,F.v);ctx.fillStyle=F.col;ctx.fillRect(0,0,LW(),LH());ctx.restore();drawCineCard()}   // a title card stands over the black
 // debug panel (F8): scenery speed, Sanity state preview, scripted cue intensity, accessibility. Never shown otherwise.
 const PC_BANDS=[null,'lucid','strained','fraying','breaking','breakdown'];
 function pcDebugKey(code){const D=PC.dbg;
@@ -4121,7 +4155,9 @@ function hazedFrame(n,f,H){const key=n+'|'+H.color+'|'+H.amount;let c=HAZEC[key]
   c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(ENVIMG()[f.im||0],f.x,f.y,w,h,0,0,w,h);
   g.globalCompositeOperation='source-atop';g.globalAlpha=Math.max(0,Math.min(1,H.amount??.35));g.fillStyle=H.color||'#b9c2cc';g.fillRect(0,0,w,h);return HAZEC[key]=c}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
-function drawProp(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
+function drawProp(P){const rg=cineRigOf('p',P.id);return rg?cineRigged(rg,()=>drawPropScaled(P)):drawPropScaled(P)}
+function drawPropScaled(P){if(P.flipX&&!P.composite){ctx.save();ctx.translate(P.cx*2,0);ctx.scale(-1,1);try{return drawPropSized(P)}finally{ctx.restore()}}return drawPropSized(P)}   // flip_x: mirrored about its own position
+function drawPropSized(P){const scale=P.visualScale??1;if(scale===1)return drawPropUnscaled(P);
   ctx.save();ctx.translate(P.cx,P.wy-(P.elev||0));ctx.scale(scale,scale);ctx.translate(-(P.cx),-(P.wy-(P.elev||0)));
   try{return drawPropUnscaled(P)}finally{ctx.restore()}}
 function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
@@ -4132,7 +4168,7 @@ function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
     const dw=jx(board.width),dh=jx(board.height);
     // opt-in (Emera's lift 2026-12-24): "smooth" filters a detailed plate, "crop" [x, y, w, h] uses part of the image, "flip_x" mirrors it
     if(board.smooth||board.crop||board.flip_x){const[qx,qy,qw,qh]=board.crop||[0,0,w,h],X=P.cx-dw/2,Y=sy(P.zf,P.elev||0)-dh,m=ctx.getTransform();
-      if((Y+dh)*m.d+m.f<0||Y*m.d+m.f>LH())return;   // a scrolling plate outside the view costs nothing
+      if(!m.b&&((Y+dh)*m.d+m.f<0||Y*m.d+m.f>LH()))return;   // a scrolling plate outside the view costs nothing
       ctx.save();if(P.alpha!=null&&P.alpha<1)ctx.globalAlpha*=Math.max(0,P.alpha);if(board.smooth){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
       if(board.flip_x){ctx.translate(P.cx*2,0);ctx.scale(-1,1)}ctx.drawImage(board.image,qx,qy,qw,qh,X,Y,dw,dh);ctx.restore();return}
     ctx.drawImage(board.image,index%board.columns*w,Math.floor(index/board.columns)*h,w,h,
@@ -4167,7 +4203,8 @@ if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room
 if(LFPT.rooms)LEVELS.fptest={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,start:LFPT.player.start_room,spawn:LFPT.player.start_spawn,goalText:LFPT.goal,title:LFPT.title,dis:LFPT.player.disabled,party:LFPT.player.party,hero:LFPT.player.hero,end:LFPT.end||null};
 // Start the blocking level at one unit: who leads, where, and what has already happened.
 const FP_UNITS={walk:['evan'],guardian:['evan','fp_checkpoint','from_skyport'],descent:['sophetia','fp_service_corridor','landing',['split']],wrench:['emera','fp_lower_dock','start',['split','door_open']],
-  window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown']]};
+  window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown','boarded','xeras_dock']],
+  finale:['emera','fp_lower_dock','berth',['split','door_open','wrench_thrown','boarded','xeras_dock','window','alex_restrained']]};
 // One shared frame for both storeys: world x (room px) of each room's left edge; the lower dock is 0 (design/levels/fangs_point/INTEGRATION.md).
 const FP_WORLD={fp_skyport:-1157.2,fp_checkpoint:-587.6,fp_observation:-18,fp_service_corridor:-327,fp_lower_dock:0};
 function beginFP(u){const[h,r,sp,fl]=FP_UNITS[u];begin('fptest');for(const f of fl||[])S.flags['test_fp_'+f]=1;if(!r)return;setLead(h);const q=ROOMS[r].spawns[sp];Object.assign(p,{x:q.x,z:q.z,y:0,vx:0,vz:0,vy:0,on:true});S.cp={room:r,x:q.x,z:q.z};enter(r);snapCam()}
@@ -5876,7 +5913,8 @@ function drawSeatedHero(seat){
   for(const[x,y,w,h]of F.foreground)ctx.drawImage(PIM,q[0]+x,q[1]+y,w,h,Math.round(left+x*sc),Math.round(top+y*sc),Math.round(w*sc),Math.round(h*sc));
   return true;
 }
-function drawHero(){if(p.hidden||room.hideHero)return;const seat=activeHeroSeat();if(seat&&drawSeatedHero(seat))return;
+function drawHero(){const rg=cineRigOf('a','hero');return rg?cineRigged(rg,drawHeroOwn):drawHeroOwn()}
+function drawHeroOwn(){if(p.hidden||room.hideHero)return;const seat=activeHeroSeat();if(seat&&drawSeatedHero(seat))return;
   {const ca=cineFor('hero');if(ca&&ca.pose&&drawCineActor(ca,p.x,sy(p.z,p.y),p.face,room.heroScale??1))return}
   const scale=room.heroScale??1;if(scale===1)return drawHeroUnscaled();
   ctx.save();ctx.translate(p.x,sy(p.z,p.y));ctx.scale(scale,scale);ctx.translate(-(p.x),-(sy(p.z,p.y)));
@@ -5938,7 +5976,8 @@ function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode
   const fr=A.anims[mode]||A.anims.idle,fps=(A.fps||{})[mode]||4,once=/^(spray|fold)$/.test(mode)||(A.hold_last||[]).includes(mode),i=Math.floor((t-(A.restart_on_change?n.modeT:(n.animT||0)))*fps+(A.restart_on_change&&!once?(n.x*.013)%fr.length:0));
   const f=SS[fr[once?Math.min(i,fr.length-1):i%fr.length]];return f&&f[n.face>0||A.no_mirror?0:1]}
 // Optional JSON visual scale, anchored at the feet; collision footprints stay explicit.
-function drawNpc(n){const ov=cfxNpcSheet(n)||(n.idleSheet&&n.anim==='idle'&&!n.walking&&NSH[n.idleSheet]?n.idleSheet:null);   // idle_sheet: standing (and talking) uses another cast's idle, walking keeps the NPC's own sheet
+function drawNpc(n){const rg=cineRigOf('a',n.id);return rg?cineRigged(rg,()=>drawNpcOwn(n)):drawNpcOwn(n)}
+function drawNpcOwn(n){const ov=cfxNpcSheet(n)||(n.idleSheet&&n.anim==='idle'&&!n.walking&&NSH[n.idleSheet]?n.idleSheet:null);   // idle_sheet: standing (and talking) uses another cast's idle, walking keeps the NPC's own sheet
   if(!ov)return drawNpcScaled(n);const sv=n.sheet;n.sheet=ov;try{return drawNpcScaled(n)}finally{n.sheet=sv}}   // charfx appearance
 function drawNpcScaled(n){const scale=n.visualScale??1;if(scale===1)return drawNpcUnscaled(n);
   ctx.save();ctx.translate(n.x,sy(n.z,0));ctx.scale(scale,scale);ctx.translate(-(n.x),-(sy(n.z,0)));
@@ -6341,7 +6380,7 @@ function draw(){ctx.setTransform(1,0,0,1,0,0);updateAmbientProps();camFrame();hr
   if(room.aiZones&&room.aiZones.length)drawAIZones();for(const f of room.aiVfx||[])if(f.ground)drawAIVfx(f);drawArtFloor();CVFX.drawLayer('back');
   const list=[];
   for(const b of room.blocks)list.push({k:b.z+b.d,h:b.h,f:()=>drawBlock(b)});
-  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P),L:[P.cx,sy(P.zf,(P.elev||0)+12),'props']});
+  for(const P of room.props||[])if(P.layer!=='wall')list.push({k:P.zf+(P.sortOff||0),h:0,f:()=>drawProp(P),L:P.unlit?null:[P.cx,sy(P.zf,(P.elev||0)+12),'props']});
   for(const o of things())if(o.k!=='hatch')list.push({k:o.z,h:0,f:()=>drawThing(o),L:[o.x,sy(o.z,12),'props']});
   for(const v of vents())list.push({k:v.z+v.d-1,h:0,f:()=>drawSteam(v)});
   for(const e of room.enemies||[]){const ER=aiLook(e);if(e.dead&&e.deadT>2.2&&!ER?.keep_wreck)continue;if(e.hidden&&!e.dead){if(e.emerge)list.push({k:e.emerge.z,h:0,f:()=>drawAIEmergeCue(e),L:[e.emerge.x,sy(e.emerge.z,0),'characters']});continue}const shw=ER?.shadow??(ER?.kind==='sprite'?(ER.w||40)*.6:16);if(!lfxShadow(e.x,e.z,0,shw,shw/4,null,e.y)){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(e.x,sy(e.z,0),shw-e.y*.08,shw/4,0,0,7);ctx.fill()}list.push({k:e.z,h:e.y,f:()=>e.ai?drawAI(e):drawDrone(e),L:[e.x,sy(e.z,e.y+20),'characters']})}

@@ -38,6 +38,9 @@ The level finish (`end_level`) waits for the outro and `end` effects, then the n
 | `{"pose": {actor, pose}}` | Set a pose (`null` = back to the gameplay sprite). Other actors hold theirs. |
 | `{"face": {actor, dir}}` | `left` / `right`. |
 | `{"beam": {from, to, sweep, t, width, color, depth}}` | A ray of light drawn in code. `from`: a point or `{actor, x (forward), h}`; `sweep`: its far end moves there over `t` s; `depth` (room y) puts nearer actors in front of it. Presentation only, gone on skip and abort. |
+| `{"motes": {at, n, radius, t, color, prism, depth}}` | Points of light circling a hand (`{actor, x, h}`) or a point, drawn in code. |
+| `{"rig": {id, props, actors, drop, pivot, x, h, rot, scale, sway, t, ease, wait, release}}` | One shared transform for a set of props (ids, or a prefix ending in `*`) and actors: a ship tilts with its rails, cargo and crew. Offsets in JSON px, `rot` in degrees clockwise, `scale`, all about `pivot {x, y, h}` and tweened over `t` s; `sway {x, h, rot, period}` rocks it. Members keep their own positions, poses, `prop_move` and depth, so choreography inside the ship is authored as if it lay still. Repeat the id to move on. `beam` and `motes` follow an actor on a rig; `{rig, x, y, h}` names a point on it. Only drawing changes; gone on end, skip and abort. |
+| `{"card": {text, sub, t}}` | A title card over the picture (use it over black). |
 | `{"hold": s}` / `{"wait": s}` | Timed beat. In a cue it is a silent beat. |
 | `{"letterbox": bool}`, `{"portraits": bool}` | Bars; dialogue portraits on/off for the following shots. |
 | `{"effects": [...]}` | Ordinary effects. |

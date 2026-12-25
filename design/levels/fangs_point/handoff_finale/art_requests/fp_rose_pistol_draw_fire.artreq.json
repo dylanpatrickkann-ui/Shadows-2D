@@ -1,0 +1,42 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_rose_pistol_draw_fire",
+  "kind": "character_sheet",
+  "subject": "Rose: pistol draw and fire",
+  "status": "approved",
+  "image_file": "../approved/fp_rose_pistol_draw_fire.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Left-facing. Use aim/recoil loop and separate muzzle flash/pistol sound if backend permits. No new combat stats; this is cinematic first. Match drawn-to-independent pistol sprite at release. Nominal grid only; measure actual silhouette and foot/hand anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "character": "rose",
+  "rows": [
+    {
+      "anim": "fp_rose_pistol_draw_fire_row_1",
+      "frames": 3,
+      "frame_names": [
+        "reach_holster",
+        "draw",
+        "aim"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    },
+    {
+      "anim": "fp_rose_pistol_draw_fire_row_2",
+      "frames": 3,
+      "frame_names": [
+        "recoil",
+        "reaim",
+        "empty_chamber"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    }
+  ]
+}

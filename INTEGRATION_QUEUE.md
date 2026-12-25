@@ -9,13 +9,13 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
-### Fang's Point continuation: split, floor cut, descent (2026-12-24)
+### Fang's Point, split to the sea (2026-12-24)
 
-- Status: in_progress (11 boards processed; Xeras, the shadow tide, the shove, the retreat, the floor cut, the fall and the ring aim play in the draft test level; author review pending).
-- Source: `Fangs_Point_Approved_Continuation_Art.zip`, filed in `art/source/fangs_point_continuation_2026_12_24/`.
+- Status: in_progress (both packages processed; the whole sequence plays in the draft test level; author review pending).
+- Sources: `Fangs_Point_Approved_Continuation_Art.zip`, filed in `art/source/fangs_point_continuation_2026_12_24/`; `Fangs_Point_Finale_Approved_Art_Supplement.zip`, filed in `art/source/fangs_point_finale_2026_12_24/`.
 - Record: `design/levels/fangs_point/INTEGRATION.md` (first section).
-- Art still missing: Evan's two doorknob poses, FP-04, FP-05, an HD single Rose (`CURRENT_ART_OBJECTIVES.md`).
-- Done when: the author has played it from the Guardian and decided on the staged shadow and light kits.
+- Art still missing: none (production closed by the author).
+- Done when: the author has played it from the Guardian and confirmed the staged choices listed in the record.
 
 ### Maintenance room (2026-12-24)
 
@@ -35,7 +35,7 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ### Fang's Point level blocking, wrench beat and airship drop (2026-12-20)
 
-- Status: in_progress (46 recovered originals filed 2026-12-19; units 1.16-1.21 blocked as five connected rooms in the draft test level on 2026-12-20; plates and 41 pieces approved 2026-12-20; HD cinematic art and the Blue Rose integrated 2026-12-20; the fall waits for an open-sky set).
+- Status: in_progress (46 recovered originals filed 2026-12-19; units 1.16-1.21 blocked as five connected rooms in the draft test level on 2026-12-20; plates and 41 pieces approved 2026-12-20; HD cinematic art and the Blue Rose integrated 2026-12-20; the finale staged 2026-12-24).
 - Record: `design/levels/fangs_point/INTEGRATION.md` (edit points, inventory, exact missing poses).
 - Done when: the author has approved the sheets and answered the decisions in the record, and the replacement sheets (Emera's teal throw, Sophetia, Evan, the Blue Rose master) are integrated.
 

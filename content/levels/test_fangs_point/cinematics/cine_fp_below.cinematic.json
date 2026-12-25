@@ -1,0 +1,307 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_below",
+ "title": "Fang's Point: what Alex sees below",
+ "room": "fp_lower_dock",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Two seconds of the dock as Alex sees it (manuscript p. 34): Sophetia's burning palm by Emera's neck, Evan with his hands up, Xeras facing them. The same marks as cine_fp_hostage and cine_fp_airship; nothing is replayed.",
+ "actors": {
+  "lead": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "fp_emera_aboard"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_aboard"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_aboard"
+  },
+  "xeras": {
+   "ref": "npc",
+   "npc": "fp_xeras_dock"
+  }
+ },
+ "poses": {
+  "emera_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held",
+    "emera_fph__fear_hold"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "soph_threat": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__ring_threat",
+    "sophetia_fph__ring_advance"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "evan_aboard": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__boarded_surrender"
+   ],
+   "shadow": true
+  },
+  "x_rest": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_rest"
+   ],
+   "shadow": true
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 520,
+        "y": 190,
+        "h": 70,
+        "zoom": 2.0,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_in",
+      "at": 0.1,
+      "dur": 1.7,
+      "step": {
+       "shot": {
+        "x": 560,
+        "y": 184,
+        "h": 60,
+        "zoom": 2.75,
+        "frame_y": 0.5,
+        "move": 1.7
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "lead",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "lead_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "lead"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 582,
+        "y": 180,
+        "face": "left",
+        "pose": "evan_aboard",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "soph_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 553,
+        "y": 180.3,
+        "face": "right",
+        "pose": "soph_threat",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "emera_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "emera",
+        "x": 564,
+        "y": 179.8,
+        "face": "right",
+        "pose": "emera_held",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "xeras",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "x_at",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "xeras",
+        "x": 424,
+        "y": 212,
+        "face": "right",
+        "pose": "x_rest"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "heat",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "ring",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat_deck",
+        "on": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "motes",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "palm",
+      "at": 0.05,
+      "dur": 0,
+      "step": {
+       "motes": {
+        "at": {
+         "x": 566,
+         "y": 180.3,
+         "h": 70
+        },
+        "n": 10,
+        "radius": 6,
+        "t": 2.0,
+        "wait": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "back",
+      "at": 1.9,
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_observation",
+        "spawn": "window",
+        "cinematic": "cine_fp_strike",
+        "style": "cut"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [],
+ "skip_end": [
+  {
+   "set_flag": "test_fp_window"
+  },
+  {
+   "set_flag": "test_fp_alex_restrained"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "wait": 0.1
+    },
+    {
+     "lead": "emera"
+    },
+    {
+     "go": {
+      "room": "fp_lower_dock",
+      "spawn": "berth"
+     }
+    },
+    {
+     "wait": 0.1
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.5
+     }
+    }
+   ]
+  }
+ ]
+}

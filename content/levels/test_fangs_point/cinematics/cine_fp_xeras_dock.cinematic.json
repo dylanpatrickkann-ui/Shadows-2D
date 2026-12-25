@@ -1,0 +1,577 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_xeras_dock",
+ "title": "Fang's Point: Xeras on the dock",
+ "room": "fp_lower_dock",
+ "dialogue": "fp_dock_talk",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Manuscript p. 33. The hatch the others came through bursts and Xeras walks out of it (his own right-facing walk). Evan's line leads the camera up to the painted window, which is the window of fp_observation; Alex is not drawn behind the glass (the plate is one flat image).",
+ "actors": {
+  "lead": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "fp_emera_aboard"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_aboard"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_aboard"
+  },
+  "xeras": {
+   "ref": "npc",
+   "npc": "fp_xeras_dock"
+  }
+ },
+ "poses": {
+  "emera_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held",
+    "emera_fph__fear_hold"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "soph_threat": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__ring_threat",
+    "sophetia_fph__ring_advance"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "evan_aboard": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__boarded_surrender"
+   ],
+   "shadow": true
+  },
+  "x_walk": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__walk0",
+    "xeras_fps__walk1",
+    "xeras_fps__walk2",
+    "xeras_fps__walk3",
+    "xeras_fps__walk4",
+    "xeras_fps__walk5",
+    "xeras_fps__walk6",
+    "xeras_fps__walk7"
+   ],
+   "shadow": true,
+   "fps": 6
+  },
+  "x_rest": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_rest"
+   ],
+   "shadow": true
+  },
+  "x_lower": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_lower"
+   ],
+   "shadow": true
+  },
+  "x_offer": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_offer"
+   ],
+   "shadow": true
+  },
+  "x_open": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_offer_open"
+   ],
+   "shadow": true
+  },
+  "x_reach": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_reach"
+   ],
+   "shadow": true
+  },
+  "x_extend": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_extend"
+   ],
+   "shadow": true
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_ship",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 540,
+        "y": 190,
+        "h": 58,
+        "zoom": 2.4,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_door",
+      "at": {
+       "after": "burst",
+       "offset": -0.12
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 104,
+        "y": 212,
+        "h": 40,
+        "zoom": 2.3,
+        "frame_y": 0.52,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "shake",
+      "at": {
+       "after": "burst",
+       "offset": 0
+      },
+      "dur": 0.6,
+      "step": {
+       "shake": {
+        "amp": 6,
+        "t": 0.6
+       }
+      }
+     },
+     {
+      "id": "cam_walk",
+      "at": {
+       "after": "burst",
+       "offset": 1.1
+      },
+      "dur": 1.7,
+      "step": {
+       "shot": {
+        "x": 196,
+        "y": 212,
+        "h": 40,
+        "zoom": 2.2,
+        "frame_y": 0.52,
+        "move": 1.7
+       }
+      }
+     },
+     {
+      "id": "cam_back",
+      "at": {
+       "after": "say_over",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 540,
+        "y": 190,
+        "h": 58,
+        "zoom": 2.4,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_window",
+      "at": {
+       "after": "say_alex",
+       "offset": 0.1
+      },
+      "dur": 1.1,
+      "step": {
+       "shot": {
+        "x": 243,
+        "y": 190,
+        "h": 92,
+        "zoom": 2.6,
+        "frame_y": 0.5,
+        "move": 1.1
+       }
+      }
+     },
+     {
+      "id": "hold",
+      "at": {
+       "after": "say_alex",
+       "offset": 1.25
+      },
+      "dur": 0.5,
+      "step": {
+       "hold": 0.5
+      }
+     }
+    ]
+   },
+   {
+    "id": "lead",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "lead_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "lead"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 582,
+        "y": 180,
+        "face": "left",
+        "pose": "evan_aboard",
+        "h": 36
+       }
+      }
+     },
+     {
+      "id": "evan_look",
+      "at": {
+       "after": "say_over",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 582,
+        "y": 180,
+        "face": "left",
+        "pose": "evan_aboard",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "soph_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 553,
+        "y": 180.3,
+        "face": "right",
+        "pose": "soph_threat",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "emera_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "emera",
+        "x": 564,
+        "y": 179.8,
+        "face": "right",
+        "pose": "emera_held",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "xeras",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "x_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "xeras"
+       }
+      }
+     },
+     {
+      "id": "x_in",
+      "at": {
+       "after": "burst",
+       "offset": 0.75
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "xeras"
+       }
+      }
+     },
+     {
+      "id": "x_at",
+      "at": {
+       "after": "burst",
+       "offset": 0.75
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "xeras",
+        "x": 62,
+        "y": 206,
+        "face": "right",
+        "pose": "x_walk"
+       }
+      }
+     },
+     {
+      "id": "x_walk",
+      "at": {
+       "after": "burst",
+       "offset": 0.8
+      },
+      "dur": 2.3,
+      "step": {
+       "move": {
+        "actor": "xeras",
+        "x": 188,
+        "y": 212,
+        "t": 2.3,
+        "pose": "x_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "x_stop",
+      "at": {
+       "after": "burst",
+       "offset": 3.12
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "xeras",
+        "pose": "x_rest"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "door",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "burst",
+      "at": 0.75,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_blast",
+        "visible": true,
+        "anim": "burst"
+       }
+      }
+     },
+     {
+      "id": "door_gone",
+      "at": {
+       "after": "burst",
+       "offset": 0.08
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_door_blasted",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "dust",
+      "at": {
+       "after": "burst",
+       "offset": 0.12
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_dust",
+        "visible": true,
+        "anim": "rise"
+       }
+      }
+     },
+     {
+      "id": "blast_off",
+      "at": {
+       "after": "burst",
+       "offset": 0.7
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_blast",
+        "visible": false
+       }
+      }
+     },
+     {
+      "id": "dust_off",
+      "at": {
+       "after": "burst",
+       "offset": 1.0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_dust",
+        "visible": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say_over",
+      "at": {
+       "after": "burst",
+       "offset": 3.25
+      },
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "over",
+        "until": "alex"
+       }
+      }
+     },
+     {
+      "id": "say_alex",
+      "at": {
+       "after": "say_over",
+       "offset": 0.55
+      },
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "alex"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "dark",
+      "at": {
+       "after": "say_alex",
+       "offset": 1.6
+      },
+      "dur": 0.5,
+      "step": {
+       "fade": {
+        "to": 1,
+        "duration": 0.5
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_xeras_dock"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "wait": 0.1
+    },
+    {
+     "lead": "alex"
+    },
+    {
+     "go": {
+      "room": "fp_observation",
+      "spawn": "from_checkpoint"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

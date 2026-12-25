@@ -1,0 +1,42 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_sadem_alex_shoulder",
+  "kind": "character_sheet",
+  "subject": "Sadem and Alex: shoulder contact",
+  "status": "approved",
+  "image_file": "../approved/fp_sadem_alex_shoulder.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Paired animation: contact and \u201cExcellent work, C-49.\u201d Sadem calm, Alex remorseful and afraid. No need for duplicate Sadem locomotion/talk art. Last reach extends left of nominal cell; use manual bounds and preserve contact/relative scale. Nominal grid only; measure actual silhouette and foot/hand anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png",
+    "../reference_only/sadem_approved_master.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_sadem_alex_shoulder_row_1",
+      "frames": 3,
+      "frame_names": [
+        "approach",
+        "reach",
+        "contact_startle"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    },
+    {
+      "anim": "fp_sadem_alex_shoulder_row_2",
+      "frames": 3,
+      "frame_names": [
+        "praise_contact",
+        "withdraw",
+        "alex_reaches_window"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    }
+  ]
+}
