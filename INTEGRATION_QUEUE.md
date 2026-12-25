@@ -15,7 +15,8 @@ Record the implementing commit and checks before marking integrated. Move comple
 - Sources: `Fangs_Point_Approved_Continuation_Art.zip`, filed in `art/source/fangs_point_continuation_2026_12_24/`; `Fangs_Point_Finale_Approved_Art_Supplement.zip`, filed in `art/source/fangs_point_finale_2026_12_24/`.
 - Record: `design/levels/fangs_point/INTEGRATION.md` (first section).
 - Art still missing: none (production closed by the author).
-- Done when: the author has played it from the Guardian and confirmed the staged choices listed in the record.
+- Decided 2026-12-24: which drives die, and the act card's place (for now).
+- Done when: the author has played it from the Guardian and confirmed the remaining staged choices listed in the record.
 
 ### Maintenance room (2026-12-24)
 

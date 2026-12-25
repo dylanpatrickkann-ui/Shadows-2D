@@ -49,7 +49,7 @@ Sophetia's light is drawn in code (`beam`, `motes`): never commission light spri
 ### Open, no art needed
 
 - [ ] **AUTHOR REVIEW.** Play "Fang's Point blocking" from the Guardian, or start at the window or the gunship.
-- [ ] **DECIDE.** Which four drives die (staged: both forward pairs); where the act ends (staged: the card cuts into the fall, then the fall itself plays, to Sophetia's question on the water).
+- [x] **DECIDED (author, 2026-12-24).** Both forward drive pairs die. The "End of Act I" card stays where it cuts into the fall, for now.
 - [ ] **ENGINE.** Sound; a follower, so Sophetia can pull Evan along below.
 
 ### Optional, only if the author sees it in review
