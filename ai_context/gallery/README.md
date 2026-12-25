@@ -86,7 +86,7 @@ Cinematic · 21 Dec 2026
 
 ## Test levels
 
-- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 25 Dec 2026<br>6 rooms, 8 cinematics, 1 encounter
+- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 25 Dec 2026<br>9 rooms, 14 cinematics, 1 encounter
 - **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms

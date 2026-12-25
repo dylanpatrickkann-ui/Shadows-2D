@@ -149,9 +149,23 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["hospital_awakening", "maintenance_room"]}
   },
+  "fp_fall_cast": {
+   "approval": {"approval": "integrated", "records": ["sophetia_fall_hd", "emera_fall_hd", "evan_fall_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
   "fp_hostage_pairs": {
    "approval": {"approval": "integrated", "records": ["fp_hd_hostage_pairs"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
+  "fp_shoulder_cast": {
+   "approval": {"approval": "integrated", "records": ["sadem_alex_shoulder_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
@@ -165,6 +179,13 @@
   },
   "fp_split_pairs": {
    "approval": {"approval": "integrated", "records": ["fangs_point_split_pairs_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
+  "fp_window_cast": {
+   "approval": {"approval": "integrated", "records": ["evan_doorknob_hd", "sophetia_knob_aim_hd", "rose_window_hd", "alex_window_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
@@ -199,11 +220,11 @@
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
   },
   "haven_mech_soldier_cast": {
-   "approval": {"approval": "library", "records": ["haven_mech_soldier_v1"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
+   "approval": {"approval": "integrated", "records": ["haven_mech_soldier_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": []}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
   },
   "haven_military_cast": {
    "approval": {"approval": "library", "records": ["haven_officer_v1", "haven_enlisted_guard_v1", "haven_red_eyed_guard_v1", "haven_warlock_coat_v1"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
@@ -472,6 +493,7 @@
   {"id": "alex_portraits_v2", "character": "alex", "outfit": "hoodie (default) and tank top (outfit variants)", "status": "integrated", "frame_status": null, "runtime_status": "12 hoodie ids keep the existing expression names (hurt explicit-only); 12 tank_top_* ids are shown only while Alex wears the tank top", "visual_debt": 0, "atlas": "art/atlases/prototype/portraits_atlas.png"},
   {"id": "alex_scene_b_study_v2", "character": "alex", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
   {"id": "alex_street_study_poses", "character": "alex", "outfit": "pre-Awakening street", "status": "provisional_alpha", "frame_status": null, "runtime_status": null, "visual_debt": 4, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "alex_window_hd", "character": "alex", "outfit": "hoodie", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp"},
   {"id": "attending_doctor", "character": "attending_doctor", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
   {"id": "attending_doctor_study_v2", "character": "attending_doctor", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp"},
   {
@@ -504,6 +526,7 @@
    "visual_debt": 0,
    "atlas": "art/atlases/prototype/emera_atlas.png"
   },
+  {"id": "emera_fall_hd", "character": "emera", "outfit": "teal jacket, backpack", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp"},
   {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
   {"id": "emera_lift_restaurant_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_lift_cast_atlas.webp"},
   {"id": "emera_wrench_throw_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, brown backpack, goggles", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
@@ -519,6 +542,8 @@
   },
   {"id": "evan_alex_hospital_support_v2", "character": "evan+alex", "outfit": "hospital clothes", "status": "integrated", "frame_status": null, "runtime_status": "hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps", "visual_debt": 1, "atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png"},
   {"id": "evan_brewer_master", "character": "evan", "outfit": "street and hospital", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": null},
+  {"id": "evan_doorknob_hd", "character": "evan", "outfit": "street clothes", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp"},
+  {"id": "evan_fall_hd", "character": "evan", "outfit": "street clothes", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp"},
   {"id": "evan_illustrated_haven_v1", "character": "evan", "outfit": "pre-Awakening street", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/evan/atlas.png"},
   {"id": "evan_maintenance_room_hd", "character": "evan", "outfit": "hospital clothes, barefoot", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp"},
   {"id": "evan_scene_b_study_v2", "character": "evan", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
@@ -529,7 +554,7 @@
   {"id": "guardian_hd__guardian_hd__guardian", "character": "guardian", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/guardian_hd.png"},
   {"id": "haven_dockworkers", "character": "generic_dockworkers", "outfit": "Haven lower-district dock crews (10 design families)", "status": "design_approved", "frame_status": "engineering-reviewed 2026-11-29; author frame approval pending", "runtime_status": "integrated as ambient background actors in Interlude I", "visual_debt": 3, "atlas": "art/atlases/prototype/haven_dock_cast_atlas.png"},
   {"id": "haven_enlisted_guard_v1", "character": "haven_enlisted_guard", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
-  {"id": "haven_mech_soldier_v1", "character": "haven_mech_soldier", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp"},
+  {"id": "haven_mech_soldier_v1", "character": "haven_mech_soldier", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/haven_mech_soldier_cast_atlas.webp"},
   {"id": "haven_officer_v1", "character": "haven_officer", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
   {"id": "haven_opening_2026_12_19__haven_opening_civilian__tutorial_civilian", "character": "tutorial_civilian", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_opening_civilian_atlas.webp"},
   {"id": "haven_red_eyed_guard_v1", "character": "haven_red_eyed_guard", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
@@ -624,6 +649,8 @@
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
+  {"id": "rose_window_hd", "character": "rose", "outfit": "street coat", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp"},
+  {"id": "sadem_alex_shoulder_hd", "character": "sadem", "outfit": "lab coat; with Alex kneeling", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_shoulder_cast_atlas.webp"},
   {"id": "sadem_base", "character": "sadem", "outfit": "lab coat", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
   {
    "id": "sadem_illustrated_v1",
@@ -635,7 +662,9 @@
    "visual_debt": 2,
    "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
   },
+  {"id": "sophetia_fall_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp"},
   {"id": "sophetia_hd_actor_2026_12_20", "character": "sophetia", "outfit": "approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp"},
+  {"id": "sophetia_knob_aim_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp"},
   {"id": "sophetia_ring_cast_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp"},
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_cast__veraken", "character": "veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_cast_atlas.webp"},
@@ -668,7 +697,6 @@
   {"scene": "level5_the_study", "missing": "Evan on the examination table; Alex swapping places; pulse check (vitals beat narrated over standing poses)", "fallback": "narrator stage direction / existing pose"},
   {"scene": "level5_the_study", "missing": "(resolved 2026-12-03) Alex snicker and vial inspect/drink/after now play from the approved ichor sample sheet", "fallback": "alex_study_illustrated snicker / vial_* anims"},
   {"scene": "level5_the_study", "missing": "Sadem walking from the woman to Evan (two placements under the intrusion darkness)", "fallback": "narrator stage direction / existing pose"},
-  {"scene": "level5_the_study", "missing": "Xeras: only the authority idle row is extracted", "fallback": "narrator stage direction / existing pose"},
-  {"scene": "test_fangs_point", "missing": "Evan's hand on the doorknob and snatching it back (evan_knob_grab, evan_knob_recoil)", "fallback": "evan cast1 and hurt frames"}
+  {"scene": "level5_the_study", "missing": "Xeras: only the authority idle row is extracted", "fallback": "narrator stage direction / existing pose"}
  ]
 }

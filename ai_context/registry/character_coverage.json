@@ -779,9 +779,7 @@
    {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "evan_seat", "art_needed": "Dedicated borrowed-clothes Evan booth seated and tabletop tracing"},
    {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "evan_reach", "art_needed": "Evan gently draws Alex back to the booth by the arm"},
    {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "alex_slam", "art_needed": "Alex slams the tabletop; current frame is the approved interact pose"},
-   {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "rose_signal", "art_needed": "Rose seated, three-finger signal; existing standing gesture used"},
-   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
-   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"}
+   {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "rose_signal", "art_needed": "Rose seated, three-finger signal; existing standing gesture used"}
   ],
   "content_animation_unavailable": [
    {"level": "haven_morning", "anim": "sketch", "where": "/rooms[8]/triggers[1]/effects[0]/script[1]", "kind": "hero_pose", "note": "no costume available in this level has it (may be an uncostumed hero sheet)"},
@@ -850,7 +848,7 @@
    "test_skyrail": {"atlases": ["skyrail_pairs"], "decoded_mb": 3.75}
   }
  },
- "summary": {"cinematic_fallback_in_use": 8, "content_animation_unavailable": 2, "missing_anchor": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 26, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
+ "summary": {"cinematic_fallback_in_use": 6, "content_animation_unavailable": 2, "missing_anchor": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 26, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
  "art_needed": [
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "hurt", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "talk", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
@@ -866,8 +864,6 @@
   {"kind": "cinematic_pose", "cinematic": "cine_skyway_bar", "pose": "evan_reach", "requirement": "content", "art_needed": "Evan gently draws Alex back to the booth by the arm"},
   {"kind": "cinematic_pose", "cinematic": "cine_skyway_bar", "pose": "alex_slam", "requirement": "content", "art_needed": "Alex slams the tabletop; current frame is the approved interact pose"},
   {"kind": "cinematic_pose", "cinematic": "cine_skyway_bar", "pose": "rose_signal", "requirement": "content", "art_needed": "Rose seated, three-finger signal; existing standing gesture used"},
-  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "requirement": "content", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
-  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "requirement": "content", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"},
   {"kind": "anchor_data", "costume": "evan_default", "attachment": "evan_sketchpad", "anchor": "hand_l", "requirement": "speculative", "note": "measure hand/back anchors on the approved frames (data, not new art)"}
  ]
 }

@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/rose.char.json` · bio: `design/characters/rose.md` · speaker: `rose`
 
-Levels: hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_utilities · spoken lines: 24 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_fangs_point, test_utilities · spoken lines: 35 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rose.webp`
 
@@ -12,6 +12,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `fp_window_cast` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_window_cast` → `rose_fpw` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `hospital_escape_cast` → `rose_escape` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 10 | beckon:1, gesture:1, hip:1, idle:1, look:1, talk:2, tool:2, walk:1 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `maintenance_cast` | `art/atlases/prototype/maintenance_cast_atlas.webp` | 4032×2590 | 448×518 @x7 (logical 74.0) | 0 |  | approval **integrated** · resolution hd (x7) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `maintenance_cast` → `rose_maint` | `art/atlases/prototype/maintenance_cast_atlas.webp` | 4032×2590 | 448×518 @x7 (logical 74.0) | 3 | carry:2, idle:1 | approval **integrated** · resolution hd (x7) · slicing sliced · packing packed · engine loaded (level_scoped) |
@@ -32,6 +34,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | rose_lockpick | hatless base (red coat, gold trim) / lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand) | design_approved | engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending / integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it | 2 |
 | rose_portraits | hatless base / dialogue portraits (12 expressions + 2 profiles; 4 alternate looks kept separate) | design_approved | cropped 2026-11-29; author review pending / library only (the prototype has no portrait UI) | 0 |
 | rose_stealth | hatless base (red coat, gold trim) / crouch_idle 6, crouch_walk 8, stealth_stop 4, listen 4, alert 4, low_cover 4, steal | design_approved | engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending / integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it | 2 |
+| rose_window_hd | street coat / window reactions 6, pistol 6, weapon change 6, struck down 6; pistol and dagger props | integrated | — / — | 1 |
 
 
 Open visual debt (active records, first items):
@@ -51,6 +54,7 @@ Open visual debt (active records, first items):
 - rose_hospital: Kneeling Lockpick fits the alcove at gameplay scale. The hands are approximate relative to the door handle and are not registered to a lock socket.
 - rose_hospital: Crouch, listen, standalone paper-reading and remaining landing poses are review assets. Held vial poses are confined to the pickup action.
 - rose_hospital: Hospital conversation uses standing art when no specific gesture is scripted.
+- rose_window_hd: Key poses only: no HD idle, walk or run cycle in the street coat.
 
 
 ## Portraits (18) — `art/atlases/prototype/portraits_atlas.png`
@@ -62,7 +66,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`int_blue_rose_call`, `l6_dead_drop`, `mr_rose`, `skyway_bar_talk`
+`fp_strike_talk`, `fp_window_talk`, `int_blue_rose_call`, `l6_dead_drop`, `mr_rose`, `skyway_bar_talk`
 
 
 ## Retrieval

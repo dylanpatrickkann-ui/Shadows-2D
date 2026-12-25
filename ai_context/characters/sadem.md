@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/sadem.npc.json` · bio: `design/characters/sadem.md` · speaker: `sadem`
 
-Levels: level5_the_study · spoken lines: 1 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: level5_the_study, test_fangs_point · spoken lines: 1 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sadem.webp`
 
@@ -12,6 +12,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `fp_shoulder_cast` | `art/atlases/prototype/fp_shoulder_cast_atlas.webp` | 3240×516 | 540×516 @x6 (logical 86.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `level5_cast` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 0 |  | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `level5_cast` → `sadem` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 26 | examine:6, idle:6, lean:2, sleep:6, talk:6 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `sadem_illustrated` | `art/atlases/prototype/sadem_illustrated_atlas.png` | 3584×2688 | 448×448 @x4 (logical 112.0) | 46 | clipboard:6, examine:6, glasses:6, idle:6, lean:2, sleep:6, talk:6, walk:8 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (cached) |
@@ -21,6 +22,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
+| sadem_alex_shoulder_hd | lab coat; with Alex kneeling / shoulder contact 6, joined | integrated | — / — | 0 |
 | sadem_base | lab coat / idle, talk, examine/lean, sleep | superseded | — / — | 2 |
 | sadem_illustrated_v1 | white lab coat, white shirt, red tie, black trousers, glasses / idle 6, walk 8, talk 6, glasses 6, clipboard 6, examine  | integrated | verified: alpha on light/dark grounds, one scale per board from standing poses, feet anchors, cell bounds, previews / level5_the_study group_testing: replaces the cast actor sadem (same actor ids, dialogue, story flags and positions); player-facing label unchanged | 2 |
 

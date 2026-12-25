@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/emera.char.json` · bio: `design/characters/emera.md` · speaker: `emera`
 
-Levels: emera_drone_bay, emera_lift_restaurant, level5_the_study, test_utilities · spoken lines: 7 · tracker: type=character, written=yes
+Levels: emera_drone_bay, emera_lift_restaurant, level5_the_study, test_fangs_point, test_utilities · spoken lines: 9 · tracker: type=character, written=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/emera.webp`
 
@@ -18,6 +18,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `emera_lift_cast` → `emera_lift` | `art/atlases/prototype/emera_lift_cast_atlas.webp` | 3360×1428 | 420×476 @x7 (logical 68.0) | 5 | eat:4, idle:1 | approval **integrated** · resolution hd (x7) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `emera_throw_cast` | `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 672×480 @x6 (logical 80.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `emera_throw_cast` → `emera_throw` | `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 672×480 @x6 (logical 80.0) | 7 | idle:1, throw:6 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_fall_cast` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_fall_cast` → `emera_fpr` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_hostage_pairs` → `emera_fph` | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 480×400 @x5 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
@@ -26,6 +28,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
 | emera_base | base work outfit (teal utility jacket, goggles, tool belt, backpack) / 43 hero frames: idle 7, walk 8, run 8, jump 4, la | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / Playable hero of emera_drone_bay (Emera roster). | 0 |
+| emera_fall_hd | teal jacket, backpack / release 3, plunge 3, rail climb 6, repair 6, recovery 2 | integrated | — / — | 0 |
 | emera_illustrated_haven_v1 | base work outfit: teal utility jacket, goggles, tool belt and backpack / illustrated movement, conversation, repair, dep | frame_approved | — / — | 5 |
 | emera_lift_restaurant_hd | canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure) / | integrated | — / — | 1 |
 | emera_wrench_throw_hd | canonical teal jacket, cream shirt, brown backpack, goggles / wrench throw: ready, aim, raise, release, follow, recover | integrated | — / — | 1 |
@@ -50,7 +53,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`bay_call`, `l5_train_opening`
+`bay_call`, `fp_sea_talk`, `l5_train_opening`
 
 
 ## Retrieval

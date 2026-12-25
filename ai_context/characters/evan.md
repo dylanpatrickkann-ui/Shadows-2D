@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/evan.char.json` · bio: `design/characters/evan.md` · speaker: `evan`
 
-Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_enemy_ai, test_fangs_point, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 170 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: haven_morning, hospital_awakening, level1_errand, level2_breakfast, level3_arkham_park, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_enemy_ai, test_fangs_point, test_imperial, test_level5_systems, test_lighting, test_settlement, test_skyrail, test_utilities, test_wilderness · spoken lines: 178 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan.webp`
 
@@ -19,9 +19,13 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `evan_diner` | `art/atlases/prototype/evan_diner_atlas.png` | 2560×640 | 640×640 @x4 (logical 160.0) | 4 | idle:4 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
 | `evan_hospital_walk_cast` | `art/atlases/prototype/evan_hospital_walk_atlas.webp` | 3024×456 | 336×456 @x6 (logical 76.0) | 0 |  | approval **approved** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `evan_hospital_walk_cast` → `evan_hospital_walk` | `art/atlases/prototype/evan_hospital_walk_atlas.webp` | 3024×456 | 336×456 @x6 (logical 76.0) | 9 | idle:1, walk:8 | approval **approved** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_fall_cast` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_fall_cast` → `evan_fpr` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_hostage_pairs` → `evan_fph` | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 480×400 @x5 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_split_cast` → `evan_fps` | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 552×552 @x6 (logical 92.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_split_pairs` | `art/atlases/prototype/fp_split_pairs_atlas.webp` | 4032×1512 | 672×504 @x6 (logical 84.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_window_cast` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_window_cast` → `evan_fpk` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_wrench_pairs` → `evan_fpw` | `art/atlases/prototype/fp_wrench_pairs_atlas.webp` | 4032×1920 | 576×480 @x6 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `hospital_escape_cast` → `evan_alex_pair_scene` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 9 | pair_alert:1, pair_guide:1, pair_look:2, pair_point:1, pair_reach:1, pair_sense:1, pair_shoulder:1, pair_stand:1 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `hospital_escape_cast` → `evan_hospital_scene` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 22 | door_check:1, face:1, groggy:2, iv_hold:2, loot:4, pair_floor:2, pair_hold:2, pair_rise:2, pair_sit:2, reach:1, sleep:1, wake_sit:2 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
@@ -44,6 +48,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | evan_alex_hospital_escape | hospital clothes (grey tee and sweatpants, barefoot) / Legacy hospital extraction and unchanged Alex and Rose NPC source | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite). 2026-12-03: the corridor/stairwell paired hero sprite now comes from the approved six-pose support sheet (record evan_alex_hospital_support_v2); the subject-room Alex NPC from alex_hospital_illustrated_v1. | 0 |
 | evan_alex_hospital_support_v2 | hospital clothes / paired hero sprite: Evan supports a hazy, weak Alex (one composite actor, one transform) | integrated | — / hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps | 1 |
 | evan_brewer_master | street and hospital / Street, combat, diner, rooftop, Study, hospital story and playable pair, and dialogue portraits | integrated | — / — | 0 |
+| evan_doorknob_hd | street clothes / knob grab and recoil 6 | integrated | — / — | 0 |
+| evan_fall_hd | street clothes / railing 6, recovery 2 | integrated | — / — | 0 |
 | evan_illustrated_haven_v1 | pre-Awakening street / illustrated idle and walk | frame_approved | — / — | 1 |
 | evan_maintenance_room_hd | hospital clothes, barefoot / 18 key poses: drawing 6, phone 6, first magick 6 | integrated | — / — | 1 |
 | evan_scene_b_study_v2 |  / Study cinematic key poses | integrated | — / — | 2 |
@@ -58,7 +64,7 @@ Open visual debt (active records, first items):
 - evan_scene_b_study_v2: lounge_doorway imported but not staged (no doorway beat in the narrated wait).
 - evan_scene_b_study_v2: Vitals: the plate's exam table is higher than the seated frame, so Evan sits at the table's front edge (seat-height mismatch).
 - evan_maintenance_room_hd: The walk board has 5.8 px per logical px; the room shows 7.1, so he is slightly softer walking than in the key poses.
-- fangs_point_split_pairs_hd: Rose has no HD single sheet in her street coat; she is only drawn joined to Alex.
+- fangs_point_split_pairs_hd: Rose is drawn joined to Alex in this scene.
 
 
 ## Portraits (24) — `art/atlases/prototype/portraits_atlas.png`
@@ -70,7 +76,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `fp_fall_talk`, `fp_split_talk`, `hm_aftermath`, `hm_intervene`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_voicemail`, `mr_window`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`, `skyway_bar_talk`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_skyrail_talk`
+`arkham_diagnostic_terminal`, `arkham_kit_dialogue`, `arkham_merrit_dialogue`, `arkham_nessa_dialogue`, `arkham_venn_dialogue`, `diner_sunday_breakfast`, `fp_dock_talk`, `fp_fall_talk`, `fp_hostage_talk`, `fp_sea_talk`, `fp_split_talk`, `fp_window_talk`, `hm_aftermath`, `hm_intervene`, `l3_medical_flyer`, `l3_sketch_view`, `l3_tim`, `l5_group_enter`, `l5_interview`, `l5_lounge`, `l5_lounge_doctor`, `l5_lounge_phone`, `l5_lounge_staff`, `l5_obs_directory`, `l5_obs_dome`, `l5_obs_mural`, `l5_obs_painting`, `l5_obs_terminal`, `l5_obs_vending`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_voicemail`, `mr_window`, `op_evening`, `op_skatepark`, `op_sunset`, `op_waiting`, `prologue_rooftop_evan`, `skyway_bar_talk`, `steamworks_balcony_talk`, `steamworks_entrance_talk`, `steamworks_skyrail_talk`
 
 
 ## Retrieval

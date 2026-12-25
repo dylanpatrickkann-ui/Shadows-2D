@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/alex.char.json` · bio: `design/characters/alex.md` · speaker: `alex`
 
-Levels: level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_fangs_point, test_utilities · spoken lines: 141 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_fangs_point, test_utilities · spoken lines: 151 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex.webp`
 
@@ -20,6 +20,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `alex_tank_top_contextual` | `art/atlases/prototype/alex_tank_top_contextual_atlas.png` | 3584×1344 | 448×448 @x4 (logical 112.0) | 19 | beer_hold:1, beer_lower:1, beer_talk:1, drink:4, floor_interact:6, seated_face_hands:1, seated_look_down:1, seated_recover:1, seated_talk:1, seated_think:1, sit:1 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (cached) |
 | `evan_alex_hospital` | `art/atlases/prototype/evan_alex_hospital_atlas.png` | 3584×448 | 448×448 @x4 (logical 112.0) | 7 | idle:1, walk:6 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
 | `fp_split_cast` → `alex_fps` | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 552×552 @x6 (logical 92.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_window_cast` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_window_cast` → `alex_fpw` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `hospital_escape_cast` → `alex_hospital` | `art/atlases/prototype/hospital_escape_cast_atlas.png` | 2560×640 | 160×160 @x1 (logical 160.0) | 8 | curl:1, idle:1, loot:4, sleep:1, walk:1 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `level5_cast` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 0 |  | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `level5_cast` → `alex_companion` | `art/atlases/prototype/level5_cast_atlas.png` | 2560×1920 | 160×160 @x1 (logical 160.0) | 18 | idle:7, interact:1, talk:2, walk:8 | approval **mixed** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
@@ -45,6 +47,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | alex_portraits_v2 | hoodie (default) and tank top (outfit variants) / 24 dialogue portraits | integrated | — / 12 hoodie ids keep the existing expression names (hurt explicit-only); 12 tank_top_* ids are shown only while Alex wears the tank top | 0 |
 | alex_scene_b_study_v2 |  / Study cinematic key poses | integrated | — / — | 2 |
 | alex_street_study_poses | pre-Awakening street / level5 study seated/collapse subset | provisional_alpha | — / — | 4 |
+| alex_window_hd | hoodie / window reactions 6, involuntary eruption 6, restraint 6 | integrated | — / — | 0 |
 | evan_alex_hospital_support_v2 | hospital clothes / paired hero sprite: Evan supports a hazy, weak Alex (one composite actor, one transform) | integrated | — / hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps | 1 |
 
 
@@ -77,7 +80,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`fp_split_talk`, `l4_darcy_doorway`, `l4_darcy_interrupt`, `l4_evan_message`, `l4_father_photo`, `l4_stereo_diagnosis`, `l5_group_enter`, `l5_lounge`, `l5_lounge_staff`, `l5_obs_airship`, `l5_obs_drone`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_tests_alex`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_window`, `op_emerges`, `op_evening`, `op_skatepark`, `op_sunset`, `prologue_living_room_intro`, `prologue_rooftop_evan`, `skyway_bar_talk`
+`fp_split_talk`, `fp_strike_talk`, `fp_window_talk`, `l4_darcy_doorway`, `l4_darcy_interrupt`, `l4_evan_message`, `l4_father_photo`, `l4_stereo_diagnosis`, `l5_group_enter`, `l5_lounge`, `l5_lounge_staff`, `l5_obs_airship`, `l5_obs_drone`, `l5_plaza_alex`, `l5_plaza_entrance`, `l5_reception`, `l5_station_alex`, `l5_station_vitals`, `l5_tests_alex`, `l5_train_opening`, `mr_first_reach`, `mr_help_argument`, `mr_land`, `mr_magick_demo`, `mr_nothing_free`, `mr_phone_choice`, `mr_rose`, `mr_window`, `op_emerges`, `op_evening`, `op_skatepark`, `op_sunset`, `prologue_living_room_intro`, `prologue_rooftop_evan`, `skyway_bar_talk`
 
 
 ## Retrieval
