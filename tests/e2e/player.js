@@ -73,12 +73,14 @@ window.BOT = (() => {
     part: async id => { const P = room.props.find(q => q.id === id); await walk(P.cx + 9, Math.max(zr()[0], Math.min(zr()[1], P.zf)), {tol: 6}); await tap('utility'); await run(.3); },
     board: async () => { if (!p.board) await tap('board'); }, wait: async s => { await run(s); }};
   // keep hitting the nearest enemy; step out of the way of a tell now and then
-  const fight = async () => { let n = 0; O.fighting = true; try {
+  const fight = async () => { let n = 0, way = []; O.fighting = true; try {
     if (O.die && !L.died[S.enc.id]) { const id = S.enc.id, k = L.ko, before = snap(); let w = []; dirs(0, 0); while (S.enc && L.ko === k && n++ < 300 / DT) { if (busy()) { await settle(); continue; } const e = (room.enemies || []).filter(q => !q.dead).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];   // walk up to them around the cover and never hit back
         if (e && n % 20 === 0) w = path(e.x, e.z).way; while (w.length > 1 && Math.hypot(w[0].x - p.x, w[0].z - p.z) < 11) w.shift(); const q = w[0]; if (q) dirs(Math.abs(q.x - p.x) > 5 ? Math.sign(q.x - p.x) : 0, Math.abs(q.z - p.z) > 3 ? Math.sign(q.z - p.z) : 0); await tick(); } dirs(0, 0); L.died[id] = {ko: L.ko > k, before, after: snap(), s: Math.round(n * DT), enc: !!S.enc}; return; } while (S.enc && running && n++ < 240 / DT) { if (busy()) { await settle(); continue; } const e = (room.enemies || []).filter(q => !q.dead && !q.yielded).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!e) { dirs(0, 0); await tick(); continue; }
       const s = p.x < e.x ? -1 : 1, reach = e.k === 'guardian' ? 44 : 34, dx = e.x + s * reach - p.x, dz = Math.max(zr()[0], Math.min(zr()[1], e.z)) - p.z;
       if (Math.abs(p.x - e.x) < reach + 12 && Math.abs(dz) < 14) { if (Math.sign(e.x - p.x) !== p.face && Math.abs(e.x - p.x) > 4) { dirs(-s, 0); await tick(); } dirs(0, 0); key('attack', true); await tick(); key('attack', false); await tick(); await tick(); }
-      else { dirs(Math.abs(dx) > 6 ? Math.sign(dx) : 0, Math.abs(dz) > 5 ? Math.sign(dz) : 0); await tick(); } } dirs(0, 0); } finally { O.fighting = false; key('attack', false); } };
+      else { // go to the enemy's side around the cover, not through it
+        if (!way.length || n % 12 === 0) way = path(p.x + dx, p.z + dz).way; while (way.length > 1 && Math.hypot(way[0].x - p.x, way[0].z - p.z) < 11) way.shift(); const q = way[0] || {x: p.x + dx, z: p.z + dz};
+        dirs(Math.abs(q.x - p.x) > 5 ? Math.sign(q.x - p.x) : 0, Math.abs(q.z - p.z) > 3 ? Math.sign(q.z - p.z) : 0); await tick(); } } dirs(0, 0); } finally { O.fighting = false; key('attack', false); } };
   const F = f => !!S.flags[f];
   /*ROUTES*/
   // one decision: what would the player do now? State-based, so it also resumes after a reload, a knock-out or a restart.
