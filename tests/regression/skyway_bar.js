@@ -31,11 +31,11 @@
     ok('the Awakening explanation, outburst and final drink are reached', awakening && slammed && sawEnd, {awakening, slammed, sawEnd});
     ok('the newcomer is Old woman until her name reveal', before && after && !early, {before, after, early});
     ok('Alex feels the room via a cinematic perception cue and intrusions', felt && eye, {felt, eye});
-    ok('natural completion sets both outcome flags and ends the standalone vignette', !S.cine && !running && S.flags[F] && S.flags[P], {cine: S.cine?.id, running, flags: S.flags});
+    ok('natural completion sets both outcome flags and hands over to Fang\'s Point as Evan', LEVEL === 'fangs' && HERO === 'evan' && running && S.flags[F] && S.flags[P], {cine: S.cine?.id, running, flags: S.flags});
     ok('normal playback has no cinematic diagnostic faults', !faults().length, faults());
     fresh(); enterBooth(); run(.2);
     S.cine.skipReq = 1; run(4);
-    ok('skip commits the same outcome exactly once', !S.cine && !running && S.flags[F] && S.flags[P], {cine: S.cine?.id, flags: S.flags});
+    ok('skip commits the same outcome exactly once', LEVEL === 'fangs' && running && S.flags[F] && S.flags[P], {cine: S.cine?.id, flags: S.flags});
     fresh(); enterBooth(); run(.5); endCine('abort');
     ok('abort restores control, camera and flags', !S.cine && !camShot && !p.kin && !p.pose && !S.flags[F] && !S.flags[P], {flags: S.flags, kin: p.kin});
     p.x = jx(143); p.z = jz(229); run(5);

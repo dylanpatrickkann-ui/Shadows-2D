@@ -108,9 +108,9 @@
   closeAll();
   ok('reading through sets l3_flyer_read', S.flags.l3_flyer_read, S.flags);
   ok('flyer gives no marks', S.marks === m0, S.marks);
-  toRoom('flyer_lane', 600, 270); tick(2); walkInto('flyer_lane', dp.area); tick(3); closeAll(); tick(2);
-  ok('east edge completes Level 3 (completion screen, sketch skipped, no purchase)', !running && S.flags.l3_departed && document.getElementById('endh').textContent === 'Level 3 complete',
-    { running, endh: document.getElementById('endh').textContent });
+  toRoom('flyer_lane', 600, 270); tick(2); walkInto('flyer_lane', dp.area); tick(3); closeAll(); tick(80);
+  ok('east edge hands over to Level 4 as Alex (sketch skipped, no purchase, no completion screen)', running && S.flags.l3_departed && LEVEL === 'sneak' && HERO === 'alex' && S.party.join() === 'alex' && document.getElementById('end').hidden,
+    { running, LEVEL, HERO });
 
   // ===== 8. Arkham NPC quests v2 =====
   const NPCS = { arkham_merrit: 'outskirts', arkham_nessa: 'boulevard', arkham_venn: 'boulevard', arkham_kit: 'boulevard' };
@@ -236,8 +236,8 @@
   // --- main story completes with side quests untouched or half-done ---
   for (const [label, prep] of [['no side quests', () => {}], ['parcel undelivered + diagnostic started', () => { S.flags.arkham_delivery_started = 1; S.inv.push({ id: 'arkham_sealed_parcel', name: 'Sealed parcel', desc: '' }); S.flags.arkham_diagnostic_started = 1; }]]) {
     start('arkham'); prep(); S.flags.l3_tim_spoken = 1;
-    walkInto('boulevard', east.area); tick(3); walkInto('flyer_lane', fr.area); closeAll(); toRoom('flyer_lane', 600, 270); tick(2); walkInto('flyer_lane', dp.area); tick(3); closeAll(); tick(2);
-    ok(`Level 3 completes with ${label}`, !running && document.getElementById('endh').textContent === 'Level 3 complete', { running });
+    walkInto('boulevard', east.area); tick(3); walkInto('flyer_lane', fr.area); closeAll(); toRoom('flyer_lane', 600, 270); tick(2); walkInto('flyer_lane', dp.area); tick(3); closeAll(); tick(80);
+    ok(`Level 3 completes with ${label}`, running && LEVEL === 'sneak', { running, LEVEL });
   }
   ok('fresh Level 3 start buys a full vial (20 → 0)', (() => { start('arkham'); talkTim(); runTo(); pick(0); closeAll(); return S.marks === 0 && has('ichor_vial') === 1; })(), S.marks);
   return { checks };

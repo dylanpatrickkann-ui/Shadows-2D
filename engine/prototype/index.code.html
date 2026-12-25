@@ -66,7 +66,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playHM">Haven morning (Evan)</button>
         <button id="playP">Prologue: The Party (Alex)</button>
         <button id="play">Level 1: The Errand (Evan)</button>
-        <button id="play3">Level 3: Arkham Park</button>
+        <button id="play3">Level 3: Pomni Park</button>
         <button id="play4">Level 4: Alex's bedroom</button>
         <button id="play5">Level 5: The Study</button>
       </div>
@@ -5217,7 +5217,7 @@ function moveDroneCharge(e,dt){
   const n=Math.max(1,Math.ceil(Math.hypot(e.cvx*dt,e.cvz*dt)/8));
   for(let i=0;i<n;i++){const x=e.x+e.cvx*dt/n,z=e.z+e.cvz*dt/n;
     const hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b));
-    if(hit){e.state='stall';e.t=1;e.hitDone=true;sparks(e.x,e.z,e.y,8);if(hit.art)barrierHit(hit,1);return true}
+    if(hit){e.state='stall';e.t=1;e.hitDone=true;sparks(e.x,e.z,e.y,8);if(hit.art==='barrier')barrierHit(hit,1);return true}
     e.x=x;e.z=z;
   }
   return false;
@@ -5361,7 +5361,7 @@ const AI_MOVES={
       const dx=tg.x-e.x,dz=tg.z-e.z,d=Math.hypot(dx,dz)||1,s=aiSpd(e,m,300);e.mv={vx:dx/d*s,vz:dz/d*s*.7};if(dx)e.face=Math.sign(dx)}
     const n=Math.max(1,Math.ceil(Math.hypot(e.mv.vx*dt,e.mv.vz*dt)/8));
     for(let i=0;i<n;i++){const x=e.x+e.mv.vx*dt/n,z=e.z+e.mv.vz*dt/n,hit=solids().find(b=>b.blocksDrone&&e.y<b.h+5&&ov(x,z,b)),wall=m.walls&&(x<(e.x0??30)+2||x>(e.x1??room.w-30)-2);
-      if(hit||wall){sparks(e.x,e.z,e.y+10,10);if(hit&&hit.art)barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
+      if(hit||wall){sparks(e.x,e.z,e.y+10,10);if(hit&&hit.art==='barrier')barrierHit(hit,1);e.mv.blocked=1;e.blockedBy=hit;const to=m.on_blocked;aiFire(e,'blocked');if(to&&e.ph)aiGoto(e,to);return}e.x=x;e.z=z}},
   // flee: run away from the hero along x; with leave (default) it runs off the room edge, fires "fled" and leaves the fight
   flee:(e,m,dt)=>{const dir=Math.sign(e.x-p.x)||e.face||1,sp=aiSpd(e,m,170),out=m.leave!==false;e.face=dir;if(out){e.x0=-140;e.x1=room.w+140}
     aiMoveBy(e,dir*sp*dt,Math.sign(e.z-p.z||1)*sp*dt*.15);
@@ -5865,7 +5865,8 @@ const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorte
   storage_box(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#4a6a7a';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#365060';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d0703c';ctx.fillRect(x+3,yf+5,w-6,2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,yt,w,1)}};
 const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
-function drawBlock(b){if(b.art)return drawArtBarrier(b);if(b.k==='prop'||(b.k==='collider'&&b.art!=='hospital_wall'))return;if(FURN[b.k])return FURN[b.k](b);
+function drawBlock(b){if(b.art==='barrier')return drawArtBarrier(b);   // a collider's own art id (hospital_wall, a crate's prop) is not a ward
+  if(b.k==='prop'||(b.k==='collider'&&b.art!=='hospital_wall'))return;if(FURN[b.k])return FURN[b.k](b);
   // Cut away the tops of hospital walls so the route and guard stay visible behind them.
   const hospital=b.art==='hospital_wall',height=hospital?26:b.h;
   const [top,front]=hospital?['#8d9ba9','#556471']:BK[b.k]||BK.stone;
