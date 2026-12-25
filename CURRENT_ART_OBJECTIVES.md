@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-24 (Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
+**Last reviewed:** 2026-12-25 (Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -117,7 +117,7 @@ The bar conversation and background population are implemented. Source: [Skyway 
 - [ ] **CHECK — Tim.** Sale-board beard continuity and distinct half-vial handoff; confirm ichor visual consistency before redraw.
 - [ ] **CHECK — Hospital escape.** Verify paired hospital actions, HD versions of legacy scene overrides and outfit consistency; only supplement confirmed holes.
 - [ ] **CHECK — Opening.** District lights going out, red fluid flow in Project tubes, Haven cyan light reveal and institutional emblem; review only currently unresolved gaps.
-- [ ] **STAGE — Entire Haven route.** Play through and replace visible placeholders; author frame approval, runtime staging and audio are separate from artwork production.
+- [ ] **STAGE — Entire Haven route.** Connected and played end to end 2026-12-25; what still looks unfinished is listed in the [polish backlog](design/levels/act_one_polish_backlog.md); author frame approval, runtime staging and audio are separate from artwork production.
 
 Source: [non-background art status](design/non_background_art_status.md) (older audit; use current packs and integration records instead of treating its old gaps as definitive).
 

@@ -23,6 +23,8 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 
 ## Act I — Haven and the Project (Ch1–5) · [chapter plan](../adaptation/chapters/act1_haven.md)
 
+Plays in one run since 2026-12-25, except 1.15. Exact status per unit: [units.csv](production/units.csv).
+
 | # | Unit | Ch | Lead | Type | What it is for | Encounter / power | Status |
 |---|---|---|---|---|---|---|---|
 | 1.0 | Opening cinematic | — | — | C | Elysium's history (official story), the Project's shadow, an Alex/Evan morning | — | Designed [A 2026-11-30] |
@@ -30,24 +32,24 @@ XP; needs G2) · **D** dialogue scene · **I** reader-only interlude (short cine
 | 1.1 | `prologue_party` | 1 | Alex | L | Movement, talk, a real party; the rooftop knee beat; "Just one more." | — | Built; add Evan's ichor vision on the roof [A D22] |
 | 1.2 | `level1_errand` | 1 | Evan | L | Hungover rush across Haven; drone combat baseline | Malfunctioning inspection drones | Partial (code-drawn rooms; train breakdown and wristband beats missing) |
 | 1.3 | `level2_breakfast` | 1 | Evan | D | Chuck; the plate slide | — | Built |
-| 1.4 | *steamworks_afternoon* | 1 | — | C | Skyrail, station, observation hallway, balcony talk; "Sometimes I don't want to be anyone." | — | Built as timed poses (art integrated 2026-12-04); dialogue staging needed: [brief](briefs/steamworks_afternoon.md) |
-| 1.5 | `level3_arkham_park` | 2 | Evan | L/H | Night district, Tim, the flyer; first shop and side quests | — | Built; rename to **Pomni Park** [A D3]; canon Tim lines to apply [A D6] |
-| 1.6 | `level4_sneaking_out` | 2 | Alex | L | Darcy, the stereo, the fire escape, the skate ride | Skate model | Partial (art) |
+| 1.4 | *steamworks_afternoon* | 1 | — | C | Skyrail, station, observation hallway, balcony talk; "Sometimes I don't want to be anyone." | — | Built; five cinematics with the Chapter One dialogue staged |
+| 1.5 | `level3_arkham_park` | 2 | Evan | L/H | Night district, Tim, the flyer; first shop and side quests | — | Built; Pomni Park and Ted on screen; canon dealer lines to apply [A D6] |
+| 1.6 | `level4_sneaking_out` | 2 | Alex | L | Darcy, the stereo, the fire escape, the skate ride | Skate model | Partial (art; the meeting with Evan is not written) |
 | 1.7 | `level5_the_study` | 2 | Evan/Alex | L | New Innsmouth, interviews, the dose, "Sleep." | Perception controller | Built |
 | 1.8 | `interlude_01_blue_rose` | 2 | Rose | C | Rose and Durran; the burner phone | — | Built |
 | 1.9 | `level6_infiltration` | 3 | Rose | V | Records, the manifest, stealth | Observer suspicion | Partial |
 | 1.10 | ~~*valeport_outriders*~~ | 3 | — | — | **Cut** [A 2026-12-06, D5]. Gretta is introduced in Act II (2.4) | — | Cut |
 | 1.11 | `hospital_awakening` | 3 | Evan | L | The dream, the IV, waking Alex, the escape with Rose | Checkpoints | Built |
-| 1.12 | *maintenance_room* | 4 | Evan | L | Drawing to cope; **telekinesis tutorial**; voicemail; land sighted | Sets `awakening_evan`, `awakening_alex` | Designed; [brief](briefs/maintenance_room.md) |
+| 1.12 | *maintenance_room* | 4 | Evan | L | Drawing to cope; **telekinesis tutorial**; voicemail; land sighted | Sets `awakening_evan`, `awakening_alex` | Built; author review pending; [brief](briefs/maintenance_room.md) |
 | 1.13 | `emera_drone_bay` → `emera_lift_restaurant` | 4 | Emera | V | Emera's competence; the lift and farms; soup at Uncle Pai's; the voicemail | Scripted repair, then scripted scenes | Partial (author review; hands over to 1.14) |
-| 1.14 | *skyway_bar* | 4 | Evan (Alex beat) | D | The Awakening explained; Sophetia arrives; Alex feels the room | — | Designed; [brief](briefs/skyway_bar.md) |
-| 1.15 | *emera_search* | 5 | Emera | C | Montage; the voicemail at last; to Fang's Point | — | Designed [A]; folded into [Fang's Point brief](briefs/fangs_point.md) |
-| 1.16 | *fangs_point* (concourse) | 5 | Evan | B | **B01 Guardian** (security construct): TK exposes its core | Guardian | Designed; [brief](briefs/fangs_point.md) |
-| 1.17 | *fangs_point* (split) | 5 | — | C | Xeras; the ceiling falls; "I'll find you, man!" | Sets telepathy for Alex | Designed |
-| 1.18 | *fangs_point* (descent) | 5 | **Sophetia** | L | Sophetia's first control: light, wards, Evan in tow; the doorknob | Pressure only, no fights [A D8] | Designed |
-| 1.19 | *fangs_point* (lower dock) | 5 | Emera | V | The wrench | — | Designed |
-| 1.20 | *fangs_point* (upper corridor) | 5 | Alex | L | Run to the window; Rose vs Sadem; the strike and the restraint play as a **cutscene** [A G3] | — | Designed |
-| 1.21 | *fangs_point* (the fall) | 5 | — | C | Military airship; four of six drives die | — | Designed |
+| 1.14 | *skyway_bar* | 4 | Evan (Alex beat) | D | The Awakening explained; Sophetia arrives; Alex feels the room | — | Partial (seated poses); hands over to 1.16; [brief](briefs/skyway_bar.md) |
+| 1.15 | *emera_search* | 5 | Emera | C | Montage; the voicemail at last; to Fang's Point | — | **Not built** [A]; the bar cuts to 1.16; folded into [Fang's Point brief](briefs/fangs_point.md) |
+| 1.16 | *fangs_point* (concourse) | 5 | Evan | B | **B01 Guardian** (security construct): TK exposes its core | Guardian | Playable (`fangs_point`); weak point and cargo open; [brief](briefs/fangs_point.md) |
+| 1.17 | *fangs_point* (split) | 5 | — | C | Xeras; the ceiling falls; "I'll find you, man!" | Sets telepathy for Alex | Built |
+| 1.18 | *fangs_point* (descent) | 5 | **Sophetia** | L | Sophetia's first control: light, wards, Evan in tow; the doorknob | Pressure only, no fights [A D8] | Partial (Evan follows; hazard bands and the ward open) |
+| 1.19 | *fangs_point* (lower dock) | 5 | Emera | V | The wrench | — | Built |
+| 1.20 | *fangs_point* (upper corridor) | 5 | Alex | L | Run to the window; Rose vs Sadem; the strike and the restraint play as a **cutscene** [A G3] | — | Built |
+| 1.21 | *fangs_point* (the fall) | 5 | — | C | Military airship; four of six drives die | — | Built |
 
 **Act I exit:** Evan, Emera, Sophetia falling; Alex in custody; Rose unconscious. Evan and Alex: Shadow Strike, TK;
 Alex: telepathy and Claw. Sophetia: join grants.

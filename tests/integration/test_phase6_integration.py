@@ -258,7 +258,7 @@ def campaign_e():
     check("E. the decisions are attached to the units they affect", any(b.startswith("E1.") for b in blocked) and any(b.startswith("S1.") for b in blocked), blocked[:8])
     check("E. the real campaign has no continuity or model errors", not [f for f in CF.check_model(m, ctx) if f["severity"] == "error"])
     order = m["campaigns"]["book_one"]["levels"]
-    check("E. the campaign order comes from the campaign file (Level 2 retired into Level 1's diner)", order[:3] == ["prologue_party", "level1_errand", "level3_arkham_park"], order)
+    check("E. the campaign order comes from the campaign file (Level 2 retired into Level 1's diner)", order[2:5] == ["prologue_party", "level1_errand", "level3_arkham_park"] and "level2_breakfast" not in order and (order[0], order[-1]) == ("opening", "fangs_point"), order)
     res = CF.simulate(ctx, ["level1_errand", "level3_arkham_park"], max_states=8000, chain=True)
     check("E. representative mandatory chain (Level 1 -> Level 3) is proven reachable, state carried across the hand-over",
           all(r["verdict"] == "proven_reachable" and not r.get("softlocks") for r in res) and "carried_to_next" in res[0],
