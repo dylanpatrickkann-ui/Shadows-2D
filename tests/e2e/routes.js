@@ -6,7 +6,7 @@
       haven_park: [[true, 'use', 'park_corner_again']], haven_service: [[true, 'exit', 'service_to_commercial']]},
     prologue_party: {'0,0': [[true, 'thing', o => o.to === '2,0']], '1,0': [[true, 'thing', o => o.to === '2,0']], '2,0': [[true, 'thing', o => o.to === '2,-1']], '2,-1': [[true, 'npc', 'evan_sit']]},
     level1_errand: {residential_street: [[true, 'exit', 'street_to_market']], market_row: [[true, 'exit', 'market_to_crossing']],
-      market_crossing: [[() => !F('l1_crossing_clear'), 'enter', 'crossing_fight'], [true, 'exit', 'crossing_to_district']], service_yard: [[() => !F('l1_yard_clear'), 'enter', 'yard_fight'], [true, 'exit', 'yard_to_crossing']],
+      market_crossing: [[() => !F('l1_crossing_clear'), 'enter', 'crossing_fight'], [() => O.yard && !F('l1_yard_clear'), 'exit', 'crossing_to_yard'], [true, 'exit', 'crossing_to_district']], service_yard: [[() => !F('l1_yard_clear'), 'enter', 'yard_fight'], [true, 'exit', 'yard_to_crossing']],
       diner_district: [[true, 'exit', 'district_to_diner']], diner: [[true, 'enter', 'l1_reach_booth']]},
     level3_arkham_park: {outskirts: [[true, 'exit', 'outskirts_east']], boulevard: [[() => !F('l3_tim_spoken'), 'exit', 'tower_entry'], [true, 'exit', 'boulevard_east']],
       tower_lobby: [[() => !F('l3_tim_spoken'), 'exit', 'tower_stairs'], [true, 'exit', 'tower_out']], tim_apartment: [[() => !F('l3_tim_spoken'), 'npc', 'tim_dealer'], [true, 'exit', 'tim_stairs_down']],

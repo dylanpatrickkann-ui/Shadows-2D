@@ -5,14 +5,15 @@
 window.BOT = (() => {
   const DT = 1 / 30, CODE = {left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', use: 'KeyE', attack: 'KeyJ', dash: 'ShiftLeft', inv: 'Escape', utility: 'KeyU', board: 'KeyB', switch: 'KeyC', jump: 'Space'};
   const down = {}, key = (k, on) => { if (!!down[k] === !!on) return; down[k] = !!on; window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', {code: CODE[k], bubbles: true, cancelable: true})); };
+  const repeat = () => { for (const k in down) if (down[k]) window.dispatchEvent(new KeyboardEvent('keydown', {code: CODE[k], repeat: true, bubbles: true, cancelable: true})); };   // the keyboard's auto-repeat of a held key
   const freeKeys = () => { for (const k in down) key(k, false); }, dirs = (x, y) => { key('left', x < 0); key('right', x > 0); key('up', y < 0); key('down', y > 0); };
   const O = {skip: false, stopAt: null, budget: 1e9, drawEvery: 12, stopOnSave: false};
-  const L = {frames: 0, log: [], levels: [], ko: 0, saves: 0, spotted: 0, skipped: [], cines: [], diag: [], rooms: [], picks: {}, stuck: null};
+  const L = {frames: 0, log: [], levels: [], ko: 0, saves: 0, skipped: [], cines: [], diag: [], rooms: [], picks: {}, died: {}, stuck: null};
   const note = s => { L.log.push((L.frames * DT).toFixed(1) + ' ' + s); if (L.log.length > 4000) L.log.shift(); };
   const snap = () => ({level: levelIdOf(LEVEL), room: rk, hero: HERO, party: [...S.party], roster: S.roster, inv: S.inv.map(i => i.id + (i.qty > 1 ? 'x' + i.qty : '')), marks: S.marks, hp: Math.round(p.hp), maxHp: STAT.maxHp,
     sheet: (() => { try { return heroSpriteKey(); } catch (e) { return null; } })(), dis: [...S.dis].sort(), drunk: !!S.drunk, story: [...CH().story], flags: Object.keys(S.flags).sort(), sanity: CH().sanity, goal: S.goal || null, followers: npcsHere().filter(n => n.follow).map(n => n.id)});
   // observers (read only)
-  const save0 = saveGame; saveGame = function () { const r = save0.apply(this, arguments); if (r) { L.saves++; L.savedNow = true; } return r; };
+  const save0 = saveGame; saveGame = function () { const r = save0.apply(this, arguments); if (r) { L.saves++; const s = JSON.parse(localStorage.getItem(SAVE_KEY)), q = [s.level, s.hero, s.cp && s.cp.room, Object.keys(s.flags).sort().join()].join('/'); if (q !== O.lastSave) { L.savedNow = true; L.saveSig = q; } } return r; };
   const ko0 = knockedOut; knockedOut = function () { L.ko++; note('KO ' + rk); return ko0.apply(this, arguments); };
   const sc0 = startCine; startCine = function (id) { const r = sc0.apply(this, arguments); if (S.cine && S.cine.id === id) L.cines.push(id); return r; };
   let last = '', lastRoom = '';
@@ -22,7 +23,7 @@ window.BOT = (() => {
     for (const d of CDIAG) if (d.code !== 'audio_no_backend') L.diag.push({...d, level: k, room: rk}); CDIAG.length = 0; };
   const real = ms => new Promise(r => setTimeout(r, ms)), shot = async n => { if (window.__shot) { draw(); drawAssetBadge(); await window.__shot(n, cv.toDataURL('image/jpeg', .82)); } };
   const tick = async () => { let w = 0; while (running && AM.blocking()) { if (w++ > 6000) throw Error('artwork never loaded in ' + rk); await real(5); }
-    if (running) { step(DT); if (L.frames % O.drawEvery === 0) draw(); } L.frames++; watch(); if (L.want) { const n = L.want; L.want = null; await shot(n); } if (L.frames % 240 === 0) await real(0); };
+    if (running) { if (L.frames % 2) repeat(); step(DT); if (L.frames % O.drawEvery === 0) draw(); } L.frames++; watch(); if (O.quitAt && L.frames * DT >= O.quitAt) throw Error('QUIT'); if (L.want) { const n = L.want; L.want = null; await shot(n); } if (L.frames % 240 === 0) await real(0); };
   const run = async s => { for (let i = 0; i < s / DT; i++) await tick(); };
   // press a key for a few frames, then let go
   const tap = async (k, n = 2) => { key(k, true); for (let i = 0; i < n; i++) await tick(); key(k, false); await tick(); };
@@ -34,7 +35,7 @@ window.BOT = (() => {
   // everything that is not under the player's control: read, wait or skip until control returns
   const settle = async (max = 400) => { let n = 0, held = 0; freeKeys(); while (busy()) { if (!running) return; if (n++ > max / DT) throw Error('control never returned: ' + JSON.stringify({rk, cine: S.cine && S.cine.id, run: S.run && S.run.cur, dlg: dlg.length, q: S.cineQ, cx: !!CX}));
       if (S.utilityModal) { await tap('utility'); continue; }
-      if (S.cine && O.skip && S.cine.J.skippable !== false) { if (!held++) L.skipped.push(S.cine.id); key('inv', true); await tick(); if (!S.cine || S.cine.skipping) key('inv', false); if (dlg.length && S.cine && dlg[0].ch) { key('inv', false); await talk(); } continue; }
+      if (S.cine && O.skip && S.cine.J.skippable !== false) { if (!held++) L.skipped.push(S.cine.id); key('inv', true); await tick(); if (dlg.length && S.cine && dlg[0].ch) { key('inv', false); await talk(); } continue; }
       key('inv', false); held = 0; if (dlg.length && !(S.cine && S.cine.block)) await talk(); else await tick(); } key('inv', false); };
   // A* over the room's own collision
   const G = 8, GZ = 6, path = (tx, tz, any) => { const [z0, z1] = zr(), nx = Math.floor((RW() - 2 * FW) / G) + 1, nz = Math.max(1, Math.floor((z1 - z0) / GZ) + 1), X = i => Math.min(RW() - FW, FW + i * G), Z = j => Math.min(z1, z0 + j * GZ);
@@ -70,7 +71,9 @@ window.BOT = (() => {
     part: async id => { const P = room.props.find(q => q.id === id); await walk(P.cx + 9, Math.max(zr()[0], Math.min(zr()[1], P.zf)), {tol: 6}); await tap('utility'); await run(.3); },
     board: async () => { if (!p.board) await tap('board'); }, wait: async s => { await run(s); }};
   // keep hitting the nearest enemy; step out of the way of a tell now and then
-  const fight = async () => { let n = 0; O.fighting = true; try { while (S.enc && running && n++ < 240 / DT) { if (busy()) { await settle(); continue; } const e = (room.enemies || []).filter(q => !q.dead && !q.yielded).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!e) { dirs(0, 0); await tick(); continue; }
+  const fight = async () => { let n = 0; O.fighting = true; try {
+    if (O.die && !L.died[S.enc.id]) { const id = S.enc.id, k = L.ko, before = snap(); let w = []; dirs(0, 0); while (S.enc && L.ko === k && n++ < 300 / DT) { if (busy()) { await settle(); continue; } const e = (room.enemies || []).filter(q => !q.dead).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];   // walk up to them around the cover and never hit back
+        if (e && n % 20 === 0) w = path(e.x, e.z).way; while (w.length > 1 && Math.hypot(w[0].x - p.x, w[0].z - p.z) < 11) w.shift(); const q = w[0]; if (q) dirs(Math.abs(q.x - p.x) > 5 ? Math.sign(q.x - p.x) : 0, Math.abs(q.z - p.z) > 3 ? Math.sign(q.z - p.z) : 0); await tick(); } dirs(0, 0); L.died[id] = {ko: L.ko > k, before, after: snap(), s: Math.round(n * DT), enc: !!S.enc}; return; } while (S.enc && running && n++ < 240 / DT) { if (busy()) { await settle(); continue; } const e = (room.enemies || []).filter(q => !q.dead && !q.yielded).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!e) { dirs(0, 0); await tick(); continue; }
       const s = p.x < e.x ? -1 : 1, reach = e.k === 'guardian' ? 44 : 34, dx = e.x + s * reach - p.x, dz = Math.max(zr()[0], Math.min(zr()[1], e.z)) - p.z;
       if (Math.abs(p.x - e.x) < reach + 12 && Math.abs(dz) < 14) { if (Math.sign(e.x - p.x) !== p.face && Math.abs(e.x - p.x) > 4) { dirs(-s, 0); await tick(); } dirs(0, 0); key('attack', true); await tick(); key('attack', false); await tick(); await tick(); }
       else { dirs(Math.abs(dx) > 6 ? Math.sign(dx) : 0, Math.abs(dz) > 5 ? Math.sign(dz) : 0); await tick(); } } dirs(0, 0); } finally { O.fighting = false; key('attack', false); } };
@@ -84,7 +87,7 @@ window.BOT = (() => {
       if (S.enc) { await fight(); await run(.4); continue; }
       if (O.stopOnSave && L.savedNow) return done('saved');
       const op = decide(); if (!op) { await run(.5); } else { await OPS[op[0]](...op.slice(1)); await run(.1); }
-      const q = sig(); if (q === s) { if (++same > (O.patience || 14)) { L.stuck = {op, ...snap(), x: p.x / K, y: FY0 + p.z / K, atDoor: S.atDoor && S.atDoor.id, atInspect: S.atInspect && S.atInspect.id}; return done('stuck'); } } else { same = 0; s = q; } } } catch (e) { freeKeys(); L.error = String(e && e.stack || e); L.stuck = snap(); return done('error'); } };
+      const q = sig(); if (q === s) { if (++same > (O.patience || 14)) { L.stuck = {op, ...snap(), x: p.x / K, y: FY0 + p.z / K, atDoor: S.atDoor && S.atDoor.id, atInspect: S.atInspect && S.atInspect.id}; return done('stuck'); } } else { same = 0; s = q; } } } catch (e) { freeKeys(); if (/QUIT/.test(e)) return done('quit'); L.error = String(e && e.stack || e); L.stuck = snap(); return done('error'); } };
   const done = how => { freeKeys(); return {how, sim_s: Math.round(L.frames * DT), at: running ? snap() : {...snap(), card: document.getElementById('endh').textContent, next: !document.getElementById('end-next').hidden}, error: L.error, stuck: L.stuck}; };
   return {play, L, O, snap, run, tap, key, settle, walk, OPS, fight, busy, shot, freeKeys, tick};
 })();

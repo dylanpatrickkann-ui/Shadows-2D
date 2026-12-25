@@ -60,6 +60,10 @@ class Game:
     def log(self, k):
         return self.ev("BOT.L." + k)
 
+    def trace(self, s):
+        if os.environ.get("E2E_TRACE"):
+            print("   .", s, flush=True)
+
     def close(self):
         self.br.close()
 

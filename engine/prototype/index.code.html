@@ -5133,7 +5133,7 @@ function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(
     const spawn=Object.values(ROOMS[cp.room].spawns)[0];
     cp={room:cp.room,x:spawn.x,z:spawn.z,layout:'painted'}
   }
-  if(cp&&ROOMS[cp.room]){S.cp=cp;if(cp.room!==rk)enter(cp.room);p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};snapCam()}
+  if(cp&&ROOMS[cp.room]){S.cp=cp;if(cp.room!==rk)enter(cp.room);p.x=cp.x;p.z=cp.z;p.y=0;p.spawn={x:cp.x,z:cp.z,y:0};placeFollowers();snapCam()}
   if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));
   const end=LEVELS[LEVEL].end;if(end&&end.completes&&S.flags[end.completes]){running=false;endCard(end);return true}   // the act is over: Continue shows its card
   running=true;keys={};pressed={};return true}
@@ -6535,8 +6535,11 @@ addEventListener('pointerdown',()=>{PAD.mode='kb'},true);
 const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyE:'use',KeyX:'use',Enter:'use',KeyB:'board',KeyI:'inv',Tab:'inv',Escape:'inv',KeyJ:'attack',KeyF:'attack',ShiftLeft:'dash',ShiftRight:'dash',KeyL:'dash',KeyQ:'toggle',KeyU:'utility',KeyC:'switch',Digit1:'art1',Digit2:'art2',Digit3:'art3',Digit4:'art4',Digit5:'art5',Digit6:'art6'};
 const DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};let lastTap={k:'',t:-9};
 function press(k,down){if(down&&!keys[k]){pressed[k]=1;if(DIRS[k]&&running&&!dlg.length){if(!S.utilityModal&&lastTap.k===k&&t-lastTap.t<.22){startDash(...DIRS[k]);lastTap.k=''}else lastTap={k,t}}}keys[k]=down}
-addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();press(k,true)}});
+// A key still held when a scene ends (keys are cleared) comes back as auto-repeat: walking on is wanted, a new action is not (holding Esc
+// to skip used to open the pause menu behind the cinematic). During a cinematic a held Esc keeps skipping into the next shot.
+addEventListener('keydown',e=>{const k=map[e.code];if(k&&running){e.preventDefault();if(e.repeat&&!keys[k]&&!DIRS[k]&&!(k==='inv'&&S.cine))return;press(k,true)}});
 addEventListener('keyup',e=>{const k=map[e.code];if(k)press(k,false)});
+addEventListener('blur',()=>{keys={};pressed={}});   // another window took the keyboard: its keyup never arrives, so nobody keeps running (or attacking) on their own
 addEventListener('keydown',e=>{if(e.code==='F9'){camDbg=!camDbg;e.preventDefault()}}); // camera/collision debug overlay
 addEventListener('keydown',e=>{if(e.code==='F8'&&PC){PC.dbg.panel=!PC.dbg.panel;e.preventDefault();return}  // scenery/perception debug panel
   if(running&&PC&&PC.dbg.panel&&!e.repeat&&pcDebugKey(e.code)){e.preventDefault();e.stopImmediatePropagation()}},true);
