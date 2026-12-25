@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/alex_companion.npc.json` · speaker: `alex_companion`
 
-Levels: level5_the_study · spoken lines: 0
+Levels: level5_the_study, maintenance_room, test_fangs_point · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex_companion.webp`
 

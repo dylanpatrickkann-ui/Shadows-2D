@@ -22,9 +22,11 @@ Preview: `ai_context/previews/scenes/hospital_awakening.webp` (all rooms); per r
 | `hospital_exit` | Outside the hospital | 219.55×360 |  |  | 0/1 | cinematic |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (0.55 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/evan_hospital_walk_atlas.webp` | 3024×456 | 0.55 | not_recorded |
 
 
 Cinematic rooms (extra, decoded only while shown): `hospital_exit` +0.0 MB

@@ -5,7 +5,7 @@
   "alex": {"costumes": ["alex_hoodie", "alex_hospital_gown", "alex_study_seated", "alex_tank_top", "alex_veraken_pair", "alex_vitals"], "default": "alex_hoodie"},
   "chuck": {"costumes": ["chuck_default", "chuck_diner"], "default": "chuck_default"},
   "emera": {"costumes": ["emera_default"], "default": "emera_default"},
-  "evan": {"costumes": ["evan_alex_hospital_pair", "evan_alex_hospital_scene_pair", "evan_alex_train_pair", "evan_chuck_train_pair", "evan_default", "evan_diner", "evan_hospital", "evan_study", "evan_veraken_drawing_pair", "evan_veraken_pair", "evan_vitals"], "default": "evan_default"},
+  "evan": {"costumes": ["evan_alex_hospital_pair", "evan_alex_hospital_scene_pair", "evan_alex_train_pair", "evan_chuck_train_pair", "evan_default", "evan_diner", "evan_hospital", "evan_hospital_walk", "evan_study", "evan_veraken_drawing_pair", "evan_veraken_pair", "evan_vitals"], "default": "evan_default"},
   "rose": {"costumes": ["rose_escape_encounter", "rose_field", "rose_hospital"], "default": "rose_field"},
   "veraken": {"costumes": ["veraken_default", "veraken_hood"], "default": "veraken_default"}
  },
@@ -54,14 +54,14 @@
     "walk": "own",
     "window": "own"
    },
-   "required": {"engine": ["idle", "walk", "run", "jump", "land", "talk", "hurt"], "content": []},
+   "required": {"engine": ["idle", "walk", "run", "jump", "land", "talk", "hurt"], "content": ["idle"]},
    "missing_required": [],
    "runtime_fallbacks": [],
    "portraits": {
     "set": "alex",
     "prefix": null,
     "fallback": "character_default",
-    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
+    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_confused", "hospital_defiant", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_smirk", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
     "expressions_used_by_dialogue": ["amused", "smirk"],
     "missing_for_used_expressions": []
    },
@@ -78,21 +78,14 @@
    "default": false,
    "sheet": {"kind": "npc", "atlas": "alex_hospital_illustrated", "present": true, "logical_cell": [160.0, 160.0], "res": 4},
    "animations": {"curl": "own", "idle": "own", "loot": "own", "rise": "own", "sit": "own", "sleep": "own", "talk": "substitute:idle", "walk": "own"},
-   "required": {"engine": ["idle"], "content": ["idle", "loot", "sleep"]},
+   "required": {"engine": ["idle"], "content": ["idle", "loot", "sleep", "walk"]},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {
-    "set": "alex",
-    "prefix": null,
-    "fallback": "none",
-    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
-    "expressions_used_by_dialogue": [],
-    "missing_for_used_expressions": []
-   },
+   "portraits": {"set": "alex", "prefix": "hospital_", "fallback": "costume_neutral", "available": ["hospital_amused", "hospital_angry", "hospital_confused", "hospital_defiant", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_smirk", "hospital_surprised", "hospital_talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": "sit", "smoke": null, "stand_up": "rise", "support_ally": null, "talk": "talk", "use_item": "loot"},
    "missing_anchors": [],
    "pending_art": [],
-   "levels": ["hospital_awakening"],
+   "levels": ["hospital_awakening", "maintenance_room"],
    "art": {"status": "integrated", "request": "art/requests/alex_illustrated.json", "atlas_meta": ["alex_hospital_illustrated", "hospital_escape_cast.alex_hospital"], "lifecycle": "design/rules/character-art-lifecycle.md"}
   },
   "alex_study_seated": {
@@ -109,7 +102,7 @@
     "set": "alex",
     "prefix": null,
     "fallback": "character_default",
-    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
+    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_confused", "hospital_defiant", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_smirk", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
     "expressions_used_by_dialogue": [],
     "missing_for_used_expressions": []
    },
@@ -187,7 +180,7 @@
     "set": "alex",
     "prefix": null,
     "fallback": "character_default",
-    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
+    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_confused", "hospital_defiant", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_smirk", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
     "expressions_used_by_dialogue": [],
     "missing_for_used_expressions": []
    },
@@ -211,7 +204,7 @@
     "set": "alex",
     "prefix": null,
     "fallback": "character_default",
-    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
+    "available": ["amused", "angry", "confused", "defiant", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_confused", "hospital_defiant", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_smirk", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "smirk", "surprised", "talk", "tank_top_amused", "tank_top_angry", "tank_top_confused", "tank_top_defiant", "tank_top_frustrated", "tank_top_happy", "tank_top_hurt", "tank_top_in_thought", "tank_top_neutral", "tank_top_smirk", "tank_top_surprised", "tank_top_talk"],
     "expressions_used_by_dialogue": [],
     "missing_for_used_expressions": []
    },
@@ -282,7 +275,7 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {"set": "evan", "prefix": "hospital_", "fallback": "costume_neutral", "available": ["hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -299,7 +292,14 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -316,7 +316,14 @@
    "required": {"engine": [], "content": ["quiet_ride", "relaxed_pair"]},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -333,7 +340,14 @@
    "required": {"engine": [], "content": ["quiet_hangover"]},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -350,7 +364,14 @@
    "required": {"engine": ["idle", "walk", "run", "jump", "land", "talk", "hurt"], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": ["amused", "concerned", "frustrated", "in_thought"], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": ["amused", "concerned", "frustrated", "in_thought"],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": "cast", "collapse": null, "drink": null, "embrace": null, "examine_object": "investigate", "gesture": null, "injured_idle": null, "inspect": "investigate", "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": "hurt", "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": "talk", "use_item": "investigate"},
    "missing_anchors": [{"attachment": "evan_sketchpad", "anchor": "hand_l"}],
    "pending_art": [],
@@ -367,7 +388,14 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": "idle", "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -384,12 +412,29 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {"set": "evan", "prefix": "hospital_", "fallback": "costume_neutral", "available": ["hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": "groggy", "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": "wake_sit", "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": "loot"},
    "missing_anchors": [],
    "pending_art": [],
    "levels": ["hospital_awakening"],
    "art": {"status": "integrated", "atlas_meta": ["hospital_escape_cast.evan_hospital_scene"], "lifecycle": "design/rules/character-art-lifecycle.md"}
+  },
+  "evan_hospital_walk": {
+   "character": "evan",
+   "name": "Evan — hospital clothes, standing and walking",
+   "role": "scene",
+   "default": false,
+   "sheet": {"kind": "cast", "atlas": "evan_hospital_walk_cast", "actor": "evan_hospital_walk", "present": true, "logical_cell": [56.0, 76.0], "res": 6},
+   "animations": {"idle": "own", "talk": "substitute:idle", "walk": "own"},
+   "required": {"engine": [], "content": []},
+   "missing_required": [],
+   "runtime_fallbacks": [],
+   "portraits": {"set": "evan", "prefix": "hospital_", "fallback": "costume_neutral", "available": ["hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": "talk", "use_item": null},
+   "missing_anchors": [],
+   "pending_art": [],
+   "levels": ["hospital_awakening", "maintenance_room"],
+   "art": {"status": "integrated", "request": "art/requests/maintenance_room_2026_12_24.board_atlas.json", "atlas_meta": ["evan_hospital_walk_cast.evan_hospital_walk"], "lifecycle": "design/rules/character-art-lifecycle.md"}
   },
   "evan_study": {
    "character": "evan",
@@ -401,7 +446,14 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": "study_fall", "drink": "study_drink", "embrace": null, "examine_object": null, "gesture": null, "injured_idle": "study_weak", "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": "study_seat", "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": ["Evan study poses flagged for end-of-Alpha comparison (character-art-lifecycle.md §8)."],
@@ -418,7 +470,14 @@
    "required": {"engine": [], "content": ["pass_pencil", "show_drawing", "watch"]},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -435,7 +494,14 @@
    "required": {"engine": [], "content": ["explain", "hug", "shoulder"]},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": null, "smoke": null, "stand_up": null, "support_ally": null, "talk": null, "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -472,7 +538,14 @@
    "required": {"engine": [], "content": []},
    "missing_required": [],
    "runtime_fallbacks": [],
-   "portraits": {"set": "evan", "prefix": null, "fallback": "character_default", "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hurt", "in_thought", "neutral", "surprised", "talk"], "expressions_used_by_dialogue": [], "missing_for_used_expressions": []},
+   "portraits": {
+    "set": "evan",
+    "prefix": null,
+    "fallback": "character_default",
+    "available": ["amused", "angry", "concerned", "confused", "determined", "frustrated", "happy", "hospital_amused", "hospital_angry", "hospital_concerned", "hospital_confused", "hospital_determined", "hospital_frustrated", "hospital_happy", "hospital_hurt", "hospital_in_thought", "hospital_neutral", "hospital_surprised", "hospital_talk", "hurt", "in_thought", "neutral", "surprised", "talk"],
+    "expressions_used_by_dialogue": [],
+    "missing_for_used_expressions": []
+   },
    "actions": {"cast": null, "collapse": null, "drink": null, "embrace": null, "examine_object": null, "gesture": null, "injured_idle": null, "inspect": null, "kneel": null, "laugh": null, "look_away": null, "open_door": null, "pick_up": null, "recoil": null, "sit": "interview_seat", "smoke": null, "stand_up": null, "support_ally": null, "talk": "interview_talk", "use_item": null},
    "missing_anchors": [],
    "pending_art": [],
@@ -651,7 +724,7 @@
   "smoke": {"name": "Smoke", "kind": "loop", "priority": "emote", "resolved_for": [], "used_by_content": false, "requirement": "speculative"},
   "stand_up": {"name": "Stand up", "kind": "one_shot", "priority": "interaction", "resolved_for": ["alex_hoodie", "alex_hospital_gown", "veraken_default"], "used_by_content": false, "requirement": "speculative"},
   "support_ally": {"name": "Support an ally", "kind": "loop", "priority": "interaction", "resolved_for": ["paired:evan_supports_alex"], "used_by_content": false, "requirement": "speculative"},
-  "talk": {"name": "Talk", "kind": "loop", "priority": "emote", "resolved_for": ["alex_hoodie", "alex_hospital_gown", "alex_tank_top", "chuck_default", "chuck_diner", "emera_default", "evan_default", "evan_vitals", "rose_escape_encounter", "rose_field", "veraken_default", "veraken_hood"], "used_by_content": false, "requirement": "speculative"},
+  "talk": {"name": "Talk", "kind": "loop", "priority": "emote", "resolved_for": ["alex_hoodie", "alex_hospital_gown", "alex_tank_top", "chuck_default", "chuck_diner", "emera_default", "evan_default", "evan_hospital_walk", "evan_vitals", "rose_escape_encounter", "rose_field", "veraken_default", "veraken_hood"], "used_by_content": false, "requirement": "speculative"},
   "use_item": {"name": "Use item", "kind": "one_shot", "priority": "interaction", "resolved_for": ["alex_hoodie", "alex_hospital_gown", "alex_tank_top", "emera_default", "evan_default", "evan_hospital", "rose_escape_encounter", "rose_field", "rose_hospital"], "used_by_content": false, "requirement": "speculative"}
  },
  "paired": {
@@ -708,16 +781,13 @@
    {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "alex_slam", "art_needed": "Alex slams the tabletop; current frame is the approved interact pose"},
    {"level": "skyway_bar", "cinematic": "cine_skyway_bar", "pose": "rose_signal", "art_needed": "Rose seated, three-finger signal; existing standing gesture used"},
    {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
-   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"},
-   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "soph_point", "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"}
+   {"level": "test_fangs_point", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"}
   ],
   "content_animation_unavailable": [
-   {"level": "haven_morning", "anim": "sketch", "where": "/rooms[8]/triggers[1]/effects[0]/script[1]", "kind": "hero_pose", "note": "no costume available in this level has it (may be an uncostumed hero sheet)"}
+   {"level": "haven_morning", "anim": "sketch", "where": "/rooms[8]/triggers[1]/effects[0]/script[1]", "kind": "hero_pose", "note": "no costume available in this level has it (may be an uncostumed hero sheet)"},
+   {"level": "maintenance_room", "anim": "reach", "where": "/rooms[0]/first_magick", "kind": "hero_pose", "note": "no costume available in this level has it (may be an uncostumed hero sheet)"}
   ],
   "missing_anchor": [{"costume": "evan_default", "attachment": "evan_sketchpad", "anchor": "hand_l"}],
-  "missing_portrait": [
-   {"costume": "alex_hospital_gown", "expression": "*", "kind": "speculative", "note": "costume shows no portrait (fallback none); outfit portraits would be new art"}
-  ],
   "missing_required_animation": [{"costume": "rose_hospital", "anim": "hurt", "kind": "engine"}, {"costume": "rose_hospital", "anim": "talk", "kind": "engine"}],
   "pending_art": [
    {"costume": "alex_study_seated", "note": "Level 5 Alex seated/collapse accepted for Alpha (character-art-lifecycle.md §8)."},
@@ -755,6 +825,7 @@
    "evan": 42.88,
    "evan_attacks": 10.72,
    "evan_diner": 6.25,
+   "evan_hospital_walk_cast": 5.26,
    "level5_cast": 18.75,
    "rose": 7.66,
    "rose_hospital": 3.83,
@@ -763,7 +834,7 @@
   },
   "levels": {
    "emera_drone_bay": {"atlases": ["emera"], "decoded_mb": 2.3},
-   "hospital_awakening": {"atlases": ["alex_hospital_illustrated", "evan", "evan_alex_hospital", "evan_attacks", "hospital_escape_cast"], "decoded_mb": 90.97},
+   "hospital_awakening": {"atlases": ["alex_hospital_illustrated", "evan", "evan_alex_hospital", "evan_attacks", "evan_hospital_walk_cast", "hospital_escape_cast"], "decoded_mb": 96.23},
    "interlude_01_blue_rose": {"atlases": ["rose"], "decoded_mb": 7.66},
    "level1_errand": {"atlases": ["chuck", "chuck_diner", "evan", "evan_attacks", "evan_diner", "skyrail_pairs"], "decoded_mb": 104.94},
    "level2_breakfast": {"atlases": ["chuck", "chuck_diner", "evan", "evan_attacks", "evan_diner"], "decoded_mb": 101.19},
@@ -771,6 +842,7 @@
    "level4_sneaking_out": {"atlases": ["alex", "alex_scenes", "alex_tank_top", "alex_tank_top_contextual"], "decoded_mb": 202.12},
    "level5_the_study": {"atlases": ["alex", "alex_scenes", "alex_study_illustrated", "level5_cast", "study_hero_scene_cast"], "decoded_mb": 195.33},
    "level6_infiltration": {"atlases": ["rose", "rose_hospital"], "decoded_mb": 11.49},
+   "maintenance_room": {"atlases": ["alex_hospital_illustrated", "evan_hospital_walk_cast"], "decoded_mb": 30.26},
    "opening": {"atlases": ["alex", "alex_scenes"], "decoded_mb": 110.24},
    "prologue_party": {"atlases": ["alex", "alex_scenes", "evan", "evan_attacks"], "decoded_mb": 163.84},
    "test_camera_bedroom": {"atlases": ["alex", "alex_scenes"], "decoded_mb": 110.24},
@@ -778,7 +850,7 @@
    "test_skyrail": {"atlases": ["skyrail_pairs"], "decoded_mb": 3.75}
   }
  },
- "summary": {"cinematic_fallback_in_use": 9, "content_animation_unavailable": 1, "missing_anchor": 1, "missing_portrait": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 25, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
+ "summary": {"cinematic_fallback_in_use": 8, "content_animation_unavailable": 2, "missing_anchor": 1, "missing_required_animation": 2, "pending_art": 3, "runtime_fallback": 3, "unresolved_semantic_action": 3, "costumes": 26, "semantic_actions": 20, "paired_actions": 5, "attachments": 6},
  "art_needed": [
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "hurt", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
   {"kind": "animation", "character": "rose", "costume": "rose_hospital", "animation": "talk", "requirement": "engine", "sheet": "rose_hospital", "logical_cell": [112.0, 112.0], "reference": "art/requests/rose_hospital_sheet.json"},
@@ -796,8 +868,6 @@
   {"kind": "cinematic_pose", "cinematic": "cine_skyway_bar", "pose": "rose_signal", "requirement": "content", "art_needed": "Rose seated, three-finger signal; existing standing gesture used"},
   {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_grab", "requirement": "content", "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"},
   {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "evan_recoil", "requirement": "content", "art_needed": "Evan snatching his hand back (evan_knob_recoil)"},
-  {"kind": "cinematic_pose", "cinematic": "cine_fp_doorknob", "pose": "soph_point", "requirement": "content", "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"},
-  {"kind": "portrait", "character": "alex", "costume": "alex_hospital_gown", "expression": "*", "requirement": "speculative"},
   {"kind": "anchor_data", "costume": "evan_default", "attachment": "evan_sketchpad", "anchor": "hand_l", "requirement": "speculative", "note": "measure hand/back anchors on the approved frames (data, not new art)"}
  ]
 }

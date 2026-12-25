@@ -6,6 +6,31 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room) · Hospital subject room**  
+Room · 25 Dec 2026
+
+[![Hospital subject room](thumbs/hospital_awakening/hospital_subject_room.webp)](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room)
+
+**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance) · Maintenance room — 4:12 a.m.**  
+Room · 25 Dec 2026
+
+[![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
+
+**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-argument) · The help argument**  
+Cinematic · 25 Dec 2026
+
+[![The help argument](thumbs/maintenance_room/cinematic--cine_mr_argument--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-argument)
+
+**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-cabinet) · Nothing's free**  
+Cinematic · 25 Dec 2026
+
+[![Nothing's free](thumbs/maintenance_room/cinematic--cine_mr_cabinet--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-cabinet)
+
+**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-discovery) · Alex: first magick**  
+Cinematic · 25 Dec 2026
+
+[![Alex: first magick](thumbs/maintenance_room/cinematic--cine_mr_discovery--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-discovery)
+
 **[Haven: mining-drone bay](levels/emera_drone_bay.md#emera-drone-bay-drone-bay) · Mining-drone repair bay**  
 Room · 25 Dec 2026
 
@@ -41,40 +66,15 @@ Cinematic · 21 Dec 2026
 
 [![cine hm intervene](thumbs/haven_morning/cinematic--cine_hm_intervene--1.webp)](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene)
 
-**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial-encounter-hm-street-fight) · hm_street_fight (haven_tough)**  
-Encounter · 21 Dec 2026
-
-[![hm_street_fight (haven_tough)](thumbs/haven_morning/encounter--hm_street_fight.webp)](levels/haven_morning.md#haven-morning-haven-commercial-encounter-hm-street-fight)
-
-**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room) · Skyway Bar — Fang’s Point**  
-Room · 21 Dec 2026
-
-[![Skyway Bar — Fang’s Point](thumbs/skyway_bar/skyway_bar_room.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room)
-
-**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar) · Skyway Bar — Awakening**  
-Cinematic · 21 Dec 2026
-
-[![Skyway Bar — Awakening](thumbs/skyway_bar/cinematic--cine_skyway_bar--1.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar)
-
-**[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-exit) · Outside the hospital**  
-Room · 21 Dec 2026
-
-[![Outside the hospital](thumbs/hospital_awakening/hospital_exit.webp)](levels/hospital_awakening.md#hospital-awakening-hospital-exit)
-
-**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance) · Maintenance room — 4:12 a.m.**  
-Room · 21 Dec 2026
-
-[![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
-
 ## Levels
 
+- **[Haven: Maintenance room](levels/maintenance_room.md)** · 25 Dec 2026<br>1 room, 12 cinematics
+- **[Hospital escape](levels/hospital_awakening.md)** · 25 Dec 2026<br>4 rooms
 - **[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md)** · 25 Dec 2026<br>2 rooms, 4 cinematics
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 25 Dec 2026<br>1 room
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms
 - **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
-- **[Haven: Maintenance room](levels/maintenance_room.md)** · 21 Dec 2026<br>1 room
-- **[Hospital escape](levels/hospital_awakening.md)** · 21 Dec 2026<br>4 rooms
 - **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
 - **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 17 Dec 2026<br>7 rooms
 - **[Level 5: The Study](levels/level5_the_study.md)** · 17 Dec 2026<br>8 rooms
@@ -86,8 +86,8 @@ Room · 21 Dec 2026
 
 ## Test levels
 
+- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 25 Dec 2026<br>6 rooms, 8 cinematics, 1 encounter
 - **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters
-- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 21 Dec 2026<br>5 rooms, 6 cinematics, 1 encounter
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms
 - **[Test: Imperial kit](levels/test_imperial.md)** · 12 Dec 2026<br>6 rooms

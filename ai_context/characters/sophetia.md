@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/sophetia.char.json` · speaker: `sophetia`
 
-Levels: skyway_bar, test_fangs_point, test_utilities · spoken lines: 1 · tracker: type=character, written=yes, art_requested=partial
+Levels: skyway_bar, test_fangs_point, test_utilities · spoken lines: 6 · tracker: type=character, written=yes, art_requested=partial
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sophetia.webp`
 
@@ -13,6 +13,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
 | `fp_hostage_pairs` → `sophetia_fph` | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 480×400 @x5 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_split_cast` | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 552×552 @x6 (logical 92.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `fp_split_cast` → `sophetia_fps` | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 552×552 @x6 (logical 92.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_wrench_pairs` → `sophetia_fpw` | `art/atlases/prototype/fp_wrench_pairs_atlas.webp` | 4032×1920 | 576×480 @x6 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `sophetia_cast` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 400×400 @x5 (logical 80.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `sophetia_cast` → `sophetia` | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 400×400 @x5 (logical 80.0) | 30 | hurt:2, idle:7, reach:1, run:6, talk:6, walk:8 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
@@ -23,6 +25,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
 | sophetia_hd_actor_2026_12_20 | approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring) / NPC and stand-in lead: idle 4,  | integrated | — / — | 2 |
+| sophetia_ring_cast_hd | approved master design / ring cast to the floor 6 | integrated | — / — | 0 |
 
 
 Open visual debt (active records, first items):
@@ -33,7 +36,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`skyway_bar_talk`
+`fp_fall_talk`, `fp_split_talk`, `skyway_bar_talk`
 
 
 ## Retrieval

@@ -142,9 +142,30 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
   },
+  "evan_hospital_walk_cast": {
+   "approval": {"approval": "approved", "statuses": ["approved"], "evidence": "art/atlases/prototype/atlas_meta.json#evan_hospital_walk_cast.chars[].status"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["hospital_awakening", "maintenance_room"]}
+  },
   "fp_hostage_pairs": {
    "approval": {"approval": "integrated", "records": ["fp_hd_hostage_pairs"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
+  "fp_split_cast": {
+   "approval": {"approval": "integrated", "records": ["xeras_fangs_point_hd", "sophetia_ring_cast_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
+  },
+  "fp_split_pairs": {
+   "approval": {"approval": "integrated", "records": ["fangs_point_split_pairs_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["test_fangs_point"]}
@@ -251,6 +272,13 @@
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "shared", "levels": []}
+  },
+  "maintenance_cast": {
+   "approval": {"approval": "integrated", "records": ["evan_maintenance_room_hd", "alex_maintenance_room_hd", "rose_clothes_handoff_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 7, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["maintenance_room"]}
   },
   "medical_staff_cast": {
    "approval": {"approval": "integrated", "records": ["receptionist_illustrated_v1", "nurse_illustrated_v1", "lab_tech_illustrated_v1", "orderly_illustrated_v1"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
@@ -398,6 +426,13 @@
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
+  },
+  "xeras_sweep_cast": {
+   "approval": {"approval": "approved_source", "records": ["xeras_overhead_sweep_hd"], "statuses": ["approved_source"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": []}
   }
  },
  "lifecycle_records": [
@@ -433,6 +468,7 @@
    "visual_debt": 4,
    "atlas": "art/atlases/prototype/alex_tank_top_atlas.png"
   },
+  {"id": "alex_maintenance_room_hd", "character": "alex", "outfit": "hospital clothes, barefoot", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp"},
   {"id": "alex_portraits_v2", "character": "alex", "outfit": "hoodie (default) and tank top (outfit variants)", "status": "integrated", "frame_status": null, "runtime_status": "12 hoodie ids keep the existing expression names (hurt explicit-only); 12 tank_top_* ids are shown only while Alex wears the tank top", "visual_debt": 0, "atlas": "art/atlases/prototype/portraits_atlas.png"},
   {"id": "alex_scene_b_study_v2", "character": "alex", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
   {"id": "alex_street_study_poses", "character": "alex", "outfit": "pre-Awakening street", "status": "provisional_alpha", "frame_status": null, "runtime_status": null, "visual_debt": 4, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
@@ -484,8 +520,10 @@
   {"id": "evan_alex_hospital_support_v2", "character": "evan+alex", "outfit": "hospital clothes", "status": "integrated", "frame_status": null, "runtime_status": "hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps", "visual_debt": 1, "atlas": "art/atlases/prototype/evan_alex_hospital_atlas.png"},
   {"id": "evan_brewer_master", "character": "evan", "outfit": "street and hospital", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": null},
   {"id": "evan_illustrated_haven_v1", "character": "evan", "outfit": "pre-Awakening street", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/sheets/haven_illustrated/evan/atlas.png"},
+  {"id": "evan_maintenance_room_hd", "character": "evan", "outfit": "hospital clothes, barefoot", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp"},
   {"id": "evan_scene_b_study_v2", "character": "evan", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
   {"id": "evan_street_study_poses", "character": "evan", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 6, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "fangs_point_split_pairs_hd", "character": "evan", "outfit": "street clothes; with Alex (hoodie), Rose (street coat), Sophetia", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/fp_split_pairs_atlas.webp"},
   {"id": "fp_hd_hostage_pairs", "character": "sophetia,emera,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_hostage_pairs_atlas.webp"},
   {"id": "fp_hd_wrench_pairs", "character": "sophetia,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_wrench_pairs_atlas.webp"},
   {"id": "guardian_hd__guardian_hd__guardian", "character": "guardian", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/guardian_hd.png"},
@@ -533,6 +571,7 @@
    "visual_debt": 4,
    "atlas": "art/atlases/prototype/rose_atlas.png"
   },
+  {"id": "rose_clothes_handoff_hd", "character": "rose", "outfit": "lab-coat disguise", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp"},
   {
    "id": "rose_escape",
    "character": "rose",
@@ -597,6 +636,7 @@
    "atlas": "art/atlases/prototype/sadem_illustrated_atlas.png"
   },
   {"id": "sophetia_hd_actor_2026_12_20", "character": "sophetia", "outfit": "approved 2026-12-19 design (slate-charcoal cloak, ivory linen, sun ring and onyx ring)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/sophetia_cast_atlas.webp"},
+  {"id": "sophetia_ring_cast_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp"},
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_cast__veraken", "character": "veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_cast_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_hood_cast__veraken_hood", "character": "veraken_hood", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_hood_cast_atlas.webp"},
@@ -604,6 +644,7 @@
   {"id": "veraken_approved_2026_12_14__veraken_pairs__pair_evan_veraken", "character": "pair_evan_veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_pairs_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_pairs__pair_evan_veraken_drawing", "character": "pair_evan_veraken_drawing", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_pairs_atlas.webp"},
   {"id": "xeras_base", "character": "xeras", "outfit": "uniform", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "xeras_fangs_point_hd", "character": "xeras", "outfit": "uniform, eyepatch", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp"},
   {
    "id": "xeras_illustrated_v1",
    "character": "xeras",
@@ -613,7 +654,8 @@
    "runtime_status": "level5_the_study group_testing: replaces the cast actor xeras (same actor ids, dialogue, story flags and positions); player-facing label unchanged",
    "visual_debt": 5,
    "atlas": "art/atlases/prototype/xeras_illustrated_atlas.png"
-  }
+  },
+  {"id": "xeras_overhead_sweep_hd", "character": "xeras", "outfit": "uniform, eyepatch", "status": "approved_source", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/xeras_sweep_atlas.webp"}
  ],
  "scene_animation_debt": [
   {"scene": "level5_the_study", "missing": "Evan phone answer/hang-up (call staged with standing idle)", "fallback": "narrator stage direction / existing pose"},
@@ -626,6 +668,7 @@
   {"scene": "level5_the_study", "missing": "Evan on the examination table; Alex swapping places; pulse check (vitals beat narrated over standing poses)", "fallback": "narrator stage direction / existing pose"},
   {"scene": "level5_the_study", "missing": "(resolved 2026-12-03) Alex snicker and vial inspect/drink/after now play from the approved ichor sample sheet", "fallback": "alex_study_illustrated snicker / vial_* anims"},
   {"scene": "level5_the_study", "missing": "Sadem walking from the woman to Evan (two placements under the intrusion darkness)", "fallback": "narrator stage direction / existing pose"},
-  {"scene": "level5_the_study", "missing": "Xeras: only the authority idle row is extracted", "fallback": "narrator stage direction / existing pose"}
+  {"scene": "level5_the_study", "missing": "Xeras: only the authority idle row is extracted", "fallback": "narrator stage direction / existing pose"},
+  {"scene": "test_fangs_point", "missing": "Evan's hand on the doorknob and snatching it back (evan_knob_grab, evan_knob_recoil)", "fallback": "evan cast1 and hurt frames"}
  ]
 }
