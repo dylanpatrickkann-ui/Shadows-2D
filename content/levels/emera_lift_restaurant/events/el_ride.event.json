@@ -1,0 +1,21 @@
+{
+ "format": "shadows2d.event/1",
+ "id": "el_ride",
+ "on": {
+  "room_enter": {
+   "room": "lift_shaft"
+  }
+ },
+ "if": {
+  "not_flag": "el_lift_done"
+ },
+ "once": false,
+ "steps": [
+  {
+   "play": {
+    "cinematic": "cine_el_ascent"
+   }
+  }
+ ],
+ "notes": "New game entry, hand-over from the bay, or a reload before the restaurant."
+}

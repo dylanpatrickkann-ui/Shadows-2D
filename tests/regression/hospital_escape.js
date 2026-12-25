@@ -138,9 +138,10 @@
   { const a = room.props.find(q => q.id === 'scrap_in'), b = room.props.find(q => q.id === 'scrap_out');
     ok('scrap test: scrap rises into the intake and lands in the rear bins', a.hid && b.hid && press('bay_scrap_test') && (settle(), S.flags.bay_scrap_test) && a.hid && !b.hid && has(/rear collection bins/)); }
   ok('no repair minigame or utility modal at any point', modal === 0);
+  // since 2026-12-24 the lift hands over to the ride (tests/regression/emera_lift_restaurant.js) instead of ending the slice
   const endsBay = ends;
-  ok('the level stops at the lift (development boundary), once', press('bay_lift') && (settle(), S.flags.bay_lift) && ends === endsBay + 1 &&
-     /lift ride/.test(document.getElementById('endtxt').textContent) && !document.getElementById('end').hidden);
+  ok('the lift hands over to the ride, with no completion screen', press('bay_lift') && (settle(), S.flags.bay_lift) && LEVEL === 'elift' && HERO === 'emera' && ends === endsBay + 1 && document.getElementById('end').hidden, {LEVEL, ends, endsBay});
+  if (S.cine) endCine('abort');
   info.bay_lines = said.length;
   } catch (e) { ok('probe ran without exceptions', false, String(e && e.stack || e)); }
   finish = fin; clear();

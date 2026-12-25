@@ -283,6 +283,12 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - Bark text may contain `{key:attack}` (`attack`, `dash`, `jump`, `use`, `utility`, `inv`, `move`): shown as the key, gamepad button or
   touch button in use. Bark `"now": true` replaces whatever is being said.
 - Effect `phone` takes `"frame": "ui_screen_thread"`: draws the kit's phone around the quad when the plate has no close-up phone.
+  2026-12-24 (opt-in): `"frame_rect": [x, y, w, h]` places a frame whose glass is not centred (`up_phone_lit`, the HD phone);
+  `"screen": "<ui_screen_* frame>"` fills the glass with a UI-001 template instead of the message thread, and `"items"` puts runtime text
+  `{"text", "x", "y", "size", "align", "color", "head", "at"}` and icons `{"sprite", "x", "y", "h", "at"}` on it (glass = 300 x 540 units).
+- Prop `composite` takes (opt-in, 2026-12-24) `"smooth": true` (filtered scaling for detailed plates), `"crop": [x, y, w, h]` (source px) and
+  `"flip_x": true`. Such a composite is skipped while it is outside the view, so tall scrolling scenery is cheap. Prop `haze` takes `"smooth": true`.
+- A room's `hero_sprite` sheet is now waited for like a level outfit, so the default sheet never shows first.
 
 ### Hospital interaction fields
 

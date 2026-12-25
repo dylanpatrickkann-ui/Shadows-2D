@@ -9,6 +9,13 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Emera's lift and Uncle Pai's (2026-12-24)
+
+- Status: in_progress (integrated on branch `feature/emera-lift-restaurant`; author review and merge pending).
+- Source: `Emera_Lift_and_Uncle_Pai_Approved_Art_Handoff.zip`, filed in `art/source/emera_lift_restaurant_hd_2026_12_24/`.
+- Record: `design/levels/emera_lift_restaurant/INTEGRATION.md`.
+- Done when: the author has played bay → lift → restaurant → bar, confirmed the provisional details listed in the record, and the branch is merged.
+
 ### Fang's Point level blocking, wrench beat and airship drop (2026-12-20)
 
 - Status: in_progress (46 recovered originals filed 2026-12-19; units 1.16-1.21 blocked as five connected rooms in the draft test level on 2026-12-20; plates and 41 pieces approved 2026-12-20; HD cinematic art and the Blue Rose integrated 2026-12-20; the fall waits for an open-sky set).

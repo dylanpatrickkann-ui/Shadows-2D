@@ -1,0 +1,256 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_el_departure",
+ "title": "Uncle Pai's: she leaves",
+ "room": "uncle_pai",
+ "skippable": true,
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "vm_lower": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_lower"
+   ],
+   "shadow": false
+  },
+  "go_rise": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_rise"
+   ],
+   "shadow": true
+  },
+  "go_take_bag": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_take_bag"
+   ],
+   "shadow": true
+  },
+  "go_shoulder": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_shoulder"
+   ],
+   "shadow": true
+  },
+  "go_adjust": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_adjust"
+   ],
+   "shadow": true
+  },
+  "go_step": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_step"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "prop": {
+    "id": "table_napkin",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "table_teapot",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "table_cup",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "bowl_empty",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "backpack",
+    "visible": true
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 152.864,
+    "y": 193.409,
+    "h": 0,
+    "pose": "vm_lower",
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 154.864,
+    "y": 193.409,
+    "h": 25,
+    "zoom": 5.0,
+    "frame_y": 0.47,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.35
+  },
+  {
+   "shot": {
+    "x": 158.864,
+    "y": 193.409,
+    "h": 25,
+    "zoom": 3.7,
+    "frame_y": 0.47,
+    "move": 1.3
+   }
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 153.818,
+    "y": 197.909,
+    "t": 0.4,
+    "pose": "go_rise"
+   }
+  },
+  {
+   "hold": 0.55
+  },
+  {
+   "prop": {
+    "id": "backpack",
+    "visible": false
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "go_take_bag"
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "go_shoulder"
+   }
+  },
+  {
+   "hold": 0.6
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "go_adjust"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 156.818,
+    "y": 202.955,
+    "t": 0.22,
+    "pose": "go_step",
+    "ease": "linear"
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 164.318,
+       "y": 212.636,
+       "speed": 100
+      }
+     },
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 214.773,
+       "y": 212.909,
+       "speed": 104
+      }
+     },
+     {
+      "walk": {
+       "actor": "emera",
+       "x": 230.455,
+       "y": 209.091,
+       "speed": 100,
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "shot": {
+       "x": 195.0,
+       "y": 190.0,
+       "h": 20,
+       "zoom": 3.1,
+       "frame_y": 0.5,
+       "move": 2.6
+      }
+     },
+     {
+      "hold": 0.75
+     },
+     {
+      "fade": {
+       "to": 1,
+       "duration": 0.9,
+       "wait": true
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "hold": 0.25
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "el_message_heard"
+  },
+  {
+   "set_flag": "el_left_restaurant"
+  },
+  {
+   "end_level": "skyway_bar"
+  }
+ ],
+ "notes": "Starts on the exact last frame of the meal (phone lowered), so the handoff's first departure cell (phone at her ear) is not used. The standalone backpack disappears on the frame it is drawn in her hand. The cut to the bar is a change of point of view."
+}

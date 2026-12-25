@@ -1,0 +1,592 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_el_meal",
+ "title": "Uncle Pai's: soup, then the voicemail",
+ "room": "uncle_pai",
+ "skippable": true,
+ "dialogue": "mr_voicemail",
+ "start_node": "n1",
+ "portraits": false,
+ "actors": {
+  "emera": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "eat_idle": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_idle"
+   ],
+   "shadow": false
+  },
+  "eat_dip": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_dip"
+   ],
+   "shadow": false
+  },
+  "eat_raise": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_raise"
+   ],
+   "shadow": false
+  },
+  "eat_sip": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_sip"
+   ],
+   "shadow": false
+  },
+  "eat_swallow": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_swallow"
+   ],
+   "shadow": false
+  },
+  "eat_rest": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__eat_rest"
+   ],
+   "shadow": false
+  },
+  "vm_reach": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_reach"
+   ],
+   "shadow": false
+  },
+  "vm_read": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_read"
+   ],
+   "shadow": false
+  },
+  "vm_listen": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_listen"
+   ],
+   "shadow": false
+  },
+  "vm_worry": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_worry"
+   ],
+   "shadow": false
+  },
+  "vm_alarm": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_alarm"
+   ],
+   "shadow": false
+  },
+  "vm_lower": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__vm_lower"
+   ],
+   "shadow": false
+  }
+ },
+ "intro": [
+  {
+   "effects": [
+    {
+     "set_flag": "el_arrived"
+    }
+   ]
+  },
+  {
+   "prop": {
+    "id": "table_napkin",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "table_teapot",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "table_cup",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "bowl_full",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "backpack",
+    "visible": true
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 152.864,
+    "y": 193.409,
+    "h": 0,
+    "pose": "eat_idle",
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 158.864,
+    "y": 193.409,
+    "h": 25,
+    "zoom": 3.5,
+    "frame_y": 0.47,
+    "move": 0
+   }
+  },
+  {
+   "hold": 1.5
+  },
+  {
+   "shot": {
+    "x": 158.864,
+    "y": 193.409,
+    "h": 25,
+    "zoom": 4.3,
+    "frame_y": 0.47,
+    "move": 9
+   }
+  },
+  {
+   "marker": "soup"
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "chopsticks",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_dip"
+   }
+  },
+  {
+   "hold": 0.6
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_raise"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_sip"
+   }
+  },
+  {
+   "hold": 0.85
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_swallow"
+   }
+  },
+  {
+   "hold": 0.65
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "chopsticks",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_dip"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_raise"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_sip"
+   }
+  },
+  {
+   "hold": 0.85
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_swallow"
+   }
+  },
+  {
+   "hold": 0.65
+  },
+  {
+   "prop": {
+    "id": "bowl_half",
+    "visible": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "bowl_full",
+    "t": 1.0,
+    "fade_from": 0,
+    "hide": true
+   }
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "chopsticks",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_dip"
+   }
+  },
+  {
+   "hold": 0.55
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_raise"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_sip"
+   }
+  },
+  {
+   "hold": 0.85
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_swallow"
+   }
+  },
+  {
+   "hold": 0.65
+  },
+  {
+   "prop": {
+    "id": "bowl_empty",
+    "visible": true
+   }
+  },
+  {
+   "prop_move": {
+    "id": "bowl_half",
+    "t": 1.0,
+    "fade_from": 0,
+    "hide": true
+   }
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "chopsticks",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_dip"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_raise"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_sip"
+   }
+  },
+  {
+   "hold": 0.85
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_swallow"
+   }
+  },
+  {
+   "hold": 0.65
+  },
+  {
+   "prop": {
+    "id": "chopsticks",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "utensils",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "eat_idle"
+   }
+  },
+  {
+   "hold": 1.5
+  },
+  {
+   "marker": "voicemail"
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "vm_reach"
+   }
+  },
+  {
+   "hold": 1.0
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "vm_read"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "effects": [
+    {
+     "phone": {
+      "frame": "up_phone_lit",
+      "frame_rect": [
+       763.9,
+       92,
+       166.1,
+       330
+      ],
+      "quad": [
+       [
+        806.3,
+        121.3
+       ],
+       [
+        909.5,
+        131.5
+       ],
+       [
+        922.7,
+        373.0
+       ],
+       [
+        818.8,
+        382.5
+       ]
+      ],
+      "screen": "ui_screen_voicemail",
+      "items": [
+       {
+        "text": "VOICEMAIL",
+        "x": 150,
+        "y": 76,
+        "size": 21,
+        "align": "center",
+        "head": true
+       },
+       {
+        "text": "Evan",
+        "x": 134,
+        "y": 150,
+        "size": 21
+       },
+       {
+        "text": "New",
+        "x": 134,
+        "y": 168,
+        "size": 14,
+        "color": "#8fe6e2"
+       },
+       {
+        "sprite": "ui_play",
+        "x": 49,
+        "y": 242,
+        "h": 34,
+        "at": 0.9
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "hold": 2.6
+  },
+  {
+   "effects": [
+    {
+     "phone": null
+    }
+   ]
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "vm_listen"
+   }
+  },
+  {
+   "shot": {
+    "x": 154.864,
+    "y": 193.409,
+    "h": 25,
+    "zoom": 5.0,
+    "frame_y": 0.47,
+    "move": 7
+   }
+  },
+  {
+   "hold": 1.1
+  }
+ ],
+ "cues": {
+  "n1#2": [
+   {
+    "hold": 0.5
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "vm_worry"
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n2#2": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "vm_alarm"
+    }
+   },
+   {
+    "hold": 1.1
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 1.6
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "vm_lower"
+   }
+  },
+  {
+   "hold": 2.4
+  },
+  {
+   "transition": {
+    "cinematic": "cine_el_departure",
+    "style": "cut"
+   }
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "el_message_heard"
+  }
+ ],
+ "notes": "The spoon is drawn into her hand, so the place setting shows chopsticks only while she holds it. Bowl states share one canvas and cross-fade. The message is the maintenance room's own dialogue from node n1 (n0 is the caller's side). No synthetic audio."
+}

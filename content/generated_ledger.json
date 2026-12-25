@@ -5,7 +5,7 @@
   "content/flags.json#flag:bay_call_ignored": {
    "generator": "tools/layout_hospital_escape.py",
    "policy": "generated",
-   "sha256": "8cf7863ce1d07db65f0e1796626a14d45762adcdd3c6c8ba0cb52c3106e2aef2"
+   "sha256": "781909b85156edf97dad485f27e3a911cf63e394d88d809e204ff6eed4642970"
   },
   "content/flags.json#flag:bay_diag_done": {
    "generator": "tools/layout_hospital_escape.py",
@@ -46,6 +46,26 @@
    "generator": "tools/layout_hospital_escape.py",
    "policy": "generated",
    "sha256": "e1e3d968cffb234bdfb5981f1718f1e6d63fa82ccc16b5ba370ed3c7db05ac53"
+  },
+  "content/flags.json#flag:el_arrived": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "78b6f9b7a2fa21bdc5737f554374b278b4a0d94e0898ee32520b57e94ff07624"
+  },
+  "content/flags.json#flag:el_left_restaurant": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "eac9b83de76e301a4f3c5e08598a0424e221a3c68a757e68f382863ac4428868"
+  },
+  "content/flags.json#flag:el_lift_done": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "9c1ff45f85c23a64e372f58085ac9357b426dbf375131a20e77a96f2168aa584"
+  },
+  "content/flags.json#flag:el_message_heard": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "404d9d1e00d7d348fc0f0cabd0a6012a733d63181b94a93025120c980744b71a"
   },
   "content/flags.json#flag:he_alex_fell": {
    "generator": "tools/layout_hospital_escape.py",
@@ -420,12 +440,57 @@
   "content/levels/emera_drone_bay/emera_drone_bay.level.json#header": {
    "generator": "tools/layout_hospital_escape.py",
    "policy": "generated",
-   "sha256": "dfcdd6ff358d85f3af8c444e79742f4986677ccce25625ad3350560292e4de50"
+   "sha256": "a5547c5bd56e6bb35b02f50bc19860111d388b9598f470bfef74febb5721f26a"
   },
   "content/levels/emera_drone_bay/emera_drone_bay.level.json#room:drone_bay": {
    "generator": "tools/layout_hospital_escape.py",
    "policy": "generated",
-   "sha256": "c576aa26fb177611fb110a18cbc896053b532b2d8b588684854b4b3445e07172"
+   "sha256": "cc5c29ce4184350ea6125f6a835ae5ea8732de6cefc1b509fe364e6f6d41d42c"
+  },
+  "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "9a53e4e57dba1ac84d7ea62899e4d4a087987cde0706487fe0abd419bd8a3302"
+  },
+  "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "2d27de797e263bde9b23e0c37b588d482834a259b1a993531af979051fe83981"
+  },
+  "content/levels/emera_lift_restaurant/cinematics/cine_el_departure.cinematic.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "ef3e5c2d240b64bf4f493d9edd6a126bc322ae66c0258ed6da7acb2f587f294d"
+  },
+  "content/levels/emera_lift_restaurant/cinematics/cine_el_meal.cinematic.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "f91bbbc5e281634d78a6a6c13e3acf40820317143da7501108f0d7095929844d"
+  },
+  "content/levels/emera_lift_restaurant/emera_lift_restaurant.level.json#header": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "03ee28924e4d221e54d4eb327a893bae06dceeb6a11a3183ad87e61cf95aae12"
+  },
+  "content/levels/emera_lift_restaurant/emera_lift_restaurant.level.json#room:lift_shaft": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "9fd8badb747cdb8ac4846699db7155f50f5847e744373dca0e4c8b5bc19f48b0"
+  },
+  "content/levels/emera_lift_restaurant/emera_lift_restaurant.level.json#room:uncle_pai": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "0b04390a84f4372df8faa3fa95d30d9aed3d80369789bf19a0e1e1a69f02c5c2"
+  },
+  "content/levels/emera_lift_restaurant/events/el_resume_restaurant.event.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "c214763a4e8ad9bda37df94e67f75b3a413c8825ab3d50139accfefeda21baaa"
+  },
+  "content/levels/emera_lift_restaurant/events/el_ride.event.json#file": {
+   "generator": "tools/layout_emera_lift_restaurant.py",
+   "policy": "generated",
+   "sha256": "c2d65fc03487d5d690cc205c848d36d01680fe3c1a729afaca3fe467ca81059a"
   },
   "content/levels/haven_morning/cinematics/cine_hm_aftermath.cinematic.json#file": {
    "generator": "tools/layout_haven_morning.py",

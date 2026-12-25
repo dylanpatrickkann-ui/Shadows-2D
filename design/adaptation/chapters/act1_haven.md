@@ -104,7 +104,7 @@ Legend for each scene: **Canon** digest → **Status** (what exists) → plan ro
 
 ### 4.2 Emera's drone repair → `emera_drone_bay` [A]
 - **Canon:** sixth drone of the shift; safety protocol; the diagnostic chain; the fried lensing array ("Called it"); the scrap test; pride in Elysian engineering ("teach even machines to use simple magick"); the lift past bays, mechs and **sun-lit farms**; thinking of Uncle Pai's; the 5 a.m. call from Evan; listening only after her soup.
-- **Status:** playable scripted repair, sparks, scrap test; ends at the lift [A]. "Evan's call ignored with exact line".
+- **Status:** playable scripted repair, sparks, scrap test; hands over to `emera_lift_restaurant` (2026-12-24): lift ascent, farms, Uncle Pai's, and the voicemail heard after her soup [A, author's handoff]. "Evan's call ignored with exact line".
 - **Gaps [P]:** the lift ascent (farms, harvest mechs) as a short cinematic. Emera **listening to the voicemail** after her meal as the chapter beat that sends her searching in Ch5; it currently stops at the lift. The audit's "no voicemail here" note is right for the bay. Put the listening in the Ch5 cutscene.
 
 ### 4.3 Skyway Bar (missing) → *skyway_bar* [A design, P details]

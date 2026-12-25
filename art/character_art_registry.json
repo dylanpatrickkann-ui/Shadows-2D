@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -4970,6 +4970,52 @@
       "approval": "package approval: approved (Dylan Kann (author), 2026-12-21)",
       "review_notes": "Imported by tools/art_ingest.py; placed 2026-12-21 in haven_morning / hm_street_fight as the accomplice (spawn render patch on haven_tough). Shared base look for Haven's generic criminals: design/bestiary/HAVEN_CRIMINAL_CAST.md. Per-frame dx registration on walk, run and lunge; source pixels unchanged. Plum lean of the clothes accepted by the author 2026-12-21.",
       "visual_debt": []
+    },
+    {
+      "id": "emera_lift_restaurant_hd",
+      "character_id": "emera",
+      "outfit": "canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure)",
+      "package": "24 key poses: lift phone check 6, seated eating 6, seated voicemail 6, departure 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_lift_phone_check_hd.png",
+          "sha256": "3963e04cb4ca3f933ce6a4a788a696215f391987dd7dfa168ea5e6236d28c14c",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_seated_eating_hd.png",
+          "sha256": "f9b43458a033ac6303540bd4b1ea48d8a83e88417e23bc8e7e583a203a7cd825",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_seated_voicemail_hd.png",
+          "sha256": "fe2941d9f8ac1df0e472662d492b7a2babd65e0684a574413b7569f853e7dedd",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/emera_lift_restaurant_hd_2026_12_24/emera_departure_hd.png",
+          "sha256": "5e298def9b518f3ac39036c9a575e5b208a7ef0a0108eb368416c060bb43bcbf",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/emera_lift_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#emera_lift_cast",
+        "manifest": "art/requests/emera_lift_restaurant_hd_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 64,
+      "atlas_density": 7,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "each board individually (APPROVALS.tsv of the handoff)"
+      },
+      "review_notes": "Integrated 2026-12-24 in emera_lift_restaurant. One measured scale per board (the boards are drawn at 1.00 / 1.13 / 1.177 / 0.965). go_seated_phone and eat_rest are registered but not staged. Author review of the staging pending.",
+      "visual_debt": [
+        "The walk before and after these poses is emera_illustrated (density 4): slightly softer than the density 7 poses in close shots."
+      ]
     }
   ],
   "scene_animation_debt": [
