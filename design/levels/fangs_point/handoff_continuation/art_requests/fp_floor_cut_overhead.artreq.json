@@ -1,0 +1,41 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_floor_cut_overhead",
+  "kind": "environment_board",
+  "subject": "Overhead steel floor cut \u2014 matched states",
+  "status": "approved",
+  "image_file": "../approved/fp_floor_cut_overhead.png",
+  "background": "opaque full-color plate",
+  "grid": {
+    "cell_w": 768,
+    "cell_h": 512
+  },
+  "notes": "Opaque RGB full-bleed plates, not cutout sprites. Nominal crops 768x512 each, trim the black separators consistently if needed; preserve matching panel registration. Show as a matched brief overhead insert or use a mask to composite. Final opening reveals the room below. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png",
+    "../reference_only/fangs_point_checkpoint.png"
+  ],
+  "facing": "top_down",
+  "items": [
+    {
+      "name": "floor_intact",
+      "type": "prop",
+      "notes": "Matched opaque plate state, not a standalone cutout."
+    },
+    {
+      "name": "floor_cut_partial",
+      "type": "prop",
+      "notes": "Matched opaque plate state, not a standalone cutout."
+    },
+    {
+      "name": "floor_cut_complete",
+      "type": "prop",
+      "notes": "Matched opaque plate state, not a standalone cutout."
+    },
+    {
+      "name": "floor_open",
+      "type": "prop",
+      "notes": "Matched opaque plate state, not a standalone cutout."
+    }
+  ]
+}

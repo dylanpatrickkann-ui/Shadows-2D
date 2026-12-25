@@ -5148,6 +5148,149 @@
       },
       "review_notes": "Integrated 2026-12-24 in maintenance_room (rose_maint).",
       "visual_debt": []
+    },
+    {
+      "id": "xeras_fangs_point_hd",
+      "character_id": "xeras",
+      "outfit": "uniform, eyepatch",
+      "package": "walk right 8, walk left 8, command gestures 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_walk_right.png",
+          "sha256": "bd9cd6fae9dca051a272f06836f3492291c7c1fc92f054898fd71e56481661fb",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_walk_left.png",
+          "sha256": "61bd10e970a10e37d7bbe9c6a465a4c7d5c7d7e4421c3e3c3a32975d9e66a74e",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_command_shadow.png",
+          "sha256": "d2bae57a21588ae11a1c23f881ceccb38929297e9fd80dc1c51223c2827a8b89",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_split_cast",
+        "manifest": "art/requests/fangs_point_continuation_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 80,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_split (draft level test_fangs_point). Staged: walk right, five command poses. Registered, not staged: walk left, command_extend. Never mirror him.",
+      "visual_debt": []
+    },
+    {
+      "id": "xeras_overhead_sweep_hd",
+      "character_id": "xeras",
+      "outfit": "uniform, eyepatch",
+      "package": "overhead sweep: far arm 6, near arm 6 (alternatives)",
+      "status": "approved_source",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_overhead_sweep_far.png",
+          "sha256": "49b05ddfdb3658ae041249a4ff72d79db2fcb9c5d00711ee07deaf84940b4244",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_overhead_sweep_near.png",
+          "sha256": "7dd78606f2db9108c258242fce51fe2997d4dcc96d8793e33039145bdde72695",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/xeras_sweep_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#xeras_sweep_cast",
+        "manifest": "art/requests/fangs_point_continuation_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 80,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Registered 2026-12-24, not staged: no level loads the atlas. In the canonical collapse he does not gesture.",
+      "visual_debt": []
+    },
+    {
+      "id": "fangs_point_split_pairs_hd",
+      "character_id": "evan",
+      "outfit": "street clothes; with Alex (hoodie), Rose (street coat), Sophetia",
+      "package": "protective shove 6, Alex and Rose retreat 6, Evan and Sophetia descent 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_evan_alex_protective_shove.png",
+          "sha256": "171cc1ec5ef70863230b81ef8a8bce32aa305e292e0cea4a1b96b860fab61a42",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_alex_rose_retreat.png",
+          "sha256": "ce889427a5cae674c773fb0d3ba4fc7b0d3ae5c0d229a5aa7bedfb9f537e6e5d",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_evan_sophetia_descent_recovery.png",
+          "sha256": "5ddf606cda5075ff4713cd6023a7a3d8f76f033304e76e4c7f87d54f7dd541fb",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_split_pairs_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_split_pairs",
+        "manifest": "art/requests/fangs_point_continuation_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_split and cine_fp_fall. Joined poses are fp_split_pairs; the single poses of the shove are evan_fps and alex_fps in fp_split_cast.",
+      "visual_debt": [
+        "Rose has no HD single sheet in her street coat; she is only drawn joined to Alex."
+      ]
+    },
+    {
+      "id": "sophetia_ring_cast_hd",
+      "character_id": "sophetia",
+      "outfit": "approved master design",
+      "package": "ring cast to the floor 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_continuation_2026_12_24/fp_sophetia_ring_cast_floor.png",
+          "sha256": "e78670041ae377e14e33cb43eb40b5e3e85b0d16b11a9110cf2864469998e55d",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_split_cast",
+        "manifest": "art/requests/fangs_point_continuation_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_split (five poses; ring_recover is registered only). sophetia_ring_aim is frame 4 of the approved sophetia_light_bolt_hd.png of 2026-12-20, used in cine_fp_doorknob: do not commission it.",
+      "visual_debt": []
     }
   ],
   "scene_animation_debt": [
@@ -5205,6 +5348,11 @@
       "scene": "level5_the_study",
       "missing": "Xeras: only the authority idle row is extracted",
       "fallback": "narrator stage direction / existing pose"
+    },
+    {
+      "scene": "test_fangs_point",
+      "missing": "Evan's hand on the doorknob and snatching it back (evan_knob_grab, evan_knob_recoil)",
+      "fallback": "evan cast1 and hurt frames"
     }
   ]
 }

@@ -333,7 +333,7 @@
    },
    "doc": "Screen shake (logical px, seconds). Presentation only."
   },
-  "restore_camera": {
+  "beam": {"category": "environment", "runner": ["cinematic"], "blocking": "tween", "params": {"from": {"type": "any", "req": true}, "to": {"type": "point", "req": true}, "sweep": {"type": "point"}, "t": {"type": "number"}, "width": {"type": "number"}, "color": {"type": "string"}, "depth": {"type": "number"}, "wait": {"type": "bool"}}, "doc": "A ray of light drawn in code from a point {x, y, h} or an actor's hand {actor, x (forward), h} to a point; sweep moves its far end there over t seconds (default 0.4). depth (room y) sorts it among the actors, so people nearer than that stand in front of it; without it the ray is drawn over everything. Presentation only."}, "restore_camera": {
    "category": "camera",
    "runner": [
     "cinematic"

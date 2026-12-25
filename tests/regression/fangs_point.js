@@ -49,18 +49,19 @@
     // ----- the connected level (2026-12-20): rooms, leads, hand-overs and the shared spatial frame
     const at = (x, y) => { p.x = jx(x); p.z = jz(y); p.vx = p.vz = 0; run(.1); };
     const useAt = (x, y) => { at(x, y); pressed = {use: 1}; step(dt); pressed = {}; };
-    const until = (f, s = 12) => { let n = 0; while (!f() && n++ < s / dt) step(dt); return !!f(); };
+    const said = [], tick = () => { if (dlg.length) { const q = dlg[0]; if (said[said.length - 1] !== q.who + ': ' + q.s) said.push(q.who + ': ' + q.s); pressed = {use: 1}; step(dt); pressed = {}; } step(dt); };   // reads each line, then presses on
+    const until = (f, s = 12) => { let n = 0; while (!f() && n++ < s / dt) tick(); return !!f(); };
     const here = () => ({rk, HERO, cine: S.cine?.id, flags: Object.keys(S.flags).filter(k => k.startsWith('test_fp_'))});
     J.end = chain;
     for (const skip of [false, true]) { const tag = skip ? ' (skipping every cinematic)' : '';
-      const cine = id => { const on = until(() => S.cine?.id === id, 6); if (on && skip) { run(.2); S.cine.skipReq = 1; } return on && until(() => S.cine?.id !== id, 20); };
+      const cine = id => { const on = until(() => S.cine?.id === id, 6); if (on && skip) { run(.2); S.cine.skipReq = 1; } return on && until(() => S.cine?.id !== id, 60); };
       beginFP('walk'); keys = {}; pressed = {}; CDIAG.length = 0; run(.3);
       ok('the level opens on Evan in the concourse' + tag, rk === 'fp_skyport' && HERO === 'evan' && !S.dis.has('attack'), here());
       keys = {right: true}; const arrived = until(() => rk === 'fp_checkpoint'); keys = {}; ok('he walks through to the checkpoint' + tag, arrived, here());
       run(.6); at(140, 215); run(.3); const g = S.enc?.mobs[0];
       ok('the registered Guardian starts and the room locks' + tag, g?.k === 'guardian' && g.hp === ENEMIES.guardian.stats.hp && exitLocked(room.exits[0]), [g?.k, g?.hp]);
       killEnemy(g); ok('its defeat plays the collapse' + tag, until(() => S.flags.test_fp_guardian_down, 12) && cine('cine_fp_split'), here());
-      ok('control passes to Sophetia at the landing' + tag, until(() => rk === 'fp_service_corridor' && !S.run) && HERO === 'sophetia' && S.party.join() === 'sophetia' && heroSpriteKey() === 'sophetia_standin' && S.dis.has('attack'), here());
+      ok('control passes to Sophetia at the landing' + tag, until(() => rk === 'fp_service_corridor' && !S.run && !S.cine, 40) && S.flags.test_fp_split && HERO === 'sophetia' && S.party.join() === 'sophetia' && heroSpriteKey() === 'sophetia_standin' && S.dis.has('attack'), here());
       ok('she can walk' + tag, free() > 5); useAt(350, 206);
       ok('the doorknob beat plays from the door' + tag, cine('cine_fp_doorknob') && S.flags.test_fp_door_open, here());
       ok('control passes to Emera on the dock' + tag, until(() => rk === 'fp_lower_dock' && !S.run) && HERO === 'emera' && heroSpriteKey() === 'emera_illustrated', here());
@@ -119,10 +120,40 @@
         ok('hostage beat: skip at ' + at + ' s ends boarded at once, gangplank and ship untouched', was === 'cine_fp_hostage' && took < .3 && S.flags.test_fp_boarded && aboard && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1] && q.elev === g0[i][2]) && !CDIAG.length, {at, was, took, aboard, diag: CDIAG.slice(0, 2)}); }
       fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); run(6.4); endCine('abort');
       ok('hostage beat: abort mid-crossing applies no outcome and puts actors, gangplank and ship back', !S.flags.test_fp_boarded && vis() === 'fp_evan_after,fp_sophetia_after' && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1]) && room.props.filter(q => /^br_/.test(q.id)).every((q, i) => q.cx === b0[i][1] && q.zf === b0[i][2] && (q.animName || null) === b0[i][4]), {vis: vis(), gate: prop('br_gate').animName});}
+    // ----- the approved continuation (2026-12-24): Xeras, the shove and collapse, the retreat, the floor cut, the descent
+    {const IDS = ['cine_fp_split', 'cine_fp_floor_cut', 'cine_fp_fall'], sheet = ['fp_split_cast', 'fp_split_pairs'];
+      const split = () => { beginFP('guardian'); keys = {}; pressed = {}; run(.3); if (S.enc) S.enc.mobs.length = 0; S.enc = null; S.flags.test_fp_guardian_down = 1; at(300, 215); CDIAG.length = 0; said.length = 0; startCine(IDS[0]); };
+      split(); for (let i = 0; i < 200 && !(NSH.xeras_fps && NSH.fp_shove_pair && NSH.fp_descent_pair); i++) await new Promise(q => setTimeout(q, 25));
+      const miss = IDS.concat('cine_fp_doorknob').flatMap(id => Object.entries(CINE[id].poses || {}).flatMap(([k, P]) => P.frames.filter(f => !(SPR[P.atlas] || NSH[P.atlas] || {})[f]).map(f => id + '/' + k + ':' + f)));
+      ok('continuation: every pose frame resolves', !miss.length, miss);
+      ok('no stand-in poses in the continuation; only Evan\'s two doorknob poses still wait for art', IDS.every(id => !Object.values(CINE[id].poses || {}).some(P => P.art_needed)) && Object.values(CINE.cine_fp_doorknob.poses).filter(P => P.art_needed).length === 2);
+      const seq = [], twin = {evan: 0, alex: 0}, beams = []; let mir = 0, n = 0, fall = null, up = null;
+      split(); const vNow = id => { const a = cineActor(id); return a && !cineObj(a)?.cineHid && !cineObj(a)?.hidden ? a.pose || 'default' : null; };
+      while ((S.cine || S.run) && n++ < 60 * 90) { const id = S.cine?.id; if (id && seq[seq.length - 1] !== id) seq.push(id);
+        if (id === IDS[0]) { const e = vNow('evan'), a = vNow('alex'); if (/^e_(reach|contact)/.test(e || '') && a) twin.alex++; if (cineObj(cineActor('xeras'))?.face < 0) mir++; if (S.cine.beams?.length) beams.push(S.cine.clock); }
+        tick(); }
+      ok('split, floor cut and descent chain on their own and hand control to Sophetia', seq.join() === IDS.join() && !S.cine && rk === 'fp_service_corridor' && HERO === 'sophetia' && S.flags.test_fp_split && S.flags.test_fp_landed, [seq, rk, HERO]);
+      ok('one Alex on screen while the joined shove frame is drawn', !twin.alex, twin);
+      ok('Xeras is never mirrored (eyepatch and medals stay on their side)', !mir, mir);
+      ok('the ring draws its beam before the floor opens', beams.length > 5, beams.length);
+      const lines = ['fp_split_talk', 'fp_fall_talk'].map(k => LFPTDLG[k]).filter(Boolean);
+      const first = ['Scarred man: Sophetia.', 'Sophetia: Xeras.', 'Evan: Alex!', 'Alex: I’ll find you, man!', 'Xeras: Improved.'].map(q => said.indexOf(q));
+      ok('the lines play once, in the manuscript\'s order, and he is named only after Sophetia names him', lines.length === 2 && first.every((v, i) => v >= 0 && (!i || v > first[i - 1])) && new Set(said).size === said.length && !said.slice(0, first[1]).some(q => q.startsWith('Xeras:')), [first, said]);
+      ok('no missing pose, prop or camera diagnostics', !CDIAG.length, CDIAG.slice(0, 4));
+      ok('she walks away from the landing on her own feet', free() > 5);
+      const X = LFPT.rooms.find(q => q.id === 'fp_checkpoint').props.find(q => q.id === 'split_rubble');
+      ok('the collapse lies between the party and the door Alex and Rose leave by', X.pos.x > 353 + 30 && X.pos.x < 478 - 20, X.pos.x);
+      const bad = []; for (const T of [.2, 3, 5.5, 6.2, 9, 13]) { split(); let c = 0; while (S.cine?.id === IDS[0] && c++ < T / dt) tick(); if (S.cine) S.cine.skipReq = 1; const done = until(() => !S.cine && !S.run && rk === 'fp_service_corridor', 6);
+        if (!done || HERO !== 'sophetia' || !S.flags.test_fp_split || dlg.length || camShot || CDIAG.length || free() < 5) bad.push([T, rk, HERO, S.cine?.id, dlg.length, CDIAG.slice(0, 2)]); }
+      ok('skip at six points of the split always lands on Sophetia below, in control', !bad.length, bad);
+      for (const id of IDS.slice(1)) { split(); until(() => S.cine?.id === id, 60); run(.3); if (S.cine) S.cine.skipReq = 1; const done = until(() => !S.cine && !S.run && rk === 'fp_service_corridor', 6);
+        ok('skip during ' + id + ' ends in the same place', done && HERO === 'sophetia' && S.flags.test_fp_split && !dlg.length && free() > 5, here()); }
+      split(); run(1.2); endCine('abort'); ok('abort applies no outcome and leaves Evan in the checkpoint', !S.flags.test_fp_split && rk === 'fp_checkpoint' && HERO === 'evan' && !camShot && free() > 5, here());
+      ok('Xeras\'s overhead sweep is registered for later: nothing in the level refers to it', !/xeras_sweep/.test(JSON.stringify(CINE) + JSON.stringify(LFPT)));}
     beginFP('guardian'); run(.4); keys = {tab: true}; switchChar(); keys = {}; ok('a story lead cannot be switched away', HERO === 'evan' && S.party.length === 1);
     {const W = FP_WORLD, near = (a, b, d) => Math.abs(a - b) <= d;
-      ok('spatial frame: window over window, door behind door, landing under the collapse', near(W.fp_observation + 261, W.fp_lower_dock + 243, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock + 58, 6)
-        && near(W.fp_checkpoint + ROOMS.fp_checkpoint.props.find(q => q.id === 'split_rubble').jxp, W.fp_service_corridor + ROOMS.fp_service_corridor.spawns.landing.x / K, 12) && near(W.fp_checkpoint + ROOMS.fp_checkpoint.jw, W.fp_observation, 2), W);}
+      ok('spatial frame: window over window, door behind door, landing under the floor cut', near(W.fp_observation + 261, W.fp_lower_dock + 243, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock + 58, 6)
+        && near(W.fp_checkpoint + 353, W.fp_service_corridor + ROOMS.fp_service_corridor.spawns.landing.x / K, 12) && near(W.fp_checkpoint + ROOMS.fp_checkpoint.jw, W.fp_observation, 2), W);}
     {const bad = []; for (const l in LEVELS) if (l !== 'fptest') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (HFPB.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
       ok('the blocking kit (with its placeholder ship) is used by the test level only', !bad.length, bad);}
   } catch (e) { ok('probe ran', false, String(e && e.stack || e)); }

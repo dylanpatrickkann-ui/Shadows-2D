@@ -1,0 +1,37 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_fall_talk",
+  "title": "The machinery room",
+  "speakers": {
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    }
+  },
+  "entry": [
+    {
+      "node": "wizard"
+    }
+  ],
+  "nodes": {
+    "wizard": {
+      "speaker": "evan",
+      "lines": [
+        "You’re—you’re a—"
+      ],
+      "next": "help"
+    },
+    "help": {
+      "speaker": "sophetia",
+      "lines": [
+        "I’m a woman trying to save a lot of lives. And I need your help to do it."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 5, p. 32), verbatim; dialogue tags omitted."
+}

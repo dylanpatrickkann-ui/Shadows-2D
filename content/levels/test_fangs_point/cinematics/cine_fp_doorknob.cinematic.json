@@ -7,7 +7,7 @@
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft. One sync point, cut: the flash, the knob and Evan's recoil hang off it. Stand-in poses say which art they wait for.",
+ "notes": "Draft. One sync point, cut: the ring's ray, the flash, the knob and Evan's recoil hang off it. Sophetia's aim is the approved light-bolt release pose (2026-12-20). Evan's two poses are stand-ins and say which art they wait for.",
  "actors": {
   "sophetia": {
    "ref": "hero"
@@ -38,12 +38,11 @@
    "art_needed": "Evan snatching his hand back (evan_knob_recoil)"
   },
   "soph_point": {
-   "atlas": "sophetia",
+   "atlas": "sophetia_fps",
    "frames": [
-    "sophetia__reach"
+    "sophetia_fps__ring_aim"
    ],
-   "shadow": true,
-   "art_needed": "Sophetia aiming the ring, 2026-12-19 design (sophetia_ring_aim)"
+   "shadow": true
   }
  },
  "timeline": {
@@ -391,6 +390,38 @@
          }
         }
        ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ray",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "ring_ray",
+      "at": {
+       "after": "cut",
+       "offset": 0
+      },
+      "dur": 0.2,
+      "step": {
+       "beam": {
+        "from": {
+         "actor": "sophetia",
+         "x": 14,
+         "h": 35
+        },
+        "to": {
+         "x": 399,
+         "y": 199,
+         "h": 36
+        },
+        "depth": 195,
+        "t": 0.2,
+        "width": 1,
+        "color": "#ffd48a"
+       }
       }
      }
     ]

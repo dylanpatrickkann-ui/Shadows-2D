@@ -1,0 +1,149 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_split_talk",
+  "title": "Xeras and the split",
+  "speakers": {
+    "scarred_man": {
+      "name": "Scarred man",
+      "character": "xeras"
+    },
+    "xeras": {
+      "name": "Xeras",
+      "character": "xeras"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "alex_mind": {
+      "name": "Alex",
+      "character": "alex",
+      "voice": "mind"
+    }
+  },
+  "entry": [
+    {
+      "node": "named"
+    }
+  ],
+  "nodes": {
+    "named": {
+      "speaker": "scarred_man",
+      "lines": [
+        "Sophetia."
+      ],
+      "next": "answer"
+    },
+    "answer": {
+      "speaker": "sophetia",
+      "lines": [
+        "Xeras."
+      ],
+      "next": "alive"
+    },
+    "alive": {
+      "speaker": "xeras",
+      "lines": [
+        "I would prefer to take you alive."
+      ],
+      "next": "blunt"
+    },
+    "blunt": {
+      "speaker": "sophetia",
+      "lines": [
+        "Blunt, as always.",
+        "Rose, get them out of here! I’ll buy time."
+      ],
+      "next": "call"
+    },
+    "call": {
+      "speaker": "evan",
+      "lines": [
+        "Alex!"
+      ],
+      "next": "okay"
+    },
+    "okay": {
+      "speaker": "alex",
+      "lines": [
+        "Evan! Evan, you okay?!"
+      ],
+      "next": "save"
+    },
+    "save": {
+      "speaker": "evan",
+      "lines": [
+        "Alex, save yourself! I’ll be fine!"
+      ],
+      "next": "no_way"
+    },
+    "no_way": {
+      "speaker": "alex",
+      "lines": [
+        "No! No way, dude, I’m not going to—"
+      ],
+      "next": "now"
+    },
+    "now": {
+      "speaker": "evan",
+      "lines": [
+        "NOW!"
+      ],
+      "next": "mind"
+    },
+    "mind": {
+      "speaker": "alex_mind",
+      "lines": [
+        "I’ll find you, man!"
+      ],
+      "next": "behind_me"
+    },
+    "behind_me": {
+      "speaker": "xeras",
+      "lines": [
+        "Evan, please get behind me. I wouldn’t want you to get hurt."
+      ],
+      "next": "mutilated"
+    },
+    "mutilated": {
+      "speaker": "sophetia",
+      "lines": [
+        "Hurt? Xeras, you’ve mutilated this man."
+      ],
+      "next": "improved"
+    },
+    "improved": {
+      "speaker": "xeras",
+      "lines": [
+        "Improved."
+      ],
+      "next": "who"
+    },
+    "who": {
+      "speaker": "evan",
+      "lines": [
+        "Who—who are you? What…? Someone, just tell me what’s going on!",
+        "Who are you people?"
+      ],
+      "next": "tell_him"
+    },
+    "tell_him": {
+      "speaker": "xeras",
+      "lines": [
+        "Yes, Sophetia, why don’t you tell him?",
+        "How you’ve come to our city to finish what you started years ago? That you’re here to see all he knows and loves destroyed?",
+        "It isn’t becoming of an Imperial wizard to lie—"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 5, pp. 31-32), verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. The mind-voice line is the first telepathy (voice \"mind\"). He is \"Scarred man\" until Sophetia names him, as in Level 5. Not staged: the light lance Xeras stops with a coil of shadow (no approved art for the coil)."
+}

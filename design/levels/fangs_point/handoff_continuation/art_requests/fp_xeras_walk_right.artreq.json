@@ -1,0 +1,45 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_xeras_walk_right",
+  "kind": "character_sheet",
+  "subject": "Xeras \u2014 walk right",
+  "status": "approved",
+  "image_file": "../approved/fp_xeras_walk_right.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 384,
+    "cell_h": 512
+  },
+  "notes": "Dedicated right-facing walk; the visible right-facing side shows the uncovered eye. Preserve uniform and body height. Review actual gait order before selecting a loop; do not mirror left. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_xeras_walk_right_row_1",
+      "frames": 4,
+      "frame_names": [
+        "right_stride_a",
+        "right_transfer_a",
+        "right_pass_a",
+        "right_stride_b"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_xeras_walk_right_row_2",
+      "frames": 4,
+      "frame_names": [
+        "right_stride_c",
+        "right_transfer_b",
+        "right_pass_b",
+        "right_stride_d"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ],
+  "character": "xeras",
+  "facing": "three_quarter_right"
+}

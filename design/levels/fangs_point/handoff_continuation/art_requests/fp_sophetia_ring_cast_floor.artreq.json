@@ -1,0 +1,44 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_sophetia_ring_cast_floor",
+  "kind": "character_sheet",
+  "subject": "Sophetia \u2014 ring attack and floor cut",
+  "status": "approved",
+  "image_file": "../approved/fp_sophetia_ring_cast_floor.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Body-only. Use independent light lance, motes and ring beam synced to the ring hand. Slate charcoal cloak, ivory dress, embroidered gold and mature face from definitive master. Alpha exists; inspect residual halo rather than treating displayed dark matte as baked RGB. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png",
+    "../reference_only/sophetia_approved_master.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_sophetia_ring_cast_floor_row_1",
+      "frames": 3,
+      "frame_names": [
+        "ready",
+        "defensive_raise",
+        "light_lance_forward"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_sophetia_ring_cast_floor_row_2",
+      "frames": 3,
+      "frame_names": [
+        "redirect_down",
+        "floor_cut_point",
+        "hold_low"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ],
+  "character": "sophetia",
+  "facing": "three_quarter_right"
+}

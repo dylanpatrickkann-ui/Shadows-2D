@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-24 (maintenance room and its supplement MR-05 to MR-08 integrated on `feature/maintenance-room-art`; Emera's lift and Uncle Pai's integrated on `feature/emera-lift-restaurant`; Haven slice audit against `main`).
+**Last reviewed:** 2026-12-24 (Fang's Point continuation processed and staged; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -16,20 +16,54 @@ Update this file whenever the author changes priorities, approves a sheet, packa
 
 All character art must match the approved illustrated Evan benchmark (`art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`) in the project sources, plus the character's own approved identity, clothing, scale and palette. Full bodies, clear separation, clean transparent backgrounds, consistent anchors, separate effect layers where appropriate. Generate one requested animation sheet at a time for author approval; package approved sheets with manifests/instructions. Keep original bytes intact. No new combat stats or unapproved story beats.
 
-## P1 — Fang's Point finale (next recommended package)
+## P1 — Fang's Point finale (current)
 
-- [ ] **DRAW/CHECK — FP-01 Xeras.** Dock arrival and confrontation, casting and overhead destructive sweep; shadow tide separate. Reuse existing idle/talk/orders; redraw walk both directions only as needed (asymmetric uniform and eyepatch, existing right-facing loop changes angle).
-- [ ] **DRAW/CHECK — FP-02 Split.** Evan pushing Alex away; Alex reaching back; Rose ushering Alex out; Sophetia's light/ring attack and floor cut; party reactions and Evan/Sophetia descent; top view of cut floor. No precognition flash (approved scene timing).
-- [ ] **DRAW — FP-03 Descent.** Evan grabbing doorknob and recoiling, Sophetia aiming ring (`evan_knob_grab`, `evan_knob_recoil`, `sophetia_ring_aim`). Door states already exist.
-- [ ] **DRAW/CHECK — FP-04 Window confrontation.** Alex at window, involuntary shadow strike, pulling shadows back and collapse; Rose drawing/firing pistol and being hit; Sadem and mechanical soldiers intercepting. Preserve the approved outfits and recognizable characters.
-- [ ] **DRAW/CHECK — FP-05 Open sky.** Open-sky departure/fall set, foreground crane layer for hangar occlusion, distant military gunship at the right scale (roughly 100 ft). Reuse filed dawn/coast plates and existing gunship design.
-- [ ] **PROCESS/STAGE — FP-06 Fall.** Approved release, drive cast, plunge, Evan railing, Emera climb and repair, deceleration/wet recovery art is filed but not cut; assess matte on railing frame. Shared transform for ship and occupants needed; choreography, dialogue and overlapping perspectives still need integration. The Blue Rose design, gangplank, drive states, wrench and hostage actions already exist.
+Continuation package integrated 2026-12-24 (11 approved boards; the draft test level `test_fangs_point`). **Author in-engine review pending.** Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [review image](design/levels/fangs_point/continuation_2026_12_24_review.webp).
 
-Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [scene brief](design/gdd/briefs/fangs_point.md). The current five-room level is a draft test, not a shipped campaign finale.
+**Status words here:** *source* = approved original filed; *processed* = cut and registered; *integrated* = plays in the engine; *missing* = nothing approved exists.
+
+### Do not generate again
+
+| Art | Source | Processed | Integrated | Note |
+|---|---|---|---|---|
+| Xeras walk right (8) | yes | yes | yes | his entrance |
+| Xeras walk left (8) | yes | yes | no | registered, waits for a scene that needs it (his dock arrival) |
+| Xeras command gestures (6) | yes | yes | 5 of 6 | `command_extend` unused |
+| Xeras overhead sweep, far and near arm (12) | yes | yes | no | the ceiling falls without a gesture (author's direction); no level loads it |
+| Shadow tide (6 states) | yes | yes | yes | separate effect layer |
+| Evan shoving Alex (6) | yes | yes | yes | two joined frames, then single poses |
+| Alex and Rose retreat (6) | yes | yes | yes | joined frames; the only HD Rose in this scene |
+| Sophetia ring cast, floor (6) | yes | yes | 5 of 6 | `ring_recover` unused |
+| Floor cut from above (4 states) | yes | yes | yes | |
+| Evan and Sophetia fall, landing, helped up (6) | yes | yes | yes | |
+| **Sophetia aiming her ring (`sophetia_ring_aim`)** | yes | yes | yes | **covered** by frame 4 of the approved light-bolt sheet of 2026-12-20. Do not draw it. |
+| Blue Rose release, drive cast, plunge, Evan's railing, Emera's climb and repair, slowing down, wet recovery | yes | **no** | no | FP-06, filed 2026-12-20 |
+| Sophetia: 20 more sheets (portraits, dash, jump, KO, beam, aid, ritual and others) | yes | one frame | one frame | filed 2026-12-20; check these before asking for any Sophetia pose |
+| Service door states, dock, collapse, Blue Rose, gangplank, wrench and hostage actions | yes | yes | yes | earlier packages |
+
+### Still to draw
+
+- [ ] **DRAW — FP-03 Evan at the doorknob.** `evan_knob_grab` (hand on the knob) and `evan_knob_recoil` (snatching it back), his approved street outfit, facing right. The beat plays with stand-in poses. **Two poses; nothing else is missing from FP-03.**
+- [ ] **DRAW/CHECK — FP-04 Window confrontation.** Alex at the glass and back to it, the involuntary shadow strike, pulling the shadows back, kneeling collapse; Rose drawing and firing the pistol, being hit, down; Sadem's action poses; soldiers intercepting. Reuse Sadem's base cast, the 28-frame mechanical soldier and Alex's combat sheets first. Only the framing is staged.
+- [ ] **DRAW/CHECK — FP-05 Open sky.** Open-sky departure and fall plate or layers; a foreground crane layer for the hangar; the gunship at distant scale (about 100 ft). Reuse the filed dawn and coast plates and the gunship design.
+- [ ] **DRAW/CHECK — Rose, HD single sheet.** Idle, walk and run in the street coat. She exists in HD here only joined to Alex, so she leaves the scene in those frames and cannot stand alone beside the HD cast. See the Rose entry under P2/P3 before drawing.
+
+### Decide before drawing
+
+- [ ] **CHECK — FP-01b Shadow against light.** Sophetia's lance stopped by a coil of shadow, and the dark limbs behind Xeras, are left out. The recovered kits `shadow_eruption_fx` and `sophetia_light_fx` are cut and staged but **not approved**. The author approves pieces from them, or asks for new ones. Do not generate before that.
+- [ ] **CHECK — FP-01c Xeras on the lower dock.** His walk both ways and his gestures cover walking in. Only a hatch-burst entrance would need a new pose. Not staged.
+
+### No art needed
+
+- [ ] **AUTHOR REVIEW — FP-01 / FP-02 / FP-03.** Play "Fang's Point blocking" from the Guardian: Xeras, the split, the floor cut, the descent, the doorknob.
+- [ ] **PROCESS/STAGE — FP-06 Fall.** Cut the filed sheets (check the matte on the railing frame), then one shared transform for ship and occupants. Waits for the FP-05 sky.
+- [ ] **STAGE — Evan following Sophetia below.** The engine has no follower, so he walks ahead to the door. Sound: no sound backend yet.
+
+Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [scene brief](design/gdd/briefs/fangs_point.md). The level is a draft test, not a shipped campaign finale.
 
 ## P1 — Maintenance room (first-magick / telekinesis tutorial)
 
-**Art source pass complete (2026-12-24):** All eleven new sources are **author-approved**, packaged unchanged with six reference images, SHA-256 manifest/checksums, scene-direction README and Claude task in [Maintenance_Room_Approved_Art_Handoff.zip](https://chatgpt.com/library?file_id=libfile_9b07b1316d6c8191ac416f41e2f3bb4b&account_id=personal). Includes the moonlit plate, interactive prop sheet, matched window panoramas, four ordinary sketch states, Evan drawing/voicemail/first-magick boards, Alex first-magick/privacy boards, Rose clothes handoff and six modular FX. No additional core art generation required before staging. Prior December 1 [room layout](https://chatgpt.com/library?file_id=libfile_56424b68a09c81919adf768b49bf1475&account_id=personal) and [prop sheet](https://chatgpt.com/library?file_id=libfile_be2912f975448191b041eb5ccf7537c3&account_id=personal) are reference-only in package; earlier approval unverified, do not replace the new originals. Other historical [two-cabinet layout](https://chatgpt.com/library?file_id=libfile_59cf9a645ad881918cb2bef975bbf486&account_id=personal) and [dual-light staging](https://chatgpt.com/library?file_id=libfile_c9eef6eaea448191977176e1000d5c27&account_id=personal) remain recoverable but are not needed. **Integrated 2026-12-24 on `feature/maintenance-room-art`, not on `main` until merged; author in-engine review pending.** Record and defects: [integration record](design/levels/maintenance_room/INTEGRATION.md). **Supplement, same day:** `Maintenance_Room_Supplement_Approved_Art.zip`, six author-approved boards (40 usable assets), filed byte-identical in `art/source/maintenance_room_supplement_2026_12_24/`, cut, packed, staged and tested.
+**Art source pass complete (2026-12-24):** All eleven new sources are **author-approved**, packaged unchanged with six reference images, SHA-256 manifest/checksums, scene-direction README and Claude task in [Maintenance_Room_Approved_Art_Handoff.zip](https://chatgpt.com/library?file_id=libfile_9b07b1316d6c8191ac416f41e2f3bb4b&account_id=personal). Includes the moonlit plate, interactive prop sheet, matched window panoramas, four ordinary sketch states, Evan drawing/voicemail/first-magick boards, Alex first-magick/privacy boards, Rose clothes handoff and six modular FX. No additional core art generation required before staging. Prior December 1 [room layout](https://chatgpt.com/library?file_id=libfile_56424b68a09c81919adf768b49bf1475&account_id=personal) and [prop sheet](https://chatgpt.com/library?file_id=libfile_be2912f975448191b041eb5ccf7537c3&account_id=personal) are reference-only in package; earlier approval unverified, do not replace the new originals. Other historical [two-cabinet layout](https://chatgpt.com/library?file_id=libfile_59cf9a645ad881918cb2bef975bbf486&account_id=personal) and [dual-light staging](https://chatgpt.com/library?file_id=libfile_c9eef6eaea448191977176e1000d5c27&account_id=personal) remain recoverable but are not needed. **Integrated 2026-12-24, on `main` since PR #39; author in-engine review pending.** Record and defects: [integration record](design/levels/maintenance_room/INTEGRATION.md). **Supplement, same day:** `Maintenance_Room_Supplement_Approved_Art.zip`, six author-approved boards (40 usable assets), filed byte-identical in `art/source/maintenance_room_supplement_2026_12_24/`, cut, packed, staged and tested.
 
 - [x] **INTEGRATED, REVIEW PENDING — MR-01 Environment.** Approved moonlit room, upright/toppled cabinet, brass-key on/off-hook telephone with detached receiver/cord, 4:12 clock, and two window panorama states. Keep doorway left; mask the pre-reveal coast behind mullions; match wide plate to fixed camera without distortion. Reuse registered engineering kit for loose parts and a compatible existing chair.
 - [x] **INTEGRATED, REVIEW PENDING — MR-02 Story actions.** Approved four ordinary hospital sketch states, six HD character sheets (36 poses: Evan drawing/phone/first-magick, Alex first-magick/privacy, Rose clothes). Use existing Alex hospital pacing walk and prior street clothes. Match alpha, pivots, telephone cord, seated desk and tattoo/direction continuity. No early Sketch power.
@@ -40,7 +74,7 @@ Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [
 - [x] **INTEGRATED, REVIEW PENDING — MR-06 Parts tray.** The approved HD tray replaces the 11 x 8 px bin; the three existing parts rest inside it behind its front wall and stay there after a reload.
 - [x] **INTEGRATED, REVIEW PENDING — MR-07 Alex left-facing.** His own drawings replace the flipped poses. Frame selection: original board 02 frames 1-5, revised board 03 **frame 6 only**. Five are staged; `reach_left` is registered and has no left-facing beat.
 - [x] **INTEGRATED, REVIEW PENDING — MR-08 Hospital dialogue portraits.** All 12 expressions each for Evan and Alex, shown while they wear hospital clothes. No line in this scene names an expression yet, so only the neutral faces appear.
-- [ ] **AUTHOR REVIEW — MR-09 Follow-up review.** Short fade for the wardrobe change confirmed by the author, 2026-12-24. Sound is a separate engine capability, not an art blocker. PR #39 is stacked on #38; merge #38 first, only with author approval.
+- [ ] **AUTHOR REVIEW — MR-09 Follow-up review.** Short fade for the wardrobe change confirmed by the author, 2026-12-24. Sound is a separate engine capability, not an art blocker. Merged 2026-12-24 (PR #38, #39).
 - [ ] **DRAW — MR-10 Rose portrait in the lab coat.** Her portrait still shows the red street coat while her sprite wears the lab coat. This scene needs the neutral face only; add others when lines name them.
 - [ ] **CHECK — MR-11 Alex hospital walk (optional).** The older density-4 sheet is slightly softer than his new poses and is mirrored to the left. Redraw only if the author sees it in review.
 
@@ -60,7 +94,7 @@ Sources: [bestiary art packages](design/bestiary/art_packages.csv), [Guardian co
 
 ## P2 — Emera's transition and search
 
-**Integrated 2026-12-24, author review pending** (branch `feature/emera-lift-restaurant`, not on `main` until merged): level `emera_lift_restaurant` between the drone bay and the Skyway Bar. All 13 approved sources of the handoff are filed byte-identical in `art/source/emera_lift_restaurant_hd_2026_12_24/`. Record, measurements and edit points: [integration record](design/levels/emera_lift_restaurant/INTEGRATION.md).
+**Integrated 2026-12-24, author review pending** (on `main` since PR #38): level `emera_lift_restaurant` between the drone bay and the Skyway Bar. All 13 approved sources of the handoff are filed byte-identical in `art/source/emera_lift_restaurant_hd_2026_12_24/`. Record, measurements and edit points: [integration record](design/levels/emera_lift_restaurant/INTEGRATION.md).
 
 - [x] **DONE — EM-01 Lift and infrastructure.** Carriage, shaft, processing decks (three levels), far panorama, floor divider, farm and lit suns staged as separate layers; carriage and Emera stay still, scenery travels down, light goes from cool to warm. Not staged: the unlit sun and unlit lamp states (registered).
 - [x] **DONE — EM-01b Lift phone check.** The new six-pose HD board is used. She sees the notification and does not play it. The older eight-pose sheet is superseded; do not integrate it.
@@ -92,8 +126,9 @@ Source: [non-background art status](design/non_background_art_status.md) (older 
 
 ## DONE / do not regenerate by default
 
-- Maintenance room (2026-12-24, on `feature/maintenance-room-art` until merged): plate, windows, props, FX, 36 key poses, Evan's hospital stand and walk, six left-facing Alex drawings, 24 hospital portraits, parts tray.
-- Emera's lift ride and Uncle Pai's (2026-12-24, on `feature/emera-lift-restaurant` until merged): lift kit, farm, suns, restaurant, meal props, 24 HD Emera poses.
+- Fang's Point continuation (2026-12-24): see "Do not generate again" under Fang's Point. Processed in full, staged except Xeras's left walk and sweep.
+- Maintenance room (2026-12-24): plate, windows, props, FX, 36 key poses, Evan's hospital stand and walk, six left-facing Alex drawings, 24 hospital portraits, parts tray.
+- Emera's lift ride and Uncle Pai's (2026-12-24): lift kit, farm, suns, restaurant, meal props, 24 HD Emera poses.
 - Opening/Haven morning environment and cast package; two integrated street toughs (eight source boards, 68 frames).
 - Upgraded Evan base, physical attacks, core movement and dialogue; Alex hoodie/tank top, bedroom, skateboard, hospital and Study variants; Alex combat package (32 sheets, 168 body frames plus FX).
 - Darcy HD, Chuck HD and diner pairing; illustrated Sadem and Xeras base designs.

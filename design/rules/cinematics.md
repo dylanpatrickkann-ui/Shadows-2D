@@ -37,6 +37,7 @@ The level finish (`end_level`) waits for the outro and `end` effects, then the n
 | `{"place": {actor, x, y, h, pose, face}}` | Same, instant. |
 | `{"pose": {actor, pose}}` | Set a pose (`null` = back to the gameplay sprite). Other actors hold theirs. |
 | `{"face": {actor, dir}}` | `left` / `right`. |
+| `{"beam": {from, to, sweep, t, width, color, depth}}` | A ray of light drawn in code. `from`: a point or `{actor, x (forward), h}`; `sweep`: its far end moves there over `t` s; `depth` (room y) puts nearer actors in front of it. Presentation only, gone on skip and abort. |
 | `{"hold": s}` / `{"wait": s}` | Timed beat. In a cue it is a silent beat. |
 | `{"letterbox": bool}`, `{"portraits": bool}` | Bars; dialogue portraits on/off for the following shots. |
 | `{"effects": [...]}` | Ordinary effects. |
