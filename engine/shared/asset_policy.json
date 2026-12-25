@@ -1,9 +1,9 @@
 {
  "format": "shadows2d.asset_policy/1",
- "notes": "Memory budgets and cache policy of the runtime asset manager (design/rules/asset-loading.md, Budgets and policy). MB are decoded megabytes (width x height x 4). art: sprites, kits and plates; baked: room backgrounds; resample: high-density parts at screen size; tint: lit copies of sprites. prefetch_rooms: how many rooms ahead are loaded; slice_ms: main-thread time per turn when a prefetched atlas is cut.",
+ "notes": "Memory budgets and cache policy of the runtime asset manager (design/rules/asset-loading.md, Budgets and policy). MB are decoded megabytes (width x height x 4). art: sprites, kits and plates; baked: room backgrounds; resample: high-density parts at screen size; tint: lit copies of sprites. prefetch_rooms: how many rooms ahead are loaded; download_rooms: how many rooms ahead are downloaded into the browser's cache without being decoded; slice_ms: main-thread time per turn when a prefetched atlas is cut.",
  "policies": {
-  "desktop": {"art_mb": 384, "baked_mb": 96, "resample_mb": 64, "tint_mb": 48, "fetches": 6, "prefetch_fetches": 4, "prefetch_rooms": 2, "next_level": true, "slice_ms": 4, "retries": 2, "retry_ms": 400, "timeout_s": 45},
-  "mobile": {"art_mb": 192, "baked_mb": 40, "resample_mb": 56, "tint_mb": 24, "fetches": 4, "prefetch_fetches": 2, "prefetch_rooms": 1, "next_level": true, "slice_ms": 3, "retries": 4, "retry_ms": 600, "timeout_s": 90, "trim_hidden": true}
+  "desktop": {"art_mb": 384, "baked_mb": 96, "resample_mb": 64, "tint_mb": 48, "fetches": 6, "prefetch_fetches": 4, "prefetch_rooms": 2, "download_rooms": 3, "next_level": true, "slice_ms": 4, "retries": 2, "retry_ms": 400, "timeout_s": 45},
+  "mobile": {"art_mb": 192, "baked_mb": 40, "resample_mb": 56, "tint_mb": 24, "fetches": 6, "prefetch_fetches": 4, "prefetch_rooms": 1, "download_rooms": 3, "next_level": true, "slice_ms": 3, "retries": 4, "retry_ms": 600, "timeout_s": 90, "trim_hidden": true}
  },
  "resident": [
   "art/atlases/prototype/evan_atlas.png",

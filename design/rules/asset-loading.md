@@ -35,68 +35,99 @@ overrides the base, for example to point a page at a CDN copy.
 
 ## Runtime asset manager (`AM`, engine/prototype/index.code.html)
 
-Scopes:
+Updated 2026-12-25 (streaming and budgets for Act II). Measurements: `design/infrastructure/performance_2026_12_25.md`.
 
 | Scope | What | Loaded | Released |
 |---|---|---|---|
-| `shared` | Hero and main-character atlases, NPC sheet, portraits, drone, haven_props, the older kits (im 0–11) | At boot, in the background while the menu shows | Never (cached) |
-| `cached` | Hero outfit and scene sheets (`LAZY_SHEETS`) | On the level or appearance rule that asks for them | Never (main characters) |
-| `level` | Cast sheets (`LAZY_CASTS`), the new kits (im 12+: Haven street, Skyrail, Steamworks), painted plates and composites | When a room needs them, or for the whole level through a cast's `lazy_levels` | On a level change, or least-recently-used when decoded memory passes `AM.budget` (256 MB) |
+| `shared` | The resident set in `engine/shared/asset_policy.json` (9 files, 10.5 MB: Evan, the NPC sheet, portraits, drone, Haven props and the two base kits) | At boot | Never |
+| `level` | Everything else: hero, NPC and cast sheets, kits, plates, composites | When a room, a hero or a cinematic shows it, or ahead of time | On a level change, or when over budget |
+| `cached` | Outfit and scene sheets that switch over at run time (`LAZY_SHEETS`), Alex's combat art | Same | Same, after level art |
 
-**Room needs.** On `enter(k)` the manager walks the room's own data and collects:
-- kit frame ids, through `HENV.frames[id].im`;
-- cast characters, through `META[id]._cast`;
-- painted and composite images;
-- cinematics that play in the room, or that the room names;
-- other room ids, which mark rooms reachable from this one.
+Registration lines at the top of the engine only record what exists. `AM.boot()` fetches the resident set and gives everything
+else to the rooms. To keep a file resident, add its path to `resident`.
 
-This needs no hand-written asset lists. It follows the content, including cinematic hand-offs (the breakfast
-cinematic's move to `steamworks_train`, each Steamworks cinematic's move to the next room).
+**What a room needs** is read from the content, never listed by hand: kit frame ids, characters (`SPR` / `NSH` / cast
+actors), painted images, costumes, enemies, facades, perception pools, and what its dialogues and events start. `AM.plan()`
+sorts the result:
 
-**Preload.** Assets of rooms reachable within two steps are prefetched as soon as the current room's own assets
-have started. The current room's assets jump the queue. Up to 6 fetches run at once, and each image is decoded
-(`img.decode()`) before it counts as ready.
+| Set | Contents | Effect |
+|---|---|---|
+| `need`, `heroNeed` | The room's own art, the running cinematic's cast, the controlled party | The clock waits for it. Loaded even past the budget |
+| `soon` | Cinematics that can still play here, three hand-offs deep (`once` cinematics already seen are left out) | Prefetched first |
+| `want` | Rooms within `prefetch_rooms` steps, each before its cinematics; then the next campaign level's first room; then casts with a `lazy_levels` hint | Prefetched while the budget has room, largest file first |
 
-**Loading gate.** While the shared set or the current room's needs are pending, `loop()` does not step the game.
-Timers, cinematics and physics wait. The last frame stays on screen for 0.25 s, then a loading screen with a
-progress bar (by bytes) appears. `ENVOK()` is true only when the room's art is ready, so background caches are
-never baked with missing pieces.
+Starting a cinematic moves its cast from `soon` to `need`, so the clock waits if the prefetch has not arrived. Ending it, or
+changing the lead, plans again. While the title screen shows, the level behind Continue or New Game is prefetched.
 
-**Frames.** `loadAtlas` cuts each frame into a right-facing canvas and adds the left-facing copy on first use
-(`mirrorPair`). Pixels are identical to the old eager mirroring. Most frames never face left, so this halves frame
-memory. The decoded source image is dropped after cutting.
+**Download ahead.** Art that does not fit in memory yet, and rooms up to `download_rooms` away, are still fetched into the
+browser's cache as bytes, at the lowest priority. Nothing is decoded or kept, so it costs no memory budget; entering the room then
+only decodes. A host that forbids caching (`no-store`) defeats this.
 
-**Release.**
-- Kit images and plates release by removing `src`; such an image draws nothing and does not throw.
-- Cast sheets release by deleting their frames, and `regCast` keeps the slicer so they can be cut again.
-- Re-entering a room re-fetches what it needs, normally from the browser's HTTP cache.
+**Budgets and policy** (`engine/shared/asset_policy.json`, decoded megabytes):
 
-**Diagnostics.**
-- A file that fails to load is logged once, with its path, the URL tried, the level and room that needed it, and a
-  hint.
-- The image is left empty (a broken image would make `drawImage` throw).
-- A red badge in the corner names the missing file during play.
-- A kit frame drawn without being requested is loaded at once and logged as a "late" frame, which means the room's
-  needs missed a reference.
-- `window.S2D_ASSETS.summary()` reports scopes, bytes, decoded memory, missing and late assets.
+| Setting | desktop | mobile |
+|---|---|---|
+| `art_mb` sprites, kits, plates | 384 | 192 |
+| `baked_mb` room backgrounds | 96 | 40 |
+| `resample_mb` high-density parts at screen size | 64 | 56 |
+| `tint_mb` lit copies of sprites | 48 | 24 |
+| `fetches` / `prefetch_fetches` at once | 6 / 4 | 6 / 4 |
+| `prefetch_rooms` loaded ahead / `download_rooms` | 2 / 3 | 1 / 3 |
+| `retries`, `retry_ms`, `timeout_s` | 2, 400, 45 | 4, 600, 90 |
+| `trim_hidden` give memory back in the background | no | yes |
+
+"mobile" is chosen on phones, tablets and machines with 4 GB or less. Override with `?asset_policy=mobile`, or before the page
+runs with `window.S2D_ASSET_POLICY = 'mobile'` or `{base: 'desktop', art_mb: 256}`. `art_mb` limits speculative loads: a room
+bigger than the budget still loads completely.
+
+**Eviction.** Queued and in-flight prefetches nobody wants any more are cancelled. After a level change, everything the new level
+does not name is released. Over budget, art out of reach goes first (least recently used), then the farthest prefetches.
+Baked rooms are least recently used within a level. Released canvases are sized to zero and bitmaps closed at once, not
+at the next garbage collection. A frame held past its release draws nothing.
+
+**Frames.** `loadAtlas` keeps only the visible box of each cell (`tr`, from `art/atlases/prototype/atlas_trim.json`); the outermost
+`ctx.drawImage` hook puts it back in place. The art is untouched: no pixel with any alpha is outside its box
+(`python tools/atlas_trim.py --verify`). Read a frame's size with `frameW(c)`, or take the whole cell with `frameFull(c)`; never
+use `canvas.width`. The build refreshes the table when an atlas changes. The left-facing copy is still cut on first use.
+Prefetched atlases are cut `slice_ms` at a time and appear together.
+
+**Decoding.** Sprites and kits are decoded off the main thread into an `ImageBitmap` and only copied 1:1 from it. Anything drawn
+scaled uses the `<img>`: Chrome filters a bitmap with a softer scaler, which was visible on every plate. Fetch with
+`arrayBuffer()`, never `blob()`: Chrome 159 does not give back the bytes of a fetched blob.
+
+**Loading gate.** While the resident set or `need` is pending, `loop()` does not step the game. The last frame stays for 0.25 s,
+then a loading screen with a progress bar appears. `ENVOK()` is true once the room's kits and plates are here.
+
+**Failures.** A failed or stalled load is retried with a doubling pause, the last times as a plain `<img>`. A 404 is reported at
+once. A missing file never holds the game: it is logged with its path, the URL and the room, drawn as nothing, flagged by the
+red badge, and tried again without waiting on the next visit. Art drawn without being asked for is loaded at once and listed
+in `AM.late`; the end-to-end test fails on it.
 
 **Tools and tests.**
-- `AM.pinAll()` loads everything and disables release, so rooms enter synchronously exactly as the embedded build
-  did.
-- `tools/proto_serve.py` serves the repo plus a patched page on `study.test` for Playwright. The regression
-  harness, screenshot and preview tools all use it.
-- `tests/regression/asset_loading.js` runs unpinned and checks lazy loading, prefetch, release, budget eviction,
-  diagnostics and the full Skyrail + Steamworks chain.
+- Overlay: F7, `?perf=1`, or Testing & development. FPS, frame times, assets by scope, cache use against budget, estimated decoded
+  memory, retries, missing and late art. `S2D_PERF.sample()` returns the numbers.
+- `window.S2D_ASSETS.summary()`; `AM.trim()` keeps only what is on screen.
+- `AM.pinAll()` loads everything and disables release, so rooms enter synchronously (harness, previews).
+- `tests/regression/asset_loading.js`, `asset_streaming.js` (budgets, cinematics, failures, leaks), both in the harness.
+- `tests/perf/check_performance.py`: every campaign level against `tests/perf/budgets.json`, and a leak loop.
+
+## Delivery
+
+`python tools/build_prototype.py --dist build/dist --optimize` writes the same art in fewer bytes (`tools/delivery.py`): PNG
+as lossless WebP where smaller, each decoded again and compared pixel by pixel; files named by content under `a/`, so a host can
+cache them forever; `index.html.gz` and a `_headers` file. PNGs with a colour profile or gamma are shipped unchanged.
+
+A lean checkout (game, tools, tests; no source boards) is described in `tools/lean_checkout.py`.
 
 ## Adding artwork
 
 - **A new atlas** follows the existing patterns. Use `loadAtlas` for a cast or character sheet, `LAZY_CASTS` for a
-  level cast (set `lazy_levels` only if the whole level needs it; rooms that show its characters request it anyway),
+  level cast (rooms that show its characters request it; `lazy_levels` is only an early-fetch hint),
   or `AM.img(src,'level')` plus `KITS_12.push({k,im,a:AM.byImg.get(im)})` for a kit. The Pillow room renderer
   (`tools/roomrender/engine.py`) parses these forms.
 - **A new painted room** needs nothing extra: its plate is requested when the room or a neighbour is entered.
 
-## Measurements (2026-12-05)
+## Measurements (2026-12-05, history)
 
 Measured in headless Chrome from a local HTTP server. Memory is the summed unique memory of the Chrome process tree,
 and "decoded" is the asset manager's own count. "Before" is the last single-file build (commit 281d872, rebuilt for

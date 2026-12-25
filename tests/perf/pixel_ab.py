@@ -43,7 +43,7 @@ def main():
                 br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"), args=["--no-sandbox", *host_args(srv.port)])
                 p = br.new_page(); p.set_default_timeout(600_000)
                 p.add_init_script(SEED + f"window.S2D_RENDER_SCALE={a.scale};window.requestAnimationFrame=()=>0;")
-                p.goto(PAGE_URL); p.wait_for_function("typeof window.__ev==='function'"); p.evaluate(READY_HOOK); ev(p, JS)
+                p.goto(PAGE_URL); p.wait_for_function("typeof window.__ev==='function'"); ev(p, "typeof AM==='object'&&(AM.pinBitmaps=true)"); p.evaluate(READY_HOOK); ev(p, JS)   # the decode path players get
                 got = {}
                 for lv in a.levels.split(","):
                     hero = ev(p, f"LEVELS[{J(lv)}].hero||(LEVELS[{J(lv)}].party||['evan'])[0]")

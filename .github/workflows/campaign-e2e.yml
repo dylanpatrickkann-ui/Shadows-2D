@@ -11,7 +11,9 @@ on:
       - 'tools/build_prototype.py'
       - 'tools/proto_map.py'
       - 'tools/cinefx.py'
+      - 'tools/atlas_trim.py'
       - 'tests/e2e/**'
+      - 'tests/perf/**'
       - '.github/workflows/campaign-e2e.yml'
   pull_request:
     paths: *paths
@@ -26,7 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # the lean checkout (tools/lean_checkout.py): the game, its tools and tests without 1.6 GB of source boards
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools
+      - run: git sparse-checkout set --no-cone --stdin < tools/lean_checkout.txt
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,6 +45,10 @@ jobs:
         env:
           CHROME_EXECUTABLE: /usr/bin/google-chrome
         run: python tests/e2e/campaign.py --shots build/e2e_shots
+      - name: Performance budgets and leaks
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: python tests/perf/check_performance.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

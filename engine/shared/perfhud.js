@@ -23,7 +23,7 @@ const PERFHUD=(()=>{
       `  room ${q.need}  cinematics ${q.soon}  ahead ${q.want}  over budget ${q.stats.skipped}`,'','decoded memory (est.)',
       row('art',E.art,E.art_budget,q.hit.art),row('rooms',E.baked,E.baked_budget),row('resample',E.resample,E.resample_budget,q.hit.resample),row('lit copies',E.tint,E.tint_budget,q.hit.tint),
       `peak art ${MB(E.art_peak)} MB   total ${MB(E.art+E.baked+E.resample+E.tint)} MB`,...(q.heap?[`script heap (measured) ${MB(q.heap)} MB`]:[]),'',
-      `downloaded ${MB(q.stats.bytes)} MB   released ${q.stats.released} (${q.stats.evicted} for budget)`,
+      `downloaded ${MB(q.stats.bytes)} MB (+${MB(q.stats.aheadBytes)} ahead)   released ${q.stats.released} (${q.stats.evicted} for budget)`,
       `retries ${q.stats.retries}   missing ${q.missing}   late ${q.late}`].join('\n')}
   function graph(){const w=cg.canvas.width,h=cg.canvas.height,c=Math.min(n,N);cg.clearRect(0,0,w,h);for(let i=0;i<c;i++){const j=(n-c+i)%N,v=gap[j],y=Math.min(h,v/50*h);cg.fillStyle=v>34?'#ff7a70':v>20?'#f0c070':'#7ad0b0';cg.fillRect(i*w/N,h-y,Math.max(1,w/N),y)}
     cg.fillStyle='rgba(255,255,255,.35)';cg.fillRect(0,h-16.7/50*h,w,1)}

@@ -26,7 +26,8 @@
  HERO='evan';begin('party');
  const tParty=await settle();
  out.party={stall_ms:tParty,decoded_mb:mb(AM.decoded())};
- ok('prologue: guest casts loaded',['prologue_guests_living','prologue_guests_kitchen','prologue_guests_walkway'].every(k=>st(castKey(k))==='ready'&&frames(k)>0));
+ ok('prologue: the living room\'s guests are loaded, the other rooms\' guests are on their way',st(castKey('prologue_guests_living'))==='ready'&&frames('prologue_guests_living')>0
+   &&['prologue_guests_kitchen','prologue_guests_walkway'].every(k=>AM.want.has(castKey(k))&&st(castKey(k))!=='idle'));
  ok('prologue: Haven casts released and their frames dropped',['haven_residents_a','haven_vendors'].every(k=>AM.want.has(castKey(k))||(st(castKey(k))!=='ready'&&frames(k)===0)),
    ['haven_residents_a','haven_vendors'].map(k=>[st(castKey(k)),frames(k)]));
  ok('prologue: painted living room loaded',ROOMS[rk].painting?.image.naturalWidth>0);

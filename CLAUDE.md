@@ -25,6 +25,10 @@ Read `README.md` for the layout and the four rules. Short version:
 - Level, dialogue and atlas data are NOT edited inside the engine: their masters are the files listed in
   `tools/proto_map.py` (`content/levels/...`, `art/atlases/prototype/*.json`), and the build injects them.
 - After editing code or masters, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
+- Performance (`design/rules/asset-loading.md`, `render-scale.md` "Static stage"): rooms and cinematics stream their art; budgets
+  are in `engine/shared/asset_policy.json`. Sprite canvases are trimmed: use `frameW()` / `frameFull()`, not `canvas.width`. Anything
+  new that draws behind the characters must be part of `stageKey()`. After changing loading, caching or drawing run
+  `python tests/perf/check_performance.py` and `python tests/perf/pixel_ab.py <old page> <new page>`. Overlay: F7.
 - Mechanics v4 data (`CHARS`, `CLASSES`, `ABILITIES`, `ARTTREES`, `UTILITIES`, `ENEMIES`, `RULES`, `CAMPAIGN`) is
   injected from `content/` too; in the code copy they are `{}` placeholders. Spec: `design/rules/spec/`; open items and
   placeholders: `design/rules/open-questions.md`. Never promote a DRAFT/placeholder to locked without the user.

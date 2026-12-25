@@ -79,7 +79,7 @@ class Bench:
         self.cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": P["ms"], "downloadThroughput": P["mbps"] * 125000, "uploadThroughput": 1e6})
         if P["cpu"] > 1:
             self.cdp.send("Emulation.setCPUThrottlingRate", {"rate": P["cpu"]})
-        self.page.add_init_script(SEED + COUNT + f"window.S2D_RENDER_SCALE={P['scale']};window.requestAnimationFrame=()=>0;" + init)
+        self.page.add_init_script(SEED + COUNT + f"window.S2D_RENDER_SCALE={P['scale']};window.requestAnimationFrame=()=>0;window.S2D_ASSET_POLICY='{profile}';" + init)   # emulation does not look like a phone to the engine
         t = time.time()
         # "playable" is when the loading gate would open, polled from the moment the page starts to arrive: the page's load event
         # is no use here, it also waits for speculative prefetches

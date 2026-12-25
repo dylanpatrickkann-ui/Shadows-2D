@@ -88,3 +88,14 @@ Where character art is shrunk today:
 
 The live `alex_atlas.png` / `evan_atlas.png` came from the original prototype (`tools/extract_prototype.py`) and
 have no higher-resolution master on `main`.
+
+## Static stage (2026-12-25)
+
+Everything behind the characters (backdrop, wall props, background light, haze, prop shadows) is the most expensive part of a lit
+room, and it is the same picture while the camera and lights hold still. After three equal frames the canvas's own pixels are kept
+(one screen-sized copy, 8.4 MB at 2x) and put back 1:1 until anything in `stageKey()` changes.
+
+- Flickering, pulsing or attached lights: only the part before the light pass is cached.
+- Moving scenery, fog, pits, quakes and rigs in motion: drawn in full, as before.
+- New drawing code behind the characters must add whatever it depends on to `stageKey()`, or it will freeze.
+- `STG.off = true` draws every frame in full, for comparison. Probe: `asset_streaming.js` "static stage".

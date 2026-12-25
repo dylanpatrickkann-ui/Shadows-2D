@@ -179,13 +179,13 @@ const ASSET_POLICY={}; // injected: engine/shared/asset_policy.json (memory budg
 const APOL=(()=>{let v=null;try{v=new URLSearchParams(location.search).get('asset_policy')}catch(e){}v=v??window.S2D_ASSET_POLICY;const P=ASSET_POLICY.policies||{},o=v&&typeof v==='object'?v:null;
   const small=/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''))||(navigator.deviceMemory||8)<=4;
   const name=P[v]?v:P[o?.base]?o.base:small?'mobile':'desktop';
-  return{art_mb:256,baked_mb:96,resample_mb:64,tint_mb:48,fetches:6,prefetch_fetches:4,prefetch_rooms:2,next_level:true,slice_ms:4,retries:2,retry_ms:400,timeout_s:45,...P[name],...o,name}})();
+  return{art_mb:256,baked_mb:96,resample_mb:64,tint_mb:48,fetches:6,prefetch_fetches:4,prefetch_rooms:2,download_rooms:3,next_level:true,slice_ms:4,retries:2,retry_ms:400,timeout_s:45,...P[name],...o,name}})();
 // need: what the clock waits for (the room, the hero, a running cinematic). soon: cinematics that can start in this room.
 // want: rooms within reach and the next level's first room. Only need is ever loaded past the budget; the rest is admitted
 // in that order while it fits, and leaves in the opposite order.
-const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive:APOL.fetches,need:new Set(),heroNeed:new Set(),soon:new Set(),want:new Map(),lateNeed:new Set(),needCache:new Map(),
-  policy:APOL,pinned:false,booted:false,title:true,serial:0,gen:0,budget:APOL.art_mb*1e6,missing:new Map(),late:new Set(),level:null,room:null,blockT:0,
-  stats:{requested:0,fetched:0,bytes:0,released:0,evicted:0,cancelled:0,retries:0,recovered:0,skipped:0,shared:0,hits:0,peakDecoded:0,errors:0,sliceMs:0,sliceWorstMs:0},
+const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive:APOL.fetches,need:new Set(),heroNeed:new Set(),soon:new Set(),want:new Map(),lateNeed:new Set(),needCache:new Map(),far:[],pantry:[],warming:new Map(),
+  policy:APOL,pinned:false,pinBitmaps:false /* a tool that pins every kit keeps them as <img>, which Chrome may drop and decode again */,booted:false,title:true,serial:0,gen:0,budget:APOL.art_mb*1e6,missing:new Map(),late:new Set(),level:null,room:null,blockT:0,
+  stats:{requested:0,fetched:0,bytes:0,released:0,evicted:0,cancelled:0,retries:0,recovered:0,skipped:0,shared:0,hits:0,peakDecoded:0,errors:0,sliceMs:0,sliceWorstMs:0,ahead:0,aheadBytes:0},
   RANK:{shared:0,cached:1,level:2},
   key(p){return String(p).replace(/^@asset\:/,'')},
   url(p){const k=this.key(p);return ASSET_BASE+(ASSET_INFO[k.split('#')[0]]?.[3]||k)},   // [3]: the file name of an optimised dist build (tools/delivery.py)
@@ -217,7 +217,13 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
   prio(e){const k=e.k;return this.need.has(k)||this.heroNeed.has(k)?0:!e.pre||e.scope==='shared'?1:this.soon.has(k)?2:2+(this.want.get(k)||9)},
   pump(){while(this.active<this.maxActive&&this.queue.length){let i=0,b=99;for(let j=0;j<this.queue.length;j++){const r=this.prio(this.queue[j]);if(r<b){b=r;i=j}}
     if(b>1&&this.active>=this.policy.prefetch_fetches)break;   // prefetches leave connections free for the room being entered
-    const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}},
+    const e=this.queue.splice(i,1)[0];if(e.state!=='queued')continue;this.start(e)}
+    if(!this.queue.length)this.download()},
+  // What does not fit in memory yet is still downloaded into the browser's cache (its bytes only, nothing is decoded or kept):
+  // on a phone the network is the slow part, and entering that room is then a matter of decoding. Lowest priority, given up as
+  // soon as the room being entered needs the connection.
+  download(){if(this.pinned||!window.fetch||!window.AbortController)return;while(this.pantry.length&&this.active+this.warming.size<this.policy.prefetch_fetches){const e=this.E.get(this.pantry.shift());if(!e||e.state!=='idle'||e.near||this.warming.has(e.k))continue;
+      const A=new AbortController();this.warming.set(e.k,A);fetch(this.url(e.k),{signal:A.signal,priority:'low'}).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){e.near=true;this.stats.ahead++;this.stats.aheadBytes+=e.bytes}}).catch(()=>{}).then(()=>{if(this.warming.get(e.k)===A)this.warming.delete(e.k);this.pump()})}},
   start(e){this.active++;e.state='loading';this.gen++;
     // the same file is already decoded for another entry: cut from it instead of fetching and decoding it twice
     if(e.kind==='slice')for(const q of [e.k.split('#')[0],e.k+'#props']){const o=q!==e.k&&this.E.get(q);if(o&&o.kind==='img'&&o.state==='ready'&&o.img.naturalWidth){this.stats.shared++;this.arrived(e,o.img.bmp||o.img,true);return}}
@@ -231,7 +237,7 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
     // using the <img>: Chrome filters an ImageBitmap with a softer scaler (tests/perf/pixel_ab.py: visible on every plate).
     const kit=e.kind==='img'&&ENVIMG().includes(e.img),viaImg=hidden=>{const im=e.kind==='img'?e.img:new Image();im.decoding='async';stop=()=>{im.onload=im.onerror=null;im.removeAttribute('src')};
       im.onload=()=>{(im.decode&&!hidden?im.decode():Promise.resolve()).catch(()=>{}).then(()=>end(im))};im.onerror=()=>end(null);im.src=url};
-    if(!e.plain&&(kit||e.kind==='slice')&&window.createImageBitmap&&window.fetch&&/^https?:/.test(location.protocol)){const A=window.AbortController?new AbortController():null;stop=()=>A&&A.abort();
+    if(!e.plain&&(e.kind==='slice'||kit&&(!this.pinned||this.pinBitmaps))&&window.createImageBitmap&&window.fetch&&/^https?:/.test(location.protocol)){const A=window.AbortController?new AbortController():null;stop=()=>A&&A.abort();
       fetch(url,{signal:A?A.signal:undefined,priority:urgent?'high':'low'}).then(r=>{if(!r.ok){end(null,r.status===404||r.status===410);return}
         // arrayBuffer, not blob(): Chrome never gives back the bytes of a fetched blob (2 MB per 2 MB load, measured in Chrome 159, tests/perf/README.md)
         return r.arrayBuffer().then(b=>createImageBitmap(new Blob([b]))).then(m=>{if(over){m.close();return}if(!kit){end(m);return}this.detach(e.img);e.img.bmp=m;viaImg(true)})}).catch(()=>{e.plain=true;end(null)})}   // no bitmap (old browser, cross-origin base, decoder refusal): the next try uses a plain <img>
@@ -288,7 +294,7 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
         this.sheetKeys(v).forEach(add);if(key==='pose'||key==='anim')for(const h of lead)if(META[h+'_scene']?.anims?.[v])this.sheetKeys(h+'_scene').forEach(add);
         if(rooms?.[v])o.rooms.add(v);if(CINE[v])o.cines.add(v);if((key==='end_level'||key==='next')&&LEVEL_BY_ID[v])o.levels.add(LEVEL_BY_ID[v]);
         const D=DLGS[v]||(v.startsWith('dlg_')&&DLGS[v.slice(4)]);if(D)walk(D.nodes);if(EVENTS[v])walk(EVENTS[v]);if(key==='facade')walk(HENV.facades?.[v]);if(PERC.cues?.[v])walk(PERC.cues[v]);if(key==='pool')this.poolKits().forEach(add);   // a perception cue picks its sprite from a pool at run time
-        if(COSTUMES[v])walk(COSTUMES[v]);if(PAIRED[v])walk(PAIRED[v]);return}
+        if(COSTUMES[v])walk(COSTUMES[v]);if(key==='k'&&ENEMIES[v])walk(ENEMIES[v]);if(PAIRED[v])walk(PAIRED[v]);return}
       if(t!=='object'||seen.has(v))return;seen.add(v);
       if(v instanceof HTMLImageElement){const q=this.byImg.get(v);if(q)add(q);return}
       if(v instanceof HTMLCanvasElement)return;
@@ -316,6 +322,7 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
     for(const q of[...this.need,...this.heroNeed].sort((a,b)=>(this.E.get(b)?.bytes||0)-(this.E.get(a)?.bytes||0))){const e=this.E.get(q);if(!e)continue;   // the largest file decides how long the gate stays shut: it starts first
       if(e.state==='error'){e.soft=true;this.request(e,true)}   // tried again on the next visit, without holding the room up
       else this.request(e)}
+    if(this.blocking())for(const[q,A]of[...this.warming])if(!this.need.has(q)&&!this.heroNeed.has(q)){this.warming.delete(q);A.abort()}
     this.evict();this.pump();this.prefetch()},
   // Recompute what matters now (room entered, cinematic started or ended, lead changed)
   plan(){const k=this.room,N=this.roomNeeds(k);this.need=new Set([...N.keys,...this.lateNeed]);
@@ -333,13 +340,14 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
     // rooms by distance (exits, doors, scripted moves, cinematic hand-offs), each with the cinematics that play there
     const want=this.want=new Map(),seen=new Set([k]),put=(q,r)=>{if(!this.need.has(q)&&!soon.has(q)&&!H.has(q)&&!want.has(q))want.set(q,r)},levels=new Set(N.levels);
     let ring=[...N.rooms];for(const id of chain){ring.push(...this.cineNeeds(id).rooms);for(const l of this.cineNeeds(id).levels)levels.add(l)}
-    this.ahead=[];
-    for(let d=1;d<=this.policy.prefetch_rooms&&ring.length;d++){const nx=[];for(const r of ring){if(seen.has(r))continue;seen.add(r);this.ahead.push(r);const M=this.roomNeeds(r);
-      for(const q of M.keys)put(q,d);nx.push(...M.rooms);for(const id of this.cineChain(M.cines)){const Q=this.cineNeeds(id);for(const q of Q.keys)put(q,d+.5);nx.push(...Q.rooms)}}ring=nx}
+    const far=[],near=this.policy.prefetch_rooms;   // rooms further on are only downloaded
+    for(let d=1;d<=Math.max(near,this.policy.download_rooms)&&ring.length;d++){const nx=[],put_=put,put1=(q,r)=>d<=near?put_(q,r):far.push(q);for(const r of ring){if(seen.has(r))continue;seen.add(r);const M=this.roomNeeds(r);
+      for(const q of M.keys)put1(q,d);nx.push(...M.rooms);for(const id of this.cineChain(M.cines)){const Q=this.cineNeeds(id);for(const q of Q.keys)put1(q,d+.5);nx.push(...Q.rooms)}}ring=nx}
     // the next level's first room, once this level's last stretch is in reach
     if(this.policy.next_level){const i=(CAMPAIGN.levels||[]).indexOf(levelIdOf(LEVEL)),nx=i>=0&&LEVEL_BY_ID[CAMPAIGN.levels[i+1]],goal=LEVELS[LEVEL]?.goal;
       if(nx&&(seen.has(goal)||N.levels.size))levels.add(nx);for(const l of levels)if(l!==LEVEL)for(const q of this.startNeeds(l))put(q,this.policy.prefetch_rooms+1)}
-    this.gen++},
+    for(const c in LAZY_CASTS)if(CASTSET[c]?.__hint)put(regCast(c).k,this.policy.prefetch_rooms+2);
+    this.far=far;this.gen++},
   startNeeds(lv){const L=LEVELS[lv];if(!L)return[];const st=L.start||'0,0',N=this.roomNeeds(st,lv),out=new Set(N.keys);for(const c of N.cines)for(const q of this.cineNeeds(c,lv).keys)out.add(q);
     for(const h of[L.hero,...(L.party||[])])if(h)for(const q of this.sheetKeys(h))out.add(q);return out},
   // while the title screen shows: the level Continue or New Game will open
@@ -347,10 +355,11 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
   cineStart(){if(this.pinned||this.title)return;this.plan();for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}this.evict();this.prefetch()},
   replan(){if(this.pinned||this.title||!this.room||!ROOMS[this.room])return;this.plan();for(const q of[...this.need,...this.heroNeed]){const e=this.E.get(q);if(e)this.request(e)}this.prefetch()},
   // Speculative loads, nearest first, only while everything loaded and on its way stays inside the budget
-  prefetch(){if(this.pinned)return;const pend=()=>{let b=0;for(const e of this.E.values())if(e.state==='queued'||e.state==='loading')b+=this.cost(e);return b};
-    const list=[...this.soon,...[...this.want].sort((a,b)=>a[1]-b[1]||(this.E.get(b[0])?.bytes||0)-(this.E.get(a[0])?.bytes||0)).map(x=>x[0])].map(k=>this.E.get(k)).filter(e=>e&&e.state==='idle');if(!list.length)return;
+  prefetch(){if(this.pinned)return;this.pantry=[];const pend=()=>{let b=0;for(const e of this.E.values())if(e.state==='queued'||e.state==='loading')b+=this.cost(e);return b};
+    const list=[...this.soon,...[...this.want].sort((a,b)=>a[1]-b[1]||(this.E.get(b[0])?.bytes||0)-(this.E.get(a[0])?.bytes||0)).map(x=>x[0])].map(k=>this.E.get(k)).filter(e=>e&&e.state==='idle');const later=[];
     let wish=0;for(const e of list)wish+=this.cost(e);const busy=pend();this.evict(busy+wish);let free=this.budget-this.decoded()-busy;
-    for(const e of list){const c=this.cost(e);if(c>free){this.stats.skipped++;continue}free-=c;this.request(e,false,true)}},
+    for(const e of list){const c=this.cost(e);if(c>free){this.stats.skipped++;later.push(e.k);continue}free-=c;this.request(e,false,true)}
+    this.pantry=[...later,...this.far];if(!this.queue.length)this.download()},
   // Release: after a level change everything the new level does not name; beyond the budget (plus room for what is coming,
   // extra) first art no longer in reach, least recently used first, then, only when really over budget, the farthest prefetches.
   evict(extra=0){if(this.pinned)return;
@@ -553,10 +562,10 @@ for(const c in LEGACY_ALIAS)if(META[c]&&NSH[c]){META[LEGACY_ALIAS[c]]=META[c];NS
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
 // A cast's frames are cut on first use and released with its level (AM, scope "level"); rooms that show a cast character
-// request it through their needs, and the meta's "lazy_levels" loads it for the whole level.
+// request it through their needs; the meta's "lazy_levels" only names levels that fetch it early while the budget has room.
 function regCast(k){if(!CASTSET[k].__reg){CASTSET[k].__reg=1;loadAtlas(META[k],LAZY_CASTS[k],CASTSET[k],null,'level')}return AM.entry(LAZY_CASTS[k],'level')}
 function ensureCast(k){return META[k]?AM.request(regCast(k)):Promise.resolve(null)}
-function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;CASTSET[k].__level=(A.lazy_levels||[]).includes(level);if(CASTSET[k].__level)ensureCast(k)}}
+function castsFor(level){for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;CASTSET[k].__level=false;CASTSET[k].__hint=(A.lazy_levels||[]).includes(level)}}   // lazy_levels is a hint: fetched last, if the budget has room. Rooms and cinematics ask for the casts they show
 // dialogue portraits (tools/build_portrait_atlas.py from art/sheets/<character>/portraits/; design/rules/cinematics.md)
 const PORT={};
 const PORTIM=AM.img('@asset:art/atlases/prototype/portraits_atlas.png');
@@ -5686,7 +5695,7 @@ function aiSpriteFrame(e,R){const C=META[R.char];if(!C||!C.anims)return null;con
   if(e.flash>0&&A.hurt)return A.hurt[1];
   const dx=e.x-(e._lx??e.x),mv=Math.hypot(dx,e.z-(e._lz??e.z));if(R.stride&&mv<20)e._wd=(e._wd||0)+(dx*e.face<-.05?-mv:mv);e._lx=e.x;e._lz=e.z;e._mvT=mv>.15?.15:Math.max(0,(e._mvT||0)-FDT);if(e._mvT>0&&R.stride){const L=A.walk||A.idle,n=L.length;return L[((Math.floor((e._wd||0)/R.stride*n)%n)+n)%n]}   // walk frames follow the ground covered (backwards when backing off)
   return e._mvT>0?loop('walk'):loop('idle')}
-function drawAISprite(e,R){const C=META[R.char],set=CASTSET[R.cast],n=aiSpriteFrame(e,R),fr=n&&set&&set[n];if(!fr){if(set&&!set.__reg)ensureCast(R.cast);return false}
+function drawAISprite(e,R){const C=META[R.char],set=CASTSET[R.cast],n=aiSpriteFrame(e,R),fr=n&&set&&set[n];if(!fr){AM.lateSheet(R.char);return false}
   const X=Math.round(e.x),Y=sy(e.z,e.y-e.ty),im=fr[e.face>0?0:1],w=C.cw||C.cell,h=C.cell,sh=e.ph==='tell'&&(e.ai.attacks[e.atkId]?.sprite==='charge')?(Math.random()-.5)*2:0;
   ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);
   if(e.flash>0&&!e.dead){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55;ctx.drawImage(im,X-C.ax+sh,Y-C.ay,w,h);ctx.restore()}

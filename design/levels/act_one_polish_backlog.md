@@ -47,7 +47,7 @@ Each entry says what is seen, and what is needed: **decide** (yours), **art**, *
 
 | Id | What | Numbers |
 |---|---|---|
-| PB-30 | **Memory.** Decoded artwork grows during a continuous session, because character sheets of finished levels are never released. Likely too much for phones | Peak per level in one run: 550-930 MB until the bar, 1290 MB at Fang's Point; started alone Fang's Point peaks near 900 MB. Its concourse dropped from 756 to 497 MB when the finale's casts became per-room |
+| PB-30 | **Memory: done 2026-12-25** (`design/infrastructure/performance_2026_12_25.md`). Rooms and cinematics stream their art inside a budget. Still open: a check on real phones (PB-32) | One full play-through peaked at 327 MB at Fang's Point (was 1290); on the mobile policy no Act I level passes 230 MB |
 | PB-31 | **Sound.** Commands are staged and logged; there is no audio playback | 0 sounds in the act |
 | PB-32 | Real phones, tablets and gamepads were not tested in this pass | the touch and pad probes pass |
 

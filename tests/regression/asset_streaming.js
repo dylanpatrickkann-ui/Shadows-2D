@@ -76,7 +76,7 @@
     const k1 = stageKey(0); camX += 0; S.flags.zz = 1; const L = room.props.find(P => P.layer === 'wall'); let k2 = k1; if (L) { const v = L.hid; L.hid = !v; k2 = stageKey(0); L.hid = v; } delete S.flags.zz; ok('static stage: hiding a wall prop invalidates it', !L || k1 !== k2); }
 
   // ---- leaks: the same loop again and again must come back to the same place
-  { const live = async () => { for (let i = 0; i < 4; i++) { if (window.gc) gc(); await sleep(30); } const c = window.__canvases(); return {n: c.n, mb: mb(c.bytes), est: mb(AM.decoded()), entries: AM.E.size, waits: [...AM.E.values()].reduce((s, e) => s + e.waits.length, 0), queue: AM.queue.length, heap: performance.memory ? mb(performance.memory.usedJSHeapSize) : 0}; }, rows = [];
+  { const live = async () => { for (let i = 0; i < 4; i++) { if (window.gc) gc(); await sleep(30); } const c = window.__canvases(); AM.trim();   /* which neighbours had arrived depends on timing; what the room itself holds does not */ return {n: c.n, mb: mb(c.bytes), est: mb(AM.decoded()), entries: AM.E.size, waits: [...AM.E.values()].reduce((s, e) => s + e.waits.length, 0), queue: AM.queue.length, heap: performance.memory ? mb(performance.memory.usedJSHeapSize) : 0}; }, rows = [];
     for (let i = 0; i < 5; i++) { HERO = 'evan'; begin('fangs'); quiet(); await settle(); saveGame(); for (const k of ['fp_checkpoint', 'fp_service_corridor', 'fp_lower_dock']) await go(k);
       if (startCine(cine)) { await settle(); for (let j = 0; j < 90 && S.cine; j++) frames(2); quiet(); } for (let j = 0; j < 3; j++) { loadGame(); quiet(); await settle(); frames(3); }
       HERO = 'evan'; begin('errand'); quiet(); await settle(); await go('market_row'); await go('residential_street'); await idle(); rows.push(await live()); }
