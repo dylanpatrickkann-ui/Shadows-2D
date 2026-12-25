@@ -5239,7 +5239,7 @@ function enterNode(id,n){LFX.dlgTree=id;const CT=S.cine&&S.cine.talk;if(CT&&CT.u
   if(nd.ch){last.ch=nd.ch.filter(c=>!c[2]||c[2]());last.tree=id;last.sel=0}else if(nd.next)last.next=[id,nd.next];
   dlg.push(...lines);addCharmChoice(last,id);
   const seat=room.heroSeating;if(seat&&HERO===seat.character&&id==='dlg_'+seat.dialogue&&n===seat.start_node){S.heroSeat=seat.dialogue;p.vx=p.vz=0;snapCam()}}
-const nearNpc=n=>!n.follow&&Math.abs(p.x-n.x)<46&&Math.abs(p.z-n.z)<(n.sit?40:26)&&p.y<40;
+const nearNpc=n=>Math.abs(p.x-n.x)<46&&Math.abs(p.z-n.z)<(n.sit?40:26)&&p.y<40&&!n.follow;   // a follower never takes the E key; the Studio reads the distances from this line (room_editor/server.py)
 function interactDoor(door){
   if(!inArea(door.area,6))return;
   if(!exitLocked(door))takeExit(door);
