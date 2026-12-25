@@ -1,6 +1,7 @@
   // Mandatory path of every campaign level, room by room: the first rule whose condition holds is what the player does next.
   const ROUTES = {
-    opening: {}, interlude_01_blue_rose: {},
+    opening: {},
+    interlude_01_blue_rose: {},
     haven_morning: {evan_bedroom: [[true, 'exit', 'bedroom_to_living']], brewer_living: [[true, 'exit', 'living_to_hallway']], brewer_hallway: [[true, 'exit', 'hallway_elevator']],
       haven_promenade: [[true, 'exit', 'promenade_to_row']], haven_row: [[true, 'exit', 'row_to_commercial']], haven_commercial: [[() => F('hm_aftermath_done'), 'use', 'commercial_corner_again'], [true, 'wait', 1]],
       haven_park: [[true, 'use', 'park_corner_again']], haven_service: [[true, 'exit', 'service_to_commercial']]},

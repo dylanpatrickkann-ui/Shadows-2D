@@ -20,6 +20,8 @@ PLAY_ORDER = CHAIN[:2] + ["opening"] + CHAIN[2:]
 class Game:
     """One browser page with the real build; its clock is pumped by the player script instead of requestAnimationFrame."""
 
+    realtime = False   # --realtime: the page's own clock and frame loop at the player's render scale, instead of the pumped clock
+
     def __init__(self, pw, port, shots=None):
         self.errors, self.shots, self.n = [], shots, 0
         self.br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"), args=["--no-sandbox", *host_args(port)])
@@ -28,7 +30,7 @@ class Game:
         self.page.set_default_timeout(3_600_000)
         self.page.route("http*://**", lambda r: r.abort())
         self.page.route("http://study.test/**", lambda r: r.continue_())
-        self.page.add_init_script("window.S2D_RENDER_SCALE=1;window.requestAnimationFrame=()=>0;"
+        self.page.add_init_script(("window.__realtime=1;window.__raf=window.requestAnimationFrame.bind(window);" if self.realtime else "window.S2D_RENDER_SCALE=1;window.requestAnimationFrame=()=>0;") +
                                   "(()=>{let s=20261225;Math.random=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();")
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: self.errors.append("console: " + m.text) if m.type == "error" and "Failed to load resource" not in m.text and "net::ERR" not in m.text else None)

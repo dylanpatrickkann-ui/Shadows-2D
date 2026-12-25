@@ -21,8 +21,10 @@ def main():
     ap.add_argument("scenario", nargs="*")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--shots")
+    ap.add_argument("--realtime", action="store_true", help="play at real speed on the page's own frame loop (a full run takes half an hour)")
     ap.add_argument("--report", default=str(ROOT / "build/e2e_campaign_latest.json"))
     a = ap.parse_args()
+    Game.realtime = a.realtime
     if a.list:
         for k, f in SCENARIOS.items():
             print(f"{k:12} {(f.__doc__ or '').strip().splitlines()[0]}")

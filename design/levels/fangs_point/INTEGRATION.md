@@ -1,7 +1,17 @@
 # Fang's Point: level blocking, HD cinematic art and the Blue Rose (2026-12-20, continued 2026-12-24)
 
-**Draft, not shipping.** Units 1.16 to 1.21 of `design/gdd/briefs/fangs_point.md`, level `test_fangs_point`. Play: test menu → "Fang's Point blocking: …" (whole
-level, or start at the Guardian, the descent, the wrench or the window).
+**In the campaign since 2026-12-25** as level `fangs_point` (was the draft test level `test_fangs_point`; flags `test_fp_*` are now `fp_*`, old saves are migrated). Units 1.16 to 1.21 of
+`design/gdd/briefs/fangs_point.md`. It follows `skyway_bar` and ends Act I. Play: New game, or the test menu → "Fang's Point: …" (whole level, or start at one unit). Author review of the staging is still pending; nothing approved was restaged.
+
+## Campaign integration (2026-12-25)
+- **Hand-overs.** The Skyway Bar cinematic ends in the concourse. The last shot sets `act1_complete`, saves and shows the End of Act I card; Continue shows that card again.
+- **Checkpoints.** Level start, checkpoint entry (Evan), landing (Sophetia), dock (Emera), corridor (Alex), berth before the gunship. Each resumes with the right lead, alone in the party.
+- **Pockets.** Sophetia and Emera bring their own (`player.lead_rosters`); Evan and Alex share the boys' inventory as in the rest of the act.
+- **Followers** (`follow`, `design/rules/content-format.md`). Alex, Sophetia and Rose walk the concourse with Evan and stand clear at the entrance while the Guardian fights. Evan follows Sophetia on a
+  24 px leash. Rose runs beside Alex. In `cine_fp_fall` the three clips that walked Evan ahead to the door were removed: they existed only because there was no follower. He now waits next to her and comes along.
+- **Power.** The split sets `power_telepathy_send_alex`, which opens Alex's Telepathy (GDD section 6). Evan's stays shut.
+- **Skipping.** `cine_fp_split` and `cine_fp_floor_cut` now also set `fp_landed` when skipped.
+
 Preview: `level_blocking.webp`; HD art review: `hd_2026_12_20_review.webp`.
 
 ## The finale: window, gunship, fall and sea (2026-12-24)
@@ -137,7 +147,7 @@ dock-end hinge before the `aboard` barrier (which still closes the 1.3 s walk), 
 so the strides match. Emera on the centre line; Sophetia 11 px behind with her feet on the slope and the flat-dock screen offset (0.5 px), up to 3.2 px of depth toward the
 far rail, so the grip holds; `fp_sophetia_after` sorts +3.5 to keep her hands over Emera's wrist and ear. Deck marks: Sophetia 553, Emera 564, Evan 582 (and the aboard NPCs).
 
-**Withdrawal.** The plank is a dock prop with its own position (never parented to the ship) and hides with flag `test_fp_plank_withdrawn`. Nothing sets it yet: the first
+**Withdrawal.** The plank is a dock prop with its own position (never parented to the ship) and hides with flag `fp_plank_withdrawn`. Nothing sets it yet: the first
 beat that moves the ship (departure or the fall, not built) must set it first. No stairs or second bridge remain in the room.
 
 **Review.** `gangplank_2026_12_20_review.webp`: before and after, the crossing, dock edge, gate (Evan, then the pair), lineup on the plank (a staged still) and on deck,
@@ -171,16 +181,16 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 ## What plays
 | Unit | Lead | Playable now | Left out |
 |---|---|---|---|
-| 1.16 | Evan | concourse walk; the registered Guardian in the checkpoint, unchanged | weak point and TK cargo, shutter drop, companions |
+| 1.16 | Evan | concourse walk with the party; the registered Guardian in the checkpoint, unchanged | weak point and TK cargo, shutter drop |
 | 1.17 | Evan | `cine_fp_split`, `cine_fp_floor_cut`, `cine_fp_fall`: Xeras, the tide, the shove, the retreat, the lance, the cut, the fall, with dialogue | – |
-| 1.18 | Sophetia | walk to the door; `cine_fp_doorknob` | Evan following, hazard bands, the one required ward |
+| 1.18 | Sophetia | walk to the door; `cine_fp_doorknob` | hazard bands, the one required ward |
 | 1.19 | Emera | `cine_fp_wrench_throw`, then `cine_fp_hostage`: restraint, surrender, boarding, with dialogue; `cine_fp_xeras_dock` | – |
-| 1.20 | Alex | run to the window; `cine_fp_window`, `cine_fp_below`, `cine_fp_strike` | Rose running beside him while the player has control |
+| 1.20 | Alex | run to the window; `cine_fp_window`, `cine_fp_below`, `cine_fp_strike` | – |
 | 1.21 | none | `cine_fp_airship`, `cine_fp_plummet`, `cine_fp_falling`, `cine_fp_splashdown` | the confrontation on the water (Chapter Six) |
 
 ## Where to edit
 Studio (`python tools/room_editor/server.py`) → Director → `cine_fp_wrench_throw`
-(`content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json`); level `test_fangs_point`, room `fp_lower_dock`, trigger `fp_wrench`. The others: `cine_fp_split`, `cine_fp_floor_cut`, `cine_fp_fall`, `cine_fp_doorknob` (sync `cut`), `cine_fp_window`, `cine_fp_airship`.
+(`content/levels/fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json`); level `fangs_point`, room `fp_lower_dock`, trigger `fp_wrench`. The others: `cine_fp_split`, `cine_fp_floor_cut`, `cine_fp_fall`, `cine_fp_doorknob` (sync `cut`), `cine_fp_window`, `cine_fp_airship`.
 
 | | |
 |---|---|
@@ -205,7 +215,7 @@ Keep `wrench_in_hand` with `emera_ready`. After editing: `python tools/build_pro
 The handoff's manifest was rejected by the importer (per-file `approval` must be a string); the filed `art_package.json` carries the same statuses in the
 accepted form.
 
-**Connected to the runtime, draft test level only:** `emera_throw_cast` (6 poses), five plates read from `art/source/`, and `fangs_point_blocking` (slot 62): 41 approved pieces cut with the
+**Connected to the runtime, this level only:** `emera_throw_cast` (6 poses), five plates read from `art/source/`, and `fangs_point_blocking` (slot 62): 41 approved pieces cut with the
 staged rectangles. It is retired when the full kits are registered, and the probe fails if another level uses it.
 
 **Staged, not registered:** 12 kits, 324 pieces. Contact sheets in `staged_kits/`. Rebuild with
@@ -245,7 +255,7 @@ crates, rail, clamp, beacon, ship views) carry `overlaps: <registered id>`: poss
 The corridor, observation corridor and hangar share doors, lamps and dawn light, so they fit the brief's one-layout rule.
 
 ## Still missing
-No art. Open: sound, a follower for the descent, the hazard bands and the required ward of unit 1.18, per-room loading.
+No art. Open: sound, the hazard bands and the required ward of unit 1.18, the Guardian's weak point and TK cargo, per-room loading.
 
 **Found in this handoff:** the throw, the service door in four states, workbench, gangplank, lower-dock and corridor plates, drive states, military airship, collapse and splash effects, the Sophetia
 master.
@@ -269,7 +279,6 @@ master.
 - Atlas builder: `mirror` (left-facing art stored facing right) for cast frames, `shear` for kit pieces. Room previews honour numeric frame pivots like the engine.
 
 **Limits**
-- No follower: Evan waits at the service door.
 - A cinematic plays in one room, so Alex's view down is the painted window, not a live shot of the dock.
 - Plates are one flat image: nothing passes behind their railings, cranes or window frames.
 - No sound backend.
@@ -284,6 +293,6 @@ Gangplank: `blue_rose_gangplank_hd` 2.6 MB decoded (0.23 MB webp), this level on
 All staged kits together would be 117 MB. Densities: pairs 6 and 5, the ship 3.4 (hull, its native) to 8; the benchmark is 4.
 
 ## Checks
-Probe `tests/regression/fangs_point.js` (110 checks): the finale (poses, props, the 2.78 scale, crane registration, order of lines, one drawing per person and weapon, four of six drives, one rigid rig, skip at fifteen points, abort), the continuation (poses, order of rooms and lines, one Alex at a time, Xeras never mirrored, skip at eight points, abort), the wrench beat and its grip spacing, the hostage beat, the whole level played and skipped, the ship's shared origin,
+End to end: `tests/e2e/campaign.py` (scenarios `full`, `resume`, `companions`). Probe `tests/regression/fangs_point.js` (112 checks): the finale (poses, props, the 2.78 scale, crane registration, order of lines, one drawing per person and weapon, four of six drives, one rigid rig, skip at fifteen points, abort), the continuation (poses, order of rooms and lines, one Alex at a time, Xeras never mirrored, skip at eight points, abort), the wrench beat and its grip spacing, the hostage beat, the whole level played and skipped, the ship's shared origin,
 six drives with six states, deck layering, the gangplank (three layers on one origin, not on the ship, hinge in the gate, plate at the dock edge, depth order,
 withdrawal flag, feet on the surface, the grip on the slope, skip at six times and abort mid-crossing), the ship clear of the dock edge, the spatial frame, the blocking kit confined to this level. Lighting, positions and timing are DRAFT.

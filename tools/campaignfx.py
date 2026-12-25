@@ -66,9 +66,13 @@ def read_decisions(root=ROOT):
 def probes_by_level(root=ROOT):
     """Implementation evidence: which levels a regression probe exercises (tests/regression/*.js mention the level)."""
     out = {}
+    e2e = Path(root) / "tests/e2e/routes.js"   # the end-to-end campaign player: every level it has a route for is played in full
+    if e2e.is_file():
+        for lid in re.findall(r"^    ([a-z][a-z0-9_]+): \{", e2e.read_text(encoding="utf-8"), re.M):
+            out.setdefault(lid, set()).add("e2e")
     for p in sorted((Path(root) / "tests/regression").glob("*.js")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        for lid in re.findall(r"['\"]((?:level\d\w*|prologue_party|opening|hospital_awakening|emera_drone_bay|interlude_\w+))['\"]", txt):
+        for lid in re.findall(r"['\"]((?:level\d\w*|prologue_party|opening|hospital_awakening|haven_morning|maintenance_room|emera_drone_bay|emera_lift_restaurant|skyway_bar|fangs_point|interlude_\w+))['\"]", txt):
             out.setdefault(lid, set()).add(p.name)
     return out
 
@@ -81,6 +85,10 @@ def level_chain(ctx):
         nexts = set()
         for m in re.finditer(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(lv)):
             nexts.add(m.group(1))
+        nexts |= {n for n in [(lv.get("end") or {}).get("next")] if n}   # the completion card continues there
+        for cid, c in ctx.cinematics.items():
+            if ctx.rel(ctx.cinematic_paths[cid]).startswith(f"content/levels/{lid}/"):
+                nexts |= set(re.findall(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(c)))
         for did, d in ctx.dialogues.items():
             if ctx.dialogue_level.get(did) == lid:
                 nexts |= set(re.findall(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(d)))
@@ -199,6 +207,13 @@ def check_model(m, ctx):
         for n in L["next"]:
             if n not in ctx.levels:
                 F.append(_f("error", "handover_missing", lid, f"end_level hands over to {n}, which does not exist"))
+    for cid, c in m["campaigns"].items():   # the campaign list is the play order: a gap in it is a dead end for the player
+        seq = c["levels"] or []
+        for i, (a, b) in enumerate(zip(seq, seq[1:])):
+            nxt = set((m["levels"].get(a) or {}).get("next") or [])
+            nxt |= {n for back in nxt & set(seq[:i]) for n in m["levels"][back]["next"]}   # an earlier level resumed on the way (the opening reel after Haven morning)
+            if a in m["levels"] and b in m["levels"] and b not in nxt:
+                F.append(_f("error", "campaign_break", a, f"nothing hands over to {b}, the next level of the {cid} campaign"))
     playable = {l for c in m["campaigns"].values() for l in c["levels"] or []}
     for lid, L in m["levels"].items():
         if not L["test"] and lid not in playable and not any(lid in x["next"] for x in m["levels"].values()):
@@ -589,15 +604,50 @@ class Sim:
                 st.flags[f"~enc:{v}"] = 1
             elif k == "cinematic":
                 self.manual.add(f"cinematic {v if isinstance(v, str) else v.get('id')}")
-                cj = self.ctx.cinematics.get(v if isinstance(v, str) else (v or {}).get("id"))
-                if cj:
-                    room = self.apply((cj.get("end") or []) + (cj.get("on_complete") or []), st, room, H, goal)
+                room = self.cinematic(v if isinstance(v, str) else (v or {}).get("id"), st, room, H, goal)
             else:
                 N.apply_effects([ef], st, H, mode="sim")
                 if k == "give_item":
                     self.Q.hook("item", {"item": v.get("id") if isinstance(v, dict) else v}, H)
                 if k == "set_flag":
                     self.Q.hook("flag", {"flag": v}, H)
+        return room
+
+    def cinematic(self, cid, st, room, H, goal, depth=0):
+        """Outcome of a cinematic: persistent effects in its staging, its dialogue (first path), its end effects, then the shot it cuts to
+        (step "transition"). Staging and timing are not modelled."""
+        cj = self.ctx.cinematics.get(cid)
+        if not cj or depth > 40:
+            return room
+        inner, nxt = [], []
+
+        def walk(o):
+            if isinstance(o, list):
+                for x in o:
+                    walk(x)
+            elif isinstance(o, dict):
+                if isinstance(o.get("effects"), list):
+                    inner.extend(e for e in o["effects"] if isinstance(e, dict) and next(iter(e), None) in ("set_flag", "clear_flag", "give_item", "take_item", "add_marks", "end_level"))
+                if isinstance(o.get("transition"), dict):
+                    nxt.append(o["transition"])
+                for k, x in o.items():
+                    if k not in ("effects", "transition", "end", "skip_end", "on_complete", "poses", "actors"):
+                        walk(x)
+        walk(cj)
+        room = self.apply(inner, st, room, H, goal)
+        busy = self.__dict__.setdefault("_talking", set())
+        if cj.get("dialogue") in self.ctx.dialogues and not cj.get("attach") and cj["dialogue"] not in busy:   # attach: staged over a dialogue that is already running
+            busy.add(cj["dialogue"])
+            try:
+                room = self.apply([{"start_dialogue": cj["dialogue"]}], st, room, H, goal)
+            finally:
+                busy.discard(cj["dialogue"])
+        room = self.apply((cj.get("end") or []) + (cj.get("on_complete") or []), st, room, H, goal)
+        for x in nxt:
+            if x.get("room") in self.rooms:
+                room = x["room"]
+            if x.get("cinematic"):
+                room = self.cinematic(x["cinematic"], st, room, H, goal, depth + 1)
         return room
 
     def dialogue_paths(self, did, st0, H0):
@@ -692,6 +742,9 @@ class Sim:
                     self.manual.add(f"{k} minigame on {n.get('id')} (modelled as success)")
             if n.get("cinematic"):
                 self.manual.add(f"NPC cinematic {n.get('cinematic')} (dialogue and end effects modelled; staging not)")
+        fm = r.get("first_magick")
+        if fm and st.flags.get("mr_coached") and not st.flags.get("mr_awakened"):   # engine: hold U, then let go (step())
+            acts.append(("first magick", lambda s, rm, c=fm["release"]: self._magick(c, s, rm)))
         for P in r.get("props") or []:
             for k in ("telekinesis", "strength", "repair", "arcane", "steal", "sketch"):
                 if isinstance(P.get(k), dict) and not st.flags.get(f"~util:{P.get('id')}:{k}"):
@@ -702,6 +755,13 @@ class Sim:
                 acts.append((f"win encounter {e.get('id')}", self._win(e)))
                 self.manual.add(f"combat outcome of {e.get('id')} (modelled as a win; knockouts reset it)")
         return acts
+
+    def _magick(self, cid, st, room):
+        H = self.host(st)
+        goal = [False]
+        room = self.cinematic(cid, st, room, H, goal)
+        self.settle(st, H)
+        return [(room, st, goal[0])]
 
     def _go(self, to):
         def f(st, room):
@@ -894,6 +954,9 @@ def simulate(ctx=None, levels=None, max_states=20000, chain=False):
     ctx = ctx or N.Ctx()
     m = model(ctx)
     order = levels or [l for l in _play_order(ctx, m) if not l.startswith("test_")]
+    if chain and not levels:   # only what a player can reach: a retired level (level2_breakfast) has no place in the chain
+        reach = {l for c in m["campaigns"].values() for l in c["levels"] or []} | {n for L in m["levels"].values() for n in L["next"]}
+        order = [l for l in order if l in reach]
     out, carry = [], None
     for lid in order:
         if lid not in ctx.levels:

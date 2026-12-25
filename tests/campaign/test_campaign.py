@@ -131,7 +131,22 @@ class Continuity(unittest.TestCase):
     def test_real_content_findings_are_warnings(self):
         F = CF.continuity(CTX)
         self.assertFalse([f for f in F if f["severity"] == "error" and f["code"] != "unknown_event"])
-        self.assertTrue(any(f.get("rule") == "pomni_park_name" for f in F), "D3 Pomni Park rename is still open in Level 3 text")
+        self.assertTrue(any(f.get("rule") == "haven_dollars" for f in F), "D2 dollars: the money text of Haven is still open")
+        for rule in ("pomni_park_name", "dealer_named_ted"):   # applied 2026-12-25
+            self.assertFalse([f for f in F if f.get("rule") == rule], rule)
+
+    def test_campaign_is_one_unbroken_chain(self):
+        m = CF.model(CTX)
+        levels = CTX.campaigns["book_one"]["levels"]
+        self.assertEqual((levels[0], levels[-1]), ("opening", "fangs_point"))
+        self.assertFalse([f for f in CF.check_model(m, CTX) if f["code"] == "campaign_break"])
+        broken = json.loads(json.dumps(m))
+        broken["levels"]["skyway_bar"]["next"] = []
+        self.assertEqual([f["where"] for f in CF.check_model(broken, CTX) if f["code"] == "campaign_break"], ["skyway_bar"])
+
+    def test_scenes_that_end_in_cinematics_are_reachable(self):
+        res = CF.simulate(CTX, ["opening", "haven_morning", "maintenance_room", "emera_lift_restaurant", "fangs_point"], max_states=4000, chain=False)
+        self.assertEqual({r["level"]: r["verdict"] for r in res}, {r["level"]: "proven_reachable" for r in res})
 
     def test_deliberately_invalid_progression(self):
         tmp = fixture_root()

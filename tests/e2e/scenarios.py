@@ -53,6 +53,7 @@ def full(g, c):
     c.ok("marks carry over and are never lost at a change of lead", len({q["marks"] for q in main}) == 1, [(q["level"], q["marks"]) for q in main])
     pockets = g.ev("JSON.parse(JSON.stringify(S.rosters))")
     c.ok("Rose keeps what she took in the hospital in her own pockets", {i["id"]: i.get("qty", 1) for i in pockets["rose"]["inv"]} == {"staff_pass": 1, "ichor_vial": 2}, pockets.get("rose"))
+    mem = g.log("mem")
     diag = g.log("diag")
     c.ok("no missing pose, prop, camera or transition anywhere", not diag, diag[:6])
     sav = g.page.evaluate("JSON.parse(localStorage.getItem('s2d_save_book_one'))")
@@ -62,7 +63,7 @@ def full(g, c):
     c.ok("Continue after the end shows the act's card, not a dead scene", g.ev("!running&&!document.getElementById('end').hidden&&document.getElementById('endh').textContent") == "End of Act I")
     g.click("#again")
     c.ok("... and leads back to the title", g.page.is_visible("#start"))
-    return {"result": r, "levels": lv, "rooms": rooms}
+    return {"result": r, "levels": lv, "rooms": rooms, "decoded_mb": mem}
 
 
 def skip(g, c):
@@ -250,4 +251,22 @@ def old_saves(g, c):
     return {"result": r}
 
 
-SCENARIOS = {"full": full, "skip": skip, "resume": resume, "interrupt": interrupt, "retry": retry, "caught": caught, "companions": companions, "controls": controls, "old_saves": old_saves}
+def finale(g, c):
+    """Fang's Point alone, from the test menu to the End of Act I card (a good one for --realtime)"""
+    g.open()
+    g.page.evaluate("localStorage.clear()")
+    g.click("#open-tests")
+    g.click("#playFP_walk")
+    r = play_on(g)
+    c.ok("the level plays from the concourse to the act's card", r["how"] == "end" and r["at"]["level"] == "fangs_point" and r["at"].get("card") == "End of Act I", r)
+    lead_checks(c, [], g.log("rooms"))
+    order = [x for x in g.log("cines")]
+    want = ["cine_fp_split", "cine_fp_floor_cut", "cine_fp_fall", "cine_fp_doorknob", "cine_fp_wrench_throw", "cine_fp_hostage", "cine_fp_xeras_dock", "cine_fp_window", "cine_fp_below", "cine_fp_strike",
+            "cine_fp_airship", "cine_fp_plummet", "cine_fp_falling", "cine_fp_splashdown"]
+    c.ok("its fourteen cinematics play once each, in the approved order", order == want, order)
+    c.ok("no missing pose, prop, camera or transition", not g.log("diag"), g.log("diag")[:6])
+    c.ok("Xeras is his approved self here also without the study before it", g.ev("!!META.xeras_illustrated&&META.xeras===META.xeras_illustrated"))
+    return {"result": r, "cines": order, "decoded_mb": g.log("mem")}
+
+
+SCENARIOS = {"full": full, "skip": skip, "resume": resume, "interrupt": interrupt, "retry": retry, "caught": caught, "companions": companions, "controls": controls, "old_saves": old_saves, "finale": finale}

@@ -8,7 +8,7 @@ window.BOT = (() => {
   const repeat = () => { for (const k in down) if (down[k]) window.dispatchEvent(new KeyboardEvent('keydown', {code: CODE[k], repeat: true, bubbles: true, cancelable: true})); };   // the keyboard's auto-repeat of a held key
   const freeKeys = () => { for (const k in down) key(k, false); }, dirs = (x, y) => { key('left', x < 0); key('right', x > 0); key('up', y < 0); key('down', y > 0); };
   const O = {skip: false, stopAt: null, budget: 1e9, drawEvery: 12, stopOnSave: false};
-  const L = {frames: 0, log: [], levels: [], ko: 0, saves: 0, skipped: [], cines: [], diag: [], rooms: [], picks: {}, died: {}, stuck: null};
+  const L = {frames: 0, log: [], levels: [], ko: 0, saves: 0, skipped: [], cines: [], diag: [], rooms: [], picks: {}, died: {}, mem: {}, stuck: null};
   const note = s => { L.log.push((L.frames * DT).toFixed(1) + ' ' + s); if (L.log.length > 4000) L.log.shift(); };
   const snap = () => ({level: levelIdOf(LEVEL), room: rk, hero: HERO, party: [...S.party], roster: S.roster, inv: S.inv.map(i => i.id + (i.qty > 1 ? 'x' + i.qty : '')), marks: S.marks, hp: Math.round(p.hp), maxHp: STAT.maxHp,
     sheet: (() => { try { return heroSpriteKey(); } catch (e) { return null; } })(), dis: [...S.dis].sort(), drunk: !!S.drunk, story: [...CH().story], flags: Object.keys(S.flags).sort(), sanity: CH().sanity, goal: S.goal || null, followers: npcsHere().filter(n => n.follow).map(n => n.id)});
@@ -20,9 +20,11 @@ window.BOT = (() => {
   const watch = () => { const k = levelIdOf(LEVEL); if (k !== last) { last = k; const q = snap(); L.levels.push(q); note('LEVEL ' + k + ' as ' + HERO); if (window.__shot) L.want = 'level_' + k; }
     if (rk !== lastRoom) { lastRoom = rk; L.rooms.push(k + '/' + rk + ':' + HERO); note('room ' + rk + ' ' + HERO); L.roomShot = 45; }
     if (L.roomShot && !--L.roomShot) L.want = L.want || 'room_' + k + '__' + rk;
+    if (L.frames % 30 === 0) L.mem[k] = Math.max(L.mem[k] || 0, Math.round(AM.decoded() / 1048576));   // decoded artwork, MB
     for (const d of CDIAG) if (d.code !== 'audio_no_backend') L.diag.push({...d, level: k, room: rk}); CDIAG.length = 0; };
   const real = ms => new Promise(r => setTimeout(r, ms)), shot = async n => { if (window.__shot) { draw(); drawAssetBadge(); await window.__shot(n, cv.toDataURL('image/jpeg', .82)); } };
-  const tick = async () => { let w = 0; while (running && AM.blocking()) { if (w++ > 6000) throw Error('artwork never loaded in ' + rk); await real(5); }
+  const tick = async () => { if (O.real) { if (L.frames % 2) repeat(); await new Promise(r => window.__raf(r)); L.frames++; watch(); if (L.want) { const n = L.want; L.want = null; await shot(n); } return; }   // --realtime: the page's own loop runs, untouched
+    let w = 0; while (running && AM.blocking()) { if (w++ > 6000) throw Error('artwork never loaded in ' + rk); await real(5); }
     if (running) { if (L.frames % 2) repeat(); step(DT); if (L.frames % O.drawEvery === 0) draw(); } L.frames++; watch(); if (O.quitAt && L.frames * DT >= O.quitAt) throw Error('QUIT'); if (L.want) { const n = L.want; L.want = null; await shot(n); } if (L.frames % 240 === 0) await real(0); };
   const run = async s => { for (let i = 0; i < s / DT; i++) await tick(); };
   // press a key for a few frames, then let go
@@ -82,7 +84,7 @@ window.BOT = (() => {
   // one decision: what would the player do now? State-based, so it also resumes after a reload, a knock-out or a restart.
   const decide = () => { const R = ROUTES[levelIdOf(LEVEL)]; if (!R) return null; const r = R[rk]; if (!r) return null; for (const [c, ...op] of r) if (c === true || c()) return op; return null; };
   const sig = () => LEVEL + rk + Object.keys(S.flags).length + S.inv.length + HERO + JSON.stringify(S.cp) + Object.keys(S.seen).length;
-  const play = async o => { Object.assign(O, o || {}); L.savedNow = false; let s = '', same = 0; try { for (;;) { watch(); if (O.stopWhen && O.stopWhen()) return done('stop'); if (!running) return done('end');
+  const play = async o => { Object.assign(O, o || {}); O.real = !!window.__realtime; L.savedNow = false; let s = '', same = 0; try { for (;;) { watch(); if (O.stopWhen && O.stopWhen()) return done('stop'); if (!running) return done('end');
       if (busy()) { await settle(); if (O.stopOnSave && L.savedNow && running && !busy()) return done('saved'); continue; }
       if (S.enc) { await fight(); await run(.4); continue; }
       if (O.stopOnSave && L.savedNow) return done('saved');
