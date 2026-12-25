@@ -30,9 +30,11 @@ redrawn upside down. Gripping hands stay on one rail point: each pose carries an
 
 **Scale.** Gunship 1183 engine px, Blue Rose 425.87: 100 ft to 36, 2.78 to 1. In the dock they lie at the same depth; outside both are drawn at half size. The hull runs out of the hangar opening on both sides, behind the crane.
 
-**Staged choices for the author.**
+**Decided by the author, 2026-12-24.**
 - The dead drives are both forward pairs (p1, p2, s1, s2): the bow goes down first, as in the text. Emera restarts p2.
-- The "End of Act I" card cuts into the fall, as the brief says; the fall itself and the first three lines on the water then play. The confrontation that follows (p. 37) is not staged.
+- The "End of Act I" card cuts into the fall, as the brief says; kept for now. The fall itself and the first three lines on the water then play. The confrontation that follows (p. 37) is not staged.
+
+**Staged choices still open for the author.**
 - "Alex!" from below is given to Evan. The whispers carry no speaker name.
 - Six of the dozen soldiers on the gunship are in frame. Alex is not drawn behind the dock's painted window.
 - Sophetia reaches the dock through the door whose knob she cut (the approved layout has one door).
