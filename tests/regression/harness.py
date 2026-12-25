@@ -67,8 +67,16 @@ def run_probes(html_path, probes):
     return {"probes": results, "page_errors": errors}
 
 
-def run_asset_loading(html_path):
-    """asset_loading.js in a fresh page that is NOT pinned: lazy loading, prefetch, release, diagnostics."""
+# Canvases that are still referenced (WeakRefs, so counting keeps nothing alive): asset_streaming.js and tests/perf
+COUNT_CANVASES = """(()=>{const L=new Set(),mk=document.createElement.bind(document);document.createElement=function(t,...a){const e=mk(t,...a);
+ if(String(t).toLowerCase()==='canvas')L.add(new WeakRef(e));return e};
+ const W=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'width').get,H=Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype,'height').get;
+ window.__canvases=()=>{let n=0,bytes=0;for(const r of L){const c=r.deref();if(!c){L.delete(r);continue}n++;bytes+=W.call(c)*H.call(c)*4}return{n,bytes}}})();"""
+
+
+def run_asset_loading(html_path, probe="asset_loading.js"):
+    """A probe in a fresh page that is NOT pinned (asset_loading.js: lazy loading, prefetch, release, diagnostics;
+    asset_streaming.js: cinematics, budgets, failures, leaks)."""
     from playwright.sync_api import sync_playwright
     src = Path(html_path).read_text(encoding="utf-8").replace(ANCHOR, ANCHOR + HOOK)
     sys.path.insert(0, str(ROOT / "tools"))
@@ -76,11 +84,12 @@ def run_asset_loading(html_path):
     console = []
     with serve(src) as srv, sync_playwright() as pw:
         br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
-                                args=["--no-sandbox", *host_args(srv.port)])
+                                args=["--no-sandbox", "--js-flags=--expose-gc", *host_args(srv.port)])
         page = br.new_page()
+        page.set_default_timeout(600_000)
         page.route("http*://**", lambda r: r.abort())
         page.route("http://study.test/**", lambda r: r.continue_())
-        page.add_init_script(SEED)
+        page.add_init_script(SEED + COUNT_CANVASES)
         page.add_init_script("window.S2D_RENDER_SCALE=1;window.requestAnimationFrame=()=>0;")   # the probe drives loop()
         page.on("pageerror", lambda e: console.append("pageerror: " + str(e)))
         page.on("console", lambda m: console.append(m.type + ": " + m.text) if m.type in ("error", "warning") else None)
@@ -89,10 +98,10 @@ def run_asset_loading(html_path):
         page.goto(PAGE_URL, timeout=90_000)
         page.wait_for_function("typeof window.__ev==='function'")
         page_s = time.time() - t
-        res = page.evaluate("c=>window.__ev(c)", (HERE / "asset_loading.js").read_text(encoding="utf-8"))
+        res = page.evaluate("c=>window.__ev(c)", (HERE / probe).read_text(encoding="utf-8"))
         br.close()
     res["page_load_s"] = round(page_s, 2)
-    res["console"] = [c for c in console if "Failed to load resource" not in c]
+    res["console"] = [c for c in console if "Failed to load resource" not in c and "willReadFrequently" not in c]
     expected = [c for c in res["console"] if "__asset_loading_probe_missing" in c]
     res["unexpected_console"] = [c for c in res["console"] if c not in expected]
     return res
@@ -170,6 +179,15 @@ def main():
         for e in al["unexpected_console"][:10]:
             print("   console:", e)
         failed |= bool(bad) or bool(al["unexpected_console"])
+    if cmd == "run":
+        st = run_asset_loading(ROOT / "engine" / "prototype" / "index.html", "asset_streaming.js")
+        bad = [c for c in st["checks"] if not c["ok"]]
+        print(f"Asset streaming (budgets, failures, leaks): {len(st['checks']) - len(bad)}/{len(st['checks'])} pass")
+        for c in st["checks"]:
+            print(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['name']}" + ("" if c["ok"] else f"  -> {json.dumps(c.get('got'))[:900]}"))
+        for e in st["unexpected_console"][:10]:
+            print("   console:", e)
+        failed |= bool(bad) or bool(st["unexpected_console"])
     l3 = new["probes"].get("level3.js")
     if l3 is not None:
         if "_error" in l3:

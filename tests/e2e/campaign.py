@@ -48,6 +48,8 @@ def main():
             except Exception as e:  # report and go on with the next scenario
                 c.ok("the scenario runs to its end", False, str(e)[:1500])
             c.ok("no page or console errors", not g.errors, g.errors[:5])
+            late = g.ev("[...AM.late]") if not g.page.is_closed() else []
+            c.ok("no artwork is drawn before its room or cinematic asked for it", not late, late[:8])
             c.ok("every requested artwork file exists", not srv.misses, srv.misses[:5])
             g.close()
             n = sum(not r["ok"] for r in c.rows)

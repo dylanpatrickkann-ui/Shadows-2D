@@ -168,7 +168,7 @@
   // ---- 16. artwork resolution preserved: the costume uses the runtime atlas frames themselves (no resampling)
   HERO = 'alex'; begin('party'); clearDlg();
   const sh = cfxSheet('alex_hoodie');
-  ok('16. costume frames are the approved atlas canvases at full density', sh && sh.SS === SPR.alex && sh.SS.idle0[0].width === (META.alex.acell || META.alex.cell) && sh.SS.idle0[0].res === META.alex.res,
+  ok('16. costume frames are the approved atlas canvases at full density', sh && sh.SS === SPR.alex && frameW(sh.SS.idle0[0]) === (META.alex.acell || META.alex.cell) && sh.SS.idle0[0].res === META.alex.res,
      sh && [sh.SS.idle0[0].width, META.alex.acell, sh.SS.idle0[0].res]);
 
   // ---- no placeholder flash: an appearance whose art is not decoded keeps the previous sheet

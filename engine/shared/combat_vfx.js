@@ -56,7 +56,7 @@ const CVFX=(()=>{
   return{addSet,spawn,update,drawLayer,clear,count,blit,rnd,ready,frameOf,
     stats:()=>({live:live.length,pooled:pool.length,spawned,culled,peak}),_live:live}})();
 // packed, trimmed frames (shadows2d.packed_frames/1): each frame cut to its own canvas (.res = density) and mirrored on demand
-function loadPacked(J,src,scope){const out={};if(!J||!J.frames)return out;
-  AM.slice(src,scope,(im,e)=>{for(const n in J.frames){const f=J.frames[n],r=f.res||1,w=Math.round(f.w*r),h=Math.round(f.h*r);
-      const c=document.createElement('canvas');c.width=w;c.height=h;c.res=r;c.getContext('2d').drawImage(im,f.x,f.y,w,h,0,0,w,h);if(e)e.dec+=w*h*4;out[n]=mirrorPair(c,e)}},
-    ()=>{for(const n in out)delete out[n]});return out}
+function loadPacked(J,src,scope){const out={},mine={};if(!J||!J.frames)return out;let est=0;for(const n in J.frames){const f=J.frames[n],r=f.res||1;est+=Math.round(f.w*r)*Math.round(f.h*r)*4}
+  AM.slice(src,scope,function*(im,e){const got={};for(const n in J.frames){const f=J.frames[n],r=f.res||1,w=Math.round(f.w*r),h=Math.round(f.h*r);
+      const c=document.createElement('canvas');c.width=w;c.height=h;c.res=r;c.getContext('2d').drawImage(im,f.x,f.y,w,h,0,0,w,h);if(e)e.dec+=w*h*4;got[n]=mirrorPair(c,e);yield}for(const n in got)out[n]=mine[n]=got[n]},
+    frameClear(out,mine),est);return out}

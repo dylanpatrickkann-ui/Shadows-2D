@@ -5,7 +5,7 @@
   const meta=META[key],sheet=NSH[key];
   ok(key+' keeps its logical size at 4x density',meta.res===4&&meta.cell===112&&meta.ax===56&&meta.ay===108);
   ok(key+' loads every approved pose in both directions',meta.names.length===count&&meta.names.every(name=>
-   sheet[name]?.length===2&&sheet[name].every(frame=>frame.res===4&&frame.width===448&&frame.height===448)));
+   sheet[name]?.length===2&&sheet[name].every(frame=>frame.res===4&&frameW(frame)===448&&frameFull(frame).height===448)));
   ok(key+' resolves all animation frames',Object.values(meta.anims).every(seq=>seq.length&&seq.every(name=>sheet[name])));
  }
  for(const lv of ['breakfast']){

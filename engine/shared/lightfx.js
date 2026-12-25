@@ -13,7 +13,8 @@
 // After the world pass (both models): zones (desaturate / darken / tint / suppress), emissive glow (selective bloom),
 // atmosphere (dust that brightens inside light, embers, light shafts, a gradient). Haze and contact shadows are drawn
 // with the background. Everything is cosmetic: no collision, flags, saves or simulation change.
-const LFX={spent:0,budget:4,last:new Map(),q:'high',stats:{lights:0,culled:0,tinted:0,built:0,zones:0,parts:0,ms:0},ov:{},tw:[],ver:0,mapKey:null,tint:null,
+const LFX={fresh:0,   // the first frames of a room build all their tints (up to 60 ms): nobody shows unlit for a moment
+  spent:0,budget:4,last:new Map(),q:'high',stats:{lights:0,culled:0,tinted:0,built:0,zones:0,parts:0,ms:0},ov:{},tw:[],ver:0,mapKey:null,tint:null,
   cache:new Map(),cacheBytes:0,ids:new WeakMap(),nid:1,parts:null,dlgTree:null,dlgOn:null,glow:{},soft:{},beam:null};
 LFX.q=(()=>{const ok=v=>v==='off'||v==='low'||v==='high';let v=null;
   try{v=new URLSearchParams(location.search).get('lighting')}catch(e){}
@@ -101,7 +102,7 @@ function lfxApply(v,scope='room'){const C=room&&room.lightCfg;if(!C||!v){if(v)lf
 function lfxReset(scope,dur=0,ease='smooth'){for(const path of Object.keys(LFX.ov)){const o=LFX.ov[path];if(scope&&o.scope!==scope)continue;
     const base=lfxBase(path);if(!(dur>0)||base==null){delete LFX.ov[path];LFX.tw=LFX.tw.filter(w=>w.path!==path);continue}
     LFX.tw=LFX.tw.filter(w=>w.path!==path);LFX.tw.push({path,from:o.v,to:base,d:dur,t:0,ease,scope:o.scope,del:true})}LFX.ver++}
-function lfxRoomEnter(){LFX.ov={};LFX.tw=[];LFX.ver++;LFX.mapKey=null;LFX.parts=null;LFX.dlgOn=null}
+function lfxRoomEnter(){LFX.fresh=2;LFX.ov={};LFX.tw=[];LFX.ver++;LFX.mapKey=null;LFX.parts=null;LFX.dlgOn=null}
 function lfxDiag(code,o){try{console.warn('[lighting] '+code+' '+JSON.stringify(o||{}))}catch(e){}}
 function lfxUpdate(dt){const C=room&&room.lightCfg;if(!C)return;
   if(C.during){const tr=dlg.length?LFX.dlgTree:null,want=tr?(C.during[tr]||C.during[String(tr).replace(/^dlg_/,'')]||C.during['*']||null):null,key=want?tr:null;   // tree ids are 'dlg_<dialogue id>' at run time
@@ -232,7 +233,7 @@ function lfxTinted(im,a,T){const ir=im.res||1;let sx,sy_,sw,sh,dx,dy,dw,dh;
     if(T.scr){g.globalCompositeOperation='screen';g.fillStyle=lfxRgb(T.scr);g.fillRect(0,0,c.width,c.height)}
     g.globalCompositeOperation='destination-in';g.drawImage(im,sx,sy_,sw,sh,0,0,sw,sh);
     c.res=im.res;LFX.cache.set(key,c);LFX.cacheBytes+=c.width*c.height*4;LFX.stats.built++;LFX.spent+=performance.now()-t0;
-    const max=(LQ()>1?48:24)*1048576;for(const[k2,c2]of LFX.cache){if(LFX.cacheBytes<=max)break;LFX.cache.delete(k2);LFX.cacheBytes-=c2.width*c2.height*4}}
+    const max=(LQ()>1?APOL.tint_mb:APOL.tint_mb/2)*1048576;for(const[k2,c2]of LFX.cache){if(LFX.cacheBytes<=max)break;LFX.cache.delete(k2);LFX.cacheBytes-=c2.width*c2.height*4}}
   LFX.last.set(src,key);LFX.stats.tinted++;return LFX.di(c,0,0,sw,sh,dx,dy,dw,dh)}
 // install the hook once: every image drawn while LFX.tint is set (one entity's turn in the depth-sorted pass) is tinted
 LFX.di=ctx.drawImage;LFX.raw=(...a)=>LFX.di(...a);
@@ -323,4 +324,4 @@ function lfxNorm(C){if(!C||C._lfx)return C;C._lfx=1;C.sources=C.sources||[];C.am
   for(const L of C.sources){L.aff=L.aff||lfxAff(null);if(L.base==null)L.base=1;L.shape=L.shape||'radial';if(L.aspect==null)L.aspect=1;if(L.h==null)L.h=0;if(L.i==null)L.i=1;L.fall=L.fall||'smooth';L.col=L.col||[1,1,1]}
   C.zones=C.zones||[];C.emissive=C.emissive||[];C.atmo=C.atmo||{haze:null,dust:null,embers:[],shafts:[],bloom:1,gradient:null};C.presets=C.presets||{};C.during=C.during||null;
   C.anim=C.sources.some(L=>L.flicker||L.pulse||L.attach);return C}
-function lfxFrame(){const s=LFX.stats;s.tinted=0;s.built=0;s.ms=0;s.zones=0;s.parts=0;s.deferred=0;LFX.spent=0;if(LFX.last.size>4096)LFX.last.clear();if(room&&room.lightCfg)lfxNorm(room.lightCfg)}
+function lfxFrame(){const s=LFX.stats;s.tinted=0;s.built=0;s.ms=0;s.zones=0;s.parts=0;s.deferred=0;LFX.spent=LFX.fresh-->0?-60:0;if(LFX.last.size>4096)LFX.last.clear();if(room&&room.lightCfg)lfxNorm(room.lightCfg)}

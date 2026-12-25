@@ -11,11 +11,11 @@ const ACOMBAT=(()=>{
     graspRef:null,mawRef:null,frame:null,castEnd:null};
   const A=()=>ACP.abilities||{},ST=()=>ACP.states||{};
   // The atlases are registered at boot without being fetched (scope 'level': tools and the harness load them with
-  // AM.pinAll); the first time Alex is the hero they are promoted to 'cached' (a main character's art, never released).
+  // AM.pinAll). A room prefetches them while Alex is the hero (AM.plan) and drawing him asks for them; they leave with him.
   const SRC_B='@asset:art/atlases/prototype/alex_combat_atlas.webp',SRC_F='@asset:art/atlases/prototype/alex_combat_fx_atlas.webp';
   if(ACX.frames){F=loadPacked(ACX,SRC_B,'level');FX=loadPacked(ACFX,SRC_F,'level');CVFX.addSet('fx',ACFX,FX)}
-  let wanted=false;
-  function ensure(){if(wanted||!F)return;wanted=true;for(const s of [SRC_B,SRC_F]){const e=AM.entry(s,'cached');if(e.state!=='ready')AM.request(e)}}
+  const ents=F?[SRC_B,SRC_F].map(s=>AM.entry(s,'cached')):[];
+  function ensure(){const now=performance.now();for(const e of ents){e.last=now;if(e.state==='idle')AM.request(e)}}
   const ready=()=>!!(F&&F.combat_idle0&&F.combat_idle0[0]);
   const outfitOk=sheet=>(ACP.outfits||['alex']).includes(sheet);
   const pick=(list,u)=>list[Math.max(0,Math.min(list.length-1,Math.floor(u*list.length)))];
@@ -167,4 +167,5 @@ const ACOMBAT=(()=>{
     ctx.drawImage(f[face>0?0:1],face>0?m.ox:-(m.ox+m.w),m.oy);ctx.restore();if(p.hideBelow)ctx.restore();ctx.globalAlpha=1;return true}
   const active=()=>HERO==='alex'&&ready()&&outfitOk(heroSpriteKey());
   function roomReset(){CVFX.clear();st.shots.clear();st.tail=null;st.entry=null;st.evade=null;st.devour=null;st.graspRef=null;st.tpRef=null;st.rec=null;st.atk=null;st.cast=null;st.castEnd=null;st.hurt=null}
-  return{ensure,ready,draw,update,drawShot,onHurt,onEvade,onHit,onKill,koBeat,roomReset,active,_st:st,pose}})();
+  const assets=()=>ents.map(e=>e.k);
+  return{ensure,assets,ready,draw,update,drawShot,onHurt,onEvade,onHit,onKill,koBeat,roomReset,active,_st:st,pose}})();

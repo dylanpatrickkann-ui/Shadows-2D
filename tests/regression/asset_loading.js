@@ -27,7 +27,7 @@
  const tParty=await settle();
  out.party={stall_ms:tParty,decoded_mb:mb(AM.decoded())};
  ok('prologue: guest casts loaded',['prologue_guests_living','prologue_guests_kitchen','prologue_guests_walkway'].every(k=>st(castKey(k))==='ready'&&frames(k)>0));
- ok('prologue: Haven casts released and their frames dropped',['haven_residents_a','haven_vendors'].every(k=>st(castKey(k))!=='ready'&&frames(k)===0),
+ ok('prologue: Haven casts released and their frames dropped',['haven_residents_a','haven_vendors'].every(k=>AM.want.has(castKey(k))||(st(castKey(k))!=='ready'&&frames(k)===0)),
    ['haven_residents_a','haven_vendors'].map(k=>[st(castKey(k)),frames(k)]));
  ok('prologue: painted living room loaded',ROOMS[rk].painting?.image.naturalWidth>0);
  for(let i=0;i<120;i++){ts+=1000/60;loop(ts);if(i%10===0)await sleep(0)}
