@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import atlas_trim  # noqa: E402
+import lean_checkout  # noqa: E402
 from proto_map import DATA_ONLY, MAP  # noqa: E402
 from extract_prototype import match_bracket  # noqa: E402
 
@@ -253,6 +254,7 @@ def main():
     if BASE_TOKEN not in code:
         raise SystemExit("asset base marker not found in index.code.html (AM block)")
     info = asset_info(code)
+    lean_checkout.refresh(info)
     m = re.search(r"const ASSET_INFO=\s*", code)
     code = code[:m.end()] + json.dumps(info, separators=(",", ":")) + code[match_bracket(code, m.end()):]
     trim, stale = atlas_trim.refresh()   # transparent padding of every character cell; rescans only changed atlases

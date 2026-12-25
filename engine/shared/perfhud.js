@@ -14,7 +14,7 @@ const PERFHUD=(()=>{
       est:{art,art_budget:AM.budget,art_peak:s.peakDecoded,baked,baked_budget:APOL.baked_mb*1e6,resample:HRS.bytes,resample_budget:HRS.max,tint:LFX.cacheBytes,tint_budget:APOL.tint_mb*1048576},
       hit:{art:rate(s.hits,s.fetched),resample:rate(HRS.hits,HRS.miss),tint:rate(LFX.stats.tinted-LFX.stats.built,LFX.stats.built)},
       stats:{...s},missing:AM.missing.size,late:AM.late.size,heap:performance.memory?performance.memory.usedJSHeapSize:null,level:levelIdOf(LEVEL),room:rk,policy:APOL.name}}
-  function text(){const q=sample(),E=q.est,row=(k,v,m,h)=>k.padEnd(9)+bar(v,m)+' '+MB(v).padStart(5)+' / '+MB(m)+' MB'+(h?'  hit '+h:'');
+  function text(){const q=sample(),E=q.est,row=(k,v,m,h)=>k.padEnd(11)+bar(v,m)+' '+MB(v).padStart(5)+' / '+MB(m)+' MB'+(h?'  hit '+h:'');
     return[`${q.fps.toFixed(0)} FPS   frame ${q.frame_ms.toFixed(1)} ms   p95 ${q.frame_p95_ms.toFixed(1)}   worst ${q.frame_worst_ms.toFixed(0)}`,
       `script ${q.js_ms.toFixed(1)} ms (p95 ${q.js_p95_ms.toFixed(1)})   step ${q.step_ms.toFixed(2)}   draw ${q.draw_ms.toFixed(2)}`,
       `${q.level} / ${q.room}   policy ${q.policy}   render ${RS}x`,'',

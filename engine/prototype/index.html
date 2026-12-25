@@ -224,17 +224,21 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
     const url=this.url(e.k),urgent=this.prio(e)<2;let over=false,stop=null;
     const end=(im,final)=>{if(over){im&&im.close&&im.close();return}over=true;clearTimeout(timer);if(im)this.arrived(e,im);else{if(stop)stop();if(e.kind==='img')this.detach(e.img);this.failed(e,url,final)}};
     const timer=setTimeout(()=>end(null),this.policy.timeout_s*1000);
+    e.abort=()=>{if(over)return;over=true;clearTimeout(timer);if(stop)stop();if(e.kind==='img')this.detach(e.img);this.active--;this.dropWait(e)};
     // Sprites and kits are only ever copied 1:1 out of their atlas, so they are decoded off the main thread into an ImageBitmap
     // the manager owns and closes. The browser's own cache of decoded <img> pixels is outside our control: dropping them meant a
     // whole atlas was decoded again, on the main thread, at its first draw. Anything drawn scaled (plates, skies, decals) keeps
     // using the <img>: Chrome filters an ImageBitmap with a softer scaler (tests/perf/pixel_ab.py: visible on every plate).
-    const kit=e.kind==='img'&&ENVIMG().includes(e.img),viaImg=src=>{const im=e.kind==='img'?e.img:new Image();im.decoding='async';stop=()=>{im.onload=im.onerror=null;im.removeAttribute('src')};
-      im.onload=()=>{if(src!==url)URL.revokeObjectURL(src);(im.decode&&src===url?im.decode():Promise.resolve()).catch(()=>{}).then(()=>end(im))};im.onerror=()=>end(null);im.src=src};
+    const kit=e.kind==='img'&&ENVIMG().includes(e.img),viaImg=hidden=>{const im=e.kind==='img'?e.img:new Image();im.decoding='async';stop=()=>{im.onload=im.onerror=null;im.removeAttribute('src')};
+      im.onload=()=>{(im.decode&&!hidden?im.decode():Promise.resolve()).catch(()=>{}).then(()=>end(im))};im.onerror=()=>end(null);im.src=url};
     if(!e.plain&&(kit||e.kind==='slice')&&window.createImageBitmap&&window.fetch&&/^https?:/.test(location.protocol)){const A=window.AbortController?new AbortController():null;stop=()=>A&&A.abort();
       fetch(url,{signal:A?A.signal:undefined,priority:urgent?'high':'low'}).then(r=>{if(!r.ok){end(null,r.status===404||r.status===410);return}
-        return r.blob().then(b=>createImageBitmap(b).then(m=>{if(over){m.close();return}if(!kit){end(m);return}this.detach(e.img);e.img.bmp=m;viaImg(URL.createObjectURL(b))}))}).catch(()=>{e.plain=true;end(null)})}   // no bitmap (old browser, cross-origin base, decoder refusal): the next try uses a plain <img>
-    else viaImg(url)},
-  arrived(e,im,shared){this.active--;e.w=im.naturalWidth||im.width;e.h=im.naturalHeight||im.height;if(!shared){this.stats.fetched++;this.stats.bytes+=e.bytes}
+        // arrayBuffer, not blob(): Chrome never gives back the bytes of a fetched blob (2 MB per 2 MB load, measured in Chrome 159, tests/perf/README.md)
+        return r.arrayBuffer().then(b=>createImageBitmap(new Blob([b]))).then(m=>{if(over){m.close();return}if(!kit){end(m);return}this.detach(e.img);e.img.bmp=m;viaImg(true)})}).catch(()=>{e.plain=true;end(null)})}   // no bitmap (old browser, cross-origin base, decoder refusal): the next try uses a plain <img>
+    else viaImg(false)},
+  // a speculative load nobody wants any more goes back to idle
+  dropWait(e){e.state='idle';e.abort=null;this.gen++;this.stats.cancelled++;const w=e.waits;e.waits=[];w.forEach(r=>r(e))},
+  arrived(e,im,shared){e.abort=null;this.active--;e.w=im.naturalWidth||im.width;e.h=im.naturalHeight||im.height;if(!shared){this.stats.fetched++;this.stats.bytes+=e.bytes}
     const ready=()=>{e.state='ready';e.soft=false;this.gen++;if(this.missing.delete(e.k))this.stats.recovered++;this.noteDecoded();const w=e.waits;e.waits=[];w.forEach(r=>r(e));
       // arrived after its level ended: nobody will ask for it again
       if(e.scope!=='shared'&&e.lv!==this.serial&&!this.kept(e.k))this.release(e)};
@@ -247,7 +251,7 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
   detach(im){if(im.bmp){im.bmp.close();im.bmp=null}im.removeAttribute('src')},
   // A failed or stalled load is tried again (policy retries, doubling pause) before it counts as missing.
   // final: the server says the file does not exist, so trying again is pointless.
-  failed(e,url,final){this.active--;
+  failed(e,url,final){this.active--;e.abort=null;
     if(!final&&e.tries<this.policy.retries){e.tries++;this.stats.retries++;setTimeout(()=>this.start(e),this.policy.retry_ms*2**(e.tries-1));this.pump();return}
     e.state='error';this.gen++;this.stats.errors++;this.report(e,url);const w=e.waits;e.waits=[];w.forEach(r=>r(e));this.pump()},
   release(e){if(this.pinned||e.scope==='shared'||e.state!=='ready')return false;
@@ -309,10 +313,10 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
   enterRoom(k){this.room=k;this.lateNeed.clear();
     if(this.title&&!this.pinned&&!this.titled){this.titled=true;return this.titleWarm()}   // the page behind the title screen draws nothing
     this.title=false;this.plan();const now=performance.now();
-    for(const q of[...this.need,...this.heroNeed]){const e=this.E.get(q);if(!e)continue;
+    for(const q of[...this.need,...this.heroNeed].sort((a,b)=>(this.E.get(b)?.bytes||0)-(this.E.get(a)?.bytes||0))){const e=this.E.get(q);if(!e)continue;   // the largest file decides how long the gate stays shut: it starts first
       if(e.state==='error'){e.soft=true;this.request(e,true)}   // tried again on the next visit, without holding the room up
       else this.request(e)}
-    this.evict();this.prefetch()},
+    this.evict();this.pump();this.prefetch()},
   // Recompute what matters now (room entered, cinematic started or ended, lead changed)
   plan(){const k=this.room,N=this.roomNeeds(k);this.need=new Set([...N.keys,...this.lateNeed]);
     for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
@@ -331,7 +335,7 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
     let ring=[...N.rooms];for(const id of chain){ring.push(...this.cineNeeds(id).rooms);for(const l of this.cineNeeds(id).levels)levels.add(l)}
     this.ahead=[];
     for(let d=1;d<=this.policy.prefetch_rooms&&ring.length;d++){const nx=[];for(const r of ring){if(seen.has(r))continue;seen.add(r);this.ahead.push(r);const M=this.roomNeeds(r);
-      for(const q of M.keys)put(q,d);nx.push(...M.rooms);for(const id of this.cineChain(M.cines)){const Q=this.cineNeeds(id);for(const q of Q.keys)put(q,d);nx.push(...Q.rooms)}}ring=nx}
+      for(const q of M.keys)put(q,d);nx.push(...M.rooms);for(const id of this.cineChain(M.cines)){const Q=this.cineNeeds(id);for(const q of Q.keys)put(q,d+.5);nx.push(...Q.rooms)}}ring=nx}
     // the next level's first room, once this level's last stretch is in reach
     if(this.policy.next_level){const i=(CAMPAIGN.levels||[]).indexOf(levelIdOf(LEVEL)),nx=i>=0&&LEVEL_BY_ID[CAMPAIGN.levels[i+1]],goal=LEVELS[LEVEL]?.goal;
       if(nx&&(seen.has(goal)||N.levels.size))levels.add(nx);for(const l of levels)if(l!==LEVEL)for(const q of this.startNeeds(l))put(q,this.policy.prefetch_rooms+1)}
@@ -344,14 +348,15 @@ const AM={E:new Map(),byImg:new Map(),outs:new Map(),queue:[],active:0,maxActive
   replan(){if(this.pinned||this.title||!this.room||!ROOMS[this.room])return;this.plan();for(const q of[...this.need,...this.heroNeed]){const e=this.E.get(q);if(e)this.request(e)}this.prefetch()},
   // Speculative loads, nearest first, only while everything loaded and on its way stays inside the budget
   prefetch(){if(this.pinned)return;const pend=()=>{let b=0;for(const e of this.E.values())if(e.state==='queued'||e.state==='loading')b+=this.cost(e);return b};
-    const list=[...this.soon,...[...this.want].sort((a,b)=>a[1]-b[1]).map(x=>x[0])].map(k=>this.E.get(k)).filter(e=>e&&e.state==='idle');if(!list.length)return;
+    const list=[...this.soon,...[...this.want].sort((a,b)=>a[1]-b[1]||(this.E.get(b[0])?.bytes||0)-(this.E.get(a[0])?.bytes||0)).map(x=>x[0])].map(k=>this.E.get(k)).filter(e=>e&&e.state==='idle');if(!list.length)return;
     let wish=0;for(const e of list)wish+=this.cost(e);const busy=pend();this.evict(busy+wish);let free=this.budget-this.decoded()-busy;
     for(const e of list){const c=this.cost(e);if(c>free){this.stats.skipped++;continue}free-=c;this.request(e,false,true)}},
   // Release: after a level change everything the new level does not name; beyond the budget (plus room for what is coming,
   // extra) first art no longer in reach, least recently used first, then, only when really over budget, the farthest prefetches.
   evict(extra=0){if(this.pinned)return;
     if(this.levelSwitch){this.levelSwitch=false;for(const e of this.E.values())if(e.scope!=='shared'&&!this.kept(e.k)&&e.lv!==this.serial)this.release(e)}
-    this.queue=this.queue.filter(e=>{if(!e.pre||this.kept(e.k)||e.scope==='shared')return true;e.state='idle';this.gen++;this.stats.cancelled++;const w=e.waits;e.waits=[];w.forEach(r=>r(e));return false});
+    this.queue=this.queue.filter(e=>{if(!e.pre||this.kept(e.k)||e.scope==='shared')return true;this.dropWait(e);return false});
+    for(const e of this.E.values())if(e.state==='loading'&&e.abort&&e.pre&&e.scope!=='shared'&&!this.kept(e.k))e.abort();
     let d=this.decoded();if(d+extra<=this.budget)return;const now=performance.now(),A=[...this.E.values()].filter(e=>e.scope!=='shared'&&e.state==='ready');
     const drop=e=>{const n=e.dec;if(this.release(e)){d-=n;this.stats.evicted++}};
     for(const e of A.filter(e=>!this.kept(e.k)&&!(e.scope==='cached'&&now-e.last<5000)).sort((a,b)=>a.last-b.last)){if(d+extra<=this.budget)return;drop(e)}
@@ -7481,7 +7486,7 @@ const PERFHUD=(()=>{
       est:{art,art_budget:AM.budget,art_peak:s.peakDecoded,baked,baked_budget:APOL.baked_mb*1e6,resample:HRS.bytes,resample_budget:HRS.max,tint:LFX.cacheBytes,tint_budget:APOL.tint_mb*1048576},
       hit:{art:rate(s.hits,s.fetched),resample:rate(HRS.hits,HRS.miss),tint:rate(LFX.stats.tinted-LFX.stats.built,LFX.stats.built)},
       stats:{...s},missing:AM.missing.size,late:AM.late.size,heap:performance.memory?performance.memory.usedJSHeapSize:null,level:levelIdOf(LEVEL),room:rk,policy:APOL.name}}
-  function text(){const q=sample(),E=q.est,row=(k,v,m,h)=>k.padEnd(9)+bar(v,m)+' '+MB(v).padStart(5)+' / '+MB(m)+' MB'+(h?'  hit '+h:'');
+  function text(){const q=sample(),E=q.est,row=(k,v,m,h)=>k.padEnd(11)+bar(v,m)+' '+MB(v).padStart(5)+' / '+MB(m)+' MB'+(h?'  hit '+h:'');
     return[`${q.fps.toFixed(0)} FPS   frame ${q.frame_ms.toFixed(1)} ms   p95 ${q.frame_p95_ms.toFixed(1)}   worst ${q.frame_worst_ms.toFixed(0)}`,
       `script ${q.js_ms.toFixed(1)} ms (p95 ${q.js_p95_ms.toFixed(1)})   step ${q.step_ms.toFixed(2)}   draw ${q.draw_ms.toFixed(2)}`,
       `${q.level} / ${q.room}   policy ${q.policy}   render ${RS}x`,'',
