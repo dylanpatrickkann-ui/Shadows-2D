@@ -1,8 +1,42 @@
-# Fang's Point: level blocking, HD cinematic art and the Blue Rose (2026-12-20)
+# Fang's Point: level blocking, HD cinematic art and the Blue Rose (2026-12-20, continued 2026-12-24)
 
 **Draft, not shipping.** Units 1.16 to 1.21 of `design/gdd/briefs/fangs_point.md`, level `test_fangs_point`. Play: test menu → "Fang's Point blocking: …" (whole
 level, or start at the Guardian, the descent, the wrench or the window).
 Preview: `level_blocking.webp`; HD art review: `hd_2026_12_20_review.webp`.
+
+## Continuation: the split, the floor cut and the descent (2026-12-24)
+Eleven boards approved by the author, filed byte-identical in `art/source/fangs_point_continuation_2026_12_24/` (hashes 11/11; the package's own texts in
+`handoff_continuation/`; its three reference images are already in the repository and were not imported). Cut by `art/requests/fangs_point_continuation_2026_12_24.board_atlas.json`. In-engine frames: `continuation_2026_12_24_review.webp`.
+
+| Registered | From | Used by |
+|---|---|---|
+| `fp_split_cast` (37 frames, density 6): `xeras_fps`, `evan_fps`, `alex_fps`, `sophetia_fps` | both Xeras walks, his command board, single poses of the shove, Sophetia's floor cast | `cine_fp_split`; `sophetia_fps__ring_aim` in `cine_fp_doorknob` |
+| `fp_split_pairs` (14 frames, density 6): `fp_shove_pair`, `fp_retreat_pair`, `fp_descent_pair` | the joined poses | `cine_fp_split`, `cine_fp_fall` |
+| `fp_shadow_tide` kit (slot 68, 6 states) | the tide board | prop `fp_tide` |
+| four overhead floor plates, uncut | the floor board | room `fp_floor_overhead` |
+| `xeras_sweep_cast` (12 frames) | both sweep boards | **nothing yet**, no level loads it |
+
+**Ring aim.** `sophetia_ring_aim` needed no new art: frame 4 of the approved `sophetia_light_bolt_hd.png` (2026-12-20) is that pose.
+
+**Order.** `cine_fp_split` (checkpoint) cuts to `cine_fp_floor_cut` (from above) and to `cine_fp_fall` (service corridor), then Sophetia is in control. Skipping any of the
+three ends on the same spot. Lines are the manuscript's (pp. 31-32), in `dialogue/fp_split_talk` and `fp_fall_talk`: he is "Scarred man" until Sophetia names him, and
+Alex's "I'll find you, man!" is the first mind-voice (`"voice": "mind"`). No precognition flash.
+
+**Marks (room x).** Xeras 264, Sophetia 342, Evan 378 then 303, Alex 398 then 452, collapse 420 (was 402, narrower so both sides stay visible), door 478. The floor is cut at 353,
+which is over the landing at 92 in the corridor (was 138 under the collapse). Xeras faces right throughout: he is never mirrored, because of the eyepatch and medals.
+
+**Edit in the Director.** Sync points: `tide_on` (the tide, the crack and the shove), `contact` (the shove), `release` (Alex flies, the panel falls), `cut_floor` (the end of the ring's
+sweep). In the fall: `p_drop`, `p_air`, `dust_out`. `a_hide`, `a_cue` and `a_show` must keep the times of `shove_reach`, `contact` and `release`: they swap Alex for the joined frame.
+
+**Left out, and why.** Sophetia's lance caught by a coil of shadow and the limbs behind Xeras (only unapproved staged kits exist); Xeras on the lower dock; the hall soldiers. Not used:
+his left walk, the sweeps, `command_extend`, `ring_recover`. Stand-ins left: Evan's grab and recoil at the knob.
+
+**Matte and scale.** The retreat board carries a faint haze over its whole background; it is cut with a steeper ramp (215-248), the others with the usual one. Heights are measured per board to the canonical ones
+(Xeras 80, Evan 68, Alex 66, Sophetia 65). All cast frames are density 6 against a closest zoom of 2.9.
+
+**Engine.** Cinematic step `beam` (a ray of light from a hand to a point, optional sweep and depth); `"voice": "mind"` on dialogue lines; Sophetia as the lead now stands on her shadow (she floated 32 px above it), and her walk can no longer hang the page.
+
+**Memory, decoded.** `fp_split_cast` 51.2 MB, `fp_split_pairs` 24.4 MB, `fp_shadow_tide` 6.4 MB: 82 MB more, in this level only (5.9 MB of webp). The sweep atlas (16.5 MB) is never loaded. Nothing is added at boot.
 
 ## HD art handoff (2026-12-20, approved)
 47 sheets approved by the author, filed byte-identical in `art/source/fangs_point_hd_2026_12_20/` (package `approved`; the author's brief, approvals,
@@ -89,7 +123,7 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 | Room | Left edge | Lines up with |
 |---|---|---|
 | `fp_skyport` | -1157 | its right edge is the checkpoint's left edge |
-| `fp_checkpoint` | -588 | the collapse (room x 402) is over Sophetia's landing (room x 138) |
+| `fp_checkpoint` | -588 | the floor cut (room x 353) is over Sophetia's landing (room x 92) |
 | `fp_observation` | -18 | its window centre (261) is over the dock's painted window (243) |
 | `fp_service_corridor` | -327 | its door (385) is the dock's entrance (58) |
 | `fp_lower_dock` | 0 | entrance 28-88, bench 174, grip 324-368, berth 460 onward |
@@ -98,7 +132,7 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 | Unit | Lead | Playable now | Left out |
 |---|---|---|---|
 | 1.16 | Evan | concourse walk; the registered Guardian in the checkpoint, unchanged | weak point and TK cargo, shutter drop, companions |
-| 1.17 | Evan | `cine_fp_split`: ceiling, dust, rubble | Xeras, shadow tide, ring beam, the cut floor, all dialogue |
+| 1.17 | Evan | `cine_fp_split`, `cine_fp_floor_cut`, `cine_fp_fall`: Xeras, the tide, the shove, the retreat, the cut, the fall, with dialogue | the lance and the shadow coil |
 | 1.18 | Sophetia | walk to the door; `cine_fp_doorknob` | Evan following, hazard bands, the one required ward |
 | 1.19 | Emera | `cine_fp_wrench_throw`, then `cine_fp_hostage`: restraint, surrender, boarding | Xeras arriving, all dialogue |
 | 1.20 | Alex | run to the window; `cine_fp_window` (framing) | Rose, Sadem, the soldiers, the strike, the restraint |
@@ -106,7 +140,7 @@ World x in room px; the lower dock is 0. `FP_WORLD` in the engine, checked by th
 
 ## Where to edit
 Studio (`python tools/room_editor/server.py`) → Director → `cine_fp_wrench_throw`
-(`content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json`); level `test_fangs_point`, room `fp_lower_dock`, trigger `fp_wrench`. The other four: `cine_fp_split`, `cine_fp_doorknob` (sync `cut`), `cine_fp_window`, `cine_fp_airship`.
+(`content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json`); level `test_fangs_point`, room `fp_lower_dock`, trigger `fp_wrench`. The others: `cine_fp_split`, `cine_fp_floor_cut`, `cine_fp_fall`, `cine_fp_doorknob` (sync `cut`), `cine_fp_window`, `cine_fp_airship`.
 
 | | |
 |---|---|
@@ -174,9 +208,9 @@ The corridor, observation corridor and hangar share doors, lamps and dawn light,
 | Beat | Needed |
 |---|---|
 | Sabotage and fall | art is in (release, drive cast, plunge, railing, climb, repair, recovery). Needs an open-sky set and a shared transform for the ship and everyone on it. |
-| Xeras | his arrival on the dock (an existing Xeras sheet may cover it; not checked against this scene) |
-| Split | Xeras casting and the shadow tide; the ring beam; the party reacting; a top view of the cut floor |
-| Doorknob | `evan_knob_grab`, `evan_knob_recoil`, `sophetia_ring_aim` |
+| Xeras | his arrival on the dock: his walk covers walking in; a hatch-burst pose does not exist |
+| Split | the light lance caught by shadow, the limbs behind Xeras (author to approve staged kits first) |
+| Doorknob | `evan_knob_grab`, `evan_knob_recoil` |
 | Window | Alex at the glass, the strike, pulling the shadows back, collapse; Rose hit; Sadem and the soldiers |
 | Plates | a foreground crane layer for the hangar (the gunship passes in front of the painted crane) |
 | Gunship | canon is about 100 ft; at the berth it is drawn smaller than the Blue Rose because the hangar view cannot hold it |
@@ -219,6 +253,6 @@ Gangplank: `blue_rose_gangplank_hd` 2.6 MB decoded (0.23 MB webp), this level on
 All staged kits together would be 117 MB. Densities: pairs 6 and 5, the ship 3.4 (hull, its native) to 8; the benchmark is 4.
 
 ## Checks
-Probe `tests/regression/fangs_point.js` (80 checks): the wrench beat and its grip spacing, the hostage beat, the whole level played and skipped, the ship's shared origin,
+Probe `tests/regression/fangs_point.js` (95 checks): the continuation (poses, order of rooms and lines, one Alex at a time, Xeras never mirrored, skip at eight points, abort), the wrench beat and its grip spacing, the hostage beat, the whole level played and skipped, the ship's shared origin,
 six drives with six states, deck layering, the gangplank (three layers on one origin, not on the ship, hinge in the gate, plate at the dock edge, depth order,
 withdrawal flag, feet on the surface, the grip on the slope, skip at six times and abort mid-crossing), the ship clear of the dock edge, the spatial frame, the blocking kit confined to this level. Lighting, positions and timing are DRAFT.

@@ -337,6 +337,7 @@ Full format and authoring example: `design/rules/cinematics.md`.
   anywhere effects run (an `"attach": true` cinematic stages the conversation that started it).
 - Dialogue lines may carry `"expression": "<portrait expression>"` (line object, node, or speaker entry). Speakers may
   set `"portrait": false`. Portraits resolve through the speaker's `character`.
+- A speaker entry may carry `"voice": "mind"`: the line is shown in lilac italics (telepathy).
 
 ## Alex illustrated outfits (2026-12-03; all optional, absent = old behaviour)
 - Level `player.appearance`: ordered rules `{"character", "if", "outfit" | "carry", "notes"}`. The first matching rule per field

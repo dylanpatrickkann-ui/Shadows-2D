@@ -1,0 +1,44 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_xeras_walk_left",
+  "kind": "character_sheet",
+  "subject": "Xeras \u2014 walk left",
+  "status": "approved",
+  "image_file": "../approved/fp_xeras_walk_left.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 384,
+    "cell_h": 512
+  },
+  "notes": "Dedicated left-facing walk with visible eyepatch. Use this instead of a mirror of the right walk; fit both to one measured height and motion cadence. Review actual gait order. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_xeras_walk_left_row_1",
+      "frames": 4,
+      "frame_names": [
+        "left_stride_a",
+        "left_transfer_a",
+        "left_pass_a",
+        "left_stride_b"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_xeras_walk_left_row_2",
+      "frames": 4,
+      "frame_names": [
+        "left_stride_c",
+        "left_transfer_b",
+        "left_pass_b",
+        "left_stride_d"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ],
+  "character": "xeras"
+}

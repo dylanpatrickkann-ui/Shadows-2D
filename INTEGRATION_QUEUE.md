@@ -9,21 +9,29 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Fang's Point continuation: split, floor cut, descent (2026-12-24)
+
+- Status: in_progress (11 boards processed; Xeras, the shadow tide, the shove, the retreat, the floor cut, the fall and the ring aim play in the draft test level; author review pending).
+- Source: `Fangs_Point_Approved_Continuation_Art.zip`, filed in `art/source/fangs_point_continuation_2026_12_24/`.
+- Record: `design/levels/fangs_point/INTEGRATION.md` (first section).
+- Art still missing: Evan's two doorknob poses, FP-04, FP-05, an HD single Rose (`CURRENT_ART_OBJECTIVES.md`).
+- Done when: the author has played it from the Guardian and decided on the staged shadow and light kits.
+
 ### Maintenance room (2026-12-24)
 
-- Status: in_progress (integrated on branch `feature/maintenance-room-art`, which builds on `feature/emera-lift-restaurant`; author review and merge pending).
+- Status: in_progress (integrated and merged to `main`, PR #39; author review pending).
 - Source: `Maintenance_Room_Approved_Art_Handoff.zip`, filed in `art/source/maintenance_room_2026_12_24/`; `Maintenance_Room_Supplement_Approved_Art.zip` (MR-05 to MR-08), filed in `art/source/maintenance_room_supplement_2026_12_24/`.
 - Record: `design/levels/maintenance_room/INTEGRATION.md`.
 - Checks: regression passes; room probe 32/32, hospital escape 55/55.
 - Art still missing: Rose's portrait in the lab coat (MR-10).
-- Done when: the author has played the room, and the branch is merged.
+- Done when: the author has played the room.
 
 ### Emera's lift and Uncle Pai's (2026-12-24)
 
-- Status: in_progress (integrated on branch `feature/emera-lift-restaurant`; author review and merge pending).
+- Status: in_progress (integrated and merged to `main`, PR #38; author review pending).
 - Source: `Emera_Lift_and_Uncle_Pai_Approved_Art_Handoff.zip`, filed in `art/source/emera_lift_restaurant_hd_2026_12_24/`.
 - Record: `design/levels/emera_lift_restaurant/INTEGRATION.md`.
-- Done when: the author has played bay → lift → restaurant → bar, confirmed the provisional details listed in the record, and the branch is merged.
+- Done when: the author has played bay → lift → restaurant → bar, and confirmed the provisional details listed in the record.
 
 ### Fang's Point level blocking, wrench beat and airship drop (2026-12-20)
 

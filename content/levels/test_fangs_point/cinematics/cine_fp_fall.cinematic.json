@@ -1,0 +1,424 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_fall",
+ "title": "Fang's Point: the machinery room",
+ "room": "fp_service_corridor",
+ "dialogue": "fp_fall_talk",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "Unit 1.17 into 1.18, manuscript p. 32. The six joined drawings play on Sophetia (the lead) with Evan hidden, on one mark: x 92, under the floor cut. Then Evan stumbles ahead to the door by himself, because the engine has no follower: she should be pulling him (stand-in staging).",
+ "actors": {
+  "sophetia": {
+   "ref": "hero"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_descent"
+  }
+ },
+ "poses": {
+  "off": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__unbalanced"
+   ],
+   "shadow": false
+  },
+  "air": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__falling"
+   ],
+   "shadow": false
+  },
+  "land": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__landed"
+   ],
+   "shadow": true
+  },
+  "offer": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__offer_hand"
+   ],
+   "shadow": true
+  },
+  "haul": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__haul_up"
+   ],
+   "shadow": true
+  },
+  "up": {
+   "atlas": "fp_descent_pair",
+   "frames": [
+    "fp_descent_pair__on_feet"
+   ],
+   "shadow": true
+  }
+ },
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam_fall",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 118,
+        "y": 216,
+        "h": 46,
+        "zoom": 2.6,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "shake_land",
+      "at": 0.62,
+      "dur": 0.35,
+      "step": {
+       "shake": {
+        "amp": 4,
+        "t": 0.35
+       }
+      }
+     },
+     {
+      "id": "cam_up",
+      "at": 1.5,
+      "dur": 0.9,
+      "step": {
+       "shot": {
+        "x": 112,
+        "y": 216,
+        "h": 28,
+        "zoom": 3.0,
+        "frame_y": 0.5,
+        "move": 0.9
+       }
+      }
+     },
+     {
+      "id": "cam_go",
+      "at": {
+       "after": "say",
+       "offset": 0.1
+      },
+      "dur": 0.9,
+      "step": {
+       "shot": {
+        "x": 150,
+        "y": 216,
+        "h": 34,
+        "zoom": 2.4,
+        "frame_y": 0.47,
+        "move": 0.9
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "pair",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "hide_e",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "evan"
+       }
+      }
+     },
+     {
+      "id": "p0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 92,
+        "y": 217,
+        "h": 96,
+        "face": "right",
+        "pose": "off"
+       }
+      }
+     },
+     {
+      "id": "p_drop",
+      "at": 0.02,
+      "dur": 0.14,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 92,
+        "y": 217,
+        "t": 0.14,
+        "h": 84,
+        "ease": "linear",
+        "pose": "off"
+       }
+      }
+     },
+     {
+      "id": "p_air",
+      "at": 0.16,
+      "dur": 0.44,
+      "step": {
+       "move": {
+        "actor": "sophetia",
+        "x": 92,
+        "y": 217,
+        "t": 0.44,
+        "h": 0,
+        "ease": "fall",
+        "pose": "air"
+       }
+      }
+     },
+     {
+      "id": "p_land",
+      "at": 0.62,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "land"
+       }
+      }
+     },
+     {
+      "id": "p_offer",
+      "at": 1.7,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "offer"
+       }
+      }
+     },
+     {
+      "id": "p_haul",
+      "at": 2.35,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "haul"
+       }
+      }
+     },
+     {
+      "id": "p_up",
+      "at": 2.8,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "up"
+       }
+      }
+     },
+     {
+      "id": "s_free",
+      "at": {
+       "after": "say",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 101,
+        "y": 217,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "s_pose",
+      "at": {
+       "after": "say",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "e_at",
+      "at": {
+       "after": "say",
+       "offset": 0.13
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 81,
+        "y": 217,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "e_show",
+      "at": {
+       "after": "say",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "evan"
+       }
+      }
+     },
+     {
+      "id": "e_go",
+      "at": {
+       "after": "say",
+       "offset": 0.3
+      },
+      "dur": 2.3,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 309,
+        "y": 211,
+        "t": 2.3,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan_walk",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "e_walk_on",
+      "at": {
+       "after": "say",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "fp_evan_descent",
+          "anim": "walk"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "e_walk_off",
+      "at": {
+       "after": "e_go",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "fp_evan_descent",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "dust_in",
+      "at": 0.62,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "landing_dust",
+        "visible": true,
+        "anim": "rise"
+       }
+      }
+     },
+     {
+      "id": "dust_out",
+      "at": 1.18,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "landing_dust",
+        "visible": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say",
+      "at": 3.3,
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "wizard"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "release": {
+  "x": 101,
+  "y": 217,
+  "face": "right"
+ },
+ "end": [
+  {
+   "set_flag": "test_fp_landed"
+  },
+  {
+   "checkpoint": true
+  }
+ ]
+}

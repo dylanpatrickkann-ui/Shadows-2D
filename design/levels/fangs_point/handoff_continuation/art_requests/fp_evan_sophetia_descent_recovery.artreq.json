@@ -1,0 +1,42 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_evan_sophetia_descent_recovery",
+  "kind": "character_sheet",
+  "subject": "Evan and Sophetia \u2014 descent and recovery",
+  "status": "approved",
+  "image_file": "../approved/fp_evan_sophetia_descent_recovery.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Paired sequence: fall, land, reach, pull upright. Do not normalize airborne or crouched frame height like an idle; preserve relative scale and adjust animation root/vertical trajectory, use contact anchors for grip. Last two poses hold hands/wrists and can transition to registered escort assets. No effects baked in; alpha exists. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png",
+    "../reference_only/sophetia_approved_master.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_evan_sophetia_descent_recovery_row_1",
+      "frames": 3,
+      "frame_names": [
+        "floor_gives_way",
+        "fall_midair",
+        "land_crouch"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_evan_sophetia_descent_recovery_row_2",
+      "frames": 3,
+      "frame_names": [
+        "sophetia_offers_hand",
+        "haul_to_feet",
+        "escort_ready"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ]
+}

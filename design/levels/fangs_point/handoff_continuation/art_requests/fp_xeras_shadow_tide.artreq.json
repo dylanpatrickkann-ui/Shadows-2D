@@ -1,0 +1,49 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_xeras_shadow_tide",
+  "kind": "fx",
+  "subject": "Ceiling shadow tide",
+  "status": "approved",
+  "image_file": "../approved/fp_xeras_shadow_tide.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 887,
+    "cell_h": 296
+  },
+  "notes": "Independent animated overhead FX, left/top edge attachment. Wide variable lengths; align starts and top edges instead of scaling each state to its full cell. Preserve wispy partial alpha and no opaque matte; test on actual steel ceiling. Last state is lighter/frayed. Nominal row bands ~296px; inspect actual bounds. Reuse for other warlocks where appropriate. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "items": [
+    {
+      "name": "tide_seed",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    },
+    {
+      "name": "tide_extend",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    },
+    {
+      "name": "tide_spread",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    },
+    {
+      "name": "tide_full",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    },
+    {
+      "name": "tide_heavy",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    },
+    {
+      "name": "tide_release",
+      "type": "prop",
+      "notes": "Independent effect state; preserve alpha."
+    }
+  ]
+}

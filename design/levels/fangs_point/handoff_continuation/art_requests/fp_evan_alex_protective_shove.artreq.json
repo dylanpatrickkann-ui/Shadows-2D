@@ -1,0 +1,41 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_evan_alex_protective_shove",
+  "kind": "character_sheet",
+  "subject": "Evan and Alex \u2014 protective shove and separation",
+  "status": "approved",
+  "image_file": "../approved/fp_evan_alex_protective_shove.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Paired cinematic poses. Evan protects Alex, not an aggressive fight. Preserve contact in pose 3 and Alex reaching back. Keep paired frames as paired strips or use measured actor anchors; never independently rescale the two people within a pair. Pose 6 moves toward separation. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_evan_alex_protective_shove_row_1",
+      "frames": 3,
+      "frame_names": [
+        "alert",
+        "evan_reaches",
+        "push_contact"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_evan_alex_protective_shove_row_2",
+      "frames": 3,
+      "frame_names": [
+        "alex_recoils",
+        "evan_looks_back_alex_reaches",
+        "evan_turns_alex_reaches"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ]
+}

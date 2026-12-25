@@ -1,0 +1,1238 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "fangs_point_continuation_2026_12_24",
+ "density": 6,
+ "library": "art/sheets/fangs_point_continuation_2026_12_24",
+ "_notes": "Fang's Point continuation, approved 2026-12-24. Rects measured on the boards. The Alex/Rose board is opaque haze below alpha 200, hence its high ramp. The four floor plates are opaque and used uncut (room fp_floor_overhead crops them at run time).",
+ "sources": {
+  "fp_xeras_walk_right": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_walk_right.png",
+   "sha256": "bd9cd6fae9dca051a272f06836f3492291c7c1fc92f054898fd71e56481661fb",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_xeras_walk_left": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_walk_left.png",
+   "sha256": "61bd10e970a10e37d7bbe9c6a465a4c7d5c7d7e4421c3e3c3a32975d9e66a74e",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_xeras_command_shadow": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_command_shadow.png",
+   "sha256": "d2bae57a21588ae11a1c23f881ceccb38929297e9fd80dc1c51223c2827a8b89",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_xeras_overhead_sweep_far": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_overhead_sweep_far.png",
+   "sha256": "49b05ddfdb3658ae041249a4ff72d79db2fcb9c5d00711ee07deaf84940b4244",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_xeras_overhead_sweep_near": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_overhead_sweep_near.png",
+   "sha256": "7dd78606f2db9108c258242fce51fe2997d4dcc96d8793e33039145bdde72695",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_evan_alex_protective_shove": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_evan_alex_protective_shove.png",
+   "sha256": "171cc1ec5ef70863230b81ef8a8bce32aa305e292e0cea4a1b96b860fab61a42",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_sophetia_ring_cast_floor": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_sophetia_ring_cast_floor.png",
+   "sha256": "e78670041ae377e14e33cb43eb40b5e3e85b0d16b11a9110cf2864469998e55d",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_evan_sophetia_descent_recovery": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_evan_sophetia_descent_recovery.png",
+   "sha256": "5ddf606cda5075ff4713cd6023a7a3d8f76f033304e76e4c7f87d54f7dd541fb",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "fp_alex_rose_retreat": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_alex_rose_retreat.png",
+   "sha256": "ce889427a5cae674c773fb0d3ba4fc7b0d3ae5c0d229a5aa7bedfb9f537e6e5d",
+   "matte": "alpha",
+   "ramp": [
+    215,
+    248
+   ]
+  },
+  "fp_xeras_shadow_tide": {
+   "path": "art/source/fangs_point_continuation_2026_12_24/fp_xeras_shadow_tide.png",
+   "sha256": "de368a4643bb5dfe3ed649363f7b3959cbb392d29e849dc1ba340866bf5e026d",
+   "matte": "alpha",
+   "ramp": [
+    6,
+    235
+   ]
+  },
+  "sophetia_light_bolt_hd": {
+   "path": "art/source/fangs_point_hd_2026_12_20/sophetia_light_bolt_hd.png",
+   "sha256": "1edbd95f36c7622ead65b04d2e3762239480fa361b6d1f0283b48e5bc5f27ea9",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "fp_split_cast",
+   "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp",
+   "meta_id": "fp_split_cast",
+   "cell": [
+    92,
+    92
+   ],
+   "anchor": [
+    46,
+    88
+   ],
+   "density": 6,
+   "cols": 7,
+   "lazy_levels": [
+    "fptest"
+   ],
+   "notes": "Fang's Point split and floor cut, approved 2026-12-24: single actors. Timing and marks live in cine_fp_split and cine_fp_fall.",
+   "characters": {
+    "xeras_fps": {
+     "height": 80,
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "source_heights": {
+      "fp_xeras_walk_right": 79,
+      "fp_xeras_walk_left": 79
+     },
+     "reference": [
+      "command_rest",
+      "command_lower",
+      "walk0",
+      "walk2",
+      "walk4",
+      "walk6",
+      "walk_left0",
+      "walk_left2",
+      "walk_left4",
+      "walk_left6"
+     ],
+     "frames": [
+      {
+       "name": "walk0",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        51,
+        14,
+        288,
+        468
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        462,
+        14,
+        201,
+        469
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        858,
+        14,
+        184,
+        470
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        1203,
+        14,
+        294,
+        467
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        40,
+        527,
+        303,
+        469
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        474,
+        527,
+        183,
+        469
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk6",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        874,
+        528,
+        187,
+        468
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk7",
+       "source": "fp_xeras_walk_right",
+       "rect": [
+        1204,
+        527,
+        291,
+        468
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk_left0",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        41,
+        5,
+        313,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left1",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        493,
+        5,
+        213,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left2",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        898,
+        5,
+        185,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left3",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        1188,
+        5,
+        312,
+        479
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left4",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        48,
+        518,
+        310,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left5",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        497,
+        518,
+        204,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left6",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        896,
+        518,
+        201,
+        480
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "walk_left7",
+       "source": "fp_xeras_walk_left",
+       "rect": [
+        1187,
+        518,
+        321,
+        479
+       ],
+       "keep": "main",
+       "anchor": "hip",
+       "mirror": true
+      },
+      {
+       "name": "command_rest",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        178,
+        7,
+        187,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "command_lower",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        658,
+        7,
+        187,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "command_offer",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        1138,
+        7,
+        187,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "command_offer_open",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        178,
+        519,
+        228,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "command_reach",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        658,
+        520,
+        263,
+        494
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "command_extend",
+       "source": "fp_xeras_command_shadow",
+       "rect": [
+        1138,
+        520,
+        299,
+        494
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "command_rest"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7"
+      ]
+     },
+     "fps": {
+      "walk": 8
+     },
+     "left": {
+      "walk0": "walk_left0",
+      "walk1": "walk_left1",
+      "walk2": "walk_left2",
+      "walk3": "walk_left3",
+      "walk4": "walk_left4",
+      "walk5": "walk_left5",
+      "walk6": "walk_left6",
+      "walk7": "walk_left7"
+     },
+     "status": "approved 2026-12-24",
+     "notes": "Drawn walks for both directions (eyepatch and uniform are asymmetric). The command poses exist facing right only: never stage them facing left."
+    },
+    "evan_fps": {
+     "height": 68,
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "guard"
+     ],
+     "frames": [
+      {
+       "name": "guard",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        60,
+        42,
+        197,
+        430
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "pushed",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        2,
+        560,
+        288,
+        419
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "watch",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        515,
+        554,
+        234,
+        427
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_away",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        1038,
+        556,
+        212,
+        427
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "guard"
+      ]
+     },
+     "status": "approved 2026-12-24"
+    },
+    "alex_fps": {
+     "height": 65.2,
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "wary"
+     ],
+     "frames": [
+      {
+       "name": "wary",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        259,
+        59,
+        144,
+        412
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrown",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        265,
+        586,
+        244,
+        390
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_back",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        766,
+        597,
+        232,
+        378
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach_far",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        1296,
+        604,
+        237,
+        369
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "wary"
+      ]
+     },
+     "status": "approved 2026-12-24"
+    },
+    "sophetia_fps": {
+     "height": 65,
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "ring_ready",
+      "ring_raise",
+      "ring_aim"
+     ],
+     "frames": [
+      {
+       "name": "ring_ready",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        141,
+        6,
+        226,
+        500
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_raise",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        615,
+        8,
+        248,
+        498
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_ward",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        1118,
+        8,
+        334,
+        498
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_down",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        105,
+        518,
+        259,
+        502
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_floor",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        565,
+        524,
+        324,
+        496
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_recover",
+       "source": "fp_sophetia_ring_cast_floor",
+       "rect": [
+        1094,
+        525,
+        295,
+        495
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ring_aim",
+       "source": "sophetia_light_bolt_hd",
+       "rect": [
+        90,
+        520,
+        332,
+        496
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "ring_ready"
+      ]
+     },
+     "status": "approved 2026-12-24",
+     "notes": "ring_aim is frame 4 (release) of the light-bolt sheet approved 2026-12-20: it covers sophetia_ring_aim."
+    }
+   }
+  },
+  {
+   "id": "fp_split_pairs",
+   "atlas": "art/atlases/prototype/fp_split_pairs_atlas.webp",
+   "meta_id": "fp_split_pairs",
+   "cell": [
+    112,
+    84
+   ],
+   "anchor": [
+    56,
+    80
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [
+    "fptest"
+   ],
+   "notes": "Two people in one drawing (contact kept as drawn), approved 2026-12-24. Play on one actor and hide the other. shove: anchored between Evan's feet; retreat and descent: midway between the pair's outer feet.",
+   "characters": {
+    "fp_shove_pair": {
+     "height": 68,
+     "role": "combined",
+     "reference": [
+      "contact"
+     ],
+     "source_heights": {
+      "fp_evan_alex_protective_shove": 66.4
+     },
+     "frames": [
+      {
+       "name": "reach",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        531,
+        39,
+        410,
+        437
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        116,
+        428
+       ]
+      },
+      {
+       "name": "contact",
+       "source": "fp_evan_alex_protective_shove",
+       "rect": [
+        1042,
+        48,
+        429,
+        427
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        119,
+        419
+       ]
+      }
+     ],
+     "anims": {},
+     "status": "approved 2026-12-24"
+    },
+    "fp_retreat_pair": {
+     "height": 61.5,
+     "role": "combined",
+     "reference": [
+      "reach0",
+      "reach1"
+     ],
+     "frames": [
+      {
+       "name": "reach0",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        7,
+        54,
+        476,
+        424
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        238,
+        413
+       ]
+      },
+      {
+       "name": "reach1",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        517,
+        54,
+        476,
+        424
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        235,
+        413
+       ]
+      },
+      {
+       "name": "reach2",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        1030,
+        54,
+        493,
+        424
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        240,
+        413
+       ]
+      },
+      {
+       "name": "led0",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        25,
+        566,
+        448,
+        426
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        230,
+        415
+       ]
+      },
+      {
+       "name": "led1",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        526,
+        566,
+        454,
+        431
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        229,
+        418
+       ]
+      },
+      {
+       "name": "led2",
+       "source": "fp_alex_rose_retreat",
+       "rect": [
+        1009,
+        568,
+        514,
+        424
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        255,
+        413
+       ]
+      }
+     ],
+     "anims": {},
+     "status": "approved 2026-12-24"
+    },
+    "fp_descent_pair": {
+     "height": 65,
+     "role": "combined",
+     "reference": [
+      "unbalanced"
+     ],
+     "frames": [
+      {
+       "name": "unbalanced",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        32,
+        60,
+        438,
+        417
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        218,
+        408
+       ]
+      },
+      {
+       "name": "falling",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        517,
+        63,
+        499,
+        366
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        249,
+        357
+       ]
+      },
+      {
+       "name": "landed",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        1025,
+        185,
+        508,
+        297
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        250,
+        285
+       ]
+      },
+      {
+       "name": "offer_hand",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        2,
+        591,
+        484,
+        401
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        240,
+        389
+       ]
+      },
+      {
+       "name": "haul_up",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        512,
+        571,
+        487,
+        415
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        241,
+        404
+       ]
+      },
+      {
+       "name": "on_feet",
+       "source": "fp_evan_sophetia_descent_recovery",
+       "rect": [
+        1027,
+        559,
+        495,
+        428
+       ],
+       "keep": "canvas",
+       "anchor_px": [
+        250,
+        417
+       ]
+      }
+     ],
+     "anims": {},
+     "status": "approved 2026-12-24"
+    }
+   }
+  },
+  {
+   "id": "xeras_sweep_cast",
+   "atlas": "art/atlases/prototype/xeras_sweep_atlas.webp",
+   "meta_id": "xeras_sweep_cast",
+   "cell": [
+    104,
+    92
+   ],
+   "anchor": [
+    52,
+    88
+   ],
+   "density": 6,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Xeras's overhead sweep in two approved variants (far arm, near arm). Processed and registered, not staged: in the canon ceiling collapse he does not gesture. No level loads it.",
+   "characters": {
+    "xeras_sweep": {
+     "height": 80,
+     "anchor": "base_feet",
+     "role": "cinematic",
+     "reference": [
+      "far5",
+      "near5"
+     ],
+     "frames": [
+      {
+       "name": "far0",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        152,
+        44,
+        282,
+        451
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "far1",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        658,
+        44,
+        237,
+        452
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "far2",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        1163,
+        0,
+        178,
+        496
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "far3",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        149,
+        531,
+        249,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "far4",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        658,
+        553,
+        287,
+        456
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "far5",
+       "source": "fp_xeras_overhead_sweep_far",
+       "rect": [
+        1165,
+        553,
+        177,
+        455
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near0",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        145,
+        29,
+        264,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near1",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        625,
+        29,
+        235,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near2",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        1137,
+        2,
+        197,
+        504
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near3",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        145,
+        531,
+        251,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near4",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        625,
+        541,
+        289,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "near5",
+       "source": "fp_xeras_overhead_sweep_near",
+       "rect": [
+        1137,
+        541,
+        188,
+        477
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "sweep_far": [
+       "far0",
+       "far1",
+       "far2",
+       "far3",
+       "far4",
+       "far5"
+      ],
+      "sweep_near": [
+       "near0",
+       "near1",
+       "near2",
+       "near3",
+       "near4",
+       "near5"
+      ]
+     },
+     "fps": {
+      "sweep_far": 7,
+      "sweep_near": 7
+     },
+     "hold_last": [
+      "sweep_far",
+      "sweep_near"
+     ],
+     "status": "approved 2026-12-24"
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "fp_shadow_tide",
+   "atlas": "art/atlases/prototype/fp_shadow_tide_atlas.webp",
+   "json": "art/atlases/prototype/fp_shadow_tide.json",
+   "im": 68,
+   "density": 3,
+   "native_max": 3,
+   "notes": "Xeras's shadow tide, approved 2026-12-24: six states on one canvas hanging from one ceiling edge.",
+   "pieces": [
+    {
+     "id": "fp_shadow_tide_0",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      13,
+      61,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    },
+    {
+     "id": "fp_shadow_tide_1",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      899,
+      60,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    },
+    {
+     "id": "fp_shadow_tide_2",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      13,
+      354,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    },
+    {
+     "id": "fp_shadow_tide_3",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      899,
+      353,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    },
+    {
+     "id": "fp_shadow_tide_4",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      13,
+      649,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    },
+    {
+     "id": "fp_shadow_tide_5",
+     "source": "fp_xeras_shadow_tide",
+     "rect": [
+      899,
+      648,
+      868,
+      222
+     ],
+     "width": 330,
+     "keep": "canvas",
+     "pivot": [
+      4,
+      1.5
+     ],
+     "role": "fx"
+    }
+   ]
+  }
+ ]
+}

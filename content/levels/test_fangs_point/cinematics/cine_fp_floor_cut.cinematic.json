@@ -1,0 +1,140 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_floor_cut",
+ "title": "Fang's Point: the cut floor from above",
+ "room": "fp_floor_overhead",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "notes": "The approved overhead storyboard: whole, first edges cut, cut through, fallen away. Four registered crops of one opaque sheet; nobody is drawn from above, so nobody is shown.",
+ "actors": {},
+ "poses": {},
+ "timeline": {
+  "tracks": [
+   {
+    "id": "camera",
+    "kind": "camera",
+    "clips": [
+     {
+      "id": "cam",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "shot": {
+        "x": 329.52,
+        "y": 180,
+        "h": 0,
+        "zoom": 1,
+        "frame_y": 0.5
+       }
+      }
+     },
+     {
+      "id": "shake_drop",
+      "at": 1.05,
+      "dur": 0.4,
+      "step": {
+       "shake": {
+        "amp": 4,
+        "t": 0.4
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "floor",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "cut_a",
+      "at": 0.28,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "floor_cut_part",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "cut_b",
+      "at": 0.68,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "floor_cut_whole",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "drop",
+      "at": 1.05,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "floor_open",
+        "visible": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "to_fall",
+      "at": 1.5,
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_service_corridor",
+        "spawn": "landing",
+        "cinematic": "cine_fp_fall",
+        "style": "cut"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "end": [],
+ "skip_end": [
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0.3
+     }
+    },
+    {
+     "wait": 0.32
+    },
+    {
+     "lead": "sophetia"
+    },
+    {
+     "go": {
+      "room": "fp_service_corridor",
+      "spawn": "landing"
+     }
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.5
+     }
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,48 +1,487 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_fp_split",
- "title": "Fang's Point: the ceiling comes down (blocking)",
+ "title": "Fang's Point: Xeras and the split",
  "room": "fp_checkpoint",
+ "dialogue": "fp_split_talk",
  "once": true,
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft, environment only: unit 1.17 without its actors (Xeras, the shadow tide, the ring beam and the floor cut have no approved poses or effects). Retime panel_fall; the impact hangs off it.",
+ "notes": "Unit 1.17, manuscript pp. 31-32, approved art of 2026-12-24. Xeras walks in and never gestures while the ceiling comes down. Sync: contact (Evan's hands on Alex, one joined drawing), panel_fall (the impact hangs off it). One shared frame: the floor cut (x 353) lies over the landing of fp_service_corridor (x 92); the collapse (x 420) falls between Evan and the open door Alex and Rose leave by. Joined drawings play on one actor while the other is hidden; Alex reappears where the drawing left him (21.6 px right of Evan, then 27.3). Rose is only drawn with Alex: her single sheet is still the old density-1 one. No precognition flash. Not staged: the light lance and the coil of shadow that stops it, and the limbs of darkness behind Xeras (no approved art).",
  "actors": {
   "evan": {
    "ref": "hero"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_split"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "fp_alex_split"
+  },
+  "xeras": {
+   "ref": "npc",
+   "npc": "fp_xeras"
   }
  },
- "poses": {},
+ "poses": {
+  "x_walk": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__walk0",
+    "xeras_fps__walk1",
+    "xeras_fps__walk2",
+    "xeras_fps__walk3",
+    "xeras_fps__walk4",
+    "xeras_fps__walk5",
+    "xeras_fps__walk6",
+    "xeras_fps__walk7"
+   ],
+   "shadow": true,
+   "fps": 6
+  },
+  "x_rest": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_rest"
+   ],
+   "shadow": true
+  },
+  "x_lower": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_lower"
+   ],
+   "shadow": true
+  },
+  "x_offer": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_offer"
+   ],
+   "shadow": true
+  },
+  "x_open": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_offer_open"
+   ],
+   "shadow": true
+  },
+  "x_reach": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_reach"
+   ],
+   "shadow": true
+  },
+  "e_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "e_reach": {
+   "atlas": "fp_shove_pair",
+   "frames": [
+    "fp_shove_pair__reach"
+   ],
+   "shadow": true
+  },
+  "e_contact": {
+   "atlas": "fp_shove_pair",
+   "frames": [
+    "fp_shove_pair__contact"
+   ],
+   "shadow": true
+  },
+  "e_pushed": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__pushed"
+   ],
+   "shadow": true
+  },
+  "e_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_jump": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "a_wary": {
+   "atlas": "alex_fps",
+   "frames": [
+    "alex_fps__wary"
+   ],
+   "shadow": true
+  },
+  "a_thrown": {
+   "atlas": "alex_fps",
+   "frames": [
+    "alex_fps__thrown"
+   ],
+   "shadow": true
+  },
+  "a_reach": {
+   "atlas": "alex_fps",
+   "frames": [
+    "alex_fps__reach_back"
+   ],
+   "shadow": true
+  },
+  "a_far": {
+   "atlas": "alex_fps",
+   "frames": [
+    "alex_fps__reach_far"
+   ],
+   "shadow": true
+  },
+  "ar_reach": {
+   "atlas": "fp_retreat_pair",
+   "frames": [
+    "fp_retreat_pair__reach0"
+   ],
+   "shadow": true
+  },
+  "ar_hold": {
+   "atlas": "fp_retreat_pair",
+   "frames": [
+    "fp_retreat_pair__reach1"
+   ],
+   "shadow": true
+  },
+  "ar_grab": {
+   "atlas": "fp_retreat_pair",
+   "frames": [
+    "fp_retreat_pair__reach2"
+   ],
+   "shadow": true
+  },
+  "ar_led": {
+   "atlas": "fp_retreat_pair",
+   "frames": [
+    "fp_retreat_pair__led0",
+    "fp_retreat_pair__led1"
+   ],
+   "shadow": true,
+   "fps": 4
+  },
+  "ar_last": {
+   "atlas": "fp_retreat_pair",
+   "frames": [
+    "fp_retreat_pair__led2"
+   ],
+   "shadow": true
+  },
+  "s_ready": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ready"
+   ],
+   "shadow": true
+  },
+  "s_raise": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_raise"
+   ],
+   "shadow": true
+  },
+  "s_ward": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ward"
+   ],
+   "shadow": true
+  },
+  "s_down": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_down"
+   ],
+   "shadow": true
+  },
+  "s_floor": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_floor"
+   ],
+   "shadow": true
+  }
+ },
+ "cues": {
+  "okay": [
+   {
+    "shot": {
+     "x": 470,
+     "y": 216,
+     "h": 34,
+     "zoom": 2.6,
+     "frame_y": 0.47,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "a_far"
+    }
+   }
+  ],
+  "save": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 216,
+     "h": 34,
+     "zoom": 2.5,
+     "frame_y": 0.47,
+     "move": 0
+    }
+   }
+  ],
+  "no_way": [
+   {
+    "shot": {
+     "x": 470,
+     "y": 216,
+     "h": 34,
+     "zoom": 2.6,
+     "frame_y": 0.47,
+     "move": 0
+    }
+   },
+   {
+    "place": {
+     "actor": "alex",
+     "x": 463,
+     "y": 218,
+     "face": "right",
+     "pose": "ar_reach"
+    }
+   }
+  ],
+  "now": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 216,
+     "h": 34,
+     "zoom": 2.5,
+     "frame_y": 0.47,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "ar_hold"
+    }
+   }
+  ],
+  "mind": [
+   {
+    "shot": {
+     "x": 312,
+     "y": 216,
+     "h": 36,
+     "zoom": 2.9,
+     "frame_y": 0.42,
+     "move": 0
+    }
+   }
+  ],
+  "behind_me": [
+   {
+    "shot": {
+     "x": 306,
+     "y": 216,
+     "h": 34,
+     "zoom": 2.5,
+     "frame_y": 0.47,
+     "move": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_offer"
+    }
+   }
+  ],
+  "mutilated": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_raise"
+    }
+   },
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_rest"
+    }
+   }
+  ],
+  "who": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "e_guard"
+    }
+   }
+  ],
+  "tell_him": [
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_lower"
+    }
+   }
+  ],
+  "tell_him#2": [
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_open"
+    }
+   }
+  ],
+  "tell_him#3": [
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_rest"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_down"
+    }
+   }
+  ]
+ },
  "timeline": {
   "tracks": [
+   {
+    "id": "fade",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "fade_out",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "fade": {
+        "to": 1,
+        "duration": 0
+       }
+      }
+     },
+     {
+      "id": "fade_in",
+      "at": 0.45,
+      "dur": 0.45,
+      "step": {
+       "fade": {
+        "to": 0,
+        "duration": 0.45
+       }
+      }
+     },
+     {
+      "id": "to_overhead",
+      "at": {
+       "after": "cut_floor",
+       "offset": 0.12
+      },
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_floor_overhead",
+        "spawn": "view",
+        "cinematic": "cine_fp_floor_cut",
+        "style": "cut"
+       }
+      }
+     }
+    ]
+   },
    {
     "id": "camera",
     "kind": "camera",
     "clips": [
      {
-      "id": "cam_ceiling",
-      "at": 0,
-      "dur": 0.6,
+      "id": "cam_party",
+      "at": 0.35,
+      "dur": 0,
       "step": {
        "shot": {
-        "x": 375.0,
-        "y": 214.0,
-        "h": 96.0,
-        "zoom": 2,
-        "frame_y": 0.6,
-        "move": 0.6
+        "x": 352,
+        "y": 216,
+        "h": 34,
+        "zoom": 2.35,
+        "frame_y": 0.47,
+        "move": 0
        }
       }
      },
      {
-      "id": "shake_warn",
-      "at": 0.7,
-      "dur": 0.5,
+      "id": "cam_xeras",
+      "at": 1.0,
+      "dur": 0.9,
+      "step": {
+       "shot": {
+        "x": 326,
+        "y": 216,
+        "h": 34,
+        "zoom": 2.35,
+        "frame_y": 0.47,
+        "move": 0.9
+       }
+      }
+     },
+     {
+      "id": "cam_wide",
+      "at": {
+       "after": "say_blunt",
+       "offset": 0.1
+      },
+      "dur": 0.7,
+      "step": {
+       "shot": {
+        "x": 372,
+        "y": 216,
+        "h": 52,
+        "zoom": 2.05,
+        "frame_y": 0.52,
+        "move": 0.7
+       }
+      }
+     },
+     {
+      "id": "shake_tide",
+      "at": {
+       "after": "tide_on",
+       "offset": 0.35
+      },
+      "dur": 1.0,
       "step": {
        "shake": {
-        "amp": 1.5,
-        "t": 0.5
+        "amp": 1.4,
+        "t": 1.0
        }
       }
      },
@@ -61,51 +500,665 @@
       }
      },
      {
-      "id": "cam_rubble",
+      "id": "cam_retreat",
       "at": {
-       "after": "panel_fall",
-       "offset": 0.35
+       "after": "say_apart",
+       "offset": 0.05
       },
-      "dur": 0.5,
+      "dur": 0,
       "step": {
        "shot": {
-        "x": 375.0,
-        "y": 214.0,
-        "h": 45.0,
-        "zoom": 2,
-        "frame_y": 0.6,
-        "move": 0.5
+        "x": 474,
+        "y": 216,
+        "h": 34,
+        "zoom": 2.6,
+        "frame_y": 0.47,
+        "move": 0
        }
       }
      },
      {
-      "id": "cam_hold",
+      "id": "cam_cut",
       "at": {
-       "after": "cam_rubble",
-       "offset": 0
+       "after": "say_xeras",
+       "offset": 0.05
       },
-      "dur": 1.1,
+      "dur": 0.4,
       "step": {
-       "hold": 1.1
+       "shot": {
+        "x": 330,
+        "y": 216,
+        "h": 26,
+        "zoom": 2.7,
+        "frame_y": 0.55,
+        "move": 0.4
+       }
+      }
+     },
+     {
+      "id": "shake_cut",
+      "at": {
+       "after": "say_xeras",
+       "offset": 0.95
+      },
+      "dur": 0.4,
+      "step": {
+       "shake": {
+        "amp": 1.6,
+        "t": 0.4
+       }
       }
      }
     ]
    },
    {
-    "id": "hero",
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say_names",
+      "at": 2.5,
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "named",
+        "until": "blunt"
+       }
+      }
+     },
+     {
+      "id": "say_blunt",
+      "at": {
+       "after": "say_names",
+       "offset": 0.7
+      },
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "blunt",
+        "until": "call"
+       }
+      }
+     },
+     {
+      "id": "say_apart",
+      "at": {
+       "after": "panel_fall",
+       "offset": 1.25
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "call",
+        "until": "mind"
+       }
+      }
+     },
+     {
+      "id": "say_mind",
+      "at": {
+       "after": "alex_out",
+       "offset": 0.5
+      },
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "mind",
+        "until": "behind_me"
+       }
+      }
+     },
+     {
+      "id": "say_xeras",
+      "at": {
+       "after": "say_mind",
+       "offset": 0.5
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "behind_me"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "xeras",
     "kind": "actor",
     "clips": [
      {
-      "id": "evan_back",
-      "at": 0.2,
+      "id": "x_in",
+      "at": 0.35,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "xeras",
+        "x": 214,
+        "y": 217,
+        "face": "right",
+        "pose": "x_walk"
+       }
+      }
+     },
+     {
+      "id": "x_enter",
+      "at": 0.95,
+      "dur": 1.25,
+      "step": {
+       "move": {
+        "actor": "xeras",
+        "x": 264,
+        "y": 217,
+        "t": 1.25,
+        "pose": "x_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "x_stop",
+      "at": 2.22,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "xeras",
+        "pose": "x_rest"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "s_in",
+      "at": 0.35,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 342,
+        "y": 214,
+        "face": "right",
+        "pose": "s_ready"
+       }
+      }
+     },
+     {
+      "id": "s_turn",
+      "at": 1.55,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 342,
+        "y": 214,
+        "face": "left",
+        "pose": "s_ready"
+       }
+      }
+     },
+     {
+      "id": "s_cast",
+      "at": {
+       "after": "say_names",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_raise"
+       }
+      }
+     },
+     {
+      "id": "s_hold",
+      "at": {
+       "after": "say_names",
+       "offset": 0.45
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_ward"
+       }
+      }
+     },
+     {
+      "id": "s_calm",
+      "at": {
+       "after": "say_apart",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_ready"
+       }
+      }
+     },
+     {
+      "id": "s_aim",
+      "at": {
+       "after": "say_xeras",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_down"
+       }
+      }
+     },
+     {
+      "id": "s_cut",
+      "at": {
+       "after": "say_xeras",
+       "offset": 0.4
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_floor"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "e_in",
+      "at": 0.35,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 378,
+        "y": 219,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "e_turn",
+      "at": 1.7,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 378,
+        "y": 219,
+        "face": "left"
+       }
+      }
+     },
+     {
+      "id": "e_guard1",
+      "at": {
+       "after": "say_names",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 378,
+        "y": 219,
+        "face": "right",
+        "pose": "e_guard"
+       }
+      }
+     },
+     {
+      "id": "shove_reach",
+      "at": {
+       "after": "tide_on",
+       "offset": 0.8
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 378,
+        "y": 219,
+        "face": "right",
+        "pose": "e_reach"
+       }
+      }
+     },
+     {
+      "id": "contact",
+      "at": {
+       "after": "shove_reach",
+       "offset": 0.2
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "e_contact"
+       }
+      }
+     },
+     {
+      "id": "release",
+      "at": {
+       "after": "contact",
+       "offset": 0.22
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "e_pushed"
+       }
+      }
+     },
+     {
+      "id": "e_leap",
+      "at": {
+       "after": "release",
+       "offset": 0.24
+      },
+      "dur": 0.42,
+      "step": {
+       "move": {
+        "actor": "evan",
+        "x": 303,
+        "y": 222,
+        "t": 0.42,
+        "pose": "e_jump",
+        "arc": 5,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "e_land",
+      "at": {
+       "after": "release",
+       "offset": 0.7
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "e_watch"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "alex",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "a_in",
+      "at": 0.35,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "alex",
+        "x": 398.4,
+        "y": 217,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "a_see",
+      "at": 1.8,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "a_wary"
+       }
+      }
+     },
+     {
+      "id": "a_hide",
+      "at": {
+       "after": "tide_on",
+       "offset": 0.8
+      },
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "alex"
+       }
+      }
+     },
+     {
+      "id": "a_cue",
+      "at": {
+       "after": "contact",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "a_thrown"
+       }
+      }
+     },
+     {
+      "id": "a_show",
+      "at": {
+       "after": "contact",
+       "offset": 0.22
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "alex"
+       }
+      }
+     },
+     {
+      "id": "a_at",
+      "at": {
+       "after": "contact",
+       "offset": 0.22
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "alex",
+        "x": 405.3,
+        "y": 219,
+        "face": "right",
+        "pose": "a_thrown"
+       }
+      }
+     },
+     {
+      "id": "a_fly",
+      "at": {
+       "after": "contact",
+       "offset": 0.24
+      },
+      "dur": 0.4,
+      "step": {
+       "move": {
+        "actor": "alex",
+        "x": 452,
+        "y": 218,
+        "t": 0.4,
+        "pose": "a_thrown",
+        "arc": 3,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "a_catch",
+      "at": {
+       "after": "contact",
+       "offset": 0.68
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "a_reach"
+       }
+      }
+     },
+     {
+      "id": "ar_pull",
+      "at": {
+       "after": "say_apart",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "ar_grab"
+       }
+      }
+     },
+     {
+      "id": "ar_go",
+      "at": {
+       "after": "say_apart",
+       "offset": 0.4
+      },
+      "dur": 1.15,
+      "step": {
+       "move": {
+        "actor": "alex",
+        "x": 478,
+        "y": 196,
+        "t": 1.15,
+        "pose": "ar_led",
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "ar_turn",
+      "at": {
+       "after": "ar_go",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "alex",
+        "pose": "ar_last"
+       }
+      }
+     },
+     {
+      "id": "alex_out",
+      "at": {
+       "after": "ar_go",
+       "offset": 0.25
+      },
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "alex"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "l_ward",
+      "at": {
+       "after": "say_names",
+       "offset": 0.45
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ward_light",
+        "on": true
+       }
+      }
+     },
+     {
+      "id": "l_ward_off",
+      "at": {
+       "after": "say_apart",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ward_light",
+        "on": false
+       }
+      }
+     },
+     {
+      "id": "l_seam",
+      "at": {
+       "after": "say_xeras",
+       "offset": 0.6
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "seam_light",
+        "on": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ray",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "cut_floor",
+      "at": {
+       "after": "say_xeras",
+       "offset": 0.5
+      },
       "dur": 0.8,
       "step": {
-       "walk": {
-        "actor": "evan",
-        "x": 285.0,
-        "y": 220.0,
-        "speed": 110,
-        "face": "right"
+       "beam": {
+        "from": {
+         "actor": "sophetia",
+         "x": 17,
+         "h": 23
+        },
+        "to": {
+         "x": 322,
+         "y": 229,
+         "h": 0
+        },
+        "sweep": {
+         "x": 374,
+         "y": 229,
+         "h": 0
+        },
+        "t": 0.8,
+        "width": 1.1,
+        "color": "#ffd48a"
        }
       }
      }
@@ -116,8 +1169,26 @@
     "kind": "props",
     "clips": [
      {
+      "id": "tide_on",
+      "at": {
+       "after": "say_blunt",
+       "offset": 0.5
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "fp_tide",
+        "visible": true,
+        "anim": "spread"
+       }
+      }
+     },
+     {
       "id": "panel_crack",
-      "at": 0.7,
+      "at": {
+       "after": "tide_on",
+       "offset": 0.7
+      },
       "dur": 0,
       "step": {
        "prop": {
@@ -128,15 +1199,18 @@
      },
      {
       "id": "panel_fall",
-      "at": 1.3,
-      "dur": 0.42,
+      "at": {
+       "after": "release",
+       "offset": 0.12
+      },
+      "dur": 0.36,
       "step": {
        "prop_move": {
         "id": "split_panel",
-        "x": 402.0,
-        "y": 214.0,
-        "h": 0.0,
-        "t": 0.42,
+        "x": 420,
+        "y": 214,
+        "h": 0,
+        "t": 0.36,
         "ease": "fall",
         "hide": true,
         "wait": true
@@ -153,6 +1227,20 @@
       "step": {
        "prop": {
         "id": "split_rubble",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "wreck_in",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "split_wreck",
         "visible": true
        }
       }
@@ -228,6 +1316,35 @@
         "visible": false
        }
       }
+     },
+     {
+      "id": "tide_thin",
+      "at": {
+       "after": "panel_fall",
+       "offset": 0.9
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "fp_tide",
+        "visible": true,
+        "anim": "thin"
+       }
+      }
+     },
+     {
+      "id": "tide_off",
+      "at": {
+       "after": "say_apart",
+       "offset": 0.05
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "fp_tide",
+        "visible": false
+       }
+      }
      }
     ]
    }
@@ -238,15 +1355,23 @@
    "set_flag": "test_fp_split"
   },
   {
+   "lead": "sophetia"
+  }
+ ],
+ "skip_end": [
+  {
+   "set_flag": "test_fp_split"
+  },
+  {
    "script": [
     {
      "fade": {
       "to": 1,
-      "duration": 0.6
+      "duration": 0.3
      }
     },
     {
-     "wait": 0.65
+     "wait": 0.32
     },
     {
      "lead": "sophetia"
@@ -258,13 +1383,13 @@
      }
     },
     {
-     "wait": 0.2
-    },
-    {
      "fade": {
       "to": 0,
-      "duration": 0.8
+      "duration": 0.5
      }
+    },
+    {
+     "checkpoint": true
     }
    ]
   }

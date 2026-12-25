@@ -1,0 +1,41 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_alex_rose_retreat",
+  "kind": "character_sheet",
+  "subject": "Alex and Rose \u2014 reluctant retreat",
+  "status": "approved",
+  "image_file": "../approved/fp_alex_rose_retreat.png",
+  "background": "pale partially transparent matte; requires extraction",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Paired cinematic poses. Alex wants to go back for Evan; Rose pulls him away. THIS BOARD has alpha min 62, so the pale matte is not fully transparent. Preserve original bytes, perform careful foreground extraction and inspect against dark, light, and gray backgrounds; protect pale shoes and skin, and coat trim. Nominal grid only; visually confirm all crops. For character and FX frames use measured root anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png"
+  ],
+  "rows": [
+    {
+      "anim": "fp_alex_rose_retreat_row_1",
+      "frames": 3,
+      "frame_names": [
+        "alex_reaches_rose_calls",
+        "rose_arms_alex",
+        "rose_grips_wrist"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    },
+    {
+      "anim": "fp_alex_rose_retreat_row_2",
+      "frames": 3,
+      "frame_names": [
+        "rose_pulls",
+        "hand_contact_retreat",
+        "rose_releases_and_leads"
+      ],
+      "loop": false,
+      "notes": "Continue into the next row in reading order; rows are not independent animations."
+    }
+  ]
+}
