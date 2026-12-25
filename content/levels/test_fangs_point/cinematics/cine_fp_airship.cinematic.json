@@ -1,19 +1,226 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_fp_airship",
- "title": "Fang's Point: the military airship (blocking)",
+ "title": "Fang's Point: the gunship and the drives",
  "room": "fp_lower_dock",
+ "dialogue": "fp_gunship_talk",
  "once": true,
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft: the gunship slides in past the open edge. Change gunship_in (x, h, t) and the glare. The ship behind the clamp is a placeholder hull. The controlled lead is hidden: Emera is aboard as a hostage (fp_emera_aboard). The fall itself is not built yet: it needs an open-sky set and a shared transform for the ship and everyone on it.",
+ "notes": "Unit 1.21, manuscript p. 35. The gunship rises behind the moored Blue Rose at its real size (100 ft against 36 ft, 2.78 to 1, at the same depth), behind the crane cut from the plate itself. Sophetia pushes Emera aside and burns the nearest drive (sync: hit); the two forward pairs die (p1, p2, s1, s2) and the stern pair runs on, so the bow goes down first. The author did not say which four. Ship, drives and all three aboard move as one rig; the gangplank stays the dock's and drops from its hinge.",
  "actors": {
-  "emera": {
+  "lead": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "fp_emera_aboard"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_aboard"
+  },
+  "evan": {
+   "ref": "npc",
+   "npc": "fp_evan_aboard"
+  },
+  "xeras": {
+   "ref": "npc",
+   "npc": "fp_xeras_dock"
+  },
+  "g1": {
+   "ref": "npc",
+   "npc": "fp_gunner_1"
+  },
+  "g2": {
+   "ref": "npc",
+   "npc": "fp_gunner_2"
+  },
+  "g3": {
+   "ref": "npc",
+   "npc": "fp_gunner_3"
+  },
+  "g4": {
+   "ref": "npc",
+   "npc": "fp_gunner_4"
+  },
+  "g5": {
+   "ref": "npc",
+   "npc": "fp_gunner_5"
+  },
+  "g6": {
+   "ref": "npc",
+   "npc": "fp_gunner_6"
   }
  },
- "poses": {},
+ "poses": {
+  "m_ready": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__raise1"
+   ],
+   "shadow": true
+  },
+  "m_aim": {
+   "atlas": "haven_mech_soldier",
+   "frames": [
+    "haven_mech_soldier__raise2",
+    "haven_mech_soldier__raise3",
+    "haven_mech_soldier__raise4",
+    "haven_mech_soldier__aim_hold"
+   ],
+   "shadow": true,
+   "fps": 8,
+   "once": true
+  },
+  "emera_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held",
+    "emera_fph__fear_hold"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "soph_threat": {
+   "atlas": "sophetia_fph",
+   "frames": [
+    "sophetia_fph__ring_threat",
+    "sophetia_fph__ring_advance"
+   ],
+   "fps": 3,
+   "once": true,
+   "shadow": true
+  },
+  "evan_aboard": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__boarded_surrender"
+   ],
+   "shadow": true
+  },
+  "x_walk": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__walk0",
+    "xeras_fps__walk1",
+    "xeras_fps__walk2",
+    "xeras_fps__walk3",
+    "xeras_fps__walk4",
+    "xeras_fps__walk5",
+    "xeras_fps__walk6",
+    "xeras_fps__walk7"
+   ],
+   "shadow": true,
+   "fps": 6
+  },
+  "x_rest": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_rest"
+   ],
+   "shadow": true
+  },
+  "x_offer": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_offer"
+   ],
+   "shadow": true
+  },
+  "x_reach": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_reach"
+   ],
+   "shadow": true
+  },
+  "x_lower": {
+   "atlas": "xeras_fps",
+   "frames": [
+    "xeras_fps__command_lower"
+   ],
+   "shadow": true
+  },
+  "s_release": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__release"
+   ],
+   "shadow": true
+  },
+  "s_shove": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__shove"
+   ],
+   "shadow": false
+  },
+  "s_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": false,
+   "mirror": true
+  },
+  "s_alarm": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__alarm"
+   ],
+   "shadow": false,
+   "mirror": true
+  },
+  "m_release": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__release"
+   ],
+   "shadow": false
+  },
+  "m_stumble": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__stumble"
+   ],
+   "shadow": false
+  },
+  "m_brace": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__brace"
+   ],
+   "shadow": false
+  },
+  "m_alarm": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__alarm"
+   ],
+   "shadow": false
+  },
+  "e_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": false
+  },
+  "e_grip": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__grip"
+   ],
+   "shadow": false,
+   "offset": [
+    -3.18,
+    -26.67
+   ]
+  }
+ },
  "timeline": {
   "tracks": [
    {
@@ -21,103 +228,117 @@
     "kind": "camera",
     "clips": [
      {
-      "id": "cam_berth",
+      "id": "cam",
       "at": 0,
       "dur": 0,
       "step": {
        "shot": {
-        "x": 530,
-        "y": 212,
+        "x": 520,
+        "y": 190,
         "h": 62,
-        "zoom": 2,
-        "frame_y": 0.6
+        "zoom": 2.0,
+        "frame_y": 0.5,
+        "move": 0
+       }
+      }
+     },
+     {
+      "id": "cam_x",
+      "at": {
+       "after": "say_over",
+       "offset": 0.02
+      },
+      "dur": 0.8,
+      "step": {
+       "shot": {
+        "x": 536,
+        "y": 190,
+        "h": 70,
+        "zoom": 2.0,
+        "frame_y": 0.5,
+        "move": 0.8
        }
       }
      },
      {
       "id": "shake_engines",
-      "at": 1.2,
-      "dur": 2.4,
+      "at": {
+       "after": "say_over",
+       "offset": 0.95
+      },
+      "dur": 2.2,
       "step": {
        "shake": {
-        "amp": 1.5,
-        "t": 2.4
+        "amp": 2.2,
+        "t": 2.2
        }
       }
      },
      {
-      "id": "cam_hold",
-      "at": 4.0,
-      "dur": 1.4,
+      "id": "cam_soph",
+      "at": {
+       "after": "say_stupid",
+       "offset": 0.05
+      },
+      "dur": 0.7,
       "step": {
-       "hold": 1.4
-      }
-     }
-    ]
-   },
-   {
-    "id": "props",
-    "kind": "props",
-    "clips": [
-     {
-      "id": "gunship_show",
-      "at": 0.4,
-      "dur": 0,
-      "step": {
-       "prop": {
-        "id": "gunship",
-        "visible": true
-       }
-      }
-     },
-     {
-      "id": "gunship_in",
-      "at": 0.4,
-      "dur": 3.6,
-      "step": {
-       "prop_move": {
-        "id": "gunship",
-        "x": 588,
-        "y": 186,
+       "shot": {
+        "x": 556,
+        "y": 184,
         "h": 58,
-        "t": 3.6,
-        "ease": "out",
-        "wait": true
+        "zoom": 2.7,
+        "frame_y": 0.5,
+        "move": 0.7
        }
       }
-     }
-    ]
-   },
-   {
-    "id": "light",
-    "kind": "lighting",
-    "clips": [
+     },
      {
-      "id": "glare_on",
-      "at": 2.4,
-      "dur": 0,
+      "id": "cam_cast",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.35
+      },
+      "dur": 0.4,
       "step": {
-       "light": {
-        "id": "gunship_glare",
-        "on": true
+       "shot": {
+        "x": 545,
+        "y": 184,
+        "h": 52,
+        "zoom": 2.35,
+        "frame_y": 0.52,
+        "move": 0.4
        }
       }
-     }
-    ]
-   },
-   {
-    "id": "fade",
-    "kind": "transitions",
-    "clips": [
+     },
      {
-      "id": "to_black",
-      "at": 5.4,
+      "id": "shake_hit",
+      "at": {
+       "after": "hit",
+       "offset": 0
+      },
       "dur": 0.8,
       "step": {
-       "fade": {
-        "to": 1,
-        "duration": 0.8,
-        "wait": true
+       "shake": {
+        "amp": 7,
+        "t": 0.8
+       }
+      }
+     },
+     {
+      "id": "cam_drop",
+      "at": {
+       "after": "hit",
+       "offset": 1.0
+      },
+      "dur": 0.5,
+      "step": {
+       "shot": {
+        "x": 545,
+        "y": 190,
+        "h": 36,
+        "zoom": 2.0,
+        "frame_y": 0.5,
+        "move": 0.5
        }
       }
      }
@@ -128,12 +349,1187 @@
     "kind": "actor",
     "clips": [
      {
-      "id": "hide_lead",
+      "id": "lead_off",
       "at": 0,
       "dur": 0,
       "step": {
        "hide": {
-        "actor": "emera"
+        "actor": "lead"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "xeras",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "x_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "xeras",
+        "x": 360,
+        "y": 212,
+        "face": "right",
+        "pose": "x_walk"
+       }
+      }
+     },
+     {
+      "id": "x_walk",
+      "at": 0.05,
+      "dur": 1.2,
+      "step": {
+       "move": {
+        "actor": "xeras",
+        "x": 424,
+        "y": 212,
+        "t": 1.2,
+        "pose": "x_walk",
+        "ease": "linear"
+       }
+      }
+     },
+     {
+      "id": "x_stop",
+      "at": 1.27,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "xeras",
+        "pose": "x_rest"
+       }
+      }
+     },
+     {
+      "id": "x_order",
+      "at": {
+       "after": "gun_up",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "xeras",
+        "pose": "x_lower"
+       }
+      }
+     },
+     {
+      "id": "x_react",
+      "at": {
+       "after": "hit",
+       "offset": 0.2
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "xeras",
+        "pose": "x_reach"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sophetia",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "soph_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 553,
+        "y": 180.3,
+        "face": "right",
+        "pose": "soph_threat",
+        "h": 36
+       }
+      }
+     },
+     {
+      "id": "s_release",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_release"
+       }
+      }
+     },
+     {
+      "id": "s_shove",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.35
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_shove"
+       }
+      }
+     },
+     {
+      "id": "s_turn",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.8
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 553,
+        "y": 180.3,
+        "face": "left",
+        "pose": "s_cast",
+        "h": 36
+       }
+      }
+     },
+     {
+      "id": "s_alarm",
+      "at": {
+       "after": "hit",
+       "offset": 1.05
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_alarm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "emera",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "emera_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "emera",
+        "x": 564,
+        "y": 179.8,
+        "face": "right",
+        "pose": "emera_held",
+        "h": 36
+       }
+      }
+     },
+     {
+      "id": "m_release",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "m_release"
+       }
+      }
+     },
+     {
+      "id": "m_go",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.38
+      },
+      "dur": 0.35,
+      "step": {
+       "move": {
+        "actor": "emera",
+        "x": 584,
+        "y": 180.4,
+        "t": 0.35,
+        "h": 36,
+        "pose": "m_stumble",
+        "ease": "out",
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "m_brace",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.78
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "m_brace"
+       }
+      }
+     },
+     {
+      "id": "m_alarm",
+      "at": {
+       "after": "hit",
+       "offset": 1.0
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "emera",
+        "pose": "m_alarm"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "evan",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "evan_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 600,
+        "y": 179.6,
+        "face": "left",
+        "pose": "evan_aboard",
+        "h": 36
+       }
+      }
+     },
+     {
+      "id": "evan_go",
+      "at": {
+       "after": "hit",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "evan",
+        "x": 600,
+        "y": 179.6,
+        "face": "right",
+        "pose": "e_reach",
+        "h": 36
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "gun",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "rig_gun0",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "rig": {
+        "id": "gun",
+        "props": [
+         "gunship",
+         "gun_turret_a"
+        ],
+        "actors": [
+         "g1",
+         "g2",
+         "g3",
+         "g4",
+         "g5",
+         "g6"
+        ],
+        "pivot": {
+         "x": 654,
+         "y": 186,
+         "h": 40
+        },
+        "h": -190
+       }
+      }
+     },
+     {
+      "id": "gun_show",
+      "at": 0.1,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "gunship",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "t_a",
+      "at": 0.1,
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "gun_turret_a",
+        "visible": true
+       }
+      }
+     },
+     {
+      "id": "gun_up",
+      "at": {
+       "after": "say_over",
+       "offset": 0.1
+      },
+      "dur": 3.0,
+      "step": {
+       "rig": {
+        "id": "gun",
+        "h": 0,
+        "t": 3.0,
+        "ease": "out",
+        "sway": {
+         "h": 1.2,
+         "period": 3.6
+        }
+       }
+      }
+     },
+     {
+      "id": "aim_a",
+      "at": {
+       "after": "gun_up",
+       "offset": 0.05
+      },
+      "dur": 0.8,
+      "step": {
+       "prop_move": {
+        "id": "gun_turret_a",
+        "t": 0.8,
+        "spin": 0.012
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g1",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g1_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g1",
+        "x": 516,
+        "y": 172,
+        "face": "right",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g1_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g1"
+       }
+      }
+     },
+     {
+      "id": "g1_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g1"
+       }
+      }
+     },
+     {
+      "id": "g1_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.45
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g1",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g2",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g2_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g2",
+        "x": 530,
+        "y": 172,
+        "face": "right",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g2_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g2"
+       }
+      }
+     },
+     {
+      "id": "g2_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g2"
+       }
+      }
+     },
+     {
+      "id": "g2_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.4
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g2",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g3",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g3_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g3",
+        "x": 545,
+        "y": 172,
+        "face": "right",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g3_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g3"
+       }
+      }
+     },
+     {
+      "id": "g3_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g3"
+       }
+      }
+     },
+     {
+      "id": "g3_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.35
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g3",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g4",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g4_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g4",
+        "x": 616,
+        "y": 172,
+        "face": "left",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g4_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g4"
+       }
+      }
+     },
+     {
+      "id": "g4_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g4"
+       }
+      }
+     },
+     {
+      "id": "g4_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.3
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g4",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g5",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g5_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g5",
+        "x": 630,
+        "y": 172,
+        "face": "left",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g5_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g5"
+       }
+      }
+     },
+     {
+      "id": "g5_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g5"
+       }
+      }
+     },
+     {
+      "id": "g5_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.25
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g5",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "g6",
+    "kind": "actor",
+    "clips": [
+     {
+      "id": "g6_in",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "g6",
+        "x": 642,
+        "y": 172,
+        "face": "left",
+        "pose": "m_ready",
+        "h": 18
+       }
+      }
+     },
+     {
+      "id": "g6_off",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "hide": {
+        "actor": "g6"
+       }
+      }
+     },
+     {
+      "id": "g6_on",
+      "at": {
+       "after": "say_over",
+       "offset": 1.8
+      },
+      "dur": 0,
+      "step": {
+       "show": {
+        "actor": "g6"
+       }
+      }
+     },
+     {
+      "id": "g6_aim",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.2
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "g6",
+        "pose": "m_aim"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ship",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "rig_ship",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "rig": {
+        "id": "ship",
+        "props": [
+         "br_*"
+        ],
+        "actors": [
+         "sophetia",
+         "emera",
+         "evan"
+        ],
+        "pivot": {
+         "x": 575,
+         "y": 180,
+         "h": 34
+        },
+        "sway": {
+         "h": 0.7,
+         "rot": 0.25,
+         "period": 4.2
+        }
+       }
+      }
+     },
+     {
+      "id": "lurch",
+      "at": {
+       "after": "hit",
+       "offset": 0.25
+      },
+      "dur": 0.35,
+      "step": {
+       "rig": {
+        "id": "ship",
+        "rot": -3,
+        "h": -5,
+        "t": 0.35,
+        "ease": "out",
+        "sway": {
+         "x": 0.8,
+         "h": 0.9,
+         "rot": 0.4,
+         "period": 0.16
+        }
+       }
+      }
+     },
+     {
+      "id": "drop",
+      "at": {
+       "after": "hit",
+       "offset": 0.95
+      },
+      "dur": 1.0,
+      "step": {
+       "rig": {
+        "id": "ship",
+        "rot": -17,
+        "h": -290,
+        "x": -14,
+        "t": 1.0,
+        "ease": "fall"
+       }
+      }
+     },
+     {
+      "id": "rig_plank",
+      "at": {
+       "after": "hit",
+       "offset": 1.0
+      },
+      "dur": 0.9,
+      "step": {
+       "rig": {
+        "id": "plank",
+        "props": [
+         "brg_*"
+        ],
+        "pivot": {
+         "x": 457.2,
+         "y": 192.4,
+         "h": 1.5
+        },
+        "rot": 58,
+        "t": 0.9,
+        "ease": "fall"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "drives",
+    "kind": "props",
+    "clips": [
+     {
+      "id": "dead_p1",
+      "at": {
+       "after": "hit",
+       "offset": 0.02
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "br_drive_p1",
+        "visible": true,
+        "anim": "burnt"
+       }
+      }
+     },
+     {
+      "id": "dead_p2",
+      "at": {
+       "after": "hit",
+       "offset": 0.3
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "br_drive_p2",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "dead_s1",
+      "at": {
+       "after": "hit",
+       "offset": 0.42
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "br_drive_s1",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "dead_s2",
+      "at": {
+       "after": "hit",
+       "offset": 0.55
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "br_drive_s2",
+        "visible": true,
+        "anim": "off"
+       }
+      }
+     },
+     {
+      "id": "blast",
+      "at": {
+       "after": "hit",
+       "offset": 0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "drive_blast",
+        "visible": true,
+        "anim": "burst"
+       }
+      }
+     },
+     {
+      "id": "blast_off",
+      "at": {
+       "after": "hit",
+       "offset": 0.65
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "drive_blast",
+        "visible": false
+       }
+      }
+     },
+     {
+      "id": "floor_front",
+      "at": {
+       "after": "hit",
+       "offset": 1.0
+      },
+      "dur": 0,
+      "step": {
+       "prop": {
+        "id": "dock_floor_front",
+        "visible": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "light",
+    "kind": "lighting",
+    "clips": [
+     {
+      "id": "ring",
+      "at": 0,
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat_deck",
+        "on": true
+       }
+      }
+     },
+     {
+      "id": "ring_off",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.3
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "ring_heat_deck",
+        "on": false
+       }
+      }
+     },
+     {
+      "id": "glare",
+      "at": {
+       "after": "gun_up",
+       "offset": -0.9
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "gunship_glare",
+        "on": true
+       }
+      }
+     },
+     {
+      "id": "g1",
+      "at": {
+       "after": "hit",
+       "offset": 0.02
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "glow_p1",
+        "on": false
+       }
+      }
+     },
+     {
+      "id": "g2",
+      "at": {
+       "after": "hit",
+       "offset": 0.3
+      },
+      "dur": 0,
+      "step": {
+       "light": {
+        "id": "glow_p2",
+        "on": false
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "ray",
+    "kind": "environment",
+    "clips": [
+     {
+      "id": "cast_motes",
+      "at": {
+       "after": "say_truly",
+       "offset": 0.8
+      },
+      "dur": 0,
+      "step": {
+       "motes": {
+        "at": {
+         "actor": "sophetia",
+         "x": 20,
+         "h": 31
+        },
+        "n": 14,
+        "radius": 10,
+        "t": 0.55,
+        "wait": false
+       }
+      }
+     },
+     {
+      "id": "bolt",
+      "at": {
+       "after": "hit",
+       "offset": -0.1
+      },
+      "dur": 0.3,
+      "step": {
+       "beam": {
+        "from": {
+         "actor": "sophetia",
+         "x": 21,
+         "h": 31
+        },
+        "to": {
+         "rig": "ship",
+         "x": 516,
+         "y": 180,
+         "h": 16
+        },
+        "t": 0.3,
+        "width": 2.2,
+        "color": "#ffc860"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "sync",
+    "kind": "gameplay",
+    "clips": [
+     {
+      "id": "hit",
+      "at": {
+       "after": "say_truly",
+       "offset": 1.45
+      },
+      "dur": 0,
+      "step": {
+       "sync": true
+      }
+     },
+     {
+      "id": "arc1",
+      "at": {
+       "after": "hit",
+       "offset": 0.1
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "sparks": {
+          "x": 516,
+          "y": 182,
+          "h": 16,
+          "n": 16,
+          "color": "#8fe8ff"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "arc2",
+      "at": {
+       "after": "hit",
+       "offset": 0.4
+      },
+      "dur": 0,
+      "step": {
+       "effects": [
+        {
+         "sparks": {
+          "x": 588,
+          "y": 182,
+          "h": 18,
+          "n": 12,
+          "color": "#8fe8ff"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say_over",
+      "at": 1.4,
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "over",
+        "until": "stupid"
+       }
+      }
+     },
+     {
+      "id": "say_stupid",
+      "at": {
+       "after": "gun_up",
+       "offset": 0.15
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "stupid",
+        "until": "sadden"
+       }
+      }
+     },
+     {
+      "id": "say_truly",
+      "at": {
+       "after": "say_stupid",
+       "offset": 0.9
+      },
+      "dur": 0.05,
+      "step": {
+       "dialogue": {
+        "node": "sadden"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "to_sky",
+      "at": {
+       "after": "hit",
+       "offset": 2.05
+      },
+      "dur": 0,
+      "step": {
+       "transition": {
+        "room": "fp_exterior",
+        "spawn": "view",
+        "cinematic": "cine_fp_plummet",
+        "style": "cut"
        }
       }
      }
@@ -141,7 +1537,17 @@
    }
   ]
  },
- "end": [
+ "end": [],
+ "skip_end": [
+  {
+   "set_flag": "test_fp_fallen"
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
+  },
   {
    "end_level": true
   }

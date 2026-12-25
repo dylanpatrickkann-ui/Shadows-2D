@@ -1,0 +1,143 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_window_talk",
+  "title": "At the window",
+  "speakers": {
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "man": {
+      "name": "Man in a lab coat",
+      "character": "sadem"
+    },
+    "doctor": {
+      "name": "The doctor",
+      "character": "sadem"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    }
+  },
+  "entry": [
+    {
+      "node": "further"
+    }
+  ],
+  "nodes": {
+    "further": {
+      "speaker": "alex",
+      "lines": [
+        "How much further?"
+      ],
+      "next": "there"
+    },
+    "there": {
+      "speaker": "rose",
+      "lines": [
+        "There she is.",
+        "We just have to get to the ship."
+      ],
+      "next": "not_leaving"
+    },
+    "not_leaving": {
+      "speaker": "alex",
+      "lines": [
+        "Fuck that! I ain’t leaving without him!"
+      ],
+      "next": "care"
+    },
+    "care": {
+      "speaker": "rose",
+      "lines": [
+        "Sophetia will take care of Evan.",
+        "Don’t worry—"
+      ],
+      "next": "hope"
+    },
+    "hope": {
+      "speaker": "man",
+      "lines": [
+        "I do hope so. The general has many questions for her."
+      ],
+      "next": "unnecessary"
+    },
+    "unnecessary": {
+      "speaker": "man",
+      "lines": [
+        "This is all very unnecessary."
+      ],
+      "next": "you"
+    },
+    "you": {
+      "speaker": "alex",
+      "lines": [
+        "Y-you’re the guy from the study… The—the doctor."
+      ],
+      "next": "remember"
+    },
+    "remember": {
+      "speaker": "doctor",
+      "lines": [
+        "Ah, you remember!",
+        "Now, C-49… Erm, Mr. Conant, you’re in grave need of treatment.",
+        "We need to ensure you remain stable; your abilities are very immature—"
+      ],
+      "next": "run"
+    },
+    "run": {
+      "speaker": "rose",
+      "lines": [
+        "Run, Alex. Get to the ship."
+      ],
+      "next": "no"
+    },
+    "no": {
+      "speaker": "alex",
+      "lines": [
+        "No."
+      ],
+      "next": "what"
+    },
+    "what": {
+      "speaker": "rose",
+      "lines": [
+        "What? Alex, you need to get out of here. Get to—"
+      ],
+      "next": "dark"
+    },
+    "dark": {
+      "speaker": "alex",
+      "lines": [
+        "I’m sick of being in the dark, yo! I ain’t going anywhere ’til I know who you are!",
+        "Now tell me what’s going on!"
+      ],
+      "next": "brave"
+    },
+    "brave": {
+      "speaker": "doctor",
+      "lines": [
+        "We have a brave one here. Rose, you could learn something from this young man. Courage. Honor. The pursuit of truth.",
+        "And to think you almost stole him away from us.",
+        "Alex, did Rose ever tell you that Sophetia is an archmage from the Empire? Come to our city to finish what they started?",
+        "Yes, I was there at the study. I’m the man who oversees the program. I understand you must be very confused.",
+        "Proper training is essential, especially so shortly after your Awakening.",
+        "Please, Mr. Conant. Come with me, and I can teach you everything you’d—"
+      ],
+      "next": "called"
+    },
+    "called": {
+      "speaker": "evan",
+      "lines": [
+        "Alex!"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 5, pp. 33-34), verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. The call from below is given to Evan (the text: \"not from the doctor or Rose but from someone below\"). Sadem is a man in a lab coat until Alex places him."
+}

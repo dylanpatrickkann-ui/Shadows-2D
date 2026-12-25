@@ -1,13 +1,14 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_fp_doorknob",
- "title": "Fang's Point: the doorknob (blocking)",
+ "title": "Fang's Point: the doorknob",
  "room": "fp_service_corridor",
+ "dialogue": "fp_knob_talk",
  "once": true,
  "skippable": true,
  "letterbox": true,
  "portraits": false,
- "notes": "Draft. One sync point, cut: the ring's ray, the flash, the knob and Evan's recoil hang off it. Sophetia's aim is the approved light-bolt release pose (2026-12-20). Evan's two poses are stand-ins and say which art they wait for.",
+ "notes": "Unit 1.18, manuscript p. 32, approved art of 2026-12-24. One sync point, cut: the ring's ray, the flash, the knob and Evan's recoil hang off it. Evan's fist closes on the painted knob (x 399, h 36 at the door plane); Sophetia leads, so she turns back from the right, as drawn, never mirrored. Then she opens the door herself and draws him through.",
  "actors": {
   "sophetia": {
    "ref": "hero"
@@ -18,29 +19,79 @@
   }
  },
  "poses": {
-  "evan_grab": {
-   "atlas": "evan",
+  "e_reach": {
+   "atlas": "evan_fpk",
    "frames": [
-    "cast1"
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "e_grab": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__grab"
+   ],
+   "shadow": true
+  },
+  "e_recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "e_hands": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "e_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "s_walk": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__walk"
+   ],
+   "shadow": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__turn"
    ],
    "shadow": true,
-   "art_needed": "Evan's hand on the doorknob (evan_knob_grab)"
+   "mirror": true
   },
-  "evan_recoil": {
-   "atlas": "evan_attacks",
+  "s_aim": {
+   "atlas": "sophetia_fpk",
    "frames": [
-    "hurt0",
-    "hurt1"
+    "sophetia_fpk__aim",
+    "sophetia_fpk__aim_hold"
    ],
+   "shadow": true,
+   "mirror": true,
    "fps": 6,
-   "once": true,
-   "shadow": true,
-   "art_needed": "Evan snatching his hand back (evan_knob_recoil)"
+   "once": true
   },
-  "soph_point": {
-   "atlas": "sophetia_fps",
+  "s_warn": {
+   "atlas": "sophetia_fpk",
    "frames": [
-    "sophetia_fps__ring_aim"
+    "sophetia_fpk__warn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_resume": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__resume"
    ],
    "shadow": true
   }
@@ -57,11 +108,11 @@
       "dur": 0.5,
       "step": {
        "shot": {
-        "x": 369.0,
-        "y": 214.0,
-        "h": 39.0,
+        "x": 398,
+        "y": 212,
+        "h": 40,
         "zoom": 2.6,
-        "frame_y": 0.6,
+        "frame_y": 0.5,
         "move": 0.5
        }
       }
@@ -75,11 +126,12 @@
       "dur": 0,
       "step": {
        "shot": {
-        "x": 384.0,
-        "y": 214.0,
-        "h": 33.0,
-        "zoom": 3.2,
-        "frame_y": 0.6
+        "x": 404,
+        "y": 212,
+        "h": 38,
+        "zoom": 3.0,
+        "frame_y": 0.5,
+        "move": 0
        }
       }
      },
@@ -100,30 +152,30 @@
      {
       "id": "cam_open",
       "at": {
-       "after": "cut",
-       "offset": 1.0
+       "after": "say",
+       "offset": 0.1
       },
-      "dur": 0.4,
+      "dur": 0.6,
       "step": {
        "shot": {
-        "x": 369.0,
-        "y": 214.0,
-        "h": 39.0,
-        "zoom": 2.6,
-        "frame_y": 0.6,
-        "move": 0.4
+        "x": 398,
+        "y": 212,
+        "h": 40,
+        "zoom": 2.5,
+        "frame_y": 0.5,
+        "move": 0.6
        }
       }
      },
      {
       "id": "cam_hold",
       "at": {
-       "after": "cut",
-       "offset": 2.6
+       "after": "say",
+       "offset": 1.0
       },
-      "dur": 0.5,
+      "dur": 0.3,
       "step": {
-       "hold": 0.5
+       "hold": 0.3
       }
      }
     ]
@@ -135,33 +187,78 @@
      {
       "id": "soph_mark",
       "at": 0,
-      "dur": 0.7,
+      "dur": 0.8,
       "step": {
        "walk": {
         "actor": "sophetia",
-        "x": 324.0,
-        "y": 209.5,
-        "speed": 90,
+        "x": 438,
+        "y": 207,
+        "speed": 120,
         "face": "right"
        }
       }
      },
      {
+      "id": "soph_turn",
+      "at": 1.0,
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 438,
+        "y": 207,
+        "face": "left",
+        "pose": "s_turn"
+       }
+      }
+     },
+     {
       "id": "soph_aim",
-      "at": 0.95,
+      "at": 1.2,
       "dur": 0,
       "step": {
        "pose": {
         "actor": "sophetia",
-        "pose": "soph_point"
+        "pose": "s_aim"
+       }
+      }
+     },
+     {
+      "id": "soph_warn",
+      "at": {
+       "after": "cut",
+       "offset": 0.55
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "sophetia",
+        "pose": "s_warn"
+       }
+      }
+     },
+     {
+      "id": "soph_go",
+      "at": {
+       "after": "say",
+       "offset": 0.3
+      },
+      "dur": 0,
+      "step": {
+       "place": {
+        "actor": "sophetia",
+        "x": 436,
+        "y": 207,
+        "face": "right",
+        "pose": "s_resume"
        }
       }
      },
      {
       "id": "soph_rest",
       "at": {
-       "after": "cut",
-       "offset": 0.9
+       "after": "say",
+       "offset": 0.75
       },
       "dur": 0,
       "step": {
@@ -179,25 +276,37 @@
     "clips": [
      {
       "id": "evan_step",
-      "at": 0.2,
-      "dur": 0.5,
+      "at": 0.1,
+      "dur": 0.45,
       "step": {
        "move": {
         "actor": "evan",
-        "x": 379.5,
-        "y": 199.0,
-        "t": 0.5
+        "x": 385,
+        "y": 191,
+        "t": 0.45,
+        "face": "right"
+       }
+      }
+     },
+     {
+      "id": "evan_reach",
+      "at": 0.6,
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "e_reach"
        }
       }
      },
      {
       "id": "evan_hand",
-      "at": 0.75,
+      "at": 0.8,
       "dur": 0,
       "step": {
        "pose": {
         "actor": "evan",
-        "pose": "evan_grab"
+        "pose": "e_grab"
        }
       }
      },
@@ -207,28 +316,44 @@
        "after": "cut",
        "offset": 0
       },
-      "dur": 0.25,
+      "dur": 0.2,
       "step": {
        "move": {
         "actor": "evan",
-        "x": 364.5,
-        "t": 0.25,
-        "pose": "evan_recoil",
-        "face": "right"
+        "x": 376,
+        "y": 194,
+        "t": 0.2,
+        "pose": "e_recoil",
+        "face": "right",
+        "ease": "out"
        }
       }
      },
      {
-      "id": "evan_rest",
+      "id": "evan_hands",
       "at": {
        "after": "cut",
-       "offset": 0.7
+       "offset": 0.45
       },
       "dur": 0,
       "step": {
        "pose": {
         "actor": "evan",
-        "pose": null
+        "pose": "e_hands"
+       }
+      }
+     },
+     {
+      "id": "evan_nod",
+      "at": {
+       "after": "say",
+       "offset": 0.15
+      },
+      "dur": 0,
+      "step": {
+       "pose": {
+        "actor": "evan",
+        "pose": "e_comply"
        }
       }
      }
@@ -242,12 +367,13 @@
       "id": "knob_gone",
       "at": {
        "after": "cut",
-       "offset": 0
+       "offset": 0.06
       },
       "dur": 0,
       "step": {
        "prop": {
         "id": "service_door",
+        "visible": true,
         "anim": "knob_cut"
        }
       }
@@ -256,7 +382,7 @@
       "id": "knob_show",
       "at": {
        "after": "cut",
-       "offset": 0
+       "offset": 0.06
       },
       "dur": 0,
       "step": {
@@ -270,20 +396,20 @@
       "id": "knob_fall",
       "at": {
        "after": "cut",
-       "offset": 0
+       "offset": 0.06
       },
       "dur": 0.4,
       "step": {
        "prop_move": {
         "id": "knob",
         "from": {
-         "x": 399.0,
-         "y": 199.0,
-         "h": 27.0
+         "x": 399,
+         "y": 199,
+         "h": 36
         },
-        "x": 393.0,
-        "y": 208.0,
-        "h": 0.0,
+        "x": 393,
+        "y": 208,
+        "h": 0,
         "t": 0.4,
         "arc": 4,
         "spin": 1,
@@ -294,13 +420,14 @@
      {
       "id": "door_open",
       "at": {
-       "after": "cut",
-       "offset": 1.9
+       "after": "say",
+       "offset": 0.35
       },
       "dur": 0,
       "step": {
        "prop": {
         "id": "service_door",
+        "visible": true,
         "anim": "open"
        }
       }
@@ -329,7 +456,7 @@
       "id": "flash_off",
       "at": {
        "after": "cut",
-       "offset": 0.14
+       "offset": 0.16
       },
       "dur": 0,
       "step": {
@@ -357,36 +484,18 @@
       "id": "sparks_cut",
       "at": {
        "after": "cut",
-       "offset": 0
+       "offset": 0.05
       },
       "dur": 0,
       "step": {
        "effects": [
         {
          "sparks": {
-          "x": 399.0,
-          "y": 199.0,
-          "h": 27.0,
+          "x": 399,
+          "y": 199,
+          "h": 36,
           "n": 9,
           "color": "#fff2c0"
-         }
-        }
-       ]
-      }
-     },
-     {
-      "id": "line_cut",
-      "at": {
-       "after": "cut",
-       "offset": 0.7
-      },
-      "dur": 0,
-      "step": {
-       "effects": [
-        {
-         "bark": {
-          "speaker": "sophetia",
-          "text": "Don't do that again."
          }
         }
        ]
@@ -399,28 +508,85 @@
     "kind": "environment",
     "clips": [
      {
+      "id": "ring_motes",
+      "at": 1.05,
+      "dur": 0,
+      "step": {
+       "motes": {
+        "at": {
+         "actor": "sophetia",
+         "x": 18,
+         "h": 36
+        },
+        "n": 8,
+        "radius": 7,
+        "t": 1.6,
+        "prism": true,
+        "wait": false
+       }
+      }
+     },
+     {
       "id": "ring_ray",
       "at": {
        "after": "cut",
        "offset": 0
       },
-      "dur": 0.2,
+      "dur": 0.24,
       "step": {
        "beam": {
         "from": {
          "actor": "sophetia",
-         "x": 14,
-         "h": 35
+         "x": 19,
+         "h": 36
         },
         "to": {
-         "x": 399,
+         "x": 400,
          "y": 199,
          "h": 36
         },
-        "depth": 195,
-        "t": 0.2,
+        "t": 0.24,
         "width": 1,
         "color": "#ffd48a"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "out",
+    "kind": "transitions",
+    "clips": [
+     {
+      "id": "dark",
+      "at": {
+       "after": "say",
+       "offset": 1.1
+      },
+      "dur": 0.5,
+      "step": {
+       "fade": {
+        "to": 1,
+        "duration": 0.5
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "talk",
+    "kind": "dialogue",
+    "clips": [
+     {
+      "id": "say",
+      "at": {
+       "after": "cut",
+       "offset": 0.75
+      },
+      "dur": 0.1,
+      "step": {
+       "dialogue": {
+        "node": "dont"
        }
       }
      }
@@ -437,11 +603,11 @@
     {
      "fade": {
       "to": 1,
-      "duration": 0.6
+      "duration": 0
      }
     },
     {
-     "wait": 0.65
+     "wait": 0.1
     },
     {
      "lead": "emera"

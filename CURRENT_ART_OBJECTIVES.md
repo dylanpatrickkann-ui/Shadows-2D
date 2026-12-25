@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-24 (Fang's Point continuation processed and staged; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
+**Last reviewed:** 2026-12-24 (Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -16,48 +16,45 @@ Update this file whenever the author changes priorities, approves a sheet, packa
 
 All character art must match the approved illustrated Evan benchmark (`art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`) in the project sources, plus the character's own approved identity, clothing, scale and palette. Full bodies, clear separation, clean transparent backgrounds, consistent anchors, separate effect layers where appropriate. Generate one requested animation sheet at a time for author approval; package approved sheets with manifests/instructions. Keep original bytes intact. No new combat stats or unapproved story beats.
 
-## P1 — Fang's Point finale (current)
+## Fang's Point finale: art complete (author, 2026-12-24)
 
-Continuation package integrated 2026-12-24 (11 approved boards; the draft test level `test_fangs_point`). **Author in-engine review pending.** Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [review image](design/levels/fangs_point/continuation_2026_12_24_review.webp).
+**No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the draft level `test_fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
 
-**Status words here:** *source* = approved original filed; *processed* = cut and registered; *integrated* = plays in the engine; *missing* = nothing approved exists.
+**Status words here:** *source* = approved original filed; *processed* = cut and registered; *integrated* = plays in the engine; *review* = the author has accepted the staging.
 
 ### Do not generate again
 
-| Art | Source | Processed | Integrated | Note |
-|---|---|---|---|---|
-| Xeras walk right (8) | yes | yes | yes | his entrance |
-| Xeras walk left (8) | yes | yes | no | registered, waits for a scene that needs it (his dock arrival) |
-| Xeras command gestures (6) | yes | yes | 5 of 6 | `command_extend` unused |
-| Xeras overhead sweep, far and near arm (12) | yes | yes | no | the ceiling falls without a gesture (author's direction); no level loads it |
-| Shadow tide (6 states) | yes | yes | yes | separate effect layer |
-| Evan shoving Alex (6) | yes | yes | yes | two joined frames, then single poses |
-| Alex and Rose retreat (6) | yes | yes | yes | joined frames; the only HD Rose in this scene |
-| Sophetia ring cast, floor (6) | yes | yes | 5 of 6 | `ring_recover` unused |
-| Floor cut from above (4 states) | yes | yes | yes | |
-| Evan and Sophetia fall, landing, helped up (6) | yes | yes | yes | |
-| **Sophetia aiming her ring (`sophetia_ring_aim`)** | yes | yes | yes | **covered** by frame 4 of the approved light-bolt sheet of 2026-12-20. Do not draw it. |
-| Blue Rose release, drive cast, plunge, Evan's railing, Emera's climb and repair, slowing down, wet recovery | yes | **no** | no | FP-06, filed 2026-12-20 |
-| Sophetia: 20 more sheets (portraits, dash, jump, KO, beam, aid, ritual and others) | yes | one frame | one frame | filed 2026-12-20; check these before asking for any Sophetia pose |
-| Service door states, dock, collapse, Blue Rose, gangplank, wrench and hostage actions | yes | yes | yes | earlier packages |
+| Art | Source | Processed | Integrated | Review | Note |
+|---|---|---|---|---|---|
+| **FP-01** Xeras: walks, command gestures | yes | yes | yes | pending | his left walk and `command_extend` are registered, unused |
+| **FP-01** Xeras: overhead sweeps (12) | yes | yes | no | – | the ceiling falls without a gesture (author's direction); no level loads it |
+| **FP-01** Shadow tide, coil, limbs | yes | yes | yes | pending | coil and limbs come from the recovered shadow kit, released by the author 2026-12-24 |
+| **FP-02** Shove, retreat, ring cast, floor cut, fall and landing | yes | yes | yes | pending | `ring_recover` unused |
+| **FP-03** Evan at the doorknob (6), Sophetia turning, aiming, warning (6) | yes | yes | yes | pending | 5 of 6 each; the plain stand and walk are unused |
+| **FP-04** Alex and Rose at the window (6 each) | yes | yes | yes | pending | Rose's `reach_holster` unused |
+| **FP-04** Rose: pistol, knife, struck down (18) | yes | yes | yes | pending | `knife_last` unused |
+| **FP-04** Alex: eruption and restraint (12) | yes | yes | yes | pending | claws and maw are his approved combat effects |
+| **FP-04** Sadem's hand on Alex's shoulder (6) | yes | yes | yes | pending | |
+| **FP-04** Rose's pistol and dagger as props (6 views) | yes | yes | 4 of 6 | pending | the right-facing views are free for later use |
+| **FP-04** Mechanical soldiers | yes | yes | yes | pending | existing 28-frame cast: eight in the corridor, six visible on the gunship |
+| **FP-05** Departure plate, gunship reveal | yes | yes | yes | pending | plate used uncut |
+| **FP-05** Crane, hook, arch, floor edge | yes | yes | yes | pending | cut from the hangar plate's own pixels, nothing redrawn |
+| **FP-05** Gunship side view, twin turret | yes | yes | yes | pending | 100 ft against 36 ft, 2.78 to 1 |
+| **FP-06** Release and drive cast, plunge, Evan's railing, rail climb, repair, recovery (36) | yes | yes | yes | pending | Emera's `reach` and `brace_rail` unused |
+| **FP-06** Blue Rose, six drives, gangplank, damaged hull | yes | yes | yes | pending | |
+| Sophetia: 18 more sheets (portraits, dash, jump, wards, beam, aid, ritual and others) | yes | no | no | – | filed 2026-12-20; check these before asking for any Sophetia pose |
 
-### Still to draw
+Sophetia's light is drawn in code (`beam`, `motes`): never commission light sprites for her.
 
-- [ ] **DRAW — FP-03 Evan at the doorknob.** `evan_knob_grab` (hand on the knob) and `evan_knob_recoil` (snatching it back), his approved street outfit, facing right. The beat plays with stand-in poses. **Two poses; nothing else is missing from FP-03.**
-- [ ] **DRAW/CHECK — FP-04 Window confrontation.** Alex at the glass and back to it, the involuntary shadow strike, pulling the shadows back, kneeling collapse; Rose drawing and firing the pistol, being hit, down; Sadem's action poses; soldiers intercepting. Reuse Sadem's base cast, the 28-frame mechanical soldier and Alex's combat sheets first. Only the framing is staged.
-- [ ] **DRAW/CHECK — FP-05 Open sky.** Open-sky departure and fall plate or layers; a foreground crane layer for the hangar; the gunship at distant scale (about 100 ft). Reuse the filed dawn and coast plates and the gunship design.
-- [ ] **DRAW/CHECK — Rose, HD single sheet.** Idle, walk and run in the street coat. She exists in HD here only joined to Alex, so she leaves the scene in those frames and cannot stand alone beside the HD cast. See the Rose entry under P2/P3 before drawing.
+### Open, no art needed
 
-### Decide before drawing
+- [ ] **AUTHOR REVIEW.** Play "Fang's Point blocking" from the Guardian, or start at the window or the gunship.
+- [ ] **DECIDE.** Which four drives die (staged: both forward pairs); where the act ends (staged: the card cuts into the fall, then the fall itself plays, to Sophetia's question on the water).
+- [ ] **ENGINE.** Sound; a follower, so Sophetia can pull Evan along below.
 
-- [ ] **CHECK — FP-01b Shadow against light.** Sophetia's lance stopped by a coil of shadow, and the dark limbs behind Xeras, are left out. The recovered kits `shadow_eruption_fx` and `sophetia_light_fx` are cut and staged but **not approved**. The author approves pieces from them, or asks for new ones. Do not generate before that.
-- [ ] **CHECK — FP-01c Xeras on the lower dock.** His walk both ways and his gestures cover walking in. Only a hatch-burst entrance would need a new pose. Not staged.
+### Optional, only if the author sees it in review
 
-### No art needed
-
-- [ ] **AUTHOR REVIEW — FP-01 / FP-02 / FP-03.** Play "Fang's Point blocking" from the Guardian: Xeras, the split, the floor cut, the descent, the doorknob.
-- [ ] **PROCESS/STAGE — FP-06 Fall.** Cut the filed sheets (check the matte on the railing frame), then one shared transform for ship and occupants. Waits for the FP-05 sky.
-- [ ] **STAGE — Evan following Sophetia below.** The engine has no follower, so he walks ahead to the door. Sound: no sound backend yet.
+- [ ] **CHECK — Rose, HD single sheet.** Idle, walk and run in the street coat. The finale covers her with key poses; she still has no HD walk for playable scenes. See Rose under P2/P3.
 
 Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [scene brief](design/gdd/briefs/fangs_point.md). The level is a draft test, not a shipped campaign finale.
 
@@ -85,7 +82,7 @@ Source: [first playable pass](design/levels/maintenance_room_first_pass.md).
 - [ ] **DRAW — EN-01 Sentinel.** Civilian security melee construct; patrol, baton attacks, block, hurt and shutdown. Distinct from the skeletal bronze military soldier.
 - [ ] **DRAW — EN-02 Security Watcher.** Survey/orb drone; hover, scan, pulse telegraph/attack, evade, hurt, defeat; separate pulse FX.
 - [ ] **DRAW/CHECK — EN-03 Construct Gunner.** Confirm domestic security design first, then aim/fire/recoil, locomotion, hurt and defeat.
-- [ ] **DRAW/CHECK — EN-04 Mechanical Soldier.** Registered 28-frame set already covers idle/walk/rifle raise/aim/block/mauled/damaged. Add actual firing/attack, hurt and shutdown/death where combat requires them. Existing corridor poses can be staged now.
+- [ ] **DRAW/CHECK — EN-04 Mechanical Soldier.** Registered 28-frame set already covers idle/walk/rifle raise/aim/block/mauled/damaged. Add actual firing/attack, hurt and shutdown/death where combat requires them. The corridor poses are staged at Fang's Point (2026-12-24).
 - [ ] **CHECK — EN-05 Rogue civilian constructs.** Existing maintenance, loader and welder visuals; add only hostile-action states actually used.
 - [ ] **CHECK — EN-06 Street criminals.** Ruffian looks A and B already cover 34 frames each. Optional later supplements: enforcer, blade fighter, gunman, tech runner, street mage.
 - [ ] **DRAW/CHECK — EN-07 Evan combat.** Dedicated Shadow Blade/lash bodies and separate graphite/shadow FX; prioritize only abilities granted in Haven. Later precognition, Sketch and optional Arts belong to the relevant future scope.
@@ -115,7 +112,7 @@ The bar conversation and background population are implemented. Source: [Skyway 
 ## P2/P3 — Other polish and integration
 
 - [ ] **PROCESS/CHECK — Rose.** HD master handoff(s) vs current legacy x1 street/hospital/escape atlases; use exact approved source before drawing. Verify required interaction/paired actions.
-- [ ] **PROCESS — Sophetia.** Base HD cast active (idle, walk, run, talk, reach, hurt). Twenty approved additional sheets filed, including jump, dash, attacks, portraits, KO and abilities; process those needed rather than regenerating the set.
+- [ ] **PROCESS — Sophetia.** Base HD cast active (idle, walk, run, talk, reach, hurt). Eighteen approved additional sheets filed and not cut, including jump, dash, attacks, portraits, KO and abilities; process those needed rather than regenerating the set.
 - [ ] **CHECK — Study.** Review Alex group poses/vitals alignment, medical staff locomotion and Xeras walk; prioritize any defect visible in the current build.
 - [ ] **CHECK — Tim.** Sale-board beard continuity and distinct half-vial handoff; confirm ichor visual consistency before redraw.
 - [ ] **CHECK — Hospital escape.** Verify paired hospital actions, HD versions of legacy scene overrides and outfit consistency; only supplement confirmed holes.
@@ -126,7 +123,7 @@ Source: [non-background art status](design/non_background_art_status.md) (older 
 
 ## DONE / do not regenerate by default
 
-- Fang's Point continuation (2026-12-24): see "Do not generate again" under Fang's Point. Processed in full, staged except Xeras's left walk and sweep.
+- Fang's Point, whole sequence (2026-12-24): see "Do not generate again" under Fang's Point.
 - Maintenance room (2026-12-24): plate, windows, props, FX, 36 key poses, Evan's hospital stand and walk, six left-facing Alex drawings, 24 hospital portraits, parts tray.
 - Emera's lift ride and Uncle Pai's (2026-12-24): lift kit, farm, suns, restaurant, meal props, 24 HD Emera poses.
 - Opening/Haven morning environment and cast package; two integrated street toughs (eight source boards, 68 frames).

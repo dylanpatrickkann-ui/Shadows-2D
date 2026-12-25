@@ -3577,7 +3577,7 @@
       "id": "haven_mech_soldier_v1",
       "character_id": "haven_mech_soldier",
       "package": "mech soldier: walk, raise, aim_hold, block, mauled, damaged states",
-      "status": "library",
+      "status": "integrated",
       "approval": {
         "date": "2026-12-05",
         "decision": "author-approved boards (Haven_Tim_Military_Art_Handoff)"
@@ -3657,7 +3657,7 @@
         ]
       },
       "active_revision": "haven_mech_soldier_cast/1",
-      "review_notes": "Library only; enemy stats not set.",
+      "review_notes": "Library only; enemy stats not set. Staged 2026-12-24 in cine_fp_window, cine_fp_strike and cine_fp_airship (test_fangs_point).",
       "visual_debt": [
         "No attack/projectile or death frames: combat use needs attack, hit and death animations."
       ],
@@ -5260,7 +5260,7 @@
       },
       "review_notes": "Integrated 2026-12-24 in cine_fp_split and cine_fp_fall. Joined poses are fp_split_pairs; the single poses of the shove are evan_fps and alex_fps in fp_split_cast.",
       "visual_debt": [
-        "Rose has no HD single sheet in her street coat; she is only drawn joined to Alex."
+        "Rose is drawn joined to Alex in this scene."
       ]
     },
     {
@@ -5289,7 +5289,306 @@
         "decision": "approved",
         "scope": "source boards; in-engine staging not yet reviewed"
       },
-      "review_notes": "Integrated 2026-12-24 in cine_fp_split (five poses; ring_recover is registered only). sophetia_ring_aim is frame 4 of the approved sophetia_light_bolt_hd.png of 2026-12-20, used in cine_fp_doorknob: do not commission it.",
+      "review_notes": "Integrated 2026-12-24 in cine_fp_split (five poses; ring_recover is registered only). sophetia_ring_aim is frame 4 of the approved sophetia_light_bolt_hd.png of 2026-12-20, registered; the doorknob plays sophetia_knob_aim_hd since the finale package.",
+      "visual_debt": []
+    },
+    {
+      "id": "evan_doorknob_hd",
+      "character_id": "evan",
+      "outfit": "street clothes",
+      "package": "knob grab and recoil 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_evan_doorknob.png",
+          "sha256": "ba18f220564be459966b50425b3b7246a2872970e53de427ed16925d2885e2b5",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_window_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_doorknob; the plain stand is registered only.",
+      "visual_debt": []
+    },
+    {
+      "id": "sophetia_knob_aim_hd",
+      "character_id": "sophetia",
+      "outfit": "approved master design",
+      "package": "turn, ring aim, warning 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_sophetia_knob_aim.png",
+          "sha256": "ddc62c26e77299efa2a973daa97350247eee476d7a6c3f47674bea73518bd209",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_window_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_doorknob; the walk frame is registered only. Her light is drawn in code.",
+      "visual_debt": []
+    },
+    {
+      "id": "rose_window_hd",
+      "character_id": "rose",
+      "outfit": "street coat",
+      "package": "window reactions 6, pistol 6, weapon change 6, struck down 6; pistol and dagger props",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_alex_rose_window.png",
+          "sha256": "5ee8cf81c9f2fe3b404d4b5214d9fb46cd3ca044898d9142e7e069b3f294090f",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_rose_pistol_draw_fire.png",
+          "sha256": "ba2ce8aaa8b2fdd38d9c106f3c724e744adaa075f4cb5b633aa49d60222c258e",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_rose_weapon_transition.png",
+          "sha256": "aef58c420f26dc9c8a340000ec2e4a4b182de690e07e44d7e2aa91380accb8ff",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_rose_impact_collapse.png",
+          "sha256": "2fa2142b1a1300701628af3177918ec67f9f798855bab943a1a8103b206daa0e",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_rose_dropped_equipment.png",
+          "sha256": "c9af76b167781a481521b3e3e0ca48f1af7628fdf3c4a0882cef0ec18b6271d0",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_window_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 67,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_window and cine_fp_strike. Weapon props are in the fp_finale_fx kit.",
+      "visual_debt": [
+        "Key poses only: no HD idle, walk or run cycle in the street coat."
+      ]
+    },
+    {
+      "id": "alex_window_hd",
+      "character_id": "alex",
+      "outfit": "hoodie",
+      "package": "window reactions 6, involuntary eruption 6, restraint 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_alex_rose_window.png",
+          "sha256": "5ee8cf81c9f2fe3b404d4b5214d9fb46cd3ca044898d9142e7e069b3f294090f",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_alex_involuntary_eruption.png",
+          "sha256": "a0878ee4fc1f264aa7571c7c3fa40fbb5455f85db6e466e4c1c52730cf5a1753",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_alex_restrain_collapse.png",
+          "sha256": "c41bdc589e53f9418525ebc3dc57464c494e4ff096d119c64422f5ac120bb574",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_window_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 66,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_window and cine_fp_strike. Shadows are his approved combat effects.",
+      "visual_debt": []
+    },
+    {
+      "id": "sadem_alex_shoulder_hd",
+      "character_id": "sadem",
+      "outfit": "lab coat; with Alex kneeling",
+      "package": "shoulder contact 6, joined",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_finale_2026_12_24/fp_sadem_alex_shoulder.png",
+          "sha256": "949412452cd73ad10eb98372cd92a76639f58a77c92b6fba809ade868a1a9bb6",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_shoulder_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_shoulder_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 72,
+      "atlas_density": 6,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_strike.",
+      "visual_debt": []
+    },
+    {
+      "id": "sophetia_fall_hd",
+      "character_id": "sophetia",
+      "outfit": "approved master design",
+      "package": "release and drive cast 3, plunge 3, recovery 2",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_hostage_release_drive_cast_hd.png",
+          "sha256": "cd8c09b687eedf1e417add112a2a25b47489e184b821f7666f1c6b3579b58af3",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_emera_plunge_hd.png",
+          "sha256": "6364601f8675c5be883c5517399a86cae82da16ba7f280f6631a567baef3c1a5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_deceleration_recovery_hd.png",
+          "sha256": "53a37689ba5a35d4df9d954d7005da081ae229b126aa5f198ef48e6b33ebe04f",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_fall_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 65,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-20",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_airship, cine_fp_plummet, cine_fp_falling and cine_fp_splashdown.",
+      "visual_debt": []
+    },
+    {
+      "id": "emera_fall_hd",
+      "character_id": "emera",
+      "outfit": "teal jacket, backpack",
+      "package": "release 3, plunge 3, rail climb 6, repair 6, recovery 2",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_hostage_release_drive_cast_hd.png",
+          "sha256": "cd8c09b687eedf1e417add112a2a25b47489e184b821f7666f1c6b3579b58af3",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_sophetia_emera_plunge_hd.png",
+          "sha256": "6364601f8675c5be883c5517399a86cae82da16ba7f280f6631a567baef3c1a5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_emera_rail_climb_hd.png",
+          "sha256": "111eb10fd4778de431a895dab418afcd0fef9b57e017732ab8c04fa4d69bbcdb",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_emera_emergency_repair_hd.png",
+          "sha256": "fb133b0f571f80bcb86f7e5ce7d023a88fd0dfeb20913d62e63f2acdbfaae281",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_deceleration_recovery_hd.png",
+          "sha256": "53a37689ba5a35d4df9d954d7005da081ae229b126aa5f198ef48e6b33ebe04f",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_fall_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 64,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-20",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_airship, cine_fp_plummet, cine_fp_falling and cine_fp_splashdown. reach and brace_rail are registered only.",
+      "visual_debt": []
+    },
+    {
+      "id": "evan_fall_hd",
+      "character_id": "evan",
+      "outfit": "street clothes",
+      "package": "railing 6, recovery 2",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_evan_railing_grip_hd.png",
+          "sha256": "2289bd94b8cf0da38de1ccbc68e1ac912236a3ff9a0000a2413c0fa6ef374b08",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/fangs_point_hd_2026_12_20/fp_deceleration_recovery_hd.png",
+          "sha256": "53a37689ba5a35d4df9d954d7005da081ae229b126aa5f198ef48e6b33ebe04f",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#fp_fall_cast",
+        "manifest": "art/requests/fangs_point_finale_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-20",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in cine_fp_airship, cine_fp_plummet, cine_fp_falling and cine_fp_splashdown.",
       "visual_debt": []
     }
   ],
@@ -5348,11 +5647,6 @@
       "scene": "level5_the_study",
       "missing": "Xeras: only the authority idle row is extracted",
       "fallback": "narrator stage direction / existing pose"
-    },
-    {
-      "scene": "test_fangs_point",
-      "missing": "Evan's hand on the doorknob and snatching it back (evan_knob_grab, evan_knob_recoil)",
-      "fallback": "evan cast1 and hurt frames"
     }
   ]
 }

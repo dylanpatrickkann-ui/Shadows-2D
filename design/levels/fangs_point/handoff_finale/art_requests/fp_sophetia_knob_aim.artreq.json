@@ -1,0 +1,43 @@
+{
+  "format": "shadows2d.artreq/1",
+  "id": "fp_sophetia_knob_aim",
+  "kind": "character_sheet",
+  "subject": "Sophetia: turn, ring aim and warning",
+  "status": "approved",
+  "image_file": "../approved/fp_sophetia_knob_aim.png",
+  "background": "transparent",
+  "grid": {
+    "cell_w": 512,
+    "cell_h": 512
+  },
+  "notes": "Turn and aim left, then turn back right. Sync ring aim to the knob cut and existing door states; do not mirror as a substitute for the illustrated turn. No new raster FX: Sophetia mostly uses existing PROCEDURAL VECTOR light magick (author confirmed). The raised finger is the warning: Don\u2019t do that again. Nominal grid only; measure actual silhouette and foot/hand anchors.",
+  "style_refs": [
+    "../reference_only/evan_approved_style.png",
+    "../reference_only/sophetia_approved_master.png"
+  ],
+  "character": "sophetia",
+  "rows": [
+    {
+      "anim": "fp_sophetia_knob_aim_row_1",
+      "frames": 3,
+      "frame_names": [
+        "walk_right_glance_back",
+        "pivot_left",
+        "ring_aim_left"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    },
+    {
+      "anim": "fp_sophetia_knob_aim_row_2",
+      "frames": 3,
+      "frame_names": [
+        "hold_aim",
+        "warn",
+        "continue_right"
+      ],
+      "loop": false,
+      "notes": "Continue into next row in reading order; not an animation reset."
+    }
+  ]
+}

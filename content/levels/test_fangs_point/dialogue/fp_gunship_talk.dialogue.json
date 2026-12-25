@@ -1,0 +1,45 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_gunship_talk",
+  "title": "You sadden me",
+  "speakers": {
+    "xeras": {
+      "name": "Xeras",
+      "character": "xeras"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    }
+  },
+  "entry": [
+    {
+      "node": "over"
+    }
+  ],
+  "nodes": {
+    "over": {
+      "speaker": "xeras",
+      "lines": [
+        "It’s over."
+      ],
+      "next": "stupid"
+    },
+    "stupid": {
+      "speaker": "xeras",
+      "lines": [
+        "Don’t do anything stupid."
+      ],
+      "next": "sadden"
+    },
+    "sadden": {
+      "speaker": "sophetia",
+      "lines": [
+        "You sadden me, Xeras.",
+        "Truly."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 5, p. 35), verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. The gunship rises between Xeras's two lines, as in the text."
+}

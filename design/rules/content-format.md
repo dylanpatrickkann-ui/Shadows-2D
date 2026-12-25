@@ -337,6 +337,8 @@ Full format and authoring example: `design/rules/cinematics.md`.
   anywhere effects run (an `"attach": true` cinematic stages the conversation that started it).
 - Dialogue lines may carry `"expression": "<portrait expression>"` (line object, node, or speaker entry). Speakers may
   set `"portrait": false`. Portraits resolve through the speaker's `character`.
+- Props: `"flip_x": true` mirrors the drawing about its own position; `"unlit": true` leaves it out of the room's light tint (a piece cut from a
+  plate already has its light painted in).
 - A speaker entry may carry `"voice": "mind"`: the line is shown in lilac italics (telepathy).
 
 ## Alex illustrated outfits (2026-12-03; all optional, absent = old behaviour)

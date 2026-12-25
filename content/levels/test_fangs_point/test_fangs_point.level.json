@@ -560,6 +560,74 @@
       }
      },
      "notes": "hangs from the underside of the painted girder; states registered on one ceiling edge"
+    },
+    {
+     "id": "xeras_coil",
+     "sprite": "shx_recoil_0",
+     "pos": {
+      "x": 289,
+      "y": 217
+     },
+     "elev": 24,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 1,
+     "anims": {
+      "catch": {
+       "frames": [
+        "shx_recoil_0",
+        "shx_recoil_1",
+        "shx_recoil_2",
+        "shx_recoil_1",
+        "shx_recoil_0",
+        "shx_recoil_3",
+        "shx_recoil_4",
+        "shx_recoil_5"
+       ],
+       "fps": 9,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.62,
+     "notes": "catches the lance"
+    },
+    {
+     "id": "xeras_limbs",
+     "sprite": "shx_erupt_0",
+     "pos": {
+      "x": 258,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -6,
+     "anims": {
+      "rise": {
+       "frames": [
+        "shx_erupt_0",
+        "shx_erupt_1",
+        "shx_erupt_2",
+        "shx_erupt_1",
+        "shx_erupt_2"
+       ],
+       "fps": 4,
+       "mode": "once"
+      },
+      "sink": {
+       "frames": [
+        "shx_erupt_1",
+        "shx_erupt_0"
+       ],
+       "fps": 4,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "notes": "limbs folding out of the dark behind Xeras"
     }
    ],
    "npcs": [
@@ -1433,15 +1501,82 @@
      "sprite": "hgs_side",
      "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 770,
+      "x": 654,
       "y": 186
      },
      "solid": false,
-     "elev": 64,
-     "scale": 0.28,
+     "elev": -54,
+     "scale": 1.0469,
      "layer": "wall",
      "hidden": true,
-     "notes": "military airship, far; flown in by cine_fp_airship"
+     "notes": "100 ft against the Blue Rose's 36 ft: 1183 to 425.87 engine px, 2.78 to 1, at the same depth. Raised by cine_fp_airship as a rig with its turrets"
+    },
+    {
+     "id": "gun_turret_a",
+     "sprite": "hgs_turret_twin",
+     "pos": {
+      "x": 494,
+      "y": 186
+     },
+     "elev": 53,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {},
+     "layer": "wall",
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.92,
+     "notes": "stands in the forward ring of the hull and swings onto the Blue Rose"
+    },
+    {
+     "id": "hangar_front",
+     "pos": {
+      "x": 443.476,
+      "y": 186
+     },
+     "elev": -70.99,
+     "layer": "wall",
+     "solid": false,
+     "depth_offset": 0,
+     "composite": {
+      "image": "art/atlases/prototype/fp_hangar_foreground.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 400.788,
+      "height": 214.623,
+      "smooth": true
+     },
+     "notes": "Crane, wires, hook, arch, columns and floor of the plate itself (tools/extract_plate_foreground.py), exact registration: ships pass behind it"
+    },
+    {
+     "id": "dock_door_blasted",
+     "sprite": "fp_service_door_blasted",
+     "atlas": "fp_finale_fx_atlas",
+     "pos": {
+      "x": 58,
+      "y": 190
+     },
+     "layer": "wall",
+     "solid": false,
+     "scale": 0.82,
+     "hidden": true,
+     "notes": "over the painted door"
+    },
+    {
+     "id": "dock_door_after",
+     "sprite": "fp_service_door_blasted",
+     "atlas": "fp_finale_fx_atlas",
+     "pos": {
+      "x": 58,
+      "y": 190
+     },
+     "layer": "wall",
+     "solid": false,
+     "scale": 0.82,
+     "if": {
+      "flag": "test_fp_xeras_dock"
+     }
     },
     {
      "id": "dock_beacon_fp",
@@ -1526,8 +1661,8 @@
      "sprite": "fp_cargo_tarped",
      "atlas": "fangs_point_blocking_atlas",
      "pos": {
-      "x": 540,
-      "y": 214
+      "x": 632,
+      "y": 216
      },
      "solid": false
     },
@@ -1990,6 +2125,119 @@
       "not_flag": "test_fp_plank_withdrawn"
      },
      "notes": "gangplank near rail (independent layer, registered to the front trim): key 205, in front of everyone on the plank, behind actors on the dock (212+)"
+    },
+    {
+     "id": "dock_floor_front",
+     "pos": {
+      "x": 542.784,
+      "y": 205.5
+     },
+     "elev": -51.49,
+     "solid": false,
+     "hidden": true,
+     "unlit": true,
+     "depth_offset": 0,
+     "composite": {
+      "image": "art/atlases/prototype/fp_hangar_foreground.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 202.173,
+      "height": 66.699,
+      "smooth": true,
+      "crop": [
+       670,
+       499,
+       682,
+       225
+      ]
+     },
+     "notes": "the plate's floor again, in front of the ship and the gangplank, behind people on the dock: shown while they drop past the dock edge"
+    },
+    {
+     "id": "dock_blast",
+     "sprite": "fpfx_impact_blast_0",
+     "pos": {
+      "x": 62,
+      "y": 204
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_impact_blast_0",
+        "fpfx_impact_blast_1",
+        "fpfx_impact_blast_2",
+        "fpfx_impact_blast_3",
+        "fpfx_impact_blast_4",
+        "fpfx_impact_blast_5"
+       ],
+       "fps": 9,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.95
+    },
+    {
+     "id": "dock_dust",
+     "sprite": "fpfx_dust_plume_1",
+     "pos": {
+      "x": 66,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {
+      "rise": {
+       "frames": [
+        "fpfx_dust_plume_1",
+        "fpfx_dust_plume_2",
+        "fpfx_dust_plume_3",
+        "fpfx_dust_plume_4",
+        "fpfx_dust_plume_5"
+       ],
+       "fps": 6,
+       "mode": "once"
+      }
+     },
+     "atlas": "fangs_point_blocking_atlas",
+     "scale": 0.9
+    },
+    {
+     "id": "drive_blast",
+     "sprite": "fpfx_impact_blast_0",
+     "pos": {
+      "x": 516,
+      "y": 183
+     },
+     "elev": 4,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 3,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_impact_blast_0",
+        "fpfx_impact_blast_1",
+        "fpfx_impact_blast_2",
+        "fpfx_impact_blast_3",
+        "fpfx_impact_blast_4",
+        "fpfx_impact_blast_5"
+       ],
+       "fps": 9,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.5
     }
    ],
    "npcs": [
@@ -2107,6 +2355,109 @@
      "if": {
       "flag": "test_fp_boarded"
      }
+    },
+    {
+     "id": "fp_xeras_dock",
+     "character": "xeras",
+     "name": "Xeras",
+     "pos": {
+      "x": 300,
+      "y": 212
+     },
+     "facing": "right",
+     "if": {
+      "flag": "test_fp_boarded"
+     }
+    },
+    {
+     "id": "fp_gunner_1",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 516,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "right",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
+    },
+    {
+     "id": "fp_gunner_2",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 530,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "right",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
+    },
+    {
+     "id": "fp_gunner_3",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 545,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "right",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
+    },
+    {
+     "id": "fp_gunner_4",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 616,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "left",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
+    },
+    {
+     "id": "fp_gunner_5",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 630,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "left",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
+    },
+    {
+     "id": "fp_gunner_6",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 642,
+      "y": 172
+     },
+     "elevation": 18,
+     "facing": "left",
+     "if": {
+      "flag": "test_fp_window"
+     },
+     "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     }
    ],
    "triggers": [
@@ -2171,7 +2522,7 @@
     }
    ],
    "exits": [],
-   "notes": "Choreography of cine_fp_wrench_throw shifted right as one block by 90 px on 2026-12-20 (author: show the entrance door, x 28-88); timings, distances and framing offsets unchanged. The painted upper window (x 156-330) is the window of fp_observation; its height (about ten feet) is accepted. Boarding (2026-12-20, approved gangplank): the Blue Rose is moored beyond the hangar edge (origin x 430, depth 180; 36 ft = 420 engine px, its stern runs past the frame) and boarded by the gangplank from the dock edge (plate tip x 441.0, hinge x 457.2) to the side gate (gap x 547.7-573.0); the staged stairs are gone.",
+   "notes": "Choreography of cine_fp_wrench_throw shifted right as one block by 90 px on 2026-12-20 (author: show the entrance door, x 28-88); timings, distances and framing offsets unchanged. The painted upper window (x 156-330) is the window of fp_observation; its height (about ten feet) is accepted. Boarding (2026-12-20, approved gangplank): the Blue Rose is moored beyond the hangar edge (origin x 430, depth 180; 36 ft = 420 engine px, its stern runs past the frame) and boarded by the gangplank from the dock edge (plate tip x 441.0, hinge x 457.2) to the side gate (gap x 547.7-573.0); the staged stairs are gone. Finale (2026-12-24): the gunship and the plate's own crane layer; the ship moves only inside cinematics, as a rig.",
    "hero_sprite": "emera_illustrated",
    "painted": {
     "image": "art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png",
@@ -2298,11 +2649,430 @@
     "from_checkpoint": {
      "x": 45.0,
      "y": 212.5
+    },
+    "window": {
+     "x": 320,
+     "y": 206
     }
    },
    "background": [],
-   "props": [],
-   "npcs": [],
+   "props": [
+    {
+     "id": "sadem_coil",
+     "sprite": "shx_recoil_3",
+     "pos": {
+      "x": 130,
+      "y": 206
+     },
+     "elev": 2,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -3,
+     "anims": {
+      "drift": {
+       "frames": [
+        "shx_recoil_3",
+        "shx_recoil_0",
+        "shx_recoil_2",
+        "shx_recoil_4"
+       ],
+       "fps": 4,
+       "mode": "pingpong"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.95,
+     "notes": "the shifting mass around Sadem"
+    },
+    {
+     "id": "sadem_wall",
+     "sprite": "shx_erupt_1",
+     "pos": {
+      "x": 166,
+      "y": 210
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 2,
+     "anims": {
+      "rise": {
+       "frames": [
+        "shx_erupt_0",
+        "shx_erupt_1",
+        "shx_erupt_2"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.85,
+     "notes": "rises like a wall and takes each shot"
+    },
+    {
+     "id": "alex_rise",
+     "sprite": "fx_mod_curling_shadows",
+     "pos": {
+      "x": 338,
+      "y": 203
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -4,
+     "anims": {
+      "curl": {
+       "frames": [
+        "fx_mod_curling_shadows"
+       ],
+       "fps": 1,
+       "mode": "once"
+      },
+      "claws": {
+       "frames": [
+        "fx_mod_curling_shadows",
+        "fx_mod_rising_claws"
+       ],
+       "fps": 5,
+       "mode": "once"
+      },
+      "erupt": {
+       "frames": [
+        "fx_mod_rising_claws",
+        "fx_mod_ground_eruption"
+       ],
+       "fps": 6,
+       "mode": "once"
+      },
+      "wisps": {
+       "frames": [
+        "fx_mod_dissipating_wisps"
+       ],
+       "fps": 1,
+       "mode": "once"
+      }
+     },
+     "atlas": "alex_combat_fx_atlas",
+     "scale": 1.25
+    },
+    {
+     "id": "alex_maw",
+     "sprite": "fx_gnashing_maw0",
+     "pos": {
+      "x": 330,
+      "y": 205
+     },
+     "elev": 22,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 5,
+     "anims": {
+      "surge": {
+       "frames": [
+        "fx_gnashing_maw0",
+        "fx_gnashing_maw1",
+        "fx_gnashing_maw2",
+        "fx_gnashing_maw3"
+       ],
+       "fps": 12,
+       "mode": "once"
+      },
+      "hunger": {
+       "frames": [
+        "fx_gnashing_maw3",
+        "fx_gnashing_maw4",
+        "fx_gnashing_maw5"
+       ],
+       "fps": 5,
+       "mode": "pingpong"
+      }
+     },
+     "atlas": "alex_combat_fx_atlas",
+     "flip_x": true
+    },
+    {
+     "id": "alex_hit",
+     "sprite": "fx_shadow_impact0",
+     "pos": {
+      "x": 268,
+      "y": 206
+     },
+     "elev": 16,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 6,
+     "anims": {
+      "hit": {
+       "frames": [
+        "fx_shadow_impact0",
+        "fx_shadow_impact1",
+        "fx_shadow_impact2",
+        "fx_shadow_impact3",
+        "fx_shadow_impact4",
+        "fx_shadow_impact5"
+       ],
+       "fps": 11,
+       "mode": "once"
+      }
+     },
+     "atlas": "alex_combat_fx_atlas",
+     "scale": 1.15
+    },
+    {
+     "id": "rose_pistol",
+     "sprite": "fp_pistol_left",
+     "pos": {
+      "x": 236,
+      "y": 217
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {
+      "rest": {
+       "frames": [
+        "fp_pistol_floor"
+       ],
+       "fps": 1,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas"
+    },
+    {
+     "id": "rose_knife",
+     "sprite": "fp_knife_left",
+     "pos": {
+      "x": 192,
+      "y": 218
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {
+      "rest": {
+       "frames": [
+        "fp_knife_floor"
+       ],
+       "fps": 1,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_rose_window",
+     "character": "rose_fpw",
+     "name": "Rose",
+     "pos": {
+      "x": 266,
+      "y": 208
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_sadem_window",
+     "character": "sadem",
+     "name": "Sadem",
+     "pos": {
+      "x": 130,
+      "y": 209
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_1",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 104,
+      "y": 203
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_2",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 88,
+      "y": 214
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_3",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 72,
+      "y": 205
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_4",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 56,
+      "y": 216
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_5",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 44,
+      "y": 206
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_6",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 28,
+      "y": 215
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_7",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 14,
+      "y": 207
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fp_soldier_8",
+     "character": "haven_mech_soldier",
+     "name": "Mechanical soldier",
+     "pos": {
+      "x": 2,
+      "y": 214
+     },
+     "facing": "right",
+     "if": {
+      "all": [
+       {
+        "not_flag": "test_fp_window"
+       },
+       {
+        "flag": "test_fp_at_window"
+       }
+      ]
+     }
+    }
+   ],
    "triggers": [
     {
      "id": "fp_goal_window",
@@ -2334,13 +3104,1913 @@
      },
      "effects": [
       {
+       "set_flag": "test_fp_at_window"
+      },
+      {
        "cinematic": "cine_fp_window"
       }
      ]
     }
    ],
    "exits": [],
-   "notes": "Plate approved 2026-12-20. The painted window already looks down into the same hangar as fp_lower_dock. Rose, Sadem and the soldiers are not placed: their poses for this scene do not exist."
+   "notes": "Plate approved 2026-12-20. The painted window already looks down into the same hangar as fp_lower_dock. Rose, Sadem and eight mechanical soldiers are story actors of the window cinematics (2026-12-24)."
+  },
+  {
+   "id": "fp_exterior",
+   "name": "Fang's Point, from outside",
+   "size": {
+    "w": 1113,
+    "h": 371
+   },
+   "floor": {
+    "top": 180,
+    "bottom": 350
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 1113,
+     "h": 371
+    },
+    "outside_fill": "#000000"
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     2
+    ]
+   },
+   "hide_hero": true,
+   "painted": {
+    "image": "art/source/fangs_point_finale_2026_12_24/fp_exterior_departure_plate.png",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": "Painted plates; no runtime lighting.",
+   "spawns": {
+    "view": {
+     "x": 327,
+     "y": 320
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "reveal",
+     "sprite": "hgs_reveal_3q",
+     "pos": {
+      "x": 820,
+      "y": 186
+     },
+     "elev": -90,
+     "solid": false,
+     "hidden": false,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "anims": {},
+     "layer": "wall",
+     "atlas": "fp_finale_fx_atlas",
+     "notes": "the gunship's approved three-quarter reveal, 1183 engine px long: 2.78 x the Blue Rose"
+    },
+    {
+     "id": "brx_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_hull",
+     "sprite": "br_hull",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4,
+     "anims": {
+      "intact": {
+       "frames": [
+        "br_hull"
+       ],
+       "fps": 1
+      },
+      "damaged": {
+       "frames": [
+        "br_hull_damaged"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -3.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_gate",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 560,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.6,
+     "anims": {
+      "closed": {
+       "frames": [
+        "br_gate_closed"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_gate_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_p1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 625.0,
+      "y": 180
+     },
+     "elev": 26.19,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_s1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 628.0,
+      "y": 180
+     },
+     "elev": 49.19,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_p2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 696.6,
+      "y": 180
+     },
+     "elev": 29.39,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_s2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 699.6,
+      "y": 180
+     },
+     "elev": 52.39,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_p3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 772.0,
+      "y": 180
+     },
+     "elev": 34.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brx_drive_s3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 775.0,
+      "y": 180
+     },
+     "elev": 57.99,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "mist_a",
+     "sprite": "dcl_cloud_05",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 30,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.9
+    },
+    {
+     "id": "mist_b",
+     "sprite": "dcl_cloud_14",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 31,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.0
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_sophetia_ship_x",
+     "character": "sophetia_fph",
+     "name": "Sophetia",
+     "pos": {
+      "x": 668,
+      "y": 180.3
+     },
+     "elevation": 36,
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_emera_ship_x",
+     "character": "emera_fph",
+     "name": "Emera",
+     "pos": {
+      "x": 700,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_evan_ship_x",
+     "character": "evan_fph",
+     "name": "Evan",
+     "pos": {
+      "x": 626,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "triggers": [],
+   "exits": [],
+   "notes": "Insert (cine_fp_plummet). Ship and gunship are drawn at half size by their rigs, so their real ratio holds."
+  },
+  {
+   "id": "fp_open_sky",
+   "name": "Open sky",
+   "size": {
+    "w": 654.5,
+    "h": 371
+   },
+   "floor": {
+    "top": 180,
+    "bottom": 350
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 654.5,
+     "h": 371
+    },
+    "outside_fill": "#000000"
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     2
+    ]
+   },
+   "hide_hero": true,
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": "Painted plates; no runtime lighting.",
+   "spawns": {
+    "view": {
+     "x": 327,
+     "y": 320
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "sky_clouds",
+     "pos": {
+      "x": 327,
+      "y": 180
+     },
+     "elev": -230.0,
+     "layer": "wall",
+     "solid": false,
+     "depth_offset": 0,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1380,
+      "height": 460.0,
+      "smooth": true
+     }
+    },
+    {
+     "id": "sky_coast",
+     "pos": {
+      "x": 327,
+      "y": 180
+     },
+     "elev": -206.667,
+     "layer": "wall",
+     "solid": false,
+     "depth_offset": 0,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1240,
+      "height": 413.333,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "brs_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_hull",
+     "sprite": "br_hull",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4,
+     "anims": {
+      "intact": {
+       "frames": [
+        "br_hull"
+       ],
+       "fps": 1
+      },
+      "damaged": {
+       "frames": [
+        "br_hull_damaged"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -3.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_gate",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 182,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.6,
+     "anims": {
+      "closed": {
+       "frames": [
+        "br_gate_closed"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_gate_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_p1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 247.0,
+      "y": 180
+     },
+     "elev": 26.19,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_s1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 250.0,
+      "y": 180
+     },
+     "elev": 49.19,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_p2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 318.6,
+      "y": 180
+     },
+     "elev": 29.39,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_s2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 321.6,
+      "y": 180
+     },
+     "elev": 52.39,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_p3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 394.0,
+      "y": 180
+     },
+     "elev": 34.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brs_drive_s3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 397.0,
+      "y": 180
+     },
+     "elev": 57.99,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "br_crate_a",
+     "sprite": "fp_crate_strapped",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 222,
+      "y": 181
+     },
+     "elev": 36,
+     "solid": false,
+     "scale": 0.8
+    },
+    {
+     "id": "br_crate_b",
+     "sprite": "fp_crate_wood",
+     "atlas": "fangs_point_blocking_atlas",
+     "pos": {
+      "x": 274,
+      "y": 181
+     },
+     "elev": 36,
+     "solid": false,
+     "scale": 0.8
+    },
+    {
+     "id": "rush_a",
+     "sprite": "dcl_cloud_00",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -200,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.1
+    },
+    {
+     "id": "rush_b",
+     "sprite": "dcl_cloud_05",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -201,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.3
+    },
+    {
+     "id": "rush_c",
+     "sprite": "dcl_cloud_12",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -202,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.2
+    },
+    {
+     "id": "rush_d",
+     "sprite": "dcl_mist_2",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": -203,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.5
+    },
+    {
+     "id": "rush_e",
+     "sprite": "dcl_cloud_12",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 40,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.7
+    },
+    {
+     "id": "rush_f",
+     "sprite": "dcl_mist_2",
+     "pos": {
+      "x": 300,
+      "y": 330
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 41,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.8
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_sophetia_ship_s",
+     "character": "sophetia_fph",
+     "name": "Sophetia",
+     "pos": {
+      "x": 290,
+      "y": 180.3
+     },
+     "elevation": 36,
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_emera_ship_s",
+     "character": "emera_fph",
+     "name": "Emera",
+     "pos": {
+      "x": 322,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_evan_ship_s",
+     "character": "evan_fph",
+     "name": "Evan",
+     "pos": {
+      "x": 248,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "triggers": [],
+   "exits": [],
+   "notes": "The fall (cine_fp_falling). The plates are drawn as rig members over the painted layer, oversized so the horizon can roll."
+  },
+  {
+   "id": "fp_open_sea",
+   "name": "The sea",
+   "size": {
+    "w": 1113,
+    "h": 371
+   },
+   "floor": {
+    "top": 180,
+    "bottom": 350
+   },
+   "camera": {
+    "mode": "fixed",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 1113,
+     "h": 371
+    },
+    "outside_fill": "#000000"
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     2,
+     2
+    ]
+   },
+   "hide_hero": true,
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": "Painted plates; no runtime lighting.",
+   "spawns": {
+    "view": {
+     "x": 327,
+     "y": 320
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "brw_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_hull",
+     "sprite": "br_hull",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -4,
+     "anims": {
+      "intact": {
+       "frames": [
+        "br_hull"
+       ],
+       "fps": 1
+      },
+      "damaged": {
+       "frames": [
+        "br_hull_damaged"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": -3.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_gate",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 180
+     },
+     "elev": 34,
+     "solid": false,
+     "sort_offset": 1.6,
+     "anims": {
+      "closed": {
+       "frames": [
+        "br_gate_closed"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_gate_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_p1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 255.0,
+      "y": 180
+     },
+     "elev": 26.19,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_s1",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 258.0,
+      "y": 180
+     },
+     "elev": 49.19,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_p2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 326.6,
+      "y": 180
+     },
+     "elev": 29.39,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_s2",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 329.6,
+      "y": 180
+     },
+     "elev": 52.39,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_p3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 402.0,
+      "y": 180
+     },
+     "elev": 34.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "brw_drive_s3",
+     "sprite": "br_drive_on",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 405.0,
+      "y": 180
+     },
+     "elev": 57.99,
+     "solid": false,
+     "sort_offset": -6,
+     "anims": {
+      "off": {
+       "frames": [
+        "br_drive_off"
+       ],
+       "fps": 1
+      },
+      "on": {
+       "frames": [
+        "br_drive_on"
+       ],
+       "fps": 1
+      },
+      "burnt": {
+       "frames": [
+        "br_drive_burnt"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_drive_open"
+       ],
+       "fps": 1
+      },
+      "rep_closed": {
+       "frames": [
+        "br_drive_rep_closed"
+       ],
+       "fps": 1
+      },
+      "rep_open": {
+       "frames": [
+        "br_drive_rep_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose part, same registration as fp_lower_dock"
+    },
+    {
+     "id": "sea_front",
+     "pos": {
+      "x": 556.5,
+      "y": 330
+     },
+     "elev": -41,
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": 20,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1113,
+      "height": 121,
+      "smooth": true,
+      "crop": [
+       0,
+       487.9,
+       2172,
+       236.1
+      ]
+     },
+     "notes": "the plate's own water again, in front of the hull"
+    },
+    {
+     "id": "splash_bow",
+     "sprite": "fpfx_splash_0",
+     "pos": {
+      "x": 226,
+      "y": 331
+     },
+     "elev": 60,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 22,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_splash_0",
+        "fpfx_splash_1",
+        "fpfx_splash_2",
+        "fpfx_splash_3",
+        "fpfx_splash_4",
+        "fpfx_splash_5"
+       ],
+       "fps": 7,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 2.1
+    },
+    {
+     "id": "splash_mid",
+     "sprite": "fpfx_splash_1",
+     "pos": {
+      "x": 340,
+      "y": 331
+     },
+     "elev": 64,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 23,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_splash_1",
+        "fpfx_splash_3",
+        "fpfx_splash_4",
+        "fpfx_splash_5"
+       ],
+       "fps": 5,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.7
+    },
+    {
+     "id": "splash_aft",
+     "sprite": "fpfx_splash_1",
+     "pos": {
+      "x": 440,
+      "y": 331
+     },
+     "elev": 66,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 23,
+     "anims": {
+      "burst": {
+       "frames": [
+        "fpfx_splash_1",
+        "fpfx_splash_2",
+        "fpfx_splash_4",
+        "fpfx_splash_5"
+       ],
+       "fps": 6,
+       "mode": "once"
+      }
+     },
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 1.3
+    },
+    {
+     "id": "foam_c",
+     "sprite": "fpfx_foam_b",
+     "pos": {
+      "x": 320,
+      "y": 331
+     },
+     "elev": 74,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 25,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.45
+    },
+    {
+     "id": "foam_a",
+     "sprite": "fpfx_foam_c",
+     "pos": {
+      "x": 220,
+      "y": 331
+     },
+     "elev": 80,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 25,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.8
+    },
+    {
+     "id": "foam_b",
+     "sprite": "fpfx_foam_c",
+     "pos": {
+      "x": 416,
+      "y": 331
+     },
+     "elev": 80,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 25,
+     "anims": {},
+     "atlas": "fp_finale_fx_atlas",
+     "scale": 0.7
+    },
+    {
+     "id": "float_crate_a",
+     "sprite": "fp_crate_wood",
+     "pos": {
+      "x": 190,
+      "y": 331
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 21,
+     "anims": {},
+     "atlas": "fangs_point_blocking_atlas",
+     "scale": 0.75
+    },
+    {
+     "id": "float_crate_b",
+     "sprite": "fp_crate_strapped",
+     "pos": {
+      "x": 190,
+      "y": 331
+     },
+     "elev": 0,
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 21,
+     "anims": {},
+     "atlas": "fangs_point_blocking_atlas",
+     "scale": 0.7
+    }
+   ],
+   "npcs": [
+    {
+     "id": "fp_sophetia_ship_w",
+     "character": "sophetia_fph",
+     "name": "Sophetia",
+     "pos": {
+      "x": 298,
+      "y": 180.3
+     },
+     "elevation": 36,
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_emera_ship_w",
+     "character": "emera_fph",
+     "name": "Emera",
+     "pos": {
+      "x": 330,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "fp_evan_ship_w",
+     "character": "evan_fph",
+     "name": "Evan",
+     "pos": {
+      "x": 256,
+      "y": 180
+     },
+     "elevation": 36,
+     "facing": "right",
+     "anim": "idle"
+    }
+   ],
+   "triggers": [],
+   "exits": [],
+   "notes": "After the fall (cine_fp_splashdown)."
   }
  ],
  "notes": "Test content only. Spatial frame and record: design/levels/fangs_point/INTEGRATION.md. The lead passes by the \"lead\" effect between rooms.",

@@ -1,0 +1,49 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_sea_talk",
+  "title": "Alive",
+  "speakers": {
+    "emera": {
+      "name": "Emera",
+      "character": "emera"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    }
+  },
+  "entry": [
+    {
+      "node": "worked"
+    }
+  ],
+  "nodes": {
+    "worked": {
+      "speaker": "emera",
+      "lines": [
+        "I can’t believe that worked.",
+        "Are you alright?"
+      ],
+      "next": "wet"
+    },
+    "wet": {
+      "speaker": "evan",
+      "lines": [
+        "Yeah. Just… wet."
+      ],
+      "next": "uninjured"
+    },
+    "uninjured": {
+      "speaker": "sophetia",
+      "lines": [
+        "You two are uninjured?"
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "[C] Manuscript lines (Publish Cut 2, Ch. 6, p. 37), verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
+}
