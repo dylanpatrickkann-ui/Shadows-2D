@@ -241,7 +241,8 @@ const AM={E:new Map(),byImg:new Map(),queue:[],active:0,maxActive:6,need:new Set
     {const o=typeof heroLook==='function'&&LEVELS[LEVEL]?heroLook().outfit:null,lk=o&&HERO+'_'+o,L=lk&&LAZY_SHEETS[lk];
      if(L&&META[L.meta]){ensureSheet(lk);this.heroNeed.add(this.key(L.src))}
      // the same for a room's own hero_sprite sheet (2026-12-24): Emera's 1x sheet must not stand in on the lift
-     const hs=ROOMS[k]?.heroSprite,Q=hs&&LAZY_SHEETS[hs];if(Q&&META[Q.meta]){ensureSheet(hs);this.heroNeed.add(this.key(Q.src))}}
+     const hs=ROOMS[k]?.heroSprite,Q=hs&&LAZY_SHEETS[hs];if(Q&&META[Q.meta]){ensureSheet(hs);this.heroNeed.add(this.key(Q.src))}
+     const hc=hs&&META[hs]?._cast;if(hc&&LAZY_CASTS[hc]){const e=regCast(hc);this.heroNeed.add(e.k);this.request(e)}}   // or drawn from a cast
     for(const c in LAZY_CASTS)if(CASTSET[c]?.__level)this.need.add(regCast(c).k);
     for(const q of this.need){const e=this.E.get(q);if(e)this.request(e)}
     // prefetch: rooms reachable within two steps (exits, doors, scripted moves, cinematic hand-offs)
@@ -280,9 +281,11 @@ function drawAssetBadge(){if(!AM.missing.size)return;ctx.save();ctx.setTransform
 // size kept in m.acell) and each frame canvas carries .res, so every 3-argument drawImage of it lands at logical size.
 // A frame is [right-facing canvas, left-facing canvas]. The left-facing copy is cut on first use (most frames never face
 // left), from the right-facing canvas with the same mirror transform as before: identical pixels, about half the memory.
-function mirrorPair(c,e){let f=null;const pair=[c];Object.defineProperty(pair,1,{enumerable:true,get(){if(!f){f=document.createElement('canvas');f.width=c.width;f.height=c.height;if(c.res)f.res=c.res;
+function mirrorPair(c,e){let f=null;const pair=[c];Object.defineProperty(pair,1,{enumerable:true,configurable:true,get(){if(!f){f=document.createElement('canvas');f.width=c.width;f.height=c.height;if(c.res)f.res=c.res;
   const g=f.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(c,0,0);if(e&&e.state==='ready')e.dec+=c.width*c.height*4}return f}});return pair}
-function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;AM.slice(src,scope,(im,e)=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;const c=document.createElement('canvas');c.width=aw;c.height=ac;if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);if(e)e.dec+=aw*ac*4;out[n]=mirrorPair(c,e)})},()=>{m.names.forEach(n=>{if(!skip?.has(n))delete out[n]})});return out}
+function loadAtlas(m,src,out={},skip,scope='shared'){const rs=m.res||1;if(rs>1&&!m.acell){m.acell=m.cell;m.cell/=rs;m.ax/=rs;m.ay/=rs;if(m.cw){m.acw=m.cw;m.cw/=rs}}const ac=m.acell||m.cell,aw=m.acw||m.cw||ac;AM.slice(src,scope,(im,e)=>{m.names.forEach((n,i)=>{if(skip?.has(n))return;const r=Math.floor(i/m.cols),k=i%m.cols;const c=document.createElement('canvas');c.width=aw;c.height=ac;if(rs>1)c.res=rs;c.getContext('2d').drawImage(im,k*aw,r*ac,aw,ac,0,0,aw,ac);if(e)e.dec+=aw*ac*4;out[n]=mirrorPair(c,e)});
+  // cast "left" {frame: drawing}: facing left shows that character's own left-facing drawing (tattoo side kept), not a mirror image
+  for(const c in m.chars||{})for(const[r,l]of Object.entries(m.chars[c].left||{}))if(out[r]&&out[l])Object.defineProperty(out[r],1,{enumerable:true,configurable:true,get:()=>out[l][1]})},()=>{m.names.forEach(n=>{if(!skip?.has(n))delete out[n]})});return out}
 // Rectangular cells ("cw": cell width in atlas px, tools/build_board_atlas.py): tall actors keep their full height without
 // paying for a square cell. ax is the cell centre, so mirrored frames stay on their anchor.
 // Shared atlases keep their original cast. Illustrated replacement cells use the same
@@ -354,6 +357,10 @@ NSH.evan_companion=SPR.evan;{const M=EVAN_2X?META.evan_2x:META.evan,q=(n,c)=>Arr
 SPR.sophetia_standin=new Proxy({},{get:(_,n)=>{const S_=NSH.sophetia;if(!S_||typeof n!=='string')return undefined;const m=/^(idle|run|walk|interact|hurt)(\d*)$/.exec(n);
   if(!m)return undefined;const A=META.sophetia?.anims||{},q=A[m[1]==='interact'?'reach':m[1]];return q&&S_[q[(+m[2]||0)%q.length]]}});
 META.sophetia_standin={_cast:'sophetia_cast'};
+// Evan in hospital clothes (approved 2026-12-24, MR-05): neutral stand and 8-frame walk under hero frame names; talking uses the
+// neutral stand. Its cast role "hero" makes the hero drawing use the cast's own anchor. Rooms opt in with hero_sprite "evan_hospital_walk".
+SPR.evan_hospital_walk=new Proxy({},{get:(_,n)=>{const S_=NSH.evan_hospital_walk;if(!S_||typeof n!=='string')return undefined;if(S_[n])return S_[n];const m=/^(idle|talk|walk)(\d+)$/.exec(n),A=META.evan_hospital_walk?.anims;
+  if(!m||!A||+m[2]>(m[1]==='idle'?6:m[1]==='talk'?5:A.walk.length-1))return undefined;return S_[m[1]==='walk'?A.walk[+m[2]]:A.idle[0]]}});
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
 if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
@@ -403,6 +410,8 @@ const LAZY_CASTS={
   emera_lift_cast:'@asset:art/atlases/prototype/emera_lift_cast_atlas.webp',
   // 2026-12-24 maintenance room (art/requests/maintenance_room_2026_12_24.board_atlas.json): 36 held key poses of Evan, Alex and Rose
   maintenance_cast:'@asset:art/atlases/prototype/maintenance_cast_atlas.webp',
+  // the same day's supplement: Evan's hospital stand and walk (hero sprite of the subject room and the maintenance room)
+  evan_hospital_walk_cast:'@asset:art/atlases/prototype/evan_hospital_walk_atlas.webp',
   // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
   guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
 const CASTSET={};
@@ -466,7 +475,7 @@ CFX.onDiagnostic=d=>{try{console.info('[charfx] '+d.code+' '+JSON.stringify(d))}
 function cfxLegacy(field,v){if(!v)return null;for(const id in COSTUMES){const L=COSTUMES[id].legacy;if(L&&L[field]===v)return id}return null}
 // The hero's costume this frame: an explicit appearance wins, then the legacy room/level rules, then the default costume.
 function heroCostume(){const ov=S&&S.appearance&&S.appearance[HERO];if(ov&&COSTUMES[ov])return ov;
-  const leg=(room&&(cfxLegacy('hero_sprite',room.heroSprite)||cfxLegacy('hero_outfit',room.heroOutfit)))||null;if(leg&&COSTUMES[leg].character===HERO)return leg;
+  const leg=(room&&(cfxLegacy('hero_sprite',roomHeroSprite())||cfxLegacy('hero_outfit',room.heroOutfit)))||null;if(leg&&COSTUMES[leg].character===HERO)return leg;
   const o=heroLook().outfit;return CharFX.resolveCostume(CFX,HERO,{outfit:o})}
 // Runtime frame set of a costume: {SS (frames by name), ax, ay, key, kind}; requests lazy art; null until decoded.
 function cfxSheet(cid){const c=COSTUMES[cid],s=c&&c.sheet;if(!s)return null;const lz=(c.legacy||{}).lazy_sheet,L=lz&&LAZY_SHEETS[lz];
@@ -544,7 +553,9 @@ function cfxDrawPair(X,Y,face){const P=S.pair,c=P&&P.plan.combined;if(!c||!P.she
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,Y,24,5,0,0,7);ctx.fill();ctx.save();paintedActorLight(X,Y-30);ctx.drawImage(im[face>0||c.anim.mirror==='never'?0:1],Math.round(X-P.sheet.ax),Math.round(Y-P.sheet.ay));ctx.restore();return true}
 const cfxPairAnchorIs=o=>!!(S.pair&&S.pair.plan.combined&&S.pair.acts[S.pair.anchorRole].o===o);
 // Portraits: costume-aware (outfit prefixes, fallback policies, scene expression overrides); legacy rules otherwise.
-function cfxPortraitCostume(c){const ov=S&&S.appearance&&S.appearance[c];if(ov&&COSTUMES[ov])return ov;return c===HERO&&CFX.byChar[c]?heroCostume():null}
+function cfxPortraitCostume(c){const ov=S&&S.appearance&&S.appearance[c];if(ov&&COSTUMES[ov])return ov;if(c===HERO)return CFX.byChar[c]?heroCostume():null;
+  // someone else in the room: only costumes that ask for it (portraits.from_npc), by the look their NPC wears right now
+  for(const n of room&&S?npcsHere():[]){const id=n.actor&&CFX.byChar[c]&&Object.keys(COSTUMES).find(k=>COSTUMES[k].character===c&&COSTUMES[k].portraits?.from_npc&&(COSTUMES[k].legacy?.actors||[]).includes(n.actor));if(id)return id}return null}
 // Saved appearance: explicit costumes and expressions (only when set, so older saves and baselines are unchanged).
 // Actions, holds, attachments and paired actions are scene state and are never saved (a reload restores control).
 function cfxSaved(){const o={};if(S&&S.appearance&&Object.keys(S.appearance).length)o.appearance={...S.appearance};if(S&&S.expr&&Object.keys(S.expr).length)o.expressions={...S.expr};return o}
@@ -4738,7 +4749,7 @@ function startTelekinesis(P){
     if((S.tkFlights||[]).length||utilityFlag('placed',P))return false;
     const anchor=(room.props||[]).find(q=>q.id===cfg.target&&q!==P);
     if(!anchor)return false;
-    S.tkFlights=[{prop:P,x:P.cx,z:P.zf,tx:anchor.cx,tz:anchor.zf,placement:true,elapsed:0}];if(room.magick){if(Math.abs(P.cx-p.x)>4)p.face=P.cx<p.x?-1:1;p.pose={n:room.magick.pose,t:0};p.vx=p.vz=0}
+    S.tkFlights=[{prop:P,x:P.cx,z:P.zf,tx:anchor.cx,tz:anchor.zf,te:anchor.elev||0,placement:true,elapsed:0}];if(room.magick){if(Math.abs(P.cx-p.x)>4)p.face=P.cx<p.x?-1:1;p.pose={n:room.magick.pose,t:0};p.vx=p.vz=0}
     room.blocks=room.blocks.filter(b=>b.prop!==P);return true;
   }
   if(S.dis.has('offense'))return false;
@@ -4812,11 +4823,11 @@ function updateUtilityWorld(dt){
   for(const P of room.props||[])if(utilityFlag('removed',P)){P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P)}
   for(const f of S.tkFlights||[]){
     f.elapsed+=dt;const u=Math.min(1,f.elapsed/UTILITIES.telekinesis.tuning.flight_s),P=f.prop;
-    P.cx=f.x+(f.tx-f.x)*u;P.zf=f.z+(f.tz-f.z)*u;P.wy=FT+P.zf;P.elev=Math.sin(u*Math.PI)*55;
+    P.cx=f.x+(f.tx-f.x)*u;P.zf=f.z+(f.tz-f.z)*u;P.wy=FT+P.zf;P.elev=Math.sin(u*Math.PI)*55+u*(f.te||0);
     if(room.magick&&f.placement&&Math.abs(P.cx-p.x)>14)p.face=P.cx<p.x?-1:1;   // he turns with the part he is moving
     if(u<1)continue;
     if(f.placement){
-      P.elev=0;S.flags[utilityKey('placed',P.id)]=1;
+      P.elev=f.te||0;S.flags[utilityKey('placed',P.id)]=1;
       runEffects(P.telekinesis.effects);
       if(LEVEL==='maintenance'&&!S.flags.mr_cabinet_down&&[1,2,3].filter(i=>S.flags['mr_part_'+i]).length>=2){runEffects([{objective:'Talk to Alex.'},{checkpoint:true}])}
       f.done=true;if(room.magick&&p.pose&&p.pose.n===room.magick.pose)p.pose=null;continue;
@@ -4874,7 +4885,7 @@ function syncUtilityProps(){for(const P of room.props||[]){
   if(utilityFlag('removed',P)){P.hid=true;room.blocks=room.blocks.filter(b=>b.prop!==P)}
   else if(P.telekinesis?.placement&&utilityFlag('placed',P)){
     const anchor=room.props.find(q=>q.id===P.telekinesis.target);
-    if(anchor){P.cx=anchor.cx;P.zf=anchor.zf;P.wy=FT+P.zf;P.elev=0;room.blocks=room.blocks.filter(b=>b.prop!==P)}
+    if(anchor){P.cx=anchor.cx;P.zf=anchor.zf;P.wy=FT+P.zf;P.elev=anchor.elev||0;room.blocks=room.blocks.filter(b=>b.prop!==P)}
   }
 }}
 function nearestAuthoredProp(kind){const dist=P=>{const at=utilityPropPoint(P);return Math.hypot(at.x-p.x,at.z-p.z)};return (room.props||[]).filter(P=>P[kind]&&propInReach(P)).sort((a,b)=>dist(a)-dist(b))[0]}
@@ -5815,7 +5826,8 @@ function drawPits(){for(const q of room.pits||[]){const g=ctx.createLinearGradie
 function drawVent(v){const x=v.x,y0=sy(v.z,0),y1=sy(v.z+v.d,0);ctx.fillStyle=v.warn?'rgba(240,140,60,.35)':'#1a1210';ctx.fillRect(x,y0,v.w,y1-y0);ctx.fillStyle='#4a3a30';for(let yy=y0+4;yy<y1;yy+=10)ctx.fillRect(x+2,yy,v.w-4,3)}
 function drawSteam(v){if(!v.on)return;for(let j=0;j<5;j++)for(let i=0;i<5;i++){const zz=v.z+12+j*26,h=((t*240+i*30+j*17)%120);const s=8+h*.12;ctx.fillStyle=`rgba(235,225,225,${.5-h/120*.42})`;ctx.beginPath();ctx.arc(v.x+v.w/2+Math.sin(t*8+i+j)*8,sy(zz,h),s,0,7);ctx.fill()}}
 function heroSpriteKey(){const ck=cfxHeroSheetKey();if(ck)return ck;return p.sheetKey=heroSpriteKeyLegacy()}   // explicit costume (charfx) first
-function heroSpriteKeyLegacy(){if(room&&room.heroSprite&&SPR[room.heroSprite]?.idle0)return room.heroSprite;
+const roomHeroSprite=()=>room&&room.heroSprite&&!(room.heroOutfitUntil&&S&&S.flags[room.heroOutfitUntil])?room.heroSprite:null;   // hero_outfit_until ends it too
+function heroSpriteKeyLegacy(){const hs=roomHeroSprite();if(hs&&SPR[hs]?.idle0)return hs;
   {const o=heroLook().outfit;if(o){const k=HERO+'_'+o;ensureSheet(k);if(SPR[k]?.idle0)return k}}return HERO==='rose'&&room.heroOutfit==='rose_hospital'&&SPR.rose_hospital?.idle0?'rose_hospital':HERO}
 function paintedActorLight(x,y){
   const lighting=room.painting&&!room.painting.lighting&&room.lightCfg&&!room.lightCfg.layered&&room.lightCfg;   // layered rooms: per-entity tint (lightfx)
@@ -5896,7 +5908,7 @@ function drawHeroUnscaled(){let n;if(p.hidden||room.hideHero||p.pairHidden)retur
   if(p.inv>0&&!p.dash&&Math.floor(t*16)%2)ctx.globalAlpha=.45;if(p.tp)ctx.globalAlpha=.15;
   if(p.hideBelow){ctx.save();const yb=Math.round(sy(p.hideBelow.z,p.hideBelow.h));ctx.beginPath();ctx.rect(FX-200,yb-400,400,400);ctx.clip()}
   cfxHeroAttachments(n,FX,FY,p.face,'behind');
-  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder'&&!S.flags[room.heroOutfitUntil])ctx.filter=room.heroOutfitFilter||'grayscale(1) brightness(1.55)';ctx.drawImage(im,-AX,-AY);ctx.restore();cfxHeroAttachments(n,FX,FY,p.face,'front');if(p.hideBelow)ctx.restore();ctx.globalAlpha=1;
+  ctx.save();ctx.translate(Math.round(FX),Math.round(FY));if(S.drunk)ctx.rotate(Math.sin(t*2.1)*.07+(p.lurch?p.lurch.vx*.0008:0));if(lie)ctx.rotate(-p.face*Math.min(1,p.pose.t/.35)*Math.PI/2);paintedActorLight(FX,FY-30);if(room.heroOutfit==='hospital_placeholder'&&!S.flags[room.heroOutfitUntil])ctx.filter=room.heroOutfitFilter||'grayscale(1) brightness(1.55)';{const HA=META[sheet]?.role==='hero'&&META[sheet]._cast?META[sheet]:null;ctx.drawImage(im,HA?-HA.ax:-AX,HA?-HA.ay:-AY)}ctx.restore();cfxHeroAttachments(n,FX,FY,p.face,'front');if(p.hideBelow)ctx.restore();ctx.globalAlpha=1;
   if(!SS[n]&&!(HERO==='evan'&&EVX[n])&&!lie){const cid=heroCostume();if(cid)CharFX.diag(CFX,{code:'missing_animation',severity:'warn',costume:cid,character:HERO,anim:n.replace(/\d+$/,''),frame:n})}}
 function npcSheetFrame(n,talking){const A=META[n.sheet],SS=NSH[n.sheet];let mode=n.anim;
   for(const st of n.animStates||[])if(cond(st.if)){mode=st.anim;break}

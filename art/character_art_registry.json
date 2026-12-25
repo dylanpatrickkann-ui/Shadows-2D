@@ -5038,6 +5038,16 @@
           "path": "art/source/maintenance_room_2026_12_24/09_evan_hospital_first_magick.png",
           "sha256": "ec57ab5075dc986a9fadef4dc0c59b702517630c8c6da55e55cce11809c06f25",
           "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/01_evan_hospital_idle_walk.png",
+          "sha256": "66afb00dfd357542c9ec89f7deec1e9f560d6ff3c6e0833fbd2304f47d1e2fe1",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/04_evan_hospital_dialogue_portraits.png",
+          "sha256": "9bffd157785277cff17d94e9ee32b65aa78a8f3782972a363eb9b6ee1a68a6a8",
+          "handoff_status": "approved"
         }
       ],
       "normalized_outputs": {
@@ -5053,9 +5063,9 @@
         "decision": "approved",
         "scope": "source boards; in-engine staging not yet reviewed"
       },
-      "review_notes": "Integrated 2026-12-24 in maintenance_room (evan_maint).",
+      "review_notes": "Integrated 2026-12-24 in maintenance_room (evan_maint) and, as hero sprite evan_hospital_walk (neutral stand, 8-frame walk), in hospital_awakening and maintenance_room. Twelve hospital portraits (prefix hospital_). In-engine author review pending.",
       "visual_debt": [
-        "No solo hospital walk or neutral stand: walking uses the street sprite."
+        "The walk board has 5.8 px per logical px; the room shows 7.1, so he is slightly softer walking than in the key poses."
       ]
     },
     {
@@ -5074,6 +5084,21 @@
           "path": "art/source/maintenance_room_2026_12_24/08_alex_hospital_phone_privacy.png",
           "sha256": "995ca8d08b799b7ec64746f7fc0695363b0ac2d7b9398a5d12ac13cc9c081b7b",
           "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/02_alex_hospital_left_original.png",
+          "sha256": "ff37466ef9499321301c38915ff1ca41e1d8dd475eab0cf6002a7d57f28aee37",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/03_alex_hospital_left_revised_smile.png",
+          "sha256": "abf78c31e1ba8a2f058412c0b78a8766538f8981df74ecb2ce57a1e961b88a91",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/05_alex_hospital_dialogue_portraits.png",
+          "sha256": "0a67f00127e612d7f1b1790575d045d820bcaad20a4b19de702494cbeafd85d0",
+          "handoff_status": "approved"
         }
       ],
       "normalized_outputs": {
@@ -5089,9 +5114,10 @@
         "decision": "approved",
         "scope": "source boards; in-engine staging not yet reviewed"
       },
-      "review_notes": "Integrated 2026-12-24 in maintenance_room (alex_maint). Drawn facing right; flipped horizontally for left-facing beats (author, 2026-12-24).",
+      "review_notes": "Integrated 2026-12-24 in maintenance_room (alex_maint). Six own left-facing drawings from the supplement (cast `left`): board 02 frames 1-5 and ONLY board 03 frame 6. Twelve hospital portraits (prefix hospital_). In-engine author review pending.",
       "visual_debt": [
-        "Flipping swaps his tattoos to the other arm in left-facing beats (accepted by the author)."
+        "Walking uses the older alex_hospital sheet (density 4).",
+        "reach_left is registered but no beat faces left while reaching."
       ]
     },
     {

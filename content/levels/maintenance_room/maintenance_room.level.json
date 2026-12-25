@@ -490,14 +490,31 @@
     },
     {
      "id": "parts_bin",
-     "sprite": "component_bin",
-     "atlas": "interior_kit_atlas",
+     "sprite": "mr_parts_bin",
+     "atlas": "maintenance_kit_atlas",
      "pos": {
       "x": 88.636,
       "y": 208.818
      },
+     "elev": 0.0,
+     "depth_offset": 0,
      "solid": false,
-     "scale": 1.35
+     "sort_offset": -0.5,
+     "notes": "approved open tray (2026-12-24); parts lie between it and its front wall"
+    },
+    {
+     "id": "parts_bin_lip",
+     "sprite": "mr_parts_bin_lip",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 88.636,
+      "y": 208.818
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 0.5,
+     "notes": "the same drawing's front wall"
     },
     {
      "id": "part_1",
@@ -533,9 +550,11 @@
      "sprite": "component_bin",
      "atlas": "interior_kit_atlas",
      "pos": {
-      "x": 84.273,
-      "y": 206.909
+      "x": 81.273,
+      "y": 208.818
      },
+     "elev": 3.0,
+     "depth_offset": 0,
      "solid": false,
      "hidden": true,
      "scale": 0.1
@@ -574,9 +593,11 @@
      "sprite": "component_bin",
      "atlas": "interior_kit_atlas",
      "pos": {
-      "x": 88.636,
-      "y": 206.909
+      "x": 87.0,
+      "y": 208.818
      },
+     "elev": 3.0,
+     "depth_offset": 0,
      "solid": false,
      "hidden": true,
      "scale": 0.1
@@ -615,9 +636,11 @@
      "sprite": "component_bin",
      "atlas": "interior_kit_atlas",
      "pos": {
-      "x": 93.0,
-      "y": 206.909
+      "x": 92.727,
+      "y": 208.818
      },
+     "elev": 3.0,
+     "depth_offset": 0,
      "solid": false,
      "hidden": true,
      "scale": 0.1
@@ -1180,10 +1203,8 @@
      "h": 22
     }
    ],
-   "hero_outfit": "hospital_placeholder",
+   "hero_sprite": "evan_hospital_walk",
    "hero_outfit_until": "mr_clothes_given",
-   "hero_outfit_filter": "saturate(.42) brightness(.92)",
-   "hero_idle": "idle",
    "hero_scene": "evan_maint",
    "first_magick": {
     "tether": "mr_fx_tendril",

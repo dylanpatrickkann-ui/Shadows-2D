@@ -36,8 +36,10 @@
  },
  "portraits": {
   "set": "alex",
-  "fallback": "none",
-  "_notes": "No hospital-clothes portraits exist; the hoodie face is not shown in hospital scenes."
+  "prefix": "hospital_",
+  "fallback": "costume_neutral",
+  "from_npc": true,
+  "_notes": "Approved 2026-12-24 (MR-08). from_npc: his NPC wears these clothes, so his lines show them; the street face returns with the street NPC."
  },
  "actions": {
   "sit": "sit",
@@ -46,7 +48,8 @@
  },
  "availability": {
   "levels": [
-   "hospital_awakening"
+   "hospital_awakening",
+   "maintenance_room"
   ],
   "narrative": "Captivity / hospital awakening."
  },

@@ -3,7 +3,7 @@
  "id": "maintenance_room_2026_12_24",
  "density": 7,
  "library": "art/sheets/maintenance_room_2026_12_24",
- "_notes": "Approved maintenance room art (2026-12-24). Rects measured on the boards. FX keep their soft alpha (ramp 6-235). The room plate and window panoramas are read by tools/layout_maintenance_room.py.",
+ "_notes": "Approved maintenance room art (2026-12-24). Rects measured on the boards. FX keep their soft alpha (ramp 6-235). The room plate and window panoramas are read by tools/layout_maintenance_room.py. Supplement of the same day (evan_walk, alex_left, alex_left_smile, bin): Alex's left-facing poses are frames 1-5 of board 02 and only frame 6 of board 03, which has a painted halo baked into colour and alpha. The two frame-6 bodies align within one pixel, so only the clean edge of board 02 is used as its alpha; every visible pixel is board 03's.",
  "sources": {
   "props": {
    "path": "art/source/maintenance_room_2026_12_24/02_maintenance_interactive_props.png",
@@ -85,6 +85,50 @@
     6,
     235
    ]
+  },
+  "evan_walk": {
+   "path": "art/source/maintenance_room_supplement_2026_12_24/01_evan_hospital_idle_walk.png",
+   "sha256": "66afb00dfd357542c9ec89f7deec1e9f560d6ff3c6e0833fbd2304f47d1e2fe1",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "alex_left": {
+   "path": "art/source/maintenance_room_supplement_2026_12_24/02_alex_hospital_left_original.png",
+   "sha256": "ff37466ef9499321301c38915ff1ca41e1d8dd475eab0cf6002a7d57f28aee37",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
+  },
+  "alex_left_smile": {
+   "path": "art/source/maintenance_room_supplement_2026_12_24/03_alex_hospital_left_revised_smile.png",
+   "sha256": "abf78c31e1ba8a2f058412c0b78a8766538f8981df74ecb2ce57a1e961b88a91",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ],
+   "alpha_from": {
+    "path": "art/source/maintenance_room_supplement_2026_12_24/02_alex_hospital_left_original.png",
+    "sha256": "ff37466ef9499321301c38915ff1ca41e1d8dd475eab0cf6002a7d57f28aee37",
+    "offset": [
+     1,
+     1
+    ]
+   }
+  },
+  "bin": {
+   "path": "art/source/maintenance_room_supplement_2026_12_24/06_maintenance_open_parts_bin.png",
+   "sha256": "3664fdc3e4397714aaddb704581f72c0ffa229ffff58bba557d73db76fa84242",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    210
+   ]
   }
  },
  "casts": [
@@ -105,7 +149,7 @@
    "lazy_levels": [
     "maintenance"
    ],
-   "notes": "Maintenance room: 36 approved key poses (2026-12-24), held and timed by the Director; no loop is implied.",
+   "notes": "Maintenance room: 42 approved key poses (2026-12-24), held and timed by the Director; no loop is implied.",
    "characters": {
     "evan_maint": {
      "height": 68,
@@ -356,7 +400,11 @@
       "surprised",
       "privacy_cover",
       "privacy_hold",
-      "privacy_release"
+      "privacy_release",
+      "observe_left",
+      "anxious_left",
+      "talk_left",
+      "excited_left"
      ],
      "anchor": "base_feet",
      "role": "cinematic",
@@ -492,6 +540,78 @@
         488
        ],
        "keep": "main"
+      },
+      {
+       "name": "observe_left",
+       "source": "alex_left",
+       "rect": [
+        183,
+        10,
+        158,
+        492
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "anxious_left",
+       "source": "alex_left",
+       "rect": [
+        671,
+        12,
+        180,
+        490
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "talk_left",
+       "source": "alex_left",
+       "rect": [
+        1128,
+        12,
+        243,
+        490
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "reach_left",
+       "source": "alex_left",
+       "rect": [
+        74,
+        525,
+        314,
+        488
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "surprised_left",
+       "source": "alex_left",
+       "rect": [
+        661,
+        525,
+        200,
+        489
+       ],
+       "keep": "main",
+       "mirror": true
+      },
+      {
+       "name": "excited_left",
+       "source": "alex_left_smile",
+       "rect": [
+        1163,
+        521,
+        200,
+        493
+       ],
+       "keep": "main",
+       "mirror": true
       }
      ],
      "anims": {
@@ -504,7 +624,16 @@
      },
      "fps": {},
      "status": "approved 2026-12-24",
-     "notes": "Drawn facing right; flipped horizontally for left-facing beats (author, 2026-12-24)."
+     "notes": "Right-facing boards; `left` names the approved left-facing drawing shown when he faces left (supplement, 2026-12-24). Left drawings are stored mirrored, like every cell.",
+     "left": {
+      "anxious_head": "anxious_left",
+      "argue": "talk_left",
+      "first_reach": "reach_left",
+      "deliberate_reach": "reach_left",
+      "surprised": "surprised_left",
+      "excited_hand": "excited_left",
+      "privacy_release": "observe_left"
+     }
     },
     "rose_maint": {
      "height": 67,
@@ -599,6 +728,158 @@
      },
      "status": "approved 2026-12-24",
      "notes": "The bundle is drawn into the first four poses."
+    }
+   }
+  },
+  {
+   "id": "evan_hospital_walk_cast",
+   "atlas": "art/atlases/prototype/evan_hospital_walk_atlas.webp",
+   "meta_id": "evan_hospital_walk_cast",
+   "cell": [
+    56,
+    76
+   ],
+   "anchor": [
+    28,
+    72
+   ],
+   "density": 6,
+   "cols": 9,
+   "lazy_levels": [
+    "awakening",
+    "maintenance"
+   ],
+   "notes": "Evan in hospital clothes: neutral stand and 8-frame walk (supplement, 2026-12-24). The board has 5.8 px per logical px.",
+   "characters": {
+    "evan_hospital_walk": {
+     "height": 68,
+     "reference": [
+      "idle"
+     ],
+     "anchor": "hip",
+     "role": "hero",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "evan_walk",
+       "rect": [
+        158,
+        9,
+        119,
+        403
+       ],
+       "keep": "main",
+       "anchor": "base_feet"
+      },
+      {
+       "name": "walk_0",
+       "source": "evan_walk",
+       "rect": [
+        518,
+        9,
+        206,
+        400
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_1",
+       "source": "evan_walk",
+       "rect": [
+        926,
+        10,
+        183,
+        399
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_2",
+       "source": "evan_walk",
+       "rect": [
+        156,
+        427,
+        145,
+        394
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_3",
+       "source": "evan_walk",
+       "rect": [
+        504,
+        428,
+        241,
+        390
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_4",
+       "source": "evan_walk",
+       "rect": [
+        895,
+        429,
+        257,
+        391
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_5",
+       "source": "evan_walk",
+       "rect": [
+        80,
+        844,
+        244,
+        395
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_6",
+       "source": "evan_walk",
+       "rect": [
+        551,
+        845,
+        144,
+        397
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk_7",
+       "source": "evan_walk",
+       "rect": [
+        896,
+        845,
+        267,
+        393
+       ],
+       "keep": "main"
+      }
+     ],
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "walk": [
+       "walk_0",
+       "walk_1",
+       "walk_2",
+       "walk_3",
+       "walk_4",
+       "walk_5",
+       "walk_6",
+       "walk_7"
+      ]
+     },
+     "fps": {
+      "walk": 10
+     },
+     "status": "approved 2026-12-24",
+     "notes": "Controlled hero sheet through SPR.evan_hospital_walk; one scale from the neutral stand."
     }
    }
   }
@@ -849,6 +1130,39 @@
       6.88
      ],
      "mirror": true
+    },
+    {
+     "id": "mr_parts_bin",
+     "source": "bin",
+     "rect": [
+      85,
+      438,
+      1091,
+      478
+     ],
+     "width": 36,
+     "keep": "canvas",
+     "pivot": [
+      18,
+      15.77
+     ]
+    },
+    {
+     "id": "mr_parts_bin_lip",
+     "source": "bin",
+     "rect": [
+      85,
+      764,
+      896,
+      152
+     ],
+     "width": 29.566,
+     "keep": "canvas",
+     "pivot": [
+      18,
+      5.01
+     ],
+     "notes": "derived front wall of the same drawing: covers the feet of the parts inside"
     }
    ]
   }

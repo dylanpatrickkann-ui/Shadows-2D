@@ -33,6 +33,7 @@ ALEX = (985, 668)                          # by the window
 REACH_A = (150, 652)                       # Alex left of the shelf, reaching right as drawn
 REACH_E = (655, 672)                       # Evan right of the shelf, facing it
 BIN = (650, 728)
+SLOTS = (-54, -12, 30)                      # where the three parts lie inside the tray, plate px from its centre
 PARTS = [('part_1', 'eng_brass_gear', 262, 694), ('part_2', 'eng_bearing', 392, 726), ('part_3', 'eng_coupling', 520, 690)]
 HAND_E, HAND_A1, HAND_A2, PALM = (24, 55.5), (25.5, 54.5), (27, 55.5), (12, 46)     # drawn hands, logical px from the feet
 PANES = [(630, 229, 791, 456), (806, 229, 1234, 456), (1250, 229, 1407, 456)]
@@ -80,11 +81,12 @@ props = [
     paper('paper', 0, 1), paper('paper_layout', 1, 2, **{"if": {"flag": "mr_stroke_1"}}), paper('paper_detail', 2, 3, **{"if": {"flag": "mr_stroke_2"}}),
     paper('paper_done', 3, 4, **{"if": {"flag": "l_maint_sketch_done"}}),
     paper('live_1', 1, 5, hidden=True), paper('live_2', 2, 5, hidden=True), paper('live_3', 3, 5, hidden=True),
-    {"id": "parts_bin", "sprite": "component_bin", "atlas": "interior_kit_atlas", "pos": at(*BIN), "solid": False, "scale": 1.35}]
+    kit('parts_bin', 'mr_parts_bin', *BIN, sort_offset=-.5, notes="approved open tray (2026-12-24); parts lie between it and its front wall"),
+    kit('parts_bin_lip', 'mr_parts_bin_lip', *BIN, sort_offset=.5, notes="the same drawing's front wall")]
 for i, (id_, spr, x, y) in enumerate(PARTS, 1):
     props += [{"id": id_, "sprite": spr, "atlas": ENG, "pos": at(x, y), "solid": False, "scale": .28, "if": {"flag": "mr_awakened"}, "tags": ["telekinesis"],
                "telekinesis": {"target": f"bin_slot_{i}", "placement": True, "effects": [{"set_flag": f"mr_part_{i}"}, {"checkpoint": True}]}},
-              {"id": f"bin_slot_{i}", "sprite": "component_bin", "atlas": "interior_kit_atlas", "pos": at(BIN[0] + (i - 2) * 32, BIN[1] - 14), "solid": False, "hidden": True, "scale": .1}]
+              {"id": f"bin_slot_{i}", "sprite": "component_bin", "atlas": "interior_kit_atlas", "pos": at(BIN[0] + SLOTS[i - 1], BIN[1]), "elev": L(4.4), "depth_offset": 0, "solid": False, "hidden": True, "scale": .1}]
 props += [
     fx('lash', 'mr_fx_barb', REACH_A, HAND_A1), fx('grasp', 'mr_fx_grasp', REACH_A, HAND_A2), fx('wisp_shelf', 'mr_fx_wisp', REACH_A, PALM),
     fx('tendril', 'mr_fx_tendril_left', REACH_E, HAND_E, dir=-1), fx('embers', 'mr_fx_embers', (REACH_E[0] - 200, REACH_E[1]), (0, 56))]
@@ -130,7 +132,7 @@ room = {
         {"id": "rose", "character": "rose_escape", "name": "Rose", "pos": at(150, 676), "facing": "right", "anim": "idle", "if": f_('mr_land_seen'), "idle_lines": ["We need to move."]}],
     "triggers": triggers, "exits": [],
     "colliders": [{"id": "shelf_base", "x": X(228), "y": 190, "w": U(317), "d": U(22), "h": 24}, {"id": "desk_base", "x": X(1445), "y": 190, "w": U(345), "d": U(28), "h": 22}],
-    "hero_outfit": "hospital_placeholder", "hero_outfit_until": "mr_clothes_given", "hero_outfit_filter": "saturate(.42) brightness(.92)", "hero_idle": "idle", "hero_scene": "evan_maint",
+    "hero_sprite": "evan_hospital_walk", "hero_outfit_until": "mr_clothes_given", "hero_scene": "evan_maint",
     "first_magick": {"tether": "mr_fx_tendril", "embers": "mr_fx_embers", "star": "mr_fx_star", "hand": list(HAND_E), "pose": "reach", "focus_pose": "focus", "release": "cine_mr_first_reach"},
     "lighting": {"ambient": "#c2cde2", "soft_edges": True, "influence": {"background": 0, "characters": 1, "props": .55, "foreground": 0}, "sources": [
         {"id": "window_moon", "at": {"x": X(1010), "y": 192, "h": L(30)}, "radius": 96, "color": "#a9cdf2", "intensity": .34, "falloff": "smooth"}]},
@@ -139,7 +141,7 @@ room = {
 
 # -------------------------------------------------------------------------------------------------------- cinematics
 EV, AL, RO = 'evan_maint', 'alex_maint', 'rose_maint'
-P = lambda who, *names, **k: {n: {"atlas": who, "frames": [f'{who}__{n}'], "shadow": not n.startswith('draw_')} for n in names}
+P = lambda who, *names, **k: {n: {"atlas": who, "frames": [f'{who}__{n}'], "shadow": not n.startswith('draw_')} for n in names if n != 'neutral'} | ({'neutral': {"atlas": 'evan_hospital_walk', "frames": ['evan_hospital_walk__idle'], "shadow": True}} if 'neutral' in names else {})
 hold = lambda s: {"hold": s}
 pose = lambda a, p: {"pose": {"actor": a, "pose": p}}
 place = lambda a, xy, face, **k: {"place": {"actor": a, **at(*xy), "face": face, **k}}
@@ -181,7 +183,7 @@ def cine(id_, title, dialogue=None, actors=('evan', 'alex'), **k):
             **({"dialogue": dialogue} if dialogue else {}), "actors": {a: refs[a] for a in actors}, **k}
 
 
-LISTEN = 'focus_star'                      # hand at his chest: approved quiet standing pose (no neutral hospital stand exists)
+LISTEN = 'neutral'                         # approved neutral hospital stand (supplement, 2026-12-24)
 TALK = 'reach_doubt'
 AE = (ALEX[0] + 200, 684)                  # Evan facing Alex by the window
 argument = cine(
@@ -193,8 +195,8 @@ argument = cine(
           "n9": [pose('alex', 'argue'), pose('evan', LISTEN)], "n10": [pose('evan', TALK)], "n11": [pose('alex', 'argue'), pose('evan', LISTEN)],
           "n12": [pose('evan', TALK)], "n13": [pose('alex', 'surprised'), pose('evan', LISTEN)],
           "n13#2": [pose('alex', None), {"face": {"actor": "alex", "dir": "left"}}],
-          "n14": [shot(1085, 4.0, 1.2), *alex_walk((880, 664), start=ALEX, face='left'), hold(.3)]},
-    outro=alex_walk(ALEX, start=(880, 664), face='left', speed=52),
+          "n14": [shot(1085, 4.0, 1.2), *alex_walk((880, 664), start=ALEX, face='left'), pose('alex', 'anxious_head'), hold(.3)]},
+    outro=[hold(.6), *alex_walk(ALEX, start=(880, 664), face='left', speed=52)],
     end=[{"set_flag": "mr_help_done"}, {"objective": "Go to the desk and draw."}, {"checkpoint": True}], release=at(*AE, face="right"),
     notes="Alex paces with his integrated hospital walk and breaks off into the approved key poses; Evan keeps to two quiet poses.")
 
@@ -239,13 +241,13 @@ discovery = cine(
     release=at(*EV_NEAR, face="left"),
     notes="Evan's failed reach has no effect on purpose.")
 first_reach = cine(
-    'cine_mr_first_reach', 'Evan reaches', 'mr_first_reach', poses={**P(EV, 'focus_star', 'reach_success', 'reach_shock', TALK), **P(AL, 'surprised', 'argue', 'excited_hand')},
-    intro=[shot(560, 3.7, .7), pose('evan', 'focus_star'), walk(REACH_E, 'left', 90), pose('evan', 'focus_star'), {"face": {"actor": "alex", "dir": "left"}}, pose('alex', 'excited_hand'), hold(.35),
-           pose('evan', 'reach_success'), sfx('shadow_lash'), prop('tendril'), prop('embers'), *rattle(.7, 6), hold(.45), gone('tendril', .5), gone('embers', .7), hold(.3)],
+    'cine_mr_first_reach', 'Evan reaches', 'mr_first_reach', poses={**P(EV, 'focus_star', 'reach_success', 'reach_shock', TALK), **P(AL, 'surprised', 'argue', 'privacy_release', 'excited_hand')},
+    intro=[shot(560, 3.7, .7), pose('evan', 'focus_star'), walk(REACH_E, 'left', 90), pose('evan', 'focus_star'), {"face": {"actor": "alex", "dir": "left"}}, pose('alex', 'privacy_release'), hold(.35),
+           pose('evan', 'reach_success'), sfx('shadow_lash'), prop('tendril'), prop('embers'), *rattle(.7, 6), hold(.45), pose('alex', 'excited_hand'), gone('tendril', .5), gone('embers', .7), hold(.3)],
     cues={"n1": [{"face": {"actor": "evan", "dir": "right"}}, pose('evan', 'reach_shock'), pose('alex', 'surprised'), shot(800, 3.7, 1.0), hold(.35)], "n2": [pose('alex', 'argue')], "n3": [pose('evan', TALK), pose('alex', None)], "n4": [pose('alex', 'argue')], "n5": [pose('evan', 'focus_star')]},
     end=[{"set_flag": "awakening_evan"}, {"set_flag": "awakening_alex"}, {"set_flag": "mr_awakened"},
          {"objective": "Approach a loose part and press U to move it into the bin. Place any two."}, {"checkpoint": True}],
-    release=at(*REACH_E, face="left"), notes="Started by the engine when U is released (room first_magick.release). Alex watches from the window, his poses flipped to face left.")
+    release=at(*REACH_E, face="left"), notes="Started by the engine when U is released (room first_magick.release). Alex watches from the window; facing left he shows his own left-facing drawings (cast `left`).")
 TALK_E = (1110, 690)
 tip = {"parallel": [
     [{"prop_move": {"id": "cabinet_tipping", "x": X(CAB[0] - 80), "y": Y(CAB[1] + 44), "h": L(-9), "t": .42, "spin": -.25, "ease": "fall", "wait": True}}, prop('cabinet_tipping', False),

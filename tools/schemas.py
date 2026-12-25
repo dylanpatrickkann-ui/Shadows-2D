@@ -452,7 +452,7 @@ COSTUME = obj(["id", "format", "character", "role", "sheet"], {
                                                                        "reason": {"type": "string"}, "scale_verified": {"type": "string"}})},
     "substitute": {"type": "object", "additionalProperties": {"type": "string"}},
     "fallback": obj([], {"missing_animation": {"enum": ["idle", "hold", "none", "error"]}}),
-    "portraits": obj([], {"set": ID, "prefix": {"type": "string"}, "map": {"type": "object"},
+    "portraits": obj([], {"set": ID, "prefix": {"type": "string"}, "map": {"type": "object"}, "from_npc": {"type": "boolean"},
                           "fallback": {"enum": ["character_default", "costume_neutral", "none"]}}),
     "actions": {"type": "object", "additionalProperties": {"anyOf": [{"type": "string"}, obj(["anim"], {"anim": {"type": "string"}, "prop": ID, "fx": {"type": "string"}, "expression": {"type": "string"}})]}},
     "action_fx": {"type": "object"}, "deprecated": {"type": "object"},

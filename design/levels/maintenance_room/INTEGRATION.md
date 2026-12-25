@@ -33,13 +33,13 @@ Every beat can be skipped; the flags are the same. Reloads return to the last ch
 | Plate | 5 plate px per engine px, uniform. Floor line at plate y 590. Follow camera at zoom 3.542 shows about two thirds of the plate |
 | Window | Both strips scaled .541 and placed by their own moon on the plate's moon (1118, 266); masked to the three panes, so frame and mullions stay the plate's. Bright clouds are toned down up to 24% to sit with the plate |
 | Evan's boards | The drawing board is drawn 1.10 times larger than the other two; corrected with one factor for the whole board |
-| Alex | Drawn facing right; flipped horizontally when he faces left (author, 2026-12-24), so his tattoos swap arms there. He also stands and talks in the approved pose (`idle_sheet`) |
+| Alex | Own drawings for both directions (supplement below). He also stands and talks in the approved pose (`idle_sheet`) |
 | Evan's tendril to the left | Mirrored kit frame, rooted at the drawn fingertips. Evan has no asymmetric marks |
 | Cord | Beads of the approved cord laid along a hanging curve (two shapes: at the ear, returning) |
-| Chair, parts, bin | Existing art: `chair_hoodie_plain`, engineering gear, bearing and coupling, `component_bin` |
+| Chair, parts | Existing art: `chair_hoodie_plain`, engineering gear, bearing and coupling |
 
 ## Engine changes
-- Room fields `first_magick`, `hero_idle`, `hero_outfit_filter`, `hero_outfit_until` (`design/rules/content-format.md`). They replace the code-drawn star, coastline and hard-coded release script.
+- Room fields `first_magick`, `hero_outfit_until` (and `hero_idle`, `hero_outfit_filter`, no longer used here) (`design/rules/content-format.md`). They replace the code-drawn star, coastline and hard-coded release script.
 - Smooth composites follow a prop's fade.
 - `lighting.soft_edges` (`engine/shared/lightfx.js`): removes the pale fringe that tinting leaves on soft edges and smoke. Opt-in, used only here,
   because it makes each tint slower to build; other rooms are unchanged.
@@ -48,16 +48,32 @@ Every beat can be skipped; the flags are the same. Reloads return to the last ch
 Level art decodes to about 82 MB: Evan, Alex and Rose poses 32, the existing engineering kit 31 (used for three parts), props and effects 9, plate 6, the rest 4. Alex's existing hospital sheet adds 25 (cached).
 The plate has 5 px per engine px and is shown at 7.1 at default render scale, so it is enlarged about 1.4 times (2 times in the closest shot). Characters are denser than the screen needs at normal zoom.
 
+## Supplement (2026-12-24): MR-05 to MR-08
+Source `art/source/maintenance_room_supplement_2026_12_24/` (six boards, byte-identical, `PROVENANCE.json`); handoff text in
+[handoff_supplement/](handoff_supplement/README.md); before and after: [review_supplement.webp](review_supplement.webp). Dialogue, flags, objectives,
+checkpoints and mechanics are unchanged.
+
+| Item | What was done |
+|---|---|
+| MR-05 Evan | Cast `evan_hospital_walk_cast` (neutral stand, 8 frames, density 6). Room `hero_sprite: "evan_hospital_walk"` here until `mr_clothes_given`, and in the hospital subject room. All eight frames in the board's order: contact, down, passing, up, twice. 91.6 engine px per loop against about 80 drawn, the same rate as his street walk. The neutral stand also replaces the hand-on-chest pose while he listens |
+| MR-07 Alex | **Board 02 frames 1-5 and ONLY frame 6 of board 03.** Board 02 frame 6 is never drawn. Cast field `left` names the drawing shown when he faces left, so every existing `face` step works. Observe: resting and Evan's first reach. Excited: as the tendril lands. Surprised and talk: the lines after it. Anxious: when he turns away from the argument. `reach_left` is registered, but no beat has him reaching left |
+| Board 03's halo | The revision has a glow painted into colour and alpha. Its body matches board 02's frame 6 within one pixel, so the cut takes only the **edge** of board 02 (`alpha_from`); every visible pixel is board 03's |
+| MR-08 portraits | 24 cells, one crop size, keys as in the manifest, prefix `hospital_`. Evan's follow his costume. Alex's follow the clothes his NPC wears (`portraits.from_npc`). Both return to the street faces at the wardrobe flag |
+| MR-06 tray | `mr_parts_bin`, 36 engine px wide (the old one was 15), same place. `mr_parts_bin_lip` is the front wall of the same drawing. Parts rest between the two on raised slots (`elev` on the slot prop) and come back there after a reload |
+
+No line in this scene names an expression, so only the two neutral portraits appear; the other 22 are ready for lines that ask for them.
+Memory: about +11 MB decoded (six Alex cells 5.6, Evan's nine 5.5), plus 5.5 once he has walked left.
+
 ## Remaining defects
-1. **Evan has no solo hospital walk.** Walking still shows his street sprite, muted. Standing uses an approved hospital pose, so the outfit changes when he starts or stops. Needs an 8-frame walk and a neutral stand in hospital clothes.
-2. **The parts bin is an 11 x 8 px sprite** and looks blocky here. Kept for now (author, 2026-12-24).
-3. Alex's walk is the older hospital sheet (density 4), slightly softer than the new poses.
-4. Dialogue portraits show street clothes.
+1. **Rose's portrait shows her red street coat** while her sprite wears the lab coat. No approved replacement exists.
+2. Alex's walk is the older hospital sheet (density 4), slightly softer than the new poses, and is still mirrored when he walks left.
+3. Evan's walk board has 5.8 px per engine px and the room shows 7.1, so he is slightly softer walking than in the key poses.
+4. Portrait cells are 112 x 132 px for everyone and are enlarged at the default render scale.
 5. No audio (the engine has no audio bus); the rattle, crash and hook sounds are logged cues.
 
 ## Author decisions (2026-12-24)
-- Keep the existing parts bin for now.
-- Left-facing Alex: flip the approved right-facing poses horizontally. No new left-facing art.
+- ~~Keep the existing parts bin for now.~~ Replaced the same day by the approved tray (supplement).
+- ~~Left-facing Alex: flip the approved right-facing poses.~~ Replaced the same day by his own left-facing drawings (supplement).
 - The clothes change hands during a short fade, as staged. No handover art is needed.
 
 ## Tests

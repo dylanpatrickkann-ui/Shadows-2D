@@ -41,8 +41,8 @@
   settle();
   ok('dream, then waking narration; Evan ends up standing, checkpointed', S.flags.he_awake && has(/endless canvas/) && has(/sterile room/) && !S.run &&
      ['sleep', 'wake_sit', 'groggy'].every(n => poses.has(n)) && readSave() && readSave().level === 'hospital_awakening', { said, poses: [...poses] });
-  ok('scene poses come from the hospital cast (room hero_scene), locomotion keeps the temporary hospital palette',
-     room.heroScene === 'evan_hospital_scene' && META.evan_hospital_scene.anims.sleep && room.heroOutfit === 'hospital_placeholder');
+  ok('scene poses come from the hospital cast (room hero_scene), he stands and walks in the approved hospital clothes',
+     room.heroScene === 'evan_hospital_scene' && META.evan_hospital_scene.anims.sleep && heroSpriteKey() === 'evan_hospital_walk' && frameCount(SPR.evan_hospital_walk, 'walk') === 8 && !room.heroOutfit && heroCostume() === 'evan_hospital_walk');
   const darkAtStart = !lit('ceiling_a') && !lit('ceiling_b');
   ok('Alex sleeps in the other bed; the corridor door is locked until he is up', npcOn('alex_asleep') && !npcOn('alex_up') && (useDoor('to_corridor'), rk === 'hospital_subject_room'));
   ok('IV label is the verbatim text', press('he_iv') && (settle(), has(/"Ichor 47% by volume, 53% adjusted isotonic saline by volume\."/)) && S.flags.he_iv_removed && poses.has('iv_hold'));

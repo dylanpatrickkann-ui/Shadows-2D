@@ -9,7 +9,8 @@ Manifest (shadows2d.board_atlas/1)
       matte  "backdrop" RGB board on a baked light checkerboard / near-white (or "dark": true, near-black) backdrop:
                         flat backdrop regions (border-connected and large enclosed holes) removed, soft unmixed rim
          "magenta"  soft key of a flat magenta backing (alpha from the magenta excess, backing unmixed, despill)
-             "alpha"    RGBA board: stored alpha remapped by "ramp" [lo, hi] (drops background haze, keeps soft edges)
+             "alpha"    RGBA board: stored alpha remapped by "ramp" [lo, hi] (drops background haze, keeps soft edges);
+                        optional "alpha_from": {"path", "sha256", "offset"} takes the edges of a pixel-aligned earlier board
              "white_fx" RGB board on a baked near-white backdrop (no real alpha): emissive art (fire, sparks, Aether) is
                         unmixed from white; with "steam": true the region is filled and feathered so pale steam keeps
                         its body instead of turning hollow
@@ -19,7 +20,8 @@ Manifest (shadows2d.board_atlas/1)
        "characters": {char: {"height": logical px of the median "reference" pose, "source_heights": {source: px},
                              "reference": [frame names], "anchor": "base_feet"|"hip"|"bottom_center"|"pair"|"center",
                              "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift", "mirror"}],
-                             "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes"}}}]
+                             "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes",
+                             "left": {frame: left-facing drawing shown instead of the mirrored frame}}}}]
   "kits": [ packed prop atlases (frames {x, y in atlas px; w, h logical; res}) merged into HENV.frames like every kit
       {"id", "atlas", "json", "im", "density", "notes",
        "pieces": [{"id", "source", "rect", "height" | "width" (logical) | "scale_of": piece id | "scale_group",
@@ -294,6 +296,13 @@ class Board:
             raise SystemExit(f'{p}: SHA-256 mismatch (sources are immutable)')
         with Image.open(p) as im:
             self.px = np.asarray(im.convert('RGBA' if S['matte'] == 'alpha' else 'RGB'))
+        if 'alpha_from' in S:                    # edges of another board of the same drawing (its alpha only, never its colour):
+            q = S['alpha_from']                  # for a revision whose own alpha carries a painted halo
+            if sha(ROOT / q['path']) != q['sha256']:
+                raise SystemExit(f"{q['path']}: SHA-256 mismatch (sources are immutable)")
+            dx, dy = q.get('offset', (0, 0))
+            with Image.open(ROOT / q['path']) as im:
+                self.px = np.dstack([self.px[..., :3], np.roll(np.asarray(im.convert('RGBA'))[..., 3], (dy, dx), (0, 1))])
         self.matte = S['matte']
         self.h, self.w = self.px.shape[:2]
 
@@ -475,6 +484,8 @@ def build_cast(M, C, check, report):
         ent = {k: A[k] for k in ('anims', 'fps', 'hold_last', 'no_mirror', 'no_shadow', 'status', 'notes', 'occlusion_only',
                                  'seated', 'pair', 'role') if k in A}
         ent['anims'] = {a: [f if C.get('flat') else f'{cid}__{f}' for f in fr] for a, fr in A.get('anims', {}).items()}
+        if 'left' in A:                          # {right-facing frame: its own left-facing drawing (a "mirror": true frame)}
+            ent['left'] = {(k if C.get('flat') else f'{cid}__{k}'): (v if C.get('flat') else f'{cid}__{v}') for k, v in A['left'].items()}
         ent['scale_per_source'] = {k: round(v, 5) for k, v in scales.items()}
         chars[cid] = ent
     cols = C.get('cols') or max(1, min(len(cells), 4096 // CW))

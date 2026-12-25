@@ -1,0 +1,48 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "evan_hospital_walk",
+ "character": "evan",
+ "name": "Evan — hospital clothes, standing and walking",
+ "role": "scene",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "evan_hospital_walk_cast",
+  "actor": "evan_hospital_walk"
+ },
+ "legacy": {
+  "hero_sprite": "evan_hospital_walk"
+ },
+ "dimensions": {
+  "height": 68
+ },
+ "poses": [
+  "standing",
+  "walking"
+ ],
+ "substitute": {
+  "talk": "idle"
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "evan",
+  "prefix": "hospital_",
+  "fallback": "costume_neutral"
+ },
+ "availability": {
+  "levels": [
+   "hospital_awakening",
+   "maintenance_room"
+  ],
+  "narrative": "Gray tee, gray sweatpants, barefoot: from waking in the subject room until Rose brings the clothes (mr_clothes_given)."
+ },
+ "art": {
+  "status": "integrated",
+  "request": "art/requests/maintenance_room_2026_12_24.board_atlas.json",
+  "atlas_meta": [
+   "evan_hospital_walk_cast.evan_hospital_walk"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}
