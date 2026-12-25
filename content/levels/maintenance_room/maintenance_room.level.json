@@ -1,902 +1,1248 @@
 {
-  "format": "shadows2d.level/1",
-  "id": "maintenance_room",
-  "title": "Haven: Maintenance room",
-  "order": "6.2",
-  "status": "draft",
-  "summary": "Evan and Alex hide after escaping the hospital. Drawing, their first use of magick, and a voicemail to Emera.",
-  "goal": "Talk to Alex.",
-  "player": {
-    "party": [
-      "evan"
-    ],
-    "roster": "main",
-    "start_room": "maintenance",
-    "start_spawn": "start",
-    "disabled": [
-      "attack",
-      "offense",
-      "board",
-      "dash"
-    ]
-  },
-  "end": {
-    "title": "On the move",
-    "text": "Rose returns with clothes."
-  },
-  "notes": "Draft port of the maintenance-room brief and manuscript Chapter Four, pp. 22–25. Reused clinical/interior assets, hospital outfit fallback, temporary window insert and cabinet state. Ordinary drawing is three interactions; two of three parts suffice. No combat or placement Sanity cost. Required future conversation before land reveal. Dedicated artwork and browser playtest pending.",
-  "rooms": [
-    {
-      "id": "maintenance",
-      "name": "Maintenance room — 4:12 a.m.",
-      "style": {
-        "d": "kit",
-        "grid": [
-          0,
-          0
-        ]
-      },
-      "size": {
-        "w": 300,
-        "h": 360
-      },
-      "floor": {
-        "top": 190,
-        "bottom": 245
-      },
-      "camera": {
-        "mode": "fixed",
-        "zoom": 2,
-        "bounds": {
-          "x": 0,
-          "y": 77,
-          "w": 300,
-          "h": 170
-        },
-        "outside_fill": "#07060c"
-      },
-      "background": [
-        {
-          "sprite": "clinic_wall_tile",
-          "atlas": "level5_kit_atlas",
-          "pos": {
-            "x": 0,
-            "y": 190
-          },
-          "repeat_x": true
-        },
-        {
-          "sprite": "clinic_floor_tile",
-          "atlas": "level5_kit_atlas",
-          "floor": true
-        }
-      ],
-      "spawns": {
-        "start": {
-          "x": 98,
-          "y": 233
-        }
-      },
-      "props": [
-        {
-          "id": "door",
-          "sprite": "bedroom_door_closed",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 23,
-            "y": 190
-          },
-          "solid": false,
-          "layer": "wall"
-        },
-        {
-          "id": "shelves",
-          "sprite": "clinic_shelf",
-          "atlas": "level5_kit_atlas",
-          "pos": {
-            "x": 57,
-            "y": 194
-          },
-          "solid": false,
-          "scale": 0.65
-        },
-        {
-          "id": "window",
-          "sprite": "clinic_window_double",
-          "atlas": "level5_kit_atlas",
-          "pos": {
-            "x": 145,
-            "y": 190
-          },
-          "solid": false,
-          "layer": "wall",
-          "scale": 0.82
-        },
-        {
-          "id": "desk",
-          "sprite": "clinic_desk_workstation",
-          "atlas": "level5_kit_atlas",
-          "pos": {
-            "x": 235,
-            "y": 199
-          },
-          "solid": false,
-          "scale": 0.65
-        },
-        {
-          "id": "phone",
-          "sprite": "phone",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 260,
-            "y": 164
-          },
-          "solid": false,
-          "layer": "wall",
-          "scale": 2,
-          "label": "Wall phone (temporary handset)"
-        },
-        {
-          "id": "cabinet",
-          "sprite": "clinic_cabinet",
-          "atlas": "level5_kit_atlas",
-          "pos": {
-            "x": 276,
-            "y": 194
-          },
-          "solid": false,
-          "scale": 0.65,
-          "if": {
-            "not_flag": "mr_cabinet_down"
-          }
-        },
-        {
-          "id": "cabinet_fallen",
-          "sprite": "cabinet_low",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 273,
-            "y": 207
-          },
-          "solid": false,
-          "scale": 1,
-          "if": {
-            "flag": "mr_cabinet_down"
-          }
-        },
-        {
-          "id": "parts_bin",
-          "sprite": "component_bin",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 112,
-            "y": 223
-          },
-          "solid": false,
-          "scale": 2
-        },
-        {
-          "id": "part_1",
-          "sprite": "eng_brass_gear",
-          "atlas": "haven_engineering_kit_atlas",
-          "pos": {
-            "x": 48,
-            "y": 213
-          },
-          "solid": false,
-          "scale": 0.28,
-          "if": {
-            "flag": "mr_awakened"
-          },
-          "tags": [
-            "telekinesis"
-          ],
-          "telekinesis": {
-            "target": "bin_slot_1",
-            "placement": true,
-            "effects": [
-              {
-                "set_flag": "mr_part_1"
-              },
-              {
-                "checkpoint": true
-              }
-            ]
-          }
-        },
-        {
-          "id": "bin_slot_1",
-          "sprite": "component_bin",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 106,
-            "y": 221
-          },
-          "solid": false,
-          "hidden": true,
-          "scale": 0.1
-        },
-        {
-          "id": "part_2",
-          "sprite": "eng_bearing",
-          "atlas": "haven_engineering_kit_atlas",
-          "pos": {
-            "x": 67,
-            "y": 221
-          },
-          "solid": false,
-          "scale": 0.28,
-          "if": {
-            "flag": "mr_awakened"
-          },
-          "tags": [
-            "telekinesis"
-          ],
-          "telekinesis": {
-            "target": "bin_slot_2",
-            "placement": true,
-            "effects": [
-              {
-                "set_flag": "mr_part_2"
-              },
-              {
-                "checkpoint": true
-              }
-            ]
-          }
-        },
-        {
-          "id": "bin_slot_2",
-          "sprite": "component_bin",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 112,
-            "y": 221
-          },
-          "solid": false,
-          "hidden": true,
-          "scale": 0.1
-        },
-        {
-          "id": "part_3",
-          "sprite": "eng_coupling",
-          "atlas": "haven_engineering_kit_atlas",
-          "pos": {
-            "x": 86,
-            "y": 229
-          },
-          "solid": false,
-          "scale": 0.28,
-          "if": {
-            "flag": "mr_awakened"
-          },
-          "tags": [
-            "telekinesis"
-          ],
-          "telekinesis": {
-            "target": "bin_slot_3",
-            "placement": true,
-            "effects": [
-              {
-                "set_flag": "mr_part_3"
-              },
-              {
-                "checkpoint": true
-              }
-            ]
-          }
-        },
-        {
-          "id": "bin_slot_3",
-          "sprite": "component_bin",
-          "atlas": "interior_kit_atlas",
-          "pos": {
-            "x": 118,
-            "y": 221
-          },
-          "solid": false,
-          "hidden": true,
-          "scale": 0.1
-        }
-      ],
-      "npcs": [
-        {
-          "id": "alex",
-          "character": "alex_hospital",
-          "name": "Alex",
-          "pos": {
-            "x": 145,
-            "y": 209
-          },
-          "facing": "left",
-          "anim": "idle",
-          "idle_lines": [
-            "…"
-          ]
-        },
-        {
-          "id": "rose",
-          "character": "rose_escape",
-          "name": "Rose",
-          "pos": {
-            "x": 24,
-            "y": 208
-          },
-          "facing": "right",
-          "anim": "idle",
-          "if": {
-            "flag": "mr_land_seen"
-          },
-          "idle_lines": [
-            "We need to move."
-          ]
-        }
-      ],
-      "triggers": [
-        {
-          "id": "mr_clock",
-          "label": "Check the time",
-          "area": {
-            "x": 170,
-            "y": 190,
-            "w": 23,
-            "h": 20
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "not_flag": "mr_help_done"
-          },
-          "effects": [
-            {
-              "bark": {
-                "speaker": "evan",
-                "text": "4:12 a.m. How long were we out?"
-              }
-            }
-          ]
-        },
-        {
-          "id": "mr_shelf_inspect",
-          "label": "Inspect the shelves",
-          "area": {
-            "x": 35,
-            "y": 196,
-            "w": 55,
-            "h": 27
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "not_flag": "mr_help_done"
-          },
-          "effects": [
-            {
-              "bark": {
-                "speaker": "evan",
-                "text": "Oil, old paper, spare parts. At least it's quiet in here."
-              }
-            }
-          ]
-        },
-        {
-          "id": "mr_clouds",
-          "label": "Look outside",
-          "area": {
-            "x": 120,
-            "y": 190,
-            "w": 50,
-            "h": 11
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "not_flag": "mr_help_done"
-          },
-          "effects": [
-            {
-              "bark": {
-                "speaker": "evan",
-                "text": "Nothing but clouds. Nothing to tell us where we are."
-              }
-            }
-          ]
-        },
-        {
-          "id": "mr_help",
-          "label": "Talk to Alex",
-          "area": {
-            "x": 113,
-            "y": 201,
-            "w": 64,
-            "h": 37
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "not_flag": "mr_help_done"
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_help_argument"
-                },
-                {
-                  "set_flag": "mr_help_done"
-                },
-                {
-                  "objective": "Go to the desk and draw."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_draw",
-          "label": "Draw the hospital (1/3)",
-          "area": {
-            "x": 201,
-            "y": 203,
-            "w": 58,
-            "h": 32
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_help_done"
-              },
-              {
-                "not_flag": "mr_stroke_1"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_draw_1"
-                },
-                {
-                  "set_flag": "mr_stroke_1"
-                },
-                {
-                  "objective": "Continue drawing (2/3)."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_draw_2",
-          "label": "Draw the hospital (2/3)",
-          "area": {
-            "x": 201,
-            "y": 203,
-            "w": 58,
-            "h": 32
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_stroke_1"
-              },
-              {
-                "not_flag": "mr_stroke_2"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_draw_2"
-                },
-                {
-                  "set_flag": "mr_stroke_2"
-                },
-                {
-                  "objective": "Finish drawing (3/3)."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_draw_3",
-          "label": "Draw the hospital (3/3)",
-          "area": {
-            "x": 201,
-            "y": 203,
-            "w": 58,
-            "h": 32
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_stroke_2"
-              },
-              {
-                "not_flag": "l_maint_sketch_done"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_draw_3"
-                },
-                {
-                  "set_flag": "l_maint_sketch_done"
-                },
-                {
-                  "pose": null
-                },
-                {
-                  "face": "left"
-                },
-                {
-                  "sparks": {
-                    "x": 57,
-                    "y": 194,
-                    "h": 29,
-                    "n": 10,
-                    "color": "#24172d"
-                  }
-                },
-                {
-                  "prop_move": {
-                    "id": "shelves",
-                    "x": 58,
-                    "t": 0.18,
-                    "wait": true
-                  }
-                },
-                {
-                  "prop_move": {
-                    "id": "shelves",
-                    "x": 57,
-                    "t": 0.18,
-                    "wait": true
-                  }
-                },
-                {
-                  "say": "mr_magick_demo"
-                },
-                {
-                  "set_flag": "mr_coached"
-                },
-                {
-                  "objective": "Hold U to think of the star. Release U to reach."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_practice_done",
-          "label": "Talk to Alex",
-          "area": {
-            "x": 100,
-            "y": 195,
-            "w": 78,
-            "h": 48
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_awakened"
-              },
-              {
-                "any": [
-                  {
-                    "all": [
-                      {
-                        "flag": "mr_part_1"
-                      },
-                      {
-                        "flag": "mr_part_2"
-                      }
-                    ]
-                  },
-                  {
-                    "all": [
-                      {
-                        "flag": "mr_part_1"
-                      },
-                      {
-                        "flag": "mr_part_3"
-                      }
-                    ]
-                  },
-                  {
-                    "all": [
-                      {
-                        "flag": "mr_part_2"
-                      },
-                      {
-                        "flag": "mr_part_3"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "not_flag": "mr_cabinet_down"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_nothing_free"
-                },
-                {
-                  "objective": "Inspect the fallen cabinet."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_cabinet",
-          "label": "Fallen file cabinet",
-          "area": {
-            "x": 258,
-            "y": 204,
-            "w": 32,
-            "h": 32
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_cabinet_down"
-              },
-              {
-                "not_flag": "mr_cabinet_seen"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_cabinet_inspect"
-                },
-                {
-                  "set_flag": "mr_cabinet_seen"
-                },
-                {
-                  "objective": "Use the wall phone."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_phone",
-          "label": "Use the wall phone",
-          "area": {
-            "x": 223,
-            "y": 195,
-            "w": 47,
-            "h": 32
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "mr_cabinet_seen"
-              },
-              {
-                "not_flag": "l_maint_voicemail_left"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_phone_choice"
-                },
-                {
-                  "say": "mr_voicemail"
-                },
-                {
-                  "set_flag": "l_maint_voicemail_left"
-                },
-                {
-                  "objective": "Talk to Alex by the window."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_window_chat",
-          "label": "Talk to Alex",
-          "area": {
-            "x": 110,
-            "y": 195,
-            "w": 64,
-            "h": 29
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "l_maint_voicemail_left"
-              },
-              {
-                "not_flag": "mr_window_chat_done"
-              },
-              {
-                "not_flag": "mr_land_seen"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "say": "mr_window"
-                },
-                {
-                  "set_flag": "mr_window_chat_done"
-                },
-                {
-                  "objective": "Look out the window."
-                },
-                {
-                  "checkpoint": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mr_window",
-          "label": "Look out the window",
-          "area": {
-            "x": 110,
-            "y": 224,
-            "w": 64,
-            "h": 23
-          },
-          "on": "interact",
-          "once": true,
-          "if": {
-            "all": [
-              {
-                "flag": "l_maint_voicemail_left"
-              },
-              {
-                "flag": "mr_window_chat_done"
-              },
-              {
-                "not_flag": "mr_land_seen"
-              }
-            ]
-          },
-          "effects": [
-            {
-              "script": [
-                {
-                  "walk_to": {
-                    "x": 145,
-                    "y": 219,
-                    "face": "left"
-                  }
-                },
-                {
-                  "say": "mr_land"
-                },
-                {
-                  "camera_reveal": {
-                    "x": 145,
-                    "y": 155,
-                    "rise_s": 1.2,
-                    "hold_s": 1.2,
-                    "return_s": 1
-                  }
-                },
-                {
-                  "set_flag": "mr_land_seen"
-                },
-                {
-                  "say": "mr_rose"
-                },
-                {
-                  "fade": {
-                    "to": 1,
-                    "duration": 0.8
-                  }
-                },
-                {
-                  "wait": 0.85
-                },
-                {
-                  "end_level": "emera_drone_bay"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "exits": [],
-      "colliders": [
-        {
-          "id": "shelf_base",
-          "x": 43,
-          "y": 190,
-          "w": 28,
-          "d": 7,
-          "h": 24
-        },
-        {
-          "id": "desk_base",
-          "x": 209,
-          "y": 190,
-          "w": 52,
-          "d": 10,
-          "h": 22
-        }
-      ],
-      "hero_outfit": "hospital_placeholder",
-      "hero_scene": "evan_hospital_scene",
-      "lighting": {
-        "ambient": "#6b718d",
-        "sources": [
-          {
-            "id": "window_moon",
-            "at": {
-              "x": 145,
-              "y": 191,
-              "h": 64
-            },
-            "radius": 92,
-            "color": "#c5d5ff",
-            "intensity": 0.42,
-            "falloff": "smooth"
-          }
-        ]
-      },
-      "notes": "Temporary modular set, no final coast plate. Keep routes clear during tutorial."
-    }
+ "format": "shadows2d.level/1",
+ "id": "maintenance_room",
+ "title": "Haven: Maintenance room",
+ "order": "6.2",
+ "status": "draft",
+ "summary": "Evan and Alex hide after escaping the hospital. Drawing, their first use of magick, and a voicemail to Emera.",
+ "goal": "Talk to Alex.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "roster": "main",
+  "start_room": "maintenance",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash"
   ]
+ },
+ "end": {
+  "title": "On the move",
+  "text": "Rose returns with clothes."
+ },
+ "notes": "Maintenance-room brief and manuscript Chapter Four, pp. 22-25, on the approved art of 2026-12-24. Built by tools/layout_maintenance_room.py. Ordinary drawing is three interactions; two of three parts suffice. No combat or placement Sanity cost. Required future conversation before the land reveal. In-engine art review pending.",
+ "rooms": [
+  {
+   "id": "maintenance",
+   "name": "Maintenance room — 4:12 a.m.",
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 279.273,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 214.0,
+    "walk_padding": 3
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 3.542,
+    "bounds": {
+     "x": 0,
+     "y": 109.545,
+     "w": 279.273,
+     "h": 104.727
+    },
+    "outside_fill": "#04080c"
+   },
+   "painted": {
+    "image": "art/source/maintenance_room_2026_12_24/01_maintenance_room_background.png",
+    "top": 109.545,
+    "height": 104.727,
+    "smooth": true
+   },
+   "background": [],
+   "spawns": {
+    "start": {
+     "x": 40.909,
+     "y": 205.0
+    }
+   },
+   "props": [
+    {
+     "id": "door",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 10.364,
+      "y": 191.364
+     },
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1,
+     "notes": "anchor only: the door is painted in the plate"
+    },
+    {
+     "id": "shelves",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 52.636,
+      "y": 191.364
+     },
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1,
+     "notes": "anchor only: the shelf is painted in the plate"
+    },
+    {
+     "id": "desk",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 220.636,
+      "y": 191.909
+     },
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1,
+     "notes": "anchor only: the desk is painted in the plate"
+    },
+    {
+     "id": "window",
+     "pos": {
+      "x": 138.886,
+      "y": 190.273
+     },
+     "elev": 18.545,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/window_clouds.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 105.955,
+      "height": 30.955,
+      "smooth": true
+     },
+     "if": {
+      "not_flag": "mr_coast_revealed"
+     }
+    },
+    {
+     "id": "window_coast",
+     "pos": {
+      "x": 138.886,
+      "y": 190.273
+     },
+     "elev": 18.545,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/window_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 105.955,
+      "height": 30.955,
+      "smooth": true
+     },
+     "if": {
+      "flag": "mr_coast_revealed"
+     }
+    },
+    {
+     "id": "window_fading",
+     "pos": {
+      "x": 138.886,
+      "y": 190.273
+     },
+     "elev": 18.545,
+     "depth_offset": 0,
+     "sort_offset": 0.1,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/window_clouds.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 105.955,
+      "height": 30.955,
+      "smooth": true
+     },
+     "hidden": true,
+     "notes": "stand-in on top of the coast while the clouds part"
+    },
+    {
+     "id": "clock",
+     "sprite": "mr_clock_0412",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 207.273,
+      "y": 190.273
+     },
+     "elev": 37.364,
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "phone",
+     "sprite": "mr_phone_on",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 249.0,
+      "y": 190.273
+     },
+     "elev": 33.0,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 1,
+     "label": "Wall phone"
+    },
+    {
+     "id": "phone_off",
+     "sprite": "mr_phone_off",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 249.0,
+      "y": 190.273
+     },
+     "elev": 33.0,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 1,
+     "hidden": true
+    },
+    {
+     "id": "cord",
+     "pos": {
+      "x": 244.364,
+      "y": 196.955
+     },
+     "elev": 21.955,
+     "depth_offset": 0,
+     "sort_offset": 9,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/cord_ear.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 16.364,
+      "height": 19.091,
+      "smooth": true
+     },
+     "hidden": true,
+     "notes": "receiver (drawn in Evan's hand) to the wall plate"
+    },
+    {
+     "id": "cord_low",
+     "pos": {
+      "x": 244.364,
+      "y": 196.955
+     },
+     "elev": 21.955,
+     "depth_offset": 0,
+     "sort_offset": 9,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/cord_low.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 16.364,
+      "height": 19.091,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "cabinet",
+     "sprite": "mr_cabinet_up",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 267.955,
+      "y": 193.0
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "if": {
+      "not_flag": "mr_cabinet_down"
+     }
+    },
+    {
+     "id": "cabinet_fallen",
+     "sprite": "mr_cabinet_down",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 258.0,
+      "y": 200.091
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "if": {
+      "flag": "mr_cabinet_down"
+     }
+    },
+    {
+     "id": "cabinet_tipping",
+     "sprite": "mr_cabinet_up",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 267.955,
+      "y": 193.0
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "cabinet_landed",
+     "sprite": "mr_cabinet_down",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 258.0,
+      "y": 200.091
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true
+    },
+    {
+     "id": "shelf_shaking",
+     "pos": {
+      "x": 52.773,
+      "y": 193.0
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "sort_offset": 0,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/shelf_cut.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 43.909,
+      "height": 59.455,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "chair",
+     "sprite": "chair_hoodie_plain",
+     "atlas": "alex_bedroom_hd_atlas",
+     "pos": {
+      "x": 215.318,
+      "y": 193.682
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "paper",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 1,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_0.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     }
+    },
+    {
+     "id": "paper_layout",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 2,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_1.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "if": {
+      "flag": "mr_stroke_1"
+     }
+    },
+    {
+     "id": "paper_detail",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 3,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_2.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "if": {
+      "flag": "mr_stroke_2"
+     }
+    },
+    {
+     "id": "paper_done",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 4,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_3.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "if": {
+      "flag": "l_maint_sketch_done"
+     }
+    },
+    {
+     "id": "live_1",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 5,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_1.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "live_2",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 5,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_2.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "live_3",
+     "pos": {
+      "x": 227.045,
+      "y": 192.864
+     },
+     "elev": 20.045,
+     "depth_offset": 0,
+     "sort_offset": 5,
+     "solid": false,
+     "composite": {
+      "image": "art/rooms/maintenance_room/paper_3.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 10.636,
+      "height": 2.045,
+      "smooth": true
+     },
+     "hidden": true
+    },
+    {
+     "id": "parts_bin",
+     "sprite": "mr_parts_bin",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 88.636,
+      "y": 208.818
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": -0.5,
+     "notes": "approved open tray (2026-12-24); parts lie between it and its front wall"
+    },
+    {
+     "id": "parts_bin_lip",
+     "sprite": "mr_parts_bin_lip",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 88.636,
+      "y": 208.818
+     },
+     "elev": 0.0,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 0.5,
+     "notes": "the same drawing's front wall"
+    },
+    {
+     "id": "part_1",
+     "sprite": "eng_brass_gear",
+     "atlas": "haven_engineering_kit_atlas",
+     "pos": {
+      "x": 35.727,
+      "y": 204.182
+     },
+     "solid": false,
+     "scale": 0.28,
+     "if": {
+      "flag": "mr_awakened"
+     },
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "target": "bin_slot_1",
+      "placement": true,
+      "effects": [
+       {
+        "set_flag": "mr_part_1"
+       },
+       {
+        "checkpoint": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "bin_slot_1",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 81.273,
+      "y": 208.818
+     },
+     "elev": 3.0,
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1
+    },
+    {
+     "id": "part_2",
+     "sprite": "eng_bearing",
+     "atlas": "haven_engineering_kit_atlas",
+     "pos": {
+      "x": 53.455,
+      "y": 208.545
+     },
+     "solid": false,
+     "scale": 0.28,
+     "if": {
+      "flag": "mr_awakened"
+     },
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "target": "bin_slot_2",
+      "placement": true,
+      "effects": [
+       {
+        "set_flag": "mr_part_2"
+       },
+       {
+        "checkpoint": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "bin_slot_2",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 87.0,
+      "y": 208.818
+     },
+     "elev": 3.0,
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1
+    },
+    {
+     "id": "part_3",
+     "sprite": "eng_coupling",
+     "atlas": "haven_engineering_kit_atlas",
+     "pos": {
+      "x": 70.909,
+      "y": 203.636
+     },
+     "solid": false,
+     "scale": 0.28,
+     "if": {
+      "flag": "mr_awakened"
+     },
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "target": "bin_slot_3",
+      "placement": true,
+      "effects": [
+       {
+        "set_flag": "mr_part_3"
+       },
+       {
+        "checkpoint": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "bin_slot_3",
+     "sprite": "component_bin",
+     "atlas": "interior_kit_atlas",
+     "pos": {
+      "x": 92.727,
+      "y": 208.818
+     },
+     "elev": 3.0,
+     "depth_offset": 0,
+     "solid": false,
+     "hidden": true,
+     "scale": 0.1
+    },
+    {
+     "id": "lash",
+     "sprite": "mr_fx_barb",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 37.841,
+      "y": 198.455
+     },
+     "elev": 37.159,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "grasp",
+     "sprite": "mr_fx_grasp",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 38.864,
+      "y": 198.455
+     },
+     "elev": 37.841,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "wisp_shelf",
+     "sprite": "mr_fx_wisp",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 28.636,
+      "y": 198.455
+     },
+     "elev": 31.364,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "tendril",
+     "sprite": "mr_fx_tendril_left",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 72.955,
+      "y": 201.182
+     },
+     "elev": 37.841,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "embers",
+     "sprite": "mr_fx_embers",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 62.045,
+      "y": 201.182
+     },
+     "elev": 38.182,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "wisp_talk",
+     "sprite": "mr_fx_wisp",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 184.091,
+      "y": 201.727
+     },
+     "elev": 31.364,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "wisp_window",
+     "sprite": "mr_fx_wisp",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 142.5,
+      "y": 200.636
+     },
+     "elev": 31.364,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "lash_cabinet",
+     "sprite": "mr_fx_barb",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 228.068,
+      "y": 201.727
+     },
+     "elev": 37.159,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    },
+    {
+     "id": "lash_cabinet_far",
+     "sprite": "mr_fx_tendril",
+     "atlas": "maintenance_kit_atlas",
+     "pos": {
+      "x": 245.523,
+      "y": 201.727
+     },
+     "elev": 37.159,
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 6,
+     "hidden": true
+    }
+   ],
+   "npcs": [
+    {
+     "id": "alex",
+     "character": "alex_hospital",
+     "idle_sheet": "alex_maint",
+     "name": "Alex",
+     "pos": {
+      "x": 134.318,
+      "y": 200.636
+     },
+     "facing": "left",
+     "anim": "idle",
+     "idle_lines": [
+      "…"
+     ],
+     "if": {
+      "not_flag": "mr_clothes_given"
+     }
+    },
+    {
+     "id": "alex_dressed",
+     "character": "alex_companion",
+     "name": "Alex",
+     "pos": {
+      "x": 134.318,
+      "y": 200.636
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "flag": "mr_clothes_given"
+     },
+     "notes": "existing hoodie frames, after Rose hands over the clothes"
+    },
+    {
+     "id": "rose",
+     "character": "rose_escape",
+     "name": "Rose",
+     "pos": {
+      "x": 20.455,
+      "y": 201.727
+     },
+     "facing": "right",
+     "anim": "idle",
+     "if": {
+      "flag": "mr_land_seen"
+     },
+     "idle_lines": [
+      "We need to move."
+     ]
+    }
+   ],
+   "triggers": [
+    {
+     "id": "mr_clock",
+     "label": "Check the time",
+     "area": {
+      "x": 196.364,
+      "y": 190.818,
+      "w": 21.818,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "mr_help_done"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "4:12 a.m. How long were we out?"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mr_shelf_inspect",
+     "label": "Inspect the shelves",
+     "area": {
+      "x": 31.091,
+      "y": 190.818,
+      "w": 45.273,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "mr_help_done"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Oil, old paper, spare parts. At least it's quiet in here."
+       }
+      }
+     ]
+    },
+    {
+     "id": "mr_clouds",
+     "label": "Look outside",
+     "area": {
+      "x": 165.273,
+      "y": 190.818,
+      "w": 28.364,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "mr_help_done"
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Nothing but clouds. Nothing to tell us where we are."
+       }
+      }
+     ]
+    },
+    {
+     "id": "mr_help",
+     "label": "Talk to Alex",
+     "area": {
+      "x": 107.727,
+      "y": 190.818,
+      "w": 57.273,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "not_flag": "mr_help_done"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_argument"
+      }
+     ]
+    },
+    {
+     "id": "mr_draw",
+     "label": "Draw the hospital (1/3)",
+     "area": {
+      "x": 195.0,
+      "y": 190.818,
+      "w": 47.727,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_help_done"
+       },
+       {
+        "not_flag": "mr_stroke_1"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_draw_1"
+      }
+     ]
+    },
+    {
+     "id": "mr_draw_2",
+     "label": "Draw the hospital (2/3)",
+     "area": {
+      "x": 195.0,
+      "y": 190.818,
+      "w": 47.727,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_stroke_1"
+       },
+       {
+        "not_flag": "mr_stroke_2"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_draw_2"
+      }
+     ]
+    },
+    {
+     "id": "mr_draw_3",
+     "label": "Draw the hospital (3/3)",
+     "area": {
+      "x": 195.0,
+      "y": 190.818,
+      "w": 47.727,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_stroke_2"
+       },
+       {
+        "not_flag": "l_maint_sketch_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_draw_3"
+      }
+     ]
+    },
+    {
+     "id": "mr_practice_done",
+     "label": "Talk to Alex",
+     "area": {
+      "x": 107.727,
+      "y": 190.818,
+      "w": 57.273,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_awakened"
+       },
+       {
+        "any": [
+         {
+          "all": [
+           {
+            "flag": "mr_part_1"
+           },
+           {
+            "flag": "mr_part_2"
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "flag": "mr_part_1"
+           },
+           {
+            "flag": "mr_part_3"
+           }
+          ]
+         },
+         {
+          "all": [
+           {
+            "flag": "mr_part_2"
+           },
+           {
+            "flag": "mr_part_3"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "not_flag": "mr_cabinet_down"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_cabinet"
+      }
+     ]
+    },
+    {
+     "id": "mr_cabinet",
+     "label": "Fallen file cabinet",
+     "area": {
+      "x": 231.818,
+      "y": 190.818,
+      "w": 46.364,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_cabinet_down"
+       },
+       {
+        "not_flag": "mr_cabinet_seen"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "script": [
+        {
+         "say": "mr_cabinet_inspect"
+        },
+        {
+         "set_flag": "mr_cabinet_seen"
+        },
+        {
+         "objective": "Use the wall phone."
+        },
+        {
+         "checkpoint": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mr_phone",
+     "label": "Use the wall phone",
+     "area": {
+      "x": 223.636,
+      "y": 190.818,
+      "w": 30.0,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "mr_cabinet_seen"
+       },
+       {
+        "not_flag": "l_maint_voicemail_left"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_privacy"
+      }
+     ]
+    },
+    {
+     "id": "mr_window_chat",
+     "label": "Talk to Alex",
+     "area": {
+      "x": 107.727,
+      "y": 190.818,
+      "w": 57.273,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l_maint_voicemail_left"
+       },
+       {
+        "not_flag": "mr_window_chat_done"
+       },
+       {
+        "not_flag": "mr_land_seen"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_future"
+      }
+     ]
+    },
+    {
+     "id": "mr_window",
+     "label": "Look out the window",
+     "area": {
+      "x": 107.727,
+      "y": 190.818,
+      "w": 85.909,
+      "h": 23.182
+     },
+     "on": "interact",
+     "once": true,
+     "if": {
+      "all": [
+       {
+        "flag": "l_maint_voicemail_left"
+       },
+       {
+        "flag": "mr_window_chat_done"
+       },
+       {
+        "not_flag": "mr_land_seen"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_mr_land"
+      }
+     ]
+    }
+   ],
+   "exits": [],
+   "colliders": [
+    {
+     "id": "shelf_base",
+     "x": 31.091,
+     "y": 190,
+     "w": 43.227,
+     "d": 3.0,
+     "h": 24
+    },
+    {
+     "id": "desk_base",
+     "x": 197.045,
+     "y": 190,
+     "w": 47.045,
+     "d": 3.818,
+     "h": 22
+    }
+   ],
+   "hero_sprite": "evan_hospital_walk",
+   "hero_outfit_until": "mr_clothes_given",
+   "hero_scene": "evan_maint",
+   "first_magick": {
+    "tether": "mr_fx_tendril",
+    "embers": "mr_fx_embers",
+    "star": "mr_fx_star",
+    "hand": [
+     24,
+     55.5
+    ],
+    "pose": "reach",
+    "focus_pose": "focus",
+    "release": "cine_mr_first_reach"
+   },
+   "lighting": {
+    "ambient": "#c2cde2",
+    "soft_edges": true,
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 0.55,
+     "foreground": 0
+    },
+    "sources": [
+     {
+      "id": "window_moon",
+      "at": {
+       "x": 137.727,
+       "y": 192,
+       "h": 20.455
+      },
+      "radius": 96,
+      "color": "#a9cdf2",
+      "intensity": 0.34,
+      "falloff": "smooth"
+     }
+    ]
+   },
+   "notes": "Approved plate at 5 px per engine px (uniform). Door, shelf, window frame and desk are the plate's own; their old clinic stand-ins are gone and only their anchors remain. Overhead light and desk lamp stay off."
+  }
+ ]
 }

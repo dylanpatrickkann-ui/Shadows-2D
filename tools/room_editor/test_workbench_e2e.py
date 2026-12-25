@@ -80,7 +80,7 @@ def main():
             E("Studio.animation.select({costume: 'alex_hospital_gown', anim: 'cast'})")
             r = E("({via: Studio.animation.lastDraw.via, costume: Studio.animation.lastDraw.costume})")
             check("hospital costume asked for cast shows its own fallback, never hoodie frames", r == {"via": "fallback", "costume": "alex_hospital_gown"}, r)
-            check("no portrait for the hospital costume (fallback none)", E("Studio.animation.lastPortrait") is None)
+            check("the hospital costume shows its own portrait for the same expression", E("Studio.animation.lastPortrait") == "hospital_smirk", E("Studio.animation.lastPortrait"))
             # attachments: missing anchors are reported, not guessed
             E("Studio.animation.select({costume: 'alex_hoodie', anim: 'idle', attach: 'ichor_vial_held'})")
             q = E("Studio.animation.lastAttachment")

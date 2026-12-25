@@ -1,0 +1,276 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_future",
+ "title": "The future",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_window",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "neutral": {
+   "atlas": "evan_hospital_walk",
+   "frames": [
+    "evan_hospital_walk__idle"
+   ],
+   "shadow": true
+  },
+  "argue": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__argue"
+   ],
+   "shadow": true
+  },
+  "excited_hand": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__excited_hand"
+   ],
+   "shadow": true
+  },
+  "privacy_release": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_release"
+   ],
+   "shadow": true
+  },
+  "surprised": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__surprised"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 143.182,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.8,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "walk": {
+    "actor": "evan",
+    "x": 161.591,
+    "y": 202.818,
+    "speed": 62,
+    "face": "left"
+   }
+  },
+  {
+   "face": {
+    "actor": "alex",
+    "dir": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "privacy_release"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "reach_doubt"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n3": [
+   {
+    "shot": {
+     "x": 147.955,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 4.3,
+     "frame_y": 0.42,
+     "move": 2.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_release"
+    }
+   }
+  ],
+  "n5": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n6": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n7": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n7#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "excited_hand"
+    }
+   },
+   {
+    "prop": {
+     "id": "wisp_window",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n8": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n9": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   },
+   {
+    "prop_move": {
+     "id": "wisp_window",
+     "t": 0.8,
+     "fade_from": 0,
+     "hide": true
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_release"
+    }
+   }
+  ]
+ },
+ "end": [
+  {
+   "set_flag": "mr_window_chat_done"
+  },
+  {
+   "objective": "Look out the window."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 161.591,
+  "y": 202.818,
+  "face": "left"
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_privacy",
+ "title": "The wall phone",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_phone_choice",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "phone_reach": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_reach"
+   ],
+   "shadow": true
+  },
+  "phone_pickup": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_pickup"
+   ],
+   "shadow": true
+  },
+  "phone_dial": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_dial"
+   ],
+   "shadow": true
+  },
+  "phone_listen": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_listen"
+   ],
+   "shadow": true
+  },
+  "phone_voicemail": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_voicemail"
+   ],
+   "shadow": true
+  },
+  "phone_return": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_return"
+   ],
+   "shadow": true
+  },
+  "neutral": {
+   "atlas": "evan_hospital_walk",
+   "frames": [
+    "evan_hospital_walk__idle"
+   ],
+   "shadow": true
+  },
+  "privacy_raise": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_raise"
+   ],
+   "shadow": true
+  },
+  "privacy_cover": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_cover"
+   ],
+   "shadow": true
+  },
+  "privacy_hold": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_hold"
+   ],
+   "shadow": true
+  },
+  "privacy_shrug": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_shrug"
+   ],
+   "shadow": true
+  },
+  "privacy_look_away": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_look_away"
+   ],
+   "shadow": true
+  },
+  "privacy_release": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_release"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 220.909,
+    "y": 199.545,
+    "h": 25.909,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 225.273,
+       "y": 198.182,
+       "speed": 62,
+       "face": "left"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "alex",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 185.455,
+       "y": 201.182,
+       "t": 0.85,
+       "ease": "linear",
+       "face": "right"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "idle"
+        }
+       }
+      ]
+     },
+     {
+      "face": {
+       "actor": "alex",
+       "dir": "right"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "reach_doubt"
+   }
+  },
+  {
+   "hold": 0.2
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_release"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_raise"
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_cover"
+    }
+   }
+  ],
+  "n3": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_shrug"
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_hold"
+    }
+   },
+   {
+    "move": {
+     "actor": "evan",
+     "x": 233.455,
+     "y": 196.818,
+     "t": 0.35,
+     "face": "right",
+     "pose": "phone_reach"
+    }
+   },
+   {
+    "hold": 0.45
+   },
+   {
+    "prop": {
+     "id": "phone",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "phone_off",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "cord",
+     "visible": true
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_pickup"
+    }
+   }
+  ],
+  "n5": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_listen"
+    }
+   }
+  ],
+  "n6": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_dial"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.5
+  },
+  {
+   "transition": {
+    "cinematic": "cine_mr_voicemail",
+    "style": "cut"
+   }
+  }
+ ],
+ "notes": "The receiver is drawn in Evan's hand from phone_pickup on, so only the off-hook wall plate and the cord are props."
+}

@@ -122,7 +122,7 @@ dlg(HA, "he_outside", "Outside", [N("Outside, a strange moon hangs over the city
 
 # ---- 1. subject room (plate: dim_empty_hospital_room; back wall 163 px; furniture separate)
 subject, W1, D1 = plate_room("hospital_subject_room", "Hospital subject room", "he_subject_room_plate", AH, 163, 2, "fixed", [0, 1],
-                             hero_outfit="hospital_placeholder", hero_scene="evan_hospital_scene")
+                             hero_sprite="evan_hospital_walk", hero_scene="evan_hospital_scene")
 EVAN_BED, ALEX_BED = (76, 50), (334, 22)      # bed centre x, front depth (engine px)
 subject["lighting"] = {"ambient": "#6c7182", "sources": [
     light("ceiling_a", 145, 30, 140, 170, "#e8f0ff", .55, on_if=F("he_lights_on")),
@@ -173,8 +173,8 @@ subject["triggers"] = [
     beat("he_door_check", (204, 0, 268, 22), [{"script": [{"face": "right"}, pose("door_check"), {"wait": .9}]}],
          ALL(F("he_alex_up"), NF("he_door_checked")), on="enter")]
 subject["triggers"][-1]["effects"][0]["script"].append({"set_flag": "he_door_checked"})
-subject["notes"] = ("Plate dim_empty_hospital_room at 0.255 (staging: 'blond_evan_at_the_hospital_door', 'dark ... two beds'). Evan walks with the "
-                    "temporary hospital palette (no hospital-outfit locomotion art yet); his scene poses and Alex/pair frames are the new sheets.")
+subject["notes"] = ("Plate dim_empty_hospital_room at 0.255 (staging: 'blond_evan_at_the_hospital_door', 'dark ... two beds'). Evan stands and "
+                    "walks in the approved hospital clothes (2026-12-24); his scene poses and Alex/pair frames are the new sheets.")
 
 # ---- 2. corridor (plate: second_door_opens_in_pixel_hospital_corridor; back wall 122 px) - Evan supporting Alex as one hero sprite
 corridor, W2, D2 = plate_room("hospital_corridor", "Hospital corridor", "he_corridor_plate", AH, 122, 3, "follow", [1, 1],

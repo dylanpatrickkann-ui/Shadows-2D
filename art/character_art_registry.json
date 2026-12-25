@@ -5016,6 +5016,138 @@
       "visual_debt": [
         "The walk before and after these poses is emera_illustrated (density 4): slightly softer than the density 7 poses in close shots."
       ]
+    },
+    {
+      "id": "evan_maintenance_room_hd",
+      "character_id": "evan",
+      "outfit": "hospital clothes, barefoot",
+      "package": "18 key poses: drawing 6, phone 6, first magick 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/maintenance_room_2026_12_24/05_evan_hospital_drawing.png",
+          "sha256": "a5058c5006b55c174c10801264bc0ff5d8594035d1e0948e66e76343694d14c8",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_2026_12_24/06_evan_hospital_phone_voicemail.png",
+          "sha256": "5f9151c23f52d6184049e5a2b4788ead335ea997157633d20d411d8337c59be6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_2026_12_24/09_evan_hospital_first_magick.png",
+          "sha256": "ec57ab5075dc986a9fadef4dc0c59b702517630c8c6da55e55cce11809c06f25",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/01_evan_hospital_idle_walk.png",
+          "sha256": "66afb00dfd357542c9ec89f7deec1e9f560d6ff3c6e0833fbd2304f47d1e2fe1",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/04_evan_hospital_dialogue_portraits.png",
+          "sha256": "9bffd157785277cff17d94e9ee32b65aa78a8f3782972a363eb9b6ee1a68a6a8",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#maintenance_cast",
+        "manifest": "art/requests/maintenance_room_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 7,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in maintenance_room (evan_maint) and, as hero sprite evan_hospital_walk (neutral stand, 8-frame walk), in hospital_awakening and maintenance_room. Twelve hospital portraits (prefix hospital_). In-engine author review pending.",
+      "visual_debt": [
+        "The walk board has 5.8 px per logical px; the room shows 7.1, so he is slightly softer walking than in the key poses."
+      ]
+    },
+    {
+      "id": "alex_maintenance_room_hd",
+      "character_id": "alex",
+      "outfit": "hospital clothes, barefoot",
+      "package": "12 key poses: first magick 6, phone privacy 6",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/maintenance_room_2026_12_24/07_alex_hospital_first_magick.png",
+          "sha256": "4b436ada938f3dc69e974d25f1863fef90789ebfcdce62d12f7f1206551d95f5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_2026_12_24/08_alex_hospital_phone_privacy.png",
+          "sha256": "995ca8d08b799b7ec64746f7fc0695363b0ac2d7b9398a5d12ac13cc9c081b7b",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/02_alex_hospital_left_original.png",
+          "sha256": "ff37466ef9499321301c38915ff1ca41e1d8dd475eab0cf6002a7d57f28aee37",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/03_alex_hospital_left_revised_smile.png",
+          "sha256": "abf78c31e1ba8a2f058412c0b78a8766538f8981df74ecb2ce57a1e961b88a91",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/maintenance_room_supplement_2026_12_24/05_alex_hospital_dialogue_portraits.png",
+          "sha256": "0a67f00127e612d7f1b1790575d045d820bcaad20a4b19de702494cbeafd85d0",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#maintenance_cast",
+        "manifest": "art/requests/maintenance_room_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 66,
+      "atlas_density": 7,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in maintenance_room (alex_maint). Six own left-facing drawings from the supplement (cast `left`): board 02 frames 1-5 and ONLY board 03 frame 6. Twelve hospital portraits (prefix hospital_). In-engine author review pending.",
+      "visual_debt": [
+        "Walking uses the older alex_hospital sheet (density 4).",
+        "reach_left is registered but no beat faces left while reaching."
+      ]
+    },
+    {
+      "id": "rose_clothes_handoff_hd",
+      "character_id": "rose",
+      "outfit": "lab-coat disguise",
+      "package": "6 key poses: carrying, presenting and handing over the clothes",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/maintenance_room_2026_12_24/10_rose_hospital_clothes_handoff.png",
+          "sha256": "611f2eba5b524d4c8432c7806b0d464c52a8f01d35ab4b6c69b7f7331823c935",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#maintenance_cast",
+        "manifest": "art/requests/maintenance_room_2026_12_24.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 67,
+      "atlas_density": 7,
+      "approval": {
+        "date": "2026-12-24",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Integrated 2026-12-24 in maintenance_room (rose_maint).",
+      "visual_debt": []
     }
   ],
   "scene_animation_debt": [

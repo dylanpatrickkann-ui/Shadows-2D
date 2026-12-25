@@ -288,6 +288,17 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
   `{"text", "x", "y", "size", "align", "color", "head", "at"}` and icons `{"sprite", "x", "y", "h", "at"}` on it (glass = 300 x 540 units).
 - Prop `composite` takes (opt-in, 2026-12-24) `"smooth": true` (filtered scaling for detailed plates), `"crop": [x, y, w, h]` (source px) and
   `"flip_x": true`. Such a composite is skipped while it is outside the view, so tall scrolling scenery is cheap. Prop `haze` takes `"smooth": true`.
+  A `smooth` composite also follows the prop's fade (`prop_move` `fade_from`), for cross-fades between two plates.
+- Room `first_magick` (2026-12-24): `{tether, embers, star, hand: [x, h], pose, focus_pose, release}`. Kit frames and hero_scene poses for telekinesis
+  in that room: the tether runs from the drawn hand (sprite px from the feet) to the flying part; `release` is the cinematic played when U is let go.
+- `lighting.soft_edges: true` (layered rooms, 2026-12-24): clean tinting of soft edges and smoke; costs more per tinted sprite, so only where it shows.
+- NPC `idle_sheet: "<cast id>"` (2026-12-24): while the NPC stands or talks in `idle`, that cast's idle is drawn; walking keeps the NPC's own sheet.
+- Room `hero_idle` (an anim of the room's `hero_scene`) is held while the hero stands; `hero_outfit_filter` replaces the placeholder outfit's canvas
+  filter; `hero_outfit_until` names the flag that ends both, and also a room's `hero_sprite`.
+- `hero_sprite` may name a cast character with role `hero` (`evan_hospital_walk`): it keeps the cast's own cell and anchor, and the room waits for it.
+- Board-atlas cast field `left: {frame: drawing}`: facing left shows that character's own left-facing drawing instead of the mirror image.
+- Costume `portraits.from_npc: true`: a character who is not controlled shows this costume's portraits while an NPC with one of its `legacy.actors` is in the room.
+- A telekinesis placement target's `elev` is where the part comes to rest (inside a tray).
 - A room's `hero_sprite` sheet is now waited for like a level outfit, so the default sheet never shows first.
 
 ### Hospital interaction fields

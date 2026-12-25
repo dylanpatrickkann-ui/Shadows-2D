@@ -1,4 +1,6 @@
 # Maintenance room — first playable pass (draft)
+
+> Presentation superseded 2026-12-24 by the approved art: [integration record](maintenance_room/INTEGRATION.md). The route below still applies.
  
 Manuscript: City of Shadows, Chapter Four "Flight", pp. 22–25. This ports the older PR #29 onto current main. No prior production branches or approved sheets are modified.
  

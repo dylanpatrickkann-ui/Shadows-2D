@@ -1,0 +1,363 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_voicemail",
+ "title": "Voicemail to Emera",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_voicemail",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "phone_reach": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_reach"
+   ],
+   "shadow": true
+  },
+  "phone_pickup": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_pickup"
+   ],
+   "shadow": true
+  },
+  "phone_dial": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_dial"
+   ],
+   "shadow": true
+  },
+  "phone_listen": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_listen"
+   ],
+   "shadow": true
+  },
+  "phone_voicemail": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_voicemail"
+   ],
+   "shadow": true
+  },
+  "phone_return": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__phone_return"
+   ],
+   "shadow": true
+  },
+  "privacy_raise": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_raise"
+   ],
+   "shadow": true
+  },
+  "privacy_cover": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_cover"
+   ],
+   "shadow": true
+  },
+  "privacy_hold": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_hold"
+   ],
+   "shadow": true
+  },
+  "privacy_shrug": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_shrug"
+   ],
+   "shadow": true
+  },
+  "privacy_look_away": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_look_away"
+   ],
+   "shadow": true
+  },
+  "privacy_release": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__privacy_release"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "prop": {
+    "id": "phone",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "phone_off",
+    "visible": true
+   }
+  },
+  {
+   "prop": {
+    "id": "cord",
+    "visible": true
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 185.455,
+    "y": 201.182,
+    "face": "right",
+    "pose": "privacy_hold"
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 233.455,
+    "y": 196.818,
+    "face": "right",
+    "pose": "phone_dial"
+   }
+  },
+  {
+   "shot": {
+    "x": 220.909,
+    "y": 199.545,
+    "h": 25.909,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "phone_listen"
+   }
+  },
+  {
+   "shot": {
+    "x": 230.455,
+    "y": 199.545,
+    "h": 25.909,
+    "zoom": 4.5,
+    "frame_y": 0.42,
+    "move": 2.4
+   }
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_voicemail"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_listen"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "privacy_look_away"
+    }
+   }
+  ],
+  "n2#2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "phone_voicemail"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 1.0
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "phone_return"
+   }
+  },
+  {
+   "prop": {
+    "id": "cord",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "cord_low",
+    "visible": true
+   }
+  },
+  {
+   "hold": 0.6
+  },
+  {
+   "prop": {
+    "id": "cord_low",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "phone_off",
+    "visible": false
+   }
+  },
+  {
+   "prop": {
+    "id": "phone",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "phone_reach"
+   }
+  },
+  {
+   "sfx": {
+    "id": "phone_hook"
+   }
+  },
+  {
+   "hold": 0.45
+  },
+  {
+   "shot": {
+    "x": 220.909,
+    "y": 199.545,
+    "h": 25.909,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 1.2
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "privacy_release"
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 230.455,
+       "y": 205.545,
+       "speed": 50,
+       "face": "left"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "alex",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 134.318,
+       "y": 200.636,
+       "t": 0.85,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "idle"
+        }
+       }
+      ]
+     },
+     {
+      "face": {
+       "actor": "alex",
+       "dir": "right"
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "l_maint_voicemail_left"
+  },
+  {
+   "objective": "Talk to Alex by the window."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 230.455,
+  "y": 205.545,
+  "face": "left"
+ }
+}

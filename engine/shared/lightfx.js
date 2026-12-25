@@ -44,7 +44,7 @@ function lfxParse(c,R,cfg){
     L.pulse=s.pulse||null;L.aff=lfxAff(s.affects);L.neg=!!s.negative;L.base=s.enabled===false?0:1;L.anim=!!(L.flicker||L.pulse||L.attach)}
   cfg.ai=c.ambient_intensity??1;
   cfg.grad=c.gradient?{top:hexRgb(c.gradient.top||'#ffffff'),bottom:hexRgb(c.gradient.bottom||'#ffffff'),from:c.gradient.from??0,to:c.gradient.to??1}:null;
-  if(c.influence){cfg.layered=true;cfg.inf={background:c.influence.background??1,characters:c.influence.characters??1,props:c.influence.props??(c.influence.characters??1),
+  if(c.influence){cfg.layered=true;cfg.softEdges=!!c.soft_edges;cfg.inf={background:c.influence.background??1,characters:c.influence.characters??1,props:c.influence.props??(c.influence.characters??1),
     foreground:c.influence.foreground??(c.influence.background??1)}}
   const sh=c.shadows;cfg.shadows=sh?{opacity:sh.opacity??.48,width:sh.width??1,depth:sh.depth??.3,softness:sh.softness??.55,color:hexRgb(sh.color||'#000000'),
     dir:sh.direction||'none',len:sh.length??.35,props:(sh.props||[]).map(q=>({...q}))}:null;
@@ -226,7 +226,9 @@ function lfxTinted(im,a,T){const ir=im.res||1;let sx,sy_,sw,sh,dx,dy,dw,dh;
   if(c){LFX.cache.delete(key);LFX.cache.set(key,c)}
   else if(LFX.spent>=LFX.budget){const o=LFX.last.get(src);LFX.stats.deferred=(LFX.stats.deferred||0)+1;if(o&&LFX.cache.has(o))c=LFX.cache.get(o);else return LFX.di(im,...a)}   // build budget spent: the frame's previous tint (or untinted) until the next frame
   else{const t0=performance.now();c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(sw));c.height=Math.max(1,Math.ceil(sh));const g=c.getContext('2d');
-    g.drawImage(im,sx,sy_,sw,sh,0,0,sw,sh);g.globalCompositeOperation='multiply';g.fillStyle=lfxRgb(T.mul);g.fillRect(0,0,c.width,c.height);
+    g.drawImage(im,sx,sy_,sw,sh,0,0,sw,sh);
+    if(room.lightCfg.softEdges)for(let i=0;i<4;i++)g.drawImage(c,0,0);   // lighting.soft_edges (opt-in: it doubles the build cost of a tint): soft edges made solid first; 'multiply' over a half-clear pixel would mix in the light colour itself (pale fringe, chalky smoke); the last step restores the real alpha
+    g.globalCompositeOperation='multiply';g.fillStyle=lfxRgb(T.mul);g.fillRect(0,0,c.width,c.height);
     if(T.scr){g.globalCompositeOperation='screen';g.fillStyle=lfxRgb(T.scr);g.fillRect(0,0,c.width,c.height)}
     g.globalCompositeOperation='destination-in';g.drawImage(im,sx,sy_,sw,sh,0,0,sw,sh);
     c.res=im.res;LFX.cache.set(key,c);LFX.cacheBytes+=c.width*c.height*4;LFX.stats.built++;LFX.spent+=performance.now()-t0;

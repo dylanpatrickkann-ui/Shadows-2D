@@ -3,7 +3,7 @@
 
     python tools/build_portrait_atlas.py
 
-Reads art/sheets/<character>/portraits/portraits.json (written by tools/crop_portraits.py from an approved board).
+Reads art/sheets/<character>/portraits/portraits.json and outfit sets in art/sheets/<character>/portraits_<outfit>/ (written by tools/crop_portraits.py from an approved board).
 Each cell id must be "<character>_portrait_<expression>". Writes:
   art/atlases/prototype/portraits_atlas.png   one fixed-size cell per portrait
   art/atlases/prototype/portraits.json        shadows2d.portrait_atlas/1, injected into the engine as PORT
@@ -38,8 +38,16 @@ def crop_to_cell(im, focus_x=0.5, top=0.0):
     return im.crop((0, y0, w, y0 + nh))
 
 
+def shrink(im):
+    """Resample to the cell; soft-alpha cells premultiplied, so a cut edge takes no colour from outside."""
+    if im.getchannel("A").getextrema()[0] == 255:
+        return im.resize((CELL_W, CELL_H), Image.LANCZOS)
+    return im.convert("RGBa").resize((CELL_W, CELL_H), Image.LANCZOS).convert("RGBA")
+
+
 def main():
     libs = sorted(ROOT.glob("art/sheets/*/portraits/portraits.json"))
+    libs += sorted(ROOT.glob("art/sheets/*/portraits_*/portraits.json"))   # outfit sets, appended so existing cells keep their place
     cells, chars = [], {}
     for man in libs:
         char = man.parent.parent.name
@@ -51,7 +59,7 @@ def main():
                 raise SystemExit(f"{man}: cell id {c['id']} must start with {prefix}")
             expr = c["id"][len(prefix):]
             im = Image.open(ROOT / c["path"]).convert("RGBA")
-            im = crop_to_cell(im, fx, top).resize((CELL_W, CELL_H), Image.LANCZOS)
+            im = shrink(crop_to_cell(im, fx, top))
             entry = {"i": len(cells)}
             if c.get("status", "library") != "library":
                 entry["explicit"] = True

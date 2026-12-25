@@ -1,0 +1,447 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_argument",
+ "title": "The help argument",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_help_argument",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "reach_doubt": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__reach_doubt"
+   ],
+   "shadow": true
+  },
+  "neutral": {
+   "atlas": "evan_hospital_walk",
+   "frames": [
+    "evan_hospital_walk__idle"
+   ],
+   "shadow": true
+  },
+  "anxious_head": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__anxious_head"
+   ],
+   "shadow": true
+  },
+  "argue": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__argue"
+   ],
+   "shadow": true
+  },
+  "surprised": {
+   "atlas": "alex_maint",
+   "frames": [
+    "alex_maint__surprised"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 141.818,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 161.591,
+       "y": 202.818,
+       "speed": 62,
+       "face": "left"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "alex",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 115.909,
+       "y": 200.636,
+       "t": 0.4,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "move": {
+       "actor": "alex",
+       "x": 134.318,
+       "y": 200.636,
+       "t": 0.4,
+       "ease": "linear",
+       "face": "right"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "alex",
+         "anim": "idle"
+        }
+       }
+      ]
+     },
+     {
+      "face": {
+       "actor": "alex",
+       "dir": "right"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "neutral"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "anxious_head"
+   }
+  },
+  {
+   "shot": {
+    "x": 147.955,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 4.2,
+    "frame_y": 0.42,
+    "move": 1.2
+   }
+  },
+  {
+   "hold": 0.5
+  }
+ ],
+ "cues": {
+  "n1": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n3": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n4": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n5": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "surprised"
+    }
+   }
+  ],
+  "n6": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n7": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "anxious_head"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n8": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   },
+   {
+    "shot": {
+     "x": 147.955,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 4.6,
+     "frame_y": 0.42,
+     "move": 0.8
+    }
+   }
+  ],
+  "n9": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "argue"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "reach_doubt"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "surprised"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "neutral"
+    }
+   }
+  ],
+  "n13#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "shot": {
+     "x": 147.955,
+     "y": 199.545,
+     "h": 22.5,
+     "zoom": 4.0,
+     "frame_y": 0.42,
+     "move": 1.2
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "alex",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "alex",
+     "x": 120.0,
+     "y": 200.091,
+     "t": 0.31,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "alex",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "anxious_head"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.6
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "alex",
+    "x": 134.318,
+    "y": 200.636,
+    "t": 0.28,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "alex",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "face": {
+    "actor": "alex",
+    "dir": "left"
+   }
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "mr_help_done"
+  },
+  {
+   "objective": "Go to the desk and draw."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 161.591,
+  "y": 202.818,
+  "face": "right"
+ },
+ "notes": "Alex paces with his integrated hospital walk and breaks off into the approved key poses; Evan keeps to two quiet poses."
+}

@@ -223,6 +223,7 @@ PRESET = {**obj([], {"influence": obj([], {"background": UNIT, "characters": UNI
     "emissives": {"type": "object", "additionalProperties": _SET}, "notes": {"type": "string"}}, extra=False), **_C}
 ROOM_LIGHTING = {**obj(["ambient"], {"ambient": COLOR, "sources": {"type": "array", "items": LIGHT},
     "ambient_intensity": {"type": "number", "minimum": 0, "maximum": 1}, "gradient": GRADIENT,
+    "soft_edges": {"type": "boolean"},  # layered rooms: clean tinting of soft edges and smoke
     "influence": obj([], {"background": UNIT, "characters": UNIT, "props": UNIT, "foreground": UNIT}, extra=False),
     "shadows": SHADOWS, "emissive": {"type": "array", "items": EMISSIVE}, "zones": {"type": "array", "items": ZONE},
     "atmosphere": ATMOSPHERE, "presets": {"type": "object", "propertyNames": ID, "additionalProperties": PRESET},
@@ -451,7 +452,7 @@ COSTUME = obj(["id", "format", "character", "role", "sheet"], {
                                                                        "reason": {"type": "string"}, "scale_verified": {"type": "string"}})},
     "substitute": {"type": "object", "additionalProperties": {"type": "string"}},
     "fallback": obj([], {"missing_animation": {"enum": ["idle", "hold", "none", "error"]}}),
-    "portraits": obj([], {"set": ID, "prefix": {"type": "string"}, "map": {"type": "object"},
+    "portraits": obj([], {"set": ID, "prefix": {"type": "string"}, "map": {"type": "object"}, "from_npc": {"type": "boolean"},
                           "fallback": {"enum": ["character_default", "costume_neutral", "none"]}}),
     "actions": {"type": "object", "additionalProperties": {"anyOf": [{"type": "string"}, obj(["anim"], {"anim": {"type": "string"}, "prop": ID, "fx": {"type": "string"}, "expression": {"type": "string"}})]}},
     "action_fx": {"type": "object"}, "deprecated": {"type": "object"},

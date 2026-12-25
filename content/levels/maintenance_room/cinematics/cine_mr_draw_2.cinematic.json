@@ -1,0 +1,257 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_mr_draw_2",
+ "title": "Drawing: details",
+ "room": "maintenance",
+ "skippable": true,
+ "dialogue": "mr_draw_2",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "alex"
+  }
+ },
+ "poses": {
+  "draw_ready": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_ready"
+   ],
+   "shadow": false
+  },
+  "draw_stroke_a": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_stroke_a"
+   ],
+   "shadow": false
+  },
+  "draw_stroke_b": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_stroke_b"
+   ],
+   "shadow": false
+  },
+  "draw_pause": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_pause"
+   ],
+   "shadow": false
+  },
+  "draw_startled": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_startled"
+   ],
+   "shadow": false
+  },
+  "draw_rise": {
+   "atlas": "evan_maint",
+   "frames": [
+    "evan_maint__draw_rise"
+   ],
+   "shadow": false
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 212.727,
+    "y": 199.545,
+    "h": 22.5,
+    "zoom": 3.542,
+    "frame_y": 0.42,
+    "move": 0
+   }
+  },
+  {
+   "walk": {
+    "actor": "evan",
+    "x": 209.045,
+    "y": 201.727,
+    "speed": 62,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_rise"
+   }
+  },
+  {
+   "hold": 0.28
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 222.545,
+    "y": 194.091,
+    "face": "right",
+    "pose": "draw_ready"
+   }
+  },
+  {
+   "shot": {
+    "x": 223.636,
+    "y": 199.545,
+    "h": 27.273,
+    "zoom": 4.6,
+    "frame_y": 0.42,
+    "move": 1.1
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_a"
+   }
+  },
+  {
+   "hold": 0.34
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_b"
+   }
+  },
+  {
+   "hold": 0.34
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_a"
+   }
+  },
+  {
+   "hold": 0.34
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_b"
+   }
+  },
+  {
+   "hold": 0.34
+  },
+  {
+   "prop": {
+    "id": "live_2",
+    "visible": true
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_a"
+   }
+  },
+  {
+   "hold": 0.34
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_stroke_b"
+   }
+  },
+  {
+   "hold": 0.34
+  }
+ ],
+ "cues": {
+  "n0": [
+   {
+    "effects": [
+     {
+      "closeup": {
+       "sprite": "mr_sketch_layout",
+       "scale": 1.9,
+       "hold": "dialogue"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.75
+   },
+   {
+    "effects": [
+     {
+      "closeup": {
+       "sprite": "mr_sketch_detail",
+       "scale": 1.9,
+       "hold": "dialogue"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "outro": [
+  {
+   "effects": [
+    {
+     "closeup": null
+    }
+   ]
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_pause"
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "draw_rise"
+   }
+  },
+  {
+   "hold": 0.3
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 209.045,
+    "y": 201.727,
+    "face": "right",
+    "pose": "draw_rise"
+   }
+  },
+  {
+   "hold": 0.12
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "mr_stroke_2"
+  },
+  {
+   "objective": "Finish drawing (3/3)."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 209.045,
+  "y": 201.727,
+  "face": "right"
+ }
+}

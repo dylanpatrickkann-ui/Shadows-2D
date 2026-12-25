@@ -10,8 +10,7 @@
   "actor": "evan_hospital_scene"
  },
  "legacy": {
-  "hero_scene": "evan_hospital_scene",
-  "hero_outfit": "hospital_placeholder"
+  "hero_scene": "evan_hospital_scene"
  },
  "poses": [
   "lying",
@@ -23,11 +22,12 @@
  },
  "fallback": {
   "missing_animation": "hold",
-  "_notes": "Gameplay walking in the subject room still uses the evan_default sheet with the hospital_placeholder palette (legacy); see coverage report."
+  "_notes": "Scene poses only. Standing and walking: evan_hospital_walk (approved 2026-12-24)."
  },
  "portraits": {
   "set": "evan",
-  "fallback": "character_default"
+  "prefix": "hospital_",
+  "fallback": "costume_neutral"
  },
  "actions": {
   "injured_idle": "groggy",

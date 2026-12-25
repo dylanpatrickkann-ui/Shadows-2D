@@ -1,0 +1,235 @@
+{
+ "format": "shadows2d.source_provenance/1",
+ "package": "maintenance_room_2026_12_24",
+ "received": "2026-12-24",
+ "source": "Maintenance_Room_Approved_Art_Handoff.zip",
+ "policy": "Byte-identical copies of the package originals (SHA-256 verified). Runtime art rebuilds from these plus art/requests/maintenance_room_2026_12_24.board_atlas.json and tools/layout_maintenance_room.py --art.",
+ "approval": {
+  "status": "approved",
+  "by": "author",
+  "date": "2026-12-24",
+  "notes": "Eleven source boards approved. In-engine review is separate and pending."
+ },
+ "files": [
+  {
+   "path": "art/source/maintenance_room_2026_12_24/01_maintenance_room_background.png",
+   "sha256": "f5adcacc085c89d9019ca0a4561bb299d482eb153843ae6bb6a629c404bbf490",
+   "status": "approved",
+   "objective": "MR-01",
+   "size_px": [
+    2048,
+    768
+   ],
+   "mode": "RGB",
+   "items_in_reading_order": [
+    "room_plate"
+   ],
+   "source_original": "exec-2d164e2a-d268-4bcd-8f38-299b6b59cf07.png",
+   "notes": "Fixed door, shelves, window frame, desk and lamp; no interactive cabinet/telephone/clock. Mask three window openings, use matched overlay views; create desk occlusion layer if needed."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/02_maintenance_interactive_props.png",
+   "sha256": "d9ed1e91bc649f3285371e256b85e54de768be0f51b03f57d7c7a8facaa7d6d3",
+   "status": "approved",
+   "objective": "MR-01",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "cabinet_upright",
+    "cabinet_toppled",
+    "clock_0412",
+    "wall_phone_on_hook",
+    "wall_phone_off_hook",
+    "handset_separate + cord_separate"
+   ],
+   "source_original": "exec-792982af-9f62-4fcf-8962-0bdbfda5d066.png",
+   "notes": "Last region contains two independently sliceable objects. Normalize wall-phone base pivots; cabinet toppled on side; preserve clock face."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/03_maintenance_window_states.png",
+   "sha256": "11a71973f3f9fc78ca644e95f9ca36a077520a4ea5b4ffe9873e9a54a400f2b3",
+   "status": "approved",
+   "objective": "MR-01",
+   "size_px": [
+    1610,
+    977
+   ],
+   "mode": "RGB",
+   "items_in_reading_order": [
+    "window_clouds_ocean",
+    "window_coast_reveal"
+   ],
+   "source_original": "exec-586c4c35-cf82-417c-9294-2eceaae91531.png",
+   "notes": "Full-width views stacked, approximately 488/489 px tall; verify seam, trim equal height and align moon/horizon."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/04_evan_hospital_sketch_progression.png",
+   "sha256": "c0b0ee9250ec0090a25bdcd3b597595e63d9690c003082b2e2335ae6ea31be6a",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "sketch_blank",
+    "sketch_layout",
+    "sketch_detail",
+    "sketch_complete"
+   ],
+   "source_original": "exec-d5e0fdde-be5f-45de-a214-957fef690092.png",
+   "notes": "Paper states, align outlines; ordinary ink sketch, not supernatural."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/05_evan_hospital_drawing.png",
+   "sha256": "a5058c5006b55c174c10801264bc0ff5d8594035d1e0948e66e76343694d14c8",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "draw_ready",
+    "draw_stroke_a",
+    "draw_stroke_b",
+    "draw_pause",
+    "draw_startled",
+    "draw_rise"
+   ],
+   "source_original": "exec-13b5ed1d-c3c6-4af4-9cb2-c95cba8b8c96.png",
+   "notes": "Seated invisible chair, pen in hand; align feet, pelvis and tabletop. Stand transition starts on frame 6."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/06_evan_hospital_phone_voicemail.png",
+   "sha256": "5f9151c23f52d6184049e5a2b4788ead335ea997157633d20d411d8337c59be6",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "phone_reach",
+    "phone_pickup",
+    "phone_dial",
+    "phone_listen",
+    "phone_voicemail",
+    "phone_return"
+   ],
+   "source_original": "exec-eb3037b8-e1c2-4c3f-8d96-45d2078c4d9a.png",
+   "notes": "Receiver baked into hand frames 2–6. The wall base and cord are separate."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/07_alex_hospital_first_magick.png",
+   "sha256": "4b436ada938f3dc69e974d25f1863fef90789ebfcdce62d12f7f1206551d95f5",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "anxious_head",
+    "argue",
+    "first_reach",
+    "surprised",
+    "deliberate_reach",
+    "excited_hand"
+   ],
+   "source_original": "exec-85ee51b5-9681-40c3-af83-785c8c35fcad.png",
+   "notes": "Right-facing body-only. Existing hospital walk already covers pacing; do not duplicate. Preserve tattoos where feasible, stage casting toward reachable shelf."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/08_alex_hospital_phone_privacy.png",
+   "sha256": "995ca8d08b799b7ec64746f7fc0695363b0ac2d7b9398a5d12ac13cc9c081b7b",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "privacy_raise",
+    "privacy_cover",
+    "privacy_hold",
+    "privacy_shrug",
+    "privacy_look_away",
+    "privacy_release"
+   ],
+   "source_original": "exec-eb0738c7-0124-4707-9d2c-1783e5275758.png",
+   "notes": "Hold/cycle poses 2,3,5 while voicemail plays, 4 shrug on line, 6 release."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/09_evan_hospital_first_magick.png",
+   "sha256": "ec57ab5075dc986a9fadef4dc0c59b702517630c8c6da55e55cce11809c06f25",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "reach_failed",
+    "reach_doubt",
+    "focus_star",
+    "reach_success",
+    "reach_shock",
+    "reach_headache"
+   ],
+   "source_original": "exec-8f86c7e7-7ad1-40a4-a200-18af8fd9cc4b.png",
+   "notes": "No effects baked; first reach fails, then focus then success. Use successful reach for practice."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/10_rose_hospital_clothes_handoff.png",
+   "sha256": "611f2eba5b524d4c8432c7806b0d464c52a8f01d35ab4b6c69b7f7331823c935",
+   "status": "approved",
+   "objective": "MR-02",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "clothes_carry_step_a",
+    "clothes_carry_step_b",
+    "clothes_hold",
+    "clothes_present",
+    "clothes_release",
+    "clothes_beckon"
+   ],
+   "source_original": "exec-9ca5af42-24d9-4a9a-b107-a70949a41442.png",
+   "notes": "White lab-coat disguise. Bundle baked in frames 1–4; empty hands 5–6."
+  },
+  {
+   "path": "art/source/maintenance_room_2026_12_24/11_first_magick_telekinesis_fx.png",
+   "sha256": "18510ebcd94e298a995c5f8d1a7ee5faca9626d4614d69b7057163c7671dc222",
+   "status": "approved",
+   "objective": "MR-03",
+   "size_px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA",
+   "items_in_reading_order": [
+    "alex_palm_wisp",
+    "alex_barbed_tendril",
+    "alex_shadow_grasp",
+    "evan_fine_tendril",
+    "scarlet_star",
+    "soot_red_embers"
+   ],
+   "source_original": "exec-b8b6d14c-42c8-4137-bf0b-419c1b9e307b.png",
+   "notes": "Overlay only; respect translucent smoke, root tendrils left, point/hand at right; star is internal visualization."
+  }
+ ]
+}
