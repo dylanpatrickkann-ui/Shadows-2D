@@ -2,7 +2,7 @@
 
 `test_fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/test_fangs_point.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17492408081)** (10.0 MB, until 20 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51693010294/artifacts/17812891242)** (10.0 MB, until 24 Jan 2027)
 
 <a id="test-fangs-point-fp-lower-dock"></a>
 

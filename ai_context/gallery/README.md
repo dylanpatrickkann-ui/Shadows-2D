@@ -6,6 +6,31 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Haven: mining-drone bay](levels/emera_drone_bay.md#emera-drone-bay-drone-bay) · Mining-drone repair bay**  
+Room · 25 Dec 2026
+
+[![Mining-drone repair bay](thumbs/emera_drone_bay/drone_bay.webp)](levels/emera_drone_bay.md#emera-drone-bay-drone-bay)
+
+**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft) · Service lift**  
+Room · 25 Dec 2026
+
+[![Service lift](thumbs/emera_lift_restaurant/lift_shaft.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft)
+
+**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft-cinematic-cine-el-ascent) · The lift: industry to farms**  
+Cinematic · 25 Dec 2026
+
+[![The lift: industry to farms](thumbs/emera_lift_restaurant/cinematic--cine_el_ascent--1.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft-cinematic-cine-el-ascent)
+
+**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai) · Uncle Pai's**  
+Room · 25 Dec 2026
+
+[![Uncle Pai's](thumbs/emera_lift_restaurant/uncle_pai.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai)
+
+**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai-cinematic-cine-el-arrival) · Uncle Pai's: arrival**  
+Cinematic · 25 Dec 2026
+
+[![Uncle Pai's: arrival](thumbs/emera_lift_restaurant/cinematic--cine_el_arrival--1.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai-cinematic-cine-el-arrival)
+
 **[Level 6: Infiltration](levels/level6_infiltration.md#level6-infiltration-medical-plaza) · New Innsmouth Medical School plaza**  
 Room · 21 Dec 2026
 
@@ -41,33 +66,10 @@ Room · 21 Dec 2026
 
 [![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
 
-**[Haven, early morning](levels/haven_morning.md#haven-morning-brewer-hallway) · Apartment hallway**  
-Room · 19 Dec 2026
-
-[![Apartment hallway](thumbs/haven_morning/brewer_hallway.webp)](levels/haven_morning.md#haven-morning-brewer-hallway)
-
-**[Haven, early morning](levels/haven_morning.md#haven-morning-brewer-living) · Brewer apartment**  
-Room · 19 Dec 2026
-
-[![Brewer apartment](thumbs/haven_morning/brewer_living.webp)](levels/haven_morning.md#haven-morning-brewer-living)
-
-**[Haven, early morning](levels/haven_morning.md#haven-morning-evan-bedroom) · Evan's room**  
-Room · 19 Dec 2026
-
-[![Evan's room](thumbs/haven_morning/evan_bedroom.webp)](levels/haven_morning.md#haven-morning-evan-bedroom)
-
-**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial) · Commercial block**  
-Room · 19 Dec 2026
-
-[![Commercial block](thumbs/haven_morning/haven_commercial.webp)](levels/haven_morning.md#haven-morning-haven-commercial)
-
-**[Opening](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium) · cine op elysium**  
-Cinematic · 19 Dec 2026
-
-[![cine op elysium](thumbs/opening/cinematic--cine_op_elysium--1.webp)](levels/opening.md#opening-op-elysium-cinematic-cine-op-elysium)
-
 ## Levels
 
+- **[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md)** · 25 Dec 2026<br>2 rooms, 4 cinematics
+- **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 25 Dec 2026<br>1 room
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms
 - **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
@@ -80,7 +82,6 @@ Cinematic · 19 Dec 2026
 - **[Level 2: Breakfast with Dad](levels/level2_breakfast.md)** · 16 Dec 2026<br>1 room, 1 cinematic
 - **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Level 3: Arkham Park](levels/level3_arkham_park.md)** · 5 Dec 2026<br>5 rooms
-- **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 1 Dec 2026<br>1 room
 - **[Interlude: The Blue Rose](levels/interlude_01_blue_rose.md)** · 29 Nov 2026<br>2 rooms
 
 ## Test levels

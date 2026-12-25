@@ -8,7 +8,7 @@
 
 ## Mining-drone repair bay
 
-Room `drone_bay` · changed 1 Dec 2026
+Room `drone_bay` · changed 25 Dec 2026
 
 On arrival
 

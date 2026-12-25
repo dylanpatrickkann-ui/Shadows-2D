@@ -93,6 +93,13 @@
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "cached", "levels": []}
   },
+  "emera_lift_cast": {
+   "approval": {"approval": "integrated", "records": ["emera_lift_restaurant_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 7, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["emera_lift_restaurant"]}
+  },
   "emera_throw_cast": {
    "approval": {"approval": "integrated", "records": ["emera_wrench_throw_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
    "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
@@ -217,7 +224,7 @@
    "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["haven_morning", "level1_errand", "skyway_bar"]}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["emera_lift_restaurant", "haven_morning", "level1_errand", "skyway_bar"]}
   },
   "hospital_escape_cast": {
    "approval": {"approval": "mixed", "statuses": ["approved_source", "integrated"], "evidence": "art/atlases/prototype/atlas_meta.json#hospital_escape_cast.chars[].status"},
@@ -313,7 +320,7 @@
    "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level1_errand", "skyway_bar", "test_skyrail"]}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["emera_lift_restaurant", "level1_errand", "skyway_bar", "test_skyrail"]}
   },
   "skyrail_pairs": {
    "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#skyrail_pairs.chars[].status"},
@@ -462,6 +469,7 @@
    "atlas": "art/atlases/prototype/emera_atlas.png"
   },
   {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
+  {"id": "emera_lift_restaurant_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_lift_cast_atlas.webp"},
   {"id": "emera_wrench_throw_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, brown backpack, goggles", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
   {
    "id": "evan_alex_hospital_escape",

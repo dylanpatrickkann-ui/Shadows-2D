@@ -1,13 +1,14 @@
 {
  "format": "shadows2d.cinematic_coverage/1",
  "vocabulary": "engine/shared/cine_vocabulary.json",
- "counts": {"cinematics": 32, "events": 0, "templates": 14, "staging": 9, "errors": 0, "warnings": 11},
+ "counts": {"cinematics": 36, "events": 2, "templates": 14, "staging": 9, "errors": 0, "warnings": 18},
  "by_code": {
   "missing_actor": [],
   "missing_appearance": [],
   "missing_animation": [],
   "missing_portrait": [],
   "unsupported_action": [
+   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "intro[0].parallel[6][1]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
    {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "intro[1]: ambience is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
    {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
    {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[4]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
@@ -23,10 +24,13 @@
   "conflicting_camera_tracks": [],
   "unbounded_wait": [],
   "missing_completion_behavior": [
+   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
    {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
    {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
   ],
   "possible_duplicate_persistent_effect": [
+   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect checkpoint inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
    {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
    {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
    {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true}
@@ -34,6 +38,13 @@
   "asset_requires_preload": []
  },
  "findings": [
+  {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect checkpoint inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
+  {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
+  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "intro[0].parallel[6][1]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
+  {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip gather: parallel on a props track", "heuristic": true},
+  {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip cruise: parallel on a props track", "heuristic": true},
+  {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip settle: parallel on a props track", "heuristic": true},
   {"severity": "warning", "code": "crosses_sync", "where": "content/levels/test_fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip emera_plate runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
   {"severity": "warning", "code": "crosses_sync", "where": "content/levels/test_fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip soph_dock runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
@@ -47,6 +58,58 @@
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
  ],
  "cinematics": {
+  "cine_el_arrival": {
+   "level": "emera_lift_restaurant",
+   "room": "uncle_pai",
+   "file": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["emera"],
+   "steps": {"effects": 1, "hold": 3, "parallel": 1, "place": 1, "shot": 2, "transition": 1, "walk": 3},
+   "assets": {"pose_atlases": [], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 3
+  },
+  "cine_el_ascent": {
+   "level": "emera_lift_restaurant",
+   "room": "lift_shaft",
+   "file": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json",
+   "format": "timeline",
+   "dialogue": null,
+   "actors": ["emera"],
+   "steps": {"effects": 2, "fade": 1, "lighting": 1, "parallel": 4, "place": 1, "pose": 6, "prop_move": 258, "sfx": 1, "shot": 3, "transition": 1, "wait": 13},
+   "assets": {"pose_atlases": ["emera_lift"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 4
+  },
+  "cine_el_departure": {
+   "level": "emera_lift_restaurant",
+   "room": "uncle_pai",
+   "file": "content/levels/emera_lift_restaurant/cinematics/cine_el_departure.cinematic.json",
+   "format": "steps",
+   "dialogue": null,
+   "actors": ["emera"],
+   "steps": {"fade": 1, "hold": 7, "move": 2, "parallel": 1, "place": 1, "pose": 4, "prop": 7, "shot": 3, "walk": 3},
+   "assets": {"pose_atlases": ["emera_lift"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
+  "cine_el_meal": {
+   "level": "emera_lift_restaurant",
+   "room": "uncle_pai",
+   "file": "content/levels/emera_lift_restaurant/cinematics/cine_el_meal.cinematic.json",
+   "format": "steps",
+   "dialogue": "mr_voicemail",
+   "actors": ["emera"],
+   "steps": {"effects": 3, "hold": 27, "marker": 2, "place": 1, "pose": 23, "prop": 18, "prop_move": 2, "shot": 3, "transition": 1},
+   "assets": {"pose_atlases": ["emera_lift"], "costumes": [], "costume_atlases": []},
+   "decoded_mb": 0.0,
+   "errors": 0,
+   "warnings": 0
+  },
   "cine_fp_airship": {
    "level": "test_fangs_point",
    "room": "fp_lower_dock",
@@ -464,7 +527,20 @@
    "warnings": 0
   }
  },
- "events": {},
+ "events": {
+  "el_resume_restaurant": {
+   "level": "emera_lift_restaurant",
+   "file": "content/levels/emera_lift_restaurant/events/el_resume_restaurant.event.json",
+   "on": [["room_enter", {"room": "uncle_pai"}]],
+   "once": false
+  },
+  "el_ride": {
+   "level": "emera_lift_restaurant",
+   "file": "content/levels/emera_lift_restaurant/events/el_ride.event.json",
+   "on": [["room_enter", {"room": "lift_shaft"}]],
+   "once": false
+  }
+ },
  "templates": {
   "approach_and_hold": {
    "title": "Character enters a room and approaches a spot",
