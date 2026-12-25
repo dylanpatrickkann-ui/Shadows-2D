@@ -2,103 +2,7 @@
 
 `test_fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/test_fangs_point.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51714727377/artifacts/17821208413)** (17.1 MB, until 24 Jan 2027)
-
-<a id="test-fangs-point-fp-checkpoint"></a>
-
-## Checkpoint
-
-Room `fp_checkpoint` · changed 25 Dec 2026
-
-On arrival
-
-![Checkpoint, On arrival](../thumbs/test_fangs_point/fp_checkpoint.webp)
-
-<details><summary>Whole room</summary>
-
-![Checkpoint, whole room](../../previews/rooms/test_fangs_point__fp_checkpoint.webp)
-
-</details>
-
-<a id="test-fangs-point-fp-checkpoint-encounter-fp-guardian"></a>
-
-### fp_guardian (guardian)
-
-Encounter `fp_guardian` · changed 20 Dec 2026
-
-Encounter
-
-![fp_guardian (guardian), Encounter](../thumbs/test_fangs_point/encounter--fp_guardian.webp)
-
-<a id="test-fangs-point-fp-checkpoint-cinematic-cine-fp-split"></a>
-
-### Fang's Point: Xeras and the split
-
-Cinematic `cine_fp_split` · changed 25 Dec 2026
-
-Cinematic 1/3
-
-![Fang's Point: Xeras and the split, Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--1.webp)
-
-Cinematic 2/3
-
-![Fang's Point: Xeras and the split, Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--2.webp)
-
-Cinematic 3/3
-
-![Fang's Point: Xeras and the split, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--3.webp)
-
-<a id="test-fangs-point-fp-service-corridor"></a>
-
-## Service corridor
-
-Room `fp_service_corridor` · changed 25 Dec 2026
-
-On arrival
-
-![Service corridor, On arrival](../thumbs/test_fangs_point/fp_service_corridor.webp)
-
-Later state
-
-![Service corridor, Later state](../thumbs/test_fangs_point/fp_service_corridor--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Service corridor, whole room](../../previews/rooms/test_fangs_point__fp_service_corridor.webp)
-
-</details>
-
-<a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-doorknob"></a>
-
-### Fang's Point: the doorknob
-
-Cinematic `cine_fp_doorknob` · changed 25 Dec 2026
-
-Cinematic 1/2
-
-![Fang's Point: the doorknob, Cinematic 1/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--1.webp)
-
-Cinematic 2/2
-
-![Fang's Point: the doorknob, Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--2.webp)
-
-<a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-fall"></a>
-
-### Fang's Point: the machinery room
-
-Cinematic `cine_fp_fall` · changed 25 Dec 2026
-
-Cinematic 1/3
-
-![Fang's Point: the machinery room, Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--1.webp)
-
-Cinematic 2/3
-
-![Fang's Point: the machinery room, Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--2.webp)
-
-Cinematic 3/3
-
-![Fang's Point: the machinery room, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--3.webp)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51716932104/artifacts/17821372460)** (17.1 MB, until 24 Jan 2027)
 
 <a id="test-fangs-point-fp-lower-dock"></a>
 
@@ -205,6 +109,102 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![Fang's Point: Xeras on the dock, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_xeras_dock--3.webp)
+
+<a id="test-fangs-point-fp-checkpoint"></a>
+
+## Checkpoint
+
+Room `fp_checkpoint` · changed 25 Dec 2026
+
+On arrival
+
+![Checkpoint, On arrival](../thumbs/test_fangs_point/fp_checkpoint.webp)
+
+<details><summary>Whole room</summary>
+
+![Checkpoint, whole room](../../previews/rooms/test_fangs_point__fp_checkpoint.webp)
+
+</details>
+
+<a id="test-fangs-point-fp-checkpoint-encounter-fp-guardian"></a>
+
+### fp_guardian (guardian)
+
+Encounter `fp_guardian` · changed 20 Dec 2026
+
+Encounter
+
+![fp_guardian (guardian), Encounter](../thumbs/test_fangs_point/encounter--fp_guardian.webp)
+
+<a id="test-fangs-point-fp-checkpoint-cinematic-cine-fp-split"></a>
+
+### Fang's Point: Xeras and the split
+
+Cinematic `cine_fp_split` · changed 25 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: Xeras and the split, Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: Xeras and the split, Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: Xeras and the split, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_split--3.webp)
+
+<a id="test-fangs-point-fp-service-corridor"></a>
+
+## Service corridor
+
+Room `fp_service_corridor` · changed 25 Dec 2026
+
+On arrival
+
+![Service corridor, On arrival](../thumbs/test_fangs_point/fp_service_corridor.webp)
+
+Later state
+
+![Service corridor, Later state](../thumbs/test_fangs_point/fp_service_corridor--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Service corridor, whole room](../../previews/rooms/test_fangs_point__fp_service_corridor.webp)
+
+</details>
+
+<a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-doorknob"></a>
+
+### Fang's Point: the doorknob
+
+Cinematic `cine_fp_doorknob` · changed 25 Dec 2026
+
+Cinematic 1/2
+
+![Fang's Point: the doorknob, Cinematic 1/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--1.webp)
+
+Cinematic 2/2
+
+![Fang's Point: the doorknob, Cinematic 2/2](../thumbs/test_fangs_point/cinematic--cine_fp_doorknob--2.webp)
+
+<a id="test-fangs-point-fp-service-corridor-cinematic-cine-fp-fall"></a>
+
+### Fang's Point: the machinery room
+
+Cinematic `cine_fp_fall` · changed 25 Dec 2026
+
+Cinematic 1/3
+
+![Fang's Point: the machinery room, Cinematic 1/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: the machinery room, Cinematic 2/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: the machinery room, Cinematic 3/3](../thumbs/test_fangs_point/cinematic--cine_fp_fall--3.webp)
 
 <a id="test-fangs-point-fp-observation"></a>
 
