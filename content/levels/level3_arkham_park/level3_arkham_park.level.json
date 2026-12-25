@@ -1215,14 +1215,27 @@
               "set_flag": "l3_departed"
             },
             {
-              "todo": "Finish Level 3 at the east edge; hand over to level4_new_innsmouth (New Innsmouth Hospital) once that level exists."
+              "script": [
+                {
+                  "fade": {
+                    "to": 1,
+                    "duration": 0.8
+                  }
+                },
+                {
+                  "wait": 0.85
+                },
+                {
+                  "end_level": "level4_sneaking_out"
+                }
+              ]
             }
           ],
           "once": true,
           "if": {
             "flag": "l3_flyer_read"
           },
-          "notes": "TRANSITION level4_new_innsmouth is an unresolved hook: shows the Level 3 completion screen until it exists."
+          "notes": "Hands over to Level 4 (the same night, Alex at home). Approved order: design/gdd/campaign_map.md 1.5 -> 1.6."
         },
         {
           "id": "arkham_depart_reminder",

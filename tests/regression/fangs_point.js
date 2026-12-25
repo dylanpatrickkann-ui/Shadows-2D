@@ -1,9 +1,9 @@
-// Fang's Point blocking level, its wrench, hostage and boarding beats and the assembled Blue Rose (content/levels/test_fangs_point; design/levels/fangs_point/INTEGRATION.md).
+// Fang's Point blocking level, its wrench, hostage and boarding beats and the assembled Blue Rose (content/levels/fangs_point; design/levels/fangs_point/INTEGRATION.md).
 // Checks what must stay true while the author retunes it: the trigger plays it once, the hit reactions start when the
 // wrench arrives, poses resolve, control returns, skip and abort are clean, a restart resets it. No timing is asserted.
 (async () => {
   const checks = [], ok = (name, v, got) => checks.push({name, ok: !!v, got: v ? undefined : got});
-  const dt = 1 / 60, F = 'test_fp_wrench_thrown', ID = 'cine_fp_wrench_throw', J = CINE[ID];
+  const dt = 1 / 60, F = 'fp_wrench_thrown', ID = 'cine_fp_wrench_throw', J = CINE[ID];
   const run = s => { for (let i = 0; i < Math.round(s / dt); i++) step(dt); };
   const prop = id => room.props.find(q => q.id === id), vis = () => npcsHere().map(n => n.id).filter(i => i.startsWith('fp_')).sort().join();
   const fresh = () => { beginFP('wrench'); keys = {}; pressed = {}; CDIAG.length = 0; run(.3); };
@@ -51,7 +51,7 @@
     const useAt = (x, y) => { at(x, y); pressed = {use: 1}; step(dt); pressed = {}; };
     const said = [], tick = () => { if (dlg.length) { const q = dlg[0]; if (said[said.length - 1] !== q.who + ': ' + q.s) said.push(q.who + ': ' + q.s); pressed = {use: 1}; step(dt); pressed = {}; } step(dt); };   // reads each line, then presses on
     const until = (f, s = 12) => { let n = 0; while (!f() && n++ < s / dt) tick(); return !!f(); };
-    const here = () => ({rk, HERO, cine: S.cine?.id, flags: Object.keys(S.flags).filter(k => k.startsWith('test_fp_'))});
+    const here = () => ({rk, HERO, cine: S.cine?.id, flags: Object.keys(S.flags).filter(k => k.startsWith('fp_'))});
     J.end = chain;
     for (const skip of [false, true]) { const tag = skip ? ' (skipping every cinematic)' : '';
       const cine = id => { const on = until(() => S.cine?.id === id, 6); if (on && skip) { run(.2); S.cine.skipReq = 1; } return on && until(() => S.cine?.id !== id, 60); };
@@ -60,16 +60,16 @@
       keys = {right: true}; const arrived = until(() => rk === 'fp_checkpoint'); keys = {}; ok('he walks through to the checkpoint' + tag, arrived, here());
       run(.6); at(140, 215); run(.3); const g = S.enc?.mobs[0];
       ok('the registered Guardian starts and the room locks' + tag, g?.k === 'guardian' && g.hp === ENEMIES.guardian.stats.hp && exitLocked(room.exits[0]), [g?.k, g?.hp]);
-      killEnemy(g); ok('its defeat plays the collapse' + tag, until(() => S.flags.test_fp_guardian_down, 12) && cine('cine_fp_split'), here());
-      ok('control passes to Sophetia at the landing' + tag, until(() => rk === 'fp_service_corridor' && !S.run && !S.cine, 40) && S.flags.test_fp_split && HERO === 'sophetia' && S.party.join() === 'sophetia' && heroSpriteKey() === 'sophetia_standin' && S.dis.has('attack'), here());
+      killEnemy(g); ok('its defeat plays the collapse' + tag, until(() => S.flags.fp_guardian_down, 12) && cine('cine_fp_split'), here());
+      ok('control passes to Sophetia at the landing' + tag, until(() => rk === 'fp_service_corridor' && !S.run && !S.cine, 40) && S.flags.fp_split && HERO === 'sophetia' && S.party.join() === 'sophetia' && heroSpriteKey() === 'sophetia_standin' && S.dis.has('attack'), here());
       ok('she can walk' + tag, free() > 5); useAt(350, 206);
-      ok('the doorknob beat plays from the door' + tag, cine('cine_fp_doorknob') && S.flags.test_fp_door_open, here());
+      ok('the doorknob beat plays from the door' + tag, cine('cine_fp_doorknob') && S.flags.fp_door_open, here());
       ok('control passes to Emera on the dock' + tag, until(() => rk === 'fp_lower_dock' && !S.run) && HERO === 'emera' && heroSpriteKey() === 'emera_illustrated', here());
       use(); ok('the one wrench cinematic plays inside the level' + tag, cine(ID) && S.flags[F], here());
-      ok('the hostage beat follows and all three board the Blue Rose' + tag, cine('cine_fp_hostage') && S.flags.test_fp_boarded, here());
-      ok('control passes to Alex at the corridor' + tag, until(() => rk === 'fp_observation' && !S.run && !S.cine, 40) && S.flags.test_fp_xeras_dock && HERO === 'alex', here());
+      ok('the hostage beat follows and all three board the Blue Rose' + tag, cine('cine_fp_hostage') && S.flags.fp_boarded, here());
+      ok('control passes to Alex at the corridor' + tag, until(() => rk === 'fp_observation' && !S.run && !S.cine, 40) && S.flags.fp_xeras_dock && HERO === 'alex', here());
       keys = {right: true}; const seen = until(() => S.cine?.id === 'cine_fp_window'); keys = {}; ok('the window cinematic starts where he reaches it' + tag, seen && cine('cine_fp_window'), here());
-      ok('strike, gunship, drives, fall and sea follow and close the level' + tag, until(() => S.cine?.id === 'cine_fp_airship', 90) && S.flags.test_fp_alex_restrained && cine('cine_fp_airship') && until(() => !running || S.done, 60) && S.flags.test_fp_fallen, here());
+      ok('strike, gunship, drives, fall and sea follow and close the level' + tag, until(() => S.cine?.id === 'cine_fp_airship', 90) && S.flags.fp_alex_restrained && cine('cine_fp_airship') && until(() => !running || S.done, 60) && S.flags.fp_fallen, here());
       ok('no missing pose, prop or camera diagnostics in the level' + tag, !CDIAG.length, CDIAG.slice(0, 4)); }
     J.end = chain;
     {beginFP('wrench'); run(.3); const B = room.props.filter(q => /^br_/.test(q.id)), parts = B.filter(q => !/^br_drive_/.test(q.id)), drives = B.filter(q => /^br_drive_/.test(q.id));
@@ -99,7 +99,7 @@
       ok('dock end on the dock at its edge (plate tip within 4 px of the modelled tip, depth 190-200)', Math.abs(dockEnd - XP) < 4 && XP > 0, {dockEnd, XP});
       const kNear = Math.max(...B.slice(1).map(key)), kDrive = Math.max(...room.props.filter(q => /^br_drive_p/.test(q.id)).map(key));
       ok('depth order: ship near rail, gate and drives < plank < everyone on it (from 184.8) < plank near rail < actors on the dock (212)', kNear < key(G[0]) && kDrive < key(G[0]) && key(G[0]) < DT && key(G[2]) > 205 - .01 && key(G[2]) < 212 && key(G[1]) > key(B[0]) && key(G[1]) < 179.8, {kNear, kDrive, plank: key(G[0]), plate: key(G[1]), near: key(G[2])});
-      const propVisible = q => !q.cond || cond(q.cond); S.flags.test_fp_plank_withdrawn = 1; ok('withdrawing the plank (flag test_fp_plank_withdrawn) hides all three layers and nothing else', G.every(q => !propVisible(q)) && B.every(q => propVisible(q))); delete S.flags.test_fp_plank_withdrawn;
+      const propVisible = q => !q.cond || cond(q.cond); S.flags.fp_plank_withdrawn = 1; ok('withdrawing the plank (flag fp_plank_withdrawn) hides all three layers and nothing else', G.every(q => !propVisible(q)) && B.every(q => propVisible(q))); delete S.flags.fp_plank_withdrawn;
       // play the beat: wrench (skipped) -> hostage; sample every frame
       fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4);
       const st = {foot: 0, footAt: null, grip: 0, gripAt: null, order: 0, onPlank: {emera: 0, sophetia: 0, evan: 0}, rail: 0, ends: null};
@@ -113,16 +113,16 @@
       ok('everyone climbs on the plank (feet on its surface within 0.6 px, never sliding at the wrong height)', st.foot < .6 && Object.values(st.onPlank).every(v => v > 10), st);
       ok('the hostage grip holds on the slope: Emera 11 px ahead, the flat-dock screen offset, within 1 px', st.grip < 1, st);
       ok('Sophetia stays in front of Emera all the way up (her hands over the wrist and ear)', !st.order, st.order);
-      ok('lineup on deck inside the gate: Emera 11 px ahead of Sophetia, everyone at deck height behind the ship\'s near rail', S.flags.test_fp_boarded && npcsHere().some(q => q.id === 'fp_emera_aboard') && !CDIAG.length, {flags: Object.keys(S.flags), diag: CDIAG.slice(0, 3)});
+      ok('lineup on deck inside the gate: Emera 11 px ahead of Sophetia, everyone at deck height behind the ship\'s near rail', S.flags.fp_boarded && npcsHere().some(q => q.id === 'fp_emera_aboard') && !CDIAG.length, {flags: Object.keys(S.flags), diag: CDIAG.slice(0, 3)});
       const g0 = G.map(q => [q.cx, q.zf, q.elev]), b0 = room.props.filter(q => /^br_/.test(q.id)).map(q => [q.id, q.cx, q.zf, q.elev, q.animName || null]);
       for (const at of [1, 4.2, 5.6, 6.4, 7.0, 7.6]) { fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); { let c = 0; while (S.cine.clock < at && c++ < 60 * 20) tick(); } const was = S.cine?.id; if (S.cine) S.cine.skipReq = 1; let took = 0; while (S.cine?.id === 'cine_fp_hostage' && took < 5) { step(dt); took += dt; }
         const aboard = ['fp_sophetia_aboard', 'fp_emera_aboard', 'fp_evan_aboard'].every(i => npcsHere().some(q => q.id === i) || rk !== 'fp_lower_dock');
-        ok('hostage beat: skip at ' + at + ' s ends boarded at once, gangplank and ship untouched', was === 'cine_fp_hostage' && took < .3 && S.flags.test_fp_boarded && aboard && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1] && q.elev === g0[i][2]) && !CDIAG.length, {at, was, took, aboard, diag: CDIAG.slice(0, 2)}); }
+        ok('hostage beat: skip at ' + at + ' s ends boarded at once, gangplank and ship untouched', was === 'cine_fp_hostage' && took < .3 && S.flags.fp_boarded && aboard && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1] && q.elev === g0[i][2]) && !CDIAG.length, {at, was, took, aboard, diag: CDIAG.slice(0, 2)}); }
       fresh(); use(); run(.3); S.cine.skipReq = 1; until(() => S.cine?.id === 'cine_fp_hostage', 4); until(() => S.cine.clock >= 7.2, 20); endCine('abort');
-      ok('hostage beat: abort mid-crossing applies no outcome and puts actors, gangplank and ship back', !S.flags.test_fp_boarded && vis() === 'fp_evan_after,fp_sophetia_after' && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1]) && room.props.filter(q => /^br_/.test(q.id)).every((q, i) => q.cx === b0[i][1] && q.zf === b0[i][2] && (q.animName || null) === b0[i][4]), {vis: vis(), gate: prop('br_gate').animName});}
+      ok('hostage beat: abort mid-crossing applies no outcome and puts actors, gangplank and ship back', !S.flags.fp_boarded && vis() === 'fp_evan_after,fp_sophetia_after' && G.every((q, i) => q.cx === g0[i][0] && q.zf === g0[i][1]) && room.props.filter(q => /^br_/.test(q.id)).every((q, i) => q.cx === b0[i][1] && q.zf === b0[i][2] && (q.animName || null) === b0[i][4]), {vis: vis(), gate: prop('br_gate').animName});}
     // ----- the approved continuation (2026-12-24): Xeras, the shove and collapse, the retreat, the floor cut, the descent
     {const IDS = ['cine_fp_split', 'cine_fp_floor_cut', 'cine_fp_fall'], sheet = ['fp_split_cast', 'fp_split_pairs'];
-      const split = () => { beginFP('guardian'); keys = {}; pressed = {}; run(.3); if (S.enc) S.enc.mobs.length = 0; S.enc = null; S.flags.test_fp_guardian_down = 1; at(300, 215); CDIAG.length = 0; said.length = 0; startCine(IDS[0]); };
+      const split = () => { beginFP('guardian'); keys = {}; pressed = {}; run(.3); if (S.enc) S.enc.mobs.length = 0; S.enc = null; S.flags.fp_guardian_down = 1; at(300, 215); CDIAG.length = 0; said.length = 0; startCine(IDS[0]); };
       split(); for (let i = 0; i < 200 && !(NSH.xeras_fps && NSH.fp_shove_pair && NSH.fp_descent_pair); i++) await new Promise(q => setTimeout(q, 25));
       const miss = IDS.concat('cine_fp_doorknob').flatMap(id => Object.entries(CINE[id].poses || {}).flatMap(([k, P]) => P.frames.filter(f => !(SPR[P.atlas] || NSH[P.atlas] || {})[f]).map(f => id + '/' + k + ':' + f)));
       ok('continuation: every pose frame resolves', !miss.length, miss);
@@ -132,7 +132,7 @@
       while ((S.cine || S.run) && n++ < 60 * 90) { const id = S.cine?.id; if (id && seq[seq.length - 1] !== id) seq.push(id);
         if (id === IDS[0]) { const e = vNow('evan'), a = vNow('alex'); if (/^e_(reach|contact)/.test(e || '') && a) twin.alex++; if (cineObj(cineActor('xeras'))?.face < 0) mir++; if (S.cine.beams?.length) beams.push(S.cine.clock); }
         tick(); }
-      ok('split, floor cut and descent chain on their own and hand control to Sophetia', seq.join() === IDS.join() && !S.cine && rk === 'fp_service_corridor' && HERO === 'sophetia' && S.flags.test_fp_split && S.flags.test_fp_landed, [seq, rk, HERO]);
+      ok('split, floor cut and descent chain on their own and hand control to Sophetia', seq.join() === IDS.join() && !S.cine && rk === 'fp_service_corridor' && HERO === 'sophetia' && S.flags.fp_split && S.flags.fp_landed, [seq, rk, HERO]);
       ok('one Alex on screen while the joined shove frame is drawn', !twin.alex, twin);
       ok('Xeras is never mirrored (eyepatch and medals stay on their side)', !mir, mir);
       ok('the ring draws its beam before the floor opens', beams.length > 5, beams.length);
@@ -144,15 +144,15 @@
       const X = LFPT.rooms.find(q => q.id === 'fp_checkpoint').props.find(q => q.id === 'split_rubble');
       ok('the collapse lies between the party and the door Alex and Rose leave by', X.pos.x > 353 + 30 && X.pos.x < 478 - 20, X.pos.x);
       const bad = []; for (const T of [.2, 3, 5.5, 6.2, 9, 13]) { split(); let c = 0; while (S.cine?.id === IDS[0] && c++ < T / dt) tick(); if (S.cine) S.cine.skipReq = 1; const done = until(() => !S.cine && !S.run && rk === 'fp_service_corridor', 6);
-        if (!done || HERO !== 'sophetia' || !S.flags.test_fp_split || dlg.length || camShot || CDIAG.length || free() < 5) bad.push([T, rk, HERO, S.cine?.id, dlg.length, CDIAG.slice(0, 2)]); }
+        if (!done || HERO !== 'sophetia' || !S.flags.fp_split || dlg.length || camShot || CDIAG.length || free() < 5) bad.push([T, rk, HERO, S.cine?.id, dlg.length, CDIAG.slice(0, 2)]); }
       ok('skip at six points of the split always lands on Sophetia below, in control', !bad.length, bad);
       for (const id of IDS.slice(1)) { split(); until(() => S.cine?.id === id, 60); run(.3); if (S.cine) S.cine.skipReq = 1; const done = until(() => !S.cine && !S.run && rk === 'fp_service_corridor', 6);
-        ok('skip during ' + id + ' ends in the same place', done && HERO === 'sophetia' && S.flags.test_fp_split && !dlg.length && free() > 5, here()); }
-      split(); run(1.2); endCine('abort'); ok('abort applies no outcome and leaves Evan in the checkpoint', !S.flags.test_fp_split && rk === 'fp_checkpoint' && HERO === 'evan' && !camShot && free() > 5, here());
+        ok('skip during ' + id + ' ends in the same place', done && HERO === 'sophetia' && S.flags.fp_split && !dlg.length && free() > 5, here()); }
+      split(); run(1.2); endCine('abort'); ok('abort applies no outcome and leaves Evan in the checkpoint', !S.flags.fp_split && rk === 'fp_checkpoint' && HERO === 'evan' && !camShot && free() > 5, here());
       ok('Xeras\'s overhead sweep is registered for later: nothing in the level refers to it', !/xeras_sweep/.test(JSON.stringify(CINE) + JSON.stringify(LFPT)));}
     // ----- the finale (2026-12-24): window, strike, gunship, fall, sea
     {const FIN = ['cine_fp_xeras_dock', 'cine_fp_window', 'cine_fp_below', 'cine_fp_strike', 'cine_fp_airship', 'cine_fp_plummet', 'cine_fp_falling', 'cine_fp_splashdown'];
-      const start = (u, id) => { beginFP(u); keys = {}; pressed = {}; run(.2); if (id) { if (S.cine) endCine('abort'); if (u === 'window') S.flags.test_fp_at_window = 1; startCine(id); } CDIAG.length = 0; said.length = 0; };
+      const start = (u, id) => { beginFP(u); keys = {}; pressed = {}; run(.2); if (id) { if (S.cine) endCine('abort'); if (u === 'window') S.flags.fp_at_window = 1; startCine(id); } CDIAG.length = 0; said.length = 0; };
       start('window'); for (let i = 0; i < 400 && !(NSH.rose_fpw && NSH.fp_shoulder_pair && NSH.emera_fpr && NSH.haven_mech_soldier && Object.keys(NSH.sadem || {}).length > 20); i++) await new Promise(q => setTimeout(q, 25));
       const miss = FIN.flatMap(id => Object.entries(CINE[id].poses || {}).flatMap(([k, P]) => P.frames.filter(f => !(SPR[P.atlas] || NSH[P.atlas] || {})[f]).map(f => id + '/' + k + ':' + f)));
       ok('finale: every pose frame resolves, none is a stand-in', !miss.length && !FIN.some(id => Object.values(CINE[id].poses || {}).some(P => P.art_needed)), miss.slice(0, 6));
@@ -167,7 +167,7 @@
       while (n++ < 60 * 120 && !(S.cine?.id === 'cine_fp_airship')) { const id = S.cine?.id; if (id && seq[seq.length - 1] !== id) seq.push(id);
         if (id === 'cine_fp_strike') { const a = cineActor('alex').pose || '', d = cineActor('sadem'), r = cineActor('rose').pose, dn = cineObj(d); if (a.startsWith('p_') && !dn.cineHid && S.cine.clock) sademTwice++; if (rosePoses[rosePoses.length - 1] !== r) rosePoses.push(r); const K1 = prop('rose_knife'); if (!K1.hid && /knife|guard|last|r_hit$/.test(r)) knife++; const G1 = prop('rose_pistol'); if (!G1.hid && /aim|fire|ready|empty|lower|volley/.test(r)) knife++; }
         tick(); }
-      ok('window, the glance below and the strike chain, then the dock', seq.join() === 'cine_fp_window,cine_fp_below,cine_fp_strike' && S.cine?.id === 'cine_fp_airship' && HERO === 'emera' && S.flags.test_fp_alex_restrained, [seq, S.cine?.id]);
+      ok('window, the glance below and the strike chain, then the dock', seq.join() === 'cine_fp_window,cine_fp_below,cine_fp_strike' && S.cine?.id === 'cine_fp_airship' && HERO === 'emera' && S.flags.fp_alex_restrained, [seq, S.cine?.id]);
       ok('one Sadem while the shoulder drawing plays; no weapon is drawn twice', sademTwice <= 1 && !knife, [sademTwice, knife]);
       ok('Rose falls once, in order, and stays down', rosePoses.slice(-5).join() === 'r_hit,r_lift,r_fall,r_slump,r_down', rosePoses);
       const L1 = ['Alex: How much further?', 'Man in a lab coat: I do hope so. The general has many questions for her.', 'Alex: No.', 'Evan: Alex!', 'Alex: You said you’d save us.', '…: Maim. Consume. Devour—', 'Alex: No!', 'The doctor: Excellent work, C-49.', 'Alex: Evan!'].map(q => said.indexOf(q));
@@ -179,20 +179,20 @@
         const q = S.cine?.rigs?.ship; if (q) { rigged++; const pre = {cine_fp_airship: 'br_', cine_fp_plummet: 'brx_', cine_fp_falling: 'brs_', cine_fp_splashdown: 'brw_'}[id]; const need = room.props.filter(x => x.id.startsWith(pre) && x.id !== 'br_crate_a'); if (!need.every(x => q.props.has(x.id)) || !['sophetia', 'emera', 'evan'].every(k => q.actors.has(cineActor(k).ref))) apart++; if (Math.abs(q.cur.rot) > 5) bodies++;
           if (id === 'cine_fp_airship' && q.cur.rot < -4) after = drv('br_'); if (id === 'cine_fp_falling' && S.cine.clock > 10.5) repaired = drv('brs_'); }
         tick(); }
-      ok('gunship, plummet, fall and sea chain and end the level', order.join() === FIN.slice(4).join() && !running && S.flags.test_fp_fallen, [order, running]);
+      ok('gunship, plummet, fall and sea chain and end the level', order.join() === FIN.slice(4).join() && !running && S.flags.fp_fallen, [order, running]);
       ok('ship, drives, rails and all three aboard share one transform, tilted for most of the fall', rigged > 600 && bodies > 200 && !apart, {rigged, bodies, apart});
       ok('four of six drives die (both forward pairs), then one is brought back: three run', after?.filter(q => q === 'on').length === 2 && after[2] === 'on' && after[5] === 'on' && repaired?.filter(q => /^(on|rep_open)$/.test(q)).length === 3 && repaired[1] === 'rep_open', [after, repaired]);
       ok('no diagnostics in the fall', !CDIAG.length, CDIAG.slice(0, 4));
       {start('finale'); until(() => S.cine?.rigs?.ship?.cur.rot < -2, 60); const q = S.cine.rigs.ship, H1 = prop('br_hull'), x0 = H1.cx, pt = [q.pv[0] + 100, q.pv[1]], m = cineRigPt(q, pt), d = Math.hypot(m[0] - cineRigPt(q, q.pv)[0], m[1] - cineRigPt(q, q.pv)[1]); endCine('abort');
-        ok('a rig is rigid and only a drawing: distances hold, and abort leaves every prop where it was', Math.abs(d - 100 * q.cur.scale) < 1e-6 && prop('br_hull').cx === x0 && !S.cine && !S.flags.test_fp_fallen); }
-      const stuck = []; for (const [u, id, Ts] of [['window', 'cine_fp_window', [.3, 2.4, 6]], ['window', 'cine_fp_strike', [.4, 6.2, 9]], ['wrench', 'cine_fp_xeras_dock', [.4, 1.6]], ['finale', null, [.5, 6, 9.8, 12, 15, 20, 24]]]) for (const T of Ts) { start(u, id); if (u === 'wrench') S.flags.test_fp_boarded = 1; let c = 0; while (S.cine && c++ < T / dt) tick(); const at = S.cine?.id; if (S.cine) S.cine.skipReq = 1;
-        const good = u === 'finale' ? until(() => !running, 8) : u === 'wrench' ? until(() => rk === 'fp_observation' && HERO === 'alex' && !S.run && !S.cine, 8) : until(() => S.cine?.id === 'cine_fp_airship', 8) && S.flags.test_fp_alex_restrained; if (!good || dlg.length > 8 || CDIAG.length) stuck.push([u, at, T, rk, HERO, S.cine?.id, CDIAG.slice(0, 1)]); }
+        ok('a rig is rigid and only a drawing: distances hold, and abort leaves every prop where it was', Math.abs(d - 100 * q.cur.scale) < 1e-6 && prop('br_hull').cx === x0 && !S.cine && !S.flags.fp_fallen); }
+      const stuck = []; for (const [u, id, Ts] of [['window', 'cine_fp_window', [.3, 2.4, 6]], ['window', 'cine_fp_strike', [.4, 6.2, 9]], ['wrench', 'cine_fp_xeras_dock', [.4, 1.6]], ['finale', null, [.5, 6, 9.8, 12, 15, 20, 24]]]) for (const T of Ts) { start(u, id); if (u === 'wrench') S.flags.fp_boarded = 1; let c = 0; while (S.cine && c++ < T / dt) tick(); const at = S.cine?.id; if (S.cine) S.cine.skipReq = 1;
+        const good = u === 'finale' ? until(() => !running, 8) : u === 'wrench' ? until(() => rk === 'fp_observation' && HERO === 'alex' && !S.run && !S.cine, 8) : until(() => S.cine?.id === 'cine_fp_airship', 8) && S.flags.fp_alex_restrained; if (!good || dlg.length > 8 || CDIAG.length) stuck.push([u, at, T, rk, HERO, S.cine?.id, CDIAG.slice(0, 1)]); }
       ok('skip at fifteen points of the finale always lands in the right place', !stuck.length, stuck);}
     beginFP('guardian'); run(.4); keys = {tab: true}; switchChar(); keys = {}; ok('a story lead cannot be switched away', HERO === 'evan' && S.party.length === 1);
     {const W = FP_WORLD, near = (a, b, d) => Math.abs(a - b) <= d;
       ok('spatial frame: window over window, door behind door, landing under the floor cut', near(W.fp_observation + 261, W.fp_lower_dock + 243, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock + 58, 6)
         && near(W.fp_checkpoint + 353, W.fp_service_corridor + ROOMS.fp_service_corridor.spawns.landing.x / K, 12) && near(W.fp_checkpoint + ROOMS.fp_checkpoint.jw, W.fp_observation, 2), W);}
-    {const bad = []; for (const l in LEVELS) if (l !== 'fptest') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (HFPB.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
+    {const bad = []; for (const l in LEVELS) if (l !== 'fangs') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (HFPB.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
       ok('the blocking kit (with its placeholder ship) is used by the test level only', !bad.length, bad);}
   } catch (e) { ok('probe ran', false, String(e && e.stack || e)); }
   J.end = chain;

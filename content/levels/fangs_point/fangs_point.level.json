@@ -1,10 +1,10 @@
 {
  "format": "shadows2d.level/1",
- "id": "test_fangs_point",
- "title": "Test: Fang's Point, level blocking",
- "order": "test",
+ "id": "fangs_point",
+ "title": "Fang's Point",
+ "order": "6.5",
  "status": "draft",
- "summary": "Draft blocking of units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: skyport concourse, Guardian checkpoint, service corridor, lower dock with the Blue Rose berth, observation corridor. Approved plates and pieces, stand-in poses; missing scenes are named, not faked. Not part of the campaign.",
+ "summary": "The Act I finale, units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: Evan and the Guardian, Xeras and the split, Sophetia's descent with Evan in tow, Emera and the wrench, Alex at the window, and the fall of the Blue Rose.",
  "goal": "Cross the concourse.",
  "player": {
   "party": [
@@ -19,7 +19,11 @@
    "board",
    "dash",
    "powers"
-  ]
+  ],
+  "lead_rosters": {
+   "sophetia": "sophetia",
+   "emera": "emera"
+  }
  },
  "rooms": [
   {
@@ -158,7 +162,56 @@
      "solid": false
     }
    ],
-   "npcs": [],
+   "npcs": [
+    {
+     "id": "fp_alex_walk",
+     "character": "alex_companion",
+     "name": "Alex",
+     "pos": {
+      "x": 30,
+      "y": 212
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 26,
+      "dy": -5
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md)"
+    },
+    {
+     "id": "fp_sophetia_walk",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 22,
+      "y": 221
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 46,
+      "dy": 4
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md)"
+    },
+    {
+     "id": "fp_rose_walk",
+     "character": "rose",
+     "name": "Rose",
+     "pos": {
+      "x": 16,
+      "y": 215
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 64,
+      "dy": -2
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md)"
+    }
+   ],
    "triggers": [
     {
      "id": "fp_goal_walk",
@@ -484,7 +537,7 @@
      "solid": false,
      "scale": 1.05,
      "if": {
-      "flag": "test_fp_split"
+      "flag": "fp_split"
      }
     },
     {
@@ -499,7 +552,7 @@
      "elev": 87.0,
      "layer": "wall",
      "if": {
-      "flag": "test_fp_split"
+      "flag": "fp_split"
      }
     },
     {
@@ -525,7 +578,7 @@
      "solid": false,
      "scale": 0.9,
      "if": {
-      "flag": "test_fp_split"
+      "flag": "fp_split"
      }
     },
     {
@@ -643,10 +696,10 @@
      "if": {
       "all": [
        {
-        "flag": "test_fp_guardian_down"
+        "flag": "fp_guardian_down"
        },
        {
-        "not_flag": "test_fp_split"
+        "not_flag": "fp_split"
        }
       ]
      },
@@ -665,10 +718,10 @@
      "if": {
       "all": [
        {
-        "flag": "test_fp_guardian_down"
+        "flag": "fp_guardian_down"
        },
        {
-        "not_flag": "test_fp_split"
+        "not_flag": "fp_split"
        }
       ]
      }
@@ -685,16 +738,107 @@
      "if": {
       "all": [
        {
-        "flag": "test_fp_guardian_down"
+        "flag": "fp_guardian_down"
        },
        {
-        "not_flag": "test_fp_split"
+        "not_flag": "fp_split"
        }
       ]
+     }
+    },
+    {
+     "id": "fp_alex_gate",
+     "character": "alex_companion",
+     "name": "Alex",
+     "pos": {
+      "x": 40,
+      "y": 212
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 26,
+      "dy": -5,
+      "hold": {
+       "x": 44,
+       "y": 203,
+       "face": "right"
+      }
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md); during the fight they stand clear at the entrance (brief §4)",
+     "if": {
+      "not_flag": "fp_guardian_down"
+     }
+    },
+    {
+     "id": "fp_sophetia_gate",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 24,
+      "y": 221
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 46,
+      "dy": 4,
+      "hold": {
+       "x": 28,
+       "y": 222,
+       "face": "right"
+      }
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md); during the fight they stand clear at the entrance (brief §4)",
+     "if": {
+      "not_flag": "fp_guardian_down"
+     }
+    },
+    {
+     "id": "fp_rose_gate",
+     "character": "rose",
+     "name": "Rose",
+     "pos": {
+      "x": 14,
+      "y": 215
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 64,
+      "dy": -2,
+      "hold": {
+       "x": 16,
+       "y": 210,
+       "face": "right"
+      }
+     },
+     "notes": "follower: approved party on the road to the Blue Rose (book_one_campaign_roadmap.md); during the fight they stand clear at the entrance (brief §4)",
+     "if": {
+      "not_flag": "fp_guardian_down"
      }
     }
    ],
    "triggers": [
+    {
+     "id": "fp_checkpoint_save",
+     "on": "enter",
+     "once": true,
+     "area": {
+      "x": 0.0,
+      "y": 175.0,
+      "w": 1498.5,
+      "h": 120.0
+     },
+     "if": {
+      "not_flag": "fp_guardian_down"
+     },
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
     {
      "id": "fp_goal_guardian",
      "on": "enter",
@@ -711,7 +855,7 @@
       }
      ],
      "if": {
-      "not_flag": "test_fp_guardian_down"
+      "not_flag": "fp_guardian_down"
      }
     },
     {
@@ -724,7 +868,7 @@
      },
      "once": true,
      "if": {
-      "not_flag": "test_fp_guardian_down"
+      "not_flag": "fp_guardian_down"
      },
      "effects": [
       {
@@ -758,7 +902,7 @@
      ],
      "on_clear": [
       {
-       "set_flag": "test_fp_guardian_down"
+       "set_flag": "fp_guardian_down"
       },
       {
        "cinematic": "cine_fp_split"
@@ -1120,7 +1264,7 @@
      "states": [
       {
        "if": {
-        "flag": "test_fp_door_open"
+        "flag": "fp_door_open"
        },
        "sprite": "fp_service_door_open"
       }
@@ -1200,11 +1344,15 @@
      "character": "evan_companion",
      "name": "Evan",
      "pos": {
-      "x": 309.0,
-      "y": 211.0
+      "x": 77,
+      "y": 213
      },
      "facing": "right",
-     "notes": "Waits at the door: the engine has no follower yet, so the short leash of the brief is not playable."
+     "notes": "Sophetia leads him along on a short leash (follower); he cannot fight and nothing targets him. The doorknob beat takes over at the door.",
+     "follow": {
+      "gap": 24,
+      "dy": -4
+     }
     }
    ],
    "triggers": [
@@ -1229,7 +1377,7 @@
      "on": "interact",
      "once": true,
      "if": {
-      "not_flag": "test_fp_door_open"
+      "not_flag": "fp_door_open"
      },
      "area": {
       "x": 339.0,
@@ -1246,7 +1394,7 @@
     }
    ],
    "exits": [],
-   "notes": "Plate approved 2026-12-20. The landing (x 92) lies under the floor cut of fp_checkpoint (x 353). Its rubble lies clear of it: a cut panel fell here, not the ceiling. Open for unit 1.18: follower, shadow hazard bands, the one required ward."
+   "notes": "Plate approved 2026-12-20. The landing (x 92) lies under the floor cut of fp_checkpoint (x 353). Its rubble lies clear of it: a cut panel fell here, not the ceiling. Open for unit 1.18: shadow hazard bands, the one required ward."
   },
   {
    "id": "fp_lower_dock",
@@ -1575,7 +1723,7 @@
      "solid": false,
      "scale": 0.82,
      "if": {
-      "flag": "test_fp_xeras_dock"
+      "flag": "fp_xeras_dock"
      }
     },
     {
@@ -1617,7 +1765,7 @@
      "scale": 0.3,
      "solid": false,
      "if": {
-      "not_flag": "test_fp_wrench_thrown"
+      "not_flag": "fp_wrench_thrown"
      },
      "notes": "picked up and thrown by cine_fp_wrench_throw (clips wrench_to_hand, wrench_flight, wrench_drop)"
     },
@@ -1632,7 +1780,7 @@
      "scale": 0.3,
      "solid": false,
      "if": {
-      "flag": "test_fp_wrench_thrown"
+      "flag": "fp_wrench_thrown"
      },
      "notes": "where clip wrench_drop lands: move both together"
     },
@@ -2090,9 +2238,9 @@
      "solid": false,
      "sort_offset": 0.67,
      "if": {
-      "not_flag": "test_fp_plank_withdrawn"
+      "not_flag": "fp_plank_withdrawn"
      },
-     "notes": "Blue Rose gangplank (approved 2026-12-20): deck and far rail. A dock prop, never parented to the ship: dock-end plate on the dock edge (tip x 441.0 at depth 197.5, hinge x 457.2 depth 192.4 h 1.5), gate-end hinge at the gap centre (x 560.4, depth 184.8, h 36). Key 184.4: in front of the ship's near rail, gate and drives, behind everyone on the plank. Withdrawn with flag test_fp_plank_withdrawn (set it before the ship moves)."
+     "notes": "Blue Rose gangplank (approved 2026-12-20): deck and far rail. A dock prop, never parented to the ship: dock-end plate on the dock edge (tip x 441.0 at depth 197.5, hinge x 457.2 depth 192.4 h 1.5), gate-end hinge at the gap centre (x 560.4, depth 184.8, h 36). Key 184.4: in front of the ship's near rail, gate and drives, behind everyone on the plank. Withdrawn with flag fp_plank_withdrawn (set it before the ship moves)."
     },
     {
      "id": "brg_gate_plate",
@@ -2106,7 +2254,7 @@
      "solid": false,
      "sort_offset": -4.13,
      "if": {
-      "not_flag": "test_fp_plank_withdrawn"
+      "not_flag": "fp_plank_withdrawn"
      },
      "notes": "gangplank gate-end plate on the ship's deck: key 179.6, in front of the hull, behind deck actors"
     },
@@ -2122,7 +2270,7 @@
      "solid": false,
      "sort_offset": 21.27,
      "if": {
-      "not_flag": "test_fp_plank_withdrawn"
+      "not_flag": "fp_plank_withdrawn"
      },
      "notes": "gangplank near rail (independent layer, registered to the front trim): key 205, in front of everyone on the plank, behind actors on the dock (212+)"
     },
@@ -2252,7 +2400,7 @@
      "facing": "left",
      "anim": "idle",
      "if": {
-      "not_flag": "test_fp_wrench_thrown"
+      "not_flag": "fp_wrench_thrown"
      }
     },
     {
@@ -2265,7 +2413,7 @@
      },
      "facing": "left",
      "if": {
-      "not_flag": "test_fp_wrench_thrown"
+      "not_flag": "fp_wrench_thrown"
      }
     },
     {
@@ -2281,10 +2429,10 @@
      "if": {
       "all": [
        {
-        "flag": "test_fp_wrench_thrown"
+        "flag": "fp_wrench_thrown"
        },
        {
-        "not_flag": "test_fp_boarded"
+        "not_flag": "fp_boarded"
        }
       ]
      },
@@ -2303,10 +2451,10 @@
      "if": {
       "all": [
        {
-        "flag": "test_fp_wrench_thrown"
+        "flag": "fp_wrench_thrown"
        },
        {
-        "not_flag": "test_fp_boarded"
+        "not_flag": "fp_boarded"
        }
       ]
      }
@@ -2323,7 +2471,7 @@
      "facing": "right",
      "anim": "idle",
      "if": {
-      "flag": "test_fp_boarded"
+      "flag": "fp_boarded"
      }
     },
     {
@@ -2338,7 +2486,7 @@
      "facing": "right",
      "anim": "idle",
      "if": {
-      "flag": "test_fp_boarded"
+      "flag": "fp_boarded"
      }
     },
     {
@@ -2353,7 +2501,7 @@
      "facing": "left",
      "anim": "idle",
      "if": {
-      "flag": "test_fp_boarded"
+      "flag": "fp_boarded"
      }
     },
     {
@@ -2366,7 +2514,7 @@
      },
      "facing": "right",
      "if": {
-      "flag": "test_fp_boarded"
+      "flag": "fp_boarded"
      }
     },
     {
@@ -2380,7 +2528,7 @@
      "elevation": 18,
      "facing": "right",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     },
@@ -2395,7 +2543,7 @@
      "elevation": 18,
      "facing": "right",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     },
@@ -2410,7 +2558,7 @@
      "elevation": 18,
      "facing": "right",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     },
@@ -2425,7 +2573,7 @@
      "elevation": 18,
      "facing": "left",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     },
@@ -2440,7 +2588,7 @@
      "elevation": 18,
      "facing": "left",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     },
@@ -2455,7 +2603,7 @@
      "elevation": 18,
      "facing": "left",
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "notes": "on the gunship's deck; the rest of the dozen stand outside the frame"
     }
@@ -2466,7 +2614,7 @@
      "on": "interact",
      "once": true,
      "if": {
-      "not_flag": "test_fp_wrench_thrown"
+      "not_flag": "fp_wrench_thrown"
      },
      "area": {
       "x": 172,
@@ -2498,7 +2646,7 @@
       }
      ],
      "if": {
-      "not_flag": "test_fp_wrench_thrown"
+      "not_flag": "fp_wrench_thrown"
      }
     },
     {
@@ -2506,7 +2654,7 @@
      "on": "enter",
      "once": true,
      "if": {
-      "flag": "test_fp_window"
+      "flag": "fp_window"
      },
      "area": {
       "x": 0,
@@ -2873,6 +3021,32 @@
    ],
    "npcs": [
     {
+     "id": "fp_rose_run",
+     "character": "rose",
+     "name": "Rose",
+     "pos": {
+      "x": 24,
+      "y": 208
+     },
+     "facing": "right",
+     "anim": "idle",
+     "follow": {
+      "gap": 26,
+      "dy": -4
+     },
+     "notes": "follower: Alex runs to the window with Rose (brief §6, G3); the window cinematic has its own Rose",
+     "if": {
+      "all": [
+       {
+        "not_flag": "fp_window"
+       },
+       {
+        "not_flag": "fp_at_window"
+       }
+      ]
+     }
+    },
+    {
      "id": "fp_rose_window",
      "character": "rose_fpw",
      "name": "Rose",
@@ -2884,10 +3058,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -2904,10 +3078,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -2924,10 +3098,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -2944,10 +3118,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -2964,10 +3138,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -2984,10 +3158,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -3004,10 +3178,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -3024,10 +3198,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -3044,10 +3218,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -3064,10 +3238,10 @@
      "if": {
       "all": [
        {
-        "not_flag": "test_fp_window"
+        "not_flag": "fp_window"
        },
        {
-        "flag": "test_fp_at_window"
+        "flag": "fp_at_window"
        }
       ]
      }
@@ -3100,11 +3274,11 @@
      },
      "once": true,
      "if": {
-      "not_flag": "test_fp_window"
+      "not_flag": "fp_window"
      },
      "effects": [
       {
-       "set_flag": "test_fp_at_window"
+       "set_flag": "fp_at_window"
       },
       {
        "cinematic": "cine_fp_window"
@@ -5013,9 +5187,10 @@
    "notes": "After the fall (cine_fp_splashdown)."
   }
  ],
- "notes": "Test content only. Spatial frame and record: design/levels/fangs_point/INTEGRATION.md. The lead passes by the \"lead\" effect between rooms.",
+ "notes": "Spatial frame and record: design/levels/fangs_point/INTEGRATION.md. Part of the campaign since 2026-12-25. The lead passes by the \"lead\" effect between rooms; each lead keeps their own group's pockets (player.lead_rosters).",
  "end": {
-  "title": "Fang's Point: end of the blocking",
-  "text": "The drives fail and the Blue Rose falls: the next cinematic waits for the ship master and the falling poses."
+  "title": "End of Act I",
+  "text": "The Blue Rose has fallen. Act II is not playable yet.",
+  "completes": "act1_complete"
  }
 }

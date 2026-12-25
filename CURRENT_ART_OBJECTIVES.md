@@ -18,7 +18,7 @@ All character art must match the approved illustrated Evan benchmark (`art/sourc
 
 ## Fang's Point finale: art complete (author, 2026-12-24)
 
-**No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the draft level `test_fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
+**No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the draft level `fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
 
 **Status words here:** *source* = approved original filed; *processed* = cut and registered; *integrated* = plays in the engine; *review* = the author has accepted the staging.
 

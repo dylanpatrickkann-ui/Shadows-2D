@@ -34,6 +34,7 @@ CHARACTER = obj(
         "trees": {**IDS, "minItems": 3, "maxItems": 3},
         "utilities": {**IDS, "minItems": 1, "maxItems": 2},
         "art_requires_flag": ID, "story_grants": {"type": "array"},
+        "utility_requires": {"type": "object", "additionalProperties": ID},   # innate utility -> story flag that opens it (GDD §6, G1)
         "abilities": {"type": "array"},
     },
 )
