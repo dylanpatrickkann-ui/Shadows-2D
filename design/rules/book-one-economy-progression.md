@@ -2,8 +2,9 @@
 December 8, 2026. Author requested a rough first-pass balance model for playtesting. Values below are proposals, not locked combat numbers or implemented data. Use actual level/encounter measurements to tune them; do not alter approved stat growth, resource rules, story grants, or narrative outcomes. Existing catalog, quest, discovery, checkpoint and dialogue rules remain authoritative.
 
 ## 1. Progression curve and route targets
-> **Author, 2026-12-26: Act II ends at level 12 for all three leads**, not 17. The Hub 1–5 spans and everything after them in the table
-> below predate that and need new numbers; nothing in this proposal is implemented.
+> **Author, 2026-12-26: main path about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book.** Side quests or grinding can
+> reach 20 by the end. The spans and budgets below (17 after hub 5, 20 on the main path) predate that and need new numbers, as does the
+> rule that full exploration stays only 1–2 levels ahead. Nothing in this proposal is implemented.
 
 Retain the CURRENT placeholder curve from content/rules/mechanics.rules.json as the initial test curve rather than inventing a replacement:
 XP(L → L+1) = 100 + 50 × (L−1).

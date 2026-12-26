@@ -109,8 +109,8 @@ Ordered by how many levels each item unblocks.
 
 The surrounding structure is in place for each of these. Nothing was decided here.
 
-- **Later acts' levels**: Act II ends at level 12 (author, 2026-12-26). The bands for Acts III to V and the draft item levels predate that and need new numbers.
-- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 10, 11; Sophetia 5, 6, 8, 9, 11) and the last one to 12.
+- **Later acts' levels**: main path (author, 2026-12-26): about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests and optional fights can reach 20. Some draft item levels sit above these targets.
+- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 8, 9; Sophetia 5, 6, 7, 8, 9) and the last one to 10.
 - **Crowns, items, shops**: discoveries record that they were found, shops only talk. They wait for the item system.
 - **Evan's belongings** stay in the pockets he shares with Alex from Act I; Alex and Sophetia have their own from here.
 - **2.08 Slow us down is all**: Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable.

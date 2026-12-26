@@ -104,7 +104,7 @@
     ok('fifteen regions in five tiers, a different order in each, one save', !stuck.length && Object.values(floors).every(f => f.length === 5), { stuck, floors });
     ok('nobody can enter the next region before the other two have finished theirs', !early.length, early);
     ok('every lead keeps only their own belongings all the way', !bags.length, bags);
-    ok('levels climb with the regions', JSON.stringify(floors) === JSON.stringify({ evan: [6, 7, 8, 10, 11], alex: [6, 7, 8, 10, 11], sophetia: [5, 6, 8, 9, 11] }), floors); ok('all three end Act II at level 12', ['evan', 'alex', 'sophetia'].every(l => S.chars[l] && S.chars[l].level === 12), ['evan', 'alex', 'sophetia'].map(l => S.chars[l] && S.chars[l].level));
+    ok('levels climb with the regions', JSON.stringify(floors) === JSON.stringify({ evan: [6, 7, 8, 8, 9], alex: [6, 7, 8, 8, 9], sophetia: [5, 6, 7, 8, 9] }), floors); ok('all three end Act II at level 10', ['evan', 'alex', 'sophetia'].every(l => S.chars[l] && S.chars[l].level === 10), ['evan', 'alex', 'sophetia'].map(l => S.chars[l] && S.chars[l].level));
     ok('all three routes finished: the barrier opens', gate() && cond({ route: { all_done: true } }), S.routes); ok('a finished lead cannot be taken up again', ['evan', 'alex', 'sophetia'].every(l => !cond({ route: { lead: l, playable: true } })), offers());
     const pk = S.routes.leads; ok('every lead’s belongings are kept for Act III', ['evan', 'alex', 'sophetia'].every(l => pk[l].pockets && pk[l].pockets.inv.some(i => i.id === 'zz_' + (l === 'sophetia' ? 'soph' : l))), pk);
     place(825, 300); tick(2); pressed.use = true; tick(); r = settle(); tick(3); ok('and closes Act II', !running && S.flags.act2_complete && S.flags.act3_convergence_open, { r, running });

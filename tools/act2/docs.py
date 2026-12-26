@@ -153,8 +153,8 @@ def write(levels):
     o += table(["Who", "Levels", "Existing request", "In the repo"], [(n, len(set(u)), PEOPLE.get(n, ("none: new",))[0], PEOPLE.get(n, ("", "nothing"))[1]) for n, u in sorted(who.items(), key=lambda x: -len(set(x[1])))])
     o += ["### Enemies", ""] + table(["Enemy", "Levels", "Package or request"], [(f"`{n}`", ", ".join(uniq(u)), RUNTIME.get(n) or BEASTS.get(n) or ("CH-035" if n == "boss_tulio" else "CH-039" if n == "rainoc_trainer" else "none: bestiary entry only")) for n, u in sorted(foe_use.items(), key=lambda x: -len(set(x[1])))])
     o += ["## Blockers and author decisions", "", "The surrounding structure is in place for each of these. Nothing was decided here.", "",
-          "- **Later acts' levels**: Act II ends at level 12 (author, 2026-12-26). The bands for Acts III to V and the draft item levels predate that and need new numbers.",
-          "- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 10, 11; Sophetia 5, 6, 8, 9, 11) and the last one to 12.",
+          "- **Later acts' levels**: main path (author, 2026-12-26): about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests and optional fights can reach 20. Some draft item levels sit above these targets.",
+          "- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 8, 9; Sophetia 5, 6, 7, 8, 9) and the last one to 10.",
           "- **Crowns, items, shops**: discoveries record that they were found, shops only talk. They wait for the item system.",
           "- **Evan's belongings** stay in the pockets he shares with Alex from Act I; Alex and Sophetia have their own from here.",
           *[f"- **{u} {t}**: {w}." for L in levels for u, t, w in L.blockers], "",

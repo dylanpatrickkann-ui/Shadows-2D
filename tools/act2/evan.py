@@ -3,7 +3,7 @@ design/book_one_boss_planning.md §3, §6, §9, §12, §15. Quest titles are the
 from .lib import BP, HQ, Level, bark, civ, commit, drill, fight, foe, full, look, memory, par, pull, said, scene, take, talk
 
 FL = ["awakening_evan", "awakening_alex", "power_telepathy_send_alex", "power_telepathy_evan", "power_precognition_evan", "act1_complete", "act2_prelude_complete"]
-BAND_END = 12   # author, 2026-12-26
+BAND_END = 10   # author, 2026-12-26
 
 
 def fin(code, nxt):
@@ -13,7 +13,7 @@ def fin(code, nxt):
 
 
 def floor(code):
-    """Level at the start of a region. Author, 2026-12-26: level 12 at the end of Act II; the steps in between are spread evenly from the
+    """Level at the start of a region. Author, 2026-12-26: level 10 at the end of Act II; the steps in between are spread evenly from the
     approved prelude exit (GDD §7) and are a draft. No fight or quest gives XP yet, so for now these floors are the progression."""
     a, n = {"e": 6, "a": 6, "s": 5}[code[0]], int(code[1])
     return {"catch_up": {"id": f"act2_hub{n}", "level": round(a + (BAND_END - a) * (n - 1) / 5)}}

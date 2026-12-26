@@ -89,10 +89,11 @@ Author approvals in [hub and side quest design](hub_and_side_quest_design.md) §
 |---|---|---|---|
 | A1 | Order of the fifteen Act II hubs | Up to the player inside a tier; nobody moves into the next hub until the other two leads have finished theirs (Evan 3 and Sophetia 3 before Alex 4) | `ROUTE_ORDER` in `tools/layout_act2_campaign.py`; every region ends at `act2_crossroads` |
 | A8 | What happens when Sanity runs out against the phantoms (E1.q5, E3.q3) | Insanity and horrifying visions | The existing Breakdown (temporary, recovers) plus the `insanity` vision cue and false phantoms. Health is never touched and nobody is knocked out |
-| A9 | Level at the end of Act II | 12 for all three leads | `BAND_END` in `tools/act2/evan.py`; band table in [README.md](README.md) §7 |
+| A9 | Levels along the main path | About 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests or grinding can reach 20 by the end (an earlier answer the same day said 12 for Act II) | `BAND_END` in `tools/act2/evan.py`; band table in [README.md](README.md) §7 |
 
-A9 moves a target the later acts were built on: their bands ([README.md](README.md) §7) and the draft levels in the economy and
-discovery documents still have to be re-set by the author or the engineer.
+Still to follow from A9: XP awards (none are given yet), the draft table in `design/rules/book-one-economy-progression.md`, and draft discovery items
+above the main-path level of their region: disc_037 (11), disc_060 (12), disc_017 (13), disc_022 (14), disc_041 and disc_061 (15) in Act II;
+disc_067 and disc_068 (16) in Kantsville; disc_073, disc_074 (17) and disc_075 (18) at the Gate.
 
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
