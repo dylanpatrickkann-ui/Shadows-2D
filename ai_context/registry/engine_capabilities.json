@@ -4,7 +4,7 @@
  "logical_canvas": [960, 544],
  "render_scale_rule": "design/rules/render-scale.md",
  "conditions": ["all", "any", "clues_gte", "encounter", "flag", "follower", "has_item", "hero", "in_mist", "in_party", "inventory_empty", "marks_gte", "marks_lt", "not", "not_flag", "not_item", "objective", "quest", "relation", "route", "sanity_lte", "status", "suppressed"],
- "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "enemy_anim", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "lead", "lighting", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks"],
+ "effects": ["action", "add_marks", "anim", "appearance", "attach", "background_speed", "bark", "board", "cancel_event", "checkpoint", "cinematic", "clear_flag", "closeup", "detach", "end_level", "end_paired_action", "enemy_anim", "event", "expression", "fade", "give_item", "hero_place", "intrusion", "lead", "lighting", "npc_anim", "objective", "paired_action", "perception", "perception_clear", "phone", "prefetch_appearance", "prop_anim", "quest", "sanity", "script", "set_flag", "sparks", "start_dialogue", "start_encounter", "stop_action", "take_item", "todo", "transfer_marks", "xp"],
  "script_steps": ["__ev_done", "ambience", "branch", "camera_reveal", "coast_stop", "face", "go", "hide_below", "hide_hero", "marker", "move_to", "music", "parallel", "play", "pose", "prop_move", "say", "sequence", "sfx", "volume", "wait", "wait_until", "walk_to"],
  "content_types": {
   "ability": {"type": "ability", "required": ["id", "name", "owner", "tier", "cost"]},
@@ -294,6 +294,8 @@
   "MEMORIES": "content/memories",
   "LA2": "content/levels/test_act2_systems/test_act2_systems.level.json",
   "LA2DLG": "content/levels/test_act2_systems/dialogue",
+  "A2LV": "content/levels/act2_*",
+  "A2LVDLG": "content/levels/act2_*/dialogue",
   "CAMPAIGN": "content/campaigns/book_one.campaign.json",
   "ITEMS": "content/items",
   "PERC": "content/rules/perception.presentation.json",
@@ -309,5 +311,5 @@
   "PAIRED": "content/paired_actions",
   "ATTACH": "content/attachments"
  },
- "drift": {"conditions_undocumented": [], "conditions_not_in_summary_list": [], "conditions_documented_not_in_engine": [], "effects_undocumented": [], "effects_not_in_summary_list": [], "effects_documented_not_in_engine": ["unlock_exit"], "room_keys_not_found_in_engine_code": [], "missing_engine_assets": []}
+ "drift": {"conditions_undocumented": [], "conditions_not_in_summary_list": [], "conditions_documented_not_in_engine": [], "effects_undocumented": [], "effects_not_in_summary_list": ["xp"], "effects_documented_not_in_engine": ["unlock_exit"], "room_keys_not_found_in_engine_code": [], "missing_engine_assets": []}
 }

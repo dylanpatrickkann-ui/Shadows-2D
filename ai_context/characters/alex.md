@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/alex.char.json` · bio: `design/characters/alex.md` · speaker: `alex`
 
-Levels: fangs_point, level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_utilities · spoken lines: 151 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: act2_a1_alainne, act2_a2_calais, act2_a3_geralt_manor, act2_a4_bellereve, act2_a5_mireval, act2_alainne_arrival, act2_alainne_inn, act2_alex_cell, act2_xeras_debrief, fangs_point, level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_utilities · spoken lines: 151 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex.webp`
 

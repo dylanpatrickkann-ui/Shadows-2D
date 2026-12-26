@@ -1,0 +1,82 @@
+# Refugee Camp (`act2_s1_refugee_camp`) — scene context
+
+Region: unassigned · order: 7.41 · engine key: `None` · master: `content/levels/act2_s1_refugee_camp/act2_s1_refugee_camp.level.json`
+
+Party: sophetia · start: s1_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of S1, 10 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/
+
+**Summary:** The people who got out of Couronne, what they need, and what is still in there.
+
+**Goal:** See them safe.
+
+Design docs: —
+
+Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per room `ai_context/previews/rooms/act2_s1_refugee_camp__<room>.webp`
+
+## Rooms
+
+| room | name | size | npcs | exits | props/triggers |  | painted plate |
+|---|---|---|---|---|---|---|---|
+| `s1_camp` | Refugee camp | 1500×360 | civ_calais_02, civ_ardenne_05, civ_ardenne_04 | s1_medical, s1_shelters, s1_cityroad | 13/5 |  |  |
+| `s1_medical` | Medical tents and chapel | 1100×360 | civ_ardenne_11, civ_ardenne_07 | s1_camp | 8/0 |  |  |
+| `s1_shelters` | Shelters | 1200×360 | civ_ardenne_02, civ_ardenne_08 | s1_camp | 8/0 |  |  |
+| `s1_cityroad` | Road to Couronne | 1100×360 |  | s1_camp, s1_streets | 4/0 |  |  |
+| `s1_streets` | Ruined streets | 1500×360 |  | s1_cityroad, s1_annex, s1_barracks, s1_cathedral, s1_depot | 19/7 |  |  |
+| `s1_annex` | Witch Hunter annex | 1200×360 |  | s1_streets | 2/3 |  |  |
+| `s1_barracks` | Ruined barracks | 1200×360 |  | s1_streets, s1_cityroad | 14/3 |  |  |
+| `s1_cathedral` | Cathedral | 1200×360 |  | s1_streets, s1_crypt | 1/2 |  |  |
+| `s1_crypt` | Cathedral crypt | 1100×360 |  | s1_cathedral | 1/3 |  |  |
+| `s1_depot` | Supply depot | 1300×360 |  | s1_streets | 1/2 |  |  |
+
+
+## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+
+_none_
+
+
+## Environment kits
+
+| atlas | frames | preview |
+|---|---|---|
+| `art/atlases/prototype/imp_fort_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_fort_kit_atlas.webp` |
+| `art/atlases/prototype/imp_fx_kit_atlas.webp` | 66 | `ai_context/previews/environments/imp_fx_kit_atlas.webp` |
+| `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 30 | `ai_context/previews/environments/imp_kitchen_kit_atlas.webp` |
+| `art/atlases/prototype/imp_medical_kit_atlas.webp` | 21 | `ai_context/previews/environments/imp_medical_kit_atlas.webp` |
+| `art/atlases/prototype/imp_military_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_military_kit_atlas.webp` |
+| `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_parallax_kit_atlas.webp` |
+| `art/atlases/prototype/imp_ruins_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_ruins_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_damage_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_structure_kit_atlas.webp` |
+| `art/atlases/prototype/imp_shelters_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_shelters_kit_atlas.webp` |
+| `art/atlases/prototype/imp_tents_kit_atlas.webp` | 37 | `ai_context/previews/environments/imp_tents_kit_atlas.webp` |
+| `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_vehicles_kit_atlas.webp` |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 20 | `ai_context/previews/environments/wld_ground_kit_atlas.webp` |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 21 | `ai_context/previews/environments/wld_parallax_kit_atlas.webp` |
+| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_trail_kit_atlas.webp` |
+| `art/atlases/prototype/wld_trees_kit_atlas.webp` | 56 | `ai_context/previews/environments/wld_trees_kit_atlas.webp` |
+
+## Dialogue
+
+| id | nodes | lines | speakers | sets flags |
+|---|---|---|---|---|
+| `a2d_s1_acolyte` | 3 | 3 | narrator | act2_s1_chain_returned |
+| `a2d_s1_arrival` | 2 | 4 | narrator |  |
+| `a2d_s1_gretta` | 2 | 2 | narrator |  |
+| `a2d_s1_organiser` | 2 | 2 | narrator |  |
+| `a2d_s1_patient` | 1 | 1 | narrator |  |
+| `a2d_s1_q1_distribute` | 1 | 2 | narrator |  |
+| `a2d_s1_q1_ready` | 3 | 5 | narrator |  |
+| `a2d_s1_travel` | 1 | 1 | narrator |  |
+| `a2d_s1_tulio` | 2 | 2 | narrator | act2_leyline_map |
+| `a2d_s1_volunteer` | 3 | 3 | narrator | act2_s1_volunteers_armed |
+| `a2d_s1_widow` | 3 | 3 | narrator |  |
+
+
+## Characters (packs in `ai_context/characters/`)
+
+`sophetia`
+
+## Retrieval
+
+- Edit the master JSON above (and dialogue under its folder), never `engine/prototype/index.html`.
+- Room render at game scale: `python tools/render_room.py act2_s1_refugee_camp <room> -o out.png`.
+- Formats and allowed effects: `ai_context/registry/engine_capabilities.json`.

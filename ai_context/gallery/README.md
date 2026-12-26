@@ -2,72 +2,100 @@
 
 Every level, room, cinematic and encounter at gameplay scale, newest changes first. Generated; do not edit.
 
+> ⚠ 0 picture(s) could not be refreshed and show the last good version; 2 item(s) have no picture yet. [Run log](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml)
+
 **Jump to:** [recent changes](#recent-changes) · [levels](#levels) · [test levels](#test-levels)
 
 ## Recent changes
 
-**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint) · Checkpoint**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave) · Cave**  
 Room · 26 Dec 2026
 
-[![Checkpoint](thumbs/fangs_point/fp_checkpoint.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint)
+[![Cave](thumbs/act2_a1_alainne/a1_cave.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave)
 
-**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-split) · Fang's Point: Xeras and the split**  
-Cinematic · 26 Dec 2026
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-farm) · Farm**  
+Room · 26 Dec 2026
 
-[![Fang's Point: Xeras and the split](thumbs/fangs_point/cinematic--cine_fp_split--1.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-split)
+[![Farm](thumbs/act2_a1_alainne/a1_farm.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-farm)
 
-**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian) · fp_guardian (guardian)**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-fork) · Woodland fork**  
+Room · 26 Dec 2026
+
+[![Woodland fork](thumbs/act2_a1_alainne/a1_fork.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-fork)
+
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-hunt) · Hunting grounds**  
+Room · 26 Dec 2026
+
+[![Hunting grounds](thumbs/act2_a1_alainne/a1_hunt.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-hunt)
+
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cache) · Bandit camp**  
+Room · 26 Dec 2026
+
+[![Bandit camp](thumbs/act2_a2_calais/a2_cache.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cache)
+
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest) · a2_q2_rest (bandit, highwayman)**  
 Encounter · 26 Dec 2026
 
-[![fp_guardian (guardian)](thumbs/fangs_point/encounter--fp_guardian.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian)
+[![a2_q2_rest (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_q2_rest.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest)
 
-**[Fang's Point](levels/fangs_point.md#fangs-point-fp-exterior-cinematic-cine-fp-plummet) · Fang's Point: the Blue Rose falls**  
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cottage) · Hedge mage's cottage**  
+Room · 26 Dec 2026
+
+[![Hedge mage's cottage](thumbs/act2_a2_calais/a2_cottage.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cottage)
+
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-caught) · A2: The man with the sword**  
 Cinematic · 26 Dec 2026
 
-[![Fang's Point: the Blue Rose falls](thumbs/fangs_point/cinematic--cine_fp_plummet--1.webp)](levels/fangs_point.md#fangs-point-fp-exterior-cinematic-cine-fp-plummet)
+[![A2: The man with the sword](thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_caught--1.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-caught)
 
-**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-boulevard) · Empty boulevard**  
+**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly) · A matter of seconds**  
 Room · 26 Dec 2026
 
-[![Empty boulevard](thumbs/level3_arkham_park/boulevard.webp)](levels/level3_arkham_park.md#level3-arkham-park-boulevard)
+[![A matter of seconds](thumbs/act2_a3_geralt_manor/a3_anomaly.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly)
 
-**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-flyer-lane) · Notice wall**  
+**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly-encounter-a3-q3-beast) · a3_q3_beast (stoneback)**  
+Encounter · 26 Dec 2026
+
+[![a3_q3_beast (stoneback)](thumbs/act2_a3_geralt_manor/encounter--a3_q3_beast.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly-encounter-a3-q3-beast)
+
+**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-grounds) · Manor grounds**  
 Room · 26 Dec 2026
 
-[![Notice wall](thumbs/level3_arkham_park/flyer_lane.webp)](levels/level3_arkham_park.md#level3-arkham-park-flyer-lane)
+[![Manor grounds](thumbs/act2_a3_geralt_manor/a3_grounds.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-grounds)
 
-**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-outskirts) · Pomni Park outskirts**  
+**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-hall) · Manor: entrance hall**  
 Room · 26 Dec 2026
 
-[![Pomni Park outskirts](thumbs/level3_arkham_park/outskirts.webp)](levels/level3_arkham_park.md#level3-arkham-park-outskirts)
-
-**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-tim-apartment) · Ted’s apartment**  
-Room · 26 Dec 2026
-
-[![Ted’s apartment](thumbs/level3_arkham_park/tim_apartment.webp)](levels/level3_arkham_park.md#level3-arkham-park-tim-apartment)
-
-**[Level 4: Sneaking Out](levels/level4_sneaking_out.md#level4-sneaking-out-opening-street) · Street corner**  
-Room · 26 Dec 2026
-
-[![Street corner](thumbs/level4_sneaking_out/opening_street.webp)](levels/level4_sneaking_out.md#level4-sneaking-out-opening-street)
-
-**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar) · Skyway Bar — Awakening**  
-Cinematic · 26 Dec 2026
-
-[![Skyway Bar — Awakening](thumbs/skyway_bar/cinematic--cine_skyway_bar--1.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar)
-
-**[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room) · Hospital subject room**  
-Room · 25 Dec 2026
-
-[![Hospital subject room](thumbs/hospital_awakening/hospital_subject_room.webp)](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room)
-
-**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance) · Maintenance room — 4:12 a.m.**  
-Room · 25 Dec 2026
-
-[![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
+[![Manor: entrance hall](thumbs/act2_a3_geralt_manor/a3_hall.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-hall)
 
 ## Levels
 
+- **[The debrief](levels/act2_xeras_debrief.md)** · 26 Dec 2026<br>1 room, 2 cinematics
+- **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 26 Dec 2026<br>4 rooms, 4 cinematics
+- **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 26 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
+- **[Valcroix](levels/act2_s4_valcroix.md)** · 26 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
+- **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 26 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
+- **[Ardenne](levels/act2_s2_ardenne.md)** · 26 Dec 2026<br>9 rooms, 1 cinematic, 4 encounters
+- **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 26 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
+- **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 26 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters
+- **[Fourth Camp](levels/act2_e4_fourth_camp.md)** · 26 Dec 2026<br>11 rooms, 4 cinematics, 4 encounters
+- **[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md)** · 26 Dec 2026<br>11 rooms, 3 cinematics, 8 encounters
+- **[Second Camp, near Ostet](levels/act2_e2_ostet.md)** · 26 Dec 2026<br>12 rooms, 3 cinematics, 7 encounters
+- **[First Camp](levels/act2_e1_first_camp.md)** · 26 Dec 2026<br>10 rooms, 3 cinematics, 10 encounters
+- **[The crossroads](levels/act2_crossroads.md)** · 26 Dec 2026<br>1 room
+- **[Couronne](levels/act2_couronne_streets.md)** · 26 Dec 2026<br>4 rooms, 5 cinematics, 1 encounter
+- **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 26 Dec 2026<br>2 rooms, 2 cinematics, 2 encounters
+- **[The Mist](levels/act2_couronne_mist.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics, 2 encounters · ⚠
+- **[The wreck](levels/act2_blue_rose_wreck.md)** · 26 Dec 2026<br>2 rooms, 3 cinematics
+- **[The Blue Rose falls](levels/act2_blue_rose_fall.md)** · 26 Dec 2026<br>3 rooms, 5 cinematics
+- **[The crow](levels/act2_alex_cell.md)** · 26 Dec 2026<br>6 rooms, 4 cinematics
+- **[Alainne: the inn](levels/act2_alainne_inn.md)** · 26 Dec 2026<br>1 room, 1 cinematic
+- **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics
+- **[Mireval](levels/act2_a5_mireval.md)** · 26 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters · ⚠
+- **[Bellereve](levels/act2_a4_bellereve.md)** · 26 Dec 2026<br>14 rooms, 3 cinematics, 2 encounters
+- **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 26 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
+- **[Calais](levels/act2_a2_calais.md)** · 26 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
+- **[Alainne](levels/act2_a1_alainne.md)** · 26 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 26 Dec 2026<br>1 room, 1 cinematic
 - **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 26 Dec 2026<br>7 rooms
 - **[Level 3: Pomni Park](levels/level3_arkham_park.md)** · 26 Dec 2026<br>5 rooms

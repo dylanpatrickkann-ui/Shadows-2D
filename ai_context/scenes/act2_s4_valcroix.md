@@ -1,0 +1,97 @@
+# Valcroix (`act2_s4_valcroix`) — scene context
+
+Region: unassigned · order: 7.44 · engine key: `None` · master: `content/levels/act2_s4_valcroix/act2_s4_valcroix.level.json`
+
+Party: sophetia · start: s4_market · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of S4, 12 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/
+
+**Summary:** A town with a monument to something Sophetia did.
+
+**Goal:** Follow the reports.
+
+Design docs: —
+
+Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per room `ai_context/previews/rooms/act2_s4_valcroix__<room>.webp`
+
+## Rooms
+
+| room | name | size | npcs | exits | props/triggers |  | painted plate |
+|---|---|---|---|---|---|---|---|
+| `s4_market` | Valcroix market | 1800×360 | civ_calais_02, civ_ardenne_05, civ_calais_08 | s4_memorial, s4_records, s4_hospital, s4_streets, s4_country | 7/1 |  |  |
+| `s4_memorial` | Victory memorial | 1100×360 | civ_ardenne_10 | s4_market | 10/2 |  |  |
+| `s4_records` | Command and records | 900×360 | civ_ardenne_03 | s4_market | 10/5 |  |  |
+| `s4_hospital` | Medical centre | 1200×360 | civ_ardenne_01, haven_enlisted_guard | s4_market | 11/2 |  |  |
+| `s4_streets` | Residential streets | 1400×360 | civ_calais_04 | s4_market | 9/1 |  |  |
+| `s4_country` | Countryside | 1500×360 |  | s4_market, s4_waystation, s4_outpost | 8/2 |  |  |
+| `s4_waystation` | Courier road | 1300×360 |  | s4_country | 14/5 |  |  |
+| `s4_outpost` | Imperial outpost | 1500×360 |  | s4_country | 6/4 |  |  |
+| `s4_h_march` | Fifteen years ago: the march | 1300×360 |  |  | 11/2 |  |  |
+| `s4_h_kingsport` | Fifteen years ago: Kingsport | 1280×360 |  |  | 27/3 |  |  |
+| `s4_h_bastion` | Fifteen years ago: the last bastion | 1280×360 |  |  | 25/2 |  |  |
+| `s4_h_victory` | Fifteen years ago: victory | 1200×360 |  |  | 25/2 |  |  |
+
+
+## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+
+_none_
+
+
+## Environment kits
+
+| atlas | frames | preview |
+|---|---|---|
+| `art/atlases/prototype/haven_env_atlas.png` | 60 | `ai_context/previews/environments/haven_env_atlas.webp` |
+| `art/atlases/prototype/haven_street_kit_atlas.webp` | 163 | `ai_context/previews/environments/haven_street_kit_atlas.webp` |
+| `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
+| `art/atlases/prototype/imp_fx_kit_atlas.webp` | 66 | `ai_context/previews/environments/imp_fx_kit_atlas.webp` |
+| `art/atlases/prototype/imp_medical_kit_atlas.webp` | 21 | `ai_context/previews/environments/imp_medical_kit_atlas.webp` |
+| `art/atlases/prototype/imp_military_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_military_kit_atlas.webp` |
+| `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_parallax_kit_atlas.webp` |
+| `art/atlases/prototype/imp_ruins_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_ruins_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_buildings_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_buildings_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_civic_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_civic_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_damage_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_interior_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_street_kit_atlas.webp` | 24 | `ai_context/previews/environments/imp_set_street_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_structure_kit_atlas.webp` |
+| `art/atlases/prototype/imp_set_trades_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_trades_kit_atlas.webp` |
+| `art/atlases/prototype/imp_shelters_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_shelters_kit_atlas.webp` |
+| `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
+| `art/atlases/prototype/imp_tents_kit_atlas.webp` | 37 | `ai_context/previews/environments/imp_tents_kit_atlas.webp` |
+| `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_vehicles_kit_atlas.webp` |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 20 | `ai_context/previews/environments/wld_ground_kit_atlas.webp` |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 21 | `ai_context/previews/environments/wld_parallax_kit_atlas.webp` |
+| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_trail_kit_atlas.webp` |
+| `art/atlases/prototype/wld_trees_kit_atlas.webp` | 56 | `ai_context/previews/environments/wld_trees_kit_atlas.webp` |
+| `art/atlases/prototype/wld_undergrowth_kit_atlas.webp` | 100 | `ai_context/previews/environments/wld_undergrowth_kit_atlas.webp` |
+| `art/atlases/prototype/wld_water_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_water_kit_atlas.webp` |
+
+## Dialogue
+
+| id | nodes | lines | speakers | sets flags |
+|---|---|---|---|---|
+| `a2d_s4_arrival` | 1 | 2 | narrator |  |
+| `a2d_s4_captive` | 2 | 2 | narrator |  |
+| `a2d_s4_clerk` | 4 | 4 | narrator | act2_s4_allotment_revised, act2_s4_escalated, act2_s4_relief_arranged |
+| `a2d_s4_elder` | 2 | 2 | narrator |  |
+| `a2d_s4_gretta` | 1 | 1 | narrator |  |
+| `a2d_s4_merchant` | 2 | 2 | narrator |  |
+| `a2d_s4_mother` | 4 | 4 | narrator |  |
+| `a2d_s4_physician` | 3 | 3 | narrator |  |
+| `a2d_s4_q1_cheer` | 1 | 2 | narrator |  |
+| `a2d_s4_q1_recall` | 1 | 1 | narrator |  |
+| `a2d_s4_q2_after` | 1 | 1 | narrator |  |
+| `a2d_s4_q2_gareth` | 1 | 3 | narrator |  |
+| `a2d_s4_q2_ready` | 2 | 4 | narrator |  |
+| `a2d_s4_travel` | 1 | 1 | narrator |  |
+| `a2d_s4_tulio` | 1 | 1 | narrator |  |
+
+
+## Characters (packs in `ai_context/characters/`)
+
+`haven_enlisted_guard`, `sophetia`
+
+## Retrieval
+
+- Edit the master JSON above (and dialogue under its folder), never `engine/prototype/index.html`.
+- Room render at game scale: `python tools/render_room.py act2_s4_valcroix <room> -o out.png`.
+- Formats and allowed effects: `ai_context/registry/engine_capabilities.json`.

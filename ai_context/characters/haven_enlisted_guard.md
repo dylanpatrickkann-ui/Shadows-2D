@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: test_act2_systems · spoken lines: 0
+Levels: act2_alex_cell, act2_e1_first_camp, act2_s4_valcroix, test_act2_systems · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/haven_enlisted_guard.webp`
 

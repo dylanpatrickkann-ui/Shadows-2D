@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: — · spoken lines: 0
+Levels: act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/haven_red_eyed_guard.webp`
 

@@ -6,7 +6,7 @@ Party: rose · start: haven_airship_bay · tracker: type=level, written=yes, art
 
 **Summary:** After the study's 'Sleep', Haven's lower docks: Rose takes Durran's call, learns there is one staff pass, and throws the burner phone into the clouds.
 
-Design docs: —
+Design docs: `design/levels/act2/2_01_blue_rose_fall.md`
 
 Preview: `ai_context/previews/scenes/interlude_01_blue_rose.webp` (all rooms); per room `ai_context/previews/rooms/interlude_01_blue_rose__<room>.webp`
 

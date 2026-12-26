@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/rose.char.json` · bio: `design/characters/rose.md` · speaker: `rose`
 
-Levels: fangs_point, hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_act2_systems, test_utilities · spoken lines: 35 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: act2_a1_alainne, act2_a2_calais, act2_a3_geralt_manor, act2_a4_bellereve, act2_a5_mireval, act2_alainne_arrival, act2_alainne_inn, act2_alex_cell, fangs_point, hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_act2_systems, test_utilities · spoken lines: 35 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rose.webp`
 

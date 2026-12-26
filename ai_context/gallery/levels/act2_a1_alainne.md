@@ -1,0 +1,263 @@
+# Alainne
+
+`act2_a1_alainne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a1_alainne.md)
+
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928843232)** (10.2 MB, until 25 Jan 2027)
+
+<a id="act2-a1-alainne-a1-room"></a>
+
+## Alainne inn: Rose's room
+
+Room `a1_room` · changed 26 Dec 2026
+
+On arrival
+
+![Alainne inn: Rose's room, On arrival](../thumbs/act2_a1_alainne/a1_room.webp)
+
+<details><summary>Whole room</summary>
+
+![Alainne inn: Rose's room, whole room](../../previews/rooms/act2_a1_alainne__a1_room.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-room-cinematic-cine-a2-a1-arrival"></a>
+
+### A1: arrival
+
+Cinematic `cine_a2_a1_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A1: arrival, Cinematic 1/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--1.webp)
+
+Cinematic 2/2
+
+![A1: arrival, Cinematic 2/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--2.webp)
+
+<a id="act2-a1-alainne-a1-inn"></a>
+
+## Alainne inn: common room
+
+Room `a1_inn` · changed 26 Dec 2026
+
+On arrival
+
+![Alainne inn: common room, On arrival](../thumbs/act2_a1_alainne/a1_inn.webp)
+
+<details><summary>Whole room</summary>
+
+![Alainne inn: common room, whole room](../../previews/rooms/act2_a1_alainne__a1_inn.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-square"></a>
+
+## Village square
+
+Room `a1_square` · changed 26 Dec 2026
+
+On arrival
+
+![Village square, On arrival](../thumbs/act2_a1_alainne/a1_square.webp)
+
+<details><summary>Whole room</summary>
+
+![Village square, whole room](../../previews/rooms/act2_a1_alainne__a1_square.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-farm"></a>
+
+## Farm
+
+Room `a1_farm` · changed 26 Dec 2026
+
+On arrival
+
+![Farm, On arrival](../thumbs/act2_a1_alainne/a1_farm.webp)
+
+<details><summary>Whole room</summary>
+
+![Farm, whole room](../../previews/rooms/act2_a1_alainne__a1_farm.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-smithy"></a>
+
+## Smithy
+
+Room `a1_smithy` · changed 26 Dec 2026
+
+On arrival
+
+![Smithy, On arrival](../thumbs/act2_a1_alainne/a1_smithy.webp)
+
+<details><summary>Whole room</summary>
+
+![Smithy, whole room](../../previews/rooms/act2_a1_alainne__a1_smithy.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-outskirts"></a>
+
+## Outskirts
+
+Room `a1_outskirts` · changed 26 Dec 2026
+
+On arrival
+
+![Outskirts, On arrival](../thumbs/act2_a1_alainne/a1_outskirts.webp)
+
+<details><summary>Whole room</summary>
+
+![Outskirts, whole room](../../previews/rooms/act2_a1_alainne__a1_outskirts.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-fork"></a>
+
+## Woodland fork
+
+Room `a1_fork` · changed 26 Dec 2026
+
+On arrival
+
+![Woodland fork, On arrival](../thumbs/act2_a1_alainne/a1_fork.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland fork, whole room](../../previews/rooms/act2_a1_alainne__a1_fork.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-hunt"></a>
+
+## Hunting grounds
+
+Room `a1_hunt` · changed 26 Dec 2026
+
+On arrival
+
+![Hunting grounds, On arrival](../thumbs/act2_a1_alainne/a1_hunt.webp)
+
+<details><summary>Whole room</summary>
+
+![Hunting grounds, whole room](../../previews/rooms/act2_a1_alainne__a1_hunt.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-hunt-encounter-a1-q2-game"></a>
+
+### a1_q2_game (deer, rabbit)
+
+Encounter `a1_q2_game` · changed 26 Dec 2026
+
+Encounter
+
+![a1_q2_game (deer, rabbit), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q2_game.webp)
+
+<a id="act2-a1-alainne-a1-orepath"></a>
+
+## Ore road
+
+Room `a1_orepath` · changed 26 Dec 2026
+
+On arrival
+
+![Ore road, On arrival](../thumbs/act2_a1_alainne/a1_orepath.webp)
+
+<details><summary>Whole room</summary>
+
+![Ore road, whole room](../../previews/rooms/act2_a1_alainne__a1_orepath.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol"></a>
+
+### a1_orepath_patrol (bandit, poacher)
+
+Encounter `a1_orepath_patrol` · changed 26 Dec 2026
+
+Encounter
+
+![a1_orepath_patrol (bandit, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_orepath_patrol.webp)
+
+<a id="act2-a1-alainne-a1-orepath-encounter-a1-q4-beast"></a>
+
+### a1_q4_beast (stoneback)
+
+Encounter `a1_q4_beast` · changed 26 Dec 2026
+
+Encounter
+
+![a1_q4_beast (stoneback), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q4_beast.webp)
+
+<a id="act2-a1-alainne-a1-cave"></a>
+
+## Cave
+
+Room `a1_cave` · changed 26 Dec 2026
+
+On arrival
+
+![Cave, On arrival](../thumbs/act2_a1_alainne/a1_cave.webp)
+
+<details><summary>Whole room</summary>
+
+![Cave, whole room](../../previews/rooms/act2_a1_alainne__a1_cave.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-road"></a>
+
+## The road south
+
+Room `a1_road` · changed 26 Dec 2026
+
+On arrival
+
+![The road south, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
+
+<details><summary>Whole room</summary>
+
+![The road south, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-road-encounter-a1-q1-bandits"></a>
+
+### a1_q1_bandits (bandit, brigand, highwayman, poacher)
+
+Encounter `a1_q1_bandits` · changed 26 Dec 2026
+
+Encounter
+
+![a1_q1_bandits (bandit, brigand, highwayman, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after"></a>
+
+### A1: What am I?
+
+Cinematic `cine_a2_a1_q1_after` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A1: What am I?, Cinematic 1/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)
+
+Cinematic 2/2
+
+![A1: What am I?, Cinematic 2/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--2.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven"></a>
+
+### A1: Seven minds
+
+Cinematic `cine_a2_a1_q1_seven` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A1: Seven minds, Cinematic 1/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)
+
+Cinematic 2/2
+
+![A1: Seven minds, Cinematic 2/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--2.webp)

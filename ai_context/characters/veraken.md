@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/veraken.char.json` · speaker: `veraken`
 
-Levels: test_settlement, test_utilities · spoken lines: 0 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: act2_couronne_mist, act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac, test_settlement, test_utilities · spoken lines: 0 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/veraken.webp`
 
