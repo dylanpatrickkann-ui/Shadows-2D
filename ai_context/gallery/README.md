@@ -87,6 +87,7 @@ Room · 25 Dec 2026
 
 ## Test levels
 
+- **[Test: Act II systems](levels/test_act2_systems.md)** · 26 Dec 2026<br>29 rooms, 22 encounters
 - **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms

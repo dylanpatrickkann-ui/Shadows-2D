@@ -2,7 +2,7 @@
 
 `fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/fangs_point.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51874902420/artifacts/17883752845)** (17.7 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51878255915/artifacts/17884389837)** (17.7 MB, until 25 Jan 2027)
 
 <a id="fangs-point-fp-skyport"></a>
 
