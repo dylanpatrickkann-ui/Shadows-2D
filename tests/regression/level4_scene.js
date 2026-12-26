@@ -67,10 +67,10 @@
 
   // 04 Darcy's doorway
   ok('Darcy\'s door leads to her room', useDoor('to_darcy_room') && rk === 'darcy_bedroom', rk);
-  { const d = npc('darcy_room'), f = META.darcy, a = SPR.alex.idle0[0];
+  { const d = npc('darcy_room'), f = META.darcy, a = frameFull(SPR.alex.idle0[0]);
     // logical rows (an atlas with res > 1 holds res canvas px per logical px; Alex's illustrated atlas is res 4)
     const hgt = c => { const r = c.res || 1, n = c.width, g = c.getContext('2d').getImageData(0, 0, n, n).data; let y0 = n, y1 = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (g[(y * n + x) * 4 + 3] > 127) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return [Math.floor(y0 / r), Math.floor(y1 / r)]; };
-    const dh = hgt(NSH.darcy.idle0[0]), ah = hgt(a);
+    const dh = hgt(frameFull(NSH.darcy.idle0[0])), ah = hgt(a);
     ok('Darcy is present at the mirror with the dress animation', shown('darcy_room') && d.anim === 'dresses', d && d.anim);
     ok('Darcy is a little taller than Alex (69-72 vs 66) and shares his feet line', dh[1] - dh[0] + 1 >= 69 && dh[1] - dh[0] + 1 <= 72 && dh[1] === ah[1], { darcy: dh, alex: ah });
     ok('Alex talks from the threshold (talk area beside the door, away from the mirror)', T('talk_darcy').area.x + T('talk_darcy').area.w >= room.jw - 1 && jx(T('talk_darcy').area.x) >= npc('darcy_room').x, T('talk_darcy').area); }

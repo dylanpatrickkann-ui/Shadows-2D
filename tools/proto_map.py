@@ -30,6 +30,7 @@ MAP = {
     "LLIT": ("file", "content/levels/test_lighting/test_lighting.level.json"),  # LightFX demonstration rooms (design/rules/room-lighting.md)  # Imperial EDK validation rooms (tools/layout_imperial.py)
     "LFPT": ("file", "content/levels/fangs_point/fangs_point.level.json"),  # Fang's Point wrench beat, blocking (design/levels/fangs_point/INTEGRATION.md)
     "LFPTDLG": ("dir", "content/levels/fangs_point/dialogue"),
+    "ASSET_POLICY": ("file", "engine/shared/asset_policy.json"),  # memory budgets, cache policy, resident set (design/rules/asset-loading.md)
     "AMBP": ("file", "engine/shared/ambient_presets.json"),  # ambient emitter presets (engine/shared/ambientfx.js)
     "L5": ("file", "content/levels/level5_the_study/level5_the_study.level.json"),
     "L5DLG": ("dir", "content/levels/level5_the_study/dialogue"),
@@ -154,5 +155,5 @@ MAP = {
 
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
-DATA_ONLY = {"COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "PERC", "CINE", "EVENTS", "PORT", "QUESTS", "ACX", "ACFX", "ACP"}
+DATA_ONLY = {"COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "PERC", "CINE", "EVENTS", "PORT", "QUESTS", "ACX", "ACFX", "ACP", "ASSET_POLICY"}
 

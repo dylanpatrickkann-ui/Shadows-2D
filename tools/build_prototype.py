@@ -4,6 +4,7 @@
 Usage:
   python tools/build_prototype.py                    # engine/prototype/index.html, artwork loaded from the repo
   python tools/build_prototype.py --dist build/dist  # self-contained folder: index.html + only the artwork it uses
+  python tools/build_prototype.py --dist build/dist --optimize   # the same art in fewer bytes (tools/delivery.py)
   python tools/build_prototype.py --report           # also write build/prototype_assets.json (asset groups, sizes)
 
 1. Reads engine/prototype/index.code.html.
@@ -26,6 +27,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import atlas_trim  # noqa: E402
+import lean_checkout  # noqa: E402
 from proto_map import DATA_ONLY, MAP  # noqa: E402
 from extract_prototype import match_bracket  # noqa: E402
 
@@ -243,6 +246,7 @@ def decoded_mb(paths, info):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dist", help="write a self-contained folder (index.html + used artwork) here")
+    ap.add_argument("--optimize", action="store_true", help="with --dist: verified lossless WebP for PNG art, content-named files, gzip page")
     ap.add_argument("--report", action="store_true", help="write build/prototype_assets.json and print group sizes")
     a = ap.parse_args()
     code = (ENGINE / "index.code.html").read_text(encoding="utf-8")
@@ -250,8 +254,14 @@ def main():
     if BASE_TOKEN not in code:
         raise SystemExit("asset base marker not found in index.code.html (AM block)")
     info = asset_info(code)
+    lean_checkout.refresh(info)
     m = re.search(r"const ASSET_INFO=\s*", code)
     code = code[:m.end()] + json.dumps(info, separators=(",", ":")) + code[match_bracket(code, m.end()):]
+    trim, stale = atlas_trim.refresh()   # transparent padding of every character cell; rescans only changed atlases
+    m = re.search(r"const ATLAS_TRIM=\s*", code)
+    code = code[:m.end()] + json.dumps(atlas_trim.runtime_table(trim), separators=(",", ":")) + code[match_bracket(code, m.end()):]
+    if stale:
+        print(f"Trim table refreshed for {', '.join(stale)}")
     print(f"Injected from masters: {', '.join(done) or 'none'}")
     if len(code.encode("utf-8")) > PAGE_LIMIT:
         raise SystemExit(f"page is {len(code.encode('utf-8')):,} bytes (limit {PAGE_LIMIT:,}): artwork must stay external "
@@ -262,12 +272,22 @@ def main():
         if dist.exists():
             shutil.rmtree(dist)
         dist.mkdir(parents=True)
-        for p in info:
+        packed = {}
+        if a.optimize:   # lossless WebP, content-named files, precompressed page (tools/delivery.py)
+            import delivery
+            packed, rep = delivery.pack(list(info), dist)
+            m = re.search(r"const ASSET_INFO=\s*", code)   # 4th element: the delivered file (AM.url)
+            code = code[:m.end()] + json.dumps({p: [*v, packed[p]] for p, v in info.items()}, separators=(",", ":")) + code[match_bracket(code, m.end()):]
+            total = rep["delivered_bytes"]
+            print(f"Optimised delivery: {rep['source_bytes']:,} -> {total:,} bytes, {rep['png_to_lossless_webp']} PNG as verified lossless WebP, {rep['files']} files")
+        for p in [] if packed else info:
             (dist / p).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / p, dist / p)
         page = code.replace(BASE_TOKEN, "/*@asset_base*/''")   # artwork sits next to index.html
+        if packed:
+            print(f"index.html.gz: {delivery.gzip_page(page, dist):,} bytes")
         (dist / "index.html").write_text(page, encoding="utf-8")
-        (dist / "asset_manifest.json").write_text(json.dumps({"format": "shadows2d.asset_manifest/1", "assets": info,
+        (dist / "asset_manifest.json").write_text(json.dumps({"format": "shadows2d.asset_manifest/1", "assets": info, **({"files": packed} if packed else {}),
                                                              "groups": groups(code, info)}, indent=1) + "\n")
         (dist / "README.txt").write_text("Shadows 2D prototype.\nServe this folder over HTTP and open index.html, e.g.\n"
                                          "  python -m http.server 8000   ->   http://localhost:8000/\n"

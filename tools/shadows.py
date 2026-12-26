@@ -164,6 +164,7 @@ SUITES = [  # name, command, quick?
     ("campaign progression search (all levels)", [PY, "tools/campaignfx.py", "simulate"], False),
     ("cross-system integration (Phase 6D: dialogue, quests, encounters, cinematics, saves, campaign, Studio round trip)", [PY, "tests/integration/test_phase6_integration.py"], False),
     ("engine regression", [PY, "tests/regression/harness.py", "run"], False),
+    ("performance budgets and leaks", [PY, "tests/perf/check_performance.py"], False),
     ("campaign end to end (New Game to the end of Act I, keyboard only)", [PY, "tests/e2e/campaign.py"], False),
 ]
 
